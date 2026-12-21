@@ -878,15 +878,21 @@ is generated are kept apart:
       as Conzen's town-plan analysis finds; and **plots come in series**: along a
       street a run of two to seven plots is of one width, then another run
       begins.
-    - **Yards behind, courts only in large buildings**, from how the rooms were
-      lit. A plot up to 17 m deep, one or two rooms lit from the street, is built
-      to its back: the rows of shops with rooms over them of the Via Anicia plan
-      and of Cicero's letters. A deeper plot's building fills its front 12–17 m,
-      leaving the ground behind it for the buildings of the middle of the block
-      (below). Three in ten runs of deep plots are one building round a court,
-      the courtyard blocks of the Marble Plan. How the inside of a Republican
-      block was used is not recorded; this is inference from how rooms were lit,
-      the Marble Plan two centuries on, and Pompeii.
+    - **Ranges, not solid blocks** (`shaped`), from how the rooms were lit: one or
+      two rooms deep from the street or a court. A building of flats is a range on
+      the street 7–10 m deep, with a wing 4–8 m wide running back at one end, or at
+      both round a court, or a low lean-to along its back; a wing as high as the
+      range meets its roof in a valley. A quarter of those on plots 12–17 m deep are
+      one mass. A plot under 12 m deep is built to its back, as the rows of shops with
+      rooms over them of the Via Anicia plan and of Cicero's letters. Three in ten
+      runs of plots over 20 m deep are one building round a closed court, the
+      courtyard blocks of the Marble Plan. How the inside of a Republican block was
+      used is not recorded; this is inference from how rooms were lit, the Marble
+      Plan two centuries on, and Pompeii.
+    - **Added to piecemeal.** A third of the buildings of three plots or more stand a
+      storey higher or lower over part of their length.
+    - **Corners** are hipped where a building turns into a side street; its wing, if
+      it has one, stands along that street.
     - **Great houses** (`greatHouse`) stand on the Palatine, among the flats of the
       rich quarters and now and then on the hills. Their plots are placed first,
       whole rectangles 15–23 m wide and 22–38 m deep wherever one fits behind a
@@ -898,8 +904,9 @@ is generated are kept apart:
       range of the tablinum; and, where the plot is deep enough, a garden with a
       colonnaded walk on three sides, its columns about as high as the walk is wide
       (6.3.7). A shallower plot has a small garden or none, and a house on a small
-      plot is one plain building with a yard. A great house stands on one level, a
-      terrace on sloping ground. The sizes are inferred from Pompeii and the blocks.
+      plot is a range and a lower wing, or one plain building with a yard. A great
+      house stands on one level, a terrace on sloping ground. The sizes are inferred
+      from Pompeii and the blocks.
     - **The ground behind the frontages is built over too** (`infill`): back rooms
       and workshops of one to three storeys, each in the largest rectangle that
       fits and beside a light-well, until only the quarter's share of a block is
@@ -911,9 +918,9 @@ is generated are kept apart:
       (Pliny, _Natural History_ 19.59).
   - **Buildings, not lots.** A run of one to five neighbouring lots of flats along
     a street is one building, as the blocks of flats on the Marble Plan take
-    several shops' frontage. A building has one height, one wash and one
-    weathering of its tiles, and a low tiled roof with its ridge along the strip,
-    so a row makes one long roof.
+    several shops' frontage. A building has one wash and one weathering of its
+    tiles, and a low tiled roof with its ridge along the strip, so a row makes one
+    long roof.
     - Heights follow a smooth pattern across the city, some 200 m across, within
       the quarter's range; buildings on a main or recorded street stand a storey
       higher. Nearly half of all buildings stand a storey above or below that, as
@@ -938,9 +945,10 @@ is generated are kept apart:
   - The monuments, the Forum, and ground too steep or wet are kept clear; so are
     the Capitol's summits and the Asylum, sacred ground where nobody lived (Livy
     6.20.13), and the Forum Boarium, the cattle market.
-  - About 25,000 lots in all, some 6,400 of them behind the frontages; a great house
-    is seven to a dozen, one to each part. The regional catalogues of the 4th century
-    CE count some 46,000 blocks of flats and 1,790 houses in the imperial city.
+  - About 33,000 lots in all, some 9,200 of them behind the frontages; a lot is one part
+    of a building, a range or a wing, and a great house is seven to a dozen. The
+    regional catalogues of the 4th century CE count some 46,000 blocks of flats and
+    1,790 houses in the imperial city.
   - **The suburb on the country's plots.** A thinner suburb lines the roads out
     of the gates. A suburban building takes a plot of the fields (fields.ts
     `plotAt`): its front at the plot's road end, the rest left to its crop, so

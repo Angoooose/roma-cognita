@@ -22,7 +22,15 @@ export const LOT = {
   walk: 8,
   court: 9,
 }
-export const ROOF = { along: 0, across: 1, flat: 2, lean: 3 }
+export const ROOF = {
+  along: 0,
+  across: 1,
+  flat: 2,
+  lean: 3,
+  hip: 4,
+  hipLeft: 5,
+  hipRight: 6,
+}
 
 /**
  * What the shader paints on a face (`Builder.look`, `skin` in `material`): a
@@ -934,41 +942,76 @@ export class Builder {
         return
       }
       const ridge = h + pitch * (deep / 2)
-      const [r0, r1] = [mid(f0, b0, ridge), mid(f1, b1, ridge)]
-      const out = (p: Pt, s: number) => [p[0] + n[0] * s, p[1] + n[1] * s, h - pitch * eave]
+      // A hipped end draws the ridge in by half the depth, so its slope is as steep as
+      // the others, and its eaves come round the end.
+      const [hl, hr] = [
+        roof === ROOF.hip || roof === ROOF.hipLeft,
+        roof === ROOF.hip || roof === ROOF.hipRight,
+      ]
+      const inset = Math.min(deep / 2, hl && hr ? L * 0.48 : L * 0.9)
+      const along = (p: number[], s: number) => [p[0] + u[0] * s, p[1] + u[1] * s, p[2]]
+      const r0 = along(mid(f0, b0, ridge), hl ? inset : 0)
+      const r1 = along(mid(f1, b1, ridge), hr ? -inset : 0)
+      const [i0, i1] = [hl ? inset : 0, hr ? L - inset : L]
+      const [e0, e1] = [hl ? -eave : 0, hr ? eave : 0]
+      const out = (p: Pt, s: number, e: number) => [
+        p[0] + n[0] * s + u[0] * e,
+        p[1] + n[1] * s + u[1] * e,
+        h - pitch * eave,
+      ]
       const run = deep / 2 + eave
+      const [cf0, cf1] = [out(f0, -eave, e0), out(f1, -eave, e1)]
+      const [cb0, cb1] = [out(b0, eave, e0), out(b1, eave, e1)]
       as(SKIN.roof)
       this.quad(
-        t(out(f0, -eave), 0, run, run),
-        t(out(f1, -eave), L, run, run),
-        t(r1, L, 0, run),
-        t(r0, 0, 0, run),
+        t(cf0, e0, run, run),
+        t(cf1, L + e1, run, run),
+        t(r1, i1, 0, run),
+        t(r0, i0, 0, run),
         base,
         tiles,
       )
       this.quad(
-        t(r0, 0, 0, run),
-        t(r1, L, 0, run),
-        t(out(b1, eave), L, run, run),
-        t(out(b0, eave), 0, run, run),
+        t(r0, i0, 0, run),
+        t(r1, i1, 0, run),
+        t(cb1, L + e1, run, run),
+        t(cb0, e0, run, run),
         base,
         tiles,
       )
+      if (hl)
+        this.tri(
+          t(cb0, 0, run, run),
+          t(cf0, 2 * run, run, run),
+          t(r0, run, 0, run),
+          base,
+          tiles,
+        )
+      if (hr)
+        this.tri(
+          t(cf1, 0, run, run),
+          t(cb1, 2 * run, run, run),
+          t(r1, run, 0, run),
+          base,
+          tiles,
+        )
       as(SKIN.wall)
-      this.tri(
-        w(f0, h, sideB, sideB),
-        [...r0, sideB / 2, sideB, h],
-        w(b0, h, 0, sideB),
-        base,
-        wall,
-      )
-      this.tri(
-        w(f1, h, 0, sideF),
-        w(b1, h, sideF, sideF),
-        [...r1, sideF / 2, sideF, h],
-        base,
-        wall,
-      )
+      if (!hl)
+        this.tri(
+          w(f0, h, sideB, sideB),
+          [...r0, sideB / 2, sideB, h],
+          w(b0, h, 0, sideB),
+          base,
+          wall,
+        )
+      if (!hr)
+        this.tri(
+          w(f1, h, 0, sideF),
+          w(b1, h, sideF, sideF),
+          [...r1, sideF / 2, sideF, h],
+          base,
+          wall,
+        )
     } finally {
       this.look = 0
     }

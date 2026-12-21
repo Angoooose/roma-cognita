@@ -104,10 +104,19 @@ export const LOT_KIND = {
 /**
  * How a lot is roofed: a ridge along the street (a row makes one long roof), a
  * ridge across it (the gable to the street, as on a narrow deep lot), a flat
- * terrace, or a single slope falling to the back (an atrium's roof, falling to its
- * court).
+ * terrace, a single slope falling to the back (an atrium's roof, falling to its
+ * court), or a ridge along the street hipped at both ends, its left or its right,
+ * where the building turns a corner or stands alone.
  */
-export const ROOF = { along: 0, across: 1, flat: 2, lean: 3 } as const
+export const ROOF = {
+  along: 0,
+  across: 1,
+  flat: 2,
+  lean: 3,
+  hip: 4,
+  hipLeft: 5,
+  hipRight: 6,
+} as const
 
 export interface Lot {
   /** Front left, front right (on the street), back right, back left: counter-clockwise. */
@@ -186,6 +195,28 @@ const OPENING = 0.32
 const DOMUS = { street: 5.2, wing: 3.2, tablinum: 5, walk: 2.8, garden: 9.5 }
 /** How deep a house too small for an atrium runs back from its street, metres; the rest is its yard. */
 const SMALL_HOUSE_M = 12
+/** How deep a small house's plot must be for a wing behind its range, metres. */
+const SMALL_HOUSE_L_M = 11
+/**
+ * Buildings are ranges, not solid blocks: of those on plots `SHAPED_MIN_M` deep or
+ * more and not steep, this share is a range on the street, `RANGE_DEEP_M` front to
+ * back, with wings or lean-tos behind it; the rest are one mass, if no
+ * deeper than `SOLID_TO_M`.
+ */
+const SHAPED = 0.75
+const SHAPED_MIN_M = 12
+/** The most the ground may rise or fall over such a plot, metres; a steeper one's building steps with it. */
+const SHAPED_RELIEF_M = 4.5
+const RANGE_DEEP_M: [number, number] = [7, 10]
+/** Of the buildings with wings, the share with one at each end, round a court. */
+const TWO_WINGS = 0.35
+/** The narrowest wing, a room and its walls, and the widest, lit from its court, metres. */
+const WING_M: [number, number] = [4, 8]
+/** The share of plots with no wing that have a lean-to on the back of their range, and how deep, metres. */
+const LEAN_TO = 0.45
+const LEAN_TO_M: [number, number] = [2.6, 4]
+/** Of the buildings of three plots or more, the share raised a storey, or left one lower, over part of their length. */
+const PART_RAISED = 0.35
 /** A corner takes a plot of its own when it turns between 55° and 125°. */
 const CORNER_COS = Math.cos((55 * Math.PI) / 180)
 const FLOOR = 3.0
@@ -613,15 +644,86 @@ export function layCity(c: CityInput) {
       const d = Math.hypot(quad[3][0] - quad[0][0], quad[3][1] - quad[0][1])
       return w < d * 0.8 && rand() < 0.2 ? ROOF.across : ROOF.along
     }
+    /** The rise and fall of the ground over a plot, metres. */
+    const relief = (quad: [Pt, Pt, Pt, Pt]) => {
+      const ground = quad.map((p) => c.at(p[0], p[1]))
+      return Math.max(...ground) - Math.min(...ground)
+    }
+    /** Whether a building is laid out as ranges: a plot deep enough, and none too steep. */
+    const rangeable = (run: StripLot[]) =>
+      run.some((e) => depthOf(e.quad) >= SHAPED_MIN_M) &&
+      run.every((e) => relief(e.quad) < SHAPED_RELIEF_M)
+    /**
+     * A building laid out as ranges on the plots of `run`: one range along the street
+     * under one roof, its corners hipped; behind it a wing at one end or both, by the
+     * side street where it has one, or lean-tos; the rest open to light the rooms, for
+     * the block's back buildings to crowd into (`infill`). Part of a long one stands a
+     * storey higher or lower, as buildings were added to piecemeal.
+     */
+    const shaped = (run: StripLot[], h: number, kind: number, tone: number) => {
+      const out: Lot[] = []
+      const n = run.length
+      const add = (pts: [Pt, Pt, Pt, Pt], hh: number, roof: number) =>
+        out.push({ pts, h: hh, kind, roof, tone })
+      const end = (i: number) =>
+        hipped(run[i].sides[0] && i === 0, run[i].sides[1] && i === n - 1)
+      const deepest = Math.max(...run.map((e) => depthOf(e.quad)))
+      if (deepest <= SOLID_TO_M && rand() > SHAPED) {
+        run.forEach((e, i) => add(e.quad, h, end(i)))
+        return out
+      }
+      const range = Math.min(pick(RANGE_DEEP_M), deepest - WING_M[0])
+      // Which plots are raised or left low: some of the row from one of its ends.
+      const heights = run.map(() => h)
+      if (n >= 3 && rand() < PART_RAISED) {
+        const step = h > GROUND_FLOOR + FLOOR * 1.5 && rand() < 0.5 ? -FLOOR : FLOOR
+        const count = 1 + Math.floor(rand() * (n - 1))
+        const tall = h + step < GROUND_FLOOR + (MAX_STOREYS - 1) * FLOOR + 0.5
+        const left = rand() < 0.5
+        if (tall) for (let i = 0; i < count; i++) heights[left ? i : n - 1 - i] += step
+      }
+      const both = rand() < TWO_WINGS && run.reduce((w, e) => w + widthOf(e.quad), 0) >= 14
+      const right = run[n - 1].sides[1] || (!run[0].sides[0] && rand() < 0.5)
+      const lower = rand() < 0.5 ? FLOOR : 0
+      run.forEach((e, i) => {
+        const w = widthOf(e.quad)
+        const d = depthOf(e.quad)
+        const at = within(e.quad)
+        const hh = heights[i]
+        add(truncate(e.quad, range), hh, end(i))
+        // Too shallow for more than its range: what is left is the block's.
+        if (d < range + LEAN_TO_M[0]) return
+        const wings = [i === 0 && (both || !right), i === n - 1 && (both || right)]
+        const wide = Math.min(
+          pick(WING_M),
+          w * (wings[0] && wings[1] ? 0.36 : n > 1 ? 1 : 0.55),
+        )
+        const wh = Math.max(GROUND_FLOOR, hh - lower)
+        // Two roofs meet in a valley only on one level.
+        const joined = wh === hh && relief(e.quad) < 0.8
+        for (const side of [0, 1])
+          if (wings[side])
+            add(wingAt(at, w, range, d, side, wide / w, joined), wh, ROOF.across)
+        if (!wings[0] && !wings[1] && rand() < LEAN_TO) {
+          const to = Math.min(d, range + pick(LEAN_TO_M))
+          const low = Math.max(
+            3,
+            Math.min(hh - FLOOR, GROUND_FLOOR + (rand() < 0.3 ? FLOOR : 0)),
+          )
+          add([at(0, range), at(1, range), at(1, to), at(0, to)], low, ROOF.lean)
+        }
+      })
+      return out
+    }
     /**
      * The plots of a strip, built. Runs of neighbouring flats along one street become
      * buildings, each of one height (the city's pattern, `storeysAt`), one render and
-     * one roof. A plot reaches to the middle of its block; on a deep one the building
-     * is a range on the street, a small court, and a range behind it a storey lower,
-     * as the blocks of flats round their light-wells on the Marble Plan; the court
-     * falls at a different depth building by building, and some fill their plot. On
-     * the Palatine's top (`yard`) a plot of flats is built only 14 m deep, its
-     * back a yard. A house is laid out over its plot by `greatHouse`.
+     * one roof (`shaped`). A plot reaches to the middle of its block. Some long
+     * buildings on deep plots stand round a closed court, as the blocks of flats round
+     * their light-wells on the Marble Plan, and one on ground too steep for ranges is
+     * one mass, stepped with it (`stepped`). On the Palatine's top (`yard`) a plot of
+     * flats is built only 14 m deep, its back a yard. A house is laid out over its
+     * plot by `greatHouse`.
      */
     const build = (strip: StripLot[], yard: boolean) => {
       let run: StripLot[] = []
@@ -654,20 +756,37 @@ export function layCity(c: CityInput) {
           rand() < COURTYARD
         const range = pick(RANGE_M)
         const court = pick(COURT_M)
+        if (!yard && !courtyard && !terrace && rangeable(run)) {
+          lots.push(...shaped(run, h, LOT_KIND.flats, tone))
+          run = []
+          return
+        }
         run.forEach((e, i) => {
           const roof = terrace
             ? ROOF.flat
-            : run.length === 1
+            : run.length === 1 && !e.corner
               ? loneRoof(e.quad)
-              : ROOF.along
+              : hipped(e.sides[0] && i === 0, e.sides[1] && i === run.length - 1)
           const flats = (pts: [Pt, Pt, Pt, Pt], hh = h, r = roof) =>
             lots.push({ pts, h: hh, kind: LOT_KIND.flats, roof: r, tone })
           if (yard) return flats(truncate(e.quad, 14))
           const d = depthOf(e.quad)
           if (courtyard) {
             const wing = i === 0 || i === run.length - 1
-            if (wing || d < range + court + MIN_DEPTH_M) return flats(e.quad)
+            if (d < range + court + MIN_DEPTH_M) return flats(e.quad)
             flats(truncate(e.quad, range))
+            if (wing) {
+              const at = within(e.quad)
+              const w = widthOf(e.quad)
+              const share = Math.min(1, pick(WING_M) / w)
+              lots.push({
+                pts: wingAt(at, w, range, range + court, i === 0 ? 0 : 1, share, true),
+                h,
+                kind: LOT_KIND.flats,
+                roof: ROOF.across,
+                tone,
+              })
+            }
             flats(
               behind(e.quad, range + court),
               Math.max(GROUND_FLOOR, h - FLOOR),
@@ -1056,6 +1175,8 @@ type StripLot = {
   /** The direction of the edge it fronts. */
   u: Pt
   corner: boolean
+  /** Whether its left and its right side stand on a street too. */
+  sides: [boolean, boolean]
 }
 type Frontage = { t: number[]; kinds: number[] }
 
@@ -1185,6 +1306,7 @@ function frontagePlots(
             edge: k,
             u: e.u,
             corner: false,
+            sides: [false, false],
             t: [t, t + w],
           })
           t += w
@@ -1247,12 +1369,15 @@ function frontagePlots(
           // Nothing thinner than a room and a wall: a plot squeezed by a narrow block is
           // left as yard rather than built as a skinny range.
           if (depthOf(quad) < MIN_DEPTH_M) continue
+          const first = n === 0 && ts[0] === t0
+          const last = n === count - 1 && ts[count] > t1 - 0.01
           out.push({
             quad,
             kind: f.kinds[n],
             edge: k,
             u: e.u,
-            corner: (n === 0 && ts[0] === t0) || (n === count - 1 && ts[count] > t1 - 0.01),
+            corner: first || last,
+            sides: [first, last],
           })
         }
       }
@@ -1329,26 +1454,26 @@ function splitFrontage(L: number, next: () => { w: number; kind: number }): Fron
  */
 function greatHouse(quad: [Pt, Pt, Pt, Pt], rand: () => number) {
   const tone = rand()
-  const len = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1])
-  const W = Math.min(len(quad[0], quad[1]), len(quad[3], quad[2]))
+  const W = widthOf(quad)
   const D = depthOf(quad)
+  const P = within(quad)
   const lots: Lot[] = []
   const trees: Pt[] = []
   const add = (pts: [Pt, Pt, Pt, Pt], h: number, kind: number, roof: number) =>
     lots.push({ pts, h, kind, roof, tone, whole: quad })
   if (W < 14 || D < 16) {
+    if (W >= 9 && D >= SMALL_HOUSE_L_M) {
+      // A range on the street and a lower wing behind it, round a small court.
+      const [side, wing] = [rand() < 0.5 ? 0 : 1, Math.max(WING_M[0], W * 0.42)]
+      const back = Math.min(D, SMALL_HOUSE_M + YARD_MIN_M)
+      add(truncate(quad, 6.5), GROUND_FLOOR + FLOOR, LOT_KIND.house, ROOF.along)
+      const pts = wingAt(P, W, 6.5, back, side, wing / W, false)
+      add(pts, GROUND_FLOOR, LOT_KIND.house, ROOF.across)
+      return { lots, trees }
+    }
     const built = D > SMALL_HOUSE_M + YARD_MIN_M ? truncate(quad, SMALL_HOUSE_M) : quad
     add(built, GROUND_FLOOR + FLOOR, LOT_KIND.house, ROOF.along)
     return { lots, trees }
-  }
-  /** A point `s` of the way across the plot, `t` metres in from the street. */
-  const P = (s: number, t: number): Pt => {
-    const side = (f: Pt, b: Pt): Pt => {
-      const k = Math.min(1, t / D)
-      return [f[0] + (b[0] - f[0]) * k, f[1] + (b[1] - f[1]) * k]
-    }
-    const [l, r] = [side(quad[0], quad[3]), side(quad[1], quad[2])]
-    return [l[0] + (r[0] - l[0]) * s, l[1] + (r[1] - l[1]) * s]
   }
   const box = (s0: number, s1: number, t0: number, t1: number): [Pt, Pt, Pt, Pt] => [
     P(s0, t0),
@@ -1448,6 +1573,51 @@ function stepped(l: Lot, at: (x: number, y: number) => number): Lot[] {
     out.push({ ...l, pts, h: GROUND_FLOOR + n * FLOOR + noise })
   }
   return out
+}
+
+/** A lot quad's width, metres: the lesser of its front and its back. */
+function widthOf(q: [Pt, Pt, Pt, Pt]) {
+  const len = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1])
+  return Math.min(len(q[0], q[1]), len(q[3], q[2]))
+}
+
+/** Points in a plot: `s` of the way across it, `t` metres in from its street. */
+function within(quad: [Pt, Pt, Pt, Pt]) {
+  const D = depthOf(quad)
+  return (s: number, t: number): Pt => {
+    const side = (f: Pt, b: Pt): Pt => {
+      const k = Math.min(1, t / D)
+      return [f[0] + (b[0] - f[0]) * k, f[1] + (b[1] - f[1]) * k]
+    }
+    const [l, r] = [side(quad[0], quad[3]), side(quad[1], quad[2])]
+    return [l[0] + (r[0] - l[0]) * s, l[1] + (r[1] - l[1]) * s]
+  }
+}
+
+/** The roof of a range along the street, hipped at the ends that stand free. */
+function hipped(left: boolean, right: boolean) {
+  return left && right ? ROOF.hip : left ? ROOF.hipLeft : right ? ROOF.hipRight : ROOF.along
+}
+
+/**
+ * A wing behind a range, `t0` to `t1` metres from the street, on the plot's left
+ * (`side` 0) or right, taking `share` of its width. One as high as the range runs on
+ * into it (`joined`) by half its own width, where two roofs of one pitch meet in a
+ * valley. Its outer wall stands a hand inside the range's, so the two are not one plane.
+ */
+function wingAt(
+  at: (s: number, t: number) => Pt,
+  width: number,
+  t0: number,
+  t1: number,
+  side: number,
+  share: number,
+  joined: boolean,
+): [Pt, Pt, Pt, Pt] {
+  const inset = 0.08 / width
+  const [a, b] = side === 0 ? [inset, share] : [1 - share, 1 - inset]
+  const from = joined ? t0 - Math.min((share * width) / 2, t0 / 2) : t0
+  return [at(a, from), at(b, from), at(b, t1), at(a, t1)]
 }
 
 /** How deep a lot quad is: the nearer of its back corners to the line of its front. */
