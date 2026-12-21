@@ -1,0 +1,307 @@
+# The opening of the civil war in Italy, January to March 49 BCE.
+
+- id: final-decree-against-caesar
+  kind: decree
+  names:
+    - { text: Senate's final decree against Caesar, lang: en, preferred: true }
+  from: { year: 49 BCE, month: 1, day: 7, calendar: roman-republican }
+  partOf: [civil-war-49]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [l-lentulus-crus, c-marcellus]
+      role: agent
+      sources:
+        - source: appian
+          locator: 'BC 2.33'
+          quote: >-
+            The consuls, Marcellus and Lentulus , ordered Antony and his friends out of the Senate lest they should suffer some harm
+          supports: [people, role]
+    - people: [caesar]
+      faction: caesarians
+      role: recipient
+      sources:
+        - source: caesar-bc
+          locator: '1.5'
+          url: https://www.thelatinlibrary.com/caesar/bc1.shtml
+          quote: >-
+            de imperio Caesaris et de amplissimis viris, tribunis plebis, gravissime acerbissimeque decernitur
+          supports: [people, faction, role]
+    - people: [antony, q-cassius-longinus]
+      faction: caesarians
+      role: recipient
+      sources:
+        - source: cicero-fam
+          locator: '16.11'
+          quote: >-
+            our friend Antonius and Q. Cassius , having been expelled from the house,
+            though without any violence, left town with Curio to join Caesar ,
+            directly the senate had passed the decree
+          supports: [people, faction, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '41.1.1'
+      quote: >-
+        on the very first day of the month on which Cornelius Lentulus and Gaius
+        Claudius entered upon office
+      supports: [from]
+    - source: caesar-bc
+      locator: '1.5'
+      url: https://www.thelatinlibrary.com/caesar/bc1.shtml
+      quote: >-
+        Haec senatusconsulto perscribuntur a.d. VII Id. Ian.
+      supports: [from]
+    - source: caesar-bc
+      locator: '1.5'
+      url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+      quote: >-
+        "That the consuls, praetors, tribunes of the people, and proconsuls in the
+        city should take care that the state received no injury." … The latter
+        immediately made their escape from the city, and withdrew to Caesar
+      supports: [where]
+    - source: livy-per
+      locator: '109'
+      quote: >-
+        the tribunes Marc Antony and Quintus Cassius , who tried to obstruct the
+        senatorial decision, were expelled from the city
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Caesar's Latin dates the decree a.d. VII Id. Ian., 7 January; the English on
+    Gutenberg reads "eighth day". The consuls are named for ordering the tribunes out
+    (Appian, BC 2.33; Dio 41.3.2 has Lentulus alone advise them to go): no passage read
+    says who moved the decree. Caesar and Cicero give no building for the meeting.
+
+- id: crossing-of-the-rubicon
+  kind: march
+  names:
+    - { text: Crossing of the Rubicon, lang: en, preferred: true }
+  from: 49 BCE
+  partOf: [civil-war-49]
+  after: [final-decree-against-caesar]
+  where:
+    at: [12.435, 44.172]
+    confidence: uncertain
+    note: >-
+      Marked on the lower course of the modern Rubicone, as the frontier of Italy is
+      drawn. Which modern stream was the Rubicon, and where on it he crossed, are
+      not known.
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: commander
+  prominence: 1
+  sources:
+    - source: velleius
+      locator: '2.49.1'
+      quote: >-
+        In the consulship Lentulus and Marcellus
+      supports: [from]
+    - source: velleius
+      locator: '2.49.4'
+      quote: >-
+        Caesar concluded that war was inevitable and crossed the Rubicon with his
+        army.
+      supports: [from, parties]
+    - source: suetonius-iul
+      locator: '31'
+      quote: >-
+        overtaking his cohorts at the river Rubicon , which was the boundary of his
+        province
+      supports: [where]
+    - source: appian
+      locator: 'BC 2.35'
+      quote: >-
+        When his course brought him to the river Rubicon , which forms the boundary
+        line of Italy , he stopped
+      supports: [where]
+    - source: plutarch
+      locator: 'Pompey 60'
+      quote: >-
+        when he was come to the river Rubicon , which was the boundary of the
+        province allotted to him
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    No passage read gives the day. It followed the news that the tribunes had left
+    Rome (Suetonius 31), and Caesar held Ariminum by 27 January, when Cicero writes
+    of it (Fam. 16.12). Caesar's own account does not mention the river: he goes
+    from a speech to his soldiers to Ariminum (BC 1.7-8). Dio (41.4) has him pass
+    the bounds of his province at Ariminum and does not name the river.
+
+- id: siege-of-corfinium
+  kind: siege
+  names:
+    - { text: Siege of Corfinium, lang: en, preferred: true }
+  from: { year: 49 BCE, month: 2, calendar: roman-republican }
+  to: { year: 49 BCE, month: 2, day: 21, calendar: roman-republican }
+  partOf: [civil-war-49]
+  after: [crossing-of-the-rubicon]
+  where:
+    place: corfinium
+    confidence: certain
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: attacker
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.50'
+          quote: >-
+            Caesar , on his side, having got into his power Domitius and the legions
+            that were with him at Corfinium
+          supports: [people, faction, outcome]
+        - source: cassius-dio
+          locator: '41.10.2'
+          quote: >-
+            He set out next against Corfinium … he shut up the rest and besieged them.
+          supports: [people, role]
+    - people: [l-domitius-ahenobarbus]
+      faction: pompeians
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '41.10.2'
+          quote: >-
+            this place, being occupied by Lucius Domitius , would not join his cause, and after conquering in battle a few who met him he shut up the rest and besieged them.
+          supports: [people, role]
+        - source: cicero-att
+          locator: '8.8'
+          quote: >-
+            while Domitius , they say, and those with him, on hearing of this, surrendered.
+          supports: [people, outcome]
+        - source: cassius-dio
+          locator: '41.11.2'
+          quote: >-
+            Domitius and the other senators, after being censured by Caesar for
+            arraying themselves against him, were allowed to go and came to Pompey
+          supports: [people, faction]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.49.1'
+      quote: >-
+        In the consulship Lentulus and Marcellus
+      supports: [from]
+    - source: cicero-att
+      locator: '8.14'
+      url: https://www.thelatinlibrary.com/cicero/att8.shtml
+      quote: >-
+        eodem enim die video Caesarem a Corfinio post meridiem profectum esse, id
+        est Feralibus
+      supports: [from, to]
+    - source: caesar-bc
+      locator: '1.23'
+      url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+      quote: >-
+        that day decamped and performed the regular march. He stayed only seven days
+        before Corfinium
+      supports: [from, to, where]
+    - source: livy-per
+      locator: '109'
+      quote: >-
+        He captured Corfinium together with Lucius Domitius and Publius Lentulus ,
+        set them free
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero has Caesar leave Corfinium on the Feralia, 21 February, the day, by
+    Caesar's account, of the surrender. Caesar gives seven days before the town, so
+    the siege began in mid-February; the day of his arrival is not stated.
+
+- id: siege-of-brundisium
+  kind: siege
+  names:
+    - { text: Siege of Brundisium, lang: en, preferred: true }
+  from: { year: 49 BCE, month: 3, day: 9, calendar: roman-republican }
+  to: { year: 49 BCE, month: 3, day: 17, calendar: roman-republican }
+  partOf: [civil-war-49]
+  after: [siege-of-corfinium]
+  where:
+    place: brundisium
+    confidence: certain
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: attacker
+      sources:
+        - source: cassius-dio
+          locator: '41.12.1'
+          quote: >-
+            Caesar , accordingly, was anxious to join issue with Pompey before he
+            could sail away
+          supports: [people, faction]
+        - source: cassius-dio
+          locator: '41.12.1'
+          quote: >-
+            assaulted the city
+          supports: [role]
+    - people: [pompey]
+      faction: pompeians
+      role: defender
+      sources:
+        - source: appian
+          locator: 'BC 2.40'
+          quote: >-
+            Here Caesar advanced against him, and he defended himself by walls and
+            dug trenches in the city until his fleet came back.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            no offer of his was accepted by the Pompeians
+          supports: [faction]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: '2.49.1'
+      quote: >-
+        In the consulship Lentulus and Marcellus
+      supports: [from]
+    - source: cicero-att
+      locator: '9.13a'
+      url: https://www.thelatinlibrary.com/cicero/att9.shtml
+      quote: >-
+        A. d. vii Idus Martias Brundisium veni, ad murum castra posui. Pompeius est
+        Brundisi.
+      supports: [from, where]
+    - source: cicero-att
+      locator: '9.15a'
+      url: https://www.thelatinlibrary.com/cicero/att9.shtml
+      quote: >-
+        in itinere audivimus Pompeium Brundisio a. d. xvi K. Aprilis cum omnibus copiis quas habuerit
+        profectum esse; Caesarem postero die in oppidum introisse
+      supports: [to]
+    - source: cicero-att
+      locator: '9.14'
+      url: https://www.thelatinlibrary.com/cicero/att9.shtml
+      quote: >-
+        Idib. Mart. Pompeium a Brundisio conscendisse
+      supports: []
+    - source: caesar-bc
+      locator: '1.28'
+      url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+      quote: >-
+        Pompey weighed anchor at nightfall.
+      supports: []
+    - source: cassius-dio
+      locator: '41.12.3'
+      quote: >-
+        Thus he crossed over to Macedonia in safety, and Brundisium was captured
+        along with two ships full of men.
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Caesar writes that he reached Brundisium on 9 March. That Pompey left on 17 March
+    (a.d. XVI Kal. Apr.; the English on ToposText reads 15 March) is what Matius and
+    Trebatius heard on the road; another report, from Lepta, has him embark on the Ides,
+    15 March (Att. 9.14), so the event is probable for its last day alone. No outcome is
+    given: Caesar took the town, and Pompey got his army away to Greece.

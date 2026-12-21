@@ -75,6 +75,17 @@
   confidence: certain
   review: draft
 
+- id: c-marcellus
+  names:
+    - { text: C. Claudius Marcellus, preferred: true }
+  dprr: 2397
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2397 }
+  confidence: certain
+  review: draft
+  note: >-
+    Consul in 49, not his cousin of the same name, consul in 50.
+
 - id: t-labienus
   names:
     - { text: T. Labienus, preferred: true }
