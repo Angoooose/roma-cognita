@@ -22,6 +22,8 @@ import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from
 
 /** Floats per tree in model.bin: x, y, radius, ground, kind, first and last year (pipeline model.ts). */
 const TREE_STRIDE = 7
+/** The share of the taller blocks of flats with a balcony on the street: illustrative. */
+const BALCONIES = 0.3
 /** What a tree is (pipeline fields.ts `TREE`). */
 const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 }
 
@@ -350,6 +352,17 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     // The lot's kind and its building's seed for its doors and windows, for the shader.
     b.look = kind + Math.floor(tone * 900) / 1000
     b.lot(q, h, ground, wall, tiles, roof)
+    // Balconies over the street on the taller flats, a building's all at one height;
+    // they and their neighbours' differ, as private additions do. Which has one is generated.
+    if (kind === LOT.flats && h > 9 && own() < BALCONIES) {
+      b.look = 0
+      const at = (t: number): Pt => [
+        q[0][0] + (q[1][0] - q[0][0]) * t,
+        q[0][1] + (q[1][1] - q[0][1]) * t,
+      ]
+      const storey = 1 + Math.floor(own() * Math.floor((h - 6.8) / 3))
+      b.balcony(at(0.06), at(0.94), 3.8 + (storey - 1) * 3, 0.9, ground, C.timber)
+    }
   }
   b.dates = ALWAYS
   b.look = SKIN.tree * 10
@@ -520,10 +533,10 @@ function monument(b: Builder, m: Monument, year: number) {
 
 /** A tiled roof, weathered: lighter or darker, and now and then browner or redder. */
 function weathered(c: THREE.Color, rand: () => number) {
-  const out = c.clone().multiplyScalar(0.93 + rand() * 0.14)
+  const out = c.clone().multiplyScalar(0.84 + rand() * 0.28)
   const hsl = { h: 0, s: 0, l: 0 }
   out.getHSL(hsl)
-  return out.setHSL(hsl.h + (rand() - 0.5) * 0.02, hsl.s * (0.85 + rand() * 0.3), hsl.l)
+  return out.setHSL(hsl.h + (rand() - 0.5) * 0.03, hsl.s * (0.7 + rand() * 0.45), hsl.l)
 }
 
 function mulberry32(seed: number) {

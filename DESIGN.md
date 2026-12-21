@@ -882,8 +882,8 @@ is generated are kept apart:
       lit. A plot up to 17 m deep, one or two rooms lit from the street, is built
       to its back: the rows of shops with rooms over them of the Via Anicia plan
       and of Cicero's letters. A deeper plot's building fills its front 12–17 m,
-      and the yards of plots back to back make one irregular yard in the middle of
-      the block. Three in ten runs of deep plots are one building round a court,
+      leaving the ground behind it for the buildings of the middle of the block
+      (below). Three in ten runs of deep plots are one building round a court,
       the courtyard blocks of the Marble Plan. How the inside of a Republican
       block was used is not recorded; this is inference from how rooms were lit,
       the Marble Plan two centuries on, and Pompeii.
@@ -891,6 +891,14 @@ is generated are kept apart:
       hills: ranges round an atrium roofed and falling inward to its opening, a
       quarter to a third of the atrium's width (Vitruvius 6.3.6), not an open
       court, a garden behind.
+    - **The ground behind the frontages is built over too** (`infill`): back rooms
+      and workshops of one to three storeys, each in the largest rectangle that
+      fits and beside a light-well, until only the quarter's share of a block is
+      open (8% in the crowded valleys, 12% on the hills, 20% among the rich). The
+      shares are inferred: Rome was so short of ground that it built upward
+      (Vitruvius 2.8.17). The Palatine's top keeps its open ground.
+    - Behind a great house with 13 m of plot to spare, its garden is a peristyle:
+      a roofed walk on each side, falling inward.
     - A tree stands only in open ground of 150 m² or more: a light-well is not a
       garden, and the people of Rome grew "images of gardens" in their windows
       (Pliny, _Natural History_ 19.59).
@@ -901,14 +909,18 @@ is generated are kept apart:
     so a row makes one long roof.
     - Heights follow a smooth pattern across the city, some 200 m across, within
       the quarter's range; buildings on a main or recorded street stand a storey
-      higher, so the street's frontage reads as one.
+      higher. Nearly half of all buildings stand a storey above or below that, as
+      neighbours built and raised at different times do.
+    - Three in ten of the taller blocks of flats hang a timber balcony over the
+      street; which ones is generated.
     - A building on a slope steps with it: where the ground rises more than 2.2 m
       from a plot's street to its back, it is two or three parts, each on its own
       ground.
     - A storey is 3 m over a 3.8 m ground floor of shops.
   - **Quarters.** The valleys (the Subura, the Velabrum): flats of three to five
-    storeys on lots 6–11 m wide; Cicero's Rome is "raised up and hanging" on its
-    upper floors (_De lege agraria_ 2.96). The hills: two or three storeys on
+    storeys, a few of six, on lots 6–11 m wide. The Subura is crowded by name, not
+    by height: its ground lies well over the valley floors. Cicero's Rome is
+    "raised up and hanging" on its upper floors (_De lege agraria_ 2.96). The hills: two to four storeys on
     wider lots. Near the Palatine, the Velia, the Carinae, the Quirinal and the
     Caelian: atrium houses among flats, as rich and poor stood side by side on the
     Marble Plan. Low ground near the river: warehouses. The top of the Palatine:
@@ -919,7 +931,7 @@ is generated are kept apart:
   - The monuments, the Forum, and ground too steep or wet are kept clear; so are
     the Capitol's summits and the Asylum, sacred ground where nobody lived (Livy
     6.20.13), and the Forum Boarium, the cattle market.
-  - About 17,500 lots in all. The regional catalogues of the 4th century CE
+  - About 23,000 lots in all, some 6,400 of them behind the frontages. The regional catalogues of the 4th century CE
     count some 46,000 blocks of flats and 1,790 houses in the imperial city.
   - **The suburb on the country's plots.** A thinner suburb lines the roads out
     of the gates. A suburban building takes a plot of the fields (fields.ts

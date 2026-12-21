@@ -10,7 +10,15 @@ export const ALWAYS = [-100000, 100000, 1, 0]
 
 /** Floats per generated building in model.bin, its kinds and roofs (pipeline city.ts `LOT_KIND`, `ROOF`). */
 export const FABRIC_STRIDE = 15
-export const LOT = { flats: 0, house: 1, warehouse: 2, suburb: 3, yard: 4, garden: 5 }
+export const LOT = {
+  flats: 0,
+  house: 1,
+  warehouse: 2,
+  suburb: 3,
+  yard: 4,
+  garden: 5,
+  back: 6,
+}
 export const ROOF = { along: 0, across: 1, flat: 2, lean: 3 }
 
 /**
@@ -71,6 +79,10 @@ export const C = {
    * buildings, so the eye reads them as the backdrop they are (DESIGN.md §7.7).
    */
   stucco: [
+    // Old lime plaster, and walls whose plaster has gone: mud brick, tufa rubble.
+    new THREE.Color('#CFC2AA'),
+    new THREE.Color('#C2B093'),
+    new THREE.Color('#B9A684'),
     new THREE.Color('#E3D9C6'),
     new THREE.Color('#DED2BC'),
     new THREE.Color('#E6DFD0'),
@@ -88,6 +100,8 @@ export const C = {
   terrace: new THREE.Color('#BFA894'),
   /** One terracotta for the generated roofs, varied a little lot by lot. */
   roof: new THREE.Color('#B8927D'),
+  /** A balcony's boards. */
+  timber: new THREE.Color('#8A6F52'),
   /** Atrium houses: a warmer, paler render. */
   house: new THREE.Color('#E6D9C2'),
   /** Warehouses: bare tufa. */
@@ -955,6 +969,28 @@ export class Builder {
     } finally {
       this.look = 0
     }
+  }
+
+  /**
+   * A timber balcony hung along a street front `f0`–`f1` at height `z`: its floor and
+   * its parapet of boards, standing out over the street by `out`.
+   */
+  balcony(f0: Pt, f1: Pt, z: number, out: number, base: number, wood: THREE.Color) {
+    const L = Math.hypot(f1[0] - f0[0], f1[1] - f0[1]) || 1
+    const u: Pt = [(f1[0] - f0[0]) / L, (f1[1] - f0[1]) / L]
+    this.block(
+      (f0[0] + f1[0]) / 2 + u[1] * (out / 2),
+      (f0[1] + f1[1]) / 2 - u[0] * (out / 2),
+      Math.atan2(u[1], u[0]),
+      L,
+      out,
+      z - 0.2,
+      z + 0.95,
+      'flat',
+      base,
+      wood,
+      wood,
+    )
   }
 
   /** Raises what was built since `from` by `dz` metres over the same ground. */

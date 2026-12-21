@@ -338,6 +338,8 @@ const SHADOW = { dx: 0.707, dy: -0.707, vex: 1.5 }
  * (city.ts `Lot.tone`), shared by the lots of one building, and the first year it stands.
  */
 const FABRIC_STRIDE = 15
+/** The quarters the texts call crowded, wherever their ground lies (city.ts). */
+const CROWDED_QUARTERS = ['subura', 'velabrum']
 /** The quarters where atrium houses gather among the flats (city.ts). */
 const RICH_QUARTERS = [
   // The Cispius's foot at the head of the Subura: a house of 150–100 BCE with a
@@ -2063,6 +2065,9 @@ export function bakeModel(m: ModelInput) {
     palatine: ((p) => p && projection.forward(...p.location))(
       m.places.get('mons-palatinus'),
     ),
+    crowdedQuarters: CROWDED_QUARTERS.map((id) => m.places.get(id))
+      .filter((p): p is Place => !!p)
+      .map((p) => projection.forward(...p.location)),
     richQuarters: RICH_QUARTERS.map((id) => m.places.get(id))
       .filter((p): p is Place => !!p)
       .map((p) => projection.forward(...p.location)),

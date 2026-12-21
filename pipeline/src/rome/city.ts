@@ -70,6 +70,8 @@ export interface CityInput {
   toRiver: (x: number, y: number) => number
   /** Where the atrium houses gather: the hills and quarters of the rich. */
   richQuarters: Pt[]
+  /** The quarters the texts call crowded, wherever they lie: the Subura, the Velabrum. */
+  crowdedQuarters: Pt[]
   /** The Palatine's top, where there were great houses and no flats. */
   palatine?: Pt
   /** Lanes laid first, which the others grow from as they do from the streets. */
@@ -82,7 +84,7 @@ export interface CityInput {
 /**
  * What a generated lot is: flats over shops, an atrium house, a warehouse, a suburban
  * house, or open ground walled round (the suburb's yards and gardens: a floor and a
- * low wall, not a building).
+ * low wall, not a building), or a building behind the street's, with no shops.
  */
 export const LOT_KIND = {
   flats: 0,
@@ -91,6 +93,7 @@ export const LOT_KIND = {
   suburb: 3,
   yard: 4,
   garden: 5,
+  back: 6,
 } as const
 
 /**
@@ -126,6 +129,8 @@ const MONUMENT_CLEAR = 2
 const HALF = { road: 4.5, street: 3.5, main: 3.5, local: [1.5, 2.2], alley: 1 }
 /** Storey heights: a tall ground floor of shops, then upper floors. */
 const GROUND_FLOOR = 3.8
+/** How far a crowded quarter reaches round its point, metres. */
+const CROWDED_M = 280
 /** The furthest a plot reaches in from its street, metres: less where it meets the plots opposite. */
 const PLOT_MAX_M = 26
 /** The rise front to back over which a building is cut into steps, metres. */
@@ -145,15 +150,24 @@ const COURTYARD_MIN_M = 20
 /** A courtyard building's range on the street, and its court, front to back, metres. */
 const RANGE_M: [number, number] = [9, 12]
 const COURT_M: [number, number] = [6, 9]
+/** The buildings behind the frontages, largest first: how wide, metres; and the smallest worth building. */
+const INFILL_M = [11, 7, 4.5]
+const INFILL_MIN_M2 = 16
 /** Open ground inside a block smaller than this has no tree, m²: a light-well is not a garden. */
 const TREE_YARD_M2 = 150
 /** The atrium's opening, as a share of the house's width: a quarter to a third of an atrium two thirds as wide. */
 const OPENING = 0.2
+/** The least depth and width of ground behind a house for a colonnaded garden, metres. */
+const PERISTYLE_MIN_M = 13
+/** How deep the walks round a colonnaded garden are, metres. */
+const WALK_M = 3.6
 /** The deepest atrium house, front to back, metres; its plot beyond is garden. */
 const HOUSE_MAX_M = 26
 /** A corner takes a plot of its own when it turns between 55° and 125°. */
 const CORNER_COS = Math.cos((55 * Math.PI) / 180)
 const FLOOR = 3.0
+/** The tallest a block of flats stands: six storeys are under the 70 feet Augustus allowed (Strabo 5.3.7). */
+const MAX_STOREYS = 6
 /** The size of the pattern the city's heights follow, metres. */
 const HEIGHT_PATTERN_M = 200
 /** How many lots a building of flats takes along its street, drawn from these. */
@@ -167,7 +181,9 @@ type Quarter = 'valley' | 'hill' | 'rich' | 'river' | 'palatine' | 'suburb'
 
 /**
  * How each quarter is built: its blocks' depth between parallel streets and length
- * along them (m), the lots' frontage, storeys.
+ * along them (m), the lots' frontage, storeys, and how much of a block is left open.
+ * The open share is inferred: Rome was short enough of ground to build upward
+ * (Vitruvius 2.8.17), so its blocks were built over behind their frontages.
  */
 const QUARTER: Record<
   Quarter,
@@ -175,27 +191,33 @@ const QUARTER: Record<
     block: { depth: [number, number]; length: [number, number] }
     frontage: [number, number]
     storeys: [number, number]
+    /** The share of a block left open, as courts, light-wells and gardens. */
+    open: number
   }
 > = {
   valley: {
     block: { depth: [32, 42], length: [55, 80] },
     frontage: [6, 11],
     storeys: [3, 5],
+    open: 0.08,
   },
   hill: {
     block: { depth: [40, 52], length: [65, 95] },
     frontage: [7, 13],
-    storeys: [2, 3],
+    storeys: [2, 4],
+    open: 0.12,
   },
   rich: {
     block: { depth: [48, 62], length: [70, 105] },
     frontage: [7, 12],
     storeys: [2, 3],
+    open: 0.2,
   },
   river: {
     block: { depth: [36, 46], length: [70, 100] },
     frontage: [30, 60],
     storeys: [2, 2],
+    open: 0.2,
   },
   // The top of the Palatine: the great houses "sprang up all over the hill", and no
   // Republican source puts a block of flats on it (Platner & Ashby, Palatinus, p.
@@ -204,6 +226,7 @@ const QUARTER: Record<
     block: { depth: [55, 70], length: [75, 110] },
     frontage: [10, 16],
     storeys: [1, 2],
+    open: 0.3,
   },
   // A quarter outside the wall (model.ts `QUARTERS`): low, on small plots and lanes close
   // together.
@@ -284,6 +307,10 @@ export function layCity(c: CityInput) {
   const quarterAt = (p: Pt): Quarter => {
     if (c.quarter) return c.quarter
     const low = c.at(p[0], p[1]) < 28
+    // The Subura climbs well over the valley floors, between hills where the rich
+    // lived: it is crowded by name, not by height.
+    if (c.crowdedQuarters.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < CROWDED_M))
+      return 'valley'
     if (low && c.toRiver(p[0], p[1]) < 220) return 'river'
     if (low) return 'valley'
     if (c.palatine && Math.hypot(c.palatine[0] - p[0], c.palatine[1] - p[1]) < 240)
@@ -429,6 +456,125 @@ export function layCity(c: CityInput) {
     blocks = findBlocks()
   }
 
+  /**
+   * The buildings behind the frontages of a block: rooms, workshops and back ranges
+   * crowded into its middle, as the Marble Plan draws them, till only the quarter's
+   * share of the block is open. Each takes the largest rectangle that fits in the
+   * ground left, square to the building nearest it, lower than the street's, and
+   * keeps a light-well beside it, so the open ground ends as many small courts.
+   */
+  const infill = (
+    cells: number[],
+    built: Lot[],
+    q: (typeof QUARTER)[Quarter],
+    quarter: Quarter,
+  ): Lot[] => {
+    if (!built.length) return []
+    const free = new Set(cells)
+    const cover = (pts: Pt[], pad: number) => {
+      const xs = pts.map((p) => p[0])
+      const ys = pts.map((p) => p[1])
+      const [i0, i1] = [Math.min(...xs) - pad, Math.max(...xs) + pad].map((v) =>
+        Math.floor((v - x0) / CELL),
+      )
+      const [j0, j1] = [Math.min(...ys) - pad, Math.max(...ys) + pad].map((v) =>
+        Math.floor((v - y0) / CELL),
+      )
+      for (let j = j0; j <= j1; j++)
+        for (let i = i0; i <= i1; i++) {
+          const p: Pt = [cx(i), cy(j)]
+          if (inRing(p, pts) || (pad > 0 && nearRing(p, pts, pad))) free.delete(j * nx + i)
+        }
+    }
+    for (const l of built) cover(l.pts, 0)
+    const target = cells.length * q.open
+    const out: Lot[] = []
+    const all = [...built]
+    const has = (p: Pt) => free.has(cellOf(p))
+    // Seeds in a seeded order, the same each build.
+    const seeds = [...free].sort((a, b) => a - b)
+    for (let i = seeds.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1))
+      ;[seeds[i], seeds[j]] = [seeds[j], seeds[i]]
+    }
+    let wells = 0
+    for (const size of INFILL_M) {
+      for (const k of seeds) {
+        if (free.size + wells <= target) return out
+        if (!free.has(k)) continue
+        const p: Pt = [cx(k % nx), cy(Math.floor(k / nx))]
+        let [host, hd]: [Lot, number] = [all[0], Infinity]
+        for (const l of all) {
+          const d = Math.min(
+            ...l.pts.map((a, i) => segDist(p, a, l.pts[(i + 1) % l.pts.length])),
+          )
+          if (d < hd) [host, hd] = [l, d]
+        }
+        const [f0, f1] = host.pts
+        const L = Math.hypot(f1[0] - f0[0], f1[1] - f0[1]) || 1
+        const u: Pt = [(f1[0] - f0[0]) / L, (f1[1] - f0[1]) / L]
+        const v: Pt = [-u[1], u[0]]
+        const P = (s: number, t: number): Pt => [
+          p[0] + u[0] * s + v[0] * t,
+          p[1] + u[1] * s + v[1] * t,
+        ]
+        // Grown out from the seed a metre at a time on each side while the ground is free.
+        const box = [-1, 1, -1, 1]
+        const clear = (side: number, at: number) => {
+          const [a, z] = side < 2 ? [box[2], box[3]] : [box[0], box[1]]
+          for (let w = a; w <= z; w += 1)
+            if (!has(side < 2 ? P(at, w) : P(w, at))) return false
+          return true
+        }
+        const max = size * (1 + rand() * 0.6)
+        const open = [true, true, true, true]
+        for (let step = 0; step < 24 && open.some(Boolean); step++)
+          for (const side of [0, 1, 2, 3]) {
+            if (!open[side]) continue
+            const lo = side % 2 === 0
+            const span = side < 2 ? box[1] - box[0] : box[3] - box[2]
+            const at = box[side] + (lo ? -1 : 1)
+            if (span >= (side < 2 ? max * 1.4 : max) || !clear(side, at)) open[side] = false
+            else box[side] = at
+          }
+        const [w, d] = [box[1] - box[0], box[3] - box[2]]
+        if (Math.min(w, d) < size * 0.6 || w * d < INFILL_MIN_M2) continue
+        const pts: [Pt, Pt, Pt, Pt] = [
+          P(box[0], box[2]),
+          P(box[1], box[2]),
+          P(box[1], box[3]),
+          P(box[0], box[3]),
+        ]
+        if (!pts.every((a) => c.slopeAt(a[0], a[1]) < MAX_SLOPE)) continue
+        const low = quarter === 'river' ? 1 : host.h > 9 ? 2 : 1
+        const st = Math.max(1, low + (rand() < 0.35 ? 1 : 0))
+        const r = rand()
+        const lot: Lot = {
+          pts,
+          h: GROUND_FLOOR - 0.4 + (st - 1) * FLOOR + rand() * 0.4,
+          kind: LOT_KIND.back,
+          roof:
+            Math.min(w, d) < 6.5 && r < 0.6
+              ? ROOF.lean
+              : w * d < 70 && r < 0.8 && r > 0.6
+                ? ROOF.flat
+                : ROOF.along,
+          tone: rand(),
+        }
+        out.push(lot)
+        all.push(lot)
+        cover(pts, 0)
+        // Its light-well: a strip on one side the next buildings keep off.
+        const back = rand() < 0.5 ? box[3] + 1.5 : box[2] - 1.5
+        for (let s = box[0]; s <= box[1]; s += 1) {
+          const n = cellOf(P(s, back))
+          if (free.delete(n)) wells++
+        }
+      }
+    }
+    return out
+  }
+
   // --- 2–4. lots round each block ----------------------------------------------------------
   const lots: Lot[] = []
   const gardens: Pt[] = []
@@ -450,8 +596,8 @@ export function layCity(c: CityInput) {
      * one roof. A plot reaches to the middle of its block; on a deep one the building
      * is a range on the street, a small court, and a range behind it a storey lower,
      * as the blocks of flats round their light-wells on the Marble Plan; the court
-     * falls at a different depth building by building, and some fill their plot. In
-     * the quarters of the rich (`yard`) a plot of flats is built only 14 m deep, its
+     * falls at a different depth building by building, and some fill their plot. On
+     * the Palatine's top (`yard`) a plot of flats is built only 14 m deep, its
      * back a yard; an atrium house takes the front of its plot, its garden behind.
      */
     const build = (strip: StripLot[], yard: boolean) => {
@@ -466,12 +612,12 @@ export function layCity(c: CityInput) {
         const [lo, hi] = q.storeys
         const major = onMajor(front)
         let st = Math.round(storeysAt(front, lo, hi) + (major ? 1 : 0))
-        // On a main or recorded street every building stands the storey higher.
-        if (!major && rand() < 0.25) st += rand() < 0.5 ? -1 : 1
-        st = Math.max(1, Math.min(Math.min(5, hi + 1), st))
+        // Neighbours were built and raised at different times, so they differ in height.
+        if (rand() < 0.45) st += rand() < 0.5 ? -1 : 1
+        st = Math.max(1, Math.min(Math.min(MAX_STOREYS, hi + 1), st))
         const h = GROUND_FLOOR + (st - 1) * FLOOR + rand() * 0.3
         const tone = rand()
-        const terrace = !major && rand() < 0.06
+        const terrace = !major && run.length === 1 && rand() < 0.15
         // A large building of flats — three plots or more, all deep — may be built
         // round one court: its end plots are its wings, its middle ones a range on
         // the street, the court, and a range behind (the courtyard blocks of the
@@ -525,7 +671,12 @@ export function layCity(c: CityInput) {
             const w = Math.hypot(e.quad[1][0] - e.quad[0][0], e.quad[1][1] - e.quad[0][1])
             const houseD = Math.min(d, Math.max(17, w * 1.05), HOUSE_MAX_M)
             lots.push(...atriumHouse(truncate(e.quad, houseD), rand))
-            if (d - houseD > 8) {
+            if (d - houseD > PERISTYLE_MIN_M && w > PERISTYLE_MIN_M) {
+              // A deep plot's garden is a peristyle, joined on behind the house.
+              const g = behind(e.quad, houseD)
+              lots.push(...peristyle(g, rand))
+              gardens.push(centroid(g))
+            } else if (d - houseD > 8) {
               const g = behind(e.quad, houseD + 2)
               gardens.push(centroid(g))
               if (d - houseD > 16 && rand() < 0.6)
@@ -598,7 +749,11 @@ export function layCity(c: CityInput) {
     const plots = frontagePlots(cellPts, rings, (L) => splitFrontage(L, next), rank)
     if (b.quarter === 'river')
       for (const e of plots) if (e.corner) e.kind = LOT_KIND.warehouse
-    build(plots, b.quarter === 'rich' || b.quarter === 'palatine')
+    build(plots, b.quarter === 'palatine')
+    // The ground behind the frontages was built over too, but for its courts.
+    // On the Palatine's top it stayed the great houses' gardens.
+    if (b.quarter !== 'palatine')
+      lots.push(...infill(b.cells, lots.slice(firstLot), q, b.quarter))
     // What is left open is yard and garden. A tree stands only in open ground big
     // enough to be a yard, more in the gardens of the rich: a light-well is not a
     // garden, and the crowded quarters had little ground to plant.
@@ -619,7 +774,7 @@ export function layCity(c: CityInput) {
         for (let i = i0; i <= i1; i++)
           if (inRing([cx(i), cy(j)], l.pts)) covered.add(j * nx + i)
     }
-    const want = b.quarter === 'rich' || b.quarter === 'palatine' ? 0.7 : 0.15
+    const want = b.quarter === 'palatine' ? 0.5 : b.quarter === 'rich' ? 0.3 : 0.06
     const seen = new Set<number>()
     const planted: Pt[] = []
     for (const k0 of b.cells) {
@@ -653,7 +808,7 @@ export function layCity(c: CityInput) {
   // slope from the street, fewer storeys over each step; going down, more. Its shops
   // stay on its street front.
   const steppedLots = lots.flatMap((l) =>
-    l.kind === LOT_KIND.house ? [l] : stepped(l, c.at),
+    l.kind === LOT_KIND.house || l.kind === LOT_KIND.back ? [l] : stepped(l, c.at),
   )
   lots.length = 0
   lots.push(...steppedLots)
@@ -1102,6 +1257,31 @@ function atriumHouse(quad: [Pt, Pt, Pt, Pt], rand: () => number): Lot[] {
     })
   }
   return out
+}
+
+/**
+ * The colonnaded garden behind a great house: a walk on each side under a low roof
+ * falling inward to the open garden.
+ */
+function peristyle(quad: [Pt, Pt, Pt, Pt], rand: () => number): Lot[] {
+  const tone = rand()
+  const c = centroid(quad)
+  // Each corner drawn in along both its sides by about a walk's depth.
+  const inner = quad.map((p) => {
+    const d = Math.hypot(c[0] - p[0], c[1] - p[1]) || 1
+    const k = Math.min(0.6, (WALK_M * Math.SQRT2) / d)
+    return [p[0] + (c[0] - p[0]) * k, p[1] + (c[1] - p[1]) * k] as Pt
+  })
+  return quad.map((p, i) => {
+    const j = (i + 1) % 4
+    return {
+      pts: [p, quad[j], inner[j], inner[i]] as [Pt, Pt, Pt, Pt],
+      h: 3.4,
+      kind: LOT_KIND.back,
+      roof: ROOF.lean,
+      tone,
+    }
+  })
 }
 
 /**
