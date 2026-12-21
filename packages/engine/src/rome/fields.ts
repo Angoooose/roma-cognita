@@ -131,6 +131,7 @@ const P = {
   scrub: hex('#8E8D5E'),
   scrubBush: hex('#6D7148'),
   open: hex('#B0A97A'),
+  worn: hex('#B9A985'),
   lawn: hex('#90A064'),
   walk: hex('#CBBE9A'),
   laurel: hex('#6F7D4B'),
@@ -467,7 +468,11 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
       .add(mottle(34, 54).mul(0.55))
       .add(mottle(9, 57).mul(0.4))
     const grass = mix(P.meadow, P.open, clamp(float(0.3).add(uneven.mul(0.9)), 0, 1))
-    return grass.mul(float(1).add(mottle(3.2, 61).mul(0.1)))
+    // The built-up south is trodden to earth and gravel, with grass left in patches
+    // (pipeline plate.ts `CAMPUS_WORN`); a recorded ground there is a marsh, all turf.
+    const wear = select(use.equal(LAND.open), tone.div(15), float(0))
+    const bare = smoothstep(0.3, 0.95, wear.mul(0.85).add(uneven.mul(0.75)))
+    return mix(grass, P.worn, bare.mul(0.85)).mul(float(1).add(mottle(3.2, 61).mul(0.1)))
   }
   const look = vec3(0, 0, 0).toVar()
   const kind = use.toVar()

@@ -106,6 +106,8 @@ export const planTextures = {
 
 /** The trodden ground of the walled city. */
 const EARTH = new THREE.Color('#BCAB88')
+/** A road of trodden earth, paler than the worn ground it crosses. */
+const TRACK = new THREE.Color('#CDBE9C')
 /**
  * The Forum's slabs, metres: in rows along its length, each row's joints staggered.
  * Their size is illustrative, not a survey's.
@@ -384,15 +386,18 @@ function planOver(
       .add(0.5),
   )
   const isRoad = code.lessThan(160)
+  /** Trodden earth, not paved (pipeline plate.ts `EARTH_ROAD`): no blocks, no kerb, a soft edge. */
+  const isEarth = code.lessThan(47)
   const half = select(isRoad, max(px.mul(2), 5), max(px.mul(1.4), 3))
   const toStreet = p0.b.mul(planUniforms.streetClamp)
-  const paved = float(1).sub(smoothstep(half.sub(aa), half.add(aa), toStreet))
+  const soft = select(isEarth, max(aa, 1.8), aa)
+  const paved = float(1).sub(smoothstep(half.sub(soft), half.add(soft), toStreet))
   const show = streetsShow(pxM).mul(select(isRoad, max(plate, roads), plate))
   // Close in, the joints between the basalt's polygonal blocks: the edges of cells
   // round a jittered point in each square of a lattice, each block a shade apart.
   const blocks = float(1).sub(smoothstep(BLOCK_M / 8, BLOCK_M / 4, css(pxM)))
   const basalt = rgb(BASALT).mul(lit).toVar()
-  If(paved.mul(show).mul(blocks).greaterThan(0.001), () => {
+  If(paved.mul(show).mul(blocks).greaterThan(0.001).and(isEarth.not()), () => {
     const q = vec2(sx, sy).div(BLOCK_M)
     const base = floor(q)
     const f = q.sub(base)
@@ -424,13 +429,14 @@ function planOver(
         .mul(float(1).sub(seam.mul(0.18))),
     )
   })
-  out.assign(mix(out, basalt, paved.mul(0.9).mul(show)))
+  const surface = select(isEarth, rgb(TRACK).mul(lit), basalt)
+  out.assign(mix(out, surface, paved.mul(select(isEarth, 0.75, 0.9)).mul(show)))
   out.assign(
     mix(
       out,
       rgb(INK),
       line(abs(toStreet.sub(half)), 0.6)
-        .mul(0.12)
+        .mul(select(isEarth, 0, 0.12))
         .mul(show),
     ),
   )

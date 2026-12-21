@@ -243,6 +243,18 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     stairs: 'front',
     why: 'A podium "di quasi 3 metri" and "42 x 25 m, corrispondenti a 142 x 84 piedi romani", faced in travertine, carrying "un periptero ottastilo (8 x 12 colonne) … con la fronte rivolta a ovest", the colonnade doubled in the pronaos (Facchin 2011, pp. 27–29, after the Siena excavations of 1996–98); columns of stuccoed peperino "di circa dieci metri" with Corinthian capitals of travertine of the late 2nd century BCE (Illustrazione Italiana 1938; Manacorda and Zanini 1997). Its podium core is of the 2nd century BCE, its column bases and mouldings as seen of the mid-1st (Sovrintendenza). Placed from its south colonnade (OpenStreetMap, way 125375013) and its cella under Via Celsa, to about 10 m, facing the Largo Argentina temples.',
   },
+  'aedes-neptuni-in-circo': {
+    model: 'temple',
+    bearing: 180,
+    plan: 'prostyle',
+    front: 4,
+    porch: 2,
+    order: 'tuscan',
+    column: 8,
+    podium: 3,
+    stairs: 'front',
+    why: 'A "tetrastyle temple", its remains "oriented to the cardinal directions", of whose tufa podium "only the W flank is preserved" (DAR, Neptunus, Aedes): so its length ran north–south, and it is taken to face south, to the Circus. No size is published; it has the size and order of a typical mid-Republican temple (Vitruvius 4.7).',
+  },
   'aedes-martis-in-circo': {
     model: 'temple',
     at: [12.47425, 41.89362],

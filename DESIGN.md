@@ -958,7 +958,7 @@ is generated are kept apart:
       Praenestina; houses by the Porta Collina, but tombs only along the Salaria,
       Nomentana and Tiburtina; the Trastevere bridgehead; houses against the
       wall's outer face by the gates, late. The Campus west of the Flaminia is
-      left open (Caesar's plan to build over it came to nothing: Cicero, Letters
+      left open to the road's edge (Caesar's plan to build over it came to nothing: Cicero, Letters
       to Atticus 13.33a.1), and so is the Caelian beyond the wall.
     - **The tombs** along the roads thicken, ×0.4 of the most in 133, ×0.6 by
       80, ×1.0 by 45, as SITAR's dated tombs within 4 km do (17 before 133, 45 in
@@ -1012,7 +1012,17 @@ is generated are kept apart:
       km of the wall; farmsteads; and tombs along the roads out of the gates,
       thickest near the gates (burial in the city was forbidden: Cicero, _Laws_
       2.58; Purcell 1987).
-    - The Campus Martius is open turf from the Via Flaminia to the river: "a meadow
+    - The south of the Campus Martius, round the Circus Flaminius, was "a zone of
+      urban grandeur" by the 2nd century BCE (Digital Augustan Rome), and is worn earth
+      with grass in patches: beaten earth and gravel lay at the Largo Argentina
+      (Sovrintendenza Capitolina) and is argued for the Circus (Montalbano). Between
+      them, and where it gives way to turf, about the Corso Vittorio Emanuele, it is our
+      inference. Two roads cross it as trodden earth, argued from the buildings beside
+      them (Vitti 2010; de Caprariis 1992). Houses stand only where they are attested:
+      the Pallacinae (Cicero, Pro Roscio 18), the site of Caesar's theatre until he
+      cleared it in 44 (Cassius Dio 43.49.3), and by the Porta Flumentana (Livy 35.21).
+      No grid of streets is drawn: none is attested before the late-Augustan city.
+    - North of that the Campus is open turf from the Via Flaminia to the river: "a meadow
       for horses and the most suitable drill-field for the youth", where a crop was
       once thrown into the river as accursed (Dionysius 5.13.2–3), so no fields. That
       it had no trees or worn paths is our inference. Strabo's evergreen turf (5.3.8)

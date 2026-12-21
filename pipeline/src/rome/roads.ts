@@ -17,6 +17,9 @@
  * data/geometry/rome-roads.geojson, fetched by sitar.ts); the modern roads that keep to
  * the ancient lines are OpenStreetMap's, read for where they run, not copied.
  *
+ * After them, two roads of the southern Campus Martius, drawn as trodden earth: their
+ * courses are argued from the buildings beside them, and no surface of the period is known.
+ *
  * Left out, and why: the Via Ardeatina, not attested in the window and its start
  * disputed (Platner & Ashby, Via Ardeatina, pp. 560–561); the Laurentina, known only
  * from later sources; the Via Vitellia, which nobody can place (Ashby 1927, p. 227);
@@ -34,6 +37,8 @@ export interface Road {
    * length on the board; otherwise drawn lighter.
    */
   known: boolean
+  /** Drawn as trodden earth: no paving of the period is known on it. */
+  earth?: boolean
   lines: Stop[][]
 }
 
@@ -359,6 +364,93 @@ export const ROADS: Road[] = [
         {
           sitar: 24568,
           what: 'its carriageway between tufa walls, about 3.40 m wide, with wheel ruts (SITAR 24568)',
+        },
+      ],
+    ],
+  },
+  {
+    id: 'road-circus-flaminius',
+    known: false,
+    earth: true,
+    lines: [
+      [
+        {
+          gate: 'Porta Carmentalis',
+          next: 'straight',
+          what: 'the Porta Carmentalis, by which two heifers "were led from the temple of Apollo into the city" (Livy 27.37)',
+        },
+        {
+          at: [12.4805, 41.89125],
+          next: 'straight',
+          what: 'the Forum Holitorium, before the fronts of its temples (Vitti 2010, § 10), to about 15 m',
+        },
+        {
+          at: [12.48032, 41.8917],
+          next: 'straight',
+          what: 'past the front of the temple of Pietas, to about 15 m',
+        },
+        {
+          at: [12.48008, 41.89206],
+          next: 'straight',
+          what: 'the bend north of it, "poco dopo piegare verso sud" (Vitti)',
+        },
+        {
+          at: [12.47955, 41.89213],
+          next: 'straight',
+          what: 'the south edge of the platform of Apollo\'s temple, which it "dovesse lambire" (Vitti)',
+        },
+        {
+          at: [12.47913, 41.89221],
+          next: 'straight',
+          what: 'the south corner of the Porticus Metelli, parallel to the fronts of its temples (Vitti)',
+        },
+        {
+          at: [12.47857, 41.8925],
+          next: 'straight',
+          what: "the middle of the portico's front",
+        },
+        {
+          at: [12.47795, 41.89275],
+          next: 'straight',
+          what: "the portico's west corner",
+        },
+        {
+          at: [12.47749, 41.89291],
+          next: 'straight',
+          what: "the Via del Portico d'Ottavia (OSM), under which Platner & Ashby report undated paving",
+        },
+        {
+          at: [12.47686, 41.89314],
+          next: 'straight',
+          what: 'the Via di S. Maria del Pianto, the same',
+        },
+        {
+          at: [12.47571, 41.89362],
+          what: 'the end of the Circus, to about 20 m',
+        },
+      ],
+    ],
+  },
+  {
+    id: 'road-largo-argentina',
+    known: false,
+    earth: true,
+    lines: [
+      [
+        {
+          onto: 'road-circus-flaminius',
+          at: [12.4764, 41.8933],
+          next: 'straight',
+          what: 'the road by the Circus; where they met cannot be determined (de Caprariis), so the nearest point',
+        },
+        {
+          at: [12.4765, 41.894],
+          next: 'straight',
+          what: 'ancient paving at the corner of the Via dei Falegnami, undated (de Caprariis), to about 15 m',
+        },
+        {
+          at: [12.47648, 41.8947],
+          what: 'the south end of the strip between the Largo Argentina temples and the ground of Pompey\'s portico, whose front gives "il terminus ante quem del 55" (de Caprariis)',
         },
       ],
     ],

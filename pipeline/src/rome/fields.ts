@@ -28,7 +28,7 @@
  * round the monuments are left open.
  *
  * plate-2: R the land's use × 16 plus a tone (for a recorded ground, its index in
- * `grounds`), G the direction its rows run (0–255 over half a turn; for a recorded
+ * `grounds`; for open ground, how worn it is), G the direction its rows run (0–255 over half a turn; for a recorded
  * ground, the use of the farmland it was laid out over × 16 plus the direction in 16
  * steps), B the distance to a hedge between plots (in a marsh, how far in from its
  * outline, clamped at `MARSH_DEPTH_M`), A the distance to a lane (and
@@ -88,6 +88,9 @@ const ZONES: { at: number; weights: number[] }[] = [
   { at: 1400, weights: [0.12, 0.22, 0.15, 0.1, 0.18, 0.08, 0.05, 0.1] },
   { at: 3000, weights: [0.03, 0.14, 0.14, 0.04, 0.28, 0.14, 0.1, 0.13] },
 ]
+
+/** The worn ground of the southern Campus gives way to turf over this far either side of its line, metres. */
+const WORN_EDGE_M = 45
 
 /** Lanes run between blocks this far apart, metres, jittered. */
 const BLOCK_M = 230
@@ -170,13 +173,17 @@ export interface FieldsInput {
   waterLevel: number
   /** Monuments' footprints, left open. */
   monuments: Pt[][]
-  /** Ground outside the wall built up as a town or a market, where no country is drawn (model.ts `builtGround`). */
+  /** Ground outside the wall built up as a town, where no country is drawn (model.ts `builtGround`). */
   built: Pt[][]
+  /** Markets outside the wall: trodden ground (model.ts `marketGround`). */
+  markets: Pt[][]
   /**
    * Open ground: the Campus Martius. Its outline is loose; it stops at the river and
    * the roads, from the side `at` is on, and its edge wanders a little (`wobble`).
    */
   open: { ring: Pt[]; at: Pt; wobble: number }[]
+  /** Where the open ground is worn to earth rather than turf; it gives way to grass over `WORN_EDGE_M`. */
+  worn: Pt[][]
   grounds: RecordedGround[]
 }
 
@@ -247,8 +254,13 @@ export function layFields(f: FieldsInput): Fields {
       }
     }
   }
+  // The Campus itself, which the worn ground is part of, not the ground round monuments
+  // elsewhere (the island's).
+  const campus = open.slice()
   for (const ring of f.monuments)
     rasterise(g, grow(ring, MONUMENT_CLEAR_M), (i) => (open[i] = 1))
+  const market = new Uint8Array(n)
+  for (const ring of f.markets) rasterise(g, ring, (i) => (open[i] = market[i] = 1))
   const built = new Uint8Array(n)
   for (const ring of f.built) rasterise(g, ring, (i) => (built[i] = 1))
   // The edges of the recorded and open grounds, for the lane field below.
@@ -258,7 +270,7 @@ export function layFields(f: FieldsInput): Fields {
       .map((gr) => ({ ring: gr.ring, wobble: 0 })),
     ...f.open.map((o) => ({ ring: o.ring, wobble: o.wobble })),
     ...f.monuments.map((ring) => ({ ring: grow(ring, MONUMENT_CLEAR_M), wobble: 0 })),
-    ...f.built.map((ring) => ({ ring, wobble: 0 })),
+    ...[...f.built, ...f.markets].map((ring) => ({ ring, wobble: 0 })),
   ]
 
   // --- the blocks ------------------------------------------------------------------------
@@ -526,8 +538,17 @@ export function layFields(f: FieldsInput): Fields {
     if (open[i] && !recorded[i]) {
       // Open ground: one tone, and no hedges or lanes drawn (the fields under it
       // are kept, so the lines round it stay continuous).
+      // The tone is how worn it is: 0 turf, 15 earth.
       use[i] = LAND.open
-      tone[i] = 8
+      let worn = market[i]
+      for (const ring of campus[i] ? f.worn : []) {
+        // Its line wanders, in long bends and short ones.
+        const near = noise(p[0] / 70, p[1] / 70, 63) - 0.5
+        const q = wobbled([p[0], p[1] + near * 60], 55)
+        const d = distToRing(q, ring) * (inRing(q, ring) ? 1 : -1)
+        worn = Math.max(worn, smooth01((d + WORN_EDGE_M) / (2 * WORN_EDGE_M)))
+      }
+      tone[i] = Math.round(worn * 15)
       continue
     }
 
@@ -1098,6 +1119,19 @@ function box(ring: Pt[]): [number, number, number, number] {
   const xs = ring.map((q) => q[0])
   const ys = ring.map((q) => q[1])
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]
+}
+
+/** How far `p` is from a ring's edge, closed or not. */
+function distToRing([x, y]: Pt, ring: Pt[]) {
+  let d = Infinity
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[j]
+    const [dx, dy] = [ring[i][0] - ax, ring[i][1] - ay]
+    const t = ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)
+    const k = Math.min(1, Math.max(0, t))
+    d = Math.min(d, Math.hypot(ax + dx * k - x, ay + dy * k - y))
+  }
+  return d
 }
 
 function inRing([x, y]: Pt, ring: Pt[]) {

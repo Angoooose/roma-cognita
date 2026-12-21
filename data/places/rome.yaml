@@ -25,16 +25,18 @@
 #   Libonis, Felicitas, Jupiter Feretrius (under 5 m long, somewhere in the Area
 #   Capitolina), Mens, Venus Erycina and Ops on the Capitol, Venus Verticordia
 #   (114), Hercules Custos, Fortuna Equestris, Diana and Vulcan in the Campus,
+#   the altar of Mars (three rival sites up to 300 m apart), the tomb of Julia (54),
+#   Pompey's house by his theatre, the Aemiliana,
 #   Jupiter Stator on the Velia, the Lares, the Penates, and Sulla's tomb (78).
-# - Sites disputed: the Basilica Opimia (north or south of Concord); the Porticus
-#   Minucia (round the Largo Argentina or east of it), so the paved Largo and the
-#   temple under Via delle Botteghe Oscure are drawn under neutral names; Honos et
-#   Virtus of Marius (c. 101, the Velia or the Capitol).
+# - Sites disputed: the Basilica Opimia (north or south of Concord); Honos et
+#   Virtus of Marius (c. 101, the Velia or the Capitol). The Porticus Minucia (round
+#   the Largo Argentina or east of it) is a point, so the paved Largo and the temple
+#   under Via delle Botteghe Oscure are drawn under neutral names.
 # - Known site, unknown form or size: the Pantheon (begun 27, finished 25: at most
 #   a building site, its first plan disputed); the Actian arch of 29 beside the
 #   Divus Iulius (its existence doubted: Nedergaard, Gurval); the Porticus
-#   Philippi round Hercules of the Muses (the temple is drawn); Neptune in Circo
-#   (Tucci's site at Piazza Costaguti); the arches of Scipio (190) and Stertinius
+#   Philippi round Hercules of the Muses (the temple is drawn); the east side of the
+#   Largo Argentina's court (a portico or a wall: its foundations only); the arches of Scipio (190) and Stertinius
 #   (196); the augurs' hut on the Arx and the grove of the Asylum; the
 #   portico under Via Arenula; the artillery arch of
 #   87 in the Aventine stretch of the Servian Wall (Säflund 1932 would give it).
@@ -46,7 +48,12 @@
 #   Senaculum, the Columna Maenia, the Tribunal Aurelium, the Lapis Niger's
 #   pavement, Sulla's viaduct under the Clivus Capitolinus and his statue before
 #   the Rostra, the Cloaca Maxima's outlet arches.
-# - Low confidence: Victoria Virgo's shrine, Neptune, Mars and Castor in circo,
+# - Streets of the southern Campus: the vicus Pallacinae (no trace found where it
+#   was put); the street under the Capitol from the Theatre of Marcellus to Piazza
+#   Venezia (its paving imperial: Vitti 2010); any regular grid (Digital Augustan
+#   Rome's "first regular street system" is of the late-Augustan plain).
+# - Low confidence: Victoria Virgo's shrine, Castor and Pollux in circo (Digital
+#   Augustan Rome: "further excavations are necessary to identify this temple"),
 #   the Lares Permarini, the lost round temple of Hercules north of S. Maria in
 #   Cosmedin, the Temple of Sol in the Circus.
 # - Off the board: the Pons Mulvius (109).
@@ -4193,6 +4200,25 @@
         Here, the old character of the Campus as a spacious public ‘field’ must have
         been well preserved
       supports: []
+    - source: digital-augustan-rome
+      locator: 'Campus Flaminius'
+      url: 'https://www.digitalaugustanrome.org/records/campus-flaminius/'
+      quote: >-
+        the area was developed during the first half of the 2nd c. B.C. into a zone of
+        urban grandeur
+      supports: []
+    - source: sovrintendenza-capitolina
+      locator: 'Area Sacra di Largo Argentina'
+      url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/aree_archeologiche/area_sacra_di_largo_argentina'
+      quote: >-
+        terra battuta e ghiaia, viene costruito il tempio C
+      supports: []
+    - source: montalbano-flaminio
+      locator: 'p. 145 n. 714'
+      quote: >-
+        la superficie del Circo Flaminio dovette mantenere una pavimentazione in terra
+        battuta
+      supports: []
     - { source: pleiades, locator: places/422863 }
   confidence: certain
   review: draft
@@ -4206,9 +4232,264 @@
     later Pantheon and Mausoleum. Strabo's "turf covered with herbage all the year
     round" is the plain of Augustus' day, and he sets beside it
     another plain with "sacred groves" and temples close together. That the turf had
-    no trees is an inference from its use. It was not all empty: the marsh in its
+    no trees is an inference from its use. The turf stops at about the line of the
+    Corso Vittorio Emanuele: the south, round the Circus Flaminius, was "a zone of urban
+    grandeur" by the 2nd century BCE, and is drawn as worn earth. That is known at the
+    Largo Argentina, "beaten earth and gravel" before its paving, and argued for the
+    Circus; between them it is our inference. Even the plain was not all empty: the marsh in its
     middle is drawn, the voting enclosure and the Villa Publica are points because
     their plans are not known, and tombs such as Sulla's have no known site.
+
+- id: pallacinae
+  kind: district
+  within: roma
+  location: [12.4807, 41.8947]
+  names:
+    - { text: Pallacinae, lang: la, preferred: true }
+  from: before 81 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: cicero-rosc-am
+      locator: '18'
+      url: 'https://www.thelatinlibrary.com/cicero/sex.rosc.shtml'
+      quote: >-
+        occiditur ad balneas Pallacinas rediens a cena Sex. Roscius
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Pallacinae'
+      url: 'https://www.digitalaugustanrome.org/records/pallacinae/'
+      quote: >-
+        Toponym and residential quarter on the SE *Campus Martius, inhabited at least
+        since the time of Sulla
+      supports: [location, from]
+    - source: digital-augustan-rome
+      locator: 'Theatrum: Balbus'
+      url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
+      quote: >-
+        earlier residential buildings were destroyed to make room for the portico, and
+        the region immediately to the E of the theater contained a number of private
+        structures by the time Augustan intervention began in this area
+      supports: [location, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The quarter between the foot of the Capitol and the later Theatre of Balbus. Sextus
+    Roscius was murdered by its baths in 81 BCE, on his way home from dinner. Floors of
+    late Republican buildings, "perhaps houses", lie under the Theatre of Balbus'
+    portico (Digital Augustan Rome), and houses stood there until that was built, after
+    19 BCE. The baths have not been found, nor any street of the name, so neither is
+    drawn. The houses the model puts here, their number and the quarter's limits are
+    illustrative; that they thicken after 89 BCE follows the sale of the public land
+    "round the Capitol" (Orosius 5.18.27), which does not say which side of it.
+
+- id: porticus-minucia
+  kind: portico
+  within: roma
+  location: [12.4779, 41.8953]
+  names:
+    - { text: Porticus Minucia, lang: la, preferred: true }
+  from: { earliest: 110 BCE, latest: 101 BCE }
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Porticus Minucia'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-minucia/'
+      quote: >-
+        Celebrated portico in the S *Campus Martius, built in the last decade of the 2nd
+        c. B.C. by M. Minucius Rufus
+      supports: [location, from]
+    - source: sovrintendenza-capitolina
+      locator: 'Area archeologica di via delle Botteghe Oscure'
+      url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/aree_archeologiche/area_archeologica_di_via_delle_botteghe_oscure'
+      quote: >-
+        costituisce uno dei temi più controversi
+      supports: []
+    - source: cicero-phil
+      locator: '2.84'
+      url: 'https://topostext.org/work/720'
+      quote: >-
+        in the Minucian colonnade
+      supports: []
+    - source: guaglianone-minuciae
+      locator: 'p. 193'
+      quote: >-
+        Il muro del portico è invece datato, secondo criteri stratigrafici
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Porticus Minucia'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-minucia/'
+      quote: >-
+        By the mid-1st c. A.D., a second Minucian portico had been constructed
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The portico of M. Minucius Rufus, who triumphed over the Scordisci. Where it stood
+    is disputed. Coarelli and others put it round the four temples of the Largo
+    Argentina, whose tufa paving is of its date; Zevi, Claridge and Digital Augustan
+    Rome put it to the east, round the temple under Via delle Botteghe Oscure, where
+    the Marble Plan has the name MINI[CIA]. The point is set between the two, and
+    stands for neither. The great colonnade on the Marble Plan is not drawn: its walls
+    are dated to Domitian's time (Guaglianone), and no portico of the Republic has been
+    found under it.
+
+- id: aedes-neptuni-in-circo
+  kind: temple
+  within: roma
+  location: [12.47677, 41.89359]
+  names:
+    - { text: Aedes Neptuni in Circo, lang: la, preferred: true }
+    - { text: Temple of Neptune, lang: en }
+  from: before 122 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Neptunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/neptunus-aedes/'
+      quote: >-
+        Tetrastyle temple dedicated to Neptune, located in the area of the *Circus
+        Flaminius … and recently identified with the remains of a tufa
+      supports: [location, to]
+    - source: digital-augustan-rome
+      locator: 'Neptunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/neptunus-aedes/'
+      quote: >-
+        Additional archaeological remains found nearby in Piazza Costaguti substantiate
+        this location and suggest a 2nd-c. B.C. date
+      supports: [location, from]
+    - source: livy
+      locator: '28.11.4'
+      url: 'https://www.gutenberg.org/cache/epub/12582/pg12582.txt'
+      quote: >-
+        the altar of Neptune, in the Flaminian circus
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    Neptune had an altar by the Circus Flaminius in 206 BCE (Livy). The temple is
+    identified with a tufa podium at Piazza Costaguti, of which only the west side
+    survives. Its date is disputed: after Cn. Domitius Ahenobarbus' naval victory of
+    128 (Coarelli), or in the 3rd century (Ziolkowski); the start here allows for the
+    first.
+
+- id: sepulcrum-hirtii
+  kind: tomb
+  within: roma
+  location: [12.47179, 41.89663]
+  names:
+    - { text: Sepulcrum A. Hirtii, lang: la, preferred: true }
+    - { text: Tomb of Hirtius, lang: en }
+  from: 43 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: A. Hirtius'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-a-hirtius/'
+      quote: >-
+        Burial monument in the W *Campus Martius, built for A. Hirtius, consul in 43
+        B.C. and killed during the battle of Mutina the same year
+      supports: [location, from, to]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: A. Hirtius'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-a-hirtius/'
+      quote: >-
+        standing beneath Palazzo della Cancelleria
+      supports: [location]
+  confidence: certain
+  review: draft
+  note: >-
+    A public burial in the Campus for the consul killed at Mutina. Brick walls of its
+    precinct, 2.65 m high, stand under the Palazzo della Cancelleria, with his name on
+    stones at three corners. Its plan's size is not published in what we have read, so
+    it is a point, at the palace's middle. His colleague Pansa was buried in the Campus
+    too; that tomb has not been found.
+
+- id: road-circus-flaminius
+  kind: road
+  within: roma
+  location: [12.47857, 41.8925]
+  names:
+    - { text: Road by the Circus Flaminius, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: vitti-2010
+      locator: '§ 4'
+      quote: >-
+        un percorso stradale che sin dall’età repubblicana metteva in comunicazione la
+        zona del
+      supports: [from]
+    - source: vitti-2010
+      locator: '§ 10'
+      quote: >-
+        dovesse lambire il lato meridionale della platea del tempio di Apollo Medico
+      supports: [location]
+    - source: livy
+      locator: '27.37'
+      url: 'https://www.gutenberg.org/cache/epub/12582/pg12582.txt'
+      quote: >-
+        two white heifers were led from the temple of Apollo into the city through the
+        Carmental gate
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Campus Martius'
+      url: 'https://www.digitalaugustanrome.org/records/campus-martius/'
+      quote: >-
+        were already in existence by the mid-2nd c. B.C.; their orientation seems to have
+        followed the natural NE-SW direction of the road leading to the Tarentum
+      supports: [from, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The way out of the Porta Carmentalis, past the temple of Apollo and along the
+    porticoes of the Circus Flaminius, to the Tarentum by the river's bend. Its course
+    is argued from the buildings that line it, not from a dated surface: Vitti himself
+    calls such lines hypothetical. Drawn as far as the end of the Circus, beyond which
+    it is known only from modern streets that may keep to it. "Via Tecta" is a name of
+    the 1st century CE, so it has none here. Drawn as trodden earth: its surface is not
+    known, and the censors of 174 BCE paved the streets in the city but gravelled the
+    roads outside it (Livy 41.27).
+
+- id: road-largo-argentina
+  kind: road
+  within: roma
+  location: [12.4765, 41.894]
+  names:
+    - { text: Road behind the Largo Argentina temples, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: de-caprariis-1992
+      locator: 'pp. 157–162'
+      quote: >-
+        lungo la linea che separa la fronte dei portici pompeiani dall'area dei templi
+        repubblicani
+      supports: [location]
+    - source: de-caprariis-1992
+      locator: 'pp. 157–162'
+      quote: >-
+        Un dato cronologico sicuro è il terminus ante quem del 55
+      supports: [from]
+    - source: de-caprariis-1992
+      locator: 'pp. 157–162'
+      quote: >-
+        non vi sono conferme
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    A road north from the Circus Flaminius, between the temples of the Largo Argentina
+    and the ground Pompey built on, older than his portico of 55 BCE (de Caprariis, who
+    thinks it mid-Republican). It rests on his argument and on ancient paving, itself
+    undated, at the Via dei Falegnami and near the Arco della Ciambella. Between the two
+    finds nothing confirms it, so it is drawn as far as the temples only, as trodden
+    earth. That it was still used in 27 is inferred.
 
 - id: palus-caprae
   kind: marsh

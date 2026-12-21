@@ -1420,6 +1420,38 @@
   url: https://journals.openedition.org/mefra/315
   note: The Republican temple of Apollo and the temple of Pietas measured; read through a summary, so its figures want checking in the article.
 
+- id: de-caprariis-1992
+  kind: modern
+  citation: >-
+    F. de Caprariis, "Due note di topografia romana", Rivista dell'Istituto Nazionale
+    d'Archeologia e Storia dell'Arte, s. III, 14–15 (1991–92), 153–192
+  url: https://www.inasaroma.org/patrimonio/wp-content/uploads/2021/11/04-DE-CAPRARIIS-Due-note-di-topografia-romana-RIASA-1991-92-153-192-300.pdf
+  note: The road between Pompey's portico and the Largo Argentina temples, before 55 BCE.
+
+- id: guaglianone-minuciae
+  kind: modern
+  citation: >-
+    A. Guaglianone, Topografia delle distribuzioni frumentarie a Roma: le Porticus
+    Minuciae duae, doctoral thesis, Università Ca' Foscari Venezia (ciclo XXIX)
+  url: https://iris.unive.it/retrieve/20694a21-2207-4f43-b087-fe513c3245ec/956137-1194900.pdf
+  note: >-
+    The remains east of the Largo Argentina, from the excavators' archive: the great
+    portico's walls Domitianic, the tufa paving under it Republican and in patches.
+
+- id: montalbano-flaminio
+  kind: modern
+  citation: >-
+    R. Montalbano, Il sistema stradale di Roma antica: aspetti amministrativi,
+    archeologici e topografici (Foro Boario, Foro Olitorio e Campo Marzio), doctoral
+    thesis, Università Ca' Foscari Venezia (2017/2018)
+  url: https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf
+  note: The Circus Flaminius and the ground round it.
+
+- id: cicero-rosc-am
+  kind: ancient
+  citation: Cicero, Pro Sexto Roscio Amerino
+  url: https://www.thelatinlibrary.com/cicero/sex.rosc.shtml
+
 - id: archeometra-bibulus
   kind: modern
   citation: >-

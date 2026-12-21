@@ -18,7 +18,7 @@
  * plate-0: R the model's shadow on the board (model.ts), G signed distance to the
  * Forum's square (negative inside), B distance to the nearest
  * street or road, A what it is: 255 a street, 223 a generated main street, 191 a
- * street drawn lighter, 127 a road, 63 a road drawn lighter.
+ * street drawn lighter, 127 a road, 63 a road drawn lighter, 31 a road of earth.
  * plate-1: R signed distance to the circuit, G signed distance to the river, B the
  * distance to the hull of the circuit and everything on the plan, out to
  * REACH_CLAMP_M, for the board's edge; A signed distance to the edge of a block of
@@ -45,7 +45,7 @@ import { ISLAND, islandAt, islandRing, shipShore } from './island.ts'
 import { fitRiver, placeBridges } from './bridges.ts'
 import { COURSES } from './aqueducts.ts'
 import { DESIGNS, designFootprints } from './designs.ts'
-import { bakeModel, builtGround, writeGround } from './model.ts'
+import { bakeModel, builtGround, marketGround, writeGround } from './model.ts'
 import { CACHE_DIR } from '../load.ts'
 
 const CACHE = join(CACHE_DIR, 'mapterhorn-rome')
@@ -91,17 +91,40 @@ const ROAD_CLAMP_M = 40
 const CAMPUS_OPEN: [number, number][] = [
   [12.468, 41.891],
   [12.4795, 41.8895],
-  [12.4835, 41.8935],
-  [12.4812, 41.8988],
-  [12.4758, 41.9105],
+  [12.4838, 41.8935],
+  [12.483, 41.896],
+  [12.4823, 41.8978],
+  [12.4758, 41.9115],
   [12.4715, 41.9115],
   [12.461, 41.905],
   [12.461, 41.897],
+]
+/**
+ * The south of it, lon/lat, worn earth rather than turf: "a zone of urban grandeur" by
+ * the 2nd century BCE (Digital Augustan Rome, Campus Flaminius). The Largo Argentina
+ * stood on "terra battuta e ghiaia" before its paving (Sovrintendenza Capitolina), and
+ * the Circus Flaminius was beaten earth until Augustus (Montalbano, p. 145 n. 714); that
+ * the ground between them was too is inferred. Its north edge runs just north of the
+ * Largo's temples and by the south wall of the later Diribitorium, under the Corso
+ * Vittorio Emanuele; no source draws the line. Its west edge is a guess: nothing is
+ * known of the ground there before Pompey.
+ */
+const CAMPUS_WORN: [number, number][] = [
+  [12.4722, 41.8915],
+  [12.4722, 41.8952],
+  [12.4745, 41.8958],
+  [12.4768, 41.8962],
+  [12.479, 41.8964],
+  [12.4835, 41.8966],
+  [12.4845, 41.8885],
+  [12.475, 41.8885],
 ]
 /** Where the Campus Martius is (Platner & Ashby's point): its open ground is on this side of the river. */
 const CAMPUS_AT: [number, number] = [12.4755, 41.9005]
 /** The street field's code for a generated main street (plate-0 alpha). */
 const MAIN_STREET = 223
+/** The street field's code for a road of trodden earth. */
+const EARTH_ROAD = 31
 /** A hill's name goes on its highest ground within this of its location. */
 const SUMMIT_SEARCH_M = 150
 /**
@@ -353,7 +376,8 @@ export async function bakePlate(
   // middle of the city, which are no road anyone surveyed.
   const forum = projection.forward(12.48628, 41.89202)
   const roads = [
-    ...streets.filter((l) => l.road).map((l) => l.pts),
+    // (No plots face the roads of earth across the Campus' open ground.)
+    ...streets.filter((l) => l.road && !l.earth).map((l) => l.pts),
     ...[...itinere()]
       .filter(([name]) => !TAKEN_UP.has(name))
       .flatMap(([, lines]) => lines.map((l) => l.pts))
@@ -383,7 +407,8 @@ export async function bakePlate(
     riverRings,
     waterLevel: onRiver[Math.floor(onRiver.length * 0.1)] ?? 8,
     monuments: monumentRings,
-    built: builtGround(places),
+    built: builtGround(),
+    markets: marketGround(places),
     open: [
       {
         ring: CAMPUS_OPEN.map(([lon, lat]) => projection.forward(lon, lat)),
@@ -391,6 +416,7 @@ export async function bakePlate(
         wobble: 30,
       },
     ],
+    worn: [CAMPUS_WORN.map(([lon, lat]) => projection.forward(lon, lat))],
     grounds,
   })
 
@@ -422,7 +448,7 @@ export async function bakePlate(
     ...streets.flatMap((l) =>
       l.pts.slice(1).map((q, i) => ({
         seg: [l.pts[i], q] as [Pt, Pt],
-        code: (l.road ? 127 : 255) - (l.known ? 0 : 64),
+        code: l.earth ? EARTH_ROAD : (l.road ? 127 : 255) - (l.known ? 0 : 64),
       })),
     ),
     ...model.mains.flatMap((l) =>

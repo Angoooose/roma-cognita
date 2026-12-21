@@ -33,6 +33,8 @@ export interface StreetLine {
   road: boolean
   /** Surveyed, or on a line the sources fix; otherwise drawn lighter. */
   known: boolean
+  /** Trodden earth, not paved. */
+  earth?: boolean
 }
 
 /**
@@ -155,7 +157,13 @@ export function streetLines(
     const place = places.get(r.id)
     if (place?.kind !== 'road') throw new Error(`roads.ts: no road "${r.id}"`)
     for (const stops of r.lines)
-      out.push({ id: r.id, pts: drawRoute(stops, ctx), road: true, known: r.known })
+      out.push({
+        id: r.id,
+        pts: drawRoute(stops, ctx),
+        road: true,
+        known: r.known,
+        earth: r.earth,
+      })
   }
   return out
 }
