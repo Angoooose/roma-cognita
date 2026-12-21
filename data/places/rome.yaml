@@ -4165,13 +4165,21 @@
         After Augustus had divided the city into fourteen regions, the name campus
         Martius was restricted to that portion of Region IX
       supports: [to]
+    - source: strabo
+      locator: '5.3.8'
+      quote: >-
+        The size of the plain is marvellous, permitting chariot-races and other feats of
+        horsemanship without impediment … the turf covered with herbage all the year
+        round
+      supports: []
     - { source: pleiades, locator: places/422863 }
   confidence: certain
   review: draft
   note: >-
     The level ground between the Capitoline, the Quirinal, the Pincian and the
     Tiber (Platner & Ashby). Pleiades' point is approximate; the name is set in the
-    middle of the plain, in the bend of the river.
+    middle of the plain, in the bend of the river. The model draws the plain as open
+    turf, without fields or trees, after Strabo.
 
 - id: subura
   kind: district
@@ -7642,6 +7650,11 @@
         she herself also coveted the gardens laid out by Lucullus which Asiaticus was
         adorning with remarkable splendour
       supports: [to]
+    - source: pliny-nh
+      locator: '15.30.1'
+      quote: >-
+        there were no cherry-trees in Italy. Lucullus first imported them from Pontus
+      supports: []
   confidence: probable
   review: draft
   note: >-
@@ -7891,6 +7904,32 @@
         source of malaria, was given (as some say) by a decree of the senate to
         Mæcenas, or else purchased by him, cleared, drained, and laid out in gardens
       supports: [to]
+    - source: horace-sat
+      locator: '1.8.10–16'
+      url: 'https://www.gutenberg.org/cache/epub/14020/pg14020.txt'
+      quote: >-
+        This place stood a common sepulcher for the miserable mob … where lately the
+        melancholy passengers beheld the ground frightful with white bones
+      supports: []
+    - source: horace-sat
+      locator: '1.8.22'
+      url: 'https://www.gutenberg.org/cache/epub/14020/pg14020.txt'
+      quote: >-
+        they will gather bones and noxious herbs
+      supports: []
+    - source: horace-epod
+      locator: '5.17–18'
+      quote: >-
+        orders wild fig-trees torn up from graves, orders funeral cypresses
+      supports: []
+    - source: lanciani-pcr
+      locator: 'chapter 6'
+      url: 'https://www.gutenberg.org/cache/epub/22153/pg22153.txt'
+      quote: >-
+        Nearly every type of tomb known in Etruria, Magna Graecia, and the prehistoric
+        Italic stations has a representative in the old cemeteries of the Viminal and
+        the Esquiline
+      supports: []
   confidence: probable
   review: draft
   note: >-
@@ -7901,6 +7940,8 @@
     Stone-lined pits were found north-west of Piazza Vittorio in the 1870s, though
     whether they are Horace's is disputed. By about 35 BCE, when Horace wrote, it
     had been cleared and made healthy ground. The outline is approximate.
+    The bones, weeds, wild figs and cypresses the model draws there are Horace's; where
+    each grave lies is not known, and is illustrative.
 
 - id: horti-maecenatis
   kind: garden

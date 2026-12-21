@@ -1012,7 +1012,11 @@
   usedBy: packages/engine/src/rome/ModelLayer.ts
   note: >-
     16.36: Rome roofed with shingles until the war with Pyrrhus, so with tiles in
-    the window (the model's tiled roofs).
+    the window (the model's tiled roofs). For the gardens (pipeline/src/rome/fields.ts):
+    15.30.1, no cherry in Italy before Lucullus "imported them from Pontus"; 16.60.1,
+    cypresses used "for a long time past" for "marking the rows in vineyards", and
+    clipped into hedges and figures only "nowadays"; 12.13, clipped arbours "invented
+    within the last 80 years".
 
 # --- modern engineering (landscape corrections) --------------------------------
 
@@ -1698,6 +1702,33 @@
   note: >-
     Book 1 was published about 35 BCE. 1.8: the Esquiline's burial ground made
     healthy ground and gardens; 1.9.18: Caesar's gardens across the Tiber.
+
+- id: horace-carm
+  kind: ancient
+  citation: Horace, Odes (Carmina)
+  url: https://www.gutenberg.org/cache/epub/14020/pg14020.txt
+  edition: >-
+    the English prose translation of C. Smart, revised by T. A. Buckley (The Works of
+    Horace), on Project Gutenberg (ebook 14020)
+  usedBy: pipeline/src/rome/fields.ts
+  note: >-
+    Published 23 BCE. 2.15: rich men's gardens taking the farmland: "the barren
+    plane-tree will supplant the elms. Then banks of violets, and myrtle groves", and
+    "the laurel with dense boughs"; 2.11.13–14: reclining "under a lofty plane-tree, or
+    this pine". What the model's gardens are planted with.
+
+- id: horace-epod
+  kind: ancient
+  citation: Horace, Epodes
+  url: https://www.gutenberg.org/cache/epub/14020/pg14020.txt
+  edition: >-
+    the English prose translation of C. Smart, revised by T. A. Buckley (The Works of
+    Horace), on Project Gutenberg (ebook 14020)
+  usedBy: pipeline/src/rome/fields.ts
+  note: >-
+    Published about 30 BCE. 5.17–18: "wild fig-trees torn up from graves" and "funeral
+    cypresses", what grows on the model's burial ground; 5.99–100 leaves the witches'
+    bodies to the "Esquiline vultures".
 
 - id: jerome-chronicle
   kind: ancient
