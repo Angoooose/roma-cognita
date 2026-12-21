@@ -736,10 +736,38 @@ export const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 
 /**
  * Trees stand on the rows of olive groves and orchards, the same rows the shader
  * paints (plate-2's direction, at `ROWS_M` apart, measured from the grid's north-west
- * corner); scattered on the scrub; and in the
- * recorded gardens and groves, planted as the record's kind.
+ * corner); scattered on the scrub; and in the recorded grounds, planted as the
+ * record's kind. None stand on the Campus Martius: its plain was open turf, with room
+ * for chariot races "without impediment" (Strabo 5.3.8).
  */
 export const ROWS_M = { olives: 9, orchard: 7 }
+/**
+ * A garden is cut into square quarters by its walks, this far apart, metres, on the
+ * garden's own lie, each quarter planted as one of `QUARTER`. Both are the shader's too
+ * (engine fields.ts), so the trees stand where the ground is painted for them. The plan
+ * is illustrative, since nobody recorded one; what grows in it is what the sources put
+ * in the gardens of the time:
+ *
+ * - planes, and pines among them (Horace, _Odes_ 2.11.13–14, 2.15.4–5);
+ * - beds of violets (Horace, _Odes_ 2.15.5–6; Varro, _On Agriculture_ 1.16.3);
+ * - thickets of laurel and myrtle (Horace, _Odes_ 2.15.6, 9–10);
+ * - cherries, which Lucullus brought from Pontus (Pliny, _Natural History_ 15.30.1);
+ * - cypresses in rows, as they had long marked them in vineyards (Pliny 16.60.1). The
+ *   clipped hedges and figures he goes on to describe are of his own day, and clipped
+ *   arbours a novelty of Augustus' (12.13), so nothing here is clipped.
+ */
+const GARDEN_WALK_M = 45
+const QUARTER = { planes: 0, beds: 1, laurels: 2, orchard: 3, lawn: 4 } as const
+/**
+ * What a garden's quarter is, from whole-number arithmetic the shader repeats exactly:
+ * a pattern with no order the eye finds, where lawns and planes often fall side by side
+ * and run together, since no walk is drawn between them (engine fields.ts).
+ */
+const QUARTERS = [0, 4, 0, 1, 4, 3, 0, 2, 4, 3, 4]
+const quarterOf = (iu: number, iv: number) => {
+  const n = (3 * iu * iu + 7 * iv * iv + 5 * iu * iv + iu + 4 * iv) % 11
+  return QUARTERS[(n + 11) % 11]
+}
 /**
  * The groves and orchards are raised as trees this far from the wall, metres; beyond,
  * the shader's painted rows carry them, too small by then to stand out.
@@ -783,6 +811,8 @@ export function fieldTrees(
   const trees: Tree[] = []
   const g = grid
   const always: [number, number] = [-100000, 100000]
+  const burialAt = (i: number) =>
+    f.recorded[i] > 0 && grounds[f.recorded[i] - 1].kind === 'burial'
   for (let i = 0; i < f.use.length; i++) {
     if (reach[i] > maxReach) continue
     const u = f.use[i]
@@ -804,7 +834,7 @@ export function fieldTrees(
       const y = g.y1 + pu * sa + pv * ca
       if (Math.floor((x - g.x0) / g.texel) !== c || Math.floor((g.y1 - y) / g.texel) !== r)
         continue
-      if (f.edge[i] < 2 || !free([x, y]) || !near([x, y])) continue
+      if (f.edge[i] < 2 || !near([x, y]) || !free([x, y])) continue
       const h = hash(lu, lv, u)
       trees.push({
         x,
@@ -823,6 +853,21 @@ export function fieldTrees(
         kind: hash(c, r, 25) < 0.25 ? TREE.cypress : TREE.oak,
         years: always,
       })
+    } else if (burialAt(i)) {
+      // What grew among the graves: wild figs, "torn up from graves" by Horace's witch
+      // on the Esquiline, and "funeral cypresses" (_Epodes_ 5.17–18). In clumps where a
+      // slow noise is high, and a stray one between them.
+      const clump = smooth01((noise(cx / 70, cy / 70, 63) - 0.6) / 0.2)
+      if (hash(c, r, 26) > 0.004 + clump * 0.03 || !free([cx, cy])) continue
+      const q = hash(c, r, 24)
+      const cypress = hash(c, r, 25) < 0.25
+      trees.push({
+        x: cx + (hash(c, r, 22) - 0.5) * 3,
+        y: cy + (hash(c, r, 23) - 0.5) * 3,
+        r: cypress ? 2 + q * 1.5 : 1.3 + q * 1.4,
+        kind: cypress ? TREE.cypress : TREE.fruit,
+        years: grounds[f.recorded[i] - 1].years,
+      })
     }
   }
   // The recorded grounds, planted on a looser grid of their own.
@@ -832,39 +877,95 @@ export function fieldTrees(
     return f.recorded[i] === k + 1 || grounds[f.recorded[i] - 1].of === k
   }
   grounds.forEach((gr, k) => {
-    if (gr.kind === 'burial' || gr.of !== undefined) return
-    // A sacred grove a stand of trees with glades in it, a garden its trees along
-    // walks and round lawns: neither a wood.
-    const S = gr.kind === 'grove' ? 10 : 13
+    if (gr.kind !== 'grove' || gr.of !== undefined) return
+    // A sacred grove: a stand of trees with glades in it, not a wood.
+    const S = 10
     const [bx0, by0, bx1, by1] = box(gr.ring)
     for (let y = by0; y < by1; y += S)
       for (let x = bx0; x < bx1; x += S) {
         const [li, lj] = [Math.round(x / S), Math.round(y / S)]
         const p: Pt = [
-          x + (hash(li, lj, 31) - 0.5) * S * (gr.kind === 'grove' ? 0.8 : 0.3),
-          y + (hash(li, lj, 32) - 0.5) * S * (gr.kind === 'grove' ? 0.8 : 0.3),
+          x + (hash(li, lj, 31) - 0.5) * S * 0.8,
+          y + (hash(li, lj, 32) - 0.5) * S * 0.8,
         ]
-        if (!onGround(p, k) || !free(p, true)) continue
-        const h = hash(li, lj, 33)
-        if (h > (gr.kind === 'garden' ? 0.3 : 0.5)) continue
+        if (!onGround(p, k) || !free(p, true) || hash(li, lj, 33) > 0.5) continue
         const q = hash(li, lj, 34)
         trees.push({
           x: p[0],
           y: p[1],
-          r: gr.kind === 'grove' ? 3.5 + q * 2.5 : 3 + q * 2.5,
-          kind:
-            gr.kind === 'grove'
-              ? q < 0.85
-                ? TREE.oak
-                : TREE.cypress
-              : q < 0.35
-                ? TREE.cypress
-                : q < 0.9
-                  ? TREE.mixed
-                  : TREE.pine,
+          r: 3.5 + q * 2.5,
+          kind: q < 0.85 ? TREE.oak : TREE.cypress,
           years: gr.years,
           ground: gr,
         })
+      }
+  })
+  // The gardens, quarter by quarter (`QUARTER`), in the frame the shader draws them in:
+  // metres from the grid's north-west corner, turned to the garden's own lie.
+  grounds.forEach((gr, k) => {
+    if (gr.kind !== 'garden' || gr.of !== undefined) return
+    const W = GARDEN_WALK_M
+    const [ca, sa] = [Math.cos(gr.angle), Math.sin(gr.angle)]
+    const frame = gr.ring.map(([x, y]): Pt => {
+      const [rx, ry] = [x - g.x0, y - g.y1]
+      return [rx * ca + ry * sa, -rx * sa + ry * ca]
+    })
+    const [u0, v0, u1, v1] = box(frame)
+    for (let iv = Math.floor(v0 / W - 0.5); iv <= v1 / W; iv++)
+      for (let iu = Math.floor(u0 / W - 0.5); iu <= u1 / W; iu++) {
+        /** A tree `du`, `dv` metres into the quarter from its corner, where the walks cross. */
+        const plant = (du: number, dv: number, r: number, kind: number) => {
+          const [u, v] = [(iu + 0.5) * W + du, (iv + 0.5) * W + dv]
+          const p: Pt = [g.x0 + u * ca - v * sa, g.y1 + u * sa + v * ca]
+          if (!onGround(p, k) || !free(p, true)) return
+          trees.push({ x: p[0], y: p[1], r, kind, years: gr.years, ground: gr })
+        }
+        const roll = (a: number, salt: number) => hash(iu * 97 + a, iv, salt)
+        const quarter = quarterOf(iu, iv)
+        if (quarter === QUARTER.planes)
+          for (let a = 0; a < 16; a++) {
+            if (roll(a, 33) > 0.8) continue
+            const q = roll(a, 34)
+            plant(
+              7.5 + (a % 4) * 10 + (roll(a, 31) - 0.5) * 7,
+              7.5 + Math.floor(a / 4) * 10 + (roll(a, 32) - 0.5) * 7,
+              3 + q * 2.5,
+              q < 0.15 ? TREE.pine : TREE.oak,
+            )
+          }
+        else if (quarter === QUARTER.orchard)
+          for (let a = 0; a < 25; a++) {
+            if (roll(a, 33) > 0.92) continue
+            plant(
+              7.5 + (a % 5) * 7.5,
+              7.5 + Math.floor(a / 5) * 7.5,
+              1.9 + roll(a, 34) * 0.7,
+              TREE.fruit,
+            )
+          }
+        else if (quarter === QUARTER.laurels)
+          for (let a = 0; a < 36; a++) {
+            if (roll(a, 33) > 0.6) continue
+            plant(
+              5 + (a % 6) * 7 + (roll(a, 31) - 0.5) * 5,
+              5 + Math.floor(a / 6) * 7 + (roll(a, 32) - 0.5) * 5,
+              1.4 + roll(a, 34) * 1.3,
+              TREE.oak,
+            )
+          }
+        else if (quarter === QUARTER.lawn)
+          for (let a = 0; a < 4; a++)
+            if (roll(a, 33) < 0.6)
+              plant(
+                8 + roll(a, 31) * (W - 16),
+                8 + roll(a, 32) * (W - 16),
+                3 + roll(a, 34) * 2.5,
+                TREE.oak,
+              )
+        // Every other walk is an avenue, cypresses down both its sides.
+        if (iv % 2 === 0)
+          for (let du = 5; du < W; du += 11.25)
+            for (const dv of [-3.6, 3.6]) plant(du, dv, 3, TREE.cypress)
       }
   })
   // A garden's walk round its edge is lined with cypresses.

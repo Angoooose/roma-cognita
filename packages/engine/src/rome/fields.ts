@@ -91,6 +91,13 @@ const LAND = {
 export const GROUND = { garden: 0, grove: 1, burial: 2 }
 /** The rows of olives and orchard trees, metres (pipeline fields.ts `ROWS_M`). */
 const ROWS_M = { olives: 9, orchard: 7 }
+/**
+ * A garden's walks, this far apart, metres, and what the quarters between them are
+ * (pipeline fields.ts, which plants each quarter's trees by the same rule).
+ */
+const GARDEN_WALK_M = 45
+const QUARTER = { planes: 0, beds: 1, laurels: 2, orchard: 3, lawn: 4 }
+const QUARTERS = [0, 4, 0, 1, 4, 3, 0, 2, 4, 3, 4]
 
 type F = THREE.Node<'float'>
 type V3 = THREE.Node<'vec3'>
@@ -124,9 +131,14 @@ const P = {
   open: hex('#B0A97A'),
   lawn: hex('#90A064'),
   walk: hex('#CBBE9A'),
+  laurel: hex('#6F7D4B'),
+  violets: hex('#8D7C8E'),
   groveFloor: hex('#7F8A58'),
+  litter: hex('#8E8159'),
   burial: hex('#A89B7E'),
-  pit: hex('#72664F'),
+  pit: hex('#5F5442'),
+  spoil: hex('#C0B08C'),
+  bone: hex('#E6DDC4'),
   hedge: hex('#6F6F49'),
   lane: hex('#C8BA93'),
 }
@@ -392,32 +404,52 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
     const share = (Math.PI * r * r) / (spacing * spacing)
     return mix(float(share), spot, float(1).sub(smoothstep(r * 0.4, r * 1.2, pxM)))
   }
-  /**
-   * Pits scattered over a lattice `spacing` apart: in a `share` of its cells, each set
-   * off its cell's middle and `r0`–`r1` across, fading to their share when too fine.
-   */
-  const pits = (spacing: number, r0: number, r1: number, share: number) => {
-    const cell = floor(vec2(ru, rv).div(spacing))
-    const roll = (seed: number) =>
-      fract(sin(cell.dot(vec2(12.9898 + seed, 78.233 + seed * 1.7))).mul(43758.5453))
-    const at = cell
-      .add(0.5)
-      .add(vec2(roll(1), roll(2)).sub(0.5).mul(0.6))
-      .mul(spacing)
-    const r = mix(float(r0), float(r1), roll(3))
-    const d = length(vec2(ru, rv).sub(at))
-    const pit = float(1)
-      .sub(smoothstep(r.sub(aa), r.add(aa), d))
-      .mul(step(roll(4), float(share)))
-    const mean = (share * Math.PI * ((r0 + r1) / 2) ** 2) / (spacing * spacing)
-    return mix(float(mean), pit, float(1).sub(smoothstep(r0 * 0.4, r1 * 1.2, pxM)))
-  }
   /** A soft mottle, to take the flatness off a field, fading out when too fine. */
   const mottle = (scale: number, seed: number) =>
     seededNoise(vec2(px, py).div(scale), seed).mul(
       float(1).sub(smoothstep(scale * 0.3, scale, pxM)),
     )
 
+  /**
+   * Graves and pits dug by hand over the years, no two alike (the Esquiline's cemetery
+   * held "nearly every type of tomb": Lanciani, _Pagan and Christian Rome_, ch. 6),
+   * over a lattice `spacing` apart. In up to a `share` of its cells, and in few or none
+   * where the ground was little used, each is set off its cell's middle, turned its own
+   * way, longer than it is wide, its edge ragged, with the earth thrown out of it heaped
+   * along one side. Some lie open and dark; most have sunk and grown over. x the hole's
+   * darkness, y the spoil's; both fade to their share when too fine.
+   */
+  const pits = (spacing: number, r0: number, r1: number, share: number, seed: number) => {
+    const p = vec2(px, py)
+    const ragged = vec2(mottle(2.6, seed), mottle(2.6, seed + 1)).mul(r0 * 0.9)
+    const cell = floor(p.div(spacing)).toVar()
+    const roll = (k: number) =>
+      fract(
+        sin(cell.dot(vec2(12.9898 + seed * 0.13 + k, 78.233 + k * 1.7))).mul(43758.5453),
+      )
+    const at = cell
+      .add(0.5)
+      .add(vec2(roll(1), roll(2)).sub(0.5).mul(0.6))
+      .mul(spacing)
+    const turn = roll(5).mul(Math.PI)
+    const d = p.sub(at).add(ragged).toVar()
+    const [ct, st] = [cos(turn), sin(turn)]
+    const r = mix(float(r0), float(r1), roll(3).mul(roll(3))).toVar()
+    const long = mix(float(1), float(1.9), roll(6))
+    const q = vec2(d.x.mul(ct).add(d.y.mul(st)).div(long), d.y.mul(ct).sub(d.x.mul(st)))
+    // Where the ground was much dug, and where hardly at all.
+    const used = smoothstep(-0.25, 0.4, seededNoise(at.div(75), 58))
+    const dug = step(roll(4), used.mul(share))
+    const age = mix(float(0.25), float(1), roll(7).mul(roll(7)))
+    const soft = aa.add(0.35)
+    const hole = float(1).sub(smoothstep(r.sub(soft), r.add(soft), length(q)))
+    const heap = float(1)
+      .sub(smoothstep(r.mul(0.5), r.mul(1.25), length(q.sub(vec2(0, r.mul(0.95))))))
+      .mul(float(1).sub(hole))
+    const mean = (share * 0.5 * Math.PI * r0 * r0 * 1.4) / (spacing * spacing)
+    const fine = smoothstep(r0 * 0.5, r1 * 1.2, pxM)
+    return mix(vec2(hole, heap).mul(dug).mul(age), vec2(mean * 0.5, mean * 0.4), fine)
+  }
   const look = vec3(0, 0, 0).toVar()
   const kind = use.toVar()
   // A recorded ground in a year it does not stand shows the ground it was laid out
@@ -495,29 +527,133 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
       look.assign(mix(P.scrub, P.scrubBush, bush))
     })
     .ElseIf(kind.equal(LAND.open), () => {
-      // Grass kept short by use, greener in the hollows and worn paler in patches,
-      // at two scales, so it reads as ground and not as a flat patch.
-      const worn = mottle(40, 54).mul(0.5).add(mottle(9, 57).mul(0.5))
-      look.assign(mix(P.meadow, P.open, float(0.55).add(worn.mul(0.6))))
+      // The Campus Martius: "the turf covered with herbage all the year round" (Strabo
+      // 5.3.8), so greener than the dry pasture round it, and with no path or tree on
+      // it. Uneven at every scale from the plain's to a tussock's, so it reads as grass
+      // and not as a flat patch.
+      const uneven = mottle(120, 60)
+        .mul(0.55)
+        .add(mottle(34, 54).mul(0.55))
+        .add(mottle(9, 57).mul(0.4))
+      const grass = mix(P.meadow, P.open, clamp(float(0.3).add(uneven.mul(0.9)), 0, 1))
+      look.assign(grass.mul(float(1).add(mottle(3.2, 61).mul(0.1))))
     })
     .Else(() => {
-      // A recorded ground: a garden's lawns within a walk round its edge, a grove's
-      // shaded floor, the burial ground's bare earth and pits.
-      // Gravel walks across the lawns, 45 metres apart, on the lie of the ground it
-      // was laid out over; the cypresses along its edge mark the boundary.
-      const walk = max(stripes(ru, 45, 0.06), stripes(rv, 45, 0.06)).mul(0.7)
-      const lawn = P.lawn.mul(float(1).add(mottle(8, 56).mul(0.05)))
-      const garden = mix(lawn, P.walk, walk.mul(0.6))
-      // The burial ground: rough, trodden grass, and here and there the earth of a pit.
-      const rough = mix(P.pasture, P.burial, float(0.5).add(mottle(10, 55).mul(0.6)))
-      const burial = mix(rough, P.pit, pits(12, 0.9, 2, 0.35).mul(0.32))
-      look.assign(
-        select(
-          groundKind.equal(GROUND.grove),
-          P.groveFloor,
-          select(groundKind.equal(GROUND.burial), burial, garden),
-        ),
-      )
+      If(groundKind.equal(GROUND.burial), () => {
+        // The burial ground, as Horace has it: "ground frightful with white bones", the
+        // "common sepulcher" of the poor (_Satires_ 1.8.10–16), where witches came for
+        // bones and noxious herbs (1.8.22). Rough grass, bare earth where it was dug and
+        // weeds where it was not, small graves and here and there a big common pit.
+        const bare = mottle(48, 55).mul(0.7).add(mottle(13, 65).mul(0.6)).toVar()
+        const rough = mix(P.pasture, P.burial, smoothstep(-0.4, 0.45, bare).mul(0.85))
+        const weeds = smoothstep(0.12, 0.45, mottle(22, 66).add(mottle(4, 67).mul(0.6)))
+        const floor_ = mix(rough, P.scrub, weeds.mul(0.55)).mul(
+          float(1).add(mottle(2.8, 68).mul(0.1)),
+        )
+        const small = pits(9, 0.7, 1.7, 0.55, 70)
+        const big = pits(31, 2, 4.6, 0.6, 74)
+        const hole = max(small.x, big.x)
+        const heap = max(small.y, big.y).mul(float(1).sub(hole))
+        const earth = mix(floor_, P.spoil, heap.mul(0.6))
+        const bones = smoothstep(0.42, 0.52, mottle(1.3, 78))
+          .mul(smoothstep(0.05, 0.3, bare))
+          .mul(0.55)
+        look.assign(mix(mix(earth, P.pit, hole.mul(0.75)), P.bone, bones))
+      })
+        .ElseIf(groundKind.equal(GROUND.grove), () => {
+          // A grove's shaded floor: grass in the glades, dead leaves under the trees.
+          const litter = smoothstep(-0.2, 0.35, mottle(18, 71).add(mottle(5, 72).mul(0.5)))
+          look.assign(
+            mix(P.groveFloor, P.litter, litter.mul(0.5)).mul(
+              float(1).add(mottle(2.8, 73).mul(0.09)),
+            ),
+          )
+        })
+        .Else(() => {
+          // A garden, quarter by quarter between its gravel walks (`QUARTER`): `u`, `v`
+          // metres from the quarter's corner, where the walks cross.
+          const W = GARDEN_WALK_M
+          const cu = floor(ru.div(W).sub(0.5)).toVar()
+          const cv = floor(rv.div(W).sub(0.5)).toVar()
+          const u = ru.sub(cu.add(0.5).mul(W)).toVar()
+          const v = rv.sub(cv.add(0.5).mul(W)).toVar()
+          const mod = (x: F, m: number) => x.sub(floor(x.div(m)).mul(m))
+          const n = floor(
+            mod(
+              cu
+                .mul(cu)
+                .mul(3)
+                .add(cv.mul(cv).mul(7))
+                .add(cu.mul(cv).mul(5))
+                .add(cu)
+                .add(cv.mul(4)),
+              11,
+            ).add(0.5),
+          ).toVar()
+          const quarter = QUARTERS.reduce<F>(
+            (q, kind, k) => select(n.equal(k), float(kind), q),
+            float(QUARTER.lawn),
+          ).toVar()
+          /** Metres in from the quarter's edge. */
+          const inside = min(min(u, float(W).sub(u)), min(v, float(W).sub(v))).toVar()
+          const mu = u.sub(W / 2).toVar()
+          const turf = float(1)
+            .add(mottle(14, 56).mul(0.09))
+            .add(mottle(3, 75).mul(0.07))
+            .toVar()
+          const lawn = P.lawn.mul(turf).toVar()
+          const q = vec3(lawn).toVar()
+          // What lies under trees thins out into the lawn unevenly, not along a square.
+          const under = smoothstep(1, 6, inside.add(mottle(7, 80).mul(5))).toVar()
+          If(quarter.equal(QUARTER.planes), () => {
+            const litter = smoothstep(-0.25, 0.3, mottle(11, 76))
+            q.assign(
+              mix(lawn, mix(P.groveFloor, P.litter, litter.mul(0.4)).mul(turf), under),
+            )
+          })
+            .ElseIf(quarter.equal(QUARTER.beds), () => {
+              // Long beds of violets and greens, a path down the middle.
+              const row = stripes(v.sub(1.5), 3, 0.62)
+              const which = fract(floor(v.sub(1.5).div(3)).mul(0.381))
+              const crop = mix(
+                mix(P.gardenGreen, P.gardenBlue, which),
+                P.violets,
+                step(0.62, which).mul(0.4),
+              )
+              const bed = mix(P.gardenEarth, crop, row).mul(turf)
+              const within = smoothstep(3.5, 4, inside).mul(smoothstep(0.9, 1.3, abs(mu)))
+              q.assign(mix(P.walk, bed, within.mul(0.85).add(0.15)))
+            })
+            .ElseIf(quarter.equal(QUARTER.laurels), () => {
+              const thick = smoothstep(-0.3, 0.2, mottle(9, 79))
+              q.assign(mix(lawn, P.laurel, thick.mul(0.6).mul(under)))
+            })
+            .ElseIf(quarter.equal(QUARTER.orchard), () => {
+              q.assign(P.orchardGrass.mul(turf))
+            })
+            .Else(() => {
+              // Rougher grass, left longer in drifts.
+              q.assign(mix(lawn, P.meadow, smoothstep(-0.1, 0.35, mottle(16, 77)).mul(0.6)))
+            })
+          // The beds and orchards have a walk all round. Lawns, planes and
+          // laurels run on into each other, but for the garden's long walks: every other
+          // one along it, the avenues the pipeline plants, and every third across.
+          const formal = quarter.equal(QUARTER.beds).or(quarter.equal(QUARTER.orchard))
+          const across = mod(cu, 3).toVar()
+          const toLong = min(
+            select(mod(cv, 2).lessThan(0.5), v, float(W).sub(v)),
+            select(
+              across.lessThan(0.5),
+              u,
+              select(across.greaterThan(1.5), float(W).sub(u), float(W)),
+            ),
+          )
+          const toWalk = select(formal, inside, toLong)
+          const walk = float(1).sub(
+            smoothstep(float(1.6).sub(aa), float(1.6).add(aa), toWalk),
+          )
+          look.assign(mix(q, P.walk, walk.mul(0.75)))
+        })
     })
 
   // Each plot a shade its own, muted a quarter of the way to the map's ground so the

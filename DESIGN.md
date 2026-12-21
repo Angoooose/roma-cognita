@@ -976,7 +976,18 @@ is generated are kept apart:
     groves of Furrina and the Camenae. Their outlines are drawn by hand from the
     bounds their sources give (`data/geometry/rome-grounds.geojson`), and are
     approximate. Each stands for its own years. Pompey's gardens, which nobody
-    can place, are a point only.
+    can place, are a point only. What is on them follows the sources, and how it is
+    laid out is illustrative:
+    - **Gardens** are cut by walks into quarters of planes and pines, laurel and
+      myrtle, violet beds (Horace, _Odes_ 2.11, 2.15), cherries (Pliny 15.30.1) and
+      lawn. Lawns, planes and laurels run together, so the squares do not read as a
+      chequerboard. Nothing is clipped: Pliny makes that a fashion of Augustus' time
+      and after (12.13, 16.60.1). The pipeline plants the trees by the rule the
+      shader paints the quarters by.
+    - **The burial ground** is rough grass, bare earth, weeds and bones (Horace,
+      _Satires_ 1.8.10–22), its graves of every shape, size and age, crowded in some
+      parts and few in others (Lanciani, _Pagan and Christian Rome_, ch. 6), with
+      wild figs and cypresses among them (Horace, _Epodes_ 5.17–18).
   - **Generated**, seeded, following what the sources say the land near the city
     was used for (Varro, _On Agriculture_ 1.16.3; Cato, _On Agriculture_ 7–8;
     Morley 1996, ch. 4):
@@ -999,7 +1010,9 @@ is generated are kept apart:
       km of the wall; farmsteads; and tombs along the roads out of the gates,
       thickest near the gates (burial in the city was forbidden: Cicero, _Laws_
       2.58; Purcell 1987).
-    - The Campus Martius north of the Saepta is left open grass (Strabo 5.3.8).
+    - The Campus Martius is open turf from the Via Flaminia to the river, with no
+      fields, paths or trees: green all year, with room for chariot races "without
+      impediment" (Strabo 5.3.8).
   - No umbrella pines outside the gardens: the pine skyline that says "Rome"
     today is mostly later planting.
 - **The timeline** moves the known buildings. One not yet built, or gone, is not
