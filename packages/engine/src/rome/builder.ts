@@ -35,12 +35,11 @@ export const ROOF = {
 /**
  * What the shader paints on a face (`Builder.look`, `skin` in `material`): a
  * generated house's front, its other walls or its tiled roof, or squared stone laid
- * in courses (the Servian Wall, wall.ts); or a tree, which the country's fields
- * bring in with them (fields.ts `plotShown`); or a stuccoed wall whose courses each
- * stand back a little from the one under it, so they show through as lines (the
- * Tabularium's Forum face).
+ * in courses (the Servian Wall, wall.ts); or a stuccoed wall whose courses each stand
+ * back a little from the one under it, so they show through as lines (the Tabularium's
+ * Forum face).
  */
-export const SKIN = { none: 0, front: 1, wall: 2, roof: 3, ashlar: 4, tree: 5, courses: 6 }
+export const SKIN = { none: 0, front: 1, wall: 2, roof: 3, ashlar: 4, courses: 6 }
 
 /**
  * What the known buildings are faced with, as the records' sources say (model.ts
@@ -147,7 +146,7 @@ export const C = {
   ],
   cypress: new THREE.Color('#4F6040'),
   /** Olives: the grey-green of their leaves' undersides. */
-  olive: new THREE.Color('#858C66'),
+  olive: new THREE.Color('#7E8E72'),
   /** Fruit trees: a fresher, darker green. */
   fruit: new THREE.Color('#62784A'),
   trunk: new THREE.Color('#7A6450'),
@@ -225,8 +224,8 @@ const f64 = (n: number) => new Floats(new Float64Array(n), (k) => new Float64Arr
 
 /** A mesh in the making: triangles with a base, a height above it, a normal and a colour. */
 export class Builder {
-  // Positions and the tops are kept at full precision until the mesh is made: `lift`
-  // and `finish` work on them, and the occlusion grid is fitted to the tops.
+  // Positions and the tops are kept at full precision until the mesh is made:
+  // `finish` works on them, and the occlusion grid is fitted to the tops.
   private pos = f64(1 << 16)
   private base = f32(1 << 14)
   private years = f32(1 << 16)
@@ -260,6 +259,8 @@ export class Builder {
   /** Whether what is being built now overshadows its neighbours (`Occlusion`). */
   occludes = true
   private topsOf = f64(1 << 16)
+  /** The trees, each x, y, size, ground, kind and years (trees.ts `treeForm`). */
+  trees: number[][] = []
   private ox: number
   private oy: number
   constructor(ox: number, oy: number) {
@@ -520,16 +521,6 @@ export class Builder {
     )
   }
 
-  /** An umbrella pine: a thin trunk under a wide, flat crown. */
-  pine(x: number, y: number, r: number, base: number, col: THREE.Color) {
-    const h = r * 2.4
-    this.prism(x, y, 0.35, -1, h, 4, base, C.trunk, false)
-    const crown = r * 1.35
-    this.prism(x, y, crown, h, h + r * 0.35, 7, base, col)
-    this.cone(x, y, crown, h + r * 0.35, r * 0.25, 7, base, col)
-    this.cone(x, y, crown, h, -r * 0.2, 7, base, col)
-  }
-
   /**
    * One bay of an aqueduct's arcade, from pier `a` to pier `b` (x, y, ground, the
    * underside of the channel — all metres), as the Marcia's were built (Ashby 1935,
@@ -784,40 +775,29 @@ export class Builder {
     }
   }
 
-  /** A holm oak: a short trunk under a round, dense crown. */
-  oak(x: number, y: number, r: number, base: number, col: THREE.Color) {
-    const h = r * 0.9
-    this.prism(x, y, 0.4, -1, h + 0.5, 4, base, C.trunk, false)
-    const crown = r * 1.05
-    this.cone(x, y, crown, h, -r * 0.45, 8, base, col)
-    this.prism(x, y, crown, h, h + r * 0.7, 8, base, col, false)
-    this.cone(x, y, crown, h + r * 0.7, r * 0.75, 8, base, col)
+  /** A tree (trees.ts), standing for the years being built: its kind and its size. */
+  tree(kind: number, x: number, y: number, r: number, base: number) {
+    // A part of a work not standing in any year has none (works.ts).
+    if (this.dates[0] > this.dates[1]) return
+    this.trees.push([x, y, r, base, kind, this.dates[0], this.dates[1]])
   }
 
-  /**
-   * An olive: a short trunk under a low, broad crown, wider than it is tall. Kept to
-   * a few faces, since the groves hold thousands.
-   */
-  olive(x: number, y: number, r: number, base: number, col: THREE.Color) {
-    const h = r * 0.55
-    this.prism(x, y, 0.3, -0.5, h + 0.3, 3, base, C.trunk, false)
-    this.cone(x, y, r, h, -r * 0.3, 6, base, col)
-    this.cone(x, y, r, h, r * 0.45, 6, base, col)
-  }
-
-  /** A fruit tree: a small round crown on a short trunk, a few faces. */
-  fruit(x: number, y: number, r: number, base: number, col: THREE.Color) {
-    const h = r * 0.8
-    this.prism(x, y, 0.25, -0.5, h + 0.3, 3, base, C.trunk, false)
-    this.cone(x, y, r, h, -r * 0.45, 6, base, col)
-    this.cone(x, y, r, h, r * 0.6, 6, base, col)
-  }
-
-  /** A cypress: a tall, narrow cone. */
-  cypress(x: number, y: number, r: number, base: number, col: THREE.Color) {
-    const w = Math.max(1, r * 0.45)
-    this.prism(x, y, w, -1, r * 0.8, 6, base, col, false)
-    this.cone(x, y, w, r * 0.8, r * 2.6, 6, base, col)
+  /** What a tree's crown, half-width `R` and `z` up, overshadows (`tops`): a square of it. */
+  overshadow(x: number, y: number, R: number, z: number, from: number, to: number) {
+    const w = R * 0.8
+    const at = [
+      [x - w, y - w, z],
+      [x + w, y - w, z],
+      [x + w, y + w, z],
+      [x - w, y + w, z],
+    ]
+    for (const [p, q, s] of [
+      [0, 1, 2],
+      [0, 2, 3],
+    ]) {
+      const t = this.topsOf.take(11)
+      this.topsOf.a.set([...at[p], ...at[q], ...at[s], from, to], t)
+    }
   }
 
   /**
@@ -1178,13 +1158,6 @@ export class Builder {
       wood,
       wood,
     )
-  }
-
-  /** Raises what was built since `from` by `dz` metres over the same ground. */
-  lift(from: number, dz: number) {
-    if (!dz) return
-    const P = this.pos.a
-    for (let i = from; i < this.pos.n / 3; i++) P[i * 3 + 2] += dz
   }
 
   /** Where the vertices built from now on start, for `finish`. */

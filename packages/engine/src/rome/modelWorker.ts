@@ -22,5 +22,6 @@ self.onmessage = async () => {
     built.mesh.index.buffer,
     built.tops.buffer,
     built.street.boxes.buffer,
+    built.trees.data.buffer,
   ])
 }

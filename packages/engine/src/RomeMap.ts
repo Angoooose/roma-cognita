@@ -244,7 +244,7 @@ export class RomeMap {
       this.onModel?.(shown)
     }
     if (this.model.group.visible) {
-      this.model.cull(this.view.camera)
+      this.model.cull(this.view.camera, this.container.clientHeight)
       const target = new THREE.Vector3(this.view.state.x, this.view.state.y, 0)
       this.model.fit(
         target,

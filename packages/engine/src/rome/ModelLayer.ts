@@ -5,6 +5,7 @@ import {
   attribute,
   cameraPosition,
   clamp,
+  cos,
   cross,
   dFdx,
   dFdy,
@@ -14,6 +15,7 @@ import {
   fract,
   fwidth,
   hash,
+  length,
   max,
   min,
   mix,
@@ -25,6 +27,7 @@ import {
   positionWorld,
   select,
   sign,
+  sin,
   smoothstep,
   sqrt,
   step,
@@ -44,9 +47,10 @@ import {
   plateMask,
   reliefWash,
 } from './shading.ts'
-import { STONE } from './builder.ts'
+import { C, STONE } from './builder.ts'
 import { BOX_STRIDE, ON_GROUND, type StreetDetail } from './street.ts'
 import { COURSE } from './works.ts'
+import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
 import { FIELD_KEY, fieldsRevealAt, fieldUniforms, plotShown } from './fields.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
@@ -109,6 +113,17 @@ export const MODEL_MPP: [number, number] = [14, 8]
  * the first, all by the second. Further out a kerb or a beam is less than a pixel.
  */
 const STREET_MPP: [number, number] = [0.75, 0.5]
+
+/**
+ * The scales (m per CSS px, where a tile of trees stands) under which its trees have
+ * their leaves, and under which they have a trunk and a crown of boughs; coarser they
+ * are a few faces (trees.ts `treeShape`).
+ */
+const TREE_MPP: [number, number] = [0.24, 0.6]
+
+const TRUNK = C.trunk
+/** What the leaves' colours are drawn by: a little dusty, as a dry summer's are. */
+const LEAF = vec3(1.16, 1.02, 1.04)
 
 /** Towards the sun: north-west, 40° up. */
 const SUN = new THREE.Vector3(-0.54, 0.54, 0.64).normalize()
@@ -306,6 +321,9 @@ export class ModelLayer {
   private city = new THREE.Group()
   /** The streets' detail, a mesh a tile, each drawn only while it is in view. */
   private street = new THREE.Group()
+  /** The trees, and each of their tiles: from afar one mesh, closer in its parts' two. */
+  private trees = new THREE.Group()
+  private treeTiles: { far: THREE.Mesh; parts: [THREE.Mesh, THREE.Mesh][] }[] = []
 
   /** Whether the model has loaded. */
   get ready() {
@@ -335,7 +353,7 @@ export class ModelLayer {
         new THREE.BufferAttribute(a.array as THREE.TypedArray, a.itemSize, a.normalized),
       )
     geometry.setIndex(new THREE.BufferAttribute(built.mesh.index, 1))
-    const mat = material(this.occlusion, this.viewM, new THREE.Vector2(ox, oy))
+    const mat = material(this.occlusion, this.viewM)
     const vex = terrainUniforms.verticalExaggeration.value
     for (const t of built.tiles) {
       // One set of vertices, and each tile's run of the index.
@@ -358,6 +376,7 @@ export class ModelLayer {
     this.group.add(this.city)
     this.buildings = geometry
     this.buildStreet(built.street, this.occlusion, [ox, oy])
+    this.buildTrees(built.trees, this.occlusion, [ox, oy])
 
     this.extent = built.extent
     this.bounds = built.bounds
@@ -425,6 +444,100 @@ export class ModelLayer {
     }
     this.street.visible = false
     this.group.add(this.street)
+  }
+
+  /** The trees (trees.ts): copies of one, at a level of detail for each tile. */
+  private buildTrees(
+    { data, tiles }: Trees,
+    occlusion: Occlusion,
+    [ox, oy]: [number, number],
+  ) {
+    const vex = terrainUniforms.verticalExaggeration.value
+    const origin = new THREE.Vector2(ox, oy)
+    const plain = treeMaterial(occlusion, this.viewM, origin, null)
+    const leafy = treeMaterial(occlusion, this.viewM, origin, leafTexture())
+    const shapes = ([0, 1, 2] as const).map((level) => {
+      const s = treeShape(level)
+      return {
+        index: new THREE.BufferAttribute(new Uint16Array(s.index), 1),
+        attributes: {
+          position: new THREE.Float32BufferAttribute(s.position, 3),
+          normal: new THREE.Float32BufferAttribute(s.normal, 3),
+          corner: new THREE.Float32BufferAttribute(s.corner, 3),
+          leaf: new THREE.Float32BufferAttribute(s.leaf, 3),
+          part: new THREE.Float32BufferAttribute(s.part, 1),
+        },
+      }
+    })
+    const names = ['treeAt', 'treeForm', 'treeTint', 'treeYears']
+    /** The meshes of one run of trees at `levels`, sharing its numbers. */
+    const meshes = (
+      { start, count }: { start: number; count: number },
+      levels: number[],
+    ) => {
+      const run = data.subarray(start * TREE_FLOATS, (start + count) * TREE_FLOATS)
+      const box = new THREE.Box3()
+      for (let i = 0; i < run.length; i += TREE_FLOATS) {
+        const [x, y, z, , R, H, Z] = run.subarray(i, i + 7)
+        box.expandByPoint(new THREE.Vector3(x - R * 1.5, y - R * 1.5, (z - 1) * vex))
+        box.expandByPoint(
+          new THREE.Vector3(x + R * 1.5, y + R * 1.5, (z + Z + H * 1.4) * vex),
+        )
+      }
+      const own = names.map((_, k) => {
+        const a = new Float32Array(count * 4)
+        for (let i = 0; i < count; i++)
+          a.set(run.subarray(i * TREE_FLOATS + k * 4, i * TREE_FLOATS + k * 4 + 4), i * 4)
+        return new THREE.InstancedBufferAttribute(a, 4)
+      })
+      return levels.map((level) => {
+        const g = new THREE.InstancedBufferGeometry()
+        g.setIndex(shapes[level].index)
+        for (const [name, a] of Object.entries(shapes[level].attributes))
+          g.setAttribute(name, a)
+        names.forEach((name, k) => g.setAttribute(name, own[k]))
+        g.instanceCount = count
+        g.boundingBox = box
+        g.boundingSphere = box.getBoundingSphere(new THREE.Sphere())
+        const mesh = new THREE.Mesh(g, level === 0 ? leafy : plain)
+        mesh.position.set(ox, oy, 0)
+        mesh.renderOrder = 5
+        mesh.castShadow = true
+        mesh.receiveShadow = true
+        this.trees.add(mesh)
+        return mesh
+      })
+    }
+    for (const t of tiles)
+      this.treeTiles.push({
+        far: meshes(t, [2])[0],
+        parts: t.parts.map((q) => {
+          const [near, mid] = meshes(q, [0, 1])
+          return [near, mid]
+        }),
+      })
+    this.group.add(this.trees)
+  }
+
+  /** Picks each tile of trees' level of detail by its scale from `eye`; none: from afar. */
+  private levelTrees(eye: THREE.Vector3 | null, mppAt1: number) {
+    const mpp = (m: THREE.Mesh) => {
+      if (!eye) return Infinity
+      const s = m.geometry.boundingSphere!
+      const d = Math.hypot(
+        s.center.x + m.position.x - eye.x,
+        s.center.y + m.position.y - eye.y,
+        s.center.z - eye.z,
+      )
+      return Math.max(0, d - s.radius) * mppAt1
+    }
+    for (const { far, parts } of this.treeTiles) {
+      far.visible = mpp(far) > TREE_MPP[1]
+      for (const [near, mid] of parts) {
+        near.visible = !far.visible && mpp(near) < TREE_MPP[0]
+        mid.visible = !far.visible && !near.visible
+      }
+    }
   }
 
   /**
@@ -631,6 +744,7 @@ export class ModelLayer {
     this.viewM.value = 1e6
     this.group.visible = true
     for (const c of this.group.children) c.visible = c !== this.street
+    this.levelTrees(null, 0)
     // `fit` sets the shadow back to the view on the next frame.
     const half = Math.max(cw, ch) * 0.75
     const reach = half * 1.5 + 1000
@@ -761,12 +875,15 @@ export class ModelLayer {
    * whenever the map is zoomed in far enough (`update`), anywhere: zoomed in over
    * Athens it would otherwise be drawn, and its shadows cast, out of sight.
    */
-  cull(camera: THREE.Camera) {
+  cull(camera: THREE.PerspectiveCamera, heightPx: number) {
     this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.viewProjection)
     const seen = this.frustum.intersectsBox(this.box)
     for (const c of this.group.children)
-      if ((c as THREE.Mesh).isMesh || c === this.city) c.visible = seen
+      if ((c as THREE.Mesh).isMesh || c === this.city || c === this.trees) c.visible = seen
+    // Metres a pixel covers, a metre from the eye.
+    const scale = (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, heightPx)
+    if (seen) this.levelTrees(camera.position, scale)
   }
 
   /** Called per frame with the scale; true while the city is rising or sinking. */
@@ -1190,7 +1307,116 @@ function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   return mat
 }
 
-function material(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
+/**
+ * What the trees are drawn with (trees.ts): the one shape made each tree by its own
+ * numbers; with `leaves`, their sprigs cut out of it.
+ */
+function treeMaterial(
+  occlusion: Occlusion,
+  viewM: F,
+  origin: THREE.Vector2,
+  leaves: THREE.Texture | null,
+) {
+  const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.95, metalness: 0 })
+  if (leaves) mat.side = THREE.DoubleSide
+  const vex = terrainUniforms.verticalExaggeration
+  const at = attribute('treeAt', 'vec4')
+  const form = attribute('treeForm', 'vec4')
+  const tint = attribute('treeTint', 'vec4')
+  const years = attribute('treeYears', 'vec4')
+  const corner = attribute('corner', 'vec3')
+  const part = attribute('part', 'float')
+  const [wide, tall, middle, trunk] = [form.x, form.y, form.z, form.w]
+  const y = modelUniforms.year
+  // The country's trees grow up out of the ground with the fields they stand in
+  // (fields.ts `plotShown`), so neither they nor their shadows draw the plots on the
+  // map's plain ground before them; and the portrait (`paint`), shown before them,
+  // is drawn without them.
+  const planted = plotShown(at.x.add(origin.x), at.y.add(origin.y))
+  const shows = y
+    .greaterThanEqual(years.x)
+    .and(y.lessThanEqual(years.y))
+    .and(planted.greaterThan(0.01))
+
+  // Each crown its own: a bough longer here and shorter there.
+  const uneven = float(1).add(
+    mx_noise_float(positionGeometry.mul(1.5).add(vec3(at.w.mul(7), at.w.mul(3), 0)))
+      .mul(0.42)
+      .mul(float(1).sub(tint.w.mul(0.6))),
+  )
+  const isWood = part.greaterThan(PART.wood - 0.5).and(part.lessThan(PART.wood + 0.5))
+  const isLeaves = part.greaterThan(PART.leaves - 0.5)
+  const p = positionGeometry.mul(select(isWood, float(1), uneven))
+  // The crown narrows upwards as far as it tapers, and is flat beneath as far as it is.
+  const up01 = clamp(p.z.add(1).mul(0.5), 0, 1)
+  const narrow = float(1).sub(tint.w.mul(up01).mul(0.72))
+  const pz = select(p.z.lessThan(0), p.z.mul(float(1).sub(years.z)), p.z)
+  const sprig = sqrt(wide.mul(tall)).mul(0.25).max(0.36)
+  const crown = vec3(p.xy.mul(wide).mul(narrow), middle.add(pz.mul(tall))).add(
+    corner.mul(select(isLeaves, sprig, float(0))),
+  )
+  const wood = vec3(p.xy.mul(wide).add(corner.xy.mul(trunk)), p.z.mul(middle))
+  const local = select(isWood, wood, crown)
+  const [c, s] = [cos(at.w), sin(at.w)]
+  const turned = (v: V3) =>
+    vec3(v.x.mul(c).sub(v.y.mul(s)), v.x.mul(s).add(v.y.mul(c)), v.z)
+  const stood = turned(local).mul(select(shows, planted, float(0)))
+  const sink = select(shows, float(0), float(40))
+  mat.positionNode = vec3(
+    at.xy.add(stood.xy),
+    at.z.add(stood.z.mul(modelUniforms.grow)).sub(sink).mul(vex),
+  )
+  // The crown's own roundness lights its leaves, whichever way each faces.
+  const n = attribute('normal', 'vec3')
+  const round = vec3(
+    n.xy.div(wide),
+    select(n.z.lessThan(0), n.z.mul(1.4), n.z)
+      .div(tall.mul(vex))
+      .add(tint.w.mul(0.12).div(wide)),
+  )
+  mat.normalNode = transformNormalToView(turned(select(isWood, n, round)))
+    .normalize()
+    .toVarying()
+
+  const shown = select(shows, float(1), float(0)).toVarying()
+  const height = local.z.toVarying()
+  // Deep in the crown, and under it, little of the sky is seen.
+  const out = clamp(length(positionGeometry).sub(0.6).div(0.42), 0, 1)
+  const deep = select(isWood, float(0.75), mix(float(0.5), float(1), out))
+    .mul(select(isWood, float(1), mix(float(0.62), float(1.06), smoothstep(0, 0.8, up01))))
+    .toVarying()
+  const bark = select(isWood, float(1), float(0)).toVarying()
+  // Clumps of leaves catching the light, within a crown and from sprig to sprig.
+  const spot = vec3(local.mul(1.1))
+    .add(vec3(at.w.mul(9)))
+    .toVarying()
+  const leaf = attribute('leaf', 'vec3')
+  let green: F = float(1).add(mx_noise_float(spot).mul(leaves ? 0.16 : 0.3))
+  let mask: THREE.Node<'bool'> = shown
+    .greaterThan(0.5)
+    .or(modelUniforms.overhead.lessThan(0.5))
+  if (leaves) {
+    const onSprig = select(isLeaves, float(1), float(0)).toVarying()
+    const cell = select(years.w.greaterThan(0.5), float(0.5), float(0)).toVarying()
+    const sprite = texture(leaves, vec2(leaf.x.mul(0.5).add(cell), leaf.y))
+    mask = mask.and(onSprig.lessThan(0.5).or(sprite.a.greaterThan(0.4)))
+    const own = float(0.86).add(leaf.z.mul(0.28))
+    green = green.mul(mix(float(0.62), sprite.r.mul(0.75).add(0.5).mul(own), onSprig))
+  }
+  mat.maskNode = mask
+  const open = occlusion.at(positionWorld.x, positionWorld.y, height)
+  mat.aoNode = open
+  const wash = mix(float(1), reliefWash(positionWorld.x, positionWorld.y), 0.5)
+  const lit = mix(tint.xyz.mul(LEAF).mul(green), vec3(TRUNK.r, TRUNK.g, TRUNK.b), bark)
+    .mul(deep)
+    .mul(mix(float(1), open, 0.25))
+    .mul(wash)
+  const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
+  mat.colorNode = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  return mat
+}
+
+function material(occlusion: Occlusion, viewM: F) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   // Built by hand, the geometry's winding is not consistent: both faces are drawn,
   // and three turns each face's normal towards the eye.
@@ -1202,25 +1428,15 @@ function material(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const y = modelUniforms.year
   const stands = y.greaterThanEqual(years.x).and(y.lessThanEqual(years.y))
   const unfinished = y.greaterThanEqual(years.z).and(y.lessThanEqual(years.w))
-  // What a face is painted with (`SKIN`, below): a tree's is only that it is one.
+  // What a face is painted with (`SKIN`, below).
   const skin = attribute('skin', 'vec4')
   const surface = floor(skin.x.div(10))
-  const tree = surface.greaterThan(4.5).and(surface.lessThan(5.5))
-  // The country's trees grow up out of the ground with the fields they stand in
-  // (fields.ts `plotShown`), so neither they nor their shadows draw the plots on the
-  // map's plain ground before them; and the portrait (`paint`), shown before them,
-  // is drawn without them.
-  const at = positionLocal.xy.add(vec2(origin.x, origin.y))
-  const planted = select(tree, plotShown(at.x, at.y), float(1))
-  // Not standing this year, or a tree not yet come in: sunk well under the ground,
-  // where the terrain hides it.
-  const shows = stands.and(planted.greaterThan(0.01))
-  const scale = select(shows, planted, float(0))
-  const sink = select(shows, float(0), float(40))
+  // Not standing this year: sunk well under the ground, where the terrain hides it.
+  const sink = select(stands, float(0), float(40))
   mat.positionNode = vec3(
     positionLocal.x,
     positionLocal.y,
-    ground.add(up.mul(modelUniforms.grow).mul(scale)).sub(sink).mul(vex),
+    ground.add(up.mul(modelUniforms.grow)).sub(sink).mul(vex),
   )
   // Heights over the ground as built, before the model rises.
   const built = positionGeometry.z
@@ -1245,7 +1461,7 @@ function material(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   // Overhead there is no terrain to hide what is sunk.
   mat.maskNode = built
     .lessThanEqual(cut)
-    .and(shows.or(modelUniforms.overhead.lessThan(0.5)))
+    .and(stands.or(modelUniforms.overhead.lessThan(0.5)))
   const soot = select(
     unfinished.and(burnt),
     mix(float(0.8), float(0.45), smoothstep(0, part.x.max(1), built)),
@@ -1264,22 +1480,18 @@ function material(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const kind = floor(rest)
   const seed = fract(rest).div(0.9)
   const paint = select(
-    tree,
-    vec3(1),
+    surface.greaterThan(5.5),
+    vec3(coursesPaint(ground.add(built))),
     select(
-      surface.greaterThan(5.5),
-      vec3(coursesPaint(ground.add(built))),
+      surface.greaterThan(3.5),
+      ashlarPaint(seed, skin.y, skin.z),
       select(
-        surface.greaterThan(3.5),
-        ashlarPaint(seed, skin.y, skin.z),
+        surface.greaterThan(2.5),
+        vec3(roofPaint(surface, seed, skin.y, skin.z, skin.w)),
         select(
-          surface.greaterThan(2.5),
-          vec3(roofPaint(surface, seed, skin.y, skin.z, skin.w)),
-          select(
-            surface.greaterThan(0.5),
-            wallPaint(surface, kind, seed, skin.y, skin.z, skin.w, built),
-            vec3(stonePaint(surface)),
-          ),
+          surface.greaterThan(0.5),
+          wallPaint(surface, kind, seed, skin.y, skin.z, skin.w, built),
+          vec3(stonePaint(surface)),
         ),
       ),
     ),

@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { type Builder, C, type Pt, SKIN } from './builder.ts'
+import { TREE } from './trees.ts'
 import {
   beam,
   beds,
@@ -808,14 +809,9 @@ export class Frame {
   /** A tree at (u, v): a holm oak, a cypress or an umbrella pine (the builder's). */
   tree(u: number, v: number, r: number, kind: 'oak' | 'cypress' | 'pine' | 'plane', z = 0) {
     const [x, y] = this.p(u, v)
-    const col = C.tree[Math.abs(Math.floor(x * 7 + y * 13)) % C.tree.length]
-    // Built on the frame's ground and lifted, so that a tree on a terrace is as high
-    // over the ground as the terrace is, and goes with it while it is being built.
-    const from = this.b.mark()
-    if (kind === 'cypress') this.b.cypress(x, y, r, this.base, C.cypress)
-    else if (kind === 'pine') this.b.pine(x, y, r, this.base, col)
-    else this.b.oak(x, y, r, this.base, col)
-    this.b.lift(from, z)
+    // On a terrace it is as high over the ground as the terrace is.
+    const of = kind === 'cypress' ? TREE.cypress : kind === 'pine' ? TREE.pine : TREE.oak
+    this.b.tree(of, x, y, r, this.base + z)
   }
 }
 

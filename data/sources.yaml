@@ -1016,18 +1016,37 @@
   citation: Pliny the Elder, Naturalis Historia
   url: https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Pliny_the_Elder/home.html
   usedBy: >-
-    packages/engine/src/rome/ModelLayer.ts, pipeline/src/rome/furniture.ts,
-    pipeline/src/rome/fields.ts
+    packages/engine/src/rome/ModelLayer.ts, packages/engine/src/rome/trees.ts,
+    pipeline/src/rome/furniture.ts, pipeline/src/rome/fields.ts
   note: >-
     16.36: Rome roofed with shingles until the war with Pyrrhus, so with tiles in
     the window (the model's tiled roofs). For the gardens (pipeline/src/rome/fields.ts):
     15.30.1, no cherry in Italy before Lucullus "imported them from Pontus"; 16.60.1,
     cypresses used "for a long time past" for "marking the rows in vineyards", and
     clipped into hedges and figures only "nowadays"; 12.13, clipped arbours "invented
-    within the last 80 years".
-    36.121 (on ToposText): Agrippa as aedile,
-    in 33 BCE, added 700 basins: the year most of the street basins of the model of
-    Rome stand from.
+    within the last 80 years". 36.121 (on ToposText): Agrippa as aedile, in 33 BCE,
+    added 700 basins: the year most of the street basins of the model of Rome stand
+    from. The habits of the model's trees, in the English translation
+    on ToposText: 16.17, the wild pine "throwing out branches from the middle as the
+    pine does at the top"; 16.60, "two kinds of cypress: the pyramid, tapering upward
+    in a spiral", and one which "spreads its branches outward from itself"; 16.53,
+    the olive of "one stem rising from the root and a number of branches"; 17.18, the
+    cypress "throws a very small compact shadow around it"; 17.19, Cato would plant
+    olives "25 or at most 30 feet apart", 7.4–8.9 m, the rows of the model's olives
+    9 m. No size is given for any of them: the model's are illustrative.
+
+- id: pliny-younger-ep
+  kind: ancient
+  citation: Pliny the Younger, Letters (Epistulae)
+  url: https://www.gutenberg.org/cache/epub/2811/pg2811-images.html
+  edition: >-
+    the English translation of William Melmoth, revised by F. C. T. Bosanquet, on
+    Project Gutenberg (ebook 2811), which numbers the letters otherwise: 6.16 is its 65
+  usedBy: packages/engine/src/rome/trees.ts
+  note: >-
+    6.16, the cloud over Vesuvius likened to a pine tree: "it shot up to a great
+    height in the form of a very tall trunk, which spread itself out at the top into a
+    sort of branches". The shape of the model of Rome's umbrella pines.
 
 # --- modern engineering (landscape corrections) --------------------------------
 

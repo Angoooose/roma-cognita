@@ -1071,8 +1071,9 @@ is generated are kept apart:
       The Pallacinae's begin in 88 BCE, since no source shows the quarter before
       Sulla's time. When the first stood on the theatre's site is not recorded, so
       those of 133 there are our inference. Each is laid out as the city inside the
-      wall is, one or two storeys high along crooked lanes, and grows outward from the city's side (`QUARTERS` in model.ts); the lanes and
-      houses are generated, and none stands for a known street. No grid of streets
+      wall is, one or two storeys high along crooked lanes, and
+      grows outward from the city's side (`QUARTERS` in model.ts); the lanes and houses
+      are generated, and none stands for a known street. No grid of streets
       is drawn: none is attested before the late-Augustan city.
     - North of that the Campus is open turf from the Via Flaminia to the river: "a meadow
       for horses and the most suitable drill-field for the youth", where a crop was
@@ -1082,6 +1083,15 @@ is generated are kept apart:
       with no hard edge, round the basin Agrippa made of it (Digital Augustan Rome,
       Stagnum Agrippae). The Villa Publica and the voting enclosure are points, their
       plans unknown.
+  - **Trees are copies of one shape** (`trees.ts`), a crown on a trunk that each
+    tree's own numbers make a pine, holm oak, olive, fruit tree or cypress and give
+    its own size, tint and uneven boughs.
+    - **Habits from the ancient authors**: the pine bare but at its top (Pliny,
+      _Natural History_ 16.17; Pliny the Younger, _Letters_ 6.16), the cypress
+      mostly tapering and sometimes spreading (16.60), the olive of one stem and
+      many branches (16.53). Sizes are illustrative.
+    - **Three levels of detail**, picked for each 150 m tile by its scale on the
+      screen: leaves on limbs, a lumpy crown on a trunk, and from afar 20 faces.
   - No umbrella pines outside the gardens: the pine skyline that says "Rome"
     today is mostly later planting.
 - **The timeline** moves the known buildings. One not yet built, or gone, is not

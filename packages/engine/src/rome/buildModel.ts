@@ -17,7 +17,9 @@ import {
   type Stone,
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
+import { mulberry32 } from './random.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
+import { tileTrees, treeForm, type Trees } from './trees.ts'
 import { type Kept, Works } from './works.ts'
 import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from './wall.ts'
 
@@ -32,9 +34,6 @@ const BALCONIES = 0.3
  */
 const OVERHANGS = 0.14
 const OVERHANG_M = 0.75
-/** What a tree is (pipeline fields.ts `TREE`). */
-const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 }
-
 /**
  * The model of Rome's mesh, raised from what the pipeline baked (model.json and
  * model.bin): the known buildings in the forms and stones of their years, the
@@ -57,6 +56,8 @@ export interface BuiltModel {
   waterLevel: number
   /** The detail of its streets, drawn close in (street.ts). */
   street: StreetDetail
+  /** Its trees, drawn as copies of one (trees.ts). */
+  trees: Trees
 }
 
 /** A run of the mesh's index, and the box its triangles lie in: local plane metres, heights as built. */
@@ -148,7 +149,6 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   const ox = Math.round(all.reduce((s: number, p: number[]) => s + p[0], 0) / all.length)
   const oy = Math.round(all.reduce((s: number, p: number[]) => s + p[1], 0) / all.length)
   const b = new Builder(ox, oy)
-  const rand = mulberry32(31)
 
   // A building refaced or rebuilt within its years is built once for each stone and
   // each form of its design, each standing for its own years; each span of works or
@@ -455,7 +455,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     }
   }
   b.dates = ALWAYS
-  b.look = SKIN.tree * 10
+  b.look = 0
   // Trees (pipeline fields.ts `TREE`): the olives and fruit trees of the country's
   // groves and orchards, holm oaks and cypresses on its scrub and in the sacred
   // groves, and in the gardens and courtyards a mix of them, with an umbrella pine
@@ -466,21 +466,14 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       nF * FABRIC_STRIDE + (i + 1) * TREE_STRIDE,
     )
     b.dates = [from, to, 1, 0]
-    const col = C.tree[Math.floor(rand() * C.tree.length)]
-    if (kind === TREE.olive) b.olive(x, y, r, ground, C.olive)
-    else if (kind === TREE.fruit) b.fruit(x, y, r, ground, C.fruit)
-    else if (kind === TREE.oak) b.oak(x, y, r, ground, col)
-    else if (kind === TREE.cypress) b.cypress(x, y, r, ground, C.cypress)
-    else if (kind === TREE.pine) b.pine(x, y, r, ground, col)
-    else {
-      const t = rand()
-      if (t < 0.45) b.cypress(x, y, r, ground, C.cypress)
-      else if (t < 0.9) b.oak(x, y, r, ground, col)
-      else b.pine(x, y, r, ground, col)
-    }
+    b.tree(kind, x, y, r, ground)
   }
-  b.look = 0
   b.dates = ALWAYS
+  // And those the known buildings have in their grounds.
+  const forms = b.trees.map((t) => treeForm(t))
+  for (const [x, y, , , R, , Z, , , , , , from, to] of forms)
+    b.overshadow(x, y, R, Z, from, to)
+  const trees = tileTrees(forms.map(([x, y, ...rest]) => [x - ox, y - oy, ...rest]))
 
   // The model's ground reaches round the aqueducts too.
   const reach = [
@@ -512,6 +505,12 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     bounds[2] = Math.max(bounds[2], pos[i] + ox)
     bounds[3] = Math.max(bounds[3], pos[i + 1] + oy)
   }
+  for (const [x, y, , , R] of forms) {
+    bounds[0] = Math.min(bounds[0], x - R)
+    bounds[1] = Math.min(bounds[1], y - R)
+    bounds[2] = Math.max(bounds[2], x + R)
+    bounds[3] = Math.max(bounds[3], y + R)
+  }
   return {
     mesh,
     tiles,
@@ -521,6 +520,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     bounds,
     waterLevel: meta.waterLevel,
     street: street.done(),
+    trees,
   }
 }
 
@@ -630,15 +630,4 @@ function weathered(c: THREE.Color, rand: () => number) {
   const hsl = { h: 0, s: 0, l: 0 }
   out.getHSL(hsl)
   return out.setHSL(hsl.h + (rand() - 0.5) * 0.03, hsl.s * (0.7 + rand() * 0.45), hsl.l)
-}
-
-function mulberry32(seed: number) {
-  let a = seed
-  return () => {
-    a |= 0
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
 }
