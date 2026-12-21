@@ -15,7 +15,6 @@ import {
   max,
   min,
   mix,
-  mx_noise_float,
   normalize,
   select,
   smoothstep,
@@ -114,6 +113,10 @@ export const planTextures = {
 
 /** The trodden ground of the walled city. */
 const EARTH = new THREE.Color('#BCAB88')
+/** That ground swept and trodden to dust, lying damp, and where grass has come up in it. */
+const DUST = new THREE.Color('#CBBC9A')
+const DAMP = new THREE.Color('#98835F')
+const TUFTS = new THREE.Color('#8B8E5C')
 /** A road of trodden earth, paler than the worn ground it crosses. */
 const TRACK = new THREE.Color('#CDBE9C')
 /**
@@ -324,16 +327,12 @@ function planOver(
   out.assign(
     mix(out, rgb(EARTH).mul(lit), walled.mul(0.7).mul(planUniforms.meshShown).mul(plate)),
   )
-  // Close in, worn and swept unevenly: patches a few metres across, grit finer still.
   const ex = vec2(mx.sub(planUniforms.plateOrigin.x), my.sub(planUniforms.plateOrigin.y))
-  const near = float(1).sub(smoothstep(0.15, 0.6, css(pxM)))
-  const grit = walled.mul(near).mul(plate).mul(planUniforms.meshShown)
-  If(grit.greaterThan(0.01), () => {
-    const worn = mx_noise_float(ex.mul(0.23))
-      .mul(0.09)
-      .add(mx_noise_float(ex.mul(1.1)).mul(0.07))
-      .add(mx_noise_float(ex.mul(4.7)).mul(0.06))
-    out.assign(mix(out, rgb(EARTH).mul(lit).mul(float(1).add(worn)), grit.mul(0.75)))
+  const near = float(1).sub(smoothstep(0.8, 2.4, css(pxM)))
+  const worn = walled.mul(near).mul(plate).mul(planUniforms.meshShown)
+  If(worn.greaterThan(0.01), () => {
+    const past = p0.b.mul(planUniforms.streetClamp).sub(3)
+    out.assign(mix(out, troddenEarth(ex, past, css(pxM)).mul(lit), worn.mul(0.85)))
   })
 
   // Baked shadows, as the model rises, where its ground mesh does not take its real ones:
@@ -474,6 +473,32 @@ function planOver(
     mix(out, rgb(WATER).mul(0.75), line(abs(river), 1.4).mul(0.6).mul(bank).mul(tiber)),
   )
   return out
+}
+
+/**
+ * The walled city's trodden earth at `at`, metres from the plate's corner: dusty and
+ * pale beside the streets, where feet and carts keep it bare (`past`, metres from the
+ * paving), darker where it lies damp, grass coming up where nobody walks, and rough
+ * underfoot. How it lies is illustrative. Each size of roughness goes as it gets too
+ * fine to draw at `mpp`, metres per CSS pixel.
+ */
+function troddenEarth(at: THREE.Node<'vec2'>, past: F, mpp: F) {
+  const rough = (across: number, seed: number, p = at) =>
+    seededNoise(p.div(across), seed).mul(
+      float(1).sub(smoothstep(across * 0.25, across * 0.7, mpp)),
+    )
+  const trodden = float(1).sub(smoothstep(0.5, 6, past))
+  const lie = rough(17, 31).mul(0.7).add(rough(5.5, 32).mul(0.6)).toVar()
+  const earth = mix(rgb(EARTH), rgb(DAMP), smoothstep(0, 0.45, lie).mul(0.6)).toVar()
+  const dust = smoothstep(0, 0.45, lie.negate()).mul(0.6)
+  earth.assign(mix(earth, rgb(DUST), max(dust, trodden.mul(0.6))))
+  const grown = rough(11, 33).mul(0.8).add(rough(1.7, 34).mul(0.7))
+  const tufts = smoothstep(0.1, 0.4, grown).mul(float(1).sub(trodden))
+  earth.assign(mix(earth, rgb(TUFTS), tufts.mul(0.6)))
+  // Its hollows and humps, lit from the side the sun is on.
+  const humps = (p: THREE.Node<'vec2'>) => rough(2.6, 35, p).add(rough(0.9, 36, p).mul(0.5))
+  const relief = humps(at).sub(humps(at.add(vec2(LIGHT.x, LIGHT.y).mul(0.6))))
+  return earth.mul(float(1).add(relief.mul(0.3)).add(rough(0.4, 37).mul(0.12)))
 }
 
 /** The light the paving is shaded by: the smoothed ground's own slope. */

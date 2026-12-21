@@ -101,6 +101,8 @@ const GROUND_DRY_SUMMER = rgb('#939260')
 const GROUND_COLD = rgb('#7C8264')
 const GROUND_FLOODPLAIN = rgb('#738049')
 const ROCK = rgb('#8C8378')
+/** The steep banks of Rome's hills and of its wall's ditch: tufa and the earth over it. */
+const ROCK_ROME = rgb('#989365')
 const SNOW = rgb('#E9E6E0')
 
 const RIVER = rgb('#3D7A8E')
@@ -316,7 +318,7 @@ export function createTerrainMaterial(n: number) {
     smoothstep(0.35, 0.8, slope.add(rockBreak)),
     smoothstep(1700, 2600, height),
   )
-  ground = mix(ground, ROCK, rock.mul(0.85))
+  ground = mix(ground, mix(ROCK, ROCK_ROME, under), rock.mul(0.85))
   // Snow: permanent only on the highest ground, lower where the climate is cold.
   const snowLine = mix(float(3000), float(2400), b.a)
   // Its noise (±150 m × NOISE_BOUND) is only needed within reach of the snow line.

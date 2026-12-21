@@ -1083,6 +1083,11 @@ is generated are kept apart:
       with no hard edge, round the basin Agrippa made of it (Digital Augustan Rome,
       Stagnum Agrippae). The Villa Publica and the voting enclosure are points, their
       plans unknown.
+  - **The ground between the houses** (`shading.ts`): trodden earth, pale and dusty
+    beside the streets, darker where it lies damp, with grass where nobody walks. A
+    house's garden (`Builder.beds`) is beds edged by a low hedge between paths, set
+    with shrubs as the garden of the house of the Vettii was (Mau 1902). How either
+    lies is illustrative.
   - **Trees are copies of one shape** (`trees.ts`), a crown on a trunk that each
     tree's own numbers make a pine, holm oak, olive, fruit tree or cypress and give
     its own size, tint and uneven boughs.

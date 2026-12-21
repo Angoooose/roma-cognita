@@ -401,12 +401,20 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
       float(1).sub(smoothstep(spacing * 0.2, spacing * 0.55, pxM)),
     )
   }
-  /** Round spots of radius `r` on a lattice `spacing` apart, fading to their share. */
+  /**
+   * The crowns of trees of radius about `r` on a lattice `spacing` apart, each its own
+   * size and uneven round its edge, fading to their share.
+   */
   const spots = (spacing: number, r: number) => {
     const d = length(
       vec2(fract(ru.div(spacing)).sub(0.5), fract(rv.div(spacing)).sub(0.5)),
     ).mul(spacing)
-    const spot = float(1).sub(smoothstep(float(r).sub(aa), float(r).add(aa), d))
+    const tree = vec2(floor(ru.div(spacing)), floor(rv.div(spacing)))
+    const own = seededNoise(tree.mul(0.73), 62).mul(0.5 * r)
+    const edge = d.add(own).add(seededNoise(vec2(px, py).div(1.3), 63).mul(0.55 * r))
+    const spot = float(1).sub(
+      smoothstep(float(r * 0.7).sub(aa), float(r * 1.15).add(aa), edge),
+    )
     const share = (Math.PI * r * r) / (spacing * spacing)
     return mix(float(share), spot, float(1).sub(smoothstep(r * 0.4, r * 1.2, pxM)))
   }
@@ -698,7 +706,9 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
   look.assign(mix(look, ref, 0.25))
   const shade = float(0.975).add(t.mul(0.05))
   const lit = clamp(vec3(colour).div(ref), 0.5, 1.6).toVar()
-  const ground = look.mul(shade).mul(lit).toVar()
+  // Close in, the soil and the growth on it are uneven underfoot.
+  const grain = float(1).add(mottle(5, 64).mul(0.07)).add(mottle(1.2, 69).mul(0.1))
+  const ground = look.mul(shade).mul(grain).mul(lit).toVar()
 
   // Hedges and walls between plots, a metre wide; lanes of trodden earth three wide,
   // fading to a hint when narrower than a pixel or two.

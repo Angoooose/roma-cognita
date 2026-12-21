@@ -37,9 +37,9 @@ export const ROOF = {
  * generated house's front, its other walls or its tiled roof, or squared stone laid
  * in courses (the Servian Wall, wall.ts); or a stuccoed wall whose courses each stand
  * back a little from the one under it, so they show through as lines (the Tabularium's
- * Forum face).
+ * Forum face); or a house's garden, its beds and paths (`Builder.beds`).
  */
-export const SKIN = { none: 0, front: 1, wall: 2, roof: 3, ashlar: 4, courses: 6 }
+export const SKIN = { none: 0, front: 1, wall: 2, roof: 3, ashlar: 4, beds: 5, courses: 6 }
 
 /**
  * What the known buildings are faced with, as the records' sources say (model.ts
@@ -773,6 +773,29 @@ export class Builder {
       this.quad(foot[k], foot[k + 1], shoulder[k + 1], shoulder[k], base, C.mound)
       this.tri(shoulder[k], shoulder[k + 1], [x, y, h], base, C.mound)
     }
+  }
+
+  /**
+   * A garden's ground, `z` over `base`: a quad painted with beds and paths. A corner
+   * carries how far it lies along and across, metres, and both the garden's sizes in
+   * one number: the length in tenths before the point, the breadth in tenths after it.
+   */
+  beds(q: Pt[], z: number, base: number) {
+    const [W, D] = [
+      Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]),
+      Math.hypot(q[3][0] - q[0][0], q[3][1] - q[0][1]),
+    ]
+    const size = Math.round(W * 10) + Math.round(D * 10) / 1000
+    const look = this.look
+    this.look = SKIN.beds * 10
+    const [a, b, c, d] = [
+      [0, 0],
+      [W, 0],
+      [W, D],
+      [0, D],
+    ].map(([u, v], i) => [q[i][0], q[i][1], z, u, v, size])
+    this.quad(a, b, c, d, base, C.garden)
+    this.look = look
   }
 
   /** A tree (trees.ts), standing for the years being built: its kind and its size. */

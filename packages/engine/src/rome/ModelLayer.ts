@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import {
+  abs,
   Fn,
   If,
   attribute,
@@ -1197,6 +1198,54 @@ function stonePaint(surface: F) {
   )
 }
 
+/** A garden's earth, its low hedges, its plants light and dark, and its paths. */
+const BED = {
+  earth: new THREE.Color('#86704E'),
+  hedge: new THREE.Color('#4F6238'),
+  plants: [new THREE.Color('#6B7F45'), new THREE.Color('#8E9B5E')],
+  path: new THREE.Color('#C6B78F'),
+}
+
+/**
+ * A house's garden (`Builder.beds`), over `C.garden`: a path round its edge and, where
+ * there is room, two across it, with beds between them edged by a low hedge and set
+ * with shrubs, as the garden of the house of the Vettii was found to be (Mau 1902).
+ * What grows where is illustrative.
+ */
+function bedsPaint(surface: F, u: F, v: F, size: F) {
+  const col = ({ r, g, b }: THREE.Color) => vec3(r, g, b)
+  const px = fwidth(u).max(fwidth(v)).max(0.001)
+  return Fn(() => {
+    const out = vec3(1).toVar()
+    If(surface.greaterThan(4.5).and(surface.lessThan(5.5)), () => {
+      const W = floor(size).div(10)
+      const D = fract(size).mul(100)
+      const edge = min(min(u, W.sub(u)), min(v, D.sub(v)))
+      const cross = min(abs(u.sub(W.div(2))), abs(v.sub(D.div(2))))
+      const roomy = min(W, D).greaterThan(8)
+      // Metres in from the nearest path.
+      const inside = min(edge.sub(0.8), select(roomy, cross.sub(0.5), float(1e3)))
+      const p = vec3(positionGeometry.xy, 0)
+      const fine = float(1).sub(smoothstep(0.12, 0.45, px))
+      const clump = mx_noise_float(p.mul(0.9)).add(mx_noise_float(p.mul(2.7)).mul(0.6))
+      const green = mix(
+        col(BED.plants[0]),
+        col(BED.plants[1]),
+        smoothstep(-0.4, 0.4, mx_noise_float(p.mul(1.7).add(9))),
+      )
+      const grown = mix(float(0.7), smoothstep(-0.25, 0.1, clump), fine)
+      const bed = mix(col(BED.earth), green, grown)
+      const hedge = float(1).sub(
+        smoothstep(float(0.35).sub(px), float(0.35).add(px), inside),
+      )
+      const planted = mix(bed, col(BED.hedge), hedge.mul(0.8))
+      const onBed = smoothstep(px.mul(-0.7), px.mul(0.7), inside)
+      out.assign(mix(col(BED.path), planted, onBed).div(col(C.garden)))
+    })
+    return out
+  })()
+}
+
 /**
  * A stuccoed wall over courses that each stand back a little from the one under it
  * (`SKIN.courses`), as the Tabularium's Forum face: 25 courses over its 15.3 m
@@ -1483,15 +1532,19 @@ function material(occlusion: Occlusion, viewM: F) {
     surface.greaterThan(5.5),
     vec3(coursesPaint(ground.add(built))),
     select(
-      surface.greaterThan(3.5),
-      ashlarPaint(seed, skin.y, skin.z),
+      surface.greaterThan(4.5),
+      bedsPaint(surface, skin.y, skin.z, skin.w),
       select(
-        surface.greaterThan(2.5),
-        vec3(roofPaint(surface, seed, skin.y, skin.z, skin.w)),
+        surface.greaterThan(3.5),
+        ashlarPaint(seed, skin.y, skin.z),
         select(
-          surface.greaterThan(0.5),
-          wallPaint(surface, kind, seed, skin.y, skin.z, skin.w, built),
-          vec3(stonePaint(surface)),
+          surface.greaterThan(2.5),
+          vec3(roofPaint(surface, seed, skin.y, skin.z, skin.w)),
+          select(
+            surface.greaterThan(0.5),
+            wallPaint(surface, kind, seed, skin.y, skin.z, skin.w, built),
+            vec3(stonePaint(surface)),
+          ),
         ),
       ),
     ),

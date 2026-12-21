@@ -350,15 +350,11 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     const look = b.look
     // Its kind, so the walls take no shops or windows (ModelLayer `wallPaint`).
     b.look = SKIN.none * 10 + LOT.yard
-    const floor = garden ? C.garden : C.yard
-    b.quad(
-      [q[0][0], q[0][1], 0.1],
-      [q[1][0], q[1][1], 0.1],
-      [q[2][0], q[2][1], 0.1],
-      [q[3][0], q[3][1], 0.1],
-      ground,
-      floor,
-    )
+    if (garden) b.beds(q, 0.1, ground)
+    else {
+      const [p0, p1, p2, p3] = q.map(([x, y]) => [x, y, 0.1])
+      b.quad(p0, p1, p2, p3, ground, C.yard)
+    }
     const T = 0.45
     const wall = (a: Pt, c: Pt) => {
       const L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1
@@ -416,8 +412,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     if (kind === LOT.court) {
       // A house's garden: planted ground, level with its walks.
       b.look = 0
-      const [p0, p1, p2, p3] = q.map(([x, y]) => [x, y, 0.12])
-      b.quad(p0, p1, p2, p3, ground, C.garden)
+      b.beds(q, 0.12, ground)
       continue
     }
     // One building's lots share its render and its roof's weathering (`tone`).
