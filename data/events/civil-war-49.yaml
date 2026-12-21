@@ -1,0 +1,36 @@
+# The civil war of Caesar and Pompey, 49-45 BCE, which every event under
+# events/civil-war-49/ is part of.
+
+- id: civil-war-49
+  kind: war
+  names:
+    - { text: Civil war of Caesar and Pompey, lang: en, preferred: true }
+  from: 49 BCE
+  to: 45 BCE
+  parties:
+    - faction: caesarians
+      people: [caesar]
+      role: commander
+      outcome: won
+    - faction: pompeians
+      people: [pompey]
+      role: commander
+      outcome: lost
+  prominence: 1
+  sources:
+    - source: velleius
+      locator: '2.49'
+      quote: >-
+        In the consulship Lentulus and Marcellus … the civil war burst into flame.
+      supports: [from]
+    - source: velleius
+      locator: '2.56'
+      quote: >-
+        Caesar , victorious over all his enemies, returned to the city, and pardoned
+        all who had borne arms against him
+      supports: []
+  confidence: certain
+  review: needs-check
+  note: >-
+    From Caesar's entry into Italy to Munda. The end, and each side's part in it, have
+    no quoted passage yet. Pompey died in 48; his sons and lieutenants fought on.

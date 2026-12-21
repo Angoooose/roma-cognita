@@ -257,6 +257,20 @@
     Hellenistic-Republican period (330–30 BC) as well as the Roman, so it
     stands from before 133, as his seat there does.
 
+- id: ilerda
+  pleiades: '246431'
+  kind: settlement
+  location: [0.6259, 41.616]
+  names:
+    - { text: Ilerda, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 3
+  sources:
+    - { source: pleiades, locator: places/246431 }
+  confidence: certain
+  review: draft
+
 - id: massilia
   pleiades: '148127'
   kind: settlement

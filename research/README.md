@@ -160,6 +160,13 @@ downloaded:
 curl -sL -A 'Mozilla/5.0' https://topostext.org/work/144 -o strabo.html
 ```
 
+For a work in `pipeline/src/passages/works.ts` already fetched by `passages:fetch`,
+print the passage as the validator reads it, and copy from that:
+
+```bash
+npm run passages:read -w pipeline -- appian 'BC 2.35'
+```
+
 ToposText puts each work on one page with an anchor per passage, so the anchor
 gives the locator. `pipeline/src/passages/works.ts` says which page holds each
 ancient work the project cites and how its anchors map to standard locators.

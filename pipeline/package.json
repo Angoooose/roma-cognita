@@ -28,6 +28,7 @@
     "people:fetch": "node --env-file-if-exists=../.env.local --import tsx src/people/dprr.ts && node --env-file-if-exists=../.env.local --import tsx src/people/wikidata.ts",
     "people": "tsx src/people/build.ts",
     "passages:fetch": "node --env-file-if-exists=../.env.local --import tsx src/passages/fetch.ts",
+    "passages:read": "tsx src/passages/read.ts",
     "quotes:fetch": "node --env-file-if-exists=../.env.local --import tsx src/quotes.ts"
   },
   "dependencies": {

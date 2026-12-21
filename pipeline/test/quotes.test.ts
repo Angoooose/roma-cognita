@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { htmlText, quoteIn } from '../src/quotes.ts'
+import { htmlText, isBotCheck, quoteIn } from '../src/quotes.ts'
 
 const dio =
   'Bithynia with Pontus which adjoined it, Sardinia and Baetica were held to belong to the people and the senate.'
@@ -44,5 +44,16 @@ describe('htmlText', () => {
     expect(
       htmlText('<p>Caesar&rsquo;s <i>Gallic</i> War &amp; &#8220;more&#8221;</p>'),
     ).toMatch(/Caesar’s +Gallic +War & “more”/)
+  })
+})
+
+describe('a browser check', () => {
+  it('is not taken for the text', () => {
+    expect(
+      isBotCheck(
+        'One moment, please... Please wait while your request is being verified...',
+      ),
+    ).toBe(true)
+    expect(isBotCheck('In the year 180 kings began to rule in Edessa.')).toBe(false)
   })
 })

@@ -1,0 +1,153 @@
+# The people events.yaml names, by our own ids. `dprr` is the number Wikidata gives as
+# their DPRR id (property P6863, CC0), and nothing else of DPRR's is here (README.md,
+# "People"). What each did is in the events, each citing its own sources. Someone DPRR
+# has no number for, a king or a Gaul, cites a passage that names them.
+
+- id: caesar
+  names:
+    - { text: Caesar, preferred: true }
+  dprr: 1957
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1957 }
+  confidence: certain
+  review: draft
+
+- id: pompey
+  names:
+    - { text: Pompey, preferred: true }
+  dprr: 1976
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1976 }
+  confidence: certain
+  review: draft
+
+- id: antony
+  names:
+    - { text: Mark Antony, preferred: true }
+  dprr: 2392
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2392 }
+  confidence: certain
+  review: draft
+
+- id: cicero
+  names:
+    - { text: Cicero, preferred: true }
+  dprr: 2072
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2072 }
+  confidence: certain
+  review: draft
+
+- id: q-cassius-longinus
+  names:
+    - { text: Q. Cassius Longinus, preferred: true }
+  dprr: 2481
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2481 }
+  confidence: certain
+  review: draft
+
+- id: c-scribonius-curio
+  names:
+    - { text: C. Scribonius Curio, preferred: true }
+  dprr: 2443
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2443 }
+  confidence: certain
+  review: draft
+
+- id: l-domitius-ahenobarbus
+  names:
+    - { text: L. Domitius Ahenobarbus, preferred: true }
+  dprr: 2264
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2264 }
+  confidence: certain
+  review: draft
+
+- id: l-lentulus-crus
+  names:
+    - { text: L. Cornelius Lentulus Crus, preferred: true }
+  dprr: 2356
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2356 }
+  confidence: certain
+  review: draft
+
+- id: t-labienus
+  names:
+    - { text: T. Labienus, preferred: true }
+  dprr: 2292
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2292 }
+  confidence: certain
+  review: draft
+
+- id: c-trebonius
+  names:
+    - { text: C. Trebonius, preferred: true }
+  dprr: 2336
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2336 }
+  confidence: certain
+  review: draft
+
+- id: d-brutus
+  names:
+    - { text: D. Iunius Brutus Albinus, preferred: true }
+  dprr: 2489
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2489 }
+  confidence: certain
+  review: draft
+
+- id: l-afranius
+  names:
+    - { text: L. Afranius, preferred: true }
+  dprr: 2074
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2074 }
+  confidence: certain
+  review: draft
+
+- id: m-petreius
+  names:
+    - { text: M. Petreius, preferred: true }
+  dprr: 2280
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2280 }
+  confidence: certain
+  review: draft
+
+- id: p-attius-varus
+  names:
+    - { text: P. Attius Varus, preferred: true }
+  dprr: 2455
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2455 }
+  confidence: certain
+  review: draft
+
+- id: m-bibulus
+  names:
+    - { text: M. Calpurnius Bibulus, preferred: true }
+  dprr: 2272
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2272 }
+  confidence: certain
+  review: draft
+
+- id: juba-i
+  names:
+    - { text: Juba I, preferred: true }
+  sources:
+    - source: livy-per
+      locator: '110'
+      quote: >-
+        was killed with his army by Juba
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Numidia. The Periochae call him king of Mauretania, which was never his.

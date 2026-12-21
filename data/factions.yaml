@@ -1,0 +1,47 @@
+# The sides in Rome's civil wars, where both sides are Rome and no polity tells them
+# apart. Who was on which, and when, is read from the events they are in (README.md,
+# decision 28).
+
+- id: caesarians
+  names:
+    - { text: Caesarians, lang: en, preferred: true }
+  from: 49 BCE
+  to: 45 BCE
+  sources:
+    - source: velleius
+      locator: '2.49'
+      quote: >-
+        In the consulship Lentulus and Marcellus … the civil war burst into flame.
+      supports: [from]
+    - source: velleius
+      locator: '2.55'
+      quote: >-
+        the leader there of the Caesarian party
+      supports: []
+  confidence: certain
+  review: needs-check
+  note: >-
+    Drawn for the war against Pompey and his sons. The end, with Munda, has no quoted
+    passage yet, and Caesar's party outlived him.
+
+- id: pompeians
+  names:
+    - { text: Pompeians, lang: en, preferred: true }
+  from: 49 BCE
+  to: 45 BCE
+  sources:
+    - source: velleius
+      locator: '2.49'
+      quote: >-
+        In the consulship Lentulus and Marcellus … the civil war burst into flame.
+      supports: [from]
+    - source: velleius
+      locator: '2.49'
+      quote: >-
+        no offer of his was accepted by the Pompeians
+      supports: []
+  confidence: certain
+  review: needs-check
+  note: >-
+    The senate's side, named for its general as Velleius names it. The end, with Munda,
+    has no quoted passage yet.

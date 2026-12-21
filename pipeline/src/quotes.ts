@@ -222,6 +222,16 @@ async function asText(body: Buffer, type: string): Promise<string | { why: strin
   return type.includes('html') || /^\s*</.test(text) ? htmlText(text) : text
 }
 
+/**
+ * A page that asks a browser to prove itself, sent in place of the text. Kept, it would
+ * fail every quote from that text; refused, they are reported as not checked.
+ */
+export const isBotCheck = (text: string) =>
+  text.trim().length < 2000 &&
+  /request is being verified|requires JS enabled|enable JavaScript and cookies|checking your browser/i.test(
+    text,
+  )
+
 /** Downloads a text into the cache, or reads it from there, as the validator will see it. */
 async function download(url: string, refresh: boolean): Promise<string | { why: string }> {
   const file = quotedFile(url)
@@ -232,6 +242,8 @@ async function download(url: string, refresh: boolean): Promise<string | { why: 
     Buffer.from(await res.arrayBuffer()),
     res.headers.get('content-type') ?? '',
   )
+  if (typeof text === 'string' && isBotCheck(text))
+    return { why: 'the site answered with a browser check, not the text' }
   if (typeof text === 'string') {
     mkdirSync(QUOTED, { recursive: true })
     writeFileSync(file, text)
