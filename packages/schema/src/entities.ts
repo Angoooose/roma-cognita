@@ -526,6 +526,8 @@ export const PartyRoleSchema = z.enum([
   'envoy',
   /** Who did it, where no closer role fits: an assassin, the magistrate who decreed it. */
   'agent',
+  /** Whom a decision fell on, for good or ill: a king recognised, a man outlawed. */
+  'recipient',
   'victim',
 ])
 export type PartyRole = z.infer<typeof PartyRoleSchema>

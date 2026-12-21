@@ -1,0 +1,341 @@
+# 49 BCE in the west and Africa: Massilia, Ilerda, the Bagradas and the kings of
+# Mauretania.
+
+- id: siege-of-massilia
+  kind: siege
+  names:
+    - { text: Siege of Massilia, lang: en, preferred: true }
+  from: 49 BCE
+  partOf: [civil-war-49]
+  where:
+    place: massilia
+    confidence: certain
+  parties:
+    - people: [c-trebonius, d-brutus]
+      faction: caesarians
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '110'
+          quote: >-
+            left the siege of the city to his deputies Gaius Trebonius and Decimus Brutus
+          supports: [people, faction, role]
+        - source: caesar-bc
+          locator: '2.22'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            The Massilians, wearied out by misfortunes of every sort … resolved to surrender
+          supports: [outcome]
+    - people: [caesar]
+      faction: caesarians
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bc
+          locator: '1.36'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            Caesar led three legions against Massilia
+          supports: [people, faction, role]
+        - source: cassius-dio
+          locator: '41.25.3'
+          quote: >-
+            With Caesar himself, however, they made terms upon his arrival; and he at that time deprived them of their arms, ships, and money
+          supports: [people, outcome]
+    - polity: massalia
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '110'
+          quote: >-
+            The Massiliotes, which had been defeated in two naval battles, surrendered themselves to Caesar after a long siege.
+          supports: [polity, role, outcome]
+    - people: [l-domitius-ahenobarbus]
+      faction: pompeians
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bc
+          locator: '1.36'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            Domitius arrived at Massilia with his fleet, and was received into the city, and made governor of it. The chief management of the war was entrusted to him.
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '41.21.3'
+          quote: >-
+            the Massaliots were defeated in a naval battle by Brutus … although they had Domitius as an ally
+          supports: [people, role]
+        - source: caesar-bc
+          locator: '2.22'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            resolved to surrender now without dissimulation. But a few days before, Lucius Domitius, having discovered the intention of the Massilians … put out to sea.
+          supports: [outcome]
+        - source: caesar-bc
+          locator: '2.3'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            Lucius Nasidius, being sent by Cneius Pompey with a fleet of sixteen sail … to the assistance of Lucius Domitius and the Massilians
+          supports: [people, faction]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '41.43.1'
+      quote: >-
+        The ensuing year … The people of the city had chosen as consuls Caesar and Publius Servius
+      supports: [from]
+    - source: caesar-bc
+      locator: '1.36'
+      url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+      quote: >-
+        Caesar led three legions against Massilia … and left Caius Trebonius his lieutenant, to invest the city.
+      supports: [where]
+    - source: cassius-dio
+      locator: '41.19.1'
+      quote: >-
+        Now the Massaliots , alone of the peoples living in Gaul, did not cooperate with Caesar , and did not receive him into their city
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Begun before Caesar left for Spain and ended by surrender on his way back. Massilia declared itself neutral (Caesar, BC 1.35; Dio 41.19; Velleius 2.50) but took in Domitius and fought on his side. Domitius got away by sea before the surrender, on learning the city meant to give in (Caesar, BC 2.22), or sent out secretly by the Massilians during a truce (Dio 41.25.2). The detail is largely from Caesar, a party to the war.
+
+- id: battle-of-ilerda
+  kind: battle
+  names:
+    - { text: Battle of Ilerda, lang: en, preferred: true }
+  from: 49 BCE
+  partOf: [civil-war-49]
+  after: [siege-of-massilia]
+  where:
+    near: ilerda
+    confidence: certain
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '110'
+          quote: >-
+            went to Hispania , where he accepted the surrender of Lucius Afranius and Marcus Petreius
+          supports: [people, outcome]
+        - source: caesar-bc
+          locator: '1.41'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            the next day set off in person for Ilerda, with all his forces drawn up in three lines
+          supports: [people, faction, role]
+    - people: [l-afranius, m-petreius]
+      faction: pompeians
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '110'
+          quote: >-
+            he accepted the surrender of Lucius Afranius and Marcus Petreius , deputies of Pompey , and seven legions at Ilerda
+          supports: [people, faction, outcome]
+        - source: cassius-dio
+          locator: '41.20.1'
+          quote: >-
+            Afranius and Petreius at this time had charge of affairs in the vicinity of the Iberus … they had gathered their forces at Ilerda and there awaited the invaders.
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '41.43.1'
+      quote: >-
+        The ensuing year … The people of the city had chosen as consuls Caesar and Publius Servius
+      supports: [from]
+    - source: caesar-bc
+      locator: '1.38'
+      url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+      quote: >-
+        They resolved by joint consent to carry on the war in the vicinity of Ilerda
+      supports: [where]
+    - source: appian
+      locator: 'BC 2.42'
+      quote: >-
+        had an indecisive engagement with them near the town of Ilerda
+      supports: [where]
+    - source: livy-per
+      locator: '110'
+      quote: >-
+        seven legions at Ilerda . He let them all go unharmed.
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    A campaign of manoeuvre and blockade ending in capitulation, not a single battle. It opened around Ilerda; Afranius and Petreius then withdrew towards the Ebro, were cut off from water and gave up (Dio 41.22; Caesar, BC 1.61; for the water, Appian, BC 2.43). Caesar gives no day for the surrender. Gaius Fabius began the campaign for Caesar before he arrived (Caesar, BC 1.37–40).
+
+- id: battle-of-the-bagradas
+  kind: battle
+  names:
+    - { text: Battle of the Bagradas, lang: en, preferred: true }
+  from: 49 BCE
+  partOf: [civil-war-49]
+  after: [battle-of-ilerda]
+  where:
+    near: utica
+    confidence: probable
+    note: >-
+      By the river Bagradas, inland of Curio's camp by Utica; the field itself is not
+      fixed.
+  parties:
+    - people: [c-scribonius-curio]
+      faction: caesarians
+      role: attacker
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 2.45'
+          quote: >-
+            Curio believed this report and about the third hour of a hot summer day led the greater part of his army against Saburra
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 2.45'
+          quote: >-
+            Curio perished fighting bravely, together with all his men
+          supports: [outcome]
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            the death of Gaius Curio , the leader there of the Caesarian party
+          supports: [people, faction]
+    - people: [juba-i]
+      faction: pompeians
+      polity: numidia
+      role: defender
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '41.41.3'
+          quote: >-
+            Juba , however, the son of Hiempsal and king of the Numidians , preferred the cause of Pompey
+          supports: [people, polity, faction]
+        - source: appian
+          locator: 'BC 2.45'
+          quote: >-
+            Curio … led the greater part of his army against Saburra … He found the river in possession of Saburra and of the king himself.
+          supports: [people, role]
+        - source: livy-per
+          locator: '110'
+          quote: >-
+            Gaius Curio , Caesar 's deputy in Africa, fought successfully against Varus , the leader of the Pompeian faction, but was killed with his army by Juba
+          supports: [people, outcome]
+    - people: [saburra]
+      polity: numidia
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bc
+          locator: '2.38'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            Juba had stayed behind in his own kingdom … Sabura, his commander-in-chief, who had been sent with a small force, was drawing near to Utica
+          supports: [people, polity, role]
+        - source: caesar-bc
+          locator: '2.41'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            Sabura gave his men the signal, marshalled his army … the whole field was surrounded by the enemy's cavalry
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '41.43.1'
+      quote: >-
+        The ensuing year … The people of the city had chosen as consuls Caesar and Publius Servius
+      supports: [from]
+    - source: appian
+      locator: 'BC 2.45'
+      quote: >-
+        not one returning to Utica after Pollio . Such was the result of the battle at the river Bagradas .
+      supports: [where]
+    - source: caesar-bc
+      locator: '2.37'
+      url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+      quote: >-
+        Caesar's success in Spain was announced in Africa by messages and letters.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Curio was killed and his army destroyed. He took the force ahead of him for a small detachment under Juba's general Saburra. Caesar (BC 2.40-42) gives the fighting to Saburra, with the king following behind; Appian (BC 2.45) finds the king at the river with him, and Dio (41.42.4) has Juba appear and overwhelm them.
+
+- id: recognition-of-bogud-and-bocchus
+  kind: decree
+  names:
+    - { text: Recognition of Bogud and Bocchus as kings, lang: en, preferred: true }
+  from: 49 BCE
+  partOf: [civil-war-49]
+  after: [battle-of-the-bagradas]
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '41.42.7'
+          quote: >-
+            by Caesar and those in the city he was called to account and declared an enemy, while Bocchus and Bogud were named kings
+          supports: [people, faction, role]
+    - polity: mauretania-bogud
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '41.42.7'
+          quote: >-
+            Bocchus and Bogud were named kings
+          supports: [polity]
+        - source: pliny-nh
+          locator: '5.19'
+          quote: >-
+            the further Mauritania being called the “land of Bogud ,”
+          supports: [polity]
+    - polity: mauretania
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '41.42.7'
+          quote: >-
+            Bocchus and Bogud were named kings, because they were hostile to him.
+          supports: [polity]
+        - source: bridoux-2020
+          locator: 'ch. 1, ¶99'
+          url: https://books.openedition.org/efr/31990
+          quote: >-
+            Bogud règne sur la Maurétanie occidentale, Bocchus II sur la Maurétanie orientale.
+          supports: [polity]
+    - people: [juba-i]
+      polity: numidia
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '41.42.7'
+          quote: >-
+            by Caesar and those in the city he was called to account and declared an enemy
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '41.41.3'
+          quote: >-
+            Juba , however, the son of Hiempsal and king of the Numidians
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '41.43.1'
+      quote: >-
+        The ensuing year … The people of the city had chosen as consuls Caesar and Publius Servius
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio 41.42.7 alone, told after Curio's death and before the next year opens. Caesar's
+    side named Bocchus and Bogud kings and declared Juba, their enemy, Rome's; Pompey's
+    side in Macedonia had honoured Juba as king. No month and no formal act is described.

@@ -8587,6 +8587,7 @@
   relation: client
   from: 49 BCE
   to: 39 BCE
+  startedBy: [recognition-of-bogud-and-bocchus]
   sources:
     - source: cassius-dio
       locator: '41.42.7–43.1'
@@ -9221,6 +9222,7 @@
   relation: allied
   from: 49 BCE
   to: after 27 BCE
+  startedBy: [siege-of-massilia]
   sources:
     - source: strabo
       locator: '4.1.5'

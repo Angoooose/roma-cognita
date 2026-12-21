@@ -151,3 +151,24 @@
   review: draft
   note: >-
     King of Numidia. The Periochae call him king of Mauretania, which was never his.
+
+- id: saburra
+  names:
+    - { text: Saburra, preferred: true }
+    - { text: Sabura }
+  sources:
+    - source: caesar-bc
+      locator: '2.38'
+      url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+      quote: >-
+        Sabura, his commander-in-chief
+      supports: []
+    - source: appian
+      locator: 'BC 2.45'
+      quote: >-
+        Saburra, his general
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Juba I's general.
