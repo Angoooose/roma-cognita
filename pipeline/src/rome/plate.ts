@@ -18,7 +18,8 @@
  * plate-0: R the model's shadow on the board (model.ts), G signed distance to the
  * Forum's square (negative inside), B distance to the nearest
  * street or road, A what it is: 255 a street, 223 a generated main street, 191 a
- * street drawn lighter, 127 a road, 63 a road drawn lighter, 31 a road of earth.
+ * street of less certain line, 127 a road, 63 a road of less certain line, 31 a road
+ * of earth.
  * plate-1: R signed distance to the circuit, G signed distance to the river, B the
  * distance to the hull of the circuit and everything on the plan, out to
  * REACH_CLAMP_M, for the board's edge; A signed distance to the edge of a block of

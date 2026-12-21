@@ -27,7 +27,7 @@
  *
  * Between stops a street takes the easiest way over the ground, as the streets of
  * the valleys did, keeping off the monuments; or, where the finds lie on one line,
- * runs straight. Every line here is drawn lighter than a surveyed one. The finds are
+ * runs straight. Every line here is marked less certain than a surveyed one. The finds are
  * SITAR's (CC BY-SA 4.0); which streets there were and where they ran is Platner &
  * Ashby's, checked against Digital Augustan Rome.
  */

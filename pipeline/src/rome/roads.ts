@@ -34,7 +34,7 @@ export interface Road {
   id: string
   /**
    * Its line is fixed by a reconstruction, a survey or the sources along its whole
-   * length on the board; otherwise drawn lighter.
+   * length on the board; otherwise marked less certain.
    */
   known: boolean
   /** Drawn as trodden earth: no paving of the period is known on it. */

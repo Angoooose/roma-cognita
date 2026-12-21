@@ -1083,8 +1083,10 @@ is generated are kept apart:
       with no hard edge, round the basin Agrippa made of it (Digital Augustan Rome,
       Stagnum Agrippae). The Villa Publica and the voting enclosure are points, their
       plans unknown.
-  - **The ground between the houses** (`shading.ts`): trodden earth, pale and dusty
-    beside the streets, darker where it lies damp, with grass where nobody walks. A
+  - **The ground between the houses** (`shading.ts`): trodden earth, varying only a
+    little so it stays quieter than the houses, with thin grass where nobody walks.
+    The generated lanes are worn along it, pale and packed (`lanes.ts`, from the
+    lines in model.json). A
     house's garden (`Builder.beds`) is beds edged by a low hedge between paths, set
     with shrubs as the garden of the house of the Vettii was (Mau 1902). How either
     lies is illustrative.
@@ -1213,7 +1215,8 @@ illustrative. The lanes are trodden earth. The streets are:
   points the sources fix (gates, street corners, the temples they passed), and
   between them the cheapest path over the ground, off the monuments and the
   river, so a street keeps to its valley and climbs a hill across the slope.
-  They are drawn lighter, as the traced streets are. Digital Augustan Rome's
+  They are paved as the surveyed streets are; the plate marks them, and the traced
+  streets, as less certain (`plate.ts`). Digital Augustan Rome's
   plan of 14 CE is read for which streets there were and roughly where; since it
   carries no licence, none of its drawing is copied;
 - the 110 excavated pieces of street that belong to no recorded street, kept in

@@ -18,6 +18,7 @@ import {
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
 import { mulberry32 } from './random.ts'
+import { laneField, type LaneField } from './lanes.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { tileTrees, treeForm, type Trees } from './trees.ts'
 import { type Kept, Works } from './works.ts'
@@ -58,6 +59,8 @@ export interface BuiltModel {
   street: StreetDetail
   /** Its trees, drawn as copies of one (trees.ts). */
   trees: Trees
+  /** Where its lanes run (lanes.ts). */
+  lanes: LaneField
 }
 
 /** A run of the mesh's index, and the box its triangles lie in: local plane metres, heights as built. */
@@ -516,6 +519,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     waterLevel: meta.waterLevel,
     street: street.done(),
     trees,
+    lanes: laneField(meta.streets?.local ?? []),
   }
 }
 

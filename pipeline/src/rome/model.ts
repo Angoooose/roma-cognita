@@ -2856,7 +2856,8 @@ export function bakeModel(m: ModelInput) {
       })),
       // The main streets' raised walks and the basins at their corners (furniture.ts).
       furniture,
-      // The generated streets, for reference: the main streets and the local ones.
+      // The generated streets: the main ones, for reference, and the local ones, which
+      // the engine wears into the ground (engine lanes.ts).
       streets: {
         main: city.mains.map((l) => l.map(([x, y]) => [round(x), round(y)])),
         local: city.locals.map((l) => l.map(([x, y]) => [round(x), round(y)])),

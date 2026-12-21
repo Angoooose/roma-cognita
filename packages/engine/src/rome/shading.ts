@@ -29,6 +29,7 @@ import {
 // shader is built, by when both are loaded.
 import { groundStanding, plotShown } from './fields.ts'
 import { C } from './builder.ts'
+import { LANE_CLAMP_M, LANE_TEXEL_M, type LaneField } from './lanes.ts'
 import { seededNoise } from '../terrain/noise.ts'
 
 /**
@@ -61,6 +62,9 @@ export const planUniforms = {
   plateClamps: uniform(new THREE.Vector4(12, 48, 16, 1400)),
   /** The street field's clamp, metres. */
   streetClamp: uniform(12),
+  /** The lanes' field (lanes.ts): its south-west corner, plane metres, and its size in metres. */
+  laneOrigin: uniform(new THREE.Vector2(0, 0)),
+  laneSize: uniform(new THREE.Vector2(1, 1)),
   /** The Forum's square: its field's clamp, metres (0 until loaded), and its length's direction. */
   squareClamp: uniform(0),
   squareAxis: uniform(new THREE.Vector2(1, 0)),
@@ -109,11 +113,23 @@ export const planTextures = {
     texture(blank([0, 0, 255, 255])),
   ],
   ground: texture(blank([0, 0, 0, 255])),
+  lanes: texture(blank([255, 255, 255, 255])),
+}
+
+/** Takes up the model's lanes, once it is built (ModelLayer `load`). */
+export function setLanes({ data, x0, y0, nx, ny }: LaneField) {
+  const t = new THREE.DataTexture(data, nx, ny, THREE.RedFormat)
+  t.minFilter = t.magFilter = THREE.LinearFilter
+  t.needsUpdate = true
+  planTextures.lanes.value = t
+  planUniforms.laneOrigin.value.set(x0, y0)
+  planUniforms.laneSize.value.set(nx * LANE_TEXEL_M, ny * LANE_TEXEL_M)
 }
 
 /** The trodden ground of the walled city. */
 const EARTH = new THREE.Color('#BCAB88')
-/** That ground swept and trodden to dust, lying damp, and where grass has come up in it. */
+/** That ground packed hard along a lane, swept and trodden to dust, lying damp, and where grass has come up in it. */
+const LANE = new THREE.Color('#C9B997')
 const DUST = new THREE.Color('#CBBC9A')
 const DAMP = new THREE.Color('#98835F')
 const TUFTS = new THREE.Color('#8B8E5C')
@@ -328,11 +344,13 @@ function planOver(
     mix(out, rgb(EARTH).mul(lit), walled.mul(0.7).mul(planUniforms.meshShown).mul(plate)),
   )
   const ex = vec2(mx.sub(planUniforms.plateOrigin.x), my.sub(planUniforms.plateOrigin.y))
-  const near = float(1).sub(smoothstep(0.8, 2.4, css(pxM)))
+  const near = float(1).sub(smoothstep(1.2, 3, css(pxM)))
   const worn = walled.mul(near).mul(plate).mul(planUniforms.meshShown)
   If(worn.greaterThan(0.01), () => {
     const past = p0.b.mul(planUniforms.streetClamp).sub(3)
-    out.assign(mix(out, troddenEarth(ex, past, css(pxM)).mul(lit), worn.mul(0.85)))
+    const at = vec2(mx, my).sub(planUniforms.laneOrigin).div(planUniforms.laneSize)
+    const lane = texture(planTextures.lanes, at).level(float(0)).r.mul(LANE_CLAMP_M)
+    out.assign(mix(out, troddenEarth(ex, past, lane, css(pxM)).mul(lit), worn.mul(0.85)))
   })
 
   // Baked shadows, as the model rises, where its ground mesh does not take its real ones:
@@ -476,29 +494,33 @@ function planOver(
 }
 
 /**
- * The walled city's trodden earth at `at`, metres from the plate's corner: dusty and
- * pale beside the streets, where feet and carts keep it bare (`past`, metres from the
- * paving), darker where it lies damp, grass coming up where nobody walks, and rough
- * underfoot. How it lies is illustrative. Each size of roughness goes as it gets too
- * fine to draw at `mpp`, metres per CSS pixel.
+ * The walled city's trodden earth at `at`, metres from the plate's corner. The lanes
+ * (`lane`, metres from the middle of the nearest) are packed hard, pale and even, most
+ * of all down the middle, and the edges of the paved streets are dusty (`past`, metres
+ * from the paving). Off them it varies only a little, damp here and dry there, with
+ * thin grass where nobody walks: the ground under a city, quieter than its houses. How
+ * it lies is illustrative. Each size of roughness goes as it gets too fine to draw at
+ * `mpp`, metres per CSS pixel.
  */
-function troddenEarth(at: THREE.Node<'vec2'>, past: F, mpp: F) {
-  const rough = (across: number, seed: number, p = at) =>
-    seededNoise(p.div(across), seed).mul(
+function troddenEarth(at: THREE.Node<'vec2'>, past: F, lane: F, mpp: F) {
+  const rough = (across: number, seed: number) =>
+    seededNoise(at.div(across), seed).mul(
       float(1).sub(smoothstep(across * 0.25, across * 0.7, mpp)),
     )
-  const trodden = float(1).sub(smoothstep(0.5, 6, past))
-  const lie = rough(17, 31).mul(0.7).add(rough(5.5, 32).mul(0.6)).toVar()
-  const earth = mix(rgb(EARTH), rgb(DAMP), smoothstep(0, 0.45, lie).mul(0.6)).toVar()
-  const dust = smoothstep(0, 0.45, lie.negate()).mul(0.6)
-  earth.assign(mix(earth, rgb(DUST), max(dust, trodden.mul(0.6))))
-  const grown = rough(11, 33).mul(0.8).add(rough(1.7, 34).mul(0.7))
-  const tufts = smoothstep(0.1, 0.4, grown).mul(float(1).sub(trodden))
-  earth.assign(mix(earth, rgb(TUFTS), tufts.mul(0.6)))
-  // Its hollows and humps, lit from the side the sun is on.
-  const humps = (p: THREE.Node<'vec2'>) => rough(2.6, 35, p).add(rough(0.9, 36, p).mul(0.5))
-  const relief = humps(at).sub(humps(at.add(vec2(LIGHT.x, LIGHT.y).mul(0.6))))
-  return earth.mul(float(1).add(relief.mul(0.3)).add(rough(0.4, 37).mul(0.12)))
+  const packed = float(1).sub(smoothstep(1.4, 2.6, lane))
+  const lie = rough(9, 31).mul(0.6).add(rough(3.1, 32).mul(0.6)).toVar()
+  const earth = mix(rgb(EARTH), rgb(DAMP), smoothstep(-0.1, 0.5, lie).mul(0.22)).toVar()
+  const dusty = float(1).sub(smoothstep(0, 4, past))
+  earth.assign(mix(earth, rgb(DUST), dusty.mul(0.4)))
+  const unwalked = smoothstep(6, 11, min(lane, past))
+  const tufts = smoothstep(0, 0.45, rough(7, 33).mul(0.7).add(rough(1.7, 34).mul(0.6)))
+  earth.assign(mix(earth, rgb(TUFTS), tufts.mul(unwalked).mul(0.28)))
+  const grit = float(1).add(rough(1.1, 35).mul(0.05)).add(rough(0.4, 37).mul(0.06))
+  const middle = float(1)
+    .sub(smoothstep(0, 1.6, lane))
+    .mul(0.04)
+  earth.assign(mix(earth, rgb(LANE).mul(middle.add(1)), packed.mul(0.8)))
+  return earth.mul(grit)
 }
 
 /** The light the paving is shaded by: the smoothed ground's own slope. */

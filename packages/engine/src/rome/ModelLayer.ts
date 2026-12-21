@@ -47,6 +47,7 @@ import {
   planUniforms,
   plateMask,
   reliefWash,
+  setLanes,
 } from './shading.ts'
 import { C, STONE } from './builder.ts'
 import { BOX_STRIDE, ON_GROUND, type StreetDetail } from './street.ts'
@@ -378,6 +379,7 @@ export class ModelLayer {
     this.buildings = geometry
     this.buildStreet(built.street, this.occlusion, [ox, oy])
     this.buildTrees(built.trees, this.occlusion, [ox, oy])
+    setLanes(built.lanes)
 
     this.extent = built.extent
     this.bounds = built.bounds

@@ -5,9 +5,9 @@
  * - **City streets** are the lines data/geometry/rome.geojson holds for each street
  *   and road record. Those traced along a modern street (TRACED) are cut to what
  *   lies inside the walls, since Platner & Ashby's identification is of the street
- *   within the city, and drawn lighter.
+ *   within the city, and marked less certain.
  * - **Streets drawn from the evidence** (routes.ts) run through the finds and the
- *   points the sources fix, and over the easiest ground between them; drawn lighter.
+ *   points the sources fix, and over the easiest ground between them; marked so too.
  * - **Consular roads** (roads.ts) run from the gate each left by, or the bridge it
  *   crossed on, through SITAR's reconstructions of their course and the finds and
  *   points the sources fix, and on along Itiner-e's line (build/roads, the map's own
@@ -31,7 +31,7 @@ export interface StreetLine {
   pts: Pt[]
   /** A road (wider) rather than a street. */
   road: boolean
-  /** Surveyed, or on a line the sources fix; otherwise drawn lighter. */
+  /** Surveyed, or on a line the sources fix; otherwise marked less certain. */
   known: boolean
   /** Trodden earth, not paved. */
   earth?: boolean
@@ -39,7 +39,7 @@ export interface StreetLine {
 
 /**
  * Streets traced along the modern street Platner & Ashby identify them with: the
- * modern line only approximates the ancient one, so they are drawn lighter.
+ * modern line only approximates the ancient one, so they are marked less certain.
  */
 export const TRACED = new Set([
   'alta-semita',
