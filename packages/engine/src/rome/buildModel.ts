@@ -340,10 +340,17 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       yard(q, h, ground, kind === LOT.garden)
       continue
     }
+    if (kind === LOT.court) {
+      // A house's garden: planted ground, level with its walks.
+      b.look = 0
+      const [p0, p1, p2, p3] = q.map(([x, y]) => [x, y, 0.12])
+      b.quad(p0, p1, p2, p3, ground, C.garden)
+      continue
+    }
     // One building's lots share its render and its roof's weathering (`tone`).
     const own = mulberry32(Math.floor(tone * 1000) + 7)
     const wall =
-      kind === LOT.house
+      kind === LOT.house || kind === LOT.wing || kind === LOT.walk
         ? shade(C.house, 0.03, own)
         : kind === LOT.warehouse
           ? shade(C.warehouse, 0.03, own)
@@ -351,6 +358,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     const tiles = roof === ROOF.flat ? shade(C.terrace, 0.04, own) : weathered(C.roof, own)
     // The lot's kind and its building's seed for its doors and windows, for the shader.
     b.look = kind + Math.floor(tone * 900) / 1000
+    if (kind === LOT.walk) {
+      b.walk(q, h, ground, wall, tiles, STONE.stucco.face)
+      continue
+    }
     b.lot(q, h, ground, wall, tiles, roof)
     // Balconies over the street on the taller flats, a building's all at one height;
     // they and their neighbours' differ, as private additions do. Which has one is generated.

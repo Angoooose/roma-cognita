@@ -887,20 +887,27 @@ is generated are kept apart:
       the courtyard blocks of the Marble Plan. How the inside of a Republican
       block was used is not recorded; this is inference from how rooms were lit,
       the Marble Plan two centuries on, and Pompeii.
-    - **Atrium houses** stand in the quarters of the rich and now and then on the
-      hills: ranges round an atrium roofed and falling inward to its opening, a
-      quarter to a third of the atrium's width (Vitruvius 6.3.6), not an open
-      court, a garden behind.
+    - **Great houses** (`greatHouse`) stand on the Palatine, among the flats of the
+      rich quarters and now and then on the hills. Their plots are placed first,
+      whole rectangles 15–23 m wide and 22–38 m deep wherever one fits behind a
+      street, and the other plots take the frontage between them: cut back from a
+      ragged block, a plot is seldom deep enough for a house. Each is laid out as
+      the houses of Pompeii are: a two-storey range on the street; an atrium, up to
+      half as long again as it is wide, its roof falling inward to an opening about
+      a third of its width (Vitruvius 6.3.3–6), between lower wings of rooms; the
+      range of the tablinum; and, where the plot is deep enough, a garden with a
+      colonnaded walk on three sides, its columns about as high as the walk is wide
+      (6.3.7). A shallower plot has a small garden or none, and a house on a small
+      plot is one plain building with a yard. A great house stands on one level, a
+      terrace on sloping ground. The sizes are inferred from Pompeii and the blocks.
     - **The ground behind the frontages is built over too** (`infill`): back rooms
       and workshops of one to three storeys, each in the largest rectangle that
       fits and beside a light-well, until only the quarter's share of a block is
       open (8% in the crowded valleys, 12% on the hills, 20% among the rich). The
       shares are inferred: Rome was so short of ground that it built upward
       (Vitruvius 2.8.17). The Palatine's top keeps its open ground.
-    - Behind a great house with 13 m of plot to spare, its garden is a peristyle:
-      a roofed walk on each side, falling inward.
-    - A tree stands only in open ground of 150 m² or more: a light-well is not a
-      garden, and the people of Rome grew "images of gardens" in their windows
+    - A tree stands only in a great house's garden or open ground of 150 m² or
+      more: a light-well is not a garden, and the people of Rome grew "images of gardens" in their windows
       (Pliny, _Natural History_ 19.59).
   - **Buildings, not lots.** A run of one to five neighbouring lots of flats along
     a street is one building, as the blocks of flats on the Marble Plan take
@@ -931,8 +938,9 @@ is generated are kept apart:
   - The monuments, the Forum, and ground too steep or wet are kept clear; so are
     the Capitol's summits and the Asylum, sacred ground where nobody lived (Livy
     6.20.13), and the Forum Boarium, the cattle market.
-  - About 23,000 lots in all, some 6,400 of them behind the frontages. The regional catalogues of the 4th century CE
-    count some 46,000 blocks of flats and 1,790 houses in the imperial city.
+  - About 25,000 lots in all, some 6,400 of them behind the frontages; a great house
+    is seven to a dozen, one to each part. The regional catalogues of the 4th century
+    CE count some 46,000 blocks of flats and 1,790 houses in the imperial city.
   - **The suburb on the country's plots.** A thinner suburb lines the roads out
     of the gates. A suburban building takes a plot of the fields (fields.ts
     `plotAt`): its front at the plot's road end, the rest left to its crop, so

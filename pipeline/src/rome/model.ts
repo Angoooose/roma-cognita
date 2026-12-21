@@ -32,7 +32,7 @@ import sharp from 'sharp'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { excavatedPieces, type StreetLine } from './streets.ts'
-import { layCity, LOT_KIND, ROOF } from './city.ts'
+import { HOUSE_TERRACE_M, layCity, LOT_KIND, ROOF } from './city.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
 import { type Course, STEP_M } from './servian.ts'
@@ -338,6 +338,8 @@ const SHADOW = { dx: 0.707, dy: -0.707, vex: 1.5 }
  * (city.ts `Lot.tone`), shared by the lots of one building, and the first year it stands.
  */
 const FABRIC_STRIDE = 15
+/** The kinds of lot that are open ground, not buildings. */
+const OPEN_GROUND = new Set<number>([LOT_KIND.yard, LOT_KIND.garden, LOT_KIND.court])
 /** The quarters the texts call crowded, wherever their ground lies (city.ts). */
 const CROWDED_QUARTERS = ['subura', 'velabrum']
 /** The quarters where atrium houses gather among the flats (city.ts). */
@@ -2035,17 +2037,23 @@ export function bakeModel(m: ModelInput) {
     tone: number,
     from?: number,
     to = Infinity,
+    whole?: Pt[],
   ) => {
     if (kind !== LOT_KIND.yard && kind !== LOT_KIND.garden) lots.add(pts.slice(0, 4))
+    // A great house's parts stand on one terrace, level with its highest corner, and
+    // come and go together; the terrace's walls run `HOUSE_TERRACE_M` down.
+    const site = whole ?? pts
+    const grounds = site.map((c) => at(c[0], c[1]))
+    const lowest = Math.min(...grounds)
     fabric.push(
       ...pts.slice(0, 4).flatMap(([x, y]) => [round(x), round(y)]),
       round(h),
-      round(Math.min(...pts.map((c) => at(c[0], c[1])))),
-      Math.min(until(pts), to),
+      round(whole ? Math.min(Math.max(...grounds), lowest + HOUSE_TERRACE_M) : lowest),
+      Math.min(until(site), to),
       kind,
       roof,
       Math.round(tone * 1000) / 1000,
-      from ?? since(pts, kind),
+      from ?? since(site, whole ? LOT_KIND.house : kind),
     )
   }
 
@@ -2076,7 +2084,8 @@ export function bakeModel(m: ModelInput) {
   // The city is laid out round the Forum proper, then cleared off the Comitium, so
   // the ground kept open there does not reshuffle the streets across the city.
   for (const l of city.lots)
-    if (!l.pts.some((q) => isOpen(q))) lot(l.pts, l.h, l.kind, l.roof, l.tone)
+    if (!(l.whole ?? l.pts).some((q) => isOpen(q)))
+      lot(l.pts, l.h, l.kind, l.roof, l.tone, undefined, undefined, l.whole)
   // A garden's tree stands as long as its house: a monument that takes the house's
   // site takes its garden too.
   for (const q of city.gardens)
@@ -2657,7 +2666,7 @@ export function bakeModel(m: ModelInput) {
   for (let i = 0; i < fabric.length; i += FABRIC_STRIDE) {
     if (fabric[i + 10] < WINDOW[1] || fabric[i + 14] > WINDOW[0]) continue
     // A yard's or garden's low wall casts no shadow worth baking.
-    if (fabric[i + 11] >= LOT_KIND.yard) continue
+    if (OPEN_GROUND.has(fabric[i + 11])) continue
     const f = fabric.slice(i, i + 8)
     cast(
       [0, 2, 4, 6].map((k) => [f[k], f[k + 1]] as Pt),

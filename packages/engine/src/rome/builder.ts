@@ -18,6 +18,9 @@ export const LOT = {
   yard: 4,
   garden: 5,
   back: 6,
+  wing: 7,
+  walk: 8,
+  court: 9,
 }
 export const ROOF = { along: 0, across: 1, flat: 2, lean: 3 }
 
@@ -969,6 +972,62 @@ export class Builder {
     } finally {
       this.look = 0
     }
+  }
+
+  /**
+   * A colonnaded walk round a garden, corners as a lot's: a wall along its front, open
+   * columns along its back, and a roof falling from the one to the other. `h` is the
+   * columns' height, near the walk's width (Vitruvius 6.3.7).
+   */
+  walk(
+    q: Pt[],
+    h: number,
+    base: number,
+    wall: THREE.Color,
+    tiles: THREE.Color,
+    col: THREE.Color,
+  ) {
+    const [f0, f1, b1, b0] = q
+    const kind = this.look
+    const L = Math.hypot(f1[0] - f0[0], f1[1] - f0[1]) || 1
+    // Square to its wall, since its ends may be mitred into the next walk's.
+    const deep =
+      Math.abs((b0[0] - f0[0]) * (f1[1] - f0[1]) - (b0[1] - f0[1]) * (f1[0] - f0[0])) / L
+    const top = h + 0.3 * deep
+    const at = (p: Pt, z: number) => [p[0], p[1], z]
+    this.look = 0
+    this.quad(at(f0, -4), at(f1, -4), at(f1, top), at(f0, top), base, wall)
+    this.quad(at(f1, 0), at(f0, 0), at(f0, top), at(f1, top), base, wall)
+    // Its floor's edge and ends, where the terrace stands over lower ground.
+    this.quad(at(f1, -4), at(b1, -4), at(b1, 0.15), at(f1, 0.15), base, wall)
+    this.quad(at(b0, -4), at(f0, -4), at(f0, 0.15), at(b0, 0.15), base, wall)
+    this.quad(at(f0, 0.15), at(f1, 0.15), at(b1, 0.15), at(b0, 0.15), base, C.terrace)
+    // The architrave the columns carry, seen from the garden.
+    this.quad(at(b1, h - 0.35), at(b0, h - 0.35), at(b0, h), at(b1, h), base, wall)
+    this.look = SKIN.roof * 10 + kind
+    this.quad(
+      [f0[0], f0[1], top, 0, 0, deep],
+      [f1[0], f1[1], top, L, 0, deep],
+      [b1[0], b1[1], h, L, deep, deep],
+      [b0[0], b0[1], h, 0, deep, deep],
+      base,
+      tiles,
+    )
+    this.look = 0
+    const n = Math.max(1, Math.round(Math.hypot(b1[0] - b0[0], b1[1] - b0[1]) / 2.4))
+    for (let k = 0; k <= n; k++)
+      this.prism(
+        b0[0] + ((b1[0] - b0[0]) * k) / n,
+        b0[1] + ((b1[1] - b0[1]) * k) / n,
+        0.2,
+        0,
+        h - 0.35,
+        6,
+        base,
+        col,
+        false,
+      )
+    this.look = kind
   }
 
   /**
