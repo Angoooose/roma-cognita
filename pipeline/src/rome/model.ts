@@ -1790,7 +1790,22 @@ export function bakeModel(m: ModelInput) {
   }
 
   // --- where the generated city may stand ------------------------------------------------
-  const inCircuit = (x: number, y: number) => inRing([x, y], m.circuit)
+  // The wall's outline has thousands of points and the suburb asks this of every point
+  // of a wide grid, row by row, so where the wall crosses a row is found once for it.
+  let rowY = NaN
+  let crossings: number[] = []
+  const inCircuit = (x: number, y: number) => {
+    if (y !== rowY) {
+      rowY = y
+      crossings = []
+      for (let i = 0, j = m.circuit.length - 1; i < m.circuit.length; j = i++) {
+        const [xi, yi] = m.circuit[i]
+        const [xj, yj] = m.circuit[j]
+        if (yi > y !== yj > y) crossings.push(((xj - xi) * (y - yi)) / (yj - yi) + xi)
+      }
+    }
+    return crossings.filter((c) => x < c).length % 2 === 1
+  }
   const streetGrid = new SegmentGrid(
     m.streets.flatMap((l) => l.pts.slice(1).map((q, i) => [l.pts[i], q] as [Pt, Pt])),
     40,
