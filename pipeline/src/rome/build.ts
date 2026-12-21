@@ -27,18 +27,18 @@ const outlines: { id: string; polys: Ring[][] }[] = []
 /** The river is water on the plate, not a monument. */
 const river: [number, number][][][] = []
 /**
- * Gardens, groves and the burial ground are ground on the plate (fields.ts), not
+ * Gardens, groves, the burial ground and the marsh are ground on the plate (fields.ts), not
  * buildings. Their outlines are drawn by hand (rome-grounds.geojson), since
  * rome.geojson is OpenStreetMap's and rewritten by each fetch.
  */
 const grounds = new Map<string, Ring[][]>()
-const GROUND_KINDS = new Set(['garden', 'grove', 'cemetery'])
+const GROUND_KINDS = new Set(['garden', 'grove', 'cemetery', 'marsh'])
 for (const f of JSON.parse(
   readFileSync(join(DATA_DIR, 'geometry/rome-grounds.geojson'), 'utf8'),
 ).features) {
   const p = places.get(f.id)
   if (!p || !GROUND_KINDS.has(p.kind))
-    throw new Error(`rome-grounds.geojson: no garden, grove or cemetery "${f.id}"`)
+    throw new Error(`rome-grounds.geojson: no garden, grove, cemetery or marsh "${f.id}"`)
   const raw: [number, number][][][] =
     f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates
   grounds.set(

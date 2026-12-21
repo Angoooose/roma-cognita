@@ -88,7 +88,7 @@ const LAND = {
   recorded: 12,
 }
 /** A recorded ground's kind (PlanLayer sets `grounds` from plan.json). */
-export const GROUND = { garden: 0, grove: 1, burial: 2 }
+export const GROUND = { garden: 0, grove: 1, burial: 2, marsh: 3 }
 /** The rows of olives and orchard trees, metres (pipeline fields.ts `ROWS_M`). */
 const ROWS_M = { olives: 9, orchard: 7 }
 /**
@@ -96,6 +96,8 @@ const ROWS_M = { olives: 9, orchard: 7 }
  * (pipeline fields.ts, which plants each quarter's trees by the same rule).
  */
 const GARDEN_WALK_M = 45
+/** How deep in from a marsh's outline plate-2's blue measures (pipeline fields.ts), metres. */
+const MARSH_DEPTH_M = 60
 const QUARTER = { planes: 0, beds: 1, laurels: 2, orchard: 3, lawn: 4 }
 const QUARTERS = [0, 4, 0, 1, 4, 3, 0, 2, 4, 3, 4]
 
@@ -136,6 +138,9 @@ const P = {
   groveFloor: hex('#7F8A58'),
   litter: hex('#8E8159'),
   burial: hex('#A89B7E'),
+  sedge: hex('#6F7F4C'),
+  mire: hex('#6B6A4C'),
+  pool: hex('#5F7A78'),
   pit: hex('#5F5442'),
   spoil: hex('#C0B08C'),
   bone: hex('#E6DDC4'),
@@ -450,6 +455,20 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
     const fine = smoothstep(r0 * 0.5, r1 * 1.2, pxM)
     return mix(vec2(hole, heap).mul(dug).mul(age), vec2(mean * 0.5, mean * 0.4), fine)
   }
+  /**
+   * The Campus Martius, "a meadow for horses" (Dionysius 5.13.2), "the turf covered
+   * with herbage all the year round" (Strabo 5.3.8, of Augustus' day), so greener than
+   * the dry pasture round it. Uneven at every scale from the plain's to a tussock's, so
+   * it reads as grass and not as a flat patch.
+   */
+  const campusTurf = () => {
+    const uneven = mottle(120, 60)
+      .mul(0.55)
+      .add(mottle(34, 54).mul(0.55))
+      .add(mottle(9, 57).mul(0.4))
+    const grass = mix(P.meadow, P.open, clamp(float(0.3).add(uneven.mul(0.9)), 0, 1))
+    return grass.mul(float(1).add(mottle(3.2, 61).mul(0.1)))
+  }
   const look = vec3(0, 0, 0).toVar()
   const kind = use.toVar()
   // A recorded ground in a year it does not stand shows the ground it was laid out
@@ -527,16 +546,7 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
       look.assign(mix(P.scrub, P.scrubBush, bush))
     })
     .ElseIf(kind.equal(LAND.open), () => {
-      // The Campus Martius: "the turf covered with herbage all the year round" (Strabo
-      // 5.3.8), so greener than the dry pasture round it, and with no path or tree on
-      // it. Uneven at every scale from the plain's to a tussock's, so it reads as grass
-      // and not as a flat patch.
-      const uneven = mottle(120, 60)
-        .mul(0.55)
-        .add(mottle(34, 54).mul(0.55))
-        .add(mottle(9, 57).mul(0.4))
-      const grass = mix(P.meadow, P.open, clamp(float(0.3).add(uneven.mul(0.9)), 0, 1))
-      look.assign(grass.mul(float(1).add(mottle(3.2, 61).mul(0.1))))
+      look.assign(campusTurf())
     })
     .Else(() => {
       If(groundKind.equal(GROUND.burial), () => {
@@ -560,6 +570,25 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
           .mul(0.55)
         look.assign(mix(mix(earth, P.pit, hole.mul(0.75)), P.bone, bones))
       })
+        .ElseIf(groundKind.equal(GROUND.marsh), () => {
+          // The She-goat's Marsh in the Campus' turf (Ovid, _Fasti_ 2.491): sedge, mire
+          // and shallow pools. Nobody recorded where it ended, so it has no edge, only
+          // ground wetter towards the middle.
+          const depth = abs(signed(lin.b)).mul(MARSH_DEPTH_M).toVar()
+          const wet = smoothstep(
+            4,
+            44,
+            depth.add(mottle(30, 81).mul(24)).add(mottle(9, 82).mul(9)),
+          )
+            .mul(smoothstep(0, 14, depth))
+            .toVar()
+          const lie = mottle(38, 83).mul(0.6).add(mottle(11, 84).mul(0.5)).toVar()
+          const sedge = mix(P.sedge, P.mire, smoothstep(-0.15, 0.3, lie)).mul(
+            float(1).add(mottle(2.6, 85).mul(0.12)),
+          )
+          const pool = smoothstep(0.24, 0.32, lie).mul(smoothstep(0.55, 0.95, wet))
+          look.assign(mix(mix(campusTurf(), sedge, wet.mul(0.85)), P.pool, pool.mul(0.75)))
+        })
         .ElseIf(groundKind.equal(GROUND.grove), () => {
           // A grove's shaded floor: grass in the glades, dead leaves under the trees.
           const litter = smoothstep(-0.2, 0.35, mottle(18, 71).add(mottle(5, 72).mul(0.5)))

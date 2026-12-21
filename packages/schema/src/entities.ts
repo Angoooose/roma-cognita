@@ -346,10 +346,11 @@ export const PlaceSchema = z
       // An aqueduct: its course drawn where it stood above ground (DESIGN §7.7).
       'aqueduct',
       // Ground outlined on a city plan, not built (DESIGN §7.7): a garden, a
-      // sacred grove, a burial ground.
+      // sacred grove, a burial ground, a marsh.
       'garden',
       'grove',
       'cemetery',
+      'marsh',
       // A hill or quarter of a city, lettered on its plan and never outlined.
       'hill',
       'district',

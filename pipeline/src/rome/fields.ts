@@ -22,14 +22,16 @@
  * (a Voronoi of jittered points) face the nearest road, and are cut into strips
  * running back from it, narrow near the city and broader further out, as land along
  * a road is divided so each plot has a frontage. The recorded gardens, groves and
- * burial ground (data/places/rome.yaml, kinds `garden`, `grove` and `cemetery`) are
- * drawn from their outlines (data/geometry/rome-grounds.geojson) instead, and the Campus Martius and the ground round the monuments
- * are left open.
+ * burial ground, and the marsh (data/places/rome.yaml, kinds `garden`, `grove`,
+ * `cemetery` and `marsh`), are drawn from their outlines
+ * (data/geometry/rome-grounds.geojson) instead, and the Campus Martius and the ground
+ * round the monuments are left open.
  *
  * plate-2: R the land's use × 16 plus a tone (for a recorded ground, its index in
  * `grounds`), G the direction its rows run (0–255 over half a turn; for a recorded
  * ground, the use of the farmland it was laid out over × 16 plus the direction in 16
- * steps), B the distance to a hedge between plots, A the distance to a lane (and
+ * steps), B the distance to a hedge between plots (in a marsh, how far in from its
+ * outline, clamped at `MARSH_DEPTH_M`), A the distance to a lane (and
  * along a block edge that is not one, that plus `NOT_A_LANE_M`), both signed by
  * which side of the line a texel is on (128 for 0) and clamped (`EDGE_CLAMP_M`,
  * `LANE_CLAMP_M`). All of it is seeded, so every build is the same.
@@ -123,16 +125,20 @@ const MEADOW = { over: 5, within: 500 }
 export const FIELDS_REACH_M = 1350
 /** plate-2's distances are clamped at these, metres. */
 export const EDGE_CLAMP_M = 6
+/** How deep in from a marsh's outline plate-2's blue measures, metres (the shader's too). */
+const MARSH_DEPTH_M = 60
+/** Texels of open ground round a marsh that hold a depth of 0. */
+const MARSH_RIM = 3
 export const LANE_CLAMP_M = 10
 /** Monuments standing in the country keep this much open ground round them, metres. */
 const MONUMENT_CLEAR_M = 14
 
-/** A recorded ground: a garden, a grove or a burial ground, from its record. */
+/** A recorded ground: a garden, a grove, a burial ground or a marsh, from its record. */
 export interface RecordedGround {
   id: string
   /** The record's location, plane metres: the side of the river it is on. */
   at: Pt
-  kind: 'garden' | 'grove' | 'burial'
+  kind: 'garden' | 'grove' | 'burial' | 'marsh'
   ring: Pt[]
   /** Astronomical years, inclusive. */
   years: [number, number]
@@ -372,6 +378,8 @@ export function layFields(f: FieldsInput): Fields {
   // one ground a texel.
   const parts = new Map<string, number>()
   const count = f.grounds.length
+  /** In a marsh, metres in from its outline; −1 elsewhere. */
+  const marshDepth = new Float32Array(n).fill(-1)
   const overlying = (k: number, under: number) => {
     const key = `${k},${under}`
     if (!parts.has(key)) {
@@ -392,7 +400,8 @@ export function layFields(f: FieldsInput): Fields {
     // A garden was walled, and keeps its outline. Nobody recorded where a burial
     // ground or a grove ended, so each takes the whole plots whose middle falls inside
     // its outline, and its edge runs along their hedges and lanes like any field's.
-    const byPlot = gr.kind !== 'garden'
+    // A marsh has no plots to follow: it takes its outline, which the shader blurs.
+    const byPlot = gr.kind === 'burial' || gr.kind === 'grove'
     // The burial ground's extent is a guess (its record says so), so it thins out
     // plot by plot over its last `BURIAL_FRAY_M`, each plot the likelier to be
     // farmland the nearer its outline, rather than stopping at a line.
@@ -419,6 +428,8 @@ export function layFields(f: FieldsInput): Fields {
       // Esquiline's burial ground) remembers it, for the years before its own: where
       // it was, not across the whole later ground.
       recorded[i] = recorded[i] ? overlying(k, recorded[i]) : k + 1
+      if (gr.kind === 'marsh')
+        marshDepth[i] = Math.min(MARSH_DEPTH_M, nearestSeg(segs, at(i)).d)
       const c = i % g.width
       for (const j of [i - 1, i + 1, i - g.width, i + g.width]) {
         if (j < 0 || j >= n || reached[j] || !within[j] || f.water[j] < 3) continue
@@ -428,6 +439,20 @@ export function layFields(f: FieldsInput): Fields {
       }
     }
   })
+
+  // The shader looks the ground up a step from where it reads the depth, and between
+  // texels, so the open ground just outside a marsh holds a depth of 0, not its hedges'.
+  for (let pass = 0; pass < MARSH_RIM; pass++) {
+    const rim: number[] = []
+    for (let i = 0; i < n; i++)
+      if (
+        marshDepth[i] < 0 &&
+        open[i] &&
+        [i - 1, i + 1, i - g.width, i + g.width].some((j) => marshDepth[j] >= 0)
+      )
+        rim.push(i)
+    for (const i of rim) marshDepth[i] = 0
+  }
 
   // --- each texel ----------------------------------------------------------------------
   const use = new Uint8Array(n)
@@ -645,7 +670,9 @@ export function layFields(f: FieldsInput): Fields {
   for (let i = 0; i < n; i++) {
     rgba[i * 4] = use[i] * 16 + (tone[i] & 15)
     rgba[i * 4 + 1] = dirByte[i]
-    rgba[i * 4 + 2] = signedByte(hedgeAt[i] / EDGE_CLAMP_M)
+    rgba[i * 4 + 2] = signedByte(
+      marshDepth[i] >= 0 ? marshDepth[i] / MARSH_DEPTH_M : hedgeAt[i] / EDGE_CLAMP_M,
+    )
     rgba[i * 4 + 3] = signedByte(laneAt[i] / LANE_CLAMP_M)
   }
   const counts = new Map<number, number>()
@@ -694,7 +721,13 @@ export function recordedGrounds(
 ): RecordedGround[] {
   const out: RecordedGround[] = []
   for (const p of places.values()) {
-    if (p.kind !== 'garden' && p.kind !== 'grove' && p.kind !== 'cemetery') continue
+    if (
+      p.kind !== 'garden' &&
+      p.kind !== 'grove' &&
+      p.kind !== 'cemetery' &&
+      p.kind !== 'marsh'
+    )
+      continue
     // A garden no source locates (Pompey's) is a point, and not drawn.
     const polys = outlines.get(p.id)
     if (!polys) continue
@@ -737,8 +770,9 @@ export const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 
  * Trees stand on the rows of olive groves and orchards, the same rows the shader
  * paints (plate-2's direction, at `ROWS_M` apart, measured from the grid's north-west
  * corner); scattered on the scrub; and in the recorded grounds, planted as the
- * record's kind. None stand on the Campus Martius: its plain was open turf, with room
- * for chariot races "without impediment" (Strabo 5.3.8).
+ * record's kind. None stand on the Campus Martius, "a meadow for horses and the most
+ * suitable drill-field for the youth" (Dionysius 5.13.2): that it had no trees is our
+ * inference from that use, not something a source says.
  */
 export const ROWS_M = { olives: 9, orchard: 7 }
 /**

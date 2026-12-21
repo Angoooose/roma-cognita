@@ -1010,9 +1010,14 @@ is generated are kept apart:
       km of the wall; farmsteads; and tombs along the roads out of the gates,
       thickest near the gates (burial in the city was forbidden: Cicero, _Laws_
       2.58; Purcell 1987).
-    - The Campus Martius is open turf from the Via Flaminia to the river, with no
-      fields, paths or trees: green all year, with room for chariot races "without
-      impediment" (Strabo 5.3.8).
+    - The Campus Martius is open turf from the Via Flaminia to the river: "a meadow
+      for horses and the most suitable drill-field for the youth", where a crop was
+      once thrown into the river as accursed (Dionysius 5.13.2–3), so no fields. That
+      it had no trees or worn paths is our inference. Strabo's evergreen turf (5.3.8)
+      is Augustan. In its middle the She-goat's Marsh, sedge and shallow pools
+      with no hard edge, round the basin Agrippa made of it (Digital Augustan Rome,
+      Stagnum Agrippae). The Villa Publica and the voting enclosure are points, their
+      plans unknown.
   - No umbrella pines outside the gardens: the pine skyline that says "Rome"
     today is mostly later planting.
 - **The timeline** moves the known buildings. One not yet built, or gone, is not

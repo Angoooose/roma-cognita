@@ -79,12 +79,14 @@ const ROAD_CLAMP_M = 40
 /**
  * The open ground of the Campus Martius, lon/lat: the plain between the Via Flaminia
  * and the river, from the Capitol's foot and the Circus Flaminius (the Prata
- * Flaminia) north, where the people drilled, exercised and raced, "the turf covered
- * with herbage all the year round" (Strabo 5.3.8; Platner & Ashby, Campus Martius, pp.
- * 91–94, Circus Flaminius, p. 111). Public land, left open, not farmed; the monuments
- * built on it stand in its grass. The outline is loose: it is drawn over the river's
- * bend on the west, since the Campus was all the level ground to the Tiber, and the open ground stops at the river and the wall, its east edge runs along the Via Flaminia's line (which ends
- * short of its north edge), and its north edge wanders.
+ * Flaminia) north, "consecrated to Mars as a meadow for horses and the most suitable
+ * drill-field for the youth", where a crop once sown was thrown into the river as
+ * accursed (Dionysius 5.13.2–3; Platner & Ashby, Campus Martius, pp. 91–94, Circus
+ * Flaminius, p. 111). Public land, left open, not farmed; the monuments built on it
+ * stand in its grass. The outline is loose: it is drawn over the river's bend on the
+ * west, since the Campus was all the level ground to the Tiber, and the open ground
+ * stops at the river and the wall; its east edge runs along the Via Flaminia's line
+ * (which ends short of its north edge), and its north edge wanders.
  */
 const CAMPUS_OPEN: [number, number][] = [
   [12.468, 41.891],

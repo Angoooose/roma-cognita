@@ -35,8 +35,8 @@
 #   Divus Iulius (its existence doubted: Nedergaard, Gurval); the Porticus
 #   Philippi round Hercules of the Muses (the temple is drawn); Neptune in Circo
 #   (Tucci's site at Piazza Costaguti); the arches of Scipio (190) and Stertinius
-#   (196); the augurs' hut on the Arx and the grove of the Asylum; the Villa
-#   Publica, the Ovile, and the portico under Via Arenula; the artillery arch of
+#   (196); the augurs' hut on the Arx and the grove of the Asylum; the
+#   portico under Via Arenula; the artillery arch of
 #   87 in the Aventine stretch of the Servian Wall (Säflund 1932 would give it).
 # - Houses of known owners with no site fixed closely enough to draw: Fulvius
 #   Flaccus (razed 121), Saturninus (razed 100), Catulus, Crassus the orator,
@@ -4172,14 +4172,165 @@
         horsemanship without impediment … the turf covered with herbage all the year
         round
       supports: []
+    - source: dionysius
+      locator: '5.13.2'
+      url: 'https://topostext.org/work/139'
+      quote: >-
+        This field their ancestors had by a public decree consecrated to Mars as a
+        meadow for horses and the most suitable drill-field for the youth
+      supports: []
+    - source: dionysius
+      locator: '5.13.3'
+      url: 'https://topostext.org/work/139'
+      quote: >-
+        they would not permit anyone to carry away the grain which had grown in this
+        field
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Campus Martius'
+      url: 'https://www.digitalaugustanrome.org/records/campus-martius/'
+      quote: >-
+        Here, the old character of the Campus as a spacious public ‘field’ must have
+        been well preserved
+      supports: []
     - { source: pleiades, locator: places/422863 }
   confidence: certain
   review: draft
   note: >-
     The level ground between the Capitoline, the Quirinal, the Pincian and the
     Tiber (Platner & Ashby). Pleiades' point is approximate; the name is set in the
-    middle of the plain, in the bend of the river. The model draws the plain as open
-    turf, without fields or trees, after Strabo.
+    middle of the plain, in the bend of the river. The model draws it as open turf:
+    a meadow for horses and a drill-field, where Tarquin's crop was thrown into the
+    river as accursed (Dionysius, writing about 7 BCE of 509). Digital Augustan Rome
+    says the old open field was best preserved in the north-central part, between the
+    later Pantheon and Mausoleum. Strabo's "turf covered with herbage all the year
+    round" is the plain of Augustus' day, and he sets beside it
+    another plain with "sacred groves" and temples close together. That the turf had
+    no trees is an inference from its use. It was not all empty: the marsh in its
+    middle is drawn, the voting enclosure and the Villa Publica are points because
+    their plans are not known, and tombs such as Sulla's have no known site.
+
+- id: palus-caprae
+  kind: marsh
+  within: roma
+  location: [12.4753, 41.8977]
+  names:
+    - { text: Palus Caprae, lang: la, preferred: true }
+    - { text: She-goat's Marsh, lang: en }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: ovid-fasti
+      locator: '2.491'
+      url: 'https://topostext.org/work/143'
+      quote: >-
+        There is a place which the ancients call the She-goat's Marsh
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Stagnum Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
+      quote: >-
+        A large artificial basin filled with still water created by M. Agrippa in a
+        natural, marshy depression
+      supports: [location, from, to]
+    - source: digital-augustan-rome
+      locator: 'Campus Martius'
+      url: 'https://www.digitalaugustanrome.org/records/campus-martius/'
+      quote: >-
+        Rising from the empty, wet surface of that swamp (soon to become the *Stagnum
+        Agrippae), Pompey’s theater complex
+      supports: [location, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The marsh in the middle of the Campus Martius where Romulus was said to have
+    vanished (Ovid; Livy 1.16). Agrippa later made a basin of it, about 240 by 190 m,
+    whose bounds are fairly well known; the marsh is drawn round it. How far the wet
+    ground itself reached is not recorded, so it has no hard edge. The basin belongs
+    to Agrippa's works in the Campus, whose baths were fed from 19 BCE, after the
+    window.
+
+- id: villa-publica
+  kind: villa
+  within: roma
+  location: [12.4785, 41.8959]
+  names:
+    - { text: Villa Publica, lang: la, preferred: true }
+  from: before 133 BCE
+  to: after 55 BCE
+  prominence: 5
+  sources:
+    - source: livy
+      locator: '34.44.5'
+      url: 'https://www.gutenberg.org/cache/epub/12582/pg12582.txt'
+      quote: >-
+        The gallery of the temple of Liberty, and the Villa Publica, were repaired and
+        enlarged by the same censors
+      supports: [from]
+    - source: varro-rr
+      locator: '3.2.4'
+      url: 'https://www.gutenberg.org/cache/epub/12140/pg12140.txt'
+      quote: >-
+        here the consuls review the army on parade, here the arms are inspected, here
+        the censors enumerate the people
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Villa Publica'
+      url: 'https://www.digitalaugustanrome.org/records/villa-publica/'
+      quote: >-
+        The structure of the villa itself has not been located, but is known to have
+        stood somewhere near the Republican *Saepta
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Villa Publica'
+      url: 'https://www.digitalaugustanrome.org/records/villa-publica/'
+      quote: >-
+        The building was probably destroyed at some time after 55 B.C., when it was
+        depicted on a … by P. Fonteius Capito
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The public hall of the Campus Martius, where the census was taken, levies were
+    held and enemy embassies lodged; Varro sets a conversation in it on an election
+    day. Its building has not been found, so it is a point and not outlined, in the
+    open area south of the later Diribitorium and east of the Largo Argentina that
+    belonged to it by "general agreement" (Digital Augustan Rome). It was gone by
+    Tiberius' reign; when is not known, so its end is the last year it is attested.
+
+- id: ovile
+  kind: comitium
+  within: roma
+  location: [12.4783, 41.8976]
+  names:
+    - { text: Ovile, lang: la, preferred: true }
+    - { text: The Sheepfold, lang: en }
+  from: before 133 BCE
+  to: { earliest: 44 BCE, latest: 36 BCE }
+  prominence: 5
+  sources:
+    - source: livy
+      locator: '26.22.11'
+      url: 'https://www.gutenberg.org/cache/epub/10907/pg10907.txt'
+      quote: >-
+        The elder Veturian century having been summoned, time was allowed them to
+        confer with the others by themselves in the
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Campus Martius'
+      url: 'https://www.digitalaugustanrome.org/records/campus-martius/'
+      quote: >-
+        he created a N–S axis of staggering dimensions when he replaced the old
+        ‘Sheepfold’ … used for the assembly of the
+      supports: [location, from, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The voting enclosure of the Republic, named for its likeness to a sheepfold;
+    already used in 211 BCE (Livy). Caesar planned the marble Saepta to replace it, so
+    it is set where the Saepta stood and ends when that begins. Its form and size are
+    not known, so it is a point and not outlined.
 
 - id: subura
   kind: district
