@@ -1,22 +1,35 @@
 import * as THREE from 'three/webgpu'
 import {
+  Fn,
+  If,
   attribute,
   cameraPosition,
   clamp,
+  cross,
+  dFdx,
+  dFdy,
+  dot,
   float,
   floor,
   fract,
   fwidth,
   hash,
   max,
+  min,
   mix,
+  mx_noise_float,
+  normalView,
   positionGeometry,
   positionLocal,
+  positionView,
   positionWorld,
   select,
+  sign,
   smoothstep,
+  sqrt,
   step,
   texture,
+  transformNormalToView,
   uniform,
   vec2,
   vec3,
@@ -32,6 +45,7 @@ import {
   reliefWash,
 } from './shading.ts'
 import { STONE } from './builder.ts'
+import { BOX_STRIDE, ON_GROUND, type StreetDetail } from './street.ts'
 import { COURSE } from './works.ts'
 import type { BuiltModel } from './buildModel.ts'
 import { FIELD_KEY, fieldsRevealAt, fieldUniforms, plotShown } from './fields.ts'
@@ -74,6 +88,8 @@ export const modelUniforms = {
    * through, so it is not drawn at all.
    */
   overhead: uniform(0),
+  /** 0 no detail in the streets … 1 all of it, standing (street.ts). Set from the scale. */
+  street: uniform(0),
 }
 
 /** What the distance fades the model towards: the warm, pale air of a summer day. */
@@ -88,11 +104,19 @@ const HAZE = new THREE.Color('#DCCFB8')
  */
 export const MODEL_MPP: [number, number] = [14, 8]
 
+/**
+ * The scale (m per CSS px) the streets' detail comes in between (street.ts): none at
+ * the first, all by the second. Further out a kerb or a beam is less than a pixel.
+ */
+const STREET_MPP: [number, number] = [0.75, 0.5]
+
 /** Towards the sun: north-west, 40° up. */
 const SUN = new THREE.Vector3(-0.54, 0.54, 0.64).normalize()
 /** The ground mesh's grid, metres, and how far past the model it reaches. */
 const GROUND_STEP_M = 10
 const GROUND_PAD_M = 700
+/** The grid is drawn in squares of this many cells a side, those in view. */
+const GROUND_CELLS = 64
 /** The portrait (`paint`): how far past the model it reaches, and its finest texel, metres. */
 const PORTRAIT_PAD_M = 60
 const PORTRAIT_TEXEL_M = 2
@@ -252,8 +276,8 @@ export class ModelLayer {
   private loaded = false
   // A bright room: the sun sets the shadows, the sky and its bounce keep the shaded
   // walls light, as a model under a window. Flat ground comes out at its own colour.
-  private sun = new THREE.DirectionalLight('#FFF6EA', 2.1)
-  private sky = new THREE.HemisphereLight('#EEF2F4', '#D8CBB2', 2.1)
+  private sun = new THREE.DirectionalLight('#FFF2DF', 2.6)
+  private sky = new THREE.HemisphereLight('#E1EAF4', '#CDBEA6', 2.0)
   /** The model's extent, plane metres: x0, y0, x1, y1. */
   private extent: [number, number, number, number] = [0, 0, 0, 0]
   /** Where any of its vertices lie, plane metres: x0, y0, x1, y1. */
@@ -277,7 +301,11 @@ export class ModelLayer {
   private portraitCamera = new THREE.OrthographicCamera()
   private viewProjection = new THREE.Matrix4()
   /** The buildings, trees and walls: the mesh `release` lets go of the data of. */
-  private buildings: THREE.Mesh | null = null
+  private buildings: THREE.BufferGeometry | null = null
+  /** Those and the ground as they are drawn: a mesh a tile, each only while it is in view. */
+  private city = new THREE.Group()
+  /** The streets' detail, a mesh a tile, each drawn only while it is in view. */
+  private street = new THREE.Group()
 
   /** Whether the model has loaded. */
   get ready() {
@@ -307,17 +335,29 @@ export class ModelLayer {
         new THREE.BufferAttribute(a.array as THREE.TypedArray, a.itemSize, a.normalized),
       )
     geometry.setIndex(new THREE.BufferAttribute(built.mesh.index, 1))
-    const mesh = new THREE.Mesh(
-      geometry,
-      material(this.occlusion, this.viewM, new THREE.Vector2(ox, oy)),
-    )
-    mesh.position.set(ox, oy, 0)
-    mesh.frustumCulled = false
-    mesh.renderOrder = 5
-    mesh.castShadow = true
-    mesh.receiveShadow = true
-    this.group.add(mesh)
-    this.buildings = mesh
+    const mat = material(this.occlusion, this.viewM, new THREE.Vector2(ox, oy))
+    const vex = terrainUniforms.verticalExaggeration.value
+    for (const t of built.tiles) {
+      // One set of vertices, and each tile's run of the index.
+      const g = new THREE.BufferGeometry()
+      for (const [name, a] of Object.entries(geometry.attributes)) g.setAttribute(name, a)
+      g.setIndex(geometry.index)
+      g.setDrawRange(t.start, t.count)
+      g.boundingBox = new THREE.Box3(
+        new THREE.Vector3(t.min[0], t.min[1], t.min[2] * vex),
+        new THREE.Vector3(t.max[0], t.max[1], t.max[2] * vex),
+      )
+      g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere())
+      const mesh = new THREE.Mesh(g, mat)
+      mesh.position.set(ox, oy, 0)
+      mesh.renderOrder = 5
+      mesh.castShadow = true
+      mesh.receiveShadow = true
+      this.city.add(mesh)
+    }
+    this.group.add(this.city)
+    this.buildings = geometry
+    this.buildStreet(built.street, this.occlusion, [ox, oy])
 
     this.extent = built.extent
     this.bounds = built.bounds
@@ -347,6 +387,44 @@ export class ModelLayer {
     this.group.visible = false
     await shaded
     this.loaded = true
+  }
+
+  /** The streets' detail (street.ts): copies of one box, in tiles. */
+  private buildStreet(s: StreetDetail, occlusion: Occlusion, [ox, oy]: [number, number]) {
+    const box = new THREE.BoxGeometry(2, 1, 1)
+    const mat = streetMaterial(occlusion, this.viewM, new THREE.Vector2(ox, oy))
+    const n = s.boxes.length / BOX_STRIDE
+    // Each value the shader reads, a run of the box's numbers.
+    const parts: [string, number, number][] = [
+      ['boxAt', 0, 4],
+      ['boxSize', 4, 4],
+      ['boxColour', 8, 3],
+      ['boxYears', 11, 2],
+    ]
+    for (const t of s.tiles) {
+      const g = new THREE.InstancedBufferGeometry()
+      g.setIndex(box.index)
+      g.setAttribute('position', box.getAttribute('position'))
+      g.setAttribute('normal', box.getAttribute('normal'))
+      for (const [name, from, size] of parts) {
+        const a = new Float32Array(t.count * size)
+        for (let i = 0; i < t.count && t.start + i < n; i++)
+          for (let c = 0; c < size; c++)
+            a[i * size + c] = s.boxes[(t.start + i) * BOX_STRIDE + from + c]
+        g.setAttribute(name, new THREE.InstancedBufferAttribute(a, size))
+      }
+      g.instanceCount = t.count
+      // Heights are the terrain's, exaggerated: the sphere is made to hold any of them.
+      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x, t.y, 60), t.r + 150)
+      const mesh = new THREE.Mesh(g, mat)
+      mesh.position.set(ox, oy, 0)
+      mesh.renderOrder = 5
+      mesh.castShadow = true
+      mesh.receiveShadow = true
+      this.street.add(mesh)
+    }
+    this.street.visible = false
+    this.group.add(this.street)
   }
 
   /**
@@ -401,16 +479,46 @@ export class ModelLayer {
         nrm[k + 1] = -gy * s
         nrm[k + 2] = 10 * s
       }
-    const index = new Uint32Array((nx - 1) * (ny - 1) * 6)
-    for (let j = 0, o = 0; j + 1 < ny; j++)
-      for (let i = 0; i + 1 < nx; i++, o += 6) {
-        const a = j * nx + i
-        index.set([a, a + 1, a + nx + 1, a, a + nx + 1, a + nx], o)
-      }
-    const geom = new THREE.BufferGeometry()
-    geom.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
-    geom.setAttribute('normal', new THREE.Float32BufferAttribute(nrm, 3))
-    geom.setIndex(new THREE.BufferAttribute(index, 1))
+    const attributes = {
+      position: new THREE.Float32BufferAttribute(pos, 3),
+      normal: new THREE.Float32BufferAttribute(nrm, 3),
+    }
+    /** The grid's cells from i0, j0 to i1, j1, a mesh to each `GROUND_CELLS` square of them. */
+    const sheet = (
+      [i0, j0, i1, j1]: number[],
+      mat: THREE.Material,
+      set: (m: THREE.Mesh) => void,
+    ) => {
+      for (let tj = j0; tj < j1; tj += GROUND_CELLS)
+        for (let ti = i0; ti < i1; ti += GROUND_CELLS) {
+          const [ei, ej] = [
+            Math.min(i1, ti + GROUND_CELLS),
+            Math.min(j1, tj + GROUND_CELLS),
+          ]
+          const index = new Uint32Array((ei - ti) * (ej - tj) * 6)
+          const box = new THREE.Box3()
+          let o = 0
+          for (let j = tj; j < ej; j++)
+            for (let i = ti; i < ei; i++, o += 6) {
+              const a = j * nx + i
+              index.set([a, a + 1, a + nx + 1, a, a + nx + 1, a + nx], o)
+              for (const k of [a, a + nx + 1])
+                box.expandByPoint(
+                  new THREE.Vector3(pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2] * vex),
+                )
+            }
+          const g = new THREE.BufferGeometry()
+          g.setAttribute('position', attributes.position)
+          g.setAttribute('normal', attributes.normal)
+          g.setIndex(new THREE.BufferAttribute(index, 1))
+          g.boundingBox = box.expandByScalar(5)
+          g.boundingSphere = box.getBoundingSphere(new THREE.Sphere())
+          const mesh = new THREE.Mesh(g, mat)
+          mesh.position.set(ox, oy, 0)
+          set(mesh)
+          this.city.add(mesh)
+        }
+    }
     // Only the shadows: the terrain's own ground shows through it.
     const mat = new THREE.ShadowNodeMaterial({ color: '#2E2618' })
     mat.positionNode = vec3(
@@ -425,34 +533,19 @@ export class ModelLayer {
       .mul(groundMeshFade(positionWorld.x, positionWorld.y))
       .mul(plateMask(positionWorld.x, positionWorld.y, pxM))
     mat.depthWrite = false
-    const mesh = new THREE.Mesh(geom, mat)
-    mesh.position.set(ox, oy, 0)
-    mesh.frustumCulled = false
-    mesh.receiveShadow = true
-    this.group.add(mesh)
+    sheet([0, 0, nx - 1, ny - 1], mat, (m) => (m.receiveShadow = true))
 
     // The streets and courtyards in the shade of the houses round them (`Occlusion`):
     // the same ground, darkened where it sees less of the sky.
     if (!this.occlusion) return
     // Over the city only: the same ground's points, fewer of its cells.
     const [bx0, by0, bx1, by1] = this.occlusion.bounds
-    const [i0, i1] = [
+    const cells = [
       Math.max(0, Math.floor((bx0 - x0) / GROUND_STEP_M)),
-      Math.min(nx - 1, Math.ceil((bx1 - x0) / GROUND_STEP_M)),
-    ]
-    const [j0, j1] = [
       Math.max(0, Math.floor((by0 - y0) / GROUND_STEP_M)),
+      Math.min(nx - 1, Math.ceil((bx1 - x0) / GROUND_STEP_M)),
       Math.min(ny - 1, Math.ceil((by1 - y0) / GROUND_STEP_M)),
     ]
-    const cityIndex = new Uint32Array(Math.max(0, j1 - j0) * Math.max(0, i1 - i0) * 6)
-    for (let j = j0, o = 0; j < j1; j++)
-      for (let i = i0; i < i1; i++, o += 6) {
-        const a = j * nx + i
-        cityIndex.set([a, a + 1, a + nx + 1, a, a + nx + 1, a + nx], o)
-      }
-    const city = new THREE.BufferGeometry()
-    city.setAttribute('position', geom.getAttribute('position'))
-    city.setIndex(new THREE.BufferAttribute(cityIndex, 1))
     const dim = new THREE.MeshBasicNodeMaterial({ color: '#2E2618', transparent: true })
     dim.positionNode = mat.positionNode
     // Mostly the narrow streets and the feet of walls; open courtyards only a little.
@@ -465,11 +558,7 @@ export class ModelLayer {
       .mul(groundMeshFade(positionWorld.x, positionWorld.y))
       .mul(plateMask(positionWorld.x, positionWorld.y, pxM))
     dim.depthWrite = false
-    const shade = new THREE.Mesh(city, dim)
-    shade.position.set(ox, oy, 0)
-    shade.frustumCulled = false
-    shade.renderOrder = 4
-    this.group.add(shade)
+    sheet(cells, dim, (m) => (m.renderOrder = 4))
   }
 
   /**
@@ -541,7 +630,7 @@ export class ModelLayer {
     fieldUniforms.reveal.value = 0
     this.viewM.value = 1e6
     this.group.visible = true
-    for (const c of this.group.children) c.visible = true
+    for (const c of this.group.children) c.visible = c !== this.street
     // `fit` sets the shadow back to the view on the next frame.
     const half = Math.max(cw, ch) * 0.75
     const reach = half * 1.5 + 1000
@@ -629,7 +718,7 @@ export class ModelLayer {
    * since nothing reads it back. What is not on the GPU yet is kept.
    */
   private release(renderer: THREE.WebGPURenderer) {
-    const g = this.buildings?.geometry
+    const g = this.buildings
     if (!g) return
     const backend = renderer.backend as unknown as { has(o: object): boolean }
     for (const a of [...Object.values(g.attributes), g.index]) {
@@ -654,6 +743,8 @@ export class ModelLayer {
     cam.near = 10
     cam.far = 8000
     cam.updateProjectionMatrix()
+    // As far as a few of its texels, so a doorstep keeps its shadow close in.
+    this.sun.shadow.normalBias = Math.min(0.6, half / 1000)
     this.sun.target.position.set(target.x, target.y, 0)
     this.sun.position.set(target.x + SUN.x * 3000, target.y + SUN.y * 3000, SUN.z * 3000)
     this.sun.target.updateMatrixWorld()
@@ -674,7 +765,8 @@ export class ModelLayer {
     this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.viewProjection)
     const seen = this.frustum.intersectsBox(this.box)
-    for (const c of this.group.children) if ((c as THREE.Mesh).isMesh) c.visible = seen
+    for (const c of this.group.children)
+      if ((c as THREE.Mesh).isMesh || c === this.city) c.visible = seen
   }
 
   /** Called per frame with the scale; true while the city is rising or sinking. */
@@ -689,11 +781,16 @@ export class ModelLayer {
     this.occlusionBuilt = false
     modelUniforms.grow.value = grow
     this.group.visible = grow > 0.001
+    const [none, whole] = STREET_MPP
+    modelUniforms.street.value = Math.min(1, Math.max(0, (none - mpp) / (none - whole)))
+    this.street.visible = modelUniforms.street.value > 0
+    planUniforms.under.value = 1 - 0.9 * modelUniforms.street.value
     return changed
   }
 }
 
 type F = THREE.Node<'float'>
+type V3 = THREE.Node<'vec3'>
 
 /** 1 inside [a, b], 0 outside, with edges a pixel `px` soft. */
 function band(v: F, a: F | number, b: F | number, px: F) {
@@ -707,22 +804,95 @@ function band(v: F, a: F | number, b: F | number, px: F) {
 }
 
 /**
+ * One, more or less `f`, by how far it is drawn (`shown`): worked out only on the faces
+ * it is `on`, and only where it shows, since noise is most of what a wall costs.
+ */
+function noiseWhere(on: THREE.Node<'bool'>, shown: F, f: () => F): F {
+  return Fn(() => {
+    const v = float(1).toVar()
+    If(on.and(shown.greaterThan(0.01)), () => {
+      v.addAssign(f().mul(shown))
+    })
+    return v
+  })() as unknown as F
+}
+
+/** The way `v`, painted on a face, grows across it: its gradient in the camera's space. */
+function gradientOf(v: F): V3 {
+  const [dx, dy] = [dFdx(positionView), dFdy(positionView)]
+  const n = faceNormal
+  const [a, b] = [cross(dy, n), cross(n, dx)]
+  const det = dot(dx, a)
+  const safe = select(det.abs().lessThan(1e-9), float(1e-9), det)
+  return a
+    .mul(dFdx(v))
+    .add(b.mul(dFdy(v)))
+    .div(safe)
+}
+
+/** The face's own flat normal, towards the eye, in the camera's space. */
+const faceNormal = cross(dFdx(positionView), dFdy(positionView))
+  .normalize()
+  .mul(sign(dot(cross(dFdx(positionView), dFdy(positionView)), positionView)).negate())
+
+/**
+ * An opening cut into a wall, seen into from where the eye is: from `x`, `z` on the
+ * wall's face, inside `x0`–`x1` by `z0`–`z1`, the line of sight goes in `into` metres
+ * of `x` and `z` for each metre deep, and meets the back, `deep` metres in, or a side,
+ * the foot or the head first. `far` is how deep it is met, 0–1; `back`, `foot` and
+ * `head` which is met.
+ */
+function recess(x: F, x0: F, x1: F, z: F, z0: F, z1: F, deep: number, into: [F, F]) {
+  const [ix, iz] = into
+  const side = select(ix.greaterThan(0), x1.sub(x), x0.sub(x)).div(
+    select(ix.abs().lessThan(1e-4), float(1e-4), ix),
+  )
+  const flat = select(iz.greaterThan(0), z1.sub(z), z0.sub(z)).div(
+    select(iz.abs().lessThan(1e-4), float(1e-4), iz),
+  )
+  const met = min(side.abs(), flat.abs())
+  const back = step(deep, met)
+  const level = step(flat.abs(), side.abs()).mul(float(1).sub(back))
+  return {
+    far: min(met.div(deep), 1),
+    back,
+    foot: level.mul(step(iz, 0)),
+    head: level.mul(step(0, iz)),
+  }
+}
+
+/** How deep the openings are, metres: a wall's thickness, and what is seen of a shop. */
+const REVEAL_M = 0.32
+const SHOP_M = 3.5
+
+/**
  * The walls of the generated houses, painted on (`SKIN`), after the street fronts of
  * Pompeii and Herculaneum (Wallace-Hadrill 1994; Ellis 2018; DESIGN.md §7.7): on the
  * street front a ground floor of shops, each a single room open to the street across
  * most of its width (the flats'), or a house's door with shops either side of it;
  * small windows on the floors above, few on a house's front, which looked in on its
  * atrium; a darker dado of plaster along the foot of the wall; and the shade of the
- * eaves along the top. Illustrative, not of any known building: where the doors and
- * windows fall is generated. Returns what the wall's colour is multiplied by, and
- * fades to its average as the pattern gets too fine to draw.
+ * eaves along the top. Close in, each opening has its depth (`recess`), and the
+ * plaster its weather: mottled, streaked under the eaves, splashed at its foot.
+ * Illustrative, not of any known building: where the doors and windows fall is
+ * generated. Returns what the wall's colour is multiplied by, and fades to its
+ * average as the pattern gets too fine to draw.
  */
 function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F) {
   const px = max(fwidth(along), fwidth(up)).max(0.02)
   // Each drawn while it is a few pixels across: windows close in, shops further out.
   const detail = float(1).sub(smoothstep(0.12, 0.45, px))
   const broad = float(1).sub(smoothstep(0.4, 1.2, px))
-  const id = floor(seed.mul(1000))
+  // How far along and up the wall the line of sight moves for each metre in.
+  const sight = positionView.normalize()
+  const inward = dot(sight, faceNormal).negate().max(0.05)
+  const into: [F, F] = [
+    dot(sight, gradientOf(along)).div(inward),
+    dot(sight, gradientOf(up)).div(inward),
+  ]
+  // The whole number the seed was made from (buildModel.ts), rounded, so that a pixel's
+  // error never changes it, and street.ts `frontBays` finds the same shops.
+  const id = floor(seed.mul(900).add(0.5))
   const front = step(0.5, surface).mul(step(surface, 1.5))
   const flats = step(kind, 0.5)
   const house = step(0.5, kind).mul(step(kind, 1.5))
@@ -733,9 +903,15 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
   const bay = floor(along.div(bayW))
   const inBay = along.sub(bay.mul(bayW))
   const open = step(0.25, hash(id.add(bay.mul(7)).add(1)))
-  const shop = band(inBay, 0.45, bayW.sub(0.45), px)
-    .mul(band(up, 0.15, 2.7, px))
+  const [s0, s1, sz0, sz1] = [float(0.45), bayW.sub(0.45), float(0.15), float(2.7)]
+  const shop = band(inBay, s0, s1, px)
+    .mul(band(up, sz0, sz1, px))
     .mul(open)
+  // Between the shops, a street door to the stairs of the floors above (Livy 39.14).
+  const mid = bayW.mul(0.5)
+  const stair = band(inBay, mid.sub(0.45), mid.add(0.45), px)
+    .mul(band(up, 0.15, 2.3, px))
+    .mul(float(1).sub(open))
   // A house's door in the middle of its front, with shops either side of a wide front.
   const door = band(along, len.mul(0.5).sub(0.75), len.mul(0.5).add(0.75), px).mul(
     band(up, 0, 2.9, px),
@@ -747,12 +923,13 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
   const gate = band(along, len.mul(0.5).sub(1.6), len.mul(0.5).add(1.6), px).mul(
     band(up, 0, 3.4, px),
   )
-  const ground = front.mul(
-    flats
-      .mul(shop)
-      .add(house.mul(max(door, houseShops)))
-      .add(store.mul(gate)),
-  )
+  const rooms = front.mul(flats.mul(shop).add(house.mul(houseShops)))
+  const doors = front.mul(flats.mul(stair).add(house.mul(door)).add(store.mul(gate)))
+  // Into a shop: its floor in the light of the street, its walls and back in the dark.
+  const room = recess(inBay, s0, s1, up, sz0, sz1, SHOP_M, into)
+  const roomShade = mix(float(0.62), float(0.13), sqrt(room.far))
+    .mul(mix(float(1), float(1.25), room.foot))
+    .mul(mix(float(1), float(0.6), room.head))
   // Windows: storeys over the tall ground floor (city.ts), one every 2.4–3 m.
   const sz = up.sub(3.8)
   const storey = floor(sz.div(3))
@@ -765,54 +942,142 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     select(house.greaterThan(0.5), float(0.8), float(0.3)),
     float(0.65),
   )
-  const win = band(inCol, winW.mul(0.5).sub(0.38), winW.mul(0.5).add(0.38), px)
-    .mul(band(inStorey, 0.95, store.greaterThan(0.5).select(1.5, 2.0), px))
+  const [w0, w1] = [winW.mul(0.5).sub(0.38), winW.mul(0.5).add(0.38)]
+  const [wz0, wz1] = [float(0.95), store.greaterThan(0.5).select(float(1.5), float(2.0))]
+  const win = band(inCol, w0, w1, px)
+    .mul(band(inStorey, wz0, wz1, px))
     .mul(step(0, sz))
     .mul(step(up, top.sub(0.7)))
     .mul(step(keep, hash(id.add(col.mul(13)).add(storey.mul(101)).add(surface.mul(7)))))
-  const dark = max(ground.mul(broad), win.mul(detail)).mul(inside)
+    .mul(detail)
+  // Some closed by wooden shutters, as windows ordinarily were (Mau 1902, on
+  // walls, floors and windows): two leaves of upright boards.
+  const closed = step(
+    0.6,
+    hash(id.add(col.mul(29)).add(storey.mul(211)).add(surface.mul(17)).add(5)),
+  )
+  const reveal = recess(inCol, w0, w1, inStorey, wz0, wz1, REVEAL_M, into)
+  const seenX = inCol.add(into[0].mul(reveal.far).mul(REVEAL_M)).sub(w0)
+  const joint = float(1)
+    .sub(smoothstep(0.012, float(0.02).add(px.mul(0.5)), fract(seenX.div(0.19)).mul(0.19)))
+    .mul(float(1).sub(smoothstep(0.02, 0.08, px)))
+  const boards = vec3(0.5, 0.38, 0.28).mul(mix(float(1), float(0.55), joint))
+  const pane = mix(
+    // The wall's thickness: its sill in the light, its head in the shade.
+    vec3(float(0.72).add(reveal.foot.mul(0.25)).sub(reveal.head.mul(0.27))),
+    mix(vec3(0.14, 0.13, 0.13), boards, closed),
+    reveal.back,
+  )
   // The dado, a warmer, darker plaster to about a metre; now and then painted red.
   const red = step(0.6, hash(id.add(3)))
-  const dadoCol = mix(vec3(0.9, 0.88, 0.85), vec3(0.86, 0.72, 0.64), red)
+  const dadoCol = mix(vec3(0.92, 0.9, 0.87), vec3(0.93, 0.76, 0.68), red)
   const dado = float(1).sub(smoothstep(float(0.95).sub(px), float(0.95).add(px), up))
   // The shade under the eaves, only below them (not on a gable).
   const eaves = smoothstep(top.sub(0.9), top.sub(0.05), up).mul(step(up, top.add(0.05)))
-  return mix(vec3(1), dadoCol, dado.mul(mix(0.5, 1, broad)))
-    .mul(mix(float(1), float(0.3), dark))
+  // Its weather: broad patches, fine ones, streaks run down from the eaves, and the
+  // splash of the street along its foot.
+  const at = vec2(along.add(id.mul(3.7)), up.add(id.mul(1.3)))
+  const weather = noiseWhere(
+    surface.greaterThan(0.5).and(surface.lessThan(2.5)),
+    broad,
+    () => {
+      const patches = mx_noise_float(at.mul(0.55)).mul(0.07)
+      const grain = mx_noise_float(at.mul(3.1)).mul(0.045).mul(detail)
+      const run = smoothstep(0.05, 0.6, mx_noise_float(vec2(at.x.mul(2.3), at.y.mul(0.22))))
+        .mul(smoothstep(top.sub(4.5), top.sub(0.4), up))
+        .mul(step(up, top.add(0.05)))
+        .mul(0.13)
+      const splash = float(1)
+        .sub(smoothstep(0.05, mx_noise_float(at.mul(1.4)).mul(0.35).add(0.75), up))
+        .mul(0.1)
+      return patches.add(grain).sub(run).sub(splash)
+    },
+  )
+  const plaster = mix(vec3(1), dadoCol, dado.mul(mix(0.5, 1, broad)))
+    .mul(weather)
     .mul(mix(float(1), float(0.8), eaves))
     .mul(mix(float(0.95), float(1), broad))
+  const leaf = vec3(0.3, 0.22, 0.17)
+  return mix(
+    mix(
+      mix(plaster, vec3(roomShade), rooms.mul(broad).mul(inside)),
+      leaf,
+      doors.mul(broad).mul(inside),
+    ),
+    pane,
+    win.mul(inside),
+  )
 }
 
 /**
  * The tiled roofs, painted on — Rome was roofed with tiles, not shingles, from the war
  * with Pyrrhus (Pliny, Natural History 16.36): the rows of round cover tiles over the
- * joints of the flat ones, running down the slope about half a metre apart, each lit
- * on one side and shaded on the other; tiles a little lighter or darker one by one,
- * as a roof is patched; the ridge tiles along the top and the shade of the eaves'
- * edge. The spacing is illustrative (flat tiles vary, roughly 0.3–0.5 m wide). Fades
- * to the plain roof as it gets too fine to draw.
+ * joints of the flat ones, running down the slope about half a metre apart, each
+ * turned to the light as it is round (`roofRelief`), the foot of each course of tiles
+ * a thin shadow on the next; tiles lighter or darker one by one, as a roof is patched,
+ * and weathered in broader stains; the ridge tiles along the top and the shade of the
+ * eaves' edge. The spacing is illustrative (flat tiles vary, roughly 0.3–0.5 m wide).
+ * Fades to the plain roof as it gets too fine to draw.
  */
-function roofPaint(seed: F, across: F, down: F, run: F) {
+const ROW_M = 0.48
+/** How much of a row its cover tile takes. */
+const COVER = 0.36
+function roofPaint(surface: F, seed: F, across: F, down: F, run: F) {
   const px = max(fwidth(across), fwidth(down)).max(0.01)
   const rows = float(1).sub(smoothstep(0.08, 0.3, px))
   const tiles = float(1).sub(smoothstep(0.15, 0.6, px))
   const lines = float(1).sub(smoothstep(0.12, 0.5, px))
-  const v = fract(across.div(0.48))
-  // The cover tile over each joint: lit, then in its own shade, then the flat tile.
-  const cover = smoothstep(0.0, 0.12, v).mul(float(1).sub(smoothstep(0.18, 0.3, v)))
-  const shade = smoothstep(0.3, 0.36, v).mul(float(1).sub(smoothstep(0.4, 0.5, v)))
-  const row = float(1).add(cover.mul(0.08)).sub(shade.mul(0.16))
-  const cell = floor(across.div(0.48))
+  const fine = float(1).sub(smoothstep(0.04, 0.14, px))
+  const v = fract(across.div(ROW_M))
+  const onCover = step(v, COVER)
+  // The flat tile in the shade of the cover tiles either side.
+  const gutter = float(1)
+    .sub(smoothstep(0, 0.16, min(v.sub(COVER), float(1).sub(v))))
+    .mul(float(1).sub(onCover))
+  // The courses, those of the cover tiles half a tile off the flat ones'.
+  const course = down.div(0.45).add(onCover.mul(0.5))
+  const foot = smoothstep(float(0.86).sub(px), 0.97, fract(course))
+  const cell = floor(across.div(ROW_M))
     .mul(17)
-    .add(floor(down.div(0.45)).mul(131))
+    .add(floor(course).mul(131))
+    .add(onCover.mul(53))
     .add(floor(seed.mul(1000)).mul(7919))
-  const patch = float(1).add(hash(cell.abs()).sub(0.5).mul(0.07))
+  const patch = float(1).add(hash(cell.abs()).sub(0.5).mul(0.2))
+  const at = vec2(across.add(seed.mul(71)), down.mul(0.6).add(seed.mul(37)))
+  const stain = noiseWhere(surface.greaterThan(2.5).and(surface.lessThan(3.5)), tiles, () =>
+    mx_noise_float(at.mul(0.35))
+      .mul(0.1)
+      .add(mx_noise_float(at.mul(1.3)).mul(0.07)),
+  )
   const ridge = float(1).sub(smoothstep(0.2, 0.35, down))
   const eave = smoothstep(run.sub(0.3), run.sub(0.1), down)
-  return mix(float(1), row, rows)
+  return mix(float(1), float(1).sub(gutter.mul(0.35)), rows)
     .mul(mix(float(1), patch, tiles))
+    .mul(float(1).sub(foot.mul(0.22).mul(fine)))
+    .mul(stain)
     .mul(mix(float(1), float(0.82), ridge.mul(lines)))
     .mul(mix(float(1), float(0.78), eave.mul(lines)))
+}
+
+/** A roof's normal in the camera's space, turned over each round cover tile. */
+function roofRelief(across: F): V3 {
+  const px = fwidth(across).max(0.005)
+  const rows = float(1).sub(smoothstep(0.08, 0.26, px))
+  const v = fract(across.div(ROW_M))
+  const tilt = v.div(COVER).sub(0.5).mul(2).mul(step(v, COVER)).mul(rows)
+  return normalView.add(gradientOf(across).mul(tilt.mul(1.1))).normalize()
+}
+
+/** Plain stone, stucco and the floors of terraces: a little uneven, close in. */
+function stonePaint(surface: F) {
+  const p = positionGeometry
+  const px = fwidth(p.x).max(fwidth(p.y))
+  const near = float(1).sub(smoothstep(0.15, 0.6, px))
+  return noiseWhere(surface.lessThan(0.5), near, () =>
+    mx_noise_float(p.mul(0.45))
+      .mul(0.06)
+      .add(mx_noise_float(p.mul(2.3)).mul(0.04)),
+  )
 }
 
 /**
@@ -883,6 +1148,48 @@ function ashlarPaint(seed: F, along: F, height: F) {
     .mul(mix(float(1), float(0.68), joint.mul(joints)))
 }
 
+/** What the streets' detail is drawn with (street.ts): each box placed by its own numbers. */
+function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
+  const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
+  const at = attribute('boxAt', 'vec4')
+  const size = attribute('boxSize', 'vec4')
+  const years = attribute('boxYears', 'vec2')
+  const y = modelUniforms.year
+  const stands = y.greaterThanEqual(years.x).and(y.lessThanEqual(years.y))
+  const len = max(at.zw.length(), float(0.001))
+  const u = at.zw.div(len)
+  const p = positionGeometry
+  const x = at.x.add(at.z.mul(p.x)).sub(u.y.mul(size.x).mul(p.y))
+  const north = at.y.add(at.w.mul(p.x)).add(u.x.mul(size.x).mul(p.y))
+  const up = mix(size.y, size.z, p.z.add(0.5))
+  // On its building's ground, or on the street's own under each corner.
+  const ground = select(
+    size.w.lessThan(ON_GROUND + 1),
+    groundAt(x.add(origin.x), north.add(origin.y)),
+    size.w,
+  )
+  const rise = up.mul(modelUniforms.grow).mul(modelUniforms.street)
+  const sink = select(stands, float(0), float(40))
+  mat.positionNode = vec3(
+    x,
+    north,
+    ground.add(rise).sub(sink).mul(terrainUniforms.verticalExaggeration),
+  )
+  const n = attribute('normal', 'vec3')
+  mat.normalNode = transformNormalToView(
+    vec3(u.x.mul(n.x).sub(u.y.mul(n.y)), u.y.mul(n.x).add(u.x.mul(n.y)), n.z),
+  )
+    .normalize()
+    .toVarying()
+  const over = up.toVarying()
+  const open = occlusion.at(positionWorld.x, positionWorld.y, over)
+  mat.aoNode = open
+  const lit = attribute('boxColour', 'vec3').mul(mix(float(1), open, 0.5))
+  const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
+  mat.colorNode = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  return mat
+}
+
 function material(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   // Built by hand, the geometry's winding is not consistent: both faces are drawn,
@@ -949,7 +1256,7 @@ function material(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   // over the ground under it, which is over its own ground but for a building that
   // stands on a terrace and hangs its front over lower ground (the Tabularium).
   const over = built.max(ground.add(built).sub(groundAt(positionWorld.x, positionWorld.y)))
-  const foot = mix(float(0.85), float(1), smoothstep(0, 3, over))
+  const foot = mix(float(0.92), float(1), smoothstep(0, 3, over))
   const open = occlusion.at(positionWorld.x, positionWorld.y, over)
   mat.aoNode = open
   // The houses' walls and roofs, painted (`SKIN`).
@@ -967,15 +1274,20 @@ function material(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
         ashlarPaint(seed, skin.y, skin.z),
         select(
           surface.greaterThan(2.5),
-          vec3(roofPaint(seed, skin.y, skin.z, skin.w)),
+          vec3(roofPaint(surface, seed, skin.y, skin.z, skin.w)),
           select(
             surface.greaterThan(0.5),
             wallPaint(surface, kind, seed, skin.y, skin.z, skin.w, built),
-            vec3(1),
+            vec3(stonePaint(surface)),
           ),
         ),
       ),
     ),
+  )
+  mat.normalNode = select(
+    surface.greaterThan(2.5).and(surface.lessThan(3.5)),
+    roofRelief(skin.y),
+    normalView,
   )
   // The relief under the city, washed over it at half strength, so the hills read
   // from above while the buildings keep their own colour and their real shadows
@@ -984,7 +1296,7 @@ function material(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const lit = attribute('colour', 'vec3')
     .mul(paint)
     .mul(foot)
-    .mul(mix(float(1), open, 0.5))
+    .mul(mix(float(1), open, 0.25))
     .mul(wash)
     .mul(soot)
   // A little haze with distance, as over a real city: what is far off is paler and

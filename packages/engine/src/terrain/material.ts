@@ -204,15 +204,16 @@ export function createTerrainMaterial(n: number) {
   // model stands on exactly (rome/shading.ts `groundLift`).
   const vm = origin.add(uv().mul(extent)).mul(1000)
   const lift = groundLift(vm.x, vm.y)
-  // A metre under it, so the model's own ground mesh is always the one seen.
-  const h = mix(raw, lift.height.sub(1), lift.weight)
+  // A little under it, so the model's own ground mesh is the one seen.
+  const h = mix(raw, lift.height.sub(planUniforms.under), lift.weight)
   mat.positionNode = vec3(
     positionLocal.x,
     positionLocal.y,
     h
       .mul(terrainUniforms.verticalExaggeration)
       .add(positionLocal.z.mul(skirtDepth))
-      .sub(standInDrop),
+      // Under the model close in, only as far as the ground itself is let down.
+      .sub(standInDrop.mul(mix(float(1), planUniforms.under, lift.weight))),
   )
 
   const s = texture(slots.terrain, texUV)

@@ -32,7 +32,8 @@ import sharp from 'sharp'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { excavatedPieces, type StreetLine } from './streets.ts'
-import { HOUSE_TERRACE_M, layCity, LOT_KIND, ROOF } from './city.ts'
+import { HALF, HOUSE_TERRACE_M, layCity, LOT_KIND, ROOF } from './city.ts'
+import { layFurniture } from './furniture.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
 import { type Course, STEP_M } from './servian.ts'
@@ -2107,6 +2108,33 @@ export function bakeModel(m: ModelInput) {
     if (!isOpen(q))
       courtyardTrees.push({ at: q, years: [since([q], LOT_KIND.house), crownUntil(q)] })
 
+  // The streets' walks and basins (furniture.ts), on open street inside the wall.
+  const lotsAt = new Map<string, Pt[][]>()
+  const cellKey = (x: number, y: number) => `${Math.floor(x / 30)},${Math.floor(y / 30)}`
+  for (const l of city.lots) {
+    const [x0, y0, x1, y1] = bounds(l.pts, 0)
+    for (let x = Math.floor(x0 / 30); x <= Math.floor(x1 / 30); x++)
+      for (let y = Math.floor(y0 / 30); y <= Math.floor(y1 / 30); y++)
+        lotsAt.set(`${x},${y}`, [...(lotsAt.get(`${x},${y}`) ?? []), l.pts])
+  }
+  const inLot = (p: Pt) => (lotsAt.get(cellKey(p[0], p[1])) ?? []).some((q) => inRing(p, q))
+  const furniture = layFurniture(
+    [
+      ...city.mains.map((pts) => ({ pts, half: HALF.main })),
+      ...m.streets
+        .filter((l) => !l.road)
+        .map(({ pts }) => ({ pts: pts as Pt[], half: HALF.street })),
+    ],
+    [...city.locals, ...m.streets.filter((l) => l.road).map((l) => l.pts as Pt[])],
+    (p) =>
+      inCircuit(p[0], p[1]) &&
+      !isOpen(p) &&
+      !inLot(p) &&
+      !monuments.some((mo) => inRing(p, mo.rings[0])),
+    inLot,
+    mulberry32(4127),
+  )
+
   // Outside it the suburb (`GROWN`), built on the country's own plots (fields.ts): a
   // built plot has its building at the road end — a row of shops by the gates, a
   // house, a workshop, a farmstead further out — and a walled yard or garden behind
@@ -2826,6 +2854,8 @@ export function bakeModel(m: ModelInput) {
           pts: r.pts.map((q) => q.map((v) => round(v))),
         })),
       })),
+      // The main streets' raised walks and the basins at their corners (furniture.ts).
+      furniture,
       // The generated streets, for reference: the main streets and the local ones.
       streets: {
         main: city.mains.map((l) => l.map(([x, y]) => [round(x), round(y)])),
@@ -2834,7 +2864,7 @@ export function bakeModel(m: ModelInput) {
     }),
   )
   console.log(
-    `model: ${monuments.length} buildings known, ${city.mains.length} main streets and ${city.locals.length} local ones generated, ${city.blocks} blocks, ${fab.length / FABRIC_STRIDE} buildings, ${tre.length / TREE_STRIDE} trees, the wall in ${wall.length} runs with ${gates.length} gates and ${towers.length} towers, water at ${waterLevel.toFixed(1)} m`,
+    `model: ${monuments.length} buildings known, ${city.mains.length} main streets and ${city.locals.length} local ones generated, ${city.blocks} blocks, ${furniture.basins.length} street basins, ${furniture.walks.length / 5} pieces of walk, ${fab.length / FABRIC_STRIDE} buildings, ${tre.length / TREE_STRIDE} trees, the wall in ${wall.length} runs with ${gates.length} gates and ${towers.length} towers, water at ${waterLevel.toFixed(1)} m`,
   )
   // The footprints drawn for monuments with no surveyed outline, for picking.
   // The wall is picked along its course: a band its width, out one side and back.

@@ -280,7 +280,13 @@ export class RomeMap {
     // The model's tilt-shift, while it stands and the view is tilted.
     const tilt = this.model.group.visible
       ? modelUniforms.grow.value *
-        smoothstep(Math.log(15), Math.log(45), Math.log(Math.max(1, this.view.state.pitch)))
+        smoothstep(
+          Math.log(15),
+          Math.log(45),
+          Math.log(Math.max(1, this.view.state.pitch)),
+        ) *
+        // Close in the streets are there to be looked at, not a model on a table.
+        (1 - 0.8 * modelUniforms.street.value)
       : 0
     this.miniature.amount.value = tilt
     if (tilt > 0.01) this.miniature.render()

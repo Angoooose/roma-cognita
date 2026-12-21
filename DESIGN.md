@@ -940,6 +940,25 @@ is generated are kept apart:
     Marble Plan. Low ground near the river: warehouses. The top of the Palatine:
     great houses and hardly a block of flats, since no Republican source puts
     flats there (Platner & Ashby, Palatinus, p. 378).
+  - **What stands in the streets** (`pipeline/src/rome/furniture.ts`,
+    `packages/engine/src/rome/street.ts`), drawn only close in, from Pompeii's
+    streets (Mau 1902) and what the texts say of Rome's. All of it is generated:
+    - **Shops** open to the street under a timber beam, four in ten with a masonry
+      counter across part of the opening, so that customers could buy from outside.
+    - **Stairs** to the floors above have street doors of their own between the shops
+      (Livy 39.14).
+    - **Upper floors** stand out over the street on one block of flats in seven, as at
+      Pompeii's House of the Hanging Balcony. They are few because Rome's censors
+      pulled down what projected into public ground (Livy 39.44).
+    - **Raised walks** run along the main streets, only before buildings, since at
+      Pompeii they were the frontagers' to lay. The censors of 174 BCE contracted for
+      raised footways (Livy 41.27), perhaps only outside the city.
+    - **Basins** of water stand at the corners of the main streets, 70 m apart or more:
+      a quarter of them throughout, the rest from 33 BCE, when Agrippa added 700
+      (Pliny, _Natural History_ 36.121).
+    - Left out: arcades along the streets, which came with Nero (Suetonius, _Nero_
+      16.1); outside stairs; awnings; and shop shutters, which Mau has at Pompeii but
+      Ellis (2018) finds spreading mostly under the empire.
   - The houses are plain stucco in a narrow range of washes under one terracotta:
     plainer than the known buildings.
   - The monuments, the Forum, and ground too steep or wet are kept clear; so are
@@ -1218,11 +1237,17 @@ illustrative. The lanes are trodden earth. The streets are:
   while they are a few pixels across: shops open to the street on the ground
   floor, as the street fronts of Pompeii and Herculaneum (Wallace-Hadrill 1994;
   Ellis 2018), small windows above, a darker dado, and tiled roofs, as Rome's
-  were from the war with Pyrrhus (Pliny, _Natural History_ 16.36). Where the
+  were from the war with Pyrrhus (Pliny, _Natural History_ 16.36). Close in, each
+  opening is seen into, to the depth of the wall or of the shop; some windows are
+  closed by board shutters (Mau 1902); the round cover tiles catch the light; and
+  plaster, tiles and earth are weathered unevenly. It costs no geometry. Where the
   doors and windows fall is generated, as the lots are;
+- the mesh, the ground and the street detail cut into tiles, each drawn only where it
+  is in view or casts its shadow into it, so a close view draws a small part of the
+  city;
 - tilted, a tilt-shift: the top and bottom of the frame out of focus, as a
   close-range photograph of a model is, run only while the model stands and the
-  view is tilted.
+  view is tilted. Close in on the streets it is mostly let go, so they are sharp.
 
 Heights scale with the terrain's vertical exaggeration.
 

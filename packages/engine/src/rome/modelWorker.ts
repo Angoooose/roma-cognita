@@ -21,5 +21,6 @@ self.onmessage = async () => {
     ...Object.values(built.mesh.attributes).map((a) => a.array.buffer),
     built.mesh.index.buffer,
     built.tops.buffer,
+    built.street.boxes.buffer,
   ])
 }

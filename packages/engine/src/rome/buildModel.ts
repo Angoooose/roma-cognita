@@ -17,6 +17,7 @@ import {
   type Stone,
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
+import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type Kept, Works } from './works.ts'
 import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from './wall.ts'
 
@@ -24,6 +25,13 @@ import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from
 const TREE_STRIDE = 7
 /** The share of the taller blocks of flats with a balcony on the street: illustrative. */
 const BALCONIES = 0.3
+/**
+ * The share of flats whose upper floors stand out over the street, as at Pompeii's House
+ * of the Hanging Balcony (Mau 1902), and how far, metres: illustrative. Rome's censors had
+ * what "projected into public ground" pulled down in 184 BCE (Livy 39.44).
+ */
+const OVERHANGS = 0.14
+const OVERHANG_M = 0.75
 /** What a tree is (pipeline fields.ts `TREE`). */
 const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 }
 
@@ -36,6 +44,8 @@ const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 }
 export interface BuiltModel {
   /** The mesh: its attributes and its triangles' index (Builder `mesh`). */
   mesh: Mesh
+  /** The index cut into tiles, each drawn only while it is in view (`tileIndex`). */
+  tiles: MeshTile[]
   /** What overshadows its neighbours, for the shading (Builder `tops`). */
   tops: Float64Array
   /** Where the mesh's local coordinates are centred, plane metres. */
@@ -45,6 +55,67 @@ export interface BuiltModel {
   /** Where any of its vertices lie, plane metres: x0, y0, x1, y1. */
   bounds: [number, number, number, number]
   waterLevel: number
+  /** The detail of its streets, drawn close in (street.ts). */
+  street: StreetDetail
+}
+
+/** A run of the mesh's index, and the box its triangles lie in: local plane metres, heights as built. */
+export interface MeshTile {
+  start: number
+  count: number
+  min: [number, number, number]
+  max: [number, number, number]
+}
+
+/** A tile's side, metres: a close view takes in a few, the whole city some hundreds. */
+const MESH_TILE_M = 300
+
+/**
+ * Sorts a mesh's triangles by the tile of the plane they stand in, in place, so that
+ * what is out of view, or out of the reach of the shadows in it, is not drawn.
+ */
+export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
+  const pos = attributes.position.array
+  const ground = attributes.ground.array
+  const n = index.length / 3
+  const key = new Map<string, number>()
+  const of = new Uint32Array(n)
+  const tiles: MeshTile[] = []
+  for (let t = 0; t < n; t++) {
+    const v = index[t * 3]
+    const k = `${Math.floor(pos[v * 3] / MESH_TILE_M)},${Math.floor(pos[v * 3 + 1] / MESH_TILE_M)}`
+    let i = key.get(k)
+    if (i === undefined) {
+      key.set(k, (i = tiles.length))
+      tiles.push({
+        start: 0,
+        count: 0,
+        min: [Infinity, Infinity, Infinity],
+        max: [-Infinity, -Infinity, -Infinity],
+      })
+    }
+    of[t] = i
+    const tile = tiles[i]
+    tile.count += 3
+    for (let c = 0; c < 3; c++) {
+      const w = index[t * 3 + c]
+      const at = [pos[w * 3], pos[w * 3 + 1], ground[w] + pos[w * 3 + 2]]
+      for (let a = 0; a < 3; a++) {
+        tile.min[a] = Math.min(tile.min[a], at[a])
+        tile.max[a] = Math.max(tile.max[a], at[a])
+      }
+    }
+  }
+  let start = 0
+  const next = tiles.map((t) => {
+    t.start = start
+    start += t.count
+    return t.start
+  })
+  const old = index.slice()
+  for (let t = 0; t < n; t++)
+    for (let c = 0; c < 3; c++) index[next[of[t]]++] = old[t * 3 + c]
+  return tiles
 }
 
 interface Monument {
@@ -321,6 +392,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     b.look = look
   }
   const nF = meta.fabricCount
+  const street = new StreetBuilder(ox, oy)
+  if (meta.furniture) street.furniture(meta.furniture)
   const shade = (c: THREE.Color, k: number, r: () => number) =>
     c.clone().multiplyScalar(1 - k + r() * k * 2)
   for (let i = 0; i < nF; i++) {
@@ -363,9 +436,14 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       continue
     }
     b.lot(q, h, ground, wall, tiles, roof)
+    street.years = [since, until]
+    street.front(q, ground, kind, roof, tone, own)
     // Balconies over the street on the taller flats, a building's all at one height;
     // they and their neighbours' differ, as private additions do. Which has one is generated.
-    if (kind === LOT.flats && h > 9 && own() < BALCONIES) {
+    if (kind === LOT.flats && roof === ROOF.along && h > 6.5 && own() < OVERHANGS) {
+      b.overhang(q[0], q[1], OVERHANG_M, 3.6, h, ground, wall, tiles)
+      street.joists(q[0], q[1], OVERHANG_M, 3.6, ground)
+    } else if (kind === LOT.flats && h > 9 && own() < BALCONIES) {
       b.look = 0
       const at = (t: number): Pt => [
         q[0][0] + (q[1][0] - q[0][0]) * t,
@@ -373,6 +451,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       ]
       const storey = 1 + Math.floor(own() * Math.floor((h - 6.8) / 3))
       b.balcony(at(0.06), at(0.94), 3.8 + (storey - 1) * 3, 0.9, ground, C.timber)
+      street.joists(at(0.06), at(0.94), 0.75, 3.6 + (storey - 1) * 3, ground)
     }
   }
   b.dates = ALWAYS
@@ -419,6 +498,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     Math.max(...ys),
   ]
   const mesh = b.mesh()
+  const tiles = tileIndex(mesh)
   const bounds: [number, number, number, number] = [
     Infinity,
     Infinity,
@@ -434,11 +514,13 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   }
   return {
     mesh,
+    tiles,
     tops: b.tops,
     origin: [ox, oy],
     extent,
     bounds,
     waterLevel: meta.waterLevel,
+    street: street.done(),
   }
 }
 

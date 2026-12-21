@@ -15,6 +15,7 @@ import {
   max,
   min,
   mix,
+  mx_noise_float,
   normalize,
   select,
   smoothstep,
@@ -79,6 +80,13 @@ export const planUniforms = {
    * ancient depth (pipeline ground.ts): more, and a real slope falls muddy.
    */
   relief: uniform(2),
+  /**
+   * How far the terrain lies under the model's own ground mesh, metres. The two are
+   * laid on different grids, so from afar a metre keeps the mesh the one seen; close
+   * in that would stand every doorstep in the air, and the grids agree to a few
+   * centimetres but on terraces and cliffs. ModelLayer sets it from the scale.
+   */
+  under: uniform(1),
   /** The year shown, astronomical (ModelLayer sets it with the model's). */
   year: uniform(-62),
 }
@@ -316,6 +324,17 @@ function planOver(
   out.assign(
     mix(out, rgb(EARTH).mul(lit), walled.mul(0.7).mul(planUniforms.meshShown).mul(plate)),
   )
+  // Close in, worn and swept unevenly: patches a few metres across, grit finer still.
+  const ex = vec2(mx.sub(planUniforms.plateOrigin.x), my.sub(planUniforms.plateOrigin.y))
+  const near = float(1).sub(smoothstep(0.15, 0.6, css(pxM)))
+  const grit = walled.mul(near).mul(plate).mul(planUniforms.meshShown)
+  If(grit.greaterThan(0.01), () => {
+    const worn = mx_noise_float(ex.mul(0.23))
+      .mul(0.09)
+      .add(mx_noise_float(ex.mul(1.1)).mul(0.07))
+      .add(mx_noise_float(ex.mul(4.7)).mul(0.06))
+    out.assign(mix(out, rgb(EARTH).mul(lit).mul(float(1).add(worn)), grit.mul(0.75)))
+  })
 
   // Baked shadows, as the model rises, where its ground mesh does not take its real ones:
   // out in the country, as its fields come in, since most there are its trees'

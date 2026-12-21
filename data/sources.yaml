@@ -730,6 +730,12 @@
 - id: strabo
   kind: ancient
   citation: Strabo, Geography
+  usedBy: pipeline/src/rome/city.ts
+  note: >-
+    5.3.7 (H. C. Hamilton and W. Falconer's translation, on ToposText): Augustus
+    ruled that new buildings along the public ways "should not exceed seventy feet
+    in height": the most storeys a generated block of flats has. The rule comes
+    after the model's years.
 
 - id: cicero-arch
   kind: ancient
@@ -1009,7 +1015,9 @@
   kind: ancient
   citation: Pliny the Elder, Naturalis Historia
   url: https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Pliny_the_Elder/home.html
-  usedBy: packages/engine/src/rome/ModelLayer.ts
+  usedBy: >-
+    packages/engine/src/rome/ModelLayer.ts, pipeline/src/rome/furniture.ts,
+    pipeline/src/rome/fields.ts
   note: >-
     16.36: Rome roofed with shingles until the war with Pyrrhus, so with tiles in
     the window (the model's tiled roofs). For the gardens (pipeline/src/rome/fields.ts):
@@ -1017,6 +1025,9 @@
     cypresses used "for a long time past" for "marking the rows in vineyards", and
     clipped into hedges and figures only "nowadays"; 12.13, clipped arbours "invented
     within the last 80 years".
+    36.121 (on ToposText): Agrippa as aedile,
+    in 33 BCE, added 700 basins: the year most of the street basins of the model of
+    Rome stand from.
 
 # --- modern engineering (landscape corrections) --------------------------------
 
@@ -1079,7 +1090,7 @@
     have stood; its identifications predate the excavations of the 1930s (Largo
     Argentina, the Forum Boarium temples), which is why those monuments are not
     yet drawn.
-  usedBy: pipeline/src/rome/model.ts
+  usedBy: pipeline/src/rome/model.ts, pipeline/src/rome/city.ts
 
 - id: lanciani-pcr
   kind: modern
@@ -1612,11 +1623,25 @@
   kind: ancient
   citation: Livy, Ab Urbe Condita
   url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0026:book%3D5:chapter%3D55
-  usedBy: pipeline/src/rome/city.ts
+  usedBy: >-
+    pipeline/src/rome/city.ts, pipeline/src/rome/furniture.ts,
+    packages/engine/src/rome/street.ts, packages/engine/src/rome/buildModel.ts,
+    packages/engine/src/rome/ModelLayer.ts
   note: >-
     5.55: Rome rebuilt after the Gallic sack with no care for straight streets,
     "casually built upon … rather than regularly planned". 21.62: a third storey
-    in 218 BCE.
+    in 218 BCE. The streets of the model of Rome follow three passages, read in
+    W. A. McDevitte's translation (Project Gutenberg #44318). 39.14 (186 BCE): an
+    upper apartment "of which the stairs, opening into the street, were stopped
+    up", so the flats have street doors to their stairs. 39.44 (184 BCE): the
+    censors "demolished within thirty days all buildings or sheds, in possession of
+    private persons, that projected into public ground", so few upper floors stand
+    out over the street; and contracted "for paving cisterns with stone", taken
+    here as the street basins, so some stand before Agrippa. 41.27 (174 BCE): the
+    censors "were the first who contracted for paving the streets of Rome with
+    flint stones, for laying with gravel the foundation of roads outside the city,
+    and for forming raised foot-ways on the sides" — which may be the sides of the
+    roads outside the city only.
 
 - id: ovid-fasti
   kind: ancient
@@ -1655,9 +1680,12 @@
   kind: ancient
   citation: Vitruvius, De Architectura
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/2*.html
-  usedBy: pipeline/src/rome/city.ts
+  usedBy: pipeline/src/rome/city.ts, packages/engine/src/rome/builder.ts
   note: >-
-    2.8.17: Rome builds upward for want of ground; 6.3: the atrium house.
+    2.8.17: Rome builds upward for want of ground; 6.3: the atrium house, its
+    atrium's proportions (6.3.3), the opening in its roof, a quarter to a third of
+    the atrium's width (6.3.6), and the garden walk's columns, as high as the walk
+    is wide (6.3.7). Rules for what a house should be, not a record of houses.
 
 # --- the aqueducts of Rome (DESIGN.md §7.7) --------------------------------------
 # For the aqueduct records in places/rome.yaml and their
@@ -1712,7 +1740,42 @@
   note: >-
     The taberna: a single room open to the street across most of its width, in rows
     along the street fronts. Its shuttered thresholds spread mostly under the
-    empire, after the window, so the model draws the shops as plain openings.
+    empire, after the window, so the model draws the shops as plain openings,
+    without the board shutters Mau describes at Pompeii (mau-1902).
+
+- id: mau-1902
+  kind: modern
+  citation: >-
+    A. Mau, Pompeii: Its Life and Art, translated by F. W. Kelsey, new edition,
+    revised and corrected (New York: Macmillan, 1902)
+  url: https://www.gutenberg.org/ebooks/42715
+  usedBy: >-
+    pipeline/src/rome/furniture.ts, packages/engine/src/rome/street.ts,
+    packages/engine/src/rome/buildModel.ts, packages/engine/src/rome/ModelLayer.ts
+  note: >-
+    What stands in the streets of the model of Rome, from Pompeii's. Counters: "The
+    shop fronts were open to the street", the counter "being so arranged that
+    customers could make their purchases, if they wished, without going inside the
+    shop". Upper floors: "Sometimes the second story on the front side projected a
+    few feet over the street". Windows "were ordinarily closed by means of wooden
+    shutters". Walks: "on both sides are raised sidewalks, with basalt or tufa
+    curbing" (pp. 227–228), left to "individual owners of abutting property", on
+    streets paved "before 44 B.C." (p. 229). Basins: "There were many fountains
+    along the streets of Pompeii, most of them at the corners", each of "four large
+    slabs of basalt" with "a short, thick standard" for the pipe (p. 230). Public
+    domain. Pompeii as it was buried in 79 CE, so a comparandum for Republican
+    Rome, not evidence of it. How many shops, floors and streets have each, and
+    where, is illustrative.
+
+- id: suetonius-nero
+  kind: ancient
+  citation: Suetonius, Nero
+  url: https://topostext.org/work/202
+  usedBy: packages/engine/src/rome/street.ts
+  note: >-
+    16.1: "in front of the houses and apartments he erected porches", as part of "a
+    new form for the buildings of the city": why the model's streets have no
+    arcades before 27 BCE.
 
 # --- the gardens, groves and country round Rome (DESIGN.md §7.7) ------------------
 # The recorded gardens and groves cite these by page; the generated farmland of the

@@ -113,6 +113,17 @@ export const C = {
   roof: new THREE.Color('#B8927D'),
   /** A balcony's boards. */
   timber: new THREE.Color('#8A6F52'),
+  /** A shop's counter: masonry, plastered and painted. */
+  counter: [
+    new THREE.Color('#A8604A'),
+    new THREE.Color('#C9A15F'),
+    new THREE.Color('#D8CBB2'),
+  ],
+  /** A street's raised walk: beaten earth and mortar behind a kerb. */
+  walk: new THREE.Color('#C6BCA8'),
+  /** A street basin's slabs, grey stone, and the water in it. */
+  basin: new THREE.Color('#A39C90'),
+  water: new THREE.Color('#7E9A9C'),
   /** Atrium houses: a warmer, paler render. */
   house: new THREE.Color('#E6D9C2'),
   /** Warehouses: bare tufa. */
@@ -1071,6 +1082,80 @@ export class Builder {
         false,
       )
     this.look = kind
+  }
+
+  /**
+   * Upper floors that stand `out` over the street, along a front `f0`–`f1` under a
+   * ridge along it: from `z` up to the eaves, which come down with the roof's slope.
+   * The front goes on being painted as the wall behind it is (`SKIN.front`).
+   */
+  overhang(
+    f0: Pt,
+    f1: Pt,
+    out: number,
+    z: number,
+    h: number,
+    base: number,
+    wall: THREE.Color,
+    tiles: THREE.Color,
+    pitch = 0.36,
+    eave = 0.4,
+  ) {
+    const lot = this.look
+    const L = Math.hypot(f1[0] - f0[0], f1[1] - f0[1]) || 1
+    const u: Pt = [(f1[0] - f0[0]) / L, (f1[1] - f0[1]) / L]
+    const p = (f: Pt, o: number): Pt => [f[0] + u[1] * o, f[1] - u[0] * o]
+    const [a, c] = [p(f0, out), p(f1, out)]
+    const top = h - pitch * out
+    this.look = SKIN.front * 10 + lot
+    this.quad(
+      [a[0], a[1], z, 0, L, top],
+      [c[0], c[1], z, L, L, top],
+      [c[0], c[1], top, L, L, top],
+      [a[0], a[1], top, 0, L, top],
+      base,
+      wall,
+    )
+    this.look = 0
+    this.quad(
+      [f0[0], f0[1], z],
+      [a[0], a[1], z],
+      [a[0], a[1], top],
+      [f0[0], f0[1], h],
+      base,
+      wall,
+    )
+    this.quad(
+      [c[0], c[1], z],
+      [f1[0], f1[1], z],
+      [f1[0], f1[1], h],
+      [c[0], c[1], top],
+      base,
+      wall,
+    )
+    this.quad(
+      [f0[0], f0[1], z],
+      [f1[0], f1[1], z],
+      [c[0], c[1], z],
+      [a[0], a[1], z],
+      base,
+      C.timber,
+    )
+    // The roof carried on down over it, from the eaves it had.
+    const [e0, e1] = [p(f0, eave), p(f1, eave)]
+    const [g0, g1] = [p(f0, out + eave), p(f1, out + eave)]
+    const lo = h - pitch * (out + eave)
+    const run = 100
+    this.look = SKIN.roof * 10 + lot
+    this.quad(
+      [g0[0], g0[1], lo, 0, run, run],
+      [g1[0], g1[1], lo, L, run, run],
+      [e1[0], e1[1], h - pitch * eave, L, run - out, run],
+      [e0[0], e0[1], h - pitch * eave, 0, run - out, run],
+      base,
+      tiles,
+    )
+    this.look = lot
   }
 
   /**

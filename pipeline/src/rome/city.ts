@@ -142,7 +142,7 @@ const MONUMENT_CLEAR = 2
  * flight of steps 2 m: Pompeii's streets run from some 9 m down to 2–4 m (Poehler
  * 2017), and no Roman city street was much wider than 10 m.
  */
-const HALF = { road: 4.5, street: 3.5, main: 3.5, local: [1.5, 2.2], alley: 1 }
+export const HALF = { road: 4.5, street: 3.5, main: 3.5, local: [1.5, 2.2], alley: 1 }
 /** Storey heights: a tall ground floor of shops, then upper floors. */
 const GROUND_FLOOR = 3.8
 /** How far a crowded quarter reaches round its point, metres. */
