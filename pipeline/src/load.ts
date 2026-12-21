@@ -22,8 +22,11 @@ import {
   FeatureGeometrySchema,
   AtomSchema,
   ClaimSchema,
+  EventSchema,
+  FactionSchema,
   FeatureSchema,
   LandscapeChangeSchema,
+  PersonSchema,
   PlaceSchema,
   PolitySchema,
   RelationSchema,
@@ -33,10 +36,14 @@ import {
   type AreaGeometry,
   type Atom,
   type Claim,
+  type Faction,
   type Feature,
+  type HistoricalEvent,
   type LandscapeChange,
   type NameRecord,
   type NameTarget,
+  type ParticipationRecord,
+  type Person,
   type Place,
   type Polity,
   type Relation,
@@ -44,6 +51,7 @@ import {
   type Route,
   type Seat,
   type Source,
+  type SourceRef,
   RoadCorrectionSchema,
   RouteSchema,
 } from '@roma-cognita/schema'
@@ -76,6 +84,11 @@ export interface Dataset {
   roadCorrections: RoadCorrection[]
   landscapeChanges: LandscapeChange[]
   features: Feature[]
+  events: HistoricalEvent[]
+  persons: Person[]
+  factions: Faction[]
+  /** Every event's parties, one row a person, with inherited fields filled in. */
+  participations: ParticipationRecord[]
   /** Every inline name, flattened into the `name` entity with inherited dates and sources. */
   names: NameRecord[]
   geometry: {
@@ -116,6 +129,9 @@ const ENTITIES = {
     required: false,
   },
   features: { file: 'features', schema: FeatureSchema, required: false },
+  events: { file: 'events', schema: EventSchema, required: false },
+  persons: { file: 'persons', schema: PersonSchema, required: false },
+  factions: { file: 'factions', schema: FactionSchema, required: false },
 } as const
 
 type EntityKey = keyof typeof ENTITIES
@@ -301,7 +317,7 @@ function readLandscapeGeometry(dir: string, issues: Issue[]): Map<string, AreaGe
 /** Flattens inline names, filling in what each inherits from the record it names. */
 function flattenNames(
   kind: NameTarget['kind'],
-  records: (Polity | Place | Feature)[],
+  records: (Polity | Place | Feature | HistoricalEvent | Faction)[],
   origin: WeakMap<object, string>,
 ): NameRecord[] {
   const out: NameRecord[] = []
@@ -324,6 +340,47 @@ function flattenNames(
   return out
 }
 
+/** Flattens each event's parties into a row a person, or one row where nobody is named. */
+function flattenParties(events: HistoricalEvent[]): ParticipationRecord[] {
+  return events.flatMap((e) =>
+    e.parties.flatMap((p) =>
+      (p.people.length ? p.people : [undefined]).map((person) => ({
+        event: e.id,
+        person,
+        faction: p.faction,
+        polity: p.polity,
+        role: p.role,
+        outcome: p.outcome,
+        confidence: p.confidence ?? e.confidence,
+        sources: p.sources ?? e.sources,
+      })),
+    ),
+  )
+}
+
+/** Every record that carries citations, a party with its own included. */
+export function sourcedRecords(ds: Dataset): (object & { sources: SourceRef[] })[] {
+  return [
+    ...ds.atoms,
+    ...ds.polities,
+    ...ds.claims,
+    ...ds.relations,
+    ...ds.seats,
+    ...ds.places,
+    ...ds.routes,
+    ...ds.roadCorrections,
+    ...ds.landscapeChanges,
+    ...ds.features,
+    ...ds.events,
+    ...ds.events.flatMap((e) =>
+      e.parties.filter((p): p is typeof p & { sources: SourceRef[] } => !!p.sources),
+    ),
+    ...ds.persons,
+    ...ds.factions,
+    ...ds.names,
+  ]
+}
+
 /** Reads everything and reports every schema problem, without deciding whether that is fatal. */
 export function readDataset(dir: string = DATA_DIR): { dataset: Dataset; issues: Issue[] } {
   const issues: Issue[] = []
@@ -334,6 +391,10 @@ export function readDataset(dir: string = DATA_DIR): { dataset: Dataset; issues:
   const polities = read('polities') as Polity[]
   const places = read('places') as Place[]
   const features = read('features') as Feature[]
+  const events = read('events') as HistoricalEvent[]
+  const factions = read('factions') as Faction[]
+  for (const e of events)
+    e.parties.forEach((p, i) => origin.set(p, `${origin.get(e)} party ${i + 1}`))
   const dataset: Dataset = {
     sources: read('sources') as Source[],
     atoms: read('atoms') as Atom[],
@@ -346,10 +407,16 @@ export function readDataset(dir: string = DATA_DIR): { dataset: Dataset; issues:
     roadCorrections: read('roadCorrections') as RoadCorrection[],
     landscapeChanges: read('landscapeChanges') as LandscapeChange[],
     features,
+    events,
+    persons: read('persons') as Person[],
+    factions,
+    participations: flattenParties(events),
     names: [
       ...flattenNames('polity', polities, origin),
       ...flattenNames('place', places, origin),
       ...flattenNames('feature', features, origin),
+      ...flattenNames('event', events, origin),
+      ...flattenNames('faction', factions, origin),
     ],
     geometry: {
       atoms: readAtomGeometry(dir, issues),

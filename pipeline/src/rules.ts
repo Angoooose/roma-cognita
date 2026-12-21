@@ -13,6 +13,7 @@
  */
 import {
   FEATURE_GEOMETRY_KIND,
+  certainlyBefore,
   claimLayer,
   formatYear,
   highest,
@@ -22,12 +23,13 @@ import {
   type ClaimRelation,
   type Endpoint,
   type Interval,
+  type Party,
   type Polity,
   type SourceRef,
   type FormPart,
 } from '@roma-cognita/schema'
 import { contains as geometryContains, overlapArea, ringProblems } from './geo.ts'
-import type { Dataset, Issue } from './load.ts'
+import { sourcedRecords, type Dataset, type Issue } from './load.ts'
 import { DESIGNS } from './rome/designs.ts'
 import { namesSeveral, passageUrl } from './passages/passage.ts'
 import { WORKS } from './passages/works.ts'
@@ -99,24 +101,15 @@ export function checkDataset(ds: Dataset): Issue[] {
   index('route', ds.routes)
   index('road-correction', ds.roadCorrections)
   index('landscape-change', ds.landscapeChanges)
-  index('feature', ds.features)
+  const featureById = index('feature', ds.features)
+  const events = index('event', ds.events)
+  const persons = index('person', ds.persons)
+  const factions = index('faction', ds.factions)
 
   // --- sources ---------------------------------------------------------------
 
   const cited = new Set<string>()
-  const sourced: (object & Sourced)[] = [
-    ...ds.atoms,
-    ...ds.polities,
-    ...ds.claims,
-    ...ds.relations,
-    ...ds.seats,
-    ...ds.places,
-    ...ds.routes,
-    ...ds.roadCorrections,
-    ...ds.landscapeChanges,
-    ...ds.features,
-    ...ds.names,
-  ]
+  const sourced = sourcedRecords(ds)
   const names = new Set<object>(ds.names)
   const quoted = new Set<SourceRef>()
   // A building's parts cite for themselves (FormSchema), and are reported as the building's.
@@ -191,10 +184,12 @@ export function checkDataset(ds: Dataset): Issue[] {
     ...ds.roadCorrections,
     ...ds.landscapeChanges,
     ...ds.features,
+    ...ds.events,
+    ...ds.factions,
     ...ds.names,
   ]
   const intervalOk = (r: object, i: Dated, what = '') => {
-    if (i.to.year < i.from.year || highest(i.to) < lowest(i.from)) {
+    if (i.to.year < i.from.year || certainlyBefore(i.to, i.from)) {
       error(
         'end-before-start',
         r,
@@ -413,6 +408,123 @@ export function checkDataset(ds: Dataset): Issue[] {
     'seat-overlap',
   )
 
+  // --- events ----------------------------------------------------------------
+
+  for (const field of ['partOf', 'after'] as const) {
+    for (const e of ds.events) {
+      for (const id of e[field])
+        if (!events.has(id)) error('missing-event', e, `${field} unknown event "${id}"`)
+      // Followed upwards from each event: one that reaches itself is in a loop.
+      const seen = new Set<string>()
+      const queue = [...e[field]]
+      while (queue.length) {
+        const id = queue.pop()!
+        if (seen.has(id)) continue
+        seen.add(id)
+        queue.push(...(events.get(id)?.[field] ?? []))
+      }
+      if (seen.has(e.id)) error('event-loop', e, `"${e.id}" is ${field} itself`)
+    }
+  }
+  for (const e of ds.events) {
+    for (const id of e.after) {
+      const first = events.get(id)
+      if (first && certainlyBefore(e.from, first.from))
+        error(
+          'after-contradicted',
+          e,
+          `is after "${id}" (${first.from.text}) but began first (${e.from.text})`,
+        )
+    }
+    for (const id of e.partOf) {
+      const whole = events.get(id)
+      if (whole && (certainlyBefore(e.from, whole.from) || certainlyBefore(whole.to, e.to)))
+        warn('outside-event', e, `(${span(e)}) runs outside "${id}" (${span(whole)})`)
+    }
+    const placeId = e.where?.place ?? e.where?.near
+    const place = placeId && places.get(placeId)
+    if (placeId && !place) error('missing-place', e, `at unknown place "${placeId}"`)
+    if (place && !mayOverlap(e, place))
+      warn(
+        'outside-place',
+        e,
+        `(${span(e)}) never shares a year with place "${place.id}" (${span(place)})`,
+      )
+    if (e.where?.feature && !featureById.has(e.where.feature))
+      error('missing-feature', e, `at unknown feature "${e.where.feature}"`)
+
+    const sides = new Map<string, string>()
+    for (const p of e.parties) {
+      for (const id of p.people) {
+        if (!persons.has(id)) error('missing-person', p, `unknown person "${id}"`)
+        if (!p.faction) continue
+        const other = sides.get(id)
+        if (other && other !== p.faction)
+          warn('two-sides', p, `"${id}" is on both sides: ${other} and ${p.faction}`)
+        sides.set(id, p.faction)
+      }
+      for (const [kind, id, m] of [
+        ['faction', p.faction, factions],
+        ['polity', p.polity, polities],
+      ] as const) {
+        if (!id) continue
+        const party = m.get(id)
+        if (!party) error(`missing-${kind}`, p, `unknown ${kind} "${id}"`)
+        else if (!mayOverlap(e, party))
+          warn(
+            `outside-${kind}`,
+            p,
+            `(${span(e)}) never shares a year with ${kind} "${id}" (${span(party)})`,
+          )
+      }
+    }
+  }
+
+  const taking = new Set(ds.participations.map((p) => p.person))
+  const sided = new Set(ds.participations.map((p) => p.faction))
+  const byDprr = new Map<number, string>()
+  for (const p of ds.persons) {
+    if (!taking.has(p.id)) warn('unused-person', p, `"${p.id}" is in no event`)
+    if (!p.names.some((n) => n.preferred))
+      warn('no-preferred-name', p, `person:${p.id} has no preferred name`)
+    if (p.dprr === undefined) continue
+    const twin = byDprr.get(p.dprr)
+    if (twin) error('duplicate-dprr', p, `DPRR ${p.dprr} is "${twin}" too`)
+    byDprr.set(p.dprr, p.id)
+  }
+  for (const f of ds.factions)
+    if (!sided.has(f.id)) warn('unused-faction', f, `"${f.id}" is in no event`)
+
+  /** Whether the event could have fallen in the years the endpoint covers, widened by `slack` later years. */
+  const meets = (e: Interval, at: Endpoint, slack = 0) =>
+    lowest(e.from) <= highest(at) + slack && lowest(at) <= highest(e.to)
+  for (const c of ds.claims) {
+    for (const [field, at, slack] of [
+      ['startedBy', c.from, 0],
+      // A claim ends the year before the change that ended it (data/README.md).
+      ['endedBy', c.to, 1],
+    ] as const) {
+      if (c[field].length && at.open)
+        error('caused-open-end', c, `${field} an event, but its date is open (${at.text})`)
+      for (const id of c[field]) {
+        const e = events.get(id)
+        if (!e) error('missing-event', c, `${field} unknown event "${id}"`)
+        else if (!at.open && !meets(e, at, slack))
+          warn('cause-year', c, `${field} "${id}" (${span(e)}), but dated ${at.text}`)
+      }
+    }
+    const next =
+      c.endedBy.length &&
+      ds.claims.find(
+        (n) =>
+          n.atom === c.atom &&
+          claimLayer(n.relation) === claimLayer(c.relation) &&
+          n.from.year === c.to.year + 1,
+      )
+    if (next)
+      warn('ended-and-succeeded', c, `a claim follows it: say it there, with startedBy`)
+  }
+
   // --- atoms and geometry ----------------------------------------------------
 
   for (const a of ds.atoms) {
@@ -629,6 +741,8 @@ type RecordKind =
   | 'roadCorrections'
   | 'landscapeChanges'
   | 'features'
+  | 'events'
+  | 'factions'
 
 const STATED: Record<RecordKind, string[]> = {
   atoms: ['construction'],
@@ -641,7 +755,12 @@ const STATED: Record<RecordKind, string[]> = {
   roadCorrections: ['from', 'to'],
   landscapeChanges: ['op', 'from', 'to'],
   features: ['from', 'to'],
+  events: ['from', 'to', 'where', 'parties'],
+  factions: ['from', 'to'],
 }
+
+/** An event with no `to` of its own ended when it began: its `from` backs both. */
+const sameEnd = (r: object) => 'from' in r && 'to' in r && r.from === r.to
 
 export interface EvidenceReport {
   /** Every stated field has a quote, found in its text, that supports it. */
@@ -668,24 +787,35 @@ export function evidence(ds: Dataset): EvidenceReport {
     quotes: { found: 0, unread: 0 },
   }
   const counted = new Set<SourceRef>()
+  /** The fields a record's citations support with a quote found in its text. */
+  const backedFields = (r: Sourced): Set<string> => {
+    const backed = new Set<string>()
+    for (const s of r.sources) {
+      if (!s.quote) continue
+      const q = checkQuote(s, byId.get(s.source))
+      if (!counted.has(s)) {
+        counted.add(s)
+        if (q.status === 'found') out.quotes.found++
+        if (q.status === 'unread') out.quotes.unread++
+      }
+      if (q.status === 'found') for (const f of s.supports ?? []) backed.add(f)
+    }
+    return backed
+  }
   for (const [kind, fields] of Object.entries(STATED) as [RecordKind, string[]][]) {
     for (const r of ds[kind] as (object & Sourced)[]) {
       if (r.sources.every((s) => byId.get(s.source)?.kind === 'dataset')) {
         out.datasets++
         continue
       }
-      const backed = new Set<string>()
-      for (const s of r.sources) {
-        if (!s.quote) continue
-        const q = checkQuote(s, byId.get(s.source))
-        if (!counted.has(s)) {
-          counted.add(s)
-          if (q.status === 'found') out.quotes.found++
-          if (q.status === 'unread') out.quotes.unread++
-        }
-        if (q.status === 'found') for (const f of s.supports ?? []) backed.add(f)
-      }
-      const asked = fields.filter((f) => hasField(r, f))
+      const backed = backedFields(r)
+      const parties = 'parties' in r ? (r.parties as Party[]) : []
+      const own = parties.map((p) =>
+        p.sources ? backedFields({ sources: p.sources }) : null,
+      )
+      // Each party with citations of its own that back it needs none on the event.
+      if (own.length && own.every((b) => b?.size)) backed.add('parties')
+      const asked = fields.filter((f) => hasField(r, f) && !(f === 'to' && sameEnd(r)))
       const got = asked.filter((f) => backed.has(f)).length
       if (got && got === asked.length) out.backed++
       else if (got) {
@@ -748,6 +878,9 @@ export function doubts(ds: Dataset): DoubtReport {
     ...ds.roadCorrections,
     ...ds.landscapeChanges,
     ...ds.features,
+    ...ds.events,
+    ...ds.persons,
+    ...ds.factions,
   ]
   const years = ds.claims.flatMap((c) => [c.from, c.to])
   const bounded = years.filter((e) => !e.open).map((e) => e.year)
@@ -778,6 +911,9 @@ export function doubts(ds: Dataset): DoubtReport {
       'road corrections': ds.roadCorrections.length,
       'landscape changes': ds.landscapeChanges.length,
       features: ds.features.length,
+      events: ds.events.length,
+      persons: ds.persons.length,
+      factions: ds.factions.length,
     },
     claimYears: bounded.length
       ? `${formatYear(Math.min(...bounded))} – ${formatYear(Math.max(...bounded))}`

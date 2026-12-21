@@ -23,10 +23,12 @@
  *   data/README.md — and it is distinct from an unknown date, which the schema
  *   does not allow at all (a record without a date cannot take part in the
  *   timeline).
- * - a dated day, `{ year, month?, day?, calendar }`. v1 works in whole years;
- *   the shape exists so Cicero's letters can be dated to the day later without
- *   a schema change. The pre-45 BCE Roman calendar drifted months out of step
- *   with the seasons, so a day is meaningless without saying which calendar.
+ * - a dated day, `{ year, month?, day?, calendar }`. The timeline works in whole
+ *   years; the month and day order events within one. The pre-45 BCE Roman
+ *   calendar drifted months out of step with the seasons, so a day is meaningless
+ *   without saying which calendar, and it is never converted: Caesar crossed the
+ *   Rubicon in January 49 by the calendar he and his consuls used, and in 50 by
+ *   the Julian one.
  */
 import { z } from 'zod'
 
@@ -137,6 +139,21 @@ export type EndpointInput =
   | { earliest: string; latest: string; circa?: boolean }
   | { year: string; month?: number; day?: number; calendar: Calendar }
 
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+]
+
 /** The midpoint of a fuzzy range, halves rounded towards the later year. */
 const midpoint = (a: Year, b: Year) => Math.round((a + b) / 2)
 
@@ -163,7 +180,14 @@ export function parseEndpoint(input: EndpointInput): Endpoint {
   if (input.day !== undefined && input.month === undefined) {
     throw new EraParseError(`${input.year}: a day needs a month`)
   }
-  return { ...e, month: input.month, day: input.day, calendar: input.calendar }
+  const day = [input.day, input.month && MONTHS[input.month - 1]].filter(Boolean).join(' ')
+  return {
+    ...e,
+    month: input.month,
+    day: input.day,
+    calendar: input.calendar,
+    text: day ? `${day} ${e.text}` : e.text,
+  }
 }
 
 /** Back to the authoring form. Round-trips everything `parseEndpoint` accepts. */
@@ -203,6 +227,17 @@ export const overlaps = (a: Interval, b: Interval) =>
 /** Whether two intervals *could* share a year under some reading of their fuzzy or open ends. */
 export const mayOverlap = (a: Interval, b: Interval) =>
   lowest(a.from) <= highest(b.to) && lowest(b.from) <= highest(a.to)
+
+/**
+ * Whether `a` certainly fell before `b`: in an earlier year under every reading, or
+ * earlier in the same year where both give a month (and day) in one calendar.
+ */
+export function certainlyBefore(a: Endpoint, b: Endpoint): boolean {
+  if (highest(a) < lowest(b)) return true
+  if (!a.month || !b.month || a.calendar !== b.calendar || a.year !== b.year) return false
+  if (a.month !== b.month) return a.month < b.month
+  return a.day !== undefined && b.day !== undefined && a.day < b.day
+}
 
 // --- zod ---------------------------------------------------------------------
 

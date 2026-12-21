@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   EndSchema,
   StartSchema,
+  certainlyBefore,
   formatEndpoint,
   formatYear,
   mayOverlap,
@@ -179,5 +180,30 @@ describe('overlap', () => {
     const b = iv('45 BCE', '43 BCE')
     expect(overlaps(a, b)).toBe(false)
     expect(mayOverlap(a, b)).toBe(true)
+  })
+})
+
+describe('dated days', () => {
+  const day = (month?: number, d?: number, year = '49 BCE') =>
+    parseEndpoint({ year, month, day: d, calendar: 'roman-republican' })
+
+  it('read with their day and month', () => {
+    expect(day(8, 9, '48 BCE').text).toBe('9 August 48 BCE')
+    expect(day(1).text).toBe('January 49 BCE')
+    expect(day().text).toBe('49 BCE')
+  })
+
+  it('order within a year only as far as they say', () => {
+    expect(certainlyBefore(day(1, 7), day(1, 11))).toBe(true)
+    expect(certainlyBefore(day(1, 11), day(1, 7))).toBe(false)
+    expect(certainlyBefore(day(1), day(2))).toBe(true)
+    expect(certainlyBefore(day(1), day(1, 11))).toBe(false)
+    expect(certainlyBefore(day(), day(2))).toBe(false)
+    expect(certainlyBefore(day(12, 1, '50 BCE'), day(1, 1))).toBe(true)
+  })
+
+  it('never compare months across calendars', () => {
+    const julian = parseEndpoint({ year: '49 BCE', month: 3, calendar: 'julian' })
+    expect(certainlyBefore(day(1), julian)).toBe(false)
   })
 })

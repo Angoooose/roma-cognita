@@ -21,6 +21,9 @@ which exits non-zero on any error and prints what the data itself is unsure of.
 | `places.yaml`                        | settlements, joined to Pleiades, with prominence and status                                                                                                                                                                                                                                                                                                                                      |
 | `places/rome.yaml`                   | the places of the model of Rome: monuments, river, streets, hills and quarters (tier 5, `within: roma`), dated from Platner & Ashby (DESIGN §7.7); the Servian Wall's course is SITAR's (`geometry/rome-servian.geojson`, `pipeline/src/rome/servian.ts`), the generated city `pipeline/src/rome/model.ts`                                                                                       |
 | `features.yaml`                      | physical features: floodplains, the Nile delta branches, seas                                                                                                                                                                                                                                                                                                                                    |
+| `events.yaml`                        | what happened: wars, battles, sieges, laws, deaths, each dated, placed and cited, with who took part (decision 25)                                                                                                                                                                                                                                                                               |
+| `persons.yaml`                       | the people events name, by our own ids, with their DPRR number where they have one                                                                                                                                                                                                                                                                                                               |
+| `factions.yaml`                      | the sides in Rome's civil wars, where both sides are Rome                                                                                                                                                                                                                                                                                                                                        |
 | `geometry/features.geojson`          | their shapes, lon/lat, keyed by id; floodplains derived; for seas, the course their name is lettered along                                                                                                                                                                                                                                                                                       |
 | `geometry/rome.geojson`              | those monuments' outlines, lon/lat, keyed by id; fetched from the OpenStreetMap elements each record cites by `npm run rome:fetch -w pipeline`, never edited by hand; baked by `npm run rome -w pipeline`                                                                                                                                                                                        |
 | `geometry/rome-grounds.geojson`      | the outlines of the gardens, groves, burial ground and marsh round Rome (kinds `garden`, `grove`, `cemetery`, `marsh` in places/rome.yaml), lon/lat, RFC 7946, keyed by id; drawn by hand from the bounds their sources give, each saying what it follows in `drawn`; approximate, not surveyed                                                                                                  |
@@ -280,6 +283,23 @@ rome`, so it draws as a washed shade of Rome (the allies had no right of war
     Pontus in 72/71–69, which no commission organised until 67, is a row in the
     occupation layer by polity `rome`, over the kingdom's own.
 
+25. **What counts as an event.** One is recorded only if it began or ended a claim,
+    belongs to a war the map tells, or changed who held power at Rome. A claim says
+    which events moved its ground (`startedBy`, or `endedBy` where nothing follows
+    it), since claims have no ids and one event can move many.
+
+26. **An event needs no place.** One the sources put nowhere leaves `where` out and is
+    told on the timeline alone. Where it has one, the place carries its own
+    confidence: that Munda was fought is certain, and where is not.
+
+27. **A party has one role.** `role` is what they did and `outcome` how it went, since a
+    besieger may win or lose. Two people with different roles are two parties. A party
+    whose evidence is not the event's cites its own.
+
+28. **A side in a civil war is a faction, not a polity.** Both sides are Rome. Nobody is a
+    member of one in `factions.yaml`: which side someone was on, and when, is read from
+    the events they are in.
+
 ## People
 
 The people on the map, and who governed each province, come from the Digital
@@ -293,7 +313,9 @@ which NC forbids. So the two are kept apart:
   `data/`.**
 - What we author about DPRR is ours and lives here. `dprr-provinces.yaml`, which
   lines up DPRR's provinces with our polities, refers to DPRR only by its province
-  names, and every judgement in it rests on the sources it cites.
+  names, and every judgement in it rests on the sources it cites. `persons.yaml`
+  refers to DPRR only by the person numbers Wikidata publishes under CC0 (P6863);
+  what an event says they did rests on the event's own sources.
 - Every person panel credits DPRR, links the person's DPRR page and its licence,
   and says the data was normalised.
 

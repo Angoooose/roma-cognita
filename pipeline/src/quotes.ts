@@ -26,7 +26,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import type { Source, SourceRef } from '@roma-cognita/schema'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
-import { CACHE_DIR, loadDataset } from './load.ts'
+import { CACHE_DIR, loadDataset, sourcedRecords } from './load.ts'
 import { userAgent } from './agent.ts'
 import { anchors, pageFile } from './passages/fetch.ts'
 import { findAnchor, pageIndex, rangeEnd, work } from './passages/passage.ts'
@@ -251,20 +251,9 @@ async function main() {
   }
   const ds = loadDataset()
   const sources = new Map(ds.sources.map((s) => [s.id, s]))
-  const refs = [
-    ...ds.atoms,
-    ...ds.polities,
-    ...ds.claims,
-    ...ds.relations,
-    ...ds.seats,
-    ...ds.places,
-    ...ds.routes,
-    ...ds.roadCorrections,
-    ...ds.landscapeChanges,
-    ...ds.features,
-    ...ds.names,
-    ...ds.places.flatMap((p) => p.form ?? []),
-  ].flatMap((r) => r.sources)
+  const refs = [...sourcedRecords(ds), ...ds.places.flatMap((p) => p.form ?? [])].flatMap(
+    (r) => r.sources,
+  )
   const urls = new Set(
     refs.filter((r) => r.quote).flatMap((r) => textUrl(r, sources.get(r.source)) ?? []),
   )

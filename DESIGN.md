@@ -129,11 +129,21 @@ row that refers to them.
 | `route`            | A road segment, from Itiner-e                                                                                  | geometry, class, built interval, sources                                  |
 | `landscape-change` | A dated correction to modern physical geography: add or remove water, marsh, reservoir removal, a river course | geometry, op, interval, sources                                           |
 | `feature`          | Physical named features: rivers, mountains, capes, seas                                                        | geometry, names                                                           |
+| `event`            | Something that happened: a battle, a law, a war the others are part of                                         | kind, interval, partOf, after, where, parties                             |
+| `person`           | Someone an event names, with their DPRR number if they have one                                                | id, names, dprr?                                                          |
+| `faction`          | A side in Rome's own quarrels, where both sides are Rome                                                       | id, names, interval                                                       |
 
 Claim `relation` values: `province`, `citizen-territory`, `client`, `allied`,
 `independent`, `occupied` (e.g. the Parthian invasion of Syria in 40 BCE). Map
 modes are just different joins over this table: owner, top-level power,
 province status, and so on.
+
+**Events link, each field to one kind of thing.** `partOf` and `after` name events,
+`where` a place or feature, a party its people, faction and polity, and a claim's
+`startedBy` and `endedBy` the events that moved the ground. One field that could name
+anything would mean nothing, and nothing could check it. Each link is written once;
+the loader flattens parties into `participation` rows, one a person, for reading it
+the other way. That one event caused another is interpretation, and goes in `note`.
 
 ### 5.2 Time
 
@@ -149,10 +159,11 @@ province status, and so on.
   inspector shows the range.
 - **Open ends.** `"before 133 BCE"` means the record starts before the window,
   and is distinct from an unknown start.
-- **Precision:** the map works in whole years. The schema allows month/day with a
-  `calendar` tag (`roman-republican` / `julian`) for later. Cicero's letters
-  are dated to the day, and the pre-45 BCE Roman calendar drifted months out of
-  step with the seasons.
+- **Precision:** the timeline works in whole years. An endpoint may carry a month
+  and day with a `calendar` tag (`roman-republican` / `julian`), which order
+  events within a year. The pre-45 BCE Roman calendar drifted months out of step
+  with the seasons; a Roman date is kept and shown as it is, never converted, so
+  events keep the consular year the sources and the claims use.
 
 ### 5.3 Uncertainty and review, as two separate fields
 

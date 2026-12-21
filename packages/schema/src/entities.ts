@@ -10,6 +10,7 @@
  */
 import { z } from 'zod'
 import {
+  ConfidenceSchema,
   historical,
   LonLatSchema,
   PleiadesIdSchema,
@@ -66,7 +67,10 @@ export const NameSchema = z.strictObject({
 })
 export type Name = z.output<typeof NameSchema>
 
-export type NameTarget = { kind: 'polity' | 'place' | 'feature'; id: string }
+export type NameTarget = {
+  kind: 'polity' | 'place' | 'feature' | 'event' | 'faction'
+  id: string
+}
 
 /** The flattened `name` entity of §5.1, with every inherited field filled in. */
 export interface NameRecord {
@@ -208,6 +212,10 @@ export const ClaimSchema = z.strictObject({
   polity: SlugSchema,
   relation: ClaimRelationSchema,
   ...intervalFields,
+  /** The events that began it: the war, law or treaty the ground changed hands by. */
+  startedBy: z.array(SlugSchema).default([]),
+  /** The events that ended it, only where no claim follows: a successor's `startedBy` says it otherwise. */
+  endedBy: z.array(SlugSchema).default([]),
   ...historical,
 })
 export type Claim = z.output<typeof ClaimSchema>
@@ -443,6 +451,147 @@ export const PlaceSchema = z
     }
   })
 export type Place = z.output<typeof PlaceSchema>
+
+// --- person, faction, event --------------------------------------------------
+
+/**
+ * Someone an event names: our id for them, so events never depend on DPRR's. What
+ * they did is in the events, each citing its own sources; nothing DPRR says of them is
+ * written here but its number (data/README.md, "People").
+ */
+export const PersonSchema = z.strictObject({
+  id: SlugSchema,
+  names: z.array(NameSchema).min(1),
+  /** DPRR's number for them, as Wikidata's P6863 records it. Absent for those DPRR lacks: Vercingetorix. */
+  dprr: z.number().int().positive().optional(),
+  ...historical,
+})
+export type Person = z.output<typeof PersonSchema>
+
+/**
+ * A side in Rome's own quarrels, where both sides are Rome and no polity tells them
+ * apart: Caesar's in 49, Pompey's. Who was on it, and when, is read from the events:
+ * Labienus fought for one and then the other.
+ */
+export const FactionSchema = z.strictObject({
+  id: SlugSchema,
+  names: z.array(NameSchema).min(1),
+  ...intervalFields,
+  ...historical,
+})
+export type Faction = z.output<typeof FactionSchema>
+
+export const EventKindSchema = z.enum([
+  'war',
+  'revolt',
+  'battle',
+  'siege',
+  /** An army or fleet moving, where the move is itself the event: the Rubicon. */
+  'march',
+  'law',
+  /** A decision of the senate or a magistrate, short of a law. */
+  'decree',
+  'treaty',
+  'embassy',
+  'annexation',
+  'death',
+])
+export type EventKind = z.infer<typeof EventKindSchema>
+
+/**
+ * Where an event happened, with its own confidence: that Munda was fought is certain,
+ * and where is not. Exactly one of `place` (at it), `near` (a place it was fought
+ * near), `feature` (a river crossed) or `at` (a point no record holds).
+ */
+export const EventWhereSchema = z
+  .strictObject({
+    place: SlugSchema.optional(),
+    near: SlugSchema.optional(),
+    feature: SlugSchema.optional(),
+    at: LonLatSchema.optional(),
+    confidence: ConfidenceSchema,
+    note: z.string().optional(),
+  })
+  .refine((w) => [w.place, w.near, w.feature, w.at].filter(Boolean).length === 1, {
+    message: 'give exactly one of place, near, feature or at',
+  })
+export type EventWhere = z.output<typeof EventWhereSchema>
+
+export const PartyRoleSchema = z.enum([
+  'attacker',
+  'defender',
+  'commander',
+  'proposer',
+  'signatory',
+  'envoy',
+  /** Who did it, where no closer role fits: an assassin, the magistrate who decreed it. */
+  'agent',
+  'victim',
+])
+export type PartyRole = z.infer<typeof PartyRoleSchema>
+
+/**
+ * One side of an event, or one role in it: people, the faction or polity they acted
+ * for, what they did and how it went for them. Two people with different roles are
+ * two parties. `sources` and `confidence` are the event's unless it gives its own.
+ */
+export const PartySchema = z
+  .strictObject({
+    people: z.array(SlugSchema).default([]),
+    faction: SlugSchema.optional(),
+    polity: SlugSchema.optional(),
+    role: PartyRoleSchema,
+    outcome: z.enum(['won', 'lost', 'indecisive']).optional(),
+    sources: z.array(SourceRefSchema).min(1).optional(),
+    confidence: ConfidenceSchema.optional(),
+    note: z.string().optional(),
+  })
+  .refine((p) => p.people.length || p.faction || p.polity, {
+    message: 'a party names people, a faction or a polity',
+  })
+export type Party = z.output<typeof PartySchema>
+
+/** Something that happened, dated and cited. A war is an event the others are `partOf`. */
+export const EventSchema = z
+  .strictObject({
+    id: SlugSchema,
+    kind: EventKindSchema,
+    names: z.array(NameSchema).min(1),
+    from: StartSchema,
+    /** Left out, it ended when it began. */
+    to: EndSchema.optional(),
+    /** The larger events it belongs to. Only events: where and who have their own fields. */
+    partOf: z.array(SlugSchema).default([]),
+    /** Events it began after, to order those a year alone does not. */
+    after: z.array(SlugSchema).default([]),
+    where: EventWhereSchema.optional(),
+    parties: z.array(PartySchema).default([]),
+    /** How far out the map marks it, as a settlement's. */
+    prominence: z.number().int().min(1).max(4).optional(),
+    ...historical,
+  })
+  .refine((e) => e.to || !e.from.open, {
+    message: 'an open start needs its own end',
+    path: ['to'],
+  })
+  .transform((e) => ({ ...e, to: e.to ?? e.from }))
+export type HistoricalEvent = z.output<typeof EventSchema>
+
+/**
+ * One person, or a party with nobody named, in one event: the parties flattened by the
+ * loader, with every inherited field filled in, so "what did Caesar take part in" is a
+ * lookup.
+ */
+export interface ParticipationRecord {
+  event: string
+  person?: string
+  faction?: string
+  polity?: string
+  role: PartyRole
+  outcome?: 'won' | 'lost' | 'indecisive'
+  confidence: z.output<typeof ConfidenceSchema>
+  sources: z.output<typeof SourceRefSchema>[]
+}
 
 // --- route, landscape change, feature (schema only in v1) --------------------
 

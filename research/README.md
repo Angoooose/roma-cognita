@@ -62,6 +62,14 @@ The historical fields are the ones that say something happened: who held what,
 in what relation, from when, to when, where. Ids, display names and styling are
 not.
 
+**An event** (`data/events.yaml`) needs `from`, `to` if it has one, `where` and
+`parties` backed. A quote on the event that `supports: [parties]` must name every
+party and its outcome; where no one passage does, give each party its own `sources`,
+whose `supports` name that party's fields (`people`, `faction`, `role`, `outcome`).
+Give a month or day only if a text states it, in the calendar it uses
+(`roman-republican` before 45 BCE); a day an editor or translator added is not the
+source's. Where only the order is known, use `after`.
+
 ## Which sources
 
 In this order:
