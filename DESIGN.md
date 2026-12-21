@@ -720,7 +720,9 @@ is generated are kept apart:
       under it, or its lowest where it was cut into a slope (Caesar's forum, cut
       into the Arx behind a peperino wall "12 m high", Platner & Ashby, p. 227), or
       its highest where it was built out as a terrace. A walk 3 m wide runs round
-      it at its level; beyond, the ground eases back over 10 m, and where the site
+      it at its level; beyond, the ground eases back over 10 m (over 70 round the
+      Saepta, since the ground is the same in every year and its outline would show
+      in the Campus' grass before it was built), and where the site
       is cut more than 1.2 m into rising ground a retaining wall of squared tufa
       holds it back. The terrain over the model's board is drawn on a grid of
       about 5 m (§7.1) so it follows the levelled ground.

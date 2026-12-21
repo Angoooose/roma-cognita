@@ -387,6 +387,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     at: [12.4783, 41.8976],
     size: [120, 310],
     bearing: 0,
+    ease: 70,
     depth: 10,
     h: 9,
     order: 'tuscan',

@@ -40,6 +40,13 @@ interface Placing {
    */
   level?: 'low' | 'mean' | 'top' | number
   /**
+   * How far beyond its walk the ground eases back, metres, where that is longer than
+   * usual (model.ts `SITE`). There is one ground for every year, so a big site begun
+   * inside the window on a nearly level plain would otherwise print its outline on the
+   * grass before it was there.
+   */
+  ease?: number
+  /**
    * The sides (front, right, back, left) where its site was cut into a hillside, behind
    * retaining walls no higher than `h`, metres. On its other sides the ground stood
    * near its level, or at `foot` where it was built out over lower ground on its own

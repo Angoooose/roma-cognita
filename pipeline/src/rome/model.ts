@@ -1199,6 +1199,7 @@ export function bakeModel(m: ModelInput) {
   for (const mo of sites) {
     const d = mo.design!.d
     const cut = d.cut
+    const ease = d.ease ?? SITE.ease
     // A site cut in on some sides only: its footprint with the shops behind its
     // porticoes, which were cut into the hill with it, and which side of it each point
     // is beyond (front, right, back, left).
@@ -1228,7 +1229,7 @@ export function bakeModel(m: ModelInput) {
     const outOf: Pt[] = [axis, right, [-axis[0], -axis[1]], [-right[0], -right[1]]]
     const [x0, y0, x1, y1] = bounds(
       ring,
-      SITE.walk + (cut ? Math.max(SITE.ease, CUT.lower) : SITE.ease) + g.texel,
+      SITE.walk + (cut ? Math.max(ease, CUT.lower) : ease) + g.texel,
     )
     // Its level: of the ground under it now (the larger sites round it already level).
     const under: number[] = []
@@ -1315,6 +1316,10 @@ export function bakeModel(m: ModelInput) {
           if (hill) ground[k] = Math.min(before[k], level + cut.h + out * CUT.rise)
           else if (before[k] > foot && out < CUT.lower)
             ground[k] = foot + (before[k] - foot) * smoothstep(0, CUT.lower, out)
+        } else if (d.ease && dist < SITE.walk + ease) {
+          // On open, nearly level ground: all the way back to the land, however far off
+          // the level it is, with no crease at either end.
+          ground[k] = level + (before[k] - level) * smoothstep(0, ease, dist - SITE.walk)
         } else if (dist < SITE.walk + SITE.ease) {
           // Eased back where the ground is near the level; left where it is not, for the
           // wall or the building's own foundations to meet it.
