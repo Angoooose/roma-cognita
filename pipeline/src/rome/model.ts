@@ -228,8 +228,34 @@ const CAPITOL_OPEN: [[number, number], number][] = [
  * and Saturn close round.
  */
 const FORUM_HEAD = ['tabularium', 'aedes-concordiae', 'aedes-saturni']
-/** The buildings of the Vestals' precinct, the ground among them kept open. */
-const VESTALS = ['aedes-vestae', 'regia', 'atrium-vestae', 'domus-publica']
+/**
+ * The buildings of the Vestals' precinct, the ground among them kept open, and the pool
+ * of Juturna, whose own precinct bounded it on the west (Van Deman 1909, p. 12).
+ */
+const VESTALS = [
+  'aedes-vestae',
+  'regia',
+  'atrium-vestae',
+  'domus-publica',
+  'lacus-iuturnae',
+]
+/**
+ * More of that ground, lon/lat: the grove of Vesta behind the two houses, down from the
+ * Nova Via (its extent is not known; drawn as the ground between them and the street),
+ * and the shops along the Sacra Via before the chief priest's.
+ */
+const VESTALS_GROUND: [number, number][] = [
+  [12.48612, 41.89132],
+  [12.48665, 41.89114],
+  [12.48681, 41.8911],
+  [12.48663, 41.89182],
+  [12.48689, 41.89173],
+]
+/** Where the grove's trees gather, lon/lat. */
+const VESTALS_GROVE: [number, number][] = [
+  [12.48633, 41.89137],
+  [12.48656, 41.89129],
+]
 /** The Asylum's two groves, lon/lat: trees towards each summit. */
 const ASYLUM_GROVES: [number, number][] = [
   [12.48238, 41.89352],
@@ -1888,12 +1914,17 @@ export function bakeModel(m: ModelInput) {
   const head = monuments.filter((mo) => FORUM_HEAD.includes(mo.id))
   if (head.length === FORUM_HEAD.length) open.push(hull(head.flatMap((mo) => mo.rings[0])))
   // The Vestals' precinct: no private house stood between the temple of Vesta, the
-  // Regia, the Vestals' house and the chief priest's beside them, where the grove of
-  // Vesta ran down from the Palatine to the Nova Via (Cicero, On Divination 1.101;
-  // Platner & Ashby, Atrium Vestae, pp. 58–60).
+  // Regia, Juturna's pool, the Vestals' house and the chief priest's, nor on the ground
+  // behind the two houses, where the grove of Vesta ran down from the Palatine to the
+  // Nova Via (Cicero, On Divination 1.101; Platner & Ashby, Atrium Vestae, pp. 58–60).
   const vestals = monuments.filter((mo) => VESTALS.includes(mo.id))
   if (vestals.length === VESTALS.length)
-    open.push(hull(vestals.flatMap((mo) => mo.rings[0])))
+    open.push(
+      hull([
+        ...vestals.flatMap((mo) => mo.rings[0]),
+        ...VESTALS_GROUND.map((q) => projection.forward(...q)),
+      ]),
+    )
   // Before a precinct's gateway the ground is kept open, so it does not open onto a
   // house: 20 m out, a little wider than the gate.
   for (const mo of monuments) {
@@ -2760,6 +2791,16 @@ export function bakeModel(m: ModelInput) {
       const rr = 3 + (k % 3) * 5
       courtyardTrees.push({ at: [gx + Math.cos(a) * rr, gy + Math.sin(a) * rr] })
     }
+  }
+  for (const g of VESTALS_GROVE) {
+    const [gx, gy] = projection.forward(...g)
+    for (let k = 0; k < 5; k++)
+      courtyardTrees.push({
+        at: [
+          gx + Math.cos(k * 2.4) * (2 + k * 1.3),
+          gy + Math.sin(k * 2.4) * (2 + k * 1.3),
+        ],
+      })
   }
   const fab = new Float32Array(fabric)
   for (const {

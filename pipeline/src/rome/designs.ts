@@ -140,6 +140,7 @@ export interface OtherDesign {
     | 'tabularium'
     | 'regia'
     | 'domus'
+    | 'courtHouse'
     | 'rostra'
     | 'shrine'
     | 'basin'

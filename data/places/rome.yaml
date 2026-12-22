@@ -941,7 +941,7 @@
   kind: house
   within: roma
   pleiades: '795139357'
-  location: [12.48633, 41.89142]
+  location: [12.48629, 41.89154]
   names:
     - { text: Atrium Vestae, lang: la, preferred: true }
     - { text: House of the Vestals, lang: en }
@@ -973,16 +973,22 @@
         Recent excavations suggest that the form of this 1st-c. B.C. building complex
         was maintained through the 1st c. A.D.
       supports: [to]
+    - source: van-deman-1909
+      locator: 'pp. 12–13'
+      url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+      quote: >-
+        The original house of the Vestals occupied the space between the temple area on
+        the north and the lucus
+      supports: [location]
   confidence: certain
   review: draft
   note: >-
     The house of the Vestal Virgins, beside the temple of Vesta at the foot of
     the Palatine. Remains of the republican house, a small court with rooms on
     two sides, lie just south of the temple, with almost nothing earlier than
-    the second century BCE. It is drawn as a point: the ruins seen now are of
-    Nero's and later rebuildings, laid out on a different plan and orientation.
-    The point is the Republican house's, just south of the temple (Digital Augustan
-    Rome), not the centre of the large imperial house.
+    the second century BCE. Its point is the middle of that house on Van Deman's
+    plan: the ruins seen now are of Nero's and later rebuildings, far larger and
+    laid out on a different orientation.
 
 - id: lacus-iuturnae
   kind: fountain
@@ -6135,7 +6141,7 @@
 - id: domus-publica
   kind: house
   within: roma
-  location: [12.48715, 41.8916]
+  location: [12.48669, 41.89157]
   names:
     - { text: Domus Publica, lang: la, preferred: true }
   from: before 133 BCE
@@ -6144,7 +6150,6 @@
   sources:
     - { source: platner-ashby, locator: 'Atrium Vestae, pp. 58–59' }
     - { source: suetonius-iul, locator: '46' }
-    - { source: osm-rome, locator: relation/13402598 }
     - source: platner-ashby
       locator: 'Atrium Vestae, pp. 58–59'
       url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Atrium_Vestae.html'
@@ -6183,13 +6188,30 @@
       quote: >-
         just E of the *Atrium Vestae
       supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Domus Publica'
+      url: 'https://www.digitalaugustanrome.org/records/domus-publica/'
+      quote: >-
+        A wall of Republican date divided the domus from the Atrium Vestae and formed its
+        W boundary
+      supports: [location]
+    - source: van-deman-1909
+      locator: 'p. 13'
+      url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+      quote: >-
+        On the west it was united to the house of the Vestals by "the common wall" of
+        which we have spoken.
+      supports: [location]
   confidence: probable
   review: draft
   note: >-
     The house of the pontifex maximus beside the Vestals', "larger than the house of
     the Vestals", between the Sacra Via and the Nova Via; Caesar lived here from 63
-    BCE until his death. Augustus gave it to the Vestals in 12 BCE. An atrium house,
-    its form conjectural.
+    BCE until his death. Augustus gave it to the Vestals in 12 BCE. It shared a wall
+    with the Vestals' house, with shops before it along the Sacra Via; the rest of its
+    form is conjectural. How far east it ran is disputed: the rooms further along the
+    street that OpenStreetMap maps as the Domus Publica (relation 13402598) Van Deman
+    thought "more probable" to be another house's (1909, p. 13).
 
 - id: fornix-fabianus
   kind: arch

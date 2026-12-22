@@ -1154,6 +1154,20 @@
     Flaminia, 16890; the Appia's first mile, 19681; the Latina, 19682), are copied
     into data/geometry/rome-roads.geojson (pipeline/src/rome/roads.ts).
 
+- id: van-deman-1909
+  kind: modern
+  citation: >-
+    E. B. Van Deman, The Atrium Vestae, Carnegie Institution of Washington
+    Publication 108 (Washington, 1909)
+  url: https://archive.org/details/atriumvestae00vanduoft
+  note: >-
+    Public domain. The excavated remains of the houses of the Vestals and of the
+    pontifex maximus. Its folded plans, 1:400, are missing from that scan and are in
+    another copy's (archive.org, atriumvest00vand): Plan A has the Republican walls
+    in red, a "partial plan" that is "not intended to be more than a suggestion of
+    the main features" (p. 12).
+  usedBy: pipeline/src/rome/designs/forum.ts
+
 - id: digital-augustan-rome
   kind: modern
   citation: >-

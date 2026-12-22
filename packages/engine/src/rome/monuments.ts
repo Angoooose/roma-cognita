@@ -1831,9 +1831,10 @@ const TABULARIUM = {
 }
 
 /**
- * A house or warehouse of rooms round courts: ranges roofed with tiles falling in to
- * each court (an atrium's compluvium, a peristyle's garden, a warehouse's yard).
- * The courts are given across and along, and where their centres are, in the frame.
+ * A house or warehouse of rooms round courts: ranges roofed with tiles falling to
+ * each court (an atrium's compluvium, a peristyle's garden, a warehouse's yard) and to
+ * the outer walls. The courts are given across and along, and where their centres are,
+ * in the frame.
  */
 interface Domus {
   h: number
@@ -1844,9 +1845,18 @@ interface Domus {
   peristyle?: [number, number]
   /** Courts given in full: across, along, their centre across and along, and whether gardens. */
   courts?: [number, number, number, number, boolean][]
+  /** Which of `courts` has a colonnade round it, its columns on the court's edge. */
+  colonnade?: number
+  /** A range without a court at its right end, that wide, under a roof of its own. */
+  wing?: number
+  /** A row of shops along the street before it (`shopRow`). */
+  row?: ShopRow
   /** A warehouse's rooms opening on its courts, not a house's front door. */
   store?: boolean
 }
+
+/** How far a colonnade's walls stand behind its columns, metres. */
+const WALK = 2.2
 
 const domus: Build<Design & Domus> = (F, d, w, l, face) => {
   const H = d.h
@@ -1858,58 +1868,62 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
           [d.peristyle[0], d.peristyle[1], 0, -l * 0.2, true],
         ]
       : [[d.court![0], d.court![1], 0, 0, !!d.garden]])
-  // The body, and its roof of tiles falling from the outer walls in to the courts.
   const wall = d.store ? PART.tufa : face
   F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, H, wall, null)
-  const rise = Math.min(w, l, 20) * 0.08
-  const outer = [
-    [-w / 2 - 0.3, -l / 2 - 0.3],
-    [w / 2 + 0.3, -l / 2 - 0.3],
-    [w / 2 + 0.3, l / 2 + 0.3],
-    [-w / 2 - 0.3, l / 2 + 0.3],
-  ].map(([x, y]) => new THREE.Vector2(x, y))
-  const holes = courts.map(([cw, cl, cu, cv]) =>
-    [
-      [cu - cw / 2, cv - cl / 2],
-      [cu + cw / 2, cv - cl / 2],
-      [cu + cw / 2, cv + cl / 2],
-      [cu - cw / 2, cv + cl / 2],
-    ].map(([x, y]) => new THREE.Vector2(x, y)),
-  )
-  const pts = [...outer, ...holes.flat()]
-  for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(outer, holes)) {
-    const z = (n: number) => (n < outer.length ? H + rise : H - 0.2)
-    F.tri(
-      [pts[i].x, pts[i].y, z(i)],
-      [pts[j].x, pts[j].y, z(j)],
-      [pts[k].x, pts[k].y, z(k)],
-      C.roofTemple,
-    )
-  }
+  courtRoofs(F, courts, [-w / 2, w / 2 - (d.wing ?? 0)], [-l / 2, l / 2], H)
+  if (d.wing)
+    F.roof(w / 2 - d.wing, w / 2 + 0.3, -l / 2 - 0.3, l / 2 + 0.3, H, {
+      tiles: C.roofTemple,
+      pitch: 0.26,
+    })
   // The courts: their walls down to the ground, a pool, a garden or a paved yard.
-  for (const [cw, cl, cu, cv, garden] of courts) {
+  courts.forEach(([cw, cl, cu, cv, garden], k) => {
+    const walk = d.colonnade === k ? WALK : 0
+    const [u0, u1] = [cu - cw / 2, cu + cw / 2]
+    const [v0, v1] = [cv - cl / 2, cv + cl / 2]
     F.box(
-      cu - cw / 2,
-      cu + cw / 2,
-      cv - cl / 2,
-      cv + cl / 2,
+      u0 - walk,
+      u1 + walk,
+      v0 - walk,
+      v1 + walk,
       0.02,
       0.06,
       garden ? PART.garden : d.store ? C.tufa : C.travertine,
     )
-    for (const [u0, u1, v0, v1] of [
-      [cu - cw / 2, cu + cw / 2, cv - cl / 2 - 0.02, cv - cl / 2],
-      [cu - cw / 2, cu + cw / 2, cv + cl / 2, cv + cl / 2 + 0.02],
-      [cu - cw / 2 - 0.02, cu - cw / 2, cv - cl / 2, cv + cl / 2],
-      [cu + cw / 2, cu + cw / 2 + 0.02, cv - cl / 2, cv + cl / 2],
+    for (const [a, b, c, e] of [
+      [u0 - walk, u1 + walk, v0 - walk - 0.02, v0 - walk],
+      [u0 - walk, u1 + walk, v1 + walk, v1 + walk + 0.02],
+      [u0 - walk - 0.02, u0 - walk, v0 - walk, v1 + walk],
+      [u1 + walk, u1 + walk + 0.02, v0 - walk, v1 + walk],
     ])
-      F.box(u0, u1, v0, v1, 0, H - 0.3, wall, null)
+      F.box(a, b, c, e, 0, H, wall, null)
+    if (walk) {
+      const [beam, D] = [0.6, 0.6]
+      for (const [a, b, c, e] of [
+        [u0 - D, u1 + D, v0 - D, v0],
+        [u0 - D, u1 + D, v1, v1 + D],
+        [u0 - D, u0, v0, v1],
+        [u1, u1 + D, v0, v1],
+      ])
+        F.box(a, b, c, e, H - beam, H, face, null, true)
+      const [nu, nv] = [cw, cl].map((s) => Math.max(2, Math.round(s / 3.2)))
+      const at = new Map<string, [number, number]>()
+      const post = (u: number, v: number) =>
+        at.set(`${u.toFixed(2)},${v.toFixed(2)}`, [u, v])
+      for (let i = 0; i <= nu; i++)
+        for (const v of [v0 - D / 2, v1 + D / 2]) post(u0 - D / 2 + ((cw + D) * i) / nu, v)
+      for (let i = 0; i <= nv; i++)
+        for (const u of [u0 - D / 2, u1 + D / 2]) post(u, v0 - D / 2 + ((cl + D) * i) / nv)
+      for (const [u, v] of at.values())
+        F.column(u, v, 0.5, 0.06, H - beam - 0.06, 'tuscan', C.travertine)
+      return
+    }
     if (d.store) {
       // Doors all round the yard, one to each storeroom.
       const n = Math.max(2, Math.round(cl / 4.5))
-      for (let k = 0; k < n; k++) {
-        const v = cv - cl / 2 + ((k + 0.5) * cl) / n
-        for (const u of [cu - cw / 2 + 0.05, cu + cw / 2 - 0.05])
+      for (let i = 0; i < n; i++) {
+        const v = v0 + ((i + 0.5) * cl) / n
+        for (const u of [u0 + 0.05, u1 - 0.05])
           F.quad(
             [u, v - 0.8, 0],
             [u, v + 0.8, 0],
@@ -1926,7 +1940,8 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
         [cu + cw / 4, cv + cl / 4],
       ])
         F.tree(u, v, 2, 'oak')
-  }
+  })
+  if (d.row) shopRow(F, d.row, l / 2, face)
   const dw = d.store ? 3 : 1
   F.quad(
     [-dw, l / 2 + 0.03, 0],
@@ -1935,6 +1950,179 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
     [-dw, l / 2 + 0.03, 3],
     PART.door,
   )
+}
+
+/**
+ * The roofs of ranges round courts, over `us` × `vs` with their eaves at `h`: the
+ * building parted midway between its courts, and round each a ridge halfway between
+ * the court and the part's edge, tiles falling from it both ways.
+ */
+function courtRoofs(
+  F: Frame,
+  courts: [number, number, number, number, boolean][],
+  us: [number, number],
+  vs: [number, number],
+  h: number,
+) {
+  // Which way the courts lie from one another: across or along.
+  const spread = (i: 2 | 3) =>
+    Math.max(...courts.map((c) => c[i])) - Math.min(...courts.map((c) => c[i]))
+  const k = spread(2) > spread(3) ? 0 : 1
+  const row = [...courts].sort((a, b) => (k ? a[3] - b[3] : a[2] - b[2]))
+  const ends = [us, vs][k]
+  // A court's near and far edge that way.
+  const edge = (c: (typeof courts)[number], s: 1 | -1) =>
+    (k ? c[3] : c[2]) + (s * (k ? c[1] : c[0])) / 2
+  const between = row.slice(1).map((c, i) => (edge(row[i], 1) + edge(c, -1)) / 2)
+  const cuts = [ends[0], ...between, ends[1]]
+  const O = 0.3
+  row.forEach(([cw, cl, cu, cv], i) => {
+    const part = [cuts[i], cuts[i + 1]]
+    const [u, v] = k === 0 ? [part, vs] : [us, part]
+    // Over the walls at the building's own edges, flush where it meets another part.
+    const outer = [
+      u[0] - (u[0] === us[0] ? O : 0),
+      u[1] + (u[1] === us[1] ? O : 0),
+      v[0] - (v[0] === vs[0] ? O : 0),
+      v[1] + (v[1] === vs[1] ? O : 0),
+    ]
+    const inner = [cu - cw / 2, cu + cw / 2, cv - cl / 2, cv + cl / 2]
+    const ridge = outer.map((o, n) => (o + inner[n]) / 2)
+    const rise = Math.min(...outer.map((o, n) => Math.abs(o - inner[n]) / 2)) * 0.5
+    const corners = (r: number[]) => [
+      [r[0], r[2]],
+      [r[1], r[2]],
+      [r[1], r[3]],
+      [r[0], r[3]],
+    ]
+    const top = corners(ridge)
+    const look = F.b.look
+    F.b.look = SKIN.roof * 10 + 0.4 * 0.9
+    for (const eave of [corners(outer), corners(inner)])
+      for (let n = 0; n < 4; n++) {
+        const m = (n + 1) % 4
+        // Along the eave, and down from the ridge.
+        const c = n % 2
+        const run = Math.hypot(eave[n][1 - c] - top[n][1 - c], rise)
+        const s = (p: number[]) => p[c] - eave[n][c]
+        F.skinQuad(
+          [...eave[n], h, s(eave[n]), run, run],
+          [...eave[m], h, s(eave[m]), run, run],
+          [...top[m], h + rise, s(top[m]), 0, run],
+          [...top[n], h + rise, s(top[n]), 0, run],
+          C.roofTemple,
+        )
+      }
+    F.b.look = look
+  })
+}
+
+/**
+ * A row of shops along a street that runs askew to the house behind it: its middle in
+ * the house's frame, how it is turned, degrees clockwise, and `n` bays, one of them,
+ * `entry`, the house's vestibule. Walls close the yard between it and the house.
+ */
+interface ShopRow {
+  at: [number, number]
+  turn: number
+  n: number
+  bay: number
+  depth: number
+  h: number
+  entry: number
+}
+
+function shopRow(F: Frame, d: ShopRow, front: number, face: THREE.Color) {
+  const turn = (d.turn * Math.PI) / 180
+  const S = F.sub(d.at[0], d.at[1], turn)
+  const [w, l] = [d.n * d.bay, d.depth]
+  hall(S, -w / 2, w / 2, -l / 2, l / 2, 0, d.h, face, {
+    roof: 'hip',
+    along: 'u',
+    pitch: 0.3,
+  })
+  for (let k = 0; k < d.n; k++) {
+    const u = -w / 2 + (k + 0.5) * d.bay
+    const vestibule = k === d.entry
+    const half = vestibule ? 0.9 : d.bay / 2 - 0.6
+    const top = vestibule ? 3.2 : 2.7
+    S.quad(
+      [u - half, l / 2 + 0.03, 0],
+      [u + half, l / 2 + 0.03, 0],
+      [u + half, l / 2 + 0.03, top],
+      [u - half, l / 2 + 0.03, top],
+      vestibule ? PART.door : PART.dark,
+    )
+  }
+  for (const s of [-1, 1]) {
+    const [u, v] = F.local(...S.p((s * w) / 2, -l / 2))
+    if (v > front) F.box(u - 0.25, u + 0.25, front, v, -F.deep, 3, face)
+  }
+}
+
+/**
+ * A house of rooms on two sides of a court, its other sides plain walls (the
+ * Republican house of the Vestals): a range along its back and one down its left side,
+ * each under a roof falling to the court, and a gateway in its front wall.
+ */
+interface CourtHouse {
+  h: number
+  /** The back range's depth and the left one's, metres. */
+  ranges: [number, number]
+  /** Rooms in the back range, a door to each. */
+  rooms: number
+  /** Its front wall's height, and its gateway's width. */
+  wall: number
+  gate: number
+}
+
+const courtHouse: Build<Design & CourtHouse> = (F, d, w, l, face) => {
+  const [back, side] = d.ranges
+  const [ub, vb] = [-w / 2 + side, -l / 2 + back]
+  const t = 0.5
+  // A range from its outer wall `a` to its court wall `b`, measured across it, over
+  // the stretch s0–s1; `P` puts across and along back into the frame.
+  const range = (
+    P: (across: number, s: number, z: number, ...k: number[]) => number[],
+    a: number,
+    b: number,
+    s0: number,
+    s1: number,
+  ) => {
+    const run = Math.hypot(b - a, (b - a) * 0.3)
+    const low = d.h - (b - a) * 0.3
+    const wall = (x: number, z: number) =>
+      F.quad(P(x, s0, -F.deep), P(x, s1, -F.deep), P(x, s1, z), P(x, s0, z), face)
+    wall(a, d.h)
+    wall(b, low)
+    for (const s of [s0, s1])
+      F.quad(P(a, s, -F.deep), P(b, s, -F.deep), P(b, s, low), P(a, s, d.h), face)
+    const look = F.b.look
+    F.b.look = SKIN.roof * 10 + 0.4 * 0.9
+    F.skinQuad(
+      P(a - 0.1, s0 - 0.1, d.h + 0.05, 0, 0, run),
+      P(a - 0.1, s1 + 0.1, d.h + 0.05, s1 - s0, 0, run),
+      P(b + 0.4, s1 + 0.1, low - 0.07, s1 - s0, run, run),
+      P(b + 0.4, s0 - 0.1, low - 0.07, 0, run, run),
+      C.roofTemple,
+    )
+    F.b.look = look
+  }
+  range((x, s, ...z) => [s, x, ...z], -l / 2, vb, -w / 2, w / 2)
+  range((x, s, ...z) => [x, s, ...z], -w / 2, ub, vb, l / 2)
+  F.box(ub, w / 2 - t, vb, l / 2 - t, 0.02, 0.06, C.travertine)
+  F.box(w / 2 - t, w / 2, vb, l / 2, -F.deep, d.wall, face)
+  const mid = (ub + w / 2) / 2
+  F.box(ub, mid - d.gate / 2, l / 2 - t, l / 2, -F.deep, d.wall, face)
+  F.box(mid + d.gate / 2, w / 2 - t, l / 2 - t, l / 2, -F.deep, d.wall, face)
+  const door = (p: [number, number], q: [number, number]) =>
+    F.quad([...p, 0], [...q, 0], [...q, 2.4], [...p, 2.4], PART.door)
+  for (let k = 0; k < d.rooms; k++) {
+    const u = ub + ((w / 2 - ub) * (k + 0.5)) / d.rooms
+    door([u - 0.55, vb + 0.03], [u + 0.55, vb + 0.03])
+  }
+  for (const v of [0.3, 0.7].map((s) => vb + (l / 2 - vb) * s))
+    door([ub + 0.03, v - 0.55], [ub + 0.03, v + 0.55])
 }
 
 /**
@@ -2613,6 +2801,7 @@ const BUILD: Record<string, Build<never>> = {
   arch,
   tabularium,
   domus,
+  courtHouse,
   rostra,
   shrine,
   tomb,
