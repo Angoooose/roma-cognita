@@ -170,15 +170,15 @@ const FOUGHT = new Set<EventEntry['kind']>(['war', 'revolt', 'battle', 'siege', 
  */
 export function sides(e: EventEntry): Side[] {
   const fought = FOUGHT.has(e.kind)
-  // Some of a side may have no outcome of their own: they share their side's.
+  // Some of a side may have no outcome of their own: they share their side's. One who
+  // is of no side that has an outcome (an envoy, a people caught between) won and lost nothing.
+  const sideOf = (p: EventEntry['parties'][number]) => p.faction ?? p.polity?.id
   const fates = new Map(
-    e.parties.flatMap((p) => (p.outcome ? [[p.faction, p.outcome]] : [])),
+    e.parties.flatMap((p) => (p.outcome && sideOf(p) ? [[sideOf(p), p.outcome]] : [])),
   )
   const out = new Map<string, Participant[]>()
   for (const p of e.parties) {
-    const title = fought
-      ? sideTitle(p.faction, p.outcome ?? fates.get(p.faction))
-      : did(p.role)
+    const title = fought ? sideTitle(p, p.outcome ?? fates.get(sideOf(p))) : did(p.role)
     const who = out.get(title) ?? []
     out.set(title, who)
     const shared = {
@@ -199,9 +199,14 @@ export function sides(e: EventEntry): Side[] {
     })
 }
 
-function sideTitle(faction?: string, outcome?: string) {
-  if (!faction) return outcome ? cap(outcome) : 'Took part'
-  return outcome ? `${faction} · ${outcome}` : faction
+function sideTitle(
+  { faction, role }: Pick<EventEntry['parties'][number], 'faction' | 'role'>,
+  outcome?: string,
+) {
+  if (faction) return outcome ? `${faction} · ${outcome}` : faction
+  if (outcome) return cap(outcome)
+  if (role === 'victim') return 'Suffered'
+  return role === 'envoy' ? 'Envoy' : 'Took part'
 }
 
 function did(role: string) {

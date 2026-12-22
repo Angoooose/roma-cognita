@@ -127,6 +127,24 @@ describe('who took part', () => {
     ])
   })
 
+  it('gives no outcome to one of no side', () => {
+    const e = event('a', {
+      parties: [
+        party({ outcome: 'won', polity: { id: 'r', name: 'Roma' } }),
+        party({ polity: { id: 'r', name: 'Roma' }, people: [{ name: 'Caesar' }] }),
+        party({ outcome: 'lost', polity: { id: 'b', name: 'Britanni' } }),
+        party({ role: 'envoy', people: [{ name: 'Commius' }] }),
+        party({ role: 'victim', polity: { id: 'm', name: 'Mandubii' } }),
+      ],
+    })
+    expect(sides(e).map((s) => [s.title, s.who.map((w) => w.name)])).toEqual([
+      ['Won', ['Roma', 'Caesar']],
+      ['Lost', ['Britanni']],
+      ['Envoy', ['Commius']],
+      ['Suffered', ['Mandubii']],
+    ])
+  })
+
   it('groups what was not fought by what each did', () => {
     const e = event('a', {
       kind: 'death',
