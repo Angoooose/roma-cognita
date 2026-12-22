@@ -326,3 +326,177 @@
   review: draft
   note: >-
     Consul in 45.
+
+- id: ptolemy-xiii
+  names:
+    - { text: Ptolemy XIII, preferred: true }
+  sources:
+    - source: strabo
+      locator: '17.1.11'
+      quote: >-
+        The Alexandrines declared as sovereigns the eldest son and Cleopatra .
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Egypt, elder of Cleopatra's two brothers.
+
+- id: ptolemy-xiv
+  names:
+    - { text: Ptolemy XIV, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '42.35.5'
+      quote: >-
+        Ptolemy the Younger, a sister and a brother of theirs.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Egypt with Cleopatra, her younger brother.
+
+- id: cleopatra-vii
+  names:
+    - { text: Cleopatra VII, preferred: true }
+  sources:
+    - source: strabo
+      locator: '17.1.11'
+      quote: >-
+        appointed her queen of Egypt
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Queen of Egypt.
+
+- id: arsinoe-iv
+  names:
+    - { text: Arsinoe IV, preferred: true }
+  sources:
+    - source: bellum-alexandrinum
+      locator: '4'
+      quote: >-
+        Arsinoe , the younger daughter of King Ptolemaeus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cleopatra's younger sister.
+
+- id: pothinus
+  names:
+    - { text: Pothinus, preferred: true }
+  sources:
+    - source: caesar-bc
+      locator: '3.108'
+      quote: >-
+        Pothinus the eunuch, governor to the young king
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: achillas
+  names:
+    - { text: Achillas, preferred: true }
+  sources:
+    - source: bellum-alexandrinum
+      locator: '4'
+      quote: >-
+        Achillas , who commanded the veteran army
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander of Ptolemy XIII's army.
+
+- id: ganymedes
+  names:
+    - { text: Ganymedes, preferred: true }
+  sources:
+    - source: bellum-alexandrinum
+      locator: '4'
+      quote: >-
+        the eunuch Ganymedes , her tutor
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: mithridates-of-pergamum
+  names:
+    - { text: Mithridates of Pergamum, preferred: true }
+  sources:
+    - source: bellum-alexandrinum
+      locator: '26'
+      quote: >-
+        Mithridates of Pergamum approached Pelusium . A man of high standing in his own country
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: pharnaces-ii
+  names:
+    - { text: Pharnaces II, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '42.45.2'
+      quote: >-
+        This king was a son of Mithridates and ruled the Cimmerian Bosporus
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: deiotarus
+  names:
+    - { text: Deiotarus, preferred: true }
+  sources:
+    - source: bellum-alexandrinum
+      locator: '34'
+      quote: >-
+        king Deiotarus came to Domitius Calvinus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Galatian tetrarch and king of Lesser Armenia.
+
+- id: ariobarzanes-iii
+  names:
+    - { text: Ariobarzanes III, preferred: true }
+  sources:
+    - source: bellum-alexandrinum
+      locator: '34'
+      quote: >-
+        Cappadocia , the kingdom of Ariobarzanes
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Cappadocia.
+
+- id: ariarathes-x
+  names:
+    - { text: Ariarathes, preferred: true }
+  sources:
+    - source: bellum-alexandrinum
+      locator: '66'
+      quote: >-
+        As for Ariobarzanes and his brother Ariarathes
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Brother of Ariobarzanes III.
+
+- id: lycomedes
+  names:
+    - { text: Lycomedes, preferred: true }
+  sources:
+    - source: bellum-alexandrinum
+      locator: '66'
+      quote: >-
+        Lycomedes , a Bithynian of very noble descent
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Made priest of Comana in Cappadocia.

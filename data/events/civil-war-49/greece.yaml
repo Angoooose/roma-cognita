@@ -1,0 +1,527 @@
+# The war east of the Adriatic and Pompey's end, 48 BCE.
+
+- id: crossing-to-epirus
+  kind: march
+  names:
+    - { text: Caesar's crossing to Epirus, lang: en, preferred: true }
+  from: { year: 48 BCE, month: 1, day: 4, calendar: roman-republican }
+  to: { year: 48 BCE, month: 1, day: 5, calendar: roman-republican }
+  partOf: [civil-war-49]
+  where:
+    at: [19.625, 40.165]
+    confidence: probable
+    note: >-
+      The landing, marked on the coast under the Ceraunian mountains by modern Palasë,
+      taken to be Caesar's Palaeste.
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: commander
+      sources:
+        - source: caesar-bc
+          locator: '3.6'
+          quote: >-
+            Caesar, upon his arrival at Brundusium , harangued his troops … Accordingly having put seven legions on board
+          supports: [people, role]
+        - source: caesar-bc
+          locator: '3.1'
+          quote: >-
+            Julius Caesar, and P. Servilius, were chosen consuls
+          supports: [people]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers … no offer of his was accepted by the Pompeians
+          supports: [faction]
+    - people: [m-bibulus]
+      faction: pompeians
+      role: defender
+      sources:
+        - source: cassius-dio
+          locator: '41.44.3'
+          quote: >-
+            eluding Marcus Bibulus , to whom the guarding of the sea had been committed
+          supports: [people, role]
+        - source: caesar-bc
+          locator: '3.5'
+          quote: >-
+            to prevent Caesar's passing the sea; for which purpose, he ordered his fleet to cruise perpetually about the coasts … the chief authority was vested in M. Bibulus, who was admiral of the whole
+          supports: [people, faction]
+    - people: [q-fufius-calenus]
+      faction: caesarians
+      role: commander
+      sources:
+        - source: caesar-bc
+          locator: '3.8'
+          quote: >-
+            Caesar having landed his troops, sent the fleet back the same night to Brundusium , to bring over his other legions and cavalry. Fufius Kalenus, lieutenant-general, had the charge of this expedition
+          supports: [people, faction, role]
+  prominence: 3
+  sources:
+    - source: caesar-bc
+      locator: '3.1'
+      quote: >-
+        Julius Caesar, and P. Servilius, were chosen consuls
+      supports: [from, to]
+    - source: cassius-dio
+      locator: '41.43.1'
+      quote: >-
+        The ensuing year … The people of the city had chosen as consuls Caesar and Publius Servius
+      supports: [from, to]
+    - source: caesar-bc
+      locator: '3.6'
+      url: https://www.thelatinlibrary.com/caesar/bc3.shtml
+      quote: >-
+        II. Non. Ian. naves solvit. Impositae, ut supra demonstratum est, legiones VII. Postridie terram attigit.
+      supports: [from, to]
+    - source: caesar-bc
+      locator: '3.6'
+      url: https://www.thelatinlibrary.com/caesar/bc3.shtml
+      quote: >-
+        ad eum locum, qui appellabatur Palaeste, omnibus navibus ad unam incolumibus milites exposuit
+      supports: [where]
+    - source: cassius-dio
+      locator: '41.44.3'
+      quote: >-
+        he crossed to the Ceraunian Headlands, as they are called, the outermost point of Epirus
+      supports: [where]
+    - source: appian
+      locator: 'BC 2.54'
+      quote: >-
+        held him in Brundusium , to his great disappointment, until the first day of the new year.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Caesar sailed on the day before the Nones of January, 4 January, and made land the
+    next day (BC 3.6, Latin). Appian (BC 2.54) has storms hold him at Brundisium until
+    the first day of the new year, and Plutarch (Pompey 65) puts his arrival there just
+    after the winter solstice. The dates are those of the first crossing: Bibulus caught
+    the empty transports on their way back (BC 3.8), and Antony and Calenus brought the
+    rest of the army over when the winter was almost over (BC 3.25-26).
+
+- id: siege-of-dyrrachium
+  kind: siege
+  names:
+    - { text: Siege of Dyrrachium, lang: en, preferred: true }
+  from: 48 BCE
+  partOf: [civil-war-49]
+  after: [crossing-to-epirus]
+  where:
+    near: dyrrachium
+    confidence: certain
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: attacker
+      outcome: lost
+      sources:
+        - source: caesar-bc
+          locator: '3.43'
+          quote: >-
+            Caesar took possession of those hills, and built forts upon them; resolving … to draw lines of communication from one fort to another, and inclose Pompey within his works.
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 2.61'
+          quote: >-
+            Pompey defeated Caesar in the most brilliant manner
+          supports: [outcome]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers … no offer of his was accepted by the Pompeians
+          supports: [faction]
+    - people: [pompey]
+      faction: pompeians
+      role: defender
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '41.50.2'
+          quote: >-
+            Pompey was constructing palisades, cross-walls and ditches
+          supports: [people, role]
+        - source: livy-per
+          locator: '111'
+          quote: >-
+            Gnaeus Pompey was besieged at Dyrrhachium by Caesar and, after storming the latter's forts with great losses to the other side, freed himself from the siege
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers … no offer of his was accepted by the Pompeians
+          supports: [faction]
+    - people: [p-cornelius-sulla]
+      faction: caesarians
+      role: commander
+      sources:
+        - source: caesar-bc
+          locator: '3.51'
+          quote: >-
+            P. Sylla, whom Caesar at his departure had left to command the camp, being informed of what passed, came to the assistance of the cohort, with two legions. His arrival soon put the Pompeians to flight
+          supports: [people, faction, role]
+    - people: [antony]
+      faction: caesarians
+      role: commander
+      sources:
+        - source: caesar-bc
+          locator: '3.65'
+          quote: >-
+            Mark Antony, who commanded in the nearer redoubts … was seen descending from the higher ground, at the head of twelve cohorts. His arrival put a stop to the enemy's progress
+          supports: [people, role]
+        - source: plutarch
+          locator: 'Caesar 39'
+          quote: >-
+            Antony put in from Brundisium with his forces, and Caesar was emboldened to challenge Pompey to battle.
+          supports: [faction]
+  prominence: 2
+  sources:
+    - source: caesar-bc
+      locator: '3.1'
+      quote: >-
+        Julius Caesar, and P. Servilius, were chosen consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '41.43.1'
+      quote: >-
+        The ensuing year … The people of the city had chosen as consuls Caesar and Publius Servius
+      supports: [from]
+    - source: caesar-bc
+      locator: '3.42'
+      quote: >-
+        Pompey, thus excluded from Dyrrhachium … came to a resolution of encamping on an eminence, called Petra
+      supports: [where]
+    - source: cassius-dio
+      locator: '41.50.1'
+      quote: >-
+        Pompey after taking refuge in this town of Dyrrachium built a camp outside the city
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    No passage read gives a day for the blockade or the breakout. Pompey was camped at
+    Petra, outside Dyrrachium (Caesar, BC 3.42); the lines ran round his camp, not
+    round the town. After the defeat Caesar gave up the works and left for Thessaly
+    (BC 3.73; Dio 41.51.1). Sulla is praised by Caesar for an earlier fight in the
+    lines, not the breakout. Labienus, not listed because no passage gives him a command here, appears advising Pompey after the battle (Appian)
+    and putting the prisoners to death (Caesar, an enemy's account).
+
+- id: battle-of-pharsalus
+  kind: battle
+  names:
+    - { text: Battle of Pharsalus, lang: en, preferred: true }
+  from: { year: 48 BCE, month: 8, day: 9, calendar: roman-republican }
+  partOf: [civil-war-49]
+  after: [siege-of-dyrrachium]
+  where:
+    near: pharsalus
+    confidence: probable
+    note: >-
+      Appian puts Pompey's line between Pharsalus and the Enipeus. No passage read places
+      the field more closely.
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bc
+          locator: '3.89'
+          quote: >-
+            Caesar took his post opposite to Pompey, at the head of the tenth legion.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers … no offer of his was accepted by the Pompeians
+          supports: [faction]
+        - source: livy-per
+          locator: '111'
+          quote: >-
+            his army was defeated at Pharsalus . Cicero remained in Pompey 's camp … Caesar pardoned all enemies who put themselves in the hands of the victor.
+          supports: [outcome]
+    - people: [antony, cn-domitius-calvinus, p-cornelius-sulla]
+      faction: caesarians
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bc
+          locator: '3.89'
+          quote: >-
+            Domitius Calvinus was in the centre, Mark Antony on the left, and P. Sylla on the right.
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 2.76'
+          quote: >-
+            On Caesar 's side the commanders were P. Sulla , Antony , and Cn. Domitius .
+          supports: [people, faction, role]
+        - source: livy-per
+          locator: '111'
+          quote: >-
+            his army was defeated at Pharsalus
+          supports: [outcome]
+    - people: [pompey]
+      faction: pompeians
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bc
+          locator: '3.88'
+          quote: >-
+            and here Pompey commanded in person
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers … no offer of his was accepted by the Pompeians
+          supports: [faction]
+        - source: livy-per
+          locator: '111'
+          quote: >-
+            Gnaeus Pompey … transferred the war to Thessaly , where his army was defeated at Pharsalus
+          supports: [people, outcome]
+    - people: [metellus-scipio]
+      faction: pompeians
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 2.76'
+          quote: >-
+            The centre of Pompey 's formation was commanded by his father-in-law, Scipio
+          supports: [people, faction, role]
+        - source: livy-per
+          locator: '111'
+          quote: >-
+            his army was defeated at Pharsalus
+          supports: [outcome]
+    - people: [l-domitius-ahenobarbus]
+      faction: pompeians
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 2.76'
+          quote: >-
+            The centre of Pompey 's formation was commanded by his father-in-law, Scipio , the left wing by Domitius Ahenobarbus
+          supports: [people, faction, role]
+        - source: caesar-bc
+          locator: '3.99'
+          quote: >-
+            L. Domitius, flying towards the mountains, and growing faint through the fatigue, was overtaken and killed by some horsemen.
+          supports: [people, outcome]
+    - people: [t-labienus]
+      faction: pompeians
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: 'Pompey 68'
+          quote: >-
+            Labienus , the commander of the cavalry
+          supports: [people, role]
+        - source: plutarch
+          locator: 'Pompey 68'
+          quote: >-
+            they forced Pompey to hold a council of war, where Labienus … rose first and took an oath that he would not come back unless he routed the enemy
+          supports: [faction]
+        - source: livy-per
+          locator: '111'
+          quote: >-
+            his army was defeated at Pharsalus
+          supports: [outcome]
+    - people: [l-afranius]
+      faction: pompeians
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 2.76'
+          quote: >-
+            Afranius and Pompey guarded the camp.
+          supports: [people, faction, role]
+        - source: livy-per
+          locator: '111'
+          quote: >-
+            his army was defeated at Pharsalus
+          supports: [outcome]
+  prominence: 1
+  sources:
+    - source: caesar-bc
+      locator: '3.1'
+      quote: >-
+        Julius Caesar, and P. Servilius, were chosen consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '41.43.1'
+      quote: >-
+        The ensuing year … The people of the city had chosen as consuls Caesar and Publius Servius
+      supports: [from]
+    - source: fasti-allifani
+      locator: 9 August
+      quote: >-
+        quod e(o) < d(ie) > v[icit C(aius) Caesar Pharsali]
+      supports: [from]
+    - source: fasti-allifani
+      locator: 9 August
+      quote: >-
+        August, 9 E 5 days before the Ides judicial day To Sol Indiges on the hill; festival, since this day Caius Caesar was victorious at Pharsalus
+      supports: [from]
+    - source: appian
+      locator: 'BC 2.75'
+      quote: >-
+        Pompey drew up the remainder between the city of Pharsalus and the river Enipeus
+      supports: [where]
+    - source: plutarch
+      locator: 'Caesar 42'
+      quote: >-
+        both armies entered the plain of Pharsalus and encamped there
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The day is from the calendar of Allifae, a broken stone: its editors restore
+    Pharsalus' name and the day's letter, which its place in the list fixes,
+    three lines above the day before the Ides. No narrative read gives a day. The accounts disagree
+    on Pompey's wings. Caesar (BC 3.88) puts Pompey himself on the left, Scipio in the
+    centre and the Cilician legion with Afranius's Spanish cohorts on the right. Appian
+    (BC 2.76) has Domitius on the left, a Lentulus he does not further name on the
+    right, and Afranius and Pompey guarding the camp. Plutarch (Pompey 69) has Pompey
+    on the right and Domitius on the left. On Caesar's side Antony had the left and
+    Sulla the right, where Caesar stood by the tenth legion (BC 3.89; Plutarch,
+    Caesar 44). Domitius was killed in the flight.
+
+- id: death-of-pompey
+  kind: death
+  names:
+    - { text: Death of Pompey, lang: en, preferred: true }
+  from: 48 BCE
+  partOf: [civil-war-49]
+  after: [battle-of-pharsalus]
+  where:
+    near: pelusium
+    confidence: probable
+    note: >-
+      Off the shore where Ptolemy's army lay. Caesar and Dio put the king at Pelusium;
+      Appian has him at Mount Casius, and Dio too says Pompey died near it.
+  parties:
+    - people: [pompey]
+      faction: pompeians
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.53'
+          quote: >-
+            the first of the citizens of Rome was stabbed to death by the order and dictation of an Egyptian vassal
+          supports: [role]
+        - source: livy-per
+          locator: '112'
+          quote: >-
+            When Gnaeus Pompey went to Egypt … murdered in a small bark
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers … no offer of his was accepted by the Pompeians
+          supports: [faction]
+    - people: [l-septimius]
+      role: agent
+      sources:
+        - source: caesar-bc
+          locator: '3.104'
+          quote: >-
+            They accosted him with an air of frankness, especially Septimius, who had served under him as a centurion in the war with the pirates; and inviting him into the boat, treacherously slew him.
+          supports: [people, role]
+        - source: plutarch
+          locator: 'Pompey 79.3'
+          quote: >-
+            Septimius , from behind, ran him through the body with his sword
+          supports: [people, role]
+    - people: [achillas]
+      polity: aegyptus
+      role: agent
+      sources:
+        - source: caesar-bc
+          locator: '3.104'
+          quote: >-
+            privately despatched Achillas, captain of the king's guards, a man of singular boldness, and
+          supports: [people, polity, role]
+        - source: livy-per
+          locator: '112'
+          quote: >-
+            by Achillas , who had been commanded to commit this crime
+          supports: [people, role]
+    - people: [ptolemy-xiii, pothinus]
+      polity: aegyptus
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '112'
+          quote: >-
+            by order of king Ptolemy ( Pompey 's own pupil) but at the instigation of Pothinus
+          supports: [people, role]
+        - source: caesar-bc
+          locator: '3.108'
+          quote: >-
+            Pothinus the eunuch, governor to the young king
+          supports: [people, polity]
+        - source: velleius
+          locator: '2.53'
+          quote: >-
+            Ptolemy , who, though still between boyhood and manhood, was now reigning at Alexandria
+          supports: [people, polity]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: '2.53'
+      quote: >-
+        the year of his death being the consulship of Gaius Caesar and Publius Servilius
+      supports: [from]
+    - source: pliny-nh
+      locator: '37.13'
+      quote: >-
+        Pompey 's third triumph was held on his own birthday, September 29th
+      supports: []
+    - source: velleius
+      locator: '2.53'
+      quote: >-
+        on the very eve of his birthday
+      supports: []
+    - source: cassius-dio
+      locator: '42.5.5'
+      quote: >-
+        on the anniversary of the day on which he had once celebrated a triumph over Mithridates and the pirates
+      supports: []
+    - source: plutarch
+      locator: 'Pompey 79.4'
+      quote: >-
+        ending his life only one day after his birth-day
+      supports: []
+    - source: caesar-bc
+      locator: '3.103'
+      quote: >-
+        sailed for Pelusium . Here, by accident, was king Ptolemy
+      supports: [where]
+    - source: cassius-dio
+      locator: '42.3.1'
+      quote: >-
+        crossed from there to Pelusium , where Ptolemy was encamped
+      supports: [where]
+    - source: appian
+      locator: 'BC 2.84'
+      quote: >-
+        Ptolemy , her brother, was at Mount Casius in Egypt
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    At the end of September or on 1 October. Pompey was born on 29 September (Pliny, NH
+    37.13), then the last day of the month: Velleius (2.53) has him die the day before
+    his birthday, Dio (42.5.5) on the anniversary of his triumph, held that day, and
+    Plutarch (Pompey 79) the day after.
+    The blow is given to Septimius and Achillas together (Caesar, BC 3.104), to
+    Septimius first, then Salvius and Achillas (Plutarch), to Achillas (Livy, Per.
+    112), and to a Roman whom Appian (BC 2.85) calls Sempronius. The order is laid on
+    the king's ministers (Caesar), or on the king at the urging of
+    Pothinus and the teacher Theodotus (Livy, Per. 112).
+    Lucius Lentulus, who followed him to Egypt, was seized and put to death there.

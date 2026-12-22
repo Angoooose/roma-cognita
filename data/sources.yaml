@@ -2020,6 +2020,18 @@
     Gaius); a bank runs from where the ground first slopes from the level down to the
     water (43.12.3.2, Paulus).
 
+- id: fasti-allifani
+  kind: ancient
+  citation: Fasti Allifani, the calendar of Allifae (CIL IX 2320 = Inscr. It. XIII.2, 24)
+  url: https://ancientrome.ru/art/artworken/img.htm?id=6486
+  edition: Latin with the editors' restorations in brackets, and an English translation
+
+- id: fasti-praenestini
+  kind: ancient
+  citation: Fasti Praenestini, the calendar of Praeneste (Inscr. It. XIII.2, 17)
+  url: https://www.attalus.org/docs/cil/add_8.html
+  edition: English translation on attalus.org
+
 - id: ovid-fasti
   kind: ancient
   citation: Ovid, Fasti
