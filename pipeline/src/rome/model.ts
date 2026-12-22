@@ -285,6 +285,13 @@ const SITE = { walk: 3, ease: 10, cut: 1.2, run: 8 }
 const TERRACE = { inside: 6, level: 12, step: 1.5 }
 
 /**
+ * A circus's sunk arena (a design's `arena`), metres: how far its floor runs level beyond
+ * its edge, under the stands, and how far the ground lies under its sand. The bank
+ * climbs evenly, so it meets the sand in a clean line.
+ */
+const ARENA = { flat: 4, under: 0.7 }
+
+/**
  * A site cut into a hillside on some sides only (a design's `cut`): how far beyond its
  * other sides today's higher ground is taken down to its level, how steeply, as a
  * share of the distance, the hill rises again from the top of its retaining wall, and
@@ -1539,6 +1546,30 @@ export function bakeModel(m: ModelInput) {
           ground[k] = before[k] - off * t * near
         }
       }
+    if (d.arena) {
+      // An arena sunk below the street outside it: its floor a little under the sand
+      // laid in it, rising from its edge under the stands, and behind the gates.
+      const { half, depth, bank, ramp } = d.arena
+      const c = mo.design!.centre
+      const [end, turn] = [-sl / 2, sl / 2 - sw / 2]
+      for (let r = r0; r <= r1; r++)
+        for (let col = c0; col <= c1; col++) {
+          const [x, y] = [
+            g.x0 + (col + 0.5) * g.texel - c[0],
+            g.y1 - (r + 0.5) * g.texel - c[1],
+          ]
+          const [u, v] = [x * right[0] + y * right[1], x * axis[0] + y * axis[1]]
+          const out = (v > turn ? Math.hypot(u, v - turn) : Math.abs(u)) - half
+          const up = Math.max(
+            Math.max(0, (out - ARENA.flat) / (bank - ARENA.flat)),
+            smoothstep(0, ramp, end - v),
+          )
+          if (up >= 1) continue
+          const k = r * g.width + col
+          const floor = level - depth - ARENA.under
+          ground[k] = Math.min(ground[k], floor + (level - floor) * up)
+        }
+    }
     mo.base = level
     mo.design!.drop = Math.max(
       mo.design!.drop,
@@ -1950,6 +1981,23 @@ export function bakeModel(m: ModelInput) {
   // Arx and Asylum, p. 55; Tacitus, Histories 3.71).
   const boarium = boariumGround(m.places)
   if (boarium) open.push(boarium)
+  // The way into the Circus from the Forum Boarium, down to its starting gates.
+  for (const mo of monuments) {
+    const a = mo.design?.d.arena
+    if (!a) continue
+    const { centre, size, axis } = mo.design!
+    const at = (u: number, v: number): Pt => [
+      centre[0] + axis[1] * u + axis[0] * v,
+      centre[1] - axis[0] * u + axis[1] * v,
+    ]
+    const v = -size[1] / 2
+    open.push([
+      at(-a.half, v),
+      at(a.half, v),
+      at(a.half * 0.6, v - a.ramp),
+      at(-a.half * 0.6, v - a.ramp),
+    ])
+  }
   const head = monuments.filter((mo) => FORUM_HEAD.includes(mo.id))
   if (head.length === FORUM_HEAD.length) open.push(hull(head.flatMap((mo) => mo.rings[0])))
   // The Vestals' precinct: no private house stood between the temple of Vesta, the

@@ -1268,7 +1268,9 @@
   kind: ancient
   citation: Cicero, De divinatione
   url: https://www.thelatinlibrary.com/cicero/divinatione1.shtml
-  note: 1.4 and 1.99, the temple of Juno Sospita restored in 90 BCE after Caecilia's dream.
+  note: >-
+    1.4 and 1.99, the temple of Juno Sospita restored in 90 BCE after Caecilia's dream;
+    1.107–108, Ennius on the Circus's painted starting gates.
 
 - id: cicero-scaur
   kind: ancient
@@ -1792,7 +1794,10 @@
   kind: ancient
   citation: Varro, De Lingua Latina
   usedBy: pipeline/src/rome/city.ts
-  note: 5.145–146, the kinds of street, from via and vicus to angiportum and the dead-end fundula.
+  note: >-
+    5.145–146, the kinds of street, from via and vicus to angiportum and the dead-end
+    fundula. 5.153–154, the Circus's starting gates, once with battlements and towers like
+    a town's wall, and the shrine of Murcia at its inner end.
 
 - id: cicero-agr
   kind: ancient
@@ -2598,3 +2603,57 @@
     Kuwait", Quaternary Research (2022)
   url: https://www.cambridge.org/core/journals/quaternary-research/article/abs/late-holocene-development-of-bubiyan-island-kuwait/FD3CB9742FC8B0A5EDE6EBAC8F15C301
   note: Only the abstract seen.
+
+- id: ciancio-rossetto-buonfiglio-2007
+  kind: modern
+  citation: >-
+    P. Ciancio Rossetto and M. Buonfiglio, "Circo Massimo: riflessioni e progetti",
+    Orizzonti: Rassegna di archeologia 8 (2007), 19–41
+  url: https://www.archeomedia.net/wp-content/uploads/2017/01/Acque_antiche_e_moderne_al_Circo_Massimo.pdf
+  usedBy: pipeline/src/rome/ground.ts, pipeline/src/rome/designs/south.ts
+  note: >-
+    By the Circus's excavators, its second part (pp. 30–41) read: the street outside and
+    the outer arches at about 14 m above the sea, the track, from cores, at about 8.7,
+    both of the imperial circus.
+
+- id: suetonius-claudius
+  kind: ancient
+  citation: Suetonius, Divus Claudius
+  edition: the Latin text on The Latin Library
+  url: https://www.thelatinlibrary.com/suetonius/suet.claudius.html
+  usedBy: pipeline/src/rome/designs/south.ts
+  note: >-
+    21.3: until Claudius the Circus's starting gates were of tufa and its turning posts
+    of wood.
+
+- id: tertullian-spect
+  kind: ancient
+  citation: Tertullian, De spectaculis
+  edition: the Latin text on The Latin Library
+  url: https://www.thelatinlibrary.com/tertullian/tertullian.spect.shtml
+  usedBy: pipeline/src/rome/designs/south.ts
+  note: >-
+    8.2–6, what stood in the Circus: the eggs, the dolphins, the goddesses' columns with
+    three altars before them, Consus under the ground by the turning post.
+
+- id: campana-circus-hunt
+  kind: ancient
+  citation: >-
+    Painted terracotta relief of a beast hunt in the Circus Maximus, 1st century CE
+    (Rome, Museo Nazionale Romano, Baths of Diocletian, inv. 62660)
+  url: https://ancientrome.ru/art/artworken/img.htm?id=9458
+  usedBy: packages/engine/src/rome/monuments.ts
+  note: >-
+    Seen in photographs: the seven eggs on a beam over two piers, and a woman's statue on
+    a fluted Corinthian column, as the model draws them.
+
+- id: campana-circus-race
+  kind: ancient
+  citation: >-
+    Terracotta relief of a chariot race, about 45–70 CE (London, British Museum,
+    1805,0703.337)
+  url: https://commons.wikimedia.org/wiki/File:Circus_Maximus_Panel_(51220278177).jpg
+  usedBy: packages/engine/src/rome/monuments.ts
+  note: >-
+    Seen in a photograph, whose page gives the date: the three cones of a turning post, in
+    bands and ending in eggs, on their plinth.

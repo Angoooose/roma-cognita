@@ -1731,7 +1731,58 @@
         reprPoint: [12.485710952023673, 41.885929940253604]
       supports: [location]
     - { source: osm-rome, locator: relation/11384819 }
-    - { source: dionysius, locator: '3.68' }
+    - source: dionysius
+      locator: '3.68.2–4'
+      url: https://topostext.org/work/139
+      quote: >-
+        Round about it on the two longer sides and one of the shorter sides a canal has
+        been dug, ten feet in depth and width, to receive water. Behind the canal are
+        erected porticos three stories high, of which the lowest story has stone seats,
+        gradually rising, as in the theatres, one above the other, and the two upper
+        stories wooden seats. … On the outside of the Circus there is another portico of
+        one story which has shops in it and habitations over them.
+      supports: []
+    - source: ciancio-rossetto-buonfiglio-2007
+      locator: 'p. 31 n. 74'
+      quote: >-
+        La strada esterna ed i primi fornici si trovano alla quota di circa 14 m s.l.m. La
+        quota ipotetica della pista, probabilmente posta intorno alla quota di 8,70 m
+      supports: []
+    - source: suetonius-claudius
+      locator: '21.3'
+      quote: >-
+        Circo vero maximo marmoreis carceribus auratisque metis, quae utraque et tofina ac
+        lignea antea fuerant, exculto
+      supports: []
+    - source: tertullian-spect
+      locator: '8.3–6'
+      quote: >-
+        columnae Sessias a sementationibus, Messias a messibus, Tutulinas a tutela
+        fructuum sustinent; … ante eas tres arae trinis deis parent
+      supports: []
+    - source: varro-ll
+      locator: '5.153–154'
+      url: https://www.thelatinlibrary.com/varro.ll5.html
+      quote: >-
+        Quod ad muri speciem pinnis turribusque carceres olim fuerunt … ibi est sacellum
+        etiam nunc Murteae Veneris
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Pulvinar ad Circum Maximum'
+      url: https://www.digitalaugustanrome.org/records/pulvinar-ad-circum-maximum/
+      quote: >-
+        The Republican pulvinar was probably a raised wood platform shielded by an awning
+      supports: []
+    - source: cicero-div
+      locator: '1.107–108'
+      url: https://la.wikisource.org/wiki/De_divinatione/Liber_I
+      quote: >-
+        veduti consul cum mittere signum volt, omnes avidi spectant ad carceris oras, …
+        quam mox emittat pictis e faucibus currus
+      supports: []
+    - { source: pliny-nh, locator: '18.8; 36.102' }
+    - { source: campana-circus-hunt }
+    - { source: campana-circus-race }
     - { source: cassius-dio, locator: '49.43.2' }
     - source: cassius-dio
       locator: '50.10.3'
@@ -1745,7 +1796,7 @@
         A severe fire in 31 B.C. (Dio. Cass. 50.10.3) caused Augustus to restore the
         Circus
       supports: [condition]
-    - { source: livy, locator: '1.35.8; 8.20.1; 40.2.2; 41.27.6' }
+    - { source: livy, locator: '1.35.8; 8.20.1; 39.7.8–9; 40.2.2; 41.27.6' }
     - { source: suetonius-iul, locator: '39.2' }
     - { source: humphrey-1986, locator: 'pp. 68–72, 136–137, 292–293' }
   confidence: probable
@@ -1753,16 +1804,21 @@
   note: >-
     In use from the kings; the censors of 174 BCE rebuilt its starting gates. Caesar
     lengthened it and dug a moat between the arena and the seats in 46 BCE, and a fire
-    destroyed much of it in 31. The outline is the valley it filled at its imperial
+    destroyed much of it in 31. The track lay about 5 m below the street outside, as the
+    excavators found of the imperial circus on the same ground. The outline is the valley it filled at its imperial
     extent; the republican circus lay in the same place but did not reach as far. Caesar
     rebuilt it in 46 BCE, three stadia long, with a moat round the arena and stands of
     stone below and timber above behind a one-storey arcade of shops (Pliny, NH 36.102;
     Dionysius 3.68); Agrippa set up the seven dolphins to count the laps in 33 BCE (Dio
     49.43.2); in 31 BCE "fire also consumed a considerable portion of the Circus itself"
-    (Dio 50.10.3), and the map shows it a burnt shell that year.
+    (Dio 50.10.3), and the map shows part of its timber seats burnt that year; which
+    part is not recorded.
     Before Caesar it had timber stands along parts of its long sides only and no seats
     round its curved end, and no shops outside; its twelve starting gates were the
-    censors' of 174 BCE, and statues on columns stood down its axis. How far Caesar
+    censors' of 174 BCE, and statues on columns stood down its axis. The turning
+    posts were of wood and the gates of tufa until Claudius. Where along the axis the
+    statues, altars and lap counters stood, and where the gods' box was in the seats, is
+    not known. How far Caesar
     lengthened it is not recorded, so the model keeps the arena's length.
 
 - id: theatrum-pompei

@@ -93,6 +93,31 @@ export interface Ridge {
 
 export const RIDGES: Ridge[] = [
   {
+    what: 'the floor of the Vallis Murcia under the Circus Maximus: the terrain at its north-west end stands 24–30 m, the smoothed buildings of the modern city and the fill 9–10 m deep over the ancient ground',
+    // The Circus's axis, from its starting gates to its curved end.
+    line: [
+      [12.48282, 41.88747],
+      [12.48786, 41.88469],
+    ],
+    level: 14,
+    flat: 90,
+    rise: 0.4,
+    source:
+      'Ciancio Rossetto and Buonfiglio, Orizzonti 8 (2007), p. 31 n. 74: the street outside the Circus and its outer arches at about 14 m above the sea, found at its curved end; taken for the length of the valley, since no level is published nearer the river',
+  },
+  {
+    what: 'the mouth of the Vallis Murcia, from the starting gates of the Circus to the Forum Boarium by the river: the terrain stands 24–26 m, modern buildings',
+    line: [
+      [12.48282, 41.88747],
+      [12.48071, 41.88875],
+    ],
+    level: 14,
+    flat: 45,
+    rise: 0.4,
+    source:
+      'The level of the street outside the Circus (above): the valley drained to the Tiber here, so its mouth lay no higher',
+  },
+  {
     what: 'the saddle between the Capitol and the Quirinal, along the Servian Wall by the Porta Fontinalis, before Trajan cut it away: the terrain there stands 33–36 m, the smoothed Vittoriano and the Capitol’s modern north slope',
     line: [
       [12.48415, 41.89412],

@@ -739,6 +739,13 @@ What is known and what is generated are kept apart in the data too:
       is cut more than 1.2 m into rising ground a retaining wall of squared tufa
       holds it back. The terrain over the model's board is drawn on a grid of
       about 5 m (§7.1) so it follows the levelled ground.
+    - **The Circus Maximus** lies in its valley as its excavators found it: the
+      street outside at about 14 m above the sea and the track about 5 m below it
+      (`arena`, model.ts), the valley's floor taken down to that street in
+      `ground.ts` (`RIDGES`), since the modern terrain stands up to 16 m higher. From
+      46 BCE it is Caesar's, after Dionysius 3.68; before, separate timber stands on
+      an open bank. What stood along its axis is attested, but not where, so the
+      places are conjectural, as its `why` says.
     - **No street under a building.** Where a recorded or main street's line
       crosses a monument's footprint it stops at its edge (plate.ts), except over
       the bridges, the island and the open squares. The plate is the same in every

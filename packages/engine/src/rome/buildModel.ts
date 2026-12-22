@@ -604,7 +604,9 @@ function raise(
   b.dates = [a, z, w0, w1]
   const start = b.mark()
   monument(b, m, phase)
-  b.finish(start, burnt ? 0.72 : (reached(m, phase, 0.4) ?? 0.4), burnt)
+  // The Circus draws what its fire left itself; the shell's soot still darkens it.
+  const left = model === 'circus' ? 1 : 0.72
+  b.finish(start, burnt ? left : (reached(m, phase, 0.4) ?? 0.4), burnt)
 }
 
 /** How far its works had got: its design's `progress`, or its phase's; `none` if neither says. */

@@ -69,6 +69,13 @@ interface Placing {
      */
     behind?: [number, number, number, number]
   }
+  /**
+   * A circus's arena, sunk below the street outside (its level): `half` as wide across,
+   * and `depth` under it, metres. The ground climbs from it under its stands over
+   * `bank`, or as an open bank where it has none, and behind its starting gates as a
+   * `ramp` this long, kept open, where the chariots came in (model.ts).
+   */
+  arena?: { half: number; depth: number; bank: number; ramp: number }
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
   approach?: number
   /** How much of it stands while it is being built, as a share of its height. */

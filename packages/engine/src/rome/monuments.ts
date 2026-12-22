@@ -1641,15 +1641,16 @@ const theatre: Build<Design & Theatre & Building> = (F, d, w, l, face, shade) =>
  * A circus: the arena between stands on its two long sides and round its curved end
  * (+v), the starting gates across its other end (-v). As Caesar rebuilt the Circus
  * Maximus in 46 BCE (Dionysius 3.68): seats in three tiers, the lowest of stone and
- * the upper two of timber, behind a one-storey arcade of shops; a water channel, the
- * euripus, round the arena at the foot of the seats; unroofed starting stalls behind
- * an arcaded front with towers at its ends. There was no continuous barrier in the
- * Republic: down the axis stood the turning posts, of three cones each, statues on
- * columns and shrines, and the lap counters — the eggs of 174 BCE and, from 33 BCE,
- * Agrippa's dolphins.
+ * the upper two of timber; at their foot a water channel, the euripus; outside them a
+ * portico of shops with dwellings over it. The arena is sunk below the street outside.
+ * Before Caesar, timber stands on props along parts of its sides, on the valley's
+ * banks. Down the axis there was no continuous barrier in the Republic: the turning
+ * posts, statues on columns, altars, and the lap counters.
  */
 interface Circus {
-  /** How deep the stands are, the top of the seats and the outer arcade's height (0: none). */
+  /** Half the arena's width and how far it lies under the street outside, metres. */
+  arena: { half: number; depth: number }
+  /** How deep the stands are, and the top of the seats and the outer arcade's height (0: none) over the street. */
   stands: number
   h: number
   arcade: number
@@ -1660,184 +1661,666 @@ interface Circus {
   stone?: boolean
   euripus?: boolean
   dolphins?: boolean
-  eggs?: boolean
+  /** Whether part of its timber seats has burnt: those on the Aventine side and the curve. */
+  burnt?: boolean
+  /** How many sets of eggs count the laps. */
+  eggs?: number
   /** How far apart the turning posts stand, metres. */
   metae: number
 }
 
-const circus: Build<Design & Circus> = (F, d, w, l, face) => {
+/**
+ * The Circus's parts, metres. Its seats: the podium wall at the arena's edge, how high
+ * and thick; the walkways between the tiers and the walls behind them; how far apart
+ * the stairs stand and how wide; the ways in through those walls. The old timber
+ * stands: their lengths a side and the gaps between them, their front, and their
+ * props. The starting gates: the width they span, their arc's radius, how high their
+ * front stands, how deep the stalls are. The dwellings over the shops.
+ */
+const CIRCUS = {
+  podium: { h: 2.4, thick: 0.8 },
+  walk: 1.4,
+  wall: 1.9,
+  tread: 0.82,
+  stairs: { every: 17, w: 1.1 },
+  door: { w: 1.3, h: 1.6 },
+  old: { lengths: 5, gap: 12, front: 1.2, props: 4.2 },
+  gates: { width: 75, radius: 90, h: 6.2, stall: 6 },
+  euripus: { w: 2.96, down: 0.5, kerb: 0.45 },
+  flats: 3,
+}
+/** The Circus's timber, weathered; its painted doors and bands; the water of its channel. */
+const CIRCUS_WOOD = [
+  new THREE.Color('#A08A6E'),
+  new THREE.Color('#A98F70'),
+  new THREE.Color('#978268'),
+]
+const CIRCUS_PAINT = new THREE.Color('#A67E6A')
+const CIRCUS_WATER = new THREE.Color('#72847F')
+
+/** The bed under the Circus's timber seats, laid bare and covered in ash by a fire. */
+const CIRCUS_ASH = new THREE.Color('#6E655A')
+/** The awning over the gods' box. */
+const CIRCUS_AWNING = new THREE.Color('#B77B5C')
+
+/** A point on the arena's edge, and the way out from it. */
+interface Edge {
+  p: Pt
+  n: Pt
+  /** How far along the edge it is, metres. */
+  at: number
+}
+
+const circus: Build<Design & Circus> = (F, d, w, l, face, shade) => {
+  const T = CIRCUS
   const R = w / 2
-  const cv = l / 2 - R
+  const cv = l / 2 - d.size[0] / 2
   const gates = -l / 2
   const D = d.stands
-  const inner = R - D
+  const inner = d.arena.half
+  const A = -d.arena.depth
   const arcadeD = d.arcade > 0 ? 4 : 0
   const seatD = D - arcadeD
-  const timber = PART.timber
-  const stone = C.seating
-  // The arena's sand.
-  F.box(-inner, inner, gates + 8, cv, -0.3, 0.25, C.sand)
-  F.drum(0, cv, inner, inner, -0.3, 0.25, 24, C.sand, C.sand, 0, Math.PI)
-  // The seats rise from the podium wall at the arena to the back of the stands, in
-  // three tiers: the lowest of stone once Caesar rebuilt it, the upper two of timber.
-  const z0 = 3
-  const zr = d.h
-  const rows = Math.round(seatD / 1.6)
-  const tierOf = (j: number) => (d.stone && j < rows / 3 ? stone : timber)
-  const riserOf = (j: number) => tierOf(j).clone().multiplyScalar(0.8)
-  for (const s of [-1, 1]) {
-    const len = cv - gates - 10
-    const S = F.sub(
-      s * (inner + seatD / 2),
-      (gates + 10 + cv) / 2,
-      s > 0 ? -Math.PI / 2 : Math.PI / 2,
-    )
-    // In the side's frame the arena is towards +v; the seats rise towards -v.
-    for (let j = 0; j < rows; j++) {
-      const v0 = seatD / 2 - (seatD * j) / rows
-      const v1 = seatD / 2 - (seatD * (j + 1)) / rows
-      const za = z0 + ((zr - z0) * j) / rows
-      const zb = z0 + ((zr - z0) * (j + 1)) / rows
-      S.quad(
-        [-len / 2, v0, za],
-        [len / 2, v0, za],
-        [len / 2, v0, zb],
-        [-len / 2, v0, zb],
-        riserOf(j),
+  const curved = d.curve !== false
+  const start = gates + 18
+  const mix = (c: THREE.Color, k: number) => c.clone().multiplyScalar(k)
+
+  // The arena's edge in stretches, from the gates on the right round to the gates on
+  // the left: every part of the stands is a strip a given way out from it.
+  const side = (s: number, a: number, b: number): Edge[] => [
+    { p: [s * inner, a], n: [s, 0], at: 0 },
+    { p: [s * inner, b], n: [s, 0], at: Math.abs(b - a) },
+  ]
+  const turn = (sides: number): Edge[] =>
+    Array.from({ length: sides + 1 }, (_, k) => {
+      const a = (Math.PI * k) / sides
+      return {
+        p: [Math.cos(a) * inner, cv + Math.sin(a) * inner],
+        n: [Math.cos(a), Math.sin(a)],
+        at: a * inner,
+      }
+    })
+  const whole: Edge[][] = [side(1, start, cv), turn(48), side(-1, cv, start)]
+  const lengths = T.old.lengths
+  const each = (cv - start - T.old.gap * (lengths - 1)) / lengths
+  const pieces: Edge[][] = curved
+    ? whole
+    : [1, -1].flatMap((s) =>
+        Array.from({ length: lengths }, (_, k) => {
+          const a = start + k * (each + T.old.gap)
+          return side(s, a, a + each)
+        }),
       )
-      S.quad(
-        [-len / 2, v0, zb],
-        [len / 2, v0, zb],
-        [len / 2, v1, zb],
-        [-len / 2, v1, zb],
-        tierOf(j),
-      )
+  const point = (e: Edge, x: number, z: number, ...skin: number[]) => [
+    e.p[0] + e.n[0] * x,
+    e.p[1] + e.n[1] * x,
+    z,
+    ...skin,
+  ]
+  /** A strip along `along`, from `xa` out at height `za` to `xb` out at `zb`. */
+  const strip = (
+    along: Edge[][],
+    xa: number,
+    za: number,
+    xb: number,
+    zb: number,
+    col: THREE.Color,
+  ) => {
+    for (const e of along)
+      for (let k = 0; k + 1 < e.length; k++)
+        F.quad(
+          point(e[k], xa, za),
+          point(e[k + 1], xa, za),
+          point(e[k + 1], xb, zb),
+          point(e[k], xb, zb),
+          col,
+        )
+  }
+  /** A wall along `along` between xa and xb out, from z0 to z1. */
+  const wall = (
+    along: Edge[][],
+    xa: number,
+    xb: number,
+    z0: number,
+    z1: number,
+    col: THREE.Color,
+    top = col,
+  ) => {
+    strip(along, xa, z0, xa, z1, col)
+    strip(along, xb, z0, xb, z1, col)
+    strip(along, xa, z1, xb, z1, top)
+    // Its ends.
+    for (const e of along)
+      for (const q of [e[0], e[e.length - 1]])
+        F.quad(point(q, xa, z0), point(q, xb, z0), point(q, xb, z1), point(q, xa, z1), col)
+  }
+  /** Places every `every` metres along `along` (measured `x` out), each with its own edge. */
+  const places = (along: Edge[][], every: number, x: number, phase = 0.5) => {
+    const out: Edge[] = []
+    for (const e of along) {
+      const round = e.length > 2
+      const k = round ? (inner + x) / inner : 1
+      const L = e[e.length - 1].at * k
+      const n = Math.max(1, Math.round(L / every))
+      for (let i = 0; i < n; i++) {
+        const t = (i + phase) / n
+        if (round) {
+          const a = Math.PI * t
+          const c: Pt = [Math.cos(a), Math.sin(a)]
+          out.push({ p: [c[0] * inner, cv + c[1] * inner], n: c, at: L * t })
+        } else {
+          const [a, b] = [e[0], e[1]]
+          out.push({ p: [a.p[0], a.p[1] + (b.p[1] - a.p[1]) * t], n: a.n, at: L * t })
+        }
+      }
     }
-    // The podium wall at the arena, and the back of the seats down to the arcade.
-    S.box(-len / 2, len / 2, seatD / 2 - 0.8, seatD / 2, -F.deep, z0 + 0.3, face)
-    S.box(-len / 2, len / 2, -seatD / 2 - 0.6, -seatD / 2, -F.deep, zr + 1.2, face)
-    // The shops' arcade outside, under a lean-to of tiles against the stands.
-    if (d.arcade <= 0) continue
-    const A = F.sub(s * R, (gates + 10 + cv) / 2, s > 0 ? -Math.PI / 2 : Math.PI / 2)
-    A.arcade(
-      -len / 2,
-      len / 2,
-      0,
-      arcadeD,
-      0,
-      [{ h: d.arcade, order: 'tuscan', open: true }],
-      5.8,
-      face,
+    return out
+  }
+  /** A flat panel across the way out at `e`, `x` out, `half` as wide, from z0 to z1. */
+  const panel = (
+    e: Edge,
+    x: number,
+    half: number,
+    z0: number,
+    z1: number,
+    col: THREE.Color,
+  ) => {
+    const [cu, cw] = [e.p[0] + e.n[0] * x, e.p[1] + e.n[1] * x]
+    const [tu, tw] = [-e.n[1] * half, e.n[0] * half]
+    F.quad(
+      [cu - tu, cw - tw, z0],
+      [cu + tu, cw + tw, z0],
+      [cu + tu, cw + tw, z1],
+      [cu - tu, cw - tw, z1],
+      col,
     )
+  }
+
+  // The arena's sand, to the channel's kerb; before Caesar to the foot of the banks.
+  const edge = d.euripus ? -T.euripus.w - T.euripus.kerb : curved ? 0 : 2
+  F.quad(
+    [-inner - edge, gates, A],
+    [inner + edge, gates, A],
+    [inner + edge, cv, A],
+    [-inner - edge, cv, A],
+    C.sand,
+  )
+  F.drum(0, cv, inner + edge, inner + edge, A - 0.1, A, 48, C.sand, C.sand, 0, Math.PI)
+  // Where the bank is open the sand turns down steeply into it, so that they meet in a
+  // clean line whatever the ground's own mesh.
+  if (!curved) strip(whole, edge, A, edge + 1.5, A - 2, C.sand)
+  if (d.euripus) {
+    // The channel of water at the foot of the seats, ten feet wide, on three sides.
+    const water = A - T.euripus.down
+    strip(whole, -T.euripus.w, water, 0, water, CIRCUS_WATER)
+    wall(whole, edge, -T.euripus.w, water, A + 0.2, C.travertine)
+  }
+
+  // The seats: rows of a riser and a tread climbing from the podium wall in tiers, a
+  // walkway behind each and a wall up to the next with the ways in through it.
+  const seat = (
+    along: Edge[][],
+    x0: number,
+    z: number,
+    rows: number,
+    rise: number,
+    tread: number,
+    tone: (j: number) => THREE.Color,
+  ) => {
+    const stairs = places(along, T.stairs.every, x0, 0.5)
+    for (let j = 0; j < rows; j++) {
+      const [xa, xb] = [x0 + tread * j, x0 + tread * (j + 1)]
+      const [za, zb] = [z + rise * j, z + rise * (j + 1)]
+      const col = tone(j)
+      strip(along, xa, za, xa, zb, mix(col, 0.84))
+      strip(along, xa, zb, xb, zb, col)
+      // The stairs up through the rows: worn paler, a step's height proud of each.
+      const pale = mix(col, 1.13)
+      for (const e of stairs) {
+        const [tu, tw] = [-e.n[1] * T.stairs.w * 0.5, e.n[0] * T.stairs.w * 0.5]
+        const [a, b] = [point(e, xa - 0.04, zb + 0.05), point(e, xb, zb + 0.05)]
+        F.quad(
+          [a[0] - tu, a[1] - tw, a[2]],
+          [a[0] + tu, a[1] + tw, a[2]],
+          [b[0] + tu, b[1] + tw, b[2]],
+          [b[0] - tu, b[1] - tw, b[2]],
+          pale,
+        )
+      }
+    }
+    return [x0 + tread * rows, z + rise * rows] as const
+  }
+  const wood = (j: number) => CIRCUS_WOOD[(j * 7) % CIRCUS_WOOD.length]
+  const stone = () => C.seating
+  if (curved) {
+    const pod = T.podium
+    wall(pieces, 0, pod.thick, A - 1.2, A + pod.h, C.travertine)
+    const treads = seatD - pod.thick - T.walk * 2 - 0.5
+    const rows = Math.round(treads / T.tread)
+    const tread = treads / rows
+    const rise = (d.h - A - pod.h - T.wall * 2) / rows
+    const [r0, r1] = [Math.round(rows * 0.32), Math.round(rows * 0.34)]
+    let [x, z] = [pod.thick, A + pod.h]
+    const tiers = [
+      { n: r0, tone: d.stone ? stone : wood },
+      { n: r1, tone: wood },
+      { n: rows - r0 - r1, tone: wood },
+    ]
+    // After a fire the timber tiers on one side and round the curve are gone, down to the
+    // sloping bed that carried them, with the charred ends of their beams.
+    const stood = d.burnt ? pieces.slice(2) : pieces
+    const gone = d.burnt ? pieces.slice(0, 2) : []
+    for (const [i, t] of tiers.entries()) {
+      const [x0, z0] = [x, z]
+      ;[x, z] = seat(i === 0 ? pieces : stood, x, z, t.n, rise, tread, t.tone)
+      if (i > 0 && gone.length) {
+        strip(gone, x0, z0 - 0.7, x, z - 0.7, CIRCUS_ASH)
+        for (const e of places(gone, 3.1, x0)) {
+          // How much of each beam is left.
+          const k = Math.abs(Math.sin(e.p[0] * 12.9 + e.p[1] * 78.2) * 43758.5) % 1
+          const at = (t: number, up: number, across: number) => {
+            const q = point(e, x0 + (x - x0) * t, z0 + (z - z0) * t - 0.7 + up)
+            return [q[0] - e.n[1] * across, q[1] + e.n[0] * across, q[2]]
+          }
+          const col = PART.dark
+          const beam = [-0.16, 0.16]
+          F.quad(
+            at(0, 0.35, beam[0]),
+            at(0, 0.35, beam[1]),
+            at(k, 0.35, beam[1]),
+            at(k, 0.35, beam[0]),
+            col,
+          )
+          for (const s of beam)
+            F.quad(at(0, 0, s), at(k, 0, s), at(k, 0.35, s), at(0, 0.35, s), col)
+        }
+      }
+      if (i === tiers.length - 1) break
+      // The walkway, and the wall behind it up to the next tier.
+      const col = i === 0 && d.stone ? C.travertine : CIRCUS_WOOD[0]
+      strip(pieces, x, z, x + T.walk, z, mix(col, 1.06))
+      x += T.walk
+      strip(pieces, x, z, x, z + T.wall, mix(col, 0.95))
+      for (const e of places(pieces, T.stairs.every, x, 0))
+        panel(e, x - 0.04, T.door.w / 2, z, z + T.door.h, PART.dark)
+      z += T.wall
+    }
+    // The wall behind the topmost seats, down to the shops outside.
+    wall(pieces, x, x + 0.5, -F.deep, z + 1.1, shade, face)
+    // The stands' ends by the gates.
+    for (const s of [-1, 1])
+      F.quad(
+        [s * inner, start, A - 1],
+        [s * (inner + seatD), start, A - 1],
+        [s * (inner + seatD), start, d.h + 1.1],
+        [s * inner, start, A + pod.h],
+        shade,
+      )
+  } else {
+    // The old stands: timber on props, the few rows of stone at their front.
+    const { front, props } = T.old
+    strip(pieces, 0, A - 1, 0, A + front, C.seating)
+    const rows = Math.round(seatD / T.tread)
+    const rise = (d.h - A - front) / rows
+    seat(pieces, 0, A + front, rows, rise, seatD / rows, (j) =>
+      j < 3 ? C.seating : wood(j),
+    )
+    // The props at the back and the rail over them, and the ends' boarding.
+    strip(pieces, seatD, d.h - 0.35, seatD, d.h + 0.05, mix(CIRCUS_WOOD[2], 0.9))
+    strip(pieces, seatD, d.h + 0.8, seatD, d.h + 0.95, CIRCUS_WOOD[2])
+    for (const e of places(pieces, props, seatD)) {
+      const [u, v] = point(e, seatD - 0.12, 0)
+      F.box(u - 0.13, u + 0.13, v - 0.13, v + 0.13, -2.5, d.h + 0.9, CIRCUS_WOOD[1])
+      const [u1, v1] = point(e, seatD - 4, 0)
+      const low = d.h - (rise * 4 * rows) / seatD
+      F.box(u1 - 0.13, u1 + 0.13, v1 - 0.13, v1 + 0.13, -4, low, CIRCUS_WOOD[1], null)
+    }
+    for (const e of pieces)
+      for (const q of e)
+        F.tri(
+          point(q, 0, A + front),
+          point(q, seatD, A + front),
+          point(q, seatD, d.h),
+          CIRCUS_WOOD[2],
+        )
+  }
+
+  if (d.arcade > 0) {
+    // Outside, the portico of shops, and over it their keepers' dwellings under a roof
+    // of tiles leaning on the stands.
+    const out = R - inner
+    const storeys: Storey[] = [{ h: d.arcade, order: 'tuscan', open: true }]
+    const len = cv - start
+    for (const s of [-1, 1])
+      F.sub(s * R, (start + cv) / 2, s > 0 ? -Math.PI / 2 : Math.PI / 2).arcade(
+        -len / 2,
+        len / 2,
+        0,
+        arcadeD,
+        0,
+        storeys,
+        5.8,
+        face,
+      )
+    F.arcadeArc(0, cv, R, 0, Math.PI, arcadeD, 0, storeys, 5.8, face)
+    const eave = d.arcade + T.flats
+    strip(pieces, out - 0.1, d.arcade, out - 0.1, eave, face)
+    for (const e of places(pieces, 2.9, out))
+      if (Math.abs(Math.sin(e.p[0] * 12.9 + e.p[1] * 78.2) * 43758.5) % 1 > 0.18)
+        panel(e, out - 0.06, 0.42, d.arcade + 0.95, d.arcade + 2.05, PART.dark)
+    const run = arcadeD + 0.7
     const look = F.b.look
     F.b.look = SKIN.roof * 10 + 0.61 * 0.9
-    A.skinQuad(
-      [-len / 2, -0.3, d.arcade + 0.2, 0, arcadeD + 0.6, arcadeD + 0.6],
-      [len / 2, -0.3, d.arcade + 0.2, len, arcadeD + 0.6, arcadeD + 0.6],
-      [len / 2, arcadeD + 0.3, d.arcade + 1.6, len, 0, arcadeD + 0.6],
-      [-len / 2, arcadeD + 0.3, d.arcade + 1.6, 0, 0, arcadeD + 0.6],
-      C.roofTemple,
-    )
+    let before = 0
+    for (const e of pieces) {
+      for (let k = 0; k + 1 < e.length; k++) {
+        const [a, b] = [e[k], e[k + 1]]
+        const g = e.length > 2 ? R / inner : 1
+        const [s0, s1] = [before + a.at * g, before + b.at * g]
+        F.skinQuad(
+          point(a, out + 0.5, eave - 0.1, s0, run, run),
+          point(b, out + 0.5, eave - 0.1, s1, run, run),
+          point(b, out - arcadeD, eave + 1.3, s1, 0, run),
+          point(a, out - arcadeD, eave + 1.3, s0, 0, run),
+          C.roofTemple,
+        )
+      }
+      before += e[e.length - 1].at
+    }
     F.b.look = look
   }
-  // Round the curved end: the seats, their back, the arcade. Before Caesar the stands
-  // ran along the sides only, and the curved end was open.
-  const rc = inner + seatD
-  for (let j = 0; j < (d.curve === false ? 0 : rows); j++) {
-    const ra = inner + (seatD * j) / rows
-    const rb = inner + (seatD * (j + 1)) / rows
-    const za = z0 + ((zr - z0) * j) / rows
-    const zb = z0 + ((zr - z0) * (j + 1)) / rows
-    F.ring(0, cv, ra - 0.01, ra, za, zb, 24, riserOf(j), riserOf(j), 0, Math.PI)
-    F.ring(0, cv, ra, rb, zb - 0.01, zb, 24, tierOf(j), tierOf(j), 0, Math.PI)
+
+  // The starting gates: arched stalls of tufa, open to the sky, on an arc about the
+  // start of the course, their painted doors shut; a tower at each end, and over the
+  // middle the box of the magistrate who gave the signal.
+  const G = T.gates
+  const theta = Math.asin(G.width / 2 / G.radius)
+  const vc = gates + 8 + G.radius
+  const chord = 2 * G.radius * Math.sin(theta / d.gates)
+  const merlons = (S: Frame, u0: number, u1: number, v0: number, v1: number, z: number) => {
+    const n = Math.max(2, Math.round((u1 - u0) / 1.7))
+    for (let k = 0; k < n; k++) {
+      const u = u0 + ((u1 - u0) * (k + 0.25)) / n
+      S.box(u, u + (u1 - u0) / n / 2, v0, v1, z, z + 0.85, PART.tufa)
+    }
   }
-  if (d.curve !== false) {
-    F.ring(0, cv, inner - 0.8, inner, -F.deep, z0 + 0.3, 24, face, face, 0, Math.PI)
-    F.ring(0, cv, rc, rc + 0.6, -F.deep, zr + 1.2, 24, face, face, 0, Math.PI)
-  }
-  if (d.curve !== false && d.arcade > 0) {
-    F.arcadeArc(
+  for (let k = 0; k < d.gates; k++) {
+    const a = -theta + (2 * theta * (k + 0.5)) / d.gates
+    const S = F.sub(Math.sin(a) * G.radius, vc - Math.cos(a) * G.radius, Math.PI - a, A)
+    const h = chord / 2
+    S.arcade(
+      -h,
+      h,
       0,
-      cv,
-      R,
+      0.9,
       0,
-      Math.PI,
-      arcadeD,
+      [{ h: G.h, order: 'tuscan', open: true, pier: 1.9 }],
+      chord,
+      PART.tufa,
+      mix(PART.tufa, 0.8),
+      undefined,
       0,
-      [{ h: d.arcade, order: 'tuscan', open: true }],
-      5.8,
-      face,
+      PART.tufa,
+      false,
     )
-    F.ring(0, cv, rc, R + 0.3, d.arcade, d.arcade + 0.6, 24, face, C.roofTemple, 0, Math.PI)
+    merlons(S, -h, h, 0.1, 0.6, G.h)
+    // Its pair of doors, a dark joint between them, and the bars across them.
+    const half = h - 0.95
+    for (const s of [-1, 1]) {
+      const [u0, u1] = s < 0 ? [-half, -0.04] : [0.04, half]
+      S.box(u0, u1, 0.45, 0.6, 0.1, 3.5, CIRCUS_PAINT)
+      for (const z of [0.7, 2.7])
+        S.box(u0 + 0.08, u1 - 0.08, 0.38, 0.45, z, z + 0.22, CIRCUS_WOOD[2])
+    }
+    // The stalls' walls, and the bar across the back.
+    S.box(-h - 0.15, -h + 0.15, 0.9, G.stall, -1, 2.8, CIRCUS_WOOD[0])
+    if (k === d.gates - 1) S.box(h - 0.15, h + 0.15, 0.9, G.stall, -1, 2.8, CIRCUS_WOOD[0])
+    S.box(-h, h, G.stall - 0.2, G.stall, 1, 1.25, CIRCUS_WOOD[1])
   }
-  if (d.euripus) {
-    // The channel of water round the arena, at the foot of the podium wall, ten feet wide.
-    for (const s of [-1, 1])
-      F.box(
-        s < 0 ? -inner : inner - 3,
-        s < 0 ? -inner + 3 : inner,
-        gates + 12,
-        cv,
-        -0.2,
-        0.3,
-        PART.water,
-      )
-    F.ring(0, cv, inner - 3, inner, -0.2, 0.3, 24, PART.water, PART.water, 0, Math.PI)
+  const box = F.sub(0, gates + 4.6, 0, A)
+  const [bu, bv] = [4.6, 3.1]
+  box.box(-bu, bu, -bv, bv, G.h, G.h + 0.5, C.travertine, C.travertine, true)
+  for (const u of [-bu + 0.5, -bu / 3 + 0.17, bu / 3 - 0.17, bu - 0.5])
+    for (const v of [-bv + 0.5, bv - 0.5]) {
+      box.column(u, v, 0.42, G.h + 0.5, 3.4, 'tuscan', face)
+      if (v < 0) box.box(u - 0.25, u + 0.25, v - 0.25, v + 0.25, -1, G.h, PART.tufa)
+    }
+  box.box(-bu + 0.3, bu - 0.3, bv - 0.35, bv - 0.2, G.h + 0.5, G.h + 1.4, face)
+  box.entablature(-bu + 0.2, bu - 0.2, -bv + 0.2, bv - 0.2, G.h + 3.9, 0.7, face)
+  box.roof(-bu, bu, -bv, bv, G.h + 4.6, {
+    along: 'v',
+    tiles: C.roofTemple,
+    gable: face,
+    pitch: 0.3,
+  })
+  for (const s of [-1, 1]) {
+    // A tower between the last stall and the stands.
+    const [u0, u1] = s < 0 ? [-inner - 6, -G.width / 2] : [G.width / 2, inner + 6]
+    const [v0, v1] = [gates + 3, start]
+    const top = 6.5
+    F.box(u0, u1, v0, v1, -F.deep, top, PART.tufa)
+    F.box(u0 - 0.2, u1 + 0.2, v0 - 0.2, v1 + 0.2, top - 0.7, top - 0.3, PART.tufaGrey)
+    for (const v of [v0, v1 - 0.5]) merlons(F, u0, u1, v, v + 0.5, top)
+    for (const u of [u0, u1]) {
+      const S = F.sub(u, (v0 + v1) / 2, Math.PI / 2)
+      const half = (v1 - v0) / 2
+      merlons(S, -half, half, u === u0 ? 0 : -0.5, u === u0 ? 0.5 : 0, top)
+    }
+    // Its door from the arena and the windows over it.
+    const u = s * (G.width / 2 + 3.6)
+    F.box(u - 1.1, u + 1.1, v1, v1 + 0.06, A, A + 3.2, CIRCUS_PAINT)
+    for (const z of [1, 3.6]) F.box(u - 0.4, u + 0.4, v1, v1 + 0.05, z, z + 1.2, PART.dark)
+    for (const z of [1.4, 3.6])
+      for (const t of [-0.28, 0.28])
+        F.box(
+          (u0 + u1) / 2 + t * (u1 - u0) - 0.4,
+          (u0 + u1) / 2 + t * (u1 - u0) + 0.4,
+          v0 - 0.05,
+          v0,
+          z,
+          z + 1.2,
+          PART.dark,
+        )
   }
-  // The starting stalls across the open end: an arcaded front with towers at its ends,
-  // the stalls behind it open to the sky.
-  const G = F.sub(0, gates + 8, Math.PI)
-  G.arcade(
-    -inner,
-    inner,
-    0,
-    7,
-    0,
-    [{ h: 6.5, order: 'tuscan', open: true }],
-    (2 * inner) / d.gates,
-    face,
+
+  // Down the axis, on the sand: the turning posts, and what stood between them.
+  const S = F.sub(0, 0, 0, A)
+  const middle = (gates + 8 + cv) / 2
+  const [m0, m1] = [middle - d.metae / 2, middle + d.metae / 2]
+  meta(S, m0, -1)
+  meta(S, m1, 1)
+  const along = (t: number) => m0 + (m1 - m0) * t
+  if (d.eggs) lapCounter(S, m0 + 14, 'eggs', face)
+  if ((d.eggs ?? 0) > 1) lapCounter(S, along(0.8), 'eggs', face)
+  if (d.dolphins) lapCounter(S, along(0.7), 'dolphins', face)
+  // Seia, Segesta and the goddess not named indoors, three altars before them; and the
+  // two statues of Pollentia, one gilded.
+  const statue = (v: number, h: number, col: THREE.Color, held: 'plain' | 'wreath') => {
+    S.box(-0.85, 0.85, v - 0.85, v + 0.85, -0.6, 1, face)
+    S.box(-0.95, 0.95, v - 0.95, v + 0.95, 1, 1.15, face)
+    S.column(0, v, 0.72, 1.15, h, 'corinthian', face)
+    draped(S, 0, v, 1.15 + h, 2.9, col, held)
+  }
+  for (const [k, held] of (['plain', 'wreath', 'plain'] as const).entries()) {
+    const v = along(0.5) + (k - 1) * 9
+    statue(v, 6.4, PART.bronze, held)
+    S.box(3.2, 4.4, v - 0.7, v + 0.7, -0.6, 0.25, C.travertine)
+    S.box(3.32, 4.28, v - 0.58, v + 0.58, 0.25, 1.05, C.travertine)
+    S.box(3.2, 4.4, v - 0.7, v + 0.7, 1.05, 1.25, C.travertine)
+  }
+  statue(along(0.24), 5.2, PART.gilt, 'wreath')
+  statue(along(0.31), 5.2, PART.bronze, 'wreath')
+  // Consus's altar lies under the ground by the turning post: only its cover shows.
+  S.drum(0, m1 - 9, 2, 2, -0.6, 0.2, 16, PART.tufaGrey, PART.earth)
+  // The shrine of Murcia, a myrtle by it, on the Aventine side of the course.
+  const M = S.sub(inner - 9, m1 - 4, -Math.PI / 2)
+  M.box(-1.7, 1.7, -2.1, 2.1, -0.6, 0.5, PART.tufa)
+  M.box(-1.35, 1.35, -1.8, 0.7, 0.5, 3, face)
+  M.box(-0.45, 0.45, 0.7, 0.75, 0.5, 2.4, PART.door)
+  for (const u of [-1.15, 1.15]) M.column(u, 1.6, 0.34, 0.5, 2.5, 'tuscan', face)
+  M.roof(-1.7, 1.7, -2, 2.1, 3, {
+    along: 'v',
+    tiles: C.roofTemple,
+    gable: face,
+    pitch: 0.32,
+    acroteria: false,
+  })
+  M.tree(3.4, -0.6, 1.2, 'oak')
+
+  // The gods' box in the seats on the Palatine side: a platform of timber, an awning
+  // over it.
+  const pv = curved ? along(0.5) : start + 2.5 * each + 2 * T.old.gap
+  const P = F.sub(-inner - 6.4, pv, Math.PI / 2, 0)
+  const floor = curved ? A + 5.6 : A + 4.2
+  P.box(-6, 6, -3.4, 3.4, floor - 3.5, floor, CIRCUS_WOOD[1])
+  P.box(-6, 6, 3.2, 3.4, floor, floor + 0.9, CIRCUS_WOOD[0])
+  for (const u of [-5.8, -1.95, 1.95, 5.8])
+    for (const v of [-3.1, 3.1])
+      P.box(u - 0.12, u + 0.12, v - 0.12, v + 0.12, floor, floor + 4 - v * 0.12, PART.wood)
+  P.quad(
+    [-6.3, -3.6, floor + 4.45],
+    [6.3, -3.6, floor + 4.45],
+    [6.3, 3.9, floor + 3.55],
+    [-6.3, 3.9, floor + 3.55],
+    CIRCUS_AWNING,
   )
-  for (let k = 1; k < d.gates; k++) {
-    const u = -inner + (2 * inner * k) / d.gates
-    G.box(u - 0.3, u + 0.3, 1, 7, 0, 5.8, PART.timber)
-  }
-  for (const s of [-1, 1])
-    F.box(s * inner - 7, s * inner + 7, gates, gates + 12, -F.deep, zr + 5, face, face)
-  // Down the axis: the turning posts, with shrines, statues on columns and the lap counters between.
-  const mid = (gates + 8 + cv) / 2
-  const [m0, m1] = [mid - d.metae / 2, mid + d.metae / 2]
-  for (const v of [m0, m1]) {
-    F.drum(0, v, 3.6, 3.6, -0.3, 1.8, 12, face)
-    for (const u of [-1.7, 0, 1.7]) F.drum(u, v, 0.85, 0.15, 1.8, 7.8, 8, PART.gilt, null)
-  }
-  for (let k = 1; k < 8; k++) {
-    const v = m0 + ((m1 - m0) * k) / 8
-    if (k === 2 || k === 6) continue
-    if (k % 2) {
-      F.box(-1.8, 1.8, v - 2.2, v + 2.2, -0.3, 3.4, face)
-      F.roof(-2, 2, v - 2.4, v + 2.4, 3.4, {
-        along: 'v',
-        tiles: C.roofTemple,
-        gable: face,
-        pitch: 0.3,
-      })
-    } else {
-      F.drum(0, v, 0.5, 0.45, -0.3, 6, 8, face)
-      draped(F, 0, v, 6, 1.9, PART.bronze, 'wreath')
+  P.quad(
+    [-6.3, 3.9, floor + 3.1],
+    [6.3, 3.9, floor + 3.1],
+    [6.3, 3.9, floor + 3.55],
+    [-6.3, 3.9, floor + 3.55],
+    mix(CIRCUS_AWNING, 0.88),
+  )
+}
+
+/**
+ * A turning post: a plinth round towards the chariots (`way`, along v), and on it three
+ * tall cones of wood in bands, each ending in an egg, as on a terracotta relief of
+ * about 45–70 CE (British Museum 1805,0703.337).
+ */
+function meta(F: Frame, v: number, way: number) {
+  const [a0, a1] = way > 0 ? [0, Math.PI] : [Math.PI, Math.PI * 2]
+  F.drum(0, v, 3.3, 3.3, -0.6, 1.5, 16, PART.tufa, PART.tufa, a0, a1)
+  F.drum(0, v, 3.5, 3.5, 1.5, 1.75, 16, PART.tufa, PART.tufa, a0, a1)
+  for (const [u, dv] of [
+    [-1.75, 0.95],
+    [0, 1.9],
+    [1.75, 0.95],
+  ]) {
+    const at = v + dv * way
+    F.box(u - 0.72, u + 0.72, at - 0.72, at + 0.72, 1.75, 2.35, PART.tufa)
+    const [z0, z1, r0, r1] = [2.35, 7.6, 0.62, 0.3]
+    const r = (t: number) => r0 + (r1 - r0) * t
+    const n = 6
+    for (let k = 0; k < n; k++) {
+      const [t0, t1] = [k / n, (k + 1) / n]
+      const z = (t: number) => z0 + (z1 - z0) * t
+      const col = k % 2 ? CIRCUS_WOOD[1] : CIRCUS_PAINT
+      F.drum(u, at, r(t0), r(t1), z(t0), z(t1) - 0.12, 10, col, null)
+      F.drum(u, at, r(t1) + 0.07, r(t1) + 0.07, z(t1) - 0.12, z(t1), 10, PART.wood)
     }
+    egg(F, u, at, z1, 0.3, 0.72, CIRCUS_WOOD[1])
   }
-  const counter = (v: number, kind: 'eggs' | 'dolphins') => {
-    F.box(-2.6, -2.2, v - 3.5, v + 3.5, -0.3, 6.5, face)
-    F.box(2.2, 2.6, v - 3.5, v + 3.5, -0.3, 6.5, face)
-    F.box(-2.6, 2.6, v - 3.5, v + 3.5, 6.5, 6.9, face)
-    for (let k = 0; k < 7; k++) {
-      const vv = v - 3 + k
-      if (kind === 'eggs') F.drum(0, vv, 0.35, 0.3, 6.9, 7.6, 6, face)
-      else F.box(-0.2, 0.2, vv - 0.4, vv + 0.4, 6.9, 7.9, PART.bronze)
+}
+
+/** An egg standing on its broad end at (u, v, z), `r` in radius and `h` high. */
+function egg(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  r: number,
+  h: number,
+  col: THREE.Color,
+) {
+  const rings: Pt[] = [
+    [0.55, 0],
+    [0.95, 0.2],
+    [1, 0.42],
+    [0.8, 0.7],
+    [0.42, 0.92],
+    [0.05, 1],
+  ]
+  for (let k = 0; k + 1 < rings.length; k++)
+    F.drum(
+      u,
+      v,
+      rings[k][0] * r,
+      rings[k + 1][0] * r,
+      z + rings[k][1] * h,
+      z + rings[k + 1][1] * h,
+      8,
+      col,
+      null,
+    )
+}
+
+/**
+ * The seven eggs, or seven dolphins, that counted a race's laps: in a row along the
+ * axis on a beam, over two piers (the eggs, as on a painted terracotta relief in the
+ * Museo Nazionale Romano, 62660) or four columns.
+ */
+function lapCounter(F: Frame, v: number, kind: 'eggs' | 'dolphins', face: THREE.Color) {
+  const half = 3.9
+  F.box(-1.1, 1.1, v - half - 0.4, v + half + 0.4, -0.6, 0.5, face)
+  if (kind === 'eggs')
+    for (const s of [-1, 1]) {
+      const at = v + s * (half - 0.55)
+      F.box(-0.5, 0.5, at - 0.5, at + 0.5, 0.5, 4.9, face)
+      F.box(-0.62, 0.62, at - 0.62, at + 0.62, 4.9, 5.2, face)
     }
+  else
+    for (const s of [-1, 1])
+      for (const u of [-0.55, 0.55])
+        F.column(u, v + s * (half - 0.4), 0.48, 0.5, 4.7, 'corinthian', face)
+  const top = F.entablature(-0.6, 0.6, v - half, v + half, 5.2, 0.8, face, 0.2)
+  for (let k = 0; k < 7; k++) {
+    const at = v - half + 0.45 + ((2 * half - 0.9) * k) / 6
+    if (kind === 'eggs') egg(F, 0, at, top, 0.45, 1.05, C.travertine)
+    else dolphin(F.sub(0, at, Math.PI / 2), top, 1.5, PART.bronze)
   }
-  if (d.eggs) counter(m0 + (m1 - m0) * 0.25, 'eggs')
-  if (d.dolphins) counter(m0 + (m1 - m0) * 0.75, 'dolphins')
+}
+
+/** A dolphin diving, `h` high from its snout at z, its back arched and its tail in the air. */
+function dolphin(F: Frame, z: number, h: number, col: THREE.Color) {
+  // Along its body, snout to tail: how far forward and up, and its thickness.
+  const spine: [number, number, number][] = [
+    [0.5, 0.06, 0.035],
+    [0.42, 0.09, 0.09],
+    [0.27, 0.17, 0.155],
+    [0.08, 0.3, 0.17],
+    [-0.08, 0.48, 0.13],
+    [-0.13, 0.68, 0.08],
+    [-0.08, 0.86, 0.045],
+  ]
+  const N = 7
+  const rings = spine.map(([y, up, r], k) => {
+    const [a, b] = [spine[Math.max(0, k - 1)], spine[Math.min(spine.length - 1, k + 1)]]
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+    // Across the body in its own plane.
+    const [ny, nz] = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]
+    return Array.from({ length: N }, (_, i) => {
+      const t = (2 * Math.PI * i) / N
+      return [
+        Math.cos(t) * r * 0.8 * h,
+        (y + ny * Math.sin(t) * r) * h,
+        z + (up + nz * Math.sin(t) * r) * h,
+      ]
+    })
+  })
+  for (let k = 0; k + 1 < rings.length; k++)
+    for (let i = 0; i < N; i++) {
+      const j = (i + 1) % N
+      F.quad(rings[k][i], rings[k][j], rings[k + 1][j], rings[k + 1][i], col)
+    }
+  for (let i = 1; i + 1 < N; i++) F.tri(rings[0][0], rings[0][i], rings[0][i + 1], col)
+  const at = (u: number, y: number, up: number) => [u * h, y * h, z + up * h]
+  // The flukes, the fin on its back and the two at its sides.
+  for (const s of [-1, 1]) {
+    F.tri(at(0, -0.09, 0.84), at(s * 0.24, 0.02, 1.02), at(0, -0.02, 0.95), col)
+    F.tri(at(s * 0.1, 0.2, 0.18), at(s * 0.3, 0.05, 0.08), at(s * 0.1, 0.08, 0.24), col)
+  }
+  F.tri(at(0, 0.12, 0.45), at(0, 0.02, 0.68), at(0, -0.02, 0.52), col)
 }
 
 /**

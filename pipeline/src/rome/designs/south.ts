@@ -90,16 +90,21 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     // The surveyed outline's box, so the houses keep off all of the stands.
     size: [150, 592],
     bearing: 127.4,
-    // Before Caesar: timber stands along the sides only, no shops, the curved end open.
+    // The street outside; the track lay about 5.3 m under it.
+    level: 14,
+    ease: 40,
+    arena: { half: 45, depth: 5.3, bank: 15, ramp: 40 },
+    // Before Caesar: timber stands on props along parts of the sides, no shops, the
+    // curved end open.
     extent: [122, 592],
     stands: 16,
-    h: 8,
+    h: 3,
     arcade: 0,
     curve: false,
     gates: 12,
     stone: false,
     euripus: false,
-    eggs: true,
+    eggs: 1,
     dolphins: false,
     metae: 335,
     phases: [
@@ -107,15 +112,17 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
         from: -45,
         extent: [150, 592],
         stands: 30,
-        h: 14,
-        arcade: 7,
+        h: 11,
+        arcade: 5.6,
         curve: true,
         stone: true,
         euripus: true,
       },
-      { from: -32, dolphins: true },
+      { from: -32, dolphins: true, eggs: 2 },
+      { from: -30, burnt: true },
+      { from: -29, burnt: false },
     ],
-    why: 'Caesar\'s circus of 46 BCE, "three stadia long and one wide" (Pliny, NH 36.102): seats in three tiers, "the lowest of stone, the upper two of wood", behind "a one-storied arcade containing shops", a euripus "ten feet wide and ten feet deep" round the arena except at the starting gates, the gates unroofed behind an arcaded front with towers at the ends (Dionysius 3.68; P&A, Circus Maximus, pp. 114–120; DAR, after Humphrey). The stands about 28–30 m deep; the turning posts about 335 m apart; no continuous barrier in the Republic (Humphrey 292–293). The eggs of 174 BCE (Livy 41.27.6) and Agrippa\'s dolphins of 33 BCE (Dio 49.43.2) counted the laps. The heights are conjectural. Its carceres are at the west-north-west end, towards the Forum Boarium. Before 46 BCE "most spectators sat in wooden stands erected along portions of the long sides … limited stone seating was reserved for the élite" (DAR, after Humphrey 68–70), the old stands on props "twelve feet" high (Livy 1.35.8); Caesar "added seating around the SE semicircular end" (DAR, after Dionysius 3.68) and lengthened the course "ab utraque parte" (Suetonius, Iul. 39.2), by how much is not recorded. So until 46 the stands are timber along the sides only, drawn 16 m deep and 8 m high (conjectural), with no shops and the curved end open, the arena as wide as Caesar\'s and as long, since no source gives the old length. The twelve gates of 174 BCE (Livy 41.27.6) and the statues on columns down the axis (Livy 40.2.2) stood throughout.',
+    why: 'Caesar\'s circus of 46 BCE, as Dionysius saw it (3.68.2–4): round the two long sides and the curved end "a canal … ten feet in depth and width"; behind it stands in three storeys, the lowest with "stone seats, gradually rising, as in the theatres", the upper two of wood; outside, a "portico of one story which has shops in it and habitations over them", with "entrances and ascents for the spectators at every shop"; the fourth side "left uncovered", with arched starting places "all opened by means of a single rope". The stands about 28–30 m deep and the turning posts about 335 m apart (DAR, after Humphrey 74, 124–125). The street outside lay at about 14 m above the sea and the track at about 8.7 (Ciancio Rossetto and Buonfiglio 2007, p. 31 n. 74, of the imperial circus, taken for Caesar\'s on the same ground), so the arena is sunk. The heights of the stands and how the seats, walkways and stairs were divided are conjectural. The gates of tufa and the turning posts of wood until Claudius (Suetonius, Claud. 21.3); the gates on a curve, each as far from the start of the course, with the presiding magistrate\'s box over the middle and towers and battlements at the ends (P&A, pp. 118–119; Varro, LL 5.153, says the battlements and towers were "olim", once); Ennius has the chariots burst "pictis e faucibus", from painted mouths, at the consul\'s signal (in Cicero, De divinatione 1.108), so their doors are painted, the colour conjectural; the box\'s form and the arc\'s radius are conjectural. Down the axis no continuous barrier stood in the Republic (DAR, after Humphrey 292–293): the turning posts, each of three cones, in the banded form of a terracotta relief of about 45–70 CE (British Museum 1805,0703.337); the seven eggs of 174 BCE (Livy 41.27.6), near the gates, on a beam over two piers as on a painted terracotta relief of the 1st century CE (Museo Nazionale Romano 62660), and from 33 BCE Agrippa\'s dolphins and a second set of eggs (Dio 49.43.2; DAR), the dolphins\' frame drawn after the eggs\'; statues of Seia, Segesta and a third goddess not named indoors (Pliny, NH 18.8), on columns with three altars before them (Tertullian, De spectaculis 8.3–4); two of Pollentia, one gilded, from 189 BCE (Livy 39.7.8–9), their columns after "signa alia … cum columnis" (Livy 40.2.2). Where along the axis each stood is not known. By the turning post at the curved end, Consus\'s altar under the ground (Dionysius 2.31.2; Tertullian 8.6), shown by its cover only, and on the Aventine side the shrine of Murcia (Varro, LL 5.154; DAR). The gods\' box on the Palatine side, "probably a raised wood platform shielded by an awning" (DAR, Pulvinar), its size and place along the side conjectural. Before 46 BCE "most spectators sat in wooden stands erected along portions of the long sides … limited stone seating was reserved for the élite" (DAR, after Humphrey 68–70), the old stands on props "twelve feet" high (Livy 1.35.8), and Caesar "added seating around the SE semicircular end" and lengthened the course "ab utraque parte" (Suetonius, Iul. 39.2), by how much is not recorded. So until 46 the stands are timber, 16 m deep, in five lengths a side (conjectural), the stone seats their lowest rows, the curved end an open bank, and the arena as long as Caesar\'s. The fire of 31 BCE took "a considerable portion" of it (Dio 50.10.3), which is not said: it is drawn as the timber seats of the Aventine side and the curve.',
   },
   emporium: {
     model: 'quay',
