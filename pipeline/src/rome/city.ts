@@ -288,6 +288,7 @@ const QUARTER: Record<
     block: { depth: [30, 40], length: [42, 66] },
     frontage: [6, 12],
     storeys: [1, 2],
+    open: 0.2,
   },
 }
 

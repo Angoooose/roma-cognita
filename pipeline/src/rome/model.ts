@@ -2194,8 +2194,9 @@ export function bakeModel(m: ModelInput) {
     from: number,
     tone: number,
     to?: number,
+    whole?: Pt[],
   ) => {
-    lot(ring, h, kind, roof, tone, from, to)
+    lot(ring, h, kind, roof, tone, from, to, whole)
     const c: Pt = [
       ring.reduce((s, q) => s + q[0], 0) / 4,
       ring.reduce((s, q) => s + q[1], 0) / 4,
@@ -2226,6 +2227,7 @@ export function bakeModel(m: ModelInput) {
       wet: (x, y) => sample(m.water, x, y, -1) < 6,
       toRiver: (x, y) => Math.min(...m.riverRings.map((r) => distToRing([x, y], r))),
       quarter: 'suburb',
+      crowdedQuarters: [],
       richQuarters: [],
       rand: rnd,
     })
@@ -2233,18 +2235,25 @@ export function bakeModel(m: ModelInput) {
     const reach = Math.max(...q.pts.map(away))
     const closed = [...q.pts, q.pts[0]]
     let stand = 0
-    for (const l of laid.lots) {
-      const c = l.pts.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0]) as Pt
-      if (!l.pts.every((p) => allowed(p, true))) continue
-      // A building's parts share a tone, and so its fate.
-      const roll = hash2(l.tone * 977, l.tone * 313)
+    // A building's parts, its wings and lean-tos and a house's rooms, share a tone: it
+    // stands whole or not at all.
+    const buildings = new Map<number, typeof laid.lots>()
+    for (const l of laid.lots) buildings.set(l.tone, [...(buildings.get(l.tone) ?? []), l])
+    for (const [tone, parts] of buildings) {
+      const corners = parts.flatMap((l) => l.pts)
+      if (!corners.every((p) => allowed(p, true))) continue
+      const c = corners.reduce(
+        (s, p) => [s[0] + p[0] / corners.length, s[1] + p[1] / corners.length],
+        [0, 0],
+      ) as Pt
+      const roll = hash2(tone * 977, tone * 313)
       if (distToRing(c, closed) < QUARTER_EDGE.thin && roll < QUARTER_EDGE.share) continue
       const year = builtFrom(
         q.curve,
         Math.min(0.999, (away(c) / reach) * 0.85 + roll * 0.15),
       )
       if (year === null) continue
-      put(l.pts, l.h, l.kind, l.roof, year, l.tone, q.to)
+      for (const l of parts) put(l.pts, l.h, l.kind, l.roof, year, tone, q.to, l.whole)
       stand++
     }
     console.log(`model: ${q.id}, ${stand} buildings along ${laid.locals.length} lanes`)
