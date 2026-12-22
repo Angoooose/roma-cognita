@@ -1234,6 +1234,40 @@ export interface Tholos {
   walled?: boolean
   /** A long podium the round temple stands on, across and along, and its height. */
   platform?: [number, number, number]
+  /** The height of a statue on the peak of its roof, a draped figure with a sceptre and a dish. */
+  statue?: number
+  /** Whether ornaments stand up round its eaves, one over each column. */
+  antefixes?: boolean
+}
+
+/**
+ * A draped figure standing at (u, v) on z, `h` high, facing +v: a long sceptre
+ * upright in its left hand and an offering dish held out in its right.
+ */
+function drapedFigure(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+) {
+  const at = (x: number, y: number, k: number) => [u + x * h, v + y * h, z + k * h]
+  const part = (r0: number, r1: number, z0: number, z1: number, n = 8) =>
+    F.drum(u, v, r0 * h, r1 * h, z + z0 * h, z + z1 * h, n, col)
+  // The skirts, the body to the shoulders, the neck and the head.
+  part(0.17, 0.115, 0, 0.52)
+  part(0.115, 0.15, 0.52, 0.78)
+  part(0.15, 0.05, 0.78, 0.85)
+  part(0.055, 0.075, 0.85, 0.92)
+  part(0.075, 0.04, 0.92, 1)
+  // Seen from in front its right hand is on the left.
+  beam(F, at(-0.13, 0, 0.77), at(-0.22, 0.1, 0.6), 0.07 * h, col)
+  beam(F, at(-0.22, 0.1, 0.6), at(-0.27, 0.24, 0.62), 0.06 * h, col)
+  F.drum(u - 0.28 * h, v + 0.27 * h, 0.05 * h, 0.08 * h, z + 0.62 * h, z + 0.65 * h, 8, col)
+  beam(F, at(0.13, 0, 0.77), at(0.27, 0.05, 0.72), 0.07 * h, col)
+  beam(F, at(0.27, 0.05, 0.72), at(0.29, 0.08, 0.86), 0.06 * h, col)
+  beam(F, at(0.29, 0.1, 0), at(0.29, 0.1, 1.12), 0.028 * h, col)
 }
 
 export function tholos(
@@ -1364,7 +1398,19 @@ export function tholos(
     }
   }
   stage(S.finish)
-  F.drum(0, 0, 0.5, 0.2, apex - 0.2, apex + 1, 6, face)
+  if (t.statue) {
+    F.drum(0, 0, 0.75, 0.6, apex - 0.35, apex + 0.3, 12, face)
+    drapedFigure(F, 0, 0, apex + 0.3, t.statue, face)
+  } else F.drum(0, 0, 0.5, 0.2, apex - 0.2, apex + 1, 6, face)
+  if (t.antefixes)
+    for (let k = 0; k < t.columns; k++) {
+      // Each rises from the eaves and curls outwards at its tip.
+      const a = Math.PI / 2 + (k / t.columns) * Math.PI * 2
+      const on = (r: number, z: number) => [Math.cos(a) * r, Math.sin(a) * r, eaves + z]
+      const r = rc + D * 0.8
+      beam(F, on(r, -0.05), on(r + 0.04, 0.42), 0.26, tiles)
+      beam(F, on(r + 0.02, 0.38), on(r + 0.24, 0.6), 0.17, tiles)
+    }
   if (!W) return
   // The site round it: the scaffold round the colonnade, the crane leaning over the
   // cella's wall, the yard before its steps.

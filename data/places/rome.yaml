@@ -358,6 +358,11 @@
       quote: >-
         must have begun in the late 40s B.C.
       supports: [condition]
+    - source: macrobius-sat
+      locator: '1.8.4'
+      url: https://archive.org/details/macrobivs00macrgoog
+      quote: >-
+        Tritonas cum bucinis fastigio Saturni aedis superpositos
   confidence: certain
   review: draft
   note: >-
@@ -372,6 +377,9 @@
     "must have begun in the late 40s"), so the map shows that one year as building, as
     it does for other works no source dates to their end.
     The point is the podium's centre.
+    Macrobius, about 400 CE, tells of Tritons with trumpets on the temple's gable (P&A,
+    p. 464, has them "with horses", which his Latin does not). He may have seen those
+    of the late-antique restoration, so the map leaves them out.
 
 - id: aedes-castoris
   kind: temple
@@ -468,11 +476,34 @@
         (14 B.C.: Dio Cass. 54.24.2).
       supports: [to]
     - { source: osm-rome, locator: relation/1842062 }
+    - source: grueber-1910
+      locator: 'p. 482, denarii of Q. Cassius, Type II'
+      url: https://archive.org/details/cu31924080136231
+      quote: >-
+        The temple of Vesta, circular, surmounted by figure holding sceptre and
+        patera, and flanked by ante-fixes
+    - source: pliny-nh
+      locator: '34.13'
+      url: https://topostext.org/work/148
+      quote: >-
+        a resolution was passed that even the temple of Vesta should have its roof
+        covered with an outer coating of Syracusan metal
+    - source: ovid-fasti
+      locator: '6.261–262'
+      url: 'https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php'
+      quote: >-
+        The roofs you see of bronze were roofs of straw then, And its walls were made
+        of wickerwork.
   confidence: certain
   review: draft
   note: >-
     The round shrine of the city's hearth, burned and rebuilt many times on the
     same plan; the surviving remains are of the rebuilding under Septimius Severus.
+    Coins of about 55 BCE show a figure with a sceptre and an offering dish on the
+    peak of its roof. When it was put up is not known, and the map shows it throughout.
+    The roof was at some time covered in Syracusan bronze. Pliny gives no date for it,
+    and it is first certain in Ovid's Fasti, early in the 1st century CE, after the
+    fire of 14 BCE; the map shows tiles.
 
 - id: regia
   kind: temple

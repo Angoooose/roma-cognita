@@ -77,7 +77,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
       },
     ],
     guessed: true,
-    why: 'Plancus\'s temple, begun in 42 BCE: a podium "22.50 metres wide, and about 40 long" whose front "rise[s] very high above the forum", six Ionic columns across a prostyle porch two deep at the sides, columns about 11 m, and a flight only a third the porch\'s width, where the Clivus Capitolinus turned in front (P&A, Saturnus, pp. 463–465; DFR, Saturntempel). Facing about 35°. The old temple before it was "an archaic Tuscan-type temple with a deep pronaos on a terrace" (DFR): drawn so on the same footprint.',
+    why: 'Plancus\'s temple, begun in 42 BCE: a podium "22.50 metres wide, about 40 long" whose front "rise[s] very high above the forum", six Ionic columns across a prostyle porch two deep at the sides, columns about 11 m, and a flight only a third the porch\'s width, where the Clivus Capitolinus turned in front (P&A, Saturnus, pp. 463–465; DFR, Saturntempel). Facing about 35°. The old temple before it was "an archaic Tuscan-type temple with a deep pronaos on a terrace" (DFR): drawn so on the same footprint. The Tritons with trumpets on its gable are left out: only Macrobius (Sat. 1.8.4), about 400 CE, tells of them, after the late-antique restoration.',
   },
   'aedes-vestae': {
     model: 'tholos',
@@ -88,7 +88,9 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     column: 5.3,
     podium: 2,
     crepis: true,
-    why: 'A foundation ring "15.05 m in diameter", twenty columns about 5 m high (P&A, Vesta, pp. 557–559, of the Severan temple, whose plan the Augustan podium suggests was the old one\'s); Ionic capitals and a base of three steps on the coins of 57/55 BCE; a conical roof; its door to the east.',
+    statue: 2.2,
+    antefixes: true,
+    why: 'A foundation ring "15.05 metres in diameter", twenty columns about 5 m high (P&A, Vesta, pp. 557–559, of the Severan temple, whose plan the Augustan podium suggests was the old one\'s); a conical roof, Ionic capitals and "a base of three steps" on coins struck under Augustus and Tiberius (p. 558); its door to the east. Q. Cassius\'s denarii of about 55 BCE show the temple "surmounted by figure holding sceptre and patera, and flanked by ante-fixes" (Grueber 1910, p. 482; engraved in Babelon 1885, p. 331, nos. 8–9). When the figure was set up is not known; its size and material, and an ornament over each column, are guesses. The roof is tiled: Pliny\'s covering of Syracusan bronze (NH 34.13) has no date, and is first certain in Ovid\'s day (Fasti 6.261), after the fire of 14 BCE.',
   },
   regia: {
     model: 'regia',

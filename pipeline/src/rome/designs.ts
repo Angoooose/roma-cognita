@@ -122,6 +122,8 @@ export interface TholosDesign {
   covering?: 'tile' | 'gilt'
   walled?: boolean
   platform?: [number, number, number]
+  statue?: number
+  antefixes?: boolean
   offset?: [number, number]
 }
 

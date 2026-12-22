@@ -1323,7 +1323,8 @@
   note: >-
     P. 450: the denarius of M. Aemilius Lepidus with the Basilica Aemilia, its columns
     hung with round shields (Crawford, RRC 419/3), dated by Grueber about 65 BCE and by
-    Crawford to 61.
+    Crawford to 61. P. 482: the denarii of Q. Cassius with the temple of Vesta, a figure
+    on its peak and ornaments at its eaves.
 
 - id: babelon-1885
   kind: modern
@@ -1334,7 +1335,8 @@
   usedBy: pipeline/src/rome/designs/forum.ts
   note: >-
     P. 129, no. 25, an engraving of the same coin: two storeys of columns, a shield on
-    each where the storeys meet, and a tiled roof over them.
+    each where the storeys meet, and a tiled roof over them. P. 331, nos. 8–9, engravings
+    of Q. Cassius's temple of Vesta.
 
 - id: smith-antiquities
   kind: modern
