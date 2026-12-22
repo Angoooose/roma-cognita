@@ -1283,6 +1283,90 @@ export class Builder {
   }
 
   /**
+   * Stores once what a building repeats from one of its forms to the next, of what was
+   * built since `from`, its forms in the order of their years: a triangle the same in
+   * two forms that follow on from each other is kept as one, standing for the years of
+   * both, and one that never stands is dropped. What is drawn in any year is the same.
+   */
+  mergeForms(from: number) {
+    const n = this.pos.n / 3
+    const [P, G, Y, Q] = [this.pos.a, this.base.a, this.years.a, this.part.a]
+    const V = this.levels.a
+    // What must be the same, and how many numbers a vertex has of each.
+    const own: [ArrayLike<number>, number][] = [
+      [P, 3],
+      [G, 1],
+      [this.normal.a, 3],
+      [this.colour.a, 3],
+      [this.skin.a, 4],
+    ]
+    const same = (i: number, j: number) => {
+      if (V[i / 3] !== V[j / 3]) return false
+      for (const [a, size] of own)
+        for (let c = 0; c < size * 3; c++)
+          if (a[i * size + c] !== a[j * size + c]) return false
+      return true
+    }
+    const partBuilt = (i: number) => Y[i * 4 + 2] <= Y[i * 4 + 3]
+    const samePart = (i: number, j: number) => {
+      for (let k = 0; k < 6; k++) if (Q[i * 2 + k] !== Q[j * 2 + k]) return false
+      return Y[i * 4 + 2] === Y[j * 4 + 2] && Y[i * 4 + 3] === Y[j * 4 + 3]
+    }
+    const kept = new Map<number, number[]>()
+    const bits = new Float32Array(3)
+    const word = new Int32Array(bits.buffer)
+    let to = from
+    for (let i = from; i < n; i += 3) {
+      const [first, last] = [Y[i * 4], Y[i * 4 + 1]]
+      if (first > last) continue
+      let key = 0
+      for (let v = 0; v < 3; v++) {
+        bits.set([P[(i + v) * 3], P[(i + v) * 3 + 1], P[(i + v) * 3 + 2]])
+        for (let c = 0; c < 3; c++) key = (Math.imul(key, 31) + word[c]) | 0
+      }
+      const like = kept.get(key)
+      // One span part-built is all a triangle can hold: that of either form, or of both.
+      const j = like?.find(
+        (o) =>
+          Y[o * 4 + 1] + 1 === first &&
+          same(o, i) &&
+          (!partBuilt(o) || !partBuilt(i) || samePart(o, i)),
+      )
+      if (j !== undefined) {
+        const span = partBuilt(i)
+        for (let v = 0; v < 3; v++) {
+          Y[(j + v) * 4 + 1] = last
+          if (!span) continue
+          Y[(j + v) * 4 + 2] = Y[(i + v) * 4 + 2]
+          Y[(j + v) * 4 + 3] = Y[(i + v) * 4 + 3]
+          Q[(j + v) * 2] = Q[(i + v) * 2]
+          Q[(j + v) * 2 + 1] = Q[(i + v) * 2 + 1]
+        }
+        continue
+      }
+      if (to !== i) {
+        for (const [a, size] of [...own, [Y, 4], [Q, 2]] as [Float32Array, number][])
+          a.copyWithin(to * size, i * size, (i + 3) * size)
+        V[to / 3] = V[i / 3]
+      }
+      if (like) like.push(to)
+      else kept.set(key, [to])
+      to += 3
+    }
+    for (const [a, size] of [
+      [this.pos, 3],
+      [this.base, 1],
+      [this.years, 4],
+      [this.normal, 3],
+      [this.colour, 3],
+      [this.skin, 4],
+      [this.part, 2],
+    ] as [Floats<Float32Array | Float64Array>, number][])
+      a.n = to * size
+    this.levels.n = to / 3
+  }
+
+  /**
    * The mesh: its attributes, by name, and the index of its triangles. The two
    * triangles of a flat quad share two corners, and a corner shared is stored once
    * (about a quarter fewer vertices). What needs less precision is stored at less:

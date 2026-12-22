@@ -56,6 +56,8 @@ const PEDIMENT = 2 / 9
 /** A step: its rise and its tread, metres. */
 const RISE_M = 0.3
 const TREAD_M = 0.36
+/** How far past square, radians, a half-column runs into its pier: enough for its narrowest. */
+const ENGAGED_IN = 0.25
 
 /** What a roof is covered with. Catulus' Capitol had gilded bronze tiles (Pliny, NH 33.57). */
 export type Covering = 'tile' | 'gilt'
@@ -342,7 +344,8 @@ export class Frame {
    * A column of `order`, `d` in lower diameter, standing on z0 and `h` high overall:
    * a base (none for the Doric and Tuscan's plain one), a tapering shaft and its
    * capital — an echinus and abacus for the Tuscan and Doric, the volutes' breadth
-   * for the Ionic, the bell of leaves for the Corinthian.
+   * for the Ionic, the bell of leaves for the Corinthian. An `engaged` one is a
+   * half-column on a wall behind it (+v), whose buried side is not drawn.
    */
   column(
     u: number,
@@ -352,9 +355,14 @@ export class Frame {
     h: number,
     order: Order,
     col: THREE.Color,
+    engaged = false,
   ) {
     const r = d / 2
-    const sides = 10
+    // Engaged, the arc of it that stands out of the wall, its edges just inside.
+    const sides = engaged ? 6 : 10
+    const [a0, a1] = engaged
+      ? [Math.PI - ENGAGED_IN, Math.PI * 2 + ENGAGED_IN]
+      : [0, Math.PI * 2]
     const baseH = order === 'doric' ? 0 : r * 0.9
     const capH = order === 'corinthian' ? d * 1.1 : order === 'ionic' ? r * 0.9 : r * 0.8
     const s0 = z0 + baseH
@@ -369,13 +377,13 @@ export class Frame {
         z0 + baseH * 0.45,
         col,
       )
-      this.drum(u, v, r * 1.18, r * 1.05, z0 + baseH * 0.45, s0, sides, col, null)
+      this.drum(u, v, r * 1.18, r * 1.05, z0 + baseH * 0.45, s0, sides, col, null, a0, a1)
     }
     // The shaft, tapering to five-sixths at the top (Vitruvius 3.3.12).
-    this.drum(u, v, r, r * 0.84, s0, s1, sides, col, null)
+    this.drum(u, v, r, r * 0.84, s0, s1, sides, col, null, a0, a1)
     const top = z0 + h
     if (order === 'corinthian') {
-      this.drum(u, v, r * 0.86, r * 1.25, s1, top - capH * 0.18, sides, col, null)
+      this.drum(u, v, r * 0.86, r * 1.25, s1, top - capH * 0.18, sides, col, null, a0, a1)
       this.box(
         u - r * 1.4,
         u + r * 1.4,
@@ -406,7 +414,7 @@ export class Frame {
         col,
       )
     } else {
-      this.drum(u, v, r * 0.86, r * 1.25, s1, top - capH * 0.45, sides, col, null)
+      this.drum(u, v, r * 0.86, r * 1.25, s1, top - capH * 0.45, sides, col, null, a0, a1)
       this.box(
         u - r * 1.35,
         u + r * 1.35,
@@ -673,7 +681,7 @@ export class Frame {
         const sa = ua + pier / 2
         const sb = ua + B - pier / 2
         if (s.open) {
-          this.arch(sa, sb, v, depth, spring, archTop, top - ent, col, inner)
+          this.arch(sa, sb, v, depth, spring, archTop, top - ent, col, inner, !back)
           // Centering under a third of the arches, a different third on each storey:
           // the sets moved along the arcade from bay to bay (works.ts `centering`).
           if (rising && (bay0 + k + i) % 3 === 0) {
@@ -706,7 +714,7 @@ export class Frame {
       if (s.order) {
         const d = Math.min(pier * 0.7, Frame.diameter(s.h - ent, s.order) * 1.1)
         for (let k = 0; k <= n; k++)
-          this.column(u0 + k * B, v - d * 0.1, d, z, s.h - ent, s.order, col)
+          this.column(u0 + k * B, v - d * 0.1, d, z, s.h - ent, s.order, col, true)
       }
       this.entablature(
         u0 - pier / 2,
@@ -726,6 +734,7 @@ export class Frame {
   /**
    * One arch from sa to sb (along u) in a wall from v to v + depth: its spandrel up to
    * `top`, springing at `spring` to its crown at `crown`, and its soffit in `inner`.
+   * Not `through`, a wall stands against its back, and that face is not drawn.
    */
   arch(
     sa: number,
@@ -737,6 +746,7 @@ export class Frame {
     top: number,
     col: THREE.Color,
     inner: THREE.Color,
+    through = true,
   ) {
     const N = 8
     const r = (sb - sa) / 2
@@ -746,7 +756,7 @@ export class Frame {
       const a = Math.PI * (1 - k / N)
       return [um + Math.cos(a) * r, spring + Math.sin(a) * rise] as Pt
     })
-    for (const vv of [v, v + depth])
+    for (const vv of through ? [v, v + depth] : [v])
       for (let k = 0; k < N; k++) {
         const [p, q] = [pts[k], pts[k + 1]]
         this.quad([p[0], vv, p[1]], [q[0], vv, q[1]], [q[0], vv, top], [p[0], vv, top], col)

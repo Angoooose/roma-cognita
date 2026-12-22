@@ -174,6 +174,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     ]
       .filter((y) => y >= m.years[0] && y <= m.years[1])
       .sort((a, c) => a - c)
+    const start = b.mark()
     cuts.forEach((from, i) => {
       const to = Math.min(m.years[1], (cuts[i + 1] ?? ALWAYS[1] + 1) - 1)
       const stone = stones.filter((s) => s.from <= from).pop()!
@@ -194,6 +195,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
         raise(b, m, from, a, z, sp)
       })
     })
+    b.mergeForms(start)
   }
   b.dates = ALWAYS
   b.blocks = null
