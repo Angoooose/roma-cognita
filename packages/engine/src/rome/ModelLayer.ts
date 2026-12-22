@@ -1265,23 +1265,81 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
  * a thin shadow on the next; tiles lighter or darker one by one, as a roof is patched,
  * and weathered in broader stains; the ridge tiles along the top and the shade of the
  * eaves' edge. The spacing is illustrative (flat tiles vary, roughly 0.3–0.5 m wide).
- * Fades to the plain roof as it gets too fine to draw.
+ * Each pixel has the mean of the rows it covers (`rowsMean`), so that they soften into
+ * the plain roof's own shade as they get too fine to draw, with no stripes of a pixel's
+ * making and no change in how light the roof is.
  */
 const ROW_M = 0.48
 /** How much of a row its cover tile takes. */
 const COVER = 0.36
+/** How far the shade of a cover tile reaches over the flat one beside it, in rows. */
+const GUTTER = 0.16
+/** How dark that shade is. */
+const GUTTER_SHADE = 0.35
+/** What a roof keeps of its light over its round tiles, turned from it either way. */
+const ROUND_LIGHT = 0.95
+
+/** The metres a pixel covers at this point on a surface square to the eye. */
+const squarePx = positionView.z.abs().mul(length(dFdx(positionView.xy.div(positionView.z))))
+
+/**
+ * The metres of `v`, painted on a face, that a pixel covers, however the face is turned
+ * on the screen. Never much less than on one square to the eye, so that roofs side by
+ * side come into their tiles together, whichever way each slopes.
+ */
+const pxOf = (v: F) =>
+  length(vec2(dFdx(v), dFdy(v)))
+    .max(squarePx.mul(1.25))
+    .max(0.004)
+
+/**
+ * The mean, over the `wide` rows about `x`, of something that repeats each row, from its
+ * integral `sum` from the first row's start.
+ */
+const rowsMean = (sum: (x: F) => F, x: F, wide: F) =>
+  sum(x.add(wide.mul(0.5)))
+    .sub(sum(x.sub(wide.mul(0.5))))
+    .div(wide)
+/** How many rows a pixel's mean is taken over: half as wide again as it, against moiré. */
+const rowsWide = (across: F) => pxOf(across).mul(1.5 / ROW_M)
+
+/** `rowsMean`'s sum of the gutter's shade: a ramp from the cover tile at either side. */
+function gutterSum(x: F): F {
+  const ramp = (d: F) => d.sub(d.mul(d).div(2 * GUTTER))
+  const flat = fract(x).sub(COVER).max(0)
+  return floor(x)
+    .mul(GUTTER)
+    .add(ramp(flat.min(GUTTER)))
+    .add(GUTTER / 2)
+    .sub(
+      ramp(
+        float(1 - COVER)
+          .sub(flat)
+          .min(GUTTER),
+      ),
+    )
+}
+/** Its sum of a cover tile's tilt, -1 at one side to 1 at the other: none over a row. */
+function tiltSum(x: F): F {
+  const s = fract(x).div(COVER).min(1).mul(2).sub(1)
+  return s
+    .mul(s)
+    .sub(1)
+    .mul(COVER / 4)
+}
+
 function roofPaint(surface: F, seed: F, across: F, down: F, run: F) {
-  const px = max(fwidth(across), fwidth(down)).max(0.01)
-  const rows = float(1).sub(smoothstep(0.08, 0.3, px))
-  const tiles = float(1).sub(smoothstep(0.15, 0.6, px))
+  const px = max(pxOf(across), pxOf(down))
+  const wide = rowsWide(across)
+  // A tile's own shade, and the foot of its course, are gone before they are a pixel's.
+  const tiles = float(1).sub(smoothstep(0.05, 0.17, px))
+  const stains = float(1).sub(smoothstep(0.15, 0.6, px))
   const lines = float(1).sub(smoothstep(0.12, 0.5, px))
   const fine = float(1).sub(smoothstep(0.04, 0.14, px))
-  const v = fract(across.div(ROW_M))
-  const onCover = step(v, COVER)
+  const onCover = step(fract(across.div(ROW_M)), COVER)
   // The flat tile in the shade of the cover tiles either side.
-  const gutter = float(1)
-    .sub(smoothstep(0, 0.16, min(v.sub(COVER), float(1).sub(v))))
-    .mul(float(1).sub(onCover))
+  const gutter = rowsMean(gutterSum, across.div(ROW_M), wide)
+  const round = mix(float(1), float(ROUND_LIGHT), smoothstep(0.15, 0.9, wide))
   // The courses, those of the cover tiles half a tile off the flat ones'.
   const course = down.div(0.45).add(onCover.mul(0.5))
   const foot = smoothstep(float(0.86).sub(px), 0.97, fract(course))
@@ -1292,27 +1350,33 @@ function roofPaint(surface: F, seed: F, across: F, down: F, run: F) {
     .add(floor(seed.mul(1000)).mul(7919))
   const patch = float(1).add(hash(cell.abs()).sub(0.5).mul(0.2))
   const at = vec2(across.add(seed.mul(71)), down.mul(0.6).add(seed.mul(37)))
-  const stain = noiseWhere(surface.greaterThan(2.5).and(surface.lessThan(3.5)), tiles, () =>
-    mx_noise_float(at.mul(0.35))
-      .mul(0.1)
-      .add(mx_noise_float(at.mul(1.3)).mul(0.07)),
+  const stain = noiseWhere(
+    surface.greaterThan(2.5).and(surface.lessThan(3.5)),
+    stains,
+    () =>
+      mx_noise_float(at.mul(0.35))
+        .mul(0.1)
+        .add(mx_noise_float(at.mul(1.3)).mul(0.07)),
   )
   const ridge = float(1).sub(smoothstep(0.2, 0.35, down))
   const eave = smoothstep(run.sub(0.3), run.sub(0.1), down)
-  return mix(float(1), float(1).sub(gutter.mul(0.35)), rows)
-    .mul(mix(float(1), patch, tiles))
-    .mul(float(1).sub(foot.mul(0.22).mul(fine)))
-    .mul(stain)
-    .mul(mix(float(1), float(0.82), ridge.mul(lines)))
-    .mul(mix(float(1), float(0.78), eave.mul(lines)))
+  return (
+    float(1)
+      .sub(gutter.mul(GUTTER_SHADE))
+      .mul(round)
+      // The roof's colour is what it comes to from afar.
+      .div((1 - GUTTER * GUTTER_SHADE) * ROUND_LIGHT)
+      .mul(mix(float(1), patch, tiles))
+      .mul(float(1).sub(foot.mul(0.22).mul(fine)))
+      .mul(stain)
+      .mul(mix(float(1), float(0.82), ridge.mul(lines)))
+      .mul(mix(float(1), float(0.78), eave.mul(lines)))
+  )
 }
 
 /** A roof's normal in the camera's space, turned over each round cover tile. */
 function roofRelief(across: F): V3 {
-  const px = fwidth(across).max(0.005)
-  const rows = float(1).sub(smoothstep(0.08, 0.26, px))
-  const v = fract(across.div(ROW_M))
-  const tilt = v.div(COVER).sub(0.5).mul(2).mul(step(v, COVER)).mul(rows)
+  const tilt = rowsMean(tiltSum, across.div(ROW_M), rowsWide(across))
   return normalView.add(gradientOf(across).mul(tilt.mul(1.1))).normalize()
 }
 
