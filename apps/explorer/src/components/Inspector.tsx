@@ -1,4 +1,10 @@
-import type { CitedSource, ClaimRecord, PlaceHit, PoliticalHit } from '@roma-cognita/engine'
+import type {
+  CitedSource,
+  ClaimRecord,
+  Evidence,
+  PlaceHit,
+  PoliticalHit,
+} from '@roma-cognita/engine'
 import { ChevronRight, X } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -35,6 +41,7 @@ import {
   useRemembered,
   useRomeFills,
 } from '@/components/Marks.tsx'
+import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
 import { PersonLink } from '@/components/PersonLink.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -86,6 +93,8 @@ export function Inspector() {
         <div className="flex flex-col gap-4 py-(--card-spacing)">
           {inspected.kind === 'place' ? (
             <PlaceBody hit={inspected.hit} year={year} onClose={close} />
+          ) : inspected.kind === 'generated' ? (
+            <GeneratedBody onClose={close} />
           ) : (
             <TerritoryBody hit={inspected.hit} year={year} onClose={close} />
           )}
@@ -126,11 +135,42 @@ function PlaceBody({ hit, year, onClose }: BodyProps<PlaceHit>) {
         onClose={onClose}
       />
       <CardContent className="space-y-4 text-sm">
+        {hit.form && <FormLine kind={hit.form} />}
         {p.note && <Lede>{p.note}</Lede>}
         <PlaceChart hit={hit} />
         <Fold name="place-sources" title={`Sources · ${p.sources.length}`}>
           <SourceRows sources={p.sources} />
         </Fold>
+      </CardContent>
+    </>
+  )
+}
+
+/** How a building of Rome's form is known, as the legend says it. */
+function FormLine({ kind }: { kind: Evidence }) {
+  const { title, line } = EVIDENCE.find((e) => e.kind === kind)!
+  return (
+    <div className="flex items-center gap-3">
+      <EvidenceIcon kind={kind} />
+      <div className="leading-tight">
+        {title}
+        <div className="text-xs text-muted-foreground">{line}</div>
+      </div>
+    </div>
+  )
+}
+
+/** What the model shows where no record says what stood: a building of its own making. */
+function GeneratedBody({ onClose }: { onClose: () => void }) {
+  return (
+    <>
+      <Header title="Generated" standing="Not a recorded building" onClose={onClose} />
+      <CardContent className="space-y-3 text-sm">
+        <p className="text-pretty">
+          We don’t know what stood on this spot. What you see here was made up to fit what
+          texts and excavations say about Rome in general: how crowded it was, how high it
+          was built, and what its houses were like.
+        </p>
       </CardContent>
     </>
   )

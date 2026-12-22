@@ -85,6 +85,7 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     column: 8,
     podium: 3,
     stairs: 'front',
+    guessed: true,
     why: 'Its site is disputed and its form unknown (P&A, Iuno Moneta, pp. 289–290; Arata, MEFRA 122, 2010): a placeholder temple of four columns, about 15 by 25 m, facing the saddle.',
   },
   'aedes-veiovis': {
@@ -120,6 +121,8 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     column: 11,
     podium: 2.5,
     stairs: 'front',
+    guessed: true,
+    phases: [{ from: -114, guessed: false }],
     why: 'Scaurus\'s temple of 115 BCE on the south edge of the Area Capitolina: hexastyle, columns down the flanks and none behind, on a podium "at least 2 m high, about 20 × 30–35 m" (DAR, Fides, after Reusser 1993; Freyburger); columns of about 10–12 m. Rebuilt by Scaurus between 115 and 109 (Cicero, ND 2.61; DAR, after Reusser, pp. 55, 64); Calatinus\'s temple of the 250s before it is of unknown form, so Scaurus\'s is drawn throughout, rising 115–110. It stood "on the SW edge of the Area Capitolina", on the evidence of the statue base of Fides and the treaty tablets fallen into the Piazza della Consolazione, a Marble Plan temple "facing into the Area Capitolina" (DAR; Reusser 1993, 62, 78), near the Tarpeian cliff (Jordan, in P&A, p. 510): placed there against the precinct wall, facing across the precinct. Platner & Ashby call the same corner south-east in one article and south-west in another.',
   },
   'aedes-magnae-matris': {
@@ -192,6 +195,7 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     h: 7,
     court: [12, 10],
     peristyle: [16, 12],
+    guessed: true,
     why: "The house with two peristyles excavated by Carettoni on the lower terrace south-west of the temple, still unfinished when it was filled in after 36 BCE for Apollo's sanctuary (Iacopi and Tedone, RömMitt 2005/6); its roofed rooms cover about 38 by 31 m (OpenStreetMap, way 132581385). Its form is conjectural: a large house round two courts.",
   },
   'casa-romuli': {

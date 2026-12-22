@@ -70,6 +70,13 @@ interface Placing {
    * grounds — so no generated houses stand there in the years before it.
    */
   open?: boolean
+  /**
+   * No source says what it looked like: its plan is not known from remains, texts, coins
+   * or the Marble Plan, and it is drawn as a likely one of its kind. The map says so
+   * (DESIGN.md §7.7). A building whose plan is known but not its size or its height is
+   * not one of these; its note says which numbers are inferred. A phase can change it.
+   */
+  guessed?: boolean
   /** What the numbers rest on: the sources, and what is inferred. */
   why: string
 }
@@ -181,7 +188,16 @@ export const DEFAULT_TEMPLE: Design = {
   column: 8,
   podium: 3,
   stairs: 'front',
+  guessed: true,
   why: "A typical mid-Republican temple: Vitruvius 4.7; the Largo Argentina's Temple C.",
+}
+
+/** From which years a design's form is guessed or known (`guessed`), the earliest first. */
+export function formsOf(d: Design): { from: number; guessed: boolean }[] {
+  const out = [{ from: -100000, guessed: !!d.guessed }]
+  for (const ph of [...(d.phases ?? [])].sort((a, b) => a.from - b.from))
+    if (ph.guessed !== undefined) out.push({ from: ph.from, guessed: !!ph.guessed })
+  return out
 }
 
 /**

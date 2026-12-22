@@ -202,6 +202,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     phases: [
       {
         from: -31,
+        guessed: false,
         extent: [18.3, 42.4],
         plan: 'peripteral',
         front: 6,
@@ -211,6 +212,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         podium: 4.5,
       },
     ],
+    guessed: true,
     why: "Until its rebuilding, probably by Ap. Claudius Pulcher in 33 or 32 BCE, the temple Ap. Claudius Caecus vowed in 296, of which nothing is known: drawn as the typical mid-Republican temple (Vitruvius 4.7). The rebuilt temple: six columns across its front, a deep porch and columns round it on a high platform (DAR, Bellona Aedes), the podium 42.4 by 18.3 m (OpenStreetMap, way 998844739), facing south beside Apollo. The order is taken as Apollo's.",
   },
   'area-sacra-largo-argentina': {
@@ -253,6 +255,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     column: 8,
     podium: 3,
     stairs: 'front',
+    guessed: true,
     why: 'A "tetrastyle temple", its remains "oriented to the cardinal directions", of whose tufa podium "only the W flank is preserved" (DAR, Neptunus, Aedes): so its length ran north–south, and it is taken to face south, to the Circus. No size is published; it has the size and order of a typical mid-Republican temple (Vitruvius 4.7).',
   },
   'aedes-martis-in-circo': {
@@ -372,6 +375,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     column: 7,
     podium: 2.5,
     stairs: 'front',
+    guessed: true,
     why: 'Its form is not known (Platner & Ashby, Aedes Pietatis, p. 390): a small temple of four columns, facing as its neighbours, about 30 feet (9 m) wide from the north-west corner of its podium found in 1995–2000, of Monteverde tufa (Vitti, MEFRA 122, 2010, §7, read at second hand), its length inferred. Pulled down by Caesar in 44 BCE for his theatre (Pliny, NH 7.121; Dio 43.49.3).',
   },
   'sepulcrum-bibuli': {

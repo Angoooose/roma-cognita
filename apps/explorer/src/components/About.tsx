@@ -74,8 +74,8 @@ export function About({ years }: { years: string }) {
                   Rome is the exception. Its known buildings are placed and built from their
                   sources, and where a building’s form is unknown it’s a typical temple of
                   the period. Nobody can map the ordinary houses, tombs and farmland in
-                  between, so those are generated to give a sense of the city. They’re drawn
-                  plainer, and the legend marks them as illustrative.
+                  between, so those are generated to give a sense of the city. Point at a
+                  row of the legend there to see only what’s known, guessed or generated.
                 </p>
               </div>
             </Section>

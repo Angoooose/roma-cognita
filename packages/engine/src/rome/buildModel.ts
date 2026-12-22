@@ -17,6 +17,7 @@ import {
   type Stone,
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
+import { LEVEL } from './evidence.ts'
 import { mulberry32 } from './random.ts'
 import { builtLanes, laneField, type LaneField } from './lanes.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
@@ -172,6 +173,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       const stone = stones.filter((s) => s.from <= from).pop() ?? stones[0]
       b.face = STONE[stone.stone].face
       b.shade = STONE[stone.stone].shade
+      b.level = guessedIn(m.design, from) ? LEVEL.guessed : LEVEL.known
       // Each span of works or fire within these years is built on its own, from its
       // first year until the next begins; the first also stands for the years before it.
       const spans = (m.spans ?? []).filter((sp) => sp.years[0] <= to && sp.years[1] >= from)
@@ -188,6 +190,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   }
   b.dates = ALWAYS
 
+  b.level = LEVEL.generated
   // The tombs along the roads (pipeline model.ts): generated, built as the known
   // tombs' designs are, in stucco or travertine.
   for (const t of (meta.roadTombs ?? []) as (Design & {
@@ -208,6 +211,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // channel stands for its own years, stacked on those below it, so the arcade
   // grows when a new aqueduct is carried on it.
   b.occludes = false
+  b.level = LEVEL.known
   for (const aq of (meta.aqueducts ?? []) as Aqueduct[]) {
     const [first, ...above] = aq.channels
     const dated = (c: Aqueduct['channels'][number]) => [
@@ -344,6 +348,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // terracotta, varied a little lot by lot. A building on the site of a later
   // monument goes when it comes; one the city grew into comes in its year (`since`).
   b.occludes = true
+  b.level = LEVEL.generated
   /**
    * A suburban yard or garden (pipeline model.ts): its floor, trodden earth or garden
    * beds, over the fields' paint, and a low plastered wall round it `h` high, open in
@@ -621,6 +626,12 @@ const STAGED = new Set([
  * (monuments.ts `rising`): they keep the cut at two-fifths.
  */
 const UNRISEN = new Set(['circus', 'square', 'island', 'quay', 'enclosure'])
+
+/** Whether a design's form is a guess in `year` (pipeline designs.ts `guessed`). */
+function guessedIn(d: Design | undefined, year: number) {
+  const now = (d?.phases ?? []).filter((ph) => ph.from <= year && 'guessed' in ph).pop()
+  return !!(now ?? d)?.guessed
+}
 
 /** One known building, raised from its design as it stood in `year` (monuments.ts). */
 function monument(b: Builder, m: Monument, year: number) {

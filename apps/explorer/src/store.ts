@@ -9,7 +9,10 @@ import { create } from 'zustand'
 import { writeParams } from '@/lib/params.ts'
 
 export type Inspected =
-  { kind: 'place'; hit: PlaceHit } | { kind: 'territory'; hit: PoliticalHit }
+  | { kind: 'place'; hit: PlaceHit }
+  | { kind: 'territory'; hit: PoliticalHit }
+  /** A building of the generated city of Rome, which is on no record. */
+  | { kind: 'generated' }
 
 /**
  * What the inspector is open on: a spot clicked on the map, read afresh for each year,
@@ -147,7 +150,9 @@ function show(hit: Awaited<ReturnType<RomeMap['pick']>>, selection: Selection) {
   const focus =
     hit && 'territory' in hit && hit.territory.claim ? hit.territory.polity?.id : undefined
   useExplorer.getState().map?.setFocus(focus ?? null)
-  if (hit && 'place' in hit) {
+  if (hit && 'generated' in hit) {
+    useExplorer.setState({ inspected: { kind: 'generated' }, selection })
+  } else if (hit && 'place' in hit) {
     useExplorer.setState({ inspected: { kind: 'place', hit: hit.place }, selection })
   } else if (hit?.territory.claim && hit.territory.polity) {
     useExplorer.setState({
@@ -170,6 +175,7 @@ useExplorer.subscribe((s, prev) => {
 
 function refOf(inspected: Inspected | null): MapRef | null {
   if (inspected?.kind === 'place') return { kind: 'place', id: inspected.hit.place.id }
-  const polity = inspected?.hit.polity
+  if (inspected?.kind !== 'territory') return null
+  const { polity } = inspected.hit
   return polity ? { kind: 'polity', id: polity.id } : null
 }

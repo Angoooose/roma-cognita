@@ -17,6 +17,7 @@ import {
   vec4,
 } from 'three/tsl'
 import { advanceOf, loadFont, msdfInk, type FontData } from './msdf.ts'
+import { type Evidence, LEVEL, paledNow } from '../rome/evidence.ts'
 import { terrainUniforms } from '../terrain/material.ts'
 
 /**
@@ -93,6 +94,8 @@ export interface PlaceHit {
   status?: string
   /** A monument's condition this year, when it was not simply standing. */
   condition?: string
+  /** On the plan of Rome, how its form is known this year. */
+  form?: Evidence
   /** The kingdom seated here this year, if any. */
   seatOf?: { polity: string; name: string }
 }
@@ -133,6 +136,8 @@ const LETTERED_ON_PLAN = new Set(['hill', 'district', 'river', 'street', 'road']
 /** `none`: a monument whose outline the plan draws; its name is its only mark here. */
 const MARKER = { dot: 0, capital: 1, seat: 2, caput: 3, none: 4 } as const
 const FADE_MS = 220
+/** How much of its strength a name loses while its building is shown as plaster. */
+const PALED_NAME = 0.75
 /** Gap between a marker and its name, px. */
 const GAP = 4
 
@@ -216,6 +221,20 @@ export class PlaceLayer {
    * place; Rome's map lifts its monuments to their roofs while the model stands.
    */
   anchorOf: (p: PlaceRecord) => Anchor = (p) => ({ ground: p.z ?? 0, lift: 0 })
+  /** How a place's form is known in a year, where Rome's plan says (evidence.ts). */
+  formOf: (id: string, year: number) => Evidence | undefined = () => undefined
+
+  /** Draws the names again as strong as they now are: another kind of evidence is shown. */
+  restate() {
+    this.writeAlpha()
+  }
+
+  /** How strongly an item is drawn: faint where its building has turned to plaster. */
+  private strength(it: Item) {
+    if (!it.place.within) return it.alpha
+    const form = this.formOf(it.place.id, this.last.year)
+    return it.alpha * (1 - PALED_NAME * paledNow(form ? LEVEL[form] : 0))
+  }
 
   /** Places everything again: its anchors have changed (a year's buildings are shaded). */
   invalidate() {
@@ -357,6 +376,7 @@ export class PlaceLayer {
       place: best.place,
       status: best.status,
       condition: conditionIn(best.place, this.last.year),
+      form: this.formOf(best.place.id, this.last.year),
       seatOf: best.seat ? { polity: best.seat.polity, name: best.seat.name } : undefined,
     }
   }
@@ -382,6 +402,7 @@ export class PlaceLayer {
       place: p,
       status: at(p.status, year),
       condition: conditionIn(p, year),
+      form: this.formOf(id, year),
       seatOf: seat ? { polity: seat.polity, name: seat.name } : undefined,
     }
   }
@@ -693,7 +714,8 @@ export class PlaceLayer {
       if (!mesh) continue
       const attr = mesh.geometry.getAttribute('alpha') as THREE.BufferAttribute
       for (const [key, r] of this.ranges) {
-        const a = this.items.get(key)?.alpha ?? 0
+        const it = this.items.get(key)
+        const a = it ? this.strength(it) : 0
         for (let i = r[k][0]; i < r[k][1]; i++)
           for (let v = 0; v < 4; v++) attr.setX(i * 4 + v, a)
       }

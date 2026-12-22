@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu'
+import { LEVEL } from './evidence.ts'
 import type { Works } from './works.ts'
 
 /**
@@ -222,6 +223,9 @@ class Floats<T extends Float32Array | Float64Array> {
 const f32 = (n: number) => new Floats(new Float32Array(n), (k) => new Float32Array(k))
 const f64 = (n: number) => new Floats(new Float64Array(n), (k) => new Float64Array(k))
 
+/** The highest level: a vertex's is stored as a share of it, beside its colour. */
+export const LEVELS = LEVEL.generated
+
 /** A mesh in the making: triangles with a base, a height above it, a normal and a colour. */
 export class Builder {
   // Positions and the tops are kept at full precision until the mesh is made:
@@ -231,6 +235,9 @@ export class Builder {
   private years = f32(1 << 16)
   /** The years of what is being built now: from, to, and a span part-built (from > to for none). */
   dates = ALWAYS
+  /** How what is being built now is known (evidence.ts `LEVEL`), a triangle's in `levels`. */
+  level = LEVEL.known
+  private levels = f32(1 << 14)
   /** The stone of what is being built now, in the light and in shade (`STONE`). */
   face = STONE.stucco.face
   shade = STONE.stucco.shade
@@ -299,6 +306,8 @@ export class Builder {
     const skin = this.skin.take(12)
     const part = this.part.take(6)
     const b1 = this.base.take(3)
+    const lv = this.levels.take(1)
+    this.levels.a[lv] = this.level
     for (let k = 0; k < 3; k++) {
       const p = k === 0 ? a : k === 1 ? b : c
       const P = this.pos.a
@@ -802,7 +811,7 @@ export class Builder {
   tree(kind: number, x: number, y: number, r: number, base: number) {
     // A part of a work not standing in any year has none (works.ts).
     if (this.dates[0] > this.dates[1]) return
-    this.trees.push([x, y, r, base, kind, this.dates[0], this.dates[1]])
+    this.trees.push([x, y, r, base, kind, this.dates[0], this.dates[1], this.level])
   }
 
   /** What a tree's crown, half-width `R` and `z` up, overshadows (`tops`): a square of it. */
@@ -1229,7 +1238,7 @@ export class Builder {
    * which compares the same.
    */
   mesh(): Mesh {
-    const [P, G, Y, N, C3, S, Q] = [
+    const [P, G, Y, N, C3, S, Q, V] = [
       this.pos.a,
       this.base.a,
       this.years.a,
@@ -1237,7 +1246,9 @@ export class Builder {
       this.colour.a,
       this.skin.a,
       this.part.a,
+      this.levels.a,
     ]
+    const levelOf = (i: number) => V[Math.floor(i / 3)]
     const n = this.pos.n / 3
     // The position first, which tells most corners apart; then the rest. An array
     // each, so every comparison reads one kind of array.
@@ -1250,7 +1261,8 @@ export class Builder {
       sameRun(S, i, j, 4) &&
       sameRun(C3, i, j, 3) &&
       sameRun(Y, i, j, 4) &&
-      sameRun(Q, i, j, 2)
+      sameRun(Q, i, j, 2) &&
+      levelOf(i) === levelOf(j)
     // Shared corners are found among the last few kept: a quad's second triangle
     // repeats two of its first's.
     const index = new Uint32Array(n)
@@ -1270,7 +1282,7 @@ export class Builder {
     const ground = new Float32Array(count)
     const years = new Float32Array(count * 4)
     const normal = new Int16Array(count * 3)
-    const colour = new Uint16Array(count * 3)
+    const colour = new Uint16Array(count * 4)
     const skin = new Float32Array(count * 4)
     const part = new Float32Array(count * 2)
     for (let v = 0; v < count; v++) {
@@ -1278,8 +1290,9 @@ export class Builder {
       for (let c = 0; c < 3; c++) {
         position[v * 3 + c] = P[i * 3 + c]
         normal[v * 3 + c] = Math.round(N[i * 3 + c] * 32767)
-        colour[v * 3 + c] = Math.round(Math.min(1, Math.max(0, C3[i * 3 + c])) * 65535)
+        colour[v * 4 + c] = Math.round(Math.min(1, Math.max(0, C3[i * 3 + c])) * 65535)
       }
+      colour[v * 4 + 3] = Math.round((levelOf(i) / LEVELS) * 65535)
       ground[v] = G[i]
       for (let c = 0; c < 4; c++) {
         years[v * 4 + c] = Y[i * 4 + c]
@@ -1294,7 +1307,7 @@ export class Builder {
         ground: { array: ground, itemSize: 1 },
         years: { array: new Float16Array(years), itemSize: 4 },
         normal: { array: normal, itemSize: 3, normalized: true },
-        colour: { array: colour, itemSize: 3, normalized: true },
+        colour: { array: colour, itemSize: 4, normalized: true },
         skin: { array: skin, itemSize: 4 },
         part: { array: new Float16Array(part), itemSize: 2 },
       },

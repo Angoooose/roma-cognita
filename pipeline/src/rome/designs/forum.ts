@@ -66,6 +66,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     phases: [
       {
         from: -41,
+        guessed: false,
         front: 6,
         porch: 3,
         fullPorch: false,
@@ -75,6 +76,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
         stairWidth: 0.36,
       },
     ],
+    guessed: true,
     why: 'Plancus\'s temple, begun in 42 BCE: a podium "22.50 metres wide, and about 40 long" whose front "rise[s] very high above the forum", six Ionic columns across a prostyle porch two deep at the sides, columns about 11 m, and a flight only a third the porch\'s width, where the Clivus Capitolinus turned in front (P&A, Saturnus, pp. 463–465; DFR, Saturntempel). Facing about 35°. The old temple before it was "an archaic Tuscan-type temple with a deep pronaos on a terrace" (DFR): drawn so on the same footprint.',
   },
   'aedes-vestae': {
@@ -145,6 +147,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     arcade: 'front',
     depth: 5,
     platform: 0.6,
+    guessed: true,
     why: 'Its size and form are not known: drawn as a plain two-storey basilica with the Tabernae Veteres before it, on the site of the Basilica Julia that replaced it (DFR, Basilica Sempronia), a little smaller.',
   },
   'basilica-iulia': {
@@ -252,6 +255,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     phases: [
       {
         from: -120,
+        guessed: false,
         extent: [30, 40.8],
         plan: 'sine-postico',
         front: 8,
@@ -261,6 +265,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
         podium: 4.5,
       },
     ],
+    guessed: true,
     why: 'Before 121 BCE the older temple on the site, said to have been vowed by Camillus in 367, of which "4th-c. B.C. remains" have been found (DAR, Concordia Augusta, after Ferroni); its form is not known, and it is drawn as the typical mid-Republican temple, about 14 by 24 m (Vitruvius 4.7). Opimius rebuilt it by the senate\'s order after the death of C. Gracchus in 121 (Appian, BC 1.26; Plutarch, C. Gracchus 17.6): Opimius\'s temple of 121 BCE: "an elongated cella in east–west orientation", not the Tiberian transverse one that survives (DFR, Concordiatempel, after Gasparri and Ferroni, LTUR), eight Corinthian columns across and none behind, of travertine under stucco, on a podium of about 40.8 by 30 m (Gorski & Packer 2015, p. 172), much of its concrete core of 121 BCE (P&A, p. 140). Facing about 120°; heights conjectural.',
   },
   'atrium-vestae': {
@@ -356,6 +361,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     h: 13,
     podium: 1.5,
     phases: [{ from: -79, extent: [18, 27], offset: [0, 0], h: 15 }],
+    guessed: true,
     why: "Its site is north of the Comitium, facing south (P&A, Curia Hostilia, pp. 142–143), unexcavated under SS. Luca e Martina; the size is DFR's hypothesis for Sulla's enlargement, about 27 by 18 m and 15 m high. Sulla pulled the old curia down and built it larger in 81–80 BCE, forward over the Comitium's north 'horns' where the statues of Pythagoras and Alcibiades had stood (Pliny, NH 34.26; Humm 2005, p. 611); P&A's 'somewhat enlarged'. The older curia's size is not known: drawn a little smaller, about 18 by 15 m and 13 m high, behind the Comitium's steps, as that implies (an inference).",
   },
   'basilica-porcia': {
@@ -373,6 +379,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     arcade: 'front',
     depth: 4,
     platform: 0.8,
+    guessed: true,
     why: 'Cato\'s basilica of 184 BCE "in Lautumiis", just west of the curia (Livy 39.44.7; P&A, Basilica Porcia, p. 82); its form is DFR\'s hypothesis, three aisles and two storeys, about 39 by 17 m and 16 m high, running north–south with its entrance to the south. Its site is placed north of the Carcer, conjecturally.',
   },
   'domus-publica': {
@@ -383,6 +390,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     h: 7.5,
     court: [7, 8],
     peristyle: [10, 9],
+    guessed: true,
     why: 'The pontifex maximus\'s house, "larger than the house of the Vestals" between the Sacra Via and the Nova Via (P&A, Atrium Vestae, p. 59), its remains 26.9 by 19.8 m (OpenStreetMap, relation 13402598), oriented north–south in the Republic; an atrium house, its form conjectural.',
   },
   'fornix-fabianus': {

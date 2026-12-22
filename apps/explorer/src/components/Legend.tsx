@@ -1,7 +1,13 @@
-import { MODEL_KEY, type PoliticsLegend, UNCERTAIN_ALPHA } from '@roma-cognita/engine'
+import {
+  type Evidence,
+  MODEL_KEY,
+  type PoliticsLegend,
+  UNCERTAIN_ALPHA,
+} from '@roma-cognita/engine'
 import { LayoutList } from 'lucide-react'
-import { type ReactNode, useId, useMemo } from 'react'
+import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
 import { create } from 'zustand'
+import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
 import { cn } from '@/lib/utils'
 import { useExplorer } from '@/store.ts'
 
@@ -14,7 +20,7 @@ import { useExplorer } from '@/store.ts'
  * are read from the engine, never restated here, so a change to the palette cannot
  * leave the legend behind. Each kind of doubt is keyed only in a year that has some.
  * Zoomed right into Rome, where the model of the city stands, it keys the model
- * instead, and says which of it is recorded and which generated.
+ * instead: how what stands there is known, and what it is built of.
  */
 export function Legend() {
   const map = useExplorer((s) => s.map)
@@ -240,45 +246,59 @@ export function LegendKey({
   )
 }
 
-/** The model of Rome's key: its stones, the houses as illustrative, and what that means. */
+/**
+ * The model of Rome's key: how what stands there is known, then its stones. Pointing at
+ * a kind of evidence shows it alone on the map, the rest turned to plaster; a click
+ * keeps it so while the reader moves about.
+ */
 function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: string }) {
+  const map = useExplorer((s) => s.map)
+  const [over, setOver] = useState<Evidence | null>(null)
+  const [kept, setKept] = useState<Evidence | null>(null)
+  const shown = over ?? kept
+  useEffect(() => map?.showEvidence(shown), [map, shown])
+  // The key gone, nothing would say why the city is plaster.
+  useEffect(() => () => map?.showEvidence(null), [map])
   return (
     <div className={cn('flex gap-4 text-sm', className)}>
-      <Column>
+      <div className="-mx-2 flex w-[290px] flex-col justify-between">
+        {EVIDENCE.map(({ kind, title, line }) => (
+          <button
+            key={kind}
+            type="button"
+            aria-pressed={kept === kind}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setOver(kind)}
+            onPointerLeave={() => setOver(null)}
+            onClick={() => setKept(kept === kind ? null : kind)}
+            className={cn(
+              'flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left transition-[opacity,background-color] outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+              shown === kind && 'bg-foreground/[0.07]',
+              shown && shown !== kind && 'opacity-50',
+            )}
+          >
+            <EvidenceIcon kind={kind} />
+            <span className="leading-tight">
+              <span className={cn(shown === kind && 'text-primary')}>{title}</span>
+              <span className="block text-xs text-muted-foreground">{line}</span>
+            </span>
+            {/* Kept, a row is marked as the title block's open one is. */}
+            <span
+              className={cn(
+                'mr-1 ml-auto size-1.5 shrink-0 rotate-45 bg-gold transition-opacity',
+                kept !== kind && 'opacity-0',
+              )}
+              aria-hidden
+            />
+          </button>
+        ))}
+      </div>
+      <Rule />
+      <div className="flex flex-col justify-center gap-2">
         <Key swatch={<Swatch fill={model.marble} />}>Marble</Key>
         <Key swatch={<Swatch fill={model.stucco} />}>Stucco over tufa</Key>
         <Key swatch={<Swatch fill={model.travertine} />}>Travertine</Key>
-        <Key swatch={<Swatch fill={model.basalt} />}>Basalt streets</Key>
-        <Key
-          swatch={
-            <span className="flex h-3 w-5 flex-col overflow-hidden rounded-[1px]">
-              <span className="h-1" style={{ background: model.roof }} />
-              <span className="flex-1" style={{ background: model.house }} />
-            </span>
-          }
-        >
-          Houses, <span className="italic">illustrative</span>
-        </Key>
-        <Key
-          swatch={
-            <span className="flex h-3 w-5 overflow-hidden rounded-[1px]">
-              {model.fields.map((c) => (
-                <span key={c} className="flex-1" style={{ background: c }} />
-              ))}
-            </span>
-          }
-        >
-          Fields, <span className="italic">illustrative</span>
-        </Key>
-        <Key swatch={<Swatch fill={model.garden} />}>Gardens and groves</Key>
-      </Column>
-      <Rule />
-      <p className="w-[220px] text-xs leading-snug text-muted-foreground">
-        Only the named buildings, gardens and groves are from the records, in the stone and
-        outline their sources give. The houses, tombs and farmland between them are
-        generated to show what the city and its country were like, not where any of them
-        stood.
-      </p>
+        <Key swatch={<Swatch fill={model.basalt} />}>Basalt paving</Key>
+      </div>
     </div>
   )
 }

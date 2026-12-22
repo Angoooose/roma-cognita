@@ -12,6 +12,7 @@ import {
 import { LabelLayer, labelUniforms, setKnockouts } from './labels/LabelLayer.ts'
 import { PlaceLayer, placeUniforms, type PlaceHit } from './labels/PlaceLayer.ts'
 import { roadUniforms } from './roads/shading.ts'
+import { type Evidence, showEvidence, tickEvidence } from './rome/evidence.ts'
 import { PlanLayer, PLAN_MPP } from './rome/PlanLayer.ts'
 import { MODEL_MPP, ModelLayer, modelUniforms } from './rome/ModelLayer.ts'
 import { planUniforms } from './rome/shading.ts'
@@ -177,6 +178,7 @@ export class RomeMap {
     this.scene.add(this.places.group)
     this.scene.add(this.model.group)
     this.miniature = new Miniature(this.renderer, this.scene, this.view.camera)
+    this.places.formOf = (id, year) => this.plan.formOf(id, year)
     this.places.seatColour = (polity, year) => this.politics.colourOf(polity, year)
 
     this.resizeObserver = new ResizeObserver(() => this.resize())
@@ -223,6 +225,10 @@ export class RomeMap {
     politicsUniforms.fill.value = 0.1 + 0.72 * tier
     politicsUniforms.glow.value = 0.7
     if (this.politics.tick(now)) this.dirty = true
+    if (tickEvidence(now)) {
+      this.places.restate()
+      this.dirty = true
+    }
     if (this.labels.tick(now)) this.dirty = true
     labelUniforms.metresPerPixel.value = mpp
     // The screen's right on the ground, for the lettering to read left to right.
@@ -330,14 +336,25 @@ export class RomeMap {
   }
 
   /**
+   * Shows only what is known in one way in the model of Rome, the rest turned to plaster
+   * (rome/evidence.ts); null shows all of it in its colours.
+   */
+  showEvidence(kind: Evidence | null) {
+    showEvidence(kind)
+    this.dirty = true
+  }
+
+  /**
    * What is under a client (CSS pixel) position: a settlement if its marker or name is
    * there, otherwise the atom and the claim on it this year. In the model of Rome only
-   * settlements and monuments are found.
+   * settlements, monuments and the generated city's buildings are found.
    */
   async pick(
     clientX: number,
     clientY: number,
-  ): Promise<{ place: PlaceHit } | { territory: PoliticalHit } | null> {
+  ): Promise<
+    { place: PlaceHit } | { territory: PoliticalHit } | { generated: true } | null
+  > {
     const place = this.places.pick(
       this.view.camera,
       this.renderer.domElement,
@@ -353,8 +370,10 @@ export class RomeMap {
     const monument = at ? this.plan.pick(at.x, at.y, this.year) : null
     const hit = monument ? this.places.hitFor(monument, this.year) : null
     if (hit) return { place: hit }
-    // In the model of Rome the ground is the city's, not a territory to be opened.
-    if (this.modelShown) return null
+    // In the model of Rome the ground is the city's, not a territory to be opened, and
+    // what stands on it but is on no record is generated.
+    if (this.modelShown)
+      return at && this.model.standsAt(at.x, at.y) ? { generated: true } : null
     const territory = p ? await this.politics.pick(p.x, p.y) : null
     return territory ? { territory } : null
   }

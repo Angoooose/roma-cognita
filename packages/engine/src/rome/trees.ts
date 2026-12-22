@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { C } from './builder.ts'
+import { LEVEL } from './evidence.ts'
 import { mulberry32 } from './random.ts'
 
 /**
@@ -21,8 +22,8 @@ export const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 
 /**
  * A tree's numbers: x, y, its ground and its turn; its crown's half-width, half-height
  * and middle over the ground, and its trunk's half-width; its colour, and how far its
- * crown tapers; the years it stands, how flat its crown is beneath, and whether its
- * leaves are needles.
+ * crown tapers; the years it stands, how flat its crown is beneath, and, in one
+ * number, whether its leaves are needles (1) and how it is known (2 × its `LEVEL`).
  */
 export const TREE_FLOATS = 16
 /** The sides of the tiles trees are drawn in, metres: close in, and from afar. */
@@ -51,7 +52,16 @@ const SPREADING = 0.18
  * One tree's numbers, `r` the size the pipeline gave it. They follow from where it
  * stands, so a tree is the same in every phase of the building whose ground it is in.
  */
-export function treeForm([x, y, r, ground, kind, from, to]: number[]): number[] {
+export function treeForm([
+  x,
+  y,
+  r,
+  ground,
+  kind,
+  from,
+  to,
+  level = LEVEL.generated,
+]: number[]): number[] {
   const rand = mulberry32(Math.round(x * 10) * 73856093 + Math.round(y * 10) * 19349663)
   let k = kind
   if (k === TREE.mixed) {
@@ -99,7 +109,7 @@ export function treeForm([x, y, r, ground, kind, from, to]: number[]): number[] 
     from,
     to,
     flat,
-    needle,
+    needle + 2 * level,
   ]
 }
 

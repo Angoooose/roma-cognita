@@ -29,6 +29,7 @@ import {
 // shader is built, by when both are loaded.
 import { groundStanding, plotShown } from './fields.ts'
 import { C } from './builder.ts'
+import { LEVEL, paled, plasterGround } from './evidence.ts'
 import { LANE_CLAMP_M, LANE_TEXEL_M, type LaneField } from './lanes.ts'
 import { seededNoise } from '../terrain/noise.ts'
 
@@ -476,6 +477,28 @@ function planOver(
         .mul(show),
     ),
   )
+
+  // Where one kind of evidence is shown alone (evidence.ts), the rest of the ground
+  // turns to plaster: the streets and roads by how sure their line is, the Forum's
+  // square as known, the recorded gardens as guessed; what lies between is the generated city's.
+  const isGenerated = code.greaterThan(207).and(code.lessThan(239))
+  const isSure = code.greaterThan(239).or(code.greaterThan(95).and(code.lessThan(160)))
+  const streetLevel = select(
+    isGenerated,
+    float(LEVEL.generated),
+    select(isSure, float(LEVEL.known), float(LEVEL.guessed)),
+  )
+  const between = mix(
+    paled(float(LEVEL.generated)),
+    paled(float(LEVEL.guessed)),
+    groundStanding(mx, my),
+  )
+  const pale = mix(
+    mix(between, paled(float(LEVEL.known)), onSquare),
+    paled(streetLevel),
+    paved.mul(show),
+  )
+  out.assign(plasterGround(out, pale.mul(max(plate, roads)).mul(planUniforms.meshShown)))
 
   // The Tiber, with a soft darker bank.
   const water = float(1)

@@ -5,13 +5,15 @@
  * data/geometry/rome.geojson — monuments' outlines, the river's water, streets' and
  * roads' lines — and hands them to the plate (plate.ts: the board the model stands on
  * and its names) and the model (model.ts: the buildings). Writes build/rome/plan.json:
- * the plate's grid, and each monument's and garden's outline and years for picking.
+ * the plate's grid, and each monument's and garden's outline and years for picking,
+ * with whether its form is known or guessed.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import pc, { type Polygon } from 'polygon-clipping'
 import { projection } from '@roma-cognita/world'
 import { DATA_DIR, ROOT_DIR, loadDataset } from '../load.ts'
+import { DEFAULT_TEMPLE, DESIGNS, formsOf } from './designs.ts'
 import { bakePlate } from './plate.ts'
 
 const OUT = join(ROOT_DIR, 'build/rome')
@@ -70,6 +72,16 @@ for (const f of geo.features) {
   })
 }
 
+/** From which years a recorded thing's form is guessed or known (designs.ts `guessed`). */
+function forms(id: string) {
+  const { kind } = places.get(id)!
+  // The gardens and groves are on record; where their beds and trees stood is not.
+  if (GROUND_KINDS.has(kind)) return [{ from: -100000, guessed: true }]
+  if (kind === 'city-wall' || kind === 'aqueduct')
+    return [{ from: -100000, guessed: false }]
+  return formsOf(DESIGNS[id] ?? DEFAULT_TEMPLE)
+}
+
 mkdirSync(OUT, { recursive: true })
 const { drawn, ...plate } = await bakePlate(
   OUT,
@@ -84,7 +96,7 @@ writeFileSync(
   join(OUT, 'plan.json'),
   JSON.stringify({
     _comment:
-      'The plan of Rome: the plate’s grid (plate-<n>.png, ground.png), and each monument’s outline (plane metres) and years (astronomical, inclusive) for picking.',
+      'The plan of Rome: the plate’s grid (plate-<n>.png, ground.png), and each monument’s outline (plane metres) and years (astronomical, inclusive) for picking, and from which years its form is guessed or known.',
     plate,
     outlines: [
       ...outlines.map((o) => ({ id: o.id, polys: o.polys })),
@@ -96,6 +108,7 @@ writeFileSync(
       return {
         id: o.id,
         years: [p.from.year, p.to.year],
+        forms: forms(o.id),
         rings: o.polys.map((poly) =>
           poly.map((r) => r.map(([x, y]) => [tenth(x), tenth(y)])),
         ),

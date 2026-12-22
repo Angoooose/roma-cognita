@@ -27,6 +27,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     column: 7,
     podium: 2.5,
     stairs: 'front',
+    guessed: true,
     why: 'Probably on the site of S. Bartolomeo (P&A, Aesculapius, pp. 2–3), restored towards the end of the Republic; its form is not known — the hexastyle temple often drawn is "completely hypothetical" (DAR) — so a small temple of four columns, along the island\'s axis.',
   },
   'aedes-fauni': {
@@ -70,6 +71,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     // Its arch's rise is not recorded: a judgement, a shallow segment like the
     // bridge's surviving form, not a sourced figure.
     rise: 0.3,
+    guessed: true,
     why: 'Its Republican form is not known; the late bridge on its line was "48 metres long and 8.20 wide, with one central arch, 23.65 metres in span, and a small arch on each side, 5.80 metres wide", and "the general appearance and form of the two bridges were doubtless about the same" (P&A, Pons Cestius, p. 400).',
   },
   'pons-sublicius': {
@@ -80,6 +82,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     spans: [11, 11, 11, 11, 11, 11, 11, 11, 11, 11],
     piers: [],
     timber: true,
+    guessed: true,
     why: 'Rome\'s oldest bridge, of timber "without metal of any sort" (Dionysius 3.45; P&A, Pons Sublicius, pp. 401–402), "just below the later pons Aemilius", its left-bank head between the Round Temple and the Cloaca (DAR, after Le Gall and Coarelli). Its form is not known: a deck on bents of piles. "Utterly demolished" by a storm in 32 BCE (Dio 50.8.3), and rebuilt.',
   },
   'circus-maximus': {
@@ -168,6 +171,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     podium: 3,
     stairs: 'front',
     extent: [16, 27],
+    guessed: true,
     why: 'The old temple, a typical one, its size conjectural. L. Cornificius rebuilt it "octostyle and dipteral, surrounded by a double colonnade" on the Marble Plan (Suetonius, Augustus 29.5; P&A, Diana, pp. 149–151), but no readable text dates the rebuilding, which Suetonius counts among the works of Augustus\' reign, so it is not drawn inside the window. Its facing is not known.',
   },
   'aedes-cereris-liberi-liberae': {
@@ -183,6 +187,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     podium: 3,
     stairs: 'front',
     cellae: 3,
+    guessed: true,
     why: 'A Tuscan temple, araeostyle (Vitruvius 3.3.5), "directly above the starting gates" (Dionysius 6.94.3), a triad\'s three cellae likely; its size, about 20 by 24 m, is conjectural. Burnt in 31 BCE (Dio 50.10.3) and a ruin through the window. Facing the Circus and the Forum Boarium, conjecturally.',
   },
   'aedes-minervae-aventinensis': {
@@ -209,6 +214,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     column: 8,
     podium: 3,
     stairs: 'front',
+    guessed: true,
     why: '"On the slope of the Aventine, above and facing the circus Maximus, near its south-east end" (P&A, Mercurius, p. 339; Ovid, Fasti 5.669): a typical temple, facing square to the Circus.',
   },
   'aedes-honoris-et-virtutis': {
@@ -223,6 +229,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     podium: 3,
     stairs: 'front',
     cellae: 2,
+    guessed: true,
     why: 'Marcellus\'s double temple, "gemella facie" (Symmachus, Ep. 1.20; P&A, Honos et Virtus, pp. 258–260), just outside the Porta Capena on the north side of the Via Appia: two cellae under one roof, its size conjectural, facing the road.',
   },
   'aedes-quirini': {
@@ -236,6 +243,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     column: 8,
     podium: 3,
     stairs: 'front',
+    guessed: true,
     why: "North of the Alta Semita (P&A, Quirinus, pp. 438–439). Whether Vitruvius' dipteral octastyle Doric Quirinus (3.2.7) is the restoration of 45 BCE or the Augustan temple of 16 BCE is disputed (DAR), so it is drawn as a typical temple, facing the street. Damaged in 49 BCE (Dio 41.14.3) and restored by 45 (Dio 43.45.3).",
   },
   'aedes-semonis-sanci': {
@@ -247,6 +255,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     paving: 'tufa',
     altar: true,
     aedicula: true,
+    guessed: true,
     why: 'A sacellum "open to the sky" (Varro, LL 5.66; P&A, Semo Sancus, pp. 469–470; DAR), at S. Silvestro al Quirinale: a walled court with an altar and a small shrine, its size conjectural.',
   },
   'aedes-iunonis-lucinae': {
@@ -263,6 +272,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     stairs: 'front',
     grove: [40, 60],
     phases: [{ from: -40, precinct: [40, 60] }],
+    guessed: true,
     why: "A temple of 375 BCE in an ancient grove (Pliny, NH 16.235; P&A, Iuno Lucina, pp. 288–289); in 41 BCE the quaestor Q. Pedius built the wall round the temple and grove (CIL VI 358). A typical temple; the precinct's size, about 40 by 60 m, is conjectural.",
   },
   'sepulcrum-scipionum': {
@@ -295,8 +305,16 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     podium: 2.5,
     stairs: 'front',
     phases: [
-      { from: -79, plan: 'pseudoperipteral', porch: 3, order: 'ionic', column: 8.5 },
+      {
+        from: -79,
+        guessed: false,
+        plan: 'pseudoperipteral',
+        porch: 3,
+        order: 'ionic',
+        column: 8.5,
+      },
     ],
+    guessed: true,
     why: 'The older temple, of the late 4th or early 3rd century, stood on a podium of Grotta Oscura tufa "6-m-tall", with "a tall, arched passageway (H. 6 m)" in its north front, much of it buried by the raising of the ground round it in the early 2nd century; its superstructure is not known, and it is drawn as the typical Tuscan temple (DEFAULT_TEMPLE) on the same footprint. The present temple was "built on the same podium around 80/70 B.C." (DAR, Portunus, after Ruggiero 265–282 and Colini and Buzzetti 16–20; Coarelli argued for the early 2nd century), "essentially built of Anio tufa, with special elements articulated in travertine" (DAR, after Adam and Ruggiero), rising from 80 BCE: "20 metres long and 12 wide", on a podium "2.50 metres in height and originally 26 metres long" (P&A, Mater Matuta, pp. 330–331), Ionic, four columns across and two more down each side of the porch, half-columns engaged in the cella\'s walls; of tufa and travertine under white stucco; facing north-north-west to the river and the Pons Aemilius (OpenStreetMap, way 251331418). Its column height is not published: about 8.5 m.',
   },
   'aedes-herculis-olivarii': {
@@ -327,6 +345,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     // The common platform of the two, from this temple's centre, and an altar before each.
     terrace: [47, 47, 1.2, -9.4, 12.5],
     altar: 8,
+    guessed: true,
     why: 'The twin temples of Fortuna and Mater Matuta at S. Omobono, as rebuilt in 212 BCE (Livy 24.47.15, 25.7.6; DAR), side by side on a common tufa platform of about 47 by 47 m, facing south with an altar before each (Terrenato et al., Internet Archaeology 31, 2012; Ancient Rome Live). Their size, about 10 by 16 m each, is conjectural.',
   },
   'aedes-matris-matutae': {
@@ -343,6 +362,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     stairs: 'front',
     terrace: [0.1, 0.1, 1.2, 0, 0],
     altar: 8,
+    guessed: true,
     why: 'The other of the twins at S. Omobono (see Fortuna): which is which is disputed, and they are drawn alike.',
   },
   'ara-maxima-herculis': {

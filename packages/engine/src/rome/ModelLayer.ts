@@ -40,6 +40,7 @@ import {
 } from 'three/tsl'
 import { terrainUniforms } from '../terrain/material.ts'
 import type { Ground } from './PlanLayer.ts'
+import { LEVEL, paled, plaster } from './evidence.ts'
 import {
   BASALT,
   groundAt,
@@ -49,7 +50,7 @@ import {
   reliefWash,
   setLanes,
 } from './shading.ts'
-import { C, STONE } from './builder.ts'
+import { C, LEVELS, STONE } from './builder.ts'
 import {
   BOX_STRIDE,
   DOOR_CLEAR_M,
@@ -60,7 +61,7 @@ import {
 import { COURSE } from './works.ts'
 import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
-import { FIELD_KEY, fieldsRevealAt, fieldUniforms, plotShown } from './fields.ts'
+import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown } from './fields.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
 import { OCC_BLUR, OCC_CELL_M, OCC_STEP_M } from './occlusionGrid.ts'
 import type { OcclusionJob, OcclusionResult } from './occlusionWorker.ts'
@@ -145,17 +146,19 @@ const PORTRAIT_PAD_M = 60
 const PORTRAIT_TEXEL_M = 2
 const PORTRAIT_MAX_TEXELS = 2048
 
-/** The model's colours for its legend, as hex: the stones, and the generated houses. */
+/** The colours of the model's stones for its legend, as hex. */
 export const MODEL_KEY = {
   marble: `#${STONE.marble.face.getHexString()}`,
   stucco: `#${STONE.stucco.face.getHexString()}`,
   travertine: `#${STONE.travertine.face.getHexString()}`,
   basalt: `#${BASALT.getHexString()}`,
-  house: '#DED3BE',
-  roof: '#B8957F',
-  /** The country round the city (fields.ts): its generated farmland, and the recorded gardens. */
-  ...FIELD_KEY,
 }
+
+/**
+ * How far something of a `level` has turned to plaster (evidence.ts), as the camera sees
+ * it: the city's portrait (`paint`), seen from further out, keeps its colours.
+ */
+const paledNear = (level: F) => paled(level).mul(float(1).sub(modelUniforms.overhead))
 
 /** How far round a monument's point its marker looks for the top of its building, metres. */
 const ANCHOR_REACH_M = 6
@@ -815,6 +818,11 @@ export class ModelLayer {
     if (!this.ground || !this.occlusion) return null
     const top = this.occlusion.topNear(x, y, 0) * modelUniforms.grow.value
     return (this.ground(x, y) + top) * terrainUniforms.verticalExaggeration.value
+  }
+
+  /** Whether anything stands over its ground at a point. */
+  standsAt(x: number, y: number) {
+    return (this.occlusion?.topNear(x, y, 0) ?? 0) > 2
   }
 
   /**
@@ -1495,7 +1503,8 @@ function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
     mix(float(1), open, 0.5),
   )
   const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
-  mat.colorNode = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  mat.colorNode = plaster(hazed, paledNear(float(LEVEL.generated)), float(1))
   return mat
 }
 
@@ -1571,6 +1580,14 @@ function treeMaterial(
     .toVarying()
 
   const shown = select(shows, float(1), float(0)).toVarying()
+  // Those in the recorded gardens and groves are planted there by inference.
+  const own = floor(years.w.div(2))
+  const inGarden = groundStanding(at.x.add(origin.x), at.y.add(origin.y)).greaterThan(0.5)
+  const level = select(
+    own.greaterThan(LEVEL.generated - 0.5).and(inGarden),
+    float(LEVEL.guessed),
+    own,
+  ).toVarying()
   const height = local.z.toVarying()
   // Deep in the crown, and under it, little of the sky is seen.
   const out = clamp(length(positionGeometry).sub(0.6).div(0.42), 0, 1)
@@ -1589,7 +1606,7 @@ function treeMaterial(
     .or(modelUniforms.overhead.lessThan(0.5))
   if (leaves) {
     const onSprig = select(isLeaves, float(1), float(0)).toVarying()
-    const cell = select(years.w.greaterThan(0.5), float(0.5), float(0)).toVarying()
+    const cell = years.w.mod(2).mul(0.5).toVarying()
     const sprite = texture(leaves, vec2(leaf.x.mul(0.5).add(cell), leaf.y))
     mask = mask.and(onSprig.lessThan(0.5).or(sprite.a.greaterThan(0.4)))
     const own = float(0.86).add(leaf.z.mul(0.28))
@@ -1604,7 +1621,8 @@ function treeMaterial(
     .mul(mix(float(1), open, 0.25))
     .mul(wash)
   const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
-  mat.colorNode = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  mat.colorNode = plaster(hazed, paledNear(level), deep)
   return mat
 }
 
@@ -1701,7 +1719,9 @@ function material(occlusion: Occlusion, viewM: F) {
   // from above while the buildings keep their own colour and their real shadows
   // show the slopes.
   const wash = mix(float(1), reliefWash(positionWorld.x, positionWorld.y), 0.5)
-  const lit = attribute('colour', 'vec3')
+  const stored = attribute('colour', 'vec4')
+  const level = floor(stored.w.mul(LEVELS).add(0.5)).toVarying()
+  const lit = stored.xyz
     .mul(paint)
     .mul(foot)
     .mul(mix(float(1), open, 0.25))
@@ -1710,7 +1730,8 @@ function material(occlusion: Occlusion, viewM: F) {
   // A little haze with distance, as over a real city: what is far off is paler and
   // flatter, so the near streets stand out from the roofs behind them.
   const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
-  mat.colorNode = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  mat.colorNode = plaster(hazed, paledNear(level), foot.mul(mix(float(1), open, 0.3)))
   // Whatever runs out to the edge of the modelled ground (an aqueduct across the
   // Campagna) fades out with it, dithered, rather than stopping in a cut.
   mat.opacityNode = plateMask(positionWorld.x, positionWorld.y, fwidth(positionWorld.x))

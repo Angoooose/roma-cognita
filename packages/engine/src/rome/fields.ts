@@ -149,12 +149,6 @@ const P = {
   lane: hex('#C8BA93'),
 }
 
-/** The legend's swatches for the country (ModelLayer `MODEL_KEY`). */
-export const FIELD_KEY = {
-  fields: ['#C8B67C', '#76884C', '#AD9E72'],
-  garden: '#90A064',
-}
-
 /**
  * The scale (m per CSS px) the fields come in between: none at the first, where the
  * model has just come to stand (ModelLayer `MODEL_MPP`), all of them by the second.

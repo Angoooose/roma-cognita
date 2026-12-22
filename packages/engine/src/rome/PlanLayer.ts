@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import { planTextures, planUniforms } from './shading.ts'
 import { fieldUniforms, GROUND } from './fields.ts'
+import type { Evidence } from './evidence.ts'
 
 /**
  * The plan of Rome (DESIGN.md §7.7): loads the board the model stands on (the
@@ -12,6 +13,8 @@ import { fieldUniforms, GROUND } from './fields.ts'
 interface Outline {
   id: string
   years: [number, number]
+  /** From which years its form is guessed or known, the earliest first. */
+  forms: { from: number; guessed: boolean }[]
   /** Plane metres: polygons of rings, outer first. */
   rings: [number, number][][][]
   box: [number, number, number, number]
@@ -102,6 +105,8 @@ export class PlanLayer {
       return {
         id: o.id,
         years: o.years,
+        // A browser may still hold a plan.json baked without them.
+        forms: o.forms ?? [],
         rings: o.rings,
         box: [
           Math.min(...pts.map((p) => p[0])),
@@ -146,6 +151,15 @@ export class PlanLayer {
       y <= o.box[3] &&
       o.rings.some((poly) => poly.reduce((c, ring) => c !== inRing(x, y, ring), false))
     )
+  }
+
+  /** How the form of a recorded thing on the plan is known in `year`; undefined off it. */
+  formOf(id: string, year: number): Evidence | undefined {
+    const now = this.outlines
+      .find((o) => o.id === id)
+      ?.forms.filter((f) => f.from <= year)
+      .pop()
+    return now && (now.guessed ? 'guessed' : 'known')
   }
 
   /** The id of the monument standing at a plane point in `year`, smallest first. */

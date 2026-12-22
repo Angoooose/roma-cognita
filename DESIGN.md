@@ -304,7 +304,7 @@ tectonics dominate.
   The ground describes physical ground only. There are no invented fields or
   forests. Centuriation drawn from real survey data would be an evidenced
   exception. The one place farmland is drawn is round the model of Rome (§7.7),
-  close in, keyed as illustrative like its houses.
+  close in, keyed as generated like its houses.
 
 - **Floodplains are records, not a runtime derivation.** Irrigated floodplain
   colour matters only where a great river crosses dry land: the Nile valley and
@@ -674,10 +674,23 @@ atlas, and nobody expects every town to get the same.
 **It is also the one exception to §1.** A plan drawn only from what is sourced is
 sparse and reads as a data overlay. So the model shows what nobody can map
 building by building — the houses and blocks of flats between the monuments — as a
-clearly generic, generated fabric. It is drawn plainer and more muted than the
-known buildings, so the eye reads it as a backdrop, and the legend keys it as
-illustrative. Realism goes into the known buildings first. What is known and what
-is generated are kept apart:
+generic, generated fabric, drawn as realistically as what is known of the city in
+general allows. That realism must not pass for knowledge of any one house, so
+everything in the model carries how it is known (`evidence.ts`), and the legend and
+the inspector say it:
+
+- **Known form.** It stood, and its plan is known from remains, texts, coins or the
+  Marble Plan. Its size or its height may still be inferred, as its design's note says.
+  The city wall, the aqueducts, the Forum's square and the streets of sure line are
+  with these.
+- **Form guessed.** It stood, but no source gives its form, and it is drawn as a likely
+  one of its kind (`guessed` in `designs.ts`). This follows the year: the Temple of
+  Concord is a guess until Opimius's rebuilding of 121 BCE. The streets of less certain
+  line are with these, and the recorded gardens and groves, whose planting is inferred.
+- **Generated.** On no record: the houses, the main streets and lanes between the known
+  ones, the tombs along the roads, the fields.
+
+What is known and what is generated are kept apart in the data too:
 
 - **Known**, from the records (every one dated and sourced, like any place):
   - **Each built as itself.** Every known building has a design
@@ -1289,10 +1302,13 @@ Rome never looks like a patch of different ground in Italy's:
   shadows standing on them, together. Towards the country's edge its plots drop
   out one by one into the map's ground.
 
-**The legend** keys the model while it stands: marble, stucco over tufa,
-travertine, and the houses as illustrative, with a line saying that only the
-named buildings are from the records and the houses show how crowded the city
-was, not where any house stood.
+**The legend** keys the model while it stands. Its first column is the three ways a
+thing is known, each with a line saying what it means. Pointing at one shows it alone:
+it keeps its colours and all else turns to plaster, as an architect's model is, the
+names of the buildings fading with them. A click keeps it so while the reader moves
+about, and closing the legend brings the colours back. The stones are its second
+column, a plain key. **A click** on a known building says in the same words how its form
+is known; on a generated one, that nobody knows what stood there.
 
 **Names** are few: the hills in widely spaced capitals bowed over each hill's
 long axis, as the engraved plans set them; the quarters and the Tiber in italic;
@@ -1331,7 +1347,7 @@ copy. What we take from it:
 
 - Its invented province grid and anachronistic names.
 - Fields everywhere. (Round the model of Rome, §7.7, the farmland is drawn close
-  in, keyed as illustrative.)
+  in, keyed as generated.)
 - 3D models and unit markers. (The model of Rome, §7.7, is the one exception: a
   museum model of the capital, not game pieces.)
 - A heavy game interface.
