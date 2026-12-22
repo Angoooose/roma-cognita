@@ -9,6 +9,9 @@ import { create } from 'zustand'
 import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
 import { LegendIcon } from '@/components/icons/menu.tsx'
 import { cn } from '@/lib/utils'
+import { EventPoint } from '@/components/EventPoint.tsx'
+import { useEvents } from '@/eventsStore.ts'
+import { type Spot, spotOf } from '@/lib/events.ts'
 import { useExplorer } from '@/store.ts'
 
 /**
@@ -27,6 +30,11 @@ export function Legend() {
   const year = useExplorer((s) => s.year)
   const modelShown = useExplorer((s) => s.modelShown)
   const open = useLegend((s) => s.open)
+  const events = useEvents((s) => s.events)
+  const spots = useMemo(() => {
+    const on = events?.inYear(year).events.flatMap((e) => spotOf(e) ?? [])
+    return on?.length ? new Set(on) : undefined
+  }, [events, year])
   const data = useMemo(() => {
     if (!map) return null
     const politics = map.politics.legend(year)
@@ -46,7 +54,7 @@ export function Legend() {
       aria-label="Legend"
       className="pointer-events-auto absolute inset-y-0 left-full ml-3 flex w-max animate-in rounded-lg rule-double bg-card/95 px-4 py-3 text-card-foreground shadow-plate backdrop-blur-sm duration-150 fade-in-0 slide-in-from-left-1 select-none"
     >
-      <LegendKey {...data} model={modelShown ? MODEL_KEY : undefined} />
+      <LegendKey {...data} spots={spots} model={modelShown ? MODEL_KEY : undefined} />
     </aside>
   )
 }
@@ -115,17 +123,21 @@ export interface LegendData {
   seat?: { fill: string }
   /** The model of Rome's colours, while it stands: the legend keys it instead. */
   model?: typeof MODEL_KEY
+  /** How the year's events are placed, where it has any: each kind is keyed that occurs. */
+  spots?: Set<Spot>
 }
 
 /**
  * The key itself, from data; the playground draws it from a sample. Set in columns, each
- * five rows at most, so that it is no taller than the title block: Rome's colours, then
- * the kinds of doubt (only in a year that has some), then the map's marks.
+ * short enough that it is no taller than the title block: Rome's colours, then
+ * the kinds of doubt (only in a year that has some), and
+ * under them how surely its events are placed, then the map's marks.
  */
 export function LegendKey({
   politics,
   seat,
   model,
+  spots,
   className,
 }: LegendData & { className?: string }) {
   if (model) return <ModelKey model={model} className={className} />
@@ -153,7 +165,7 @@ export function LegendKey({
           </Key>
         )}
       </Column>
-      {doubt && (
+      {(doubt || spots) && (
         <>
           <Rule />
           <Column>
@@ -188,6 +200,16 @@ export function LegendKey({
               >
                 No claim recorded
               </Key>
+            )}
+            {doubt && spots && <span className="h-1" />}
+            {spots?.has('at') && (
+              <Key swatch={<EventChip spot="at" />}>Event, at this spot</Key>
+            )}
+            {spots?.has('near') && (
+              <Key swatch={<EventChip spot="near" />}>Event, somewhere near</Key>
+            )}
+            {spots?.has('doubt') && (
+              <Key swatch={<EventChip spot="doubt" />}>Event, place in doubt</Key>
             )}
           </Column>
         </>
@@ -317,6 +339,21 @@ function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: s
         <Key swatch={<Swatch fill={model.basalt} />}>Basalt paving</Key>
       </div>
     </div>
+  )
+}
+
+/** An event's mark as the map draws it: light, so it sits on a chip of the sea. */
+function EventChip({ spot }: { spot: Spot }) {
+  return (
+    <svg
+      width="20"
+      height="18"
+      viewBox="-12 -10.8 24 21.6"
+      className="block rounded-[2px] bg-[#35527a]"
+      aria-hidden
+    >
+      <EventPoint spot={spot} />
+    </svg>
   )
 }
 

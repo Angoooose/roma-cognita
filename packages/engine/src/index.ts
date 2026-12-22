@@ -11,6 +11,7 @@ export {
   UNCERTAIN_ALPHA,
 } from './politics/PoliticalLayer.ts'
 export {
+  type Box,
   type FormPartRecord,
   type PlaceHit,
   type PlaceRecord,

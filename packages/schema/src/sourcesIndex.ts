@@ -55,7 +55,7 @@ export interface SourceEntry {
   quoted: number
   /** Distinct places in it cited (locators). */
   passages: number
-  /** Records citing it, by type: claim, polity, relation, outline, place, feature, landscape. */
+  /** Records citing it, by type: claim, polity, relation, outline, place, feature, landscape, event. */
   byType: Record<string, number>
   /** History records (claims, polities, relations) that cite nothing else. */
   sole: number

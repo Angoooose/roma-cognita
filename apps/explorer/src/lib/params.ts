@@ -8,6 +8,8 @@ import { formatYear, parseYear } from './year.ts'
  *   &heading=<deg>                              the way it faces (default: north)
  *   ?year=63BCE                                 the year shown (default: 63 BCE)
  *   ?show=polity:rome, ?show=place:roma         the inspector open on a thing
+ *   ?show=event:battle-of-pharsalus             an event open, in a year it ran through
+ *   ?show=events                                the year's list of events open
  *   ?person=dprr:2072                           the person panel open on someone
  *   ?webgl=1                                    force the WebGL2 fallback
  *   ?debug=1                                    frame-rate and tile readout
@@ -35,6 +37,8 @@ export function readParams() {
     bare: params.has('bare'),
     year: parseYear(params.get('year') ?? DEFAULT_YEAR),
     show: parseRef(params.get('show')),
+    event: /^event:([a-z0-9-]+)$/.exec(params.get('show') ?? '')?.[1] ?? null,
+    eventList: params.get('show') === 'events',
     person: parsePerson(params.get('person')),
   }
 }
@@ -42,7 +46,7 @@ export function readParams() {
 export interface ViewPatch {
   camera?: { lonLat: [number, number]; state: CameraState }
   year?: number
-  show?: MapRef | null
+  show?: MapRef | { kind: 'event'; id: string } | 'events' | null
   person?: PersonId | null
 }
 
@@ -60,7 +64,8 @@ export function writeParams(patch: ViewPatch) {
     pending.year = y === DEFAULT_YEAR ? null : y
   }
   if (patch.show !== undefined) {
-    pending.show = patch.show && `${patch.show.kind}:${patch.show.id}`
+    const s = patch.show
+    pending.show = s && (s === 'events' ? s : `${s.kind}:${s.id}`)
   }
   if (patch.person !== undefined) pending.person = patch.person
   clearTimeout(timer)

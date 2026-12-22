@@ -84,6 +84,7 @@ const base = () => ({
       id: 'war',
       kind: 'war',
       names: names('War'),
+      summary: 'It happened.',
       from: '49 BCE',
       to: '45 BCE',
       parties: [
@@ -96,6 +97,7 @@ const base = () => ({
       id: 'march',
       kind: 'march',
       names: names('March'),
+      summary: 'It happened.',
       from: roman(1, 11),
       partOf: ['war'],
       where: { at: [10.2, 44.2], confidence: 'uncertain' },
@@ -105,6 +107,7 @@ const base = () => ({
       id: 'siege',
       kind: 'siege',
       names: names('Siege'),
+      summary: 'It happened.',
       from: '49 BCE',
       partOf: ['war'],
       after: ['march'],

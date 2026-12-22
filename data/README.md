@@ -300,6 +300,10 @@ rome`, so it draws as a washed shade of Rome (the allies had no right of war
     member of one in `factions.yaml`: which side someone was on, and when, is read from
     the events they are in.
 
+29. **An event's `summary` is what a reader is told first.** One or two sentences, up to
+    160 characters, saying only what the record's own quotes and note bear out. It is
+    not evidence: doubts and disagreements between sources go in `note`.
+
 ## People
 
 The people on the map, and who governed each province, come from the Digital

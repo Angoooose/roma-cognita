@@ -4,6 +4,9 @@
   kind: decree
   names:
     - { text: Senate's final decree against Caesar, lang: en, preferred: true }
+  summary: >-
+    The senate passed its emergency decree against Caesar, and the tribunes who had
+    stood up for him left Rome to join him.
   from: { year: 49 BCE, month: 1, day: 7, calendar: roman-republican }
   partOf: [civil-war-49]
   where:
@@ -79,6 +82,9 @@
   kind: march
   names:
     - { text: Crossing of the Rubicon, lang: en, preferred: true }
+  summary: >-
+    Caesar led his army over the river that bounded his province, into Italy, and the
+    civil war began.
   from: 49 BCE
   partOf: [civil-war-49]
   after: [final-decree-against-caesar]
@@ -137,6 +143,9 @@
   kind: siege
   names:
     - { text: Siege of Corfinium, lang: en, preferred: true }
+  summary: >-
+    Caesar shut Domitius Ahenobarbus up in Corfinium. The town surrendered within
+    about a week, and he let Domitius go.
   from: { year: 49 BCE, month: 2, calendar: roman-republican }
   to: { year: 49 BCE, month: 2, day: 21, calendar: roman-republican }
   partOf: [civil-war-49]
@@ -220,6 +229,9 @@
   kind: siege
   names:
     - { text: Siege of Brundisium, lang: en, preferred: true }
+  summary: >-
+    Pompey held the port until he could sail for Greece with his army. Caesar took the
+    town, but not Pompey.
   from: { year: 49 BCE, month: 3, day: 9, calendar: roman-republican }
   to: { year: 49 BCE, month: 3, day: 17, calendar: roman-republican }
   partOf: [civil-war-49]

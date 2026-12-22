@@ -41,8 +41,9 @@ export function MapView({
       m.setYear(year)
       useExplorer.getState().attach(m)
       if (show) useExplorer.getState().open(show, { fly: flyToShow })
-      m.onCamera = () =>
-        writeParams({ camera: { lonLat: m.view.lonLat, state: m.view.state } })
+      m.watchCamera(() =>
+        writeParams({ camera: { lonLat: m.view.lonLat, state: m.view.state } }),
+      )
       if (import.meta.env.DEV || debug) Object.assign(window, { map: m })
     })
     return () => {

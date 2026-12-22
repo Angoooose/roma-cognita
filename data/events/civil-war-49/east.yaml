@@ -3,11 +3,10 @@
 - id: cyprus-given-back-to-egypt
   kind: decree
   names:
-    - {
-        text: 'Caesar gives Cyprus to Arsinoe and the younger Ptolemy',
-        lang: en,
-        preferred: true,
-      }
+    - { text: 'Caesar gives Cyprus to Arsinoe', lang: en, preferred: true }
+  summary: >-
+    Caesar granted Cyprus, a Roman possession, to Arsinoe and the younger Ptolemy, of
+    Egypt's royal house.
   from: 48 BCE
   where:
     place: alexandria
@@ -57,6 +56,9 @@
   kind: war
   names:
     - { text: 'Alexandrian War', lang: en, preferred: true }
+  summary: >-
+    Caesar took Cleopatra's side against her brother Ptolemy XIII and was besieged in
+    Alexandria until help came from Syria.
   from: 48 BCE
   to: { year: 47 BCE, month: 3, day: 27, calendar: roman-republican }
   partOf: [civil-war-49]
@@ -267,6 +269,9 @@
   kind: battle
   names:
     - { text: 'Battle of the Nile', lang: en, preferred: true }
+  summary: >-
+    Caesar stormed Ptolemy XIII's camp beside the Nile. By most accounts the king
+    drowned as he fled.
   from: 47 BCE
   partOf: [alexandrian-war]
   where:
@@ -347,11 +352,10 @@
 - id: cleopatra-made-queen
   kind: decree
   names:
-    - {
-        text: 'Caesar gives Egypt to Cleopatra and her younger brother',
-        lang: en,
-        preferred: true,
-      }
+    - { text: 'Caesar gives Egypt to Cleopatra', lang: en, preferred: true }
+  summary: >-
+    With Ptolemy XIII dead, Caesar gave the throne of Egypt to Cleopatra and her
+    younger brother.
   from: 47 BCE
   after: [battle-of-the-nile]
   where:
@@ -421,6 +425,9 @@
   kind: battle
   names:
     - { text: 'Battle of Nicopolis', lang: en, preferred: true }
+  summary: >-
+    Pharnaces, king of the Bosporus, beat Caesar's general Domitius Calvinus and went
+    on to seize Pontus.
   from: 48 BCE
   where:
     place: nicopolis-armenia-minor
@@ -554,8 +561,11 @@
   kind: battle
   names:
     - { text: 'Battle of Zela', lang: en, preferred: true }
+  summary: >-
+    Caesar destroyed Pharnaces' army and drove him out of Pontus. He summed it up as
+    “I came, I saw, I conquered.”
   from: { year: 47 BCE, month: 8, day: 2, calendar: roman-republican }
-  after: [battle-of-nicopolis, battle-of-the-nile]
+  after: [battle-of-nicopolis, cleopatra-made-queen]
   where:
     place: zela
     confidence: certain
@@ -624,6 +634,9 @@
   kind: decree
   names:
     - { text: "Caesar's settlement of Asia Minor", lang: en, preferred: true }
+  summary: >-
+    On his way from Syria to Italy, Caesar settled who would rule what among the kings
+    of Asia Minor.
   from: 47 BCE
   after: [cleopatra-made-queen]
   parties:

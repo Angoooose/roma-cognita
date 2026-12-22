@@ -68,7 +68,8 @@ party and its outcome; where no one passage does, give each party its own `sourc
 whose `supports` name that party's fields (`people`, `faction`, `role`, `outcome`).
 Give a month or day only if a text states it, in the calendar it uses
 (`roman-republican` before 45 BCE); a day an editor or translator added is not the
-source's. Where only the order is known, use `after`.
+source's. Where only the order is known, use `after`. Its `summary` says nothing its
+quotes and note do not.
 
 ## Which sources
 

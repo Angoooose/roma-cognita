@@ -5,6 +5,9 @@
   kind: war
   names:
     - { text: Civil war of Caesar and Pompey, lang: en, preferred: true }
+  summary: >-
+    Caesar fought Pompey, and then Pompey's followers and sons, for control of the
+    Roman state. He won.
   from: 49 BCE
   to: 45 BCE
   parties:

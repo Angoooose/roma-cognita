@@ -10,7 +10,7 @@ import {
   type PoliticalHit,
 } from './politics/PoliticalLayer.ts'
 import { LabelLayer, labelUniforms, setKnockouts } from './labels/LabelLayer.ts'
-import { PlaceLayer, placeUniforms, type PlaceHit } from './labels/PlaceLayer.ts'
+import { type Box, PlaceLayer, placeUniforms, type PlaceHit } from './labels/PlaceLayer.ts'
 import { roadUniforms } from './roads/shading.ts'
 import { type Evidence, showEvidence, tickEvidence } from './rome/evidence.ts'
 import { PlanLayer, PLAN_MPP } from './rome/PlanLayer.ts'
@@ -70,8 +70,7 @@ export class RomeMap {
    * so the legend can key it (DESIGN.md §7.7).
    */
   onModel?: (shown: boolean) => void
-  /** Called whenever the camera moves: every frame of a pan, a flight or a turn. */
-  onCamera?: () => void
+  private cameraListeners = new Set<() => void>()
   private modelShown = false
   /** Built in `create`, once the known-world texture it browns from has loaded. */
   private paper?: PaperLayer
@@ -255,7 +254,7 @@ export class RomeMap {
     this.view = new MapCamera(this.renderer.domElement, opts.camera)
     this.view.onChange = () => {
       this.dirty = true
-      this.onCamera?.()
+      for (const listen of this.cameraListeners) listen()
     }
     const normal = this.view.minDistanceAt(0, 0)
     this.view.minDistanceAt = (x, y) => this.plan.minDistanceAt(x, y, normal)
@@ -409,6 +408,41 @@ export class RomeMap {
     this.dirty = false
   }
 
+  /**
+   * Calls `listen` whenever the camera moves: every frame of a pan, a flight or a turn,
+   * and when the window is resized. Returns the way to stop.
+   */
+  watchCamera(listen: () => void) {
+    this.cameraListeners.add(listen)
+    return () => {
+      this.cameraListeners.delete(listen)
+    }
+  }
+
+  /**
+   * Where a point on the ground is on the container, CSS px from its top left; null
+   * behind the camera. `z` is its height in metres, lifted as the terrain is.
+   */
+  project(x: number, y: number, z = 0): { x: number; y: number } | null {
+    const v = this.projected.set(x, y, z * terrainUniforms.verticalExaggeration.value)
+    v.project(this.view.camera)
+    if (v.z > 1) return null
+    return {
+      x: ((v.x + 1) / 2) * this.container.clientWidth,
+      y: ((1 - v.y) / 2) * this.container.clientHeight,
+    }
+  }
+  private projected = new THREE.Vector3()
+
+  /** Boxes on the container (CSS px, y down) of the places' marks and names in view. */
+  placeBoxes(): Box[] {
+    const w = this.container.clientWidth
+    const h = this.container.clientHeight
+    return this.places
+      .boxes(this.view.camera, w, h)
+      .map(([x0, y0, x1, y1]): Box => [x0, h - y1, x1, h - y0])
+  }
+
   /** The year on the map, astronomical (1 BCE = 0). */
   get year() {
     return this.politics.year
@@ -548,6 +582,38 @@ export class RomeMap {
       distance: this.view.distanceFor(f.mpp),
     })
     return true
+  }
+
+  /**
+   * Flies to see all of some points on the plane at once, in the part of the view that
+   * `inset` (CSS px along each edge) leaves clear. No closer than `closest` m per CSS px.
+   */
+  flyToAll(
+    points: { x: number; y: number }[],
+    opts: {
+      inset: { top: number; right: number; bottom: number; left: number }
+      closest: number
+    },
+  ) {
+    if (!points.length) return
+    const { top, right, bottom, left } = opts.inset
+    const xs = points.map((p) => p.x)
+    const ys = points.map((p) => p.y)
+    const [x0, x1] = [Math.min(...xs), Math.max(...xs)]
+    const [y0, y1] = [Math.min(...ys), Math.max(...ys)]
+    const w = Math.max(1, this.container.clientWidth - left - right)
+    const h = Math.max(1, this.container.clientHeight - top - bottom)
+    const mpp = Math.max((x1 - x0) / w, (y1 - y0) / h, opts.closest)
+    // The camera's target is mid-window; shift it so the points sit mid the clear part,
+    // against the way the map is turned.
+    const dx = ((right - left) / 2) * mpp
+    const dy = ((top - bottom) / 2) * mpp
+    const a = (this.view.heading * Math.PI) / 180
+    this.view.flyTo({
+      x: (x0 + x1) / 2 + dx * Math.cos(a) + dy * Math.sin(a),
+      y: (y0 + y1) / 2 - dx * Math.sin(a) + dy * Math.cos(a),
+      distance: this.view.distanceFor(mpp),
+    })
   }
 
   /** True once every visible tile is drawn at its own detail — used by screenshots. */

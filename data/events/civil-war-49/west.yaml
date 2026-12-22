@@ -5,6 +5,9 @@
   kind: siege
   names:
     - { text: Siege of Massilia, lang: en, preferred: true }
+  summary: >-
+    Massilia took in the Pompeian Domitius, and Caesar's generals besieged it until it
+    surrendered.
   from: 49 BCE
   partOf: [civil-war-49]
   where:
@@ -107,6 +110,9 @@
   kind: battle
   names:
     - { text: Battle of Ilerda, lang: en, preferred: true }
+  summary: >-
+    Caesar cut off Pompey's generals in Spain, Afranius and Petreius, from water, and
+    their army surrendered.
   from: 49 BCE
   partOf: [civil-war-49]
   after: [siege-of-massilia]
@@ -177,6 +183,9 @@
   kind: battle
   names:
     - { text: Battle of the Bagradas, lang: en, preferred: true }
+  summary: >-
+    King Juba's Numidians destroyed the army Curio had led in Africa for Caesar, and
+    Curio was killed.
   from: 49 BCE
   partOf: [civil-war-49]
   after: [battle-of-ilerda]
@@ -272,6 +281,9 @@
   kind: decree
   names:
     - { text: Recognition of Bogud and Bocchus as kings, lang: en, preferred: true }
+  summary: >-
+    Caesar's side named Bogud and Bocchus kings in Mauretania, because they were
+    enemies of Juba, and declared Juba an enemy of Rome.
   from: 49 BCE
   partOf: [civil-war-49]
   after: [battle-of-the-bagradas]

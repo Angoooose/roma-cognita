@@ -75,7 +75,7 @@ export function PersonPanel({ className }: { className?: string }) {
   const career = people.career(person.id)
 
   return (
-    <aside className={plate} aria-label={`About ${knownName(person)}`}>
+    <aside data-over-map className={plate} aria-label={`About ${knownName(person)}`}>
       <Header
         people={people}
         person={person}

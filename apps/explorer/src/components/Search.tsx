@@ -1,5 +1,5 @@
 import type { MapEntry } from '@roma-cognita/engine'
-import type { PersonRecord } from '@roma-cognita/schema'
+import type { EventEntry, PersonRecord } from '@roma-cognita/schema'
 import { defaultFilter } from 'cmdk'
 import { ArrowUpRight } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
@@ -31,6 +31,9 @@ import { activeIn, knownName, nearness, type People, searchTerms } from '@/lib/p
 import { standing } from '@/lib/standing.ts'
 import { cn } from '@/lib/utils'
 import { formatSpan, formatYear } from '@/lib/year.ts'
+import { SpotMark } from '@/components/EventPoint.tsx'
+import { useEvents } from '@/eventsStore.ts'
+import { covers, spotOf } from '@/lib/events.ts'
 import { usePeople } from '@/peopleStore.ts'
 import { useExplorer } from '@/store.ts'
 
@@ -64,6 +67,8 @@ const PEOPLE_SHOWN = 30
  * and opens the inspector; what is not on the map in the year shown is listed greyed
  * with its years, and going to it moves the timeline to the first of them.
  *
+ * Events are listed with their years, and Enter opens one in its panel.
+ *
  * People are listed too, ordered by the year shown but never filtered
  * by it: those attested then first, everyone else greyed after. Each is set against
  * their highest office, which tells namesakes apart. Enter opens the person panel.
@@ -74,6 +79,8 @@ export function Search() {
   const goTo = useExplorer((s) => s.goTo)
   const people = usePeople((s) => s.people)
   const openPerson = usePeople((s) => s.open)
+  const events = useEvents((s) => s.events)
+  const openEvent = useEvents((s) => s.open)
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [all, setAll] = useState<MapEntry[]>([])
@@ -159,9 +166,10 @@ export function Search() {
     const m = new Map<string, number>()
     const now = (e: MapEntry) => e.years.some(([a, b]) => a <= year && year <= b)
     for (const e of all) m.set(`${e.ref.kind}:${e.ref.id}`, now(e) ? 1 : 0)
+    for (const e of events?.all ?? []) m.set(`event:${e.id}`, covers(e, year) ? 1 : 0)
     for (const p of [...found, ...consuls]) m.set(`person:${p.id}`, nearness(p, year))
     return m
-  }, [all, found, consuls, year])
+  }, [all, events, found, consuls, year])
 
   const span = map?.politics.window
   const last = span?.[1] ?? year
@@ -174,6 +182,19 @@ export function Search() {
     setOpen(false)
     openPerson(person.id)
   }
+  const chooseEvent = (e: EventEntry) => {
+    setOpen(false)
+    openEvent(e.id)
+  }
+  // Before anything is typed: the year's leading events.
+  const leading = useMemo(
+    () =>
+      events
+        ?.inYear(year)
+        .events.filter((e) => e.prominence <= 2)
+        .slice(0, OFFERED) ?? [],
+    [events, year],
+  )
   const openChange = (o: boolean) => {
     setOpen(o)
     if (o) setQuery('')
@@ -191,7 +212,7 @@ export function Search() {
               Index of names
             </DialogPrimitive.Title>
             <DialogPrimitive.Description className="sr-only">
-              Find a place, polity or person by name, and go to it.
+              Find a place, polity, event or person by name, and go to it.
             </DialogPrimitive.Description>
             {/* Values are ids, which are unique; matching is on the names alone. */}
             <Command
@@ -203,7 +224,7 @@ export function Search() {
               <CommandInput
                 value={query}
                 onValueChange={setQuery}
-                placeholder="A place, province or person…"
+                placeholder="A place, province, event or person…"
                 // Not a login field: keep password managers' icons out of it.
                 autoComplete="off"
                 data-1p-ignore
@@ -224,6 +245,12 @@ export function Search() {
                       rows={lists.places}
                       last={last}
                       onSelect={select}
+                    />
+                    <EventGroup
+                      heading="Events"
+                      events={events?.all ?? []}
+                      year={year}
+                      onSelect={chooseEvent}
                     />
                     {people && (
                       <PersonGroup
@@ -248,6 +275,12 @@ export function Search() {
                       rows={lists.cities}
                       last={last}
                       onSelect={select}
+                    />
+                    <EventGroup
+                      heading={`Events of ${formatYear(year)}`}
+                      events={leading}
+                      year={year}
+                      onSelect={chooseEvent}
                     />
                     {people && (
                       <PersonGroup
@@ -278,7 +311,10 @@ export function Search() {
  */
 function TitleBlock({ years, onSearch }: { years: string; onSearch: () => void }) {
   return (
-    <div className="pointer-events-auto relative w-[248px] shrink-0 rounded-lg rule-double bg-card/95 text-card-foreground backdrop-blur-sm select-none">
+    <div
+      data-over-map
+      className="pointer-events-auto relative w-[248px] shrink-0 rounded-lg rule-double bg-card/95 text-card-foreground backdrop-blur-sm select-none"
+    >
       <div className="px-4 pt-3 pb-2.5 text-center">
         <h1 className="font-heading text-lg leading-tight font-semibold tracking-[0.16em]">
           Roma Cognita
@@ -423,6 +459,47 @@ function PersonGroup(props: {
               )}
             >
               {office || lifeLine(props.people, person)}
+            </CommandShortcut>
+          </CommandItem>
+        )
+      })}
+    </CommandGroup>
+  )
+}
+
+/** Events, set as places are: the mark the map gives each, its name, and when it was. */
+function EventGroup(props: {
+  heading: string
+  events: EventEntry[]
+  year: number
+  onSelect: (event: EventEntry) => void
+}) {
+  if (!props.events.length) return null
+  return (
+    <CommandGroup heading={props.heading} className={HEADING}>
+      {props.events.map((e) => {
+        const now = covers(e, props.year)
+        return (
+          <CommandItem
+            key={e.id}
+            value={`event:${e.id}`}
+            keywords={[e.name, ...e.names]}
+            onSelect={() => props.onSelect(e)}
+            className={cn(
+              'items-center gap-2.5',
+              !now && 'text-muted-foreground data-selected:text-muted-foreground',
+            )}
+          >
+            <span className="grid w-5 shrink-0 place-items-center">
+              <SpotMark spot={spotOf(e)} />
+            </span>
+            <span className="min-w-0 truncate">{e.name}</span>
+            <span
+              className="mx-0.5 min-w-4 flex-1 self-center border-b border-dotted border-foreground/30"
+              aria-hidden
+            />
+            <CommandShortcut className="figures ml-0 shrink-0 pr-1 font-normal not-italic">
+              {formatSpan([e.from.year, e.to.year])}
             </CommandShortcut>
           </CommandItem>
         )

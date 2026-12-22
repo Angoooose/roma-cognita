@@ -6,6 +6,7 @@ import type {
   RomeMap,
 } from '@roma-cognita/engine'
 import { create } from 'zustand'
+import { COLUMN } from '@/components/Panel.tsx'
 import { writeParams } from '@/lib/params.ts'
 
 export type Inspected =
@@ -19,9 +20,6 @@ export type Inspected =
  * or a thing gone to by name, which stays that thing.
  */
 export type Selection = { by: 'point'; x: number; y: number } | { by: 'ref'; ref: MapRef }
-
-/** The inspector's width and its gap from the edge, CSS px, for framing beside it. */
-const INSPECTOR_INSET = 300 + 16
 
 interface ExplorerState {
   /** Set once the engine has loaded; null before then and after unmount. */
@@ -133,7 +131,7 @@ function flyAndInspect(ref: MapRef) {
   const { map } = useExplorer.getState()
   if (!map) return
   // Beside the inspector, when there is room for both.
-  const inset = window.innerWidth >= 720 ? INSPECTOR_INSET : 0
+  const inset = window.innerWidth >= 720 ? COLUMN.width + COLUMN.gap : 0
   map.flyTo(ref, { inset })
   inspectRef(ref)
 }

@@ -129,7 +129,7 @@ row that refers to them.
 | `route`            | A road segment, from Itiner-e                                                                                  | geometry, class, built interval, sources                                  |
 | `landscape-change` | A dated correction to modern physical geography: add or remove water, marsh, reservoir removal, a river course | geometry, op, interval, sources                                           |
 | `feature`          | Physical named features: rivers, mountains, capes, seas                                                        | geometry, names                                                           |
-| `event`            | Something that happened: a battle, a law, a war the others are part of                                         | kind, interval, partOf, after, where, parties                             |
+| `event`            | Something that happened: a battle, a law, a war the others are part of                                         | kind, interval, summary, partOf, after, where, parties                    |
 | `person`           | Someone an event names, with their DPRR number if they have one                                                | id, names, dprr?                                                          |
 | `faction`          | A side in Rome's own quarrels, where both sides are Rome                                                       | id, names, interval                                                       |
 
@@ -609,6 +609,18 @@ so each marker sits on its temple's roof.
   - Names fade in and out over 220 ms.
 - **Picking:** a click within 10 px of a visible marker, or on its name, opens
   the place, ahead of the territory under it.
+- **Events** are marked only while the reader has them open; otherwise the map carries
+  none. A mark is a point and a plate: the event's name and day on a small sheet, tied
+  to its spot by a leader, as a map annotates a site.
+  - The point says how surely it is placed: a dot at the spot, a ring for somewhere
+    near a named place, a broken ring, with a "?" after the name, where the place
+    itself is in doubt. The size of a ring is fixed and claims no distance.
+  - An event with no place has no mark and is told in the list alone.
+  - Plates are HTML over the canvas (`EventMarks.tsx`), set greedily: the open event,
+    then the others. A plate keeps clear of the panels, other plates and other points,
+    prefers not to cover a town's name, and its leader crosses no other. One that
+    finds no room leaves its point, which names it on hover (`lib/plates.ts`).
+  - Events at one spot share a plate: the first, and "+n" that opens to the rest.
 
 ### 7.5 Labels
 
@@ -1723,11 +1735,21 @@ copy. What we take from it:
     states, that never moves: it always shows the year and opens its ruler
     beside it. Only its toggle opens or closes it.
   - The legend is a row of the title block, under the index. Its key opens
-    beside the title block, over the map, set in short columns (Rome's colours, the kinds of doubt, the map's marks) so it
+    beside the title block, over the map, set in short columns (Rome's colours, the kinds of doubt and the events' points, the map's marks) so it
     is no taller than the block: it never moves and never covers the person
     panel. It is not a dialog: the map and timeline stay live while it is
     open, and only its row closes it. It starts closed, and the reader's
     choice is remembered.
+  - Events have the top-right corner: a bar that gives the year's count and opens to
+    its list, and from there to one event. The list is in order of time, wars that ran
+    the whole year last. The right-hand column shows one thing at a time: inspecting
+    a place or territory folds the events to their bar above it, and opening an event
+    closes the inspector. A year without events says which years have them.
+  - An event's panel gives its date, one sentence, the sides and who won, what came
+    before and after, and its evidence, folded. A territory's panel says which event
+    began or ended it.
+  - On the timeline's ruler, bars hang under the years that have events, longer for
+    more. They say where there is something to read, not how much happened.
   - The title block's last row is About. It opens the one dialog in the
     interface: what the map is, where it stands, how to use it, how far to
     trust it (§1, with Rome's generated fabric as the exception, §7.7) and whose work it is
@@ -1756,7 +1778,8 @@ Roma`); what is not on the map in the year shown is greyed with its years,
       in one light, so that they stand as a set. The guessed temple is the known one,
       faint, on a podium as solid; its broken line is the map's for doubt. To change
       one, change the script and run `npm run icons`. They need 40 px or more.
-  - Italic is kept to short phrases. Tooltips and notes are upright: Garamond
+  - Italic is kept to short phrases. An event's panel has one, the line under its
+    title, as a place's has; its dates, names and lists are upright. Tooltips and notes are upright: Garamond
     italic thins out over a sentence, and light-on-dark type at 13 px breaks
     up as Garamond Regular does on the map (§7.4).
   - `/playground.html` shows the interface over screenshots of the three
@@ -1779,6 +1802,10 @@ map.setFocus('parthia') // bring a polity forward; null clears it
 const hit = await map.pick(clientX, clientY) // { place } | { territory }: the claim this year
 const all = await map.entries() // everything searchable, named for the year shown
 map.shows(ref, year) // whether a place or polity is on the map in a year
+map.flyToAll(points, { inset, closest }) // frame several points clear of the panels
+map.project(x, y, z) // a world point in the window, for what an app draws over the map
+map.placeBoxes() // where the town names stand, to keep clear of
+map.watchCamera(listen) // called when the view moves; returns how to stop
 map.onModel = (shown) => {} // the model of Rome (§7.7) has risen or sunk back
 ```
 

@@ -4,6 +4,9 @@
   kind: march
   names:
     - { text: Caesar's crossing to Epirus, lang: en, preferred: true }
+  summary: >-
+    Caesar slipped past Bibulus' fleet and landed seven legions in Epirus, carrying
+    the war to Pompey.
   from: { year: 48 BCE, month: 1, day: 4, calendar: roman-republican }
   to: { year: 48 BCE, month: 1, day: 5, calendar: roman-republican }
   partOf: [civil-war-49]
@@ -104,6 +107,9 @@
   kind: siege
   names:
     - { text: Siege of Dyrrachium, lang: en, preferred: true }
+  summary: >-
+    Caesar tried to wall in Pompey's camp. Pompey broke out, and Caesar withdrew to
+    Thessaly.
   from: 48 BCE
   partOf: [civil-war-49]
   after: [crossing-to-epirus]
@@ -210,6 +216,8 @@
   kind: battle
   names:
     - { text: Battle of Pharsalus, lang: en, preferred: true }
+  summary: >-
+    Caesar defeated Pompey's army in Thessaly, and Pompey fled to Egypt.
   from: { year: 48 BCE, month: 8, day: 9, calendar: roman-republican }
   partOf: [civil-war-49]
   after: [siege-of-dyrrachium]
@@ -395,6 +403,9 @@
   kind: death
   names:
     - { text: Death of Pompey, lang: en, preferred: true }
+  summary: >-
+    Pompey came to Egypt after his defeat and was stabbed to death in a small boat, on
+    the orders of Ptolemy XIII's court.
   from: 48 BCE
   partOf: [civil-war-49]
   after: [battle-of-pharsalus]

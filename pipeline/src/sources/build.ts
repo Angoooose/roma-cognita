@@ -153,6 +153,13 @@ const records: Cited[] = [
     from: year(l.from),
     to: year(l.to),
   })),
+  ...data.events.map((e) => ({
+    type: 'event',
+    name: preferred(e.names, e.id),
+    refs: refsOf(e),
+    from: year(e.from),
+    to: year(e.to),
+  })),
 ]
 
 // --- each work ----------------------------------------------------------------------

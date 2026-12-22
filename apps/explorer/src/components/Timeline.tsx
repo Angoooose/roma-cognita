@@ -1,10 +1,11 @@
 import { ChevronLeft, ChevronRight, MoveHorizontal, X } from 'lucide-react'
 import { Slider as SliderPrimitive } from 'radix-ui'
-import { type KeyboardEvent, type ReactNode, useEffect, useState } from 'react'
+import { type KeyboardEvent, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Compass } from '@/components/Compass.tsx'
 import { cn } from '@/lib/utils'
 import { formatYear } from '@/lib/year.ts'
+import { useEvents } from '@/eventsStore.ts'
 import { useExplorer } from '@/store.ts'
 
 /**
@@ -18,6 +19,8 @@ export function Timeline() {
   const year = useExplorer((s) => s.year)
   const goToYear = useExplorer((s) => s.goToYear)
   const span = map?.politics.window
+  const events = useEvents((s) => s.events)
+  const counts = useMemo(() => events?.counts(), [events])
 
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
@@ -36,8 +39,8 @@ export function Timeline() {
   if (!map || !span) return null
   return (
     // The compass stands to the year's right, the corner's last word.
-    <div className="fixed right-4 bottom-4 flex items-center gap-2">
-      <TimelinePanel year={year} span={span} onYear={goToYear} />
+    <div data-over-map className="fixed right-4 bottom-4 flex items-center gap-2">
+      <TimelinePanel year={year} span={span} onYear={goToYear} counts={counts} />
       <Compass map={map} />
     </div>
   )
@@ -59,11 +62,14 @@ export function TimelinePanel({
   year,
   span: [first, last],
   onYear,
+  counts,
   className,
 }: {
   year: number
   span: [number, number]
   onYear: (year: number) => void
+  /** How many events each year has, for the bars under the rule. */
+  counts?: Map<number, number>
   className?: string
 }) {
   const [open, setOpen] = useState(initialOpen)
@@ -90,7 +96,9 @@ export function TimelinePanel({
         style={{ width: open ? scaleWidth(first, last) : 0, opacity: open ? 1 : 0 }}
         aria-hidden={!open}
       >
-        {open && <Scale year={year} first={first} last={last} onYear={onYear} />}
+        {open && (
+          <Scale year={year} first={first} last={last} onYear={onYear} counts={counts} />
+        )}
       </div>
       <Tooltip>
         <TooltipTrigger asChild>
@@ -133,14 +141,17 @@ const LABEL_GAP = 22
 const INDEX = 'var(--gold)'
 /** Where the rule runs, from the top of the scale. */
 const RULE_Y = 11
+/** The width of a year's bar of events: a year's pitch, less a gap to the next. */
+const BAR = 2.6
 
 function Scale(props: {
   year: number
   first: number
   last: number
   onYear: (y: number) => void
+  counts?: Map<number, number>
 }) {
-  const { year, first, last, onYear } = props
+  const { year, first, last, onYear, counts } = props
   const at = (y: number) => `${((y - first) / (last - first)) * 100}%`
   // A fine tick every year, a longer one every five. The window's ends are numbered,
   // and the fives between them, or only the tens when fives would crowd; a round number
@@ -212,6 +223,20 @@ function Scale(props: {
                 )}
               </g>
             ))}
+            {/* A bar hangs under each year with events, longer where there are more. */}
+            {[...(counts ?? [])]
+              .filter(([y]) => first <= y && y <= last)
+              .map(([y, n]) => (
+                <rect
+                  key={y}
+                  x={at(y)}
+                  y={RULE_Y}
+                  width={BAR}
+                  height={Math.min(8.5, 2.5 + n * 0.75)}
+                  transform={`translate(${-BAR / 2} 0)`}
+                  className="fill-primary"
+                />
+              ))}
           </svg>
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb

@@ -559,6 +559,8 @@ export const EventSchema = z
     id: SlugSchema,
     kind: EventKindSchema,
     names: z.array(NameSchema).min(1),
+    /** What happened, in a sentence or two, for a reader who has never heard of it. */
+    summary: z.string().min(1).max(160),
     from: StartSchema,
     /** Left out, it ended when it began. */
     to: EndSchema.optional(),

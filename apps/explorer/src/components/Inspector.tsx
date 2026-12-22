@@ -6,18 +6,10 @@ import type {
   PlaceHit,
   PoliticalHit,
 } from '@roma-cognita/engine'
-import { ChevronRight, X } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { Fragment, type ReactNode, useEffect, useState } from 'react'
-import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { standing } from '@/lib/standing.ts'
 import { formatSpan } from '@/lib/year.ts'
@@ -43,6 +35,8 @@ import {
   useRomeFills,
 } from '@/components/Marks.tsx'
 import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
+import { HowItMoved } from '@/components/EventsColumn.tsx'
+import { Cite, Header } from '@/components/Panel.tsx'
 import { PersonLink } from '@/components/PersonLink.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
@@ -89,7 +83,7 @@ export function Inspector() {
 
   if (!inspected) return null
   return (
-    <Card className="fixed top-4 right-4 max-h-[calc(100vh-140px)] w-[300px] py-0">
+    <Card data-over-map className="pointer-events-auto min-h-0 w-full py-0">
       <ScrollArea>
         <div className="flex flex-col gap-4 py-(--card-spacing)">
           {inspected.kind === 'place' ? (
@@ -446,7 +440,8 @@ function PlaceChart({ hit }: { hit: PlaceHit }) {
 /**
  * A territory is two records, and the panel keeps them apart: the polity (what it was,
  * its years, its rulers) and its claim on the ground clicked, "Held here" (on what
- * footing, in which years, how sure the holding is). A province joined to DPRR's draws
+ * footing, in which years, how sure the holding is), with the events that began and
+ * ended it where they are recorded. A province joined to DPRR's draws
  * its years in lanes, who is in command in the year shown and the whole list of
  * governors, with "Held here" folded. The polity's own note and its sources come last,
  * folded.
@@ -493,6 +488,7 @@ function TerritoryBody({ hit, year, onClose }: BodyProps<PoliticalHit>) {
             </p>
           )}
         </div>
+        <HowItMoved claim={c} year={year} />
         {joined ? (
           <>
             <TerritoryChart hit={hit} />
@@ -835,23 +831,6 @@ function SourceRows({ sources }: { sources: CitedSource[] }) {
   )
 }
 
-/** A source's work, and the place in it after a comma. */
-function Cite({ s }: { s: CitedSource }) {
-  return (
-    <>
-      <Link href={s.id ? `/sources#${s.id}` : s.url}>{s.citation}</Link>
-      {s.locator && (
-        <>
-          ,{' '}
-          <span className="figures text-muted-foreground">
-            <Link href={s.passage}>{s.locator}</Link>
-          </span>
-        </>
-      )}
-    </>
-  )
-}
-
 const passageKey = (s: CitedSource) => `${s.citation}|${s.locator}|${s.quote}`
 
 /**
@@ -939,32 +918,5 @@ function Backed({ sources, children }: { sources: CitedSource[]; children: React
         </ScrollArea>
       </PopoverContent>
     </Popover>
-  )
-}
-
-function Header(props: { title: ReactNode; standing: ReactNode; onClose: () => void }) {
-  return (
-    <CardHeader>
-      <CardTitle>{props.title}</CardTitle>
-      <CardDescription className="italic">{props.standing}</CardDescription>
-      <CardAction>
-        <Button variant="ghost" size="icon-sm" aria-label="Close" onClick={props.onClose}>
-          <X />
-        </Button>
-      </CardAction>
-    </CardHeader>
-  )
-}
-
-/**
- * The work's entry, or the passage cited in it, opened in a new tab so the map keeps its
- * place; plain text when there is no link.
- */
-function Link({ href, children }: { href?: string; children: ReactNode }) {
-  if (!href) return children
-  return (
-    <a className="underline underline-offset-2" href={href} target="_blank" rel="noopener">
-      {children}
-    </a>
   )
 }

@@ -40,6 +40,7 @@ const BACKS: Record<string, string> = {
   place: 'towns and sites',
   feature: 'rivers, mountains and seas',
   landscape: 'coasts and lakes as they were',
+  event: 'battles, sieges and other events',
 }
 
 /** Below this many records an entry is set short, without plates. */

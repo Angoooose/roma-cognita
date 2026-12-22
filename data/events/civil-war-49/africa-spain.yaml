@@ -4,6 +4,9 @@
   kind: battle
   names:
     - { text: Battle of Ruspina, lang: en, preferred: true }
+  summary: >-
+    Labienus and Petreius caught Caesar's column in open country near Ruspina. He got
+    back to his camp; how badly he had fared depends on who tells it.
   from: { year: 46 BCE, month: 1, day: 4, calendar: roman-republican }
   partOf: [civil-war-49]
   where:
@@ -88,6 +91,9 @@
   kind: battle
   names:
     - { text: Battle of Thapsus, lang: en, preferred: true }
+  summary: >-
+    Caesar defeated Metellus Scipio and King Juba of Numidia and took their camps,
+    breaking the Pompeian army in Africa.
   from: { year: 46 BCE, month: 4, day: 6, calendar: roman-republican }
   partOf: [civil-war-49]
   after: [battle-of-ruspina]
@@ -217,6 +223,8 @@
   kind: death
   names:
     - { text: Death of Cato at Utica, lang: en, preferred: true }
+  summary: >-
+    Cato killed himself at Utica as Caesar approached, rather than accept his pardon.
   from: 46 BCE
   partOf: [civil-war-49]
   after: [battle-of-thapsus]
@@ -275,6 +283,9 @@
   kind: annexation
   names:
     - { text: Annexation of Numidia, lang: en, preferred: true }
+  summary: >-
+    Caesar made Juba's kingdom a province under Sallust, and gave the land of Juba's
+    ally Masinissa to Sittius and King Bocchus.
   from: 46 BCE
   partOf: [civil-war-49]
   after: [battle-of-thapsus]
@@ -361,6 +372,9 @@
   kind: battle
   names:
     - { text: Battle of Munda, lang: en, preferred: true }
+  summary: >-
+    Caesar won the last battle of the war against Pompey's son Gnaeus. Labienus and
+    Varus were killed in it.
   from: { year: 45 BCE, month: 3, day: 17, calendar: julian }
   partOf: [civil-war-49]
   after: [annexation-of-numidia]
@@ -516,6 +530,9 @@
   kind: death
   names:
     - { text: Death of Cn. Pompeius, lang: en, preferred: true }
+  summary: >-
+    Pompey's elder son was hunted down as he fled from Munda, and his head was shown
+    at Hispalis.
   from: 45 BCE
   partOf: [civil-war-49]
   after: [battle-of-munda]

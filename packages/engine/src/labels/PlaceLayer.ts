@@ -387,6 +387,29 @@ export class PlaceLayer {
     return out
   }
 
+  /**
+   * Screen boxes (CSS px, y up) of every marker and name shown, for what an app lays
+   * over the map to keep off them.
+   */
+  boxes(camera: THREE.PerspectiveCamera, w: number, h: number): Box[] {
+    const out: Box[] = []
+    const v = new THREE.Vector3()
+    for (const it of this.items.values()) {
+      if (it.target < 1) continue
+      this.at(it, v).project(camera)
+      if (v.z > 1) continue
+      const sx = ((v.x + 1) / 2) * w
+      const sy = ((v.y + 1) / 2) * h
+      const m = it.markerPx / 2
+      out.push([sx - m, sy - m, sx + m, sy + m])
+      const line = ([ox, oy]: [number, number], width: number, height: number) =>
+        out.push([sx + ox, sy + oy, sx + ox + width, sy + oy + height])
+      if (it.nameAt) line(it.nameAt, this.nameWidth(it), it.em * 0.72)
+      if (it.titleAt) line(it.titleAt, this.titleWidth(it), it.em * 0.6)
+    }
+    return out
+  }
+
   /** The place under a client position, if a visible marker or name is there. */
   pick(
     camera: THREE.PerspectiveCamera,

@@ -86,6 +86,7 @@ npm run fonts    -w pipeline
 npm run rome     -w pipeline   # the model of Rome
 npm run labels   -w pipeline
 npm run people   -w pipeline
+npm run events   -w pipeline   # battles, decrees, deaths
 npm run sources  -w pipeline   # the index of sources
 ```
 
