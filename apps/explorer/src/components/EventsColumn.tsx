@@ -1,7 +1,7 @@
 import type { ClaimRecord } from '@roma-cognita/engine'
 import type { EventEntry } from '@roma-cognita/schema'
 import { ChevronDown, ChevronLeft } from 'lucide-react'
-import { type ReactNode, useEffect, useMemo } from 'react'
+import { Fragment, type ReactNode, useEffect, useMemo } from 'react'
 import { SpotMark } from '@/components/EventPoint.tsx'
 import { Certainty, Fold, Section } from '@/components/Marks.tsx'
 import { Cite, Header } from '@/components/Panel.tsx'
@@ -98,7 +98,7 @@ function EventsBar({ events }: { events: Events }) {
                 <EventList events={background} year={year} />
               </Section>
             )}
-            {!list.length && !background.length && <NoneYet events={events} />}
+            {!list.length && !background.length && <NoneYet events={events} year={year} />}
           </div>
         </ScrollArea>
       )}
@@ -107,16 +107,28 @@ function EventsBar({ events }: { events: Events }) {
 }
 
 /** A year with nothing recorded says where there is something: silence is not peace. */
-function NoneYet({ events }: { events: Events }) {
+function NoneYet({ events, year }: { events: Events; year: number }) {
   const goToYear = useExplorer((s) => s.goToYear)
   const first = Math.min(...events.all.map((e) => e.from.year))
   const last = Math.max(...events.all.map((e) => e.to.year))
+  const before = Math.max(...events.all.map((e) => e.to.year).filter((y) => y < year))
+  const after = Math.min(...events.all.map((e) => e.from.year).filter((y) => y > year))
+  const nearest = [before, after].filter(Number.isFinite)
   return (
     <p className="text-pretty">
-      Events are recorded only for {formatSpan([first, last])} so far.{' '}
-      <button type="button" onClick={() => goToYear(first)} className={LINK}>
-        Go to {formatYear(first)}
-      </button>
+      {nearest.length > 1
+        ? 'No event is recorded for this year.'
+        : `Events are recorded only for ${formatSpan([first, last])} so far.`}{' '}
+      Go to{' '}
+      {nearest.map((y, i) => (
+        <Fragment key={y}>
+          {i > 0 && ' or '}
+          <button type="button" onClick={() => goToYear(y)} className={LINK}>
+            {formatYear(y)}
+          </button>
+        </Fragment>
+      ))}
+      .
     </p>
   )
 }
