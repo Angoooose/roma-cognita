@@ -801,6 +801,13 @@
       quote: >-
         reprPoint: [12.485144976363385, 41.89369334527293]
       supports: [location]
+    - source: jacobsen-2021
+      locator: 'pp. 71–72, fig. 5.6'
+      url: https://doi.org/10.1484/J.JUA.5.123676
+      quote: >-
+        the forum complex was not completed until after his death in 44 bc. Its
+        construction was finalized by Octavian
+      supports: [condition]
     - { source: osm-rome, locator: relation/1841081 }
     - { source: cicero-att, locator: '4.16.8' }
     - {
@@ -817,8 +824,9 @@
     "probably" in 51, during Caesar's absence in Gaul: the works began some time
     between 54 and 51. They are drawn from 54, the earliest, since a range would be
     drawn at its midpoint and leave the site empty after the houses end; the forum
-    stands from its dedication. The remains are of Trajan's rebuilding on
-    the same plan.
+    stands from its dedication, though Octavian finished it after Caesar's death and
+    enlarged the square to the south-east (Jacobsen et al. 2021). Most of the remains
+    are of Trajan's rebuilding and later.
 
 - id: aedes-veneris-genetricis
   kind: temple

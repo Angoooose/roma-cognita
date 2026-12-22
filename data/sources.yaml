@@ -1313,6 +1313,44 @@
     over the New Shops, with Quintilian 6.3.38 printed in full. The plans are left out of
     the online copy.
 
+- id: jacobsen-2021
+  kind: modern
+  citation: >-
+    J. K. Jacobsen, G. Murro, C. Parisi Presicce, R. Raja, S. G. Saxkjær and M. Vitti,
+    "High-Definition Urban Narratives from Central Rome: Virtual Reconstructions of the
+    Past and the New Caesar's Forum Excavations", Journal of Urban Archaeology 3 (2021)
+  url: https://doi.org/10.1484/J.JUA.5.123676
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: >-
+    Open access. Fig. 5.6 (p. 71) is a plan of the Forum of Caesar to scale: in black as
+    it was when Octavian finished it, in red the front portico of the original plan.
+    Pp. 71–72: begun in 54 BCE with a levelling of the slope, finished by Octavian, "who
+    also enlarged the square's original layout towards the south".
+
+- id: delfino-2014
+  kind: modern
+  citation: >-
+    A. Delfino, Forum Iulium: l'area del Foro di Cesare alla luce delle campagne di scavo
+    2005–2008. Le fasi arcaica, repubblicana e cesariano-augustea, BAR International
+    Series 2607 (Oxford, 2014)
+  usedBy: pipeline/src/rome/designs/forum.ts, pipeline/src/rome/ground.ts
+  note: >-
+    The excavations of 2005–2008: the forum's size as Caesar built it and after
+    Octavian's works, the levels of its square and of the ground round it, and its shops.
+
+- id: mercati-traiano-foro-cesare
+  kind: modern
+  citation: >-
+    Mercati di Traiano, Museo dei Fori Imperiali, "Sezione del Foro di Cesare" (Musei in
+    Comune, Rome)
+  url: https://www.mercatiditraiano.it/it/collezioni/percorsi_per_sale/sezione_del_foro_di_cesare
+  usedBy: pipeline/src/rome/designs/forum.ts, pipeline/src/rome/model.ts
+  note: >-
+    The museum's page on what it holds of the Forum of Caesar: the square paved in
+    travertine between porticoes of two aisles, and fragments of Caesar's own phase, of
+    the porticoes' order in Luna marble and of the pilasters before a niche at the head of
+    one.
+
 - id: grueber-1910
   kind: modern
   citation: >-

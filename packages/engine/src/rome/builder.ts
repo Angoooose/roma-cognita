@@ -39,7 +39,8 @@ export const ROOF = {
  * in courses (the Servian Wall, wall.ts); or a stuccoed wall whose courses each stand
  * back a little from the one under it, so they show through as lines (the Tabularium's
  * Forum face); or a house's garden, its beds and paths (`Builder.beds`); or a known
- * building's wall or podium, in the blocks of its stone (`BLOCKS`, `Builder.blocks`).
+ * building's wall or podium, in the blocks of its stone (`BLOCKS`, `Builder.blocks`); or a
+ * court's paving in slabs (`Frame.paved`), its surface coordinates metres across and along.
  */
 export const SKIN = {
   none: 0,
@@ -50,6 +51,7 @@ export const SKIN = {
   beds: 5,
   courses: 6,
   blocks: 7,
+  paving: 8,
 }
 
 /**

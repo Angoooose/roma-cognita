@@ -134,6 +134,13 @@ const STONE_OF: Record<
       why: 'rebuilt by Domitius Calvinus in 36 BCE "of solid blocks of white marble", its walls before of cappellaccio (Regia, pp. 441–442)',
     },
   ],
+  'forum-iulium': [
+    {
+      from: -53,
+      stone: 'marble',
+      why: "fragments of its porticoes' order, of the moment when, the Luna quarries open, 'l'uso del tradizionale tufo o travertino stuccato fu rimpiazzato da quello del marmo' (Mercati di Traiano, Sezione del Foro di Cesare)",
+    },
+  ],
   'aedes-veneris-genetricis': [
     {
       from: -100000,
@@ -3092,26 +3099,47 @@ export function orientedBox(r: Pt[]) {
 
 const round = (v: number, k = 10) => Math.round(v * k) / k
 
+/** Shops behind a design's porticoes: how deep, on which sides, and where down the right side they end. */
+interface Shops {
+  depth: number
+  sides: boolean[]
+  to?: number
+}
+
 /**
  * A design's footprint: its box, `size` across and along round `centre`, with the
- * shops behind its porticoes on the sides it has them (front, right, back, left).
+ * shops behind its porticoes on the sides it has them (front, right, back, left), and
+ * the open ground before its front (`approach`).
  */
 function footprint(d: Design, centre: Pt, size: Pt, axis: Pt) {
   const right: Pt = [axis[1], -axis[0]]
-  const shops = (d as { shops?: { depth: number; sides: boolean[] } }).shops
+  const shops = (d as { shops?: Shops }).shops
   const margin = [0, 1, 2, 3].map((i) => (shops?.sides[i] ? shops.depth : 0))
+  margin[0] += d.approach ?? 0
   const [du, dv] = [(margin[1] - margin[3]) / 2, (margin[0] - margin[2]) / 2]
   const [w, l] = [size[0] + margin[1] + margin[3], size[1] + margin[0] + margin[2]]
   const mid: Pt = [
     centre[0] + right[0] * du + axis[0] * dv,
     centre[1] + right[1] * du + axis[1] * dv,
   ]
-  return {
-    mid,
-    w,
-    l,
-    ring: rect(mid[0], mid[1], w, l, Math.atan2(axis[1], axis[0]) - Math.PI / 2),
+  let ring = rect(mid[0], mid[1], w, l, Math.atan2(axis[1], axis[0]) - Math.PI / 2)
+  if (shops?.to !== undefined && shops.sides[1]) {
+    // Shops down the right side that stop short of its front: a notch at that corner.
+    const [x, y, u1] = [size[0] / 2, size[1] / 2, size[0] / 2 + shops.depth]
+    ring = [
+      [-x - margin[3], -y - margin[2]],
+      [u1, -y - margin[2]],
+      [u1, shops.to],
+      [x, shops.to],
+      [x, y + margin[0]],
+      [-x - margin[3], y + margin[0]],
+      [-x - margin[3], -y - margin[2]],
+    ].map(([u, v]): Pt => [
+      centre[0] + right[0] * u + axis[0] * v,
+      centre[1] + right[1] * u + axis[1] * v,
+    ])
   }
+  return { mid, w, l, ring }
 }
 
 function rect(cx: number, cy: number, w: number, d: number, angle: number): Pt[] {

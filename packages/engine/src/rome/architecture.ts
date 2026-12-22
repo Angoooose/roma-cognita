@@ -198,6 +198,20 @@ export class Frame {
     this.sub(u, v, turn).box(-w / 2, w / 2, -d / 2, d / 2, z0, z1, col, top)
   }
 
+  /** A court's floor at z over u0–u1 × v0–v1, in slabs whose rows run along v (`SKIN.paving`). */
+  paved(u0: number, u1: number, v0: number, v1: number, z: number, col: THREE.Color) {
+    const look = this.b.look
+    this.b.look = SKIN.paving * 10
+    this.skinQuad(
+      [u0, v0, z, u0, v0, 0],
+      [u1, v0, z, u1, v0, 0],
+      [u1, v1, z, u1, v1, 0],
+      [u0, v1, z, u0, v1, 0],
+      col,
+    )
+    this.b.look = look
+  }
+
   /** An upright drum or frustum of `sides`, radius r0 at z0 to r1 at z1, capped. */
   drum(
     u: number,
@@ -1482,6 +1496,15 @@ export function tholos(
   )
 }
 
+/** How high a portico's entablature is over columns `h` high. */
+export const porticoEaves = (h: number) => Math.max(0.8, h * 0.18)
+/**
+ * How high the wall behind a portico `depth` deep with columns `h` high stands, so that
+ * its lean-to roof, lying on the wall, falls to the colonnade at about ten degrees.
+ */
+export const porticoWall = (h: number, depth: number) =>
+  h + 0.4 + porticoEaves(h) + (depth + 1.4) * 0.18
+
 /**
  * A court surrounded by porticoes: `w` × `l`, its colonnades `depth` deep and `h`
  * high facing in, a back wall round the outside; `sides` says which sides have one
@@ -1503,15 +1526,6 @@ export function quadriporticus(
     wall?: number
     spacing?: number
     seed?: number
-    /** The sides with no portico closed by the precinct's wall, with a gateway this wide in the middle of the front (none: left open). */
-    gate?: number
-    /**
-     * Where the side porticoes end, this far from the back: level with the front of a
-     * temple standing at the back, behind them only the precinct's wall.
-     */
-    heads?: number
-    /** The sides whose portico is roofed by what stands behind it instead (shops on a hillside). */
-    roofless?: boolean[]
     /**
      * While it is being built (works.ts): dates each part before it is built — the
      * court's paving, and for side `i` its enclosure wall, its colonnade's floor, its
@@ -1527,7 +1541,7 @@ export function quadriporticus(
 ) {
   const { depth, h, order, face, shade } = opts
   const sides = opts.sides ?? [true, true, true, true]
-  const wall = opts.wall ?? h + 1.4
+  const wall = opts.wall ?? porticoWall(h, depth)
   const at = opts.stage ?? (() => {})
   at('court', -1, 0, 0.25)
   if (opts.court !== null)
@@ -1542,39 +1556,20 @@ export function quadriporticus(
     [F.sub(-w / 2, 0, Math.PI / 2), l],
   ]
   frames.forEach(([S, len], i) => {
-    if (!sides[i]) {
-      if (opts.gate === undefined) return
-      // The enclosure wall, and its gateway: an opening under a lintel, framed by
-      // pilasters, up the wall's full height.
-      const a = -len / 2
-      const b = len / 2
-      if (i !== 0) {
-        at('wall', i, 0, wall)
-        S.box(a, b, -0.9, 0, -S.deep, wall, shade)
-        return
-      }
-      const g = opts.gate / 2
-      at('wall', i, 0, wall + 0.6)
-      S.box(a, -g, -0.9, 0, -S.deep, wall, shade)
-      S.box(g, b, -0.9, 0, -S.deep, wall, shade)
-      S.box(-g - 0.1, g + 0.1, -0.9, 0, h * 0.75, wall, shade)
-      for (const u of [-g, g]) S.box(u - 0.7, u + 0.7, -1.2, 0.3, -S.deep, wall + 0.3, face)
-      S.box(-g - 0.8, g + 0.8, -1.25, 0.35, wall, wall + 0.6, face)
-      return
-    }
+    if (!sides[i]) return
     // In the side's frame the court is towards +v, the back wall at v = 0. The right
     // side runs from the back (-u) to the front, the left from the front to the back.
     at('wall', i, 0, wall)
-    S.box(-len / 2, len / 2, -0.9, 0, -S.deep, wall, shade)
-    const cut = opts.heads !== undefined && (i === 1 || i === 3) ? opts.heads : 0
-    const a = -len / 2 + (i === 1 ? cut : 0)
-    const b = len / 2 - (i === 3 ? cut : 0)
-    // Its columns are set in from an end where it meets another portico, not where it
-    // stops at its head.
-    const [inA, inB] = [i === 1 && cut, i === 3 && cut].map((open) => !open)
+    const [a, b] = [-len / 2, len / 2]
+    // Its columns are set in from an end where it meets another portico, not from an
+    // open one: `a` is the end towards the side before it, `b` towards the one after.
+    const [inA, inB] = [sides[(i + 1) % 4], sides[(i + 3) % 4]]
+    // The wall stands outside the court's line, so at such an end it runs on to the
+    // corner; its top is just under the tiles lying over it.
+    S.box(a - (inA ? 0.9 : 0), b + (inB ? 0.9 : 0), -0.9, 0, -S.deep, wall - 0.14, shade)
     at('floor', i, 0, 0.4)
     S.box(a, b, 0, depth, -0.2, 0.4, face)
-    const E = Math.max(0.8, h * 0.18)
+    const E = porticoEaves(h)
     at('colonnade', i, 0.4, h + 0.4 + E)
     const rows = opts.double ? [depth * 0.45, depth - D] : [depth - D]
     const ua = a + (inA ? depth - D : D)
@@ -1596,21 +1591,28 @@ export function quadriporticus(
       face,
       0.2,
     )
-    // A lean-to of tiles from the back wall down over the colonnade.
-    if (opts.roofless?.[i]) return
+    // A lean-to of tiles from the back wall down over the colonnade, mitred into the
+    // next one where they meet.
     const z0 = h + 0.4 + E
-    at('roof', i, z0, wall + 0.6)
+    at('roof', i, z0, wall + 0.1)
     const look = S.b.look
     S.b.look = SKIN.roof * 10 + (opts.seed ?? 0.3) * 0.9
-    const run = depth + 0.3
+    const run = depth + 1.4
+    const [ra, rb] = [a - (inA ? 1.1 : 0.2), b + (inB ? 1.1 : 0.2)]
+    const [ea, eb] = [inA ? ra + run : ra, inB ? rb - run : rb]
     S.skinQuad(
-      [a, -0.2, wall + 0.6, 0, 0, run],
-      [b, -0.2, wall + 0.6, b - a, 0, run],
-      [b, depth + 0.3, z0, b - a, run, run],
-      [a, depth + 0.3, z0, 0, run, run],
+      [ra, -1.1, wall + 0.1, 0, 0, run],
+      [rb, -1.1, wall + 0.1, rb - ra, 0, run],
+      [eb, depth + 0.3, z0, eb - ra, run, run],
+      [ea, depth + 0.3, z0, ea - ra, run, run],
       C.roofTemple,
     )
     S.b.look = look
+    for (const [u, meets] of [
+      [a, inA],
+      [b, inB],
+    ] as const)
+      if (!meets) S.tri([u, 0, z0], [u, depth, z0], [u, 0, wall], shade)
   })
 }
 

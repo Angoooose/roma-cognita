@@ -63,6 +63,8 @@ interface Placing {
      */
     street?: [boolean, boolean, boolean, boolean]
   }
+  /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
+  approach?: number
   /** How much of it stands while it is being built, as a share of its height. */
   progress?: number
   /**

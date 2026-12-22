@@ -6,6 +6,8 @@ import {
   type Order,
   PART,
   type Storey,
+  porticoEaves,
+  porticoWall,
   quadriporticus,
   type Temple,
   temple,
@@ -868,7 +870,363 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
 }
 
 /**
- * A court inside porticoes: a forum, or a porticus round temples or a garden. The
+ * The Forum of Caesar: a long square with double porticoes down its sides and across
+ * its front, shops cut into the hill behind the right-hand one, and at its back a
+ * temple (its own record) standing half out of it between two blocks, each hollowed by
+ * a niche at a portico's head. All distances are metres on its own axes, `v` from the
+ * middle of its site.
+ */
+interface Forum {
+  /** Column height and order; the porticoes' depth, from their outer wall to their colonnade. */
+  h: number
+  order: Order
+  depth: number
+  /** Between columns along the colonnades; along the row inside them, twice as far. */
+  spacing: number
+  /** The blocks either side of the temple: how deep, how far apart, and their niches' radius. */
+  heads: { depth: number; apart: number; niche: number }
+  /**
+   * The front portico: where its colonnade, its middle row and its outer line stand
+   * along `v`; its outer line a wall with a gateway this wide, or open, a row of piers
+   * over steps.
+   */
+  front: { rows: [number, number, number]; gate?: number }
+  /** The shops: how deep, on which sides (front, right, back, left), and where along `v` they end. */
+  shops: { depth: number; sides: boolean[]; to: number }
+  /** Where along `v` the founder's equestrian statue stands. */
+  statue: number
+}
+
+/** How steeply its lean-to roofs rise, metres in each metre. */
+const FORUM_PITCH = 0.18
+
+const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
+  const P = PORTICUS_WORKS
+  const { W, stage } = staging(F, P)
+  const D = Frame.diameter(d.h, d.order)
+  const E = porticoEaves(d.h)
+  const wall = PART.tufaGrey
+  const [court, floor] = [0.25, 0.85]
+  const back = -l / 2
+  const heads = back + d.heads.depth
+  const near = d.heads.apart / 2
+  const [row0, row1, row2] = d.front.rows
+  const open = d.front.gate === undefined
+  // Across: the colonnade's line, the outer wall's face; and the eaves over the colonnade.
+  const U = w / 2 - d.depth
+  const eave = floor + d.h + E
+  const lip = D * 0.9
+  const top = (c: number) => eave + (c + lip) * FORUM_PITCH
+  const T = 0.9
+  const H = top(d.depth)
+  // The walls stop just under the tiles that lie over them.
+  const Hw = top(d.depth - T)
+  // The front portico's outer edge, and the side ones' end under its roof.
+  const end = row2 + (open ? lip : T)
+  const ridge = (row0 - lip + end) / 2
+  const tread = 0.45
+
+  // The square, and the porticoes' floors three steps over it.
+  stage(P.base, [0, floor])
+  F.box(
+    -w / 2 + 0.1,
+    w / 2 - 0.1,
+    back + 0.1,
+    end - 0.1,
+    -F.deep,
+    court - 0.01,
+    wall,
+    PART.earth,
+  )
+  stage(P.facing)
+  F.paved(-U, U, back, row0, court, C.travertine)
+  stage(P.base, [0, floor])
+  for (let k = 0; k < 3; k++) {
+    const z = floor - ((floor - court) * k) / 3
+    const o = lip + tread * k
+    for (const s of [-1, 1])
+      F.box(
+        Math.min(s * (U - o), s * (w / 2 - T / 2)),
+        Math.max(s * (U - o), s * (w / 2 - T / 2)),
+        heads,
+        end,
+        court,
+        z,
+        face,
+      )
+    F.box(-U + lip, U - lip, row0 - o, end, court, z, face)
+    if (open) F.box(-w / 2, w / 2, row2, end + tread * k, -F.deep, z, face)
+  }
+
+  // The outer walls, of peperino; in the shops' side an arch to each shop, its imposts
+  // of travertine, and a window over it.
+  stage(P.walls, [0, H])
+  const shopSide = d.shops.sides[1]
+  // Where the front stands open its roof falls outward past the ridge, and they with it.
+  for (const u of [-w / 2, w / 2 - T]) {
+    F.box(u, u + T, back, open ? ridge : end, -F.deep, Hw, wall)
+    if (open) F.box(u, u + T, ridge, end, -F.deep, eave, wall)
+  }
+  const bay = d.spacing * 2
+  const shops = Math.floor((d.shops.to - heads) / bay)
+  const inner = F.sub(w / 2 - T, 0, -Math.PI / 2)
+  if (shopSide)
+    for (let k = 0; k < shops; k++) {
+      // In the wall's own frame: across is along the portico, forward is into it.
+      const u = heads + bay * (k + 0.5)
+      const [r, spring] = [bay * 0.31, floor + 3.2]
+      const arch: number[][] = [
+        [u + r, 0.04, floor],
+        ...Array.from({ length: 9 }, (_, i) => {
+          const a = (Math.PI * i) / 8
+          return [u + Math.cos(a) * r, 0.04, spring + Math.sin(a) * r]
+        }),
+        [u - r, 0.04, floor],
+      ]
+      for (let i = 1; i + 1 < arch.length; i++)
+        inner.tri(arch[0], arch[i], arch[i + 1], PART.dark)
+      for (const s of [-1, 1])
+        inner.box(
+          u + s * r - 0.45 + s * 0.4,
+          u + s * r + 0.45 + s * 0.4,
+          0,
+          0.12,
+          spring - 0.35,
+          spring,
+          C.travertine,
+        )
+      inner.quad(
+        [u - 0.6, 0.04, spring + r + 1],
+        [u + 0.6, 0.04, spring + r + 1],
+        [u + 0.6, 0.04, spring + r + 2.2],
+        [u - 0.6, 0.04, spring + r + 2.2],
+        PART.dark,
+      )
+    }
+
+  // The blocks at the porticoes' heads, each round a niche behind two pillars, and the
+  // walls from them to the temple's flanks.
+  for (const s of [-1, 1]) {
+    const mid = s * (w / 2 - d.depth / 2)
+    const [a, b] = [s * near, s * (w / 2 - T)].sort((x, y) => x - y)
+    const R = d.heads.niche
+    const crown = floor + d.h * 0.86
+    const round = Array.from({ length: 13 }, (_, i): Pt => {
+      const t = (Math.PI * i) / 12
+      return [mid + Math.cos(t) * R, heads - Math.sin(t) * R]
+    })
+    stage(P.walls, [0, eave])
+    F.prism(
+      [[b, heads], [b, back], [a, back], [a, heads], ...round.reverse()],
+      -F.deep,
+      crown,
+      wall,
+    )
+    F.box(a, b, back, heads, crown, eave, wall, wall, true)
+    F.prism(round, court, floor, face)
+    stage(P.upper, [floor, crown])
+    for (const o of [-1, 1])
+      F.box(
+        mid + o * 2 - D * 0.45,
+        mid + o * 2 + D * 0.45,
+        heads - D * 0.45,
+        heads + D * 0.45,
+        floor,
+        crown,
+        face,
+      )
+    stage(P.walls, [0, eave])
+    const [c, e] = [s * near * 0.6, s * near].sort((x, y) => x - y)
+    F.box(c, e, back, back + T, -F.deep, eave, wall)
+  }
+
+  // The front's outer line: a wall with its gateway, or piers open to the street.
+  if (!open) {
+    const g = d.front.gate! / 2
+    stage(P.walls, [0, H])
+    F.box(-w / 2, -g, row2, row2 + T, -F.deep, Hw, wall)
+    F.box(g, w / 2, row2, row2 + T, -F.deep, Hw, wall)
+    F.box(-g, g, row2, row2 + T, d.h * 0.75, Hw, wall, wall, true)
+    F.box(-g, g, row2, row2 + T + 1, -F.deep, court, face)
+    for (const u of [-g, g])
+      F.box(u - 0.5, u + 0.5, row2 - 0.2, row2 + T + 0.2, -F.deep, d.h * 0.75, face)
+    F.box(
+      -g - 0.7,
+      g + 0.7,
+      row2 - 0.3,
+      row2 + T + 0.3,
+      d.h * 0.75,
+      d.h * 0.75 + 0.7,
+      face,
+      face,
+      true,
+    )
+  }
+
+  // The columns: closely along the square, twice as far apart in the row inside, of
+  // the front's outer line piers.
+  stage(P.upper, [floor, eave])
+  const rowOf = (
+    p: Pt,
+    q: Pt,
+    gap: number,
+    put: (u: number, v: number) => void,
+    skip = 0,
+  ) => {
+    const n = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / gap))
+    for (let k = skip; k <= n; k++)
+      put(p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n)
+  }
+  const column = (u: number, v: number) => F.column(u, v, D, floor, d.h, d.order, face)
+  const M = w / 2 - d.depth * 0.52
+  for (const s of [-1, 1]) {
+    rowOf([s * U, row0], [s * U, heads + D], d.spacing, column)
+    rowOf([s * M, row1], [s * M, heads + bay], bay, column)
+  }
+  rowOf([-U + d.spacing, row0], [U - d.spacing, row0], d.spacing, column)
+  rowOf([-M + bay, row1], [M - bay, row1], bay, column)
+  if (open)
+    rowOf([-w / 2 + 1, row2], [w / 2 - 1, row2], d.spacing * 1.13, (u, v) => {
+      F.box(
+        u - D * 0.45,
+        u + D * 0.45,
+        v - D * 0.45,
+        v + D * 0.45,
+        floor,
+        floor + d.h,
+        face,
+      )
+    })
+  const half = D * 0.6
+  for (const s of [-1, 1])
+    F.entablature(
+      s * U - half,
+      s * U + half,
+      heads - 0.2,
+      row0 + half,
+      floor + d.h,
+      E,
+      face,
+      0.2,
+    )
+  F.entablature(-U - half, U + half, row0 - half, row0 + half, floor + d.h, E, face, 0.2)
+  if (open)
+    F.entablature(-w / 2, w / 2, row2 - half, row2 + half, floor + d.h, E, face, 0.2)
+
+  // The roofs: down the sides a lean-to from the outer wall, on the shops' side from
+  // the hill's edge over the shops; across the front a lean-to from its wall, or a
+  // roof with a ridge when it stands open.
+  const lean = (at: (a: number, c: number) => Pt, a0: number, a1: number, c1: number) => {
+    const look = F.b.look
+    F.b.look = SKIN.roof * 10 + 0.7 * 0.9
+    const run = c1 + lip + 0.3
+    const pt = (a: number, c: number) => [...at(a, c), top(c) + 0.12, a - a0, c1 - c, run]
+    F.skinQuad(pt(a0, c1), pt(a1, c1), pt(a1, -lip - 0.3), pt(a0, -lip - 0.3), C.roofTemple)
+    F.b.look = look
+  }
+  stage(P.roof, [eave, H])
+  const under = open ? ridge : end
+  for (const s of [-1, 1]) {
+    const side = (a: number, c: number): Pt => [s * (U + c), a]
+    const deep = s > 0 && shopSide
+    lean(side, back - 0.2, under, d.depth + (deep ? 0 : 0.3))
+    if (deep) lean(side, heads - 0.2, d.shops.to + 0.2, d.depth + d.shops.depth + 0.3)
+    // The end over the block at its head, closed under the roof.
+    F.tri(
+      [...side(back, -lip), eave],
+      [...side(back, d.depth), eave],
+      [...side(back, d.depth), H],
+      wall,
+    )
+  }
+  if (open) {
+    // From its ridge down to the square and to the street, closed at its ends.
+    const look = F.b.look
+    F.b.look = SKIN.roof * 10 + 0.7 * 0.9
+    const [x, z] = [w / 2 + 0.2, eave + 0.12 - 0.3 * FORUM_PITCH]
+    for (const v of [row0 - lip - 0.3, end + 0.3]) {
+      const run = Math.abs(v - ridge)
+      F.skinQuad(
+        [-x, ridge, H + 0.12, 0, 0, run],
+        [x, ridge, H + 0.12, 2 * x, 0, run],
+        [x, v, z, 2 * x, run, run],
+        [-x, v, z, 0, run, run],
+        C.roofTemple,
+      )
+    }
+    F.b.look = look
+    for (const u of [-w / 2, w / 2])
+      F.tri([u, ridge, eave], [u, end, eave], [u, ridge, H], wall)
+  } else {
+    lean((a, c) => [a, row0 + c], -w / 2 - 0.2, w / 2 + 0.2, end - row0 + 0.2)
+    for (const s of [-1, 1])
+      F.tri(
+        [(s * w) / 2, row0 - lip, eave],
+        [(s * w) / 2, end, eave],
+        [(s * w) / 2, end, H],
+        wall,
+      )
+  }
+
+  // The shops behind the right-hand portico, their upper storey's windows over the
+  // street on the hill behind them.
+  if (shopSide) {
+    const x = w / 2 + d.shops.depth
+    const Z = top(d.depth + d.shops.depth)
+    stage(P.walls, [0, Z])
+    F.box(w / 2, x, heads, d.shops.to, -F.deep, H, wall, null)
+    F.quad([x, heads, H], [x, d.shops.to, H], [x, d.shops.to, Z], [x, heads, Z], wall)
+    for (const v of [heads, d.shops.to]) F.tri([w / 2, v, H], [x, v, H], [x, v, Z], wall)
+    for (let k = 0; k < shops; k++) {
+      const v = heads + bay * (k + 0.5)
+      F.quad(
+        [x + 0.04, v - 0.6, Z - 3],
+        [x + 0.04, v + 0.6, Z - 3],
+        [x + 0.04, v + 0.6, Z - 1.4],
+        [x + 0.04, v - 0.6, Z - 1.4],
+        PART.dark,
+      )
+    }
+  }
+
+  // The founder on his horse, on its base.
+  stage(P.finish)
+  const S = F.sub(0, d.statue)
+  S.box(-1.7, 1.7, -2.9, 2.9, 0, court + 0.35, face)
+  S.box(-1.4, 1.4, -2.6, 2.6, 0, 2.5, face)
+  S.box(-1.6, 1.6, -2.8, 2.8, 2.5, 2.8, face, face, true)
+  rider(S, 2.8, 1.9, PART.bronze)
+
+  if (!W) return
+  site(
+    F,
+    {
+      ground: [-w / 2 - 1.5, w / 2 + 1.5, back - 1.5, end + 1.5],
+      footings: [
+        [-w / 2, -w / 2 + 1.4, back, end],
+        [w / 2 - 1.4, w / 2, back, end],
+        [-w / 2, w / 2, end - 1.4, end],
+      ],
+      spoil: [0, 0],
+      scaffolds: [
+        {
+          faces: ringFaces([-w / 2, w / 2, back, end], 1.2, [false, true, true, false]),
+          z0: 0,
+          top: H + 1.2,
+          share: [P.base[0], P.upper[1]],
+          end: P.facing[0],
+        },
+      ],
+      crane: { foot: [-U + 7, 0], spread: [0, 1], head: [-U - d.depth * 0.4, 0, H + 3] },
+      yard: { at: [-12, 12, row0 - 24, row0 - 14], drums: D, stone: face },
+      ruin: { at: [-U, U, heads, row0], z: 0, flanks: [] },
+    },
+    W,
+  )
+}
+
+/**
+ * A court inside porticoes: a porticus round temples or a garden. The
  * porticoes stand on the sides named (front, right, back, left), single or double;
  * the court is paved, or a garden of trees in rows.
  */
@@ -877,29 +1235,21 @@ interface Porticus {
   h: number
   order: Order
   sides?: [boolean, boolean, boolean, boolean]
-  /** The sides with no portico closed by the precinct's wall, with a gateway this wide in its front. */
-  gate?: number
-  /** The side porticoes ending this far from the back, level with the front of a temple there. */
-  heads?: number
   double?: boolean
   paving?: 'travertine' | 'tufa' | 'marble' | 'garden'
   /**
    * Shops behind the porticoes on the sides named, this deep: `h` high (the
-   * portico's wall, if not given); where they were cut into a hillside (`hillside`),
-   * under one roof with their portico, rising from its columns to `h` at the hill.
+   * portico's wall, if not given).
    */
   shops?: {
     depth: number
     sides: [boolean, boolean, boolean, boolean]
     h?: number
-    hillside?: boolean
   }
   /** A gateway in the middle of the front. */
   propylon?: { w: number; columns: number }
   /** Rows of trees in a garden court: how many rows, and their spacing. */
   groves?: { rows: number; spacing: number; kind: 'plane' | 'cypress' | 'oak' }
-  /** An equestrian statue in the middle of the court (Caesar's in his forum). */
-  statue?: boolean
 }
 
 const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) => {
@@ -916,79 +1266,7 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
         : d.paving === 'marble'
           ? face
           : C.travertine
-  /**
-   * Shops cut into the hillside behind side `i`'s portico, under one roof with it: one
-   * slope from the hill at the shops' back, `shops.h` high, down over the shops and the
-   * portico to its columns; beyond the portico's heads over the shops alone.
-   */
-  const hillside = (i: number) => {
-    const s = d.shops!.depth
-    const zb = d.shops!.h ?? d.h + 1.4
-    const zf = d.h + 0.4 + Math.max(0.8, d.h * 0.18)
-    const z = (c: number) => zf + ((zb - zf) * (c + d.depth)) / (s + d.depth)
-    // A point `along` the side and `c` out from the precinct's line.
-    const len = i % 2 ? l : w
-    const pt = (along: number, c: number): [number, number] =>
-      i === 0
-        ? [along, l / 2 + c]
-        : i === 1
-          ? [w / 2 + c, along]
-          : i === 2
-            ? [along, -l / 2 - c]
-            : [-w / 2 - c, along]
-    // Where the portico runs along it: all of it, or from its heads (towards the back,
-    // -v) to the front.
-    const porch = (d.sides ?? [true, true, true, true])[i]
-    const cut = porch && d.heads !== undefined && i % 2 ? d.heads : 0
-    const p0 = -len / 2 + cut
-    const [a0, a1] = [-len / 2, len / 2]
-    const zj = z(0)
-    stage(P.walls, [0, zj])
-    const [q0, q1] = [pt(a0, 0), pt(a1, s)]
-    F.box(
-      Math.min(q0[0], q1[0]),
-      Math.max(q0[0], q1[0]),
-      Math.min(q0[1], q1[1]),
-      Math.max(q0[1], q1[1]),
-      -F.deep,
-      zj,
-      shade,
-      null,
-    )
-    stage(P.roof, [zf, zb])
-    const look = F.b.look
-    F.b.look = SKIN.roof * 10 + 0.7 * 0.9
-    const run = s + d.depth
-    const slope = (b0: number, b1: number, c0: number) =>
-      F.skinQuad(
-        [...pt(b0, s + 0.3), zb, 0, 0, run],
-        [...pt(b1, s + 0.3), zb, b1 - b0, 0, run],
-        [...pt(b1, c0), z(c0), b1 - b0, s + 0.3 - c0, run],
-        [...pt(b0, c0), z(c0), 0, s + 0.3 - c0, run],
-        C.roofTemple,
-      )
-    if (porch) slope(p0, len / 2, -d.depth)
-    // Beyond the heads the shops' part alone, down to the precinct's wall.
-    if (p0 > a0) slope(a0, p0, 0)
-    F.b.look = look
-    // The ends closed under the roof: the shops' from their walls' top, the portico's
-    // from the precinct's wall.
-    const wall = d.h + 1.4
-    for (const a of [a0, a1]) {
-      F.tri([...pt(a, 0), zj], [...pt(a, s), zj], [...pt(a, s), zb], shade)
-      const open = porch && (a === a1 || p0 === a0)
-      if (open)
-        F.skinQuad(
-          [...pt(a, -d.depth), wall],
-          [...pt(a, 0), wall],
-          [...pt(a, 0), zj],
-          [...pt(a, -d.depth), z(-d.depth)],
-          shade,
-        )
-    }
-  }
   quadriporticus(F, w, l, {
-    roofless: [0, 1, 2, 3].map((i) => !!d.shops?.hillside && !!d.shops.sides[i]),
     depth: d.depth,
     h: d.h,
     order: d.order,
@@ -996,8 +1274,6 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
     shade,
     court,
     sides: d.sides,
-    gate: d.gate,
-    heads: d.heads,
     double: d.double,
     seed: 0.4,
     stage: W
@@ -1015,7 +1291,7 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
   })
   if (d.shops) {
     const s = d.shops.depth
-    const H = d.shops.h ?? d.h + 1.4
+    const H = d.shops.h ?? porticoWall(d.h, d.depth)
     const edges: [number, number, number, number][] = [
       [-w / 2, w / 2, l / 2, l / 2 + s],
       [w / 2, w / 2 + s, -l / 2, l / 2],
@@ -1024,7 +1300,6 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
     ]
     edges.forEach(([u0, u1, v0, v1], i) => {
       if (!d.shops!.sides[i]) return
-      if (d.shops!.hillside) return hillside(i)
       stage(P.walls, [0, H])
       F.box(u0, u1, v0, v1, -F.deep, H, shade, null)
       if (W) {
@@ -1065,11 +1340,6 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
       gable: face,
     })
   }
-  if (d.statue) {
-    stage(P.finish)
-    F.box(-1.4, 1.4, -2.6, 2.6, 0, 2.4, face)
-    rider(F, 2.4, 1.9, PART.bronze)
-  }
   if (d.groves) {
     // Planted once the court is laid out.
     stage(P.facing)
@@ -1084,7 +1354,7 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
   if (!W) return
   // The site: the court is the yard, the crane stands in it leaning over the back
   // colonnade, and the scaffold stands round the outside of the walls.
-  const wallTop = d.h + 1.4
+  const wallTop = porticoWall(d.h, d.depth)
   const sides = d.sides ?? [true, true, true, true]
   const inner: Rect = [-w / 2 + d.depth, w / 2 - d.depth, -l / 2 + d.depth, l / 2 - d.depth]
   site(
@@ -3361,7 +3631,7 @@ const BUILD: Record<string, Build<never>> = {
   tholos: (F, d, w, _l, face, shade) => tholos(F, d as Tholos, w / 2, face, shade),
   basilica,
   curia,
-  forum: porticus,
+  forum,
   porticus,
   theatre,
   circus,

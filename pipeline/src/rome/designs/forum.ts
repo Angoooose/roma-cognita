@@ -215,39 +215,41 @@ export const DESIGNS_FORUM: Record<string, Design> = {
   },
   'forum-iulium': {
     model: 'forum',
-    // OpenStreetMap's outline is the excavated area, the south-west half and the
-    // Trajanic Basilica Argentaria beyond it; the north-east half is under the Via dei
-    // Fori Imperiali. So it is placed on the temple's axis (the temple's centre, from
-    // its surveyed outline), its south-east end in line with the Curia's.
-    at: [12.48484, 41.89416],
-    atLocal: [0, -56],
-    size: [76, 160],
-    bearing: 131,
+    // Placed by its temple's centre, and turned as the surveyed walls of the forum, the
+    // temple and the Curia all run (OpenStreetMap): so placed, its right-hand wall
+    // meets the Curia's back and its front is in line with the Curia's side, as on the
+    // excavators' plan. Its site reaches back to the walls beside the temple, which
+    // stands half behind it, cut into the saddle.
+    at: [12.484847, 41.894161],
+    atLocal: [0, -72.8],
+    size: [76, 143],
+    bearing: 140,
     // Cut into the Arx behind the shops and into the saddle behind the temple; on the
     // Subura and Argiletum sides built on ground near its level (Delfino 2014).
     level: 14.5,
     cut: { sides: [false, true, true, false], h: 12 },
-    depth: 13,
-    h: 9,
+    depth: 13.5,
+    h: 8,
     order: 'corinthian',
-    double: true,
-    // Porticoes down the long sides, ending level with the temple's front.
-    sides: [false, true, false, true],
-    heads: 42,
-    // The south-east end, towards the Argiletum, closed by the precinct's wall with its
-    // entrance: whether a portico stood there, perhaps Augustan, is not known (DAR).
-    gate: 12,
-    // In two storeys, their backs cut into the hill, under one roof with the portico
-    // rising to the top of the retaining wall behind them (`cut`, and its coping).
-    shops: { depth: 10, sides: [false, true, false, false], h: 12.7, hillside: true },
-    paving: 'travertine',
-    statue: true,
-    why: 'About 160 by 76 m overall, "136,7 x 75,9 m" as Caesar built it and 20 m longer after Octavian\'s works, which joined its south-east end to the Curia (Delfino, Forum Iulium, 2014, III.3.4.2; P&A, Forum Iulium, pp. 225–227, has the square "about 115 metres long and 30 wide" from before the excavations). Double porticoes "non inferiore ai 13 m" deep down its long sides, ending level with the temple\'s front, apses between their heads and the podium drawn as the precinct\'s wall; shops behind the south-west portico, in two storeys (Delfino), cut into the Arx under a peperino wall "12 m high" (P&A), under one roof with the portico; the temple at the north-west end on the axis, facing south-east down it. The square paved at "14.50 m s.l.m." falling to 14.35: cut into the Arx on the south-west and into the saddle to the Quirinal on the north-west, while on the Subura and Argiletum sides the foundations stood from 14 m, their tops above ground (Delfino, III.3.3–4). The north-east half is under the Via dei Fori Imperiali, drawn as the south-west. The south-east end drawn as the precinct\'s wall with a gateway; an Augustan colonnade stood there towards the Argiletum (Delfino; DAR). Caesar\'s equestrian statue stood in the middle (Pliny, NH 8.155). Dedicated unfinished in 46 BCE, completed by Octavian (RG 20.3).',
+    spacing: 2.74,
+    heads: { depth: 10.8, apart: 43.4, niche: 4.7 },
+    // Caesar's front portico, against the precinct's wall.
+    front: { rows: [33.6, 40.2, 47.3], gate: 5 },
+    shops: { depth: 10, sides: [false, true, false, false], to: 45.5 },
+    statue: -10,
+    // The Argiletum before its entrance.
+    approach: 7,
+    // Octavian's, further out, open to the Argiletum beside the new Curia.
+    phases: [{ from: -28, front: { rows: [55.9, 62.6, 69.3] } }],
+    why: 'Laid out on the excavators\' plan of the forum "as it was, when Octavian finished its construction" and of its "original plan" (Jacobsen et al. 2021, fig. 5.6), measured by its scale: 76 m wide and 160 m long with the temple\'s apse, "136,7 x 75,9 m" as Caesar built it (Delfino, Forum Iulium, 2014, III.3.4.2). Double porticoes on three sides, 13.5 m deep, three steps over the square, their front columns about 2.7 m apart and the row inside at twice that; at the head of each side portico a niche behind two pillars; the temple standing half out of the back between them. Caesar\'s front portico stood against a wall; Octavian enlarged the square to the south-east, with a portico open to the street through a row of piers and joined to the Curia. When is not recorded: drawn from 29 BCE, when the Curia was dedicated (Dio 51.22). The square was "pavimentata in lastre di travertino", and the porticoes\' order was of Luna marble (Mercati di Traiano, Sezione del Foro di Cesare). Behind the south-west portico, through "a row of peperino arches", were the shops, in two storeys (Delfino), cut into the Arx, with the enclosure wall "12 metres high" (P&A, Forum Iulium, p. 227); their real depth varied from about 2 to 20 m and is drawn as 10. The square lay at "14.50 m s.l.m." (Delfino, III.3.3–4). Caesar\'s statue on his horse stood here (P&A, p. 226); where in the square is not known. Not known: the height of the columns, the roofs, the gateway in Caesar\'s front wall and the windows over the shops, which are guesses. Not drawn: two small niches beside the temple, and the fountain of the Appiades before it, which only later writers mention.',
   },
   'aedes-veneris-genetricis': {
     model: 'temple',
     size: [30, 36.5],
-    bearing: 131,
+    bearing: 140,
+    // Its back half stood in a cut in the saddle, on the forum's level.
+    level: 14.5,
+    cut: { sides: [false, true, true, true], h: 12 },
     plan: 'sine-postico',
     front: 8,
     flank: 8,

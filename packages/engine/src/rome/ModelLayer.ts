@@ -49,6 +49,7 @@ import {
   plateMask,
   reliefWash,
   setLanes,
+  SLAB,
 } from './shading.ts'
 import { C, LEVELS, STONE } from './builder.ts'
 import {
@@ -1412,7 +1413,7 @@ function stonePaint(surface: F) {
  * houses' (`wallPaint`). `height` is metres over its ground.
  */
 function blocksPaint(surface: F, kind: F, height: F) {
-  const on = surface.greaterThan(6.5)
+  const on = surface.greaterThan(6.5).and(surface.lessThan(7.5))
   const n = attribute('normal', 'vec3')
   const along = positionGeometry.y.mul(n.x).sub(positionGeometry.x.mul(n.y))
   const px = max(fwidth(along), fwidth(height)).max(0.005)
@@ -1459,6 +1460,32 @@ function blocksPaint(surface: F, kind: F, height: F) {
     .add(tone.mul(lines))
     .mul(float(1).sub(joint.mul(lines).mul(of(0.11, 0.15, 0.22, 0.3))))
     .mul(weather)
+}
+
+/**
+ * A court's paving (`SKIN.paving`): slabs in rows along it, each row's joints staggered
+ * and each slab a shade apart, as the Forum's square is drawn (shading.ts `SLAB`); past
+ * where a row is a few pixels wide, one stone. The slabs' size is illustrative.
+ */
+function pavingPaint(across: F, along: F) {
+  const px = max(fwidth(across), fwidth(along)).max(0.005)
+  const row = floor(across.div(SLAB.row))
+  const at = along.add(fract(row.mul(0.618)).mul(SLAB.length)).div(SLAB.length)
+  const inRow = across.sub(row.mul(SLAB.row))
+  const inSlab = fract(at).mul(SLAB.length)
+  const w = px.mul(0.5).max(0.03)
+  const joint = float(1).sub(
+    band(inRow, w, float(SLAB.row).sub(w), px).mul(
+      band(inSlab, w, float(SLAB.length).sub(w), px),
+    ),
+  )
+  const close = float(1).sub(smoothstep(SLAB.row / 8, SLAB.row / 4, px))
+  const tone = hash(row.mul(131).add(floor(at).mul(17)).abs())
+    .sub(0.5)
+    .mul(0.07)
+  return float(1)
+    .add(tone.mul(close))
+    .mul(float(1).sub(joint.mul(close).mul(0.14)))
 }
 
 /** A garden's earth, its low hedges, its plants light and dark, and its paths. */
@@ -1831,7 +1858,13 @@ function material(occlusion: Occlusion, viewM: F) {
     surface.greaterThan(5.5),
     select(
       surface.greaterThan(6.5),
-      vec3(blocksPaint(surface, kind, built)),
+      vec3(
+        select(
+          surface.greaterThan(7.5),
+          pavingPaint(skin.y, skin.z),
+          blocksPaint(surface, kind, built),
+        ),
+      ),
       vec3(coursesPaint(ground.add(built))),
     ),
     select(

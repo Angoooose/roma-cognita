@@ -140,7 +140,7 @@ const TRACK = new THREE.Color('#CDBE9C')
  * The Forum's slabs, metres: in rows along its length, each row's joints staggered.
  * Their size is illustrative, not a survey's.
  */
-const SLAB = { row: 1.5, length: 3 }
+export const SLAB = { row: 1.5, length: 3 }
 /**
  * The paved streets and roads: basalt, as the censors of 174 BCE had the city's
  * streets paved (Livy 41.27.5, "vias sternendas silice in urbe"), and the Via Appia
