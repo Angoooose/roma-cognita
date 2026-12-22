@@ -65,3 +65,129 @@
   note: >-
     The senate's side, named for its general as Velleius names it. Drawn to the end of
     the war in Spain, though Sextus Pompeius fought on.
+
+- id: senate
+  names:
+    - { text: "Senate's side", lang: en, preferred: true }
+  from: 44 BCE
+  to: 43 BCE
+  sources:
+    - source: livy-per
+      locator: '118'
+      quote: >-
+        Marc Antony besieged Decimus Brutus at Modena , and the envoys sent by the Senate to negotiate peace were unsuccessful, so the Roman people accepted the military dress
+      supports: []
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        enrolling me in its order in the consulship of Gaius Pansa and Aulus Hirtius
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Drawn for the war round Mutina, when the senate, its consuls and the young Caesar acted together against Antony. It ended when Caesar joined Antony and Lepidus.
+
+- id: republicans
+  names:
+    - { text: 'Republicans', lang: en, preferred: true }
+  from: 44 BCE
+  to: 42 BCE
+  sources:
+    - source: velleius
+      locator: '2.72.1'
+      quote: >-
+        This was the end reserved by fortune for the party of Marcus Brutus
+      supports: [to]
+    - source: livy-per
+      locator: '124'
+      quote: >-
+        At Philippi , Gaius Caesar and Marc Antony fought against Brutus and Cassius
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The name is the usual modern one for the party of Brutus and Cassius, from the murder of Caesar to Philippi. The sources speak of the party of Brutus, or of the assassins.
+
+- id: triumvirs
+  names:
+    - { text: 'Triumvirs', lang: en, preferred: true }
+  from: 43 BCE
+  to: 42 BCE
+  sources:
+    - source: livy-per
+      locator: '120'
+      quote: >-
+        For five years, they were to be triumvirs for the restoration of the republic
+      supports: [from]
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Antony, Lepidus and the young Caesar, drawn while they fought on one side: from their agreement in 43 to Philippi. The office itself went on.
+
+- id: octavians
+  names:
+    - { text: "Octavian's side", lang: en, preferred: true }
+  from: 44 BCE
+  to: 30 BCE
+  sources:
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        on my own responsibility and at my own expense I raised an army
+      supports: [from]
+    - source: cassius-dio
+      locator: '51.19.6'
+      quote: >-
+        The day on which Alexandria had been captured they declared a lucky day
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The sources call him Caesar and his side the Caesarian party. He is Octavian here to tell him from the dictator.
+
+- id: antonians
+  names:
+    - { text: "Antony's side", lang: en, preferred: true }
+  from: 44 BCE
+  to: 30 BCE
+  sources:
+    - source: livy-per
+      locator: '117'
+      quote: >-
+        The Fourth and the Martian legions indeed transferred their loyalty from Antony to Caesar
+      supports: [from]
+    - source: cassius-dio
+      locator: '51.19.6'
+      quote: >-
+        The day on which Alexandria had been captured they declared a lucky day
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Drawn from his breach with the young Caesar in 44 to the fall of Alexandria.
+
+- id: sextians
+  names:
+    - { text: "Sextus Pompeius' side", lang: en, preferred: true }
+  from: 43 BCE
+  to: 35 BCE
+  sources:
+    - source: velleius
+      locator: '2.73.3'
+      quote: >-
+        Seizing Sicily , as we have said, and admitting into his army slaves and runaways, he had raised his legions
+      supports: []
+    - source: livy-per
+      locator: '131'
+      quote: >-
+        Although Sextus Pompeius had put himself under the protection of Marc Antony , he prepared for war against him in Asia , but was surprised and executed by his deputies
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    From his command of the fleet in 43 to his death in Asia.

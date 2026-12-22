@@ -956,3 +956,327 @@
   review: draft
   note: >-
     Chief of the Lemovices.
+
+- id: octavian
+  names:
+    - { text: Octavian, preferred: true }
+  dprr: 2597
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2597 }
+  confidence: certain
+  review: draft
+
+- id: lepidus
+  names:
+    - { text: M. Aemilius Lepidus, preferred: true }
+  dprr: 2341
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2341 }
+  confidence: certain
+  review: draft
+
+- id: m-brutus
+  names:
+    - { text: M. Iunius Brutus, preferred: true }
+  dprr: 2459
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2459 }
+  confidence: certain
+  review: draft
+
+- id: c-cassius
+  names:
+    - { text: C. Cassius Longinus, preferred: true }
+  dprr: 2458
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2458 }
+  confidence: certain
+  review: draft
+
+- id: p-dolabella
+  names:
+    - { text: P. Cornelius Dolabella, preferred: true }
+  dprr: 2515
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2515 }
+  confidence: certain
+  review: draft
+
+- id: a-hirtius
+  names:
+    - { text: A. Hirtius, preferred: true }
+  dprr: 2449
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2449 }
+  confidence: certain
+  review: draft
+
+- id: c-pansa
+  names:
+    - { text: C. Vibius Pansa, preferred: true }
+  dprr: 2495
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2495 }
+  confidence: certain
+  review: draft
+
+- id: l-plancus
+  names:
+    - { text: L. Munatius Plancus, preferred: true }
+  dprr: 2450
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2450 }
+  confidence: certain
+  review: draft
+
+- id: c-pollio
+  names:
+    - { text: C. Asinius Pollio, preferred: true }
+  dprr: 2553
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2553 }
+  confidence: certain
+  review: draft
+
+- id: c-antonius
+  names:
+    - { text: C. Antonius, preferred: true }
+  dprr: 2497
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2497 }
+  confidence: certain
+  review: draft
+
+- id: l-antonius
+  names:
+    - { text: L. Antonius, preferred: true }
+  dprr: 2523
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2523 }
+  confidence: certain
+  review: draft
+
+- id: fulvia
+  names:
+    - { text: Fulvia, preferred: true }
+  dprr: 3893
+  sources:
+    - { source: wikidata-dprr, locator: P6863 3893 }
+  confidence: certain
+  review: draft
+
+- id: agrippa
+  names:
+    - { text: M. Vipsanius Agrippa, preferred: true }
+  dprr: 2808
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2808 }
+  confidence: certain
+  review: draft
+
+- id: maecenas
+  names:
+    - { text: C. Maecenas, preferred: true }
+  dprr: 4438
+  sources:
+    - { source: wikidata-dprr, locator: P6863 4438 }
+  confidence: certain
+  review: draft
+
+- id: t-statilius-taurus
+  names:
+    - { text: T. Statilius Taurus, preferred: true }
+  dprr: 2822
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2822 }
+  confidence: certain
+  review: draft
+
+- id: q-salvidienus-rufus
+  names:
+    - { text: Q. Salvidienus Rufus, preferred: true }
+  dprr: 2788
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2788 }
+  confidence: certain
+  review: draft
+
+- id: p-ventidius
+  names:
+    - { text: P. Ventidius, preferred: true }
+  dprr: 2638
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2638 }
+  confidence: certain
+  review: draft
+
+- id: c-sosius
+  names:
+    - { text: C. Sosius, preferred: true }
+  dprr: 2840
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2840 }
+  confidence: certain
+  review: draft
+
+- id: p-canidius-crassus
+  names:
+    - { text: P. Canidius Crassus, preferred: true }
+  dprr: 2741
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2741 }
+  confidence: certain
+  review: draft
+
+- id: m-crassus
+  names:
+    - { text: M. Licinius Crassus, preferred: true }
+  dprr: 2860
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2860 }
+  confidence: certain
+  review: draft
+
+- id: octavia
+  names:
+    - { text: Octavia, preferred: true }
+  dprr: 3909
+  sources:
+    - { source: wikidata-dprr, locator: P6863 3909 }
+  confidence: certain
+  review: draft
+
+- id: q-labienus
+  names:
+    - { text: Q. Labienus, preferred: true }
+  dprr: 2777
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2777 }
+  confidence: certain
+  review: draft
+
+- id: l-decidius-saxa
+  names:
+    - { text: L. Decidius Saxa, preferred: true }
+  dprr: 2679
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2679 }
+  confidence: certain
+  review: draft
+
+- id: l-staius-murcus
+  names:
+    - { text: L. Staius Murcus, preferred: true }
+  dprr: 2588
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2588 }
+  confidence: certain
+  review: draft
+
+- id: cn-domitius-ahenobarbus
+  names:
+    - { text: Cn. Domitius Ahenobarbus, preferred: true }
+  dprr: 2699
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2699 }
+  confidence: certain
+  review: draft
+
+- id: c-calvisius-sabinus
+  names:
+    - { text: C. Calvisius Sabinus, preferred: true }
+  dprr: 2584
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2584 }
+  confidence: certain
+  review: draft
+
+- id: l-cornificius
+  names:
+    - { text: L. Cornificius, preferred: true }
+  dprr: 2717
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2717 }
+  confidence: certain
+  review: draft
+
+- id: q-cornificius
+  names:
+    - { text: Q. Cornificius, preferred: true }
+  dprr: 2573
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2573 }
+  confidence: certain
+  review: draft
+
+- id: l-pinarius-scarpus
+  names:
+    - { text: L. Pinarius Scarpus, preferred: true }
+  dprr: 2795
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2795 }
+  confidence: certain
+  review: draft
+
+- id: c-norbanus-flaccus
+  names:
+    - { text: C. Norbanus Flaccus, preferred: true }
+  dprr: 2713
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2713 }
+  confidence: certain
+  review: draft
+
+- id: q-pedius
+  names:
+    - { text: Q. Pedius, preferred: true }
+  dprr: 2370
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2370 }
+  confidence: certain
+  review: draft
+
+- id: l-tillius-cimber
+  names:
+    - { text: L. Tillius Cimber, preferred: true }
+  dprr: 2634
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2634 }
+  confidence: certain
+  review: draft
+
+- id: p-servilius-casca
+  names:
+    - { text: P. Servilius Casca, preferred: true }
+  dprr: 2720
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2720 }
+  confidence: certain
+  review: draft
+
+- id: l-arruntius
+  names:
+    - { text: L. Arruntius, preferred: true }
+  dprr: 2918
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2918 }
+  confidence: certain
+  review: draft
+
+- id: l-autronius-paetus
+  names:
+    - { text: L. Autronius Paetus, preferred: true }
+  dprr: 2905
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2905 }
+  confidence: certain
+  review: draft
+
+- id: c-furnius
+  names:
+    - { text: C. Furnius, preferred: true }
+  dprr: 2521
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2521 }
+  confidence: certain
+  review: draft
