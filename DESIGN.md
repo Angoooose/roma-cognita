@@ -1101,7 +1101,7 @@ What is known and what is generated are kept apart in the data too:
       plans unknown.
   - **The ground between the houses** (`shading.ts`): trodden earth, varying only a
     little so it stays quieter than the houses, with thin grass where nobody walks.
-    The generated lanes are worn along it, pale and packed (`lanes.ts`, from the
+    The generated lanes are worn along it, pale and packed, with darker dirt along the walls and browner yards behind, so that they can be followed between the houses (`lanes.ts`, from the
     lines in model.json), where houses stand beside them. A
     house's garden (`Builder.beds`) is beds edged by a low hedge between paths, set
     with shrubs as the garden of the house of the Vettii was (Mau 1902). How either

@@ -128,11 +128,11 @@ export function setLanes({ data, x0, y0, nx, ny }: LaneField) {
 }
 
 /** The trodden ground of the walled city. */
-const EARTH = new THREE.Color('#BCAB88')
+const EARTH = new THREE.Color('#B59D78')
 /** That ground packed hard along a lane, swept and trodden to dust, lying damp, and where grass has come up in it. */
-const LANE = new THREE.Color('#C9B997')
-const DUST = new THREE.Color('#CBBC9A')
-const DAMP = new THREE.Color('#98835F')
+const LANE = new THREE.Color('#E2CFAE')
+const DUST = new THREE.Color('#D3BF9D')
+const DAMP = new THREE.Color('#87704F')
 const TUFTS = new THREE.Color('#8B8E5C')
 /** A road of trodden earth, paler than the worn ground it crosses. */
 const TRACK = new THREE.Color('#CDBE9C')
@@ -342,7 +342,7 @@ function planOver(
     .sub(smoothstep(-24, 8, city))
     .mul(float(1).sub(groundStanding(mx, my)))
   out.assign(
-    mix(out, rgb(EARTH).mul(lit), walled.mul(0.7).mul(planUniforms.meshShown).mul(plate)),
+    mix(out, rgb(EARTH).mul(lit), walled.mul(0.8).mul(planUniforms.meshShown).mul(plate)),
   )
   const ex = vec2(mx.sub(planUniforms.plateOrigin.x), my.sub(planUniforms.plateOrigin.y))
   const near = float(1).sub(smoothstep(1.2, 3, css(pxM)))
@@ -523,8 +523,9 @@ function planOver(
  * The walled city's trodden earth at `at`, metres from the plate's corner. The lanes
  * (`lane`, metres from the middle of the nearest) are packed hard, pale and even, most
  * of all down the middle, and the edges of the paved streets are dusty (`past`, metres
- * from the paving). Off them it varies only a little, damp here and dry there, with
- * thin grass where nobody walks: the ground under a city, quieter than its houses. How
+ * from the paving). Along the walls either side it is darker, and off them, in the
+ * yards, it varies only a little, damp here and dry there, with thin grass where nobody
+ * walks: the ground under a city, quieter than its houses. How
  * it lies is illustrative. Each size of roughness goes as it gets too fine to draw at
  * `mpp`, metres per CSS pixel.
  */
@@ -533,19 +534,22 @@ function troddenEarth(at: THREE.Node<'vec2'>, past: F, lane: F, mpp: F) {
     seededNoise(at.div(across), seed).mul(
       float(1).sub(smoothstep(across * 0.25, across * 0.7, mpp)),
     )
-  const packed = float(1).sub(smoothstep(1.4, 2.6, lane))
+  const packed = float(1).sub(smoothstep(1.4, 2.5, lane))
   const lie = rough(9, 31).mul(0.6).add(rough(3.1, 32).mul(0.6)).toVar()
-  const earth = mix(rgb(EARTH), rgb(DAMP), smoothstep(-0.1, 0.5, lie).mul(0.22)).toVar()
+  const earth = mix(rgb(EARTH), rgb(DAMP), smoothstep(-0.1, 0.5, lie).mul(0.35)).toVar()
   const dusty = float(1).sub(smoothstep(0, 4, past))
   earth.assign(mix(earth, rgb(DUST), dusty.mul(0.4)))
   const unwalked = smoothstep(6, 11, min(lane, past))
   const tufts = smoothstep(0, 0.45, rough(7, 33).mul(0.7).add(rough(1.7, 34).mul(0.6)))
   earth.assign(mix(earth, rgb(TUFTS), tufts.mul(unwalked).mul(0.28)))
+  // Along the feet of the walls, where nobody treads, lies what is swept aside.
+  const swept = smoothstep(1.6, 2.6, lane).mul(float(1).sub(smoothstep(2.8, 4.5, lane)))
+  earth.assign(mix(earth, rgb(DAMP), swept.mul(0.3)))
   const grit = float(1).add(rough(1.1, 35).mul(0.05)).add(rough(0.4, 37).mul(0.06))
   const middle = float(1)
     .sub(smoothstep(0, 1.6, lane))
     .mul(0.04)
-  earth.assign(mix(earth, rgb(LANE).mul(middle.add(1)), packed.mul(0.8)))
+  earth.assign(mix(earth, rgb(LANE).mul(middle.add(1)), packed.mul(0.9)))
   return earth.mul(grit)
 }
 
