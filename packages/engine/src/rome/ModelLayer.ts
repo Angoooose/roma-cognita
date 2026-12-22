@@ -1704,7 +1704,10 @@ function material(occlusion: Occlusion, viewM: F) {
   const unfinished = y.greaterThanEqual(years.z).and(y.lessThanEqual(years.w))
   // What a face is painted with (`SKIN`, below).
   const skin = attribute('skin', 'vec4')
-  const surface = floor(skin.x.div(10))
+  // Nudged up: interpolated across a face, a whole number can come out a hair under
+  // itself, and floor to the surface before it.
+  const look = skin.x.add(1e-3)
+  const surface = floor(look.div(10))
   // Not standing this year: sunk well under the ground, where the terrain hides it.
   const sink = select(stands, float(0), float(40))
   mat.positionNode = vec3(
@@ -1750,7 +1753,7 @@ function material(occlusion: Occlusion, viewM: F) {
   const open = occlusion.at(positionWorld.x, positionWorld.y, over)
   mat.aoNode = open
   // The houses' walls and roofs, painted (`SKIN`).
-  const rest = skin.x.sub(surface.mul(10))
+  const rest = look.sub(surface.mul(10))
   const kind = floor(rest)
   const seed = fract(rest).div(0.9)
   const paint = select(

@@ -145,6 +145,11 @@ interface Monument {
   design?: Design
 }
 
+/** What a building was faced with, from each year: stucco until the first on record. */
+export function stonesOf(recorded: Monument['stone'] = []) {
+  return [{ from: ALWAYS[0], stone: 'stucco' as Stone }, ...recorded]
+}
+
 /** The model from model.json, as parsed (`meta`), and model.bin (`bin`). */
 export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   const f = new Float32Array(bin)
@@ -158,7 +163,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // each form of its design, each standing for its own years; each span of works or
   // fire within them as itself (`raise`).
   for (const m of meta.monuments as Monument[]) {
-    const stones = m.stone ?? [{ from: ALWAYS[0], stone: 'stucco' as Stone }]
+    const stones = stonesOf(m.stone)
     const cuts = [
       ...new Set([
         m.years[0],
@@ -170,7 +175,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       .sort((a, c) => a - c)
     cuts.forEach((from, i) => {
       const to = Math.min(m.years[1], (cuts[i + 1] ?? ALWAYS[1] + 1) - 1)
-      const stone = stones.filter((s) => s.from <= from).pop() ?? stones[0]
+      const stone = stones.filter((s) => s.from <= from).pop()!
       b.face = STONE[stone.stone].face
       b.shade = STONE[stone.stone].shade
       b.level = guessedIn(m.design, from) ? LEVEL.guessed : LEVEL.known
