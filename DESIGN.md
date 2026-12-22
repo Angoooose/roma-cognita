@@ -1021,7 +1021,12 @@ is generated are kept apart:
       them (Vitti 2010; de Caprariis 1992). Houses stand only where they are attested:
       the Pallacinae (Cicero, Pro Roscio 18), the site of Caesar's theatre until he
       cleared it in 44 (Cassius Dio 43.49.3), and by the Porta Flumentana (Livy 35.21).
-      Each is laid out as the city inside the wall is, one or two storeys high along crooked lanes, and grows outward from the city's side (`QUARTERS` in model.ts); the lanes and houses are generated, and none stands for a known street. No grid of streets is drawn: none is attested before the late-Augustan city.
+      When they first stood there is not recorded, so those of 133 BCE in the
+      Pallacinae and on the theatre's site are our inference. Each is laid out as
+      the city inside the wall is, one or two storeys high along crooked lanes, and
+      grows outward from the city's side (`QUARTERS` in model.ts); the lanes and
+      houses are generated, and none stands for a known street. No grid of streets
+      is drawn: none is attested before the late-Augustan city.
     - North of that the Campus is open turf from the Via Flaminia to the river: "a meadow
       for horses and the most suitable drill-field for the youth", where a crop was
       once thrown into the river as accursed (Dionysius 5.13.2–3), so no fields. That
