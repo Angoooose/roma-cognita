@@ -466,9 +466,8 @@ export class ModelLayer {
         attributes: {
           position: new THREE.Float32BufferAttribute(s.position, 3),
           normal: new THREE.Float32BufferAttribute(s.normal, 3),
-          corner: new THREE.Float32BufferAttribute(s.corner, 3),
+          corner: new THREE.Float32BufferAttribute(s.corner, 4),
           leaf: new THREE.Float32BufferAttribute(s.leaf, 3),
-          part: new THREE.Float32BufferAttribute(s.part, 1),
         },
       }
     })
@@ -1375,8 +1374,8 @@ function treeMaterial(
   const form = attribute('treeForm', 'vec4')
   const tint = attribute('treeTint', 'vec4')
   const years = attribute('treeYears', 'vec4')
-  const corner = attribute('corner', 'vec3')
-  const part = attribute('part', 'float')
+  const corner = attribute('corner', 'vec4').xyz
+  const part = attribute('corner', 'vec4').w
   const [wide, tall, middle, trunk] = [form.x, form.y, form.z, form.w]
   const y = modelUniforms.year
   // The country's trees grow up out of the ground with the fields they stand in

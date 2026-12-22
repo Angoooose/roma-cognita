@@ -141,8 +141,9 @@ export const PART = { crown: 0, wood: 1, leaves: 2 }
  * The shape at a level of detail: 0 close in, 1 further out, 2 from afar. A corner is at
  * `position`, in the crown's half-widths and half-heights from its middle (wood: its
  * height as a share of the crown's middle's), and off that by `corner`, in the trunk's
- * half-widths (wood) or the leaves' size. `leaf` is where it is on its sprig of leaves,
- * and that sprig's own number; `part` what it is.
+ * half-widths (wood) or the leaves' size; `corner`'s fourth number is what it is a
+ * `PART` of. `leaf` is where it is on its sprig of leaves, and that sprig's own number.
+ * With each tree's own numbers they make eight attributes, as many as WebGPU draws from.
  */
 export function treeShape(level: 0 | 1 | 2) {
   const rand = mulberry32(41)
@@ -150,15 +151,13 @@ export function treeShape(level: 0 | 1 | 2) {
   const normal: number[] = []
   const corner: number[] = []
   const leaf: number[] = []
-  const part: number[] = []
   const index: number[] = []
   const put = (p: V, n: V, c: V, l: V, kind: number) => {
     position.push(...p)
     normal.push(...n)
-    corner.push(...c)
+    corner.push(...c, kind)
     leaf.push(...l)
-    part.push(kind)
-    return part.length - 1
+    return corner.length / 4 - 1
   }
 
   // The crown swells into boughs: how far out it reaches in a direction.
@@ -183,7 +182,7 @@ export function treeShape(level: 0 | 1 | 2) {
     index.push(seen.get(k)!)
   }
   ball.dispose()
-  const built = () => ({ position, normal, corner, leaf, part, index })
+  const built = () => ({ position, normal, corner, leaf, index })
   if (level === 2) return built()
 
   // The trunk, and close in three limbs from it up into the crown.

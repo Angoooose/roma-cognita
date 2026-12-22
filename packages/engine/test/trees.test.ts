@@ -46,10 +46,16 @@ it('sorts trees into tiles, each in one, with the parts of a tile making it up',
 it('builds each level of detail with fewer faces than the one closer in', () => {
   const n = ([0, 1, 2] as const).map((l) => {
     const s = treeShape(l)
-    expect(Math.max(...s.index)).toBeLessThan(s.part.length)
+    expect(Math.max(...s.index)).toBeLessThan(s.position.length / 3)
     expect(s.position.every(Number.isFinite)).toBe(true)
     return s.index.length / 3
   })
   expect(n[0]).toBeGreaterThan(n[1])
   expect(n[1]).toBeGreaterThan(n[2])
+})
+
+it('keeps to the eight vertex buffers WebGPU promises', () => {
+  // Each attribute is a buffer of its own; a tree's own numbers are four a buffer.
+  const { index: _, ...attributes } = treeShape(0)
+  expect(Object.keys(attributes).length + TREE_FLOATS / 4).toBeLessThanOrEqual(8)
 })
