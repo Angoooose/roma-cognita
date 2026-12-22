@@ -304,9 +304,18 @@ export class Builder {
 
   /**
    * One triangle; points are [x, y, z above base], and the normal is its own. `base`
-   * is the ground under all three, or under each (a long wall on sloping ground).
+   * is the ground under all three, or under each (a long wall on sloping ground). A
+   * rounded surface gives each point its own normal in `normals` (statues.ts), turned
+   * the way the triangle winds.
    */
-  tri(a: number[], b: number[], c: number[], base: number | number[], col: THREE.Color) {
+  tri(
+    a: number[],
+    b: number[],
+    c: number[],
+    base: number | number[],
+    col: THREE.Color,
+    normals?: number[][],
+  ) {
     const ux = b[0] - a[0]
     const uy = b[1] - a[1]
     const uz = b[2] - a[2]
@@ -344,9 +353,10 @@ export class Builder {
       Y[years + k * 4 + 2] = d[2]
       Y[years + k * 4 + 3] = d[3]
       const N = this.normal.a
-      N[nrm + k * 3] = nx
-      N[nrm + k * 3 + 1] = ny
-      N[nrm + k * 3 + 2] = nz
+      const own = normals?.[k]
+      N[nrm + k * 3] = own ? own[0] : nx
+      N[nrm + k * 3 + 1] = own ? own[1] : ny
+      N[nrm + k * 3 + 2] = own ? own[2] : nz
       const C3 = this.colour.a
       C3[col3 + k * 3] = col.r
       C3[col3 + k * 3 + 1] = col.g

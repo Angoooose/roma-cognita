@@ -162,6 +162,8 @@ const paledNear = (level: F) => paled(level).mul(float(1).sub(modelUniforms.over
 
 /** How far round a monument's point its marker looks for the top of its building, metres. */
 const ANCHOR_REACH_M = 6
+/** How far over it a marker hangs, metres, so it does not cover a statue it names. */
+const ANCHOR_CLEAR_M = 1.5
 
 /**
  * How much the model overshadows itself, for its soft shading: a grid over the city
@@ -805,7 +807,7 @@ export class ModelLayer {
     if (!this.ground || !this.occlusion) return null
     return {
       ground: this.ground(x, y),
-      lift: this.occlusion.topNear(x, y, ANCHOR_REACH_M, own),
+      lift: this.occlusion.topNear(x, y, ANCHOR_REACH_M, own) + ANCHOR_CLEAR_M,
     }
   }
 

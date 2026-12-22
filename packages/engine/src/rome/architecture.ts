@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { BARE_TUFA, type Builder, C, type Pt, SKIN } from './builder.ts'
+import { draped, quadriga } from './statues.ts'
 import { TREE } from './trees.ts'
 import {
   beam,
@@ -1148,9 +1149,9 @@ export function temple(
   }
   stage(S.finish)
   if (t.quadriga) {
-    // A chariot of four on the front apex: the horses' block and the driver.
-    F.box(-2.2, 2.2, ef - 1.8, ef + 0.2, apex, apex + 1.8, PART.bronze)
-    F.box(-0.7, 0.7, ef - 2.4, ef - 1.2, apex, apex + 3.4, PART.bronze)
+    // A chariot of four on the front apex, on a block over the ridge.
+    F.box(-1.7, 1.7, ef - 4, ef - 0.1, apex - 1.2, apex + 0.15, face)
+    quadriga(F.sub(0, ef - 2.1), apex + 0.15, 1.5, PART.bronze)
   }
   stage(S.facing)
   if (t.altar) {
@@ -1293,36 +1294,6 @@ export interface Tholos {
   statue?: number
   /** Whether ornaments stand up round its eaves, one over each column. */
   antefixes?: boolean
-}
-
-/**
- * A draped figure standing at (u, v) on z, `h` high, facing +v: a long sceptre
- * upright in its left hand and an offering dish held out in its right.
- */
-function drapedFigure(
-  F: Frame,
-  u: number,
-  v: number,
-  z: number,
-  h: number,
-  col: THREE.Color,
-) {
-  const at = (x: number, y: number, k: number) => [u + x * h, v + y * h, z + k * h]
-  const part = (r0: number, r1: number, z0: number, z1: number, n = 8) =>
-    F.drum(u, v, r0 * h, r1 * h, z + z0 * h, z + z1 * h, n, col)
-  // The skirts, the body to the shoulders, the neck and the head.
-  part(0.17, 0.115, 0, 0.52)
-  part(0.115, 0.15, 0.52, 0.78)
-  part(0.15, 0.05, 0.78, 0.85)
-  part(0.055, 0.075, 0.85, 0.92)
-  part(0.075, 0.04, 0.92, 1)
-  // Seen from in front its right hand is on the left.
-  beam(F, at(-0.13, 0, 0.77), at(-0.22, 0.1, 0.6), 0.07 * h, col)
-  beam(F, at(-0.22, 0.1, 0.6), at(-0.27, 0.24, 0.62), 0.06 * h, col)
-  F.drum(u - 0.28 * h, v + 0.27 * h, 0.05 * h, 0.08 * h, z + 0.62 * h, z + 0.65 * h, 8, col)
-  beam(F, at(0.13, 0, 0.77), at(0.27, 0.05, 0.72), 0.07 * h, col)
-  beam(F, at(0.27, 0.05, 0.72), at(0.29, 0.08, 0.86), 0.06 * h, col)
-  beam(F, at(0.29, 0.1, 0), at(0.29, 0.1, 1.12), 0.028 * h, col)
 }
 
 export function tholos(
@@ -1474,7 +1445,7 @@ export function tholos(
   stage(S.finish)
   if (t.statue) {
     F.drum(0, 0, 0.75, 0.6, apex - 0.35, apex + 0.3, 12, face)
-    drapedFigure(F, 0, 0, apex + 0.3, t.statue, face)
+    draped(F, 0, 0, apex + 0.3, t.statue, face, 'sceptre')
   } else F.drum(0, 0, 0.5, 0.2, apex - 0.2, apex + 1, 6, face)
   if (t.antefixes)
     for (let k = 0; k < t.columns; k++) {

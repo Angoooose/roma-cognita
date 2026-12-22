@@ -13,7 +13,16 @@ import {
   tholos,
 } from './architecture.ts'
 import { type Builder, C, type Pt, SKIN, STONE } from './builder.ts'
-import { beak, horse, rider, spearman, togatus } from './statues.ts'
+import {
+  beak,
+  draped,
+  horse,
+  quadriga,
+  rider,
+  spearman,
+  togatus,
+  victory,
+} from './statues.ts'
 import {
   BASILICA_WORKS,
   beds,
@@ -805,8 +814,7 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
   })
   if (d.victory) {
     stage(S.finish)
-    F.drum(0, front, 0.9, 0.9, ridge - 0.2, ridge + 1.4, 8, PART.gilt)
-    F.box(-0.3, 0.3, front - 0.3, front + 0.3, ridge + 1.4, ridge + 3.4, PART.gilt)
+    victory(F, 0, front, ridge - 0.2, 3.6, PART.gilt)
   }
   // Three tall windows over the doors.
   stage(S.walls, [P, P + d.h])
@@ -1537,7 +1545,7 @@ const circus: Build<Design & Circus> = (F, d, w, l, face) => {
       })
     } else {
       F.drum(0, v, 0.5, 0.45, -0.3, 6, 8, face)
-      F.drum(0, v, 0.4, 0.3, 6, 7.8, 6, PART.bronze)
+      draped(F, 0, v, 6, 1.9, PART.bronze, 'wreath')
     }
   }
   const counter = (v: number, kind: 'eggs' | 'dolphins') => {
@@ -1611,7 +1619,7 @@ const mausoleum: Build<Design & Mausoleum> = (F, d, w, _l, face) => {
   F.drum(0, 0, r, r, z - 1, z + 3, 24, face)
   if (d.statue) {
     F.box(-1.5, 1.5, -1.5, 1.5, z + 3, z + 5, face)
-    F.drum(0, 0, 0.8, 0.6, z + 5, z + 5 + d.statue, 8, PART.bronze)
+    togatus(F, 0, 0, z + 5, d.statue, PART.bronze)
   }
   if (d.entrance) {
     F.quad(
@@ -1941,8 +1949,7 @@ const arch: Build<Design & Arch> = (F, d, w, l, face) => {
   F.box(-w / 2, w / 2, -l / 2, l / 2, d.h + 0.8, d.h + 0.8 + attic, face)
   if (d.quadriga) {
     const z = d.h + 0.8 + attic
-    F.box(-1.6, 1.6, -1.2, 1.2, z, z + 1.2, PART.bronze)
-    F.box(-0.6, 0.6, -0.4, 0.4, z + 1.2, z + 3, PART.bronze)
+    quadriga(F, z, 1.35, PART.bronze)
   }
 }
 
@@ -2617,7 +2624,7 @@ function arcRostra(F: Frame, d: Design & Rostra, arc: number, w: number, l: numb
 }
 
 /**
- * A small shrine: a round enclosure of a low balustrade with statues in it
+ * A small shrine: a round base with a railing and statues in it
  * (Cloacina's), a paved place with a railing and an altar (the Lacus Curtius), or a
  * basin of water sunk in the ground (Juturna's), a stone kerb round it.
  */
@@ -2636,9 +2643,24 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
   if (d.form === 'round') {
     const r = w / 2
     F.drum(0, 0, r, r, -0.5, 0.4, 16, face)
-    F.ring(0, 0, r - 0.25, r, 0.4, 0.4 + h, 16, PART.bronze, face)
+    // The railing: posts, and two rails round them.
+    for (let k = 0; k < 14; k++) {
+      const a = ((k + 0.5) / 14) * Math.PI * 2
+      F.drum(
+        Math.cos(a) * (r - 0.1),
+        Math.sin(a) * (r - 0.1),
+        0.035,
+        0.035,
+        0.4,
+        0.4 + h,
+        5,
+        PART.bronze,
+      )
+    }
+    for (const z of [0.4 + h * 0.5, 0.4 + h])
+      F.ring(0, 0, r - 0.14, r - 0.06, z - 0.07, z, 28, PART.bronze)
     for (let k = 0; k < (d.statues ?? 2); k++)
-      F.drum((k - 0.5) * r * 0.8, 0, 0.3, 0.25, 0.4, 2.2, 6, face)
+      draped(F, (k - 0.5) * r * 0.85, 0, 0.4, 1.75, face, 'plain')
   } else if (d.form === 'basin') {
     const B = d.turn ? F.sub(0, 0, (d.turn * Math.PI) / 180) : F
     const [kerb, top] = [0.55, 0.45]
@@ -2653,13 +2675,14 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
     const [iu, iv] = [w / 2 - kerb, l / 2 - kerb]
     B.box(-iu, iu, -iv, iv, 0.12, 0.2, PART.water)
     if (d.dioscuri) {
-      // Their base just clear of the water, the horses side by side, one drinking.
+      // Their base just clear of the water; the horses side by side, reaching down over
+      // the front of it to drink, and each twin outside his own.
       B.box(-1.5, 1.5, -1, 1, 0.1, 0.42, C.travertine)
-      const S = B.sub(0, 0, -Math.PI / 2)
-      horse(S.sub(-0.42, 0.15), 0.42, 1.35, STONE.marble.face, true)
-      horse(S.sub(0.42, -0.1), 0.42, 1.35, STONE.marble.face)
-      spearman(S, -0.8, -0.35, 0.42, 1.8, STONE.marble.face)
-      spearman(S, 0.8, 0.3, 0.42, 1.8, STONE.marble.face)
+      const { face: white, shade: dun } = STONE.marble
+      horse(B.sub(-0.52, 0.06, -0.12), 0.42, 1.25, dun, 'drinking')
+      horse(B.sub(0.52, -0.02, 0.12), 0.42, 1.25, dun, 'drinking')
+      spearman(B, -1.15, 0.1, 0.42, 1.7, white, true)
+      spearman(B, 1.15, 0.02, 0.42, 1.7, white)
     }
   } else if (d.form === 'paved') {
     F.box(-w / 2, w / 2, -l / 2, l / 2, -0.3, 0.3, C.tufa)
