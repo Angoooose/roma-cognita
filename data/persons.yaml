@@ -585,30 +585,12 @@
   confidence: certain
   review: draft
 
-- id: ser-galba
-  names:
-    - { text: Ser. Sulpicius Galba, preferred: true }
-  dprr: 2316
-  sources:
-    - { source: wikidata-dprr, locator: P6863 2316 }
-  confidence: certain
-  review: draft
-
 - id: t-sextius
   names:
     - { text: T. Sextius, preferred: true }
   dprr: 2468
   sources:
     - { source: wikidata-dprr, locator: P6863 2468 }
-  confidence: certain
-  review: draft
-
-- id: l-basilus
-  names:
-    - { text: L. Minucius Basilus, preferred: true }
-  dprr: 2466
-  sources:
-    - { source: wikidata-dprr, locator: P6863 2466 }
   confidence: certain
   review: draft
 
@@ -620,20 +602,6 @@
     - { source: wikidata-dprr, locator: P6863 2461 }
   confidence: certain
   review: draft
-
-- id: divico
-  names:
-    - { text: Divico, preferred: true }
-  sources:
-    - source: caesar-bg
-      locator: '1.13'
-      quote: >-
-        Divico, who had been commander of the Helvetii in the campaign against Cassius
-      supports: []
-  confidence: certain
-  review: draft
-  note: >-
-    Leader of the Helvetian envoys to Caesar.
 
 - id: ariovistus
   names:
@@ -788,20 +756,6 @@
   review: draft
   note: >-
     A leader of the Senones.
-
-- id: dumnorix
-  names:
-    - { text: Dumnorix, preferred: true }
-  sources:
-    - source: caesar-bg
-      locator: '1.3'
-      quote: >-
-        Dumnorix also, of the Aedui , brother of Diviciacus
-      supports: []
-  confidence: certain
-  review: draft
-  note: >-
-    A chief of the Aedui.
 
 - id: vercingetorix
   names:

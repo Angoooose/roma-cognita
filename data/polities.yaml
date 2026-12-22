@@ -7224,3 +7224,26 @@
   note: >-
     A German people across the Rhine. Dated from their first mention in Caesar's war;
     Dio has them at war with Rome again under Augustus, after 27.
+
+- id: viromandui
+  kind: people
+  names:
+    - { text: Viromandui, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.16'
+      quote: >-
+        along with the Atrebates and the Viromandui , their neighbours
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        he judged that in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A Belgic people beside the Nervii, dated from their first mention in Caesar's war to
+    his conquest of Gaul.

@@ -14,6 +14,7 @@
       polity: rome
       role: commander
       outcome: won
+      confidence: probable
       sources:
         - source: caesar-bg
           locator: '1.12'
@@ -28,9 +29,9 @@
             flight
           supports: [outcome]
         - source: caesar-bg
-          locator: '1.13'
+          locator: '1.12'
           quote: >-
-            If the Roman people would make peace with the Helvetii
+            the section of the Helvetian state which had brought so signal a calamity upon the Roman people was the first to pay the penalty in full
           supports: [polity]
     - people: [t-labienus]
       polity: rome
@@ -43,18 +44,13 @@
           quote: >-
             The Tigurini were crushed at the river Arar , not by Caesar himself, but by
             Labienus , his deputy
-          supports: [people, role, outcome]
+          supports: [people, polity, role, outcome]
         - source: appian
           locator: 'Celt. 15'
           quote: >-
             he sent Labienus against the Tigurini , who were the weaker … Labienus , who
             fell upon the Tigurini unawares on the river bank, defeated them
           supports: [people, role, outcome]
-        - source: caesar-bg
-          locator: '1.13'
-          quote: >-
-            If the Roman people would make peace with the Helvetii
-          supports: [polity]
     - polity: helvetii
       role: defender
       outcome: lost
@@ -217,7 +213,7 @@
     at: [7.36, 48.15]
     confidence: uncertain
     note: >-
-      In the plain of Alsace, where Holmes puts Caesar's camp, by Ostheim. Others he reviews put the battle near Cernay, farther south. No ancient text names the place.
+      In the plain of Alsace near Ostheim, where Stoffel put it and Holmes puts Caesar's camp. Holmes cannot choose between this and Jullian's site near Cernay, farther south. No ancient text names the place.
   parties:
     - people: [caesar]
       polity: rome
@@ -275,6 +271,11 @@
             Among these was Ariovistus , who found a skiff moored to the bank and escaped
             therein
           supports: [outcome]
+        - source: livy-per
+          locator: '104'
+          quote: >-
+            led his army against the Germans, who had, commanded by Ariovistus , invaded Gaul
+          supports: [people, role]
     - polity: suebi
       role: defender
       outcome: lost
@@ -338,14 +339,17 @@
       quote: >-
         probably it was on the river Fecht, between Ostheim and Gemar
       supports: [where]
+    - source: holmes-1911
+      locator: 'p. 652'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        Between Stoffel and Jiillian excavation alone could decide
+      supports: [where]
   confidence: certain
   review: draft
   note: >-
-    The Aedui and Sequani had asked for help against him (BG 1.31; Livy Per. 104). The
-    Germans' wives died in the rout with many others (BG 1.53; Dio 38.50). How far the
-    Rhine was is disputed: the English translation of BG 1.53 has some five miles, the
-    Latin Library's text fifty (L), and Plutarch four hundred furlongs, about fifty
-    miles. Plutarch also reports 80,000 German dead. No ancient text says where it was
+    The Aedui and Sequani had asked for help against him (BG 1.31; Livy Per. 104). Ariovistus' two wives died in the rout (BG 1.53), and Dio has the wives and children of the infantry die by the wagons (38.50). How far the
+    Rhine was is disputed: the English translation of BG 1.53 has some five miles, as Holmes says the manuscripts do, the Latin Library's text fifty (L), and Plutarch four hundred furlongs, about fifty miles. Plutarch also reports 80,000 German dead. No ancient text says where it was
     fought.
 
 - id: battle-of-the-axona
@@ -353,8 +357,8 @@
   names:
     - { text: 'Battle of the Axona', lang: en, preferred: true }
   summary: >-
-    A league of Belgic peoples of northern Gaul failed to get past Caesar at the Aisne
-    river, broke up to go home, and was cut down as it went.
+    A league of Belgic peoples of northern Gaul failed to get past Caesar at the
+    Aisne river, broke up to go home, and lost many men to his pursuit.
   from: 57 BCE
   partOf: [gallic-war]
   after: [defeat-of-ariovistus]
@@ -402,17 +406,16 @@
             formed a league, placing Galba at their head.
           supports: [people, role]
         - source: caesar-bg
-          locator: '2.3'
-          quote: >-
-            the Remi had not been able to dissuade even the Suessiones from taking part
-            with them
-          supports: [polity]
-        - source: caesar-bg
           locator: '2.11'
           quote: >-
             each seeking for himself the first place on the road, and hurrying to reach
             home
           supports: [outcome]
+        - source: caesar-bg
+          locator: '2.4'
+          quote: >-
+            The Suessiones , the Remi said, were their own immediate neighbours … Galba was now king
+          supports: [polity]
   prominence: 3
   sources:
     - source: cassius-dio
@@ -426,7 +429,7 @@
       quote: >-
         When these had been subjugated and others, too … and winter had now set in, he
         retired to winter-quarters.
-      supports: [from]
+      supports: []
     - source: caesar-bg
       locator: '2.10'
       quote: >-
@@ -565,6 +568,20 @@
             speedily drove the Atrebates (the section which happened to face them) into
             the river
           supports: [outcome]
+    - polity: viromandui
+      role: attacker
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '2.16'
+          quote: >-
+            awaiting there the coming of the Romans , along with the Atrebates and the Viromandui
+          supports: [polity, role]
+        - source: caesar-bg
+          locator: '2.23'
+          quote: >-
+            having broken the Viromandui with whom they had engaged
+          supports: [polity, outcome]
   prominence: 2
   sources:
     - source: cassius-dio
@@ -578,7 +595,7 @@
       quote: >-
         When these had been subjugated and others, too … and winter had now set in, he
         retired to winter-quarters.
-      supports: [from]
+      supports: []
     - source: plutarch
       locator: 'Caesar 20.7'
       quote: >-
@@ -598,10 +615,10 @@
         they suddenly dashed forth in full force
       supports: []
     - source: holmes-1911
-      locator: 'p. 79'
+      locator: 'p. 671'
       url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
       quote: >-
-        Suddenly above the ridge of Neuf-Mesnil they appeared
+        in placing this battle on the left bank, on the heights of Neuf-Mesnil, opposite Hautmont
       supports: [where]
   confidence: certain
   review: draft
@@ -611,7 +628,7 @@
     and three senators of six hundred (2.28); Livy's summary and Plutarch repeat such
     figures. Dio (39.3) tells it differently: the Nervii took the camp, and Caesar
     turned back and killed them as they plundered it. Caesar calls the river the Sabis.
-    Holmes takes it for the Sambre and notes that Jullian identified it with the Selle.
+    Holmes takes it for the Sambre, as Jullian does, and reports that others have since taken it for the Selle.
 
 - id: siege-of-the-aduatuci
   kind: siege
@@ -627,7 +644,7 @@
     at: [5.23, 50.53]
     confidence: uncertain
     note: >-
-      Mont Falhize, across the Meuse from Huy, which Holmes accepts. Others he reviews prefer the citadel of Namur. Caesar gives only a high town with cliffs all round but one approach (BG 2.29).
+      Mont Falhize, across the Meuse from Huy, where Holmes puts it, only tentatively. Others he reviews prefer the citadel of Namur. Caesar gives only a high town with cliffs all round but one approach (BG 2.29).
   parties:
     - people: [caesar]
       polity: rome
@@ -680,7 +697,7 @@
       quote: >-
         When these had been subjugated and others, too … and winter had now set in, he
         retired to winter-quarters.
-      supports: [from]
+      supports: []
     - source: caesar-bg
       locator: '2.29'
       quote: >-
@@ -698,10 +715,16 @@
         In the third watch they made a sudden sally from the town in full force
       supports: []
     - source: holmes-1911
-      locator: 'p. 81'
+      locator: 'p. 80'
       url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
       quote: >-
         concentrated in one town of great strength, situated on Mont Falhize, opposite the modern fortress of Huy
+      supports: [where]
+    - source: holmes-1911
+      locator: 'p. 393'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        although I mark the oppidum upon the map, I only do so tentatively
       supports: [where]
   confidence: certain
   review: draft
@@ -724,7 +747,7 @@
     at: [-2.86, 47.48]
     confidence: uncertain
     note: >-
-      Quiberon Bay, off St. Gildas, where Holmes has Caesar's army wait and the Venetian fleet lie close by. Caesar says only that it was within sight of his army on the shore (BG 3.14).
+      Quiberon Bay, off St. Gildas, where Holmes has Caesar's army wait and the Venetian fleet lie close by; he calls it highly probable, not proved. Caesar says only that it was within sight of his army on the shore (BG 3.14).
   parties:
     - people: [d-brutus]
       polity: rome
@@ -829,10 +852,7 @@
   note: >-
     The Veneti had detained Roman officers sent for corn, to get their own hostages back
     (BG 3.8); Caesar gives that detention as the reason for the punishment (3.16).
-    Strabo (4.4.1) says they meant to stop him crossing to Britain. Caesar and Dio have
-    the Romans cut the rigging with hooked poles, and a calm then strand the enemy;
-    Florus (1.45.5) has the ships broken by Roman beaks, which Caesar and Strabo say did
-    not serve. No ancient text places the fight more closely than the Venetian coast.
+    Strabo (4.4.1) says they meant to stop him crossing to Britain. Caesar has the Romans cut the halyards with hooked poles, and a calm then strand the enemy (3.14-15); Dio has the calm come first, and Brutus then attack and cut the rigging with bladed poles (39.42-43). Dio and Florus (1.45.5) have the ships rammed, which Caesar and Strabo say did not serve. Caesar says he put the whole council to death (3.16), Dio the most prominent men. No ancient text places the fight more closely than the Venetian coast.
 
 - id: defeat-of-viridovix
   kind: battle
