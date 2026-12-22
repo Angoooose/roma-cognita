@@ -4845,7 +4845,7 @@
       locator: places/452488
       url: https://pleiades.stoa.org/places/452488/json
       quote: >-
-        reprPoint: [15.156156847539265, 40.16050073721131]
+        reprPoint: [15.15619301511964, 40.16057681598214]
       supports: [location]
     - source: beloch-1880
       locator: 'p. 175'
@@ -7467,7 +7467,7 @@
     - source: pleiades
       locator: places/432846
       url: https://pleiades.stoa.org/places/432846/json
-      quote: '"reprPoint": [13.538889, 41.536667]'
+      quote: '"reprPoint": [13.538936777743444, 41.53668059694739]'
       supports: [location]
     - source: beloch-1880
       locator: 'p. 138'
