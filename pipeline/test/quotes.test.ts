@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { htmlText, isBotCheck, quoteIn } from '../src/quotes.ts'
+import { htmlText, pageText, quoteIn } from '../src/quotes.ts'
 
 const dio =
   'Bithynia with Pontus which adjoined it, Sardinia and Baetica were held to belong to the people and the senate.'
@@ -47,13 +47,15 @@ describe('htmlText', () => {
   })
 })
 
-describe('a browser check', () => {
-  it('is not taken for the text', () => {
-    expect(
-      isBotCheck(
-        'One moment, please... Please wait while your request is being verified...',
-      ),
-    ).toBe(true)
-    expect(isBotCheck('In the year 180 kings began to rule in Edessa.')).toBe(false)
+describe('a whole page', () => {
+  it('is only the passage on Perseus, without the menus around it', () => {
+    const page =
+      '<p>All Search Options</p><div id="text_main"><p>Caesar marched.</p></div><div id="text_footer">Notes</div>'
+    expect(pageText(page).trim()).toBe('Caesar marched.')
+  })
+  it('is what its JSON holds when a script draws it', () => {
+    const page =
+      '<app></app><script type="application/json">{"a":[{"b":"\\u003Cp>Une ville éphémère\\u003C/p>"}]}</script>'
+    expect(pageText(page)).toContain('Une ville éphémère')
   })
 })

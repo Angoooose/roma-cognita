@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { userAgent } from '../agent.ts'
+import { failures, get } from './download.ts'
 import { compareRef, parseRef } from './passage.ts'
 import { allWorks, pageUrl, type Work } from './works.ts'
 import { CACHE_DIR, DATA_DIR } from '../load.ts'
@@ -57,12 +57,16 @@ export function passages(html: string, w: Work): [ref: string, anchor: string][]
 export const pageFile = (key: string) =>
   join(CACHE, `${key.replace(/[^a-z0-9]+/gi, '-')}.html`)
 
-async function page(key: string, w: Work, refresh: boolean): Promise<string> {
+async function page(
+  key: string,
+  w: Work,
+  refresh: boolean,
+): Promise<string | { why: string }> {
   const file = pageFile(key)
   if (!refresh && existsSync(file)) return readFileSync(file, 'utf8')
-  const res = await fetch(pageUrl(w), { headers: { 'User-Agent': userAgent() } })
-  if (!res.ok) throw new Error(`${pageUrl(w)}: HTTP ${res.status}`)
-  const html = await res.text()
+  const res = await get(pageUrl(w))
+  if ('why' in res) return res
+  const html = res.body.toString('utf8')
   writeFileSync(file, html)
   // One page at a time, with a pause: these are small scholarly sites.
   await new Promise((r) => setTimeout(r, 1000))
@@ -73,8 +77,17 @@ async function main() {
   const refresh = process.argv.includes('--refresh')
   mkdirSync(CACHE, { recursive: true })
   const index: Record<string, { page: string; passages: string[] }> = {}
+  // A page that can't be had today keeps the anchors it was last seen with.
+  const before = JSON.parse(readFileSync(INDEX, 'utf8')) as typeof index
+  const failed: { url: string; why: string }[] = []
   for (const [key, w] of allWorks()) {
-    const found = passages(await page(key, w, refresh), w)
+    const html = await page(key, w, refresh)
+    if (typeof html !== 'string') {
+      if (before[key]) index[key] = before[key]
+      failed.push({ url: pageUrl(w), why: html.why })
+      continue
+    }
+    const found = passages(html, w)
     if (!found.length) throw new Error(`${key}: no anchors found on ${pageUrl(w)}`)
     // "16.2.10" where the anchor is the reference, "14.64 14.4.3" where it is not.
     index[key] = {
@@ -87,6 +100,7 @@ async function main() {
   }
   writeFileSync(INDEX, JSON.stringify(index, null, 1) + '\n')
   console.log(`wrote ${INDEX}`)
+  if (failed.length) console.log(`${failed.length} could not be read:\n${failures(failed)}`)
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) await main()

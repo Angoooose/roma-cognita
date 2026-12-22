@@ -27,9 +27,9 @@ import { join } from 'node:path'
 import type { Source, SourceRef } from '@roma-cognita/schema'
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { CACHE_DIR, loadDataset, sourcedRecords } from './load.ts'
-import { userAgent } from './agent.ts'
 import { anchors, pageFile } from './passages/fetch.ts'
-import { findAnchor, pageIndex, rangeEnd, work } from './passages/passage.ts'
+import { failures, get } from './passages/download.ts'
+import { findAnchor, pageIndex, passageUrl, rangeEnd, work } from './passages/passage.ts'
 
 const QUOTED = join(CACHE_DIR, 'quoted')
 
@@ -67,6 +67,34 @@ export function htmlText(html: string): string {
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
     .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n] ?? ENTITIES[n.toLowerCase()] ?? m)
+}
+
+/** Every piece of text in a JSON value, however deep. */
+function strings(v: unknown): string[] {
+  if (typeof v === 'string') return [v]
+  return v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []
+}
+
+/**
+ * What a whole page says. Perseus sets the passage among menus and search forms, so only
+ * the passage is kept. A page a script draws in the browser shows almost nothing itself:
+ * its text is in the JSON it carries for that script.
+ */
+export function pageText(html: string): string {
+  const perseus = /<div id="text_main">([\s\S]*?)<div id="text_footer">/.exec(html)
+  if (perseus) return htmlText(perseus[1])
+  const shown = htmlText(html)
+  if (shown.trim().length > 200) return shown
+  const carried = [
+    ...html.matchAll(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/gi),
+  ].flatMap(([, json]) => {
+    try {
+      return strings(JSON.parse(json))
+    } catch {
+      return []
+    }
+  })
+  return [shown, ...carried.map(htmlText)].join('\n')
 }
 
 /** Words only: lower case, no accents, no punctuation. Numbers are kept. */
@@ -123,7 +151,6 @@ function passageText(ref: SourceRef): { text: string; in: string } | { why: stri
   const found = work(ref.source, ref.locator)
   if (!found?.ref) return { why: `no passage for ${ref.source} ${ref.locator ?? ''}` }
   const { w, key, ref: start } = found
-  if (w.site === 'perseus') return { why: `${key} is read on Perseus, which isn't cached` }
   const idx = pageIndex(key)
   if (!pages.has(key)) {
     const file = pageFile(key)
@@ -151,9 +178,13 @@ function passageText(ref: SourceRef): { text: string; in: string } | { why: stri
 const quotedFile = (url: string) =>
   join(QUOTED, `${createHash('sha256').update(url).digest('hex').slice(0, 16)}.txt`)
 
-/** The address a citation's text is fetched from, when it isn't a passage we link into. */
+/** The address a citation's text is fetched from, when it isn't on a page passages:fetch cached. */
 function textUrl(ref: SourceRef, source: Source | undefined): string | undefined {
-  return ref.url ?? (work(ref.source, ref.locator) ? undefined : source?.url)
+  if (ref.url) return ref.url
+  const found = work(ref.source, ref.locator)
+  // Perseus gives each chapter a page of its own, so it is fetched as any other text is.
+  if (found?.w.site === 'perseus') return passageUrl(ref.source, ref.locator)
+  return found ? undefined : source?.url
 }
 
 const checked = new WeakMap<SourceRef, QuoteCheck>()
@@ -219,31 +250,19 @@ async function asText(body: Buffer, type: string): Promise<string | { why: strin
     }
   }
   const text = body.toString('utf8')
-  return type.includes('html') || /^\s*</.test(text) ? htmlText(text) : text
+  return type.includes('html') || /^\s*</.test(text) ? pageText(text) : text
 }
 
-/**
- * A page that asks a browser to prove itself, sent in place of the text. Kept, it would
- * fail every quote from that text; refused, they are reported as not checked.
- */
-export const isBotCheck = (text: string) =>
-  text.trim().length < 2000 &&
-  /request is being verified|requires JS enabled|enable JavaScript and cookies|checking your browser/i.test(
-    text,
-  )
-
 /** Downloads a text into the cache, or reads it from there, as the validator will see it. */
-async function download(url: string, refresh: boolean): Promise<string | { why: string }> {
+export async function download(
+  url: string,
+  refresh = false,
+): Promise<string | { why: string }> {
   const file = quotedFile(url)
   if (!refresh && existsSync(file)) return readFileSync(file, 'utf8')
-  const res = await fetch(url, { headers: { 'User-Agent': userAgent() } })
-  if (!res.ok) return { why: `HTTP ${res.status}` }
-  const text = await asText(
-    Buffer.from(await res.arrayBuffer()),
-    res.headers.get('content-type') ?? '',
-  )
-  if (typeof text === 'string' && isBotCheck(text))
-    return { why: 'the site answered with a browser check, not the text' }
+  const res = await get(url)
+  if ('why' in res) return res
+  const text = await asText(res.body, res.type)
   if (typeof text === 'string') {
     mkdirSync(QUOTED, { recursive: true })
     writeFileSync(file, text)
@@ -270,19 +289,31 @@ async function main() {
     refs.filter((r) => r.quote).flatMap((r) => textUrl(r, sources.get(r.source)) ?? []),
   )
   let fetched = 0
+  const failed: { url: string; why: string }[] = []
+  const down = new Map<string, number>()
   for (const url of urls) {
     if (!refresh && existsSync(quotedFile(url))) continue
+    // A site that has failed three times running is down: the rest can wait for it.
+    const { host } = new URL(url)
+    if ((down.get(host) ?? 0) >= 3) {
+      failed.push({ url, why: 'not asked, the site is down' })
+      continue
+    }
     const text = await download(url, true)
     if (typeof text !== 'string') {
       console.warn(`${url}: ${text.why}`)
+      failed.push({ url, why: text.why })
+      down.set(host, (down.get(host) ?? 0) + 1)
       continue
     }
     fetched++
+    down.delete(host)
     console.log(`${String(text.length).padStart(9)} chars  ${url}`)
     // One at a time, with a pause: these are small scholarly sites.
     await new Promise((r) => setTimeout(r, 1000))
   }
   console.log(`${urls.size} texts quoted from, ${fetched} downloaded`)
+  if (failed.length) console.log(`${failed.length} could not be read:\n${failures(failed)}`)
 }
 
 if (process.argv[1] === import.meta.filename) await main()
