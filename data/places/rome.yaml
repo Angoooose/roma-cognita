@@ -4342,7 +4342,7 @@
   names:
     - { text: Aedes Neptuni in Circo, lang: la, preferred: true }
     - { text: Temple of Neptune, lang: en }
-  from: before 122 BCE
+  from: { earliest: 128 BCE, latest: 101 BCE }
   to: after 27 BCE
   prominence: 5
   sources:
@@ -4360,6 +4360,13 @@
         Additional archaeological remains found nearby in Piazza Costaguti substantiate
         this location and suggest a 2nd-c. B.C. date
       supports: [location, from]
+    - source: digital-augustan-rome
+      locator: 'Neptunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/neptunus-aedes/'
+      quote: >-
+        the most reasonable date would be after the naval victory of Cn. Domitius
+        Ahenobarbus over Aristonicus in 128 B.C.
+      supports: [from]
     - source: livy
       locator: '28.11.4'
       url: 'https://www.gutenberg.org/cache/epub/12582/pg12582.txt'
@@ -4372,8 +4379,9 @@
     Neptune had an altar by the Circus Flaminius in 206 BCE (Livy). The temple is
     identified with a tufa podium at Piazza Costaguti, of which only the west side
     survives. Its date is disputed: after Cn. Domitius Ahenobarbus' naval victory of
-    128 (Coarelli), or in the 3rd century (Ziolkowski); the start here allows for the
-    first.
+    128 (Coarelli), which Digital Augustan Rome thinks most reasonable, or between 292
+    and 219 (Ziolkowski); a fragment of Cassius Dio suggests a temple by 218. The start
+    here is the first, to the end of the 2nd century its remains suggest.
 
 - id: sepulcrum-hirtii
   kind: tomb
