@@ -1,3 +1,4 @@
+import type { Built } from './capitals.ts'
 import * as THREE from 'three/webgpu'
 import { LEVEL } from './evidence.ts'
 import type { Works } from './works.ts'
@@ -1249,6 +1250,33 @@ export class Builder {
     )
   }
 
+  /** The capitals built (capitals.ts), whose carving is drawn close in. */
+  capitals: Built[] = []
+
+  /** A capital, its top `top` over its ground, its frame's `across` as long as its column is thick. */
+  capital(
+    order: Built['order'],
+    [x, y]: Pt,
+    top: number,
+    ground: number,
+    across: [number, number],
+    col: THREE.Color,
+  ) {
+    this.capitals.push({
+      order,
+      at: this.pos.n / 3 - 1,
+      x,
+      y,
+      top,
+      ground,
+      across,
+      colour: [col.r, col.g, col.b],
+      level: this.level,
+      dates: [...this.dates],
+      part: this.rise ? [this.rise[0], this.rise[1]] : [1e5, 1e5],
+    })
+  }
+
   /** Where the vertices built from now on start, for `finish`. */
   mark() {
     return this.pos.n / 3
@@ -1269,6 +1297,7 @@ export class Builder {
       Q[i * 2] = rise[0]
       Q[i * 2 + 1] = rise[1]
     }
+    for (const c of this.capitals) if (c.at >= from) c.part = [...rise]
   }
 
   /**
@@ -1283,6 +1312,8 @@ export class Builder {
       Q[i * 2] = top * share
       Q[i * 2 + 1] = burnt ? -1 : top * share
     }
+    for (const c of this.capitals)
+      if (c.at >= from) c.part = [top * share, burnt ? -1 : top * share]
   }
 
   /**
@@ -1367,6 +1398,8 @@ export class Builder {
     ] as [Floats<Float32Array | Float64Array>, number][])
       a.n = to * size
     this.levels.n = to / 3
+    // Told how they stand already: what is built next is counted from here.
+    for (const c of this.capitals) if (c.at >= from) c.at = -1
   }
 
   /**

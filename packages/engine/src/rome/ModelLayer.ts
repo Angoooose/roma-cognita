@@ -11,6 +11,7 @@ import {
   dFdx,
   dFdy,
   dot,
+  faceDirection,
   float,
   floor,
   fract,
@@ -62,6 +63,7 @@ import {
   SHOP_FRONT_M,
   type StreetDetail,
 } from './street.ts'
+import { CAPITAL_STRIDE, type Capitals, carving } from './capitals.ts'
 import { COURSE } from './works.ts'
 import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
@@ -133,6 +135,12 @@ const STREET_MPP: [number, number] = [0.75, 0.5]
  * are a few faces (trees.ts `treeShape`).
  */
 const TREE_MPP: [number, number] = [0.24, 0.6]
+
+/**
+ * The scale (m per CSS px, where they stand) under which the columns' capitals have their
+ * carving (capitals.ts): coarser, its relief is a pixel or two.
+ */
+const CAPITAL_MPP = 0.12
 
 const TRUNK = C.trunk
 /** What the leaves' colours are drawn by: a little dusty, as a dry summer's are. */
@@ -341,6 +349,8 @@ export class ModelLayer {
   private sheets = new THREE.Group()
   /** The streets' detail, a mesh a tile, each drawn only while it is in view. */
   private street = new THREE.Group()
+  /** The carving of the capitals, a mesh a tile, each drawn only close in. */
+  private capitals = new THREE.Group()
   /** The trees, and each of their tiles: from afar one mesh, closer in its parts' two. */
   private trees = new THREE.Group()
   private treeTiles: { far: THREE.Mesh; parts: [THREE.Mesh, THREE.Mesh][] }[] = []
@@ -401,6 +411,7 @@ export class ModelLayer {
     this.group.add(this.city)
     this.buildings = geometry
     this.buildStreet(built.street, this.occlusion, [ox, oy])
+    this.buildCapitals(built.capitals, this.occlusion, [ox, oy])
     this.buildTrees(built.trees, this.occlusion, [ox, oy])
     setLanes(built.lanes)
     const shut = this.occlusion
@@ -472,6 +483,61 @@ export class ModelLayer {
     }
     this.street.visible = false
     this.group.add(this.street)
+  }
+
+  /** The capitals' carving (capitals.ts): copies of one for each order, in tiles. */
+  private buildCapitals(
+    { data, tiles }: Capitals,
+    occlusion: Occlusion,
+    [ox, oy]: [number, number],
+  ) {
+    const mat = capitalMaterial(occlusion, this.viewM)
+    const parts: [string, number, number][] = [
+      ['capitalAt', 0, 4],
+      ['capitalAcross', 4, 4],
+      ['capitalLook', 8, 4],
+    ]
+    const shapes = new Map<string, [string, THREE.BufferAttribute][]>()
+    for (const t of tiles) {
+      if (!shapes.has(t.order)) {
+        const c = carving(t.order)
+        shapes.set(t.order, [
+          ['position', new THREE.BufferAttribute(c.position, 3)],
+          ['normal', new THREE.BufferAttribute(c.normal, 3)],
+          ['shade', new THREE.BufferAttribute(c.shade, 1)],
+        ])
+      }
+      const g = new THREE.InstancedBufferGeometry()
+      for (const [name, a] of shapes.get(t.order)!) g.setAttribute(name, a)
+      for (const [name, from, size] of parts) {
+        const a = new Float32Array(t.count * size)
+        for (let i = 0; i < t.count; i++)
+          for (let c = 0; c < size; c++)
+            a[i * size + c] = data[(t.start + i) * CAPITAL_STRIDE + from + c]
+        g.setAttribute(name, new THREE.InstancedBufferAttribute(a, size))
+      }
+      g.instanceCount = t.count
+      let [low, high] = [Infinity, -Infinity]
+      for (let i = 0; i < t.count; i++) {
+        const k = (t.start + i) * CAPITAL_STRIDE
+        const z = data[k + 2] + data[k + 3]
+        low = Math.min(low, z)
+        high = Math.max(high, z)
+      }
+      const vex = terrainUniforms.verticalExaggeration.value
+      g.boundingSphere = new THREE.Sphere(
+        new THREE.Vector3(t.x, t.y, ((low + high) / 2) * vex),
+        t.r + ((high - low) / 2) * vex + 3,
+      )
+      const mesh = new THREE.Mesh(g, mat)
+      mesh.position.set(ox, oy, 0)
+      mesh.renderOrder = 5
+      // Its column's plain form casts for it.
+      mesh.receiveShadow = true
+      mesh.visible = false
+      this.capitals.add(mesh)
+    }
+    this.group.add(this.capitals)
   }
 
   /** The trees (trees.ts): copies of one, at a level of detail for each tile. */
@@ -546,8 +612,11 @@ export class ModelLayer {
     this.group.add(this.trees)
   }
 
-  /** Picks each tile of trees' level of detail by its scale from `eye`; none: from afar. */
-  private levelTrees(eye: THREE.Vector3 | null, mppAt1: number) {
+  /**
+   * Picks each tile of trees' level of detail, and which capitals have their carving, by
+   * their scale from `eye`; none: from afar.
+   */
+  private levelTiles(eye: THREE.Vector3 | null, mppAt1: number) {
     const mpp = (m: THREE.Mesh) => {
       if (!eye) return Infinity
       const s = m.geometry.boundingSphere!
@@ -558,6 +627,7 @@ export class ModelLayer {
       )
       return Math.max(0, d - s.radius) * mppAt1
     }
+    for (const m of this.capitals.children as THREE.Mesh[]) m.visible = mpp(m) < CAPITAL_MPP
     for (const { far, parts } of this.treeTiles) {
       far.visible = mpp(far) > TREE_MPP[1]
       for (const [near, mid] of parts) {
@@ -776,7 +846,7 @@ export class ModelLayer {
     this.group.visible = true
     sun.shadow.autoUpdate = true
     for (const c of this.group.children) c.visible = c !== this.street
-    this.levelTrees(null, 0)
+    this.levelTiles(null, 0)
     // `fit` sets the shadow back to the view on the next frame.
     const half = Math.max(cw, ch) * 0.75
     const reach = half * 1.5 + 1000
@@ -928,10 +998,16 @@ export class ModelLayer {
     this.frustum.setFromProjectionMatrix(this.viewProjection)
     const seen = this.frustum.intersectsBox(this.box)
     for (const c of this.group.children)
-      if ((c as THREE.Mesh).isMesh || c === this.city || c === this.trees) c.visible = seen
+      if (
+        (c as THREE.Mesh).isMesh ||
+        c === this.city ||
+        c === this.trees ||
+        c === this.capitals
+      )
+        c.visible = seen
     // Metres a pixel covers, a metre from the eye.
     const scale = (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, heightPx)
-    if (seen) this.levelTrees(camera.position, scale)
+    if (seen) this.levelTiles(camera.position, scale)
   }
 
   /** Called per frame with the scale; true while the city is rising or sinking. */
@@ -1696,6 +1772,42 @@ function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
   const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
   mat.colorNode = plaster(hazed, paledNear(float(LEVEL.generated)), float(1))
+  return mat
+}
+
+/** What the capitals' carving is drawn with (capitals.ts): each placed by its own numbers. */
+function capitalMaterial(occlusion: Occlusion, viewM: F) {
+  const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
+  // Leaves and scrolls are drawn without a thickness.
+  mat.side = THREE.DoubleSide
+  const at = attribute('capitalAt', 'vec4')
+  const across = attribute('capitalAcross', 'vec4')
+  const look = attribute('capitalLook', 'vec4')
+  const y = modelUniforms.year
+  const stands = y.greaterThanEqual(look.z).and(y.lessThanEqual(look.w))
+  // Of no size in the years it does not stand.
+  const size = select(stands, across.xy.length(), float(0))
+  const u = across.xy.normalize()
+  const turned = (p: V3) =>
+    vec3(u.x.mul(p.x).sub(u.y.mul(p.y)), u.y.mul(p.x).add(u.x.mul(p.y)), p.z)
+  const placed = turned(positionGeometry).mul(size)
+  const over = at.z.add(placed.z)
+  mat.positionNode = vec3(
+    at.xy.add(placed.xy),
+    at.w.add(over.mul(modelUniforms.grow)).mul(terrainUniforms.verticalExaggeration),
+  )
+  mat.normalNode = transformNormalToView(turned(attribute('normal', 'vec3')))
+    .normalize()
+    .toVarying()
+    .mul(faceDirection)
+  const open = occlusion.at(positionWorld.x, positionWorld.y, over.toVarying())
+  mat.aoNode = open
+  const lit = vec3(across.z, across.w, look.x)
+    .mul(attribute('shade', 'float'))
+    .mul(mix(float(1), open, 0.25))
+  const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
+  const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  mat.colorNode = plaster(hazed, paledNear(look.y.toVarying()), mix(float(1), open, 0.3))
   return mat
 }
 

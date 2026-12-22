@@ -724,6 +724,11 @@ What is known and what is generated are kept apart in the data too:
       seven diameters high for the Tuscan, nine for the Ionic, ten for the
       Corinthian; an entablature about a quarter of the column; a pediment a
       ninth of its width high.
+    - **Capitals** (`packages/engine/src/rome/capitals.ts`) follow Vitruvius' rules for
+      each order too, all of one order alike, since few temples' own are known. A
+      column always has its capital's plain form; its carving (leaves, scrolls,
+      mouldings) is laid over that close in, as copies of one shape, under
+      0.12 m per CSS px. Shafts are plain, though many were fluted.
     - **On a slope** a design may stand as a terrace on its highest or middle
       ground, its foundations running down to the lowest (`level`): the Area
       Capitolina and its temples, and the Tabularium.

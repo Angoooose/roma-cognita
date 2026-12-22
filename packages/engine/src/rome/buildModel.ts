@@ -21,10 +21,11 @@ import { buildDesign, type Design } from './monuments.ts'
 import { LEVEL } from './evidence.ts'
 import { mulberry32 } from './random.ts'
 import { builtLanes, laneField, type LaneField } from './lanes.ts'
+import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type MeshTile, tileIndex } from './tiles.ts'
 import { tileTrees, treeForm, type Trees } from './trees.ts'
-import { type Kept, Works } from './works.ts'
+import { COURSE, type Kept, Works } from './works.ts'
 import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from './wall.ts'
 
 /** Floats per tree in model.bin: x, y, radius, ground, kind, first and last year (pipeline model.ts). */
@@ -60,6 +61,8 @@ export interface BuiltModel {
   waterLevel: number
   /** The detail of its streets, drawn close in (street.ts). */
   street: StreetDetail
+  /** Its columns' capitals, whose carving is drawn close in (capitals.ts). */
+  capitals: Capitals
   /** Its trees, drawn as copies of one (trees.ts). */
   trees: Trees
   /** Where its lanes run (lanes.ts). */
@@ -483,6 +486,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     bounds,
     waterLevel: meta.waterLevel,
     street: street.done(),
+    capitals: gather(b.capitals, ox, oy, COURSE),
     trees,
     lanes: laneField(builtLanes(meta.streets?.local ?? [], houses)),
   }

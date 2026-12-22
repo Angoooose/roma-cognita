@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu'
+import { CAPITAL, hollowAbacus } from './capitals.ts'
 import { BARE_TUFA, type Builder, C, type Pt, SKIN } from './builder.ts'
 import {
   amazon,
@@ -155,13 +156,20 @@ export class Frame {
   }
 
   /** A triangle, in one colour or one at each corner. */
-  tri(a: number[], b: number[], c: number[], col: THREE.Color | THREE.Color[]) {
+  tri(
+    a: number[],
+    b: number[],
+    c: number[],
+    col: THREE.Color | THREE.Color[],
+    normals?: number[][],
+  ) {
     this.b.tri(
       this.q(a[0], a[1], a[2]),
       this.q(b[0], b[1], b[2]),
       this.q(c[0], c[1], c[2]),
       this.base,
       col,
+      normals,
     )
   }
 
@@ -232,7 +240,7 @@ export class Frame {
     this.b.look = look
   }
 
-  /** An upright drum or frustum of `sides`, radius r0 at z0 to r1 at z1, capped. */
+  /** An upright drum or frustum of `sides`, radius r0 at z0 to r1 at z1, capped; shaded `round`. */
   drum(
     u: number,
     v: number,
@@ -245,14 +253,38 @@ export class Frame {
     cap: THREE.Color | null = col,
     a0 = 0,
     a1 = Math.PI * 2,
+    round = false,
   ) {
     const whole = a1 - a0 >= Math.PI * 2 - 1e-6
     const at = (k: number, r: number, z: number) => {
       const a = a0 + ((a1 - a0) * k) / sides
       return [u + Math.cos(a) * r, v + Math.sin(a) * r, z]
     }
+    // The way it faces at an edge, if its sides are shaded as one rounded surface.
+    const out = (k: number) => {
+      const a = a0 + ((a1 - a0) * k) / sides
+      const [x, y] = [Math.cos(a), Math.sin(a)]
+      const lean = (r0 - r1) / (z1 - z0)
+      const l = Math.hypot(1, lean)
+      return [
+        (this.r[0] * x + this.f[0] * y) / l,
+        (this.r[1] * x + this.f[1] * y) / l,
+        lean / l,
+      ]
+    }
     for (let k = 0; k < sides; k++)
-      this.quad(at(k, r0, z0), at(k + 1, r0, z0), at(k + 1, r1, z1), at(k, r1, z1), col)
+      if (round) {
+        const [p, q, m, n] = [
+          at(k, r0, z0),
+          at(k + 1, r0, z0),
+          at(k + 1, r1, z1),
+          at(k, r1, z1),
+        ]
+        const [g, h] = [out(k), out(k + 1)]
+        this.tri(p, q, m, col, [g, h, h])
+        this.tri(p, m, n, col, [g, h, g])
+      } else
+        this.quad(at(k, r0, z0), at(k + 1, r0, z0), at(k + 1, r1, z1), at(k, r1, z1), col)
     if (cap)
       for (let k = 0; k < sides; k++)
         this.tri([u, v, z1], at(k, r1, z1), at(k + 1, r1, z1), cap)
@@ -361,8 +393,8 @@ export class Frame {
   /**
    * A column of `order`, `d` in lower diameter, standing on z0 and `h` high overall:
    * a base (none for the Doric and Tuscan's plain one), a tapering shaft and its
-   * capital — an echinus and abacus for the Tuscan and Doric, the volutes' breadth
-   * for the Ionic, the bell of leaves for the Corinthian. An `engaged` one is a
+   * capital, of Vitruvius' proportions (capitals.ts) — an echinus and abacus for the
+   * Tuscan and Doric, the scrolls for the Ionic, the bell of leaves for the Corinthian. An `engaged` one is a
    * half-column on a wall behind it (+v), whose buried side is not drawn.
    */
   column(
@@ -382,9 +414,16 @@ export class Frame {
       ? [Math.PI - ENGAGED_IN, Math.PI * 2 + ENGAGED_IN]
       : [0, Math.PI * 2]
     const baseH = order === 'doric' ? 0 : r * 0.9
-    const capH = order === 'corinthian' ? d * 1.1 : order === 'ionic' ? r * 0.9 : r * 0.8
+    const cap = CAPITAL[order]
+    const top = z0 + h
     const s0 = z0 + baseH
-    const s1 = z0 + h - capH
+    // The foot of the bell, or of the moulding under the abacus: the necking is the
+    // shaft's own.
+    const under = top - d * cap.abacus
+    const s1 =
+      order === 'tuscan' || order === 'doric' ? under - (d * cap.h) / 3 : top - d * cap.h
+    const round = (r0: number, r1: number, a: number, b: number) =>
+      this.drum(u, v, r0, r1, a, b, sides, col, null, a0, a1, true)
     if (baseH > 0) {
       this.box(
         u - r * 1.3,
@@ -395,54 +434,42 @@ export class Frame {
         z0 + baseH * 0.45,
         col,
       )
-      this.drum(u, v, r * 1.18, r * 1.05, z0 + baseH * 0.45, s0, sides, col, null, a0, a1)
+      round(r * 1.18, r * 1.05, z0 + baseH * 0.45, s0)
     }
     // The shaft, tapering to five-sixths at the top (Vitruvius 3.3.12).
-    this.drum(u, v, r, r * 0.84, s0, s1, sides, col, null, a0, a1)
-    const top = z0 + h
+    round(r, r * 0.84, s0, s1)
+    // The capital's plain form; its carving is laid over it close in (capitals.ts).
+    const half = d * cap.half
     if (order === 'corinthian') {
-      this.drum(u, v, r * 0.86, r * 1.25, s1, top - capH * 0.18, sides, col, null, a0, a1)
-      this.box(
-        u - r * 1.4,
-        u + r * 1.4,
-        v - r * 1.4,
-        v + r * 1.4,
-        top - capH * 0.18,
-        top,
-        col,
-      )
-    } else if (order === 'ionic') {
-      // The volutes stand out either side, across the front.
-      this.box(
-        u - r * 1.55,
-        u + r * 1.55,
-        v - r * 0.9,
-        v + r * 0.9,
-        s1,
-        top - capH * 0.3,
-        col,
-      )
-      this.box(
-        u - r * 1.3,
-        u + r * 1.3,
-        v - r * 1.3,
-        v + r * 1.3,
-        top - capH * 0.3,
-        top,
-        col,
-      )
+      round(d * 0.42, d * 0.5, s1, under)
+      const ring = hollowAbacus(half).map(([x, y]): Pt => [u + x, v + y])
+      this.prism(ring, under, top, col)
+      const mid = [u, v, under]
+      ring.forEach((p, i) => {
+        const q = ring[(i + 1) % ring.length]
+        this.tri(mid, [p[0], p[1], under], [q[0], q[1], under], col)
+      })
     } else {
-      this.drum(u, v, r * 0.86, r * 1.25, s1, top - capH * 0.45, sides, col, null, a0, a1)
-      this.box(
-        u - r * 1.35,
-        u + r * 1.35,
-        v - r * 1.35,
-        v + r * 1.35,
-        top - capH * 0.45,
-        top,
-        col,
-      )
+      if (order === 'ionic') {
+        const [ex, ez] = CAPITAL.ionic.eye
+        const R = d * CAPITAL.ionic.scroll * 0.88
+        const [v0, v1] = [v - half + d * 0.09, v + half - d * 0.09]
+        round(d * 0.42, d * 0.48, s1, under)
+        for (const s of [-1, 1]) {
+          // The scrolls, a six-sided bolster from front to back.
+          const at = (k: number, vv: number) => {
+            const g = (k / 6) * Math.PI * 2
+            return [u + s * d * ex + Math.cos(g) * R, vv, top - d * ez + Math.sin(g) * R]
+          }
+          for (let k = 0; k < 6; k++)
+            this.quad(at(k, v0), at(k + 1, v0), at(k + 1, v1), at(k, v1), col)
+          for (const vv of [v0, v1])
+            for (const k of [1, 2, 3, 4]) this.tri(at(0, vv), at(k, vv), at(k + 1, vv), col)
+        }
+      } else round(d * 0.42, half * 0.94, s1, under)
+      this.box(u - half, u + half, v - half, v + half, under, top, col, col, true)
     }
+    this.b.capital(order, this.p(u, v), top, this.base, [this.r[0] * d, this.r[1] * d], col)
   }
 
   /** A column's lower diameter for its height and order. */
