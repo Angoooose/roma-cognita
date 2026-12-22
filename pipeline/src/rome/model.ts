@@ -683,8 +683,9 @@ const QUARTERS: {
   // The Pallacinae, "inhabited at least since the time of Sulla" (Digital Augustan Rome):
   // baths and a dinner in 81 (Cicero, Pro Roscio 18), floors of late Republican buildings
   // under the Theatre of Balbus' portico. Bounded by the Villa Publica's ground on the
-  // north, the Flaminia, the Capitol's foot, and that portico's site on the west. It grows
-  // faster after the public land "in circuitu Capitolii" was sold in 89 (Orosius 5.18.27).
+  // north, the Flaminia, the Capitol's foot, and that portico's site on the west. No source
+  // shows it before Sulla's time, so none of it stands before his consulship in 88, the
+  // year after the public land "in circuitu Capitolii" was sold (Orosius 5.18.27).
   {
     id: 'pallacinae',
     ring: [
@@ -701,9 +702,8 @@ const QUARTERS: {
     ],
     from: [12.4824, 41.8949],
     curve: [
-      [-132, 0.35],
-      [-88, 0.45],
-      [-79, 0.7],
+      [-87, 0],
+      [-80, 0.7],
       [-49, 1],
     ],
     lanes: [
