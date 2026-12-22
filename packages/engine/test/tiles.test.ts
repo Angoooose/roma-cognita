@@ -1,19 +1,30 @@
 import { expect, it } from 'vitest'
-import { tileIndex } from '../src/rome/buildModel.ts'
 import { DOOR_CLEAR_M, frontBays } from '../src/rome/street.ts'
+import { passingIn, runIn, tileIndex } from '../src/rome/tiles.ts'
 
 it('sorts triangles into tiles, keeping each one whole and inside its tile’s box', () => {
   const position: number[] = []
+  const years: number[] = []
   const N = 60
   for (let t = 0; t < N; t++) {
     const [x, y] = [((t * 379) % 1500) - 700, ((t * 211) % 1100) - 500]
     position.push(x, y, 0, x + 4, y, 3, x, y + 4, 6)
+    // Always, going, coming, both, and never on the map.
+    const [a, z] = [
+      [-Infinity, Infinity],
+      [-500, -120 + t],
+      [-100 + t, 500],
+      [-90, -90 + t],
+      [-20, 0],
+    ][t % 5]
+    for (let c = 0; c < 3; c++) years.push(a, z, 1, 0)
   }
   const index = Uint32Array.from({ length: N * 3 }, (_, i) => i)
   const mesh = {
     attributes: {
       position: { array: Float32Array.from(position), itemSize: 3 },
       ground: { array: new Float32Array(N * 3).fill(20), itemSize: 1 },
+      years: { array: Float32Array.from(years), itemSize: 4 },
     },
     index,
   } as unknown as Parameters<typeof tileIndex>[0]
@@ -30,6 +41,21 @@ it('sorts triangles into tiles, keeping each one whole and inside its tile’s b
         expect(v).toBeGreaterThanOrEqual(t.min[a])
         expect(v).toBeLessThanOrEqual(t.max[a])
       })
+    }
+  // Every year's runs are within their tile and hold all of it that stands, once.
+  for (let y = -132; y <= -26; y++)
+    for (const t of tiles) {
+      const runs = [runIn(t, y), passingIn(t, y)].filter(([, count]) => count > 0)
+      for (const [start, count] of runs) {
+        expect(start).toBeGreaterThanOrEqual(t.start)
+        expect(start + count).toBeLessThanOrEqual(t.start + t.count)
+      }
+      for (let i = t.start; i < t.start + t.count; i++) {
+        const v = index[i]
+        const drawn = runs.filter(([start, count]) => i >= start && i < start + count)
+        if (years[v * 4] <= y && years[v * 4 + 1] >= y) expect(drawn.length).toBe(1)
+        else expect(drawn.length).toBeLessThanOrEqual(1)
+      }
     }
 })
 

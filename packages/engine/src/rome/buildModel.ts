@@ -22,6 +22,7 @@ import { LEVEL } from './evidence.ts'
 import { mulberry32 } from './random.ts'
 import { builtLanes, laneField, type LaneField } from './lanes.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
+import { type MeshTile, tileIndex } from './tiles.ts'
 import { tileTrees, treeForm, type Trees } from './trees.ts'
 import { type Kept, Works } from './works.ts'
 import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from './wall.ts'
@@ -46,7 +47,7 @@ const OVERHANG_M = 0.75
 export interface BuiltModel {
   /** The mesh: its attributes and its triangles' index (Builder `mesh`). */
   mesh: Mesh
-  /** The index cut into tiles, each drawn only while it is in view (`tileIndex`). */
+  /** The index cut into tiles, each drawn only while it is in view (tiles.ts). */
   tiles: MeshTile[]
   /** What overshadows its neighbours, for the shading (Builder `tops`). */
   tops: Float64Array
@@ -63,65 +64,6 @@ export interface BuiltModel {
   trees: Trees
   /** Where its lanes run (lanes.ts). */
   lanes: LaneField
-}
-
-/** A run of the mesh's index, and the box its triangles lie in: local plane metres, heights as built. */
-export interface MeshTile {
-  start: number
-  count: number
-  min: [number, number, number]
-  max: [number, number, number]
-}
-
-/** A tile's side, metres: a close view takes in a few, the whole city some hundreds. */
-const MESH_TILE_M = 300
-
-/**
- * Sorts a mesh's triangles by the tile of the plane they stand in, in place, so that
- * what is out of view, or out of the reach of the shadows in it, is not drawn.
- */
-export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
-  const pos = attributes.position.array
-  const ground = attributes.ground.array
-  const n = index.length / 3
-  const key = new Map<string, number>()
-  const of = new Uint32Array(n)
-  const tiles: MeshTile[] = []
-  for (let t = 0; t < n; t++) {
-    const v = index[t * 3]
-    const k = `${Math.floor(pos[v * 3] / MESH_TILE_M)},${Math.floor(pos[v * 3 + 1] / MESH_TILE_M)}`
-    let i = key.get(k)
-    if (i === undefined) {
-      key.set(k, (i = tiles.length))
-      tiles.push({
-        start: 0,
-        count: 0,
-        min: [Infinity, Infinity, Infinity],
-        max: [-Infinity, -Infinity, -Infinity],
-      })
-    }
-    of[t] = i
-    const tile = tiles[i]
-    tile.count += 3
-    for (let c = 0; c < 3; c++) {
-      const w = index[t * 3 + c]
-      const at = [pos[w * 3], pos[w * 3 + 1], ground[w] + pos[w * 3 + 2]]
-      for (let a = 0; a < 3; a++) {
-        tile.min[a] = Math.min(tile.min[a], at[a])
-        tile.max[a] = Math.max(tile.max[a], at[a])
-      }
-    }
-  }
-  let start = 0
-  const next = tiles.map((t) => {
-    t.start = start
-    start += t.count
-    return t.start
-  })
-  const old = index.slice()
-  for (let t = 0; t < n; t++)
-    for (let c = 0; c < 3; c++) index[next[of[t]]++] = old[t * 3 + c]
-  return tiles
 }
 
 interface Monument {

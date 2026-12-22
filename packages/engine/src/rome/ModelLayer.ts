@@ -65,6 +65,7 @@ import {
 import { COURSE } from './works.ts'
 import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
+import { passingIn, runIn } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown } from './fields.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
 import { OCC_BLUR, OCC_CELL_M } from './occlusionGrid.ts'
@@ -330,8 +331,12 @@ export class ModelLayer {
   private viewProjection = new THREE.Matrix4()
   /** The buildings, trees and walls: the mesh `release` lets go of the data of. */
   private buildings: THREE.BufferGeometry | null = null
-  /** Those as they are drawn: a mesh a tile, each only while it is in view. */
+  /**
+   * Those as they are drawn: a mesh a tile, each only while it is in view, and a second
+   * where some pass within the map's years. Each draws its `run` of the index in a year.
+   */
   private city = new THREE.Group()
+  private cityRuns: { mesh: THREE.Mesh; run: (year: number) => [number, number] }[] = []
   /** What the ground's shade is drawn on where there is no terrain: in its portrait (`paint`). */
   private sheets = new THREE.Group()
   /** The streets' detail, a mesh a tile, each drawn only while it is in view. */
@@ -371,23 +376,28 @@ export class ModelLayer {
     const mat = material(this.occlusion, this.viewM)
     const vex = terrainUniforms.verticalExaggeration.value
     for (const t of built.tiles) {
-      // One set of vertices, and each tile's run of the index.
-      const g = new THREE.BufferGeometry()
-      for (const [name, a] of Object.entries(geometry.attributes)) g.setAttribute(name, a)
-      g.setIndex(geometry.index)
-      g.setDrawRange(t.start, t.count)
-      g.boundingBox = new THREE.Box3(
+      const box = new THREE.Box3(
         new THREE.Vector3(t.min[0], t.min[1], t.min[2] * vex),
         new THREE.Vector3(t.max[0], t.max[1], t.max[2] * vex),
       )
-      g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere())
-      const mesh = new THREE.Mesh(g, mat)
-      mesh.position.set(ox, oy, 0)
-      mesh.renderOrder = 5
-      mesh.castShadow = true
-      mesh.receiveShadow = true
-      this.city.add(mesh)
+      const passes = t.passing.some((at) => at > 0)
+      for (const run of passes ? [runIn, passingIn] : [runIn]) {
+        // One set of vertices, and each tile's runs of the index.
+        const g = new THREE.BufferGeometry()
+        for (const [name, a] of Object.entries(geometry.attributes)) g.setAttribute(name, a)
+        g.setIndex(geometry.index)
+        g.boundingBox = box
+        g.boundingSphere = box.getBoundingSphere(new THREE.Sphere())
+        const mesh = new THREE.Mesh(g, mat)
+        mesh.position.set(ox, oy, 0)
+        mesh.renderOrder = 5
+        mesh.castShadow = true
+        mesh.receiveShadow = true
+        this.city.add(mesh)
+        this.cityRuns.push({ mesh, run: (year) => run(t, year) })
+      }
     }
+    this.drawYear(modelUniforms.year.value)
     this.group.add(this.city)
     this.buildings = geometry
     this.buildStreet(built.street, this.occlusion, [ox, oy])
@@ -843,6 +853,7 @@ export class ModelLayer {
    */
   setYear(year: number) {
     modelUniforms.year.value = year
+    this.drawYear(year)
     planUniforms.year.value = year
     if (!this.occlusion) return
     clearTimeout(this.occlusionTimer)
@@ -852,6 +863,15 @@ export class ModelLayer {
         this.onShaded?.()
       }
     }, 150)
+  }
+
+  /** Draws of the buildings only the runs that hold what stands in `year` (tiles.ts). */
+  private drawYear(year: number) {
+    for (const { mesh, run } of this.cityRuns) {
+      const [start, count] = run(year)
+      mesh.geometry.setDrawRange(start, count)
+      mesh.visible = count > 0
+    }
   }
 
   /**

@@ -1,0 +1,123 @@
+import type { Mesh } from './builder.ts'
+
+/**
+ * A run of the mesh's index, and the box its triangles lie in: local plane metres,
+ * heights as built. `starts` is where the triangles of each slot of its order begin
+ * (`slotOf`), and last where they end; `passing` where, in each year, what passes and
+ * stands in it starts and ends. `runIn` and `passingIn` read them.
+ */
+export interface MeshTile {
+  start: number
+  count: number
+  min: [number, number, number]
+  max: [number, number, number]
+  starts: Uint32Array
+  passing: Uint32Array
+}
+
+/** A tile's side, metres: a close view takes in a few, the whole city some hundreds. */
+const MESH_TILE_M = 300
+
+/** The map's years; outside them a tile is drawn as in the nearest. */
+const FIRST = -132
+const LAST = -26
+const YEARS = LAST - FIRST + 1
+
+/**
+ * Where in its tile a triangle standing from year `from` to `to` is kept. What both
+ * comes and goes on the map (scaffolds, a form a building had for a while) is first, by
+ * its first year. The rest follows: what goes, by its last year, and then what comes, by
+ * its first, so that what has gone and what is still to come are always the two ends of
+ * it, and one run between them is all there is to draw.
+ */
+function slotOf(from: number, to: number) {
+  const a = Math.min(LAST, Math.max(FIRST, from)) - FIRST
+  if (to >= LAST) return YEARS * 2 + a
+  if (from > FIRST) return a
+  return YEARS + Math.max(FIRST, to) - FIRST
+}
+
+/**
+ * Sorts a mesh's triangles, in place, by the tile of the plane they stand in, so that
+ * what is out of view, or out of the reach of the shadows in it, is not drawn; and
+ * each tile's by their years (`slotOf`), so that most of what does not stand is not.
+ */
+export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
+  const pos = attributes.position.array
+  const ground = attributes.ground.array
+  const years = attributes.years.array
+  const n = index.length / 3
+  const key = new Map<string, number>()
+  const of = new Uint32Array(n)
+  const slot = new Uint16Array(n)
+  const tiles: MeshTile[] = []
+  for (let t = 0; t < n; t++) {
+    const v = index[t * 3]
+    const k = `${Math.floor(pos[v * 3] / MESH_TILE_M)},${Math.floor(pos[v * 3 + 1] / MESH_TILE_M)}`
+    let i = key.get(k)
+    if (i === undefined) {
+      key.set(k, (i = tiles.length))
+      tiles.push({
+        start: 0,
+        count: 0,
+        min: [Infinity, Infinity, Infinity],
+        max: [-Infinity, -Infinity, -Infinity],
+        starts: new Uint32Array(YEARS * 3 + 1),
+        passing: new Uint32Array(YEARS * 2),
+      })
+    }
+    of[t] = i
+    slot[t] = slotOf(years[v * 4], years[v * 4 + 1])
+    const tile = tiles[i]
+    tile.count += 3
+    tile.starts[slot[t] + 1] += 3
+    for (let c = 0; c < 3; c++) {
+      const w = index[t * 3 + c]
+      const at = [pos[w * 3], pos[w * 3 + 1], ground[w] + pos[w * 3 + 2]]
+      for (let a = 0; a < 3; a++) {
+        tile.min[a] = Math.min(tile.min[a], at[a])
+        tile.max[a] = Math.max(tile.max[a], at[a])
+      }
+    }
+  }
+  let start = 0
+  const next = tiles.map((t) => {
+    t.start = t.starts[0] = start
+    for (let s = 0; s < YEARS * 3; s++) t.starts[s + 1] += t.starts[s]
+    start += t.count
+    return t.starts.slice()
+  })
+  const old = index.slice()
+  for (let t = 0; t < n; t++) {
+    const at = next[of[t]][slot[t]]
+    for (let c = 0; c < 3; c++) index[at + c] = old[t * 3 + c]
+    next[of[t]][slot[t]] += 3
+    if (slot[t] >= YEARS) continue
+    const { passing } = tiles[of[t]]
+    const to = years[old[t * 3] * 4 + 1] - FIRST
+    for (let y = slot[t]; y <= to; y++) {
+      const none = passing[y * 2 + 1] === 0
+      passing[y * 2] = none ? at : Math.min(passing[y * 2], at)
+      passing[y * 2 + 1] = Math.max(passing[y * 2 + 1], at + 3)
+    }
+  }
+  return tiles
+}
+
+const onMap = (year: number) => Math.min(LAST, Math.max(FIRST, year)) - FIRST
+
+/**
+ * The run of the index with all of a tile that stands in `year`, but for what passes
+ * (`passingIn`): its start and count.
+ */
+export function runIn({ starts }: MeshTile, year: number): [number, number] {
+  const y = onMap(year)
+  const start = starts[YEARS + Math.ceil(y)]
+  return [start, starts[YEARS * 2 + Math.floor(y) + 1] - start]
+}
+
+/** The run with all of a tile that stands in `year` and both comes and goes on the map. */
+export function passingIn({ passing }: MeshTile, year: number): [number, number] {
+  const y = Math.round(onMap(year))
+  return [passing[y * 2], passing[y * 2 + 1] - passing[y * 2]]
+}
