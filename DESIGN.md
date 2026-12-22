@@ -944,7 +944,10 @@ is generated are kept apart:
     `packages/engine/src/rome/street.ts`), drawn only close in, from Pompeii's
     streets (Mau 1902) and what the texts say of Rome's. All of it is generated:
     - **Shops** open to the street under a timber beam, four in ten with a masonry
-      counter across part of the opening, so that customers could buy from outside.
+      counter across part of the opening, so that customers could buy from outside,
+      often with jars set in it and little steps for cups at one end (Mau 1902). Each
+      opening is seen into (`shopPaint`): a plastered room with a doorway to one behind,
+      and in some of them shelves and standing jars. What a shop holds is illustrative.
     - **Stairs** to the floors above have street doors of their own between the shops
       (Livy 39.14).
     - **Upper floors** stand out over the street on one block of flats in seven, as at
@@ -1086,7 +1089,7 @@ is generated are kept apart:
   - **The ground between the houses** (`shading.ts`): trodden earth, varying only a
     little so it stays quieter than the houses, with thin grass where nobody walks.
     The generated lanes are worn along it, pale and packed (`lanes.ts`, from the
-    lines in model.json). A
+    lines in model.json), where houses stand beside them. A
     house's garden (`Builder.beds`) is beds edged by a low hedge between paths, set
     with shrubs as the garden of the house of the Vettii was (Mau 1902). How either
     lies is illustrative.

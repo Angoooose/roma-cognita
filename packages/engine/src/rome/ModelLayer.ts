@@ -50,7 +50,13 @@ import {
   setLanes,
 } from './shading.ts'
 import { C, STONE } from './builder.ts'
-import { BOX_STRIDE, ON_GROUND, type StreetDetail } from './street.ts'
+import {
+  BOX_STRIDE,
+  DOOR_CLEAR_M,
+  ON_GROUND,
+  SHOP_FRONT_M,
+  type StreetDetail,
+} from './street.ts'
 import { COURSE } from './works.ts'
 import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
@@ -421,7 +427,7 @@ export class ModelLayer {
       ['boxAt', 0, 4],
       ['boxSize', 4, 4],
       ['boxColour', 8, 3],
-      ['boxYears', 11, 2],
+      ['boxYears', 11, 3],
     ]
     for (const t of s.tiles) {
       const g = new THREE.InstancedBufferGeometry()
@@ -969,20 +975,130 @@ function recess(x: F, x0: F, x1: F, z: F, z0: F, z1: F, deep: number, into: [F, 
   const flat = select(iz.greaterThan(0), z1.sub(z), z0.sub(z)).div(
     select(iz.abs().lessThan(1e-4), float(1e-4), iz),
   )
-  const met = min(side.abs(), flat.abs())
+  const met = min(min(side.abs(), flat.abs()), deep)
   const back = step(deep, met)
   const level = step(flat.abs(), side.abs()).mul(float(1).sub(back))
   return {
-    far: min(met.div(deep), 1),
+    far: met.div(deep),
     back,
     foot: level.mul(step(iz, 0)),
     head: level.mul(step(0, iz)),
+    // How far in it is met, metres, and where across and up.
+    met,
+    x: x.add(ix.mul(met)),
+    z: z.add(iz.mul(met)),
   }
+}
+
+/**
+ * Jars standing in a row on a line at height 0: `x` along it and `z` over it, each in
+ * its own `cell` metres, up to `high`; some places are empty. `on` is where there is
+ * one, `tone` its clay, turned to the light.
+ */
+function jars(x: F, z: F, cell: number, high: number, seed: F) {
+  const n = floor(x.div(cell))
+  const own = hash(n.add(seed.mul(17)).add(400))
+  const h = own.mul(0.35).add(0.65).mul(high)
+  // Narrow at the foot, broad at the shoulder, with a neck.
+  const v = z.div(h)
+  const w = mix(
+    float(0.27).add(smoothstep(0, 0.55, v).mul(0.17)),
+    float(0.17),
+    smoothstep(0.7, 0.86, v),
+  ).mul(cell)
+  const off = x.sub(n.add(0.5).mul(cell)).div(w)
+  return {
+    on: step(off.abs(), 1)
+      .mul(step(0, z))
+      .mul(step(z, h))
+      .mul(step(0.22, fract(own.mul(37)))),
+    tone: vec3(0.8, 0.58, 0.45)
+      .mul(fract(own.mul(91)).mul(0.35).add(0.75))
+      .mul(float(1).sub(off.mul(off).mul(0.45))),
+  }
+}
+
+/**
+ * Inside a shop, where the line of sight meets it (`room`): the wall's thickness and a
+ * threshold; a floor of mortar in the light of the street; plastered walls with a
+ * darker dado; at the back a doorway to the room behind, as in Mau's plan of a shop,
+ * and beside it jars on the floor and shelves of them, which run along the side walls
+ * too. `n` is the shop's own number, `s0`–`s1` its opening, `into` the line of sight.
+ * What a shop holds, and which, is illustrative. Finer than a few pixels it fades.
+ */
+function shopPaint(
+  room: ReturnType<typeof recess>,
+  n: F,
+  [x, z]: [F, F],
+  [s0, s1]: [F, F],
+  into: [F, F],
+  px: F,
+) {
+  const shown = float(1).sub(smoothstep(0.05, 0.14, px))
+  const flat = room.foot.add(room.head)
+  const side = float(1).sub(flat).sub(room.back)
+  const reveal = step(room.met, WALL_M)
+  // The light of the street falls off inward; the ceiling has least of it.
+  const light = mix(float(0.95), float(0.42), smoothstep(0, 1, room.far))
+    .mul(mix(float(1), float(0.45), room.head))
+    .mul(mix(float(1), float(0.8), side))
+  const red = step(0.5, hash(n.add(51)))
+  const dado = mix(vec3(0.84, 0.76, 0.66), vec3(0.82, 0.58, 0.48), red)
+  const walls = mix(vec3(1, 0.97, 0.92), dado, step(room.z, 1).mul(shown))
+  const floorCol = mix(vec3(0.86, 0.81, 0.74), vec3(1.05, 1.03, 0.98), reveal)
+  const col = mix(mix(walls, vec3(0.98), reveal), floorCol, room.foot).toVar()
+  col.assign(mix(col, vec3(0.55, 0.42, 0.32), room.head))
+
+  // The doorway, to one side of the back wall; the shelves on the rest of it.
+  const wide = s1.sub(s0)
+  const left = step(0.5, hash(n.add(77))) // 1: the shelves to the left, the doorway to the right
+  const from = mix(room.x.sub(s0), s1.sub(room.x), left)
+  const door = band(from, float(0.3), float(1.1), px).mul(step(room.z, 1.95)).mul(room.back)
+  const frame = band(from, float(0.2), float(1.2), px)
+    .mul(step(room.z, 2.05))
+    .mul(room.back)
+  col.assign(mix(col, vec3(0.5, 0.37, 0.27), frame.mul(shown)))
+  col.assign(mix(col, vec3(0.27, 0.235, 0.21), door))
+  const stocked = step(0.25, hash(n.add(93)))
+  const beside = room.back.mul(step(1.35, from))
+  const onRight = step(0, into[0])
+  const along = side
+    .mul(step(0.7, room.met))
+    .mul(left.sub(float(1).sub(onRight)).abs().oneMinus())
+  const run = mix(room.x, room.met, side)
+  const over = room.z.sub(1.05)
+  const shelf = floor(over.div(0.5))
+  const onShelf = over.sub(shelf.mul(0.5))
+  const wall = beside.add(along).mul(stocked).mul(shown).mul(step(-0.06, over))
+  const pots = jars(run, onShelf, 0.24, 0.36, n.add(shelf.mul(5)))
+  col.assign(
+    mix(col, pots.tone, pots.on.mul(wall).mul(step(shelf, 1.5)).mul(step(0, shelf))),
+  )
+  col.assign(
+    mix(col, vec3(0.6, 0.44, 0.31), step(0.44, onShelf).mul(wall).mul(step(shelf, 0.5))),
+  )
+  const lit = col.mul(light).toVar()
+
+  // Large jars standing on the floor before the back wall, beside the doorway.
+  const [ax, az] = [x.add(into[0].mul(STOCK_M)), z.add(into[1].mul(STOCK_M))]
+  const aside = mix(ax.sub(s0), s1.sub(ax), left)
+  const big = jars(ax, az.sub(0.15), 0.56, 0.72, n.add(9))
+  const row = big.on
+    .mul(step(STOCK_M, room.met))
+    .mul(step(1.25, aside))
+    .mul(step(aside, wide.sub(0.1)))
+    .mul(step(hash(n.add(31)), 0.7))
+    .mul(shown)
+  lit.assign(mix(lit, big.tone.mul(0.62), row))
+  return lit
 }
 
 /** How deep the openings are, metres: a wall's thickness, and what is seen of a shop. */
 const REVEAL_M = 0.32
-const SHOP_M = 3.5
+const SHOP_M = 2.9
+/** A shop's wall's thickness, and how far in its large jars stand. */
+const WALL_M = 0.4
+const STOCK_M = 2.4
 
 /**
  * The walls of the generated houses, painted on (`SKIN`), after the street fronts of
@@ -1035,20 +1151,25 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
   const door = band(along, len.mul(0.5).sub(0.75), len.mul(0.5).add(0.75), px).mul(
     band(up, 0, 2.9, px),
   )
-  const houseShops = shop
-    .mul(step(12, len))
-    .mul(float(1).sub(band(along, len.mul(0.5).sub(3), len.mul(0.5).add(3), px)))
+  // Whole ones only, clear of the door, as `frontBays` has them.
+  const clear = bay.add(0.5).mul(bayW).sub(len.mul(0.5)).abs().sub(bayW.mul(0.5))
+  const houseShops = shop.mul(step(12, len)).mul(step(DOOR_CLEAR_M, clear))
   // A warehouse's wide door.
   const gate = band(along, len.mul(0.5).sub(1.6), len.mul(0.5).add(1.6), px).mul(
     band(up, 0, 3.4, px),
   )
-  const rooms = front.mul(flats.mul(shop).add(house.mul(houseShops)))
+  const rooms = front.mul(
+    flats.mul(shop).mul(step(SHOP_FRONT_M, len)).add(house.mul(houseShops)),
+  )
   const doors = front.mul(flats.mul(stair).add(house.mul(door)).add(store.mul(gate)))
-  // Into a shop: its floor in the light of the street, its walls and back in the dark.
-  const room = recess(inBay, s0, s1, up, sz0, sz1, SHOP_M, into)
-  const roomShade = mix(float(0.62), float(0.13), sqrt(room.far))
-    .mul(mix(float(1), float(1.25), room.foot))
-    .mul(mix(float(1), float(0.6), room.head))
+  const roomShade = Fn(() => {
+    const v = vec3(0.45).toVar()
+    If(rooms.greaterThan(0.01), () => {
+      const room = recess(inBay, s0, s1, up, sz0, sz1, SHOP_M, into)
+      v.assign(shopPaint(room, id.add(bay.mul(23)), [inBay, up], [s0, s1], into, px))
+    })
+    return v
+  })() as unknown as V3
   // Windows: storeys over the tall ground floor (city.ts), one every 2.4–3 m.
   const sz = up.sub(3.8)
   const storey = floor(sz.div(3))
@@ -1119,7 +1240,7 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
   const leaf = vec3(0.3, 0.22, 0.17)
   return mix(
     mix(
-      mix(plaster, vec3(roomShade), rooms.mul(broad).mul(inside)),
+      mix(plaster, roomShade, rooms.mul(broad).mul(inside)),
       leaf,
       doors.mul(broad).mul(inside),
     ),
@@ -1320,7 +1441,7 @@ function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   const at = attribute('boxAt', 'vec4')
   const size = attribute('boxSize', 'vec4')
-  const years = attribute('boxYears', 'vec2')
+  const years = attribute('boxYears', 'vec3')
   const y = modelUniforms.year
   const stands = y.greaterThanEqual(years.x).and(y.lessThanEqual(years.y))
   const len = max(at.zw.length(), float(0.001))
@@ -1351,7 +1472,28 @@ function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const over = up.toVarying()
   const open = occlusion.at(positionWorld.x, positionWorld.y, over)
   mat.aoNode = open
-  const lit = attribute('boxColour', 'vec3').mul(mix(float(1), open, 0.5))
+  // The mouths of the jars set in a counter, evenly along its slab: a rim of clay
+  // round the dark.
+  const inTop = years.z.mul(step(0.5, n.z)).toVarying()
+  const s = p.x.mul(len).toVarying()
+  const across = p.y.mul(size.x).toVarying()
+  const each = len
+    .mul(2)
+    .div(max(float(1), floor(len.mul(2).div(0.42))))
+    .toVarying()
+  const cell = fract(s.add(len.toVarying()).div(each)).sub(0.5).mul(each)
+  const r = vec2(cell, across).length()
+  const px = max(fwidth(s), fwidth(across))
+  const disc = (to: number) =>
+    float(1).sub(smoothstep(float(to).sub(px), float(to).add(px), r))
+  const slab = mix(
+    attribute('boxColour', 'vec3'),
+    vec3(0.42, 0.22, 0.14),
+    disc(0.15).mul(inTop),
+  )
+  const lit = mix(slab, vec3(0.05, 0.04, 0.035), disc(0.115).mul(inTop)).mul(
+    mix(float(1), open, 0.5),
+  )
   const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
   mat.colorNode = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
   return mat

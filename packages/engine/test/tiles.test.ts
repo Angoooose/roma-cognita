@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { tileIndex } from '../src/rome/buildModel.ts'
-import { frontBays } from '../src/rome/street.ts'
+import { DOOR_CLEAR_M, frontBays } from '../src/rome/street.ts'
 
 it('sorts triangles into tiles, keeping each one whole and inside its tile’s box', () => {
   const position: number[] = []
@@ -37,4 +37,16 @@ it('gives every bay of a block of flats a shop or a stair door', () => {
   const { bay, shops, stair } = frontBays(0, 0.4, 30)
   const n = Math.round(30 / bay)
   expect([...shops, ...stair].sort((a, b) => a - b)).toEqual([...Array(n).keys()])
+})
+
+it("keeps a house's shops whole and clear of its door", () => {
+  let some = 0
+  for (let len = 12; len < 30; len += 0.7)
+    for (const tone of [0.1, 0.4, 0.8]) {
+      const { bay, shops } = frontBays(1, tone, len)
+      for (const k of shops)
+        expect(Math.abs((k + 0.5) * bay - len / 2) - bay / 2).toBeGreaterThan(DOOR_CLEAR_M)
+      some += shops.length
+    }
+  expect(some).toBeGreaterThan(50)
 })

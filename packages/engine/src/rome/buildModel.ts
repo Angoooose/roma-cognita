@@ -18,7 +18,7 @@ import {
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
 import { mulberry32 } from './random.ts'
-import { laneField, type LaneField } from './lanes.ts'
+import { builtLanes, laneField, type LaneField } from './lanes.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { tileTrees, treeForm, type Trees } from './trees.ts'
 import { type Kept, Works } from './works.ts'
@@ -395,6 +395,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   if (meta.furniture) street.furniture(meta.furniture)
   const shade = (c: THREE.Color, k: number, r: () => number) =>
     c.clone().multiplyScalar(1 - k + r() * k * 2)
+  /** Points round the walls of its buildings. */
+  const houses: Pt[] = []
   for (let i = 0; i < nF; i++) {
     const v = f.subarray(i * FABRIC_STRIDE, (i + 1) * FABRIC_STRIDE)
     const q: Pt[] = [0, 2, 4, 6].map((k) => [v[k], v[k + 1]])
@@ -428,7 +430,13 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
           : C.stucco[Math.floor(own() * C.stucco.length)]
     const tiles = roof === ROOF.flat ? shade(C.terrace, 0.04, own) : weathered(C.roof, own)
     // The lot's kind and its building's seed for its doors and windows, for the shader.
-    b.look = kind + Math.floor(tone * 900) / 1000
+    // A lean-to's front is inside, and has no shops.
+    const look = roof === ROOF.lean && kind === LOT.flats ? LOT.back : kind
+    q.forEach((p, k) => {
+      const c = q[(k + 1) % 4]
+      houses.push(p, [(p[0] + c[0]) / 2, (p[1] + c[1]) / 2])
+    })
+    b.look = look + Math.floor(tone * 900) / 1000
     if (kind === LOT.walk) {
       b.walk(q, h, ground, wall, tiles, STONE.stucco.face)
       continue
@@ -519,7 +527,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     waterLevel: meta.waterLevel,
     street: street.done(),
     trees,
-    lanes: laneField(meta.streets?.local ?? []),
+    lanes: laneField(builtLanes(meta.streets?.local ?? [], houses)),
   }
 }
 

@@ -23,14 +23,22 @@ export interface StreetDetail {
 
 /**
  * A box: its middle, x and y; half its length, as a vector along it; its width; its
- * foot and its top over its ground; its ground; its colour; the years it stands.
+ * foot and its top over its ground; its ground; its colour; the years it stands; and
+ * whether jars are set in its top, their mouths showing (a shop's counter).
  */
-export const BOX_STRIDE = 13
+export const BOX_STRIDE = 14
 /** A box's ground where it stands on the street itself: the shader reads it there. */
 export const ON_GROUND = -9999
 const TILE_M = 220
 /** The share of open shops with a counter: illustrative. */
 const COUNTERS = 0.4
+/** The share of counters with jars set in them, and with steps for cups: illustrative. */
+const JARS = 0.7
+const STEPS = 0.5
+/** The narrowest front with a shop in it, metres. */
+export const SHOP_FRONT_M = 2.4
+/** How far a house's shops keep from the middle of its door, metres. */
+export const DOOR_CLEAR_M = 1.3
 
 export class StreetBuilder {
   private rows: number[][] = []
@@ -44,7 +52,16 @@ export class StreetBuilder {
   }
 
   /** A box along `a`–`c`, `w` wide about that line, from `z0` to `z1` over `ground`. */
-  box(a: Pt, c: Pt, w: number, z0: number, z1: number, ground: number, col: THREE.Color) {
+  box(
+    a: Pt,
+    c: Pt,
+    w: number,
+    z0: number,
+    z1: number,
+    ground: number,
+    col: THREE.Color,
+    jars = false,
+  ) {
     this.rows.push([
       (a[0] + c[0]) / 2 - this.ox,
       (a[1] + c[1]) / 2 - this.oy,
@@ -58,6 +75,7 @@ export class StreetBuilder {
       col.g,
       col.b,
       ...this.years,
+      jars ? 1 : 0,
     ])
   }
 
@@ -70,12 +88,13 @@ export class StreetBuilder {
     tone: number,
     rand: () => number,
   ) {
-    // Only what stands along a street: a wing's or a lean-to's front is inside.
-    if (roof === ROOF.across || roof === ROOF.lean) return
     if (kind !== LOT.flats && kind !== LOT.house) return
+    // A lean-to's front, and that of a house's side rooms, are inside. A block of
+    // flats with its gable to the street has shops as any other.
+    if (roof === ROOF.lean || (roof === ROOF.across && kind === LOT.house)) return
     const [f0, f1] = q
     const L = Math.hypot(f1[0] - f0[0], f1[1] - f0[1])
-    if (L < 3.5) return
+    if (L < SHOP_FRONT_M) return
     const u: Pt = [(f1[0] - f0[0]) / L, (f1[1] - f0[1]) / L]
     // Points along the front, `out` metres into the street.
     const at = (s: number, out: number): Pt => [
@@ -90,9 +109,10 @@ export class StreetBuilder {
       z0: number,
       z1: number,
       col: THREE.Color,
+      jars = false,
     ) => {
       const mid = (out0 + out1) / 2
-      this.box(at(s0, mid), at(s1, mid), out1 - out0, z0, z1, ground, col)
+      this.box(at(s0, mid), at(s1, mid), out1 - out0, z0, z1, ground, col, jars)
     }
     const { bay, shops, stair } = frontBays(kind, tone, L)
     const sill = STONE.travertine.shade
@@ -103,12 +123,21 @@ export class StreetBuilder {
       bar(s0, s1, -0.05, 0.2, -0.6, 0.12, sill)
       if (rand() < COUNTERS) {
         // The counter of masonry across part of the opening, so that customers could
-        // buy from the street, with a slab on it.
+        // buy from the street, with a slab on it, often jars set in that, and at the
+        // end by the wall sometimes little steps for cups (Mau 1902).
         const w = (s1 - s0) * (0.45 + rand() * 0.15)
         const left = rand() < 0.5
         const [c0, c1] = left ? [s0, s0 + w] : [s1 - w, s1]
         bar(c0, c1, -0.05, 0.3, 0, 0.92, C.counter[Math.floor(rand() * C.counter.length)])
-        bar(c0 - 0.04, c1 + 0.04, -0.05, 0.36, 0.92, 1, sill)
+        const steps = rand() < STEPS ? 0.34 : 0
+        const [t0, t1] = left ? [c0 + steps, c1 + 0.04] : [c0 - 0.04, c1 - steps]
+        bar(t0, t1, -0.05, 0.4, 0.92, 1, sill, rand() < JARS)
+        if (steps) {
+          const end = left ? c0 : c1
+          const to = (w: number) => (left ? [end, end + w] : [end - w, end])
+          bar(to(steps)[0], to(steps)[1], -0.05, 0.36, 0.92, 1.13, sill)
+          bar(to(steps / 2)[0], to(steps / 2)[1], -0.05, 0.36, 1.13, 1.27, sill)
+        }
       }
     }
     // A door to the stairs of the floors above (Livy 39.14): its lintel and a step.
@@ -216,8 +245,7 @@ export function frontBays(kind: number, tone: number, len: number) {
     const open = hash(id + k * 7 + 1) >= 0.25
     if (kind === LOT.flats) (open ? shops : stair).push(k)
     else if (open && len >= 12) {
-      const [s0, s1] = [k * bay, (k + 1) * bay]
-      if (s1 < len / 2 - 3 || s0 > len / 2 + 3) shops.push(k)
+      if (Math.abs((k + 0.5) * bay - len / 2) - bay / 2 > DOOR_CLEAR_M) shops.push(k)
     }
   }
   return { bay, shops, stair }

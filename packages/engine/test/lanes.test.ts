@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { LANE_CLAMP_M, LANE_TEXEL_M, laneField } from '../src/rome/lanes.ts'
+import { builtLanes, LANE_CLAMP_M, LANE_TEXEL_M, laneField } from '../src/rome/lanes.ts'
 
 it('measures the ground from the middle of the nearest lane', () => {
   const f = laneField([
@@ -28,4 +28,15 @@ it('measures the ground from the middle of the nearest lane', () => {
 
 it('is out of reach everywhere without lanes', () => {
   expect([...laneField([]).data]).toEqual([255])
+})
+
+it('wears no lane where no house stands by it', () => {
+  const lane = [
+    [0, 0],
+    [200, 0],
+  ]
+  const kept = builtLanes([lane], [[20, 6]])
+  expect(kept).toHaveLength(1)
+  expect(Math.max(...kept[0].map((p) => p[0]))).toBeLessThan(50)
+  expect(builtLanes([lane], [])).toEqual([])
 })

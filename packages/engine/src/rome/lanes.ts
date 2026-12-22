@@ -17,6 +17,41 @@ export interface LaneField {
 export const LANE_TEXEL_M = 2
 export const LANE_CLAMP_M = 12
 
+/** How near a lane its houses stand, about, metres: the side of the squares they are counted in. */
+const BESIDE_M = 12
+
+/**
+ * The stretches of the lanes with houses beside them: none are worn across a market or
+ * another open ground, where the city's plan has lanes but nothing is built on them.
+ * `houses` are points round their walls, plane metres.
+ */
+export function builtLanes(lanes: number[][][], houses: Iterable<number[]>): number[][][] {
+  const cell = (v: number) => Math.floor(v / BESIDE_M)
+  const built = new Set<string>()
+  for (const [x, y] of houses)
+    for (let i = -1; i <= 1; i++)
+      for (let j = -1; j <= 1; j++) built.add(`${cell(x) + i},${cell(y) + j}`)
+  const out: number[][][] = []
+  for (const l of lanes) {
+    let run: number[][] = []
+    const end = () => {
+      if (run.length > 1) out.push(run)
+      run = []
+    }
+    for (let k = 0; k + 1 < l.length; k++) {
+      const [a, b] = [l[k], l[k + 1]]
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6))
+      for (let s = k ? 1 : 0; s <= n; s++) {
+        const p = [a[0] + ((b[0] - a[0]) * s) / n, a[1] + ((b[1] - a[1]) * s) / n]
+        if (built.has(`${cell(p[0])},${cell(p[1])}`)) run.push(p)
+        else end()
+      }
+    }
+    end()
+  }
+  return out
+}
+
 export function laneField(lanes: number[][][]): LaneField {
   const [T, R] = [LANE_TEXEL_M, LANE_CLAMP_M]
   let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]

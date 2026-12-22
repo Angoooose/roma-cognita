@@ -114,8 +114,8 @@ export const C = {
   timber: new THREE.Color('#8A6F52'),
   /** A shop's counter: masonry, plastered and painted. */
   counter: [
-    new THREE.Color('#A8604A'),
-    new THREE.Color('#C9A15F'),
+    new THREE.Color('#B07F6B'),
+    new THREE.Color('#CBB084'),
     new THREE.Color('#D8CBB2'),
   ],
   /** A street's raised walk: beaten earth and mortar behind a kerb. */
