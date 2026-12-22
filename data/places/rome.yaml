@@ -957,6 +957,114 @@
     - { value: under construction, from: 42 BCE, to: 30 BCE }
     - { value: standing, from: 29 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A platform 3.5 m high and 26 m wide, a half-round niche for the altar in its
+        front, and the temple raised above it.
+      guessed: >-
+        Where its stairs ran.
+      sources:
+        - source: platner-ashby
+          locator: 'Iulius, Divus, Aedes, p. 287'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            a rectangular platform 3.5 metres high, 26 wide, and about 30 long; and
+            on this the stylobate proper which rose 2.36 metres above the platform
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iulius, Divus, Aedes, p. 287'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            In the middle of the front of the platform is a semi-circular niche 8.3
+            metres in diameter
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Caesartempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/caesartempel/caesartempel
+          quote: >-
+            Der Zugang zu dieser Tribüne erfolgte wohl über Treppen an den
+            seitlichen Längsseiten
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Six across the front, set close together.
+      guessed: >-
+        Their height, worked out from their thickness.
+      sources:
+        - source: platner-ashby
+          locator: 'Iulius, Divus, Aedes, p. 288'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The temple was Ionic, hexastyle, probably with antae, and pycnostyle
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Caesartempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/caesartempel/caesartempel
+          quote: >-
+            Sechs Säulen schmückten die Tempelfront, die enge Stellung der Säulen
+            unterstrich nochmals mehr das Erscheinungsbild eines hochaufragenden
+            Tempels
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iulius, Divus, Aedes, p. 288'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The columns were 1.18 metres in diameter at the base, and their height
+            was nine times the diameter
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic, as an older study has them. A newer one says probably
+        Corinthian.
+      sources:
+        - source: platner-ashby
+          locator: 'Iulius, Divus, Aedes, p. 288'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The temple was Ionic
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Caesartempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/caesartempel/caesartempel
+          quote: >-
+            Sechs eng gestellte Säulen wohl in korinthischer Ordnung standen in der
+            Front
+          supports: [guessed]
+    - part: walls
+      known: >-
+        Faced with marble.
+      guessed: >-
+        How high they stood: little above the base is left.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Caesartempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/caesartempel/caesartempel
+          quote: >-
+            Prächtige Marmorverkleidung zierte den Tempelbau
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Caesartempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/caesartempel/caesartempel
+          quote: >-
+            die aufgehende Architektur ist mit Ausnahme weniger Fragmente der
+            Marmorverkleidung verloren
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+    - part: sculpture
+      known: >-
+        A star in the gable, as coins of 36 BCE show it.
+      guessed: >-
+        The star’s size and gilding. The coins are no exact portrait: they show four columns, not six.
+      sources:
+        - source: wulfing-coins
+          locator: 'no. 744 (RRC 540/2)'
+          url: https://johnmaxwulfing.wustl.edu/wc-1226
+          quote: >-
+            on architrave, DIVO·IVL; within pediment, star
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Aedes Divi Juli, p. 286'
@@ -1001,9 +1109,6 @@
   note: >-
     Authorised by the triumvirs in 42 BCE on the spot where Caesar's body was
     burned, and dedicated on 18 August 29 BCE. The outline is its surviving core.
-    The star in its gable is on Octavian's denarii of 36 BCE, struck while it was being
-    built; they show four columns, not the six of the temple itself, so they are no exact
-    portrait of it.
 
 # --- the Forum and the Palatine, further ---------------------------------------
 
@@ -1022,6 +1127,126 @@
     - { value: under construction, from: 121 BCE, to: 121 BCE }
     - { value: standing, from: 120 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of it. Older walls were found under the later temple, but not its plan.
+      to: 122 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Concordiatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/concordiatempel/concordiatempel
+          quote: >-
+            Zudem wurden Mauerreste im Fundamentbereich des späteren Tempels
+            beobachtet, die durchaus einen größeren Bau schon aus dem 4. Jh.
+            nahelegen könnten
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Four across the front, as on a usual temple of its time.
+      to: 122 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Concordiatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/concordiatempel/concordiatempel
+          quote: >-
+            Was die verlorene aufgehende Architektur des mittel- als auch des
+            spätrepublikanischen Tempels betrifft, so kann diese vorerst nur durch
+            Vergleiche mit jeweils zeitgenössischen Bauten näherungsweise
+            rekonstruiert werden
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Tuscan, by a general rule.
+      to: 122 BCE
+    - part: walls
+      guessed: >-
+        Their height and their plaster.
+      to: 122 BCE
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      to: 122 BCE
+    - part: base
+      known: >-
+        Part of its foundations survives inside the later temple’s.
+      guessed: >-
+        Its size and its long plan. An older study thought it was laid out like the
+        later temple.
+      from: 121 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Concordiatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/concordiatempel/concordiatempel
+          quote: >-
+            Im Caementiciumkern des augusteischen Tempels haben sich auch
+            Fundamentreste des opimischen Baus erhalten
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Concordia, Aedes, Templum, p. 140'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The existing remains consist of the concrete core of the podium, much of
+            which belongs to the construction of 121 B.c.
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Concordiatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/concordiatempel/concordiatempel
+          quote: >-
+            Statt einer länglichen Cella (Hauptraum eines Tempels) in
+            Ost-West-Ausrichtung, wie sie der opimische Tempel gezeigt hatte
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Concordia, Aedes, Templum, p. 140'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            they seem to show that the ground plan of the temple of Opimius was
+            similar to that of Tiberius
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Eight across the front. Nothing above the foundations is left, so this
+        follows other temples of its time.
+      from: 121 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Concordiatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/concordiatempel/concordiatempel
+          quote: >-
+            Der Tempel zeigte eine umlaufende Säulenstellung mit 8 Säulen an der
+            Front, wobei die Säulenstellung an der Rückseite aussetze
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Concordiatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/concordiatempel/concordiatempel
+          quote: >-
+            Was die verlorene aufgehende Architektur des mittel- als auch des
+            spätrepublikanischen Tempels betrifft, so kann diese vorerst nur durch
+            Vergleiche mit jeweils zeitgenössischen Bauten näherungsweise
+            rekonstruiert werden
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Corinthian, by a general rule.
+      from: 121 BCE
+    - part: walls
+      guessed: >-
+        Their height and their plaster.
+      from: 121 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Concordiatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/concordiatempel/concordiatempel
+          quote: >-
+            Was die verlorene aufgehende Architektur des mittel- als auch des
+            spätrepublikanischen Tempels betrifft, so kann diese vorerst nur durch
+            Vergleiche mit jeweils zeitgenössischen Bauten näherungsweise
+            rekonstruiert werden
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      from: 121 BCE
   sources:
     - source: platner-ashby
       locator: 'Concordia#5, p. 138'
@@ -1055,22 +1280,15 @@
   confidence: probable
   review: draft
   note: >-
-    The temple of Concord at the north-west corner of the forum, below the Capitol, said
-    to have been vowed by Camillus in 367 BCE. The senate had it restored by L. Opimius
-    in 121 BCE, after the death of C. Gracchus, and it was then often used for meetings
-    of the senate. The outline is of Tiberius's rebuilding (dedicated 10 CE); Platner &
-    Ashby say the plan of Opimius's temple seems to have been similar, and much of the
-    podium core is of 121 BCE. The outline is Tiberius's temple, whose cella lay across
-    its width; Opimius's of 121 BCE was laid out lengthwise, eight columns across its
-    front (Digitales Forum Romanum, after Gasparri and Ferroni).
-    Before 121 an older temple stood here, of which 4th-century remains have been found
-    (Ferroni); its form is not known, and it is drawn as a typical temple. Opimius's
-    enlarged temple did away with Cn. Flavius's bronze shrine of Concord on the
-    Graecostasis (304 BCE) and the old Senaculum (Platner & Ashby, pp. 138, 470). Its
-    dedication is not dated: the map shows 121 as building. That is the weak
-    point: Platner & Ashby and Appian (BC 1.26) give the senate's order of 121, Plutarch
-    (C. Gracch. 17) Opimius's building, none the year it was finished, so standing from 120
-    is not backed and the record is probable, not certain.
+    The temple of Concord at the north-west corner of the forum, below the Capitol,
+    said to have been vowed by Camillus in 367 BCE. The senate had it restored by L.
+    Opimius in 121 BCE, after the death of C. Gracchus, and it was then often used
+    for meetings of the senate. The outline is of Tiberius's rebuilding (dedicated
+    10 CE). Opimius's enlarged temple did away with Cn. Flavius's bronze shrine of
+    Concord on the Graecostasis (304 BCE) and the old Senaculum (Platner & Ashby,
+    pp. 138, 470). No source gives the year it was finished: the map shows 121, the
+    year of the senate's order (Appian, BC 1.26), as building, and the temple as
+    standing from 120.
 
 - id: atrium-vestae
   kind: house
@@ -1452,6 +1670,124 @@
     - { value: under construction, from: { earliest: 36 BCE, latest: 29 BCE }, to: 29 BCE }
     - { value: standing, from: 28 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A high podium of concrete and cut stone, with a long flight of steps.
+      guessed: >-
+        Which way it faced: most say the Circus, as drawn, but one scholar says the
+        opposite.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Apollo, Templum (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/apollo-templum-palatium/
+          quote: >-
+            Elevated on a high podium of … tufa and travertine, the temple was
+            reached by a lengthy staircase
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Apollo, Templum (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/apollo-templum-palatium/
+          quote: >-
+            Though most accept that the temple faced the *Circus Maximus, Claridge
+            argues that its monumental façade was oriented to the NE
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Six across the front, and half-columns along the walls.
+      guessed: >-
+        Their height.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Apollo, Templum (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/apollo-templum-palatium/
+          quote: >-
+            The temple is hexastyle, pseudo-peripteral
+          supports: [known]
+    - part: capitals
+      known: >-
+        Corinthian: a piece of a column was found.
+      guessed: >-
+        Their carving, which follows a general rule. An older study thought the
+        front was Ionic.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Apollo, Templum (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/apollo-templum-palatium/
+          quote: >-
+            a Corinthian column fragment dates stylistically to the beginning of the
+            Augustan era
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Apollo Palatinus, Aedes, p. 18'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The facade of the original temple was Ionic, if Richmond cit. is right
+          supports: [guessed]
+    - part: walls
+      known: >-
+        White marble from Luna.
+      guessed: >-
+        How high they stood.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Apollo, Templum (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/apollo-templum-palatium/
+          quote: >-
+            superstructure was constructed entirely of Carrara (Luna) marble
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Apollo Palatinus, Aedes, p. 17'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            constructed of solid blocks of white Luna marble
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+    - part: sculpture
+      known: >-
+        The Sun’s chariot on top, and old Greek statues at the corners of the gable.
+      guessed: >-
+        Whom the corner statues showed, drawn as draped women, and whether there was one chariot or two.
+      sources:
+        - source: propertius
+          locator: '2.31.11'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            Right on the top were two chariots of the Sun
+          supports: [known, guessed]
+        - source: pliny-nh
+          locator: '36.13'
+          url: https://topostext.org/work/153
+          quote: >-
+            At Rome there are statues by them on the angles of the pediment of the
+            temple of Apollo on the Palatine
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Apollo Palatinus, Aedes, p. 17'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on the roof was a chariot of the sun
+          supports: [known, guessed]
+    - part: court
+      known: >-
+        A colonnade with columns of yellow marble.
+      guessed: >-
+        Its shape and size, and whether it went all the way round.
+      sources:
+        - source: platner-ashby
+          locator: 'Apollo Palatinus, Aedes, p. 17'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            columns of giallo antico
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Apollo Palatinus, Aedes, p. 17'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The temple was connected with, and perhaps surrounded by, a porticus
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Aedes Apollinis Palatini, p. 16'
@@ -1501,15 +1837,10 @@
   confidence: probable
   review: draft
   note: >-
-    Augustus's temple of Apollo on the Palatine, vowed in 36 BCE on ground struck
-    by lightning and dedicated on 9 October 28 BCE. The outline is of the
-    Augustan concrete podium facing south-west, which Platner & Ashby, weighing
-    three proposed sites, think on the whole the most satisfactory
-    identification. At the angles of its gable stood statues by Bupalus and Athenis of
-    Chios, old Greek work in white marble of Paros (Pliny 36.13–14). Their subjects are not
-    recorded: the draped women drawn there are a guess. On the roof was the chariot of the
-    Sun, one in Platner & Ashby's reading of Propertius and two in A. S. Kline's; one is
-    drawn.
+    Augustus's temple of Apollo on the Palatine, vowed in 36 BCE on ground struck by
+    lightning and dedicated on 9 October 28 BCE. The outline is of the Augustan
+    concrete podium facing south-west, which Platner & Ashby, weighing three
+    proposed sites, think on the whole the most satisfactory identification.
 
 - id: domus-liviae
   kind: house

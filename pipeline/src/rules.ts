@@ -24,6 +24,7 @@ import {
   type Interval,
   type Polity,
   type SourceRef,
+  type FormPart,
 } from '@roma-cognita/schema'
 import { contains as geometryContains, overlapArea, ringProblems } from './geo.ts'
 import type { Dataset, Issue } from './load.ts'
@@ -57,9 +58,14 @@ const RELATION_BEHIND: Partial<Record<ClaimRelation, string>> = {
 /** Rounding atom coordinates to 4 decimals leaves hairline overlaps; anything bigger is real. */
 const MAX_OVERLAP_KM2 = 0.5
 
+/** What every temple of the model of Rome is drawn with. */
+const TEMPLE_PARTS = ['base', 'columns', 'capitals', 'walls', 'roof'] as const
+
 export function checkDataset(ds: Dataset): Issue[] {
   const issues: Issue[] = []
-  const where = (r: object) => ds.origin.get(r) ?? '(unknown)'
+  /** A record within another, and the one it is in. */
+  const owner = new Map<object, object>()
+  const where = (r: object) => ds.origin.get(owner.get(r) ?? r) ?? '(unknown)'
   const error = (rule: string, r: object | string, message: string) =>
     issues.push({
       level: 'error',
@@ -112,10 +118,13 @@ export function checkDataset(ds: Dataset): Issue[] {
   ]
   const names = new Set<object>(ds.names)
   const quoted = new Set<SourceRef>()
-  for (const r of sourced) {
+  // A building's parts cite for themselves (FormSchema), and are reported as the building's.
+  const parts = ds.places.flatMap((p) => p.form ?? [])
+  for (const p of ds.places) for (const f of p.form ?? []) owner.set(f, p)
+  for (const r of [...sourced, ...parts]) {
     // The schema requires at least one source; this catches records built in
     // code (fixtures, migrations) that bypassed it.
-    if (!r.sources.length)
+    if (!r.sources.length && !owner.has(r))
       error('no-source', r, 'a historical record needs at least one source')
     for (const s of r.sources) {
       cited.add(s.source)
@@ -213,6 +222,34 @@ export function checkDataset(ds: Dataset): Issue[] {
           `"${String(d.value)}" (${span(d)}) runs outside the place (${span(p)})`,
         )
       }
+    }
+  }
+
+  // --- how a building's parts are known ----------------------------------------
+
+  for (const p of ds.places) {
+    if (!p.form) continue
+    const years = (f: FormPart) => [f.from?.year ?? p.from.year, f.to?.year ?? p.to.year]
+    for (const f of p.form) {
+      const [a, b] = years(f)
+      if (b < a || a < p.from.year || b > p.to.year)
+        error('form-years', p, `${f.part}: its years run outside the building's`)
+    }
+    // Each year a part's list changes, and so each set of years with one list.
+    const starts = new Set([
+      p.from.year,
+      ...p.form.flatMap((f) => [years(f)[0], years(f)[1] + 1]),
+    ])
+    for (const y of [...starts].filter((v) => v <= p.to.year)) {
+      const now = p.form.filter((f) => years(f)[0] <= y && y <= years(f)[1])
+      for (const part of new Set(now.map((f) => f.part)))
+        if (now.filter((f) => f.part === part).length > 1)
+          error('form-twice', p, `${part}: said twice of the same year`)
+      // Every temple is drawn with these, so each is known or it is guessed.
+      const drawn = p.kind === 'temple' ? TEMPLE_PARTS : []
+      for (const part of drawn)
+        if (!now.some((f) => f.part === part))
+          error('form-part-missing', p, `${part}: drawn, but not said how it is known`)
     }
   }
 

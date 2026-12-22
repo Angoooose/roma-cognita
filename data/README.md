@@ -61,6 +61,14 @@ there is one. Reasoning that should survive goes in `note`. What the record said
 before research changed it goes in the commit message, not in `note`: the note is
 about the past, and git keeps the history of our work on it.
 
+**A building of Rome says how each part of it is known** (`form`, DESIGN §7.7): its
+base, columns, capitals, walls, roof, sculpture and court, each with what is `known` of it
+for this building, what is `guessed` or disputed, or both, in words for the reader. The
+part cites for itself, and `known` needs a quote that `supports: [known]`, so a part nobody
+has cited is a guess. `supports: [guessed]` cites what the doubt rests on. A building
+rebuilt gives a part's years with `from` and `to`. A temple's `form` covers every part the
+model draws, in every year.
+
 **A citation that was read carries its quote.** `quote` holds the words relied on,
 `supports` the record's fields they state, and `url` the page they were read on
 when it isn't the passage the locator links to. The validator finds each quote in

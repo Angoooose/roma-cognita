@@ -2,11 +2,12 @@ import type {
   CitedSource,
   ClaimRecord,
   Evidence,
+  FormPartRecord,
   PlaceHit,
   PoliticalHit,
 } from '@roma-cognita/engine'
 import { ChevronRight, X } from 'lucide-react'
-import { type ReactNode, useEffect, useState } from 'react'
+import { Fragment, type ReactNode, useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import {
@@ -118,6 +119,13 @@ interface BodyProps<H> {
 function PlaceBody({ hit, year, onClose }: BodyProps<PlaceHit>) {
   const p = hit.place
   const doubt = p.confidence === 'uncertain'
+  const parts = (p.form ?? []).filter((f) => f.years[0] <= year && year <= f.years[1])
+  // Each passage once: a part may rest on one the record cites already, or two parts on one.
+  const seen = new Set<string>()
+  const place = (s: CitedSource) => `${s.citation}|${s.locator}`
+  const sources = [...p.sources, ...parts.flatMap((f) => f.sources)].filter(
+    (s) => !seen.has(place(s)) && seen.add(place(s)),
+  )
   return (
     <>
       <Header
@@ -135,14 +143,68 @@ function PlaceBody({ hit, year, onClose }: BodyProps<PlaceHit>) {
         onClose={onClose}
       />
       <CardContent className="space-y-4 text-sm">
-        {hit.form && <FormLine kind={hit.form} />}
+        {parts.length === 0 && hit.form && <FormLine kind={hit.form} />}
         {p.note && <Lede>{p.note}</Lede>}
+        {parts.length > 0 && <FormParts parts={parts} />}
         <PlaceChart hit={hit} />
-        <Fold name="place-sources" title={`Sources · ${p.sources.length}`}>
-          <SourceRows sources={p.sources} />
+        <Fold name="place-sources" title={`Sources · ${sources.length}`}>
+          <SourceRows sources={sources} />
         </Fold>
       </CardContent>
     </>
+  )
+}
+
+const PART_NAME: Record<FormPartRecord['part'], string> = {
+  base: 'Base',
+  columns: 'Columns',
+  capitals: 'Capitals',
+  walls: 'Walls',
+  roof: 'Roof',
+  sculpture: 'Decoration',
+  court: 'Court',
+}
+
+/**
+ * How we know what a building looked like, part by part: what sources say of it, each
+ * line opening the words it rests on, then what is drawn by guess. A part known in one
+ * respect and guessed in another is in both.
+ */
+function FormParts({ parts }: { parts: FormPartRecord[] }) {
+  return (
+    <Section title="What it looked like">
+      <div className="space-y-3">
+        {(['known', 'guessed'] as const).map((kind) => {
+          const said = parts.filter((f) => f[kind])
+          return (
+            said.length > 0 && (
+              <div key={kind}>
+                <h4 className="mb-1 flex items-center gap-2">
+                  <EvidenceIcon kind={kind} />
+                  {kind === 'known' ? 'Known from sources' : 'Guessed or disputed'}
+                </h4>
+                <dl className="grid grid-cols-[4.25rem_1fr] gap-x-2 gap-y-1 text-xs leading-snug">
+                  {said.map((f) => (
+                    <Fragment key={f.part}>
+                      <dt className="text-muted-foreground">{PART_NAME[f.part]}</dt>
+                      <dd className="text-pretty">
+                        <Backed
+                          sources={f.sources.filter(
+                            (s) => s.quote && s.supports?.includes(kind),
+                          )}
+                        >
+                          {f[kind]}
+                        </Backed>
+                      </dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              </div>
+            )
+          )
+        })}
+      </div>
+    </Section>
   )
 }
 

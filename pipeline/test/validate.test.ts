@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 import { stringify } from 'yaml'
+import { PlaceSchema } from '@roma-cognita/schema'
 import { DATA_DIR, loadDataset, readDataset } from '../src/load.ts'
 import { checkDataset, doubts, evidence } from '../src/rules.ts'
 import { validate } from '../src/validate.ts'
@@ -699,5 +700,58 @@ describe('landscape corrections and their shapes', () => {
       s[0].geometry = g
     })
     expect(errors.map((e) => e.message).join()).toMatch(/exterior is clockwise/)
+  })
+})
+
+describe('how a building’s parts are known', () => {
+  const quoted = (supports: string[]) => [
+    { source: 'mrr', locator: 'p. 1', quote: 'of white marble', supports },
+  ]
+  const temple = (...form: Record<string, unknown>[]) => {
+    const f = base()
+    f.places.push({
+      id: 'aedes',
+      kind: 'temple',
+      location: [10.6, 43.6],
+      names: [{ text: 'Aedes', preferred: true }],
+      from: '90 BCE',
+      to: '10 BCE',
+      form,
+      ...ok,
+    })
+    return f
+  }
+  const rest = ['columns', 'capitals', 'walls', 'roof'].map((part) => ({
+    part,
+    guessed: 'Its look.',
+  }))
+
+  it('takes a part as known only on a quote that says so', () => {
+    const known = (sources?: unknown) =>
+      PlaceSchema.safeParse(
+        temple({ part: 'base', known: 'Of marble.', sources }).places.at(-1),
+      ).success
+    expect(known(quoted(['known']))).toBe(true)
+    expect(known(quoted(['guessed']))).toBe(false)
+    expect(known()).toBe(false)
+  })
+
+  const rules = (...form: Record<string, unknown>[]) => {
+    const { dataset } = readDataset(write(temple(...form)))
+    return checkDataset(dataset!).map((i) => i.rule)
+  }
+
+  it('wants each part a temple is drawn with, in every year', () => {
+    const base = { part: 'base', guessed: 'Its size.' }
+    expect(rules(base, ...rest)).toEqual([])
+    expect(rules(...rest)).toContain('form-part-missing')
+    expect(rules({ ...base, to: '50 BCE' }, ...rest)).toContain('form-part-missing')
+    expect(rules({ ...base, to: '50 BCE' }, { ...base, from: '49 BCE' }, ...rest)).toEqual(
+      [],
+    )
+    expect(
+      rules({ ...base, to: '50 BCE' }, { ...base, from: '50 BCE' }, ...rest),
+    ).toContain('form-twice')
+    expect(rules({ ...base, from: '95 BCE' }, ...rest)).toContain('form-years')
   })
 })

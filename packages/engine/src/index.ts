@@ -10,7 +10,11 @@ export {
   type LegendPower,
   UNCERTAIN_ALPHA,
 } from './politics/PoliticalLayer.ts'
-export { type PlaceHit, type PlaceRecord } from './labels/PlaceLayer.ts'
+export {
+  type FormPartRecord,
+  type PlaceHit,
+  type PlaceRecord,
+} from './labels/PlaceLayer.ts'
 export { type MapRef, type MapEntry } from './find.ts'
 export type { Evidence } from './rome/evidence.ts'
 export { MODEL_KEY } from './rome/ModelLayer.ts'

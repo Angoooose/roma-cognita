@@ -263,6 +263,7 @@ async function main() {
     ...ds.landscapeChanges,
     ...ds.features,
     ...ds.names,
+    ...ds.places.flatMap((p) => p.form ?? []),
   ].flatMap((r) => r.sources)
   const urls = new Set(
     refs.filter((r) => r.quote).flatMap((r) => textUrl(r, sources.get(r.source)) ?? []),

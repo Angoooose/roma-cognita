@@ -690,6 +690,13 @@ the inspector say it:
 - **Generated.** On no record: the houses, the main streets and lanes between the known
   ones, the tombs along the roads, the fields.
 
+Those are for a whole building, which is what the legend asks of a whole city. **How each
+part of one building is known** is asked of one building at a time, so the inspector
+answers it: the record's `form` (data/README.md) lists what sources say of its base,
+columns, capitals, walls, roof, decoration and court, each line opening the words it rests
+on, and then what is guessed or disputed. It takes the place of the one line for the
+building where the record has it.
+
 What is known and what is generated are kept apart in the data too:
 
 - **Known**, from the records (every one dated and sourced, like any place):

@@ -18,6 +18,7 @@ import {
 } from 'three/tsl'
 import { advanceOf, loadFont, msdfInk, type FontData } from './msdf.ts'
 import { type Evidence, LEVEL, paledNow } from '../rome/evidence.ts'
+import type { CitedSource } from '../politics/PoliticalLayer.ts'
 import { terrainUniforms } from '../terrain/material.ts'
 
 /**
@@ -79,6 +80,18 @@ export interface PlaceRecord {
     passage?: string
   }[]
   note?: string
+  /** For a building of Rome, how each part of it is known, from the ground up. */
+  form?: FormPartRecord[]
+}
+
+/** How one part of a building is known: what its sources say, and what is drawn by guess. */
+export interface FormPartRecord {
+  part: 'base' | 'columns' | 'capitals' | 'walls' | 'roof' | 'sculpture' | 'court'
+  known?: string
+  guessed?: string
+  years: [number, number]
+  /** Each `supports` what is `known` or what is `guessed`. */
+  sources: CitedSource[]
 }
 
 export interface SeatRecord {

@@ -18,8 +18,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { formatYear } from '@roma-cognita/schema'
 import { loadDataset, ROOT_DIR, DATA_DIR } from '../load.ts'
-import { passageUrl, workUrl } from '../passages/passage.ts'
 import type { Ring } from '../water/raster.ts'
+import { cite, formParts } from './form.ts'
 import { projectRing } from '../water/sources.ts'
 import { coastTiles, readTile } from '../water/tiles.ts'
 import { placeLabel, textWidth, type FontMetrics } from './territories.ts'
@@ -277,14 +277,8 @@ const places = data.places.map((p) => {
     labelSide: p.labelSide,
     confidence: p.confidence,
     review: p.review,
-    sources: p.sources.map((s) => ({
-      id: s.source,
-      citation: sourceById.get(s.source)?.citation ?? s.source,
-      url: sourceById.get(s.source)?.url ?? workUrl(s.source),
-      locator: s.locator,
-      // The page a quote was read on, where there is one, before the link the locator builds.
-      passage: s.url ?? passageUrl(s.source, s.locator),
-    })),
+    sources: p.sources.map(cite(sourceById)),
+    form: formParts(p, sourceById),
     note: p.note,
   }
 })

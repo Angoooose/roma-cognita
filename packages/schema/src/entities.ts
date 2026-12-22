@@ -308,6 +308,42 @@ export interface Dated<T> {
   note?: string
 }
 
+/** The parts a building's form is known by, in the order they are read out: from the ground up. */
+export const FormPartSchema = z.enum([
+  'base',
+  'columns',
+  'capitals',
+  'walls',
+  'roof',
+  'sculpture',
+  'court',
+])
+
+/**
+ * How one part of a building of the model of Rome is known (DESIGN §7.7): what a source
+ * says of it for this building, and what of it is drawn by guess. A part may have both.
+ * `known` stands only on a quoted passage that `supports: [known]`, so what nobody has
+ * cited can't pass for knowledge; `supports: [guessed]` cites the doubt.
+ */
+export const FormSchema = z
+  .strictObject({
+    part: FormPartSchema,
+    known: z.string().min(1).optional(),
+    guessed: z.string().min(1).optional(),
+    /** The years it is so, for a building rebuilt; left out, all its years. */
+    from: StartSchema.optional(),
+    to: EndSchema.optional(),
+    sources: z.array(SourceRefSchema).default([]),
+  })
+  .refine((f) => f.known || f.guessed, {
+    message: 'say what of the part is known, or what is guessed',
+  })
+  .refine((f) => !f.known || f.sources.some((s) => s.supports?.includes('known')), {
+    message: 'a part is known only on a quote that supports it; otherwise it is guessed',
+    path: ['known'],
+  })
+export type FormPart = z.output<typeof FormSchema>
+
 export const PlaceSchema = z
   .strictObject({
     id: SlugSchema,
@@ -381,6 +417,8 @@ export const PlaceSchema = z
           .min(1),
       ])
       .optional(),
+    /** For a building of the model of Rome, how each part of it is known. */
+    form: z.array(FormSchema).min(1).optional(),
     labelSide: z.enum(['n', 's', 'e', 'w']).optional(),
     ...historical,
   })
