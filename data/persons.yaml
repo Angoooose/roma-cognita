@@ -331,10 +331,10 @@
   names:
     - { text: Ptolemy XIII, preferred: true }
   sources:
-    - source: strabo
-      locator: '17.1.11'
+    - source: caesar-bc
+      locator: '3.103'
       quote: >-
-        The Alexandrines declared as sovereigns the eldest son and Cleopatra .
+        king Ptolemy, a minor, warring with a great army against his sister Cleopatra
       supports: []
   confidence: certain
   review: draft
@@ -362,7 +362,7 @@
     - source: strabo
       locator: '17.1.11'
       quote: >-
-        appointed her queen of Egypt
+        sending for Cleopatra from her place of exile, appointed her queen of Egypt
       supports: []
   confidence: certain
   review: draft
@@ -500,3 +500,17 @@
   review: draft
   note: >-
     Made priest of Comana in Cappadocia.
+
+- id: antipater
+  names:
+    - { text: Antipater, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '14.127'
+      quote: >-
+        Antipater , who managed the Jewish affairs
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The Idumaean, minister of Hyrcanus II and father of Herod.

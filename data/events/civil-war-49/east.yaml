@@ -1,0 +1,721 @@
+# Egypt and Asia Minor, 48-47 BCE: Caesar at Alexandria and the war with Pharnaces.
+
+- id: cyprus-given-back-to-egypt
+  kind: decree
+  names:
+    - {
+        text: 'Caesar gives Cyprus to Arsinoe and the younger Ptolemy',
+        lang: en,
+        preferred: true,
+      }
+  from: 48 BCE
+  where:
+    place: alexandria
+    confidence: probable
+  parties:
+    - people: [caesar]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '42.35.5'
+          quote: >-
+            it belonged to him as dictator, holding all the power of the people, to have an oversight of the children
+          supports: [people, role]
+    - people: [arsinoe-iv, ptolemy-xiv]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '42.35.5'
+          quote: >-
+            granted Cyprus to Arsinoe and Ptolemy the Younger, a sister and a brother of theirs.
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: caesar-bc
+      locator: '3.1'
+      quote: >-
+        Julius Caesar, and P. Servilius, were chosen consuls
+      supports: [from]
+    - source: caesar-bc
+      locator: '3.107'
+      quote: >-
+        as subject to the cognizance of the Roman people, and of him as consul
+      supports: [from]
+    - source: cassius-dio
+      locator: '42.35.4'
+      quote: >-
+        Afterward he entered an assembly of theirs, and producing Ptolemy and Cleopatra , read their father's will
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio alone, of the passages read, reports the grant. He puts it before the
+    Alexandrians took up arms, so in Caesar's consulship of 48. No passage read says
+    that either of the two went to the island.
+
+- id: alexandrian-war
+  kind: war
+  names:
+    - { text: 'Alexandrian War', lang: en, preferred: true }
+  from: 48 BCE
+  to: { year: 47 BCE, month: 3, day: 27, calendar: roman-republican }
+  partOf: [civil-war-49]
+  after: [cyprus-given-back-to-egypt]
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [caesar]
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.54'
+          quote: >-
+            upon Caesar 's arrival in Egypt , they assailed him with plots and subsequently dared to challenge him in open warfare.
+          supports: [people]
+        - source: suetonius-iul
+          locator: '35'
+          quote: >-
+            made war on King Ptolemy
+          supports: [people, role]
+        - source: suetonius-iul
+          locator: '35'
+          quote: >-
+            Victor in spite of all
+          supports: [outcome]
+    - people: [cleopatra-vii]
+      polity: aegyptus
+      role: recipient
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '42.44.1'
+          quote: >-
+            bestowed it upon Cleopatra , for whose sake he had waged the conflict.
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '112'
+          quote: >-
+            restored Cleopatra as queen of Egypt
+          supports: [people, polity]
+    - people: [mithridates-of-pergamum]
+      role: commander
+      outcome: won
+      sources:
+        - source: bellum-alexandrinum
+          locator: '26'
+          quote: >-
+            he had been sent into Syria and Cilicia at the outbreak of the Alexandrian war to fetch reinforcements
+          supports: [people, role]
+        - source: bellum-alexandrinum
+          locator: '28'
+          quote: >-
+            so rescued the victorious Mithridates with his army intact.
+          supports: [outcome]
+    - people: [antipater]
+      polity: judaea
+      role: commander
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '14.128'
+          quote: >-
+            Antipater came to him, conducting three thousand of the Jews , armed men.
+          supports: [people, polity, role]
+        - source: josephus-aj
+          locator: '14.133'
+          quote: >-
+            Antipater was the author of this victory
+          supports: [people, outcome]
+    - people: [ptolemy-xiii]
+      polity: aegyptus
+      role: commander
+      outcome: lost
+      sources:
+        - source: bellum-alexandrinum
+          locator: '24'
+          quote: >-
+            the king proceeded to wage war against the Caesar so energetically
+          supports: [people, role]
+        - source: florus
+          locator: '2.13.55'
+          quote: >-
+            Since Ptolemaeus, king of Alexandria, had perpetrated
+          supports: [people, polity]
+        - source: cassius-dio
+          locator: '42.43.3'
+          quote: >-
+            Ptolemy and some others tried in their haste to escape across the river, and perished in it.
+          supports: [outcome]
+    - people: [pothinus]
+      role: agent
+      outcome: lost
+      sources:
+        - source: caesar-bc
+          locator: '3.112'
+          quote: >-
+            Pothinus, Ptolemy's governor, and regent of the kingdom, being discovered in a clandestine correspondence with Achillas, whom he encouraged to the vigorous prosecution of his enterprise, Caesar ordered him to be put to death.
+          supports: [people, role, outcome]
+    - people: [achillas]
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bc
+          locator: '3.108'
+          quote: >-
+            conferred the chief command upon Achillas
+          supports: [people, role]
+        - source: bellum-alexandrinum
+          locator: '4'
+          quote: >-
+            Arsinoe , acting through the eunuch Ganymedes , her tutor, struck the first blow and killed Achillas .
+          supports: [outcome]
+    - people: [arsinoe-iv]
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '42.39.1'
+          quote: >-
+            secretly brought Arsinoe to the Egyptians , as she was not very well guarded. They declared her queen and proceeded to prosecute the war more vigorously, inasmuch as they now had as leader a representative of the family of the Ptolemies .
+          supports: [people, role]
+        - source: bellum-alexandrinum
+          locator: '33'
+          quote: >-
+            whereas Arsinoe , the younger daughter … he determined to remove from the realm
+          supports: [outcome]
+    - people: [ganymedes]
+      role: commander
+      outcome: lost
+      sources:
+        - source: bellum-alexandrinum
+          locator: '4'
+          quote: >-
+            while the army was entrusted to Ganymedes .
+          supports: [people, role]
+        - source: florus
+          locator: '2.13.60'
+          quote: >-
+            Theodotus, the director and instigator of the whole war, and Pothinus and Ganymedes, monsters who were not even men, met their deaths
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: caesar-bc
+      locator: '3.1'
+      quote: >-
+        Julius Caesar, and P. Servilius, were chosen consuls
+      supports: [from]
+    - source: caesar-bc
+      locator: '3.112'
+      quote: >-
+        Such was the beginning of the Alexandrian war.
+      supports: [from]
+    - source: cassius-dio
+      locator: '42.55.4'
+      quote: >-
+        These were the things he did in that year in which he really ruled alone as dictator for the second time, though Calenus and Vatinius , appointed near the close of the year, were said to be the consuls.
+      supports: [to]
+    - source: magie-1950
+      locator: 'II 1263'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        The only definitely established dates are those of his occupation of Alexandria on 27 March (after his defeat of the elder Ptolemy on the Nile)
+      supports: [to]
+    - source: broughton-mrr
+      locator: 'Supplement, Carfulenus'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        in the battle of Alexandria on March 27 (Jan. 14), 47
+      supports: [to]
+    - source: bellum-alexandrinum
+      locator: '32'
+      quote: >-
+        the entire population of townsfolk threw down their arms … rejoiced at the happy issue, not only of the war itself and the fighting
+      supports: [to]
+    - source: caesar-bc
+      locator: '3.111'
+      quote: >-
+        quickly made himself master of Alexandria , the palace only excepted, where Caesar thought proper to make his stand
+      supports: [where]
+    - source: florus
+      locator: '2.13.6'
+      quote: >-
+        thence it suddenly leaped across into Egypt
+      supports: [partOf]
+    - source: florus
+      locator: '2.13.54'
+      quote: >-
+        In Egypt, indeed, a war broke out against Caesar which had no connection with the party faction.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Ended on 27 March of the Roman calendar, the day the calendars give for Caesar's
+    taking of Alexandria (Magie; 14 January by the Julian calendar, Broughton). No
+    passage read gives the day it began. Whether it belongs to the civil war: Caesar
+    tells its outbreak in his Civil War and Florus counts Egypt among the grounds that
+    war covered, but Florus also says this war had no connection with the parties, so
+    Caesar is given no side here. How Mithridates fared on his way to Caesar is told
+    three ways: the Bellum Alexandrinum (27-28) has him win, Josephus (AJ 14.133-135)
+    has Antipater save him and win the day, and Dio (42.43.1) has the Egyptians rout
+    him. Achillas was killed by Arsinoe through Ganymedes (Bellum Alexandrinum 4; Dio
+    42.40.1); Appian (BC 2.90) has Caesar put him to death with Pothinus, for Pompey's
+    murder. Appian counts nine months for the war.
+
+- id: battle-of-the-nile
+  kind: battle
+  names:
+    - { text: 'Battle of the Nile', lang: en, preferred: true }
+  from: 47 BCE
+  partOf: [alexandrian-war]
+  where:
+    near: alexandria
+    confidence: uncertain
+    note: >-
+      On the Nile or a branch of it, inland of Alexandria; the spot is not known.
+  parties:
+    - people: [caesar]
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 2.90'
+          quote: >-
+            He fought the last battle against the king on the banks of the Nile , in which he won a decisive victory.
+          supports: [people, role, outcome]
+    - people: [ptolemy-xiii]
+      polity: aegyptus
+      role: commander
+      outcome: lost
+      sources:
+        - source: bellum-alexandrinum
+          locator: '28'
+          quote: >-
+            The king had encamped with his forces in a naturally strong position
+          supports: [people, role]
+        - source: florus
+          locator: '2.13.55'
+          quote: >-
+            Since Ptolemaeus, king of Alexandria, had perpetrated
+          supports: [people, polity]
+        - source: livy-per
+          locator: '112'
+          quote: >-
+            When Ptolemy made his escape, his ship capsized in the Nile .
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '42.55.4'
+      quote: >-
+        These were the things he did in that year in which he really ruled alone as dictator for the second time, though Calenus and Vatinius , appointed near the close of the year, were said to be the consuls.
+      supports: [from]
+    - source: magie-1950
+      locator: 'II 1263'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        The only definitely established dates are those of his occupation of Alexandria on 27 March (after his defeat of the elder Ptolemy on the Nile)
+      supports: [from]
+    - source: bellum-alexandrinum
+      locator: '28'
+      quote: >-
+        The king had encamped with his forces in a naturally strong position … one side abutted the river Nile
+      supports: [where]
+    - source: cassius-dio
+      locator: '42.43.3'
+      quote: >-
+        passed alongside the city to the peninsula on the Libyan side, where he came to land; and there he disembarked the soldiers, went around the lake, and fell upon the Egyptians unexpectedly about dawn.
+      supports: [where]
+    - source: bellum-alexandrinum
+      locator: '31'
+      quote: >-
+        It is established that the king himself fled from the camp and then, after being taken aboard a ship along with a large number of his men who were swimming to the nearest ships, perished when as a result of the numbers the vessel capsized.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The day is not given to the battle. Magie puts Caesar's occupation of Alexandria on
+    27 March after the defeat of Ptolemy, and the calendars he relies on record the
+    city's taking; Broughton's Supplement calls the storming of the camp (Bellum
+    Alexandrinum 31) the battle of Alexandria on 27 March. The site is not known: the
+    king's camp stood by the Nile with a marsh on one side, and Dio has Caesar come
+    round a lake to it from the west. The king drowned in flight (Bellum Alexandrinum
+    31; Dio 42.43; Livy, Per. 112), though Strabo (17.1.11) has Caesar put him to
+    death.
+
+- id: cleopatra-made-queen
+  kind: decree
+  names:
+    - {
+        text: 'Caesar gives Egypt to Cleopatra and her younger brother',
+        lang: en,
+        preferred: true,
+      }
+  from: 47 BCE
+  after: [battle-of-the-nile]
+  where:
+    place: alexandria
+    confidence: probable
+  parties:
+    - people: [caesar]
+      role: agent
+      sources:
+        - source: bellum-alexandrinum
+          locator: '33'
+          quote: >-
+            Caesar appointed as kings those whose names Ptolemaeus had written down in his will
+          supports: [people, role]
+    - people: [cleopatra-vii, ptolemy-xiv]
+      polity: aegyptus
+      role: recipient
+      sources:
+        - source: bellum-alexandrinum
+          locator: '33'
+          quote: >-
+            Caesar assigned the kingdom to the younger one and to Cleopatra
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '42.44.2'
+          quote: >-
+            commanded her to “marry” her other brother, and gave the kingdom to both of them, at least nominally.
+          supports: [people, role]
+        - source: suetonius-iul
+          locator: '35'
+          quote: >-
+            he turned over the rule of Egypt to Cleopatra and her younger brother
+          supports: [people, polity]
+    - people: [arsinoe-iv]
+      role: recipient
+      sources:
+        - source: bellum-alexandrinum
+          locator: '33'
+          quote: >-
+            whereas Arsinoe , the younger daughter
+          supports: [people]
+        - source: bellum-alexandrinum
+          locator: '33'
+          quote: >-
+            he determined to remove from the realm
+          supports: [role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '42.55.4'
+      quote: >-
+        These were the things he did in that year in which he really ruled alone as dictator for the second time, though Calenus and Vatinius , appointed near the close of the year, were said to be the consuls.
+      supports: [from]
+    - source: bellum-alexandrinum
+      locator: '33'
+      quote: >-
+        Having made himself master of Egypt and Alexandria , Caesar appointed as kings
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Settled once Alexandria had surrendered; that it was done in the city is the likely
+    reading, not stated. Caesar left legions in Egypt to uphold the two (Bellum
+    Alexandrinum 33). Dio (42.44) says that Cleopatra in fact ruled alone.
+
+- id: battle-of-nicopolis
+  kind: battle
+  names:
+    - { text: 'Battle of Nicopolis', lang: en, preferred: true }
+  from: 48 BCE
+  where:
+    place: nicopolis-armenia-minor
+    confidence: certain
+  parties:
+    - people: [pharnaces-ii]
+      polity: bosporus
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '42.45.2'
+          quote: >-
+            This king was a son of Mithridates and ruled the Cimmerian Bosporus
+          supports: [people, polity]
+        - source: appian
+          locator: 'BC 2.91'
+          quote: >-
+            had fought a battle with Caesar 's lieutenant, Domitius , and won a very brilliant victory over him.
+          supports: [role, outcome]
+    - people: [cn-domitius-calvinus]
+      role: commander
+      outcome: lost
+      sources:
+        - source: bellum-alexandrinum
+          locator: '34'
+          quote: >-
+            Domitius Calvinus , to whom Caesar had assigned the government of Asia and the neighbouring provinces
+          supports: [people]
+        - source: bellum-alexandrinum
+          locator: '40'
+          quote: >-
+            After sustaining this defeat Domitius none the less collected the remnants of his scattered army
+          supports: [role, outcome]
+    - people: [deiotarus]
+      polity: galatia
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '42.46.1'
+          quote: >-
+            This officer added to his forces Deiotarus and Ariobarzanes and marched straight against Pharnaces
+          supports: [people, role]
+        - source: bellum-alexandrinum
+          locator: '40'
+          quote: >-
+            a large proportion of the troops of Deiotarus killed
+          supports: [outcome]
+        - source: bellum-alexandrinum
+          locator: '67'
+          quote: >-
+            tetrarch of practically the whole of Gallograecia
+          supports: [polity]
+    - people: [ariobarzanes-iii]
+      polity: cappadocia
+      role: commander
+      outcome: lost
+      confidence: uncertain
+      note: >-
+        Dio names him with Deiotarus; the Bellum Alexandrinum (34) speaks only of horse he
+        was asked to send.
+      sources:
+        - source: cassius-dio
+          locator: '42.46.1'
+          quote: >-
+            This officer added to his forces Deiotarus and Ariobarzanes and marched straight against Pharnaces
+          supports: [people, role]
+        - source: bellum-alexandrinum
+          locator: '34'
+          quote: >-
+            Cappadocia , the kingdom of Ariobarzanes
+          supports: [people, polity]
+        - source: bellum-alexandrinum
+          locator: '40'
+          quote: >-
+            After sustaining this defeat Domitius none the less collected the remnants of his scattered army
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '42.46.3'
+      quote: >-
+        After that he retired to Asia , since he was no match for his conqueror and winter was approaching.
+      supports: [from]
+    - source: bellum-alexandrinum
+      locator: '34'
+      quote: >-
+        While these events were taking place in Egypt
+      supports: [from]
+    - source: caesar-bc
+      locator: '3.1'
+      quote: >-
+        Julius Caesar, and P. Servilius, were chosen consuls
+      supports: [from]
+    - source: magie-1950
+      locator: 'II, ch. XVII'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        dated the battle in the beginning of December according to the calendar, in reality in the end of September.
+      supports: [from]
+    - source: bellum-alexandrinum
+      locator: '36'
+      quote: >-
+        he began to approach Nicopolis , a town in Lesser Armenia
+      supports: [where]
+    - source: cassius-dio
+      locator: '42.46.1'
+      quote: >-
+        marched straight against Pharnaces , who was at Nicopolis , which he had already seized
+      supports: [where]
+    - source: suetonius-iul
+      locator: '36'
+      quote: >-
+        Gnaeus Domitius Calvinus an army in Pontus
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year rests on the Alexandrian war, begun in 48, running at the time, on winter
+    coming on afterwards (Dio 42.46.3), and on Judeich's date for the battle, early
+    December of the Roman calendar, as Magie reports it. Before the battle Pharnaces had
+    taken Colchis, Lesser Armenia, part of Cappadocia and some Pontic cities (Dio
+    42.45.3); he had left Cappadocia but held Lesser Armenia when Domitius marched
+    (Bellum Alexandrinum 35). After it he seized Pontus (Bellum Alexandrinum 41; Dio
+    42.46.3). Not counted as part of the civil war: Florus (2.13.61-64) treats Pharnaces
+    among the foreign enemies, though Suetonius (36) lists this defeat among Caesar's
+    losses in the civil wars.
+
+- id: battle-of-zela
+  kind: battle
+  names:
+    - { text: 'Battle of Zela', lang: en, preferred: true }
+  from: { year: 47 BCE, month: 8, day: 2, calendar: roman-republican }
+  after: [battle-of-nicopolis, battle-of-the-nile]
+  where:
+    place: zela
+    confidence: certain
+  parties:
+    - people: [caesar]
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: 'Caesar 50'
+          quote: >-
+            Caesar marched against him with three legions, fought a great battle with him near the city of Zela , drove him in flight out of Pontus , and annihilated his army.
+          supports: [people, role, outcome]
+    - people: [pharnaces-ii]
+      polity: bosporus
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '42.45.2'
+          quote: >-
+            This king was a son of Mithridates and ruled the Cimmerian Bosporus
+          supports: [polity]
+        - source: bellum-alexandrinum
+          locator: '76'
+          quote: >-
+            With his entire forces either killed or captured Pharnaces took to flight with a few horsemen
+          supports: [people, role, outcome]
+  prominence: 2
+  sources:
+    - source: magie-1950
+      locator: 'II 1263'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        his victory over Pharnaces at Zela on 2 Aug.
+      supports: [from]
+    - source: cassius-dio
+      locator: '42.55.4'
+      quote: >-
+        These were the things he did in that year in which he really ruled alone as dictator for the second time, though Calenus and Vatinius , appointed near the close of the year, were said to be the consuls.
+      supports: [from]
+    - source: bellum-alexandrinum
+      locator: '72'
+      quote: >-
+        Here Pharnaces repaired the ancient works of his father's once prosperous camp, and occupied the position with his entire forces.
+      supports: [where]
+    - source: cassius-dio
+      locator: '42.47.1'
+      quote: >-
+        he turned back and met him there near Zela
+      supports: [where]
+    - source: suetonius-iul
+      locator: '37'
+      quote: >-
+        an inscription of but three words, “I came, I saw, I conquered,”
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    2 August of the Roman calendar, from the Roman calendars as Magie reports them (20
+    May by the Julian). Deiotarus was ordered to bring a legion and cavalry (Bellum
+    Alexandrinum 68). Not counted as part of the civil war: Florus (2.13.61-64) treats
+    Pharnaces among the foreign enemies.
+
+- id: caesars-settlement-of-asia-minor
+  kind: decree
+  names:
+    - { text: "Caesar's settlement of Asia Minor", lang: en, preferred: true }
+  from: 47 BCE
+  after: [cleopatra-made-queen]
+  parties:
+    - people: [caesar]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '42.48.3'
+          quote: >-
+            Next he recovered all the territory belonging to the Romans and those under treaty with them which Pharnaces had taken, and restored it all to the persons who had been dispossessed
+          supports: [people, role]
+    - people: [ariobarzanes-iii]
+      polity: cappadocia
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '42.48.3'
+          quote: >-
+            a portion of Armenia , which he granted to Ariobarzanes
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '41.63.3'
+          quote: >-
+            a certain portion of Armenia that had belonged to Deiotarus , to Ariobarzanes , king of Cappadocia
+          supports: [people, polity, role]
+        - source: bellum-alexandrinum
+          locator: '34'
+          quote: >-
+            Cappadocia , the kingdom of Ariobarzanes
+          supports: [people, polity]
+    - people: [ariarathes-x]
+      role: recipient
+      confidence: probable
+      note: >-
+        Put under his brother Ariobarzanes. That he was given part of Lesser Armenia is
+        the English translator's; the Latin is corrupt here and names no land.
+      sources:
+        - source: bellum-alexandrinum
+          locator: '66'
+          url: https://www.thelatinlibrary.com/caesar/alex.shtml
+          quote: >-
+            Fratri autem Ariobarzanis Ariarathi … Ariobarzani attribuit qui sub eius imperio ac dicione esset
+          supports: [people, role]
+    - people: [deiotarus]
+      polity: galatia
+      role: recipient
+      sources:
+        - source: bellum-alexandrinum
+          locator: '68'
+          quote: >-
+            He then bade Deiotarus resume his royal garb
+          supports: [people, role]
+        - source: bellum-alexandrinum
+          locator: '78'
+          quote: >-
+            the tetrarchy of Gallograecia which had been seized and occupied a few years earlier by Deiotarus
+          supports: [people, polity]
+        - source: cassius-dio
+          locator: '41.63.3'
+          quote: >-
+            he bestowed one part of it upon Ariobarzanes and another part upon Deiotarus
+          supports: [people, role]
+    - people: [mithridates-of-pergamum]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '42.48.4'
+          quote: >-
+            to Mithridates the Pergamenian he gave a tetrarchy in Galatia and the title of king and allowed him to wage war against Asander
+          supports: [people, role]
+    - people: [lycomedes]
+      role: recipient
+      sources:
+        - source: bellum-alexandrinum
+          locator: '66'
+          quote: >-
+            This priesthood he awarded to Lycomedes
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '42.55.4'
+      quote: >-
+        These were the things he did in that year in which he really ruled alone as dictator for the second time, though Calenus and Vatinius , appointed near the close of the year, were said to be the consuls.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Made in stages on Caesar's way from Syria to Italy, so given no place: the priesthood
+    of Comana, Ariarathes' position and Deiotarus' pardon for siding with Pompey before
+    Zela (Bellum Alexandrinum 66-68), the lands Pharnaces had taken after it (Dio
+    42.48.3). Dio (41.63.3) has part of Deiotarus' Armenia go to Ariobarzanes and another
+    part to Deiotarus, who he says lost nothing by it. A Galatian tetrarchy Deiotarus
+    had seized went to Mithridates, who was also given Bosporus, which he had to win
+    from Asander (Bellum Alexandrinum 78; Dio 42.48.4).
