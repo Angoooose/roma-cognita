@@ -1,0 +1,555 @@
+# The war in Africa in 46 BCE and in Spain in 45 BCE.
+
+- id: battle-of-ruspina
+  kind: battle
+  names:
+    - { text: Battle of Ruspina, lang: en, preferred: true }
+  from: { year: 46 BCE, month: 1, day: 4, calendar: roman-republican }
+  partOf: [civil-war-49]
+  where:
+    near: ruspina
+    confidence: certain
+    note: >-
+      In the open plain some miles from Caesar's camp at Ruspina; the field itself is
+      not fixed.
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: defender
+      sources:
+        - source: appian
+          locator: 'BC 2.95'
+          quote: >-
+            Labienus and Petreius , Scipio 's lieutenants, attacked him
+          supports: [people, role]
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            Caesar , following up his success, passed over to Africa, of which the Pompeian armies now held possession
+          supports: [people, faction]
+    - people: [t-labienus, m-petreius]
+      faction: pompeians
+      role: attacker
+      sources:
+        - source: appian
+          locator: 'BC 2.95'
+          quote: >-
+            Labienus and Petreius , Scipio 's lieutenants, attacked him
+          supports: [people, role]
+        - source: livy-per
+          locator: '113'
+          quote: >-
+            The Pompeian faction had consolidated its position in Africa and after Cato had declined an offer of joint command, the sole command was given to Publius Scipio
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: bellum-africum
+      locator: '19'
+      url: https://www.thelatinlibrary.com/caesar/bellafr.shtml
+      quote: >-
+        his copiis prid. Non. Ian., post diem VI quam Africam [Caesar] attigit, in campis planissimis purissimisque ab hora diei quinta usque ad solis occasum est decertatum
+      supports: [from]
+    - source: cassius-dio
+      locator: '43.1.1'
+      quote: >-
+        The following year he became both dictator and consul at once, holding each of the offices for the third time, and with Lepidus as his colleague in both instances.
+      supports: [from]
+    - source: strabo
+      locator: '17.3.12'
+      quote: >-
+        divus Caesar obtained victories over Scipio , namely, first at Ruspinum
+      supports: [where]
+    - source: bellum-africum
+      locator: '11'
+      quote: >-
+        Caesar once again returned to the town of Ruspina , drew up his camp there, and then set out himself with thirty cohorts in light order to forage.
+      supports: [where]
+    - source: cassius-dio
+      locator: '43.2.1'
+      quote: >-
+        they killed many of the soldiers in hand-to-hand fighting. Indeed, they would also have cut down all the others, who had crowded together on some high ground, had they not received grievous wounds themselves.
+      supports: []
+    - source: bellum-africum
+      locator: '18'
+      quote: >-
+        In a moment the enemy were driven without trouble off the plain and thrown back behind the high ground, and Caesar 's men had gained the position
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    No outcome is given, as the accounts differ. Appian (BC 2.95) has Caesar badly
+    defeated and saved because Petreius drew off; Dio (43.2) says his force would have
+    been cut down had the two commanders not been wounded; the Bellum Africum (13-19),
+    written from Caesar's side, has him break out of the encirclement, drive the enemy
+    off and return to camp, and Strabo (17.3.12) counts it a victory. The day, pridie Nonas Ianuarias (4 January), is the Bellum
+    Africum's.
+
+- id: battle-of-thapsus
+  kind: battle
+  names:
+    - { text: Battle of Thapsus, lang: en, preferred: true }
+  from: { year: 46 BCE, month: 4, day: 6, calendar: roman-republican }
+  partOf: [civil-war-49]
+  after: [battle-of-ruspina]
+  where:
+    near: thapsus
+    confidence: certain
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '43.8.1'
+          quote: >-
+            Caesar suddenly attacked the men who were with Scipio
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 2.97'
+          quote: >-
+            victory declared itself on the side of Caesar
+          supports: [outcome]
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            Caesar , following up his success, passed over to Africa, of which the Pompeian armies now held possession
+          supports: [people, faction]
+    - people: [metellus-scipio]
+      faction: pompeians
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '113'
+          quote: >-
+            The Pompeian faction had consolidated its position in Africa and after Cato had declined an offer of joint command, the sole command was given to Publius Scipio
+          supports: [people, faction]
+        - source: cassius-dio
+          locator: '43.8.1'
+          quote: >-
+            Caesar suddenly attacked the men who were with Scipio
+          supports: [people, role]
+        - source: livy-per
+          locator: '114'
+          quote: >-
+            Caesar defeated the praetor Scipio and Juba at Thapsus and captured their camp.
+          supports: [people, outcome]
+    - people: [juba-i]
+      faction: pompeians
+      polity: numidia
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '41.41.3'
+          quote: >-
+            Juba , however, the son of Hiempsal and king of the Numidians , preferred the cause of Pompey
+          supports: [people, faction, polity]
+        - source: cassius-dio
+          locator: '43.7.3'
+          quote: >-
+            Scipio and Juba undertook in their turn to wall off the neck of the isthmus
+          supports: [people, role]
+        - source: livy-per
+          locator: '114'
+          quote: >-
+            Caesar defeated the praetor Scipio and Juba at Thapsus and captured their camp.
+          supports: [people, outcome]
+    - people: [l-afranius]
+      faction: pompeians
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: 'Caesar 53'
+          quote: >-
+            captured the camp of Afranius at the first onset
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '110'
+          quote: >-
+            Lucius Afranius and Marcus Petreius , deputies of Pompey
+          supports: [people, faction]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '43.1.1'
+      quote: >-
+        The following year he became both dictator and consul at once, holding each of the offices for the third time, and with Lepidus as his colleague in both instances.
+      supports: [from]
+    - source: bellum-africum
+      locator: '79'
+      quote: >-
+        he pitched camp near Thapsus , where Vergilius was in command with a considerable garrison.
+      supports: [where]
+    - source: fasti-praenestini
+      locator: 6 April
+      quote: >-
+        A public festival, because on the day Gaius Caesar , son of Gaius, [defeated] king [ Juba ] in Africa
+      supports: [from]
+    - source: ovid-fasti
+      locator: '4.377–386'
+      url: https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkFour.php
+      quote: >-
+        It was the third day of the games (I recall)
+      supports: [from]
+    - source: bellum-africum
+      locator: '86'
+      quote: >-
+        Having made himself master of three camps and killed ten thousand of the enemy
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The day is from the calendar of Praeneste, whose entry has the letter of 6 April;
+    its editors restore Juba's name. Ovid (Fasti 4.377-386) agrees, putting the victory
+    over Juba on the third day of the games for the Great Mother, which opened on 4
+    April, the day the Bellum Africum (79) has Caesar leave Aggar for Thapsus. The dead
+    are 10,000 in the Bellum Africum (86) and 50,000 in Plutarch (Caesar 53), who also
+    reports an account that Caesar was taken ill and missed the fighting. Appian (BC
+    2.97) has Afranius flee by sea with Scipio; the Bellum Africum (95) has Sittius
+    catch him in Mauretania on his way to Spain. Petreius got away with Juba (Bellum
+    Africum 91); no account read gives him a part in the fighting, or names Labienus
+    there.
+
+- id: death-of-cato
+  kind: death
+  names:
+    - { text: Death of Cato at Utica, lang: en, preferred: true }
+  from: 46 BCE
+  partOf: [civil-war-49]
+  after: [battle-of-thapsus]
+  where:
+    place: utica
+    confidence: certain
+  parties:
+    - people: [cato]
+      faction: pompeians
+      role: victim
+      sources:
+        - source: cassius-dio
+          locator: '43.10.1'
+          quote: >-
+            Cato , since many had sought refuge with him, was at first preparing to take a hand in affairs and to resist Caesar as best he might.
+          supports: [people, faction]
+        - source: cassius-dio
+          locator: '43.11.1'
+          quote: >-
+            he wished to be rid of life before Caesar 's arrival.
+          supports: [people]
+        - source: cassius-dio
+          locator: '43.11.6'
+          quote: >-
+            he had died in Utica
+          supports: [role]
+        - source: livy-per
+          locator: '113'
+          quote: >-
+            The Pompeian faction had consolidated its position in Africa and after Cato had declined an offer of joint command
+          supports: [people, faction]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '43.1.1'
+      quote: >-
+        The following year he became both dictator and consul at once, holding each of the offices for the third time, and with Lepidus as his colleague in both instances.
+      supports: [from]
+    - source: livy-per
+      locator: '114'
+      quote: >-
+        When Cato received this news in Utica
+      supports: [where]
+    - source: cassius-dio
+      locator: '43.11.6'
+      quote: >-
+        he had died in Utica
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Cato took his own life at Utica as Caesar approached after Thapsus, choosing not to
+    accept Caesar's pardon (Dio 43.10-11; Plutarch, Cato Minor 66).
+
+- id: annexation-of-numidia
+  kind: annexation
+  names:
+    - { text: Annexation of Numidia, lang: en, preferred: true }
+  from: 46 BCE
+  partOf: [civil-war-49]
+  after: [battle-of-thapsus]
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: agent
+      sources:
+        - source: appian
+          locator: 'BC 2.100'
+          quote: >-
+            Caesar made Juba 's kingdom tributary to the Romans and appointed Sallustius Crispus its governor.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            Caesar , following up his success, passed over to Africa, of which the Pompeian armies now held possession
+          supports: [people, faction]
+    - polity: numidia
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '43.9.2'
+          quote: >-
+            taking over the Numidians , he reduced them to the status of subjects, and delivered them to Sallust
+          supports: [polity, role]
+    - people: [sallust]
+      role: agent
+      sources:
+        - source: bellum-africum
+          locator: '97'
+          quote: >-
+            leaving C. Sallustius behind there in military command with the powers of proconsul
+          supports: [people, role]
+    - people: [p-sittius]
+      faction: caesarians
+      polity: sittiani
+      role: recipient
+      sources:
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            Sittius joined him and destroyed Juba 's famous general, Saburra, and received from Caesar , as a reward for these services, the territory of Masinissa , not all, but the best part of it.
+          supports: [people, faction, role]
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            the so-called Sittians, who received their name from the following circumstance. A certain Sittius
+          supports: [people, polity]
+        - source: pliny-nh
+          locator: '5.22'
+          quote: >-
+            the colony of Cirta, surnamed “of the Sitiani;”
+          supports: [polity]
+    - polity: mauretania
+      role: recipient
+      sources:
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            Caesar gave his territory to this Sittius , and to Bocchus , the king of Mauritania
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '43.1.1'
+      quote: >-
+        The following year he became both dictator and consul at once, holding each of the offices for the third time, and with Lepidus as his colleague in both instances.
+      supports: [from]
+    - source: bellum-africum
+      locator: '97'
+      quote: >-
+        farmed out the collection of the royal taxes, and turned the kingdom into a province.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Juba's kingdom became a province under Sallust (Bellum Africum 97; Dio 43.9; Appian,
+    BC 2.100). The land given to Sittius and Bocchus had been Masinissa's, an ally of
+    Juba (Appian, BC 4.54, who alone of the passages read tells of the grant and does
+    not name Cirta).
+
+- id: battle-of-munda
+  kind: battle
+  names:
+    - { text: Battle of Munda, lang: en, preferred: true }
+  from: { year: 45 BCE, month: 3, day: 17, calendar: julian }
+  partOf: [civil-war-49]
+  after: [annexation-of-numidia]
+  where:
+    at: [-5.1419, 37.4197]
+    confidence: uncertain
+    note: >-
+      The site of Munda is not agreed. The point is a rough one (Pleiades 256314).
+      Appian (BC 2.104) puts the battle near Corduba.
+  parties:
+    - people: [caesar]
+      faction: caesarians
+      role: attacker
+      outcome: won
+      sources:
+        - source: bellum-hispaniense
+          locator: '29'
+          quote: >-
+            And so our men advanced to do battle
+          supports: [role]
+        - source: livy-per
+          locator: '115'
+          quote: >-
+            Caesar won at great risk his greatest victory near the town of Munda
+          supports: [people, outcome]
+        - source: cassius-dio
+          locator: '43.36.1'
+          quote: >-
+            Bocchus had sent his sons to Pompey and Bogud in person made the campaign with Caesar
+          supports: [people, faction]
+    - people: [cn-pompeius]
+      faction: pompeians
+      role: defender
+      outcome: lost
+      sources:
+        - source: bellum-hispaniense
+          locator: '29'
+          quote: >-
+            their opponents remained consistently on the defensive on the steep ground.
+          supports: [role]
+        - source: appian
+          locator: 'BC 2.105'
+          quote: >-
+            Pompeius himself fled from the scene of his defeat
+          supports: [people, outcome]
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            This great and formidable war had been stirred up by Gnaeus Pompeius , the son of Pompeius Magnus
+          supports: [people, faction]
+    - people: [t-labienus, p-attius-varus]
+      faction: pompeians
+      role: commander
+      confidence: probable
+      note: >-
+        Both fell in the battle. Dio gives Labienus his own station in it; no passage
+        read says what Varus commanded that day.
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            Labienus and Varus met their death in battle.
+          supports: [people, outcome]
+        - source: cassius-dio
+          locator: '43.30.4'
+          quote: >-
+            his brother Sextus , and Varus , and Labienus with his fleet
+          supports: [people, faction]
+        - source: cassius-dio
+          locator: '43.38.2'
+          quote: >-
+            Labienus , observing this, left his station and proceeded against him.
+          supports: [role]
+    - polity: mauretania-bogud
+      faction: caesarians
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '43.36.1'
+          quote: >-
+            Bogud in person made the campaign with Caesar
+          supports: [polity, faction]
+        - source: cassius-dio
+          locator: '43.38.2'
+          quote: >-
+            had not Bogud , who was somewhere outside the conflict, set out for Pompey 's camp
+          supports: [role]
+        - source: cassius-dio
+          locator: '43.39.1'
+          quote: >-
+            Caesar , having thus conquered
+          supports: [outcome]
+    - polity: mauretania
+      faction: pompeians
+      role: defender
+      outcome: lost
+      confidence: probable
+      note: >-
+        Bocchus' sons, whom only Dio mentions; he does not tell their part in the battle.
+      sources:
+        - source: cassius-dio
+          locator: '43.36.1'
+          quote: >-
+            Both leaders had in addition to their citizen and mercenary troops many of the natives and many Moors. For Bocchus had sent his sons to Pompey
+          supports: [polity, faction, role]
+        - source: cassius-dio
+          locator: '43.38.3'
+          quote: >-
+            Pompey 's men, then, supposing him to be in flight, lost heart
+          supports: [outcome]
+  prominence: 1
+  sources:
+    - source: bellum-hispaniense
+      locator: '31'
+      url: https://www.thelatinlibrary.com/caesar/hisp.shtml
+      quote: >-
+        Ita ipsis Liberalibus fusi fugatique non superfuissent, nisi in eum locum confugissent, ex quo erant egressi.
+      supports: [from]
+    - source: plutarch
+      locator: 'Caesar 56'
+      quote: >-
+        he had been declared consul for the fourth time, Caesar made an expedition into Spain against the sons of Pompey
+      supports: [from]
+    - source: plutarch
+      locator: 'Caesar 56'
+      quote: >-
+        He fought this victorious battle on the day of the festival of Bacchus
+      supports: [from]
+    - source: bellum-hispaniense
+      locator: '27'
+      quote: >-
+        Caesar marched into the plain of Munda , and on his arrival there established his camp over against Pompeius .
+      supports: [where]
+    - source: appian
+      locator: 'BC 2.104'
+      quote: >-
+        He drew up his forces for battle near Corduba
+      supports: []
+    - source: pleiades
+      locator: places/256314
+  confidence: certain
+  review: draft
+  note: >-
+    The day is the Liberalia, 17 March (Bellum Hispaniense 31; Plutarch, Caesar 56).
+    Sextus Pompeius was holding Corduba and is not named in the fighting (Bellum
+    Hispaniense 32). Fabius
+    Maximus then besieged the survivors in Munda until the town fell (Bellum
+    Hispaniense 41).
+
+- id: death-of-cn-pompeius
+  kind: death
+  names:
+    - { text: Death of Cn. Pompeius, lang: en, preferred: true }
+  from: 45 BCE
+  partOf: [civil-war-49]
+  after: [battle-of-munda]
+  parties:
+    - people: [cn-pompeius]
+      faction: pompeians
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            Gnaeus Pompeius , badly wounded, was discovered on a pathless waste and put to death.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            This great and formidable war had been stirred up by Gnaeus Pompeius , the son of Pompeius Magnus
+          supports: [people, faction]
+  prominence: 4
+  sources:
+    - source: plutarch
+      locator: 'Caesar 56'
+      quote: >-
+        he had been declared consul for the fourth time, Caesar made an expedition into Spain against the sons of Pompey
+      supports: [from]
+    - source: bellum-hispaniense
+      locator: '39'
+      quote: >-
+        When Caesar was at Gades , the head of Pompeius was brought to Hispalis on April 12th
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Hunted down in flight after Munda. His head was shown at Hispalis on 12 April
+    (Bellum Hispaniense 39); no day is given for his death, and the accounts differ
+    on where and how he was taken (Bellum Hispaniense 38-39; Appian, BC 2.105; Dio 43.40;
+    Strabo 3.2.2).

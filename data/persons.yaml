@@ -514,3 +514,15 @@
   review: draft
   note: >-
     The Idumaean, minister of Hyrcanus II and father of Herod.
+
+- id: sallust
+  names:
+    - { text: C. Sallustius Crispus, preferred: true }
+    - { text: Sallust, lang: en }
+  dprr: 2429
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2429 }
+  confidence: certain
+  review: draft
+  note: >-
+    The historian, first governor of Africa Nova.
