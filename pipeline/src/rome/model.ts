@@ -428,10 +428,6 @@ const GROWN: {
     ring: [number, number][]
     curve: Curve
     kind: 'house' | 'town' | 'warehouse'
-    /** The last year its houses stand, astronomical, when they were cleared. */
-    to?: number
-    /** It stands on the Campus' open ground, which shows between its houses. */
-    onOpen?: boolean
   }[]
   /** Ground kept open, lon/lat. */
   open: [number, number][][]
@@ -609,70 +605,6 @@ const GROWN: {
         [-26, 0.38],
       ],
     },
-    // The Pallacinae, "inhabited at least since the time of Sulla" (Digital Augustan
-    // Rome): baths and a dinner in 81 (Cicero, Pro Roscio 18), floors of late Republican
-    // buildings under the Theatre of Balbus' portico. Bounded by the Villa Publica's
-    // ground on the north, the Flaminia, the Capitol's foot, and that portico's site on
-    // the west. It thickens after the public land "in circuitu Capitolii" was sold in 89
-    // (Orosius 5.18.27). The shares, and any houses before 81, are inferred.
-    {
-      id: 'pallacinae',
-      kind: 'town',
-      onOpen: true,
-      ring: [
-        [12.4783, 41.8949],
-        [12.4797, 41.8951],
-        [12.4812, 41.8957],
-        [12.4827, 41.8957],
-        [12.4827, 41.8952],
-        [12.4821, 41.8946],
-        [12.4819, 41.8937],
-        [12.4809, 41.8932],
-        [12.4797, 41.8933],
-        [12.4785, 41.8936],
-      ],
-      curve: [
-        [-132, 0.15],
-        [-88, 0.2],
-        [-79, 0.35],
-        [-49, 0.5],
-      ],
-    },
-    // Where the Theatre of Marcellus went up: Caesar was blamed "for tearing down the
-    // dwellings and temples on the site" in 44 (Cassius Dio 43.49.3). When they were built
-    // is not known.
-    {
-      id: 'theatre-site',
-      kind: 'town',
-      onOpen: true,
-      ring: [
-        [12.4785, 41.8914],
-        [12.4786, 41.8918],
-        [12.4796, 41.8922],
-        [12.4803, 41.892],
-        [12.4801, 41.8915],
-        [12.4793, 41.8911],
-      ],
-      curve: [[-132, 0.4]],
-      to: -44,
-    },
-    // By the river outside the Porta Flumentana: "many buildings, particularly about the
-    // Flumentan gate" swept away in 192 (Livy 35.21), and people living there in Varro's
-    // day (Res Rusticae 3.2.6). The gate is not located, so the ground is about where it
-    // is put, by the Pons Aemilius.
-    {
-      id: 'flumentana',
-      kind: 'town',
-      onOpen: true,
-      ring: [
-        [12.4793, 41.8905],
-        [12.4806, 41.8904],
-        [12.4806, 41.8893],
-        [12.4797, 41.8891],
-        [12.4788, 41.89],
-      ],
-      curve: [[-132, 0.4]],
-    },
   ],
   open: [
     // Monte Testaccio: the dumping of oil jars began under Augustus (DAR).
@@ -729,8 +661,131 @@ const GROWN: {
 
 /** How far inside an area of `GROWN` its houses thin out to its edge, metres. */
 const GROWN_EDGE = 80
-/** The same for a quarter on open ground: these are small, and thinned over 80 m would vanish. */
-const GROWN_EDGE_OPEN = 20
+
+/**
+ * The quarters outside the wall on the southern Campus and by the river, each laid out as
+ * the city is (city.ts `layCity`): crooked lanes grown from the roads, and buildings wall
+ * to wall along them, a storey or two high. The lanes, like the houses, are generated;
+ * none is a claim about a street. Each grew outward from `from`: `curve` is the share
+ * of its reach built by a year. What is attested is that people lived there; the limits,
+ * the shares and the houses are inferred.
+ */
+const QUARTERS: {
+  id: string
+  ring: [number, number][]
+  from: [number, number]
+  curve: Curve
+  /** The last year its houses stand, astronomical, when they were cleared. */
+  to?: number
+  /** The lanes the rest grow from: generated like them, not known streets. */
+  lanes?: [number, number][][]
+}[] = [
+  // The Pallacinae, "inhabited at least since the time of Sulla" (Digital Augustan Rome):
+  // baths and a dinner in 81 (Cicero, Pro Roscio 18), floors of late Republican buildings
+  // under the Theatre of Balbus' portico. Bounded by the Villa Publica's ground on the
+  // north, the Flaminia, the Capitol's foot, and that portico's site on the west. It grows
+  // faster after the public land "in circuitu Capitolii" was sold in 89 (Orosius 5.18.27).
+  {
+    id: 'pallacinae',
+    ring: [
+      [12.4785, 41.8947],
+      [12.4797, 41.8951],
+      [12.4812, 41.8957],
+      [12.4826, 41.8957],
+      [12.4829, 41.8951],
+      [12.4823, 41.8945],
+      [12.4819, 41.8937],
+      [12.4809, 41.8932],
+      [12.4799, 41.8936],
+      [12.4787, 41.8938],
+    ],
+    from: [12.4824, 41.8949],
+    curve: [
+      [-132, 0.35],
+      [-88, 0.45],
+      [-79, 0.7],
+      [-49, 1],
+    ],
+    lanes: [
+      [
+        [12.48265, 41.89535],
+        [12.4822, 41.8951],
+        [12.4816, 41.89505],
+        [12.481, 41.8948],
+        [12.4804, 41.89472],
+        [12.4798, 41.89445],
+        [12.479, 41.8943],
+      ],
+      [
+        [12.4816, 41.89505],
+        [12.4815, 41.8946],
+        [12.4811, 41.8941],
+        [12.48105, 41.8935],
+      ],
+      [
+        [12.4804, 41.89472],
+        [12.4803, 41.8942],
+        [12.48, 41.8937],
+      ],
+    ],
+  },
+  // Where the Theatre of Marcellus went up: Caesar was blamed "for tearing down the
+  // dwellings and temples on the site" in 44 (Cassius Dio 43.49.3). When they were built
+  // is not known.
+  {
+    id: 'theatre-site',
+    ring: [
+      [12.4785, 41.8914],
+      [12.4786, 41.8919],
+      [12.4796, 41.8922],
+      [12.4801, 41.892],
+      [12.47995, 41.8915],
+      [12.4793, 41.8911],
+    ],
+    from: [12.4798, 41.8919],
+    curve: [[-132, 1]],
+    to: -44,
+  },
+  // By the river outside the Porta Flumentana: "many buildings, particularly about the
+  // Flumentan gate" swept away in 192 (Livy 35.21), and people living there in Varro's day
+  // (Res Rusticae 3.2.6). The gate is not located, so the ground is about where it is put,
+  // by the Pons Aemilius.
+  {
+    id: 'flumentana',
+    ring: [
+      [12.4796, 41.8904],
+      [12.4806, 41.8903],
+      [12.4806, 41.8894],
+      [12.4799, 41.8893],
+      [12.4792, 41.8899],
+    ],
+    from: [12.4805, 41.8898],
+    curve: [[-132, 1]],
+    lanes: [
+      [
+        [12.4801, 41.8903],
+        [12.48015, 41.8894],
+      ],
+    ],
+  },
+]
+/** How far a quarter's outline wanders, metres, and how far in from it some buildings are missing. */
+const QUARTER_EDGE = { wander: 9, thin: 22, share: 0.4 }
+
+/** A quarter's outline, wandering a little, so its edge is no ruled line. */
+function quarterRing(ring: [number, number][]): Pt[] {
+  const pts = ring.map((c) => projection.forward(...c))
+  return pts.flatMap((a, k) => {
+    const b = pts[(k + 1) % pts.length]
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const n = Math.max(1, Math.round(L / 28))
+    return Array.from({ length: n }, (_, i): Pt => {
+      const p: Pt = [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]
+      const d = (hash2(p[0], p[1]) - 0.5) * 2 * QUARTER_EDGE.wander
+      return [p[0] - ((b[1] - a[1]) / L) * d, p[1] + ((b[0] - a[0]) / L) * d]
+    })
+  })
+}
 
 /**
  * The Forum Boarium, the cattle market by the river: its limits are not known, so
@@ -753,13 +808,13 @@ function boariumGround(places: Map<string, Place>): Pt[] | null {
 
 /**
  * The ground outside the wall that was a town, not farmed: the quarters of `GROWN`
- * built up as a town or with warehouses, but for those on open ground.
+ * built up as a town or with warehouses.
  * The country (fields.ts) is not drawn there, so it shows the city's own ground; the
  * suburb's houses stand on farm plots, and keep them.
  */
 export function builtGround(): Pt[][] {
   return GROWN.areas
-    .filter((a) => a.kind !== 'house' && !a.onOpen)
+    .filter((a) => a.kind !== 'house')
     .map((a) => a.ring.map((c) => projection.forward(...c)))
 }
 
@@ -767,7 +822,8 @@ export function builtGround(): Pt[][] {
  * The markets by the river outside the wall, trodden ground and not farmed: from the
  * Forum Holitorium, paved by the 2nd century BCE, to the Forum Boarium, which reached
  * from the Velabrum to the river (Platner & Ashby, pp. 223–225), drawn round their
- * temples and out to the bank.
+ * temples and out to the bank; and the quarters on open ground (`QUARTERS`), whose
+ * lanes are trodden too.
  */
 export function marketGround(places: Map<string, Place>): Pt[][] {
   const markets = [
@@ -785,7 +841,10 @@ export function marketGround(places: Map<string, Place>): Pt[][] {
     .map((id) => places.get(id))
     .filter((p): p is Place => !!p)
     .map((p) => projection.forward(...p.location))
-  return markets.length > 2 ? [grow(hull(markets), 90)] : []
+  return [
+    ...(markets.length > 2 ? [grow(hull(markets), 90)] : []),
+    ...QUARTERS.map((q) => quarterRing(q.ring)),
+  ]
 }
 
 /** The first year a draw `t` is built under `c`, or null if never: -100000 if from before the window. */
@@ -2036,7 +2095,8 @@ export function bakeModel(m: ModelInput) {
   )
   const ringOf = (r: [number, number][]) => r.map((c) => projection.forward(...c))
   const areas = GROWN.areas.map((a) => ({ ...a, pts: ringOf(a.ring) }))
-  const kept = GROWN.open.map(ringOf)
+  const quarters = QUARTERS.map((q) => ({ ...q, pts: quarterRing(q.ring) }))
+  const kept = [...GROWN.open.map(ringOf), ...quarters.map((q) => q.pts)]
   const gateAt = new Map(m.course.gates.map((gt) => [gt.name, gt.at]))
   const bare = GROWN.bare.flatMap(({ gate, r }) => {
     const at = gateAt.get(gate)
@@ -2090,6 +2150,49 @@ export function bakeModel(m: ModelInput) {
       ? -planeBearing(d.bearing, d.at ?? m.places.get('porticus-aemilia')!.location)
       : 0)(DESIGNS['porticus-aemilia'])
 
+  // The quarters on open ground, laid out as the city is, each from a seed of its own so
+  // the city's streets do not depend on them.
+  for (const [n, q] of quarters.entries()) {
+    const rnd = mulberry32(4100 + n)
+    const from = projection.forward(...q.from)
+    const laid = layCity({
+      circuit: q.pts,
+      gates: [],
+      streets: m.streets,
+      pieces: [],
+      lanes: (q.lanes ?? []).map(ringOf),
+      forum: [from],
+      squares: [],
+      monuments: [...early.map((mo) => mo.rings[0]), ...aqueductBands, ...wallBands],
+      at,
+      slopeAt,
+      wet: (x, y) => sample(m.water, x, y, -1) < 6,
+      toRiver: (x, y) => Math.min(...m.riverRings.map((r) => distToRing([x, y], r))),
+      quarter: 'suburb',
+      richQuarters: [],
+      rand: rnd,
+    })
+    const away = (p: Pt) => Math.hypot(p[0] - from[0], p[1] - from[1])
+    const reach = Math.max(...q.pts.map(away))
+    const closed = [...q.pts, q.pts[0]]
+    let stand = 0
+    for (const l of laid.lots) {
+      const c = l.pts.reduce((s, p) => [s[0] + p[0] / 4, s[1] + p[1] / 4], [0, 0]) as Pt
+      if (!l.pts.every((p) => allowed(p, true))) continue
+      // A building's parts share a tone, and so its fate.
+      const roll = hash2(l.tone * 977, l.tone * 313)
+      if (distToRing(c, closed) < QUARTER_EDGE.thin && roll < QUARTER_EDGE.share) continue
+      const year = builtFrom(
+        q.curve,
+        Math.min(0.999, (away(c) / reach) * 0.85 + roll * 0.15),
+      )
+      if (year === null) continue
+      put(l.pts, l.h, l.kind, l.roof, year, l.tone, q.to)
+      stand++
+    }
+    console.log(`model: ${q.id}, ${stand} buildings along ${laid.locals.length} lanes`)
+  }
+
   // Which zone a plot's front is in, and its curve: an area, a road's stretch, or the
   // foot of the wall by a gate.
   const zoneOf = (p: Pt, iv: number) => {
@@ -2098,18 +2201,9 @@ export function bakeModel(m: ModelInput) {
     if (bare.some((b) => Math.hypot(b.at[0] - p[0], b.at[1] - p[1]) < b.r)) return null
     const area = areas.find((a) => inRing(p, a.pts))
     if (area) {
-      if (area.kind === 'warehouse' || (iv > 3 && !area.onOpen)) return null
-      const edge = Math.min(
-        1,
-        distToRing(p, area.pts) / (area.onOpen ? GROWN_EDGE_OPEN : GROWN_EDGE),
-      )
-      return {
-        curve: area.curve,
-        edge,
-        kind: area.kind,
-        fromWall: wallDistAt(p),
-        to: area.to,
-      }
+      if (area.kind === 'warehouse' || iv > 3) return null
+      const edge = Math.min(1, distToRing(p, area.pts) / GROWN_EDGE)
+      return { curve: area.curve, edge, kind: area.kind, fromWall: wallDistAt(p) }
     }
     if (iv > 0) return null
     let best: { id: string; d: number } | null = null
@@ -2130,7 +2224,6 @@ export function bakeModel(m: ModelInput) {
     return null
   }
 
-  const onOpenArea = (p: Pt) => areas.some((a) => a.onOpen && inRing(p, a.pts))
   const seenPlot = new Set<string>()
   const [ux0, uy0, ux1, uy1] = bounds(
     m.circuit,
@@ -2143,9 +2236,7 @@ export function bakeModel(m: ModelInput) {
     for (let x = ux0; x < ux1; x += 6) {
       if (inCircuit(x, y)) continue
       const P = m.fields.plotAt([x, y])
-      // Beyond a block's fourth row, only a quarter standing on open ground is built.
-      if (P.iv > 3 && !onOpenArea([x, y])) continue
-      if (seenPlot.has(P.key)) continue
+      if (P.iv > 3 || seenPlot.has(P.key)) continue
       seenPlot.add(P.key)
       // The plot's frame: `a` along the road from its left edge, `b` back from the road.
       const U0 = P.iu * P.w - P.off
@@ -2296,8 +2387,7 @@ export function bakeModel(m: ModelInput) {
       const ok = (ring: Pt[]) => inPlot(ring) && fits(ring)
       if (!buildings.length || !buildings.every(([ring]) => ok(ring))) continue
       for (const [ring, h, kind, roof] of parts)
-        if (kind < LOT_KIND.yard || ok(ring))
-          put(ring, h, kind, roof, from, tone, 'to' in zone ? zone.to : undefined)
+        if (kind < LOT_KIND.yard || ok(ring)) put(ring, h, kind, roof, from, tone)
     }
 
   // The Emporium (DESIGN.md §7.7): a grid of blocks square to the Porticus Aemilia, a

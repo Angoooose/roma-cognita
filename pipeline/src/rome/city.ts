@@ -72,6 +72,10 @@ export interface CityInput {
   richQuarters: Pt[]
   /** The Palatine's top, where there were great houses and no flats. */
   palatine?: Pt
+  /** Lanes laid first, which the others grow from as they do from the streets. */
+  lanes?: Pt[][]
+  /** Where the whole of it is one kind of quarter, that kind. */
+  quarter?: Quarter
   rand: () => number
 }
 
@@ -159,7 +163,7 @@ const MIN_DEPTH_M = 6
 /** A building turns with its street through a bend up to 35°, but not round a corner. */
 const BEND_COS = Math.cos((35 * Math.PI) / 180)
 
-type Quarter = 'valley' | 'hill' | 'rich' | 'river' | 'palatine'
+type Quarter = 'valley' | 'hill' | 'rich' | 'river' | 'palatine' | 'suburb'
 
 /**
  * How each quarter is built: its blocks' depth between parallel streets and length
@@ -199,6 +203,13 @@ const QUARTER: Record<
   palatine: {
     block: { depth: [55, 70], length: [75, 110] },
     frontage: [10, 16],
+    storeys: [1, 2],
+  },
+  // A quarter outside the wall (model.ts `QUARTERS`): low, on small plots and lanes close
+  // together.
+  suburb: {
+    block: { depth: [30, 40], length: [42, 66] },
+    frontage: [6, 12],
     storeys: [1, 2],
   },
 }
@@ -271,6 +282,7 @@ export function layCity(c: CityInput) {
   for (const m of mains) paint(m, HALF.main)
 
   const quarterAt = (p: Pt): Quarter => {
+    if (c.quarter) return c.quarter
     const low = c.at(p[0], p[1]) < 28
     if (low && c.toRiver(p[0], p[1]) < 220) return 'river'
     if (low) return 'valley'
@@ -331,7 +343,7 @@ export function layCity(c: CityInput) {
     circle.reduce((s, q) => s + q[1], 0) / circle.length,
   ]
   const lanes = growStreets({
-    fixed: [...c.streets.map((s) => s.pts), ...mains],
+    fixed: [...c.streets.map((s) => s.pts), ...mains, ...(c.lanes ?? [])],
     pieces: c.pieces,
     open: (p) => {
       const k = cellOf(p)
@@ -342,7 +354,8 @@ export function layCity(c: CityInput) {
     centre,
     rand,
   })
-  const locals: Pt[][] = []
+  const locals: Pt[][] = [...(c.lanes ?? [])]
+  for (const l of locals) paint(l, HALF.local[1])
   for (const l of lanes) {
     paint(l.pts, l.stair ? HALF.alley : pick(HALF.local as [number, number]))
     locals.push(l.pts)
