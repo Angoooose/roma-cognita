@@ -29,6 +29,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import polygonClipping, { type Polygon } from 'polygon-clipping'
 import sharp from 'sharp'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
@@ -51,6 +52,33 @@ import { CACHE_DIR } from '../load.ts'
 
 const CACHE = join(CACHE_DIR, 'mapterhorn-rome')
 const TEXEL_M = 4
+/**
+ * A bank an ancient quay held, where the river's outline today wanders over its line,
+ * lon/lat: the ground behind its wall (`ring`), filled to `level`, and the water at its
+ * foot (`front`). The Forum Boarium's embankment was a wall 200 m long whose line is not
+ * published in detail, so it is drawn straight (designs/south.ts).
+ */
+const BANKED: {
+  ring: [number, number][]
+  front: [number, number][]
+  level: number
+}[] = [
+  {
+    ring: [
+      [12.4799, 41.88928],
+      [12.4801, 41.88759],
+      [12.4806, 41.88762],
+      [12.4804, 41.8893],
+    ],
+    front: [
+      [12.4799, 41.88928],
+      [12.4801, 41.88759],
+      [12.4798, 41.88757],
+      [12.4796, 41.88926],
+    ],
+    level: 12,
+  },
+]
 /** Holes in the river's outline smaller than this, m², are not islands (the Tiber Island is 28,000). */
 const MIN_ISLET_M2 = 2000
 /**
@@ -271,6 +299,17 @@ export async function bakePlate(
       })
     : []
   riverPolys = fitRiver(riverPolys, bridges, (id) => DESIGNS[id].size?.[0] ?? 8, isles)
+  // The bank where an ancient quay held it: water to the wall's foot, ground behind it.
+  const banked = BANKED.map((b) => ({
+    level: b.level,
+    pts: b.ring.map(([lon, lat]) => projection.forward(lon, lat)),
+    front: b.front.map(([lon, lat]) => projection.forward(lon, lat)),
+  }))
+  for (const { pts, front } of banked)
+    riverPolys = polygonClipping.difference(
+      polygonClipping.union(riverPolys as Polygon[], [front] as Polygon),
+      [pts] as Polygon,
+    ) as Pt[][][]
   for (const b of bridges)
     if (Math.abs(b.moved) > 0.5)
       console.log(
@@ -285,6 +324,17 @@ export async function bakePlate(
 
   const grid = { x0, y1, width, height, texel: TEXEL_M }
   const water = signedField(grid, riverRings, RIVER_CLAMP_M)
+
+  // The ground behind those quays filled to their strip's level.
+  for (const { pts, level } of banked)
+    for (let r = 0; r < height; r++)
+      for (let c = 0; c < width; c++) {
+        const p: Pt = [x0 + (c + 0.5) * TEXEL_M, y1 - (r + 0.5) * TEXEL_M]
+        if (!inRing(p, pts)) continue
+        const k = r * width + c
+        h[k] = Math.max(h[k], level)
+        smooth[k] = Math.max(smooth[k], level)
+      }
 
   // --- the ancient ground ------------------------------------------------------------
   // The valley floors set to the ground the excavations found walked on in the late

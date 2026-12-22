@@ -335,6 +335,7 @@ export const PlaceSchema = z
       'portico',
       'house',
       'altar',
+      'statue',
       'prison',
       'fountain',
       'rostra',

@@ -111,11 +111,61 @@ export const RIDGES: Ridge[] = [
       [12.48282, 41.88747],
       [12.48071, 41.88875],
     ],
-    level: 14,
+    level: [14, 12],
     flat: 45,
     rise: 0.4,
     source:
-      'The level of the street outside the Circus (above): the valley drained to the Tiber here, so its mouth lay no higher',
+      'From the level of the street outside the Circus (above) to the Forum Boarium (below), as the valley drained to the Tiber',
+  },
+  {
+    what: 'the Forum Boarium: the terrain stands 19–27 m, the smoothed buildings of the modern city',
+    line: [
+      [12.48127, 41.89055],
+      [12.48148, 41.8887],
+    ],
+    level: 12,
+    flat: 55,
+    rise: 0.4,
+    source:
+      'Between two published levels: floods had raised it to 9 m above the sea by the mid-Republic, before it was built up, and the platform of the twin temples at S. Omobono on its north side stood at 13 (Brock, Motta and Terrenato, JRS 111, 2021). It lay "c. 9–10 m above the Tiber" (DAR, Portunus), whose dry-season level was about 2',
+  },
+  {
+    what: 'the strip between the Forum Boarium and the Tiber: the terrain stands 15–20 m, the modern embankment road',
+    line: [
+      [12.4797, 41.8903],
+      [12.4804, 41.8901],
+      [12.4803, 41.8886],
+    ],
+    level: 12,
+    flat: 40,
+    rise: 0.4,
+    source:
+      "Inferred from the Forum Boarium beside it (above): a strip some 50–80 m wide, with Portunus's precinct on it lower than the market and the round temple's platform higher (DAR, Tiberis: Grand Embankment)",
+  },
+  {
+    what: 'the Velabrum, from the Forum Boarium to the Forum: the terrain stands 20–27 m, modern buildings',
+    line: [
+      [12.48143, 41.88968],
+      [12.48309, 41.89022],
+      [12.48424, 41.89149],
+    ],
+    level: [12, 13.5],
+    flat: 40,
+    rise: 0.4,
+    source:
+      "Between the Forum Boarium (above) and the Forum's square at 13.5 m (SITAR 17854, 17890): an open valley between the two (DAR, Velabrum, after Ammerman)",
+  },
+  {
+    what: 'the Forum Holitorium, north from the Forum Boarium under the Capitol: the terrain stands 22–27 m, modern buildings',
+    line: [
+      [12.48048, 41.89051],
+      [12.47944, 41.89204],
+    ],
+    level: [12, 20],
+    flat: 40,
+    rise: 0.3,
+    source:
+      'Inferred from the Forum Boarium beside it, and eased up to the terrain of the Circus Flaminius, where no level is published',
   },
   {
     what: 'the saddle between the Capitol and the Quirinal, along the Servian Wall by the Porta Fontinalis, before Trajan cut it away: the terrain there stands 33–36 m, the smoothed Vittoriano and the Capitol’s modern north slope',

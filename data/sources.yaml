@@ -1473,6 +1473,20 @@
   citation: F. Coarelli, Il Foro Boario dalle origini alla fine della Repubblica (Rome, 1988)
   note: Not read directly; cited through Digital Augustan Rome, which gives its pages.
 
+- id: brock-motta-terrenato-2021
+  kind: modern
+  citation: >-
+    A. L. Brock, L. Motta and N. Terrenato, "On the Banks of the Tiber: Opportunity and
+    Transformation in Early Rome", Journal of Roman Studies 111 (2021), 1–30
+  url: https://doi.org/10.1017/S0075435821000344
+  usedBy: pipeline/src/rome/ground.ts, pipeline/src/rome/designs/south.ts
+  note: >-
+    Cores through the Forum Boarium: floods "had deposited sufficient sediment to raise
+    the ground level in the Forum Boarium to 9 masl by the mid-Republic"; the platform of
+    the twin temples at S. Omobono, "c. 47 m per side and standing roughly 5 m in height",
+    stood "at an elevation of 13 masl"; a dry-season river at about 2 (after Bellotti).
+    The ground levels of the market in the model of Rome.
+
 - id: rakob-heilmeyer-1973
   kind: modern
   citation: F. Rakob and W.-D. Heilmeyer, Der Rundtempel am Tiber in Rom (Mainz, 1973)

@@ -173,6 +173,7 @@ export interface OtherDesign {
     | 'quay'
     | 'horrea'
     | 'ara'
+    | 'bull'
     | 'plain'
   [k: string]: unknown
 }

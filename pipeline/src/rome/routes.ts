@@ -73,6 +73,27 @@ export const ROUTES: Route[] = [
     ],
   },
   {
+    id: 'street-to-pons-aemilius',
+    lines: [
+      [
+        {
+          at: [12.48037, 41.88951],
+          next: 'straight',
+          what: 'the city end of the Pons Aemilius, whose bridgehead is excavated (Digital Augustan Rome, Pons Aemilius)',
+        },
+        {
+          gate: 'Porta Flumentana',
+          what: 'the River Gate, "widely agreed to have spanned the street leading to the Pons Aemilius" (Digital Augustan Rome, Porta Flumentana)',
+        },
+        {
+          onto: 'vicus-tuscus',
+          at: [12.483, 41.8897],
+          what: 'the Velabrum: the forum Boarium reached "to the road leading from the pons Sublicius (or pons Aemilius) towards the Velabrum" (Platner & Ashby, Forum Boarium, p. 223)',
+        },
+      ],
+    ],
+  },
+  {
     id: 'vicus-iugarius',
     lines: [
       [

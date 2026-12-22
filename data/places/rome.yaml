@@ -7074,7 +7074,7 @@
   within: roma
   location: [12.48077, 41.88874]
   names:
-    - { text: Round Temple of the Forum Boarium, lang: en, preferred: true }
+    - { text: Round Temple by the Tiber, lang: en, preferred: true }
     - { text: Aedes Herculis Olivarii, lang: la }
   from: { earliest: 100 BCE, latest: 51 BCE }
   to: after 27 BCE
@@ -7266,7 +7266,7 @@
 - id: ara-maxima-herculis
   kind: altar
   within: roma
-  location: [12.482, 41.888]
+  location: [12.4819, 41.88807]
   names:
     - { text: Ara Maxima Herculis, lang: la, preferred: true }
     - { text: Great Altar of Hercules, lang: en }
@@ -7295,13 +7295,253 @@
         of the most ancient sacred sites, Servius Tullius’ Temple of Luna; the great
         altar and sanctuary which Arcadian Evander dedicated to propitious Hercules
       supports: [from, to]
+    - source: pliny-nh
+      locator: '34.33'
+      url: 'https://la.wikisource.org/wiki/Naturalis_Historia/Liber_XXXIV'
+      quote: >-
+        Hercules ab Euandro sacratus, ut produnt, in foro boario, qui triumphalis
+        vocatur atque per triumphos vestitur habitu triumphali
+      supports: []
   confidence: probable
   review: draft
   note: >-
     Hercules's altar of immemorial age "behind the gates of the Circus Maximus",
     identified by Coarelli with "a large, solidly built podium, exceeding 20 x 30 m,
     of Anio tufa blocks with travertine facing" under the east end of S. Maria in
-    Cosmedin. What stood on it is not known.
+    Cosmedin. What stood on it is not known: the altar table, the low wall round it
+    and the bronze Hercules, dressed as a triumphing general at triumphs (Pliny, NH
+    34.33), are drawn as a likely arrangement. Whether the statue stood here or in
+    the round temple beside it is open.
+
+# --- the Forum Boarium, further ----------------------------------------------------
+# For the model's market, harbour front and approach to the Pons Aemilius
+# (pipeline/src/rome/designs/south.ts).
+
+- id: aedes-herculis-foro-boario
+  kind: temple
+  within: roma
+  location: [12.4815, 41.8887]
+  names:
+    - { text: Aedes Herculis, lang: la, preferred: true }
+    - { text: Round Temple of Hercules, lang: en }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Round Temple: Forum Bovarium'
+      url: 'https://www.digitalaugustanrome.org/records/round-temple-forum-bovarium/'
+      quote: >-
+        Round temple in the *Forum Bovarium near S. Maria in Cosmedin, probably
+        located north of the church
+      supports: [location]
+    - source: livy
+      locator: '10.23.3'
+      url: 'https://www.thelatinlibrary.com/livy/liv.10.shtml'
+      quote: >-
+        in sacello Pudicitiae Patriciae, quae in foro bovario est ad aedem rotundam
+        Herculis
+      supports: [from, location]
+    - source: digital-augustan-rome
+      locator: 'Round Temple: Forum Bovarium'
+      url: 'https://www.digitalaugustanrome.org/records/round-temple-forum-bovarium/'
+      quote: >-
+        Torn down in the 15th c., it is known in some detail through reconstruction
+        drawings of the Renaissance … which show an exterior colonnade in the Tuscan
+        order, possibly the result of an Augustan-period renovation
+      supports: [to]
+    - { source: platner-ashby, locator: 'Hercules Victor, pp. 256–258' }
+    - { source: coarelli-1988, locator: 'pp. 88–94, 104–105' }
+  confidence: probable
+  review: draft
+  note: >-
+    The other round temple of the cattle market, not the one that stands by the
+    Tiber: Livy names it beside the shrine of Patrician Chastity in telling of 296
+    BCE. It was pulled down in the 15th century, and Renaissance drawings,
+    Peruzzi's above all, are what is left of it. Which of the city's temples of
+    Hercules it was, Victor or the "Aemiliana", is open. It "may have been larger"
+    than the temple by the river; its measures are not published in a text read
+    here, so its size and the number of its columns are guessed.
+
+- id: bos-aereus
+  kind: statue
+  within: roma
+  location: [12.48144, 41.88905]
+  names:
+    - { text: Bos Aereus, lang: la, preferred: true }
+    - { text: Bronze Bull, lang: en }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: pliny-nh
+      locator: '34.10'
+      url: 'https://la.wikisource.org/wiki/Naturalis_Historia/Liber_XXXIV'
+      quote: >-
+        bos aereus inde captus in foro boario est Romae
+      supports: [from, to]
+    - source: tacitus-ann
+      locator: '12.24'
+      quote: >-
+        a foro boario, ubi aereum tauri simulacrum aspicimus
+      supports: [to, location]
+    - source: platner-ashby
+      locator: 'Forum Boarium, p. 224'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Boarium.html'
+      quote: >-
+        A bronze statue of a bull (said to have been brought from Aegina) symbolised
+        its purpose
+      supports: [location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The bronze bull of the cattle market, taken from the island of Aegina. When it was set up in the market is not recorded; it
+    is shown throughout. Where in the market it stood, and how the bull was posed,
+    are not known.
+
+- id: fornices-stertinii
+  kind: arch
+  within: roma
+  location: [12.48134, 41.89038]
+  names:
+    - { text: Fornices Stertinii, lang: la, preferred: true }
+    - { text: Arches of Stertinius, lang: en }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: livy
+      locator: '33.27.4'
+      url: 'https://www.thelatinlibrary.com/livy/liv.33.shtml'
+      quote: >-
+        duos fornices in foro bouario ante Fortunae aedem et matris Matutae, unum in
+        maximo circo fecit et his fornicibus signa aurata imposuit
+      supports: [from, location]
+    - { source: platner-ashby, locator: 'Fornices Stertinii, p. 212' }
+  confidence: probable
+  review: draft
+  note: >-
+    Two arches with gilded statues on them, put up in 196 BCE by L. Stertinius
+    from the spoils of Spain, before the temples of Fortuna and Mater Matuta; a
+    third stood in the Circus Maximus. Nothing of them has been identified: their size and form are
+    guessed, and how long they stood is not recorded.
+
+- id: tiber-embankment-foro-boario
+  kind: port
+  within: roma
+  location: [12.48001, 41.88847]
+  names:
+    - { text: Embankment of the Forum Boarium, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Tiberis: Grand Embankment'
+      url: 'https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/'
+      quote: >-
+        The 200-m-long embankment wall retained the E bank of the *Tiber beside the
+        *Forum Bovarium, between the *“Cloaca Circi Maximi” in the S and the *Pons
+        Aemilius in the N
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Tiberis: Grand Embankment'
+      url: 'https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/'
+      quote: >-
+        Coarelli (37-38) plausibly connects the building of this embankment wall
+        with the artificial elevation of the terrain in the central Forum Bovarium,
+        an activity dated to the early 2nd c. B.C.
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Tiberis: Grand Embankment'
+      url: 'https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/'
+      quote: >-
+        these works must still have determined the Augustan appearance of Rome
+        between the Tiber and Forum Bovarium
+      supports: [to]
+    - source: platner-ashby
+      locator: 'Cloaca Maxima, p. 127'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Cloaca_Maxima.html'
+      quote: >-
+        The three concentric arches at the mouth of it, which show a combination of
+        Gabine stone and Grotta Oscura stone, are assigned to 100 B.C. or slightly
+        before
+      supports: []
+    - { source: coarelli-1988, locator: 'pp. 37–38' }
+  confidence: probable
+  review: draft
+  note: >-
+    The wall that held the river bank along the cattle market, of tufa blocks
+    round a core of concrete, 200 m long, 2–3 m thick and still 6 m high when
+    Lanciani recorded it before the modern embankment destroyed it. The Cloaca
+    Maxima and the drain of the Circus valley emptied through it. The Cloaca's
+    triple-arched mouth, of about 100 BCE, is shown from the start.
+
+- id: portus-tiberinus
+  kind: port
+  within: roma
+  location: [12.47965, 41.89]
+  names:
+    - { text: Portus Tiberinus, lang: la, preferred: true }
+    - { text: River Harbour, lang: en }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: livy
+      locator: '40.51.4'
+      url: 'https://www.thelatinlibrary.com/livy/liv.40.shtml'
+      quote: >-
+        portum et pilas pontis in Tiberi, quibus pilis fornices post aliquot annos
+        P. Scipio Africanus et L. Mummius censores locauerunt imponendos
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Tiberis: Grand Embankment'
+      url: 'https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/'
+      quote: >-
+        the artificial harbor of the *Portus Tiberinus just N of that bridge
+      supports: [location, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The city's old harbour on the Tiber, just upstream of the Pons Aemilius. Livy
+    has the censor of 179 BCE, M. Fulvius, contracting for a harbour and the piers
+    of the bridge together. Whether it was a quay along the bank or a basin cut
+    into it is not known, nor its size: a quay with two flights of steps is drawn.
+
+- id: street-to-pons-aemilius
+  kind: street
+  within: roma
+  location: [12.481, 41.88962]
+  names:
+    - { text: the street to the Pons Aemilius, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 4
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Porta Flumentana'
+      url: 'https://www.digitalaugustanrome.org/records/porta-flumentana/'
+      quote: >-
+        Unlocated ‘River Gate’ (Festus 79: Flumentana porta) in the Republican
+        defenses along the *Tiber, widely agreed to have spanned the street leading
+        to the *Pons Aemilius
+      supports: [location, from]
+    - source: digital-augustan-rome
+      locator: 'Pons Aemilius'
+      url: 'https://www.digitalaugustanrome.org/records/pons-aemilius/'
+      quote: >-
+        At the time of Augustus … the Pons Aemilius must have carried the heaviest
+        traffic between the two banks
+      supports: [to]
+    - { source: platner-ashby, locator: 'Forum Boarium, p. 223' }
+  confidence: probable
+  review: draft
+  note: >-
+    The street from the Pons Aemilius into the city, through the Porta Flumentana
+    and across the cattle market to the Velabrum. Its bridgehead and the gate over
+    it are attested; its line across the market is drawn over the easiest ground,
+    and lighter. The approach was a viaduct, whose height is not published.
 
 # --- the Campus Martius and the Circus Flaminius, further ------------------------
 # For the model's buildings of 68–27 BCE (pipeline/src/rome/designs/campus.ts).

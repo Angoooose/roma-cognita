@@ -746,6 +746,16 @@ What is known and what is generated are kept apart in the data too:
       46 BCE it is Caesar's, after Dionysius 3.68; before, separate timber stands on
       an open bank. What stood along its axis is attested, but not where, so the
       places are conjectural, as its `why` says.
+    - **The Forum Boarium** lies at about 12 m, between two published levels (floods
+      had raised it to 9 by the mid-Republic; the twin temples' platform stood at 13:
+      Brock, Motta and Terrenato 2021), where the modern terrain stands 19–27 m. The
+      model's water stands at 9 m and the ancient river's lay lower, so what is kept
+      is how the parts stood to each other: Portunus's precinct below the market, the
+      round temple by the Tiber on a platform 2–3 m above it. Its river front is the
+      tufa embankment Lanciani recorded, with the river's outline filled out to it
+      where today's bank cuts in (`BANKED`, plate.ts). The second round temple, the
+      bronze bull, Stertinius's arches, the harbour and what stood on the Ara Maxima
+      are attested, but not their form, and are marked as guessed.
     - **No street under a building.** Where a recorded or main street's line
       crosses a monument's footprint it stops at its edge (plate.ts), except over
       the bridges, the island and the open squares. The plate is the same in every
@@ -849,10 +859,12 @@ What is known and what is generated are kept apart in the data too:
       plateau gave the wall no brow: its ditch about 30 m wide and 9 m deep
       (Dionysius 9.68) and its earth bank 10 m high behind it (Middleton), with
       towers along it every ~36 m.
-    - **Thirteen gates**, placed by their surveyed remains or SITAR's sites: each
+    - **Fourteen gates**, placed by their surveyed remains or SITAR's sites, and the
+      Porta Flumentana where the street from the Pons Aemilius meets the wall: each
       a passage 3.6 m wide between two bastions, and behind it a court closing in
       to an inner arch, after the plans of the Porta Collina, Viminalis and
-      Sanqualis. Those whose site is unknown or disputed are not drawn.
+      Sanqualis. Those whose site is unknown or disputed are not drawn. Where
+      the drawn course would cut a building that stands, it is bent past it.
     - Houses keep 3 m from its inner face and off the agger's bank, and the
       ground at its foot outside is kept open for 12 m. Known buildings placed
       only roughly that would stand on it (Juno Moneta, Luna) are moved in off

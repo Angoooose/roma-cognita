@@ -22,6 +22,7 @@ import {
   quadriga,
   rider,
   spearman,
+  standingBull,
   togatus,
   victory,
 } from './statues.ts'
@@ -2687,9 +2688,25 @@ interface Arch {
   attic?: number
   quadriga?: boolean
   order?: Order
+  /** Two of them side by side, their middles this far apart, metres. */
+  pair?: number
+  /** Gilded statues on its attic. */
+  statues?: boolean
 }
 
-const arch: Build<Design & Arch> = (F, d, w, l, face) => {
+const arch: Build<Design & Arch> = (F, d, w, l, face, shade) => {
+  if (d.pair) {
+    for (const s of [-1, 1])
+      arch(
+        F.sub((s * d.pair) / 2, 0, 0),
+        { ...d, pair: undefined },
+        w - d.pair,
+        l,
+        face,
+        shade,
+      )
+    return
+  }
   const bays = d.bays ?? 1
   const pier = (w - bays * d.span) / (bays + 1)
   const spring = d.h - d.span / 2 - 1.5
@@ -2711,6 +2728,13 @@ const arch: Build<Design & Arch> = (F, d, w, l, face) => {
   if (d.quadriga) {
     const z = d.h + 0.8 + attic
     quadriga(F, z, 1.35, PART.bronze)
+  }
+  if (d.statues) {
+    const z = d.h + 0.8 + attic
+    for (const u of [-w * 0.3, 0, w * 0.3]) {
+      F.box(u - 0.45, u + 0.45, -0.45, 0.45, z, z + 0.25, face)
+      draped(F, u, 0, z + 0.25, 1.9, PART.gilt, u ? 'plain' : 'sceptre')
+    }
   }
 }
 
@@ -4073,42 +4097,166 @@ const island: Build<Design & Island> = (F, d) => {
   }
 }
 
+/** A drain's mouth in a quay's wall: along it, its arch's radius and rings of voussoirs. */
+interface Outlet {
+  u: number
+  r: number
+  rings: number
+}
+
 /**
- * A quay along the river (the Emporium): a paved platform of tufa, its front (+v) a
- * wall down to the water with stones for mooring along its edge and `flights` of
- * steps down it to the river, spaced evenly along it.
+ * A quay of tufa along a river (the Emporium): its paved top at the bank's level, its
+ * wall down to the water, with stones for mooring along its edge and `flights` of
+ * steps where it was a landing place, and the mouths of the drains that empty through
+ * it (`outlets`), half under water.
  */
-const quay: Build<Design & { water?: number; flights?: number }> = (F, d, w, l) => {
-  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.3, C.tufa)
+const quay: Build<Design & { water?: number; flights?: number; outlets?: Outlet[] }> = (
+  F,
+  d,
+  w,
+  l,
+) => {
+  const top = 0.3
+  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, top - 0.45, C.tufa)
+  F.box(-w / 2, w / 2, -l / 2, l / 2 + 0.15, top - 0.45, top, C.peperino, C.tufa)
   const flights = d.flights ?? 0
   const water = Math.min(-0.5, d.water ?? -2)
-  const run = Frame.flight(0.3 - water)
+  const run = Frame.flight(top - water)
   const at = (k: number) => -w / 2 + ((k + 0.5) * w) / flights
   const onStairs = (u: number) =>
     Array.from({ length: flights }, (_, k) => at(k)).some((s) => Math.abs(u - s) < 3.5)
-  for (let k = 0; k < Math.round(w / 8); k++) {
-    const u = -w / 2 + ((k + 0.5) * w) / Math.round(w / 8)
-    if (onStairs(u)) continue
-    F.box(u - 0.35, u + 0.35, l / 2 - 0.6, l / 2 + 0.15, 0.3, 0.9, C.travertine)
-  }
+  if (flights)
+    for (let k = 0; k < Math.round(w / 8); k++) {
+      const u = -w / 2 + ((k + 0.5) * w) / Math.round(w / 8)
+      if (onStairs(u)) continue
+      F.box(u - 0.35, u + 0.35, l / 2 - 0.6, l / 2 + 0.15, top, top + 0.6, C.travertine)
+    }
   for (let k = 0; k < flights; k++)
-    F.steps(at(k) - 2.5, at(k) + 2.5, l / 2, l / 2 + run, water, 0.3, '+v', C.tufa)
+    F.steps(at(k) - 2.5, at(k) + 2.5, l / 2, l / 2 + run, water, top, '+v', C.tufa)
+  for (const o of d.outlets ?? []) {
+    // Its springing under water, as far as leaves the outer ring clear of the coping.
+    const ring = 0.7
+    const outer = o.r + o.rings * ring
+    const spring = Math.min(water - 0.2, top - 0.9 - outer)
+    const N = 11
+    const on = (r: number, k: number, v: number): [number, number, number] => {
+      const a = Math.PI * (1 - k / N)
+      return [o.u + Math.cos(a) * r, v, spring + Math.sin(a) * r]
+    }
+    // The mouth, dark, and round it each ring standing a little before the one inside it.
+    for (let k = 0; k < N; k++)
+      F.tri(
+        [o.u, l / 2 + 0.1, spring],
+        on(o.r, k, l / 2 + 0.1),
+        on(o.r, k + 1, l / 2 + 0.1),
+        PART.dark,
+      )
+    for (let n = 0; n < o.rings; n++) {
+      const [r0, r1] = [o.r + n * ring, o.r + (n + 1) * ring]
+      const v = l / 2 + 0.22 + n * 0.1
+      for (let k = 0; k < N; k++) {
+        const col = (k + n) % 2 ? C.peperino : PART.tufaGrey
+        F.quad(on(r0, k, v), on(r0, k + 1, v), on(r1, k + 1, v), on(r1, k, v), col)
+        F.quad(on(r0, k, l / 2), on(r0, k + 1, l / 2), on(r0, k + 1, v), on(r0, k, v), col)
+        F.quad(on(r1, k, v), on(r1, k + 1, v), on(r1, k + 1, l / 2), on(r1, k, l / 2), col)
+      }
+    }
+  }
 }
 
-/** A great altar on a platform (the Ara Maxima): its podium, the altar on it, a low fence round it. */
+/**
+ * A great altar (the Ara Maxima): a moulded podium with steps up its front, a low wall
+ * round its edge, and on it a long altar table on its own steps, its ends rolled, with
+ * the god's bronze statue behind it.
+ */
 const ara: Build<Design & { h: number }> = (F, d, w, l, face) => {
-  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, d.h, face)
-  F.box(-w / 2 - 0.2, w / 2 + 0.2, -l / 2 - 0.2, l / 2 + 0.2, d.h - 0.35, d.h, face)
-  F.box(-2, 2, -3, 3, d.h, d.h + 1.4, face)
-  F.box(-2.2, 2.2, -3.2, 3.2, d.h + 1.2, d.h + 1.5, face)
-  for (const [u0, u1, v0, v1] of [
-    [-w / 2, w / 2, -l / 2, -l / 2 + 0.2],
-    [-w / 2, w / 2, l / 2 - 0.2, l / 2],
-    [-w / 2, -w / 2 + 0.2, -l / 2, l / 2],
-    [w / 2 - 0.2, w / 2, -l / 2, l / 2],
-  ])
-    F.box(u0, u1, v0, v1, d.h, d.h + 1, PART.bronze, null)
-  F.steps(-w * 0.2, w * 0.2, l / 2, l / 2 + Frame.flight(d.h), 0, d.h, '+v', face)
+  const h = d.h
+  // The podium: plinth and base moulding, the die, and the cornice.
+  F.box(-w / 2 - 0.45, w / 2 + 0.45, -l / 2 - 0.45, l / 2 + 0.45, -F.deep, 0.35, face)
+  F.box(-w / 2 - 0.2, w / 2 + 0.2, -l / 2 - 0.2, l / 2 + 0.2, 0.35, 0.6, face)
+  F.box(-w / 2, w / 2, -l / 2, l / 2, 0.6, h - 0.45, face)
+  F.box(-w / 2 - 0.2, w / 2 + 0.2, -l / 2 - 0.2, l / 2 + 0.2, h - 0.45, h - 0.25, face)
+  F.box(-w / 2 - 0.4, w / 2 + 0.4, -l / 2 - 0.4, l / 2 + 0.4, h - 0.25, h, face)
+  // The steps between their cheeks.
+  const sw = w * 0.26
+  const run = Frame.flight(h)
+  F.steps(-sw, sw, l / 2 + 0.4, l / 2 + 0.4 + run, 0, h, '+v', face)
+  for (const s of [-1, 1]) {
+    const [a, b] = s < 0 ? [-sw - 1.1, -sw] : [sw, sw + 1.1]
+    F.box(a, b, l / 2, l / 2 + 0.4 + run * 0.55, -F.deep, h, face)
+    F.box(a - 0.1, b + 0.1, l / 2, l / 2 + 0.5 + run * 0.55, h, h + 0.2, face)
+  }
+  // The enclosure: a coped wall, open at the head of the steps.
+  const t = 0.45
+  const wall = (u0: number, u1: number, v0: number, v1: number) => {
+    F.box(u0, u1, v0, v1, h, h + 1.25, face)
+    F.box(u0 - 0.1, u1 + 0.1, v0 - 0.1, v1 + 0.1, h + 1.25, h + 1.45, face)
+  }
+  wall(-w / 2, w / 2, -l / 2, -l / 2 + t)
+  wall(-w / 2, -w / 2 + t, -l / 2 + t, l / 2)
+  wall(w / 2 - t, w / 2, -l / 2 + t, l / 2)
+  wall(-w / 2 + t, -sw, l / 2 - t, l / 2)
+  wall(sw, w / 2 - t, l / 2 - t, l / 2)
+  // The altar on three steps, across the podium.
+  const [aw, al, av] = [w * 0.42, 3, l * 0.08]
+  for (let k = 0; k < 3; k++) {
+    const e = (3 - k) * 0.4
+    F.box(
+      -aw / 2 - e,
+      aw / 2 + e,
+      av - al / 2 - e,
+      av + al / 2 + e,
+      h + k * 0.22,
+      h + (k + 1) * 0.22,
+      C.travertine,
+    )
+  }
+  const z = h + 0.66
+  const slab = (e: number, z0: number, z1: number) =>
+    F.box(-aw / 2 - e, aw / 2 + e, av - al / 2 - e, av + al / 2 + e, z0, z1, C.travertine)
+  slab(0.16, z, z + 0.25)
+  slab(0, z + 0.25, z + 1.2)
+  slab(0.18, z + 1.2, z + 1.45)
+  // The rolled ends of its top, along its short sides.
+  for (const s of [-1, 1]) {
+    const N = 10
+    const c = (s * aw) / 2 - s * 0.12
+    const r = 0.3
+    const p = (k: number, v: number): [number, number, number] => {
+      const a = (k / N) * Math.PI * 2
+      return [c + Math.cos(a) * r, v, z + 1.45 + r * 0.7 + Math.sin(a) * r]
+    }
+    const [v0, v1] = [av - al / 2 - 0.18, av + al / 2 + 0.18]
+    for (let k = 0; k < N; k++) {
+      F.quad(p(k, v0), p(k, v1), p(k + 1, v1), p(k + 1, v0), C.travertine)
+      for (const v of [v0, v1])
+        F.tri([c, v, z + 1.45 + r * 0.7], p(k, v), p(k + 1, v), C.travertine)
+    }
+  }
+  // The fire's bed between them, ash-dark.
+  F.box(-aw * 0.3, aw * 0.3, av - 0.8, av + 0.8, z + 1.45, z + 1.52, PART.dark)
+  // Hercules, over life-size, on a plinth behind the altar.
+  const sv = -l * 0.24
+  F.box(-1, 1, sv - 1, sv + 1, h, h + 0.3, C.travertine)
+  F.box(-0.8, 0.8, sv - 0.8, sv + 0.8, h + 0.3, h + 1.8, C.travertine)
+  F.box(-0.95, 0.95, sv - 0.95, sv + 0.95, h + 1.8, h + 2.05, C.travertine)
+  draped(F, 0, sv, h + 2.05, 2.8, PART.bronze, 'plain')
+}
+
+/** A bronze bull on a base (the Forum Boarium's), `h` high at the withers. */
+const bull: Build<Design & { h: number }> = (F, d, w, l) => {
+  F.box(
+    -w / 2 - 0.15,
+    w / 2 + 0.15,
+    -l / 2 - 0.15,
+    l / 2 + 0.15,
+    -F.deep,
+    0.3,
+    C.travertine,
+  )
+  F.box(-w * 0.3, w * 0.3, -l / 2 + 0.3, l / 2 - 0.3, 0.3, 1.4, C.travertine)
+  F.box(-w * 0.35, w * 0.35, -l / 2 + 0.15, l / 2 - 0.15, 1.4, 1.62, C.travertine)
+  standingBull(F, 1.62, d.h, PART.bronze)
 }
 
 const BUILD: Record<string, Build<never>> = {
@@ -4117,6 +4265,7 @@ const BUILD: Record<string, Build<never>> = {
   island,
   quay,
   ara,
+  bull,
   horrea: domus,
   temple: (F, d, w, l, face, shade) => temple(F, d as Temple, w, l, face, shade),
   tholos: (F, d, w, _l, face, shade) => tholos(F, d as Tholos, w / 2, face, shade),

@@ -52,10 +52,16 @@ const BEND_M = 6
  * The gates, clockwise round the circuit from the Capitol: each placed by the SITAR
  * record named (its surveyed remains, or SITAR's reconstruction of its site, which
  * follows Coarelli 2008 and the Lexicon Topographicum Urbis Romae), at the middle of
- * its outline. Gates whose site nobody knows — the Ratumena, the Flumentana, the
- * Lavernalis, the Querquetulana, whose site is disputed — are not drawn.
+ * its outline; or, with no SITAR record, by the point its sources give (`at`, lon/lat).
+ * Gates whose site nobody knows — the Ratumena, the Lavernalis, the Querquetulana, whose
+ * site is disputed — are not drawn.
  */
-export const GATES: { name: string; sitar: number; what: string }[] = [
+export const GATES: {
+  name: string
+  sitar?: number
+  at?: [number, number]
+  what: string
+}[] = [
   {
     name: 'Porta Carmentalis',
     sitar: 16526,
@@ -120,6 +126,24 @@ export const GATES: { name: string; sitar: number; what: string }[] = [
     name: 'Porta Trigemina',
     sitar: 16527,
     what: "SITAR's site, by S. Maria in Cosmedin, between the Aventine and the river",
+  },
+  {
+    name: 'Porta Flumentana',
+    at: [12.481, 41.88962],
+    what: 'the River Gate, unlocated but "widely agreed to have spanned the street leading to the Pons Aemilius" (Digital Augustan Rome, Porta Flumentana, after Coarelli): where the bridge\'s line meets the wall',
+  },
+]
+
+/**
+ * Where the drawn course would cut a building that stands, it is bent past it: the
+ * point it is bent at, lon/lat, how far (east, north) and over what reach, metres.
+ */
+const PAST: { at: [number, number]; by: Pt; reach: number; what: string }[] = [
+  {
+    at: [12.48105, 41.88919],
+    by: [6, 0],
+    reach: 60,
+    what: "the temple of Portunus, whose rear corner SITAR's band touches. The wall 2.4 m wide found east of it, over 80 m long, parted the market from the strip by the river (Digital Augustan Rome, Portunus)",
   },
 ]
 
@@ -189,7 +213,11 @@ export function servianCourse(): Course {
       pts.reduce((s, q) => s + q[1], 0) / pts.length,
     ]
   }
-  const gatePts = GATES.map((g) => gateAt(g.sitar))
+  const gatePts = GATES.map((g) =>
+    g.sitar ? gateAt(g.sitar) : projection.forward(...g.at!),
+  )
+  const certain = (g: (typeof GATES)[number]) =>
+    !!g.sitar && byId.get(g.sitar)!.properties.placed === 'certo'
 
   // Started at the Porta Carmentalis, so the agger does not run over the ring's join.
   let ring = resample(closed(line), STEP_M)
@@ -204,7 +232,7 @@ export function servianCourse(): Course {
 
   // Bent through each surveyed gate it misses, over a stretch that grows with the miss.
   GATES.forEach((g, k) => {
-    if (byId.get(g.sitar)!.properties.placed !== 'certo') return
+    if (!certain(g)) return
     const i = nearestIndex(ring, gatePts[k])
     const miss: Pt = [gatePts[k][0] - ring[i][0], gatePts[k][1] - ring[i][1]]
     const d = Math.hypot(...miss)
@@ -217,6 +245,14 @@ export function servianCourse(): Course {
       ring[j] = [ring[j][0] + miss[0] * w, ring[j][1] + miss[1] * w]
     }
   })
+  for (const p of PAST) {
+    const c = projection.forward(...p.at)
+    ring = ring.map(([x, y]): Pt => {
+      const d = Math.hypot(x - c[0], y - c[1])
+      const w = d < p.reach ? Math.cos(((d / p.reach) * Math.PI) / 2) ** 2 : 0
+      return [x + p.by[0] * w, y + p.by[1] * w]
+    })
+  }
   ring = resample(closed(ring), STEP_M)
 
   const surveyedPieces = geo.features
@@ -238,7 +274,7 @@ export function servianCourse(): Course {
       name: g.name,
       i,
       at: ring[i],
-      surveyed: byId.get(g.sitar)!.properties.placed === 'certo',
+      surveyed: certain(g),
       what: g.what,
     }
   })

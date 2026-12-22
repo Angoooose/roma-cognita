@@ -802,8 +802,8 @@ const QUARTERS: {
   },
   // By the river outside the Porta Flumentana: "many buildings, particularly about the
   // Flumentan gate" swept away in 192 (Livy 35.21), and people living there in Varro's day
-  // (Res Rusticae 3.2.6). The gate is not located, so the ground is about where it is put,
-  // by the Pons Aemilius.
+  // (Res Rusticae 3.2.6). The ground is about where the gate is put, by the Pons
+  // Aemilius.
   {
     id: 'flumentana',
     ring: [
@@ -841,6 +841,12 @@ function quarterRing(ring: [number, number][]): Pt[] {
   })
 }
 
+/** The market's edge along the inside of the city wall, lon/lat, where no house is crammed against it. */
+const BOARIUM_WALL: [number, number][] = [
+  [12.48096, 41.89058],
+  [12.48133, 41.88825],
+]
+
 /**
  * The Forum Boarium, the cattle market by the river: its limits are not known, so
  * only the ground between its temples and the Ara Maxima, kept open (Platner & Ashby,
@@ -853,11 +859,14 @@ function boariumGround(places: Map<string, Place>): Pt[] | null {
     'ara-maxima-herculis',
     'aedes-fortunae-foro-boario',
     'aedes-matris-matutae',
+    'aedes-herculis-foro-boario',
+    'fornices-stertinii',
   ]
     .map((id) => places.get(id))
     .filter((p): p is Place => !!p)
     .map((p) => projection.forward(...p.location))
-  return at.length > 2 ? hull(at) : null
+  const inside = BOARIUM_WALL.map((q) => projection.forward(...q))
+  return at.length > 2 ? hull([...at, ...inside]) : null
 }
 
 /**
@@ -888,6 +897,8 @@ export function marketGround(places: Map<string, Place>): Pt[][] {
     'ara-maxima-herculis',
     'aedes-fortunae-foro-boario',
     'aedes-matris-matutae',
+    'tiber-embankment-foro-boario',
+    'portus-tiberinus',
     'aedes-iani-foro-holitorio',
     'aedes-spei-foro-holitorio',
     'aedes-iunonis-sospitae',
@@ -1981,6 +1992,24 @@ export function bakeModel(m: ModelInput) {
   // Arx and Asylum, p. 55; Tacitus, Histories 3.71).
   const boarium = boariumGround(m.places)
   if (boarium) open.push(boarium)
+  // A temple's own terrace (`[w, l, h, u, v]`) was sacred ground.
+  for (const mo of monuments) {
+    const t = (mo.design?.d as Record<string, unknown> | undefined)?.terrace as
+      number[] | undefined
+    if (!t) continue
+    const { centre, axis } = mo.design!
+    const at = (u: number, v: number): Pt => [
+      centre[0] + axis[1] * u + axis[0] * v,
+      centre[1] - axis[0] * u + axis[1] * v,
+    ]
+    const [w, l, , u, v] = t
+    open.push([
+      at(u - w / 2, v - l / 2),
+      at(u + w / 2, v - l / 2),
+      at(u + w / 2, v + l / 2),
+      at(u - w / 2, v + l / 2),
+    ])
+  }
   // The way into the Circus from the Forum Boarium, down to its starting gates.
   for (const mo of monuments) {
     const a = mo.design?.d.arena
