@@ -66,6 +66,9 @@ it('tells each capital how its building stands, but not those built before', () 
 
 it('carves every order close round its plain form', () => {
   for (const order of ORDERS) {
+    expect(carving(order, false).shade.length).toBeLessThan(
+      carving(order).shade.length * 0.6,
+    )
     const { position, normal, shade } = carving(order)
     expect(position.length).toBe(normal.length)
     expect(position.length).toBe(shade.length * 3)

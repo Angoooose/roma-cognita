@@ -8,7 +8,9 @@ import type { Order } from './architecture.ts'
  *
  * The proportions are Vitruvius' rules: 4.1.11–12 for the Corinthian, 3.5.5–7 for the
  * Ionic, 4.3.4 for the Doric, 4.7.3 for the Tuscan. How any one temple's were carved is
- * known for few, so all of an order are alike, and shafts are left plain.
+ * known for few, so all of an order are alike, and shafts are left plain. How the
+ * Corinthian's leaves, stalks and scrolls are set follows the plate in Morgan's
+ * translation that draws Vitruvius' capital beside those of Tivoli, Assisi, Cori and Rome.
  */
 
 /** Heights and breadths of each order's capital, in lower diameters of its column. */
@@ -26,13 +28,16 @@ export const CAPITAL = {
   tuscan: { h: 0.5, abacus: 1 / 6, half: 0.5 },
 } as const
 
-/** The abacus's outline: each face curves in by a ninth of its breadth (4.1.11). */
+/**
+ * The Corinthian abacus's plain outline: each face bent in by a ninth of its breadth
+ * (4.1.11). A little within the curve its carving gives it, which it lies under.
+ */
 export function hollowAbacus(half: number): [number, number][] {
-  const mid = half - (2 * half) / 9
+  const mid = half - (2 * half) / 9 - half * 0.13
   return [0, 1, 2, 3].flatMap((k): [number, number][] => {
     const turn = ([x, y]: [number, number]): [number, number] =>
       k === 0 ? [x, y] : k === 1 ? [-y, x] : k === 2 ? [-x, -y] : [y, -x]
-    return [turn([half, -half]), turn([mid, 0])]
+    return [turn([half * 0.87, -half * 0.87]), turn([mid, 0])]
   })
 }
 
@@ -99,7 +104,7 @@ export function standing(c: Built, course: number): [number, number][] {
   }, [])
 }
 
-const TILE_M = 90
+const TILE_M = 45
 
 /** Gathers what was built into tiles of each order, one row for each span it stands. */
 export function gather(built: Built[], ox: number, oy: number, course: number): Capitals {
@@ -150,8 +155,11 @@ export interface Carving {
   shade: Float32Array
 }
 
-/** The carving of an order's capital, a column of 1 across, its top's middle at the origin. */
-export function carving(order: Carved): Carving {
+/**
+ * The carving of an order's capital, a column of 1 across, its top's middle at the
+ * origin; not `fine`, with fewer faces, for one a little way off.
+ */
+export function carving(order: Carved, fine = true): Carving {
   const [pos, nrm, shd]: number[][] = [[], [], []]
   const sub = (a: P, b: P): P => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
   const cross = (a: P, b: P): P => [
@@ -179,7 +187,10 @@ export function carving(order: Carved): Carving {
     tri(a, c, d, [s[0], s[2], s[3]], n && [n[0], n[2], n[3]])
   }
   /** A moulding turned round the column: radius and height, from the foot up. */
-  const turned = (profile: [r: number, z: number, shade?: number][], sides = 20) => {
+  const turned = (
+    profile: [r: number, z: number, shade?: number][],
+    sides = fine ? 20 : 10,
+  ) => {
     const at = (k: number, [r, z]: [number, number, number?]): P => {
       const g = (k / sides) * Math.PI * 2
       return [Math.cos(g) * r, Math.sin(g) * r, z]
@@ -226,167 +237,341 @@ export function carving(order: Carved): Carving {
     ])
   }
 
+  /** A curved surface through rows of points, shaded as one; `shades` as the rows are. */
+  function sheet(rows: P[][], shades: number[][]) {
+    const [m, n] = [rows.length - 1, rows[0].length - 1]
+    const facing = rows.map((row, a) =>
+      row.map((_, b) =>
+        unit(
+          cross(
+            sub(rows[a][Math.min(n, b + 1)], rows[a][Math.max(0, b - 1)]),
+            sub(rows[Math.min(m, a + 1)][b], rows[Math.max(0, a - 1)][b]),
+          ),
+        ),
+      ),
+    )
+    for (let a = 0; a < m; a++)
+      for (let b = 0; b < n; b++) {
+        const at: [number, number][] = [
+          [a, b],
+          [a, b + 1],
+          [a + 1, b + 1],
+          [a + 1, b],
+        ]
+        const [p, q, t, w] = at.map(([x, y]) => rows[x][y])
+        quad(
+          p,
+          q,
+          t,
+          w,
+          at.map(([x, y]) => shades[x][y]),
+          at.map(([x, y]) => facing[x][y]),
+        )
+      }
+  }
+
   function corinthian() {
     const { h, abacus, half } = CAPITAL.corinthian
     const third = (h - abacus) / 3
-    // The ring at the foot of the bell, and the bell.
-    turned([
-      [0.42, -h - 0.02, 0.8],
-      [0.455, -h, 1],
-      [0.455, -h + 0.025, 1],
-      [0.436, -h + 0.045, 0.5],
-      // The bell itself, in the shade of its leaves.
-      [0.493, -abacus - third * 0.9, 0.62],
-      [0.52, -abacus - 0.03, 0.8],
-      [0.53, -abacus, 0.7],
-    ])
-    /** The bell's radius at height z (`Frame.column`). */
-    const bell = (z: number) => 0.42 + 0.08 * ((z + h) / (h - abacus))
-    // Two rows of eight leaves, each folded down its midrib, its lobes cut in at the
-    // edges, its tip curling over.
-    const outline: [up: number, out: number, wide: number, shade: number][] = [
-      [0.06, 0.03, 0.15, 0.72],
-      [0.22, 0.036, 0.165, 0.86],
-      [0.32, 0.038, 0.135, 0.82],
-      [0.52, 0.048, 0.165, 0.98],
-      [0.62, 0.055, 0.125, 0.95],
-      [0.82, 0.085, 0.135, 1.08],
-      [0.96, 0.13, 0.095, 1.15],
-      [0.98, 0.18, 0.06, 1.15],
-      [0.88, 0.2, 0.015, 1],
-    ]
-    for (const [row, foot, tall] of [
-      [0, -h, third],
-      [1, -h + third * 0.35, third * 1.65],
-    ])
-      for (let k = 0; k < 8; k++) {
-        const g = ((k + (row ? 0.5 : 0)) / 8) * Math.PI * 2
-        const [c, s] = [Math.cos(g), Math.sin(g)]
-        const at = (i: number, side: number): P => {
-          const [up, out, wide] = outline[i]
-          const z = foot + tall * up
-          // The edges lie nearer the bell than the midrib.
-          const r = bell(z) + out + (side ? -0.03 : 0.018) + row * 0.012
-          const w = side * wide
-          return [c * r - s * w, s * r + c * w, z]
-        }
-        for (let i = 0; i + 1 < outline.length; i++)
-          for (const side of [-1, 1]) {
-            const [d0, d1] = [outline[i][3], outline[i + 1][3]]
-            quad(at(i, 0), at(i, side), at(i + 1, side), at(i + 1, 0), [
-              d0,
-              d0 * 0.85,
-              d1 * 0.85,
-              d1,
-            ])
-          }
-      }
-    /** A ribbon rising out of the leaves and rolling up: its line, and which way it is broad. */
-    const scroll = (line: P[], broad: P, w: number) => {
-      const edge = (p: P, k: number): P => [
-        p[0] + broad[0] * w * k,
-        p[1] + broad[1] * w * k,
-        p[2],
-      ]
-      for (let i = 0; i + 1 < line.length; i++) {
-        const [s0, s1] = [i, i + 1].map((j) => 0.85 + 0.25 * (j / (line.length - 1)))
-        quad(
-          edge(line[i], -1),
-          edge(line[i], 1),
-          edge(line[i + 1], 1),
-          edge(line[i + 1], -1),
-          [s0, s0, s1, s1],
-        )
-      }
+    /** The bell's radius at height z: upright, then opening to its lip. */
+    const bell = (z: number) => 0.447 + 0.06 * Math.max(0, (z + h) / (h - abacus)) ** 3
+    // The ring at the foot of the bell, and the bell, in the shade of its leaves.
+    turned(
+      [
+        [0.42, -h - 0.02, 0.8],
+        [0.46, -h, 1],
+        [0.46, -h + 0.025, 1],
+        [0.44, -h + 0.04, 0.55],
+        [bell(-abacus - third), -abacus - third, 0.62],
+        [bell(-abacus - 0.03), -abacus - 0.03, 0.8],
+        [0.525, -abacus, 0.75],
+      ],
+      fine ? 18 : 10,
+    )
+    /** Round the bell from angle g: x along its skin, `out` from it, at height z. */
+    const skin = (g: number, x: number, out: number, z: number): P => {
+      const [a, q] = [g + x / 0.48, bell(z) + out]
+      return [Math.cos(a) * q, Math.sin(a) * q, z]
     }
-    /** A stem from a to the roll's edge, then the roll: out along `way`, about `eye`. */
-    const rolled = (
-      a: P,
+    // Half an acanthus leaf, from the foot: how far up, how far it leans out, its
+    // breadth, which its lobes let in and out, and how deep a row lies between two lobes.
+    const outline: [up: number, out: number, wide: number, deep: number][] = fine
+      ? [
+          [0, 0.012, 0.125, 0.6],
+          [0.13, 0.018, 0.158, 0.88],
+          [0.22, 0.02, 0.112, 0.58],
+          [0.37, 0.028, 0.172, 0.98],
+          [0.46, 0.032, 0.12, 0.64],
+          [0.62, 0.05, 0.17, 1.04],
+          [0.7, 0.058, 0.118, 0.72],
+          [0.84, 0.09, 0.142, 1.1],
+          [0.95, 0.13, 0.115, 1.16],
+          [1, 0.168, 0.086, 1.18],
+          [0.965, 0.2, 0.055, 1.08],
+          [0.87, 0.212, 0.016, 0.85],
+        ]
+      : [
+          [0, 0.012, 0.13, 0.7],
+          [0.4, 0.03, 0.16, 0.88],
+          [0.76, 0.07, 0.148, 1],
+          [0.98, 0.14, 0.1, 1.12],
+          [0.97, 0.2, 0.025, 1.05],
+        ]
+    const leaf = (g: number, foot: number, tall: number, wide: number, from: number) => {
+      const rows = outline.filter(([up], i) => up >= from || i > outline.length / 2)
+      for (const side of [-1, 1])
+        sheet(
+          rows.map(([up, out, w]) =>
+            (fine ? [0, 0.5, 1] : [0, 1]).map((c) =>
+              // The midrib stands up, the blade sinks beside it, and the lobes turn out
+              // again at the edge, each pointing up.
+              skin(
+                g,
+                side * w * wide * c,
+                out + (c === 0 ? 0.034 : c === 1 ? 0.014 : 0),
+                foot + tall * (up + (up < 0.8 ? 0.09 * c * c : -0.06 * c * c)),
+              ),
+            ),
+          ),
+          rows.map(([, , , deep]) =>
+            fine ? [Math.max(1, deep), deep * 0.94, deep * 0.86] : [deep, deep * 0.92],
+          ),
+        )
+    }
+    // Eight leaves a third of the height, and behind them eight of two, which stand in
+    // the middle of each face and under each corner.
+    for (let k = 0; k < 8; k++) {
+      leaf(((k + 0.5) / 8) * Math.PI * 2, -h + 0.03, third - 0.01, 1, 0)
+      leaf((k / 8) * Math.PI * 2, -h + 0.03, third * 2 - 0.02, 0.98, 0.35)
+    }
+
+    /**
+     * A stem from `foot`, over and round into a scroll about `eye` in the upright plane
+     * they share: a band `wide` across its face, which looks along `look`, and `deep` behind.
+     */
+    const scroll = (
+      foot: P,
       eye: P,
-      way: [number, number],
+      look: P,
       r: number,
-      turns: number,
+      wide: number,
+      deep: number,
       n: number,
     ) => {
-      const line: P[] = [a]
-      const on = (g: number, q: number): P => [
-        eye[0] + way[0] * Math.cos(g) * q,
-        eye[1] + way[1] * Math.cos(g) * q,
-        eye[2] + Math.sin(g) * q,
-      ]
-      // Up its inner side, over the top, and down and round to the eye.
-      const first = on(Math.PI, r)
-      line.push([
-        (a[0] + first[0]) / 2 - way[0] * 0.02,
-        (a[1] + first[1]) / 2 - way[1] * 0.02,
-        (a[2] + first[2]) / 2,
-      ])
+      const w = unit([eye[0] - foot[0], eye[1] - foot[1], 0])
+      const reach = (eye[0] - foot[0]) * w[0] + (eye[1] - foot[1]) * w[1]
+      // Points of that plane: along w from the eye, and up from it.
+      const line: [number, number][] = []
+      const start = 2.05
+      const rise = foot[2] - eye[2]
+      const join: [number, number] = [Math.cos(start) * r, Math.sin(start) * r]
+      const stem = fine ? 4 : 2
+      for (let i = 0; i < stem; i++) {
+        // Up first, then bending over to the scroll.
+        const t = i / stem
+        const by: [number, number] = [-reach * 0.93, (rise + join[1]) * 0.45]
+        line.push([
+          (1 - t) ** 2 * -reach + 2 * t * (1 - t) * by[0] + t * t * join[0],
+          (1 - t) ** 2 * rise + 2 * t * (1 - t) * by[1] + t * t * join[1],
+        ])
+      }
+      const turns = 1.6
       for (let i = 0; i <= n; i++) {
         const t = i / n
-        line.push(on(Math.PI - t * turns * Math.PI * 2, r * (1 - 0.8 * t)))
+        const g = start - t * turns * Math.PI * 2
+        const q = r * (1 - 0.78 * t ** 0.8)
+        line.push([Math.cos(g) * q, Math.sin(g) * q])
       }
-      return line
-    }
-    for (let k = 0; k < 4; k++) {
-      const g = ((k + 0.5) / 4) * Math.PI * 2
-      const way: [number, number] = [Math.cos(g), Math.sin(g)]
-      const across: P = [-way[1], way[0], 0]
-      // The scrolls at the corners, in pairs, carrying the horns of the abacus.
-      for (const s of [-1, 1]) {
-        const foot: P = [
-          way[0] * 0.53 + across[0] * s * 0.15,
-          way[1] * 0.53 + across[1] * s * 0.15,
-          -abacus - third * 1.15,
-        ]
-        const eye: P = [
-          way[0] * (half * Math.SQRT2 - 0.17) + across[0] * s * 0.043,
-          way[1] * (half * Math.SQRT2 - 0.17) + across[1] * s * 0.043,
-          -abacus - 0.105,
-        ]
-        scroll(rolled(foot, eye, way, 0.1, 1.5, 12), across, 0.04)
-      }
-      // The smaller spirals under the flower in the middle of each face, and the flower.
-      const f = (k / 4) * Math.PI * 2
-      const [n, e]: [[number, number], [number, number]] = [
-        [Math.cos(f), Math.sin(f)],
-        [-Math.sin(f), Math.cos(f)],
+      const m = line.length - 1
+      const at = ([x, y]: [number, number], back: number): P => [
+        eye[0] + w[0] * x - look[0] * back,
+        eye[1] + w[1] * x - look[1] * back,
+        eye[2] + y,
       ]
-      for (const s of [-1, 1]) {
-        const at = (x: number, out: number, z: number): P => [
-          n[0] * out + e[0] * s * x,
-          n[1] * out + e[1] * s * x,
-          z,
-        ]
-        scroll(
-          rolled(
-            at(0.17, 0.53, -abacus - third * 1.1),
-            at(0.075, 0.56, -abacus - 0.075),
-            [-e[0] * s, -e[1] * s],
-            0.06,
-            1.25,
-            9,
-          ),
-          [n[0], n[1], 0],
-          0.03,
+      const edges = line.map((p, i) => {
+        const [a, b] = [line[Math.max(0, i - 1)], line[Math.min(m, i + 1)]]
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+        const out = [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]
+        // Narrower as it winds in.
+        const k =
+          (wide / 2) * (i < stem ? 0.8 + (0.2 * i) / stem : 1 - (0.62 * (i - stem)) / n)
+        return [1, -1].map((s): [number, number] => [
+          p[0] + out[0] * k * s,
+          p[1] + out[1] * k * s,
+        ])
+      })
+      for (let i = 0; i < m; i++) {
+        const [a, b] = [edges[i], edges[i + 1]]
+        // Its rim, then its face, hollowed towards the inner edge.
+        quad(at(a[0], deep), at(b[0], deep), at(b[0], 0), at(a[0], 0), [0.75, 0.75, 1, 1])
+        quad(
+          at(a[0], 0),
+          at(b[0], 0),
+          at(b[1], wide * 0.3),
+          at(a[1], wide * 0.3),
+          [1.12, 1.12, 0.78, 0.78],
         )
       }
-      const mid = half - (2 * half) / 9
-      const petal = (j: number, r: number, out: number): P => {
-        const q = (j / 10) * Math.PI * 2
-        return [
-          n[0] * (mid + out) + e[0] * Math.cos(q) * r,
-          n[1] * (mid + out) + e[1] * Math.cos(q) * r,
-          -abacus / 2 + Math.sin(q) * r,
-        ]
-      }
-      const heart: P = [n[0] * (mid + 0.06), n[1] * (mid + 0.06), -abacus / 2]
-      for (let j = 0; j < 10; j++)
+      // What is seen between its turns.
+      for (let k = 0; k < 8; k++) {
+        const on = (j: number): [number, number] => {
+          const g = (j / 8) * Math.PI * 2
+          return [Math.cos(g) * r * 0.9, Math.sin(g) * r * 0.9]
+        }
         tri(
-          heart,
-          petal(j, j % 2 ? 0.06 : 0.08, j % 2 ? 0.008 : 0.03),
-          petal(j + 1, j % 2 ? 0.08 : 0.06, j % 2 ? 0.03 : 0.008),
-          [1.05, 0.85, 0.85],
+          at([0, 0], deep * 0.7),
+          at(on(k), deep * 0.7),
+          at(on(k + 1), deep * 0.7),
+          [0.62, 0.62, 0.62],
         )
+      }
+    }
+    /** A blade of the sheath a stem springs from: arching from `a` over `b` to its tip `c`. */
+    const blade = (a: P, b: P, c: P, wide: number) => {
+      const n = fine ? 5 : 3
+      const rows: P[][] = []
+      const shades: number[][] = []
+      const chord = unit([c[0] - a[0], c[1] - a[1], 0])
+      // Broad towards the bell and away from it.
+      const g = Math.atan2(b[1], b[0])
+      const out: P = [Math.cos(g), Math.sin(g), 0]
+      for (let i = 0; i <= n; i++) {
+        const t = i / n
+        const p = [0, 1, 2].map(
+          (k) => (1 - t) ** 2 * a[k] + 2 * t * (1 - t) * b[k] + t * t * c[k],
+        )
+        const w = wide * [0.5, 0.95, 1.05, 0.95, 0.6, 0.1][Math.round(t * 5)]
+        rows.push(
+          [-1, 0, 1].map((s): P => [
+            p[0] + out[0] * w * s * 0.75 - chord[0] * Math.abs(s) * w * 0.3,
+            p[1] + out[1] * w * s * 0.75 - chord[1] * Math.abs(s) * w * 0.3,
+            p[2] - Math.abs(s) * w * 0.5 - s * w * 0.35,
+          ]),
+        )
+        shades.push([0.8 + 0.2 * t, 1 + 0.12 * t, 0.86 + 0.2 * t])
+      }
+      sheet(rows, shades)
+    }
+
+    const corner = half * Math.SQRT2
+    for (let k = 0; k < 8; k++) {
+      // A stalk between each two of the tall leaves, sending one scroll to the corner
+      // on its one side and a smaller to the middle of the face on its other.
+      const g = ((k + 0.5) / 8) * Math.PI * 2
+      const toCorner = k % 2 ? -1 : 1
+      const c = g + (toCorner * Math.PI) / 8
+      const f = g - (toCorner * Math.PI) / 8
+      const low = -abacus - third * 1.12
+      const [diag, face]: P[] = [c, f].map((a) => [Math.cos(a), Math.sin(a), 0])
+      /** Towards the corner's side of the stalk, across the diagonal and across the face. */
+      const across: P = [diag[1] * toCorner, -diag[0] * toCorner, 0]
+      const along: P = [-face[1] * toCorner, face[0] * toCorner, 0]
+      const eye: P = [
+        diag[0] * (corner - 0.165) + across[0] * 0.062,
+        diag[1] * (corner - 0.165) + across[1] * 0.062,
+        -abacus - 0.128,
+      ]
+      const foot = skin(g, toCorner * 0.02, 0.03, low)
+      const w = unit([eye[0] - foot[0], eye[1] - foot[1], 0])
+      const look: P = [w[1] * toCorner, -w[0] * toCorner, 0]
+      scroll(foot, eye, look, 0.118, 0.056, 0.062, fine ? 15 : 7)
+      const inner: P = [
+        face[0] * 0.562 + along[0] * 0.082,
+        face[1] * 0.562 + along[1] * 0.082,
+        -abacus - 0.085,
+      ]
+      const root = skin(g, -toCorner * 0.02, 0.035, low)
+      const v = unit([inner[0] - root[0], inner[1] - root[1], 0])
+      const front: P = [-v[1] * toCorner, v[0] * toCorner, 0]
+      scroll(root, inner, front, 0.072, 0.036, 0.04, fine ? 13 : 6)
+      // The stalk, with a collar, and the two blades of its sheath.
+      const collar = low - 0.005
+      const stalk = [
+        [low - third * 0.75, 0.03, 0.7],
+        [collar - 0.02, 0.042, 0.85],
+        [collar, 0.056, 1.08],
+        [collar + 0.02, 0.05, 1],
+      ]
+      sheet(
+        stalk.map(([z, q]) =>
+          [-1, -0.5, 0.5, 1].map((t) =>
+            skin(g, Math.sin((t * Math.PI) / 2) * q, Math.cos((t * Math.PI) / 2) * q, z),
+          ),
+        ),
+        stalk.map(([, , d]) => [d * 0.8, d, d, d * 0.8]),
+      )
+      blade(
+        skin(g, toCorner * 0.02, 0.03, collar),
+        skin(g, toCorner * 0.06, 0.1, collar + third * 0.95),
+        skin(g, toCorner * 0.2, 0.2, collar + third * 0.42),
+        0.07,
+      )
+      blade(
+        skin(g, -toCorner * 0.02, 0.03, collar),
+        skin(g, -toCorner * 0.045, 0.07, collar + third * 0.85),
+        skin(g, -toCorner * 0.135, 0.12, collar + third * 0.36),
+        0.055,
+      )
+    }
+
+    // The abacus: its faces hollowed in a curve, its horns cut off, a moulding under its
+    // upper edge.
+    const n = fine ? 6 : 3
+    const cut = 0.045
+    const edge = (inset: number, z: number): P[] =>
+      [0, 1, 2, 3].flatMap((k) =>
+        Array.from({ length: n + 1 }, (_, i): P => {
+          const y = (half - cut) * ((2 * i) / n - 1)
+          const mid = half - (2 * half) / 9
+          const x = mid + (half - mid) * (y / half) ** 2 - inset
+          const q = y * (1 - inset / half)
+          const [c, d] = [Math.cos((k * Math.PI) / 2), Math.sin((k * Math.PI) / 2)]
+          return [c * x - d * q, d * x + c * q, z]
+        }),
+      )
+    const section: [inset: number, z: number, shade: number][] = [
+      [0.2, -abacus - 0.003, 0.6],
+      [0.045, -abacus - 0.003, 0.75],
+      [0.03, -abacus * 0.5, 0.85],
+      [0.004, -abacus * 0.42, 0.95],
+      [0, -0.003, 1.05],
+      [0.12, -0.002, 1.05],
+    ]
+    section.slice(1).forEach(([inset, z, shade], i) => {
+      const [a, b] = [edge(section[i][0], section[i][1]), edge(inset, z)]
+      a.forEach((_, k) => {
+        const e = (k + 1) % a.length
+        const s = section[i][2]
+        quad(a[k], a[e], b[e], b[k], [s, s, shade, shade])
+      })
+    })
+    // A flower in the middle of each face, as big as the abacus is thick: six petals round a heart.
+    for (let k = 0; k < 4; k++) {
+      const f = (k / 4) * Math.PI * 2
+      const mid = half - (2 * half) / 9
+      const at = (g: number, q: number, out: number): P => {
+        const [x, y] = [mid + out, Math.cos(g) * q]
+        return [
+          Math.cos(f) * x - Math.sin(f) * y,
+          Math.sin(f) * x + Math.cos(f) * y,
+          -abacus / 2 - 0.005 + Math.sin(g) * q,
+        ]
+      }
+      for (let j = 0; j < 6; j++) {
+        const g = ((j + 0.5) / 6) * Math.PI * 2
+        for (const s of [-1, 1]) {
+          const side = at(g + s * 0.42, 0.056, 0.034)
+          tri(at(g, 0.012, 0.02), side, at(g, 0.05, 0.02), [0.7, 1.1, 0.85])
+          tri(at(g, 0.05, 0.02), side, at(g, 0.076, 0.03), [0.85, 1.1, 1.05])
+        }
+        if (fine)
+          tri(
+            at(0, 0, 0.055),
+            at(g, 0.022, 0.03),
+            at(g + Math.PI / 3, 0.022, 0.03),
+            [1.1, 0.9, 0.9],
+          )
+      }
     }
   }
 
@@ -436,7 +621,7 @@ export function carving(order: Carved): Carving {
       // The bolster from the front scroll to the back, waisted in the middle.
       const along = [-1, -0.72, -0.3, 0, 0.3, 0.72, 1]
       const waist = [1, 0.95, 0.91, 0.9, 0.91, 0.95, 1]
-      const n = 18
+      const n = fine ? 18 : 10
       const at = (i: number, k: number): P => {
         const g = (k / n) * Math.PI * 2
         const r = R * waist[i]
@@ -472,7 +657,7 @@ export function carving(order: Carved): Carving {
           )
         // The spiral's raised edge, two turns and a half in to the eye.
         const turns = 2.5
-        const m = 34
+        const m = fine ? 34 : 14
         const line = (t: number, d: number, up: number) => {
           const g = Math.PI / 2 - t * turns * Math.PI * 2
           const r = R * Math.pow(0.24, t)

@@ -63,7 +63,7 @@ import {
   SHOP_FRONT_M,
   type StreetDetail,
 } from './street.ts'
-import { CAPITAL_STRIDE, type Capitals, carving } from './capitals.ts'
+import { CAPITAL_STRIDE, type Capitals, type Carved, carving } from './capitals.ts'
 import { COURSE } from './works.ts'
 import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
@@ -137,10 +137,11 @@ const STREET_MPP: [number, number] = [0.75, 0.5]
 const TREE_MPP: [number, number] = [0.24, 0.6]
 
 /**
- * The scale (m per CSS px, where they stand) under which the columns' capitals have their
- * carving (capitals.ts): coarser, its relief is a pixel or two.
+ * The scales (m per CSS px, where they stand) under which the columns' capitals have their
+ * carving in full, and under which in fewer faces (capitals.ts): coarser, its relief is a
+ * pixel or two.
  */
-const CAPITAL_MPP = 0.12
+const CAPITAL_MPP: [number, number] = [0.035, 0.12]
 
 const TRUNK = C.trunk
 /** What the leaves' colours are drawn by: a little dusty, as a dry summer's are. */
@@ -485,7 +486,7 @@ export class ModelLayer {
     this.group.add(this.street)
   }
 
-  /** The capitals' carving (capitals.ts): copies of one for each order, in tiles. */
+  /** The capitals' carving (capitals.ts): copies of one for each order, in tiles, each in full and in fewer faces. */
   private buildCapitals(
     { data, tiles }: Capitals,
     occlusion: Occlusion,
@@ -498,25 +499,27 @@ export class ModelLayer {
       ['capitalLook', 8, 4],
     ]
     const shapes = new Map<string, [string, THREE.BufferAttribute][]>()
-    for (const t of tiles) {
-      if (!shapes.has(t.order)) {
-        const c = carving(t.order)
-        shapes.set(t.order, [
+    const shape = (order: Carved, fine: boolean) => {
+      const key = `${order} ${fine}`
+      if (!shapes.has(key)) {
+        const c = carving(order, fine)
+        shapes.set(key, [
           ['position', new THREE.BufferAttribute(c.position, 3)],
           ['normal', new THREE.BufferAttribute(c.normal, 3)],
           ['shade', new THREE.BufferAttribute(c.shade, 1)],
         ])
       }
-      const g = new THREE.InstancedBufferGeometry()
-      for (const [name, a] of shapes.get(t.order)!) g.setAttribute(name, a)
+      return shapes.get(key)!
+    }
+    for (const t of tiles) {
+      const copies: [string, THREE.InstancedBufferAttribute][] = []
       for (const [name, from, size] of parts) {
         const a = new Float32Array(t.count * size)
         for (let i = 0; i < t.count; i++)
           for (let c = 0; c < size; c++)
             a[i * size + c] = data[(t.start + i) * CAPITAL_STRIDE + from + c]
-        g.setAttribute(name, new THREE.InstancedBufferAttribute(a, size))
+        copies.push([name, new THREE.InstancedBufferAttribute(a, size)])
       }
-      g.instanceCount = t.count
       let [low, high] = [Infinity, -Infinity]
       for (let i = 0; i < t.count; i++) {
         const k = (t.start + i) * CAPITAL_STRIDE
@@ -525,17 +528,25 @@ export class ModelLayer {
         high = Math.max(high, z)
       }
       const vex = terrainUniforms.verticalExaggeration.value
-      g.boundingSphere = new THREE.Sphere(
+      const round = new THREE.Sphere(
         new THREE.Vector3(t.x, t.y, ((low + high) / 2) * vex),
         t.r + ((high - low) / 2) * vex + 3,
       )
-      const mesh = new THREE.Mesh(g, mat)
-      mesh.position.set(ox, oy, 0)
-      mesh.renderOrder = 5
-      // Its column's plain form casts for it.
-      mesh.receiveShadow = true
-      mesh.visible = false
-      this.capitals.add(mesh)
+      for (const fine of [true, false]) {
+        const g = new THREE.InstancedBufferGeometry()
+        for (const [name, a] of [...shape(t.order, fine), ...copies])
+          g.setAttribute(name, a)
+        g.instanceCount = t.count
+        g.boundingSphere = round
+        const mesh = new THREE.Mesh(g, mat)
+        mesh.position.set(ox, oy, 0)
+        mesh.renderOrder = 5
+        // Its column's plain form casts for it.
+        mesh.receiveShadow = true
+        mesh.visible = false
+        mesh.userData.fine = fine
+        this.capitals.add(mesh)
+      }
     }
     this.group.add(this.capitals)
   }
@@ -627,7 +638,12 @@ export class ModelLayer {
       )
       return Math.max(0, d - s.radius) * mppAt1
     }
-    for (const m of this.capitals.children as THREE.Mesh[]) m.visible = mpp(m) < CAPITAL_MPP
+    for (const m of this.capitals.children as THREE.Mesh[]) {
+      const at = mpp(m)
+      m.visible = m.userData.fine
+        ? at < CAPITAL_MPP[0]
+        : at >= CAPITAL_MPP[0] && at < CAPITAL_MPP[1]
+    }
     for (const { far, parts } of this.treeTiles) {
       far.visible = mpp(far) > TREE_MPP[1]
       for (const [near, mid] of parts) {

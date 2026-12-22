@@ -728,7 +728,8 @@ What is known and what is generated are kept apart in the data too:
       each order too, all of one order alike, since few temples' own are known. A
       column always has its capital's plain form; its carving (leaves, scrolls,
       mouldings) is laid over that close in, as copies of one shape, under
-      0.12 m per CSS px. Shafts are plain, though many were fluted.
+      0.12 m per CSS px, and in full under 0.035. The Corinthian's leaves, stalks
+      and scrolls are set as Morgan's plate of Vitruvius' capital draws them. Shafts are plain, though many were fluted.
     - **On a slope** a design may stand as a terrace on its highest or middle
       ground, its foundations running down to the lowest (`level`): the Area
       Capitolina and its temples, and the Tabularium.

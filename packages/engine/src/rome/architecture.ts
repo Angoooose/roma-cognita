@@ -441,7 +441,7 @@ export class Frame {
     // The capital's plain form; its carving is laid over it close in (capitals.ts).
     const half = d * cap.half
     if (order === 'corinthian') {
-      round(d * 0.42, d * 0.5, s1, under)
+      round(d * 0.42, d * 0.45, s1, under)
       const ring = hollowAbacus(half).map(([x, y]): Pt => [u + x, v + y])
       this.prism(ring, under, top, col)
       const mid = [u, v, under]
