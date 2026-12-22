@@ -106,9 +106,9 @@
   after: [massacre-of-the-usipetes-and-tencteri]
   where:
     at: [7.5, 50.42]
-    confidence: probable
+    confidence: uncertain
     note: >-
-      Between Coblenz and Andernach, where Holmes puts the bridge; the point is halfway. Others he reviews put it farther down the river, at Bonn or Cologne. Caesar does not say.
+      Between Coblenz and Andernach, where Holmes, with doubt, puts the bridge; the point is halfway. Others he reviews put it farther down the river, at Bonn or Cologne.
   parties:
     - people: [caesar]
       polity: rome
@@ -165,6 +165,17 @@
       quote: >-
         He selected for the spot a site between Coblenz and Andernach, which was opposite the territory of the Ubii
       supports: [where]
+    - source: holmes-1911
+      locator: 'p. 710'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        I conclude, doubtfulty, that both the first and the second bridge were built between Andernach and Coblenz
+      supports: [where]
+    - source: caesar-bg
+      locator: '4.1'
+      quote: >-
+        the year in which Gnaeus Pompeius and Marcus Crassus were consuls
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
@@ -287,10 +298,10 @@
   partOf: [gallic-war]
   after: [first-landing-in-britain]
   where:
-    at: [1.4, 51.24]
-    confidence: probable
+    at: [1.34, 51.32]
+    confidence: uncertain
     note: >-
-      The landing, a little north of the first, by Holmes' identification. Caesar says only that it was where he had found the best landing the summer before (BG 5.8).
+      The landing, at Ebbsfleet by Pegwell Bay, where Fitzpatrick's excavators found a large ditched enclosure and argue it was Caesar's base. Holmes put it farther south, by Deal, and Dio has Caesar land at the same place as the year before (40.1.3).
   parties:
     - people: [caesar]
       polity: rome
@@ -327,6 +338,15 @@
           quote: >-
             Cassivellaunus was constrained, by the numerous defeats he had suffered … to send deputies to Caesar and treat for peace
           supports: [outcome]
+    - people: [commius]
+      polity: atrebates
+      role: envoy
+      sources:
+        - source: caesar-bg
+          locator: '5.22'
+          quote: >-
+            to send deputies to Caesar and treat for peace, by the help of Commius the Atrebatian
+          supports: [people, polity, role]
   prominence: 2
   sources:
     - source: caesar-bg
@@ -369,17 +389,29 @@
       url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
       quote: >-
         the place where he landed in 54 b. c. was a little north of the coast between Walmer and Deal
+      supports: []
+    - source: fitzpatrick-2017
+      locator: 'The Conversation'
+      url: https://theconversation.com/how-our-discovery-of-julius-caesars-first-landing-point-in-britain-could-change-history-88267
+      quote: >-
+        At a site called Ebbsfleet, in northeast Kent, my colleagues from the University of Leicester and I finally uncovered the site where Julius Caesar’s fleet landed in 54BC.
       supports: [where]
+    - source: cassius-dio
+      locator: '40.1.3'
+      quote: >-
+        He came to land at the same place as before
+      supports: []
   confidence: certain
   review: draft
   note: >-
     Cicero had a letter from Caesar and from his own brother, written on the British
-    coast on 26 September (Roman calendar), with the army about to come back. Caesar
-    took five legions (BG 5.8). The tribune Q. Laberius Durus was killed (5.15).
-    Mandubracius, whose father Cassivellaunus had killed, was restored over the
-    Trinobantes (5.20). No text read says the tribute was ever paid. Strabo (4.5.3) says
-    Caesar effected nothing of consequence; Florus (1.45.18) says he took the British
-    king prisoner, which Caesar, who says Cassivellaunus treated for peace, does not.
+    coast on a.d. VI Kal. Oct., 25 September in the Roman calendar, with the army
+    about to come back. Caesar took five legions (BG 5.8). The tribune Q. Laberius
+    Durus was killed (5.15). Mandubracius, whose father Cassivellaunus had killed,
+    was restored over the Trinobantes (5.20). No text read says the tribute was ever
+    paid. Strabo (4.5.3) says Caesar effected nothing of consequence; Florus
+    (1.45.18) says he took the British king prisoner, which Caesar, who says
+    Cassivellaunus treated for peace, does not.
 
 - id: destruction-of-sabinus-and-cotta
   kind: battle
@@ -395,8 +427,7 @@
     at: [5.4639, 50.7806]
     confidence: uncertain
     note: >-
-      The camp, Atuatuca, which Pleiades identifies with Tongeren. The identification is
-      not agreed. Caesar says only that the fort lay almost in the middle of the
+      The camp, Atuatuca, which Pleiades identifies with Tongeren. Holmes finds the arguments against it many and strong, but no other site free of grave objection. Caesar says only that the fort lay almost in the middle of the
       Eburones' country (BG 6.32), and that the ambush was about two miles from the camp
       (5.32).
   parties:
@@ -440,6 +471,11 @@
           quote: >-
             his lieutenants Titurius and Aurunculeius were ambushed and slain.
           supports: [people, outcome]
+        - source: cassius-dio
+          locator: '40.5.2'
+          quote: >-
+            came upon the soldiers unawares, expecting to take the camp without striking a blow
+          supports: [role]
   prominence: 3
   sources:
     - source: caesar-bg
@@ -478,6 +514,12 @@
       quote: >-
         setting out just after nightfall, fell into the ambush, where they suffered a terrible reverse.
       supports: []
+    - source: holmes-1911
+      locator: 'pp. 382–383'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        the arguments against identifying Atuatuca with Tongres are many and strong
+      supports: [where]
   confidence: certain
   review: draft
   note: >-
@@ -569,6 +611,11 @@
           quote: >-
             the legion under Cicero was surrounded and besieged by sixty thousand of them, and narrowly escaped having its camp taken by storm
           supports: [people, role, outcome]
+        - source: livy-per
+          locator: '106'
+          quote: >-
+            was after a battle liberated by Caesar
+          supports: [outcome]
     - people: [caesar]
       polity: rome
       role: commander
@@ -584,10 +631,10 @@
           quote: >-
             he sallied out, routed them, and destroyed many of them.
           supports: [outcome]
-        - source: caesar-bg
-          locator: '5.41'
+        - source: suetonius-iul
+          locator: '25'
           quote: >-
-            it was not the practice of Rome to accept terms from an enemy in arms
+            He was the first Roman to build a bridge and attack the Germans beyond the Rhine
           supports: [polity]
   prominence: 3
   sources:
@@ -654,7 +701,7 @@
         - source: caesar-bg
           locator: '6.2'
           quote: >-
-            After Indutiomarus was slain, as we have set forth, the Treveri
+            After Indutiomarus was slain, as we have set forth, the Treveri tendered the chief command to his kindred
           supports: [people, polity, role, outcome]
   prominence: 4
   sources:
@@ -677,10 +724,11 @@
   review: draft
   note: >-
     In the winter that began in 54, after Caesar had decided to winter in Gaul (BG
-    5.53-58); whether before or after the turn of the year is not said. Dio tells it
-    among the events of the consulship of 54 (40.11). Caesar says Labienus ordered his
-    horsemen to make for Indutiomarus alone and offered rewards for killing him (5.58).
-    Florus (1.45.7) has the head brought in by Dolabella.
+    5.53-58); whether before or after the turn of the year is not said. Dio tells
+    the attack on Labienus and its defeat among the events of 54 (40.11), and later
+    speaks of the Treveri's anger at the death (40.31.2). Caesar says Labienus
+    ordered his horsemen to make for Indutiomarus alone and offered rewards for
+    killing him (5.58). Florus (1.45.7) has the head brought in by Dolabella.
 
 - id: second-crossing-of-the-rhine
   kind: march
@@ -694,9 +742,9 @@
   after: [death-of-indutiomarus]
   where:
     at: [7.52, 50.4]
-    confidence: probable
+    confidence: uncertain
     note: >-
-      A little above the first bridge (BG 6.9), which Holmes puts between Coblenz and Andernach.
+      A little above the first bridge (BG 6.9). Holmes, with doubt, puts both between Coblenz and Andernach; others he reviews put them farther down the river.
   parties:
     - people: [caesar]
       polity: rome
@@ -752,6 +800,12 @@
       url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
       quote: >-
         He selected for the spot a site between Coblenz and Andernach, which was opposite the territory of the Ubii
+      supports: [where]
+    - source: holmes-1911
+      locator: 'p. 710'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        I conclude, doubtfulty, that both the first and the second bridge were built between Andernach and Coblenz
       supports: [where]
   confidence: certain
   review: draft
@@ -850,13 +904,20 @@
       quote: >-
         He subdued the Eburones and other rebellious tribes and pursued Ambiorix when he tried to make his escape.
       supports: []
+    - source: cassius-dio
+      locator: '40.32.3'
+      quote: >-
+        he permitted that chieftain's country, although it had been guilty of no rebellion, to be plundered by any who wished
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    Caesar gives his aim as destroying the Eburones' stock and name, and says that any
-    who hid must die of want once the army left, the crops being eaten or flattened (BG
-    6.34, 6.43). Catuvolcus, king of half the people, died during the campaign (6.31).
-    Ambiorix was not caught. During it 2,000 Sugambrian horsemen, a number Caesar gives,
+    Caesar gives his aim as destroying the Eburones' stock and name, and says that
+    any who hid must die of want once the army left, the crops being eaten or
+    flattened (BG 6.34, 6.43). Catuvolcus, king of half the people, died during the
+    campaign (6.31). Ambiorix was not caught. Dio says the country had been guilty
+    of no rebellion, and that Caesar gave it up to plunder in anger at Ambiorix's
+    escape (40.32.3). During it 2,000 Sugambrian horsemen, a number Caesar gives,
     crossed the Rhine to plunder and attacked the camp at Atuatuca, held by Quintus
     Cicero (6.35-41). Nearly all of this rests on Caesar.
 
@@ -888,10 +949,10 @@
           quote: >-
             Caesar brought back the army
           supports: [people]
-        - source: caesar-bg
-          locator: '7.1'
+        - source: suetonius-iul
+          locator: '25'
           quote: >-
-            chafing at their subjection to the sovereignty of Rome
+            He was the first Roman to build a bridge and attack the Germans beyond the Rhine
           supports: [polity]
     - people: [acco]
       polity: senones
@@ -902,6 +963,16 @@
           quote: >-
             he determined to hold an inquisition touching the conspiracy of the Senones and Carnutes ; and on Acco, the arch-conspirator, who had originated the plot, he pronounced a heavier sentence than usual
           supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '6.3'
+          quote: >-
+            he set off with the legions against the Senones , and reached their territory by forced marches
+          supports: [polity]
+        - source: caesar-bg
+          locator: '6.4'
+          quote: >-
+            Acco, who had been the leader in the plot aforesaid, commanded the population to assemble in their strongholds
+          supports: [polity]
   prominence: 4
   sources:
     - source: caesar-bg
@@ -932,5 +1003,6 @@
   confidence: certain
   review: draft
   note: >-
-    At the end of the summer of 53. Caesar also outlawed others who had fled rather
-    than stand trial (BG 6.44). The link with the rising of 52 is Caesar's (7.1).
+    At the end of the campaigning of 53. Caesar also outlawed others who had fled
+    rather than stand trial (BG 6.44). The link with the rising of 52 is Caesar's
+    (7.1).

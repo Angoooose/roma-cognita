@@ -9,6 +9,7 @@
     starting a rising that spread across Gaul.
   from: 52 BCE
   partOf: [gallic-war]
+  after: [death-of-acco]
   where:
     place: cenabum
     confidence: certain
