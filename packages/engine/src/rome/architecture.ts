@@ -971,6 +971,8 @@ export interface Temple {
   fullPorch?: boolean
   order: Order
   column: number
+  /** Its columns' lower diameter, where it is known; otherwise by their height and order. */
+  diameter?: number
   podium: number
   /** front: a flight across the front; lateral: flights either side of a front platform; none. */
   stairs: 'front' | 'lateral' | 'none'
@@ -1050,7 +1052,7 @@ export function temple(
   }
   const P = t.podium
   const H = t.column
-  const D = Math.min(Frame.diameter(H, t.order), w / (t.front * 1.9))
+  const D = Math.min(t.diameter ?? Frame.diameter(H, t.order), w / (t.front * 1.9))
   const margin = D * 0.85
   const front = l / 2
   const back = -l / 2

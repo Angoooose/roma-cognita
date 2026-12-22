@@ -88,10 +88,11 @@ interface Placing {
    */
   open?: boolean
   /**
-   * No source says what it looked like: its plan is not known from remains, texts, coins
-   * or the Marble Plan, and it is drawn as a likely one of its kind. The map says so
-   * (DESIGN.md §7.7). A building whose plan is known but not its size or its height is
-   * not one of these; its note says which numbers are inferred. A phase can change it.
+   * No source says what it looked like, or no more than its foundations are known, and
+   * it is drawn as a likely one of its kind. The map says so (DESIGN.md §7.7). A building
+   * whose size or height alone is inferred is not one of these; its note says which
+   * numbers are. A phase can change it. Where the record lists its parts (`form`), this
+   * agrees with them (test/designs.test.ts).
    */
   guessed?: boolean
   /** What the numbers rest on: the sources, and what is inferred. */
@@ -108,6 +109,8 @@ export interface TempleDesign {
   order: Order
   /** Column height, metres. */
   column: number
+  /** Its columns' lower diameter, metres, where it is known. */
+  diameter?: number
   podium: number
   stairs: 'front' | 'lateral' | 'none'
   platform?: number

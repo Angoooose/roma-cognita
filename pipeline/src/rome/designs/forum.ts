@@ -19,15 +19,14 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     extent: [27.5, 38.5],
     offset: [0, -4.25],
     plan: 'prostyle',
-    front: 4,
-    porch: 3,
-    fullPorch: true,
+    front: 6,
+    porch: 1,
     cellae: 3,
     order: 'tuscan',
     column: 10,
     podium: 4,
     stairs: 'lateral',
-    platform: 4,
+    platform: 8,
     platformH: 2.5,
     phases: [
       {
@@ -38,7 +37,6 @@ export const DESIGNS_FORUM: Record<string, Design> = {
         front: 8,
         flank: 11,
         porch: 2,
-        fullPorch: false,
         cellae: 1,
         order: 'corinthian',
         column: 12.6,
@@ -47,7 +45,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
         platformH: 3.5,
       },
     ],
-    why: 'Until 117 BCE the archaic temple of 484 as Nielsen and Poulsen excavated it inside the later podium, on the same axis: "27,5 metri di larghezza, per 37-40 metri di lunghezza", of the Italic type "con tre celle e un pronao molto profondo" of "tre file di 4 colonne", of tufa with a timber roof and terracottas, its podium of cappellaccio "5 metri sul lato occidentale, 3 metri" towards Juturna; from the early 2nd century its front flight replaced by two lateral stairs and a provisional speakers\' tribunal before it (Parco archeologico del Colosseo, Quaderni della didattica: Tempio dei Castori, pp. 2–3). Its column height (about 10 m, seven diameters) and the tribunal\'s size are not published. Then L. Metellus\'s rebuilding of 117 BCE, which the Augustan temple repeated "at a ratio of 6:7" (Nielsen & Poulsen; BMCR 2014.01.02): about 27.5 m wide against the Augustan 32.1 × 49.5 m, eight Corinthian columns across and eleven down the flanks, the back perhaps closed (DFR, Dioskurentempel). Its floor about 6 m over the Sacra Via (P&A, Castor, p. 104, "about 7 metres" for the Augustan, a metre higher); a deep speakers\' tribunal in front, about 3.5 m high, reached by two narrow lateral stairs, "a sort of second Rostra", and a flight from it to the porch (P&A; DFR). Stuccoed: its marble is Augustan. Facing the Forum at about 25°.',
+    why: 'Until 117 BCE the archaic temple of 484 as Nielsen and Poulsen excavated it inside the later podium, on the same axis: "27,5 metri di larghezza, per 37-40 metri di lunghezza", of the Italic type "con tre celle e un pronao molto profondo" of "tre file di 4 colonne", of tufa with a timber roof and terracottas, its podium of cappellaccio "5 metri sul lato occidentale, 3 metri" towards Juturna; from the early 2nd century its front flight replaced by two lateral stairs and a provisional speakers\' tribunal before it, its front raised to six columns in one row, set back (DFR, Dioskurentempel), as drawn (Parco archeologico del Colosseo, Quaderni della didattica: Tempio dei Castori, pp. 2–3). Its column height (about 10 m, seven diameters) and the tribunal\'s size are not published. Then L. Metellus\'s rebuilding of 117 BCE, which the Augustan temple repeated "at a ratio of 6:7" (Nielsen & Poulsen; BMCR 2014.01.02): about 27.5 m wide against the Augustan 32.1 × 49.5 m, eight Corinthian columns across and eleven down the flanks, the back perhaps closed (DFR, Dioskurentempel). Its floor about 6 m over the Sacra Via (P&A, Castor, p. 104, "about 7 metres" for the Augustan, a metre higher); a deep speakers\' tribunal in front, about 3.5 m high, reached by two narrow lateral stairs, "a sort of second Rostra", and a flight from it to the porch (P&A; DFR). Stuccoed: its marble is Augustan. Facing the Forum at about 25°.',
   },
   'aedes-saturni': {
     model: 'temple',
@@ -66,7 +64,6 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     phases: [
       {
         from: -41,
-        guessed: false,
         front: 6,
         porch: 3,
         fullPorch: false,
@@ -211,6 +208,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     naveH: 24,
     depth: 7.5,
     platform: 1.8,
+    guessed: true,
     why: '101 by 49 m, a hall of 82 by 16 m with two aisles all round, 18 piers on the long sides and 8 on the short, two storeys of arcades with Tuscan half-columns outside, the nave rising higher (P&A, Basilica Julia, pp. 78–80). That is the Augustan building, rebuilt "ampliato eius solo" (RG 20.3); Caesar\'s of 46 BCE had the same scheme on a smaller plot (DFR), drawn on the known one. Heights conjectural.',
   },
   'forum-iulium': {
@@ -279,15 +277,16 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     plan: 'prostyle',
     front: 6,
     porch: 2,
-    order: 'ionic',
+    order: 'corinthian',
     column: 10.6,
+    diameter: 1.18,
     podium: 5.9,
     stairs: 'none',
     platform: 7,
     platformH: 3.5,
     niche: 4.15,
     sculpture: 'star',
-    why: 'A platform "3.5 m high, 26 m wide, about 30 m long", the temple\'s stylobate 2.36 m higher, a "semicircular niche 8.3 m in diameter" in the platform\'s front round the altar on the site of the pyre, and the beaks of Actium on the rostra wall either side (P&A, Aedes Divi Iulii, pp. 286–288; Dio 51.19.2). Six close-set columns, pycnostyle (Vitruvius 3.3.2), of 1.18 m, about 10.6 m high, Ionic on the coins, which put a star in the gable (RRC 540/2, 36 BCE). Built 42–29 BCE, dedicated 18 August 29. Facing about 300°, down the Forum.',
+    why: 'A platform "3.5 m high, 26 m wide, about 30 m long", the temple\'s stylobate 2.36 m higher, a "semicircular niche 8.3 m in diameter" in the platform\'s front round the altar on the site of the pyre, and the beaks of Actium on the rostra wall either side (P&A, Aedes Divi Iulii, pp. 286–288; Dio 51.19.2). Six close-set columns, pycnostyle (Vitruvius 3.3.2), of 1.18 m, about 10.6 m high, "wohl in korinthischer Ordnung" (DFR, Caesartempel), where P&A (p. 288) have them Ionic; a star in the gable on the coins (RRC 540/2, 36 BCE). Built 42–29 BCE, dedicated 18 August 29. Facing about 300°, down the Forum.',
   },
   'aedes-concordiae': {
     model: 'temple',
@@ -305,7 +304,6 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     phases: [
       {
         from: -120,
-        guessed: false,
         extent: [30, 40.8],
         plan: 'sine-postico',
         front: 8,
@@ -316,7 +314,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
       },
     ],
     guessed: true,
-    why: 'Before 121 BCE the older temple on the site, said to have been vowed by Camillus in 367, of which "4th-c. B.C. remains" have been found (DAR, Concordia Augusta, after Ferroni); its form is not known, and it is drawn as the typical mid-Republican temple, about 14 by 24 m (Vitruvius 4.7). Opimius rebuilt it by the senate\'s order after the death of C. Gracchus in 121 (Appian, BC 1.26; Plutarch, C. Gracchus 17.6): Opimius\'s temple of 121 BCE: "an elongated cella in east–west orientation", not the Tiberian transverse one that survives (DFR, Concordiatempel, after Gasparri and Ferroni, LTUR), eight Corinthian columns across and none behind, of travertine under stucco, on a podium of about 40.8 by 30 m (Gorski & Packer 2015, p. 172), much of its concrete core of 121 BCE (P&A, p. 140). Facing about 120°; heights conjectural.',
+    why: 'Before 121 BCE the older temple on the site, said to have been vowed by Camillus in 367, of which "4th-c. B.C. remains" have been found (DAR, Concordia Augusta, after Ferroni); its form is not known, and it is drawn as the typical mid-Republican temple, about 14 by 24 m (Vitruvius 4.7). Opimius rebuilt it by the senate\'s order after the death of C. Gracchus in 121 (Appian, BC 1.26; Plutarch, C. Gracchus 17.6): Opimius\'s temple of 121 BCE: "an elongated cella in east–west orientation", not the Tiberian transverse one that survives (DFR, Concordiatempel, after Gasparri and Ferroni, LTUR), eight Corinthian columns across and none behind, of travertine under stucco, all above its foundations drawn after other temples of its day (DFR), on a podium of about 40.8 by 30 m (Gorski & Packer 2015, p. 172), much of its concrete core of 121 BCE (P&A, p. 140). Facing about 120°; heights conjectural.',
   },
   'atrium-vestae': {
     model: 'courtHouse',
@@ -344,6 +342,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     model: 'prison',
     bearing: 100,
     h: 4,
+    guessed: true,
     why: 'Mostly under ground: the round Tullianum "nearly 7 metres in diameter", and over it the trapezoidal upper room of about 100 BCE (P&A, Carcer, pp. 99–100); above ground a low block of tufa facing almost due east onto the Comitium. Its travertine front is of 22 CE or later.',
   },
   rostra: {
@@ -351,10 +350,24 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     size: [24, 12],
     bearing: 115,
     h: 3.5,
-    beaks: 12,
-    curved: true,
-    statues: 3,
-    why: "Caesar's new rostra, built from 44 and finished after 42 BCE: a platform about 24 m across and 3.5 m high with bronze beaks in its front, a curved flight behind it (P&A, Rostra Augusti, pp. 451–452); the rectangular projection in front is Augustan and may be later than 27. Statues stood on it, among them Octavian's gilded equestrian statue of 43 BCE (Velleius 2.61.3). Facing about 115°, down the Forum.",
+    beaks: 10,
+    // Caesar's own, behind the straight front that was later set before it.
+    extent: [20, 7.5],
+    offset: [0, -4],
+    bow: 22,
+    riders: 2,
+    phases: [
+      { from: -42, riders: 3 },
+      {
+        from: -28,
+        extent: [24, 12],
+        offset: [0, 0],
+        bow: 0,
+        beaks: 12,
+        curved: true,
+      },
+    ],
+    why: 'Caesar\'s new rostra of 44 BCE: a platform 3.5 m high (P&A, Rostra Augusti, p. 452) with "a curving façade which faced the Forum and a narrow platform approached from behind by a stair of 7 steps" (DAR, Rostra: Augustus), bowed out like the old one, the rams of Antium set in it again (DFR, Rostra Augusti, whose reconstruction it follows). Its width is not known: about 20 m. A straight front was set before it, its curved steps kept behind, about 24 m wide; when is not recorded, "wahrscheinlich" by 29 BCE (DFR), as drawn. On it Caesar set up again the equestrian statues of Sulla and Pompey (Dio 43.49; DFR), and Octavian\'s joined them in 43 BCE (Velleius 2.61.3); where each stood is a guess. Facing about 115°, down the Forum.',
   },
   'rostra-vetera': {
     model: 'rostra',
@@ -396,6 +409,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
         ],
       },
     ],
+    guessed: true,
     why: 'The circular Comitium, "admise par la plupart des archéologues" (Humm, MEFRA 111, 1999, p. 650): rings of steps round a paved floor, its curved podium of Monteverde tufa on the south carrying the Rostra, which stand against it, oriented to the cardinal points (P&A, Comitium, p. 135), with the Curia on the north and the Carcer on the west, as the comitia of Cosa, Alba Fucens and Paestum were built. Coarelli gave it "un diamètre d\'environ 46 m" (Humm 2005, pp. 610–612); drawn about 42 m across so that it fits between the old Rostra and the Curia as they are placed. The number and height of its steps are not published: eight low steps rising 2.4 m, after the comitium of Cosa. From Sulla\'s curia of 80 BCE its north "cornua" were destroyed and the statues of Pythagoras and Alcibiades removed (Pliny, NH 34.26; Humm 2005, p. 611, n. 38), and it was repaved (the sixth pavement, Lamboglia; Humm 1999, p. 655, n. 74). Carafa (1998) denies it was ever circular; its site is placed to about 10 m.',
   },
   'lacus-curtius': {
@@ -470,6 +484,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     h: 7.5,
     attic: 2,
     quadriga: false,
+    guessed: true,
     why: 'A single arch over the Sacra Via north of the Regia, restored in 57/56 BCE (P&A, Fornix Fabianus, pp. 211–212; DAR); its size is not known, a bay of about 4 m.',
   },
 }

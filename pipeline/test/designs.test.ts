@@ -1,5 +1,8 @@
 import { expect, it } from 'vitest'
+import { loadDataset } from '../src/load.ts'
 import { DEFAULT_TEMPLE, DESIGNS, formsOf } from '../src/rome/designs.ts'
+
+const BUILT = ['columns', 'capitals', 'walls']
 
 const guessedIn = (id: string, year: number) =>
   formsOf(DESIGNS[id])
@@ -13,8 +16,6 @@ it('knows a form by default, and guesses the typical temple', () => {
 })
 
 it('follows a building whose later form is known and whose earlier one is not', () => {
-  expect(guessedIn('aedes-concordiae', -130)).toBe(true)
-  expect(guessedIn('aedes-concordiae', -62)).toBe(false)
   expect(guessedIn('aedes-portuni', -90)).toBe(true)
   expect(guessedIn('aedes-portuni', -62)).toBe(false)
 })
@@ -28,4 +29,22 @@ it('marks as guessed every building whose own note says its form is not known', 
         formsOf(d).some((f) => f.guessed),
         id,
       ).toBe(true)
+})
+
+it('calls a building’s form known only where its parts say something stood known on its base', () => {
+  for (const p of loadDataset().places) {
+    const design = DESIGNS[p.id]
+    if (!p.form || !design) continue
+    const starts = [p.from.year, ...p.form.map((f) => f.from?.year ?? p.from.year)]
+    for (const year of [...starts, ...formsOf(design).map((f) => f.from)]) {
+      if (year < p.from.year || year > p.to.year) continue
+      const now = p.form.filter(
+        (f) => (f.from?.year ?? year) <= year && year <= (f.to?.year ?? year),
+      )
+      // What is only ground, a pavement or a basin, is known by it.
+      const built = now.filter((f) => BUILT.includes(f.part))
+      const known = (built.length ? built : now).some((f) => f.known)
+      expect(guessedIn(p.id, year), `${p.id} in ${1 - year} BCE`).toBe(!known)
+    }
+  }
 })

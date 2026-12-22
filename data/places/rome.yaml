@@ -314,6 +314,138 @@
     - { value: under construction, from: 42 BCE, to: 42 BCE, kept: footings }
     - { value: standing, from: 41 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A few blocks of its platform survive, of tufa blocks.
+      guessed: >-
+        Its size, height and terrace. Drawn with front stairs; one reconstruction
+        puts the way up on the west.
+      to: 43 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Saturnus, Aedes, p. 464'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            There are a few blocks of the podium of the original temple still
+            remaining
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Saturntempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+          quote: >-
+            Es handelte sich dabei um Reste von Quadermauern aus Cappellaccio-Tuff
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Saturntempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+          quote: >-
+            Für die Erschließung der Tempelterrasse schlagen wir einen Zugang vom
+            Westen vor
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Drawn four across a deep porch, like other temples of its age. None survive.
+      to: 43 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Saturntempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+          quote: >-
+            Da sich von der aufgehenden Architektur nichts erhalten hat, orientiert
+            sich die Rekonstruktion des Erscheinungsbilds an anderen, besser
+            erhaltenen zeitgenössischen Tempel
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain, in the old Italian style.
+      to: 43 BCE
+    - part: walls
+      guessed: >-
+        Drawn as one inner room; one reconstruction gives three.
+      to: 43 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Saturntempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+          quote: >-
+            Entsprechend wird der Tempel mit einer tiefen, säulengetragenen Vorhalle
+            und einer sich daran anschließenden dreiteiligen Cella rekonstruiert.
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      to: 43 BCE
+    - part: base
+      known: >-
+        A very high platform of stone and concrete, faced with marble, 22.5 m wide
+        and about 40 long, still standing.
+      guessed: >-
+        Its front stairs, drawn narrow after a plan made centuries later.
+      from: 42 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Saturnus, Aedes, p. 464'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the existing podium belongs to the temple of Plancus. It is constructed
+            of walls of travertine and peperino, with concrete filling, and was
+            covered with marble facing. It is 22.50 metres wide, about 40 long, and
+            its front and east side rise very high above the forum
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Saturnus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/saturnus-aedes/
+          quote: >-
+            The stair has been restored on the basis of the Severan Marble Plan
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Six Ionic across the front and more at the sides, after the much later
+        temple still standing. Their height.
+      from: 42 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Saturntempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+          quote: >-
+            doch ist davon auszugehen, dass der spätantike Tempel das
+            Erscheinungsbild des augusteischen Baus weitgehend wiederholte
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Saturnus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/saturnus-aedes/
+          quote: >-
+            the surviving superstructure dates to this later period.
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic. Those standing today were carved centuries later.
+      from: 42 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Saturntempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+          quote: >-
+            Während sich die ionischen Kapitelle stilistisch in die Phase dieses
+            Neubaus datieren lassen
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        All of them: none survive.
+      from: 42 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Saturntempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+          quote: >-
+            Alle anderen Teile der aufgehenden Architektur wie die Cellamauern oder
+            die Dachkonstruktion sind hingegen verloren.
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      from: 42 BCE
   sources:
     - source: platner-ashby
       locator: 'Aedes Saturni, pp. 463–464'
@@ -396,6 +528,140 @@
     - { value: under construction, from: 117 BCE, to: 117 BCE }
     - { value: standing, from: 116 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Stairs at its sides led up to a speakers’ platform, and a central flight on
+        to the temple.
+      guessed: >-
+        Its height and size.
+      to: 118 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Dioskurentempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/dioskurentempel/dioskurentempel
+          quote: >-
+            Die einst frontal angelegte Treppe zum Tempel wurde durch seitliche
+            Treppen ersetzt, die auf das Tribunal führten; von dort führte wiederum
+            eine zentrale Treppe hoch auf das Laufniveau des eigentlichen Tempels.
+          supports: [known]
+    - part: columns
+      known: >-
+        Six across the front, in a single row.
+      guessed: >-
+        Their height.
+      to: 118 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Dioskurentempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/dioskurentempel/dioskurentempel
+          quote: >-
+            Die Anzahl der Säulen in der Front wurde auf 6 Säulen erweitert,
+            gleichzeitig wurde die Säulenfront nach hinten verlegt und die Vorhalle
+            auf eine vorgestellte Säulenreihe verkürzt
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Tuscan. The front had probably been brought up to date.
+      to: 118 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Dioskurentempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/dioskurentempel/dioskurentempel
+          quote: >-
+            wahrscheinlich wurde die gesamte Tempelfassade auch in den
+            Höhenproportionen sowie im architektonischen Stil modernisiert.
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        Drawn with three inner rooms, as the first temple had. Their height and
+        make.
+      to: 118 BCE
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      to: 118 BCE
+    - part: base
+      known: >-
+        A much higher platform, with a speakers’ platform in front, two narrow side
+        stairs, and steps up to the porch.
+      guessed: >-
+        Its exact height and size.
+      from: 117 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Dioskurentempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/dioskurentempel/dioskurentempel
+          quote: >-
+            Das Podium, auf dem der eigentliche Tempel stand, wurde deutlich erhöht,
+            wobei das Tribunal mit den beiden seitlich hoch führenden Treppen
+            beibehalten blieb.
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Castor, Aedes, p. 104'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            From the pronaos a flight of eleven steps, extending nearly across the
+            whole width of the temple, led down to a wide platform
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Castor, Aedes, p. 104'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            it is evident that there was a similar arrangement in the earlier temple
+            of Metellus. Leading from this platform to the ground were two narrow
+            staircases, at the ends and not in front.
+          supports: [known]
+    - part: columns
+      known: >-
+        Eight across the front, with more along the sides. By 70 BCE they were
+        coated white.
+      guessed: >-
+        Eleven down each side, their height, and whether any stood at the back.
+      from: 117 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Dioskurentempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/dioskurentempel/dioskurentempel
+          quote: >-
+            Der Tempel erhielt eine umlaufende Säulenstellung (wobei unklar ist, ob
+            diese im Stil eines peripteralen Tempels auch auf der Rückseite verlief
+            oder ob sie dort ausgesetzt war
+          supports: [known, guessed]
+        - source: digitales-forum-romanum
+          locator: 'Dioskurentempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/dioskurentempel/dioskurentempel
+          quote: >-
+            die Anzahl der Säulen in der Front wurde auf 8 Säulen erweitert.
+          supports: [known]
+        - source: cicero-verr
+          locator: '2.1.145'
+          url: https://www.thelatinlibrary.com/cicero/verres.2.1.shtml
+          quote: >-
+            omnes illae columnae, quas dealbatas videtis
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian, like those of the later temple.
+      from: 117 BCE
+    - part: walls
+      known: >-
+        One large inner room, with columns set along its walls.
+      guessed: >-
+        Their height and stonework.
+      from: 117 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Dioskurentempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/dioskurentempel/dioskurentempel
+          quote: >-
+            An die Stelle der einst drei Cellae trat nun eine große Cella mit
+            vorgestellten Säulen an den Wänden.
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      from: 117 BCE
   sources:
     - source: platner-ashby
       locator: 'Aedes Castoris#in_Foro_Romano, p. 102'
@@ -430,19 +696,17 @@
   confidence: certain
   review: draft
   note: >-
-    Vowed in 499 BCE after Lake Regillus and dedicated in 484; restored in 117 BCE by L.
-    Caecilius Metellus. The remains, and so the outline, are of Tiberius' rebuilding
-    (dedicated 6 CE) on the same site. The outline is the Augustan podium of 6 CE; the
-    Metellan temple of 117 BCE that stood through the window was six-sevenths its scale
-    (Nielsen and Poulsen), with a deep speakers' tribunal before it reached by stairs at
-    its sides.
-    Until 117 the archaic temple of 484 stood, 27.5 by 37–40 m on a podium of
-    cappellaccio 3–5 m high, three cellae behind a deep porch of three rows of four tufa
-    columns; from the early 2nd century it had stairs at its sides and a provisional
-    speakers' tribunal in front (Nielsen and Poulsen, as the Parco archeologico del
-    Colosseo summarises them). Metellus's rebuilding is dated only to 117: the map shows
-    that one year as building.
-
+    Vowed in 499 BCE after Lake Regillus and dedicated in 484; restored in 117 BCE
+    by L. Caecilius Metellus. The remains, and so the outline, are of Tiberius'
+    rebuilding (dedicated 6 CE) on the same site. The outline is the Augustan podium
+    of 6 CE; the Metellan temple of 117 BCE that stood through the window was
+    six-sevenths its scale (Nielsen and Poulsen). Until 117 the archaic temple of
+    484 stood, 27.5 by 37–40 m on a podium of cappellaccio 3–5 m high, three cellae
+    behind a deep porch of three rows of four tufa columns (Nielsen and Poulsen, as
+    the Parco archeologico del Colosseo summarises them).
+    By our years its front had been rebuilt with six columns in one row (Digitales Forum
+    Romanum). Metellus's rebuilding is
+    dated only to 117: the map shows that one year as building.
 - id: aedes-vestae
   kind: temple
   within: roma
@@ -454,6 +718,105 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        The temple was round.
+      guessed: >-
+        Its size and steps, drawn after later remains and coins.
+      sources:
+        - source: grueber-1910
+          locator: 'vol. 1, p. 482, denarii of Q. Cassius, Type II'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            The temple of Vesta, circular, surmounted by figure holding sceptre and
+            patera, and flanked by ante-fixes
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Vesta, Aedes, p. 558'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Most of this foundation and podium dates from Augustus
+          supports: [guessed]
+    - part: columns
+      known: >-
+        A ring of columns, shown on coins of the 50s BCE.
+      guessed: >-
+        Twenty of them, about 5 m high, as in the much later temple.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Vestatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/vestatempel/vestatempel
+          quote: >-
+            Auf einer Münzprägung aus dem Jahr 57 v.Chr. ist der Rundtempel der
+            Vesta in dieser Form dargestellt: Dabei zeigt der Tempel nun Säulen mit
+            ionischen Kapitellen
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Vesta, Aedes, p. 559'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The existing architectural fragments belong to the final restoration by
+            Julia Domna
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        Ionic, as a coin of the 50s BCE shows.
+      guessed: >-
+        Their carving.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Vestatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/vestatempel/vestatempel
+          quote: >-
+            Auf einer Münzprägung aus dem Jahr 57 v.Chr. ist der Rundtempel der
+            Vesta in dieser Form dargestellt: Dabei zeigt der Tempel nun Säulen mit
+            ionischen Kapitellen
+          supports: [known]
+    - part: walls
+      guessed: >-
+        A closed round room with its door to the east: its size, height and make.
+    - part: roof
+      known: >-
+        Ornaments stood round its eaves.
+      guessed: >-
+        Its shape, drawn as a cone; one study says domed. Drawn tiled, though bronze
+        covered it at some date.
+      sources:
+        - source: grueber-1910
+          locator: 'vol. 1, p. 482, denarii of Q. Cassius, Type II'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            The temple of Vesta, circular, surmounted by figure holding sceptre and
+            patera, and flanked by ante-fixes
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Vesta, Aedes, p. 559'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The roof was dome-shaped, with an opening in the centre for the exit of
+            smoke
+          supports: [guessed]
+        - source: pliny-nh
+          locator: '34.13'
+          url: https://topostext.org/work/148
+          quote: >-
+            a resolution was passed that even the temple of Vesta should have its
+            roof covered with an outer coating of Syracusan metal
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        A figure holding a sceptre and an offering dish stood on top of the roof.
+      guessed: >-
+        Its size and material, and when it was set up.
+      sources:
+        - source: grueber-1910
+          locator: 'vol. 1, p. 482, denarii of Q. Cassius, Type II'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            The temple of Vesta, circular, surmounted by figure holding sceptre and
+            patera, and flanked by ante-fixes
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Vesta#aedes, pp. 557–558'
@@ -503,14 +866,12 @@
   confidence: certain
   review: draft
   note: >-
-    The round shrine of the city's hearth, burned and rebuilt many times on the
-    same plan; the surviving remains are of the rebuilding under Septimius Severus.
-    Coins of about 55 BCE show a figure with a sceptre and an offering dish on the
-    peak of its roof. When it was put up is not known, and the map shows it throughout.
-    The roof was at some time covered in Syracusan bronze. Pliny gives no date for it,
-    and it is first certain in Ovid's Fasti, early in the 1st century CE, after the
-    fire of 14 BCE; the map shows tiles.
-
+    The round shrine of the city's hearth, burned and rebuilt many times on the same
+    plan; the surviving remains are of the rebuilding under Septimius Severus. When
+    it was put up is not known, and the map shows it throughout. The roof was at
+    some time covered in Syracusan bronze. Pliny gives no date for it, and it is
+    first certain in Ovid's Fasti, early in the 1st century CE, after the fire of 14
+    BCE; the map shows tiles.
 - id: regia
   kind: temple
   within: roma
@@ -521,6 +882,119 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: walls
+      known: >-
+        Nearly the same plan as the later marble building: three rooms beside a
+        court, the middle one reached from the street.
+      guessed: >-
+        Their height and windows. Drawn in tufa, the stone of the earliest walls.
+      to: 37 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Regia, p. 441'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The republican remains are found only in the foundations of the imperial
+            structure, the ground plan of which is practically identical.
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Regia'
+          url: https://www.digitalaugustanrome.org/records/regia/
+          quote: >-
+            a trapezoidal courtyard with a connected group of three smaller rooms
+            facing the *Atrium Vestae (Scott), the center room providing access from
+            the street
+          supports: [known]
+        - source: van-deman-1909
+          locator: 'p. 12'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            The walls belonging to the first of these periods are, like those of the
+            Regia proper, of tufa of two different varieties.
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      to: 37 BCE
+    - part: court
+      known: >-
+        An open court beside the rooms. Two laurels grew at the Regia; one survived
+        a fire in 148 BCE.
+      guessed: >-
+        Its paving, the wells, the cistern and the base, drawn as in the later
+        court, and where the laurel stood.
+      to: 37 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Regia'
+          url: https://www.digitalaugustanrome.org/records/regia/
+          quote: >-
+            a trapezoidal courtyard with a connected group of three smaller rooms
+            facing the *Atrium Vestae (Scott), the center room providing access from
+            the street
+          supports: [known]
+        - source: obsequens
+          locator: '19'
+          url: https://www.thelatinlibrary.com/obsequens.html
+          quote: >-
+            Vasto incendio Romae cum regia quoque ureretur, sacrarium et ex duabus
+            altera laurus ex mediis ignibus inviolatae steterunt.
+          supports: [known]
+    - part: walls
+      known: >-
+        Built of white marble blocks, with three rooms. Pieces of the marble cornice
+        survive; of the walls, little but the lowest courses.
+      guessed: >-
+        Their height and windows.
+      from: 36 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Regia, p. 442'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            was built of solid blocks of white marble, with a pavement of marble
+            slabs. Some fragments of the cornice in this material are preserved.
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Regia, p. 442'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The interior was divided into three rooms
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Regia, p. 441'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            almost nothing remains except the lowest courses of some of the walls
+            and many architectural fragments
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      from: 36 BCE
+    - part: court
+      known: >-
+        An open court paved with marble slabs, with two wells, a cistern and a base
+        of tufa blocks.
+      guessed: >-
+        What stood on the base, and whether a laurel still grew here.
+      from: 36 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Regia, p. 442'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The court was paved with slabs of marble, and in it are two wells and a
+            cistern, which may date from a very early time
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Regia, p. 442'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Near the cistern is a base of tufa blocks, with traces of a circular
+            superstructure.
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Regia, p. 441'
@@ -551,11 +1025,10 @@
   confidence: certain
   review: draft
   note: >-
-    The seat of the pontifex maximus — Caesar's office from 63 BCE. Burned and
-    restored in 148 BCE, when one of its two laurels came through the fire unharmed, and
-    again in 36 BCE by Cn. Domitius Calvinus, whose irregular pentagon is the plan that
-    survives and the outline.
-
+    The seat of the pontifex maximus, Caesar's office from 63 BCE. Burned and
+    restored in 148 BCE, when one of its two laurels came through the fire unharmed,
+    and again in 36 BCE by Cn. Domitius Calvinus, whose irregular pentagon is the
+    plan that survives and the outline.
 - id: basilica-aemilia
   kind: basilica
   within: roma
@@ -570,6 +1043,295 @@
     - { value: under construction, from: 55 BCE, to: 35 BCE }
     - { value: standing, from: 34 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Its front stood 3 m behind the later one.
+      guessed: >-
+        Its size, and the height of its platform.
+      to: 79 BCE
+      sources:
+        - source: zampieri-2017
+          locator: 'Basilica Fulvia – Aemilia (Paulli), p. 259'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            The façade of the building was located 3 m behind that of the Augustan
+            building
+          supports: [known]
+    - part: columns
+      known: >-
+        A colonnade ran along the front of the shops.
+      guessed: >-
+        Drawn as one storey, though one study thinks there were two. Number and
+        height.
+      to: 79 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Fulvia, Basilica Paulli'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
+          quote: >-
+            Eine vor den Tabernae verlaufende Porticus befand sich 3 m weiter
+            nördlich der Porticus des späteren augusteischen Baus
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Fulvia, Basilica Paulli'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
+          quote: >-
+            Diese war wohl ein dreischiffiger und zweigeschossiger Hallenbau
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain Tuscan.
+      to: 79 BCE
+    - part: walls
+      known: >-
+        A row of shops stood between the Forum and the hall.
+      guessed: >-
+        Probably twenty rooms. The hall’s plain walls and their height.
+      to: 79 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Tabernae circa Forum, p. 505'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the tabernae novae were on the north side of the forum, in front of the
+            earliest basilica
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Fulvia, Basilica Paulli'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
+          quote: >-
+            vor dessen Südseite sich mehrere Läden anschlossen
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Basilica Fulvia – Aemilia (Paulli), p. 259'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            The row of the tabernae probably consisted of 20 rooms
+          supports: [guessed]
+    - part: roof
+      known: >-
+        Balconies over the shops, where people watched games in the Forum.
+      guessed: >-
+        Their timber form, and the roof’s shape and tiles.
+      to: 79 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Tabernae circa Forum, p. 505'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Over these tabernae were galleries from which the people witnessed the
+            games in the forum
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Tabernae circa Forum, p. 505'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the tabernae novae were on the north side of the forum, in front of the
+            earliest basilica
+          supports: [known]
+    - part: sculpture
+      known: >-
+        A shield Marius took from the Cimbri, painted with a Gaul, hung here.
+      guessed: >-
+        Which shop and what year. A later writer puts it across the Forum.
+      from: 100 BCE
+      to: 79 BCE
+      sources:
+        - source: cicero-de-oratore
+          locator: '2.266'
+          url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
+          quote: >-
+            demonstravi digito pictum Gallum in Marian scuto Cimbrico sub Novis
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Basilica Fulvia – Aemilia (Paulli), p. 262'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            locates it over the Tabernae Veteres
+          supports: [guessed]
+    - part: base
+      guessed: >-
+        Its size and platform, drawn as before.
+      from: 78 BCE
+      to: 56 BCE
+    - part: columns
+      known: >-
+        A coin shows two storeys of columns.
+      guessed: >-
+        Their number and height. When the upper storey was built.
+      from: 78 BCE
+      to: 56 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 72'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            represents it as a two-storied porticus on which shields are hung
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Tuscan below and Ionic above.
+      from: 78 BCE
+      to: 56 BCE
+    - part: walls
+      known: >-
+        A row of shops stood before the hall.
+      guessed: >-
+        The number of shops, the walls and their height.
+      from: 78 BCE
+      to: 56 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Tabernae circa Forum, p. 505'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the tabernae novae were on the north side of the forum, in front of the
+            earliest basilica
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Drawn tiled, over the shops and hall. Its shape.
+      from: 78 BCE
+      to: 56 BCE
+    - part: sculpture
+      known: >-
+        Portrait shields of Lepidus’s family hung on it. Marius’s painted shield
+        also hung here.
+      guessed: >-
+        Their metal, size and exact places.
+      from: 78 BCE
+      to: 56 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 72'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            decorated the building (here called basilica Aemilia) with engraved
+            shields or portraits of his ancestors
+          supports: [known]
+        - source: grueber-1910
+          locator: 'vol. 1, p. 450, no. 3650'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            the Basilica Aemilia with circular shields attached to the columns
+          supports: [known]
+        - source: cicero-de-oratore
+          locator: '2.266'
+          url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
+          quote: >-
+            demonstravi digito pictum Gallum in Marian scuto Cimbrico sub Novis
+          supports: [known]
+    - part: base
+      known: >-
+        Rebuilt as deep as before, but shorter from end to end.
+      guessed: >-
+        Its exact size and its steps.
+      from: 55 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Basilica Paulli'
+          url: https://www.digitalaugustanrome.org/records/basilica-paulli/
+          quote: >-
+            maintained the axis of the Basilica Fulvia and its dimensions to the S
+            toward the Forum and to the N toward the *Macellum, while shortening its
+            extension along its E–W axis
+          supports: [known]
+    - part: columns
+      known: >-
+        Big piers with half-columns, joined by arches, carried the front.
+      guessed: >-
+        Fifteen arches, as counted in the later building.
+      from: 55 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Fulvia, Basilica Paulli'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
+          quote: >-
+            Wichtigste Neuerung schon in der caesarischen Phase waren große Pfeiler,
+            denen Halbsäulen vorgelagert waren
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Fulvia, Basilica Paulli'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
+          quote: >-
+            Diese so entstandenen, mit Bögen verbundenen Arkaden mussten einen
+            Obergarden tragen
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the main arcade, which had fifteen arches
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Doric below and Ionic above, after the later front. A newer study says
+        the outer ones were Ionic.
+      from: 55 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 75'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The massive main order was Doric
+          supports: [guessed]
+        - source: zampieri-2017
+          locator: 'Basilica Fulvia – Aemilia (Paulli), p. 262'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            the material of the external columns is unknown, but their capitals were
+            ionic
+          supports: [guessed]
+    - part: walls
+      known: >-
+        Shops before the hall, rebuilt in red tufa about this time.
+      guessed: >-
+        Twelve rooms, three doors and the windows, after the later building.
+      from: 55 BCE
+      sources:
+        - source: zampieri-2017
+          locator: 'Basilica Fulvia – Aemilia (Paulli), p. 260'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            Rebuilding of the southern portico and the tabernae, repeating the plan
+            of the previous phase (during this phase or just before), utilising red
+            Anio tufa
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            In three of them (one in the centre and one near each end) were doors
+            into the nave
+          supports: [guessed]
+    - part: roof
+      known: >-
+        A terrace above the front, for watching events in the Forum.
+      guessed: >-
+        The raised middle roof, as in the later building.
+      from: 55 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Fulvia, Basilica Paulli'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
+          quote: >-
+            Diese so entstandenen, mit Bögen verbundenen Arkaden mussten einen
+            Obergarden tragen
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Fulvia, Basilica Paulli'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
+          quote: >-
+            der als Aussichtsplattform für die Ereignisse auf der Forumsfläche
+            dienen sollte
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It was lighted by a clerestory
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Basilica Aemilia, p. 72'
@@ -673,8 +1435,7 @@
       locator: 'Basilica Fulvia – Aemilia (Paulli), p. 259'
       url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
       quote: >-
-        The row of the tabernae probably consisted of 20 rooms divided between the 10th
-        and the 11th room by a larger passage
+        The row of the tabernae probably consisted of 20 rooms divided between the … room by a larger passage
       supports: []
     - { source: digital-augustan-rome, locator: 'Basilica Paulli' }
     - { source: basilica-aemilia-online, locator: 'project description' }
@@ -682,23 +1443,20 @@
   confidence: certain
   review: draft
   note: >-
-    Built by the censors of 179 BCE as a hall of one storey; "in the early years of the
-    1st century B.C." it was made two-storeyed (Freyberger and Ertel). The consul M.
-    Aemilius Lepidus restored it in 78, hanging shields with his ancestors' portraits on
-    it (Pliny, NH 35.13), and his son's coin shows it two-storeyed with the shields and
-    "ref(ecta)": the map takes the second storey to be his work, an inference (the design
-    shows it from 77; no works are shown in 78, which Platner & Ashby give only as
-    "probably restored it somewhat"). The
-    aedile L. Aemilius Paullus began rebuilding it in 55 BCE, and his son dedicated the
-    work in 34; from then it was often called the basilica Paulli. It burned in 14 BCE
-    and was rebuilt, but Platner & Ashby find little change in its extent and plan, so
-    the surviving outline stands for the whole period. That outline is the hall alone.
-    Before it stood the New Shops, the Tabernae Novae, bankers' shops leased by the
-    state, with a portico and, over them, the balconies from which people watched the
-    games in the Forum; the building of 179 "behind the new bankers' houses" (Livy
-    40.51) and its shops were one complex. A shield Marius took from the Cimbri, a Gaul
-    painted on it with his tongue out, hung there (Cicero, De oratore 2.266).
-
+    Built by the censors of 179 BCE behind the New Shops, the Tabernae Novae,
+    bankers' shops leased by the state; "in the early years of the 1st century B.C."
+    it was made two-storeyed (Freyberger and Ertel). The consul M. Aemilius Lepidus
+    restored it in 78, hanging shields with his ancestors' portraits on it (Pliny,
+    NH 35.13), and his son's coin shows it two-storeyed with the shields and
+    "ref(ecta)": the map takes the second storey to be his work, an inference (the
+    design shows it from 77; no works are shown in 78, which Platner & Ashby give
+    only as "probably restored it somewhat"). The aedile L. Aemilius Paullus began
+    rebuilding it in 55 BCE, and his son dedicated the work in 34; from then it was
+    often called the basilica Paulli. It burned in 14 BCE and was rebuilt, but
+    Platner & Ashby find little change in its extent and plan, so the surviving
+    outline stands for the whole period. That outline is the hall alone. The
+    building of 179 "behind the new bankers' houses" (Livy 40.51) and its shops were
+    one complex.
 - id: basilica-iulia
   kind: basilica
   within: roma
@@ -712,6 +1470,88 @@
     - { value: under construction, from: c. 54 BCE, to: 47 BCE }
     - { value: standing, from: 46 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        On the Forum’s south side, between two streets. Traces of its marble floor
+        survive.
+      guessed: >-
+        Smaller than the later building, whose outline and steps are drawn.
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Iulia, p. 78'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on the south side of the forum, between the vicus Tuscus and the vicus
+            Iugarius
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/basilica-iulia/basilica-sempronia-basilica-iulia
+          quote: >-
+            dass Reste des marmornen Fußbodens der caesarischen Basilica direkt auf
+            dem aus Travertinplatten angelegten Fußboden des Vorgängerbaus auflagen
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/basilica-iulia/basilica-sempronia-basilica-iulia
+          quote: >-
+            Somit ist davon auszugehen, dass die Basilica im Wesentlichen seinen
+            fünfschiffigen Grundriss schon besaß, aber noch in einem kleineren
+            Format ausgeführt wurde
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Two storeys of arches with half-columns, after the later building.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/basilica-iulia/basilica-sempronia-basilica-iulia
+          quote: >-
+            Bisher konnten bis auf ein Pilasterkapitell keine Architekturteile
+            dieser Phase zweifelsfrei zugeordnet werden
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/basilica-iulia/basilica-sempronia-basilica-iulia
+          quote: >-
+            Somit ist davon auszugehen, dass die Basilica im Wesentlichen seinen
+            fünfschiffigen Grundriss schon besaß, aber noch in einem kleineren
+            Format ausgeführt wurde
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Tuscan, after the later building. An older study says Doric.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/basilica-iulia/basilica-sempronia-basilica-iulia
+          quote: >-
+            Heute ist ein Pfeiler der ehemaligen nördlichen Fassade mit einer
+            unkannelierten tuskanischen Säule davor wieder aufgerichtet worden
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Basilica Iulia, p. 80'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on the outer faces of its pillars were engaged columns of the Doric
+            order
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        The raised middle and its windows, after the later building.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/basilica-iulia/basilica-sempronia-basilica-iulia
+          quote: >-
+            Somit ist davon auszugehen, dass die Basilica im Wesentlichen seinen
+            fünfschiffigen Grundriss schon besaß, aber noch in einem kleineren
+            Format ausgeführt wurde
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles, after the later building.
   sources:
     - source: platner-ashby
       locator: 'Basilica Julia, pp. 78–79'
@@ -761,6 +1601,176 @@
     - { value: under construction, from: 54 BCE, to: 47 BCE }
     - { value: standing, from: 46 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: court
+      known: >-
+        The square was paved with slabs of travertine stone.
+      sources:
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 274'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            The square was paved with travertine slabs
+          supports: [known]
+    - part: base
+      known: >-
+        The colonnades stood 1 m above the square, up three marble steps.
+      sources:
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            Their floor was raised 1 m higher than that of the square, to which it
+            was connected through three Luni marble steps
+          supports: [known]
+    - part: columns
+      known: >-
+        Two rows of marble columns on three sides, those in front 6.5 m high and 2 m
+        apart.
+      guessed: >-
+        A second storey above, which is not drawn.
+      to: 30 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Forum Iulium'
+          url: https://www.digitalaugustanrome.org/records/forum-iulium/
+          quote: >-
+            an open square bound on three sides by colonnades
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            they were divided into two naves, 13m wide, by marble columns
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            the columns towards the square had an intercolumnation of 2 m and were
+            6.5 m high
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            the second order, the columns were most probably 4.73 m high
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Two rows of marble columns, those in front 6.5 m high and 2 m apart.
+        Augustus added a double colonnade as an entrance.
+      guessed: >-
+        The year of the addition, and a second storey above, which is not drawn.
+      from: 29 BCE
+      sources:
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            they were divided into two naves, 13m wide, by marble columns
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Forum Iulium'
+          url: https://www.digitalaugustanrome.org/records/forum-iulium/
+          quote: >-
+            This double portico is an Augustan addition which served as a monumental
+            entrance to the open plaza of the forum proper
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            the columns towards the square had an intercolumnation of 2 m and were
+            6.5 m high
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            the second order, the columns were most probably 4.73 m high
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        The columns facing the square were Corinthian.
+      guessed: >-
+        Drawn Corinthian throughout; the middle row was perhaps Ionic.
+      sources:
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 277'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            the columns towards the square were fluted, reeded on their inferior
+            third and had Corinthian capitals
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 277'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            the median columns were fluted and had Ionic capitals
+          supports: [guessed]
+    - part: walls
+      known: >-
+        Stone walls behind the colonnades; on the south-west, shops cut into the
+        hill.
+      guessed: >-
+        Wall heights, the front gateway and the upper windows.
+      sources:
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            The back wall of the porticoes was in opus quadratum of travertine
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            behind the south-western back wall of the portico there were 19
+            tabernae, which were also functional in order to retain the slope of the
+            Capitol hill behind them
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Forum Iulium, p. 227'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            part of the enclosure wall of peperino on the south-west side
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        A single sloping roof over each colonnade, as excavators reconstruct it.
+      sources:
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            The colonnade sustained a single-pitched roof
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        A statue of Caesar on his horse stood in the forum.
+      guessed: >-
+        Where it stood, and its look.
+      sources:
+        - source: platner-ashby
+          locator: 'Forum Iulium, p. 226'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            In the forum Caesar allowed the erection … and he himself dedicated a
+            statue of his horse
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Forum Iulium, p. 226'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on which the dictator was mounted
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 274'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            27 m east of it there was most probably an equestrian statue of Caesar
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Forum Julium, pp. 225–226'
@@ -842,6 +1852,50 @@
     - { value: under construction, from: 48 BCE, to: 47 BCE }
     - { value: standing, from: 46 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of it: a high platform, about 5 m, with stairs at its sides.
+    - part: columns
+      known: >-
+        Set very close together.
+      guessed: >-
+        Eight across, eight down each side and none behind, and their height. An old
+        drawing shows columns all round.
+      sources:
+        - source: vitruvius
+          locator: '3.3.2'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            The pycnostyle is a temple in an intercolumniation of which the
+            thickness of a column and a half can be inserted: for example, the
+            temple of the Divine Caesar, that of Venus in Caesar's forum
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Forum Iulium, p. 226'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            representing a peripteral octostyle structure with very narrow
+            intercolumniations.
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian.
+    - part: walls
+      known: >-
+        The temple was built of solid marble.
+      guessed: >-
+        Their plan, and the curved recess for the statue.
+      sources:
+        - source: platner-ashby
+          locator: 'Forum Iulium, p. 226'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            built of solid marble (Ov. A.A. i. 81)
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: platner-ashby
       locator: 'Forum Julium#Venus_Genetrix, p. 226'
@@ -907,6 +1961,103 @@
     - { value: under construction, from: 44 BCE, to: 30 BCE }
     - { value: standing, from: 29 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Its foundations survive under the later building: about 28 by 25 m.
+      guessed: >-
+        The height of its platform and its steps.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Die Mauerstrukturen des tetrarchischen Curia-Neubaus ruhen auf den
+            Fundamentmauern der caesarisch-augusteischen Curia, so dass deren
+            Grundriss mit den Massen von ca. 28 x 25 m gesichert ist
+          supports: [known]
+    - part: columns
+      guessed: >-
+        Six across the front, from a coin. Some doubt it had them.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Unklar hingegen ist die vorgeblendete Säulenstellung, die auf der
+            Münzprägung vor dem unteren Teil der Curia erscheint
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic. Some doubt it had columns.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Unklar hingegen ist die vorgeblendete Säulenstellung, die auf der
+            Münzprägung vor dem unteren Teil der Curia erscheint
+          supports: [guessed]
+    - part: walls
+      known: >-
+        A coin that probably shows it has a tall front with a door and three
+        windows.
+      guessed: >-
+        Its height.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Dort erscheint die Curia als hochaufragender Bau mit Giebeldach, einer
+            mittig gelegenen Tür und drei Fensteröffnungen in der oberen Hälfte der
+            Fassade
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            unter Berücksichtigung einer Darstellung wohl der Curia Iulia auf einer
+            augusteischen Münzprägung
+          supports: [known]
+    - part: roof
+      known: >-
+        A gable, on a coin that probably shows it.
+      guessed: >-
+        Its tiles.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Dort erscheint die Curia als hochaufragender Bau mit Giebeldach, einer
+            mittig gelegenen Tür und drei Fensteröffnungen in der oberen Hälfte der
+            Fassade
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            unter Berücksichtigung einer Darstellung wohl der Curia Iulia auf einer
+            augusteischen Münzprägung
+          supports: [known]
+    - part: sculpture
+      guessed: >-
+        A Victory on a globe at the roof’s peak, as on a coin.
+      sources:
+        - source: platner-ashby
+          locator: 'Curia Iulia, p. 144'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The statue of Victory standing on a globe which came from Tarentum is
+            shown in the apex of the pediment
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Eine Victoriastatue ließ er im Inneren der Curia aufstellen
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Curia Julia, p. 143'
@@ -1015,8 +2166,7 @@
           supports: [guessed]
     - part: capitals
       guessed: >-
-        Drawn Ionic, as an older study has them. A newer one says probably
-        Corinthian.
+        Drawn Corinthian, as a newer study thinks likely. An older one says Ionic.
       sources:
         - source: platner-ashby
           locator: 'Iulius, Divus, Aedes, p. 288'
@@ -1301,6 +2451,80 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A small court with rows of rooms to its south and west, sharing a wall with
+        the chief priest’s house. Some walls survive.
+      guessed: >-
+        Heights, doors and gateway. Which of two walls was the shared one.
+      sources:
+        - source: platner-ashby
+          locator: 'Atrium Vestae, p. 59'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            They consist of a small court with rows of rooms on the south and west
+            sides, with walls and pavements still visible at some points
+          supports: [known]
+        - source: van-deman-1909
+          locator: 'p. 13'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            On the west it was united to the house of the Vestals by "the common
+            wall" of which we have spoken.
+          supports: [known]
+        - source: van-deman-1909
+          locator: 'p. 12'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            since "the common wall" of which Dion Cassius9 speaks can not be
+            determined definitely
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+    - part: court
+      known: >-
+        A court about 20 m long and 7 or 8 m wide, open towards the temple.
+      guessed: >-
+        Its floor before the first century BCE.
+      to: 81 BCE
+      sources:
+        - source: van-deman-1909
+          locator: 'p. 12'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            The court opened directly from the central area in which the temple12
+            stood and was about 20 meters long and 7 or 8 meters wide.
+          supports: [known]
+    - part: court
+      known: >-
+        A court about 20 m long and 7 or 8 m wide, open towards the temple, paved
+        with white limestone mosaic set with coloured marble.
+      guessed: >-
+        Drawn plain, without the coloured pieces.
+      from: 80 BCE
+      sources:
+        - source: van-deman-1909
+          locator: 'p. 12'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            The court opened directly from the central area in which the temple12
+            stood and was about 20 meters long and 7 or 8 meters wide. It was paved
+            with a mosaic pavement made of a white limestone
+          supports: [known]
+        - source: van-deman-1909
+          locator: 'p. 13'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            bright-colored marble.1 Out of this court
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Atrium Vestae, p. 59'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            that of the court is a lithostroton pavement of the Sullan period
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Atrium Vestae, p. 59'
@@ -1336,13 +2560,11 @@
   confidence: certain
   review: draft
   note: >-
-    The house of the Vestal Virgins, beside the temple of Vesta at the foot of
-    the Palatine. Remains of the republican house, a small court with rooms on
-    two sides, lie just south of the temple, with almost nothing earlier than
-    the second century BCE. Its point is the middle of that house on Van Deman's
-    plan: the ruins seen now are of Nero's and later rebuildings, far larger and
-    laid out on a different orientation.
-
+    The house of the Vestal Virgins, beside the temple of Vesta at the foot of the
+    Palatine. Remains of the republican house lie just south of the temple, with
+    almost nothing earlier than the second century BCE. Its point is the middle of
+    that house on Van Deman's plan: the ruins seen now are of Nero's and later
+    rebuildings, far larger and laid out on a different orientation.
 - id: lacus-iuturnae
   kind: fountain
   within: roma
@@ -1354,6 +2576,64 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Its early tufa paving was lined up with Vesta’s precinct, not with the
+        temple of Castor.
+      guessed: >-
+        A square basin about 10 m across: its size, depth, kerb and water.
+      to: 118 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Lacus Iuturnae, p. 312'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            beneath which is a considerable extent of tufa pavement with a different
+            orientation (that of the precinct of Vesta) belonging to the earlier
+            structure
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Lacus Iuturnae'
+          url: https://www.digitalaugustanrome.org/records/lacus-iuturnae/
+          quote: >-
+            The pre-Augustan phases are normally ascribed to L. Aemilius Paullus
+          supports: [guessed]
+    - part: base
+      known: >-
+        The basin was at some time turned to line up with the temple of Castor.
+      guessed: >-
+        Drawn 7.5 m across and turned in 117 BCE, the usual view. Its depth, kerb
+        and water.
+      from: 117 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Forum Romanum, p. 232'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the lacus Iuturnae, at first orientated with the precinct of Vesta, was
+            afterwards made to conform with this temple
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Lacus Iuturnae'
+          url: https://www.digitalaugustanrome.org/records/lacus-iuturnae/
+          quote: >-
+            The pre-Augustan phases are normally ascribed to L. Aemilius Paullus
+            (after the battle of Pydna in 168 B.C.) and to L. Caecilius Metellus
+          supports: [guessed]
+    - part: sculpture
+      guessed: >-
+        The twins and their horses on a base in the water: probably. When they were
+        set up is unknown.
+      from: 117 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Lacus Iuturnae, p. 312'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            which probably supported marble statues of the Dioscuri with their
+            horses
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Lacus Juturnae, p. 312'
@@ -1389,12 +2669,11 @@
   confidence: certain
   review: draft
   note: >-
-    The spring of Juturna in the south corner of the forum, where Castor and
-    Pollux were said to have watered their horses after Lake Regillus (496 BCE)
-    and again after Pydna (168 BCE); it is shown on coins of about 90 BCE. It is
-    drawn as a point: the basin that survives is mostly imperial, laid over a
-    republican pavement on a different orientation.
-
+    The spring of Juturna in the south corner of the forum, where Castor and Pollux
+    were said to have watered their horses after Lake Regillus (496 BCE) and again
+    after Pydna (168 BCE); it is shown on coins of about 90 BCE. The basin that
+    survives is mostly imperial, laid over a republican pavement on a different
+    orientation.
 - id: carcer
   kind: prison
   within: roma
@@ -1407,6 +2686,90 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        An underground chamber, round and 7 m across.
+      to: 101 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Carcer'
+          url: https://www.digitalaugustanrome.org/records/carcer/
+          quote: >-
+            Underneath is a well-preserved circular chamber (diam. 7 m)
+          supports: [known]
+    - part: walls
+      guessed: >-
+        The block above ground. The upper room that survives was not yet built.
+      to: 101 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Carcer, p. 100'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The upper room is a vaulted trapezoid, the sides varying in length from
+            5 to 3.60 metres. This Frank assigns to about 100 B.c.
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Carcer'
+          url: https://www.digitalaugustanrome.org/records/carcer/
+          quote: >-
+            Around 100 B.C. a flat-arched roof was added and a trapezoidal chamber
+            built above
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Drawn flat. Nothing shows what was there.
+      to: 101 BCE
+    - part: base
+      known: >-
+        A round underground chamber 7 m across, and over it a room of four unequal
+        sides built about 100 BCE.
+      from: 100 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Carcer, p. 100'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The upper room is a vaulted trapezoid, the sides varying in length from
+            5 to 3.60 metres. This Frank assigns to about 100 B.c.
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Carcer'
+          url: https://www.digitalaugustanrome.org/records/carcer/
+          quote: >-
+            Around 100 B.C. a flat-arched roof was added and a trapezoidal chamber
+            built above
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Carcer'
+          url: https://www.digitalaugustanrome.org/records/carcer/
+          quote: >-
+            Underneath is a well-preserved circular chamber (diam. 7 m)
+          supports: [known]
+    - part: walls
+      guessed: >-
+        The block above ground: one study puts both rooms below it. The stone front
+        seen today is later.
+      from: 100 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Carcer'
+          url: https://www.digitalaugustanrome.org/records/carcer/
+          quote: >-
+            Both upper and lower levels stood beneath ground level
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Carcer, p. 100'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            A new facade of travertine was added by C. Vibius Rufinus and M.
+            Cocceius Nerva, consules suffecti, perhaps in 22 A.D.
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Drawn flat. Nothing shows what stood above ground.
+      from: 100 BCE
   sources:
     - source: platner-ashby
       locator: 'Carcer, p. 99'
@@ -1458,6 +2821,88 @@
   from: 44 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A platform about 3.5 m high, curved towards the Forum, with curved steps up
+        from behind.
+      guessed: >-
+        Its width, about 20 m.
+      to: 30 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Rostra Augusti, p. 452'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            that of Caesar, the concrete core of whose rostra, 3.50 metres high, is
+            preserved for a length of over 13 metres
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Rostra: Augustus'
+          url: https://www.digitalaugustanrome.org/records/rostra-augustus/
+          quote: >-
+            a curving façade which faced the Forum and a narrow platform approached
+            from behind by a stair of 7 steps
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Rostra Augusti'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/rostra-augusti/rostra-augusti
+          quote: >-
+            Wie diese war die Tribüne von gebogener Form, mit einer erhöhten
+            Plattform an der zur Forum gewandten Seite, und einer gebogenen
+            Stufenanlage auf der Rückseite.
+          supports: [known]
+    - part: base
+      known: >-
+        A straight-fronted platform was built out from Caesar’s curved one, about 24
+        m wide.
+      guessed: >-
+        The year: probably 29 BCE.
+      from: 29 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Rostra Augusti'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/rostra-augusti/rostra-augusti
+          quote: >-
+            Eine rechteckige Plattform wurde ihr auf ihrer Vorderseite vorgelagert,
+            so dass die Rostra nun mit einem geraden Abschluss endeten.
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Rostra Augusti'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/rostra-augusti/rostra-augusti
+          quote: >-
+            Das genaue Datum für die Einweihung der neuen Rednertribüne ist nicht
+            überliefert. Wahrscheinlich ist aber ihre Einweihung im Kontext der
+            Einweihung anderer bedeutender augusteischer Bauten am Forum im Jahr 29
+            v.Chr.
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Ships’ rams from the old platform, and statues of Sulla and Pompey on
+        horseback, moved here by Caesar.
+      guessed: >-
+        The number of rams, and where the horsemen stood. Octavian’s joined them in 43 BCE.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Rostra Augusti'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/rostra-augusti/rostra-augusti
+          quote: >-
+            Auch die alten Rammsporne von Antium sowie bedeutende Ehrenstatuen, wie
+            die Reiterstatuen Sullas und Pompeius, die auf den alten Rostra standen,
+            ließ Caesar auf der neuen Rednertribüne wieder errichten
+          supports: [known]
+        - source: cassius-dio
+          locator: '43.49.1'
+          url: https://www.gutenberg.org/cache/epub/11607/pg11607.txt
+          quote: >-
+            also the images of Sulla and of Pompey were restored to it
+          supports: [known]
+        - source: velleius
+          locator: '2.61.3'
+          url: https://topostext.org/work/727
+          quote: >-
+            equestrian statue, which is still standing upon the rostra
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Rostra Augusti, p. 452'
@@ -1579,6 +3024,41 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A tufa-paved spot in the open forum.
+      guessed: >-
+        Its outline, about 10 by 9 m, stone top, kerb, well-head and railing.
+        Accounts date these differently.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Lacus Curtius'
+          url: https://www.digitalaugustanrome.org/records/lacus-curtius/
+          quote: >-
+            the middle of tufa (2nd c. B.C.), and the uppermost of travertine (1st
+            c. B.C.; Giuliani and Verduchi).
+          supports: [known, guessed]
+        - source: digitales-forum-romanum
+          locator: 'Lacus Curtius'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/lacus-curtius/lacus-curtius
+          quote: >-
+            Der Lacus Curtius ist ein kleines offenes Heiligtum, das sich direkt auf
+            der freien Forumsfläche befindet.
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Lacus Curtius'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/lacus-curtius/lacus-curtius
+          quote: >-
+            Das Monument wird deutlich verkleinert und verliert einen Teil seiner
+            ehemaligen Fläche
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Lacus Curtius'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/lacus-curtius/lacus-curtius
+          quote: >-
+            Die Datierung dieser Phase schwankt zwischen den Jahren 12 und 9 v. Chr.
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Lacus Curtius, p. 310'
@@ -1628,6 +3108,45 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A small round platform with a lattice railing, as coins of the 40s BCE show
+        it.
+      guessed: >-
+        Its size, drawn 2.4 m across after a round base found there, its height and
+        its earlier look.
+      sources:
+        - source: grueber-1910
+          locator: 'vol. 1, denarii of L. Mussidius Longus'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            A circular platform orna- mented with a trellis- pattern balustrade
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Cloacina, Sacrum'
+          url: https://www.digitalaugustanrome.org/records/cloacina-sacrum/
+          quote: >-
+            depicted on coins of … 42 B.C.
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Two statues of the goddess stood on it, as coins of the 40s BCE show.
+      guessed: >-
+        Their size and pose, and when they were set up.
+      sources:
+        - source: grueber-1910
+          locator: 'vol. 1, denarii of L. Mussidius Longus'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            on it are two draped statues of Venus Cloacina
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Cloacina, Sacrum'
+          url: https://www.digitalaugustanrome.org/records/cloacina-sacrum/
+          quote: >-
+            depicted on coins of … 42 B.C.
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Sacrum Cloacinae, p. 128'
@@ -6439,6 +7958,74 @@
   from: 170 BCE
   to: 55 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        It stood behind the Old Shops, which had balconies over them. Scraps of
+        foundations and stone floor survive.
+      guessed: >-
+        Its size, plan and platform.
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Sempronia, p. 82'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            behind the TABERNAE VETERES
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-sempronia/basilica-sempronia-basilica-iulia
+          quote: >-
+            Von der eigentlichen Basilica des Sempronius Gracchus sind nur geringe
+            Fundamentreste erhalten geblieben
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-sempronia/basilica-sempronia-basilica-iulia
+          quote: >-
+            auf dem aus Travertinplatten angelegten Fußboden des Vorgängerbaus
+            auflagen
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-sempronia/basilica-sempronia-basilica-iulia
+          quote: >-
+            die jedoch kaum eine Rekonstruktion des Grundrisses erlauben
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Tabernae circa Forum, p. 505'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Over these tabernae were galleries from which the people witnessed the
+            games in the forum
+          supports: [known]
+        - source: pliny-nh
+          locator: '35.113'
+          url: https://topostext.org/work/148
+          quote: >-
+            covered the whole of the Maenian Balconies at the place Beneath the Old
+            Shops
+          supports: [known]
+    - part: columns
+      guessed: >-
+        All of them, drawn after the basilica across the Forum.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Sempronia, Basilica Iulia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-sempronia/basilica-sempronia-basilica-iulia
+          quote: >-
+            so diese Fundamente jeweils für eine Säulenstellung überhaupt gedacht
+            waren
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain Tuscan.
+    - part: walls
+      guessed: >-
+        The hall’s walls, and how many shops stood before it.
+    - part: roof
+      guessed: >-
+        The balconies’ form, and the roof’s shape and tiles.
   sources:
     - source: livy
       locator: '44.16.10–11'
@@ -6487,12 +8074,9 @@
   review: draft
   note: >-
     Built by Ti. Sempronius Gracchus as censor in 169 BCE behind the Tabernae
-    Veteres, on the site where Caesar began the Basilica Julia about 54 BCE. Its form
-    and size are not known; it is drawn a little smaller than the Julia, on the pattern
-    of the Basilica Fulvia across the Forum: a hall of one storey, the Old Shops before
-    it with their balconies. Serapio's painting that "covered the whole" of those
-    balconies (Pliny, NH 35.113, from Varro) is not drawn, its subject and year unknown.
-
+    Veteres, on the site where Caesar began the Basilica Julia about 54 BCE.
+    Serapio's painting that "covered the whole" of the Old Shops' balconies (Pliny,
+    NH 35.113, from Varro) is not drawn, its subject and year unknown.
 - id: rostra-vetera
   kind: rostra
   within: roma
@@ -6503,6 +8087,125 @@
   from: before 133 BCE
   to: 45 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A curved tufa platform with steps, on the south side of the assembly place.
+      guessed: >-
+        Its arched front, drawn after a coin thought to show it. Its size and bench.
+      sources:
+        - source: platner-ashby
+          locator: 'Rostra, p. 451'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Its remains consist (I) of a curved structure of large blocks of Monte
+            Verde tufa, forming two steps
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Rostra, p. 450'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It was situated on the south side of the Comitium in front of the Curia
+            Hostilia
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Rostra, p. 451'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            is held to be represented in a coin of 45 B.c. of Lollius Palikanus
+          supports: [guessed]
+        - source: grueber-1910
+          locator: 'vol. 1, p. 517'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            supported by an arcade
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Ships’ beaks captured in 338 BCE, and statues of famous men.
+      guessed: >-
+        Which statues, how many and where. Some old ones had gone by Cicero’s day.
+      to: 83 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Rostra, p. 450'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It took its name from the beaks of the ships captured from the people of
+            Antium in 338 B.c. with which it was decorated
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Rostra, p. 450'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on it were placed statues of famous men
+          supports: [known]
+        - source: cicero-phil
+          locator: '9.4'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0021:speech=9:section=4
+          quote: >-
+            whose statues were standing in the rostra till within my recollection
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Ships’ beaks captured in 338 BCE, and statues of famous men. Sulla’s gilded
+        statue on horseback stood before it.
+      guessed: >-
+        Which statues, how many and where. Some old ones had gone by Cicero’s day.
+      from: 82 BCE
+      to: 49 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Rostra, p. 450'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It took its name from the beaks of the ships captured from the people of
+            Antium in 338 B.c. with which it was decorated
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Rostra, p. 450'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on it were placed statues of famous men
+          supports: [known]
+        - source: appian
+          locator: 'BC 1.97'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.01.0232:book=1:chapter=11:section=97
+          quote: >-
+            his gilded equestrian statue was erected in front of the rostra
+          supports: [known]
+        - source: cicero-phil
+          locator: '9.4'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0021:speech=9:section=4
+          quote: >-
+            whose statues were standing in the rostra till within my recollection
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Ships’ beaks captured in 338 BCE, and statues of famous men.
+      guessed: >-
+        Which statues, how many and where. Some old ones had gone by Cicero’s day.
+      from: 48 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Rostra, p. 450'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It took its name from the beaks of the ships captured from the people of
+            Antium in 338 B.c. with which it was decorated
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Rostra, p. 450'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on it were placed statues of famous men
+          supports: [known]
+        - source: cicero-phil
+          locator: '9.4'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0021:speech=9:section=4
+          quote: >-
+            whose statues were standing in the rostra till within my recollection
+          supports: [guessed]
   sources:
     - { source: platner-ashby, locator: 'Rostra, pp. 450–451' }
     - { source: digitales-forum-romanum, locator: 'Republikanische Rostra' }
@@ -6554,13 +8257,11 @@
   confidence: probable
   review: draft
   note: >-
-    The speakers' platform between the Comitium and the Forum, hung with the beaks of
-    the ships of Antium from 338 BCE, its curved front of tufa steps shown on the coin
-    of Lollius Palikanus (45 BCE). Caesar moved the rostra to the west end of the Forum
-    in 45/44 BCE, and the old one was given up. Its width is not known.
-    From 82/81 BCE Sulla's gilded equestrian statue stood before it (Appian, BC 1.97;
-    Velleius 2.61.3), until it was taken down in 48 (Dio 42.18).
-
+    The speakers' platform between the Comitium and the Forum, hung with the beaks
+    of the ships of Antium from 338 BCE. Caesar moved the rostra to the west end of
+    the Forum in 45/44 BCE, and the old one was given up. From 82/81 BCE Sulla's
+    gilded equestrian statue stood before it (Appian, BC 1.97; Velleius 2.61.3),
+    until it was taken down in 48 (Dio 42.18).
 - id: comitium
   kind: comitium
   within: roma
@@ -6571,6 +8272,71 @@
   from: before 133 BCE
   to: 45 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of it: the round shape, about 42 m across, and eight steps. Some doubt
+        it was round.
+      to: 81 BCE
+      sources:
+        - source: humm-2005
+          locator: 'ch. 12'
+          url: https://books.openedition.org/efr/1625
+          quote: >-
+            par la suite, le Comitium devint circulaire avec un diamètre d’environ
+            46 m
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Comitium'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/comidium/comidium
+          quote: >-
+            Trotz der Tatsache, dass von der architektonischen Ausgestaltung des
+            Comitiums archäologisch bisher nichts nachgewiesen werden konnte
+          supports: [guessed]
+    - part: court
+      guessed: >-
+        Its floor, drawn plain.
+      to: 81 BCE
+    - part: base
+      guessed: >-
+        The round shape, about 42 m across, and its steps. Some doubt it was round.
+        Sulla’s senate house cut into its north side.
+      from: 80 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Comitium'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/comidium/comidium
+          quote: >-
+            Der neue Curiabau ragte folglich in die alte Comitiumsfläche hinein.
+          supports: [guessed]
+        - source: humm-2005
+          locator: 'ch. 12'
+          url: https://books.openedition.org/efr/1625
+          quote: >-
+            par la suite, le Comitium devint circulaire avec un diamètre d’environ
+            46 m
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Comitium'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/comidium/comidium
+          quote: >-
+            Trotz der Tatsache, dass von der architektonischen Ausgestaltung des
+            Comitiums archäologisch bisher nichts nachgewiesen werden konnte
+          supports: [guessed]
+    - part: court
+      guessed: >-
+        Its floor, drawn plain. Finer paving found by the senate house may be later
+        in date.
+      from: 80 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Comitium, p. 136'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            is a pavement of finely cut and laid travertine slabs immediately in
+            front of the curia, generally attributed to the restoration of Faustus
+            Sulla
+          supports: [guessed]
   sources:
     - { source: platner-ashby, locator: 'Comitium, pp. 134–137' }
     - { source: humm-1999, locator: 'pp. 648–662' }
@@ -6616,17 +8382,16 @@
   confidence: uncertain
   review: draft
   note: >-
-    The inaugurated assembly place in front of the senate house, with the Rostra on its
-    south side facing the Forum. From the late 4th or early 3rd century it was, on the
-    reading most archaeologists follow (Coarelli, Humm), a ring of stepped tufa about 46
-    m across like the comitia of Cosa and Paestum; Carafa (1998) argues it was only ever
-    an irregular open space. In 145 BCE C. Licinius Crassus first turned the people's
-    assemblies to the Forum. Sulla's larger curia of 80 BCE destroyed the ring's north
-    "horns" and the square was repaved; Caesar's new rostra and curia from 44 BCE ended
-    it. Nothing of it stands above the Caesarian level: its site is placed between the
-    old Rostra and the Curia Hostilia, to about 10 m, and drawn about 42 m across so
-    that it fits between them.
-
+    The inaugurated assembly place in front of the senate house, with the Rostra on
+    its south side facing the Forum. From the late 4th or early 3rd century it was,
+    on the reading most archaeologists follow (Coarelli, Humm), a ring of stepped
+    tufa about 46 m across like the comitia of Cosa and Paestum; Carafa (1998)
+    argues it was only ever an irregular open space. In 145 BCE C. Licinius Crassus
+    first turned the people's assemblies to the Forum. Sulla's larger curia of 80
+    BCE destroyed the ring's north "horns" and the square was repaved; Caesar's new
+    rostra and curia from 44 BCE ended it. Nothing of it stands above the Caesarian
+    level: its site is placed between the old Rostra and the Curia Hostilia, to
+    about 10 m.
 - id: curia-hostilia
   kind: curia
   within: roma
@@ -6642,6 +8407,123 @@
     - { value: under construction, from: 51 BCE, to: 46 BCE }
     - { value: standing, from: 45 BCE, to: 45 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        North of the meeting ground, facing south, reached by a flight of steps.
+      guessed: >-
+        Its size and platform height. Never dug.
+      to: 81 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Curia Hostilia, p. 142'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            situated on the north side of the Comitium
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Der Curiabau öffnete sich direkt nach Süden
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Curia Hostilia, p. 143'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It was approached by a flight of steps
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Das Areal, in dem sie standen, liegt unter der heutigen Kirche Santi
+            Luca e Martina und ist bislang nicht ausgegraben
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        All of them. Drawn a little smaller than the enlarged house.
+      to: 81 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Auch zur aufgehenden Architektur der Curia Hostilia können nur vage
+            Aussagen getroffen werden
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            eine ungefähre Fläche von ca. 22 x 14m
+          supports: [guessed]
+    - part: roof
+      known: >-
+        It had a tiled roof; a crowd once tore off its tiles.
+      guessed: >-
+        Its shape.
+      to: 81 BCE
+      sources:
+        - source: appian
+          locator: 'BC 1.32'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0232%3Abook%3D1%3Achapter%3D4%3Asection%3D32
+          quote: >-
+            Marius shut them up in the senate-house
+          supports: [known]
+        - source: appian
+          locator: 'BC 1.32'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0232%3Abook%3D1%3Achapter%3D4%3Asection%3D32
+          quote: >-
+            They tore the tiles off the roof and stoned them to death
+          supports: [known]
+    - part: base
+      known: >-
+        Sulla enlarged it, building over the corners of the meeting ground.
+      guessed: >-
+        Its size, about 27 by 18 m, and its platform.
+      from: 80 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Curia Hostilia, p. 143'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            restored by Sulla in 80 s.c. and somewhat enlarged
+          supports: [known]
+        - source: pliny-nh
+          locator: '34.26'
+          url: https://topostext.org/work/148
+          quote: >-
+            in the corners of the Place of Assembly
+          supports: [known]
+        - source: pliny-nh
+          locator: '34.26'
+          url: https://topostext.org/work/148
+          quote: >-
+            these remained until Sulla the dictator made the Senate-house on the
+            site
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            unserem Modell liegt ein Ausmaß von ca. 27 x 18 m zugrunde
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        All of them, and their height, about 15 m.
+      from: 80 BCE
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            Auch diese Rekonstruktion bleibt freilich hypothetisch
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      from: 80 BCE
   sources:
     - { source: platner-ashby, locator: 'Curia Hostilia, pp. 142–143' }
     - { source: digitales-forum-romanum, locator: 'Curia' }
@@ -6697,20 +8579,13 @@
   confidence: uncertain
   review: draft
   note: >-
-    The old senate house on the north side of the Comitium, facing south, enlarged by
-    Sulla in 80 BCE. Burnt at Clodius's funeral in January 52 BCE and rebuilt by Faustus
-    Sulla (Cicero, De finibus 5.2, "hanc novam", in 45), then pulled down in 44 for a
-    temple of Felicitas as Caesar built his own. Unexcavated: its size, about 27 by 18 m
-    and 15 m high, is the Digitales Forum Romanum's hypothesis.
-    Sulla pulled down the old curia and built a larger one forward over the Comitium's
-    north steps, where the statues of Pythagoras and Alcibiades had stood (Pliny, NH
-    34.26): "restored by Sulla in 80 B.C. and somewhat enlarged" (Platner & Ashby).
-    No readable text dates the works, so the enlarged curia simply replaces the old
-    one in 80 (in the design, not the condition). The older curia's size is not
-    known; it is drawn a little smaller and further back, as "somewhat enlarged"
-    implies. In 100 BCE the crowd stripped its roof of tiles to stone Saturninus and
-    Glaucia, shut inside by Marius (Appian, BC 1.32).
-
+    The old senate house on the north side of the Comitium, facing south, enlarged
+    by Sulla in 80 BCE. Burnt at Clodius's funeral in January 52 BCE and rebuilt by
+    Faustus Sulla (Cicero, De finibus 5.2, "hanc novam", in 45), then pulled down in
+    44 for a temple of Felicitas as Caesar built his own. No readable text dates
+    Sulla's works, so the enlarged curia simply replaces the old one in 80 (in the
+    design, not the condition). In 100 BCE the crowd stripped its roof of tiles to
+    stone Saturninus and Glaucia, shut inside by Marius (Appian, BC 1.32).
 - id: basilica-porcia
   kind: basilica
   within: roma
@@ -6723,6 +8598,74 @@
     - { value: standing, from: 184 BCE, to: 53 BCE }
     - { value: burnt, from: 52 BCE, to: 52 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        It stood just west of the Senate house.
+      guessed: >-
+        Its size, about 39 by 17 m, and exact spot. Never dug.
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Porcia, p. 82'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            west of the curia, IN Lautumiis
+          supports: [known]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Porcia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-porcia/basilica-porcia
+          quote: >-
+            einen dreischiffigen und zweigeschossigen Bau von etwa 39 m Länge, 17 m
+            Breite und 16 m Höhe vor
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Two storeys of them. All we are told is that one stood in the tribunes’ way.
+      sources:
+        - source: plutarch
+          locator: 'Cato the Younger 5.1'
+          url: https://www.gutenberg.org/cache/epub/674/pg674.txt
+          quote: >-
+            because one of the pillars was thought to interfere with the convenience
+            of their seats
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Basilica Porcia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-porcia/basilica-porcia
+          quote: >-
+            einen dreischiffigen und zweigeschossigen Bau von etwa 39 m Länge, 17 m
+            Breite und 16 m Höhe vor
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain Tuscan.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Porcia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-porcia/basilica-porcia
+          quote: >-
+            Die vorgeschlagene Rekonstruktion kann immer nur hypothetisch bleiben
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        All of them, and their height.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Porcia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-porcia/basilica-porcia
+          quote: >-
+            Die vorgeschlagene Rekonstruktion kann immer nur hypothetisch bleiben
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Porcia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-porcia/basilica-porcia
+          quote: >-
+            Die vorgeschlagene Rekonstruktion kann immer nur hypothetisch bleiben
+          supports: [guessed]
   sources:
     - { source: livy, locator: '39.44.7' }
     - { source: platner-ashby, locator: 'Basilica Porcia, p. 82' }
@@ -6751,10 +8694,8 @@
   review: draft
   note: >-
     Cato's basilica of 184 BCE "in Lautumiis", just west of the curia, the first in
-    Rome; burnt with the curia in 52 BCE and not rebuilt. Unexcavated: its form,
-    three aisles and two storeys of about 39 by 17 m, is the Digitales Forum
-    Romanum's hypothesis, and its site here, north of the Carcer, conjectural.
-
+    Rome; burnt with the curia in 52 BCE and not rebuilt. Unexcavated; its site
+    here, north of the Carcer, is conjectural.
 - id: domus-publica
   kind: house
   within: roma
@@ -6764,6 +8705,80 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        It met the Vestals’ house at a wall the two shared.
+      sources:
+        - source: van-deman-1909
+          locator: 'p. 13'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            On the west it was united to the house of the Vestals by "the common
+            wall" of which we have spoken.
+          supports: [known]
+    - part: walls
+      guessed: >-
+        The plan of its rooms, how far east it ran, and the shops along the Sacred
+        Way, which have no date.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Domus Publica'
+          url: https://www.digitalaugustanrome.org/records/domus-publica/
+          quote: >-
+            opening onto the Sacra Via separated the residence from the street
+            itself (Carettoni 349). A vestibule nestled between two of these shops
+            provided access
+          supports: [guessed]
+        - source: van-deman-1909
+          locator: 'p. 13'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            On the east it may have extended to the precinct which inclosed the
+            ancient altar destroyed later by Nero. It is more probable, however,
+            that the group of rooms about the court on the east9 belonged to another
+            house.
+          supports: [guessed]
+        - source: van-deman-1909
+          locator: 'p. 13'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            The general plan of the Domus can not be determined. In the center of
+            the earlier building was an open court,11 of which there remain the
+            bases of two columns and a gutter of travertine
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape, its height and its tiles.
+    - part: court
+      known: >-
+        An open court in the middle, with a gutter of travertine.
+      guessed: >-
+        Its size, and the smaller court to the west.
+      sources:
+        - source: van-deman-1909
+          locator: 'p. 13'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            The general plan of the Domus can not be determined. In the center of
+            the earlier building was an open court,11 of which there remain the
+            bases of two columns and a gutter of travertine
+          supports: [known]
+    - part: columns
+      guessed: >-
+        A walk of columns all round the court. Only two column bases remain.
+      sources:
+        - source: van-deman-1909
+          locator: 'p. 13'
+          url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+          quote: >-
+            The general plan of the Domus can not be determined. In the center of
+            the earlier building was an open court,11 of which there remain the
+            bases of two columns and a gutter of travertine
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain Tuscan. Nothing shows their kind.
   sources:
     - { source: platner-ashby, locator: 'Atrium Vestae, pp. 58–59' }
     - { source: suetonius-iul, locator: '46' }
@@ -6809,7 +8824,7 @@
       locator: 'Domus Publica'
       url: 'https://www.digitalaugustanrome.org/records/domus-publica/'
       quote: >-
-        A wall of Republican date divided the domus from the Atrium Vestae and formed its
+        A wall of Republican date divided the … from the Atrium Vestae and formed its
         W boundary
       supports: [location]
     - source: van-deman-1909
@@ -6822,14 +8837,11 @@
   confidence: probable
   review: draft
   note: >-
-    The house of the pontifex maximus beside the Vestals', "larger than the house of
-    the Vestals", between the Sacra Via and the Nova Via; Caesar lived here from 63
-    BCE until his death. Augustus gave it to the Vestals in 12 BCE. It shared a wall
-    with the Vestals' house, with shops before it along the Sacra Via; the rest of its
-    form is conjectural. How far east it ran is disputed: the rooms further along the
-    street that OpenStreetMap maps as the Domus Publica (relation 13402598) Van Deman
-    thought "more probable" to be another house's (1909, p. 13).
-
+    The house of the pontifex maximus beside the Vestals', between the Sacra Via and
+    the Nova Via; Caesar lived here from 63 BCE until his death. Augustus gave it to
+    the Vestals in 12 BCE. How far east it ran is disputed: the rooms further along
+    the street that OpenStreetMap maps as the Domus Publica (relation 13402598) Van
+    Deman thought "more probable" to be another house's (1909, p. 13).
 - id: fornix-fabianus
   kind: arch
   within: roma
@@ -6844,6 +8856,38 @@
     - { value: under construction, from: 57 BCE, to: 57 BCE, kept: footings }
     - { value: standing, from: 56 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        An arch over the Sacred Way at the east end of the Forum.
+      sources:
+        - source: platner-ashby
+          locator: 'Fornix Fabianus, p. 211'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            an honorary arch erected on or over the Sacra via at the east end of the
+            forum
+          supports: [known]
+    - part: walls
+      guessed: >-
+        Its size, its stone and its one opening, drawn 4 m wide.
+      sources:
+        - source: platner-ashby
+          locator: 'Fornix Fabianus, p. 211'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It was therefore believed that the arch was single, 3.945 metres in
+            diameter
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Fornix Fabianus, p. 211'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            These really belong to the portico of the Domus AUREA
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        The plain top over the arch.
   sources:
     - { source: platner-ashby, locator: 'Fornix Fabianus, pp. 211–212' }
     - { source: broughton-mrr, locator: 'Q. Fabius Maximus, curule aedile, 57 BCE' }
@@ -6886,14 +8930,11 @@
   review: draft
   note: >-
     Q. Fabius Allobrogicus's arch of 121 BCE over the Sacra Via at the east entrance
-    of the Forum, north of the Regia, restored by his grandson in 57/56 BCE. A single
-    arch; its size is not known. The restoration is his grandson's as curule aedile
-    ("restituit", CIL VI 1303), which Broughton puts in 57, so it is shown rebuilt
-    then on the old arch's footings: its tufa foundations were found north of the
-    Temple of Caesar (Van Deman, in P&A p. 212); what else was kept is not known.
-
-# --- the Capitol and the Palatine, further --------------------------------------
-
+    of the Forum, north of the Regia, restored by his grandson in 57/56 BCE. The
+    restoration is his grandson's as curule aedile ("restituit", CIL VI 1303), which
+    Broughton puts in 57, so it is shown rebuilt then on the old arch's footings:
+    its tufa foundations were found north of the Temple of Caesar (Van Deman, in P&A
+    p. 212); what else was kept is not known.
 - id: fornix-scipionis
   kind: arch
   within: roma

@@ -679,14 +679,15 @@ general allows. That realism must not pass for knowledge of any one house, so
 everything in the model carries how it is known (`evidence.ts`), and the legend and
 the inspector say it:
 
-- **Known form.** It stood, and its plan is known from remains, texts, coins or the
-  Marble Plan. Its size or its height may still be inferred, as its design's note says.
-  The city wall, the aqueducts, the Forum's square and the streets of sure line are
-  with these.
-- **Form guessed.** It stood, but no source gives its form, and it is drawn as a likely
-  one of its kind (`guessed` in `designs.ts`). This follows the year: the Temple of
-  Concord is a guess until Opimius's rebuilding of 121 BCE. The streets of less certain
-  line are with these, and the recorded gardens and groves, whose planting is inferred.
+- **Known form.** It stood, and remains, texts, coins or the Marble Plan show its plan and
+  something of what rose on it. Its size or its height may still be inferred, as its
+  design's note says. The city wall, the aqueducts, the Forum's square and the streets of
+  sure line are with these.
+- **Form guessed.** It stood, but no source gives its form, or no more than its
+  foundations are known, as with the Temple of Concord; it is drawn as a likely one of its
+  kind (`guessed` in `designs.ts`). This follows the year: the Temple of Portunus is a
+  guess until its rebuilding. The streets of less certain line are with these, and the
+  recorded gardens and groves, whose planting is inferred.
 - **Generated.** On no record: the houses, the main streets and lanes between the known
   ones, the tombs along the roads, the fields.
 

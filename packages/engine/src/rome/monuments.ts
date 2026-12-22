@@ -3382,8 +3382,8 @@ const courtHouse: Build<Design & CourtHouse> = (F, d, w, l, face) => {
 
 /**
  * The speakers' platform, its front hung with the bronze beaks of captured ships and
- * statues on it: Caesar's a straight podium with a balustrade round its top and steps
- * behind, the old one a stretch of the Comitium's ring, its front an arcade with a beak
+ * statues on it: Caesar's bowed out towards the Forum with curved steps behind, until a
+ * straight podium with a balustrade was set before it; the old one a stretch of the Comitium's ring, its front an arcade with a beak
  * on each pier, open at the back to the ring's top step.
  */
 interface Rostra {
@@ -3392,6 +3392,10 @@ interface Rostra {
   beaks: number
   /** Its back a hemicycle of steps (Caesar's), or a plain flight. */
   curved?: boolean
+  /** The radius its front bows out on, metres, its steps behind on the same centre (Caesar's). */
+  bow?: number
+  /** Statues of men on horseback on it, the first two at its ends. */
+  riders?: number
   /** Its front bent round a centre this far behind its middle, metres (the old one's). */
   arc?: number
   statues?: number
@@ -3413,6 +3417,7 @@ const statueRow = (F: Frame, at: Pt[], z: number, base: THREE.Color) => {
 
 const rostra: Build<Design & Rostra> = (F, d, w, l, face) => {
   if (d.arc) return arcRostra(F, d, d.arc, w, l)
+  if (d.bow) return bowedRostra(F, d, d.bow, w, l, face)
   F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, d.h, face)
   F.box(-w / 2 - 0.2, w / 2 + 0.2, -l / 2 - 0.2, l / 2 + 0.2, d.h - 0.4, d.h, face)
   F.box(-w / 2 - 0.15, w / 2 + 0.15, -l / 2, l / 2 + 0.15, -F.deep, 0.4, face)
@@ -3443,13 +3448,63 @@ const rostra: Build<Design & Rostra> = (F, d, w, l, face) => {
   const n = d.statues ?? 0
   statueRow(
     F,
-    Array.from({ length: n }, (_, k): Pt => [
-      -w / 2 + 2 + ((w - 4) * k) / Math.max(1, n - 1),
-      0,
-    ]),
+    Array.from({ length: n }, (_, k): Pt => [((k + 1) / (n + 1) - 0.5) * w, -l / 4]),
     d.h,
     face,
   )
+  for (let k = 0; k < (d.riders ?? 0); k++)
+    mounted(F.sub([-w / 2 + 2.2, w / 2 - 2.2, -w / 4][k], 0), d.h, face)
+}
+
+/** A gilded man on horseback on a base standing on `z`, facing the front. */
+function mounted(S: Frame, z: number, base: THREE.Color) {
+  S.box(-0.85, 0.85, -1.5, 1.5, z, z + 0.25, base)
+  S.box(-0.7, 0.7, -1.35, 1.35, z + 0.25, z + 1.1, base)
+  S.box(-0.85, 0.85, -1.5, 1.5, z + 1.1, z + 1.28, base)
+  rider(S, z + 1.28, 1.65, PART.gilt)
+}
+
+/** Caesar's Rostra: `w` along the chord of its front, which bows out on a radius of `bow`. */
+function bowedRostra(
+  F: Frame,
+  d: Design & Rostra,
+  bow: number,
+  w: number,
+  l: number,
+  face: THREE.Color,
+) {
+  const c = l / 2 - bow
+  const half = Math.asin(w / 2 / bow)
+  const [a0, a1] = [Math.PI / 2 - half, Math.PI / 2 + half]
+  const sides = 20
+  const steps = 7
+  const back = bow - l + steps * 0.4
+  F.ring(0, c, back, bow, -F.deep, d.h, sides, face, face, a0, a1)
+  F.ring(0, c, bow - 0.3, bow + 0.15, -F.deep, 0.4, sides, face, face, a0, a1)
+  F.ring(0, c, bow - 0.4, bow + 0.2, d.h - 0.35, d.h + 0.02, sides, face, face, a0, a1)
+  for (let k = 1; k < steps; k++)
+    F.ring(
+      0,
+      c,
+      back - k * 0.4,
+      back - (k - 1) * 0.4,
+      -F.deep,
+      d.h * (1 - k / steps),
+      sides,
+      face,
+      face,
+      a0,
+      a1,
+    )
+  for (let k = 0; k < d.beaks; k++) {
+    const a = -half + ((k + 0.5) * 2 * half) / d.beaks
+    beak(F.sub(0, c, a), 0, bow - 0.02, d.h * 0.5, 1.1, PART.bronze)
+  }
+  // Clear of the speaker in the middle.
+  for (let k = 0; k < (d.riders ?? 0); k++) {
+    const a = [-half + 1.6 / bow, half - 1.6 / bow, -half * 0.45][k]
+    mounted(F.sub(0, c, a).sub(0, bow - 2.1), d.h, face)
+  }
 }
 
 /** The old Rostra: `w` along the chord of its front, `l` deep, its arc's centre `arc` behind its middle. */
@@ -3901,7 +3956,7 @@ const regia: Build<Design & Regia> = (F, d, _w, _l, face) => {
     -0.3,
     0.14,
     C.tufa,
-    d.fine ? C.travertine : C.tufa,
+    d.fine ? STONE.marble.shade : C.tufa,
   )
   for (let i = 0; i + 1 < line.length; i++) {
     const [p, q] = [line[i], line[i + 1]]

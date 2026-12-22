@@ -28,6 +28,7 @@ import {
 } from '@roma-cognita/schema'
 import { contains as geometryContains, overlapArea, ringProblems } from './geo.ts'
 import type { Dataset, Issue } from './load.ts'
+import { DESIGNS } from './rome/designs.ts'
 import { namesSeveral, passageUrl } from './passages/passage.ts'
 import { WORKS } from './passages/works.ts'
 import { checkQuote } from './quotes.ts'
@@ -245,8 +246,10 @@ export function checkDataset(ds: Dataset): Issue[] {
       for (const part of new Set(now.map((f) => f.part)))
         if (now.filter((f) => f.part === part).length > 1)
           error('form-twice', p, `${part}: said twice of the same year`)
-      // Every temple is drawn with these, so each is known or it is guessed.
-      const drawn = p.kind === 'temple' ? TEMPLE_PARTS : []
+      // Each is drawn, so it is known or it is guessed. The Regia is a temple by kind
+      // and a house by its shape.
+      const model = DESIGNS[p.id]?.model ?? p.kind
+      const drawn = model === 'temple' || model === 'tholos' ? TEMPLE_PARTS : []
       for (const part of drawn)
         if (!now.some((f) => f.part === part))
           error('form-part-missing', p, `${part}: drawn, but not said how it is known`)
