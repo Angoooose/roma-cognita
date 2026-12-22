@@ -179,9 +179,10 @@ type Build<T = Design> = (
 
 /**
  * A basilica: a hall on a stepped platform, its nave raised over the aisles as a
- * clerestory under its own roof. Its outside is an arcade of `storeys` round all
- * four sides (the Julia), or a portico of shops along its front only with plain walls
- * elsewhere (the Aemilia).
+ * clerestory under its own roof. Its outside is an arcade of `storeys` round all four
+ * sides (the Julia); or along its front only, with plain walls elsewhere (the Porcia);
+ * or, with `tabernae`, before a row of shops along its front (the Aemilia, the
+ * Sempronia).
  */
 interface Basilica {
   storeys: Storey[]
@@ -189,12 +190,35 @@ interface Basilica {
   /** The nave's width and length, and the height of its roof's eaves. */
   nave: [number, number]
   naveH: number
-  /** Where the arcade runs: all four sides, or only the front. */
-  arcade: 'all' | 'front'
+  /** The height of the hall's outer walls, where they rise over the storeys before it. */
+  hallH?: number
   /** The platform's height, its steps along the front. */
   platform?: number
-  /** How deep the gallery behind the front arcade is. */
+  /** How deep the gallery behind the arcade is. */
   depth?: number
+  /** The arcade runs along the front only, plain walls round the rest. */
+  arcade?: 'front'
+  tabernae?: Tabernae
+  /** Clerestory windows in pairs, a pilaster between one pair and the next. */
+  paired?: boolean
+}
+
+/** The row of shops before a basilica, and what is over and on it. */
+interface Tabernae {
+  /** How many shops, and how deep the row is, from its front to the hall. */
+  n: number
+  depth: number
+  /** The bays that are ways through to the hall, counted from the left. */
+  passages: number[]
+  /**
+   * What covers the row and its portico: timber balconies standing out beyond the
+   * columns, with a railing (the maeniana); a terrace behind a stone parapet; or tiles.
+   */
+  top: 'maeniana' | 'terrace' | 'tiles'
+  /** Portrait shields on the columns, between the storeys. */
+  shields?: boolean
+  /** The bay with a painted shield hung over it for a sign. */
+  sign?: number
 }
 
 /** While it is being built (works.ts): which flank its crane stands on. */
@@ -242,6 +266,271 @@ function base(
   faced()
 }
 
+/** A cornice round a rectangle's walls, its top at `z`, two courses standing out in turn. */
+function cornice(F: Frame, [u0, u1, v0, v1]: Rect, z: number, col: THREE.Color) {
+  for (const [o, a, b] of [
+    [0.18, 0.55, 0.28],
+    [0.42, 0.28, 0],
+  ])
+    F.box(u0 - o, u1 + o, v0 - o, v1 + o, z - a, z - b, col, null, true)
+}
+
+/** An opening in a wall whose face is v = 0: its dark, and the frame standing out round it. */
+function frame(
+  L: Frame,
+  u: number,
+  w: number,
+  z0: number,
+  z1: number,
+  col: THREE.Color,
+  door = false,
+) {
+  const [a, b] = [u - w / 2, u + w / 2]
+  L.quad([a, 0.03, z0], [b, 0.03, z0], [b, 0.03, z1], [a, 0.03, z1], PART.dark)
+  L.box(a - 0.18, a, 0, 0.12, z0, z1, col)
+  L.box(b, b + 0.18, 0, 0.12, z0, z1, col)
+  L.box(a - 0.26, b + 0.26, 0, 0.18, z1, z1 + 0.24, col, col, true)
+  if (!door) L.box(a - 0.26, b + 0.26, 0, 0.2, z0 - 0.16, z0, col, col, true)
+}
+
+/** A round shield hung on a wall whose face is v: its rim, its bowl, a head in relief. */
+function shield(F: Frame, u: number, v: number, z: number, r: number) {
+  const sides = 14
+  const at = (k: number, rr: number, dv: number) => {
+    const a = (Math.PI * 2 * k) / sides
+    return [u + Math.cos(a) * rr, v + dv, z + Math.sin(a) * rr]
+  }
+  for (let k = 0; k < sides; k++) {
+    F.quad(at(k, r, 0), at(k + 1, r, 0), at(k + 1, r, 0.12), at(k, r, 0.12), PART.shield)
+    F.quad(
+      at(k, r, 0.12),
+      at(k + 1, r, 0.12),
+      at(k + 1, r * 0.84, 0.12),
+      at(k, r * 0.84, 0.12),
+      PART.shield,
+    )
+    F.quad(
+      at(k, r * 0.84, 0.12),
+      at(k + 1, r * 0.84, 0.12),
+      at(k + 1, r * 0.78, 0.05),
+      at(k, r * 0.78, 0.05),
+      PART.bronze,
+    )
+    F.tri(at(k, r * 0.78, 0.05), at(k + 1, r * 0.78, 0.05), [u, v + 0.2, z], PART.shield)
+  }
+  // The portrait: a head and shoulders.
+  F.box(u - r * 0.2, u + r * 0.2, v + 0.1, v + 0.3, z - r * 0.1, z + r * 0.45, PART.silver)
+  F.box(
+    u - r * 0.42,
+    u + r * 0.42,
+    v + 0.05,
+    v + 0.24,
+    z - r * 0.5,
+    z - r * 0.1,
+    PART.silver,
+  )
+}
+
+/** How a part of the row of shops is dated while it is being built. */
+interface RowStages {
+  storey: (i: number, z: number, top: number) => void
+  centering?: (i: number, z: number, top: number, centering: boolean) => void
+  roof: () => void
+  finish: () => void
+}
+
+/**
+ * The shops before a basilica, from its hall (`hall`) out to the front of their
+ * portico: rooms between cross-walls, each open to its full width under a beam, a
+ * table standing in it; in the upper storey, where there is one, a door from each room
+ * over them onto the gallery; and over all their balconies, terrace or tiles.
+ */
+function tabernae(
+  F: Frame,
+  d: Basilica,
+  R: Tabernae,
+  w: number,
+  l: number,
+  P: number,
+  depth: number,
+  hall: number,
+  face: THREE.Color,
+  shade: THREE.Color,
+  at: RowStages,
+) {
+  const bays = R.n + R.passages.length
+  const B = w / bays
+  const vS = l / 2 - depth
+  const S = F.sub(0, vS)
+  const [h0, H] = [d.storeys[0].h, d.storeys.reduce((s, st) => s + st.h, 0)]
+  const Sd = F.sub(0, l / 2, Math.PI)
+  Sd.arcade(
+    -w / 2,
+    w / 2,
+    0,
+    depth,
+    P,
+    d.storeys,
+    B,
+    face,
+    shade,
+    at.centering,
+    0,
+    face,
+    false,
+  )
+  at.storey(0, P, P + h0)
+  const wall = 0.45
+  const opening = (through: boolean) => P + Math.min(h0 - 1.2, through ? 4.6 : 3.3)
+  for (let k = 0; k <= bays; k++) {
+    const u = -w / 2 + k * B
+    const [a, b] = [Math.max(u - wall, -w / 2), Math.min(u + wall, w / 2)]
+    F.box(a, b, hall, vS, P, P + h0, shade, null)
+  }
+  for (let k = 0; k < bays; k++) {
+    const through = R.passages.includes(k)
+    const [a, b] = [-w / 2 + k * B + wall, -w / 2 + (k + 1) * B - wall]
+    const open = opening(through)
+    const inside = through ? hall - vS + 0.05 : -3
+    F.box(a, b, vS - 0.6, vS, open + 0.3, P + h0, shade, null, true)
+    S.quad(
+      [a, inside, P],
+      [b, inside, P],
+      [b, inside, P + h0],
+      [a, inside, P + h0],
+      PART.dark,
+    )
+  }
+  // The beams over them and the tables in them, once the walls are up.
+  at.finish()
+  for (let k = 0; k < bays; k++) {
+    const through = R.passages.includes(k)
+    const [a, b] = [-w / 2 + k * B + wall, -w / 2 + (k + 1) * B - wall]
+    const open = opening(through)
+    F.box(
+      a - 0.15,
+      b + 0.15,
+      vS - 0.62,
+      vS + 0.06,
+      open,
+      open + 0.3,
+      PART.timber,
+      PART.timber,
+      true,
+    )
+    if (through) continue
+    // The table, to one side or the other.
+    const left = (k * 7) % 3 !== 0
+    const [t0, t1] = left ? [a + 0.1, a + (b - a) * 0.55] : [b - (b - a) * 0.55, b - 0.1]
+    F.box(t0, t1, vS - 1, vS - 0.35, P, P + 0.95, C.counter[k % C.counter.length])
+  }
+  if (R.sign !== undefined) {
+    // A long Cimbric shield, painted, over a shop.
+    const u = -w / 2 + (R.sign + 0.5) * B
+    const z = opening(false) + 1.05
+    S.box(u - 0.38, u + 0.38, 0, 0.1, z - 0.45, z + 0.45, PART.brick)
+    S.box(u - 0.26, u + 0.26, 0, 0.1, z - 0.7, z + 0.7, PART.brick)
+    S.box(u - 0.16, u + 0.16, 0.1, 0.16, z - 0.22, z + 0.22, PART.silver)
+  }
+  // The rooms over the shops, their doors on the gallery.
+  if (d.storeys.length > 1) {
+    const [z0, z1] = [P + h0, P + H]
+    at.storey(1, z0, z1)
+    F.box(-w / 2, w / 2, hall, vS, z0, z1, shade, null)
+    at.finish()
+    for (let k = 0; k < bays; k++)
+      frame(S, -w / 2 + (k + 0.5) * B, 1.2, z0, z0 + 2.3, face, true)
+  }
+  const top = P + H
+  at.roof()
+  if (R.top === 'tiles') {
+    // A lean-to from the hall's wall down over the rooms and the gallery.
+    const [u0, u1] = [-w / 2 - 0.5, w / 2 + 0.5]
+    const [e, hi] = [l / 2 + 0.5, top + 0.1 + (l / 2 + 0.5 - hall) * 0.2]
+    const run = Math.hypot(e - hall, hi - top)
+    const look = F.b.look
+    F.b.look = SKIN.roof * 10 + 0.4 * 0.9
+    F.skinQuad(
+      [u1, e, top + 0.1, 0, run, run],
+      [u0, e, top + 0.1, u1 - u0, run, run],
+      [u0, hall, hi, u1 - u0, 0, run],
+      [u1, hall, hi, 0, 0, run],
+      C.roofTemple,
+    )
+    F.b.look = look
+    for (const u of [-w / 2, w / 2])
+      F.tri([u, hall, top], [u, l / 2, top], [u, hall, hi - 0.1], shade)
+  } else {
+    F.box(-w / 2, w / 2, hall, l / 2, top - 0.2, top + 0.3, C.terrace)
+  }
+  at.finish()
+  const rail = (a: number, b: number, v: number, z: number, h: number) => {
+    const m = Math.max(1, Math.round((b - a) / (B / 2)))
+    for (let k = 0; k <= m; k++) {
+      const u = a + ((b - a) * k) / m
+      F.box(u - 0.07, u + 0.07, v - 0.07, v + 0.07, z, z + h, C.timber)
+    }
+    for (const t of [0.35, 0.68, 1])
+      F.box(a, b, v - 0.05, v + 0.05, z + h * t - 0.09, z + h * t, C.timber, C.timber, true)
+  }
+  if (R.top === 'maeniana') {
+    // Beams run out over the columns, boarded, with a railing at their ends.
+    const out = l / 2 + 1.5
+    const joists = bays * 3
+    for (let k = 0; k <= joists; k++) {
+      const u = -w / 2 + 0.12 + ((w - 0.24) * k) / joists
+      F.box(u - 0.11, u + 0.11, l / 2 - 0.4, out, top, top + 0.24, C.timber, null, true)
+    }
+    F.box(
+      -w / 2,
+      w / 2,
+      l / 2 - 0.4,
+      out + 0.06,
+      top + 0.24,
+      top + 0.34,
+      PART.wood,
+      PART.wood,
+      true,
+    )
+    rail(-w / 2 + 0.1, w / 2 - 0.1, out - 0.05, top + 0.34, 1.05)
+  } else if (R.top === 'terrace') {
+    // A parapet, a pier over each pier under it.
+    F.box(-w / 2, w / 2, l / 2 - 0.4, l / 2 - 0.05, top + 0.3, top + 1.2, face)
+    F.box(
+      -w / 2 - 0.1,
+      w / 2 + 0.1,
+      l / 2 - 0.5,
+      l / 2 + 0.05,
+      top + 1.2,
+      top + 1.38,
+      face,
+      face,
+      true,
+    )
+    for (let k = 0; k <= bays; k++) {
+      const u = Math.min(Math.max(-w / 2 + k * B, -w / 2 + 0.5), w / 2 - 0.5)
+      F.box(u - 0.5, u + 0.5, l / 2 - 0.55, l / 2 + 0.05, top + 0.3, top + 1.2, face)
+    }
+  }
+  if (R.top !== 'tiles')
+    for (const u of [-w / 2 + 0.2, w / 2 - 0.2])
+      F.box(
+        u - 0.2,
+        u + 0.2,
+        hall,
+        l / 2 - 0.4,
+        top + 0.3,
+        top + 1.2,
+        R.top === 'terrace' ? face : shade,
+      )
+  if (R.shields) {
+    // Low panels between the upper columns, and a shield on the face of each.
+    F.box(-w / 2, w / 2, l / 2 - 0.5, l / 2 - 0.35, P + h0, P + h0 + 0.85, face)
+    for (let k = 0; k <= bays; k++)
+      shield(F, -w / 2 + k * B, l / 2 + 0.28, P + h0 - 0.1, 0.8)
+  }
+}
+
 const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) => {
   const S = BASILICA_WORKS
   const st = staging(F, S)
@@ -273,64 +562,101 @@ const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) 
         else stage(S.walls)
       }
     : undefined
-  const sides: [Frame, number][] = [
-    [F.sub(0, l / 2, Math.PI), w],
-    [F.sub(w / 2, 0, -Math.PI / 2), l],
-    [F.sub(0, -l / 2, 0), w],
-    [F.sub(-w / 2, 0, Math.PI / 2), l],
-  ]
-  sides.forEach(([Sd, len], i) => {
-    if (i === 0 || d.arcade === 'all')
-      Sd.arcade(-len / 2, len / 2, 0, depth, P, d.storeys, d.bay, face, undefined, rising)
-  })
-  // Behind a front-only arcade, the body of the building to the arcade's height.
-  if (d.arcade === 'front') {
-    stage(S.walls, [P, P + H])
-    F.box(-w / 2, w / 2, -l / 2, l / 2 - depth, P, P + H, face, null)
+  const row = d.tabernae
+  // The hall, behind its shops where it has them, and how high its outer walls stand.
+  const back = -l / 2
+  const front = row ? l / 2 - depth - row.depth : l / 2
+  const mid = (back + front) / 2
+  const hallH = d.hallH ?? H
+  if (row || d.arcade === 'front') {
+    const v1 = row ? front : l / 2 - depth
+    stage(S.walls, [P, P + hallH])
+    const look = F.b.look
+    F.b.look = SKIN.courses * 10
+    F.box(-w / 2, w / 2, back, v1, P, P + hallH, face, null)
+    F.b.look = look
+    F.box(-w / 2 - 0.2, w / 2 + 0.2, back - 0.2, v1, P, P + 0.9, face)
     if (W && !kept(S.walls)) {
-      stage(S.walls, [P, P + H], S.walls[1])
-      ringBeds(F, [-w / 2, w / 2, -l / 2, l / 2 - depth], 1.2, P, P + H, face)
+      stage(S.walls, [P, P + hallH], S.walls[1])
+      ringBeds(F, [-w / 2, w / 2, back, v1], 1.2, P, P + hallH, face)
     }
+    stage(S.roof)
+    cornice(F, [-w / 2, w / 2, back, v1], P + hallH + 0.2, face)
+  }
+  if (row)
+    tabernae(F, d, row, w, l, P, depth, front, face, shade, {
+      storey: (i, z, top) => rising?.(i, z, top, false),
+      centering: rising,
+      roof: () => stage(S.roof),
+      finish: () => stage(S.finish),
+    })
+  else {
+    const sides: [Frame, number][] = [
+      [F.sub(0, l / 2, Math.PI), w],
+      [F.sub(w / 2, 0, -Math.PI / 2), l],
+      [F.sub(0, -l / 2, 0), w],
+      [F.sub(-w / 2, 0, Math.PI / 2), l],
+    ]
+    for (const [Sd, len] of d.arcade === 'front' ? sides.slice(0, 1) : sides)
+      Sd.arcade(-len / 2, len / 2, 0, depth, P, d.storeys, d.bay, face, undefined, rising)
   }
   // The nave's clerestory, with its windows, over the aisles.
+  const N = F.sub(0, mid)
   const [nw, nl] = d.nave
   const along = w >= l ? 'u' : 'v'
   const [hu, hv] = along === 'u' ? [nl / 2, nw / 2] : [nw / 2, nl / 2]
-  stage(S.upper, [P + H, P + d.naveH])
-  F.box(-hu, hu, -hv, hv, P + H, P + d.naveH, shade, null)
+  const eaves = P + d.naveH
+  stage(S.upper, [P + hallH, eaves])
+  N.box(-hu, hu, -hv, hv, P + hallH, eaves, shade, null)
   if (W && !kept(S.upper)) {
-    stage(S.upper, [P + H, P + d.naveH], S.upper[1])
-    ringBeds(F, [-hu, hu, -hv, hv], 1, P + H, P + d.naveH, shade)
-    stage(S.upper, [P + H, P + d.naveH])
+    stage(S.upper, [P + hallH, eaves], S.upper[1])
+    ringBeds(N, [-hu, hu, -hv, hv], 1, P + hallH, eaves, shade)
+    stage(S.upper, [P + hallH, eaves])
   }
-  // The windows down its long sides: `s` along the nave, `t` across it.
-  const at = (s: number, t: number, z: number): [number, number, number] =>
-    along === 'u' ? [s, t, z] : [t, s, z]
+  // The windows down its long sides, each set in a frame standing out from the wall,
+  // worked once the wall is up.
+  stage(S.roof)
   const nwin = Math.max(3, Math.round(nl / 5))
-  for (let k = 0; k < nwin; k++) {
-    const s = -nl / 2 + ((k + 0.5) * nl) / nwin
-    for (const t of [-nw / 2 - 0.03, nw / 2 + 0.03])
-      F.quad(
-        at(s - 0.9, t, P + d.naveH - 3.4),
-        at(s + 0.9, t, P + d.naveH - 3.4),
-        at(s + 0.9, t, P + d.naveH - 1),
-        at(s - 0.9, t, P + d.naveH - 1),
-        PART.dark,
-      )
+  const pitch = nl / nwin
+  // Their sills clear of the aisles' tiles, where those meet the wall.
+  const low = row ? 0.2 : 0.14
+  const tiles = P + hallH + 0.2 + ((Math.min(w, front - back) - nw) / 2 + 0.5) * low
+  const [sill, head] = [Math.max(eaves - 3.2, tiles + 0.35), eaves - 1.1]
+  for (const t of [0, Math.PI]) {
+    const L =
+      along === 'u'
+        ? N.sub(0, Math.cos(t) * hv, t)
+        : N.sub(Math.cos(t) * hu, 0, t + Math.PI / 2)
+    for (let k = 0; k < nwin; k++) {
+      const s = -nl / 2 + (k + 0.5) * pitch
+      const lights = d.paired ? [s - 0.95, s + 0.95] : [s]
+      for (const x of lights) frame(L, x, d.paired ? 1.3 : 1.7, sill, head, face)
+      if (d.paired)
+        L.box(
+          s - pitch / 2 - 0.3,
+          s - pitch / 2 + 0.3,
+          0,
+          0.16,
+          sill - 1,
+          eaves - 0.5,
+          face,
+        )
+    }
+    if (d.paired) L.box(nl / 2 - 0.3, nl / 2, 0, 0.16, sill - 1, eaves - 0.5, face)
   }
+  cornice(N, [-hu, hu, -hv, hv], eaves, face)
   // The aisles' roof, a low hip of tiles over the whole, under the nave; then the
   // nave's gable over its timbers.
-  const aisles = P + H + 0.2
-  stage(S.roof, [aisles, aisles + (Math.min(w, l) / 2) * 0.14 + 0.6])
-  F.roof(-w / 2 - 0.3, w / 2 + 0.3, -l / 2 - 0.3, l / 2 + 0.3, aisles, {
+  const aisles = P + hallH + 0.2
+  stage(S.roof, [aisles, aisles + (Math.min(w, front - back) / 2) * low + 0.6])
+  F.roof(-w / 2 - 0.5, w / 2 + 0.5, back - 0.5, front + 0.5, aisles, {
     tiles: C.roofTemple,
-    pitch: 0.14,
+    pitch: low,
     seed: 0.21,
   })
-  const eaves = P + d.naveH
   const ridge = eaves + (along === 'u' ? hv + 0.4 : hu + 0.4) * 0.2
   stage(S.roof, [eaves, ridge + 1])
-  F.roof(-hu - 0.4, hu + 0.4, -hv - 0.4, hv + 0.4, eaves, {
+  N.roof(-hu - 0.5, hu + 0.5, -hv - 0.5, hv + 0.5, eaves, {
     along,
     tiles: C.roofTemple,
     gable: shade,
@@ -339,7 +665,7 @@ const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) 
   })
   if (W && !kept(S.roof)) {
     stage(S.roof, null, S.finish[0])
-    rafters(F, -hu - 0.4, hu + 0.4, -hv - 0.4, hv + 0.4, eaves, ridge, along)
+    rafters(N, -hu - 0.4, hu + 0.4, -hv - 0.4, hv + 0.4, eaves, ridge, along)
   }
   if (!W) return
   const side = d.works?.crane === 'left' ? -1 : 1
@@ -355,8 +681,8 @@ const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) 
         [-w / 2, w / 2, l / 2 - 1.6, l / 2],
         [-w / 2, -w / 2 + 1.6, -l / 2, l / 2],
         [w / 2 - 1.6, w / 2, -l / 2, l / 2],
-        [-hu, hu, -hv, -hv + 1.4],
-        [-hu, hu, hv - 1.4, hv],
+        [-hu, hu, mid - hv, mid - hv + 1.4],
+        [-hu, hu, mid + hv - 1.4, mid + hv],
       ],
       spoil: [-w / 2 - 1.5, -l / 2 - 1.5],
       scaffolds: [
@@ -370,8 +696,8 @@ const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) 
         },
         {
           // Round the clerestory, standing on the aisles.
-          faces: ringFaces([-hu, hu, -hv, hv], 1, [true, true, true, true]),
-          z0: P + H,
+          faces: ringFaces([-hu, hu, mid - hv, mid + hv], 1, [true, true, true, true]),
+          z0: P + hallH,
           top: P + d.naveH + 1.2,
           share: S.upper,
           end: S.finish[0],
@@ -397,7 +723,7 @@ const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) 
         stone: face,
       },
       ruin: {
-        at: [-hu, hu, -hv, hv],
+        at: [-hu, hu, mid - hv, mid + hv],
         z: kept(S.base) ? P : 0,
         flanks: [
           [-(w / 2 + 2.5), 0],

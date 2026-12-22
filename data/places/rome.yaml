@@ -569,7 +569,70 @@
         reprPoint: [12.486093463312061, 41.89262249081239]
       supports: [location]
     - { source: osm-rome, locator: relation/1766532 }
-    - { source: pliny-nh, locator: '35.13' }
+    - source: platner-ashby
+      locator: 'Basilica Aemilia, p. 74'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html
+      quote: >-
+        The main hall was about 90 metres long and 27 wide
+      supports: []
+    - source: platner-ashby
+      locator: 'Basilica Aemilia, p. 74'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html
+      quote: >-
+        Outside the south-west wall of the nave was a row of small chambers (tabernae)
+      supports: []
+    - source: pliny-nh
+      locator: '35.13'
+      url: https://topostext.org/work/148
+      quote: >-
+        set up portrait-shields not only in the Basilica Aemilia but also in his own
+        home
+      supports: []
+    - source: grueber-1910
+      locator: 'vol. 1, p. 450, nos. 3650–3651'
+      quote: >-
+        Lateral view of the Basilica Aemilia with circular shields attached to the
+        columns.
+      supports: []
+    - { source: babelon-1885, locator: 'vol. 1, p. 129, no. 25 (engraving)' }
+    - source: livy
+      locator: '40.51.5'
+      url: https://www.gutenberg.org/ebooks/44318
+      quote: >-
+        a court of justice behind the new bankers’ houses
+      supports: []
+    - source: platner-ashby
+      locator: 'Tabernae circa Forum, p. 505'
+      quote: >-
+        Over these tabernae were galleries from which the people witnessed the games in
+        the forum, called Maeniana from C. Maenius
+      supports: []
+    - source: vitruvius
+      locator: '5.1.2'
+      url: https://www.gutenberg.org/ebooks/20239
+      quote: >-
+        round about in the colonnades put the bankers' offices; and have balconies on
+        the upper floor properly arranged
+      supports: []
+    - source: smith-antiquities
+      locator: 'Maenianum'
+      quote: >-
+        in order to give more accommodation to the spectators of the gladiatorial
+        combats
+      supports: []
+    - source: cicero-de-oratore
+      locator: '2.266'
+      quote: >-
+        demonstravi digito pictum Gallum in Marian scuto Cimbrico sub Novis
+      supports: []
+    - source: zampieri-2017
+      locator: 'Basilica Fulvia – Aemilia (Paulli), p. 259'
+      url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+      quote: >-
+        The row of the tabernae probably consisted of 20 rooms divided between the 10th
+        and the 11th room by a larger passage
+      supports: []
+    - { source: digital-augustan-rome, locator: 'Basilica Paulli' }
     - { source: basilica-aemilia-online, locator: 'project description' }
     - { source: freyberger-ertel-2016 }
   confidence: certain
@@ -585,7 +648,12 @@
     aedile L. Aemilius Paullus began rebuilding it in 55 BCE, and his son dedicated the
     work in 34; from then it was often called the basilica Paulli. It burned in 14 BCE
     and was rebuilt, but Platner & Ashby find little change in its extent and plan, so
-    the surviving outline stands for the whole period.
+    the surviving outline stands for the whole period. That outline is the hall alone.
+    Before it stood the New Shops, the Tabernae Novae, bankers' shops leased by the
+    state, with a portico and, over them, the balconies from which people watched the
+    games in the Forum; the building of 179 "behind the new bankers' houses" (Livy
+    40.51) and its shops were one complex. A shield Marius took from the Cimbri, a Gaul
+    painted on it with his tongue out, hung there (Cicero, De oratore 2.266).
 
 - id: basilica-iulia
   kind: basilica
@@ -5855,7 +5923,25 @@
   to: 55 BCE
   prominence: 5
   sources:
-    - { source: livy, locator: '44.16.10–11' }
+    - source: livy
+      locator: '44.16.10–11'
+      url: https://www.gutenberg.org/ebooks/44318
+      quote: >-
+        purchased for the public the house of Publius Africanus, behind the old house,
+        near the statue of Vertumnus, with the butchers’ stalls and shops adjoining;
+        where he built the public court-house, afterwards called the Sempronian
+      supports: [location]
+    - source: pliny-nh
+      locator: '35.113'
+      url: https://topostext.org/work/148
+      quote: >-
+        covered the whole of the Maenian Balconies at the place Beneath the Old Shops
+      supports: []
+    - source: platner-ashby
+      locator: 'Tabernae circa Forum, p. 505'
+      quote: >-
+        the veteres on the south side between the vicus Tuscus and the temple of Saturn
+      supports: []
     - { source: digitales-forum-romanum, locator: 'Basilica Sempronia' }
     - source: platner-ashby
       locator: 'Basilica Sempronia, p. 82'
@@ -5885,8 +5971,10 @@
   note: >-
     Built by Ti. Sempronius Gracchus as censor in 169 BCE behind the Tabernae
     Veteres, on the site where Caesar began the Basilica Julia about 54 BCE. Its form
-    and size are not known; it is drawn as a plain basilica a little smaller than
-    the Julia, with the shops in front.
+    and size are not known; it is drawn a little smaller than the Julia, on the pattern
+    of the Basilica Fulvia across the Forum: a hall of one storey, the Old Shops before
+    it with their balconies. Serapio's painting that "covered the whole" of those
+    balconies (Pliny, NH 35.113, from Varro) is not drawn, its subject and year unknown.
 
 - id: rostra-vetera
   kind: rostra

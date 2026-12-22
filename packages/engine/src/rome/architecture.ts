@@ -65,6 +65,9 @@ export const PART = {
   dark: new THREE.Color('#6F6252'),
   gilt: new THREE.Color('#C8A45C'),
   bronze: new THREE.Color('#7E6A4E'),
+  /** A bronze portrait shield, and the silver of its portrait (Pliny, NH 35.4). */
+  shield: new THREE.Color('#B58A4B'),
+  silver: new THREE.Color('#D3CFC4'),
   water: new THREE.Color('#6F93A0'),
   garden: new THREE.Color('#8C9460'),
   earth: new THREE.Color('#A9976F'),
@@ -540,7 +543,8 @@ export class Frame {
    * a vaulted gallery, its back wall in the dark of the building. While it is being
    * built (works.ts), `rising` dates each storey — `i` its index, from z to top — and,
    * with `centering`, the timber centering under its arches. `trim` is the stone of
-   * its entablatures, where it differs from its walls'.
+   * its entablatures, where it differs from its walls'. Without `back`, what stands
+   * behind it is the caller's to draw.
    */
   arcade(
     u0: number,
@@ -555,6 +559,7 @@ export class Frame {
     rising?: (i: number, z: number, top: number, centering: boolean) => void,
     bay0 = 0,
     trim = col,
+    back = true,
   ) {
     const len = u1 - u0
     const n = Math.max(1, Math.round(len / bay))
@@ -568,7 +573,8 @@ export class Frame {
         const d = Math.min(B * 0.3, Frame.diameter(s.h - ent, s.order ?? 'tuscan'))
         for (let k = 0; k <= n; k++)
           this.column(u0 + k * B, v + d * 0.7, d, z, s.h - ent, s.order ?? 'tuscan', col)
-        this.box(u0, u1, v + depth - 0.6, v + depth, z, z + s.h - ent, inner, null)
+        if (back)
+          this.box(u0, u1, v + depth - 0.6, v + depth, z, z + s.h - ent, inner, null)
         this.entablature(
           u0 - d * 0.6,
           u1 + d * 0.6,
@@ -606,13 +612,14 @@ export class Frame {
             rising(i, z, top, false)
           }
           // The back wall and the gallery's vault behind the arches.
-          this.quad(
-            [sa, v + depth, z],
-            [sb, v + depth, z],
-            [sb, v + depth, top - ent],
-            [sa, v + depth, top - ent],
-            inner,
-          )
+          if (back)
+            this.quad(
+              [sa, v + depth, z],
+              [sb, v + depth, z],
+              [sb, v + depth, top - ent],
+              [sa, v + depth, top - ent],
+              inner,
+            )
         } else {
           this.box(sa, sb, v + 0.25, v + depth, z, top - ent, col)
           // A blind arch or a window in the wall.

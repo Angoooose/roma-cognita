@@ -600,6 +600,8 @@
 - id: cicero-de-oratore
   kind: ancient
   citation: Cicero, De Oratore
+  url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
+  edition: the Latin text on The Latin Library (book 2)
 
 # --- Italy and the islands -----------------------------------------------------
 # Beloch was read on the Internet Archive and is cited by
@@ -1297,6 +1299,52 @@
     Bauphasen, Rekonstruktion, Funktion und Bedeutung (Wiesbaden, 2016)
   note: Not read directly; cited through Basilica Aemilia online.
 
+- id: zampieri-2017
+  kind: modern
+  citation: >-
+    E. Zampieri, Rebuilding the Republic: The Propaganda in Architecture of Caesar and
+    Pompey in Rome (PhD thesis, University of Leicester, 2017)
+  url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: >-
+    Gazetteer, pp. 258–262: the Basilica Fulvia and Aemilia phase by phase, following
+    Bauer's excavations (Bauer 1993, 1999, not read directly): the row of twenty shops
+    of 179 BCE, its front 3 m behind the later one; pp. 127 and appendix, Marius's shield
+    over the New Shops, with Quintilian 6.3.38 printed in full. The plans are left out of
+    the online copy.
+
+- id: grueber-1910
+  kind: modern
+  citation: >-
+    H. A. Grueber, Coins of the Roman Republic in the British Museum, vol. 1 (London,
+    1910)
+  url: https://archive.org/details/cu31924080136231
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: >-
+    P. 450: the denarius of M. Aemilius Lepidus with the Basilica Aemilia, its columns
+    hung with round shields (Crawford, RRC 419/3), dated by Grueber about 65 BCE and by
+    Crawford to 61.
+
+- id: babelon-1885
+  kind: modern
+  citation: >-
+    E. Babelon, Description historique et chronologique des monnaies de la République
+    romaine vulgairement appelées monnaies consulaires, vol. 1 (Paris, 1885)
+  url: https://archive.org/details/descriptionhisto01babe
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: >-
+    P. 129, no. 25, an engraving of the same coin: two storeys of columns, a shield on
+    each where the storeys meet, and a tiled roof over them.
+
+- id: smith-antiquities
+  kind: modern
+  citation: W. Smith (ed.), A Dictionary of Greek and Roman Antiquities, 2nd ed. (1859 printing)
+  url: https://archive.org/details/adictionarygree05smitgoog
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: >-
+    "Maenianum": the balconies the censor C. Maenius had built round the Forum for
+    watching the games, from Festus and Isidore (15.3.11).
+
 - id: humm-1999
   kind: modern
   citation: >-
@@ -1713,9 +1761,13 @@
   kind: ancient
   citation: Vitruvius, De Architectura
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/2*.html
-  usedBy: pipeline/src/rome/city.ts, packages/engine/src/rome/builder.ts
+  usedBy: >-
+    pipeline/src/rome/city.ts, packages/engine/src/rome/builder.ts,
+    pipeline/src/rome/designs/forum.ts
   note: >-
-    2.8.17: Rome builds upward for want of ground; 6.3: the atrium house, its
+    5.1.2–3 (M. H. Morgan's translation, Project Gutenberg #20239): a forum's colonnades
+    with bankers' offices in them and balconies over, the upper columns a quarter smaller
+    than the lower. 2.8.17: Rome builds upward for want of ground; 6.3: the atrium house, its
     atrium's proportions (6.3.3), the opening in its roof, a quarter to a third of
     the atrium's width (6.3.6), and the garden walk's columns, as high as the walk
     is wide (6.3.7). Rules for what a house should be, not a record of houses.
