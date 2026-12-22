@@ -1173,15 +1173,6 @@
   confidence: certain
   review: draft
 
-- id: cn-domitius-ahenobarbus
-  names:
-    - { text: Cn. Domitius Ahenobarbus, preferred: true }
-  dprr: 2699
-  sources:
-    - { source: wikidata-dprr, locator: P6863 2699 }
-  confidence: certain
-  review: draft
-
 - id: c-calvisius-sabinus
   names:
     - { text: C. Calvisius Sabinus, preferred: true }
@@ -1200,30 +1191,12 @@
   confidence: certain
   review: draft
 
-- id: q-cornificius
-  names:
-    - { text: Q. Cornificius, preferred: true }
-  dprr: 2573
-  sources:
-    - { source: wikidata-dprr, locator: P6863 2573 }
-  confidence: certain
-  review: draft
-
 - id: l-pinarius-scarpus
   names:
     - { text: L. Pinarius Scarpus, preferred: true }
   dprr: 2795
   sources:
     - { source: wikidata-dprr, locator: P6863 2795 }
-  confidence: certain
-  review: draft
-
-- id: c-norbanus-flaccus
-  names:
-    - { text: C. Norbanus Flaccus, preferred: true }
-  dprr: 2713
-  sources:
-    - { source: wikidata-dprr, locator: P6863 2713 }
   confidence: certain
   review: draft
 
@@ -1254,29 +1227,645 @@
   confidence: certain
   review: draft
 
-- id: l-arruntius
+- id: pacorus-i
   names:
-    - { text: L. Arruntius, preferred: true }
-  dprr: 2918
+    - { text: Pacorus, preferred: true }
   sources:
-    - { source: wikidata-dprr, locator: P6863 2918 }
+    - source: cassius-dio
+      locator: '48.24.4'
+      quote: >-
+        the latter being a son of King Orodes
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of the Parthian king Orodes II.
+
+- id: orodes-ii
+  names:
+    - { text: Orodes II, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '48.25.1'
+      quote: >-
+        persuaded Orodes to wage war
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Parthia.
+
+- id: phraates-iv
+  names:
+    - { text: Phraates IV, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.23.3'
+      quote: >-
+        delivered the government to Phraates , the eldest of his remaining sons
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Parthia after Orodes II.
+
+- id: herod
+  names:
+    - { text: Herod, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '14.385'
+      quote: >-
+        Antony informed them further, that it was for their advantage in the Parthian war that Herod should be king
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Herod the Great, son of Antipater, king of Judaea.
+
+- id: antigonus-mattathias
+  names:
+    - { text: Antigonus, preferred: true }
+  sources:
+    - source: josephus-bj
+      locator: '1.248'
+      quote: >-
+        to bring back Antigonus to his kingdom
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Antigonus II Mattathias, son of Aristobulus II, the last Hasmonaean king.
+
+- id: hyrcanus-ii
+  names:
+    - { text: Hyrcanus II, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '14.365'
+      quote: >-
+        received Hyrcanus and Phasaelus for his prisoners
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    High priest and ethnarch of the Jews.
+
+- id: phasael
+  names:
+    - { text: Phasael, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '14.365'
+      quote: >-
+        received Hyrcanus and Phasaelus for his prisoners
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Brother of Herod.
+
+- id: pompaedius-silo
+  names:
+    - { text: Pompaedius Silo, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '48.41.1'
+      quote: >-
+        sent ahead Pompaedius Silo with cavalry to the Amanus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Officer of Ventidius.
+
+- id: pharnapates
+  names:
+    - { text: Pharnapates, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '48.41.3'
+      quote: >-
+        at the hands of Pharnapates , a lieutenant of Pacorus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Parthian officer of Pacorus.
+
+- id: antiochus-i-commagene
+  names:
+    - { text: Antiochus of Commagene, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.20.5'
+      quote: >-
+        Ventidius himself made an expedition against Antiochus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Commagene.
+
+- id: polemon-i
+  names:
+    - { text: Polemon, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.25.4'
+      quote: >-
+        Polemon , king of Pontus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Polemon I, of Laodicea, made a king by Antony.
+
+- id: amyntas
+  names:
+    - { text: Amyntas, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.32.3'
+      quote: >-
+        giving Galatia to Amyntas , though he had been only the secretary of Deiotarus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Galatia.
+
+- id: darius-of-pontus
+  names:
+    - { text: Darius, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 5.75'
+      quote: >-
+        in Pontus , Darius , the son of Pharnaces and grandson of Mithridates
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Pharnaces II.
+
+- id: archelaus-of-cappadocia
+  names:
+    - { text: Archelaus, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.32.3'
+      quote: >-
+        bestowing upon Archelaus Cappadocia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Cappadocia.
+
+- id: lysanias
+  names:
+    - { text: Lysanias, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.32.5'
+      quote: >-
+        he executed Lysanias , whom he himself had made king over them
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Ituraeans, son of Ptolemy son of Mennaeus.
+
+- id: artavasdes-ii-armenia
+  names:
+    - { text: Artavasdes of Armenia, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.25.1'
+      quote: >-
+        the king of Greater Armenia , who had the same name
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Artavasdes II, king of Armenia, son of Tigranes II.
+
+- id: artavasdes-media
+  names:
+    - { text: Artavasdes of Media, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.25.1'
+      quote: >-
+        Artavasdes , the king of the Medes
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Media Atropatene.
+
+- id: artaxes-ii
+  names:
+    - { text: Artaxes II, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.39.6'
+      quote: >-
+        chose Artaxes , the eldest of his sons, king in his stead
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Artaxias II, king of Armenia.
+
+- id: oppius-statianus
+  names:
+    - { text: Oppius Statianus, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.25.2'
+      quote: >-
+        a portion of the army with Oppius Statianus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Antony's legate in Media.
+
+- id: caesarion
+  names:
+    - { text: Caesarion, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.41.1'
+      quote: >-
+        Ptolemy , whom they named Caesarion
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Cleopatra, reckoned a son of Caesar.
+
+- id: alexander-helios
+  names:
+    - { text: Alexander Helios, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.41.3'
+      quote: >-
+        to their brother Alexander
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Antony and Cleopatra.
+
+- id: cleopatra-selene
+  names:
+    - { text: Cleopatra Selene, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.41.3'
+      quote: >-
+        to Cleopatra , the Cyrenaica in Libya
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Daughter of Antony and Cleopatra.
+
+- id: ptolemy-philadelphus
+  names:
+    - { text: Ptolemy Philadelphus, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '49.32.4'
+      quote: >-
+        the younger one Ptolemy , called also Philadelphus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Antony and Cleopatra.
+
+- id: q-dellius
+  names:
+    - { text: Q. Dellius, preferred: true }
+  dprr: 2810
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2810 }
   confidence: certain
   review: draft
 
-- id: l-autronius-paetus
+- id: m-titius
   names:
-    - { text: L. Autronius Paetus, preferred: true }
-  dprr: 2905
+    - { text: M. Titius, preferred: true }
   sources:
-    - { source: wikidata-dprr, locator: P6863 2905 }
+    - source: cassius-dio
+      locator: '50.3.2'
+      quote: >-
+        among them being Titius and Plancus , though they had been honoured by Antony among the foremost
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Deserted Antony for Octavian in 32.
+
+- id: antyllus
+  names:
+    - { text: Antyllus, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '51.6.1'
+      quote: >-
+        Antony his son Antyllus , who had been born to him by Fulvia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Mark Antony and Fulvia.
+
+- id: c-cornelius-gallus
+  names:
+    - { text: C. Cornelius Gallus, preferred: true }
+  sources:
+    - source: philae-stele
+      locator: 'Latin version'
+      quote: >-
+        Gaius Cornelius Gallus, son of Gnaeus, Roman knight ; first praefect of
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The poet, first prefect of Egypt.
+
+- id: bogud
+  names:
+    - { text: Bogud, preferred: true }
+  sources:
+    - source: strabo
+      locator: '8.4.3'
+      quote: >-
+        Bogus, the king of the Maurusians , who belonged to the faction of Antony
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King in Mauretania, on Antony's side.
+
+- id: philopator
+  names:
+    - { text: Philopator, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '51.2.2'
+      quote: >-
+        Philopator , the son of Tarcondimotus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Tarcondimotus of the Amanus.
+
+- id: alexander-of-emesa
+  names:
+    - { text: Alexander of Emesa, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '51.2.2'
+      quote: >-
+        Alexander , the brother of Iamblichus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Brother of Iamblichus, given his kingdom by Antony.
+
+- id: medeius
+  names:
+    - { text: Medeius, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '51.2.3'
+      quote: >-
+        He gave the kingdom of Lycomedes to one Medeius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Given the kingdom of Lycomedes by Octavian.
+
+- id: roles-getae
+  names:
+    - { text: Roles, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '51.24.6'
+      quote: >-
+        Roles, king of a tribe of the Getae
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    A king of the Getae.
+
+- id: l-gellius-publicola
+  names:
+    - { text: L. Gellius Publicola, preferred: true }
+  dprr: 2802
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2802 }
   confidence: certain
   review: draft
 
-- id: c-furnius
+- id: menodorus
   names:
-    - { text: C. Furnius, preferred: true }
-  dprr: 2521
+    - { text: Menodorus, preferred: true }
   sources:
-    - { source: wikidata-dprr, locator: P6863 2521 }
+    - source: appian
+      locator: 'BC 5.56'
+      quote: >-
+        Pompeius , with alacrity, despatched Menodorus with a numerous fleet
+      supports: []
   confidence: certain
   review: draft
+
+- id: menecrates
+  names:
+    - { text: Menecrates, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 5.81'
+      quote: >-
+        ordered his freedman Menecrates
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: demochares
+  names:
+    - { text: Demochares, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 5.83'
+      quote: >-
+        Demochares , who was a fellow-freedman of Menecrates and his lieutenant
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: apollophanes
+  names:
+    - { text: Apollophanes, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '48.47.3'
+      quote: >-
+        putting Apollophanes in command
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: papias
+  names:
+    - { text: Papias, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 5.108'
+      quote: >-
+        the naval battle at Mylae between Agrippa and Papias
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: bocchus-ii
+  names:
+    - { text: Bocchus II, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 4.54'
+      quote: >-
+        to Bocchus , the king of Mauritania
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: arabio
+  names:
+    - { text: Arabio, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '48.22.4'
+      quote: >-
+        a certain Arabio , a prince among the neighbouring barbarians
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: c-fuficius-fango
+  names:
+    - { text: C. Fuficius Fango, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '48.22.1'
+      quote: >-
+        put Gaius Fuficius Fango in charge of them
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: l-cocceius
+  names:
+    - { text: L. Cocceius, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 5.60'
+      quote: >-
+        There was a certain Lucius Cocceius , a friend of both
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: m-lurius
+  names:
+    - { text: M. Lurius, preferred: true }
+  dprr: 2776
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2776 }
+  confidence: certain
+  review: draft
+
+- id: popillius-laenas
+  names:
+    - { text: 'Popillius Laenas', preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '47.11.1'
+      quote: >-
+        Popilius Laenas killed Marcus Cicero
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: p-titius
+  names:
+    - { text: 'P. Titius', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 4.7'
+      quote: >-
+        the tribune Publius Titius proposed a law
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: pompeius-bithynicus
+  names:
+    - { text: 'Pompeius Bithynicus', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '123'
+      quote: >-
+        having killed governor Pompeius Bithynicus
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: q-hortensius-hortalus
+  names:
+    - { text: 'Q. Hortensius Hortalus', preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '47.21.4'
+      quote: >-
+        Quintus Hortensius , who was his predecessor in the governorship
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: ser-sulpicius-galba
+  names:
+    - { text: 'Ser. Sulpicius Galba', preferred: true }
+  sources:
+    - source: cicero-fam
+      locator: '10.30'
+      quote: >-
+        SERVIUS SULPICIUS GALBA TO CICERO
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: deiotarus-philadelphus
+  names:
+    - { text: Deiotarus Philadelphus, preferred: true }
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 443
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        both Amyntas and Deiotarus Philadelphus were confirmed
+      supports: []
+  confidence: certain
+  review: draft
+  note: The last king of Paphlagonia.

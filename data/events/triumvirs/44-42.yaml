@@ -1,0 +1,1861 @@
+# From Caesar's murder to Philippi, 44-42 BCE.
+
+- id: war-of-mutina
+  kind: war
+  names:
+    - { text: 'War of Mutina', lang: en, preferred: true }
+  summary: >-
+    The senate's consuls and the young Caesar (Octavian) fought Antony, who was
+    besieging Decimus Brutus at Mutina. Antony was beaten and left Italy.
+  from: 44 BCE
+  to: 43 BCE
+  parties:
+    - people: [a-hirtius, c-pansa]
+      faction: senate
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.61.3'
+          quote: >-
+            The senate commissioned him, with the rank of propraetor, to carry on the war against Antony in conjunction with Hirtius and Pansa , the consuls designate.
+          supports: [people, faction, role]
+        - source: livy-per
+          locator: '119'
+          quote: >-
+            consul Aulus Hirtius arrived with his army, defeated the troops of Marc Antony
+          supports: [outcome]
+    - people: [octavian]
+      faction: senate
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.61.3'
+          quote: >-
+            The senate commissioned him, with the rank of propraetor, to carry on the war against Antony
+          supports: [people, faction, role]
+        - source: velleius
+          locator: '2.61.4'
+          quote: >-
+            Antony was compelled to abandon Italy in undisguised and disgraceful flight.
+          supports: [outcome]
+    - people: [d-brutus]
+      faction: senate
+      role: defender
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 3.51'
+          quote: >-
+            they passed a decree praising Decimus for not abandoning Cisalpine Gaul to Antony
+          supports: [people, faction]
+        - source: velleius
+          locator: '2.61.4'
+          quote: >-
+            the siege of Decimus Brutus there was raised
+          supports: [role, outcome]
+    - people: [antony]
+      faction: antonians
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '118'
+          quote: >-
+            Marc Antony besieged Decimus Brutus at Modena
+          supports: [people, role]
+        - source: livy-per
+          locator: '117'
+          quote: >-
+            The Fourth and the Martian legions indeed transferred their loyalty from Antony to Caesar
+          supports: [faction]
+        - source: velleius
+          locator: '2.61.4'
+          quote: >-
+            Antony was compelled to abandon Italy in undisguised and disgraceful flight.
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: 'BC 3.49'
+      quote: >-
+        Antony advanced against him with fury, drew a line of circumvallation around Mutina , and laid siege to Decimus .
+      supports: [from]
+    - source: appian
+      locator: 'BC 3.50'
+      quote: >-
+        In Rome , at the beginning of the new year, the consuls, Hirtius and Pansa , convened the Senate on the subject of Antony
+      supports: [from]
+    - source: cassius-dio
+      locator: '45.17.1'
+      quote: >-
+        In the consulship of Aulus Hirtius and Gaius Vibius
+      supports: [from]
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [to]
+    - source: velleius
+      locator: '2.61.4'
+      quote: >-
+        the siege of Decimus Brutus there was raised. Antony was compelled to abandon Italy in undisguised and disgraceful flight. Of the two consuls, the one died upon the field of battle
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    From the siege, begun late in 44 before Hirtius and Pansa took office (App. BC
+    3.49-50), to Antony's flight from Mutina in April 43. Antony was not finished:
+    he joined Lepidus beyond the Alps and by November was Octavian's partner.
+
+- id: war-against-caesars-killers
+  kind: war
+  names:
+    - { text: "War of the triumvirs against Caesar's killers", lang: en, preferred: true }
+  summary: >-
+    Antony and Octavian fought Brutus and Cassius, leaders of Caesar's killers, who
+    held the East, while Lepidus held Rome. It ended at Philippi.
+  from: 43 BCE
+  to: 42 BCE
+  parties:
+    - people: [antony, octavian]
+      faction: triumvirs
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 4.3'
+          quote: >-
+            these were still under the control of Brutus and Cassius , against whom Antony and Octavius were to wage war
+          supports: [people, role]
+        - source: res-gestae
+          locator: '1'
+          quote: >-
+            the people appointed me consul and triumvir
+          supports: [faction]
+        - source: appian
+          locator: 'BC 4.2'
+          quote: >-
+            magistracy for quieting the civil dissensions should be created by law, which Lepidus , Antony , and Octavius should hold
+          supports: [faction]
+        - source: res-gestae
+          locator: '2'
+          quote: >-
+            when they made war on the republic, I twice defeated them in battle
+          supports: [outcome]
+        - source: plutarch
+          locator: 'Antony 22'
+          quote: >-
+            it was Antony who was everywhere victorious and successful
+          supports: [outcome]
+    - people: [lepidus]
+      faction: triumvirs
+      role: agent
+      sources:
+        - source: appian
+          locator: 'BC 4.3'
+          quote: >-
+            Lepidus was to be consul the following year and to remain in the city to do what was needful there
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 4.2'
+          quote: >-
+            which Lepidus , Antony , and Octavius should hold
+          supports: [faction]
+    - people: [m-brutus, c-cassius]
+      faction: republicans
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '124'
+          quote: >-
+            At Philippi , Gaius Caesar and Marc Antony fought against Brutus and Cassius
+          supports: [people, role]
+        - source: velleius
+          locator: '2.72.1'
+          quote: >-
+            This was the end reserved by fortune for the party of Marcus Brutus
+          supports: [faction, outcome]
+  prominence: 2
+  sources:
+    - source: cicero-phil
+      locator: '11.30'
+      quote: >-
+        Caius Pansa and Aulus Hirtius the consuls
+      supports: [from]
+    - source: appian
+      locator: 'BC 4.3'
+      quote: >-
+        these were still under the control of Brutus and Cassius , against whom Antony and Octavius were to wage war
+      supports: [from]
+    - source: livy-per
+      locator: '124'
+      quote: >-
+        At Philippi , Gaius Caesar and Marc Antony fought against Brutus and Cassius
+      supports: [to]
+    - source: cassius-dio
+      locator: '47.16.1'
+      quote: >-
+        when Marcus Lepidus and Lucius Plancus became consuls
+      supports: [to]
+    - source: cassius-dio
+      locator: '48.4.1'
+      quote: >-
+        This was what took place then. The following year Publius Servilius and Lucius Antonius nominally became consuls
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Brutus and Cassius were gathering provinces and armies from the autumn of 44,
+    before there was a triumvirate. The war is dated from 43, when they fought Gaius
+    Antonius and Dolabella and the three agreed to make war on them.
+
+- id: murder-of-caesar
+  kind: death
+  names:
+    - { text: 'Murder of Julius Caesar', lang: en, preferred: true }
+  summary: >-
+    On the Ides of March a conspiracy of senators led by Brutus and Cassius stabbed
+    the dictator Caesar to death at a meeting of the senate in Pompey's curia.
+  from: { year: 44 BCE, month: 3, day: 15, calendar: julian }
+  where:
+    place: curia-pompei
+    confidence: certain
+  parties:
+    - people: [caesar]
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '116'
+          quote: >-
+            With 23 stabs he was murdered in the Curia Pompeia
+          supports: [people, role]
+    - people: [m-brutus, c-cassius]
+      faction: republicans
+      role: agent
+      sources:
+        - source: suetonius-iul
+          locator: '80'
+          quote: >-
+            More than sixty joined the conspiracy against him, led by Gaius Cassius and Marcus and Decimus Brutus .
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 2.117'
+          quote: >-
+            Cassius wounded him in the face, Brutus smote him in the thigh
+          supports: [people, role]
+        - source: velleius
+          locator: '2.72.1'
+          quote: >-
+            This was the end reserved by fortune for the party of Marcus Brutus
+          supports: [faction]
+    - people: [d-brutus, c-trebonius]
+      faction: republicans
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '116'
+          quote: >-
+            its leaders being Marcus Brutus and Gaius Cassius , and, from Caesar 's own men, Decimus Brutus and Gaius Trebonius
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 2.117'
+          quote: >-
+            The conspirators had left Trebonius , one of their number, to engage Antony in conversation at the door.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.58.1'
+          quote: >-
+            the remainder of the group of conspirators, escorted by a band of gladiators belonging to Decimus Brutus
+          supports: [faction]
+    - people: [p-servilius-casca]
+      faction: republicans
+      role: agent
+      sources:
+        - source: plutarch
+          locator: 'Brutus 45.7'
+          quote: >-
+            Publius Casca , the one who first smote Caesar
+          supports: [people, role]
+        - source: velleius
+          locator: '2.58.1'
+          quote: >-
+            the remainder of the group of conspirators
+          supports: [faction]
+    - people: [l-tillius-cimber]
+      faction: republicans
+      role: agent
+      sources:
+        - source: suetonius-iul
+          locator: '82'
+          quote: >-
+            straightway Tillius Cimber , who had assumed the lead, came nearer as though to ask something
+          supports: [people, role]
+        - source: velleius
+          locator: '2.58.1'
+          quote: >-
+            the remainder of the group of conspirators
+          supports: [faction]
+  prominence: 1
+  sources:
+    - source: velleius
+      locator: '2.56'
+      quote: >-
+        slain on the ides of March … Marcus Antonius , his colleague in the consulship
+      supports: [from]
+    - source: velleius
+      locator: '2.56'
+      url: https://www.thelatinlibrary.com/vell2.html
+      quote: >-
+        idibus Martiis, coniurationis auctoribus Bruto et Cassio
+      supports: [from]
+    - source: suetonius-iul
+      locator: '80'
+      quote: >-
+        a meeting of the Senate was called for the Ides of March in the curia adjoining the Theater of Gnaeus Pompeius
+      supports: [from, where]
+    - source: livy-per
+      locator: '116'
+      quote: >-
+        With 23 stabs he was murdered in the Curia Pompeia
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    15 March, the Ides. Tillius Cimber came up with a petition and pulled at
+    Caesar's robe; Casca struck first; Appian (BC 2.117) has Cassius, Brutus and
+    Bucolianus wound him too. Trebonius, or Decimus Brutus as Plutarch (Caesar 66)
+    has it, held Antony back outside. Caesar was consul as well as dictator.
+
+- id: decree-on-deiotarus
+  kind: decree
+  names:
+    - { text: "Antony's decree restoring Deiotarus", lang: en, preferred: true }
+  summary: >-
+    After Caesar's death Antony posted a decree as Caesar's, giving back to King
+    Deiotarus of Galatia what Caesar had taken from him, Lesser Armenia included.
+  from: 44 BCE
+  after: [murder-of-caesar]
+  where:
+    place: roma
+    confidence: certain
+    note: >-
+      Posted on the Capitol.
+  parties:
+    - people: [antony]
+      role: proposer
+      sources:
+        - source: cicero-att
+          locator: '14.12'
+          quote: >-
+            But look at Antony ! … take the case of my client Deiotarus , isn't it exactly parallel?
+          supports: [people, role]
+    - people: [fulvia]
+      role: agent
+      sources:
+        - source: cicero-att
+          locator: '14.12'
+          quote: >-
+            He, of course, deserved any kingdom you please, but not through Fulvia .
+          supports: [people, role]
+    - people: [deiotarus]
+      polity: galatia
+      role: recipient
+      sources:
+        - source: cicero-phil
+          locator: '2.93'
+          quote: >-
+            there was one excellent decree posted up in the Capitol affecting king Deiotarus
+          supports: [people, role]
+        - source: cicero-phil
+          locator: '2.94'
+          quote: >-
+            he had taken Armenia from him, which had been given to him by the senate. While he was alive he deprived him of all these things; now that he is dead, he gives them back again.
+          supports: [people, polity, role]
+        - source: strabo
+          locator: '12.3.13'
+          quote: >-
+            he was already in possession of his ancestral Galatian tetrarchy, the country of the Tolistobogii
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: velleius
+      locator: '2.56'
+      quote: >-
+        slain on the ides of March … Marcus Antonius , his colleague in the consulship
+      supports: [from]
+    - source: cicero-att
+      locator: '14.12'
+      quote: >-
+        I fear the Ides of March have brought us nothing beyond exultation
+      supports: [from]
+    - source: cicero-phil
+      locator: '2.93'
+      quote: >-
+        there was one excellent decree posted up in the Capitol affecting king Deiotarus
+      supports: [where]
+    - source: bellum-alexandrinum
+      locator: '67'
+      quote: >-
+        hailed as king of Lesser Armenia by the Senate
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Cicero, hostile to Antony, says the decree was bought through Fulvia (Att.
+    14.12, written 22 April 44) and that Deiotarus had already retaken what was his
+    on hearing of Caesar's death (Phil. 2.95).
+
+- id: arabio-retakes-numidia
+  kind: march
+  names:
+    - { text: 'Arabio retakes his kingdom', lang: en, preferred: true }
+  summary: >-
+    Arabio, a Numidian prince dispossessed by Caesar, came back from Spain, drove
+    out King Bocchus of Mauretania and had the adventurer Sittius killed.
+  from: 44 BCE
+  after: [murder-of-caesar]
+  parties:
+    - people: [arabio]
+      polity: numidia-masinissa
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            Masinissa was the father of this Arabio … He expelled Bocchus from his territory and killed Sittius by stratagem.
+          supports: [people, role, outcome]
+        - source: bridoux-2020
+          locator: '¶160'
+          url: https://books.openedition.org/efr/31990
+          quote: >-
+            gouverné par Arabion de 44 à 41 av. J.-C.
+          supports: [polity]
+    - polity: mauretania
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            and to Bocchus , the king of Mauritania … He expelled Bocchus from his territory
+          supports: [polity, role, outcome]
+    - people: [p-sittius]
+      role: victim
+      sources:
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            killed Sittius by stratagem
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: bridoux-2020
+      locator: '¶159'
+      url: https://books.openedition.org/efr/31990
+      quote: >-
+        Aussitôt après la mort de César, Arabion récupère vraisemblablement l’intégralité du territoire de son père
+      supports: [from]
+    - source: cicero-att
+      locator: '15.17'
+      quote: >-
+        I am not at all angry with Arabio about Sittius .
+      supports: [from]
+    - source: appian
+      locator: 'BC 4.54'
+      quote: >-
+        He returned to Africa after Caesar 's death
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian puts his return after Caesar's death, and Cicero's remark of June 44
+    shows Sittius' end was known by then; Bridoux takes the recovery to have
+    followed at once.
+
+- id: siege-of-mutina
+  kind: siege
+  names:
+    - { text: 'Siege of Mutina', lang: en, preferred: true }
+  summary: >-
+    Antony shut Decimus Brutus, one of Caesar's killers, inside Mutina to take
+    Cisalpine Gaul from him. The consuls and Octavian raised the siege.
+  from: 44 BCE
+  to: 43 BCE
+  partOf: [war-of-mutina]
+  after: [murder-of-caesar]
+  where:
+    place: mutina
+    confidence: certain
+  parties:
+    - people: [antony]
+      faction: antonians
+      role: attacker
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '118'
+          quote: >-
+            Marc Antony besieged Decimus Brutus at Modena
+          supports: [people, role]
+        - source: livy-per
+          locator: '117'
+          quote: >-
+            The Fourth and the Martian legions indeed transferred their loyalty from Antony to Caesar
+          supports: [faction]
+        - source: velleius
+          locator: '2.61.4'
+          quote: >-
+            the siege of Decimus Brutus there was raised
+          supports: [outcome]
+    - people: [l-antonius]
+      faction: antonians
+      role: attacker
+      sources:
+        - source: cassius-dio
+          locator: '46.37.1'
+          quote: >-
+            left him to the charge of his brother Lucius
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '46.37.1'
+          quote: >-
+            Antony , therefore, seeing that Decimus was not inclined to yield
+          supports: [faction]
+    - people: [d-brutus]
+      faction: senate
+      role: defender
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 3.51'
+          quote: >-
+            they passed a decree praising Decimus for not abandoning Cisalpine Gaul to Antony
+          supports: [people, faction, role]
+        - source: velleius
+          locator: '2.61.4'
+          quote: >-
+            the siege of Decimus Brutus there was raised
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: 'BC 3.49'
+      quote: >-
+        Antony advanced against him with fury, drew a line of circumvallation around Mutina , and laid siege to Decimus .
+      supports: [from, where]
+    - source: appian
+      locator: 'BC 3.50'
+      quote: >-
+        In Rome , at the beginning of the new year, the consuls, Hirtius and Pansa , convened the Senate on the subject of Antony
+      supports: [from]
+    - source: cassius-dio
+      locator: '45.17.1'
+      quote: >-
+        In the consulship of Aulus Hirtius and Gaius Vibius
+      supports: [from]
+    - source: velleius
+      locator: '2.61.4'
+      quote: >-
+        the siege of Decimus Brutus there was raised. Antony was compelled to abandon Italy in undisguised and disgraceful flight. Of the two consuls, the one died upon the field of battle
+      supports: [to]
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Begun late in 44 and raised in April 43 after the fighting at Forum Gallorum and at Mutina. Appian says Decimus was near starving (BC 3.65).
+
+- id: death-of-trebonius
+  kind: death
+  names:
+    - { text: 'Death of Trebonius', lang: en, preferred: true }
+  summary: >-
+    Dolabella got into Smyrna by night and put to death Trebonius, governor of Asia
+    and one of Caesar's killers.
+  from: 43 BCE
+  partOf: [war-against-caesars-killers]
+  after: [murder-of-caesar]
+  where:
+    place: smyrna
+    confidence: certain
+  parties:
+    - people: [c-trebonius]
+      faction: republicans
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.69.1'
+          quote: >-
+            had surprised the latter at Smyrna and had put him to death, a man who … had shared in the murder of him
+          supports: [people, faction, role]
+    - people: [p-dolabella]
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '119'
+          quote: >-
+            By the treachery of Publius Dolabella , Gaius Trebonius was murdered in Asia .
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cicero-phil
+      locator: '11.30'
+      quote: >-
+        Caius Pansa and Aulus Hirtius the consuls
+      supports: [from]
+    - source: cicero-phil
+      locator: '11.5'
+      quote: >-
+        then came the nocturnal entry into Smyrna , as if into an enemy's city
+      supports: [from, where]
+    - source: velleius
+      locator: '2.69.1'
+      quote: >-
+        had surprised the latter at Smyrna and had put him to death
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Early in 43: Cicero spoke on it in the consulship of Pansa and Hirtius. He says
+    Trebonius was tortured for two days before he was beheaded (Phil. 11.5); Appian
+    (BC 3.26) has him killed at once. The senate declared Dolabella a public enemy
+    for it.
+
+- id: battle-of-forum-gallorum
+  kind: battle
+  names:
+    - { text: 'Battle of Forum Gallorum', lang: en, preferred: true }
+  summary: >-
+    Antony ambushed the consul Pansa's troops on the Aemilian road, then was routed
+    the same day by the other consul, Hirtius. Pansa was badly wounded.
+  from: { year: 43 BCE, month: 4, day: 15, calendar: julian }
+  partOf: [war-of-mutina]
+  after: [death-of-trebonius]
+  where:
+    near: mutina
+    confidence: certain
+    note: >-
+      Forum Gallorum, a village on the Aemilian road short of Mutina (Cicero, Fam.
+      10.30; Appian BC 3.70).
+  parties:
+    - people: [antony]
+      faction: antonians
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cicero-fam
+          locator: '10.30'
+          quote: >-
+            All on a sudden Antony brought his forces out of the village on to the field, and without waiting charged.
+          supports: [people, role]
+        - source: livy-per
+          locator: '117'
+          quote: >-
+            The Fourth and the Martian legions indeed transferred their loyalty from Antony to Caesar
+          supports: [faction]
+        - source: cicero-fam
+          locator: '10.30'
+          quote: >-
+            Thus Antony has lost the greater part of his veteran forces.
+          supports: [outcome]
+    - people: [c-pansa]
+      faction: senate
+      role: commander
+      outcome: won
+      sources:
+        - source: cicero-fam
+          locator: '10.30'
+          quote: >-
+            When Pansa saw that the legion was advancing in spite of him, he ordered two legions of recruits to follow his lead.
+          supports: [people, role]
+        - source: res-gestae
+          locator: '1'
+          quote: >-
+            the senate passed decrees in my honor … It ordered me as a propraetor to provide in concert with the consuls that the republic should come to no harm.
+          supports: [faction]
+        - source: cicero-fam
+          locator: '10.30'
+          quote: >-
+            It is a great victory.
+          supports: [outcome]
+    - people: [a-hirtius]
+      faction: senate
+      role: commander
+      outcome: won
+      sources:
+        - source: cicero-fam
+          locator: '10.30'
+          quote: >-
+            The news having reached Hirtius , he met Antony as he was returning to his own camp with twenty veteran cohorts, and destroyed or put to flight his whole force
+          supports: [people, role, outcome]
+        - source: res-gestae
+          locator: '1'
+          quote: >-
+            the senate passed decrees in my honor … It ordered me as a propraetor to provide in concert with the consuls that the republic should come to no harm.
+          supports: [faction]
+    - people: [ser-sulpicius-galba]
+      faction: senate
+      role: commander
+      outcome: won
+      sources:
+        - source: cicero-fam
+          locator: '10.30'
+          quote: >-
+            Hirtius had sent us the Martian legion — which I usually command
+          supports: [people, role]
+        - source: velleius
+          locator: '2.61.2'
+          quote: >-
+            two legions, the Martian and the fourth, learning of the feeling of the senate and the spirit shown by this courageous youth, took up their standards and went over to Caesar
+          supports: [faction]
+        - source: cicero-fam
+          locator: '10.30'
+          quote: >-
+            It is a great victory.
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+    - source: cicero-fam
+      locator: '10.30'
+      url: https://www.thelatinlibrary.com/cicero/fam10.shtml
+      quote: >-
+        A. d. XVII. Kal. Maias, quo die Pansa in castris Hirtii erat futurus
+      supports: [from]
+    - source: ovid-fasti
+      locator: '4.627–628'
+      url: https://www.thelatinlibrary.com/ovid/ovid.fasti4.shtml
+      quote: >-
+        scilicet ut fuerit, tamen hac Mutinensia Caesar grandine militia perculit arma sua.
+      supports: [from]
+    - source: cicero-fam
+      locator: '10.30'
+      quote: >-
+        Antony was keeping his men under cover at Forum Gallorum
+      supports: [where]
+    - source: cicero-phil
+      locator: '14.26'
+      quote: >-
+        as Pansa himself was fighting in the front ranks, he received two dangerous wounds, and was borne out of the battle
+      supports: []
+    - source: fasti-praenestini
+      locator: '15 April'
+      quote: >-
+        Aulus Hirtius, with C. Caesar [as his colleague in the command
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Galba, who fought there and wrote to Cicero the next day, dates it the 17th day
+    before the Kalends of May, 15 April (April then had 30 days). Ovid (Fasti
+    4.627-628) puts Caesar's victory at Mutina under 14 April. The calendar of Praeneste has an entry for Hirtius and Octavian on the 15th too. Pansa was beaten before Hirtius came up (Livy, Per. 119). Dio (46.38.1) says Octavian had not been engaged; Cicero (Phil. 14.28) that he held the camp with a few cohorts.
+
+- id: battle-of-mutina
+  kind: battle
+  names:
+    - { text: 'Battle of Mutina', lang: en, preferred: true }
+  summary: >-
+    Hirtius and Octavian broke Antony's siege of Mutina. Hirtius was killed, Pansa
+    died of his earlier wound, and Antony retreated over the Alps.
+  from: 43 BCE
+  partOf: [war-of-mutina]
+  after: [battle-of-forum-gallorum]
+  where:
+    near: mutina
+    confidence: certain
+  parties:
+    - people: [a-hirtius]
+      faction: senate
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 3.71'
+          quote: >-
+            Hirtius even broke into Antony 's camp, where he was killed, fighting near the general's tent.
+          supports: [people, role]
+        - source: res-gestae
+          locator: '1'
+          quote: >-
+            the senate passed decrees in my honor … It ordered me as a propraetor to provide in concert with the consuls that the republic should come to no harm.
+          supports: [faction]
+        - source: velleius
+          locator: '2.61.4'
+          quote: >-
+            Antony was compelled to abandon Italy in undisguised and disgraceful flight.
+          supports: [outcome]
+    - people: [octavian]
+      faction: senate
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 3.71'
+          quote: >-
+            Hirtius and Octavius decided to push on a fight.
+          supports: [people, role]
+        - source: res-gestae
+          locator: '1'
+          quote: >-
+            the senate passed decrees in my honor … It ordered me as a propraetor to provide in concert with the consuls that the republic should come to no harm.
+          supports: [faction]
+        - source: velleius
+          locator: '2.61.4'
+          quote: >-
+            Antony was compelled to abandon Italy in undisguised and disgraceful flight.
+          supports: [outcome]
+    - people: [antony]
+      faction: antonians
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 3.71'
+          quote: >-
+            Antony , lest he should lose Mutina , drew out of his entrenchments two legions.
+          supports: [people, role]
+        - source: livy-per
+          locator: '117'
+          quote: >-
+            The Fourth and the Martian legions indeed transferred their loyalty from Antony to Caesar
+          supports: [faction]
+        - source: velleius
+          locator: '2.61.4'
+          quote: >-
+            Antony was compelled to abandon Italy in undisguised and disgraceful flight.
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+    - source: appian
+      locator: 'BC 3.71'
+      quote: >-
+        As Antony would not come out when they offered battle, they moved toward the other side of Mutina
+      supports: [where]
+    - source: cicero-fam
+      locator: '11.9'
+      quote: >-
+        WHAT a loss the Republic has sustained by the death of Pansa … now that the consuls have been removed.
+      supports: []
+    - source: velleius
+      locator: '2.61.4'
+      quote: >-
+        Of the two consuls, the one died upon the field of battle, and the other of his wound a few days afterwards.
+      supports: []
+    - source: velleius
+      locator: '2.63.1'
+      quote: >-
+        Meanwhile Antony in his flight had crossed the Alps
+      supports: []
+    - source: livy-per
+      locator: '120'
+      quote: >-
+        Decimus Brutus , whom the Senate had ordered Antony to pursue, was deserted by his legions, fled, and was put to death by Antony
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Decimus Brutus wrote on 29 April that both consuls were dead (Fam. 11.9). No
+    ancient text read gives the day; Broughton (MRR II 335) has 21 April. Decimus
+    followed Antony, then tried to reach Macedonia, was deserted, and was put to
+    death later in 43 on Antony's orders (Livy, Per. 120; Vell. 2.64.1; App. BC
+    3.97-98). A rumour blamed Octavian for the deaths of both consuls (Suetonius,
+    Aug. 11; Tacitus, Ann. 1.10).
+
+- id: brutus-takes-macedonia
+  kind: march
+  names:
+    - { text: 'Brutus takes Macedonia', lang: en, preferred: true }
+  summary: >-
+    Marcus Brutus took over Macedonia and the armies there, and captured Gaius
+    Antonius, Antony's brother, who had come to govern it.
+  from: 43 BCE
+  partOf: [war-against-caesars-killers]
+  after: [murder-of-caesar]
+  where:
+    near: apollonia
+    confidence: certain
+  parties:
+    - people: [m-brutus]
+      faction: republicans
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '47.21.6'
+          quote: >-
+            So Brutus , taking over these troops, led an expedition against Antonius , who was in Apollonia
+          supports: [people, role]
+        - source: velleius
+          locator: '2.72.1'
+          quote: >-
+            This was the end reserved by fortune for the party of Marcus Brutus
+          supports: [faction]
+        - source: cassius-dio
+          locator: '47.22.1'
+          quote: >-
+            Brutus next acquired all Macedonia and Epirus
+          supports: [outcome]
+    - people: [c-antonius]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '47.21.6'
+          quote: >-
+            Brutus won over his soldiers, shut him up within the walls when he fled thither before him, and captured him alive through betrayal
+          supports: [people, role, outcome]
+    - people: [p-vatinius]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '47.21.6'
+          quote: >-
+            Vatinius , who was governor of Illyricum near by, came from there to Dyrrachium , seized it before Brutus could prevent it, and acted as an enemy … for his soldiers … went over to the other side.
+          supports: [people, role, outcome]
+    - people: [q-hortensius-hortalus]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '47.21.4'
+          quote: >-
+            Quintus Hortensius , who was his predecessor in the governorship … For Hortensius embraced his cause at once
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cicero-phil
+      locator: '10.25'
+      quote: >-
+        As Caius Pansa the consul has addressed to us a speech concerning the letters which have been received from Quintus Caepio Brutus
+      supports: [from]
+    - source: cicero-phil
+      locator: '10.25'
+      quote: >-
+        the province of Macedonia , and Illyricum , and all Greece, and the legions and armies and cavalry, have been preserved in obedience to the consuls and senate
+      supports: [from]
+    - source: cassius-dio
+      locator: '47.21.6'
+      quote: >-
+        led an expedition against Antonius , who was in Apollonia
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero moved to confirm Brutus in command early in 43 (Phil. 10). Dio tells the
+    whole course of it, to Gaius Antonius' capture at Apollonia; Brutus had him
+    executed later (Plutarch, Antony 22).
+
+- id: siege-of-laodicea
+  kind: siege
+  names:
+    - { text: 'Siege of Laodicea', lang: en, preferred: true }
+  summary: >-
+    Cassius shut Dolabella into Laodicea in Syria, beat his fleet and took the city.
+    Dolabella killed himself.
+  from: 43 BCE
+  partOf: [war-against-caesars-killers]
+  after: [death-of-trebonius]
+  where:
+    at: [35.7766, 35.5189]
+    confidence: probable
+    note: >-
+      Laodicea on the Syrian coast, modern Latakia, placed from Pleiades 668290.
+  parties:
+    - people: [c-cassius]
+      faction: republicans
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '121'
+          quote: >-
+            Gaius Cassius , who had been sent by the Senate to pursue Dolabella … laid siege to the town of Laodicea
+          supports: [people, role]
+        - source: velleius
+          locator: '2.72.1'
+          quote: >-
+            This was the end reserved by fortune for the party of Marcus Brutus
+          supports: []
+        - source: appian
+          locator: 'BC 4.69'
+          quote: >-
+            Brutus and I and the noblest men of the Senate, whom you see here, were fugitives from tyranny
+          supports: [faction]
+        - source: velleius
+          locator: '2.69.1'
+          quote: >-
+            by taking that city had caused his death
+          supports: [outcome]
+    - people: [l-staius-murcus]
+      faction: republicans
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '47.30.5'
+          quote: >-
+            This situation lasted until Staius got together a fleet, and sailing into the harbour of Laodicea , defeated the ships that sailed out to meet him
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 4.69'
+          quote: >-
+            Brutus and I and the noblest men of the Senate
+          supports: [faction]
+    - people: [p-dolabella]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '47.30.3'
+          quote: >-
+            He was then shut up and besieged in Laodicea
+          supports: [people, role]
+        - source: velleius
+          locator: '2.69.1'
+          quote: >-
+            shut him up in Laodicea and by taking that city had caused his death
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, p. 336'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        previous declara- tion of Dolabella (already dead in Syria, see below, Promagistrates) as a public enemy was repealed
+      supports: [from]
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+    - source: livy-per
+      locator: '121'
+      quote: >-
+        laid siege to the town of Laodicea and forced Dolabella to commit suicide
+      supports: []
+    - source: cassius-dio
+      locator: '47.30.2'
+      quote: >-
+        he gained Laodicea without a struggle on account of the friendship which its inhabitants felt for the former Caesar
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    In 43: Dolabella was dead before Octavian, consul from August, had the decree
+    against him repealed. Cleopatra had sent him ships (Dio 47.30.4).
+
+- id: octavian-first-consulship
+  kind: decree
+  names:
+    - { text: "Octavian's first consulship", lang: en, preferred: true }
+  summary: >-
+    Octavian marched on Rome with his army and, not yet twenty, had himself made
+    consul. A law then condemned Caesar's killers.
+  from: { year: 43 BCE, month: 8, day: 19, calendar: julian }
+  after: [battle-of-mutina]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '119'
+          quote: >-
+            marched on Rome with his army, and, surprising everyone who was against him, was made consul at the age of nineteen
+          supports: [people, role]
+        - source: res-gestae
+          locator: '1'
+          quote: >-
+            on my own responsibility and at my own expense I raised an army
+          supports: [faction]
+    - people: [q-pedius]
+      role: proposer
+      sources:
+        - source: velleius
+          locator: '2.69.5'
+          quote: >-
+            By the Pedian law, proposed by Pedius, Caesar 's colleague in the consulship, a decree of banishment was passed upon all the assassins of Caesar .
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+    - source: cassius-dio
+      locator: '56.30.5'
+      quote: >-
+        on the nineteenth day of August, the day on which he had first become consul
+      supports: [from]
+    - source: velleius
+      locator: '2.65.2'
+      url: https://www.thelatinlibrary.com/vell2.html
+      quote: >-
+        Consulatumque iniit Caesar pridie quam viginti annos impleret decimo Kal. Octobres cum collega Q. Pedio
+      supports: []
+    - source: appian
+      locator: 'BC 3.94'
+      quote: >-
+        Having been elected, together with Quintus Pedius … he entered the city as consul.
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    19 August, as Dio has it (56.30.5). Velleius (2.65.2) dates his entry on office
+    to the 10th day before the Kalends of October, 22 September. Augustus himself
+    says the people appointed him consul after both consuls had fallen (Res Gestae
+    1); Suetonius (Aug. 26) says the office was extorted by the army.
+
+- id: triumvirate-established
+  kind: law
+  names:
+    - { text: 'Formation of the Triumvirate', lang: en, preferred: true }
+  summary: >-
+    Antony, Octavian and Lepidus agreed near Bononia to share power, and a law made
+    them a board of three to rule the state for five years.
+  from: { year: 43 BCE, month: 11, day: 27, calendar: julian }
+  after: [octavian-first-consulship]
+  where:
+    place: roma
+    confidence: certain
+    note: >-
+      The law. The three had met beforehand near Bononia or Mutina.
+  parties:
+    - people: [p-titius]
+      role: proposer
+      sources:
+        - source: appian
+          locator: 'BC 4.7'
+          quote: >-
+            the tribune Publius Titius proposed a law providing for a new magistracy
+          supports: [people, role]
+    - people: [antony, octavian, lepidus]
+      faction: triumvirs
+      role: recipient
+      sources:
+        - source: appian
+          locator: 'BC 4.7'
+          quote: >-
+            to consist of three men to hold office for five years, namely, Lepidus , Antony , and Octavius
+          supports: [people, role]
+        - source: res-gestae
+          locator: '1'
+          quote: >-
+            the people appointed me consul and triumvir for the organization of the republic
+          supports: [faction]
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            For five years, they were to be triumvirs for the restoration of the republic
+          supports: [faction]
+  prominence: 1
+  sources:
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+    - source: broughton-mrr
+      locator: 'vol. II, p. 338'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        On November 27 a bill was carried by the Tribune Titius establishing them as Triumviri until the end of 38 B. C.
+      supports: [from]
+    - source: appian
+      locator: 'BC 4.7'
+      quote: >-
+        A public assembly was forthwith convened in the midst of these armed men
+      supports: []
+    - source: appian
+      locator: 'BC 4.7'
+      quote: >-
+        The triumvirs entered the city separately on three successive days
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    27 November is the day of the Fasti Colotiani, an inscribed list read here only
+    through Broughton. The agreement came first, at a meeting on an island in a
+    river: near Mutina, in the Lavinius, says Appian (BC 4.2), in the river flowing
+    past Bononia, says Dio (46.55.1).
+
+- id: proscriptions-of-43
+  kind: decree
+  names:
+    - { text: 'Proscriptions of the Triumvirs', lang: en, preferred: true }
+  summary: >-
+    The triumvirs posted lists of enemies who could be killed for a reward and their
+    property seized. Many senators and knights died.
+  from: 43 BCE
+  after: [triumvirate-established]
+  where:
+    place: roma
+    confidence: certain
+    note: >-
+      The lists were posted in Rome; the killing went on throughout Italy.
+  parties:
+    - people: [antony, octavian, lepidus]
+      faction: triumvirs
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            they were to be triumvirs for the restoration of the republic, and opponents of Lepidus , Antony and Caesar were to be proscribed
+          supports: [people, faction, role]
+        - source: suetonius-aug
+          locator: '27'
+          quote: >-
+            yet when it was begun, he carried it through with greater severity than either of them
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+    - source: appian
+      locator: 'BC 4.7'
+      quote: >-
+        That same night, the proscription of 130 men in addition to the seventeen was proclaimed in various parts of the city
+      supports: [from]
+    - source: cassius-dio
+      locator: '47.3.2'
+      quote: >-
+        the heads of the victims were once more set up on the Rostra
+      supports: [where]
+    - source: livy-per
+      locator: '120'
+      quote: >-
+        Many Roman knights, and the names of 130 senators, were listed
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Begun at the end of 43 and added to afterwards. Appian gives 12 or 17 names sent ahead, then 130 and 150 more, about 300 senators and 2,000 knights in all (BC 4.5-7); Livy 130 senators. Suetonius (Aug. 27) and Velleius (2.66.1) say Octavian at first opposed it. Each of the three gave up a
+    kinsman or friend (Plutarch, Antony 19); Lepidus' brother Paulus and Antony's
+    uncle Lucius Caesar were listed.
+
+- id: death-of-cicero
+  kind: death
+  names:
+    - { text: 'Death of Cicero', lang: en, preferred: true }
+  summary: >-
+    Cicero, who had attacked Antony in speech after speech, was proscribed and
+    killed near Caieta. His head and hand were displayed at Rome.
+  from: 43 BCE
+  after: [proscriptions-of-43]
+  where:
+    near: caieta
+    confidence: certain
+  parties:
+    - people: [cicero]
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            and Marcus Cicero . He was killed by Popillius
+          supports: [people, role]
+    - people: [popillius-laenas]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '47.11.1'
+          quote: >-
+            Popilius Laenas killed Marcus Cicero , although Cicero had once defended him as his advocate
+          supports: [people, role]
+    - people: [antony, octavian]
+      faction: triumvirs
+      role: agent
+      sources:
+        - source: velleius
+          locator: '2.66.3'
+          quote: >-
+            you accomplished nothing, I say, by offering a reward for the sealing of those divine lips and the severing of that illustrious head
+          supports: []
+        - source: plutarch
+          locator: 'Antony 19'
+          quote: >-
+            Caesar gave up Cicero to Antony
+          supports: [people, role]
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            they were to be triumvirs
+          supports: [faction]
+  prominence: 2
+  sources:
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+    - source: livy-per
+      locator: '120'
+      quote: >-
+        He was killed by Popillius , a legionary soldier, at the age of 63. His head and right hand were exposed on the Speaker's platform.
+      supports: []
+    - source: appian
+      locator: 'BC 4.19'
+      quote: >-
+        he landed and went to a country place of his own near Caieta
+      supports: [where]
+    - source: velleius
+      locator: '2.64.3'
+      quote: >-
+        Cicero assailed Antony with his brilliant and god-given tongue
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    In December 43. Octavian gave him up to Antony (Plutarch, Antony 19); Velleius says he was forced to (2.66.2). Livy, Dio and Appian name Popillius as the killer, Plutarch (Cicero 48) the centurion Herennius, with Popillius there. Tacitus (Dialogue on Orators 17) gives the day on Tiro's
+    authority, with the month restored by editors: the seventh day before the Ides,
+    7 December. Only the year is given here.
+
+- id: sextus-seizes-sicily
+  kind: siege
+  names:
+    - { text: 'Sextus Pompeius seizes Sicily', lang: en, preferred: true }
+  summary: >-
+    Sextus Pompeius, Pompey's younger son, took Sicily with his fleet, gave refuge
+    to the proscribed and put the governor to death.
+  from: { earliest: 43 BCE, latest: 42 BCE }
+  after: [proscriptions-of-43]
+  where:
+    near: messana
+    confidence: probable
+    note: >-
+      Sextus first took Mylae and Tyndaris and was repulsed from Messana before gaining it by agreement (Dio 48.17.4-5).
+  parties:
+    - people: [sex-pompeius]
+      faction: sextians
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '48.19.1'
+          quote: >-
+            After this Sextus occupied the whole of the island and put Bithynicus to death
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: '2.73.3'
+          quote: >-
+            Seizing Sicily , as we have said, and admitting into his army slaves and runaways, he had raised his legions
+          supports: [people, faction]
+    - people: [pompeius-bithynicus]
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 4.84'
+          quote: >-
+            as Bithynicus , the governor, would not yield the island, he besieged him
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '48.19.1'
+          quote: >-
+            put Bithynicus to death
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: 'BC 4.84'
+      quote: >-
+        When the triumvirate was established he sailed to Sicily
+      supports: [from]
+    - source: appian
+      locator: 'BC 4.83'
+      quote: >-
+        Being the younger son of Pompey the Great
+      supports: []
+    - source: appian
+      locator: 'BC 4.85'
+      quote: >-
+        composed of those whom he had before, and those who had fled from Rome
+      supports: []
+    - source: res-gestae
+      locator: '1'
+      quote: >-
+        in the consulship of Gaius Pansa and Aulus Hirtius … In the same year, when both consuls had fallen in battle, the people appointed me consul and triumvir for the organization of the republic
+      supports: [from]
+    - source: cassius-dio
+      locator: '47.16.1'
+      quote: >-
+        when Marcus Lepidus and Lucius Plancus became consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.19.2'
+      quote: >-
+        as long as the forces of Cassius and Brutus held together
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.17.4'
+      quote: >-
+        seized Mylae and Tyndaris without effort, though he was repulsed from Messana by Pompeius Bithynicus
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Appian and Dio put the landing after the proscription began, late in 43, and the
+    whole island in his hands before Philippi. Livy (Per. 123) tells it under 42.
+    Appian and Dio say Bithynicus gave up Messana by agreement; Dio (48.19.1) and Livy that Sextus killed him, Dio later on.
+
+- id: cassius-takes-rhodes
+  kind: siege
+  names:
+    - { text: 'Cassius takes Rhodes', lang: en, preferred: true }
+  summary: >-
+    Cassius beat the Rhodians at sea, took their city, and carried off its ships,
+    money and temple treasures.
+  from: { earliest: 43 BCE, latest: 42 BCE }
+  partOf: [war-against-caesars-killers]
+  after: [siege-of-laodicea]
+  where:
+    place: rhodus
+    confidence: certain
+  parties:
+    - people: [c-cassius]
+      faction: republicans
+      role: attacker
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.69.6'
+          quote: >-
+            Cassius in a vigorous and successful campaign had taken Rhodes
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 4.69'
+          quote: >-
+            Brutus and I and the noblest men of the Senate, whom you see here, were fugitives from tyranny
+          supports: [faction]
+    - people: [l-staius-murcus]
+      faction: republicans
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '47.33.3'
+          quote: >-
+            he accomplished this through Staius , who overcame their skill by the superior number and size of his ships
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 4.69'
+          quote: >-
+            Brutus and I and the noblest men of the Senate
+          supports: [faction]
+    - polity: rhodus
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 4.73'
+          quote: >-
+            Thus was Rhodes captured
+          supports: [outcome]
+        - source: appian
+          locator: 'BC 4.66'
+          quote: >-
+            Rhodes , which had always defended herself
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: cicero-fam
+      locator: '12.15'
+      quote: >-
+        the decree of the senate, by which you had declared Dolabella a public enemy
+      supports: [from]
+    - source: cicero-phil
+      locator: '11.30'
+      quote: >-
+        Caius Pansa and Aulus Hirtius the consuls
+      supports: [from]
+    - source: velleius
+      locator: '2.69.6'
+      quote: >-
+        The armies of both then crossed into Macedonia
+      supports: [from]
+    - source: cassius-dio
+      locator: '47.16.1'
+      quote: >-
+        when Marcus Lepidus and Lucius Plancus became consuls
+      supports: [from]
+    - source: appian
+      locator: 'BC 4.72'
+      quote: >-
+        He surrounded Rhodes with his land and naval forces
+      supports: [where]
+    - source: cassius-dio
+      locator: '47.33.4'
+      quote: >-
+        he appropriated their ships, money, and public and sacred treasures
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Between the death of Dolabella in 43, while Rhodes still held aloof, and the
+    march on Philippi in 42; usually put in 42, which no passage read states. Dio
+    says the people were not harmed; Appian (BC 4.73) that leading Rhodians were put
+    to death or condemned.
+
+- id: brutus-takes-xanthus
+  kind: siege
+  names:
+    - { text: 'Siege of Xanthus', lang: en, preferred: true }
+  summary: >-
+    Brutus besieged Xanthus in Lycia. The city burned and most of its people died,
+    many by their own choice; the rest of Lycia submitted.
+  from: { earliest: 43 BCE, latest: 42 BCE }
+  partOf: [war-against-caesars-killers]
+  after: [siege-of-laodicea]
+  where:
+    place: xanthus
+    confidence: certain
+  parties:
+    - people: [m-brutus]
+      faction: republicans
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '47.34.1'
+          quote: >-
+            Xanthus he besieged
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 4.69'
+          quote: >-
+            Brutus and I and the noblest men of the Senate, whom you see here, were fugitives from tyranny
+          supports: [faction]
+        - source: velleius
+          locator: '2.69.6'
+          quote: >-
+            Brutus had meanwhile conquered the Lycians .
+          supports: [outcome]
+    - polity: lycia
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '47.34.1'
+          quote: >-
+            he overcame in battle the combined army of the Lycians which met him near the border
+          supports: [polity, role]
+        - source: velleius
+          locator: '2.69.6'
+          quote: >-
+            Brutus had meanwhile conquered the Lycians .
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cicero-fam
+      locator: '12.15'
+      quote: >-
+        Dolabella 's fleet was in Lycia
+      supports: [from]
+    - source: cicero-phil
+      locator: '11.30'
+      quote: >-
+        Caius Pansa and Aulus Hirtius the consuls
+      supports: [from]
+    - source: velleius
+      locator: '2.69.6'
+      quote: >-
+        The armies of both then crossed into Macedonia
+      supports: [from]
+    - source: cassius-dio
+      locator: '47.16.1'
+      quote: >-
+        when Marcus Lepidus and Lucius Plancus became consuls
+      supports: [from]
+    - source: appian
+      locator: 'BC 4.76'
+      quote: >-
+        Brutus turned his attention first to the inhabitants of Xanthus in Lycia
+      supports: [where]
+    - source: cassius-dio
+      locator: '47.34.3'
+      quote: >-
+        thereupon the inhabitants of their own accord helped set fire to the rest
+      supports: []
+    - source: appian
+      locator: 'BC 4.80'
+      quote: >-
+        Thus the Xanthians perished
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    In the same campaign as Cassius' attack on Rhodes, between Dolabella's death in
+    43 and the march on Philippi in 42. Patara then surrendered (App. BC 4.81; Dio
+    47.34.4-6).
+
+- id: first-battle-of-philippi
+  kind: battle
+  names:
+    - { text: 'First battle of Philippi', lang: en, preferred: true }
+  summary: >-
+    Brutus took Octavian's camp while Antony took Cassius' camp. Cassius, believing
+    all was lost, chose to die.
+  from: 42 BCE
+  partOf: [war-against-caesars-killers]
+  after: [brutus-takes-xanthus, cassius-takes-rhodes]
+  where:
+    near: philippi
+    confidence: certain
+  parties:
+    - people: [antony]
+      faction: triumvirs
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: 'Antony 22'
+          quote: >-
+            But Antony conquered Cassius
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            they were to be triumvirs
+          supports: [faction]
+    - people: [octavian]
+      faction: triumvirs
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: 'Antony 22'
+          quote: >-
+            Caesar was overwhelmingly defeated by Brutus , lost his camp
+          supports: [people, outcome]
+        - source: appian
+          locator: 'BC 4.108'
+          quote: >-
+            he and Antony prepared for battle forthwith
+          supports: [role]
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            they were to be triumvirs
+          supports: [faction]
+    - people: [m-brutus]
+      faction: republicans
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.70.1'
+          quote: >-
+            The wing under the command of Brutus , after defeating the enemy, captured Caesar 's camp
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: '2.72.1'
+          quote: >-
+            the party of Marcus Brutus
+          supports: [faction]
+    - people: [c-cassius]
+      faction: republicans
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.70.1'
+          quote: >-
+            the wing commanded by Cassius had been routed and roughly handled
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 4.69'
+          quote: >-
+            Brutus and I and the noblest men of the Senate
+          supports: [faction]
+  prominence: 1
+  sources:
+    - source: cassius-dio
+      locator: '47.16.1'
+      quote: >-
+        when Marcus Lepidus and Lucius Plancus became consuls
+      supports: [from]
+    - source: livy-per
+      locator: '124'
+      quote: >-
+        At Philippi , Gaius Caesar and Marc Antony fought against Brutus and Cassius . The outcome was inconclusive
+      supports: [where]
+    - source: appian
+      locator: 'BC 4.105'
+      quote: >-
+        advanced to Philippi … and the whole army was there assembled
+      supports: [where]
+    - source: cassius-dio
+      locator: '48.4.1'
+      quote: >-
+        This was what took place then. The following year Publius Servilius and Lucius Antonius nominally became consuls
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Each side won on one wing (Livy, Per. 124; App. BC 4.112). Octavian was ill. Suetonius (Aug. 13) has him driven from his camp; his own Memoirs said he had left it before the battle (Plutarch, Antony 22). No ancient text read gives the day.
+
+- id: second-battle-of-philippi
+  kind: battle
+  names:
+    - { text: 'Second battle of Philippi', lang: en, preferred: true }
+  summary: >-
+    In a second fight at Philippi Antony and Octavian broke Brutus' army. Brutus
+    chose to die, and the cause of Caesar's killers was lost.
+  from: { year: 42 BCE, month: 10, day: 23, calendar: julian }
+  partOf: [war-against-caesars-killers]
+  after: [first-battle-of-philippi]
+  where:
+    near: philippi
+    confidence: certain
+  parties:
+    - people: [antony]
+      faction: triumvirs
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: 'Antony 22'
+          quote: >-
+            a second battle was fought, and Brutus , being defeated … but Antony won the greater credit for the victory
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            they were to be triumvirs
+          supports: [faction]
+    - people: [octavian]
+      faction: triumvirs
+      role: commander
+      outcome: won
+      sources:
+        - source: fasti-praenestini
+          locator: '23 October'
+          url: https://www.attalus.org/docs/cil/add_8.html
+          quote: >-
+            Augustus won the second battle at  Philippi
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            they were to be triumvirs
+          supports: [faction]
+    - people: [m-brutus]
+      faction: republicans
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.70.4'
+          quote: >-
+            A few days later Brutus met the enemy, and was beaten in battle.
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: '2.72.1'
+          quote: >-
+            the party of Marcus Brutus
+          supports: [faction]
+  prominence: 1
+  sources:
+    - source: cassius-dio
+      locator: '47.16.1'
+      quote: >-
+        when Marcus Lepidus and Lucius Plancus became consuls
+      supports: [from]
+    - source: fasti-praenestini
+      locator: '23 October'
+      url: https://www.attalus.org/docs/cil/add_8.html
+      quote: >-
+        Augustus won the second battle at  Philippi
+      supports: [from, where]
+    - source: res-gestae
+      locator: '2'
+      quote: >-
+        I twice defeated them in battle
+      supports: []
+    - source: cassius-dio
+      locator: '48.4.1'
+      quote: >-
+        This was what took place then. The following year Publius Servilius and Lucius Antonius nominally became consuls
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The calendar of Praeneste, a broken stone, enters the victory in October; its
+    day is read from the entry's place in the list, 23 October. The inscription and
+    Augustus' own account give the victory to him; Plutarch (Antony 22) says Antony won the greater credit for it, Octavian being sick. Plutarch and Velleius (2.70.4) put it a few days after the first battle, Livy's summary (124) on the next day.
+
+- id: cisalpine-gaul-ceases-to-be-a-province
+  kind: decree
+  names:
+    - { text: 'Cisalpine Gaul made part of Italy', lang: en, preferred: true }
+  summary: >-
+    After Philippi Antony and Octavian decided that Cisalpine Gaul should no longer
+    be a province, so that no governor could keep an army there.
+  from: { earliest: 42 BCE, latest: 41 BCE }
+  after: [second-battle-of-philippi]
+  parties:
+    - people: [octavian]
+      faction: triumvirs
+      role: proposer
+      sources:
+        - source: appian
+          locator: 'BC 5.3'
+          quote: >-
+            It was decided, at the instance of Octavius , to make Cisalpine Gaul free, as the elder Caesar had intended.
+          supports: [people, role]
+        - source: livy-per
+          locator: '120'
+          quote: >-
+            they were to be triumvirs
+          supports: [faction]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: 'BC 5.3'
+      quote: >-
+        After the battle of Philippi … It was decided, at the instance of Octavius , to make Cisalpine Gaul free
+      supports: [from]
+    - source: cassius-dio
+      locator: '47.16.1'
+      quote: >-
+        when Marcus Lepidus and Lucius Plancus became consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.12.5'
+      quote: >-
+        Gallia Togata, which had been included by this time in the district of Italy in order that no one else, under the plea of ruling that province, should keep soldiers south of the Alps
+      supports: []
+    - source: cassius-dio
+      locator: '48.4.1'
+      quote: >-
+        This was what took place then. The following year Publius Servilius and Lucius Antonius nominally became consuls
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian puts the decision just after Philippi, late in 42; Dio mentions it as
+    already done in his account of 41.

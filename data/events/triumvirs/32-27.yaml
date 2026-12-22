@@ -1,0 +1,1703 @@
+# The war of Actium and the settlement after it, 32-27 BCE.
+
+- id: war-of-actium
+  kind: war
+  names:
+    - { text: War of Actium, lang: en, preferred: true }
+  summary: >-
+    Octavian made war on Cleopatra and Mark Antony, beat their fleet at Actium and took Egypt,
+    where both killed themselves.
+  from: 32 BCE
+  to: 30 BCE
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.85.1
+          quote: Caesar and Antony led out their fleets and fought
+          supports: [people, role]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction]
+        - source: velleius
+          locator: 2.87.1
+          quote: there put the finishing touch upon the civil wars
+          supports: [outcome]
+    - people: [agrippa]
+      faction: octavians
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.85.2
+          quote: Agrippa had full charge of the entire conflict at sea
+          supports: [people, role]
+        - source: velleius
+          locator: '2.84.1'
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 50.11.3
+          quote: >-
+            Agrippa had captured Methone by storm … all of which disturbed Antony greatly.
+            4 But Caesar was encouraged by this
+          supports: [faction]
+    - people: [antony]
+      faction: antonians
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: >-
+            On Antony 's side were the regions subject to Rome in continental Asia
+          supports: [people, faction]
+        - source: cassius-dio
+          locator: 50.7.1
+          quote: >-
+            As for Antony , he on his part swore to his own soldiers that he would admit no
+            truce in the war
+          supports: [role]
+        - source: velleius
+          locator: 2.87.1
+          quote: Antony promptly ended his life
+          supports: [outcome]
+    - people: [cleopatra-vii]
+      polity: aegyptus
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 50.4.4
+          quote: declared war outright upon Cleopatra
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: >-
+            On Antony 's side were … the Egyptians , the people of Cyrene
+          supports: [polity]
+        - source: res-gestae
+          locator: '27.1'
+          quote: I added Egypt to the empire of the Roman people.
+          supports: [outcome]
+  prominence: 1
+  sources:
+    - source: cassius-dio
+      locator: 50.1.5
+      quote: >-
+        until the time that Gnaeus Domitius and Gaius Sosius , both belonging to Antony 's
+        party, became consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: 50.4.4
+      quote: declared war outright upon Cleopatra
+      supports: [from]
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [to]
+    - source: velleius
+      locator: 2.87.1
+      quote: >-
+        The following year Caesar followed Cleopatra and Antony to Alexandria and there put
+        the finishing touch upon the civil wars
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    War was declared in 32, the consulship of Domitius and Sosius, on Cleopatra and not on
+    Antony; Dio says it was really aimed at him (50.4.5, 50.6.1). It ended with the taking
+    of Alexandria in 30. Augustus, writing about himself, says all Italy swore allegiance
+    to him and demanded him as leader for it (RGDA 25.2).
+
+- id: war-declared-on-cleopatra
+  kind: decree
+  names:
+    - { text: Declaration of war on Cleopatra, lang: en, preferred: true }
+  summary: >-
+    Octavian read out Antony's will; Rome then stripped Antony of his powers and declared
+    war on Cleopatra, queen of Egypt.
+  from: 32 BCE
+  partOf: [war-of-actium]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 50.3.4
+          quote: >-
+            searching for the document, seizing it, and then carrying it into the senate and
+            later into the assembly, and reading it
+          supports: [role]
+        - source: cassius-dio
+          locator: 50.4.5
+          quote: >-
+            they performed through Caesar as fetialis all the rites preliminary to war
+          supports: [people, role]
+        - source: suetonius-aug
+          locator: '17'
+          quote: >-
+            he had the will which Antonius had left in Rome , naming his children by Cleopatra
+            among his heirs, opened and read before the people
+          supports: [people, role]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction]
+    - people: [m-titius, l-plancus]
+      role: agent
+      note: They had deserted Antony and told Octavian of the will.
+      sources:
+        - source: cassius-dio
+          locator: 50.3.2
+          quote: >-
+            among them being Titius and Plancus , though they had been honoured by Antony
+            among the foremost and knew all his secrets
+          supports: [people]
+        - source: cassius-dio
+          locator: 50.3.3
+          quote: >-
+            learned from them all about Antony 's affairs, what he was doing, what he had
+            in mind to do, what was written in his will
+          supports: [role]
+    - people: [antony]
+      faction: antonians
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 50.4.3
+          quote: >-
+            They deprived him of the consulship, to which he had been previously elected,
+            and of all his authority in general.
+          supports: [role]
+        - source: cassius-dio
+          locator: 50.3.5
+          quote: >-
+            for Antony had borne witness to Caesarion that he was truly sprung from Caesar
+          supports: [people]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: >-
+            On Antony 's side were the regions subject to Rome in continental Asia
+          supports: [faction]
+    - people: [cleopatra-vii]
+      polity: aegyptus
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 50.4.4
+          quote: declared war outright upon Cleopatra
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: >-
+            On Antony 's side were … the Egyptians , the people of Cyrene
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 50.1.5
+      quote: >-
+        until the time that Gnaeus Domitius and Gaius Sosius , both belonging to Antony 's
+        party, became consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: 50.9.1
+      quote: yet in that year nothing further took place
+      supports: [from]
+    - source: cassius-dio
+      locator: 50.10.1
+      quote: >-
+        As consuls for the next year after this Caesar and Antony … but as Antony had been
+        deposed, as I have stated, Valerius Messalla , who had once been proscribed by them,
+        became consul with Caesar
+      supports: [from]
+    - source: cassius-dio
+      locator: 50.4.5
+      quote: >-
+        and went to the temple of Bellona , where they performed through Caesar as fetialis
+        all the rites preliminary to war
+      supports: [where]
+    - source: cassius-dio
+      locator: 50.3.4
+      quote: carrying it into the senate and later into the assembly
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    In 32: Dio tells it under the consuls of that year and says nothing more
+    happened before the next, Octavian's consulship with Messalla (50.9.1, 50.10.1).
+    The will named Antony's children by Cleopatra, bore witness that Caesarion was
+    Caesar's son and asked for Antony to be buried at Alexandria (Dio 50.3.5;
+    Plutarch, Antony 58). Dio says Antony was not declared an enemy in so many
+    words; Suetonius (Aug. 17) says he was. Plutarch (Antony 60.1) has the vote of
+    war on Cleopatra and the removal of Antony's authority together. Early in the
+    year both consuls, Domitius and Sosius, followers of Antony, had left Rome for
+    him with a number of senators (50.2).
+
+- id: capture-of-methone
+  kind: siege
+  names:
+    - { text: Capture of Methone, lang: en, preferred: true }
+  summary: >-
+    Agrippa, Octavian's admiral, stormed Methone in Greece, held for Antony, and killed King
+    Bogud of Mauretania there.
+  from: 31 BCE
+  partOf: [war-of-actium]
+  where:
+    at: [21.704, 36.814]
+    confidence: certain
+    note: Methone in Messenia, at Pleiades' point (570483).
+  parties:
+    - people: [agrippa]
+      faction: octavians
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 50.11.3
+          quote: >-
+            Moreover Agrippa had captured Methone by storm and killed Bogud there
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 50.11.3
+          quote: 4 But Caesar was encouraged by this
+          supports: [faction]
+    - people: [bogud]
+      faction: antonians
+      role: victim
+      sources:
+        - source: strabo
+          locator: 8.4.3
+          quote: >-
+            after he had taken the place by an attack from the sea, put to death Bogus, the
+            king of the Maurusians , who belonged to the faction of Antony
+          supports: [people, faction, role]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: 50.10.1
+      quote: >-
+        As consuls for the next year after this Caesar and Antony … but as Antony had been
+        deposed, as I have stated, Valerius Messalla , who had once been proscribed by them,
+        became consul with Caesar
+      supports: [from]
+    - source: cassius-dio
+      locator: 50.11.2
+      quote: When spring came, Antony made no move at any point
+      supports: [from]
+    - source: strabo
+      locator: 8.4.3
+      quote: >-
+        It was here that Agrippa , during the war of Actium , after he had taken the place
+        by an attack from the sea
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio tells it in the spring of the year of Actium, as already done when Octavian crossed
+    to Greece.
+
+- id: battle-of-actium
+  kind: battle
+  names:
+    - { text: Battle of Actium, lang: en, preferred: true }
+  summary: >-
+    Octavian's fleet under Agrippa beat the fleet of Antony and Cleopatra off
+    western Greece, and both fled.
+  from: { year: 31 BCE, month: 9, day: 2, calendar: julian }
+  partOf: [war-of-actium]
+  after: [capture-of-methone]
+  where:
+    place: actium
+    confidence: certain
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.85.1
+          quote: Caesar and Antony led out their fleets and fought
+          supports: [people, role]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction, outcome]
+    - people: [agrippa]
+      faction: octavians
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.85.2
+          quote: Agrippa had full charge of the entire conflict at sea
+          supports: [people, role]
+        - source: velleius
+          locator: 2.85.2
+          quote: >-
+            The command of the right wing of Caesar 's fleet was entrusted to Marcus Lurius
+            , of the left to Arruntius , while Agrippa had full charge
+          supports: [faction]
+        - source: velleius
+          locator: '2.84.1'
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [outcome]
+    - people: [t-statilius-taurus]
+      faction: octavians
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.85.2
+          quote: >-
+            On the land, moreover, the army of Caesar was commanded by Taurus
+          supports: [people, faction, role]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [outcome]
+    - people: [antony]
+      faction: antonians
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: 2.85.1
+          quote: Caesar and Antony led out their fleets and fought
+          supports: [people, role]
+        - source: plutarch
+          locator: Antony 65
+          quote: Antony had the right wing, with Publicola
+          supports: [faction]
+        - source: velleius
+          locator: 2.85.3
+          quote: >-
+            Antony chose to be the companion of the fleeing queen rather than of his fighting
+            soldiers
+          supports: [outcome]
+    - people: [l-gellius-publicola, c-sosius]
+      faction: antonians
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: 2.85.2
+          quote: >-
+            The command of Antony 's fleet was entrusted to Publicola and Sosius
+          supports: [people, faction, role]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [outcome]
+    - people: [p-canidius-crassus]
+      faction: antonians
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: 2.85.2
+          quote: that of Antony by Canidius
+          supports: [people, faction, role]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [outcome]
+    - people: [cleopatra-vii]
+      polity: aegyptus
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 50.33.1
+          quote: >-
+            Cleopatra , riding at anchor behind the combatants … suddenly turned to flight
+            herself and raised the signal for the others, her own subjects.
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: On Antony 's side were … the Egyptians
+          supports: [polity]
+        - source: velleius
+          locator: 2.85.3
+          quote: Cleopatra took the initiative in the flight
+          supports: [outcome]
+  prominence: 1
+  sources:
+    - source: cassius-dio
+      locator: 51.1.1
+      quote: >-
+        Such was the naval battle in which they engaged on the second of September.
+      supports: [from]
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: cassius-dio
+      locator: 50.12.1
+      quote: >-
+        toward Actium , where the greater part of his rival's fleet was at anchor
+      supports: [where]
+    - source: cassius-dio
+      locator: 50.31.4
+      quote: drew up their line a little outside the strait
+      supports: [where]
+    - source: res-gestae
+      locator: '25.2'
+      quote: >-
+        demanded me as the leader in the war in which I was victorious at Actium
+      supports: [where]
+    - source: cassius-dio
+      locator: '50.14.4'
+      quote: >-
+        Cleopatra prevailed with her advice that they should entrust the best strategic positions to garrisons, and that the rest should depart with herself and Antony to Egypt
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Fought on 2 September (Dio 51.1.1). Who broke off first, and why: Velleius has
+    Cleopatra lead the flight and Antony choose to go with her (2.85.3); Dio has her
+    take fright and flee, and Antony follow thinking the battle lost (50.33.1-3);
+    Plutarch has her sixty ships make off and Antony desert those still fighting
+    (Antony 66), the fleet holding out until the tenth hour (68). Plutarch gives not
+    more than 5,000 dead, on Octavian's own word (68); Orosius 12,000 (6.19.12).
+    Augustus calls the war one in which he was victorious at Actium (RGDA 25.2). Dio
+    also says the two had agreed beforehand to leave garrisons in Greece and
+    withdraw to Egypt (50.15.1).
+
+- id: surrender-of-antonys-army
+  kind: treaty
+  names:
+    - { text: Surrender of Antony's army in Greece, lang: en, preferred: true }
+  summary: >-
+    Antony's land army, left behind after Actium and then abandoned by its general, went over
+    to Octavian without a battle.
+  from: 31 BCE
+  partOf: [war-of-actium]
+  after: [battle-of-actium]
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: recipient
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 51.1.4
+          quote: >-
+            overtook and without a battle won over the rest of the army, which was retreating
+            into Macedonia
+          supports: [role, outcome]
+        - source: plutarch
+          locator: Antony 68
+          quote: >-
+            they went over to the conqueror. In consequence of this, Caesar sailed to Athens
+          supports: [people]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction]
+    - people: [p-canidius-crassus]
+      faction: antonians
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Antony 68
+          quote: >-
+            after Canidius their general had run away by night and forsaken the camp … they
+            went over to the conqueror
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.85.2
+          quote: that of Antony by Canidius
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: plutarch
+      locator: Antony 68
+      quote: they held together for seven days
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Plutarch has the army hold together for seven days, nineteen legions and twelve thousand
+    horse, until Canidius fled. Velleius has it yield when Canidius fled to Antony (2.85).
+    No passage places the surrender beyond Dio's army retreating into Macedonia.
+
+- id: scarpus-refuses-antony
+  kind: revolt
+  names:
+    - { text: Scarpus' army refuses Antony, lang: en, preferred: true }
+  summary: >-
+    After Actium Scarpus, whose army Antony had posted to guard Egypt, refused to
+    receive him. The army later passed to Octavian.
+  from: 31 BCE
+  partOf: [war-of-actium]
+  after: [battle-of-actium]
+  where:
+    near: cyrene
+    confidence: probable
+    note: Orosius puts the legions at Cyrene; Dio says only Africa.
+  parties:
+    - people: [l-pinarius-scarpus]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 51.5.6
+          quote: >-
+            this general not only refused to receive him but furthermore slew the men sent
+            ahead by Antony
+          supports: [role]
+        - source: cassius-dio
+          locator: 51.5.6
+          quote: >-
+            Antony , for his part, had sailed to Pinarius Scarpus in Africa
+          supports: [people]
+    - people: [antony]
+      faction: antonians
+      role: recipient
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 51.5.6
+          quote: >-
+            then Antony , too, proceeded to Alexandria without having accomplished anything
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: >-
+            On Antony 's side were the regions subject to Rome in continental Asia
+          supports: [faction]
+  prominence: 4
+  sources:
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.5.3
+      quote: >-
+        when they had made their escape from the naval battle at Actium
+      supports: [from]
+    - source: orosius
+      locator: 6.19.15
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        quattuor legiones, quas Antonius apud Cyrenas praesidii loco constituerat
+      supports: [where]
+    - source: cassius-dio
+      locator: '51.9.1'
+      quote: >-
+        Cornelius Gallus had taken over Scarpus ' army
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    After Actium, 31. Dio puts Scarpus and his army 'in Africa', there to protect Egypt; Orosius
+    has four legions Antony had posted at Cyrene (6.19.15). Scarpus put to death soldiers of his own who objected (Dio 51.5.6).
+
+- id: gallus-takes-paraetonium
+  kind: battle
+  names:
+    - { text: Fighting at Paraetonium, lang: en, preferred: true }
+  summary: >-
+    Cornelius Gallus took over Scarpus' army for Octavian, seized Paraetonium, Egypt's western
+    gate, and beat off Antony there.
+  from: 30 BCE
+  partOf: [war-of-actium]
+  after: [scarpus-refuses-antony]
+  where:
+    at: [27.237, 31.35]
+    confidence: certain
+    note: Paraetonium, at Pleiades' point (716615).
+  parties:
+    - people: [c-cornelius-gallus]
+      faction: octavians
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 51.9.1
+          quote: >-
+            Cornelius Gallus had taken over Scarpus ' army and had suddenly marched with these
+            troops upon Paraetonium and occupied it
+          supports: [people, role, outcome]
+        - source: orosius
+          locator: 6.19.15
+          url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+          quote: interea Cornelius Gallus praemissus a Caesare
+          supports: [faction]
+    - people: [antony]
+      faction: antonians
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 51.9.3
+          quote: >-
+            Antony also failed in a sudden assault and later suffered a reverse with his ships
+            as well
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: >-
+            On Antony 's side were the regions subject to Rome in continental Asia
+          supports: [faction]
+  prominence: 4
+  sources:
+    - source: orosius
+      locator: 6.19.14
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        Caesar sexto imperator appellatus et quartum ipse cum M. Licinio Crasso consul Brundisium
+        uenit
+      supports: [from]
+    - source: orosius
+      locator: 6.19.15
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        inde Parethonium, primam Aegypti a Libyae parte ciuitatem, uicto cepit Antonio
+      supports: [where]
+    - source: cassius-dio
+      locator: 51.9.1
+      quote: marched with these troops upon Paraetonium
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    In 30, the year of Octavian's fourth consulship, before the fall of Pelusium.
+
+- id: fall-of-pelusium
+  kind: siege
+  names:
+    - { text: Fall of Pelusium, lang: en, preferred: true }
+  summary: >-
+    Octavian took Pelusium, the fortress at Egypt's eastern edge. Some said Cleopatra had
+    given it up to him.
+  from: 30 BCE
+  partOf: [war-of-actium]
+  after: [gallus-takes-paraetonium]
+  where:
+    place: pelusium
+    confidence: certain
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 51.9.5
+          quote: >-
+            In the meantime Caesar took Pelusium , ostensibly by storm, but really because
+            it was betrayed by Cleopatra
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction]
+    - people: [cleopatra-vii]
+      polity: aegyptus
+      role: defender
+      outcome: lost
+      note: >-
+        That she gave it up is Dio's account; Plutarch reports it of one Seleucus,
+        as rumour.
+      sources:
+        - source: cassius-dio
+          locator: 51.9.6
+          quote: So she yielded Pelusium to him at once
+          supports: [role, outcome]
+        - source: cassius-dio
+          locator: 51.9.5
+          quote: really because it was betrayed by Cleopatra
+          supports: [people]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: On Antony 's side were … the Egyptians
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: velleius
+      locator: 2.87.1
+      quote: >-
+        The following year Caesar followed Cleopatra and Antony to Alexandria
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.9.5
+      quote: Caesar took Pelusium
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Summer 30. Dio says it was taken ostensibly by storm but betrayed by Cleopatra (51.9.5);
+    Plutarch reports a rumour that Seleucus gave it up with her consent (Antony 74); Orosius
+    has Antony's garrison receive Octavian of its own accord (6.19.14).
+
+- id: death-of-antony
+  kind: death
+  names:
+    - { text: Death of Mark Antony, lang: en, preferred: true }
+  summary: >-
+    Beaten and deserted as Octavian closed on Alexandria, Mark Antony took his own life.
+  from: 30 BCE
+  partOf: [war-of-actium]
+  after: [fall-of-pelusium]
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [antony]
+      faction: antonians
+      role: victim
+      sources:
+        - source: velleius
+          locator: 2.87.1
+          quote: Antony promptly ended his life
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: >-
+            On Antony 's side were the regions subject to Rome in continental Asia
+          supports: [faction]
+  prominence: 1
+  sources:
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: velleius
+      locator: 2.87.1
+      quote: >-
+        The following year Caesar followed Cleopatra and Antony to Alexandria
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.15.1
+      quote: Thus Antony and Cleopatra … met their death
+      supports: []
+    - source: cassius-dio
+      locator: 51.10.1
+      quote: >-
+        Antony returned from Paraetonium and went to meet Caesar in front of Alexandria
+      supports: [where]
+    - source: orosius
+      locator: '6.19.16'
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        subito uniuersae naues ad Caesarem transierunt
+      supports: []
+    - source: suetonius-aug
+      locator: '17'
+      quote: >-
+        Alexandria , where Antonius had taken refuge with Cleopatra
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    In 30, the year after Actium. Livy's summary (133) and Suetonius (Aug. 17) also say he
+    killed himself; Suetonius says Octavian forced him to it.
+
+- id: capture-of-alexandria
+  kind: siege
+  names:
+    - { text: Capture of Alexandria, lang: en, preferred: true }
+  summary: >-
+    Antony's fleet went over to Octavian, and Octavian took Alexandria, Cleopatra's capital.
+    The war was over.
+  from: { year: 30 BCE, month: 8, day: 1, calendar: julian }
+  partOf: [war-of-actium]
+  after: [fall-of-pelusium]
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: attacker
+      outcome: won
+      sources:
+        - source: suetonius-aug
+          locator: '17'
+          quote: >-
+            laid siege to Alexandria , where Antonius had taken refuge with Cleopatra , and
+            soon took the city
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction]
+    - people: [antony]
+      faction: antonians
+      role: defender
+      outcome: lost
+      sources:
+        - source: suetonius-aug
+          locator: '17'
+          quote: >-
+            where Antonius had taken refuge with Cleopatra , and soon took the city
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: >-
+            On Antony 's side were the regions subject to Rome in continental Asia
+          supports: [faction]
+    - people: [cleopatra-vii]
+      polity: aegyptus
+      role: defender
+      outcome: lost
+      sources:
+        - source: suetonius-aug
+          locator: '17'
+          quote: >-
+            where Antonius had taken refuge with Cleopatra , and soon took the city
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: On Antony 's side were … the Egyptians
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: orosius
+      locator: 6.19.16
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        kalendis Sextilibus prima luce Antonius cum ad instruendam classem in portum descenderet,
+        subito uniuersae naues ad Caesarem transierunt
+      supports: [from]
+    - source: fasti-praenestini
+      locator: 1 August
+      quote: >-
+        because on this day Imp. Caesar [Augustus freed the republic from awful danger]
+      supports: [from]
+    - source: velleius
+      locator: 2.87.1
+      quote: >-
+        The following year Caesar followed Cleopatra and Antony to Alexandria
+      supports: [from]
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: suetonius-aug
+      locator: '17'
+      quote: laid siege to Alexandria
+      supports: [where]
+    - source: fasti-antiates
+      locator: '1 August'
+      quote: >-
+        Augustus captured Alexandria.
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    1 August 30. Orosius dates the desertion of Antony's fleet to the Kalends of Sextilis
+    (6.19.16), and the calendar of Praeneste keeps 1 August as the day Octavian freed the
+    republic from danger; its editors restore the last words. The calendar of Antium says it outright. Dio says the day of the capture was declared lucky there and began a new reckoning (51.19.6), without giving the date.
+
+- id: death-of-cleopatra
+  kind: death
+  names:
+    - { text: Death of Cleopatra, lang: en, preferred: true }
+  summary: >-
+    Held by Octavian, who meant to lead her in his triumph, Cleopatra, queen of Egypt, took
+    her own life.
+  from: 30 BCE
+  partOf: [war-of-actium]
+  after: [death-of-antony, capture-of-alexandria]
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [cleopatra-vii]
+      polity: aegyptus
+      role: victim
+      sources:
+        - source: velleius
+          locator: 2.87.1
+          quote: >-
+            As for Cleopatra , baffling the vigilance of her guards … ended her life
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 50.6.5
+          quote: On Antony 's side were … the Egyptians
+          supports: [polity]
+  prominence: 1
+  sources:
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: velleius
+      locator: 2.87.1
+      quote: >-
+        The following year Caesar followed Cleopatra and Antony to Alexandria
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.11.3
+      quote: >-
+        Caesar was anxious not only to get possession of her treasures but also to seize her
+        alive and to carry her back for his triumph
+      supports: []
+    - source: cassius-dio
+      locator: 51.15.1
+      quote: >-
+        they were both embalmed in the same fashion and buried in the same tomb
+      supports: []
+    - source: suetonius-aug
+      locator: '17'
+      quote: >-
+        laid siege to Alexandria , where Antonius had taken refuge with Cleopatra
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    In 30, after Antony. Dio says no one knows clearly how she died (51.14.1); Plutarch too
+    says no one knows the truth (Antony 86).
+
+- id: killing-of-caesarion-and-antyllus
+  kind: death
+  names:
+    - { text: Killing of Caesarion and Antyllus, lang: en, preferred: true }
+  summary: >-
+    Octavian had two youths killed: Caesarion, Cleopatra's son by Julius Caesar, and Antyllus,
+    Antony's elder son by Fulvia.
+  from: 30 BCE
+  partOf: [war-of-actium]
+  after: [capture-of-alexandria]
+  parties:
+    - people: [caesarion, antyllus]
+      role: victim
+      sources:
+        - source: suetonius-aug
+          locator: '17'
+          quote: >-
+            Caesarion , too, whom Cleopatra had with Caesar , he overtook in his flight, brought
+            back, and put to death
+          supports: [people, role]
+        - source: suetonius-aug
+          locator: '17'
+          quote: >-
+            The young Antonius , the elder of Fulvia 's two sons … slew him
+          supports: [role]
+        - source: cassius-dio
+          locator: 51.15.5
+          quote: Antyllus was slain immediately
+          supports: [people, role]
+    - people: [octavian]
+      faction: octavians
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 51.6.2
+          quote: >-
+            Caesar spared neither of them, claiming that they were men and were clothed with
+            a sort of leadership
+          supports: [people, role]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: velleius
+      locator: 2.87.1
+      quote: >-
+        The following year Caesar followed Cleopatra and Antony to Alexandria
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.15.5
+      quote: Antyllus was slain immediately
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    In 30, at the taking of Alexandria. Antyllus was killed at once, Caesarion overtaken on
+    his way to Ethiopia (Dio 51.15.5); Plutarch has Caesarion put to death after Cleopatra
+    died (Antony 82). Velleius says Octavian put to death none of those who had borne arms
+    against him (2.87.2).
+
+- id: annexation-of-egypt
+  kind: annexation
+  names:
+    - { text: Annexation of Egypt, lang: en, preferred: true }
+  summary: >-
+    Octavian made Egypt a province of the Roman people and put it under a knight, Cornelius
+    Gallus, barring senators from it.
+  from: 30 BCE
+  partOf: [war-of-actium]
+  after: [death-of-cleopatra]
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: agent
+      sources:
+        - source: res-gestae
+          locator: '27.1'
+          quote: I added Egypt to the empire of the Roman people.
+          supports: [people, role]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction]
+    - people: [c-cornelius-gallus]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 51.17.1
+          quote: >-
+            Afterwards he made Egypt tributary and gave it in charge of Cornelius Gallus
+          supports: [people, role]
+    - polity: aegyptus
+      role: recipient
+      sources:
+        - source: res-gestae
+          locator: '27.1'
+          quote: I added Egypt to the empire of the Roman people.
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: velleius
+      locator: 2.87.1
+      quote: >-
+        The following year Caesar followed Cleopatra and Antony to Alexandria
+      supports: [from]
+    - source: suetonius-aug
+      locator: '18'
+      quote: He reduced Egypt to the form of a province
+      supports: []
+    - source: cassius-dio
+      locator: '53.13.2'
+      quote: >-
+        This province alone he assigned to a knight
+      supports: []
+    - source: cassius-dio
+      locator: '51.17.1'
+      quote: >-
+        so far from daring to entrust the land to any senator, he would not even grant a senator permission to live in it
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    In 30, after the deaths of Antony and Cleopatra. Augustus says it himself (RGDA 27.1).
+    Velleius' chronology gives the year. Antony had given Cyprus to Cleopatra and her sister, and the gift fell with him (Strabo 14.6.6).
+
+- id: settlement-of-the-eastern-kings
+  kind: decree
+  names:
+    - { text: Octavian's settlement of the eastern kings, lang: en, preferred: true }
+  summary: >-
+    After Actium Octavian deposed some of Antony's kings, kept others, and gave Herod of Judaea
+    back his crown and more land.
+  from: 31 BCE
+  to: 30 BCE
+  partOf: [war-of-actium]
+  after: [battle-of-actium]
+  parties:
+    - people: [octavian]
+      faction: octavians
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 51.2.1
+          quote: >-
+            He deprived all the princes and kings except Amyntas and Archelaus of the lands
+            which they had received from Antony
+          supports: [role]
+        - source: josephus-aj
+          locator: '15.195'
+          quote: he restored him his diadem again
+          supports: [role]
+        - source: josephus-bj
+          locator: '1.396'
+          quote: when Caesar was come into Egypt
+          supports: [people]
+        - source: velleius
+          locator: 2.84.1
+          quote: >-
+            The victory of the Caesarian party was a certainty long before the battle
+          supports: [faction]
+    - people: [herod]
+      role: recipient
+      sources:
+        - source: josephus-aj
+          locator: '15.195'
+          quote: he restored him his diadem again
+          supports: [role]
+        - source: josephus-aj
+          locator: '15.217'
+          quote: He also added to his kingdom Gadara, Hippos, and Samaria
+          supports: [role]
+        - source: josephus-aj
+          locator: '15.187'
+          quote: he made haste to Rhodes , to meet Caesar
+          supports: [people]
+    - people: [amyntas, deiotarus-philadelphus]
+      role: recipient
+      sources:
+        - source: magie-1950
+          locator: vol. I, p. 443
+          url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: >-
+            both Amyntas and Deiotarus Philadelphus were confirmed in the possession of their
+            kingdoms
+          supports: [people, role]
+    - people: [archelaus-of-cappadocia, polemon-i]
+      role: recipient
+      sources:
+        - source: magie-1950
+          locator: vol. I, p. 443
+          url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: >-
+            Archelaus and Polemo were likewise per- mitted to keep their kingdoms of Cappadocia
+            and Pontus
+          supports: [people, role]
+    - people: [artavasdes-media]
+      role: recipient
+      sources:
+        - source: magie-1950
+          locator: vol. I, p. 443
+          url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: >-
+            This was presented to Artavasdes, the former king of Media Atropatene
+          supports: [people, role]
+    - people: [philopator, lycomedes, alexander-of-emesa]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 51.2.2
+          quote: >-
+            he also deposed from their thrones Philopator , the son of Tarcondimotus , Lycomedes
+            , the king of a part of Cappadocian Pontus , and Alexander , the brother of Iamblichus
+          supports: [people, role]
+    - people: [medeius]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 51.2.3
+          quote: He gave the kingdom of Lycomedes to one Medeius
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.84.1
+      quote: >-
+        in the consulship of Caesar and Messala Corvinus , the decisive battle took place
+        at Actium
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.2.1
+      quote: Caesar now punished the cities by levying money
+      supports: [from]
+    - source: josephus-aj
+      locator: '15.161'
+      quote: after Antony had been beaten at the battle of Actium
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.396'
+      quote: >-
+        when Caesar was come into Egypt , and Cleopatra and Antony were dead … made an addition
+        to his kingdom
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Made in stages, 31-30. Dio tells the depositions just after Actium (51.2); Herod went
+    to Octavian at Rhodes, and got Gadara, Hippos, Samaria, Gaza, Anthedon, Joppa, and Strato's Tower after Antony and Cleopatra were dead (AJ 15.187-217; BJ 1.386-397).
+    Amyntas, Archelaus and Polemo kept their kingdoms; Polemo lost Lesser Armenia, which went
+    to Artavasdes the Mede (Magie I 443). Dio disagrees: he has every king but Amyntas and Archelaus lose what Antony had given (51.2.1). Alexander of Emesa was later led in Octavian's triumph and put to death (51.2.2).
+
+- id: artaxes-recovers-armenia
+  kind: battle
+  names:
+    - {
+        text: Parthian victory over the Medes and Armenia regained,
+        lang: en,
+        preferred: true,
+      }
+  summary: >-
+    With Antony's soldiers withdrawn, the Parthians and the Armenian king Artaxes beat the
+    king of Media; Armenia was lost to Rome.
+  from: { earliest: 33 BCE, latest: 30 BCE }
+  parties:
+    - polity: parthia
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 49.44.4
+          quote: >-
+            The Mede at first, by employing the Romans as allies, conquered the Parthians
+            and Artaxes who came again him; but … the latter was in turn defeated and captured
+          supports: [polity, role, outcome]
+    - people: [artaxes-ii]
+      polity: armenia
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 49.44.4
+          quote: >-
+            conquered the Parthians and Artaxes who came again him; but … the latter was in
+            turn defeated and captured, and so Armenia was lost together with Media
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 51.16.2
+          quote: >-
+            because this prince had put to death the Romans left behind in Armenia
+          supports: [polity]
+        - source: tacitus-ann
+          locator: '2.3'
+          quote: >-
+            Artaxias II, hostile to us on account of his father, defended himself and his crown by virtue of Parthian strength
+          supports: [polity]
+    - people: [artavasdes-media]
+      polity: atropatene
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.44.4
+          quote: the latter was in turn defeated and captured
+          supports: [role, outcome]
+        - source: res-gestae
+          locator: '32'
+          quote: Artavasdes, King of the Medes
+          supports: [people]
+        - source: cassius-dio
+          locator: 49.44.2
+          quote: the Mede received a portion of the newly-acquire Armenia
+          supports: [polity]
+        - source: magie-1950
+          locator: 'vol. I, p. 443'
+          url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: >-
+            This was presented to Artavasdes, the former king of Media Atropatene
+          supports: [people, polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 49.44.3
+      quote: set out for Ionia and Greece to wage war against Caesar
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.16.2
+      quote: >-
+        Of his own accord he restored Iotape to the Median king, who had found an asylum with
+        him after his defeat
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    No text dates it. Dio tells it after Antony left for his war with Octavian (49.44.3-4)
+    and before the Median king was with Octavian in Egypt in 30 (51.16.2), so it falls in 33-30. Artaxes killed the Romans left in Armenia (51.16.2).
+
+- id: gallus-in-the-thebaid
+  kind: revolt
+  names:
+    - { text: Revolt of the Thebaid and Gallus on the Nile, lang: en, preferred: true }
+  summary: >-
+    By his own account Cornelius Gallus crushed a rising in Upper Egypt, passed the
+    Nile cataract and set a ruler over Lower Nubia.
+  from: { earliest: 30 BCE, latest: 29 BCE }
+  where:
+    at: [32.884, 24.025]
+    confidence: probable
+    note: >-
+      Philae, where Gallus received the envoys and set up the stele; the fighting was downriver
+      in the Thebaid.
+  parties:
+    - people: [c-cornelius-gallus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: philae-stele
+          locator: Latin version
+          quote: >-
+            victor over the revolted Thebaid within fifteen days, during which he [twice]
+            defeated the enemy in battle
+          supports: [role, outcome]
+        - source: philae-stele
+          locator: Latin version
+          quote: Gaius Cornelius Gallus, son of Gnaeus, Roman knight
+          supports: [people]
+        - source: philae-stele
+          locator: Latin version
+          quote: >-
+            first praefect of  Alexandria and Egypt after the kings had been subdued by Caesar
+          supports: [polity]
+    - polity: kush
+      role: recipient
+      sources:
+        - source: philae-stele
+          locator: Latin version
+          quote: >-
+            gave audience to ambassadors from the king of the Aethiopians at Philae, received
+            the same king under his protection
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: philae-stele
+      locator: Hieroglyphic version
+      quote: Regnal year 1, fourth month of the winter season
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.19.6
+      quote: >-
+        The day on which Alexandria had been captured they declared a lucky day, and directed
+        that in future years it should be taken by the inhabitants of that city as the starting-point
+        in their reckoning of time
+      supports: [from]
+    - source: strabo
+      locator: 17.1.53
+      quote: >-
+        He suppressed also in a short time an insurrection in the Thebais , which originated
+        as to the payment of tribute.
+      supports: []
+    - source: philae-stele
+      locator: Latin version
+      quote: >-
+        gave audience to ambassadors from the king of the Aethiopians at Philae
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    After Gallus became prefect in 30 and by the stele he set up at Philae in Octavian's first
+    Egyptian year, April 29. The account of the campaign is Gallus' own; Strabo says the rising
+    was over tribute.
+
+- id: taurus-in-spain
+  kind: war
+  names:
+    - { text: Statilius Taurus in northern Spain, lang: en, preferred: true }
+  summary: >-
+    Statilius Taurus, Octavian's general, fought in northern Spain. Dio says he
+    subdued the Vaccaei, Astures and Cantabri.
+  from: c. 29 BCE
+  parties:
+    - people: [t-statilius-taurus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 51.20.5
+          quote: >-
+            the Cantabri , the Vaccaei , and the Astures , — the three last-named of whom
+            were later subjugated by Statilius Taurus
+          supports: [people, role, outcome]
+        - source: perea-yebenes-2017
+          locator: p. 127
+          url: https://revistas.ucm.es/index.php/GERI/article/download/56141/50804
+          quote: >-
+            con la intervención de Tauro (Cass. Dio, 51.20.5), quedaron sometidos a Roma
+          supports: [polity]
+    - polity: vaccaei
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 51.20.5
+          quote: >-
+            there were still under arms … the Cantabri , the Vaccaei , and the Astures , —
+            the three last-named of whom were later subjugated
+          supports: [polity, role, outcome]
+    - polity: astures
+      role: defender
+      outcome: lost
+      confidence: uncertain
+      sources:
+        - source: cassius-dio
+          locator: 51.20.5
+          quote: >-
+            there were still under arms … the Cantabri , the Vaccaei , and the Astures , —
+            the three last-named of whom were later subjugated
+          supports: [polity, role, outcome]
+    - polity: cantabri
+      role: defender
+      outcome: lost
+      confidence: uncertain
+      sources:
+        - source: cassius-dio
+          locator: 51.20.5
+          quote: >-
+            there were still under arms … the Cantabri , the Vaccaei , and the Astures , —
+            the three last-named of whom were later subjugated
+          supports: [polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: 51.20.1
+      quote: when he was consul for the fifth time, with Sextus Apuleius
+      supports: [from]
+    - source: perea-yebenes-2017
+      locator: p. 127
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56141/50804
+      quote: >-
+        Creo que el “no triunfo” se explica por el hecho de que su intervención del año 29
+        fue más diplomática que militar
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Dio has them still in arms in 29 and subdued 'later', with no year; Perea Yébenes dates
+    Taurus' intervention to 29 and thinks it more diplomatic than military. Perea has only the Vaccaei subjected through him, the Astures and Cantabri later.
+
+- id: crassus-in-the-balkans
+  kind: war
+  names:
+    - { text: Marcus Crassus' war on the lower Danube, lang: en, preferred: true }
+  summary: >-
+    Marcus Crassus, sent to Macedonia, beat the Bastarnae, subdued the Moesians,
+    defeated Getan kings and overran much of Thrace.
+  from: { earliest: 30 BCE, latest: 29 BCE }
+  to: { earliest: 29 BCE, latest: 28 BCE }
+  parties:
+    - people: [m-crassus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 51.23.2
+          quote: >-
+            Marcus Crassus was sent into Macedonia and Greece and carried on war with the
+            Dacians and Bastarnae
+          supports: [people, role, polity]
+        - source: cassius-dio
+          locator: 51.25.1
+          quote: he subdued all except a very few
+          supports: [outcome]
+    - polity: bastarnae
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 51.24.5
+          quote: As for the remainder of the Bastarnae , some perished
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 51.23.2
+          quote: carried on war with the Dacians and Bastarnae
+          supports: [polity, role]
+    - polity: dacia
+      role: defender
+      sources:
+        - source: cassius-dio
+          locator: 51.23.2
+          quote: carried on war with the Dacians and Bastarnae
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: 51.22.7
+          quote: called Dacians and are either a branch of the Getae
+          supports: [polity]
+    - polity: moesi
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 51.25.1
+          quote: >-
+            Crassus turned his attention to the Moesians … he subdued all except a very few
+          supports: [polity, role, outcome]
+    - people: [roles-getae]
+      polity: getae
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 51.24.6
+          quote: >-
+            Then with the aid of Roles, king of a tribe of the Getae , he destroyed them.
+          supports: [people, polity, role, outcome]
+        - source: cassius-dio
+          locator: 51.24.7
+          quote: >-
+            Roles, when he visited Caesar , was treated as his friend and ally
+          supports: [role]
+    - polity: getae
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '51.26.1'
+          quote: >-
+            Dapyx , himself also king of a tribe of the Getae … what followed was no longer a battle but a great slaughter of fleeing men
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 51.23.1
+      quote: while Caesar was still in his fourth consulship
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.23.2
+      quote: >-
+        During the same period in which these events occurred Marcus Crassus was sent into
+        Macedonia
+      supports: [from]
+    - source: cassius-dio
+      locator: 51.25.1
+      quote: since it was winter, he retired into friendly territory
+      supports: [to]
+    - source: cassius-dio
+      locator: 51.25.4
+      quote: >-
+        he overran the rest of the country except the territory of the Odrysae
+      supports: [parties]
+  confidence: certain
+  review: draft
+  note: >-
+    Crassus was sent out in Octavian's fourth consulship, 30, and campaigned through more
+    than one season; rested in winter (51.25.2) and fought again, against Bastarnae, Maedi, Serdi and Getae (51.25.3-26.6). His triumph over Thrace and the Getae was in July 27 (Fasti Triumphales). Dio calls the
+    Dacians either a branch of the Getae or Thracians (51.22.7); the king Dapyx whom Crassus
+    beat was a Getan, as was his ally Roles (51.24.6, 51.26.1). Crassus spared the Odrysae
+    and gave them land taken from the Bessi (51.25.4-5).
+
+- id: settlement-of-27
+  kind: decree
+  names:
+    - { text: Settlement of January 27 BCE, lang: en, preferred: true }
+  summary: >-
+    Octavian said he gave the state back to senate and people. He kept the less
+    settled provinces for ten years and was named Augustus.
+  from: { year: 27 BCE, month: 1, day: 13, calendar: julian }
+  to: { year: 27 BCE, month: 1, day: 16, calendar: julian }
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: res-gestae
+          locator: '34.1'
+          quote: >-
+            I transferred the republic from my power to the dominion of the senate and people
+            of Rome
+          supports: [people, role]
+        - source: fasti-praenestini
+          locator: 13 January
+          quote: because he restored [the republic] to the Roman people
+          supports: [people]
+    - people: [l-plancus]
+      role: proposer
+      sources:
+        - source: velleius
+          locator: 2.91.1
+          quote: >-
+            This title of Augustus was deservedly given him on the motion of Plancus
+          supports: [people, role]
+    - polity: rome
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 53.12.1
+          quote: >-
+            yet he declared he would not personally govern all the provinces … he did, in
+            fact, restore to the senate the weaker provinces
+          supports: [role]
+        - source: res-gestae
+          locator: '34.1'
+          quote: to the dominion of the senate and people of Rome
+          supports: [polity]
+  prominence: 1
+  sources:
+    - source: cassius-dio
+      locator: 53.2.7
+      quote: he entered the senate in his seventh consulship
+      supports: [from]
+    - source: fasti-praenestini
+      locator: 13 January
+      quote: >-
+        a chaplet of oak should be placed [above the door of the home of Imp. Caesar] Augustus,
+        because he restored [the republic]
+      supports: [from]
+    - source: fasti-praenestini
+      locator: 16 January
+      quote: >-
+        Imp. Caesar was called [Augustus], when he was consul for the 7th time and Agrippa
+      supports: [from, to, parties]
+    - source: cassius-dio
+      locator: 53.12.4
+      quote: >-
+        Africa, Numidia , Asia , Greece with Epirus , the Dalmatian and Macedonian districts,
+        Sicily , Crete and the Cyrenaic portion of Libya
+      supports: []
+    - source: cassius-dio
+      locator: 53.2.7
+      quote: he entered the senate
+      supports: [where]
+    - source: cassius-dio
+      locator: '53.13.1'
+      quote: >-
+        Caesar undertook for only ten years the government of the provinces assigned him
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The calendar of Praeneste puts the oak crown for restoring the republic on the Ides, 13
+    January, and the name Augustus on the 16th; its editors restore words in both. Ovid (Fasti 1.587-590) puts the return of the provinces and the name on the Ides. The people's provinces were Africa, Numidia, Asia, Greece
+    with Epirus, the Dalmatian and Macedonian districts, Sicily, Crete and the Cyrenaica,
+    Bithynia with Pontus, Sardinia and Baetica; Octavian's the rest of Spain, the Gauls, Coele-Syria,
+    Phoenicia, Cilicia, Cyprus and Egypt (Dio 53.12.4-7). Dio's list uses the divisions of
+    his own day (53.12.8). Augustus says 'in my sixth and seventh consulships' for the transfer
+    (RGDA 34.1).

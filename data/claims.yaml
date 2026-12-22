@@ -1617,6 +1617,7 @@
         Felsina , when it was the chief place of Etruria , Brixillum , Mutina ,
         Parma , and Placentia
       supports: [to]
+  startedBy: [cisalpine-gaul-ceases-to-be-a-province]
   confidence: probable
   review: draft
   note: >-
@@ -3979,6 +3980,7 @@
         the dominions of Deiotarus, whose adventurous life came to an end about
         the time when the compact was formed.
       supports: [to]
+  startedBy: [decree-on-deiotarus]
   confidence: probable
   review: draft
   note: >-
@@ -5200,6 +5202,7 @@
         Fishwick and B.D. Shaw that the evidence shows Africa was already united
         under one governor by 35 B.C.
       supports: [to]
+  startedBy: [arabio-retakes-numidia]
   confidence: uncertain
   review: draft
   note: >-
@@ -8748,6 +8751,7 @@
       quote: >-
         gouverné par Arabion de 44 à 41 av. J.-C.
       supports: [from, to]
+  startedBy: [arabio-retakes-numidia]
   confidence: uncertain
   review: draft
   note: >-
@@ -8790,6 +8794,7 @@
       quote: >-
         gouverné par Arabion de 44 à 41 av. J.-C.
       supports: [from, to]
+  startedBy: [arabio-retakes-numidia]
   confidence: uncertain
   review: draft
   note: >-
@@ -10102,6 +10107,7 @@
         the division which he made of the whole of Italy into eleven districts
       supports: [to]
     - { source: laffi-1992 }
+  startedBy: [cisalpine-gaul-ceases-to-be-a-province]
   confidence: probable
   review: draft
   note: >-
@@ -10165,6 +10171,8 @@
       supports: [to]
     - { source: cassius-dio, locator: '49.11.3' }
     - { source: powell-welch-2002 }
+  startedBy: [sextus-seizes-sicily]
+  endedBy: [battle-of-naulochus]
   confidence: certain
   review: draft
   note: >-
@@ -10237,6 +10245,8 @@
         since Sextus was still occupying Sardinia and Sicily
       supports: []
     - { source: appian, locator: 'BC 5.78' }
+  startedBy: [seizure-of-sardinia]
+  endedBy: [surrender-of-sardinia]
   confidence: probable
   review: draft
   note: >-
@@ -10315,6 +10325,7 @@
         praetor … surrendered to him the island, the fleet together with the
         army, and himself
       supports: [to]
+  endedBy: [surrender-of-sardinia]
   confidence: probable
   review: draft
   note: >-
@@ -10438,6 +10449,7 @@
         he entered the senate in his seventh consulship and read the following
         address
       supports: [from]
+  startedBy: [settlement-of-27]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -10538,6 +10550,7 @@
         und gewissen Inseln … Unter Augustus waren alle diese Orte, wie auch
         Thessalien, Teile der Provinz Achaia gewesen.
       supports: [polity]
+  startedBy: [settlement-of-27]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -10570,6 +10583,7 @@
         at present it is that established by Augustus Caesar … in his first
         organization of (the Empire) … the seventh Achaia
       supports: [polity, relation, from, to]
+  startedBy: [settlement-of-27]
   confidence: probable
   review: draft
   note: >-
@@ -10701,6 +10715,7 @@
         people and the senate
       supports: [polity, relation, to]
     - { source: dzino-2010 }
+  startedBy: [siege-of-metulum]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -10763,6 +10778,7 @@
       supports: [polity, relation, to]
     - { source: cassius-dio, locator: '49.38.3–4' }
     - { source: dzino-2010 }
+  startedBy: [submission-of-the-delmatae]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -11011,6 +11027,7 @@
         frequent raids.
       supports: [relation, to]
     - { source: orosius, locator: '6.21.3' }
+  startedBy: [taurus-in-spain]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -11186,6 +11203,7 @@
         l’Atlantique à l’Ampsaga, sur lequel il règne jusqu’à sa mort en 33 av.
         J.-C.
       supports: [polity, from, to]
+  startedBy: [revolt-against-bogud]
   confidence: probable
   review: draft
   note: >-
@@ -11225,6 +11243,7 @@
         hereditary domain … and also the possessions of Bocchus and Bogud.
       supports: [to]
     - { source: amela-valverde-2012, locator: '155–164' }
+  startedBy: [annexation-of-mauretania]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -11265,6 +11284,7 @@
         To Juba he gave portions of Gaetulia in return for the prince's
         hereditary domain … and also the possessions of Bocchus and Bogud.
       supports: [to]
+  startedBy: [annexation-of-mauretania]
   confidence: uncertain
   review: needs-check
   note: As mauretania-west.
@@ -11299,6 +11319,7 @@
         To Juba he gave portions of Gaetulia in return for the prince's
         hereditary domain … and also the possessions of Bocchus and Bogud.
       supports: [to]
+  startedBy: [annexation-of-mauretania]
   confidence: uncertain
   review: needs-check
   note: As mauretania-west.
@@ -11335,6 +11356,7 @@
         To Juba he gave portions of Gaetulia in return for the prince's
         hereditary domain … and also the possessions of Bocchus and Bogud.
       supports: [to]
+  startedBy: [annexation-of-mauretania]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -11376,6 +11398,7 @@
         To Juba he gave portions of Gaetulia in return for the prince's
         hereditary domain … and also the possessions of Bocchus and Bogud.
       supports: [to]
+  startedBy: [annexation-of-mauretania]
   confidence: uncertain
   review: needs-check
   note: As numidia-soummam.
@@ -11414,6 +11437,7 @@
         and for a long period thereafter they were administered two and three
         together.
       supports: [polity]
+  startedBy: [settlement-of-27]
   confidence: probable
   review: draft
   note: >-
@@ -11459,6 +11483,7 @@
         and for a long period thereafter they were administered two and three
         together.
       supports: [polity]
+  startedBy: [settlement-of-27]
   confidence: uncertain
   review: draft
   note: As numidia. Cirta was made a full Roman colony by Octavian at a date not known.
@@ -11499,6 +11524,7 @@
       supports: [polity, relation, to]
     - { source: cassius-dio, locator: '51.19.6' }
     - { source: macrobius-sat, locator: '1.12.35' }
+  startedBy: [annexation-of-egypt]
   confidence: certain
   review: draft
   note: >-
@@ -11553,6 +11579,7 @@
         protection of Egypt. But when this general not only refused to receive
         him
       supports: [to]
+  startedBy: [donations-of-alexandria]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -11597,6 +11624,7 @@
         people and the senate
       supports: [to]
     - { source: cassius-dio, locator: '51.5.6' }
+  startedBy: [gallus-takes-paraetonium]
   confidence: probable
   review: draft
   note: >-
@@ -11622,6 +11650,7 @@
       locator: '53.2.7'
       quote: he entered the senate in his seventh consulship
       supports: [from]
+  startedBy: [settlement-of-27]
   confidence: probable
   review: draft
   note: >-
@@ -11645,6 +11674,7 @@
       locator: '53.2.7'
       quote: he entered the senate in his seventh consulship
       supports: [from]
+  startedBy: [settlement-of-27]
   confidence: probable
   review: draft
   note: As cyrenaica.
@@ -11778,6 +11808,7 @@
         stationed in Egypt for Arabia to regain a foothold in Lower Nubia
       supports: [to]
     - { source: hoffmann-2009 }
+  startedBy: [gallus-in-the-thebaid]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -12135,6 +12166,7 @@
         In this same year Polemon, the king of Pontus, was enrolled among the
         friends and allies of the Roman people
       supports: [to]
+  startedBy: [antony-grants-kingdoms-36]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -12201,6 +12233,7 @@
         Pharnacia and Trapezus are ruled by Pythodoris … She became the wife of
         Polemon and reigned along with him for a time
       supports: [polity, to]
+  startedBy: [antony-sets-up-kings]
   confidence: probable
   review: draft
   note: >-
@@ -12255,6 +12288,7 @@
         in the consulship of Caesar and Messala Corvinus, the decisive battle
         took place at Actium
       supports: [to]
+  startedBy: [compact-with-the-median-king]
   confidence: probable
   review: draft
   note: >-
@@ -12302,6 +12336,7 @@
         These latter together with Lesser Armenia he granted to Archelaus,
         because the Mede, who previously had ruled them, was dead.
       supports: [polity, relation, to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -12370,6 +12405,7 @@
         When Polemo left for Pontus in late 37 or 36, Iconium went over to
         Amyntas
       supports: [to]
+  startedBy: [antony-sets-up-kings]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -12439,6 +12475,7 @@
         together with Lycaonia obtained a Roman governor
       supports: [polity, to]
     - { source: strabo, locator: '12.6.3' }
+  startedBy: [antony-grants-kingdoms-36]
   confidence: probable
   review: draft
   note: >-
@@ -12498,6 +12535,7 @@
         These were his acts at that time; the following year, when Pompeius
         and Cornificius were consuls
       supports: [to]
+  startedBy: [antony-sets-up-kings]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -12568,6 +12606,7 @@
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory.
       supports: [to]
+  startedBy: [antony-grants-kingdoms-36]
   confidence: probable
   review: draft
   note: >-
@@ -12764,6 +12803,8 @@
         This is what happened at that time. But in the consulship of Appius
         Claudius and Gaius Norbanus
       supports: [to]
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
   confidence: certain
   review: draft
   note: >-
@@ -12823,6 +12864,8 @@
         haste to the Taurus.
       supports: [to]
     - { source: strabo, locator: '14.2.24' }
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -12888,6 +12931,7 @@
         Antony may perhaps have given part of it to Polemo of Laodiceia in 39
         and he gave the coast to Cleopatra in 36
       supports: [from]
+  startedBy: [antony-gifts-to-cleopatra]
   confidence: probable
   review: draft
   note: >-
@@ -12941,6 +12985,7 @@
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory.
       supports: [to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: probable
   review: draft
   note: >-
@@ -12986,6 +13031,7 @@
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory.
       supports: [to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -13034,6 +13080,7 @@
         he entered the senate in his seventh consulship and read the following
         address
       supports: [to]
+  startedBy: [annexation-of-egypt]
   confidence: probable
   review: draft
   note: >-
@@ -13600,6 +13647,8 @@
         Claudius and Gaius Norbanus
       supports: [to]
     - { source: debevoise-1938, locator: 'pp. 109–116' }
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
   confidence: certain
   review: draft
   note: >-
@@ -13651,6 +13700,8 @@
         This is what happened at that time. But in the consulship of Appius
         Claudius and Gaius Norbanus
       supports: [to]
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
   confidence: certain
   review: draft
   note: >-
@@ -13697,6 +13748,8 @@
         The Parthians were indeed driven out of Syria in b.c. 39 by Ventidius,
         the legate of Antony
       supports: [to]
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
   confidence: certain
   review: draft
   note: >-
@@ -13741,6 +13794,8 @@
         The Parthians were indeed driven out of Syria in b.c. 39 by Ventidius,
         the legate of Antony
       supports: [to]
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
   confidence: probable
   review: draft
   note: >-
@@ -13785,6 +13840,8 @@
         The Parthians were indeed driven out of Syria in b.c. 39 by Ventidius,
         the legate of Antony
       supports: [to]
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
   confidence: probable
   review: draft
   note: >-
@@ -13821,6 +13878,8 @@
         The Parthians were indeed driven out of Syria in b.c. 39 by Ventidius,
         the legate of Antony
       supports: [to]
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -13890,6 +13949,7 @@
         This was the course of events in the consulship of Claudius and Norbanus
       supports: []
     - { source: debevoise-1938, locator: 'p. 113' }
+  startedBy: [antigonus-made-king]
   confidence: probable
   review: draft
   note: >-
@@ -13946,6 +14006,7 @@
         years; but since he had been declared king by the Romans, thirty-seven
       supports: [to]
     - { source: schurer-vermes, locator: 'vol. I' }
+  startedBy: [siege-of-jerusalem-37]
   confidence: probable
   review: draft
   note: >-
@@ -13998,6 +14059,7 @@
         This destruction befell the city of Jerusalem when Marcus Agrippa and
         Caninius Gallus were consuls of Rome
       supports: [to]
+  startedBy: [antigonus-made-king]
   confidence: probable
   review: draft
   note: >-
@@ -14027,6 +14089,7 @@
         These were his acts at that time; the following year, when Pompeius and
         Cornificius were consuls
       supports: [to]
+  startedBy: [siege-of-jerusalem-37]
   confidence: probable
   review: draft
   note: >-
@@ -14087,6 +14150,7 @@
         not only the district of Jericho, but also Gadara, Hippos, Samaria,
         Gaza, Anthedon, Joppa, and Straton's Tower
       supports: [to]
+  startedBy: [antony-gifts-to-cleopatra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -14133,6 +14197,7 @@
       quote: >-
         Idumea, and Judea, and the country of Samaria paid tribute to Archelaus
       supports: [to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
   review: draft
   note: >-
@@ -14176,6 +14241,7 @@
         when Herod, in b.c. 39, landed at Ptolemais. … First of all Joppa fell
         into his hands.
       supports: [to]
+  startedBy: [antigonus-made-king]
   confidence: probable
   review: draft
   note: >-
@@ -14222,6 +14288,7 @@
         These were his acts at that time; the following year, when Pompeius and
         Cornificius were consuls
       supports: [to]
+  startedBy: [herod-takes-galilee-and-joppa]
   confidence: probable
   review: draft
   note: >-
@@ -14278,6 +14345,7 @@
         not only the district of Jericho, but also Gadara, Hippos, Samaria,
         Gaza, Anthedon, Joppa, and Straton's Tower
       supports: [to]
+  startedBy: [antony-gifts-to-cleopatra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -14330,6 +14398,7 @@
         and Gadara, and Hippos, they were Grecian cities, which Caesar separated
         from his government, and added them to the province of Syria
       supports: [to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
   review: draft
   note: >-
@@ -14402,6 +14471,7 @@
         Gaza, Anthedon, Joppa, and Straton's Tower
       supports: [to]
     - { source: bingen-2007 }
+  startedBy: [antony-gifts-to-cleopatra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -14458,6 +14528,7 @@
         in the beginning and for a long period thereafter they were administered
         two and three together
       supports: [polity]
+  startedBy: [death-of-cleopatra]
   confidence: probable
   review: draft
   note: >-
@@ -14517,6 +14588,7 @@
         not only the district of Jericho, but also Gadara, Hippos, Samaria,
         Gaza, Anthedon, Joppa, and Straton's Tower
       supports: [to]
+  startedBy: [antony-gifts-to-cleopatra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -14578,6 +14650,7 @@
         Augustus bestowed upon Herod all the coast towns from Gaza to Straton's
         Tower, with the exception of Ascalon
       supports: []
+  startedBy: [death-of-cleopatra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -14638,6 +14711,7 @@
         not only the district of Jericho, but also Gadara, Hippos, Samaria,
         Gaza, Anthedon, Joppa, and Straton's Tower
       supports: [to]
+  startedBy: [antony-gifts-to-cleopatra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -14688,6 +14762,7 @@
         and Gadara, and Hippos, they were Grecian cities, which Caesar separated
         from his government, and added them to the province of Syria
       supports: [to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
   review: draft
   note: >-
@@ -14745,6 +14820,7 @@
         not only the district of Jericho, but also Gadara, Hippos, Samaria,
         Gaza, Anthedon, Joppa, and Straton's Tower
       supports: [to]
+  startedBy: [antony-gifts-to-cleopatra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -14793,6 +14869,7 @@
         and Gadara, and Hippos, they were Grecian cities, which Caesar separated
         from his government, and added them to the province of Syria
       supports: [to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
   review: draft
   note: >-
@@ -14833,6 +14910,7 @@
       quote: >-
         Idumea, and Judea, and the country of Samaria paid tribute to Archelaus
       supports: [to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
   review: draft
   note: >-
@@ -14877,6 +14955,7 @@
         Caesar separated from his government, and added them to the province of
         Syria
       supports: [to]
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
   review: draft
   note: >-
@@ -14936,6 +15015,7 @@
         30
       supports: [to]
     - { source: bingen-2007 }
+  startedBy: [antony-gifts-to-cleopatra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -14989,6 +15069,7 @@
         To Herod he entrusted the tetrarchy of a certain Zenodorus
       supports: [relation]
     - { source: josephus-bj, locator: '1.398' }
+  startedBy: [death-of-cleopatra]
   confidence: probable
   review: needs-check
   note: >-
@@ -15023,6 +15104,7 @@
         Iamblichus, his ancestral dominion over the Arabians
       supports: [to]
     - { source: josephus-bj, locator: '1.393' }
+  startedBy: [settlement-of-the-eastern-kings]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -15082,6 +15164,7 @@
         when he once more invaded Armenia, and by many invitations and promises
         induced Artavasdes to come to him, Antony seized him
       supports: [relation]
+  startedBy: [seizure-of-armenia]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -15130,6 +15213,7 @@
       quote: >-
         this prince had put to death the Romans left behind in Armenia
       supports: [to]
+  startedBy: [seizure-of-armenia]
   confidence: probable
   review: draft
   note: >-
@@ -15189,6 +15273,7 @@
         summoned his brother Tigranes, who was in Rome, the emperor sent
         Tiberius to drive Artaxes out of the kingdom
       supports: [polity, to]
+  startedBy: [artaxes-recovers-armenia]
   confidence: uncertain
   review: draft
   note: >-
@@ -15238,6 +15323,7 @@
         … For this reason he sent and invited Antony to come, promising to join
         him in the war with his own forces.
       supports: [relation]
+  startedBy: [median-king-seeks-alliance]
   confidence: probable
   review: draft
   note: >-
@@ -15290,6 +15376,7 @@
         they themselves have attained to friendship with Caesar. But they are
         also paying court to the Parthians at the same time.
       supports: [relation]
+  startedBy: [artaxes-recovers-armenia]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -18742,6 +18829,7 @@
         Tarcondimotus
       supports: [to]
     - { source: sullivan-1990 }
+  endedBy: [settlement-of-the-eastern-kings]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -19329,6 +19417,7 @@
         This destruction befell the city of Jerusalem when Marcus Agrippa and
         Caninius Gallus were consuls of Rome
       supports: [to]
+  startedBy: [antigonus-made-king]
   confidence: probable
   review: draft
   note: >-
@@ -19383,6 +19472,7 @@
         having reigned, since he had procured Antigonus to be slain, thirty-four
         years; but since he had been declared king by the Romans, thirty-seven
       supports: [to]
+  startedBy: [siege-of-jerusalem-37]
   confidence: probable
   review: draft
   note: >-
@@ -19589,6 +19679,7 @@
         Ptolemais.
       supports: [to]
     - { source: josephus-aj, locator: '14.330–369, 14.396–399, 14.413' }
+  startedBy: [antigonus-made-king]
   confidence: uncertain
   review: draft
   note: >-
@@ -19839,6 +19930,7 @@
         This was the state of matters when Herod, in b.c. 39, landed at
         Ptolemais.
       supports: [to]
+  startedBy: [antigonus-made-king]
   confidence: probable
   review: draft
   note: >-
@@ -19909,6 +20001,7 @@
         the Galileans had seized the opportunity to rise again against Herod
         … Galilee was without difficulty reconquered.
       supports: []
+  startedBy: [herod-takes-galilee-and-joppa]
   confidence: probable
   review: draft
   note: >-
@@ -21167,6 +21260,7 @@
         and leaving these and the region of Commagene on the right, and
         Acilisene and Sophene in Greater Armenia on the left
       supports: [polity]
+  startedBy: [seizure-of-armenia]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -21214,6 +21308,7 @@
         and leaving these and the region of Commagene on the right, and
         Acilisene and Sophene in Greater Armenia on the left
       supports: [polity]
+  startedBy: [seizure-of-armenia]
   confidence: probable
   review: draft
   note: >-
@@ -21270,6 +21365,7 @@
         summoned his brother Tigranes, who was in Rome, the emperor sent
         Tiberius to drive Artaxes out of the kingdom
       supports: [to]
+  startedBy: [artaxes-recovers-armenia]
   confidence: uncertain
   review: draft
   note: >-

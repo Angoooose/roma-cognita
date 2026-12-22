@@ -1,0 +1,1763 @@
+# Italy, Sicily, Africa and Illyricum, 41-33 BCE.
+
+- id: perusine-war
+  kind: war
+  names:
+    - { text: Perusine War, lang: en, preferred: true }
+  summary: >-
+    Lucius Antonius, consul and Mark Antony's brother, fought Octavian in Italy. He was
+    starved into surrender at Perusia.
+  from: 41 BCE
+  to: 40 BCE
+  parties:
+    - faction: octavians
+      people: [octavian]
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.74.3'
+          quote: >-
+            Antonius , beaten on all sides by the forces of Caesar
+          supports: [people, outcome]
+        - source: suetonius-aug
+          locator: '14'
+          quote: >-
+            he forced him to take refuge in Perusia , and starved him into surrender
+          supports: [role, outcome]
+        - source: appian
+          locator: 'BC 5.24'
+          quote: >-
+            Octavius had four legions at Capua and some praetorian cohorts about his person.
+          supports: [people, faction, role]
+    - faction: antonians
+      people: [l-antonius, fulvia]
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 5.19'
+          quote: >-
+            Then Fulvia , moved by a woman's jealousy, incited Lucius to discord.
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.24'
+          quote: >-
+            The army of Lucius consisted of six legions of infantry, which he commanded by virtue of his consulship, and eleven others belonging to Antony
+          supports: [people, faction, role]
+        - source: velleius
+          locator: '2.74.3'
+          quote: >-
+            Antonius , beaten on all sides by the forces of Caesar , had taken refuge in Perusia
+          supports: [people, outcome]
+        - source: appian
+          locator: 'BC 5.33'
+          quote: >-
+            Fulvia urged Ventidius , Asinius , Ateius , and Calenus to hasten from Gaul to the assistance of Lucius, and collected reinforcements, which she sent to Lucius
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '48.4.1'
+      quote: >-
+        The following year Publius Servilius and Lucius Antonius nominally became consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.5.1–2'
+      quote: >-
+        It was in this year that Caesar arrived in Rome … Hence their kinship by marriage was dissolved and they were brought to open warfare.
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.15.1'
+      quote: >-
+        After the capture of Perusia in the consulship of Gnaeus Calvinus (who was serving for the second time) and Asinius Pollio
+      supports: [to]
+    - source: appian
+      locator: 'BC 5.27'
+      quote: >-
+        The good-will of the Italians was of great service to Lucius, as they believed that he was fighting for them against the new colonies.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The quarrel is told as one over the land given to the veterans (Appian BC 5.19-27; Dio 48.5-6; Florus 2.16), but Appian (BC 5.43) has Lucius deny it and say he fought to end the triumvirate.
+    What Antony knew and wished is left open by the sources (BC 5.21, 5.29).
+
+- id: siege-of-perusia
+  kind: siege
+  names:
+    - { text: Siege of Perusia, lang: en, preferred: true }
+  summary: >-
+    Octavian starved Perusia into surrender and spared Lucius Antonius. Many other
+    captives were put to death, and the city was burned.
+  from: 41 BCE
+  to: 40 BCE
+  partOf: [perusine-war]
+  where:
+    place: perusia
+    confidence: certain
+  parties:
+    - faction: octavians
+      people: [octavian]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 5.33'
+          quote: >-
+            Octavius , with all haste and with his whole army, drew a line of circumvallation around Perusia
+          supports: [people, role]
+        - source: velleius
+          locator: '2.74.4'
+          quote: >-
+            Thanks to his own valour and his usual good fortune, Caesar succeeded in storming Perusia .
+          supports: [people, outcome]
+        - source: suetonius-aug
+          locator: '14'
+          quote: >-
+            When Lucius Antonius at this juncture attempted a revolution … he forced him to take refuge in Perusia , and starved him into surrender
+          supports: [faction, outcome]
+    - faction: antonians
+      people: [l-antonius]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '48.14.1'
+          quote: >-
+            Lucius withdrew from Rome … he turned aside to Perusia , an Etruscan city. There he was intercepted first by the lieutenants of Caesar and later by Caesar himself, and was besieged.
+          supports: [people, role]
+        - source: livy-per
+          locator: '126'
+          quote: >-
+            when hunger forced him into surrender, [40 BCE] Caesar pardoned him and all his soldiers, but sacked Perugia
+          supports: [people, outcome]
+        - source: appian
+          locator: 'BC 5.54'
+          quote: >-
+            praised him for his attachment to his brother, because he had taken the blame upon himself while carrying out Antony 's wishes
+          supports: [faction]
+    - people: [agrippa, q-salvidienus-rufus]
+      faction: octavians
+      role: commander
+      sources:
+        - source: appian
+          locator: 'BC 5.32'
+          quote: >-
+            Agrippa , Salvidienus , and Octavius advanced against him and against Perusia and enclosed them with three armies
+          supports: [people, faction, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '48.4.1'
+      quote: >-
+        The following year Publius Servilius and Lucius Antonius nominally became consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.15.1'
+      quote: >-
+        After the capture of Perusia in the consulship of Gnaeus Calvinus (who was serving for the second time) and Asinius Pollio
+      supports: [to]
+    - source: appian
+      locator: 'BC 5.32'
+      quote: >-
+        So he turned aside to Perusia , a strongly fortified city
+      supports: [where]
+    - source: appian
+      locator: 'BC 5.48'
+      quote: >-
+        The councillors were thrown into prison and soon afterward put to death, except Lucius Aemilius
+      supports: []
+    - source: cassius-dio
+      locator: '48.14.3–4'
+      quote: >-
+        The leader and some others obtained pardon, but most of the senators and knights were put to death. 4 And the story goes that they did not merely suffer death in an ordinary form, but were led to the altar consecrated to the former Caesar and were there sacrificed
+      supports: []
+    - source: suetonius-aug
+      locator: '15'
+      quote: >-
+        Some write that three hundred men of both orders were selected from the prisoners of war and sacrificed on the Ides of March
+      supports: []
+    - source: velleius
+      locator: '2.74.4'
+      quote: >-
+        He released Antonius unharmed; and the cruel treatment of the people of Perusia was due rather to the fury of the soldiery than to the wish of their commander. The city was burned.
+      supports: []
+    - source: appian
+      locator: 'BC 5.34'
+      quote: >-
+        On the day preceding the Calends of January, Lucius thought to avail himself of the holiday
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    What was done to the captives differs. Appian (BC 5.48-49) has the town councillors
+    put to death, all but one, and others of Octavian's enemies killed by the soldiers;
+    Dio (48.14.3-4) has most of the senators and knights put to death, and reports as a
+    story that three hundred knights and many senators were sacrificed at Caesar's altar,
+    which Suetonius (Aug. 15) also gives as what "some write", on the Ides of March.
+    Velleius blames the soldiers. Livy's summary (126) says Lucius and all his soldiers were pardoned. Appian and Velleius (2.74.4) have a citizen's fire burn the city, not an order. Appian (BC 5.34) has Lucius attempt a sally on the last day of December 41.
+
+- id: sextius-fango-war
+  kind: war
+  names:
+    - { text: War of Sextius and Fango in Africa, lang: en, preferred: true }
+  summary: >-
+    Antony's man Sextius and Octavian's governor Fango fought for Africa. Sextius had
+    the Numidian prince Arabio killed; Fango was beaten and died.
+  from: 41 BCE
+  parties:
+    - faction: antonians
+      people: [t-sextius]
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 5.26'
+          quote: >-
+            In Africa Sextius , Antony 's lieutenant … made war on him. … and Sextius again became master of the two African provinces.
+          supports: [people, faction, role, outcome]
+    - faction: octavians
+      people: [c-fuficius-fango]
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 5.26'
+          quote: >-
+            Fango, a lieutenant of Octavius … Fango, having been defeated on both wings and having lost his camp
+          supports: [people, faction, role, outcome]
+    - polity: numidia-masinissa
+      people: [arabio]
+      role: victim
+      sources:
+        - source: cassius-dio
+          locator: '48.22.4'
+          quote: >-
+            a certain Arabio , a prince among the neighbouring barbarians
+          supports: [people, polity]
+        - source: cassius-dio
+          locator: '48.22.6'
+          quote: >-
+            he became suspicious of Arabio and treacherously murdered him
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            Masinissa was the father of this Arabio and the ally of Juba
+          supports: [people, polity]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '48.4.1'
+      quote: >-
+        The following year Publius Servilius and Lucius Antonius nominally became consuls
+      supports: [from]
+    - source: appian
+      locator: 'BC 5.26'
+      quote: >-
+        In Africa Sextius , Antony 's lieutenant, had just delivered his army, in pursuance of an order from Lucius, to Fango
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian (BC 5.26) places it in the year of Lucius Antonius' consulship; Dio
+    (48.22-23) tells it with Fulvia's order to Sextius, and has it go on in a second
+    round after a truce. Neither dates its end; Lepidus took over both provinces
+    afterwards (Dio 48.23). Arabio had first been driven out by Fango and fled to
+    Sextius (Dio 48.22.4-5). The sources name no site for the decisive fight. Dio
+    has Sextius first give up the provinces of his own will under the triumvirs'
+    compact, and Appian at Lucius Antonius' order.
+
+- id: seizure-of-sardinia
+  kind: battle
+  names:
+    - { text: Seizure of Sardinia, lang: en, preferred: true }
+  summary: >-
+    Menodorus, an admiral of Sextus Pompeius, took Sardinia from Octavian's governor.
+  from: 40 BCE
+  after: [siege-of-perusia]
+  parties:
+    - faction: sextians
+      people: [menodorus]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 5.56'
+          quote: >-
+            Pompeius , with alacrity, despatched Menodorus with a numerous fleet and four legions of soldiers, who seized Sardinia , which belonged to Octavius
+          supports: [people, faction, role, outcome]
+    - faction: octavians
+      people: [m-lurius]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '48.30.7–8'
+          quote: >-
+            engaged in a conflict with Marcus Lurius, the governor there … Thereupon Lurius abandoned the island and Menas occupied it
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 5.56'
+          quote: >-
+            seized Sardinia , which belonged to Octavius , and two legions in it
+          supports: [faction]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '48.15.1'
+      quote: >-
+        After the capture of Perusia in the consulship of Gnaeus Calvinus (who was serving for the second time) and Asinius Pollio
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.34.1'
+      quote: >-
+        These were the events of the two years; the next year, when Lucius Marcius and Gaius Sabinus held the consulship
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio calls Menodorus Menas. Appian puts the seizure during the siege of Brundisium; Dio tells it after the peace made there (48.30.4-7). Dio (48.2.1) already has Sextus holding Sardinia in
+    42, against his own later account.
+
+- id: treaty-of-brundisium
+  kind: treaty
+  names:
+    - { text: Treaty of Brundisium, lang: en, preferred: true }
+  summary: >-
+    Octavian and Antony made peace and shared out the Roman world, Octavian taking the
+    west and Antony the east. Antony married Octavian's sister Octavia.
+  from: 40 BCE
+  after: [siege-of-perusia]
+  where:
+    place: brundisium
+    confidence: certain
+  parties:
+    - faction: octavians
+      people: [octavian]
+      role: signatory
+      sources:
+        - source: appian
+          locator: 'BC 5.65'
+          quote: >-
+            Now Octavius and Antony made a fresh partition of the whole Roman empire between themselves … all west of it to the ocean to Octavius
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.59'
+          quote: >-
+            Antony 's praetorian cohorts, proud of his prestige, approached the camp of Octavius
+          supports: [faction]
+    - faction: antonians
+      people: [antony]
+      role: signatory
+      sources:
+        - source: appian
+          locator: 'BC 5.65'
+          quote: >-
+            All provinces aid islands east of this place, as far as the river Euphrates , were to belong to Antony
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.59'
+          quote: >-
+            Antony 's praetorian cohorts, proud of his prestige, approached the camp of Octavius
+          supports: [people, faction]
+    - people: [octavia]
+      role: recipient
+      sources:
+        - source: appian
+          locator: 'BC 5.64'
+          quote: >-
+            the umpires decided that her brother should betroth her to Antony , which he did immediately
+          supports: [role]
+        - source: velleius
+          locator: '2.78.1'
+          quote: >-
+            Marcus Antonius espoused Octavia , the sister of Caesar
+          supports: [people]
+    - people: [l-cocceius, c-pollio, maecenas]
+      role: envoy
+      sources:
+        - source: appian
+          locator: 'BC 5.64'
+          quote: >-
+            Cocceius was added to their number as she common friend of both, together with Pollio from" Antony 's party and Maecenas from that of Octavius
+          supports: [people, role]
+    - people: [lepidus]
+      role: recipient
+      sources:
+        - source: appian
+          locator: 'BC 5.65'
+          quote: >-
+            Lepidus was to govern Africa, as Octavius had given it to him.
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '48.15.1'
+      quote: >-
+        After the capture of Perusia in the consulship of Gnaeus Calvinus (who was serving for the second time) and Asinius Pollio
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.34.1'
+      quote: >-
+        These were the events of the two years; the next year, when Lucius Marcius and Gaius Sabinus held the consulship
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.30.1'
+      quote: >-
+        When they had reached this agreement in their camps at Brundisium
+      supports: [where]
+    - source: cassius-dio
+      locator: '48.28.4'
+      quote: >-
+        By the arrangement then made Caesar received Sardinia , Dalmatia , Spain, and Gaul, and Antony all the districts that belonged to the Romans across the Ionian Sea
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Appian (BC 5.65) puts the dividing line at Scodra in Illyria and leaves Africa to
+    Lepidus; Dio (48.28.4) leaves Sicily to Sextus, against whom the two undertook war.
+
+- id: treaty-of-misenum
+  kind: treaty
+  names:
+    - { text: Treaty of Misenum, lang: en, preferred: true }
+  summary: >-
+    With Rome short of grain, Octavian and Antony made peace with Sextus Pompeius and
+    left him Sicily and Sardinia, with other lands.
+  from: 39 BCE
+  after: [treaty-of-brundisium]
+  where:
+    near: misenum
+    confidence: probable
+    note: >-
+      Dio puts the meeting near Misenum, Appian on the mole at Puteoli, across the bay.
+  parties:
+    - faction: octavians
+      people: [octavian]
+      role: signatory
+      sources:
+        - source: velleius
+          locator: '2.77.1'
+          quote: >-
+            a peace was arranged with Pompey also, in the neighbourhood of Misenum . Pompey entertained Caesar and Antony at dinner on board his ship
+          supports: [people, role]
+        - source: suetonius-aug
+          locator: '16'
+          quote: >-
+            making peace at the demand of the people, when supplies were cut off and there was a severe famine
+          supports: [role]
+    - faction: antonians
+      people: [antony]
+      role: signatory
+      sources:
+        - source: velleius
+          locator: '2.77.1'
+          quote: >-
+            Pompey entertained Caesar and Antony at dinner on board his ship
+          supports: [people, role]
+    - faction: sextians
+      people: [sex-pompeius]
+      role: signatory
+      sources:
+        - source: cassius-dio
+          locator: '48.36.1'
+          quote: >-
+            with Sextus they first reached an understanding through their associates … and later they themselves conferred with him near Misenum
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '48.36.2'
+          quote: >-
+            There was present also the whole fleet of Sextus
+          supports: [people, faction]
+    - people: [l-scribonius-libo]
+      role: envoy
+      sources:
+        - source: appian
+          locator: 'BC 5.69'
+          quote: >-
+            Libo , who desired to negotiate with him for peace
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '48.34.1'
+      quote: >-
+        These were the events of the two years; the next year, when Lucius Marcius and Gaius Sabinus held the consulship
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.36.1'
+      quote: >-
+        later they themselves conferred with him near Misenum
+      supports: [where]
+    - source: appian
+      locator: 'BC 5.72'
+      quote: >-
+        should govern Sardinia , Sicily , and Corsica , and any other islands then in his possession
+      supports: []
+    - source: cassius-dio
+      locator: '48.36.5'
+      quote: >-
+        should govern Sicily , Sardinia and Achaia for five years
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The terms differ: Appian (BC 5.72) has Sardinia, Sicily, Corsica and the Peloponnese;
+    Dio (48.36.5) Sicily, Sardinia and Achaia; Velleius (2.77) Sicily and Achaia. Appian
+    has the parties meet on the mole at Puteoli, Dio near Misenum.
+
+- id: sicilian-war
+  kind: war
+  names:
+    - { text: Sicilian War, lang: en, preferred: true }
+  summary: >-
+    The peace with Sextus Pompeius broke down, and Octavian fought him at sea and in
+    Sicily until Sextus fled.
+  from: 38 BCE
+  to: 36 BCE
+  after: [treaty-of-misenum]
+  parties:
+    - faction: octavians
+      people: [octavian, agrippa]
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.79.1'
+          quote: >-
+            Caesar resolved to take up the burden of this new war. Marcus Agrippa was charged with constructing the ships
+          supports: [people, role]
+        - source: suetonius-aug
+          locator: '16'
+          quote: >-
+            he defeated Pompeius between Mylae and Naulochus
+          supports: [outcome]
+        - source: appian
+          locator: 'BC 5.121'
+          quote: >-
+            Then the soldiers of Octavius who were in the ships raised a shout of victory
+          supports: [faction]
+    - faction: sextians
+      people: [sex-pompeius]
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '48.46.1'
+          quote: >-
+            he accordingly sent to Italy Menecrates , another freedman of his
+          supports: [role]
+        - source: cassius-dio
+          locator: '48.45.4'
+          quote: >-
+            war was begun between Sextus and Caesar also
+          supports: [people]
+        - source: cassius-dio
+          locator: '49.11.1'
+          quote: >-
+            This more than anything else caused Sextus to despair of the situation, and he resolved to flee
+          supports: [people, outcome]
+        - source: cassius-dio
+          locator: '49.2.3'
+          quote: >-
+            the forces of Sextus, lying as they did in home waters
+          supports: [faction]
+    - people: [lepidus]
+      faction: octavians
+      role: commander
+      sources:
+        - source: suetonius-aug
+          locator: '16'
+          quote: >-
+            Augustus ' other colleague, Marcus Lepidus , whom he had summoned from Africa to help him
+          supports: [people, faction, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '48.43.1'
+      quote: >-
+        But in the consulship of Appius Claudius and Gaius Norbanus
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.45.4'
+      quote: >-
+        At this time, or even earlier, war was begun between Sextus and Caesar also
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.1.1'
+      quote: >-
+        All this happened in the winter in which Lucius Gellius and Cocceius Nerva became consuls. When the fleet had been made ready and spring had set in, Caesar set out from Baiae
+      supports: [to]
+    - source: cassius-dio
+      locator: '49.11.1'
+      quote: >-
+        he resolved to flee
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Octavian had already been in conflict with Sextus before Misenum (Dio 48.20,
+    48.29.1). This is the war after the treaty broke down, ending with Sextus' flight.
+    Dio allows that it may have begun a little earlier than 38 (48.45.4).
+
+- id: surrender-of-sardinia
+  kind: treaty
+  names:
+    - { text: Menodorus hands over Sardinia, lang: en, preferred: true }
+  summary: >-
+    Menodorus deserted Sextus Pompeius and handed Octavian Sardinia, Corsica, a fleet
+    and an army.
+  from: 38 BCE
+  partOf: [sicilian-war]
+  parties:
+    - people: [menodorus]
+      faction: sextians
+      role: agent
+      sources:
+        - source: appian
+          locator: 'BC 5.80'
+          quote: >-
+            Octavius sent officers to receive Sardinia and Corsica , which Menodorus turned over to them.
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.78'
+          quote: >-
+            to incite their master against Menodorus , who was still governing Corsica and Sardinia
+          supports: [faction]
+    - faction: octavians
+      people: [octavian]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '48.45.6'
+          quote: >-
+            after first negotiating with Caesar , surrendered to him the island, the fleet together with the army, and himself
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.80'
+          quote: >-
+            Octavius sent officers to receive Sardinia and Corsica
+          supports: [faction]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '48.43.1'
+      quote: >-
+        But in the consulship of Appius Claudius and Gaius Norbanus
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.45.4'
+      quote: >-
+        At this time, or even earlier, war was begun between Sextus and Caesar also
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells it under 38 but says "at this time, or even earlier" of the war's
+    beginning. Menodorus later went back to Sextus and changed sides once more
+    (Dio 48.54.7, 49.1.4).
+
+- id: revolt-against-bogud
+  kind: revolt
+  names:
+    - { text: Bogud driven from his kingdom, lang: en, preferred: true }
+  summary: >-
+    While King Bogud of western Mauretania was in Spain, his people near Tingis rose.
+    King Bocchus took his kingdom, and Octavian confirmed it.
+  from: 38 BCE
+  where:
+    place: tingi
+    confidence: probable
+    note: >-
+      Dio puts the rising among the people "in the neighbourhood of Tingis".
+  parties:
+    - polity: mauretania-bogud
+      people: [bogud]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '48.45.1–2'
+          quote: >-
+            Bogud the Moor sailed to Spain … meantime the people of his own land in the neighbourhood of Tingis rose against him, and so he evacuated Spain, but failed to win back his own domain.
+          supports: [people, polity, role, outcome]
+    - polity: mauretania
+      people: [bocchus-ii]
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '48.45.2–3'
+          quote: >-
+            For the adherents of Caesar in Spain and Bocchus came to the aid of the rebels and proved too much for him. … Bocchus forthwith took possession of his kingdom
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            to Bocchus , the king of Mauritania
+          supports: [people, polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '48.43.1'
+      quote: >-
+        But in the consulship of Appius Claudius and Gaius Norbanus
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.45.1'
+      quote: >-
+        During this same time, while these events were occurring in the city, Bogud the Moor sailed to Spain
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.45.2'
+      quote: >-
+        the people of his own land in the neighbourhood of Tingis rose against him
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Bogud sailed to Spain on Antony's orders or on his own account, and went on to join
+    Antony (Dio 48.45.1-3). The people of Tingis were given citizenship.
+
+- id: battle-of-cumae-38
+  kind: battle
+  names:
+    - { text: Sea battle of Cumae, lang: en, preferred: true }
+  summary: >-
+    Sextus Pompeius' fleet under Menecrates had the better of Octavian's off Cumae, but
+    Menecrates died in the fight.
+  from: 38 BCE
+  partOf: [sicilian-war]
+  after: [surrender-of-sardinia]
+  where:
+    near: cumae
+    confidence: certain
+  parties:
+    - faction: sextians
+      people: [menecrates, demochares]
+      role: attacker
+      outcome: indecisive
+      sources:
+        - source: appian
+          locator: 'BC 5.81'
+          quote: >-
+            Menecrates again showed himself, and immediately came on with a rush.
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.83'
+          quote: >-
+            Demochares , who was a fellow-freedman of Menecrates and his lieutenant, fell upon the remainder of Calvisius ' ships … the forces of Pompeius had much the best of it
+          supports: [people, faction]
+        - source: livy-per
+          locator: '128'
+          quote: >-
+            fought two naval battles, with a dubious outcome
+          supports: [outcome]
+    - faction: octavians
+      people: [c-calvisius-sabinus, menodorus]
+      role: defender
+      outcome: indecisive
+      sources:
+        - source: appian
+          locator: 'BC 5.81'
+          quote: >-
+            Calvisius , with Sabinus and Menodorus , sailed from Etruria … ordered his freedman Menecrates , who was the bitterest enemy of Menodorus , to advance against Calvisius and Menodorus
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '48.46.5'
+          quote: >-
+            a naval battle occurred off Cumae between Menecrates and Calvisius Sabinus , in which Caesar lost a larger number of ships
+          supports: [people, faction]
+        - source: livy-per
+          locator: '128'
+          quote: >-
+            fought two naval battles, with a dubious outcome
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '48.43.1'
+      quote: >-
+        But in the consulship of Appius Claudius and Gaius Norbanus
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.46.5'
+      quote: >-
+        a naval battle occurred off Cumae
+      supports: [from, where]
+  confidence: certain
+  review: draft
+  note: >-
+    Appian (BC 5.83) says the Pompeians had much the better of it; Dio (48.46.5-6) that
+    Octavian lost more ships but Menecrates' death made the loss equal.
+
+- id: battle-of-scyllaeum
+  kind: battle
+  names:
+    - { text: Sea battle off Scyllaeum, lang: en, preferred: true }
+  summary: >-
+    Sextus Pompeius' ships beat Octavian's fleet off Scyllaeum, in the Strait of
+    Messina, and a storm then wrecked much of what was left.
+  from: 38 BCE
+  partOf: [sicilian-war]
+  after: [battle-of-cumae-38]
+  where:
+    at: [15.716667, 38.25]
+    confidence: probable
+    note: >-
+      The promontory of Scyllaeum on the Italian side of the strait, placed as Pleiades
+      has it (452438).
+  parties:
+    - faction: sextians
+      people: [demochares, apollophanes]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 5.85'
+          quote: >-
+            Demochares , by setting two of his ships by turns against one of the enemy's, threw them into confusion.
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: '48.47.3'
+          quote: >-
+            Sextus … sent his fleet against them, putting Apollophanes in command. This commander discovered Caesar
+          supports: [people, faction, role]
+        - source: cassius-dio
+          locator: '48.47.5'
+          quote: >-
+            so that Caesar was at last routed, fled to the land
+          supports: [outcome]
+    - faction: octavians
+      people: [octavian]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '48.47.5'
+          quote: >-
+            so that Caesar was at last routed, fled to the land
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 5.85'
+          quote: >-
+            Octavius ' fleet did not give battle
+          supports: [faction]
+    - people: [sex-pompeius]
+      faction: sextians
+      role: commander
+      sources:
+        - source: appian
+          locator: 'BC 5.85'
+          quote: >-
+            Pompeius darted out of Messana and fell upon his rear, pushed on to his front, attacked him all along the line
+          supports: [people, role]
+    - people: [l-cornificius]
+      faction: octavians
+      role: commander
+      sources:
+        - source: appian
+          locator: 'BC 5.86'
+          quote: >-
+            Cornificius and the other generals who were there, encouraged each other, cut loose from their anchors without awaiting orders, and put to sea against the enemy … Cornificius rammed the flag-ship of Demochares and captured it
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '48.43.1'
+      quote: >-
+        But in the consulship of Appius Claudius and Gaius Norbanus
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.47.1'
+      quote: >-
+        the followers of Sextus … set sail from Cumae
+      supports: [from]
+    - source: appian
+      locator: 'BC 5.85'
+      quote: >-
+        while he was passing Stylis and turning into Scyllaeum , Pompeius darted out of Messana and fell upon his rear
+      supports: [where]
+    - source: appian
+      locator: 'BC 5.88'
+      quote: >-
+        Thus they remained on either side until midday, when a south wind burst upon them
+      supports: []
+    - { source: pleiades, locator: places/452438 }
+  confidence: certain
+  review: draft
+  note: >-
+    Appian (BC 5.84-85) has Demochares command against Octavian, with Sextus
+    present; Dio (48.47) has Apollophanes, and puts the wreck of Sabinus' ships at
+    Scyllaeum before the fight. The storm that followed did the heavier damage
+    (Appian BC 5.88-90; Dio 48.48). Livy's summary (128) calls the outcome of the
+    year's two sea fights doubtful.
+
+- id: treaty-of-tarentum
+  kind: treaty
+  names:
+    - { text: Treaty of Tarentum, lang: en, preferred: true }
+  summary: >-
+    Octavia reconciled her brother Octavian and her husband Antony. They traded ships
+    for soldiers and renewed their rule as triumvirs for five years.
+  from: 37 BCE
+  where:
+    place: tarentum
+    confidence: certain
+  parties:
+    - faction: octavians
+      people: [octavian]
+      role: signatory
+      sources:
+        - source: appian
+          locator: 'BC 5.95'
+          quote: >-
+            they made an exchange with each other, Antony giving to Octavius 120 ships
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.93'
+          quote: >-
+            exchanging his fleet for a part of Octavius ' army
+          supports: [faction]
+    - faction: antonians
+      people: [antony]
+      role: signatory
+      sources:
+        - source: appian
+          locator: 'BC 5.95'
+          quote: >-
+            they made an exchange with each other, Antony giving to Octavius 120 ships
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.93'
+          quote: >-
+            told that Antony 's forces were ready
+          supports: [people, faction]
+    - people: [octavia]
+      role: envoy
+      sources:
+        - source: cassius-dio
+          locator: '48.54.3'
+          quote: >-
+            they became reconciled in a way, chiefly through the instrumentality of Octavia
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '48.49.4'
+      quote: >-
+        Agrippa , who was consul with Lucius Gallus
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.54.1'
+      quote: >-
+        At this same period Antony came back to Italy from Syria
+      supports: [from]
+    - source: appian
+      locator: 'BC 5.95'
+      quote: >-
+        As the term of the triumvirate voted to them was about expiring, they renewed it for five years without again asking the people.
+      supports: []
+    - source: appian
+      locator: 'BC 5.94'
+      quote: >-
+        proceeded to his lodgings at Tarentum unprotected
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: battle-of-mylae
+  kind: battle
+  names:
+    - { text: Battle of Mylae, lang: en, preferred: true }
+  summary: >-
+    Agrippa beat Sextus Pompeius' fleet off Mylae on the north coast of Sicily.
+  from: 36 BCE
+  partOf: [sicilian-war]
+  after: [treaty-of-tarentum]
+  where:
+    at: [15.240385, 38.219365]
+    confidence: certain
+    note: >-
+      Mylae, modern Milazzo, placed as Pleiades has it (462379). The fight was off it.
+  parties:
+    - faction: octavians
+      people: [agrippa]
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '49.2.3'
+          quote: >-
+            Agrippa … made preparations to sail against Mylae on the following day with all his ships
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '49.4.1'
+          quote: >-
+            toward nightfall, Caesar 's forces were at last victorious
+          supports: [faction, outcome]
+        - source: velleius
+          locator: '2.79.4'
+          quote: >-
+            the issue was favourable in the first naval battle, at Mylae , under the leadership of Agrippa
+          supports: [people, outcome]
+    - faction: sextians
+      people: [papias, demochares]
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 5.108'
+          quote: >-
+            Such was the result of the naval battle at Mylae between Agrippa and Papias .
+          supports: [people]
+        - source: cassius-dio
+          locator: '49.2.1'
+          quote: >-
+            Sextus … ordered Demochares to anchor opposite Agrippa at Mylae
+          supports: [people, faction, role]
+        - source: cassius-dio
+          locator: '49.4.1'
+          quote: >-
+            Caesar 's forces were at last victorious
+          supports: [outcome]
+    - people: [apollophanes, sex-pompeius]
+      faction: sextians
+      role: commander
+      sources:
+        - source: appian
+          locator: 'BC 5.105'
+          quote: >-
+            sent to Demochares from Messana forty-five ships, under the command of his freedman Apollophanes , and followed in person with seventy others
+          supports: [people, faction, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '49.1.1'
+      quote: >-
+        Lucius Gellius and Cocceius Nerva became consuls. When the fleet had been made ready and spring had set in
+      supports: [from]
+    - source: appian
+      locator: 'BC 5.108'
+      quote: >-
+        Such was the result of the naval battle at Mylae
+      supports: [where]
+    - { source: pleiades, locator: places/462379 }
+  confidence: certain
+  review: draft
+  note: >-
+    Appian names Papias as the Pompeian admiral in the battle, with Apollophanes joining
+    him (BC 5.105-108); Dio names Demochares.
+
+- id: battle-of-tauromenium
+  kind: battle
+  names:
+    - { text: Battle of Tauromenium, lang: en, preferred: true }
+  summary: >-
+    Sextus Pompeius caught Octavian landing near Tauromenium and destroyed much of his
+    fleet, cutting off the troops left ashore under Cornificius.
+  from: 36 BCE
+  partOf: [sicilian-war]
+  after: [battle-of-mylae]
+  where:
+    at: [15.292123, 37.852391]
+    confidence: certain
+    note: >-
+      Off Tauromenium, modern Taormina, placed as Pleiades has it (462506).
+  parties:
+    - faction: sextians
+      people: [sex-pompeius]
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '49.5.1'
+          quote: >-
+            Sextus came with all speed to Messana , and learning of Caesar 's presence he quietly filled his ships with fresh troops and attacked him
+          supports: [people, role]
+        - source: velleius
+          locator: '2.79.4'
+          quote: >-
+            a serious defeat was received near Tauromenium beneath the very eyes of Caesar , in consequence of the unexpected arrival of Pompey 's fleet
+          supports: [outcome]
+        - source: appian
+          locator: 'BC 5.110'
+          quote: >-
+            Pompeius made his appearance with a large fleet
+          supports: [faction]
+    - faction: octavians
+      people: [octavian, l-cornificius]
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 5.111'
+          quote: >-
+            Octavius placed all of his infantry under charge of Cornificius , and ordered him to drive back the enemy … Pompeius put to sea against him
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '49.5.3'
+          quote: >-
+            he lost the greater part of his fleet and barely avoided destruction himself
+          supports: [outcome]
+        - source: appian
+          locator: 'BC 5.110'
+          quote: >-
+            The forces of Octavius were terrified
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '49.1.1'
+      quote: >-
+        Lucius Gellius and Cocceius Nerva became consuls. When the fleet had been made ready and spring had set in
+      supports: [from]
+    - source: appian
+      locator: 'BC 5.109'
+      quote: >-
+        Arriving at Tauromenium , he sent messengers to demand its surrender.
+      supports: [where]
+    - { source: pleiades, locator: places/462506 }
+  confidence: certain
+  review: draft
+  note: >-
+    Cornificius marched his men through the Etna country to join Agrippa at Mylae
+    (Appian BC 5.113-115; Dio 49.6-7).
+
+- id: battle-of-naulochus
+  kind: battle
+  names:
+    - { text: Battle of Naulochus, lang: en, preferred: true }
+  summary: >-
+    Agrippa destroyed Sextus Pompeius' fleet off Naulochus in Sicily. Sextus fled east
+    with a few ships.
+  from: 36 BCE
+  partOf: [sicilian-war]
+  after: [battle-of-tauromenium]
+  where:
+    at: [15.37, 38.26]
+    confidence: probable
+    note: >-
+      Off the coast between Mylae and Naulochus, where Suetonius puts it (Aug. 16). The site of Naulochus itself is not fixed.
+  parties:
+    - faction: octavians
+      people: [agrippa, octavian]
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 5.121'
+          quote: >-
+            Agrippa with difficulty made out that Pompeius ' ships had sustained the greater loss … Then he drove at the enemy
+          supports: [people, role, outcome]
+        - source: suetonius-aug
+          locator: '16'
+          quote: >-
+            he defeated Pompeius between Mylae and Naulochus
+          supports: [outcome]
+        - source: appian
+          locator: 'BC 5.122'
+          quote: >-
+            Octavius himself remained in the camp at Naulochi
+          supports: [people]
+        - source: appian
+          locator: 'BC 5.121'
+          quote: >-
+            Then the soldiers of Octavius who were in the ships raised a shout of victory
+          supports: [faction]
+    - faction: sextians
+      people: [sex-pompeius]
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 5.121'
+          quote: >-
+            Pompeius himself, darting away from Naulochi , hastened to Messana
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 5.121'
+          quote: >-
+            Agrippa with difficulty made out that Pompeius ' ships had sustained the greater loss
+          supports: [faction]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '49.1.1'
+      quote: >-
+        Lucius Gellius and Cocceius Nerva became consuls. When the fleet had been made ready and spring had set in
+      supports: [from]
+    - source: suetonius-aug
+      locator: '16'
+      quote: >-
+        between Mylae and Naulochus
+      supports: [where]
+    - source: appian
+      locator: 'BC 5.122'
+      quote: >-
+        fled, with his seventeen ships, from Messana to Antony
+      supports: []
+    - source: suetonius-aug
+      locator: '16'
+      quote: >-
+        he defeated Pompeius between Mylae and Naulochus
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Appian (BC 5.118-121) describes one great sea fight by appointment; Dio (49.8-10)
+    calls the place only the neighbourhood of Artemisium. The day is not given by any
+    text read here.
+
+- id: fall-of-lepidus
+  kind: decree
+  names:
+    - { text: Lepidus stripped of power, lang: en, preferred: true }
+  summary: >-
+    Lepidus claimed Sicily, but his soldiers went over to Octavian, who took away
+    his command. He kept his life and his priesthood.
+  from: 36 BCE
+  partOf: [sicilian-war]
+  after: [battle-of-naulochus]
+  where:
+    near: messana
+    confidence: probable
+    note: >-
+      Lepidus and Octavian had encamped near Messana.
+  parties:
+    - faction: octavians
+      people: [octavian]
+      role: agent
+      outcome: won
+      sources:
+        - source: suetonius-aug
+          locator: '16'
+          quote: >-
+            Augustus stripped him of his army; and though he granted him his life when he sued for it, he banished him for all time to Circei
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 5.125'
+          quote: >-
+            went over to Octavius with the rest
+          supports: [faction]
+    - people: [lepidus]
+      role: recipient
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 5.126'
+          quote: >-
+            Thus was Lepidus deserted by all … and sent him to Rome in the garb of a private citizen … deprived of his command, but not of the priesthood
+          supports: [people, role, outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '49.1.1'
+      quote: >-
+        Lucius Gellius and Cocceius Nerva became consuls. When the fleet had been made ready and spring had set in
+      supports: [from]
+    - source: appian
+      locator: 'BC 5.117'
+      quote: >-
+        Lepidus , who was foraging, met him, and they both encamped near Messana
+      supports: [where]
+    - source: livy-per
+      locator: '129'
+      quote: >-
+        deprived of his triumviral powers, but successfully begged for his life
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    This was Octavian's act, not a vote; decree is the nearest kind. Velleius
+    (2.80.4) has him keep his property too; Suetonius (Aug. 16) has him banished to
+    Circeii for good; Dio (49.12.4) says he could not live in Italy without a guard.
+
+- id: death-of-sextus-pompeius
+  kind: death
+  names:
+    - { text: Death of Sextus Pompeius, lang: en, preferred: true }
+  summary: >-
+    Sextus Pompeius was caught in Asia Minor by Antony's officers and put to death at
+    Miletus. Who gave the order is disputed.
+  from: 35 BCE
+  after: [battle-of-naulochus]
+  where:
+    place: miletus
+    confidence: probable
+  parties:
+    - people: [sex-pompeius]
+      faction: sextians
+      role: victim
+      sources:
+        - source: appian
+          locator: 'BC 5.144'
+          quote: >-
+            put Pompeius himself to death at Miletus
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.144'
+          quote: >-
+            Titius brought Pompeius ' soldiers into Antony 's service
+          supports: [faction]
+    - people: [m-titius]
+      faction: antonians
+      role: agent
+      sources:
+        - source: appian
+          locator: 'BC 5.144'
+          quote: >-
+            Titius brought Pompeius ' soldiers into Antony 's service and put Pompeius himself to death at Miletus
+          supports: [people, faction, role]
+    - people: [antony]
+      faction: antonians
+      role: commander
+      confidence: uncertain
+      sources:
+        - source: velleius
+          locator: '2.79.5'
+          quote: >-
+            he was slain by Titius on the orders of Marcus Antonius
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 5.144'
+          quote: >-
+            Titius brought Pompeius ' soldiers into Antony 's service
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '49.18.6'
+      quote: >-
+        So Sextus was executed in the consulship of Lucius Cornificius and one Sextus Pompeius
+      supports: [from]
+    - source: appian
+      locator: 'BC 5.144'
+      quote: >-
+        put Pompeius himself to death at Miletus
+      supports: [where]
+    - source: appian
+      locator: 'BC 5.144'
+      quote: >-
+        This he did either on his own account … or in pursuance of Antony 's order. Some say that Plancus , not Antony , gave this order.
+      supports: []
+    - source: cassius-dio
+      locator: '49.18.4–5'
+      quote: >-
+        he at once in anger sent word to them that Sextus should be put to death, but repenting again not long afterward, wrote that his life should be spared … Now the bearer of the second letter arrived before the other
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Velleius says Antony ordered it. Appian leaves open whether Titius acted alone or on
+    an order, and reports that some give the order to Plancus. Dio has two letters from
+    Antony arrive in the wrong order. Dio (49.18.4) says he was captured at Midaeum in
+    Phrygia; only Appian names Miletus for the death.
+
+- id: illyrian-war
+  kind: war
+  names:
+    - { text: "Octavian's Illyrian war", lang: en, preferred: true }
+  summary: >-
+    Octavian campaigned in person against the Iapydes, Pannonians and Delmatae across
+    the Adriatic, and received the surrender of many of their towns.
+  from: 35 BCE
+  to: 33 BCE
+  parties:
+    - polity: rome
+      people: [octavian]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'Ill. 28'
+          quote: >-
+            Thus Augustus subdued the whole Illyrian country, not only the parts that had revolted from the Romans
+          supports: [people, polity, role, outcome]
+    - polity: iapydes
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'Ill. 21'
+          quote: >-
+            the remainder of the Iapydes , being terror-stricken, surrendered to Augustus
+          supports: [polity, outcome]
+        - source: cassius-dio
+          locator: '49.35.1'
+          quote: >-
+            he himself led the campaign against the Iapydes
+          supports: [polity, role]
+    - polity: pannonii
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '49.36.1'
+          quote: >-
+            Caesar made a campaign against the Pannonians
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: '49.38.3'
+          quote: >-
+            Geminus , although expelled from Siscia , nevertheless recovered Pannonia by a few battles
+          supports: [polity, outcome]
+    - polity: delmatae
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'Ill. 25'
+          quote: >-
+            When Augustus advanced against them they made an alliance with each other for mutual aid in war.
+          supports: [role]
+        - source: cassius-dio
+          locator: '49.43.8'
+          quote: >-
+            after the Dalmatians had been utterly subjugated
+          supports: [polity, outcome]
+    - people: [agrippa, t-statilius-taurus]
+      polity: rome
+      role: commander
+      sources:
+        - source: cassius-dio
+          locator: '49.38.3'
+          quote: >-
+            Against the Dalmatians campaigns were made, first by Agrippa and later by Caesar also … With the remaining tribes Statilius Taurus carried out the war
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '49.18.6'
+      quote: >-
+        So Sextus was executed in the consulship of Lucius Cornificius and one Sextus Pompeius
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.34.1–2'
+      quote: >-
+        now that Sextus had perished … openly revolted at this time
+      supports: [from]
+    - source: appian
+      locator: 'Ill. 27'
+      quote: >-
+        he returned to Rome to perform the duties of the consulship with Volcatius Tullus
+      supports: [to]
+    - source: appian
+      locator: 'Ill. 28'
+      quote: >-
+        Entering upon his new consulship on the Calends [33 BCE] of January … he started back to Dalmatia at once
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Appian's account of Octavian's deeds draws on Augustus' own memoirs (Ill. 15).
+    Fighting with these peoples went on in later years.
+
+- id: siege-of-metulum
+  kind: siege
+  names:
+    - { text: Siege of Metulum, lang: en, preferred: true }
+  summary: >-
+    Octavian, hurt leading an assault, took Metulum, chief town of the Iapydes. The town
+    was destroyed with great loss of life.
+  from: 35 BCE
+  partOf: [illyrian-war]
+  where:
+    at: [15.299752, 45.209371]
+    confidence: uncertain
+    note: >-
+      The point Pleiades gives for Metulum (197380); the identification of the site is
+      scholars'. Appian says only that it stood on a wooded mountain with two ridges.
+  parties:
+    - polity: rome
+      people: [octavian, agrippa]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'Ill. 20'
+          quote: >-
+            he seized a shield and sprang upon the bridge himself. Agrippa and Hiero , two of the generals … ran with him
+          supports: [people, role]
+        - source: appian
+          locator: 'Ill. 21'
+          quote: >-
+            After the destruction of Metulus the remainder of the Iapydes , being terror-stricken, surrendered to Augustus . The transalpine Iapydes were then for the first time brought in subjection to the Romans .
+          supports: [polity, outcome]
+    - polity: iapydes
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'Ill. 19'
+          quote: >-
+            Metulus , which is the chief town of the Iapydes
+          supports: [polity, role]
+        - source: appian
+          locator: 'Ill. 21'
+          quote: >-
+            Their city was entirely consumed
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '49.34.1'
+      quote: >-
+        now that Sextus had perished
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.18.6'
+      quote: >-
+        So Sextus was executed in the consulship of Lucius Cornificius and one Sextus Pompeius
+      supports: [from]
+    - source: appian
+      locator: 'Ill. 19'
+      quote: >-
+        It is situated on a heavily timbered mountain, on two ridges with a narrow valley between them.
+      supports: [where]
+    - { source: pleiades, locator: places/197380 }
+  confidence: certain
+  review: draft
+  note: >-
+    Appian has the townsmen attack the garrison openly and fail (Ill. 21); Dio has them pretend to make terms and kill the garrison they took in, before they too perished (49.35).
+
+- id: siege-of-siscia
+  kind: siege
+  names:
+    - { text: Siege of Siscia, lang: en, preferred: true }
+  summary: >-
+    Octavian besieged and took Siscia, on the river Save, fined its people and left a
+    garrison in the town.
+  from: 35 BCE
+  partOf: [illyrian-war]
+  after: [siege-of-metulum]
+  where:
+    at: [16.371388, 45.483168]
+    confidence: certain
+    note: >-
+      Siscia, modern Sisak, placed as Pleiades has it (197504). Appian calls the town
+      Segesta.
+  parties:
+    - polity: rome
+      people: [octavian]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'Ill. 23'
+          quote: >-
+            Thereupon Augustus bridged the river and surrounded the place with ditch and palisade
+          supports: [people, role]
+        - source: appian
+          locator: 'Ill. 24'
+          quote: >-
+            were taken by force on the thirtieth day … Augustus … neither killed nor banished them, but contented himself with a fine.
+          supports: [polity, outcome]
+    - polity: pannonii
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'Ill. 22'
+          quote: >-
+            until he came to the Segestani . Theirs is also Pannonian territory
+          supports: [polity]
+        - source: appian
+          locator: 'Ill. 24'
+          quote: >-
+            Thus the Segestani , after enduring all the evils of a siege, were taken by force
+          supports: [role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '49.34.1'
+      quote: >-
+        now that Sextus had perished
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.18.6'
+      quote: >-
+        So Sextus was executed in the consulship of Lucius Cornificius and one Sextus Pompeius
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.37.1'
+      quote: >-
+        when they harassed him as he advanced to Siscia , he became angry, burned their country
+      supports: [where]
+    - { source: pleiades, locator: places/197504 }
+  confidence: certain
+  review: draft
+  note: >-
+    Dio (49.37) has the natives make terms first and then shut their gates. Of the rising that winter, Appian says the garrison put it down the next day (Ill. 24); Dio that Geminus was driven out of Siscia and then recovered Pannonia (49.38.3).
+
+- id: siege-of-promona
+  kind: siege
+  names:
+    - { text: Siege of Promona, lang: en, preferred: true }
+  summary: >-
+    Octavian took Promona, a mountain stronghold of the Delmatae, killing a third of
+    those in the town; the rest gave themselves up.
+  from: 34 BCE
+  partOf: [illyrian-war]
+  after: [siege-of-siscia]
+  where:
+    at: [16.199379, 43.896186]
+    confidence: probable
+    note: >-
+      Promona as Pleiades places it (197458).
+  parties:
+    - polity: rome
+      people: [octavian]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'Ill. 26'
+          quote: >-
+            Augustus surrounded the town … he took Promona … the Romans pursued them and entered the town with them
+          supports: [people, polity, role, outcome]
+    - polity: delmatae
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'Ill. 25'
+          quote: >-
+            The Dalmatians … under a general named Versus. He occupied Promona
+          supports: [polity, role]
+        - source: appian
+          locator: 'Ill. 26'
+          quote: >-
+            received their surrender
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '49.38.2'
+      quote: >-
+        after the winter in which Antony (for the second time) and Lucius Libo became consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.38.3'
+      quote: >-
+        Against the Dalmatians campaigns were made, first by Agrippa and later by Caesar also.
+      supports: [from]
+    - source: appian
+      locator: 'Ill. 27'
+      quote: >-
+        he returned to Rome to perform the duties of the consulship with Volcatius Tullus
+      supports: [from]
+    - source: appian
+      locator: 'Ill. 25'
+      quote: >-
+        It is a mountain stronghold surrounded on all sides by sharp-pointed hills like saw-teeth.
+      supports: [where]
+    - { source: pleiades, locator: places/197458 }
+  confidence: certain
+  review: draft
+
+- id: submission-of-the-delmatae
+  kind: treaty
+  names:
+    - { text: Surrender of the Delmatae, lang: en, preferred: true }
+  summary: >-
+    Starved and cut off, the Delmatae surrendered to Octavian, giving 700 children as
+    hostages and returning standards they had taken from a Roman army.
+  from: 33 BCE
+  partOf: [illyrian-war]
+  after: [siege-of-promona]
+  parties:
+    - polity: rome
+      people: [octavian, t-statilius-taurus]
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'Ill. 27'
+          quote: >-
+            leaving Statilius Taurus to finish the war
+          supports: [people, role]
+        - source: appian
+          locator: 'Ill. 28'
+          quote: >-
+            the Dalmatians … delivered themselves up with supplications, giving 700 of their children as hostages, as Augustus demanded
+          supports: [people, polity, outcome]
+    - polity: delmatae
+      role: recipient
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'Ill. 28'
+          quote: >-
+            And now the Dalmatians , oppressed by hunger and cut off from foreign supplies, met him on the road and delivered themselves up
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: 'Ill. 28'
+      quote: >-
+        Entering upon his new consulship on the Calends [33 BCE] of January
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.43.6'
+      quote: >-
+        Caesar became consul for the second time, with Lucius Tullus as his colleague
+      supports: [from]
+    - source: res-gestae
+      locator: '29'
+      quote: >-
+        from the Dalmatians several standards lost by other commanders
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Augustus counts the recovered standards among his own deeds (RGDA 29). Before this,
+    in 34, he had taken Sunodium and besieged Setovia, where a stone struck him on the
+    knee (Appian Ill. 27).
+
+- id: annexation-of-mauretania
+  kind: annexation
+  names:
+    - { text: Annexation of Mauretania, lang: en, preferred: true }
+  summary: >-
+    When King Bocchus of Mauretania died, Octavian gave his kingdom to no successor but
+    made it Roman.
+  from: 33 BCE
+  parties:
+    - polity: rome
+      people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '49.43.7'
+          quote: >-
+            Caesar chose another for the remaining hours. At the death of Bocchus he gave his kingdom to no one else, but enrolled it among the Roman provinces.
+          supports: [people, polity, role]
+    - polity: mauretania
+      people: [bocchus-ii]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '49.43.7'
+          quote: >-
+            At the death of Bocchus he gave his kingdom to no one else
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 4.54'
+          quote: >-
+            to Bocchus , the king of Mauritania
+          supports: [people, polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '49.43.6'
+      quote: >-
+        Caesar became consul for the second time, with Lucius Tullus as his colleague
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio's words make it a province; whether it was one in form is disputed. It passed to
+    Juba II in 25 (Dio 53.26.2).

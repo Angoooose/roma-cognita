@@ -7247,3 +7247,78 @@
   note: >-
     A Belgic people beside the Nervii, dated from their first mention in Caesar's war to
     his conquest of Gaul.
+
+- id: getae
+  kind: people
+  names:
+    - { text: Getae, lang: la, preferred: true }
+  from: before 29 BCE
+  to: after 29 BCE
+  sources:
+    - source: cassius-dio
+      locator: '51.26.6'
+      quote: >-
+        These were his achievements among the Getae
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The Getan kings north and south of the lower Danube whom Crassus met, Roles, Dapyx and
+    Zyraxes, each ruling a tribe of his own. Burebista's kingdom is told as Dacia.
+
+- id: moesi
+  kind: people
+  names:
+    - { text: Moesi, lang: la, preferred: true }
+  from: before 29 BCE
+  to: after 29 BCE
+  sources:
+    - source: cassius-dio
+      locator: '51.25.1'
+      quote: >-
+        Crassus turned his attention to the Moesians
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the lower Danube, subdued by M. Crassus.
+
+- id: bastarnae
+  kind: people
+  names:
+    - { text: Bastarnae, lang: la, preferred: true }
+  from: before 29 BCE
+  to: after 29 BCE
+  sources:
+    - source: cassius-dio
+      locator: '51.23.2'
+      quote: >-
+        carried on war with the Dacians and Bastarnae
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people from beyond the Danube, who crossed it and were defeated by M. Crassus.
+
+- id: pannonii
+  kind: people
+  names:
+    - { text: Pannonii, lang: la, preferred: true }
+  from: before 35 BCE
+  to: after 27 BCE
+  sources:
+    - source: cassius-dio
+      locator: '49.36.1'
+      quote: >-
+        Caesar made a campaign against the Pannonians
+      supports: [kind, from]
+    - source: res-gestae
+      locator: '30'
+      quote: >-
+        The Pannonian peoples, whom the army of the Roman people never approached before I was the leading citizen, were conquered through the agency of Tiberius Nero
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The people of Pannonia, dated from Octavian's campaign against them; Augustus has
+    them conquered only later, by Tiberius.

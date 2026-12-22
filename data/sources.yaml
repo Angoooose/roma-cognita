@@ -2038,6 +2038,12 @@
   url: https://ancientrome.ru/art/artworken/img.htm?id=6486
   edition: Latin with the editors' restorations in brackets, and an English translation
 
+- id: fasti-antiates
+  kind: ancient
+  citation: Fasti Antiates, the calendar of Antium (Inscr. It. XIII.2)
+  url: https://www.attalus.org/docs/ej_fasti.html
+  edition: English translation on attalus.org, which marks its entries "Ant."
+
 - id: fasti-praenestini
   kind: ancient
   citation: Fasti Praenestini, the calendar of Praeneste (Inscr. It. XIII.2, 17)

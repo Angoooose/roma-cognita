@@ -1,0 +1,2098 @@
+# Antony's east, 41-33 BCE: Asia Minor, Syria, Judaea, Egypt, Parthia and Armenia.
+
+- id: parthian-invasion
+  kind: war
+  names:
+    - { text: Parthian invasion of Syria and Asia, lang: en, preferred: true }
+  summary: >-
+    Parthian armies under Pacorus and the Roman exile Labienus overran Syria and much
+    of Asia Minor until Ventidius drove them out.
+  from: 40 BCE
+  to: 38 BCE
+  parties:
+    - people: [pacorus-i, q-labienus]
+      polity: parthia
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 48.24.4
+          quote: >-
+            the Parthians , who had previously been active, … assailed the Romans more than
+            ever. Their leaders were Labienus and Pacorus
+          supports: [people, polity, role]
+        - source: cassius-dio
+          locator: 48.40.6
+          quote: >-
+            but was afterwards captured by Demetrius , a freedman of the former Caesar
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 49.20.3
+          quote: >-
+            The fall of Pacorus in this struggle was a very great loss to them
+          supports: [people, outcome]
+    - people: [orodes-ii]
+      polity: parthia
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 48.25.1
+          quote: >-
+            persuaded Orodes to wage war and was entrusted by him with a large force and with
+            the king's son Pacorus
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 48.24.6
+          quote: >-
+            he persuaded the Parthian king to make an attack upon the Romans
+          supports: [polity]
+    - people: [p-ventidius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '127'
+          quote: >-
+            Publius Ventidius , a deputy of Antony , defeated the Parthians in battle and
+            drove them out of Syria
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 49.21.3
+          quote: >-
+            now he was the first of the Romans to celebrate a triumph over the Parthians
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: josephus-aj
+      locator: '14.389'
+      quote: >-
+        when Caius Domitius Calvinus was consul the second time, and Caius Asinius Pollio
+      supports: [from]
+    - source: cassius-dio
+      locator: 49.23.1
+      quote: >-
+        This was the course of events in the consulship of Claudius and Norbanus
+      supports: [to]
+    - source: josephus-aj
+      locator: '14.379'
+      quote: >-
+        how Phasaelus his brother was seized on by the Parthians , and put to death by them, and how Hyrcanus was detained captive by them
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    The Parthians held Syria by 40, when Herod was made king at Rome (Josephus AJ 14.384-389).
+    Labienus had been sent to them by Brutus and Cassius and stayed after Philippi (Dio
+    48.24.4-6). Ventidius cleared Asia and Syria in 39 (Dio 48.39-41) and beat a second
+    invasion at Gindarus in 38 (49.19-20), taken here as the end of the war; Velleius
+    (2.78.1) puts the deaths of Labienus and Pacorus in one battle. Dio has the attack
+    prepared while Antony was in Egypt (48.24.6-7), and Plutarch has the Parthians about
+    to invade then (Antony 28.1); neither passage gives a year for the crossing.
+
+- id: antonys-parthian-war
+  kind: war
+  names:
+    - { text: Antony's Parthian war, lang: en, preferred: true }
+  summary: >-
+    Antony invaded Media to strike at Parthia, failed to take its stronghold and lost
+    a large part of his army on the retreat.
+  from: 36 BCE
+  to: 36 BCE
+  parties:
+    - people: [antony]
+      polity: rome
+      role: attacker
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '130'
+          quote: >-
+            Marc Antony invaded Media rather late, and brought war to Parthia with eighteen
+            legions and 16,000 horsemen
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.24.5
+          quote: >-
+            on the condition of getting back the standards and the prisoners captured in the
+            disaster of Crassus
+          supports: []
+        - source: velleius
+          locator: 2.82.3
+          quote: >-
+            not less than a fourth part of these soldiers and of his entire army was lost
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 49.25.5
+          quote: >-
+            when he might have helped the Romans
+          supports: [polity]
+    - people: [phraates-iv]
+      polity: parthia
+      role: defender
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.82.1
+          quote: >-
+            in an endeavour to reach Parthia by this route, found himself confronted by their
+            king
+          supports: [role]
+        - source: cassius-dio
+          locator: 49.27.3
+          quote: >-
+            Phraates , fearing that in the long run he might do it some harm
+          supports: [people]
+        - source: cassius-dio
+          locator: 49.25.2
+          quote: >-
+            to bear aid to his ally, the Parthian king
+          supports: [polity]
+        - source: livy-per
+          locator: '130'
+          quote: >-
+            failing to achieve success in any enterprise, he retreated, pursued by Parthians
+          supports: [outcome]
+    - people: [artavasdes-media]
+      polity: atropatene
+      role: defender
+      sources:
+        - source: cassius-dio
+          locator: 49.25.1
+          quote: >-
+            undertook to make a campaign against Artavasdes , the king of the Medes
+          supports: [people, polity, role]
+    - people: [artavasdes-ii-armenia]
+      polity: armenia
+      role: commander
+      sources:
+        - source: cassius-dio
+          locator: 49.25.1
+          quote: >-
+            being persuaded thereto by the king of Greater Armenia , who had the same name
+            and was an enemy of the other
+          supports: [polity, role]
+        - source: plutarch
+          locator: Antony 39
+          quote: >-
+            Artavasdes , the king of Armenia , despairing of the Roman cause, took his own
+            forces and went off
+          supports: [people]
+        - source: plutarch
+          locator: 'Antony 37'
+          quote: >-
+            the greatest of them all was Artavasdes , king of Armenia , who furnished six thousand horse and seven thousand foot
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 49.24.1
+      quote: >-
+        when Gellius and Nerva were now holding office
+      supports: [from, to]
+    - source: velleius
+      locator: 2.82.1
+      quote: >-
+        In the summer in which Caesar so successfully ended the war in Sicily
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dio tells the campaign under the consuls Gellius and Nerva, 36 (49.24-31). Velleius
+    dates it to the summer the war in Sicily ended. The Mede was Antony's enemy here and
+    his ally from 35.
+
+- id: meeting-at-tarsus
+  kind: embassy
+  names:
+    - { text: Antony and Cleopatra meet at Tarsus, lang: en, preferred: true }
+  summary: >-
+    Antony summoned Cleopatra to Cilicia and was won over by her. At her wish, the accounts
+    say, her sister Arsinoe was then put to death.
+  from: 41 BCE
+  where:
+    place: tarsus
+    confidence: probable
+    note: >-
+      From the Cydnus; no passage read names the city for the meeting.
+  parties:
+    - people: [antony]
+      role: agent
+      sources:
+        - source: plutarch
+          locator: Antony 25
+          quote: >-
+            he sent to Cleopatra , ordering her to meet him in Cilicia in order to make answer
+            to the charges made against her
+          supports: [people, role]
+    - people: [cleopatra-vii]
+      role: envoy
+      sources:
+        - source: appian
+          locator: BC 5.8
+          quote: >-
+            Cleopatra came to meet him in Cilicia
+          supports: [people, role]
+    - people: [arsinoe-iv]
+      role: victim
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 5.9
+          quote: >-
+            While her sister Arsinoe was a suppliant in the temple of Artemis Leucophryne
+            at Miletus , Antony sent assassins thither and put her to death.
+          supports: [people, role, outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 48.4.1
+      quote: >-
+        The following year Publius Servilius and Lucius Antonius nominally became consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: 48.24.1
+      quote: >-
+        During this same period, following the battle at Philippi , Mark Antony came to
+        the mainland of Asia
+      supports: []
+    - source: cassius-dio
+      locator: 48.24.2
+      quote: >-
+        he fell in love with Cleopatra , whom he had seen in Cilicia
+      supports: []
+    - source: plutarch
+      locator: Antony 26
+      quote: >-
+        as to sail up the river Cydnus in a barge with gilded poop
+      supports: [where]
+    - source: strabo
+      locator: 14.5.12
+      quote: >-
+        As for Tarsus , it lies in a plain … it is intersected in the middle by the Cydnus
+        River
+      supports: [where]
+    - source: plutarch
+      locator: 'Antony 28.1'
+      quote: >-
+        while Fulvia his wife was carrying on war at Rome with Caesar in defence of her husband's interests … he suffered her to hurry him off to Alexandria
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.5.1'
+      quote: >-
+        It was in this year that Caesar arrived in Rome … Hence their kinship by marriage was dissolved and they were brought to open warfare
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    The year is that of Fulvia's quarrel with Octavian, which Plutarch has going on as Antony left with Cleopatra for Alexandria. Tarsus is inferred from Plutarch's
+    voyage up the Cydnus; Appian and Dio say only Cilicia. Arsinoe was not killed at Tarsus:
+    Appian (BC 5.9) puts her death in the temple of Artemis at Miletus, Josephus (AJ 15.89)
+    in that of Ephesus, and Dio (48.24.2) says Antony had Cleopatra's "brothers" dragged
+    from the Ephesian temple and put to death.
+
+- id: parthians-overrun-syria
+  kind: march
+  names:
+    - { text: Parthian conquest of Syria and Asia, lang: en, preferred: true }
+  summary: >-
+    Pacorus took Syria and Palestine. Labienus beat the governor Decidius Saxa, who
+    died, and overran Cilicia and much of Asia Minor.
+  from: 40 BCE
+  partOf: [parthian-invasion]
+  after: [meeting-at-tarsus]
+  parties:
+    - people: [pacorus-i]
+      polity: parthia
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 48.26.1
+          quote: >-
+            After the death of Saxa , Pacorus made himself master of Syria and subjugated
+            all of it except Tyre
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 48.24.4
+          quote: >-
+            the Parthians , who had previously been active, 4 now assailed the Romans more
+            than ever. Their leaders were Labienus and Pacorus
+          supports: [polity]
+    - people: [q-labienus]
+      polity: parthia
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 48.26.3
+          quote: >-
+            Labienus had occupied Cilicia and had obtained the allegiance of the cities of
+            the mainland except Stratonicea
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 48.24.4
+          quote: >-
+            the Parthians , who had previously been active, 4 now assailed the Romans more
+            than ever. Their leaders were Labienus and Pacorus
+          supports: [polity]
+    - people: [l-decidius-saxa]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 48.25.3
+          quote: >-
+            Saxa the general he conquered in a pitched battle through the superior numbers
+            and ability of his own cavalry
+          supports: [role, outcome]
+        - source: cassius-dio
+          locator: 48.25.4
+          quote: >-
+            finally, after pursuing the fugitive into Cilicia , he seized Saxa himself and
+            put him to death
+          supports: [people, outcome]
+        - source: livy-per
+          locator: '127'
+          quote: >-
+            having defeated Decidius Saxa , a deputy of Marc Antony , occupied the entire
+            province
+          supports: [people]
+        - source: cassius-dio
+          locator: 48.24.4
+          quote: >-
+            assailed the Romans more than ever
+          supports: [polity]
+    - people: [l-plancus]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 48.26.3
+          quote: >-
+            since Plancus , in fear of him, had crossed over to the islands
+          supports: [people, outcome]
+        - source: cassius-dio
+          locator: 48.24.3
+          quote: >-
+            he left Plancus in the province of Asia and Saxa in Syria
+          supports: [role]
+        - source: cassius-dio
+          locator: 48.24.4
+          quote: >-
+            assailed the Romans more than ever
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: josephus-aj
+      locator: '14.389'
+      quote: >-
+        when Caius Domitius Calvinus was consul the second time, and Caius Asinius Pollio
+      supports: [from]
+    - source: josephus-aj
+      locator: '14.384'
+      quote: >-
+        taken the government from the Parthians
+      supports: [from]
+    - source: josephus-aj
+      locator: '14.330'
+      quote: >-
+        Now, in the second year, Pacorus , the king of Parthia 's son, and Barzapharnes
+        , a commander of the Parthians , possessed themselves of Syria .
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Syria was in Parthian hands before Herod was made king at Rome in 40 (AJ
+    14.330-389); "the second year" is counted from Antony's coming to Syria in 41.
+    Labienus razed Mylasa and besieged Stratonicea without taking it (Dio
+    48.26.3-4). Dio has Labienus beat Saxa and put him to death; Livy's summary
+    names only the Parthians under Labienus. Where the battle with Saxa was fought
+    is not said. Florus (2.19.4) has Saxa kill himself.
+
+- id: antigonus-made-king
+  kind: march
+  names:
+    - { text: Parthians make Antigonus king in Jerusalem, lang: en, preferred: true }
+  summary: >-
+    The Parthians took Jerusalem, deposed Hyrcanus, carried him off captive and made Antigonus king of Judaea.
+  from: 40 BCE
+  partOf: [parthian-invasion]
+  where:
+    place: hierosolyma
+    confidence: certain
+  parties:
+    - people: [pacorus-i]
+      polity: parthia
+      role: attacker
+      outcome: won
+      confidence: uncertain
+      sources:
+        - source: cassius-dio
+          locator: 48.26.2
+          quote: >-
+            He then invaded Palestine and deposed Hyrcanus
+          supports: [people, role, outcome]
+        - source: josephus-aj
+          locator: '14.384'
+          quote: >-
+            taken the government from the Parthians
+          supports: [polity]
+    - people: [antigonus-mattathias]
+      polity: judaea-antigonus
+      role: recipient
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '14.365'
+          quote: >-
+            And thus was Antigonus brought back into Judea by the king of the Parthians ,
+            and received Hyrcanus and Phasaelus for his prisoners
+          supports: [people, role, outcome]
+        - source: josephus-aj
+          locator: '14.384'
+          quote: >-
+            they accused Antigonus , and declared him an enemy … he had now overlooked the
+            Romans, and taken the government from the Parthians
+          supports: [polity]
+    - people: [hyrcanus-ii]
+      polity: judaea
+      role: victim
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 48.26.2
+          quote: >-
+            deposed Hyrcanus , who was at the moment in charge of affairs there, having been
+            appointed by the Romans
+          supports: [people, role, outcome]
+        - source: josephus-aj
+          locator: '14.365'
+          quote: >-
+            he cut off his ears, and thereby took care that the high priesthood should never
+            come to him any more
+          supports: [outcome]
+        - source: josephus-aj
+          locator: '14.331'
+          quote: >-
+            upon condition they would take the government away from Hyrcanus
+          supports: [polity]
+    - people: [phasael]
+      polity: judaea
+      role: victim
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '14.365'
+          quote: >-
+            received Hyrcanus and Phasaelus for his prisoners
+          supports: [people, role]
+        - source: josephus-bj
+          locator: '1.269'
+          quote: >-
+            to deliver Phasaelus and Hyrcanus bound into his. hands
+          supports: [outcome]
+        - source: josephus-aj
+          locator: '14.326'
+          quote: >-
+            he made both Herod and Phasaelus tetrarchs, and committed the public affairs of
+            the Jews to them
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: josephus-aj
+      locator: '14.389'
+      quote: >-
+        when Caius Domitius Calvinus was consul the second time, and Caius Asinius Pollio
+      supports: [from]
+    - source: josephus-aj
+      locator: '14.384'
+      quote: >-
+        taken the government from the Parthians
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.269'
+      quote: >-
+        As for the Parthians in Jerusalem , they betook themselves to plundering … not only
+        to set up Antigonus for king
+      supports: [where]
+    - source: josephus-bj
+      locator: '1.273'
+      quote: >-
+        took away Hyrcanus , and bound him, and carried him to Parthia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The year is bounded by the senate's decree for Herod in 40. Phasael died a
+    captive; Josephus reports both that he killed himself and that Antigonus had him
+    killed. Dio (48.26.2) says the Parthians set up "Aristobulus", the name of
+    Antigonus' father. The Parthians also plundered Jerusalem and the country and
+    destroyed Marisa (AJ 14.364; BJ 1.269). Josephus (AJ 14.330-342; BJ 1.248-255)
+    has the prince keep to the coast: another Pacorus, a cup-bearer, and the
+    commander Barzapharnes dealt with Jerusalem.
+
+- id: herod-named-king
+  kind: decree
+  names:
+    - { text: Senate names Herod king of Judaea, lang: en, preferred: true }
+  summary: >-
+    At Antony's and Octavian's urging the senate made Herod king of the Jews and declared
+    Antigonus, set up by the Parthians, an enemy.
+  from: 40 BCE
+  after: [antigonus-made-king]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [antony]
+      polity: rome
+      role: proposer
+      sources:
+        - source: josephus-aj
+          locator: '14.385'
+          quote: >-
+            Antony informed them further, that it was for their advantage in the Parthian
+            war that Herod should be king
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.384'
+          quote: >-
+            So a senate was convocated
+          supports: [polity]
+    - people: [octavian]
+      polity: rome
+      role: proposer
+      sources:
+        - source: josephus-aj
+          locator: '14.383'
+          quote: >-
+            Caesar was also the forwarder to raise Herod 's dignity
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.384'
+          quote: >-
+            So a senate was convocated
+          supports: [polity]
+    - people: [herod]
+      polity: judaea
+      role: recipient
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '14.385'
+          quote: >-
+            This seemed good to all the senators; and so they made a decree accordingly.
+          supports: [role, outcome]
+        - source: josephus-aj
+          locator: '14.386'
+          quote: >-
+            he not only procured him a kingdom which he did not expect
+          supports: [outcome]
+        - source: josephus-aj
+          locator: '14.381'
+          quote: >-
+            This account made Antony commiserate the change that had happened in Herod 's
+            condition
+          supports: [people]
+        - source: josephus-bj
+          locator: '1.282'
+          quote: >-
+            he then resolved to get him made king of the Jews
+          supports: [polity]
+    - people: [antigonus-mattathias]
+      polity: judaea-antigonus
+      role: recipient
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '14.384'
+          quote: >-
+            they accused Antigonus , and declared him an enemy, not only because of his former
+            opposition to them, but that he had now overlooked the Romans
+          supports: [people, role, polity, outcome]
+  prominence: 2
+  sources:
+    - source: josephus-aj
+      locator: '14.389'
+      quote: >-
+        when Caius Domitius Calvinus was consul the second time, and Caius Asinius Pollio
+      supports: [from]
+    - source: josephus-aj
+      locator: '14.379'
+      quote: >-
+        when he was come from thence to Rome
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Josephus (AJ 14.389) dates it to the consulship of Calvinus and Pollio; Messala and
+    Atratinus introduced Herod to the senate. Appian (BC 5.75) lists "in Idumea and Samaria
+    , Herod" among Antony's kings of 39, and Dio (49.22.6) has Antony entrust the Jews
+    to Herod after the fall of Jerusalem.
+
+- id: ventidius-drives-out-labienus
+  kind: battle
+  names:
+    - {
+        text: Ventidius' victories over Labienus and the Parthians,
+        lang: en,
+        preferred: true,
+      }
+  summary: >-
+    Antony's general Ventidius beat the Parthians by the Taurus and at the Amanus pass,
+    and recovered Cilicia and Syria. Labienus was caught.
+  from: 39 BCE
+  partOf: [parthian-invasion]
+  after: [parthians-overrun-syria]
+  parties:
+    - people: [p-ventidius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 48.40.3
+          quote: >-
+            the Romans rushed down upon them and easily hurled them down-hill
+          supports: []
+        - source: cassius-dio
+          locator: 48.40.5
+          quote: >-
+            Nevertheless, Ventidius learned his plan beforehand from deserters, and by setting
+            ambushes killed many
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 48.39.1
+          quote: >-
+            he sent Publius Ventidius before him into Asia
+          supports: [people]
+        - source: cassius-dio
+          locator: 48.40.3
+          quote: >-
+            the Romans rushed down upon them
+          supports: [polity]
+    - people: [q-labienus]
+      polity: parthia
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 48.40.1
+          quote: >-
+            the Parthians , because of their numbers and because they had been victorious
+            once before, despised their opponents and rode up to the hill at dawn, without
+            even waiting to join forces with Labienus
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: 48.40.6
+          quote: >-
+            but was afterwards captured by Demetrius , a freedman of the former Caesar
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 48.40.4
+          quote: >-
+            Ventidius pursued them as far as the camp, but stopped when he saw Labienus there.
+            The latter marshalled his forces
+          supports: [people, role]
+    - people: [pompaedius-silo]
+      polity: rome
+      role: commander
+      sources:
+        - source: cassius-dio
+          locator: 48.41.1
+          quote: >-
+            sent ahead Pompaedius Silo with cavalry to the Amanus
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 48.41.5
+          quote: >-
+            Ventidius himself received no reward for these achievements from the senate
+          supports: []
+        - source: josephus-aj
+          locator: '14.408'
+          quote: >-
+            when Caesar , and Antony , and the senate had sent him thither
+          supports: [polity]
+    - people: [pharnapates]
+      polity: parthia
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 48.41.3
+          quote: >-
+            at the hands of Pharnapates , a lieutenant of Pacorus in charge of the garrison
+            at the pass
+          supports: [people, polity, role]
+        - source: cassius-dio
+          locator: 48.41.4
+          quote: >-
+            slew Pharnapates and many others
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 48.34.1
+      quote: >-
+        the next year, when Lucius Marcius and Gaius Sabinus held the consulship
+      supports: [from]
+    - source: cassius-dio
+      locator: 48.41.1
+      quote: >-
+        After this Ventidius recovered Cilicia
+      supports: []
+    - source: cassius-dio
+      locator: '48.39.4'
+      quote: >-
+        He overtook him near the Taurus range
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dio (48.39-41) tells both fights between the consuls of 39 and those of 38. Demetrius,
+    a freedman of Caesar, arrested Labienus in Cilicia; Velleius (2.78.1), Plutarch (Antony 33) and Livy's summary (127) say he was killed. Strabo (16.2.8) has Ventidius fight a Parthian general Phranicates above the plain of Antioch, who may be Dio's Pharnapates.
+    Ventidius then took Syria without a battle, except Aradus, and frightened Antigonus,
+    from whom Dio says he took money (48.41.4-5). Neither fight is closely placed.
+
+- id: antony-sets-up-kings
+  kind: decree
+  names:
+    - { text: Antony sets up client kings, lang: en, preferred: true }
+  summary: >-
+    Antony gave kingdoms in Asia Minor and near Judaea to men who would pay him tribute:
+    Darius, Polemon, Amyntas and Herod.
+  from: 39 BCE
+  parties:
+    - people: [antony]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: BC 5.75
+          quote: >-
+            Antony again despatched his lieutenants in all directions and arranged everything
+            else as he wished. He set up kings here and there as he pleased
+          supports: [people, role]
+        - source: appian
+          locator: BC 5.75
+          quote: >-
+            The Senate having voted to ratify all that he had done or should do
+          supports: [polity]
+    - people: [darius-of-pontus]
+      polity: pontus-polemon
+      role: recipient
+      sources:
+        - source: appian
+          locator: BC 5.75
+          quote: >-
+            in Pontus , Darius , the son of Pharnaces and grandson of Mithridates
+          supports: [people, role, polity]
+      note: >-
+        The ground is drawn under the kingdom Polemon later held.
+    - people: [polemon-i]
+      polity: lycaonia-polemon
+      role: recipient
+      sources:
+        - source: appian
+          locator: BC 5.75
+          quote: >-
+            in a part of Cilicia , Polemon
+          supports: [people, role, polity]
+        - source: strabo
+          locator: '12.6.1'
+          quote: >-
+            Iconium , a town that is well settled … This place was held by Polemon
+          supports: [polity]
+    - people: [amyntas]
+      polity: pisidia-amyntas
+      role: recipient
+      sources:
+        - source: appian
+          locator: BC 5.75
+          quote: >-
+            in Pisidia , Amyntas
+          supports: [people, role, polity]
+    - people: [herod]
+      polity: judaea
+      role: recipient
+      sources:
+        - source: appian
+          locator: BC 5.75
+          quote: >-
+            in Idumea and Samaria , Herod
+          supports: [people, role, polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 48.34.1
+      quote: >-
+        the next year, when Lucius Marcius and Gaius Sabinus held the consulship
+      supports: [from]
+    - source: appian
+      locator: BC 5.75
+      quote: >-
+        The Senate having voted to ratify all that he had done or should do
+      supports: []
+    - source: dmitriev-2000
+      locator: p. 370
+      url: https://grbs.library.duke.edu/index.php/grbs/article/download/2041/3231/12181
+      quote: >-
+        In 39 B.C. Antony made Polemo king
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian puts these after the peace of Misenum, when the senate had ratified Antony's
+    acts, which Dio (48.34.1) dates to the consulship of Marcius and Sabinus. Appian names
+    "others in other countries" without saying who.
+
+- id: herod-takes-galilee-and-joppa
+  kind: march
+  names:
+    - { text: Herod's return to Judaea, lang: en, preferred: true }
+  summary: >-
+    Herod landed at Ptolemais, won over most of Galilee, took Joppa and relieved his family
+    at Masada, then advanced on Jerusalem without taking it.
+  from: 39 BCE
+  after: [herod-named-king]
+  parties:
+    - people: [herod]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '14.394'
+          quote: >-
+            Herod had sailed out of Italy to Ptolemais , and had gotten together no small
+            army … and marched through Galilee against Antigonus
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.395'
+          quote: >-
+            all Galilee , with some small exception, joined him
+          supports: [outcome]
+        - source: josephus-aj
+          locator: '14.397'
+          quote: >-
+            when Herod had taken Joppa , he made haste to set free those of his family that
+            were in Masada
+          supports: [outcome]
+        - source: josephus-aj
+          locator: '14.386'
+          quote: >-
+            he not only procured him a kingdom which he did not expect
+          supports: [polity]
+    - people: [antigonus-mattathias]
+      polity: judaea-antigonus
+      role: defender
+      sources:
+        - source: josephus-aj
+          locator: '14.399'
+          quote: >-
+            Antigonus laid snares and ambushes in the passes
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.403'
+          quote: >-
+            as having received it from the Parthians
+          supports: [polity]
+    - people: [pompaedius-silo]
+      polity: rome
+      role: commander
+      sources:
+        - source: josephus-aj
+          locator: '14.394'
+          quote: >-
+            Silo also, and Ventidius , came and assisted him
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.408'
+          quote: >-
+            when Caesar , and Antony , and the senate had sent him thither
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 48.34.1
+      quote: >-
+        the next year, when Lucius Marcius and Gaius Sabinus held the consulship
+      supports: [from]
+    - source: josephus-aj
+      locator: '14.394'
+      quote: >-
+        Silo also, and Ventidius , came and assisted him
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.39.1'
+      quote: >-
+        he sent Publius Ventidius before him into Asia
+      supports: [from]
+    - source: josephus-aj
+      locator: '14.399'
+      quote: >-
+        So Herod received those of his family out of Masada , and the fortress Ressa, and then went on for Jerusalem
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year is that of Ventidius' campaign, whose officers helped Herod. In the following
+    winter Herod seized Idumaea (Josephus, BJ 1.303). The Galileans rose again while he
+    was with Antony at Samosata (AJ 14.450).
+
+- id: battle-of-gindarus
+  kind: battle
+  names:
+    - { text: Battle of Gindarus, lang: en, preferred: true }
+  summary: >-
+    Ventidius routed a second Parthian invasion of Syria. The king's son Pacorus was killed,
+    and the Parthians withdrew.
+  from: 38 BCE
+  partOf: [parthian-invasion]
+  after: [ventidius-drives-out-labienus]
+  where:
+    at: [36.702, 36.384]
+    confidence: probable
+    note: >-
+      Pleiades' Gindaros (658475). Strabo puts the defeat near Gindarus and a place called Heracleium near it.
+  parties:
+    - people: [p-ventidius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 49.20.1
+          quote: >-
+            In this way he met Pacorus in Syria Cyrrhestica and conquered him.
+          supports: [role, outcome]
+        - source: cassius-dio
+          locator: 49.19.1
+          quote: >-
+            Publius Ventidius heard that Pacorus was gathering an army and invading Syria
+          supports: [people]
+        - source: cassius-dio
+          locator: 49.21.2
+          quote: >-
+            since they felt that he had fully requited the Parthians , through the death of
+            Pacorus , for the disaster which had been suffered by the Romans
+          supports: [polity]
+    - people: [pacorus-i]
+      polity: parthia
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.19.1
+          quote: >-
+            Pacorus was gathering an army and invading Syria
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.20.3
+          quote: >-
+            The fall of Pacorus in this struggle was a very great loss to them
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 49.19.4
+          quote: >-
+            through him deceived Pacorus also; for the Parthian leader took the route through
+            the flat district
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 49.23.1
+      quote: >-
+        This was the course of events in the consulship of Claudius and Norbanus
+      supports: [from]
+    - source: strabo
+      locator: 16.2.8
+      quote: >-
+        It was near these places that Pacorus , the eldest of the sons of the Parthian king,
+        who had invaded Syria , was defeated by Ventidius , and killed.
+      supports: [where]
+    - source: pleiades
+      locator: places/658475
+      url: https://pleiades.stoa.org/places/658475/json
+      quote: >-
+        An ancient place, cited: BAtlas 67 D4 Gindaros
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio tells it in the year of Claudius and Norbanus (49.19-23), and adds that it fell
+    on the same day of the year as the defeat of Crassus (49.21.2).
+
+- id: siege-of-samosata
+  kind: siege
+  names:
+    - { text: Siege of Samosata, lang: en, preferred: true }
+  summary: >-
+    Antony besieged King Antiochus of Commagene, who had sheltered fleeing
+    Parthians, and ended it by agreement. Accounts differ on what he gained.
+  from: 38 BCE
+  partOf: [parthian-invasion]
+  after: [battle-of-gindarus]
+  where:
+    place: samosata
+    confidence: certain
+  parties:
+    - people: [antony]
+      polity: rome
+      role: attacker
+      outcome: indecisive
+      sources:
+        - source: cassius-dio
+          locator: 49.22.1
+          quote: >-
+            Antony attacked Antiochus , shut him up in Samosata and proceeded to besiege him.
+          supports: [people, role]
+        - source: plutarch
+          locator: Antony 34
+          quote: >-
+            Antony could therefore accomplish nothing, and feeling ashamed and repentant,
+            was glad to make peace with Antiochus
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 49.22.2
+          quote: >-
+            who had earlier deserted from him to the Roman side
+          supports: [polity]
+    - people: [antiochus-i-commagene]
+      polity: commagene
+      role: defender
+      outcome: indecisive
+      sources:
+        - source: cassius-dio
+          locator: 49.22.1
+          quote: >-
+            Antony attacked Antiochus , shut him up in Samosata
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.20.3
+          quote: >-
+            others fled for refuge to Antiochus in Commagene
+          supports: [polity]
+        - source: plutarch
+          locator: Antony 34
+          quote: >-
+            was glad to make peace with Antiochus on his payment of three hundred talents
+          supports: [outcome]
+    - people: [p-ventidius]
+      polity: rome
+      role: commander
+      sources:
+        - source: cassius-dio
+          locator: 49.20.5
+          quote: >-
+            Ventidius himself made an expedition against Antiochus
+          supports: [people, role]
+        - source: plutarch
+          locator: Antony 34
+          quote: >-
+            he attacked and subdued the peoples which had revolted from Rome , and besieged
+            Antiochus of Commagene
+          supports: [polity]
+    - people: [herod]
+      polity: judaea
+      role: commander
+      sources:
+        - source: josephus-aj
+          locator: '14.439'
+          quote: >-
+            he made haste to Antony (who was then at the siege of Samosata
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.447'
+          quote: >-
+            as having himself lately made him a king
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 49.23.1
+      quote: >-
+        This was the course of events in the consulship of Claudius and Norbanus
+      supports: [from]
+    - source: cassius-dio
+      locator: 49.22.1
+      quote: >-
+        shut him up in Samosata
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Ventidius began the siege and Antony took it over. The ending is told three ways:
+    Plutarch (Antony 34) has peace for 300 talents; Dio (49.22.1-2) a pretended compact
+    to cover Antony's withdrawal; Josephus says Antiochus gave up the fortress (AJ 14.447;
+    BJ 1.322), crediting Herod.
+
+- id: siege-of-jerusalem-37
+  kind: siege
+  names:
+    - { text: Siege of Jerusalem, lang: en, preferred: true }
+  summary: >-
+    Herod and Sosius stormed Jerusalem and slaughtered many of its people. Antigonus was
+    taken and Antony had him put to death.
+  from: 37 BCE
+  after: [herod-named-king]
+  where:
+    place: hierosolyma
+    confidence: certain
+  parties:
+    - people: [c-sosius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '14.469'
+          quote: >-
+            The generals were two: Sosius , sent by Antony to assist Herod
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.488'
+          quote: >-
+            he marched away from Jerusalem , and carried Antigonus with him in bonds to Antony
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 49.22.4
+          quote: >-
+            The Jews , indeed, had done much injury to the Romans
+          supports: [polity]
+    - people: [herod]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '14.469'
+          quote: >-
+            and Herod on his own account, in order to take the government from Antigonus
+          supports: [people, role, polity]
+        - source: josephus-aj
+          locator: '14.482'
+          quote: >-
+            And now Herod having overcome his enemies
+          supports: [outcome]
+    - people: [antigonus-mattathias]
+      polity: judaea-antigonus
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.22.3
+          quote: >-
+            conquered in battle Antigonus , who had put to death the Roman guards that were
+            with him, and reduced him by siege when he took refuge in Jerusalem
+          supports: [people, role, outcome]
+        - source: josephus-aj
+          locator: '14.481'
+          quote: >-
+            in order to preserve the kingdom to Antigonus
+          supports: [polity]
+    - people: [antigonus-mattathias]
+      polity: judaea-antigonus
+      role: victim
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.22.6
+          quote: >-
+            Antigonus he bound to a cross and flogged
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 49.22.6
+          quote: >-
+            afterwards slew him
+          supports: [outcome]
+        - source: josephus-aj
+          locator: '14.481'
+          quote: >-
+            in order to preserve the kingdom to Antigonus
+          supports: [polity]
+    - people: [antony]
+      polity: rome
+      role: agent
+      sources:
+        - source: plutarch
+          locator: Antony 36
+          quote: >-
+            Antigonus the Jew , whom he brought forth and beheaded
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '15.9'
+          quote: >-
+            he resolved to behead him at Antioch
+          supports: [role]
+        - source: cassius-dio
+          locator: 49.22.6
+          quote: >-
+            a punishment no other king had suffered at the hands of the Romans
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: josephus-aj
+      locator: '14.487'
+      quote: >-
+        This destruction befell the city of Jerusalem when Marcus Agrippa and Caninius Gallus
+        were consuls of Rome
+      supports: [from, where]
+    - source: cassius-dio
+      locator: 49.23.1
+      quote: >-
+        This was the course of events in the consulship of Claudius and Norbanus
+      supports: []
+    - source: josephus-aj
+      locator: '14.479'
+      quote: >-
+        now all parts were full of those that were slain, by the rage of the Romans at the
+        long duration of the siege, and by the zeal of the Jews that were on Herod 's side
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Josephus dates the fall to the consulship of Agrippa and Gallus, 37 (AJ 14.487), and counts twenty-seven years from Pompey's capture of 63; Dio tells it under Claudius and Norbanus, 38 (49.22.3-23.1). 37 is kept. The Romans and Herod's
+    Jews killed people of all ages (BJ 1.351-352); Herod paid the soldiers to stop the
+    plunder, and then killed Antigonus' partisans, forty-five leading men among them (AJ
+    15.6). Antony had Antigonus beheaded at Antioch (AJ 15.8-9; Plutarch); Dio says he
+    was flogged on a cross and then killed. Josephus says Herod paid Antony to have it done (AJ 14.489-490). The siege took five months (BJ 1.351).
+
+- id: antony-grants-kingdoms-36
+  kind: decree
+  names:
+    - { text: Antony grants kingdoms in Asia Minor, lang: en, preferred: true }
+  summary: >-
+    Antony made Amyntas king of Galatia and Archelaus of Cappadocia, and Polemon moved
+    to a kingdom in Pontus.
+  from: 36 BCE
+  parties:
+    - people: [antony]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 49.32.3
+          quote: >-
+            assigned principalities, giving Galatia to Amyntas
+          supports: [people, role]
+        - source: plutarch
+          locator: Antony 36
+          quote: >-
+            the greatness of the Roman empire was made manifest, not by what the Romans received,
+            but by what they bestowed
+          supports: [polity]
+      confidence: certain
+    - people: [amyntas]
+      polity: galatia
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 49.32.3
+          quote: >-
+            giving Galatia to Amyntas , though he had been only the secretary of Deiotarus
+            , and also adding to his domain Lycaonia with portions of Pamphylia
+          supports: [people, polity, role]
+    - people: [archelaus-of-cappadocia]
+      polity: cappadocia
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 49.32.3
+          quote: >-
+            bestowing upon Archelaus Cappadocia
+          supports: [people, polity, role]
+    - people: [ariarathes-x]
+      polity: cappadocia
+      role: victim
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.32.3
+          quote: >-
+            bestowing upon Archelaus Cappadocia , after driving out Ariarathes
+          supports: [people, role, outcome, polity]
+    - people: [polemon-i]
+      polity: pontus-polemon
+      role: recipient
+      sources:
+        - source: dmitriev-2000
+          locator: p. 370
+          url: https://grbs.library.duke.edu/index.php/grbs/article/download/2041/3231/12181
+          quote: >-
+            When in late 37 or 36 Polemo left for Pontus which he received from Antony who
+            had taken it away from Darius, son of Pharnaces
+          supports: [people, polity, role]
+        - source: cassius-dio
+          locator: 49.25.4
+          quote: >-
+            Polemon , king of Pontus
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 49.24.1
+      quote: >-
+        when Gellius and Nerva were now holding office
+      supports: [from]
+    - source: cassius-dio
+      locator: 49.33.1
+      quote: >-
+        the following year, when Pompeius and Cornificius were consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: 49.32.3
+      quote: >-
+        Antony , in addition to making the arrangements mentioned above, assigned principalities
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells these under 36, after the Parthian campaign, though Polemon was already
+    "king of Pontus" during it (49.25.4). Dmitriev dates Polemon's move to late 37 or
+    36.
+
+- id: antony-gifts-to-cleopatra
+  kind: decree
+  names:
+    - { text: Antony's gifts of territory to Cleopatra, lang: en, preferred: true }
+  summary: >-
+    Antony gave Cleopatra Phoenicia, the coast, parts of Cilicia, Judaea and Arabia, and
+    other lands, taking them from their rulers.
+  from: 36 BCE
+  parties:
+    - people: [antony]
+      polity: rome
+      role: agent
+      sources:
+        - source: plutarch
+          locator: Antony 36
+          quote: >-
+            he made her a present of no slight or insignificant addition to her dominions
+          supports: [people, role]
+        - source: plutarch
+          locator: Antony 36
+          quote: >-
+            These gifts particularly annoyed the Romans
+          supports: []
+        - source: plutarch
+          locator: Antony 36
+          quote: >-
+            the greatness of the Roman empire was made manifest, not by what the Romans received,
+            but by what they bestowed
+          supports: [polity]
+    - people: [cleopatra-vii]
+      polity: aegyptus
+      role: recipient
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Antony 36
+          quote: >-
+            And when she was come, he made her a present
+          supports: [role, outcome]
+        - source: plutarch
+          locator: Antony 36
+          quote: >-
+            sent Fonteius Capito to bring Cleopatra to Syria
+          supports: [people]
+        - source: josephus-aj
+          locator: '15.95'
+          quote: >-
+            he took some parts of each of those countries away from their former governors,
+            and gave them to her
+          supports: [role, outcome]
+        - source: josephus-aj
+          locator: '15.88'
+          quote: >-
+            for she persuaded him to take those dominions away from their several princes,
+            and bestow them upon her
+          supports: []
+        - source: plutarch
+          locator: Antony 25
+          quote: >-
+            tried to induce the Egyptian to go to Cilicia
+          supports: [polity]
+    - people: [lysanias]
+      polity: ituraea
+      role: victim
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.32.5
+          quote: >-
+            he executed Lysanias , whom he himself had made king over them, on the charge
+            that he had favoured Pacorus
+          supports: [people, role, outcome, polity]
+    - people: [herod]
+      polity: judaea
+      role: victim
+      outcome: lost
+      sources:
+        - source: josephus-bj
+          locator: '1.362'
+          quote: >-
+            He also hired of her those places that had been torn away from his kingdom
+          supports: [role, outcome, polity]
+        - source: josephus-bj
+          locator: '1.361'
+          quote: >-
+            He also took away a great deal of their country
+          supports: [outcome]
+        - source: josephus-aj
+          locator: '15.96'
+          quote: >-
+            where Herod met her, and farmed of her parts of Arabia
+          supports: [people]
+    - polity: nabataea
+      role: victim
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: 'Antony 36'
+          quote: >-
+            all that part of Arabia Nabataea which slopes toward the outer sea
+          supports: [polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 49.24.1
+      quote: >-
+        when Gellius and Nerva were now holding office
+      supports: [from]
+    - source: cassius-dio
+      locator: 49.32.5
+      quote: >-
+        also extensive portions of Phoenicia and Palestine , parts of Crete , and Cyrene
+        and Cyprus as well
+      supports: []
+    - source: cassius-dio
+      locator: 49.33.1
+      quote: >-
+        the following year, when Pompeius and Cornificius were consuls
+      supports: [from]
+    - source: plutarch
+      locator: 'Antony 36'
+      quote: >-
+        namely, Phoenicia , Coele Syria , Cyprus , and a large part of Cilicia ; and still further, the balsam-producing part of Judaea , and all that part of Arabia Nabataea which slopes toward the outer sea
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells the gifts under 36 (49.32.4-5). Plutarch (Antony 36) places them as Antony
+    reached Syria before the Parthian campaign, the winter of 37/36; Josephus tells them before she saw him off to the Euphrates, against Armenia (AJ 15.96) or the Parthians (BJ 1.362). Dio has the lands given to her children by Antony. Tyre and Sidon were
+    left free (AJ 15.95; BJ 1.361). 36 is drawn.
+
+- id: siege-of-phraaspa
+  kind: siege
+  names:
+    - { text: Siege of Phraaspa, lang: en, preferred: true }
+  summary: >-
+    Antony besieged the Median royal city. The Parthians and Medes destroyed his siege
+    train and its guard, and he could not take the walls.
+  from: 36 BCE
+  partOf: [antonys-parthian-war]
+  where:
+    at: [46.943, 37.316]
+    confidence: uncertain
+    note: >-
+      Pleiades 884193, which marks the identification of this point with Phraaspa as less
+      than certain.
+  parties:
+    - people: [antony]
+      polity: rome
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.25.3
+          quote: >-
+            He assailed Praaspa , the royal residence, and proceeded to heap up mounds and
+            to make assaults.
+          supports: [role]
+        - source: cassius-dio
+          locator: 49.24.2
+          quote: >-
+            so he took in hand the war against the Parthians
+          supports: [people]
+        - source: cassius-dio
+          locator: 49.27.5
+          quote: >-
+            he withdrew without destroying any of his implements of siege
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 49.25.5
+          quote: >-
+            when he might have helped the Romans
+          supports: [polity]
+    - people: [artavasdes-media]
+      polity: atropatene
+      role: defender
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Antony 38
+          quote: >-
+            laid siege to Phraata , a large city, in which were the wives and children of
+            the king of Media
+          supports: [role]
+        - source: cassius-dio
+          locator: 49.25.1
+          quote: >-
+            Artavasdes , the king of the Medes
+          supports: [people, polity]
+        - source: cassius-dio
+          locator: 49.27.5
+          quote: >-
+            he withdrew without destroying any of his implements of siege
+          supports: [outcome]
+    - people: [phraates-iv]
+      polity: parthia
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Antony 38
+          quote: >-
+            Phraates came down with a great army, and when he heard that the waggons carrying
+            the engines had been left behind, he sent a large number of his horsemen against
+            them
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.25.2
+          quote: >-
+            to bear aid to his ally, the Parthian king
+          supports: [polity]
+        - source: cassius-dio
+          locator: 49.25.4
+          quote: >-
+            assailed Statianus while off his guard and wearied from the march and slew his
+            whole detachment
+          supports: [outcome]
+    - people: [oppius-statianus]
+      polity: rome
+      role: victim
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Antony 38
+          quote: >-
+            By these Statianus was surrounded and slain himself, and ten thousand of his men
+            were slain with him.
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 49.25.2
+          quote: >-
+            left behind the beasts of burden and a portion of the army with Oppius Statianus
+          supports: [people]
+        - source: cassius-dio
+          locator: 49.25.5
+          quote: >-
+            when he might have helped the Romans
+          supports: [polity]
+    - people: [polemon-i]
+      polity: pontus-polemon
+      role: victim
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.25.4
+          quote: >-
+            Polemon , king of Pontus , who was then accompanying Statianus; him alone they
+            took alive and released for a ransom
+          supports: [people, polity, role, outcome]
+    - people: [artavasdes-ii-armenia]
+      polity: armenia
+      role: commander
+      sources:
+        - source: cassius-dio
+          locator: '49.25.5'
+          quote: >-
+            the Armenian king, on the one hand, was not present at the battle, but, when he might have helped the Romans , as some say, neither did so nor joined Antony
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 49.24.1
+      quote: >-
+        when Gellius and Nerva were now holding office
+      supports: [from]
+    - source: cassius-dio
+      locator: 49.25.3
+      quote: >-
+        He assailed Praaspa , the royal residence
+      supports: [where]
+    - source: pleiades
+      locator: places/884193
+      url: https://pleiades.stoa.org/places/884193/json
+      quote: >-
+        An ancient place, cited: BAtlas 90 C3 Phraaspa?/Phraata?/Vera?
+      supports: [where]
+    - source: plutarch
+      locator: 'Antony 38'
+      quote: >-
+        the Barbarians captured the engines and destroyed them
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The city is Praaspa in Dio and Phraata in Plutarch; Strabo (11.13.3), from
+    Dellius who was there, calls the fortress Vera. Dio says Statianus' whole force
+    died except Polemon; Plutarch counts ten thousand dead and many prisoners.
+    Antony put every tenth man of some units to death (Dio 49.27.1; Plutarch 39).
+    Artavasdes of Armenia, Antony's ally, did not help Statianus and then took his
+    army home (Dio 49.25.5; Plutarch 39).
+
+- id: retreat-from-media
+  kind: march
+  names:
+    - { text: Antony's retreat from Media, lang: en, preferred: true }
+  summary: >-
+    Antony fell back through the mountains to Armenia under Parthian attack, losing
+    many men to the fighting, the cold and disease.
+  from: 36 BCE
+  partOf: [antonys-parthian-war]
+  after: [siege-of-phraaspa]
+  parties:
+    - people: [antony]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.31.1
+          quote: >-
+            As for Antony , he suffered no further harm from the enemy, but underwent severe
+            hardships by reason of the cold
+          supports: [people, role]
+        - source: velleius
+          locator: 2.82.3
+          quote: >-
+            not less than a fourth part of these soldiers and of his entire army was lost
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 49.29.4
+          quote: >-
+            At this the Romans sprang to their feet
+          supports: [polity]
+    - people: [phraates-iv]
+      polity: parthia
+      role: attacker
+      sources:
+        - source: cassius-dio
+          locator: 49.28.1
+          quote: >-
+            the Parthians made no proposition to him respecting peace, but suddenly attacked
+            him and inflicted very serious injuries upon him
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: 49.27.3
+          quote: >-
+            Phraates , fearing that in the long run he might do it some harm
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 49.24.1
+      quote: >-
+        when Gellius and Nerva were now holding office
+      supports: [from]
+    - source: livy-per
+      locator: '130'
+      quote: >-
+        he retreated, pursued by Parthians , and after immense confusion and great danger,
+        reached Armenia , having covered in his flight 300 miles [450 kilometers] in 21
+        days
+      supports: []
+    - source: plutarch
+      locator: 'Antony 50'
+      quote: >-
+        twenty thousand of the infantry and four thousand of the cavalry had perished, not all at the hands of the enemy, but more than half by disease
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The losses are given variously: a quarter of the soldiers and a third of the
+    camp followers (Velleius 2.82.3); 20,000 foot and 4,000 horse, more than half by
+    disease (Plutarch 50); 8,000 more in the storms (Livy Per. 130; Plutarch 51).
+    Antony went on to Syria and then Egypt. Florus (2.20.10) has scarcely a third of
+    the legions left.
+
+- id: median-king-seeks-alliance
+  kind: embassy
+  names:
+    - { text: The Median king seeks alliance with Antony, lang: en, preferred: true }
+  summary: >-
+    The king of Media, having quarrelled with the Parthians, sent Polemon, once his
+    captive, to Antony to offer friendship, and Antony accepted.
+  from: 35 BCE
+  after: [retreat-from-media]
+  parties:
+    - people: [artavasdes-media]
+      polity: atropatene
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 49.33.1
+          quote: >-
+            the Mede, who in his anger against Phraates because he had not received from him
+            many of the spoils or any other honour
+          supports: [role]
+        - source: plutarch
+          locator: Antony 52
+          quote: >-
+            the king of the Medes had a quarrel with Phraortes the Parthian
+          supports: [polity]
+        - source: cassius-dio
+          locator: 49.25.1
+          quote: >-
+            Artavasdes , the king of the Medes
+          supports: [people]
+    - people: [polemon-i]
+      polity: pontus-polemon
+      role: envoy
+      sources:
+        - source: cassius-dio
+          locator: 49.33.1
+          quote: >-
+            had sent Polemon to him requesting his friendship and alliance
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.25.4
+          quote: >-
+            Polemon , king of Pontus
+          supports: [polity]
+    - people: [antony]
+      polity: rome
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 49.33.2
+          quote: >-
+            Antony was apparently so exceedingly delighted over the affair that he both made
+            terms with the Mede
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.33.1
+          quote: >-
+            his eagerness to punish the Armenian for bringing in the Romans
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 49.33.1
+      quote: >-
+        the following year, when Pompeius and Cornificius were consuls
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio tells it under Pompeius and Cornificius, 35. Plutarch (Antony 52) also has the
+    Mede invite Antony, and names the Parthian king Phraortes.
+
+- id: seizure-of-armenia
+  kind: march
+  names:
+    - { text: Antony seizes Artavasdes and occupies Armenia, lang: en, preferred: true }
+  summary: >-
+    Antony lured King Artavasdes of Armenia into his camp, put him in chains, occupied
+    the country and left legions there.
+  from: 34 BCE
+  where:
+    near: artaxata
+    confidence: uncertain
+    note: >-
+      Dio has Antony marching on Artaxata when the king came to his camp; the camp itself
+      is not placed.
+  parties:
+    - people: [antony]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 49.39.5
+          quote: >-
+            Thereupon he arrested him
+          supports: [role]
+        - source: cassius-dio
+          locator: 49.40.1
+          quote: >-
+            After this Antony occupied the whole of Armenia
+          supports: [people, outcome]
+        - source: cassius-dio
+          locator: 49.40.2
+          quote: >-
+            then he left his legions in Armenia and went once more to Egypt
+          supports: [role]
+        - source: velleius
+          locator: 2.82.3
+          quote: >-
+            he returned to Armenia , obtained possession of the person of Artavasdes its king
+            by deceit
+          supports: [role]
+        - source: plutarch
+          locator: Antony 50
+          quote: >-
+            And herein particularly did he give offence to the Romans
+          supports: [polity]
+    - people: [artavasdes-ii-armenia]
+      polity: armenia
+      role: victim
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '131'
+          quote: >-
+            Antony ordered Artavasdes , the king of Armenia , whom he had given a free-conduct,
+            to be thrown into chains
+          supports: [people, polity, role, outcome]
+    - people: [artaxes-ii]
+      polity: armenia
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 49.40.1
+          quote: >-
+            for Artaxes withdrew and went to the Parthian king, after fighting an engagement
+            and suffering defeat
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 49.39.6
+          quote: >-
+            the Armenian citizens who bore arms chose Artaxes , the eldest of his sons, king
+            in his stead
+          supports: [polity]
+    - people: [q-dellius]
+      polity: rome
+      role: envoy
+      sources:
+        - source: cassius-dio
+          locator: 49.39.2
+          quote: >-
+            he sent on this errand one Quintus Dellius
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.39.3
+          quote: >-
+            he sent Dellius to confer with him again
+          supports: [role]
+        - source: plutarch
+          locator: Antony 50
+          quote: >-
+            And herein particularly did he give offence to the Romans
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 49.39.1
+      quote: >-
+        Antony meanwhile resigned his office on the very first day, putting Lucius Sempronius
+        Atratinus in his place
+      supports: [from]
+    - source: cassius-dio
+      locator: 49.39.3
+      quote: >-
+        marched with undiminished haste towards Artaxata
+      supports: [where]
+    - source: cassius-dio
+      locator: '49.38.2'
+      quote: >-
+        the winter in which Antony (for the second time) and Lucius Libo became consuls
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    The year is Antony's second consulship, which he resigned on its first day (Dio 49.39.1).
+    Velleius (2.82.3) puts it three summers after the Median campaign. Antony took the
+    king and his family to Alexandria and led them in a triumphal procession there.
+
+- id: donations-of-alexandria
+  kind: decree
+  names:
+    - { text: Donations of Alexandria, lang: en, preferred: true }
+  summary: >-
+    At Alexandria Antony proclaimed Cleopatra and her children rulers of eastern lands,
+    some Roman and some not yet conquered.
+  from: 34 BCE
+  after: [seizure-of-armenia]
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [antony]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 49.41.2
+          quote: >-
+            And he then made a new distribution of provinces
+          supports: [role]
+        - source: cassius-dio
+          locator: 49.41.1
+          quote: >-
+            After this Antony feasted the Alexandrians
+          supports: [people]
+        - source: cassius-dio
+          locator: 49.41.4
+          quote: >-
+            he sent a despatch to Rome as well, in order that it might secure ratification
+            also from the people there
+          supports: [polity]
+    - people: [cleopatra-vii, caesarion]
+      polity: aegyptus
+      role: recipient
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 49.41.1
+          quote: >-
+            he commanded that she should be called Queen of Kings, and Ptolemy , whom they
+            named Caesarion , King of Kings
+          supports: [role, outcome, people]
+        - source: cassius-dio
+          locator: 49.41.1
+          quote: >-
+            made Cleopatra and her children sit by his side
+          supports: [people]
+        - source: cassius-dio
+          locator: 49.41.2
+          quote: >-
+            giving them Egypt and Cyprus in addition
+          supports: [polity, outcome]
+    - people: [cleopatra-selene]
+      polity: cyrenaica-selene
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 49.41.3
+          quote: >-
+            to Cleopatra , the Cyrenaica in Libya
+          supports: [people, polity, role]
+    - people: [alexander-helios]
+      polity: armenia
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 49.41.3
+          quote: >-
+            to their brother Alexander , Armenia and the rest of the countries east of the
+            Euphrates as far as India
+          supports: [people, polity, role]
+    - people: [ptolemy-philadelphus]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 49.41.3
+          quote: >-
+            to Ptolemy , Syria and all the region west of the Euphrates as far as the Hellespont
+          supports: [role]
+        - source: cassius-dio
+          locator: 49.32.4
+          quote: >-
+            the younger one Ptolemy , called also Philadelphus
+          supports: [people]
+  prominence: 1
+  sources:
+    - source: cassius-dio
+      locator: 49.39.1
+      quote: >-
+        Antony meanwhile resigned his office on the very first day, putting Lucius Sempronius
+        Atratinus in his place
+      supports: [from]
+    - source: plutarch
+      locator: Antony 54
+      quote: >-
+        the distribution which he made to his children in Alexandria
+      supports: [where]
+    - source: cassius-dio
+      locator: '49.38.2'
+      quote: >-
+        the winter in which Antony (for the second time) and Lucius Libo became consuls
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio (49.41) has the grants to the children as promises, and says the despatch asking
+    Rome to ratify them was not read out. Plutarch (Antony 54) gives Cleopatra "Egypt
+    , Cyprus , Libya , and Coele Syria", Alexander Armenia, Media and Parthia, and Ptolemy
+    Phoenicia, Syria and Cilicia.
+
+- id: compact-with-the-median-king
+  kind: treaty
+  names:
+    - { text: Alliance of Antony and the Median king, lang: en, preferred: true }
+  summary: >-
+    At the Araxes Antony and the king of Media made an alliance against Parthia and
+    Octavian. Antony gave Polemon Lesser Armenia.
+  from: 33 BCE
+  after: [donations-of-alexandria]
+  parties:
+    - people: [antony]
+      polity: rome
+      role: signatory
+      sources:
+        - source: cassius-dio
+          locator: 49.44.1
+          quote: >-
+            Antony meantime had marched as far as the Araxes , ostensibly to conduct a campaign
+            against the Parthians , but was satisfied to arrange terms with the Median king.
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.44.4
+          quote: >-
+            The Mede at first, by employing the Romans as allies
+          supports: [polity]
+    - people: [artavasdes-media]
+      polity: atropatene
+      role: signatory
+      sources:
+        - source: cassius-dio
+          locator: 49.44.1
+          quote: >-
+            satisfied to arrange terms with the Median king. They made a covenant to serve
+            each other as allies
+          supports: [role, polity]
+        - source: cassius-dio
+          locator: 49.44.2
+          quote: >-
+            the Mede received a portion of the newly-acquire Armenia
+          supports: []
+        - source: cassius-dio
+          locator: 49.25.1
+          quote: >-
+            Artavasdes , the king of the Medes
+          supports: [people]
+    - people: [polemon-i]
+      polity: pontus-polemon
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 49.44.3
+          quote: >-
+            After this Antony bestowed upon Polemon , as I have stated, Lesser Armenia
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 49.25.4
+          quote: >-
+            Polemon , king of Pontus
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 49.43.6
+      quote: >-
+        Caesar became consul for the second time, with Lucius Tullus as his colleague
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio tells it under Octavian's second consulship, 33. The covenant was against the
+    Parthians on one side and Octavian on the other; the two exchanged soldiers, and Antony
+    received the king's daughter Iotape for his son. Plutarch (Antony 53) speaks of a
+    betrothal and renewed friendship.
