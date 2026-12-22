@@ -27,7 +27,7 @@ import {
 
 // fields.ts imports this file too; each only calls the other's functions when a
 // shader is built, by when both are loaded.
-import { groundStanding, plotShown } from './fields.ts'
+import { fieldUniforms, groundStanding, plotShown } from './fields.ts'
 import { C } from './builder.ts'
 import { LEVEL, paled, plasterGround } from './evidence.ts'
 import { LANE_CLAMP_M, LANE_TEXEL_M, type LaneField } from './lanes.ts'
@@ -498,7 +498,10 @@ function planOver(
     paled(streetLevel),
     paved.mul(show),
   )
-  out.assign(plasterGround(out, pale.mul(max(plate, roads)).mul(planUniforms.meshShown)))
+  // It turns with the fields' coming in: farther out the country is the map's own
+  // terrain, which is no part of the model, and the plate's edge would show on it.
+  const mine = max(plate, roads).mul(planUniforms.meshShown).mul(fieldUniforms.reveal)
+  out.assign(plasterGround(out, pale.mul(mine)))
 
   // The Tiber, with a soft darker bank.
   const water = float(1)

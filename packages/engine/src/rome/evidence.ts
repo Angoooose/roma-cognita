@@ -1,4 +1,4 @@
-import { abs, clamp, float, mix, select, uniform, vec3 } from 'three/tsl'
+import { mix, select, uniform, vec3 } from 'three/tsl'
 import type * as THREE from 'three/webgpu'
 
 /**
@@ -18,26 +18,32 @@ export const LEVEL: Record<Evidence, number> = { known: 1, guessed: 2, generated
 type F = THREE.Node<'float'>
 type V3 = THREE.Node<'vec3'>
 
-/** The kind shown alone before and after a change, 0 for all of them, and how far it has gone. */
-export const evidenceUniforms = { from: uniform(0), to: uniform(0), turn: uniform(1) }
-/** How long the change takes, ms. */
-const TURN_MS = 260
-
-const off = (shown: F, level: F) =>
-  select(shown.lessThan(0.5).or(abs(shown.sub(level)).lessThan(0.5)), float(0), float(1))
+/**
+ * How far each level has turned to plaster, 0 … 1, by its number. Each goes its own way
+ * from wherever it is, so a reader running down the legend never sees one jump.
+ */
+export const evidenceUniforms = { paled: [0, 0, 0, 0].map((v) => uniform(v)) }
+/**
+ * How quickly a level closes on where it is going, per second, as a critically damped
+ * spring: it starts gently, is nine tenths there in 0.35 s, and settles without a stop.
+ */
+const PACE = 11
+/** What each level is going to, and its speed, per second. */
+const target = [0, 0, 0, 0]
+const speed = [0, 0, 0, 0]
 
 /** How far something of a `level` has turned to plaster, 0 … 1. */
 export function paled(level: F): F {
-  const { from, to, turn } = evidenceUniforms
-  return mix(off(from, level), off(to, level), clamp(turn, 0, 1))
+  const [none, known, guessed, generated] = evidenceUniforms.paled
+  return select(
+    level.lessThan(1.5),
+    select(level.lessThan(0.5), none, known),
+    select(level.lessThan(2.5), guessed, generated),
+  )
 }
 
 /** `paled`, for what is not drawn by a shader of its own: names. */
-export function paledNow(level: number) {
-  const { from, to, turn } = evidenceUniforms
-  const away = (shown: number) => (shown && shown !== level ? 1 : 0)
-  return away(from.value) * (1 - turn.value) + away(to.value) * turn.value
-}
+export const paledNow = (level: number) => evidenceUniforms.paled[level].value
 
 /** A building's colour turned to plaster by `amount`, `shade` keeping its corners dark. */
 export const plaster = (colour: V3, amount: F, shade: F) =>
@@ -48,23 +54,28 @@ export const plasterGround = (colour: V3, amount: F) =>
 
 /** Asks for one kind alone, or all with null. */
 export function showEvidence(kind: Evidence | null) {
-  const { from, to, turn } = evidenceUniforms
-  const next = kind ? LEVEL[kind] : 0
-  if (next === to.value) return
-  // Turned back part-way, it goes on from as far as it had got.
-  if (next === from.value) turn.value = 1 - turn.value
-  else turn.value = 0
-  from.value = to.value
-  to.value = next
+  for (let i = 0; i < target.length; i++) target[i] = kind && LEVEL[kind] !== i ? 1 : 0
 }
 
 let last = 0
 /** Carries the change on at time `now`, ms, each frame; true while it is under way. */
 export function tickEvidence(now: number) {
-  const { turn } = evidenceUniforms
-  const step = (now - last) / TURN_MS
+  const dt = (now - last) / 1000
   last = now
-  if (turn.value >= 1) return false
-  turn.value = Math.min(1, turn.value + step)
-  return true
+  let moving = false
+  evidenceUniforms.paled.forEach((u, i) => {
+    if (u.value === target[i]) return
+    moving = true
+    // The spring's own solution, so it holds however long the frame was.
+    const away = u.value - target[i]
+    const push = speed[i] + PACE * away
+    const left = Math.exp(-PACE * dt)
+    u.value = Math.min(1, Math.max(0, target[i] + (away + push * dt) * left))
+    speed[i] = (speed[i] - PACE * push * dt) * left
+    if (Math.abs(u.value - target[i]) < 0.002 && Math.abs(speed[i]) < 0.05) {
+      u.value = target[i]
+      speed[i] = 0
+    }
+  })
+  return moving
 }

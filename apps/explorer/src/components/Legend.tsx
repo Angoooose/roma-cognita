@@ -246,6 +246,9 @@ export function LegendKey({
   )
 }
 
+/** How long the pointer rests on a row before the city shows it, ms. */
+const REST_MS = 70
+
 /**
  * The model of Rome's key: how what stands there is known, then its stones. Pointing at
  * a kind of evidence shows it alone on the map, the rest turned to plaster; a click
@@ -256,29 +259,43 @@ function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: s
   const [over, setOver] = useState<Evidence | null>(null)
   const [kept, setKept] = useState<Evidence | null>(null)
   const shown = over ?? kept
-  useEffect(() => map?.showEvidence(shown), [map, shown])
+  // Once the pointer has rested on a row, so that running past one does not stir the city.
+  useEffect(() => {
+    const t = setTimeout(() => map?.showEvidence(shown), REST_MS)
+    return () => clearTimeout(t)
+  }, [map, shown])
   // The key gone, nothing would say why the city is plaster.
   useEffect(() => () => map?.showEvidence(null), [map])
   return (
     <div className={cn('flex gap-4 text-sm', className)}>
-      <div className="-mx-2 flex w-[290px] flex-col justify-between">
+      {/* Left as a whole: the gap between two rows is no leaving. */}
+      <div
+        className="-mx-2 flex w-[290px] flex-col justify-between"
+        onPointerLeave={() => setOver(null)}
+      >
         {EVIDENCE.map(({ kind, title, line }) => (
           <button
             key={kind}
             type="button"
             aria-pressed={kept === kind}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setOver(kind)}
-            onPointerLeave={() => setOver(null)}
             onClick={() => setKept(kept === kind ? null : kind)}
             className={cn(
-              'flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left transition-[opacity,background-color] outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+              'flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left transition-[opacity,background-color] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
               shown === kind && 'bg-foreground/[0.07]',
               shown && shown !== kind && 'opacity-50',
             )}
           >
             <EvidenceIcon kind={kind} />
             <span className="leading-tight">
-              <span className={cn(shown === kind && 'text-primary')}>{title}</span>
+              <span
+                className={cn(
+                  'transition-colors duration-300 ease-out',
+                  shown === kind && 'text-primary',
+                )}
+              >
+                {title}
+              </span>
               <span className="block text-xs text-muted-foreground">{line}</span>
             </span>
             {/* Kept, a row is marked as the title block's open one is. */}

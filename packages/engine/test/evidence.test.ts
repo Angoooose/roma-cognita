@@ -1,11 +1,5 @@
 import { beforeEach, expect, it } from 'vitest'
-import {
-  evidenceUniforms,
-  LEVEL,
-  paledNow,
-  showEvidence,
-  tickEvidence,
-} from '../src/rome/evidence.ts'
+import { LEVEL, paledNow, showEvidence, tickEvidence } from '../src/rome/evidence.ts'
 
 let now = 0
 /** Runs the map's frames until the change is done. */
@@ -34,13 +28,25 @@ it('turns all but the kind shown to plaster, and back', () => {
   expect(paledNow(LEVEL.known)).toBe(0)
 })
 
-it('goes on from where it had got when it is turned back part-way', () => {
+it('never jumps, however quickly another kind is asked for', () => {
+  const levels = [0, ...Object.values(LEVEL)]
+  let before = levels.map(paledNow)
+  const asked = ['known', 'guessed', 'generated', null, 'guessed', 'known'] as const
+  for (let i = 0; i < 90; i++) {
+    if (i % 5 === 0) showEvidence(asked[(i / 5) % asked.length])
+    tickEvidence((now += 16))
+    const at = levels.map(paledNow)
+    at.forEach((v, k) => expect(Math.abs(v - before[k])).toBeLessThan(0.09))
+    before = at
+  }
+})
+
+it('keeps a kind plaster that neither the old choice nor the new one shows', () => {
   showEvidence('known')
-  tickEvidence((now += 50))
-  const part = paledNow(LEVEL.generated)
-  expect(part).toBeGreaterThan(0)
-  expect(part).toBeLessThan(1)
-  showEvidence(null)
-  expect(paledNow(LEVEL.generated)).toBeCloseTo(part)
-  expect(evidenceUniforms.turn.value).toBeCloseTo(1 - part)
+  settle()
+  showEvidence('guessed')
+  for (let i = 0; i < 40; i++) {
+    tickEvidence((now += 16))
+    expect(paledNow(LEVEL.generated)).toBe(1)
+  }
 })
