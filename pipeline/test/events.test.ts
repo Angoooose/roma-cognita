@@ -163,6 +163,22 @@ describe('events', () => {
     expect(run().all).toEqual([])
   })
 
+  it('account for a polity no claim draws', () => {
+    const people = {
+      ...base().polities[0],
+      id: 'gens',
+      kind: 'people',
+      names: names('Gens'),
+    }
+    const undrawn = run((f) => f.polities.push(people)).warnings
+    expect(undrawn).toEqual(['undrawn-polity'])
+    const named = run((f) => {
+      f.polities.push(people)
+      f.events[1].parties = [{ polity: 'gens', role: 'defender' }]
+    })
+    expect(named.all).toEqual([])
+  })
+
   it('end when they began unless they say otherwise', () => {
     const march = run().dataset.events.find((e) => e.id === 'march')!
     expect(march.to).toBe(march.from)

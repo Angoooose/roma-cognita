@@ -689,12 +689,14 @@ export function checkDataset(ds: Dataset): Issue[] {
   // --- polities that nothing draws -------------------------------------------
 
   for (const p of ds.polities) {
+    // A people a war names whose ground no source bounds is there for its events.
+    if (ds.events.some((e) => e.parties.some((q) => q.polity === p.id))) continue
     const drawn =
       ds.claims.some((c) => c.polity === p.id) ||
       ds.seats.some((s) => s.polity === p.id) ||
       ds.relations.some((r) => r.of === p.id)
     if (!drawn)
-      warn('undrawn-polity', p, `polity "${p.id}" has no claim, seat or dependant`)
+      warn('undrawn-polity', p, `polity "${p.id}" has no claim, seat, dependant or event`)
   }
 
   // --- names -----------------------------------------------------------------

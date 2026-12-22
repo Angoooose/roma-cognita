@@ -304,6 +304,11 @@ rome`, so it draws as a washed shade of Rome (the allies had no right of war
     160 characters, saying only what the record's own quotes and note bear out. It is
     not evidence: doubts and disagreements between sources go in `note`.
 
+30. **A people an event names is a polity, drawn or not.** Many of Caesar's enemies in
+    Gaul are known by name and country but by no bounds a source gives. They have a
+    record, so that an event can say who fought in it, and no claim, so that the map
+    draws nothing.
+
 ## People
 
 The people on the map, and who governed each province, come from the Digital

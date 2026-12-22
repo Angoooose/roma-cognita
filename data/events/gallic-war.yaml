@@ -1,0 +1,69 @@
+# Caesar's war in Gaul, 58-51 BCE, which every event under events/gallic-war/ is part of.
+
+- id: gallic-war
+  kind: war
+  names:
+    - { text: Gallic War, lang: en, preferred: true }
+  summary: >-
+    In eight summers Caesar conquered Gaul from the Pyrenees to the Rhine, and put down
+    a rising of most of its peoples.
+  from: 58 BCE
+  to: 51 BCE
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: suetonius-iul
+          locator: '25'
+          quote: >-
+            During the nine years of his command this is in substance what he did. All that part of Gallia … he reduced to the form of a province
+          supports: [people, role, outcome]
+        - source: caesar-bg
+          locator: '1.13'
+          quote: >-
+            If the Roman people would make peace with the Helvetii
+          supports: [polity]
+    - people: [vercingetorix]
+      polity: arverni
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.4'
+          quote: >-
+            Vercingetorix , son of Celtillus, an Arvernian … by consent of all, the command was bestowed upon him
+          supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '7.89'
+          quote: >-
+            Vercingetorix was surrendered, arms were thrown down.
+          supports: [outcome]
+  prominence: 1
+  sources:
+    - source: caesar-bg
+      locator: '1.6'
+      quote: >-
+        The day was the 28th of March, in the consulship of Lucius Piso and Aulus Gabinius .
+      supports: [from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        he judged that in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+    - source: caesar-bg
+      locator: '8.48'
+      quote: >-
+        the ensuing year … when Lucius Paulus and Gaius Marcellus were consuls, contains no operations on a large scale in Gaul.
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    From the march of the Helvetii in 58, consuls Piso and Gabinius, to the summer of
+    51, after which Hirtius has Caesar judge Gaul conquered (BG 8.46) and finds no large
+    operations in 50 to tell (8.48). Suetonius counts nine years of command (Iul. 25).
+    Vercingetorix stands here for the rising of 52 alone: the Helvetii, the Germans, the
+    Belgae and the Britons each fought their own war, told in its own event. Nearly all
+    of it rests on Caesar's own account, and his numbers of the enemy and their dead are
+    his.

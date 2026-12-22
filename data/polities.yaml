@@ -6742,3 +6742,439 @@
     Sherwin-White has the dynasty survive "from 190" (n. 51) and the tetrapolis
     independent "to c. 82" (n. 6); Kallet-Marx has Murena capture it in 83
     (113–114). The end, c. 83, sits between the two.
+
+# Peoples Caesar's war names whose ground no source here bounds, so nothing is drawn for
+# them (README.md, decision 30).
+
+- id: nervii
+  kind: people
+  names:
+    - { text: Nervii, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.4'
+      quote: >-
+        An equal number were promised by the Nervii , accounted the fiercest among the Belgae
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the Belgae. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: suessiones
+  kind: people
+  names:
+    - { text: Suessiones, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.4'
+      quote: >-
+        The Suessiones , the Remi said, were their own immediate neighbours … Galba was now king
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the Belgae, under King Galba in 57. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: bellovaci
+  kind: people
+  names:
+    - { text: Bellovaci, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.4'
+      quote: >-
+        Among these the Bellovaci had a predominant influence by courage, by authority, by numbers
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the Belgae. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: atrebates
+  kind: people
+  names:
+    - { text: Atrebates, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.4'
+      quote: >-
+        fifteen thousand by the Atrebates
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the Belgae; Caesar made Commius their king (BG 4.21). Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: aduatuci
+  kind: people
+  names:
+    - { text: Aduatuci, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.4'
+      quote: >-
+        nineteen by the Aduatuci
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the Belgae. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: eburones
+  kind: people
+  names:
+    - { text: Eburones, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.4'
+      quote: >-
+        The Condrusi , Eburones , Caeroesi, and Paemani (who are indiscriminately called Germans)
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the Belgae, called Germans; under Ambiorix and Catuvolcus in 54 (BG 5.24). Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: treveri
+  kind: people
+  names:
+    - { text: Treveri, lang: la, preferred: true }
+  from: before 58 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '1.37'
+      quote: >-
+        deputies arrived from the Aedui and the Treveri
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people by the Rhine. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: veneti
+  kind: people
+  names:
+    - { text: Veneti, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.34'
+      quote: >-
+        the Veneti , Venelli , Osismi , Curiosolitae , Esubii , Aulerci , and Redones , the maritime states which border upon the Ocean
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the Atlantic coast, not the Veneti of the Adriatic. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: venelli
+  kind: people
+  names:
+    - { text: Venelli, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.34'
+      quote: >-
+        the Veneti , Venelli , Osismi , Curiosolitae , Esubii , Aulerci , and Redones , the maritime states which border upon the Ocean
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the Channel coast. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: sotiates
+  kind: people
+  names:
+    - { text: Sotiates, lang: la, preferred: true }
+  from: before 56 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '3.20'
+      quote: >-
+        he then marched his army into the borders of the Sotiates
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of Aquitania. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: senones
+  kind: people
+  names:
+    - { text: Senones, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.2'
+      quote: >-
+        He charged the Senones and the rest of the Gauls who were neighbours of the Belgae
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of central Gaul. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: carnutes
+  kind: people
+  names:
+    - { text: Carnutes, lang: la, preferred: true }
+  from: before 57 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '2.35'
+      quote: >-
+        As soon as the legions had been withdrawn to winter quarters among the Carnutes
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of central Gaul. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: bituriges
+  kind: people
+  names:
+    - { text: Bituriges, lang: la, preferred: true }
+  from: before 58 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '1.18'
+      quote: >-
+        the noblest and most powerful man among the Bituriges
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of central Gaul. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: parisii
+  kind: people
+  names:
+    - { text: Parisii, lang: la, preferred: true }
+  from: before 53 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '6.3'
+      quote: >-
+        Lutetia , a town of the Parisii
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The people of Lutetia. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: cadurci
+  kind: people
+  names:
+    - { text: Cadurci, lang: la, preferred: true }
+  from: before 52 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '7.4'
+      quote: >-
+        He speedily added to his side the Senones , Parisii , Pictones , Cadurci
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of south-western Gaul. Dated from their first mention in Caesar's war to its end, when he
+    judged Gaul conquered (BG 8.46).
+
+- id: suebi
+  kind: people
+  names:
+    - { text: Suebi, lang: la, preferred: true }
+  from: before 58 BCE
+  to: after 27 BCE
+  sources:
+    - source: caesar-bg
+      locator: '1.37'
+      quote: >-
+        one hundred cantons of the Suebi had settled on the banks of the Rhine
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '51.22.6'
+      quote: >-
+        The Suebi , to be exact, dwell beyond the Rhine
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A German people beyond the Rhine. Dated from their first mention in Caesar's war; Dio has them fight in Octavian's games of 29 and calls them a people beyond the Rhine still.
+
+- id: usipetes
+  kind: people
+  names:
+    - { text: Usipetes, lang: la, preferred: true }
+  from: before 55 BCE
+  to: after 27 BCE
+  sources:
+    - source: caesar-bg
+      locator: '4.1'
+      quote: >-
+        the Usipetes from Germania , and likewise the Tencteri , crossed the Rhine with a large host of men
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '54.20.4'
+      quote: >-
+        the Sugambri , Usipetes , and Tencteri had first seized in their own territory some of the Romans
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A German people of the lower Rhine. Caesar claims to have destroyed them in 55 (BG 4.14-15); Dio has them cross the Rhine again under Augustus, after 27.
+
+- id: tencteri
+  kind: people
+  names:
+    - { text: Tencteri, lang: la, preferred: true }
+  from: before 55 BCE
+  to: after 27 BCE
+  sources:
+    - source: caesar-bg
+      locator: '4.1'
+      quote: >-
+        the Usipetes from Germania , and likewise the Tencteri , crossed the Rhine with a large host of men
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '54.20.4'
+      quote: >-
+        the Sugambri , Usipetes , and Tencteri had first seized in their own territory some of the Romans
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A German people of the lower Rhine. Caesar claims to have destroyed them in 55 (BG 4.14-15); Dio has them cross the Rhine again under Augustus, after 27.
+
+- id: britanni
+  kind: people
+  names:
+    - { text: Britanni, lang: la, preferred: true }
+  from: before 55 BCE
+  to: after 27 BCE
+  sources:
+    - source: caesar-bg
+      locator: '4.21'
+      quote: >-
+        had been reported through traders to the Britons , and deputies came to him from several states in the island
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '53.22.5'
+      quote: >-
+        the Britons seemed likely to make terms with him
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The peoples of Britain, taken together as Caesar takes them; his war there was with Cassivellaunus and the states that had given him the command (BG 5.11).

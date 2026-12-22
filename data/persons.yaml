@@ -526,3 +526,409 @@
   review: draft
   note: >-
     The historian, first governor of Africa Nova.
+
+- id: p-crassus
+  names:
+    - { text: P. Licinius Crassus, preferred: true }
+  dprr: 2372
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2372 }
+  confidence: certain
+  review: draft
+  note: >-
+    The triumvir's son, on Caesar's staff in Gaul.
+
+- id: q-titurius-sabinus
+  names:
+    - { text: Q. Titurius Sabinus, preferred: true }
+  dprr: 2371
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2371 }
+  confidence: certain
+  review: draft
+
+- id: l-aurunculeius-cotta
+  names:
+    - { text: L. Aurunculeius Cotta, preferred: true }
+  dprr: 2369
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2369 }
+  confidence: certain
+  review: draft
+
+- id: q-cicero
+  names:
+    - { text: Q. Tullius Cicero, preferred: true }
+  dprr: 2216
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2216 }
+  confidence: certain
+  review: draft
+  note: >-
+    The orator's brother.
+
+- id: c-fabius
+  names:
+    - { text: C. Fabius, preferred: true }
+  dprr: 2427
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2427 }
+  confidence: certain
+  review: draft
+
+- id: c-caninius-rebilus
+  names:
+    - { text: C. Caninius Rebilus, preferred: true }
+  dprr: 2486
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2486 }
+  confidence: certain
+  review: draft
+
+- id: ser-galba
+  names:
+    - { text: Ser. Sulpicius Galba, preferred: true }
+  dprr: 2316
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2316 }
+  confidence: certain
+  review: draft
+
+- id: t-sextius
+  names:
+    - { text: T. Sextius, preferred: true }
+  dprr: 2468
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2468 }
+  confidence: certain
+  review: draft
+
+- id: l-basilus
+  names:
+    - { text: L. Minucius Basilus, preferred: true }
+  dprr: 2466
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2466 }
+  confidence: certain
+  review: draft
+
+- id: c-antistius-reginus
+  names:
+    - { text: C. Antistius Reginus, preferred: true }
+  dprr: 2461
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2461 }
+  confidence: certain
+  review: draft
+
+- id: divico
+  names:
+    - { text: Divico, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '1.13'
+      quote: >-
+        Divico, who had been commander of the Helvetii in the campaign against Cassius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Leader of the Helvetian envoys to Caesar.
+
+- id: ariovistus
+  names:
+    - { text: Ariovistus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '1.31'
+      quote: >-
+        Ariovistus , king of the Germans
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Germans settled in Gaul.
+
+- id: galba-suessiones
+  names:
+    - { text: Galba, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '2.4'
+      quote: >-
+        Galba was now king
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Suessiones.
+
+- id: boduognatus
+  names:
+    - { text: Boduognatus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '2.23'
+      quote: >-
+        all the Nervii , led by Boduognatus, their commander-in- chief
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander of the Nervii.
+
+- id: viridovix
+  names:
+    - { text: Viridovix, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '3.17'
+      quote: >-
+        Their chief, Viridovix, held the supreme command of all the revolted states
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Chief of the Venelli.
+
+- id: adiatunnus
+  names:
+    - { text: Adiatunnus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '3.22'
+      quote: >-
+        Adiatunnus, the commander-in-chief
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander of the Sotiates.
+
+- id: cassivellaunus
+  names:
+    - { text: Cassivellaunus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '5.11'
+      quote: >-
+        entrusted the supreme command and conduct of the campaign to Cassivellaunus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander of the Britons.
+
+- id: commius
+  names:
+    - { text: Commius, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '4.21'
+      quote: >-
+        Commius , whom he himself, after subduing the Atrebates , had made king over them
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Atrebates, Caesar's man and then his enemy.
+
+- id: ambiorix
+  names:
+    - { text: Ambiorix, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '5.24'
+      quote: >-
+        the tribe was under the rule of Ambiorix and Catuvolcus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Eburones.
+
+- id: catuvolcus
+  names:
+    - { text: Catuvolcus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '5.24'
+      quote: >-
+        the tribe was under the rule of Ambiorix and Catuvolcus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Eburones.
+
+- id: indutiomarus
+  names:
+    - { text: Indutiomarus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '5.3'
+      quote: >-
+        Two men in the state were striving together for the chieftaincy, Indutiomarus and Cingetorix
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    A chief of the Treveri.
+
+- id: acco
+  names:
+    - { text: Acco, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '6.4'
+      quote: >-
+        Acco, who had been the leader in the plot
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    A leader of the Senones.
+
+- id: dumnorix
+  names:
+    - { text: Dumnorix, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '1.3'
+      quote: >-
+        Dumnorix also, of the Aedui , brother of Diviciacus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    A chief of the Aedui.
+
+- id: vercingetorix
+  names:
+    - { text: Vercingetorix, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.4'
+      quote: >-
+        Vercingetorix , son of Celtillus, an Arvernian
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Leader of the rising of 52.
+
+- id: vercassivellaunus
+  names:
+    - { text: Vercassivellaunus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.76'
+      quote: >-
+        Vercassivellaunus the Arvernian , a cousin of Vercingetorix
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: viridomarus
+  names:
+    - { text: Viridomarus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.76'
+      quote: >-
+        Viridomarus and Eporedorix the Aeduans
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: eporedorix
+  names:
+    - { text: Eporedorix, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.76'
+      quote: >-
+        Viridomarus and Eporedorix the Aeduans
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: litaviccus
+  names:
+    - { text: Litaviccus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.37'
+      quote: >-
+        the leaders were Litaviccus and his brethren
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    An Aeduan noble.
+
+- id: teutomatus
+  names:
+    - { text: Teutomatus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.31'
+      quote: >-
+        Teutomatus, the son of Ollovico and king of the Nitiobriges
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Nitiobriges.
+
+- id: camulogenus
+  names:
+    - { text: Camulogenus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.57'
+      quote: >-
+        The chief command was entrusted to Camulogenus the Aulercan
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander of the Gauls at Lutetia.
+
+- id: correus
+  names:
+    - { text: Correus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '8.6'
+      quote: >-
+        Correus of the Bellovaci
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Leader of the Bellovaci in 51.
+
+- id: drappes
+  names:
+    - { text: Drappes, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '8.30'
+      quote: >-
+        Drappes , a Senonian
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: lucterius
+  names:
+    - { text: Lucterius, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.5'
+      quote: >-
+        Lucterius , a Cadurcan of the utmost intrepidity
+      supports: []
+  confidence: certain
+  review: draft

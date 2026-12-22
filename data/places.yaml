@@ -1547,6 +1547,28 @@
   confidence: certain
   review: draft
 
+- id: uxellodunum
+  pleiades: '562348631'
+  kind: settlement
+  location: [1.6713, 44.9515]
+  names:
+    - { text: Uxellodunum, preferred: true }
+  from: 51 BCE
+  to: after 27 BCE
+  prominence: 4
+  sources:
+    - { source: pleiades, locator: places/562348631 }
+    - source: caesar-bg
+      locator: '8.32'
+      quote: >-
+        Drappes and his partner Lucterius … With his own and Drappes ' forces he occupied Uxellodunum
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The town of the Cadurci that Caesar besieged in 51, put at the Puy d'Issolud, where
+    Pleiades has the site often placed. Dated from the siege.
+
 - id: gergovia
   pleiades: '138373'
   kind: settlement
