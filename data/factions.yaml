@@ -18,11 +18,21 @@
       quote: >-
         the leader there of the Caesarian party
       supports: []
+    - source: appian
+      locator: 'BC 2.103'
+      quote: >-
+        Caesar , now in his fourth consulship, marched against young Pompeius in Spain. This was all that was left of the civil war
+      supports: [to]
+    - source: appian
+      locator: 'BC 2.106'
+      quote: >-
+        Having ended the civil wars Caesar hastened to Rome
+      supports: [to]
   confidence: certain
-  review: needs-check
+  review: draft
   note: >-
-    Drawn for the war against Pompey and his sons. The end, with Munda, has no quoted
-    passage yet, and Caesar's party outlived him.
+    Drawn for the war against Pompey and his sons, to its end in Spain. Caesar's party
+    outlived him.
 
 - id: pompeians
   names:
@@ -40,8 +50,18 @@
       quote: >-
         no offer of his was accepted by the Pompeians
       supports: []
+    - source: appian
+      locator: 'BC 2.103'
+      quote: >-
+        Caesar , now in his fourth consulship, marched against young Pompeius in Spain. This was all that was left of the civil war
+      supports: [to]
+    - source: appian
+      locator: 'BC 2.106'
+      quote: >-
+        Having ended the civil wars Caesar hastened to Rome
+      supports: [to]
   confidence: certain
-  review: needs-check
+  review: draft
   note: >-
-    The senate's side, named for its general as Velleius names it. The end, with Munda,
-    has no quoted passage yet.
+    The senate's side, named for its general as Velleius names it. Drawn to the end of
+    the war in Spain, though Sextus Pompeius fought on.

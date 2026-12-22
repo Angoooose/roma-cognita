@@ -12,10 +12,48 @@
       people: [caesar]
       role: commander
       outcome: won
+      sources:
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [people, faction, role]
+        - source: velleius
+          locator: '2.56'
+          quote: >-
+            Caesar , victorious over all his enemies, returned to the city, and pardoned
+            all who had borne arms against him
+          supports: [people, outcome]
     - faction: pompeians
       people: [pompey]
       role: commander
       outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers … no offer of his was accepted by the Pompeians
+          supports: [people, faction, role]
+        - source: livy-per
+          locator: '111'
+          quote: >-
+            Gnaeus Pompey … transferred the war to Thessaly , where his army was defeated at Pharsalus
+          supports: [people, outcome]
+    - faction: pompeians
+      people: [cn-pompeius]
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.55'
+          quote: >-
+            This great and formidable war had been stirred up by Gnaeus Pompeius , the son of Pompeius Magnus
+          supports: [people, faction, role]
+        - source: appian
+          locator: 'BC 2.105'
+          quote: >-
+            Pompeius himself fled from the scene of his defeat
+          supports: [people, outcome]
   prominence: 1
   sources:
     - source: velleius
@@ -23,14 +61,20 @@
       quote: >-
         In the consulship Lentulus and Marcellus … the civil war burst into flame.
       supports: [from]
-    - source: velleius
-      locator: '2.56'
+    - source: appian
+      locator: 'BC 2.103'
       quote: >-
-        Caesar , victorious over all his enemies, returned to the city, and pardoned
-        all who had borne arms against him
-      supports: []
+        Caesar , now in his fourth consulship, marched against young Pompeius in Spain. This was all that was left of the civil war
+      supports: [to]
+    - source: appian
+      locator: 'BC 2.106'
+      quote: >-
+        Having ended the civil wars Caesar hastened to Rome
+      supports: [to]
   confidence: certain
-  review: needs-check
+  review: draft
   note: >-
-    From Caesar's entry into Italy to Munda. The end, and each side's part in it, have
-    no quoted passage yet. Pompey died in 48; his sons and lieutenants fought on.
+    From Caesar's entry into Italy to Munda, which Appian (BC 2.103, 2.106) and Florus
+    (2.13.6) make its end. Pompey died in 48; his party fought on in Africa under
+    Metellus Scipio and in Spain under Pompey's son Gnaeus. His younger son Sextus
+    escaped and took up arms again later.
