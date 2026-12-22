@@ -183,3 +183,146 @@
   review: draft
   note: >-
     Juba I's general.
+
+- id: metellus-scipio
+  names:
+    - { text: Q. Caecilius Metellus Pius Scipio, preferred: true }
+  dprr: 2347
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2347 }
+  confidence: certain
+  review: draft
+  note: >-
+    Consul in 52, Pompey's father-in-law, commander in Africa in 46.
+
+- id: cato
+  names:
+    - { text: M. Porcius Cato, preferred: true }
+  dprr: 2241
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2241 }
+  confidence: certain
+  review: draft
+  note: >-
+    Cato of Utica, not his great-grandfather the censor.
+
+- id: cn-pompeius
+  names:
+    - { text: Cn. Pompeius, preferred: true }
+  dprr: 2253
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2253 }
+  confidence: certain
+  review: draft
+  note: >-
+    Pompey's elder son.
+
+- id: sex-pompeius
+  names:
+    - { text: Sex. Pompeius, preferred: true }
+  dprr: 2254
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2254 }
+  confidence: certain
+  review: draft
+  note: >-
+    Pompey's younger son, who held Sicily after Caesar's death.
+
+- id: cn-domitius-calvinus
+  names:
+    - { text: Cn. Domitius Calvinus, preferred: true }
+  dprr: 2313
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2313 }
+  confidence: certain
+  review: draft
+  note: >-
+    Consul in 53 and 40.
+
+- id: p-cornelius-sulla
+  names:
+    - { text: P. Cornelius Sulla, preferred: true }
+  dprr: 2028
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2028 }
+  confidence: certain
+  review: draft
+  note: >-
+    Elected consul for 65, nephew of the dictator.
+
+- id: faustus-sulla
+  names:
+    - { text: Faustus Cornelius Sulla, preferred: true }
+  dprr: 2300
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2300 }
+  confidence: certain
+  review: draft
+  note: >-
+    The dictator's son.
+
+- id: p-vatinius
+  names:
+    - { text: P. Vatinius, preferred: true }
+  dprr: 2297
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2297 }
+  confidence: certain
+  review: draft
+  note: >-
+    Consul in 47.
+
+- id: l-scribonius-libo
+  names:
+    - { text: L. Scribonius Libo, preferred: true }
+  dprr: 2518
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2518 }
+  confidence: certain
+  review: draft
+  note: >-
+    Consul in 34, father-in-law of Sextus Pompeius.
+
+- id: q-fufius-calenus
+  names:
+    - { text: Q. Fufius Calenus, preferred: true }
+  dprr: 2321
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2321 }
+  confidence: certain
+  review: draft
+  note: >-
+    Consul in 47.
+
+- id: l-septimius
+  names:
+    - { text: L. Septimius, preferred: true }
+  dprr: 2242
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2242 }
+  confidence: certain
+  review: draft
+  note: >-
+    One of Pompey's killers.
+
+- id: p-sittius
+  names:
+    - { text: P. Sittius, preferred: true }
+  dprr: 5569
+  sources:
+    - { source: wikidata-dprr, locator: P6863 5569 }
+  confidence: certain
+  review: draft
+  note: >-
+    The mercenary captain who held Cirta.
+
+- id: q-fabius-maximus
+  names:
+    - { text: Q. Fabius Maximus, preferred: true }
+  dprr: 2379
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2379 }
+  confidence: certain
+  review: draft
+  note: >-
+    Consul in 45.

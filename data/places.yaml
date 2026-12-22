@@ -271,6 +271,60 @@
   confidence: certain
   review: draft
 
+- id: zela
+  pleiades: '857382'
+  kind: settlement
+  location: [35.8902, 40.3039]
+  names:
+    - { text: Zela, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 3
+  sources:
+    - { source: pleiades, locator: places/857382 }
+  confidence: certain
+  review: draft
+
+- id: ruspina
+  pleiades: '324803'
+  kind: settlement
+  location: [10.8292, 35.7742]
+  names:
+    - { text: Ruspina, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 3
+  sources:
+    - { source: pleiades, locator: places/324803 }
+  confidence: certain
+  review: draft
+
+- id: nicopolis-armenia-minor
+  pleiades: '857248'
+  kind: settlement
+  location: [38.1435, 40.1486]
+  names:
+    - { text: Nicopolis, preferred: true }
+  from: 66 BCE
+  to: after 27 BCE
+  prominence: 3
+  sources:
+    - { source: pleiades, locator: places/857248 }
+    - source: cassius-dio
+      locator: '36.50.3'
+      quote: >-
+        the Roman leader colonized a city in the territory where he had been victorious … being called Nicopolitans
+      supports: [from]
+    - source: appian
+      locator: 'Mithr. 115'
+      quote: >-
+        He founded cities also, — in Lesser Armenia Nicopolis , named for his victory
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Pompey's foundation after his victory over Mithridates, which Dio tells among the events of 66.
+
 - id: massilia
   pleiades: '148127'
   kind: settlement

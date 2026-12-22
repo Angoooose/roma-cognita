@@ -764,6 +764,10 @@
   kind: ancient
   citation: '[Caesar], Bellum Africum'
 
+- id: bellum-hispaniense
+  kind: ancient
+  citation: '[Caesar], Bellum Hispaniense'
+
 - id: res-gestae
   kind: ancient
   citation: Augustus, Res Gestae Divi Augusti

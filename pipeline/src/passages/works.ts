@@ -95,6 +95,7 @@ export const WORKS: Record<string, WorkEntry> = {
   },
   'bellum-alexandrinum': { page: 645 },
   'bellum-africum': { page: 646 },
+  'bellum-hispaniense': { page: 647 },
   'suetonius-iul': { page: 202, strip: /^JCa\./ },
   'suetonius-aug': { page: 202, strip: /^Aug\./ },
   'cicero-att': { page: 785, strip: /^Att\./, unit: 2 },
