@@ -1537,3 +1537,9 @@ explorer app.
 - **Curation effort dominates engineering.** The data work is the main job,
   not a side task. What looks wrong or rests on weak ground is listed in
   data/DOUBTS.md.
+- **The inspector's opening notes are too long.** Many mix a building's story with
+  our own working: why a year was picked from a range, where an outline came from,
+  which scholars back a choice. The note would keep the story and any doubt a reader
+  should know, in two or three sentences. The working would move to a field of its own
+  in the record, shown in a closed section at the foot of the panel. The 25 buildings
+  with a `form` come first. No date, source or doubt is to be lost.
