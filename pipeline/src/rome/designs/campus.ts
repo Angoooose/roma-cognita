@@ -180,9 +180,10 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         podium: 5.5,
         stairs: 'lateral',
         platform: 3,
+        sculpture: 'amazons',
       },
     ],
-    why: 'Sosius\'s temple: a podium of 40 by 21.32 m and about 5.5 m high, columns of about 14 m, six across a deep porch and half-columns down the cella, pycnostyle Corinthian in Luna marble, reached by "two small flights of stairs, one on each side of the podium" since the Theatre of Marcellus left no room for a flight in front; facing south (DAR, Apollo Medicus Sosianus; Viscogliosi 1996). The Republican temple, on the same axis with a frontal flight, stood on a podium "largo 21,45 m (72 piedi) e lungo 25,05 m (85 piedi)" and "alto 7,10 m (24 piedi)", of cappellaccio faced in Monteverde tufa (Vitti, MEFRA 122, 2010, §8, read at second hand), tetrastyle and diastyle (Vitruvius 3.3.4; Viscogliosi 1996, in DAR); its columns, three diameters apart across that width, about 10.5 m (Tuscan proportions, an inference).',
+    why: 'Sosius\'s temple: a podium of 40 by 21.32 m and about 5.5 m high, columns of about 14 m, six across a deep porch and half-columns down the cella, pycnostyle Corinthian in Luna marble, reached by "two small flights of stairs, one on each side of the podium" since the Theatre of Marcellus left no room for a flight in front; facing south (DAR, Apollo Medicus Sosianus; Viscogliosi 1996). The Republican temple, on the same axis with a frontal flight, stood on a podium "largo 21,45 m (72 piedi) e lungo 25,05 m (85 piedi)" and "alto 7,10 m (24 piedi)", of cappellaccio faced in Monteverde tufa (Vitti, MEFRA 122, 2010, §8, read at second hand), tetrastyle and diastyle (Vitruvius 3.3.4; Viscogliosi 1996, in DAR); its columns, three diameters apart across that width, about 10.5 m (Tuscan proportions, an inference). In Sosius\'s gable the Greek marbles of the battle with the Amazons (Centrale Montemartini), in La Rocca\'s order, which Hafner disputed (Di Mauro 2002); the poses are simplified, and the wall behind them is darkened so that they can be made out.',
   },
   'aedes-bellonae': {
     model: 'temple',

@@ -2674,3 +2674,55 @@
   note: >-
     Seen in a photograph, whose page gives the date: the three cones of a turning post, in
     bands and ending in eggs, on their plinth.
+
+# --- the temples' gables -------------------------------------------------------
+
+- id: centrale-montemartini
+  kind: modern
+  citation: >-
+    Musei Capitolini, Centrale Montemartini, Roma Capitale: the pages on the marbles of
+    the temple of Apollo Sosianus
+  url: https://www.centralemontemartini.org/en/node/3315
+  usedBy: packages/engine/src/rome/architecture.ts, pipeline/src/rome/designs/campus.ts
+  note: >-
+    Who is in the gable's battle. Nothing is copied: the figures are drawn new.
+
+- id: di-mauro-2002
+  kind: modern
+  citation: >-
+    M. di Mauro, "Il tempio di Apollo Medico a Roma, croce degli archeologi", BTA -
+    Bollettino Telematico dell'Arte 301 (7 June 2002)
+  url: https://bta.it/txt/a0/03/bta00301.html
+  usedBy: packages/engine/src/rome/architecture.ts, pipeline/src/rome/designs/campus.ts
+  note: >-
+    Sums up E. La Rocca's order of the gable's marbles (Amazzonomachia, 1985) and G.
+    Hafner's objections (1987), neither opened: Minerva in the middle, the largest;
+    Hercules and Theseus either side, Theseus beside Victory with a wreath; an Amazon on a
+    rearing horse beyond each; a man on his knee; the fallen in the corners. Hafner found
+    the group too small for the gable, and the horses' and Theseus' poses unproved.
+
+- id: propertius
+  kind: ancient
+  citation: Propertius, Elegies (A. S. Kline's translation)
+  url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+  usedBy: pipeline/src/rome/designs/capitol.ts
+  note: >-
+    2.31, on the opening of the Palatine Apollo's portico: the temple of bright marble and
+    the Sun's chariot on its roof.
+
+- id: wulfing-coins
+  kind: modern
+  citation: >-
+    The John Max Wulfing Collection of Ancient Coins, Washington University in St. Louis
+  url: https://johnmaxwulfing.wustl.edu/wc-1226
+  usedBy: packages/engine/src/rome/architecture.ts, pipeline/src/rome/designs/forum.ts
+  note: >-
+    The denarius of Octavian with the temple of the deified Julius (RRC 540/2).
+
+- id: anu-classics-museum
+  kind: modern
+  citation: Classics Museum, Australian National University, catalogue of objects
+  url: https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/denarius-octavian-198510
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: >-
+    The same denarius, 36 BCE: the star is Caesar's, and the temple perhaps already begun.

@@ -211,8 +211,9 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     podium: 3,
     stairs: 'front',
     cellae: 3,
+    sculpture: 'tuscan',
     guessed: true,
-    why: 'A Tuscan temple, araeostyle (Vitruvius 3.3.5), "directly above the starting gates" (Dionysius 6.94.3), a triad\'s three cellae likely; its size, about 20 by 24 m, is conjectural. Burnt in 31 BCE (Dio 50.10.3) and a ruin through the window. Facing the Circus and the Forum Boarium, conjecturally.',
+    why: 'A Tuscan temple, araeostyle, its gable set with statues of terracotta or gilt bronze (Vitruvius 3.3.5), three figures being a guess, "directly above the starting gates" (Dionysius 6.94.3), a triad\'s three cellae likely; its size, about 20 by 24 m, is conjectural. Burnt in 31 BCE (Dio 50.10.3) and a ruin through the window. Facing the Circus and the Forum Boarium, conjecturally.',
   },
   'aedes-minervae-aventinensis': {
     model: 'temple',

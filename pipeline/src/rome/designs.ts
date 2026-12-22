@@ -121,7 +121,7 @@ export interface TempleDesign {
   covering?: 'tile' | 'gilt'
   quadriga?: boolean
   /** What stood in and on its pediment (the engine's `Temple.sculpture`). */
-  sculpture?: 'shields' | 'jupiter'
+  sculpture?: 'shields' | 'jupiter' | 'amazons' | 'angles' | 'star' | 'tuscan'
   precinct?: [number, number]
   grove?: [number, number]
   terrace?: [number, number, number, number, number]

@@ -1,6 +1,17 @@
 import * as THREE from 'three/webgpu'
 import { BARE_TUFA, type Builder, C, type Pt, SKIN } from './builder.ts'
-import { draped, horse, quadriga, reclining, seated, spearman } from './statues.ts'
+import {
+  amazon,
+  draped,
+  fighter,
+  horse,
+  kneeling,
+  quadriga,
+  reclining,
+  seated,
+  spearman,
+  winged,
+} from './statues.ts'
 import { TREE } from './trees.ts'
 import {
   beam,
@@ -59,6 +70,9 @@ const TREAD_M = 0.36
 /** How far past square, radians, a half-column runs into its pier: enough for its narrowest. */
 const ENGAGED_IN = 0.25
 
+/** What stands in and on a temple's front gable (`Temple.sculpture`). */
+export type Sculpture = 'shields' | 'jupiter' | 'amazons' | 'angles' | 'star' | 'tuscan'
+
 /** What a roof is covered with. Catulus' Capitol had gilded bronze tiles (Pliny, NH 33.57). */
 export type Covering = 'tile' | 'gilt'
 
@@ -67,6 +81,9 @@ export const PART = {
   door: new THREE.Color('#5E4C3C'),
   dark: new THREE.Color('#6F6252'),
   gilt: new THREE.Color('#C8A45C'),
+  /** Statues of white marble, and of painted terracotta. */
+  statue: new THREE.Color('#F4F0E6'),
+  terracotta: new THREE.Color('#B98560'),
   bronze: new THREE.Color('#7E6A4E'),
   /** A bronze portrait shield, and the silver of its portrait (Pliny, NH 35.4). */
   shield: new THREE.Color('#B58A4B'),
@@ -472,6 +489,8 @@ export class Frame {
       along?: 'u' | 'v'
       pitch?: number
       tiles: THREE.Color
+      /** The wall within the gable, where it is not the gable's own colour. */
+      tympanum?: THREE.Color
       gable?: THREE.Color | null
       covering?: Covering
       seed?: number
@@ -566,7 +585,12 @@ export class Frame {
       [a1, -1],
     ] as const) {
       const t = a + inward * 0.35
-      this.tri(P(t, c0 + 0.3, z), P(t, c1 - 0.3, z), P(t, cm, z + rise - 0.25), g)
+      this.tri(
+        P(t, c0 + 0.3, z),
+        P(t, c1 - 0.3, z),
+        P(t, cm, z + rise - 0.25),
+        opts.tympanum ?? g,
+      )
       // The raking cornice: a band under each slope's end.
       for (const [cc, cz] of [
         [c0, c0 + 0.001],
@@ -941,9 +965,12 @@ export interface Temple {
    * What stood in and on its pediment: gilt `shields` on the tympanum; or `jupiter`
    * enthroned between two figures lying down, armed men standing up the slopes, a pair
    * of horses at each corner, and ornaments hung between the four middle columns (the
-   * Capitol's, on the denarii of Petillius).
+   * Capitol's, on the denarii of Petillius); the battle of the Greeks and the `amazons`
+   * in marble (Sosius's temple of Apollo); marble statues at its `angles` (the Palatine
+   * Apollo's); a gilt `star` (the deified Julius's); or `tuscan` figures of terracotta
+   * standing on its peak and corners (Ceres').
    */
-  sculpture?: 'shields' | 'jupiter'
+  sculpture?: Sculpture
   /** A precinct wall round it, across and along, metres. */
   precinct?: [number, number]
   /** A grove round it, across and along: trees inside its precinct. */
@@ -1181,6 +1208,8 @@ export function temple(
     along: 'v',
     tiles: C.roofTemple,
     gable: face,
+    // In the shadow of its cornice, so that marble figures stand out from marble.
+    tympanum: t.sculpture === 'amazons' ? face.clone().multiplyScalar(0.55) : undefined,
     covering: t.covering,
   })
   if (W && !kept(S.roof)) {
@@ -1190,7 +1219,7 @@ export function temple(
   stage(S.finish)
   if (t.quadriga) {
     // A chariot of four on the front apex, on a block over the ridge.
-    const q = t.sculpture ? 2.1 : 1.5
+    const q = t.sculpture === 'jupiter' || t.sculpture === 'shields' ? 2.1 : 1.5
     const k = q / 1.5
     F.box(-1.7 * k, 1.7 * k, ef - 4 * k, ef - 0.1, apex - 1.2 * k, apex + 0.15, face)
     quadriga(F.sub(0, ef - 2.1 * k), apex + 0.15, q, PART.bronze)
@@ -1272,7 +1301,7 @@ export function temple(
 /** A temple's sculpture (`Temple.sculpture`), its front gable from `z` to `apex`, `eu` half across. */
 function pediment(
   F: Frame,
-  kind: 'shields' | 'jupiter',
+  kind: Sculpture,
   at: {
     eu: number
     ef: number
@@ -1310,6 +1339,60 @@ function pediment(
     return
   }
   const v = ef + 0.62
+  if (kind === 'star') {
+    // Eight rays, ridged down the middle, round a boss.
+    const [h, r] = [z + rise * 0.4, rise * 0.34]
+    const at = (g: number, q: number, out: number) => [
+      Math.sin(g) * q,
+      ef + out,
+      h + Math.cos(g) * q,
+    ]
+    for (let i = 0; i < 8; i++) {
+      const g = (i / 8) * Math.PI * 2
+      const tip = at(g, i % 2 ? r * 0.78 : r, 0.12)
+      for (const s of [-1, 1]) {
+        const foot = at(g + (s * Math.PI) / 8, r * 0.3, 0.12)
+        F.tri(at(g, r * 0.2, 0.34), foot, tip, PART.gilt)
+        F.tri([0, ef + 0.4, h], at(g, r * 0.2, 0.34), foot, PART.gilt)
+      }
+    }
+    return
+  }
+  if (kind === 'angles' || kind === 'tuscan') {
+    const marble = kind === 'angles'
+    const col = marble ? PART.statue : PART.terracotta
+    const tall = marble ? 2.2 : 1.7
+    for (const s of marble ? [-1, 1] : [-1, 0, 1]) {
+      const u = s * (eu - 0.35)
+      const base = s ? z + 0.7 : apex + 0.35
+      F.box(u - 0.45, u + 0.45, ef - 0.55, ef + 0.35, s ? z - 0.1 : apex - 0.5, base, face)
+      draped(F, u, ef - 0.1, base, s ? tall : tall * 1.15, col, 'plain')
+    }
+    return
+  }
+  if (kind === 'amazons') {
+    // Minerva in the middle; Hercules, Theseus and Victory beside her; then the Amazons
+    // on their horses, a man on his knee, and the fallen in the corners. A statue's
+    // height is the room under the slope over it.
+    const col = PART.statue
+    const room = (u: number) => rise * (1 - Math.abs(u) / (eu + 0.45)) - 0.22
+    const on = (f: number) => f * eu
+    draped(F, 0, v, z, room(0) * 0.92, col, 'arms')
+    fighter(F, on(0.16), v, z, room(on(0.16)) * 0.85, -1, col, true)
+    winged(F, on(-0.115), v - 0.12, z + 0.12, room(on(-0.15)) * 0.86, col)
+    fighter(F, on(-0.25), v + 0.05, z, room(on(-0.27)) * 0.9, 1, col)
+    for (const f of [0.35, -0.43])
+      amazon(
+        F.sub(on(f), v, (-Math.sign(f) * Math.PI) / 2),
+        z,
+        room(on(Math.abs(f) + 0.02)) * 0.55,
+        col,
+      )
+    kneeling(F, on(0.51), v, z, room(on(0.53)) * 1.2, 1, col)
+    reclining(F, on(0.68), v, z, room(on(0.6)) * 1.6, -1, col)
+    reclining(F, on(-0.62), v, z, room(on(-0.54)) * 1.6, 1, col)
+    return
+  }
   seated(F, 0, v - 0.1, z, rise * 0.76, PART.gilt, 'jupiter')
   for (const s of [-1, 1] as const) {
     // Heads to the middle, where the gable is high.

@@ -286,7 +286,8 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     platform: 7,
     platformH: 3.5,
     niche: 4.15,
-    why: 'A platform "3.5 m high, 26 m wide, about 30 m long", the temple\'s stylobate 2.36 m higher, a "semicircular niche 8.3 m in diameter" in the platform\'s front round the altar on the site of the pyre, and the beaks of Actium on the rostra wall either side (P&A, Aedes Divi Iulii, pp. 286–288; Dio 51.19.2). Six close-set columns, pycnostyle (Vitruvius 3.3.2), of 1.18 m, about 10.6 m high, Ionic on the coins. Built 42–29 BCE, dedicated 18 August 29. Facing about 300°, down the Forum.',
+    sculpture: 'star',
+    why: 'A platform "3.5 m high, 26 m wide, about 30 m long", the temple\'s stylobate 2.36 m higher, a "semicircular niche 8.3 m in diameter" in the platform\'s front round the altar on the site of the pyre, and the beaks of Actium on the rostra wall either side (P&A, Aedes Divi Iulii, pp. 286–288; Dio 51.19.2). Six close-set columns, pycnostyle (Vitruvius 3.3.2), of 1.18 m, about 10.6 m high, Ionic on the coins, which put a star in the gable (RRC 540/2, 36 BCE). Built 42–29 BCE, dedicated 18 August 29. Facing about 300°, down the Forum.',
   },
   'aedes-concordiae': {
     model: 'temple',

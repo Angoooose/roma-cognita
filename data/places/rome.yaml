@@ -984,11 +984,26 @@
         reprPoint: [12.486002692409345, 41.89203977508744]
       supports: [location]
     - { source: osm-rome, locator: way/131451819 }
+    - source: wulfing-coins
+      locator: 'no. 744 (RRC 540/2)'
+      url: https://johnmaxwulfing.wustl.edu/wc-1226
+      quote: >-
+        on architrave, DIVO·IVL; within pediment, star
+      supports: []
+    - source: anu-classics-museum
+      locator: 'Denarius of Octavian'
+      url: https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/denarius-octavian-198510
+      quote: >-
+        signifying Julius Caesar’s transition to the home of the gods
+      supports: []
   confidence: certain
   review: draft
   note: >-
     Authorised by the triumvirs in 42 BCE on the spot where Caesar's body was
     burned, and dedicated on 18 August 29 BCE. The outline is its surviving core.
+    The star in its gable is on Octavian's denarii of 36 BCE, struck while it was being
+    built; they show four columns, not the six of the temple itself, so they are no exact
+    portrait of it.
 
 # --- the Forum and the Palatine, further ---------------------------------------
 
@@ -1470,6 +1485,19 @@
         reprPoint: [12.485661118399905, 41.888779101709815]
       supports: [location]
     - { source: osm-rome, locator: way/132881964 }
+    - source: pliny-nh
+      locator: '36.13'
+      url: https://topostext.org/work/153
+      quote: >-
+        At Rome there are statues by them on the angles of the pediment of the temple of
+        Apollo on the Palatine
+      supports: []
+    - source: propertius
+      locator: '2.31.11'
+      url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+      quote: >-
+        Right on the top were two chariots of the Sun
+      supports: []
   confidence: probable
   review: draft
   note: >-
@@ -1477,7 +1505,11 @@
     by lightning and dedicated on 9 October 28 BCE. The outline is of the
     Augustan concrete podium facing south-west, which Platner & Ashby, weighing
     three proposed sites, think on the whole the most satisfactory
-    identification.
+    identification. At the angles of its gable stood statues by Bupalus and Athenis of
+    Chios, old Greek work in white marble of Paros (Pliny 36.13–14). Their subjects are not
+    recorded: the draped women drawn there are a guess. On the roof was the chariot of the
+    Sun, one in Platner & Ashby's reading of Propertius and two in A. S. Kline's; one is
+    drawn.
 
 - id: domus-liviae
   kind: house
@@ -2040,6 +2072,20 @@
       quote: >-
         The day of dedication of the temple in the Augustan period was 23rd September
       supports: [to]
+    - source: centrale-montemartini
+      locator: 'The Temple of Apollo Sosiano'
+      url: https://www.centralemontemartini.org/en/node/3315
+      quote: >-
+        showing the battle between the Greeks, including Herakles and Theseus, and the
+        Amazons, in the presence of Athena and Nike
+      supports: []
+    - source: di-mauro-2002
+      locator: 'Interpretazione delle sculture frontonali'
+      url: https://bta.it/txt/a0/03/bta00301.html
+      quote: >-
+        agli estremi del frontone sorgevano i due caduti, i soli in grado di riempire gli
+        angoli, seguiti internamente dalle Amazzoni
+      supports: []
   confidence: probable
   review: draft
   note: >-
@@ -2053,6 +2099,10 @@
     Augustus, after the window (Digital Augustan Rome). So until 35 BCE the model
     shows the Republican temple, of four columns, on a podium 21.45 m wide, 25.05 m
     long and 7.10 m high (Vitti 2010), and from 34 the new one rising. It faced south.
+    The marbles of its gable, Greek work of the 5th century BCE brought to Rome, survive
+    in pieces in the Centrale Montemartini: Greeks and Amazons fighting before Minerva.
+    They are drawn in the order Eugenio La Rocca gave them; German Hafner doubted it (Di
+    Mauro 2002).
 
 - id: emporium
   kind: warehouse
@@ -5020,6 +5070,13 @@
         the temple of Ceres
       supports: [condition]
     - { source: pleiades, locator: places/581361483 }
+    - source: vitruvius
+      locator: '3.3.5'
+      url: https://www.gutenberg.org/files/20239/20239-h/20239-h.htm
+      quote: >-
+        their pediments are adorned in the Tuscan fashion with statues of terra-cotta or
+        gilt bronze: for example, near the Circus Maximus, the temple of Ceres
+      supports: []
   confidence: probable
   review: draft
   note: >-
@@ -5027,7 +5084,9 @@
     (Beloch, in Platner & Ashby, put it in the 4th century BCE); "burned down in 31
     B.C., restored by Augustus, and dedicated by Tiberius in 17 A.D." Placed
     "perhaps near the junction of the modern Vicolo di S. Sabina and Via S. Maria in
-    Cosmedin" (Platner & Ashby): approximate.
+    Cosmedin" (Platner & Ashby): approximate. Vitruvius names it for the statues of
+    terracotta or gilt bronze on its gable (3.3.5), but not whom they showed or how many
+    they were: the three drawn, in terracotta, are a guess.
 
 - id: aedes-iunonis-reginae-aventinensis
   kind: temple

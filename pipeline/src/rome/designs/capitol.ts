@@ -268,10 +268,11 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     podium: 4.7,
     stairs: 'front',
     quadriga: true,
+    sculpture: 'angles',
     // The altar with Myron's four oxen before the steps (Propertius 2.31.5–8).
     altar: 8,
     forecourt: { w: 70, l: 30, h: 7.5, order: 'doric', colour: '#D9C38A' },
-    why: "Begun in 36 BCE on ground of Octavian's house struck by lightning, dedicated on 9 October 28 (Dio 49.15.5, 53.1.3): of solid Luna marble, hexastyle Corinthian with half-columns down the cella, a podium of about 21 by 39 m and 4.7 m high (Lugli, in Quenemoen, AJA 2006, p. 234), columns of almost 15 m and about 26 m overall (Zink, JRA 25, 2012), facing south-west over the Circus as its excavators all found it; the chariot of the Sun on its roof (Propertius 2.31.11). Before it the terrace of the portico of the Danaids, columns of yellow Numidian marble (Propertius 2.31.3–4), whose form and depth are debated: drawn as a single colonnade round a court about 70 by 30 m.",
+    why: "Begun in 36 BCE on ground of Octavian's house struck by lightning, dedicated on 9 October 28 (Dio 49.15.5, 53.1.3): of solid Luna marble, hexastyle Corinthian with half-columns down the cella, a podium of about 21 by 39 m and 4.7 m high (Lugli, in Quenemoen, AJA 2006, p. 234), columns of almost 15 m and about 26 m overall (Zink, JRA 25, 2012), facing south-west over the Circus as its excavators all found it; the chariot of the Sun on its roof (Propertius 2.31.11), and at the angles of its gable marble statues by Bupalus and Athenis of Chios (Pliny 36.13), drawn as draped women, their subjects unknown. Before it the terrace of the portico of the Danaids, columns of yellow Numidian marble (Propertius 2.31.3–4), whose form and depth are debated: drawn as a single colonnade round a court about 70 by 30 m.",
   },
   'domus-liviae': {
     model: 'domus',
