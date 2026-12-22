@@ -30,13 +30,30 @@ it('is out of reach everywhere without lanes', () => {
   expect([...laneField([]).data]).toEqual([255])
 })
 
-it('wears no lane where no house stands by it', () => {
-  const lane = [
-    [0, 0],
-    [200, 0],
-  ]
-  const kept = builtLanes([lane], [[20, 6]])
-  expect(kept).toHaveLength(1)
-  expect(Math.max(...kept[0].map((p) => p[0]))).toBeLessThan(50)
-  expect(builtLanes([lane], [])).toEqual([])
+/** Houses along the north side of a lane that runs east from the origin, from x0 to x1. */
+const row = (x0: number, x1: number): [number[], number[]] => [
+  [x0, 4],
+  [x1, 4],
+]
+const lane = [
+  [0, 0],
+  [200, 0],
+]
+const ends = (l: number[][]) => [l[0][0], l[l.length - 1][0]]
+
+it('stops a lane at its last house, not out in the open', () => {
+  const [run, ...rest] = builtLanes([lane], [row(0, 60)])
+  expect(rest).toHaveLength(0)
+  expect(ends(run)[0]).toBe(0)
+  expect(ends(run)[1]).toBeGreaterThanOrEqual(60)
+  expect(ends(run)[1]).toBeLessThan(74)
+})
+
+it('carries it past a yard between two houses, but not over a market', () => {
+  expect(builtLanes([lane], [row(0, 60), row(78, 200)])).toHaveLength(1)
+  expect(builtLanes([lane], [row(0, 60), row(130, 200)])).toHaveLength(2)
+})
+
+it('wears none where nothing is built', () => {
+  expect(builtLanes([lane], [])).toHaveLength(0)
 })

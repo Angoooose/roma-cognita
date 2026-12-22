@@ -306,6 +306,10 @@ export class Builder {
   get tops() {
     return this.topsOf.done()
   }
+  /** How many numbers the tops hold so far. */
+  get topped() {
+    return this.topsOf.n
+  }
 
   /**
    * One triangle; points are [x, y, z above base], and the normal is its own. `base`

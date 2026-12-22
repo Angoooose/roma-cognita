@@ -17,34 +17,58 @@ export interface LaneField {
 export const LANE_TEXEL_M = 2
 export const LANE_CLAMP_M = 12
 
-/** How near a lane its houses stand, about, metres: the side of the squares they are counted in. */
-const BESIDE_M = 12
+/** How near its middle a lane's houses stand, about, metres: the side of the squares they are counted in. */
+const BESIDE_M = 4
+/** The longest gap between the houses along a lane it is still worn across, metres. */
+const GAP_M = 24
+/** How far apart it is looked for whether a lane has houses, metres. */
+const STEP_M = 3
 
 /**
  * The stretches of the lanes with houses beside them: none are worn across a market or
  * another open ground, where the city's plan has lanes but nothing is built on them.
- * `houses` are points round their walls, plane metres.
+ * `houses` are their walls, each side from one corner to the next, plane metres.
  */
-export function builtLanes(lanes: number[][][], houses: Iterable<number[]>): number[][][] {
+export function builtLanes(
+  lanes: number[][][],
+  houses: Iterable<[number[], number[]]>,
+): number[][][] {
   const cell = (v: number) => Math.floor(v / BESIDE_M)
-  const built = new Set<string>()
-  for (const [x, y] of houses)
-    for (let i = -1; i <= 1; i++)
-      for (let j = -1; j <= 1; j++) built.add(`${cell(x) + i},${cell(y) + j}`)
+  const key = (x: number, y: number) => x * 2 ** 24 + y
+  const built = new Set<number>()
+  for (const [a, b] of houses) {
+    const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / BESIDE_M))
+    for (let s = 0; s <= n; s++) {
+      const [x, y] = [0, 1].map((c) => cell(a[c] + ((b[c] - a[c]) * s) / n))
+      for (let i = -1; i <= 1; i++)
+        for (let j = -1; j <= 1; j++) built.add(key(x + i, y + j))
+    }
+  }
   const out: number[][][] = []
   for (const l of lanes) {
     let run: number[][] = []
+    // The points since the last with a house by it, and how far they reach.
+    let gap: number[][] = []
+    let reach = 0
     const end = () => {
       if (run.length > 1) out.push(run)
       run = []
+      gap = []
+      reach = 0
     }
     for (let k = 0; k + 1 < l.length; k++) {
       const [a, b] = [l[k], l[k + 1]]
-      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6))
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+      const n = Math.max(1, Math.ceil(L / STEP_M))
       for (let s = k ? 1 : 0; s <= n; s++) {
         const p = [a[0] + ((b[0] - a[0]) * s) / n, a[1] + ((b[1] - a[1]) * s) / n]
-        if (built.has(`${cell(p[0])},${cell(p[1])}`)) run.push(p)
-        else end()
+        reach += L / n
+        if (built.has(key(cell(p[0]), cell(p[1])))) {
+          if (run.length && reach > GAP_M) end()
+          run.push(...gap, p)
+          gap = []
+          reach = 0
+        } else if (run.length) gap.push(p)
       }
     }
     end()

@@ -19,6 +19,7 @@ import {
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
 import { LEVEL } from './evidence.ts'
+import { type Footprints, footprints } from './footprints.ts'
 import { mulberry32 } from './random.ts'
 import { builtLanes, laneField, type LaneField } from './lanes.ts'
 import { type Capitals, gather } from './capitals.ts'
@@ -52,6 +53,8 @@ export interface BuiltModel {
   tiles: MeshTile[]
   /** What overshadows its neighbours, for the shading (Builder `tops`). */
   tops: Float64Array
+  /** The ground its known buildings stand on (footprints.ts). */
+  footprints: Footprints
   /** Where the mesh's local coordinates are centred, plane metres. */
   origin: [number, number]
   /** The model's extent, plane metres: x0, y0, x1, y1. */
@@ -108,6 +111,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // A building refaced or rebuilt within its years is built once for each stone and
   // each form of its design, each standing for its own years; each span of works or
   // fire within them as itself (`raise`).
+  const known: { id: string; start: number; end: number }[] = []
   for (const m of meta.monuments as Monument[]) {
     const stones = stonesOf(m.stone)
     const cuts = [
@@ -120,6 +124,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       .filter((y) => y >= m.years[0] && y <= m.years[1])
       .sort((a, c) => a - c)
     const start = b.mark()
+    const top = b.topped
     cuts.forEach((from, i) => {
       const to = Math.min(m.years[1], (cuts[i + 1] ?? ALWAYS[1] + 1) - 1)
       const stone = stones.filter((s) => s.from <= from).pop()!
@@ -141,6 +146,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       })
     })
     b.mergeForms(start)
+    known.push({ id: m.id, start: top, end: b.topped })
   }
   b.dates = ALWAYS
   b.blocks = null
@@ -355,8 +361,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   if (meta.furniture) street.furniture(meta.furniture)
   const shade = (c: THREE.Color, k: number, r: () => number) =>
     c.clone().multiplyScalar(1 - k + r() * k * 2)
-  /** Points round the walls of its buildings. */
-  const houses: Pt[] = []
+  /** The walls of its buildings, corner to corner. */
+  const houses: [Pt, Pt][] = []
   for (let i = 0; i < nF; i++) {
     const v = f.subarray(i * FABRIC_STRIDE, (i + 1) * FABRIC_STRIDE)
     const q: Pt[] = [0, 2, 4, 6].map((k) => [v[k], v[k + 1]])
@@ -392,10 +398,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     // The lot's kind and its building's seed for its doors and windows, for the shader.
     // A lean-to's front is inside, and has no shops.
     const look = roof === ROOF.lean && kind === LOT.flats ? LOT.back : kind
-    q.forEach((p, k) => {
-      const c = q[(k + 1) % 4]
-      houses.push(p, [(p[0] + c[0]) / 2, (p[1] + c[1]) / 2])
-    })
+    q.forEach((p, k) => houses.push([p, q[(k + 1) % 4]]))
     b.look = look + Math.floor(tone * 900) / 1000
     if (kind === LOT.walk) {
       b.walk(q, h, ground, wall, tiles, STONE.stucco.face)
@@ -477,10 +480,12 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     bounds[2] = Math.max(bounds[2], x + R)
     bounds[3] = Math.max(bounds[3], y + R)
   }
+  const tops = b.tops
   return {
     mesh,
     tiles,
-    tops: b.tops,
+    tops,
+    footprints: footprints(known, tops),
     origin: [ox, oy],
     extent,
     bounds,

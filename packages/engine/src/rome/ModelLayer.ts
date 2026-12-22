@@ -69,6 +69,7 @@ import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.t
 import type { BuiltModel } from './buildModel.ts'
 import { passingIn, runIn } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown } from './fields.ts'
+import { finder } from './footprints.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
 import { OCC_BLUR, OCC_CELL_M } from './occlusionGrid.ts'
 import type { OcclusionJob, OcclusionResult } from './occlusionWorker.ts'
@@ -324,6 +325,8 @@ export class ModelLayer {
   private waterLevel = 0
   private occlusion: Occlusion | null = null
   private ground: ((x: number, y: number) => number) | null = null
+  /** Finds which known building stands at a point in a year (footprints.ts). */
+  private known: ReturnType<typeof finder> | null = null
   /** Called when a year's buildings have been shaded: what stands where has changed. */
   onShaded?: () => void
   private occlusionTimer = 0
@@ -338,6 +341,9 @@ export class ModelLayer {
   private portraitScene = new THREE.Scene()
   private portraitCamera = new THREE.OrthographicCamera()
   private viewProjection = new THREE.Matrix4()
+  /** The shadow map's two sides, as the sun sees them (`fit`). */
+  private sunAcross = new THREE.Vector3()
+  private sunAlong = new THREE.Vector3()
   /** The buildings, trees and walls: the mesh `release` lets go of the data of. */
   private buildings: THREE.BufferGeometry | null = null
   /**
@@ -415,6 +421,7 @@ export class ModelLayer {
     this.buildCapitals(built.capitals, this.occlusion, [ox, oy])
     this.buildTrees(built.trees, this.occlusion, [ox, oy])
     setLanes(built.lanes)
+    this.known = finder(built.footprints)
     const shut = this.occlusion
     setShut(shut.tex, shut.origin.value, shut.size.value)
 
@@ -928,6 +935,16 @@ export class ModelLayer {
     return (this.ground(x, y) + top) * terrainUniforms.verticalExaggeration.value
   }
 
+  /** The id of the known building drawn at a plane point in `year`, if one is. */
+  buildingAt(x: number, y: number, year: number) {
+    return this.known?.at(x, y, year) ?? null
+  }
+
+  /** Whether a known building is drawn at a plane point in `year`; undefined if it is not in the model. */
+  drawnAt(id: string, x: number, y: number, year: number) {
+    return this.known?.covers(id, x, y, year)
+  }
+
   /** Whether anything stands over its ground at a point. */
   standsAt(x: number, y: number) {
     return (this.occlusion?.topNear(x, y, 0) ?? 0) > 2
@@ -993,8 +1010,17 @@ export class ModelLayer {
     cam.updateProjectionMatrix()
     // As far as a few of its texels, so a doorstep keeps its shadow close in.
     sun.shadow.normalBias = Math.min(0.6, half / 1000)
-    sun.target.position.set(target.x, target.y, 0)
-    sun.position.set(target.x + SUN.x * 3000, target.y + SUN.y * 3000, SUN.z * 3000)
+    // Moved by whole texels only, across the sun's rays: by less, every shadow's edge
+    // would crawl as the map is dragged.
+    const texel = (2 * half) / sun.shadow.mapSize.x
+    const across = this.sunAcross.crossVectors(cam.up, SUN).normalize()
+    const along = this.sunAlong.crossVectors(SUN, across)
+    const at = sun.target.position.set(target.x, target.y, 0)
+    for (const axis of [across, along]) {
+      const d = at.dot(axis)
+      at.addScaledVector(axis, Math.round(d / texel) * texel - d)
+    }
+    sun.position.copy(at).addScaledVector(SUN, 3000)
     sun.target.updateMatrixWorld()
   }
 

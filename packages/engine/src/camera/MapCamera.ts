@@ -192,11 +192,15 @@ export class MapCamera {
   /** The ray from the eye through a client position, in world space. */
   rayAt(clientX: number, clientY: number): THREE.Ray {
     const r = this.el.getBoundingClientRect()
-    this.ndc.set(
+    return this.rayThrough(
       ((clientX - r.left) / r.width) * 2 - 1,
       -((clientY - r.top) / r.height) * 2 + 1,
     )
-    this.raycaster.setFromCamera(this.ndc, this.camera)
+  }
+
+  /** The eye's ray through a point of the view, each way from -1 to 1. */
+  rayThrough(x: number, y: number): THREE.Ray {
+    this.raycaster.setFromCamera(this.ndc.set(x, y), this.camera)
     return this.raycaster.ray.clone()
   }
 

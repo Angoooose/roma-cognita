@@ -11,6 +11,7 @@ import {
   mix,
   positionGeometry,
   select,
+  smoothstep,
   uniform,
   uv,
   vec3,
@@ -127,6 +128,8 @@ const TIER_MPP = [Infinity, 3000, 1500, 800, 400, 1.5]
 const PLAN_NAMES_MPP = 6
 /** Seats name their kingdom from the regional view in; further out the colours do. */
 const SEAT_MPP = 1700
+/** How much nearer the eye another building is, metres, to hide the one behind it. */
+const HIDDEN_M = 3
 /** Name size, em in CSS px, by prominence. EB Garamond's x-height is small. */
 const TIER_EM = [0, 18, 16.5, 16, 15, 14]
 /** Capitals are set in Cinzel, whose lowercase are small capitals, lightly tracked. */
@@ -151,6 +154,12 @@ const MARKER = { dot: 0, capital: 1, seat: 2, caput: 3, none: 4 } as const
 const FADE_MS = 220
 /** How much of its strength a name loses while its building is shown as plaster. */
 const PALED_NAME = 0.75
+/**
+ * The shade behind a monument's name: how dark, and how far past the letters it fades
+ * out, px. A name lies on pale paving and dark roofs alike, and at its size the font's
+ * field holds no halo wide enough to set it off.
+ */
+const SHADE = { dark: 0.36, fade: 13 }
 /** Gap between a marker and its name, px. */
 const GAP = 4
 
@@ -213,12 +222,14 @@ export class PlaceLayer {
   private items = new Map<string, Item>()
   private last = { mpp: 0, pitch: -1, heading: NaN, w: 0, h: 0, year: NaN }
   private meshes: {
+    shade?: THREE.Mesh
     markers?: THREE.Mesh
     text?: THREE.Mesh
     title?: THREE.Mesh
     plan?: THREE.Mesh
   } = {}
   private materials: {
+    shade?: THREE.Material
     markers?: THREE.Material
     text?: THREE.Material
     title?: THREE.Material
@@ -234,6 +245,13 @@ export class PlaceLayer {
    * place; Rome's map lifts its monuments to their roofs while the model stands.
    */
   anchorOf: (p: PlaceRecord) => Anchor = (p) => ({ ground: p.z ?? 0, lift: 0 })
+  /**
+   * The building drawn at a point of the view, each way from -1 to 1, by its id, null for
+   * a generated one, and how far it is from the eye, where Rome's model stands: a name
+   * keeps off the roofs of other known ones, and off any that hides its own.
+   */
+  seenAt: (x: number, y: number) => { id: string | null; away: number } | null = () => null
+
   /** How a place's form is known in a year, where Rome's plan says (evidence.ts). */
   formOf: (id: string, year: number) => Evidence | undefined = () => undefined
 
@@ -277,6 +295,7 @@ export class PlaceLayer {
     )
     this.text = text
     this.title = title
+    this.materials.shade = shadeMaterial()
     this.materials.markers = markerMaterial()
     this.materials.text = textMaterial(text.font, text.atlas, 0.05, 0.62)
     // Cinzel's hairlines are finer than Garamond's: more gain, and a stronger glow so a
@@ -553,7 +572,17 @@ export class PlaceLayer {
     const landOf = (it: Item, side: string) => it.place.land?.[side]?.[li] ?? 1
     const onLand = (it: Item, order: string[]) =>
       [...order].sort((a, b) => Number(landOf(it, a) < 0.5) - Number(landOf(it, b) < 0.5))
-    /** First side, in order, where a w×h box beside the marker is free; its lower-left offset. */
+    /** What is drawn at a screen point, CSS px, y up. */
+    const seen = (x: number, y: number) => this.seenAt((x / w) * 2 - 1, (y / h) * 2 - 1)
+    /** How much of a monument's name would lie on the picture of another. */
+    const onOthers = (b: Box, it: Item) =>
+      it.place.within
+        ? [0.15, 0.5, 0.85].filter((t) => {
+            const s = seen(b[0] + (b[2] - b[0]) * t, (b[1] + b[3]) / 2)
+            return s?.id && s.id !== it.place.id
+          }).length
+        : 0
+    /** The first side, in order, clearest of other monuments, where a w×h box beside the marker is free; its lower-left offset. */
     const beside = (
       it: Item,
       sx: number,
@@ -571,23 +600,31 @@ export class PlaceLayer {
         n: [-w / 2, off],
         s: [-w / 2, -off - h],
       }
+      let best: { box: Box; at: [number, number]; side: string } | null = null
+      let least = Infinity
       for (const side of order) {
         const [ox, oy] = sides[side]
-        const b: Box = [sx + ox - 1, sy + oy - 2, sx + ox + w + 1, sy + oy + h + 2]
-        if (free(b, it)) {
-          placed.push(b)
-          return { at: [ox, oy] as [number, number], side }
-        }
+        const box: Box = [sx + ox - 1, sy + oy - 2, sx + ox + w + 1, sy + oy + h + 2]
+        if (!free(box, it)) continue
+        const n = onOthers(box, it)
+        if (n >= least) continue
+        ;[least, best] = [n, { box, at: [ox, oy], side }]
+        if (!n) break
       }
-      return null
+      if (best) placed.push(best.box)
+      return best
     }
     const v = new THREE.Vector3()
     const next = new Map<string, Item>()
     for (const it of this.candidates(year, mpp)) {
-      this.at(it, v).project(camera)
+      const away = this.at(it, v).distanceTo(camera.position)
+      v.project(camera)
       if (v.z > 1) continue
       const sx = ((v.x + 1) / 2) * w
       const sy = ((v.y + 1) / 2) * h
+      // Hidden behind another building, its name would seem to be that one's.
+      const front = it.place.within ? seen(sx, sy) : null
+      if (front && front.id !== it.place.id && front.away < away - HIDDEN_M) continue
       const m = it.markerPx / 2 + 1
       const marker: Box = [sx - m, sy - m, sx + m, sy + m]
       if (!free(marker, it)) continue
@@ -647,6 +684,7 @@ export class PlaceLayer {
   private ranges = new Map<
     string,
     {
+      shade: [number, number]
       markers: [number, number]
       text: [number, number]
       title: [number, number]
@@ -655,6 +693,7 @@ export class PlaceLayer {
   >()
 
   private rebuild() {
+    const shade = new Quads()
     const markers = new Quads()
     const text = new Quads()
     const title = new Quads()
@@ -662,13 +701,29 @@ export class PlaceLayer {
     this.ranges.clear()
     for (const it of this.items.values()) {
       const { x, y } = it.place
-      for (const q of [markers, text, title, plan]) q.at = it.anchor
+      for (const q of [shade, markers, text, title, plan]) q.at = it.anchor
       const r = {
+        shade: [0, 0] as [number, number],
         markers: [0, 0] as [number, number],
         text: [0, 0] as [number, number],
         title: [0, 0] as [number, number],
         plan: [0, 0] as [number, number],
       }
+      r.shade[0] = shade.count
+      if (it.nameAt && it.nameFace === 'plan') {
+        const [ox, oy] = it.nameAt
+        // The quad reaches a fade past the name's box; its uv are pixels from its middle.
+        const [hw, hh] = [this.nameWidth(it) / 2 + SHADE.fade, it.em * 0.36 + SHADE.fade]
+        const [mx, my] = [ox + this.nameWidth(it) / 2, oy + it.em * 0.36]
+        shade.quad(
+          x,
+          y,
+          [mx - hw, my - hh, mx + hw, my + hh],
+          [-hw, -hh, hw, hh],
+          [hw, hh, 0, 0],
+        )
+      }
+      r.shade[1] = shade.count
       r.markers[0] = markers.count
       // The quad covers the mark and its outer ring; the shader draws in pixels from
       // the offset, and reads the mark's radius from uv.x.
@@ -709,6 +764,7 @@ export class PlaceLayer {
       r.plan[1] = plan.count
       this.ranges.set(it.key, r)
     }
+    this.meshes.shade = shade.into(this.meshes.shade, this.materials.shade!, this.group, 11)
     this.meshes.markers = markers.into(
       this.meshes.markers,
       this.materials.markers!,
@@ -722,7 +778,7 @@ export class PlaceLayer {
   }
 
   private writeAlpha() {
-    for (const k of ['markers', 'text', 'title', 'plan'] as const) {
+    for (const k of ['shade', 'markers', 'text', 'title', 'plan'] as const) {
       const mesh = this.meshes[k]
       if (!mesh) continue
       const attr = mesh.geometry.getAttribute('alpha') as THREE.BufferAttribute
@@ -871,6 +927,20 @@ function screenAnchored(mat: THREE.MeshBasicNodeMaterial) {
   mat.depthTest = false
   mat.depthWrite = false
   mat.side = THREE.DoubleSide
+}
+
+/** The soft shade behind a monument's name (`SHADE`). */
+function shadeMaterial() {
+  const mat = new THREE.MeshBasicNodeMaterial()
+  screenAnchored(mat)
+  const out = max(abs(uv()).sub(attribute('data', 'vec4').xy.sub(SHADE.fade)), 0)
+  mat.colorNode = vec3(NAME_HALO.r, NAME_HALO.g, NAME_HALO.b)
+  mat.opacityNode = float(1)
+    .sub(smoothstep(0, SHADE.fade, length(out)))
+    .mul(SHADE.dark)
+    .mul(attribute('alpha', 'float'))
+    .mul(placeUniforms.enabled)
+  return mat
 }
 
 function markerMaterial() {

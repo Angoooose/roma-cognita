@@ -21,6 +21,10 @@ import { entries, frame, hitFor, type MapRef } from './find.ts'
 
 /** The screen's right in the world, reused each frame. */
 const SCREEN_RIGHT = new THREE.Vector3()
+/** Higher than anything in the model of Rome stands over the sea, metres. */
+const MODEL_TOP_M = 140
+/** How finely what is drawn behind a name is looked for, metres (`met`). */
+const LABEL_STEP_M = 1.5
 
 export interface RomeMapOptions {
   camera: CameraState
@@ -100,11 +104,21 @@ export class RomeMap {
     const anchorOf = map.places.anchorOf
     map.places.anchorOf = (p) => {
       if (p.within !== 'roma') return anchorOf(p)
+      // Its own roof's, not a taller neighbour's: by where it is drawn, or its outline.
       const own =
-        map.plan.covers(p.id, p.x, p.y) === undefined
-          ? undefined
-          : (x: number, y: number) => !!map.plan.covers(p.id, x, y)
+        map.model.drawnAt(p.id, p.x, p.y, map.year) !== undefined
+          ? (x: number, y: number) => !!map.model.drawnAt(p.id, x, y, map.year)
+          : map.plan.covers(p.id, p.x, p.y) === undefined
+            ? undefined
+            : (x: number, y: number) => !!map.plan.covers(p.id, x, y)
       return map.model.anchor(p.x, p.y, own) || anchorOf(p)
+    }
+    map.places.seenAt = (x, y) => {
+      if (!map.modelShown) return null
+      const at = map.met(map.view.rayThrough(x, y), LABEL_STEP_M)
+      if (!at || !map.model.standsAt(at.x, at.y)) return null
+      const id = map.model.buildingAt(at.x, at.y, map.year)
+      return { id, away: at.distanceTo(map.view.camera.position) }
     }
     // The city from overhead, for the map further out (rome/portrait.ts), drawn again
     // for each year's buildings.
@@ -367,7 +381,10 @@ export class RomeMap {
     // the eye's ray meets, so a tall temple is found before the building behind it.
     const at =
       this.view.metresPerPixel < PLAN_MPP ? (this.struck(clientX, clientY) ?? p) : null
-    const monument = at ? this.plan.pick(at.x, at.y, this.year) : null
+    // What is drawn there, and otherwise whose surveyed ground it is.
+    const drawn =
+      at && this.modelShown ? this.model.buildingAt(at.x, at.y, this.year) : null
+    const monument = drawn ?? (at ? this.plan.pick(at.x, at.y, this.year) : null)
     const hit = monument ? this.places.hitFor(monument, this.year) : null
     if (hit) return { place: hit }
     // In the model of Rome the ground is the city's, not a territory to be opened, and
@@ -384,11 +401,19 @@ export class RomeMap {
    */
   private struck(clientX: number, clientY: number) {
     if (!this.modelShown) return null
-    const ray = this.view.rayAt(clientX, clientY)
-    const far = this.view.camera.position.z / Math.max(0.05, -ray.direction.z) + 50
-    const step = Math.max(0.5, far / 3000)
+    return this.met(this.view.rayAt(clientX, clientY), 0.5)
+  }
+
+  /** Where a ray from the eye first meets the model, looked for every `step` metres at the least. */
+  private met(ray: THREE.Ray, step: number) {
+    const down = Math.max(0.05, -ray.direction.z)
+    const far = this.view.camera.position.z / down + 50
     const q = new THREE.Vector3()
-    for (let t = 0; t < far; t += step) {
+    // Nothing of the city stands higher than this, so it is met no sooner.
+    const highest = MODEL_TOP_M * terrainUniforms.verticalExaggeration.value
+    const near = Math.max(0, (this.view.camera.position.z - highest) / down)
+    step = Math.max(step, (far - near) / 3000)
+    for (let t = near; t < far; t += step) {
       ray.at(t, q)
       const top = this.model.surfaceAt(q.x, q.y)
       if (top !== null && q.z <= top) return q

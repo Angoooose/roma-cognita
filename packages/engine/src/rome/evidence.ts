@@ -6,8 +6,10 @@ import type * as THREE from 'three/webgpu'
  * shows one kind alone: it keeps its colours, and everything else turns to plaster, as
  * an architect's model is. The legend asks for it (`RomeMap.showEvidence`).
  *
- * - `known`: it stood, and its plan is known from remains, texts, coins or the Marble Plan.
- * - `guessed`: it stood, but no source gives its form (pipeline designs.ts `guessed`), or,
+ * - `known`: it stood, and remains, texts, coins or the Marble Plan show its plan and
+ *   something of what rose on it.
+ * - `guessed`: it stood, but no source gives its form, or no more than its foundations
+ *   are known (pipeline designs.ts `guessed`), or,
  *   for a street, its line; and the recorded gardens, whose planting is inferred.
  * - `generated`: no record of it. It is laid out to fit what is known of the city.
  */

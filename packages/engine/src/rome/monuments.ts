@@ -134,6 +134,7 @@ function rising(F: Frame, d: Design, w: number, l: number, build: Build<never>) 
     F,
     {
       ground: [-w / 2 - 2, w / 2 + 2, -l / 2 - 2, l / 2 + 9.3],
+      overWater: d.model === 'bridge',
       footings: [
         [-w / 2, w / 2, -l / 2, -l / 2 + 1.4],
         [-w / 2, w / 2, l / 2 - 1.4, l / 2],
@@ -4016,7 +4017,8 @@ const square: Build<Design & { paving?: 'earth' | 'tufa' | 'travertine' }> = (
   // Trodden earth as the walled city's ground is (rome/shading.ts `EARTH`).
   const col =
     d.paving === 'tufa' ? C.tufa : d.paving === 'travertine' ? C.travertine : TRODDEN
-  F.box(-w / 2, w / 2, -l / 2, l / 2, -0.3, 0.12, col)
+  // Down to the ground below it, where that falls away under its edge.
+  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.12, col)
 }
 
 /**
