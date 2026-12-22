@@ -76,6 +76,8 @@ interface Placing {
    * `ramp` this long, kept open, where the chariots came in (model.ts).
    */
   arena?: { half: number; depth: number; bank: number; ramp: number }
+  /** The monument it stands on, by id: at its level, on no site of its own (an arch over a precinct's road). */
+  on?: string
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
   approach?: number
   /** How much of it stands while it is being built, as a share of its height. */
@@ -118,6 +120,8 @@ export interface TempleDesign {
   apse?: boolean
   covering?: 'tile' | 'gilt'
   quadriga?: boolean
+  /** What stood in and on its pediment (the engine's `Temple.sculpture`). */
+  sculpture?: 'shields' | 'jupiter'
   precinct?: [number, number]
   grove?: [number, number]
   terrace?: [number, number, number, number, number]

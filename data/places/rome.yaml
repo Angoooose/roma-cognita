@@ -1604,6 +1604,20 @@
         character of the work, were but half finished, or at any rate Caesar pretended
         this was the case
       supports: [condition]
+    - source: grueber-1910
+      locator: 'vol. 1, p. 571, no. 4217'
+      url: https://archive.org/details/cu31924080136231
+      quote: >-
+        the pediment is decorated with demi-horses at the sides, and a demi-horseman
+        at the apex
+      supports: []
+    - source: grueber-1910
+      locator: 'vol. 1, p. 572, no. 4220'
+      url: https://archive.org/details/cu31924080136231
+      quote: >-
+        in the tympanum is a seated figure of Jupiter between two other figures, re-
+        clining (?)
+      supports: []
     - { source: cassius-dio, locator: '43.14.6' }
   confidence: certain
   review: draft
@@ -1623,7 +1637,9 @@
     pretended this was the case" (Dio 37.44.1–2). So it is shown being finished to 62,
     the last year a source puts work on it; when the work ended is not recorded. In 46
     the Senate voted Caesar's name onto it in place of Catulus's, as having completed
-    it (Dio 43.14.6), which was never carried out and dates no work. Whether the
+    it (Dio 43.14.6), which was never carried out and dates no work. The sculpture on the new temple's
+    gable, and the ornaments hung between its columns, follow the coins of Petillius
+    Capitolinus of about 43 BCE. Whether the
     temple filled the whole 53 by 62 m platform, as drawn, or stood on part of it, is
     disputed (Arata 2010; Kaderka and Tucci 2021); the 74 m length of some plans takes
     in a wall behind it that others give to the precinct. Parts of the podium survive
@@ -6488,6 +6504,41 @@
 
 # --- the Capitol and the Palatine, further --------------------------------------
 
+- id: fornix-scipionis
+  kind: arch
+  within: roma
+  location: [12.482446, 41.891831]
+  names:
+    - { text: Fornix Scipionis, lang: la, preferred: true }
+    - { text: Arch of Scipio, lang: en }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: livy
+      locator: '37.3'
+      url: https://www.gutenberg.org/cache/epub/44318/pg44318.txt
+      quote: >-
+        Publius Cornelius Scipio Africanus, before he left the city, erected an arch on
+        the Capitol, facing the road by which we ascend to it, with seven gilded statues
+        and two horses, and placed two marble cisterns in the front of the arch.
+      supports: [from, location]
+    - source: platner-ashby
+      locator: 'Fornix Scipionis, p. 212'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        a decorative arch erected by Scipio Africanus in 190 B.C. at the top of the
+        clivus Capitolinus
+      supports: [from, location]
+  confidence: probable
+  review: draft
+  note: >-
+    The arch Scipio Africanus put up in 190 BCE on the Capitol, facing the road up,
+    with seven gilded statues, two horses and two marble basins. Nothing of it has been
+    found. It is placed at the head of the road, before the precinct's gate, which is
+    itself drawn where Platner and Ashby think it probably ran. No source says when it
+    came down, so it is left standing.
+
 - id: area-capitolina
   kind: sanctuary
   within: roma
@@ -6514,13 +6565,110 @@
         It was enlarged in 388 B.C. , and was regarded as a notable monument even at
         the beginning of the empire
       supports: [from, to]
+    - source: platner-ashby
+      locator: 'Clivus Capitolinus, p. 123'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Clivus_Capitolinus.html
+      quote: >-
+        No trace remains of the upper part of the clivus … It is probable that the
+        clivus reached the substructures of the area Capitolina on its north-east
+        side, then turned at right angles, and … passed around the south corner of the
+        area, and entered it on the south-east side.
+      supports: []
+    - source: pliny-nh
+      locator: '34.39'
+      url: https://topostext.org/work/148
+      quote: >-
+        Such is the Apollo on the Capitol, brought over by Marcus Lucullus from
+        Apollonia, a city of Pontus, 45 ft. high
+      supports: []
+    - source: pliny-nh
+      locator: '34.43'
+      url: https://topostext.org/work/148
+      quote: >-
+        Spurius Carvilius also made the Jupiter that stands in the Capitol … Carvilius
+        made the statue of himself that stands at the feet of the statue of Jupiter.
+      supports: []
+    - source: strabo
+      locator: '7.6.1'
+      url: https://topostext.org/work/144
+      quote: >-
+        Marcus Lucullus carried off the colossal statue of Apollo, a work of Calamis,
+        which he set up in the Capitolium.
+      supports: []
+    - source: livy
+      locator: '9.44'
+      url: https://www.gutenberg.org/cache/epub/10907/pg10907.txt
+      quote: >-
+        The great statue of Hercules was erected in the Capitol, and dedicated.
+      supports: []
+    - source: plutarch
+      locator: 'Fabius 22'
+      url: https://www.gutenberg.org/cache/epub/674/pg674.txt
+      quote: >-
+        he removed the colossal statue of Hercules, and had it set up in the capitol,
+        with one of himself on horseback, in brass, near it
+      supports: []
+    - source: appian
+      locator: 'BC 1.16'
+      url: https://topostext.org/work/498
+      quote: >-
+        was slain at the door close by the statues of the kings
+      supports: []
+    - source: cassius-dio
+      locator: '43.45.3–4'
+      url: https://topostext.org/work/219
+      quote: >-
+        another on the Capitol beside the former kings of Rome … eight such statues, —
+        seven to the kings, and an eighth to the Brutus who overthrew the Tarquins, —
+        and they set up the statue of Caesar beside the last of these
+      supports: []
+    - source: cassius-dio
+      locator: '37.9.1–2'
+      url: https://topostext.org/work/219
+      quote: >-
+        On the Capitol many statues and images were melted by thunderbolts, among
+        others one of Jupiter, set upon a pillar
+      supports: []
+    - source: cassius-dio
+      locator: '37.34.3–4'
+      url: https://topostext.org/work/219
+      quote: >-
+        the statue of Jupiter was set up on the Capitol, at the very time of the
+        assembly, and by instructions of the soothsayers was placed so as to face the
+        east and the Forum.
+      supports: []
+    - source: cicero-cat
+      locator: '3.20'
+      url: https://topostext.org/work/700
+      quote: >-
+        make a greater statue of Jupiter, and place it in a lofty situation, and
+        (contrary to what had been done before) turn it towards the east.
+      supports: []
+    - source: suetonius-iul
+      locator: '11'
+      url: https://topostext.org/work/202
+      quote: >-
+        he restored the trophies commemorating the victories of Gaius Marius over
+        Jugurtha and over the Cimbri and Teutoni, which Sulla had long since
+        demolished.
+      supports: []
+    - source: cicero-att
+      locator: '6.1.17'
+      url: https://topostext.org/work/785
+      quote: >-
+        in the group of gilded equestrian statues, placed by the present Metellus on
+        the Capitol
+      supports: []
   confidence: probable
   review: draft
   note: >-
     The walled platform round the temple of Jupiter on the Capitol's south summit,
     "something more than one hectare", with porticoes along the inside of its wall
     from 159 BCE, its main gate in the middle of the south-east side where the
-    Clivus Capitolinus arrived. Crowded with statues, trophies and bronze tablets.
+    Clivus Capitolinus arrived. Crowded with statues, trophies and bronze tablets. The
+    statues shown are those the sources name, in the years they give; where in the court
+    each stood is not recorded, and nor is any height but the Apollo's, so those are
+    guesses. No trace is left of the road's last stretch either.
 
 - id: domus-augusti
   kind: house

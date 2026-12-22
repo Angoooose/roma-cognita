@@ -18,12 +18,15 @@ import { type Builder, C, type Pt, SKIN, STONE } from './builder.ts'
 import {
   beak,
   draped,
+  god,
   horse,
   quadriga,
   rider,
+  seated,
   spearman,
   standingBull,
   togatus,
+  trophy,
   victory,
 } from './statues.ts'
 import {
@@ -1255,10 +1258,113 @@ interface Porticus {
     sides: [boolean, boolean, boolean, boolean]
     h?: number
   }
-  /** A gateway in the middle of the front. */
-  propylon?: { w: number; columns: number }
+  /** A gateway in the middle of the front; with `gate`, a way that wide open through the wall behind it. */
+  propylon?: { w: number; columns: number; gate?: number }
+  /** Where along its right side a building stands against the wall, with no portico. */
+  gap?: [number, number]
+  /** Whether it stands on a terrace, over a retaining wall of squared tufa. */
+  raised?: boolean
+  /**
+   * A road climbing along the outside of its front to its gateway, from its left corner:
+   * `w` wide, to a level landing before the gate that reaches `landing` to the left of
+   * its middle. Its foot is at the ground there (`foot`, from the pipeline).
+   */
+  ramp?: { w: number; landing: number }
+  foot?: number
+  /** The statues in its court. */
+  statues?: Standing[]
   /** Rows of trees in a garden court: how many rows, and their spacing. */
   groves?: { rows: number; spacing: number; kind: 'plane' | 'cypress' | 'oak' }
+}
+
+/**
+ * A statue in the open, `h` high at `at` in its court, turned `turn` degrees clockwise
+ * from the court's front, on a pedestal `base` high, or a column where that is `column`.
+ */
+interface Standing {
+  what: 'jupiter' | 'hercules' | 'apollo' | 'resting' | 'togatus' | 'rider' | 'trophy'
+  at: Pt
+  h: number
+  turn?: number
+  base: number
+  column?: boolean
+  gilt?: boolean
+}
+
+const standing = (F: Frame, s: Standing, z0: number, stone: THREE.Color) => {
+  const S = F.sub(s.at[0], s.at[1], ((s.turn ?? 0) * Math.PI) / 180, z0)
+  const col = s.gilt ? PART.gilt : PART.bronze
+  const { h, base } = s
+  // How far the figure reaches across and along from its middle.
+  const [a, c] = {
+    jupiter: [0.24, 0.17],
+    hercules: [0.24, 0.17],
+    apollo: [0.24, 0.17],
+    togatus: [0.2, 0.2],
+    resting: [0.28, 0.42],
+    trophy: [0.62, 0.24],
+    rider: [0.32, 0.85],
+  }[s.what].map((k) => k * h)
+  if (s.column) {
+    S.box(-a * 1.7, a * 1.7, -a * 1.7, a * 1.7, -0.4, 0.5, stone)
+    S.column(0, 0, base / 8, 0.5, base - 0.9, 'tuscan', stone)
+    S.box(-a * 1.1, a * 1.1, -a * 1.1, a * 1.1, base - 0.4, base, stone)
+  } else {
+    S.box(-a - 0.15, a + 0.15, -c - 0.15, c + 0.15, -0.4, base * 0.18, stone)
+    S.box(-a, a, -c, c, base * 0.18, base * 0.88, stone)
+    S.box(-a - 0.12, a + 0.12, -c - 0.12, c + 0.12, base * 0.88, base, stone)
+  }
+  if (s.what === 'togatus') togatus(S, 0, 0, base, h, col)
+  else if (s.what === 'rider') rider(S, base, h, col)
+  else if (s.what === 'trophy') trophy(S, 0, 0, base, h, col)
+  else if (s.what === 'resting') seated(S, 0, -h * 0.05, base, h, col, 'hercules')
+  else god(S, 0, 0, base, h, col, s.what)
+}
+
+/** The road up to a precinct's gate (`Porticus.ramp`), `w` and `l` the precinct's. */
+const climb = (F: Frame, d: Porticus, w: number, l: number, face: THREE.Color) => {
+  const { w: rw, landing } = d.ramp!
+  const foot = d.foot ?? 0
+  const [v0, v1] = [l / 2 + 0.9, l / 2 + 0.9 + rw]
+  const [u0, u1, u2] = [-w / 2 - 0.9, -landing, (d.propylon?.w ?? 8) / 2 + 1]
+  const top = 0.3
+  // The landing, then the slope: each its paving and the wall that holds it.
+  F.box(u1, u2, v0 - 0.5, v1, -F.deep, top - 0.02, PART.tufa, null)
+  F.quad([u1, v0 - 0.5, top], [u2, v0 - 0.5, top], [u2, v1, top], [u1, v1, top], C.basalt)
+  F.quad([u0, v0 - 0.5, foot], [u1, v0 - 0.5, top], [u1, v1, top], [u0, v1, foot], C.basalt)
+  const at = (u: number) => (u >= u1 ? top : foot + ((top - foot) * (u - u0)) / (u1 - u0))
+  F.quad([u0, v1, -F.deep], [u1, v1, -F.deep], [u1, v1, top], [u0, v1, foot], PART.tufa)
+  // Its parapet, down the outer side and across the landing's end.
+  const [p, t] = [0.95, 0.45]
+  for (const [a, b] of [
+    [u0, u1],
+    [u1, u2],
+  ]) {
+    const [za, zb] = [at(a), at(b)]
+    F.quad(
+      [a, v1 + 0.1, za - 0.5],
+      [b, v1 + 0.1, zb - 0.5],
+      [b, v1 + 0.1, zb + p],
+      [a, v1 + 0.1, za + p],
+      face,
+    )
+    F.quad([a, v1 - t, za], [b, v1 - t, zb], [b, v1 - t, zb + p], [a, v1 - t, za + p], face)
+    F.quad(
+      [a, v1 - t, za + p],
+      [b, v1 - t, zb + p],
+      [b, v1 + 0.1, zb + p],
+      [a, v1 + 0.1, za + p],
+      face,
+    )
+  }
+  F.quad(
+    [u0, v1 - t, foot - 0.5],
+    [u0, v1 + 0.1, foot - 0.5],
+    [u0, v1 + 0.1, foot + p],
+    [u0, v1 - t, foot + p],
+    face,
+  )
+  F.box(u2 - t, u2, v0 + 2.2, v1 + 0.1, top, top + p, face)
 }
 
 const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) => {
@@ -1285,6 +1391,9 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
     sides: d.sides,
     double: d.double,
     seed: 0.4,
+    gap: d.gap,
+    gate: d.propylon?.gate,
+    raised: d.raised,
     stage: W
       ? (part, _i, z0, z1) =>
           part === 'court'
@@ -1349,6 +1458,8 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
       gable: face,
     })
   }
+  if (d.ramp) climb(F, d, w, l, face)
+  for (const s of d.statues ?? []) standing(F, s, 0.25, face)
   if (d.groves) {
     // Planted once the court is laid out.
     stage(P.facing)
@@ -2690,8 +2801,11 @@ interface Arch {
   order?: Order
   /** Two of them side by side, their middles this far apart, metres. */
   pair?: number
-  /** Gilded statues on its attic. */
-  statues?: boolean
+  /** Gilded statues on its attic: three, or as many as it says. */
+  statues?: boolean | number
+  /** Two gilded horses on its attic, before the statues, and two marble basins before its front. */
+  horses?: boolean
+  basins?: boolean
 }
 
 const arch: Build<Design & Arch> = (F, d, w, l, face, shade) => {
@@ -2731,11 +2845,34 @@ const arch: Build<Design & Arch> = (F, d, w, l, face, shade) => {
   }
   if (d.statues) {
     const z = d.h + 0.8 + attic
-    for (const u of [-w * 0.3, 0, w * 0.3]) {
-      F.box(u - 0.45, u + 0.45, -0.45, 0.45, z, z + 0.25, face)
-      draped(F, u, 0, z + 0.25, 1.9, PART.gilt, u ? 'plain' : 'sceptre')
+    const n = typeof d.statues === 'number' ? d.statues : 3
+    const at = Array.from({ length: n }, (_, k) =>
+      n === 3 ? (k - 1) * w * 0.3 : -w / 2 + 0.6 + ((w - 1.2) * k) / (n - 1),
+    )
+    const v = d.horses ? -l * 0.28 : 0
+    for (const [k, u] of at.entries()) {
+      F.box(u - 0.45, u + 0.45, v - 0.45, v + 0.45, z, z + 0.25, face)
+      const middle = k === (n - 1) / 2
+      if (n > 3 && k % 2) togatus(F, u, v, z + 0.25, 1.9, PART.gilt)
+      else draped(F, u, v, z + 0.25, 1.9, PART.gilt, middle ? 'sceptre' : 'plain')
     }
   }
+  if (d.horses)
+    for (const s of [-1, 1])
+      horse(
+        F.sub(s * w * 0.3, l * 0.24, (s * Math.PI) / 2),
+        d.h + 0.8 + attic,
+        1.35,
+        PART.gilt,
+        'pacing',
+      )
+  if (d.basins)
+    for (const s of [-1, 1]) {
+      const [u, v] = [s * (w / 2 - 0.75), l / 2 + 1]
+      F.drum(u, v, 0.28, 0.2, 0, 0.75, 10, STONE.marble.face, null)
+      F.drum(u, v, 0.25, 0.72, 0.75, 1.05, 14, STONE.marble.face)
+      F.drum(u, v, 0.6, 0.6, 1.05, 1.06, 14, PART.water)
+    }
 }
 
 /**

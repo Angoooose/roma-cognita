@@ -1402,7 +1402,9 @@ export function bakeModel(m: ModelInput) {
   const yearsOf = (id: string) => dates(m.places.get(id)).years
   const retaining: { id: string; base: number; pts: number[][]; years: number[] }[] = []
   const sites = monuments
-    .filter((mo) => mo.design && mo.clear !== false && mo.kind !== 'bridge')
+    .filter(
+      (mo) => mo.design && !mo.design.d.on && mo.clear !== false && mo.kind !== 'bridge',
+    )
     .sort((a, b) => Math.abs(ringArea(b.rings[0])) - Math.abs(ringArea(a.rings[0])))
   for (const mo of sites) {
     const d = mo.design!.d
@@ -1581,6 +1583,15 @@ export function bakeModel(m: ModelInput) {
           ground[k] = Math.min(ground[k], floor + (level - floor) * up)
         }
     }
+    const ramp = (d as { ramp?: Ramp }).ramp
+    if (ramp) {
+      // The road up to its gate starts from the ground outside its left corner.
+      const [w, l] = mo.design!.size
+      const [u, v] = [-w / 2 - 2, l / 2 + 0.9 + ramp.w / 2]
+      const c = mo.design!.centre
+      const p: Pt = [c[0] + right[0] * u + axis[0] * v, c[1] + right[1] * u + axis[1] * v]
+      mo.extra = { ...mo.extra, foot: round(sample(before, p[0], p[1], level) - level) }
+    }
     mo.base = level
     mo.design!.drop = Math.max(
       mo.design!.drop,
@@ -1648,6 +1659,16 @@ export function bakeModel(m: ModelInput) {
       }
       flush()
     }
+  }
+  // What stands on another monument stands at its level, with no site of its own.
+  for (const mo of monuments) {
+    const on = mo.design?.d.on
+    if (!on) continue
+    const under = monuments.find((o) => o.id === on)
+    if (!under)
+      throw new Error(`designs.ts: ${mo.id} stands on "${on}", which is not drawn`)
+    mo.base = under.base
+    mo.design!.drop = 0
   }
   // A smaller site levelled after a wall was raised can take down the ground behind
   // it, leaving it standing free: each wall is kept only where the finished ground
@@ -3220,6 +3241,12 @@ interface Shops {
   to?: number
 }
 
+/** A road up along a precinct's front to its gate (the engine's `Porticus.ramp`). */
+interface Ramp {
+  w: number
+  landing: number
+}
+
 /**
  * A design's footprint: its box, `size` across and along round `centre`, with the
  * shops behind its porticoes on the sides it has them (front, right, back, left), and
@@ -3237,6 +3264,24 @@ function footprint(d: Design, centre: Pt, size: Pt, axis: Pt) {
     centre[1] + right[1] * du + axis[1] * dv,
   ]
   let ring = rect(mid[0], mid[1], w, l, Math.atan2(axis[1], axis[0]) - Math.PI / 2)
+  const ramp = (d as { ramp?: Ramp; propylon?: { w: number } }).ramp
+  if (ramp) {
+    // The road up along its front, from its left corner to past its gate.
+    const [x, y, v1] = [size[0] / 2, size[1] / 2, size[1] / 2 + 0.9 + ramp.w]
+    const u2 = ((d as { propylon?: { w: number } }).propylon?.w ?? 8) / 2 + 1
+    ring = [
+      [-x, -y],
+      [x, -y],
+      [x, y],
+      [u2, y],
+      [u2, v1],
+      [-x, v1],
+      [-x, -y],
+    ].map(([u, v]): Pt => [
+      centre[0] + right[0] * u + axis[0] * v,
+      centre[1] + right[1] * u + axis[1] * v,
+    ])
+  }
   if (shops?.to !== undefined && shops.sides[1]) {
     // Shops down the right side that stop short of its ends: a notch at each corner.
     const [x, y, u1] = [size[0] / 2, size[1] / 2, size[0] / 2 + shops.depth]

@@ -172,7 +172,7 @@ export const SLAB = { row: 1.5, length: 3 }
  * from the temple of Mars to Bovillae in 293 BCE (Livy 10.47.4). A warm grey, the lava weathered
  * and dusty, not black, so the city stays light.
  */
-export const BASALT = new THREE.Color('#9A948A')
+export const BASALT = C.basalt
 /**
  * The basalt's blocks, metres across: polygonal, fitted to each other. Their size is
  * illustrative, not a survey's.

@@ -1,5 +1,74 @@
 import type { Design } from '../designs.ts'
 
+/** A statue in the Area Capitolina (the engine's `Standing`), and the years it stood, astronomical. */
+interface Statue {
+  what: 'jupiter' | 'hercules' | 'apollo' | 'resting' | 'togatus' | 'rider' | 'trophy'
+  at: [number, number]
+  h: number
+  turn?: number
+  base: number
+  column?: boolean
+  gilt?: boolean
+  from?: number
+  to?: number
+}
+
+const man = (u: number, v: number, turn = 0): Statue => ({
+  what: 'togatus',
+  at: [u, v],
+  h: 2,
+  turn,
+  base: 1.4,
+})
+
+/** What the sources name in the open court; where each stood is a guess (`why`, below). */
+const STATUES: Statue[] = [
+  // The seven kings and Brutus, and from 45 BCE Caesar beside him.
+  ...Array.from({ length: 8 }, (_, k) => man(-25 + 2.2 * k, 16.5)),
+  { ...man(-7.4, 16.5), from: -44 },
+  // Carvilius's Jupiter, and Carvilius at his feet.
+  { what: 'jupiter', at: [-22, 34], h: 8, base: 3.4 },
+  man(-22, 37.6),
+  // The Jupiter on a pillar, melted by lightning in 65 BCE; the larger one of 63,
+  // turned to the east.
+  { what: 'jupiter', at: [-41, 4], h: 2.4, base: 9, column: true, to: -65 },
+  { what: 'jupiter', at: [-41, 4], h: 3.4, base: 9, column: true, turn: -63, from: -62 },
+  { what: 'hercules', at: [-34, 43.5], h: 5, base: 2 },
+  // Lysippus's Hercules from Tarentum, and Fabius, who took it, on his horse.
+  { what: 'resting', at: [17, 38], h: 4.5, base: 1.8 },
+  { what: 'rider', at: [22, 44.5], h: 1.8, base: 2.2 },
+  // The Apollo of Apollonia, 45 Roman feet.
+  { what: 'apollo', at: [-42, 29], h: 13.3, base: 3, from: -70 },
+  { what: 'trophy', at: [35, 12], h: 3, base: 1.8, gilt: true, from: -100, to: -81 },
+  { what: 'trophy', at: [41, 12], h: 3, base: 1.8, gilt: true, from: -100, to: -81 },
+  { what: 'trophy', at: [35, 12], h: 3, base: 1.8, gilt: true, from: -64 },
+  { what: 'trophy', at: [41, 12], h: 3, base: 1.8, gilt: true, from: -64 },
+  ...[-6, -12, -18].map((v): Statue => ({
+    what: 'rider',
+    at: [-49, v],
+    h: 1.75,
+    turn: 90,
+    base: 2,
+    gilt: true,
+    from: -49,
+  })),
+  // Other men of rank, their number not known.
+  ...[-28, -24, -14, -10].map((u) => man(u, 46)),
+  ...[10, 14, 36, 40].map((v) => man(-51.5, v, 90)),
+]
+
+/** The statues standing in a year, as the engine takes them. */
+const statuesIn = (year: number) =>
+  STATUES.filter((s) => (s.from ?? -1e5) <= year && year <= (s.to ?? 1e5)).map(
+    ({ from: _, to: __, ...s }) => s,
+  )
+/** The years the court's statues change. */
+const CHANGES = [
+  ...new Set(STATUES.flatMap((s) => [s.from ?? [], s.to === undefined ? [] : s.to + 1])),
+]
+  .flat()
+  .sort((a, b) => a - b)
+
 /**
  * The Capitol and the Palatine (designs.ts). Platner & Ashby (P&A) where they speak;
  * the Musei Capitolini and the Sovrintendenza for what the excavations since have
@@ -25,10 +94,11 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     cellae: 3,
     covering: 'tile',
     quadriga: true,
+    sculpture: 'shields',
     // The great altar of Jupiter before the steps (P&A, p. 298).
     altar: 12,
-    phases: [{ from: -80, column: 13.5, covering: 'gilt' }],
-    why: 'Until 83 BCE the archaic temple on the same foundations: tufa under white stucco ("columnasque circa poliendas albo", Livy 40.51.3), its entablature of timber, a terracotta roof (the revetments found under the Ospedale Teutonico since 2014: Kaderka and Tucci, RM 127, 2021, §22), gilt shields on the pediment (Livy 35.10.12) and the Ogulnii\'s chariot of 296 on the apex (Livy 10.23.12); lower than its successor ("veteris Capitolii humilia tecta", Valerius Maximus 4.4.11; Catulus wanted more steps for his larger pediment, Varro in Gellius 2.10), by how much is not known: its columns drawn 1.5 m shorter, a guess. Burnt on 6 July 83 (Plutarch, Sulla 27.6), a ruin until Sulla took the city late in 82, rebuilt "on the same spot" (Tacitus, Hist. 3.72; "upon the same foundations", Dionysius 4.61.4). Then Catulus\'s temple of 69 BCE on the old podium, "about 55 metres" by "about 60" (P&A, Iuppiter Optimus Maximus, pp. 297–302; "62 x 54 mt, almost square", Musei Capitolini), "apparently from 4 to 5 metres" high, fronting south-south-east with its axis "about 26½ degrees to the east" of north–south. Hexastyle, "three rows of six columns" in the porch, a row down each flank and a closed back, three cellae (P&A; Musei Capitolini); areostyle (Vitruvius 3.3.5); Doric columns on the coins of 43 BCE, so plain Tuscan here, about 13.5 m (seven diameters of the 2.23 m bases). Catulus "first gilded the bronze tiles of the Capitol" (Pliny, NH 33.57), and a chariot group stood on the apex. Whether the temple filled the whole platform is disputed (Arata, MEFRA 122, 2010; Kaderka and Tucci 2021): it is drawn filling it, as P&A and the Musei Capitolini have it.',
+    phases: [{ from: -80, column: 13.5, covering: 'gilt', sculpture: 'jupiter' }],
+    why: 'Until 83 BCE the archaic temple on the same foundations: tufa under white stucco ("columnasque circa poliendas albo", Livy 40.51.3), its entablature of timber, a terracotta roof (the revetments found under the Ospedale Teutonico since 2014: Kaderka and Tucci, RM 127, 2021, §22), gilt shields on the pediment (Livy 35.10.12) and the Ogulnii\'s chariot of 296 on the apex (Livy 10.23.12); lower than its successor ("veteris Capitolii humilia tecta", Valerius Maximus 4.4.11; Catulus wanted more steps for his larger pediment, Varro in Gellius 2.10), by how much is not known: its columns drawn 1.5 m shorter, a guess. Burnt on 6 July 83 (Plutarch, Sulla 27.6), a ruin until Sulla took the city late in 82, rebuilt "on the same spot" (Tacitus, Hist. 3.72; "upon the same foundations", Dionysius 4.61.4). Then Catulus\'s temple of 69 BCE on the old podium, "about 55 metres" by "about 60" (P&A, Iuppiter Optimus Maximus, pp. 297–302; "62 x 54 mt, almost square", Musei Capitolini), "apparently from 4 to 5 metres" high, fronting south-south-east with its axis "about 26½ degrees to the east" of north–south. Hexastyle, "three rows of six columns" in the porch, a row down each flank and a closed back, three cellae (P&A; Musei Capitolini); areostyle (Vitruvius 3.3.5); Doric columns on the coins of 43 BCE, so plain Tuscan here, about 13.5 m (seven diameters of the 2.23 m bases). Catulus "first gilded the bronze tiles of the Capitol" (Pliny, NH 33.57), and a chariot group stood on the apex. Its pediment as the denarii of Petillius Capitolinus show it about 43 BCE: "in the tympanum is a seated figure of Jupiter between two other figures, reclining (?)", "armed figures" standing up the slopes, and "demi-horses at the sides, and a demi-horseman at the apex", "between three of which [columns] are hanging ornaments" (Grueber 1910, vol. 1, pp. 571–572, nos. 4217–4225; the coins in Bochum, M 3332, and Stuttgart, MK 26376, looked at): the half-horses drawn as pairs, their chariots left out, and the pediment\'s figures gilt, as Vitruvius 3.3.5 has such gables. Before the fire the gilt shields of 193 are drawn as five, their number not known. Whether the temple filled the whole platform is disputed (Arata, MEFRA 122, 2010; Kaderka and Tucci 2021): it is drawn filling it, as P&A and the Musei Capitolini have it.',
   },
   'area-capitolina': {
     model: 'porticus',
@@ -42,8 +112,31 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     h: 5.5,
     order: 'tuscan',
     paving: 'tufa',
-    propylon: { w: 14, columns: 4 },
-    why: 'The platform round the temple, "something more than one hectare", reaching "about 35 metres" east of it, "not more than 30" west and 40–45 in front, with only a narrow strip behind; porticoes along the inside of its wall from 159 BCE (Velleius 2.1.2), its gate in the middle of the south-east side (P&A, Area Capitolina, pp. 47–50). Drawn as a terrace on the summit, its walls down the slopes.',
+    propylon: { w: 14, columns: 4, gate: 5 },
+    raised: true,
+    // The temple of Fides stands against the wall.
+    gap: [19.5, 42.5],
+    ramp: { w: 8, landing: 14.5 },
+    statues: statuesIn(-1e4),
+    phases: CHANGES.map((from) => ({ from, statues: statuesIn(from) })),
+    why: 'The platform round the temple, "something more than one hectare", reaching "about 35 metres" east of it, "not more than 30" west and 40–45 in front, with only a narrow strip behind; porticoes along the inside of its wall from 159 BCE (Velleius 2.1.2), its gate in the middle of the south-east side (P&A, Area Capitolina, pp. 47–50). Drawn as a terrace on the summit, its walls down the slopes in squared stone ("the lower parts of the Capitol also were built of hewn stone" in 388 BCE, Livy 6.4). The way up to the gate has left no trace: it is drawn as P&A think probable (Clivus Capitolinus, p. 123), the clivus reaching the platform\'s substructures on the north-east, turning, and climbing along its south-east side to the gate; its slope, about 1 in 7, comes from the ground, where they give "perhaps 1:15", and its width is a guess. The statues are those the sources name in the open court, but where each stood is not known, except the kings, "at the door close by" the temple (Appian, BC 1.16): the kings and Brutus, and Caesar beside them (Dio 43.45.3–4); the colossal Jupiter of Carvilius with Carvilius at its feet (Pliny, NH 34.43); a Jupiter on a pillar, melted by lightning in 65 BCE (Dio 37.9.1) and replaced in 63 by a larger one looking to the east (Dio 37.34.3; Cicero, Cat. 3.20); the great Hercules of 305 (Livy 9.44); Lysippus\'s Hercules from Tarentum, with Fabius on horseback near it (Plutarch, Fabius 22), sitting without his weapons on a basket as Nicetas Choniates saw it in Constantinople (not read); the Apollo Marcus Lucullus took from Apollonia, "45 ft. high" (Pliny, NH 34.39; Strabo 7.6.1), drawn from 71 BCE, when he came home; Marius\'s trophies, which Sulla threw down and Caesar put back as aedile in 65 (Suetonius, Iul. 11; Plutarch, Caesar 6), drawn as two; and the gilded horsemen of Metellus Scipio, there by 50 BCE (Cicero, Att. 6.1.17), drawn as three. Only the Apollo\'s height is recorded. The other men in togas stand for the many whose statues so filled the court that Augustus moved some out (Suetonius, Cal. 34). Not drawn, since where they stood is not known: the temple of Ops and the smaller temples and shrines, and the bronze tablets of laws and treaties.',
+  },
+  'fornix-scipionis': {
+    model: 'arch',
+    // Over the road at the landing before the precinct's gate.
+    at: [12.482446, 41.891831],
+    on: 'area-capitolina',
+    size: [7.8, 3],
+    bearing: 63,
+    span: 4.6,
+    h: 6.6,
+    attic: 1.8,
+    order: 'tuscan',
+    statues: 7,
+    horses: true,
+    basins: true,
+    guessed: true,
+    why: 'Scipio Africanus\'s arch of 190 BCE "on the Capitol, facing the road by which we ascend to it, with seven gilded statues and two horses, and … two marble cisterns in the front of the arch" (Livy 37.3.7), "at the top of the clivus Capitolinus" (P&A, Fornix Scipionis, p. 212). Nothing of it survives: a plain single arch over the head of the road, its size taken from the road\'s, itself a guess.',
   },
   tabularium: {
     model: 'tabularium',

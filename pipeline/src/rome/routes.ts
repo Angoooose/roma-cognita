@@ -146,6 +146,22 @@ export const ROUTES: Route[] = [
     ],
   },
   {
+    id: 'clivus-capitolinus',
+    lines: [
+      [
+        {
+          at: [12.483044, 41.892065],
+          next: 'straight',
+          what: 'the upper end of its mapped stretch, by the east corner of the Area Capitolina (OSM way/1101836685)',
+        },
+        {
+          at: [12.482985, 41.892028],
+          what: 'the foot of the road up to the precinct\'s gate: the clivus "reached the substructures of the area Capitolina on its north-east side, then turned at right angles" (Platner & Ashby, Clivus Capitolinus, p. 123, who call it probable)',
+        },
+      ],
+    ],
+  },
+  {
     id: 'clivus-publicius',
     lines: [
       [

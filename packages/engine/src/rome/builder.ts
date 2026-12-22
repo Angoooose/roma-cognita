@@ -168,6 +168,8 @@ export const C = {
   fruit: new THREE.Color('#62784A'),
   trunk: new THREE.Color('#7A6450'),
   paving: new THREE.Color('#E9E1D0'),
+  /** The basalt of the paved streets (shading.ts), and of a road built up to a gate. */
+  basalt: new THREE.Color('#9A948A'),
 }
 
 export type Pt = [number, number]

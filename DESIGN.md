@@ -727,6 +727,14 @@ What is known and what is generated are kept apart in the data too:
     - **On a slope** a design may stand as a terrace on its highest or middle
       ground, its foundations running down to the lowest (`level`): the Area
       Capitolina and its temples, and the Tabularium.
+    - **Statues in an open court** are drawn where a source names them, in the years
+      it gives for them, though where each stood is seldom recorded: the Area
+      Capitolina's are placed by guess, and its note says so and which heights are
+      known. Temples and shrines named there whose place is not known are left out,
+      since a building would claim more than a statue does.
+    - **A road with no trace left** is drawn only where its two ends are known and a
+      source argues for the way between: the last climb of the Clivus Capitolinus to
+      the precinct's gate, through Scipio's arch.
     - **Its site levelled.** Each designed building's site is cut and filled level
       in the ground everything stands on (`ground.png`, model.ts), the larger
       first, so a temple in a forum stands on the forum: at the mean of the ground

@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { BARE_TUFA, type Builder, C, type Pt, SKIN } from './builder.ts'
-import { draped, quadriga } from './statues.ts'
+import { draped, horse, quadriga, reclining, seated, spearman } from './statues.ts'
 import { TREE } from './trees.ts'
 import {
   beam,
@@ -936,6 +936,13 @@ export interface Temple {
   covering?: Covering
   /** A chariot group on the apex of the pediment (the Capitol's). */
   quadriga?: boolean
+  /**
+   * What stood in and on its pediment: gilt `shields` on the tympanum; or `jupiter`
+   * enthroned between two figures lying down, armed men standing up the slopes, a pair
+   * of horses at each corner, and ornaments hung between the four middle columns (the
+   * Capitol's, on the denarii of Petillius).
+   */
+  sculpture?: 'shields' | 'jupiter'
   /** A precinct wall round it, across and along, metres. */
   precinct?: [number, number]
   /** A grove round it, across and along: trees inside its precinct. */
@@ -1174,9 +1181,13 @@ export function temple(
   stage(S.finish)
   if (t.quadriga) {
     // A chariot of four on the front apex, on a block over the ridge.
-    F.box(-1.7, 1.7, ef - 4, ef - 0.1, apex - 1.2, apex + 0.15, face)
-    quadriga(F.sub(0, ef - 2.1), apex + 0.15, 1.5, PART.bronze)
+    const q = t.sculpture ? 2.1 : 1.5
+    const k = q / 1.5
+    F.box(-1.7 * k, 1.7 * k, ef - 4 * k, ef - 0.1, apex - 1.2 * k, apex + 0.15, face)
+    quadriga(F.sub(0, ef - 2.1 * k), apex + 0.15, q, PART.bronze)
   }
+  if (t.sculpture)
+    pediment(F, t.sculpture, { eu, ef, z, apex, us, colFront, D, top: P + H, H, face })
   stage(S.facing)
   if (t.altar) {
     const aw = Math.min(8, w * 0.3)
@@ -1246,6 +1257,87 @@ export function temple(
       },
       W,
     )
+}
+
+/** A temple's sculpture (`Temple.sculpture`), its front gable from `z` to `apex`, `eu` half across. */
+function pediment(
+  F: Frame,
+  kind: 'shields' | 'jupiter',
+  at: {
+    eu: number
+    ef: number
+    z: number
+    apex: number
+    us: number[]
+    colFront: number
+    D: number
+    top: number
+    H: number
+    face: THREE.Color
+  },
+) {
+  const { eu, ef, z, apex, us, colFront, D, top, H, face } = at
+  const rise = apex - z
+  if (kind === 'shields') {
+    const r0 = rise * 0.27
+    for (const k of [-2, -1, 0, 1, 2]) {
+      const r = r0 * (1 - Math.abs(k) * 0.24)
+      const [u, h] = [k * r0 * 2.5, z + 0.35 + r]
+      // A disc and its boss, on the tympanum.
+      for (const [q, v] of [
+        [r, ef + 0.24],
+        [r * 0.3, ef + 0.4],
+      ])
+        for (let i = 0; i < 16; i++) {
+          const p = (j: number, vv: number) => {
+            const g = (j / 16) * Math.PI * 2
+            return [u + Math.cos(g) * q, vv, h + Math.sin(g) * q]
+          }
+          F.tri([u, v + 0.06, h], p(i, v), p(i + 1, v), PART.gilt)
+          F.quad(p(i, v), p(i + 1, v), p(i + 1, ef), p(i, ef), PART.gilt)
+        }
+    }
+    return
+  }
+  const v = ef + 0.62
+  seated(F, 0, v - 0.1, z, rise * 0.76, PART.gilt, 'jupiter')
+  for (const s of [-1, 1] as const) {
+    // Heads to the middle, where the gable is high.
+    reclining(F, s * rise * 1.25, v, z, rise * 1.15, -s as 1 | -1, PART.gilt)
+    const up = (u: number) => z + rise * (1 - Math.abs(u) / (eu + 0.45))
+    for (const t of [0.36, 0.62]) {
+      const u = s * eu * t
+      F.box(u - 0.45, u + 0.45, ef - 0.95, ef - 0.05, up(u) - 0.3, up(u) + 0.45, face)
+      spearman(F, u, ef - 0.5, up(u) + 0.45, 2.5, PART.bronze, s < 0)
+    }
+    const u = s * (eu - 1.1)
+    F.box(u - 1.5, u + 1.5, ef - 2.1, ef + 0.1, z - 0.1, z + 0.95, face)
+    for (const dv of [0.45, 1.5])
+      horse(F.sub(u, ef - dv, (s * Math.PI) / 2), z + 0.95, 1.75, PART.bronze, 'pacing')
+  }
+  // Strings of ornaments from the architrave between the four middle columns.
+  const m = us.length / 2
+  for (const k of [-2, -1, 0]) {
+    const u = (us[m + k] + us[m + k + 1]) / 2
+    const n = 7
+    for (let i = 0; i < n; i++) {
+      const last = i === n - 1
+      const r = D * (last ? 0.17 : 0.09)
+      const h = top - (H * 0.5 * (i + 1)) / n
+      F.drum(u, colFront, r * 0.4, r, h - r, h, 6, PART.gilt, null)
+      F.drum(u, colFront, r, r * 0.4, h, h + r, 6, PART.gilt)
+      F.box(
+        u - 0.03,
+        u + 0.03,
+        colFront - 0.03,
+        colFront + 0.03,
+        h,
+        h + (H * 0.5) / n,
+        PART.bronze,
+        null,
+      )
+    }
+  }
 }
 
 /**
@@ -1536,6 +1628,15 @@ export function quadriporticus(
     wall?: number
     spacing?: number
     seed?: number
+    /** Where on its right side a building stands against the wall, with no portico: from and to, along v. */
+    gap?: [number, number]
+    /** How wide a gateway opens through the middle of its front, metres. */
+    gate?: number
+    /**
+     * Whether it stands on a terrace: below the court its wall is a retaining wall of
+     * squared tufa, standing out under a moulding.
+     */
+    raised?: boolean
     /**
      * While it is being built (works.ts): dates each part before it is built — the
      * court's paving, and for side `i` its enclosure wall, its colonnade's floor, its
@@ -1576,7 +1677,30 @@ export function quadriporticus(
     const [inA, inB] = [sides[(i + 1) % 4], sides[(i + 3) % 4]]
     // The wall stands outside the court's line, so at such an end it runs on to the
     // corner; its top is just under the tiles lying over it.
-    S.box(a - (inA ? 0.9 : 0), b + (inB ? 0.9 : 0), -0.9, 0, -S.deep, wall - 0.14, shade)
+    const [w0, w1] = [a - (inA ? 0.9 : 0), b + (inB ? 0.9 : 0)]
+    const g = i === 0 && opts.gate ? opts.gate / 2 : 0
+    const foot = opts.raised ? 0.25 : -S.deep
+    if (g) {
+      S.box(w0, -g, -0.9, 0, foot, wall - 0.14, shade)
+      S.box(g, w1, -0.9, 0, foot, wall - 0.14, shade)
+      S.box(-g, g, -0.9, 0, h * 0.92, wall - 0.14, shade, shade, true)
+    } else S.box(w0, w1, -0.9, 0, foot, wall - 0.14, shade)
+    if (opts.raised) {
+      const T = PART.tufa
+      S.box(w0 - 0.4, w1 + 0.4, -1.3, 0, -S.deep, -0.35, T)
+      S.box(w0 - 0.6, w1 + 0.6, -1.5, 0, -0.35, 0.25, face)
+    }
+    // Its colonnade, in two runs where a building stands between them.
+    const gap = i === 1 ? opts.gap : undefined
+    const runs: [number, number, boolean, boolean][] = gap
+      ? [
+          [a, gap[0], inA, false],
+          [gap[1], b, false, inB],
+        ]
+      : [[a, b, inA, inB]]
+    for (const [from, to, meetsA, meetsB] of runs) run(S, i, from, to, meetsA, meetsB)
+  })
+  function run(S: Frame, i: number, a: number, b: number, inA: boolean, inB: boolean) {
     at('floor', i, 0, 0.4)
     S.box(a, b, 0, depth, -0.2, 0.4, face)
     const E = porticoEaves(h)
@@ -1585,7 +1709,9 @@ export function quadriporticus(
     const ua = a + (inA ? depth - D : D)
     const ub = b - (inB ? depth - D : D)
     for (const vv of rows) {
-      const n = Math.max(2, Math.round((ub - ua - 2 * D) / sp))
+      let n = Math.max(2, Math.round((ub - ua - 2 * D) / sp))
+      // Before a gateway the middle is a bay, not a column.
+      if (i === 0 && opts.gate && n % 2 === 0) n++
       for (let k = 0; k <= n; k++) {
         const u = ua + ((ub - ua) * k) / n
         S.column(u, vv, D, 0.4, h, order, face)
@@ -1607,14 +1733,14 @@ export function quadriporticus(
     at('roof', i, z0, wall + 0.1)
     const look = S.b.look
     S.b.look = SKIN.roof * 10 + (opts.seed ?? 0.3) * 0.9
-    const run = depth + 1.4
+    const down = depth + 1.4
     const [ra, rb] = [a - (inA ? 1.1 : 0.2), b + (inB ? 1.1 : 0.2)]
-    const [ea, eb] = [inA ? ra + run : ra, inB ? rb - run : rb]
+    const [ea, eb] = [inA ? ra + down : ra, inB ? rb - down : rb]
     S.skinQuad(
-      [ra, -1.1, wall + 0.1, 0, 0, run],
-      [rb, -1.1, wall + 0.1, rb - ra, 0, run],
-      [eb, depth + 0.3, z0, eb - ra, run, run],
-      [ea, depth + 0.3, z0, ea - ra, run, run],
+      [ra, -1.1, wall + 0.1, 0, 0, down],
+      [rb, -1.1, wall + 0.1, rb - ra, 0, down],
+      [eb, depth + 0.3, z0, eb - ra, down, down],
+      [ea, depth + 0.3, z0, ea - ra, down, down],
       C.roofTemple,
     )
     S.b.look = look
@@ -1623,7 +1749,7 @@ export function quadriporticus(
       [b, inB],
     ] as const)
       if (!meets) S.tri([u, 0, z0], [u, depth, z0], [u, 0, wall], shade)
-  })
+  }
 }
 
 /**

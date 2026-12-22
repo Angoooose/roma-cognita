@@ -630,23 +630,8 @@ export function draped(
   )
 }
 
-/**
- * One of the sons of Leda, `h` high at (u, v): naked but for the cloak on his shoulders
- * and his pointed cap, his weight on one leg, a spear upright in his outer hand; with
- * `left`, in his left.
- */
-export function spearman(
-  F: Frame,
-  u: number,
-  v: number,
-  z: number,
-  h: number,
-  col: THREE.Color,
-  left = false,
-) {
-  // Seen from in front his right hand is on the left.
-  const m = left ? -1 : 1
-  const carve = carver(F, u, v, z, h, col)
+/** A naked man from his feet to his neck, his weight on his right leg, or with `m` -1 his left. */
+function naked(carve: Carve, m = 1) {
   const leg = (x: number, y: number, bent: number): Drawn[] => [
     [x * 0.75, 0, 0.5, 0.054, 0.06],
     [x * 0.85, bent * 0.5, 0.39, 0.047, 0.052],
@@ -672,6 +657,26 @@ export function spearman(
     ],
     { n: 14 },
   )
+}
+
+/**
+ * One of the sons of Leda, `h` high at (u, v): naked but for the cloak on his shoulders
+ * and his pointed cap, his weight on one leg, a spear upright in his outer hand; with
+ * `left`, in his left.
+ */
+export function spearman(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+  left = false,
+) {
+  // Seen from in front his right hand is on the left.
+  const m = left ? -1 : 1
+  const carve = carver(F, u, v, z, h, col)
+  naked(carve, m)
   // The cloak: gathered across the breast, over both shoulders, and down his back.
   carve(
     [
@@ -896,8 +901,11 @@ export function victory(
   )
   const [foot, tall] = [z + r * 1.96, h - r * 1.96]
   draped(F, u, v, foot, tall, col, 'wreath')
-  // Her wings, spread from the shoulder blades, up and then down to the tips.
-  const carve = carver(F, u, v, foot, tall, col)
+  wings(carver(F, u, v, foot, tall, col))
+}
+
+/** Victory's wings, spread from the shoulder blades, up and then down to the tips. */
+function wings(carve: Carve) {
   for (const s of [-1, 1])
     carve(
       [
@@ -909,4 +917,329 @@ export function victory(
       ],
       { n: 12, side: [0, 0, 1], folds: 4 },
     )
+}
+
+/** A beard under a face whose shoulders' top is `up`. */
+const beard = (carve: Carve, up: number, on: number) =>
+  carve(
+    [
+      [0, on + 0.012, up + 0.088, 0.04, 0.042, 0.04],
+      [0, on + 0.018, up + 0.058, 0.04, 0.041, 0.08],
+      [0, on + 0.024, up + 0.028, 0.033, 0.03, 0.12],
+      [0, on + 0.026, up + 0.006, 0.02, 0.016, 0.12],
+    ],
+    { n: 12, folds: 5, flat: true },
+  )
+
+/** A thunderbolt gripped in the middle at (x, y, z), its points along the frame's front. */
+const thunderbolt = (carve: Carve, x: number, y: number, z: number) =>
+  carve(
+    [
+      [x, y - 0.13, z, 0.004, 0.004],
+      [x, y - 0.08, z, 0.03, 0.03, 0.2],
+      [x, y, z, 0.012, 0.012],
+      [x, y + 0.08, z, 0.03, 0.03, 0.2],
+      [x, y + 0.13, z, 0.004, 0.004],
+    ],
+    { n: 8, folds: 3 },
+  )
+
+/**
+ * A god or hero standing, `h` high to the crown at (u, v): Jupiter with a sceptre and
+ * his thunderbolt, a mantle round his hips and over his shoulder; Hercules with his
+ * club and the lion's skin on his arm; Apollo with his bow and a branch of laurel.
+ */
+export function god(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+  who: 'jupiter' | 'hercules' | 'apollo',
+) {
+  const carve = carver(F, u, v, z, h, col)
+  naked(carve)
+  const staff = (x: number, y: number, top: number, r = 0.012) =>
+    carve(
+      [
+        [x, y, 0, r, r],
+        [x, y, top, r, r],
+        [x, y, top + 0.02, r * 2.2, r * 2.2],
+        [x, y, top + 0.05, r * 1.6, r * 1.6],
+      ],
+      { n: 6 },
+    )
+  if (who === 'jupiter') {
+    // The mantle: wrapped round his hips to the shins, and its end over his left shoulder.
+    carve(
+      [
+        [0.01, 0.01, 0.13, 0.115, 0.085, 0.14],
+        [0.005, 0.01, 0.3, 0.115, 0.09, 0.1],
+        [0, 0.005, 0.46, 0.11, 0.085, 0.07],
+        [0, 0, 0.56, 0.1, 0.075, 0.05],
+      ],
+      { n: 20, folds: 7, flat: true },
+    )
+    carve(
+      [
+        [-0.09, 0.03, 0.55, 0.03, 0.022, 0.12],
+        [0, 0.08, 0.56, 0.036, 0.026, 0.14],
+        [0.09, 0.05, 0.6, 0.036, 0.026, 0.14],
+        [0.12, -0.02, 0.7, 0.04, 0.026, 0.14],
+        [0.105, -0.01, 0.8, 0.045, 0.024, 0.12],
+        [0.09, -0.07, 0.72, 0.045, 0.022, 0.12],
+        [0.07, -0.085, 0.45, 0.05, 0.02, 0.2],
+      ],
+      { n: 8, side: [0, 0, 1], folds: 4 },
+    )
+    arm(carve, [0.105, 0, 0.778], [0.2, 0.01, 0.72], [0.215, 0.07, 0.86])
+    staff(0.222, 0.09, 1.1)
+    arm(carve, [-0.105, 0, 0.778], [-0.155, -0.01, 0.64], [-0.15, 0.1, 0.55])
+    thunderbolt(carve, -0.15, 0.14, 0.53)
+  } else if (who === 'hercules') {
+    // The club upright under his right hand; the skin hanging from his left forearm.
+    arm(carve, [-0.108, 0, 0.778], [-0.165, 0, 0.64], [-0.17, 0.06, 0.5], 1.2)
+    carve(
+      [
+        [-0.175, 0.1, 0, 0.034, 0.034, 0.1],
+        [-0.175, 0.1, 0.16, 0.032, 0.032, 0.12],
+        [-0.173, 0.08, 0.44, 0.015, 0.015],
+        [-0.173, 0.08, 0.5, 0.019, 0.019],
+      ],
+      { n: 8, folds: 3 },
+    )
+    arm(carve, [0.108, 0, 0.778], [0.155, -0.01, 0.62], [0.14, 0.13, 0.58], 1.2)
+    for (const [y, low, wide] of [
+      [0.085, 0.2, 0.05],
+      [0.02, 0.3, 0.045],
+    ])
+      carve(
+        [
+          [0.15, y, 0.61, 0.03, wide, 0.12],
+          [0.16, y, 0.48, 0.03, wide * 1.15, 0.24],
+          [0.162, y, low + 0.09, 0.022, wide * 0.6, 0.2],
+          [0.162, y, low, 0.018, wide * 0.38],
+          [0.162, y + 0.01, low - 0.03, 0.02, wide * 0.5],
+        ],
+        { n: 9, folds: 4 },
+      )
+  } else {
+    // The bow held out in his left, the branch in his right.
+    arm(carve, [0.105, 0, 0.778], [0.155, 0.01, 0.65], [0.16, 0.14, 0.62])
+    carve(
+      [
+        [0.165, 0.1, 0.36, 0.008, 0.008],
+        [0.165, 0.2, 0.5, 0.012, 0.012],
+        [0.165, 0.175, 0.62, 0.014, 0.014],
+        [0.165, 0.2, 0.74, 0.012, 0.012],
+        [0.165, 0.1, 0.88, 0.008, 0.008],
+      ],
+      { n: 6, smooth: 2 },
+    )
+    arm(carve, [-0.105, 0, 0.778], [-0.16, 0, 0.65], [-0.175, 0.11, 0.6])
+    staff(-0.18, 0.14, 0.9, 0.009)
+    for (const [dx, k] of [
+      [0.03, 0.74],
+      [-0.03, 0.8],
+      [0.025, 0.86],
+      [-0.02, 0.92],
+    ])
+      carve(
+        [
+          [-0.18, 0.14, k, 0.006, 0.006],
+          [-0.18 + dx, 0.14, k + 0.04, 0.018, 0.008],
+          [-0.18 + dx * 1.7, 0.14, k + 0.08, 0.003, 0.003],
+        ],
+        { n: 5 },
+      )
+  }
+  head(carve, 0.83, 0.006)
+  if (who !== 'apollo') beard(carve, 0.83, 0.006)
+}
+
+/**
+ * A god seated, `h` high from his feet to the crown at (u, v): Jupiter on a throne
+ * with his sceptre and thunderbolt, or Hercules resting without his arms, his head on his hand.
+ */
+export function seated(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+  who: 'jupiter' | 'hercules',
+) {
+  // Seated he is three-quarters of his standing height, which the carver works in.
+  const s = h / 0.76
+  const carve = carver(F, u, v, z, s, col)
+  const jove = who === 'jupiter'
+  const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) =>
+    F.box(u + x0 * s, u + x1 * s, v + y0 * s, v + y1 * s, z + z0 * s, z + z1 * s, col)
+  if (jove) {
+    // The throne: its seat, its back and its arms.
+    box(-0.15, 0.15, -0.17, 0.09, 0, 0.25)
+    box(-0.15, 0.15, -0.2, -0.16, 0, 0.62)
+    for (const k of [-1, 1]) box(k * 0.155 - 0.015, k * 0.155 + 0.015, -0.16, 0.08, 0, 0.4)
+  } else
+    // The basket he sat on, the lion's skin thrown over it.
+    carve(
+      [
+        [0, -0.04, 0, 0.13, 0.13, 0.03],
+        [0, -0.04, 0.16, 0.155, 0.15, 0.04],
+        [0, -0.04, 0.25, 0.15, 0.145, 0.08],
+      ],
+      { n: 18, folds: 7, flat: true },
+    )
+  for (const k of [-1, 1]) {
+    // One foot drawn back, and Hercules' left knee raised under his elbow.
+    const fore = k > 0 ? 0.03 : 0
+    const knee = !jove && k > 0 ? 0.34 : 0.29
+    carve(
+      [
+        [k * 0.055, -0.03, 0.29, 0.056, 0.056],
+        [k * 0.075, 0.1, 0.3, 0.05, 0.05],
+        [k * 0.085, 0.2 + fore, knee, 0.037, 0.038],
+        [k * 0.085, 0.2 + fore, knee * 0.6, 0.034, 0.036],
+        [k * 0.085, 0.19 + fore, 0.05, 0.019, 0.021],
+      ],
+      { n: 8, smooth: 2 },
+    )
+    foot(carve, k * 0.085, 0.19 + fore)
+  }
+  const lean = jove ? 0 : 0.07
+  carve(
+    [
+      [0, -0.04, 0.27, 0.092, 0.07],
+      [0, -0.045 + lean * 0.2, 0.36, 0.078, 0.056],
+      [0, -0.04 + lean * 0.5, 0.43, 0.092, 0.063],
+      [0, -0.035 + lean * 0.8, 0.495, 0.112, 0.07],
+      [0, -0.04 + lean, 0.55, 0.112, 0.052],
+      [0, -0.04 + lean, 0.585, 0.066, 0.04],
+      [0, -0.04 + lean, 0.602, 0.035, 0.032],
+    ],
+    { n: 14 },
+  )
+  if (jove) {
+    // The mantle over his lap, falling between his knees.
+    carve(
+      [
+        [0, -0.05, 0.31, 0.11, 0.062, 0.06],
+        [0, 0.08, 0.32, 0.125, 0.055, 0.08],
+        [0, 0.21, 0.3, 0.135, 0.056, 0.08],
+        [0, 0.235, 0.18, 0.135, 0.05, 0.12],
+        [0, 0.215, 0.06, 0.13, 0.05, 0.16],
+      ],
+      { n: 18, folds: 6 },
+    )
+    arm(carve, [0.105, -0.04, 0.538], [0.2, 0.0, 0.5], [0.2, 0.08, 0.63])
+    carve(
+      [
+        [0.205, 0.1, 0, 0.011, 0.011],
+        [0.205, 0.1, 0.92, 0.011, 0.011],
+        [0.205, 0.1, 0.95, 0.024, 0.024],
+      ],
+      { n: 6 },
+    )
+    arm(carve, [-0.105, -0.04, 0.538], [-0.16, 0.0, 0.41], [-0.12, 0.13, 0.37])
+    thunderbolt(carve, -0.11, 0.17, 0.375)
+  } else {
+    // His left elbow on the knee and the hand to his cheek; the right along his thigh.
+    arm(carve, [0.105, 0.03, 0.538], [0.1, 0.2, 0.39], [0.045, 0.125, 0.55], 1.2)
+    arm(carve, [-0.105, 0.03, 0.538], [-0.15, 0.06, 0.4], [-0.1, 0.18, 0.34], 1.2)
+  }
+  const on = -0.034 + lean
+  const at = carver(F, u, v + on * s, z, s, col)
+  head(at, 0.59, jove ? 0.006 : 0.03)
+  beard(at, 0.59, jove ? 0.006 : 0.03)
+}
+
+/** A figure lying propped on an elbow, `l` long, the head towards +u (`s` 1) or -u. */
+export function reclining(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  l: number,
+  s: 1 | -1,
+  col: THREE.Color,
+) {
+  // Seen from in front +u is on the left.
+  const k = -s
+  const carve = carver(F, u, v, z, l, col)
+  carve(
+    [
+      [-0.5 * k, 0, 0.035, 0.03, 0.03, 0.05],
+      [-0.25 * k, 0, 0.075, 0.055, 0.06, 0.14],
+      [-0.02 * k, 0, 0.1, 0.075, 0.08, 0.12],
+      [0.12 * k, 0, 0.12, 0.075, 0.075, 0.08],
+      [0.24 * k, 0, 0.24, 0.065, 0.085],
+      [0.31 * k, 0, 0.34, 0.05, 0.1],
+      [0.33 * k, 0, 0.375, 0.03, 0.035],
+    ],
+    { n: 14, side: [0, 0, 1], folds: 5, smooth: 2 },
+  )
+  arm(carve, [0.32 * k, -0.02, 0.33], [0.42 * k, 0, 0.18], [0.44 * k, 0.03, 0.02])
+  arm(carve, [0.29 * k, 0.07, 0.32], [0.2 * k, 0.1, 0.2], [0.05 * k, 0.09, 0.17])
+  head(carver(F, u - 0.335 * k * l, v, z, l, col), 0.37, 0.006)
+}
+
+/**
+ * A trophy, `h` high: a trunk dressed in a beaten enemy's helmet, cuirass and
+ * shields, and beside it Victory holding it up.
+ */
+export function trophy(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+) {
+  const carve = carver(F, u - 0.2 * h, v, z, h, col)
+  carve(
+    [
+      [0, 0, 0, 0.032, 0.032],
+      [0, 0, 0.9, 0.022, 0.022],
+    ],
+    { n: 7 },
+  )
+  carve(
+    [
+      [0, 0, 0.44, 0.1, 0.075, 0.12],
+      [0, 0, 0.53, 0.08, 0.06],
+      [0, 0, 0.64, 0.105, 0.075],
+      [0, 0, 0.72, 0.1, 0.055],
+      [0, 0, 0.75, 0.04, 0.035],
+    ],
+    { n: 14, folds: 5, flat: true },
+  )
+  carve(
+    [
+      [0, 0, 0.82, 0.058, 0.066],
+      [0, 0, 0.88, 0.052, 0.058],
+      [0, -0.005, 0.94, 0.014, 0.02],
+      [0, -0.01, 0.985, 0.008, 0.03],
+    ],
+    { n: 9 },
+  )
+  // The crosspiece, a shield hung from either end.
+  carve(
+    [
+      [-0.2, 0, 0.69, 0.014, 0.014],
+      [0.2, 0, 0.69, 0.014, 0.014],
+    ],
+    { n: 5, side: [0, 0, 1] },
+  )
+  for (const s of [-1, 1])
+    carve(
+      [
+        [s * 0.18, 0.02, 0.6, 0.075, 0.13],
+        [s * 0.18, 0.045, 0.6, 0.02, 0.035],
+      ],
+      { n: 12, flat: true },
+    )
+  draped(F, u + 0.2 * h, v, z, h * 0.95, col, 'wreath')
+  wings(carver(F, u + 0.2 * h, v, z, h * 0.95, col))
 }
