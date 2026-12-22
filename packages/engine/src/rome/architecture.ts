@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu'
-import { type Builder, C, type Pt, SKIN } from './builder.ts'
+import { BARE_TUFA, type Builder, C, type Pt, SKIN } from './builder.ts'
 import { TREE } from './trees.ts'
 import {
   beam,
@@ -79,6 +79,7 @@ export const PART = {
   wood: new THREE.Color('#A48462'),
   scaffold: new THREE.Color('#A08868'),
 }
+for (const c of [PART.tufa, PART.tufaGrey]) BARE_TUFA.add(c)
 
 /**
  * A monument's own axes: `u` across it, to the right as one faces its front; `v`
@@ -463,7 +464,12 @@ export class Frame {
     const cm = (c0 + c1) / 2
     const hip = !opts.gable
     const e = hip ? Math.min(half, (a1 - a0) / 2) : 0
-    const tiles = opts.covering === 'gilt' ? PART.gilt : opts.tiles
+    const gilt = opts.covering === 'gilt'
+    // Each roof's clay its own shade, as it was fired and has weathered.
+    const own = (((this.cx * 0.37 + this.cy * 0.61) % 1) + 1) % 1
+    const tiles = gilt
+      ? PART.gilt
+      : opts.tiles.clone().offsetHSL((own - 0.5) * 0.012, 0, (own - 0.5) * 0.05)
     const run = Math.hypot(half, rise)
     const len = a1 - a0
     const b = this.b
@@ -484,6 +490,29 @@ export class Frame {
       P(a1 - e, cm, z + rise, len, 0, run),
       tiles,
     )
+    // The ridge tiles, standing up along the top.
+    if (len > 2 * e + 0.5) {
+      b.look = SKIN.none
+      const [ra, rb] = [a0 + e, a1 - e]
+      const cap = tiles.clone().multiplyScalar(0.94)
+      const [lo, hi] = [z + rise - 0.12, z + rise + 0.16]
+      for (const s of [-1, 1])
+        this.quad(
+          P(ra, cm + s * 0.3, lo),
+          P(rb, cm + s * 0.3, lo),
+          P(rb, cm + s * 0.1, hi),
+          P(ra, cm + s * 0.1, hi),
+          cap,
+        )
+      this.quad(
+        P(ra, cm - 0.1, hi),
+        P(rb, cm - 0.1, hi),
+        P(rb, cm + 0.1, hi),
+        P(ra, cm + 0.1, hi),
+        cap,
+      )
+      b.look = SKIN.roof * 10 + (opts.seed ?? 0.5) * 0.9
+    }
     if (hip) {
       this.skinQuad(
         P(a0, c1, z, 0, run, run),
@@ -525,6 +554,30 @@ export class Frame {
           P(a, cc, z),
           g,
         )
+        // Its upturned edge, which the tiles stop against.
+        const [k, up] = [a + inward * 0.4, 0.26]
+        this.quad(
+          P(a, cc, z),
+          P(a, cm, z + rise),
+          P(a, cm, z + rise + up),
+          P(a, cc, z + up),
+          g,
+        )
+        this.quad(
+          P(k, cc, z),
+          P(k, cm, z + rise),
+          P(k, cm, z + rise + up),
+          P(k, cc, z + up),
+          g,
+        )
+        this.quad(
+          P(a, cc, z + up),
+          P(a, cm, z + rise + up),
+          P(k, cm, z + rise + up),
+          P(k, cc, z + up),
+          g,
+        )
+        this.quad(P(a, cc, z), P(k, cc, z), P(k, cc, z + up), P(a, cc, z + up), g)
       }
     }
     // Acroteria: a block at the apex of each pediment and at its corners.
@@ -1380,7 +1433,25 @@ export function tholos(
   const apex = eaves + (rc + D) * 0.42
   // The cone of tiles from the eaves up, over its rafters.
   stage(S.roof, up(eaves, apex))
-  F.drum(0, 0, rc + D * 0.95, 0.4, eaves, apex, 24, tiles, null)
+  const [eave, sides] = [rc + D * 0.95, 32]
+  const run = Math.hypot(eave - 0.4, apex - eaves)
+  const look = F.b.look
+  F.b.look = SKIN.roof * 10 + 0.45 * 0.9
+  for (let k = 0; k < sides; k++) {
+    // The rows of tiles narrow together towards the peak.
+    const on = (j: number, r: number, z: number, down: number) => {
+      const a = (j / sides) * Math.PI * 2
+      return [Math.cos(a) * r, Math.sin(a) * r, z, a * eave, down, run]
+    }
+    F.skinQuad(
+      on(k, eave, eaves, run),
+      on(k + 1, eave, eaves, run),
+      on(k + 1, 0.4, apex, 0),
+      on(k, 0.4, apex, 0),
+      tiles,
+    )
+  }
+  F.b.look = look
   if (W && !kept(S.roof)) {
     stage(S.roof, null, S.finish[0])
     const rr = rc + D * 0.85

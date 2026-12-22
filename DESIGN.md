@@ -1254,6 +1254,11 @@ illustrative. The lanes are trodden earth. The streets are:
 
 - matte materials: the known monuments in their stone, the houses plainer
   stucco under terracotta, the wall tufa, the trees muted green;
+- the monuments' walls and podiums in the blocks of their stone (`SKIN.blocks`):
+  bare tufa rough, marble closely jointed, and stucco faintly ruled into blocks, as
+  some at Pompeii was (Mau 1902). The stone and its years are each building's own
+  (`STONE_OF`); the ruling of the stucco, the blocks' sizes and the weathering are
+  illustrative;
 - a low sun from the north-west, the terrain's light direction, casting real
   shadows across roofs and streets, the shadow map fitted to the view each frame
   so its texels stay near a metre; a bright sky and bounce light keep the shaded

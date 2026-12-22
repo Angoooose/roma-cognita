@@ -14,6 +14,7 @@ import {
   ROOF,
   SKIN,
   STONE,
+  BLOCKS,
   type Stone,
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
@@ -178,6 +179,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       const stone = stones.filter((s) => s.from <= from).pop()!
       b.face = STONE[stone.stone].face
       b.shade = STONE[stone.stone].shade
+      b.blocks = BLOCKS[stone.stone]
       b.level = guessedIn(m.design, from) ? LEVEL.guessed : LEVEL.known
       // Each span of works or fire within these years is built on its own, from its
       // first year until the next begins; the first also stands for the years before it.
@@ -194,6 +196,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     })
   }
   b.dates = ALWAYS
+  b.blocks = null
 
   b.level = LEVEL.generated
   // The tombs along the roads (pipeline model.ts): generated, built as the known

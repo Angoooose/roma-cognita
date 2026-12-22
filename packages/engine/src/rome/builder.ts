@@ -38,9 +38,19 @@ export const ROOF = {
  * generated house's front, its other walls or its tiled roof, or squared stone laid
  * in courses (the Servian Wall, wall.ts); or a stuccoed wall whose courses each stand
  * back a little from the one under it, so they show through as lines (the Tabularium's
- * Forum face); or a house's garden, its beds and paths (`Builder.beds`).
+ * Forum face); or a house's garden, its beds and paths (`Builder.beds`); or a known
+ * building's wall or podium, in the blocks of its stone (`BLOCKS`, `Builder.blocks`).
  */
-export const SKIN = { none: 0, front: 1, wall: 2, roof: 3, ashlar: 4, beds: 5, courses: 6 }
+export const SKIN = {
+  none: 0,
+  front: 1,
+  wall: 2,
+  roof: 3,
+  ashlar: 4,
+  beds: 5,
+  courses: 6,
+  blocks: 7,
+}
 
 /**
  * What the known buildings are faced with, as the records' sources say (model.ts
@@ -56,6 +66,9 @@ export const STONE = {
   travertine: { face: new THREE.Color('#E3D6B8'), shade: new THREE.Color('#CDBF9F') },
 }
 export type Stone = keyof typeof STONE
+
+/** How a wall's blocks show in each stone (`SKIN.blocks`, its lot's kind): `tufa` left bare. */
+export const BLOCKS = { stucco: 0, marble: 1, travertine: 2, tufa: 3 }
 
 export const C = {
   travertine: STONE.travertine.face,
@@ -84,7 +97,8 @@ export const C = {
   /** A theatre's seating: a warmer, darker stone than its walls. */
   seating: new THREE.Color('#CDBB98'),
   sand: new THREE.Color('#DCCBA6'),
-  roofTemple: new THREE.Color('#C98B6C'),
+  /** The known buildings' roofs: the same terracotta as the houses', a little fresher. */
+  roofTemple: new THREE.Color('#BE8A70'),
   /**
    * The generated houses' walls and roofs: plainer and more muted than the known
    * buildings, so the eye reads them as the backdrop they are (DESIGN.md §7.7).
@@ -223,6 +237,12 @@ class Floats<T extends Float32Array | Float64Array> {
 const f32 = (n: number) => new Floats(new Float32Array(n), (k) => new Float32Array(k))
 const f64 = (n: number) => new Floats(new Float64Array(n), (k) => new Float64Array(k))
 
+/** Colours of tufa left bare, whose walls show their blocks whatever a building's own stone. */
+export const BARE_TUFA = new Set<THREE.Color>([C.tufa])
+
+/** The least a face is across and high, metres, to be a wall and show its blocks: a column's is less. */
+const WALL_FACE_M: [number, number] = [1.2, 1.4]
+
 /** The highest level: a vertex's is stored as a share of it, beside its colour. */
 export const LEVELS = LEVEL.generated
 
@@ -241,6 +261,8 @@ export class Builder {
   /** The stone of what is being built now, in the light and in shade (`STONE`). */
   face = STONE.stucco.face
   shade = STONE.stucco.shade
+  /** The stone whose blocks the walls being built now show (`BLOCKS`); null for none. */
+  blocks: number | null = null
   private normal = f32(1 << 16)
   private colour = f32(1 << 16)
   /**
@@ -308,6 +330,7 @@ export class Builder {
     const b1 = this.base.take(3)
     const lv = this.levels.take(1)
     this.levels.a[lv] = this.level
+    const look = this.look || this.blocksOn(a, b, c, nz, col)
     for (let k = 0; k < 3; k++) {
       const p = k === 0 ? a : k === 1 ? b : c
       const P = this.pos.a
@@ -329,7 +352,7 @@ export class Builder {
       C3[col3 + k * 3 + 1] = col.g
       C3[col3 + k * 3 + 2] = col.b
       const S = this.skin.a
-      S[skin + k * 4] = this.look
+      S[skin + k * 4] = look
       S[skin + k * 4 + 1] = p[3] ?? 0
       S[skin + k * 4 + 2] = p[4] ?? 0
       S[skin + k * 4 + 3] = p[5] ?? 0
@@ -351,6 +374,25 @@ export class Builder {
       T[t + 9] = d[0]
       T[t + 10] = d[1]
     }
+  }
+
+  /** The look of a triangle that is part of a wall or podium of a known building, or none. */
+  private blocksOn(a: number[], b: number[], c: number[], nz: number, col: THREE.Color) {
+    if (this.blocks === null || Math.abs(nz) > 0.02) return SKIN.none
+    const kind = BARE_TUFA.has(col)
+      ? BLOCKS.tufa
+      : col === this.face || col === this.shade
+        ? this.blocks
+        : null
+    if (kind === null) return SKIN.none
+    const high = Math.max(a[2], b[2], c[2]) - Math.min(a[2], b[2], c[2])
+    const across = Math.max(
+      Math.hypot(b[0] - a[0], b[1] - a[1]),
+      Math.hypot(c[0] - a[0], c[1] - a[1]),
+      Math.hypot(c[0] - b[0], c[1] - b[1]),
+    )
+    if (across < WALL_FACE_M[0] || high < WALL_FACE_M[1]) return SKIN.none
+    return SKIN.blocks * 10 + kind
   }
 
   quad(

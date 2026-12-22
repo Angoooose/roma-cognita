@@ -1358,6 +1358,12 @@ function roofPaint(surface: F, seed: F, across: F, down: F, run: F) {
         .mul(0.1)
         .add(mx_noise_float(at.mul(1.3)).mul(0.07)),
   )
+  // A great roof, a monument's, in broader stains too, which show from further off.
+  const great = noiseWhere(
+    surface.greaterThan(2.5).and(surface.lessThan(3.5)).and(run.greaterThan(6)),
+    float(1).sub(smoothstep(0.5, 1.8, px)),
+    () => mx_noise_float(at.mul(0.12)).mul(0.13),
+  )
   const ridge = float(1).sub(smoothstep(0.2, 0.35, down))
   const eave = smoothstep(run.sub(0.3), run.sub(0.1), down)
   return (
@@ -1369,6 +1375,7 @@ function roofPaint(surface: F, seed: F, across: F, down: F, run: F) {
       .mul(mix(float(1), patch, tiles))
       .mul(float(1).sub(foot.mul(0.22).mul(fine)))
       .mul(stain)
+      .mul(great)
       .mul(mix(float(1), float(0.82), ridge.mul(lines)))
       .mul(mix(float(1), float(0.78), eave.mul(lines)))
   )
@@ -1390,6 +1397,66 @@ function stonePaint(surface: F) {
       .mul(0.06)
       .add(mx_noise_float(p.mul(2.3)).mul(0.04)),
   )
+}
+
+/**
+ * A known building's walls and podium in the blocks of its stone (`SKIN.blocks`): level
+ * courses two Roman feet high, each block's joints over the middles of those under it.
+ * How they show is the stone's (`BLOCKS`): bare tufa rough and uneven, travertine less
+ * so, marble closely fitted; and stucco over tufa ruled faintly into blocks, as some at
+ * Pompeii was, outdoors and in, to look like marble (Mau 1902, on the altar of Zeus
+ * Milichius, of the 2nd century BCE, and on the tombs). That Rome's stuccoed temples
+ * were ruled so, and every block's size, is illustrative. Over it its weather, as the
+ * houses' (`wallPaint`). `height` is metres over its ground.
+ */
+function blocksPaint(surface: F, kind: F, height: F) {
+  const on = surface.greaterThan(6.5)
+  const n = attribute('normal', 'vec3')
+  const along = positionGeometry.y.mul(n.x).sub(positionGeometry.x.mul(n.y))
+  const px = max(fwidth(along), fwidth(height)).max(0.005)
+  const of = (stucco: number, marble: number, travertine: number, tufa: number) =>
+    select(
+      kind.lessThan(0.5),
+      float(stucco),
+      select(
+        kind.lessThan(1.5),
+        float(marble),
+        select(kind.lessThan(2.5), float(travertine), float(tufa)),
+      ),
+    )
+  const lines = float(1).sub(smoothstep(0.07, 0.28, px))
+  const [course, len] = [0.592, 1.32]
+  const row = floor(height.div(course))
+  const inRow = height.sub(row.mul(course))
+  const shifted = along.add(fract(row.mul(0.5)).mul(len))
+  const col = floor(shifted.div(len))
+  const inCol = shifted.sub(col.mul(len))
+  const w = px.mul(0.6).max(0.02)
+  const joint = float(1).sub(
+    band(inRow, w, float(course).sub(w), px).mul(band(inCol, w, float(len).sub(w), px)),
+  )
+  const id = row.mul(131).add(col.mul(17))
+  const tone = hash(id.abs())
+    .sub(0.5)
+    .mul(of(0.025, 0.06, 0.1, 0.17))
+  const broad = float(1).sub(smoothstep(0.25, 0.9, px))
+  const weather = noiseWhere(on, broad, () => {
+    const at = vec2(along, height)
+    const patches = mx_noise_float(at.mul(0.4)).mul(of(0.07, 0.05, 0.07, 0.09))
+    const grain = mx_noise_float(at.mul(3.1))
+      .mul(of(0.03, 0.02, 0.07, 0.08))
+      .mul(lines)
+    const runs = smoothstep(0.05, 0.6, mx_noise_float(vec2(at.x.mul(0.9), at.y.mul(0.13))))
+    const splash = float(1).sub(smoothstep(0.1, 1.1, height))
+    return patches
+      .add(grain)
+      .sub(runs.mul(of(0.06, 0.04, 0.08, 0.08)))
+      .sub(splash.mul(0.07))
+  })
+  return float(1)
+    .add(tone.mul(lines))
+    .mul(float(1).sub(joint.mul(lines).mul(of(0.11, 0.15, 0.22, 0.3))))
+    .mul(weather)
 }
 
 /** A garden's earth, its low hedges, its plants light and dark, and its paths. */
@@ -1760,7 +1827,11 @@ function material(occlusion: Occlusion, viewM: F) {
   const seed = fract(rest).div(0.9)
   const paint = select(
     surface.greaterThan(5.5),
-    vec3(coursesPaint(ground.add(built))),
+    select(
+      surface.greaterThan(6.5),
+      vec3(blocksPaint(surface, kind, built)),
+      vec3(coursesPaint(ground.add(built))),
+    ),
     select(
       surface.greaterThan(4.5),
       bedsPaint(surface, skin.y, skin.z, skin.w),
