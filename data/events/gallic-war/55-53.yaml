@@ -1,0 +1,936 @@
+# The Rhine, Britain and the revolt of the north-east, 55-53 BCE.
+
+- id: massacre-of-the-usipetes-and-tencteri
+  kind: battle
+  names:
+    - { text: Massacre of the Usipetes and Tencteri, lang: en, preferred: true }
+  summary: >-
+    Caesar held the envoys of two German peoples and fell on their camp. People were cut
+    down or drowned, and his cavalry chased the fleeing women and children.
+  from: 55 BCE
+  partOf: [gallic-war]
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '4.13'
+          quote: >-
+            Caesar rejoiced that they were delivered into his hand, and ordered them to be detained; then in person he led all his troops out of camp
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '4.15'
+          quote: >-
+            The Romans , with not a man lost and but few wounded
+          supports: [polity, outcome]
+    - polity: usipetes
+      role: victim
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: 'Caesar 22.1'
+          quote: >-
+            two great German nations had just crossed the Rhine to possess the land, one called the Usipes , the other the Tenteritae
+          supports: [polity]
+        - source: appian
+          locator: 'Celt. 18'
+          quote: >-
+            When they sent ambassadors to Caesar he held them as prisoners and made an attack on them, and took them so completely by surprise that 400,000 of them were cut to pieces.
+          supports: [role, outcome]
+    - polity: tencteri
+      role: victim
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '39.47.1'
+          quote: >-
+            the Tencteri and Usipetes , German tribes … crossed the Rhine and invaded the country of the Treveri
+          supports: [polity]
+        - source: appian
+          locator: 'Celt. 18'
+          quote: >-
+            When they sent ambassadors to Caesar he held them as prisoners and made an attack on them, and took them so completely by surprise that 400,000 of them were cut to pieces.
+          supports: [role, outcome]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '4.1'
+      quote: >-
+        the year in which Gnaeus Pompeius and Marcus Crassus were consuls — the Usipetes from Germania , and likewise the Tencteri , crossed the Rhine
+      supports: [from]
+    - source: caesar-bg
+      locator: '4.14'
+      quote: >-
+        the remainder, a crowd of women and children (for the Germans had left home and crossed the Rhine with all their belongings), began to flee in all directions, and Caesar despatched the cavalry in pursuit.
+      supports: []
+    - source: caesar-bg
+      locator: '4.15'
+      quote: >-
+        When they reached the junction of the Mosa and the Rhine , they gave up hope of escaping further; a large number were already slain, and the rest hurled themselves into the river, there to perish
+      supports: []
+    - source: cassius-dio
+      locator: '39.48.2'
+      quote: >-
+        Rushing into the tents, he found great numbers of infantrymen who had not time even to pick up their weapons, and he cut them down amid the waggons where they were embarrassed by the presence of the women and the children scattered promiscuously about.
+      supports: []
+    - source: plutarch
+      locator: 'Cato Minor 51.1'
+      quote: >-
+        Cato urged them to surrender Caesar to those whom he had wronged
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Caesar says that the Germans' 800 horse had attacked his 5,000 during a truce, that
+    he then detained the leaders and elders who came to explain, and that he marched on
+    their camp (BG 4.12-14). Dio (39.47.3) also has their young men break the truce, and
+    says the elders came condemning it (39.48.1). Caesar gives the number of the enemy
+    as 430,000 (4.15); Appian and Plutarch (Caesar 22) give 400,000 cut to pieces, and
+    Plutarch's Cato Minor 300,000. At Rome Cato moved that Caesar be handed over to the
+    Germans for breaking the truce (Plutarch, Caesar 22, citing Tanusius, and Cato Minor
+    51; Appian, Celt. 18). Caesar puts the end of the flight where the Mosa joins the
+    Rhine (4.15), Dio the invasion in the country of the Treveri; the site is not
+    placed. Some of their cavalry, away foraging, escaped to the Sugambri (BG 4.16).
+
+- id: first-crossing-of-the-rhine
+  kind: march
+  names:
+    - { text: Caesar's first crossing of the Rhine, lang: en, preferred: true }
+  summary: >-
+    Caesar bridged the Rhine, the first Roman to do so, burned the Sugambri's villages
+    and crops, and after some eighteen days went back and broke the bridge.
+  from: 55 BCE
+  partOf: [gallic-war]
+  after: [massacre-of-the-usipetes-and-tencteri]
+  where:
+    at: [7.5, 50.42]
+    confidence: probable
+    note: >-
+      Between Coblenz and Andernach, where Holmes puts the bridge; the point is halfway. Others he reviews put it farther down the river, at Bonn or Cologne. Caesar does not say.
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      sources:
+        - source: suetonius-iul
+          locator: '25'
+          quote: >-
+            He was the first Roman to build a bridge and attack the Germans beyond the Rhine
+          supports: [people, polity, role]
+    - polity: sugambri
+      role: defender
+      sources:
+        - source: caesar-bg
+          locator: '4.18'
+          quote: >-
+            Caesar pressed on into the territory of Sugambri
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '39.50.1'
+      quote: >-
+        Caesar , then, at this time was the first of the Romans to cross the Rhine , and later, in the consulship of Pompey and Crassus , he crossed over to Britain .
+      supports: [from]
+    - source: caesar-bg
+      locator: '4.18'
+      quote: >-
+        The whole work was completed in ten days from that on which the collecting of timber began, and the army was taken across.
+      supports: []
+    - source: caesar-bg
+      locator: '4.19'
+      quote: >-
+        until he had burnt all the villages and buildings, and cut down the corn-crops.
+      supports: []
+    - source: caesar-bg
+      locator: '4.19'
+      quote: >-
+        So, having spent in all eighteen days across the Rhine … he withdrew into Gaul and broke up the bridge.
+      supports: []
+    - source: cassius-dio
+      locator: '39.48.5'
+      quote: >-
+        he retired within twenty days.
+      supports: []
+    - source: caesar-bg
+      locator: '4.18'
+      quote: >-
+        Caesar pressed on into the territory of Sugambri .
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 100'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        He selected for the spot a site between Coblenz and Andernach, which was opposite the territory of the Ubii
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The year is 55, the consulship of Pompey and Crassus (BG 4.1; Dio 39.50). Caesar
+    says he crossed to overawe the Germans, punish the Sugambri, who had taken in the
+    Usipete and Tencteran horsemen, and relieve the Ubii from the Suebi (BG 4.16, 4.19).
+    Dio adds that he wished to do what no one had done before (39.48.4). The Sugambri
+    withdrew into the forests before he arrived and there was no battle. Caesar gives
+    eighteen days across the river, Dio says within twenty. Caesar does not say where
+    the bridge stood.
+
+- id: first-landing-in-britain
+  kind: march
+  names:
+    - { text: Caesar's first expedition to Britain, lang: en, preferred: true }
+  summary: >-
+    Caesar took two legions to Britain, fought his way ashore, lost ships in a storm and
+    went back before winter, having demanded hostages.
+  from: 55 BCE
+  partOf: [gallic-war]
+  after: [first-crossing-of-the-rhine]
+  where:
+    at: [1.4, 51.21]
+    confidence: probable
+    note: >-
+      The shore between Walmer and Deal, by Holmes' identification. Caesar gives an open, even shore some seven miles along from the cliffs (BG 4.23).
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      sources:
+        - source: suetonius-iul
+          locator: '25'
+          quote: >-
+            He invaded the Britons too, a people unknown before
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '4.21'
+          quote: >-
+            to accept the empire of Rome
+          supports: [polity]
+    - polity: britanni
+      role: defender
+      sources:
+        - source: caesar-bg
+          locator: '4.24'
+          quote: >-
+            The natives, however, perceived the design of the Romans . So they sent forward their cavalry and charioteers
+          supports: [role]
+        - source: cassius-dio
+          locator: '39.51.1'
+          quote: >-
+            for the Britons , apprised beforehand of his voyage, had secured all the landings on the coast facing the mainland.
+          supports: [polity, role]
+    - people: [commius]
+      polity: atrebates
+      role: envoy
+      sources:
+        - source: caesar-bg
+          locator: '4.27'
+          quote: >-
+            Together with these deputies came Commius the Atrebatian , who, as shown above, had been sent forward by Caesar into Britain . When Commius disembarked and delivered Caesar 's messages to the Britons , they had seized him and thrown him into chains
+          supports: [people, polity, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '39.50.1'
+      quote: >-
+        later, in the consulship of Pompey and Crassus , he crossed over to Britain .
+      supports: [from]
+    - source: caesar-bg
+      locator: '4.22'
+      quote: >-
+        When about eighty transports — enough, in his opinion, to carry two legions across — had been collected
+      supports: []
+    - source: caesar-bg
+      locator: '4.29'
+      quote: >-
+        Several ships went to pieces; and the others, by loss of cordage, anchors, and the rest of their tackle, were rendered useless for sailing.
+      supports: []
+    - source: caesar-bg
+      locator: '4.36'
+      quote: >-
+        For them Caesar doubled the number of hostages previously commanded, and ordered them to be brought to the Continent, because the equinox was close at hand
+      supports: []
+    - source: cassius-dio
+      locator: '39.53'
+      quote: >-
+        From Britain he had won nothing for himself or for the state except the glory of having conducted an expedition against its inhabitants
+      supports: []
+    - source: caesar-bg
+      locator: '4.26'
+      quote: >-
+        The moment our men stood firm on dry land, they charged with all their comrades close behind, and put the enemy to rout
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 437'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        the coast between Walmer and Deal, on which ho had landed in 55
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Late in the summer of 55 (BG 4.20). Caesar names no landing place: from the cliffs
+    where he first arrived he moved about seven miles to an open, even shore (BG 4.23),
+    and Dio has him sail round a headland (39.51.2). No outcome is given: Caesar says
+    the Britons were beaten and sought peace (4.27, 4.36), but only two states sent the
+    hostages (4.38), and Dio says he won nothing but glory. The senate voted twenty days
+    of thanksgiving (BG 4.38; Dio 39.53).
+
+- id: second-invasion-of-britain
+  kind: march
+  names:
+    - { text: Caesar's second expedition to Britain, lang: en, preferred: true }
+  summary: >-
+    Caesar returned to Britain with a larger army, forced the Thames, made
+    Cassivellaunus give hostages and promise a yearly tribute, and left no troops.
+  from: 54 BCE
+  partOf: [gallic-war]
+  after: [first-landing-in-britain]
+  where:
+    at: [1.4, 51.24]
+    confidence: probable
+    note: >-
+      The landing, a little north of the first, by Holmes' identification. Caesar says only that it was where he had found the best landing the summer before (BG 5.8).
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '40.1.2'
+          quote: >-
+            When the weather became fit for sailing, he crossed over again to Britain
+          supports: [role]
+        - source: caesar-bg
+          locator: '5.22'
+          quote: >-
+            he made requisition of hostages, and determined what tribute Britain should pay yearly to Rome
+          supports: [polity, outcome]
+        - source: caesar-bg
+          locator: '5.18'
+          quote: >-
+            Caesar led his army into the borders of Cassivellaunus as far as the river Thames
+          supports: [people, role]
+    - people: [cassivellaunus]
+      polity: britanni
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '5.11'
+          quote: >-
+            greater forces of the Britons had assembled there from every direction, and that by common consent they had entrusted the supreme command and conduct of the campaign to Cassivellaunus
+          supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '5.22'
+          quote: >-
+            Cassivellaunus was constrained, by the numerous defeats he had suffered … to send deputies to Caesar and treat for peace
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: caesar-bg
+      locator: '5.1'
+      quote: >-
+        Lucius Domitius and Appius Claudius were still consuls when Caesar
+      supports: [from]
+    - source: cassius-dio
+      locator: '40.1.1'
+      quote: >-
+        In Gaul during the year of these same consuls, Lucius Domitius and Appius Claudius
+      supports: [from]
+    - source: cassius-dio
+      locator: '40.3'
+      quote: >-
+        They then became terrified and made terms, giving hostages and agreeing to pay a yearly tribute.
+      supports: []
+    - source: cassius-dio
+      locator: '40.4'
+      quote: >-
+        Thus Caesar departed entirely from the island and left no body of troops behind in it
+      supports: []
+    - source: cicero-att
+      locator: '4.18'
+      quote: >-
+        I received a letter on the 24th of October from my brother and from Caesar , dated from the nearest Coasts of Britain on the 26th of September. Britain done with ... hostages taken no booty ... a tribute, however, imposed; they were on the point of bringing back the army.
+      supports: []
+    - source: cassius-dio
+      locator: '40.2.1'
+      quote: >-
+        because he had come with a larger army
+      supports: []
+    - source: cassius-dio
+      locator: '40.3'
+      quote: >-
+        withdrew to the Thames … But Caesar by a powerful assault forced them to leave the stockade
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 437'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        the place where he landed in 54 b. c. was a little north of the coast between Walmer and Deal
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero had a letter from Caesar and from his own brother, written on the British
+    coast on 26 September (Roman calendar), with the army about to come back. Caesar
+    took five legions (BG 5.8). The tribune Q. Laberius Durus was killed (5.15).
+    Mandubracius, whose father Cassivellaunus had killed, was restored over the
+    Trinobantes (5.20). No text read says the tribute was ever paid. Strabo (4.5.3) says
+    Caesar effected nothing of consequence; Florus (1.45.18) says he took the British
+    king prisoner, which Caesar, who says Cassivellaunus treated for peace, does not.
+
+- id: destruction-of-sabinus-and-cotta
+  kind: battle
+  names:
+    - { text: Ambiorix destroys a legion, lang: en, preferred: true }
+  summary: >-
+    The Eburones under Ambiorix drew a legion and five cohorts out of their winter camp
+    and ambushed them. Both Roman commanders were killed.
+  from: 54 BCE
+  partOf: [gallic-war]
+  after: [second-invasion-of-britain]
+  where:
+    at: [5.4639, 50.7806]
+    confidence: uncertain
+    note: >-
+      The camp, Atuatuca, which Pleiades identifies with Tongeren. The identification is
+      not agreed. Caesar says only that the fort lay almost in the middle of the
+      Eburones' country (BG 6.32), and that the ambush was about two miles from the camp
+      (5.32).
+  parties:
+    - people: [ambiorix, catuvolcus]
+      polity: eburones
+      role: attacker
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '5.24'
+          quote: >-
+            into the country of the Eburones … the tribe was under the rule of Ambiorix and Catuvolcus.
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '5.26'
+          quote: >-
+            It originated with Ambiorix and Catuvolcus … and with a large force came to assault the camp.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '5.38'
+          quote: >-
+            Elated by this victory, Ambiorix
+          supports: [outcome]
+    - people: [q-titurius-sabinus, l-aurunculeius-cotta]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '5.24'
+          quote: >-
+            He ordered Quintus Titurius Sabinus and Lucius Aurunculeius Cotta , lieutenant-generals, to command those detachments.
+          supports: [people]
+        - source: cassius-dio
+          locator: '40.5.1'
+          quote: >-
+            annoyed at the presence of the Romans , who were commanded by Sabinus and Lucius Cotta , lieutenants.
+          supports: [people, polity, role]
+        - source: suetonius-iul
+          locator: '25'
+          quote: >-
+            his lieutenants Titurius and Aurunculeius were ambushed and slain.
+          supports: [people, outcome]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '5.1'
+      quote: >-
+        Lucius Domitius and Appius Claudius were still consuls when Caesar
+      supports: [from]
+    - source: caesar-bg
+      locator: '5.26'
+      quote: >-
+        In about a fortnight after the troops had moved into winter quarters, disorder and revolt suddenly began.
+      supports: [from]
+    - source: caesar-bg
+      locator: '5.24'
+      quote: >-
+        One legion, the most recently enrolled north of the Po , with five cohorts, he sent into the country of the Eburones
+      supports: []
+    - source: caesar-bg
+      locator: '6.32'
+      quote: >-
+        Aduatuca . That is the name of a fort situated almost in the middle of the territory of the Eburones , where Titurius and Aurunculeius had stationed themselves for the winter
+      supports: [where]
+    - source: pleiades
+      locator: places/108765
+      url: https://pleiades.stoa.org/places/108765/json
+      quote: >-
+        Atuatuca (modern Tongeren, Belgium) was also known as Aduatuca Tungrorum
+      supports: [where]
+    - source: livy-per
+      locator: '106'
+      quote: >-
+        Cotta and Titurius , Caesar 's deputies, were besieged with the army they commanded, and killed.
+      supports: []
+    - source: cassius-dio
+      locator: '40.6.1'
+      quote: >-
+        setting out just after nightfall, fell into the ambush, where they suffered a terrible reverse.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    In the autumn of 54, after the return from Britain. The accounts of the end differ.
+    Caesar has Ambiorix persuade them to march out with a promise of safe passage, then
+    ambush them in a ravine; Sabinus is killed at a parley, Cotta fighting, and those
+    who got back to the camp killed one another in the night, a few escaping to Labienus
+    (BG 5.27-37). Dio has a night ambush in which Cotta dies at once, and Ambiorix
+    strike down Sabinus with his javelin (40.6). Livy's summary has them besieged and
+    killed, Suetonius ambushed on the borders of Germany, Plutarch destroyed with their
+    army (Caesar 24).
+
+- id: siege-of-ciceros-camp
+  kind: siege
+  names:
+    - { text: Siege of Quintus Cicero's camp, lang: en, preferred: true }
+  summary: >-
+    The Nervii and their allies besieged Quintus Cicero's winter camp until Caesar came
+    up with a small army and routed them.
+  from: 54 BCE
+  partOf: [gallic-war]
+  after: [destruction-of-sabinus-and-cotta]
+  parties:
+    - people: [ambiorix]
+      polity: eburones
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '40.7.1'
+          quote: >-
+            Ambiorix added them to his force and engaged in battle with Cicero .
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '5.39'
+          quote: >-
+            the Eburones , the Nervii , the Aduatuci , and the allies and dependents of them all, began the assault upon the legion.
+          supports: [polity, role]
+        - source: caesar-bg
+          locator: '5.51'
+          quote: >-
+            put the enemy speedily to flight
+          supports: [outcome]
+    - polity: nervii
+      role: attacker
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '5.42'
+          quote: >-
+            the Nervii encompassed the station with a rampart nine feet high and a trench fifteen feet wide.
+          supports: [polity, role]
+        - source: caesar-bg
+          locator: '5.51'
+          quote: >-
+            put the enemy speedily to flight
+          supports: [outcome]
+    - polity: aduatuci
+      role: attacker
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '5.39'
+          quote: >-
+            the Eburones , the Nervii , the Aduatuci , and the allies and dependents of them all, began the assault upon the legion.
+          supports: [polity, role]
+        - source: caesar-bg
+          locator: '5.51'
+          quote: >-
+            put the enemy speedily to flight
+          supports: [outcome]
+    - people: [q-cicero]
+      polity: rome
+      role: defender
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '40.7.1'
+          quote: >-
+            Quintus Cicero , a brother of Marcus Cicero and lieutenant of Caesar , was wintering in their territory.
+          supports: [people]
+        - source: caesar-bg
+          locator: '5.41'
+          quote: >-
+            it was not the practice of Rome to accept terms from an enemy in arms
+          supports: [polity]
+        - source: plutarch
+          locator: 'Caesar 24.3'
+          quote: >-
+            the legion under Cicero was surrounded and besieged by sixty thousand of them, and narrowly escaped having its camp taken by storm
+          supports: [people, role, outcome]
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: 'Caesar 24.4'
+          quote: >-
+            he turned back quickly, got seven thousand men in all, and hurried on to extricate Cicero from the siege.
+          supports: [people, role]
+        - source: plutarch
+          locator: 'Caesar 24.7'
+          quote: >-
+            he sallied out, routed them, and destroyed many of them.
+          supports: [outcome]
+        - source: caesar-bg
+          locator: '5.41'
+          quote: >-
+            it was not the practice of Rome to accept terms from an enemy in arms
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '5.1'
+      quote: >-
+        Lucius Domitius and Appius Claudius were still consuls when Caesar
+      supports: [from]
+    - source: caesar-bg
+      locator: '5.53'
+      quote: >-
+        in view of the great disturbances which had arisen in Gaul, he decided to remain with the army in person throughout the winter.
+      supports: [from]
+    - source: caesar-bg
+      locator: '5.52'
+      quote: >-
+        he joined Cicero the same day.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The camp was among the Nervii (BG 5.24); its site is not known. Word reached Caesar
+    through a slave sent by a Nervian, Vertico, who had gone over to Cicero (BG 5.45;
+    Dio 40.8). Caesar gives the besiegers as some sixty thousand (5.49), and Plutarch
+    repeats it. Fewer than one man in ten of the legion was unwounded, Caesar says
+    (5.52). Livy's summary (106) puts Cicero's camp among the Treveri.
+
+- id: death-of-indutiomarus
+  kind: death
+  names:
+    - { text: Death of Indutiomarus, lang: en, preferred: true }
+  summary: >-
+    Indutiomarus, who was rousing the Treveri against Rome, was killed in a sally from
+    Labienus' camp, and his head was brought in.
+  from: { earliest: 54 BCE, latest: 53 BCE }
+  partOf: [gallic-war]
+  after: [siege-of-ciceros-camp]
+  parties:
+    - people: [t-labienus]
+      polity: rome
+      role: agent
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '5.58'
+          quote: >-
+            Suddenly from two gates Labienus launched forth all his cavalry … they caught Indutiomarus just in the ford of the river, slew him, and brought his head back to camp
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: '40.11'
+          quote: >-
+            they began war against the Romans once more; and they led some others who feared the same treatment to revolt and made an expedition against Titus Labienus
+          supports: [people, polity]
+    - people: [indutiomarus]
+      polity: treveri
+      role: victim
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '5.55'
+          quote: >-
+            So the Treveri and Indutiomarus , without intermission throughout the course of the winter, sent deputies across the Rhine
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '6.2'
+          quote: >-
+            After Indutiomarus was slain, as we have set forth, the Treveri
+          supports: [people, polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: caesar-bg
+      locator: '5.1'
+      quote: >-
+        Lucius Domitius and Appius Claudius were still consuls when Caesar
+      supports: [from]
+    - source: caesar-bg
+      locator: '5.55'
+      quote: >-
+        without intermission throughout the course of the winter
+      supports: [from]
+    - source: caesar-bg
+      locator: '6.1'
+      quote: >-
+        before the winter was over three legions had been formed and brought to headquarters.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    In the winter that began in 54, after Caesar had decided to winter in Gaul (BG
+    5.53-58); whether before or after the turn of the year is not said. Dio tells it
+    among the events of the consulship of 54 (40.11). Caesar says Labienus ordered his
+    horsemen to make for Indutiomarus alone and offered rewards for killing him (5.58).
+    Florus (1.45.7) has the head brought in by Dolabella.
+
+- id: second-crossing-of-the-rhine
+  kind: march
+  names:
+    - { text: Caesar's second crossing of the Rhine, lang: en, preferred: true }
+  summary: >-
+    Caesar bridged the Rhine again, against Germans who had sent help to the Treveri.
+    The Suebi drew back into the forests, and he returned without a battle.
+  from: 53 BCE
+  partOf: [gallic-war]
+  after: [death-of-indutiomarus]
+  where:
+    at: [7.52, 50.4]
+    confidence: probable
+    note: >-
+      A little above the first bridge (BG 6.9), which Holmes puts between Coblenz and Andernach.
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      sources:
+        - source: caesar-bg
+          locator: '6.9'
+          quote: >-
+            Caesar decided for two reasons to cross the Rhine . One reason was that the German tribes had sent auxiliaries to the Treveri
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '6.10'
+          quote: >-
+            after more definite accounts of the Roman army came to them
+          supports: [polity]
+    - polity: suebi
+      role: defender
+      sources:
+        - source: caesar-bg
+          locator: '6.10'
+          quote: >-
+            The Suebi , they said, after more definite accounts of the Roman army came to them, had all withdrawn
+          supports: [polity, role]
+  prominence: 4
+  sources:
+    - source: caesar-bg
+      locator: '5.1'
+      quote: >-
+        Lucius Domitius and Appius Claudius were still consuls when Caesar
+      supports: [from]
+    - source: caesar-bg
+      locator: '5.53'
+      quote: >-
+        he decided to remain with the army in person throughout the winter.
+      supports: [from]
+    - source: caesar-bg
+      locator: '6.3'
+      quote: >-
+        At the beginning of spring a convention of Gaul was proclaimed
+      supports: [from]
+    - source: caesar-bg
+      locator: '6.29'
+      quote: >-
+        When Caesar had ascertained through scouts of the Ubii that the Suebi had retired into the forests, he decided to advance no farther
+      supports: []
+    - source: cassius-dio
+      locator: '40.32.2'
+      quote: >-
+        On this occasion likewise he accomplished nothing, but retired rapidly through fear of the Suebi
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 100'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        He selected for the spot a site between Coblenz and Andernach, which was opposite the territory of the Ubii
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The summer after the winter that followed Sabinus' defeat, so 53. The bridge was a
+    little above the first (BG 6.9). Caesar says he turned back for fear of running
+    short of grain, broke down two hundred feet of the bridge at the German end and left
+    twelve cohorts to guard it (6.29); Dio says he feared the Suebi.
+
+- id: ravaging-of-the-eburones
+  kind: march
+  names:
+    - { text: Destruction of the Eburones, lang: en, preferred: true }
+  summary: >-
+    Caesar invited the neighbouring peoples to plunder the Eburones and burned their
+    country, meaning to wipe them out. Their king Ambiorix escaped.
+  from: 53 BCE
+  partOf: [gallic-war]
+  after: [second-crossing-of-the-rhine]
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      sources:
+        - source: caesar-bg
+          locator: '6.34'
+          quote: >-
+            He sent messengers round to the neighbouring states and invited them all, in the hope of booty, to join him in pillaging the Eburones
+          supports: [role]
+        - source: caesar-bg
+          locator: '6.34'
+          quote: >-
+            as the established rule and custom of the Roman army required
+          supports: [polity]
+        - source: caesar-bg
+          locator: '6.43'
+          quote: >-
+            Caesar marched forth again to harass the enemy
+          supports: [people, role]
+    - polity: eburones
+      role: victim
+      sources:
+        - source: caesar-bg
+          locator: '6.34'
+          quote: >-
+            destroy the stock and name of the tribe in requital for its horrid crime.
+          supports: [role]
+        - source: caesar-bg
+          locator: '6.35'
+          quote: >-
+            Across the Rhine the report reached the Germans that the Eburones were being pillaged
+          supports: [polity, role]
+    - people: [ambiorix]
+      polity: eburones
+      role: defender
+      sources:
+        - source: caesar-bg
+          locator: '5.24'
+          quote: >-
+            the tribe was under the rule of Ambiorix and Catuvolcus.
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '6.43'
+          quote: >-
+            Ambiorix stole away from covert or glade and, hidden by night, made for other districts or territories, with no more escort of horsemen than four troopers
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '5.1'
+      quote: >-
+        Lucius Domitius and Appius Claudius were still consuls when Caesar
+      supports: [from]
+    - source: caesar-bg
+      locator: '5.53'
+      quote: >-
+        he decided to remain with the army in person throughout the winter.
+      supports: [from]
+    - source: caesar-bg
+      locator: '6.3'
+      quote: >-
+        At the beginning of spring a convention of Gaul was proclaimed
+      supports: [from]
+    - source: caesar-bg
+      locator: '6.31'
+      quote: >-
+        Catuvolcus, king of half the Eburones , who had shared the project of Ambiorix , was old and worn
+      supports: []
+    - source: caesar-bg
+      locator: '6.43'
+      quote: >-
+        Every hamlet, every homestead that anyone could see was set on fire; captured cattle were driven from every spot
+      supports: []
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        He subdued the Eburones and other rebellious tribes and pursued Ambiorix when he tried to make his escape.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Caesar gives his aim as destroying the Eburones' stock and name, and says that any
+    who hid must die of want once the army left, the crops being eaten or flattened (BG
+    6.34, 6.43). Catuvolcus, king of half the people, died during the campaign (6.31).
+    Ambiorix was not caught. During it 2,000 Sugambrian horsemen, a number Caesar gives,
+    crossed the Rhine to plunder and attacked the camp at Atuatuca, held by Quintus
+    Cicero (6.35-41). Nearly all of this rests on Caesar.
+
+- id: death-of-acco
+  kind: death
+  names:
+    - { text: Execution of Acco, lang: en, preferred: true }
+  summary: >-
+    Caesar had Acco, leader of a plot among the Senones and Carnutes, put to death after
+    a council of Gaul; the Gauls' anger at it fed the revolt of 52.
+  from: 53 BCE
+  partOf: [gallic-war]
+  after: [ravaging-of-the-eburones]
+  where:
+    place: durocortorum
+    confidence: certain
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: agent
+      sources:
+        - source: caesar-bg
+          locator: '6.44'
+          quote: >-
+            on Acco, the arch-conspirator, who had originated the plot, he pronounced a heavier sentence than usual, and executed punishment in our traditional fashion.
+          supports: [role]
+        - source: caesar-bg
+          locator: '6.44'
+          quote: >-
+            Caesar brought back the army
+          supports: [people]
+        - source: caesar-bg
+          locator: '7.1'
+          quote: >-
+            chafing at their subjection to the sovereignty of Rome
+          supports: [polity]
+    - people: [acco]
+      polity: senones
+      role: recipient
+      sources:
+        - source: caesar-bg
+          locator: '6.44'
+          quote: >-
+            he determined to hold an inquisition touching the conspiracy of the Senones and Carnutes ; and on Acco, the arch-conspirator, who had originated the plot, he pronounced a heavier sentence than usual
+          supports: [people, polity, role]
+  prominence: 4
+  sources:
+    - source: caesar-bg
+      locator: '5.1'
+      quote: >-
+        Lucius Domitius and Appius Claudius were still consuls when Caesar
+      supports: [from]
+    - source: caesar-bg
+      locator: '5.53'
+      quote: >-
+        he decided to remain with the army in person throughout the winter.
+      supports: [from]
+    - source: caesar-bg
+      locator: '6.3'
+      quote: >-
+        At the beginning of spring a convention of Gaul was proclaimed
+      supports: [from]
+    - source: caesar-bg
+      locator: '6.44'
+      quote: >-
+        Caesar brought back the army with the loss of two cohorts to Durocortorum , a city of the Remi ; and, having summoned a convention of Gaul at that place
+      supports: [where]
+    - source: caesar-bg
+      locator: '7.1'
+      quote: >-
+        The chiefs of Gaul summoned conventions by mutual arrangement in remote spots and complained of the death of Acco.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    At the end of the summer of 53. Caesar also outlawed others who had fled rather
+    than stand trial (BG 6.44). The link with the rising of 52 is Caesar's (7.1).

@@ -932,3 +932,73 @@
       supports: []
   confidence: certain
   review: draft
+
+- id: cotuatus
+  names:
+    - { text: Cotuatus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.3'
+      quote: >-
+        the Carnutes , under the leadership of two desperate men, Cotuatus and Conconnetodumnus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    A leader of the Carnutes.
+
+- id: conconnetodumnus
+  names:
+    - { text: Conconnetodumnus, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.3'
+      quote: >-
+        the Carnutes , under the leadership of two desperate men, Cotuatus and Conconnetodumnus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    A leader of the Carnutes.
+
+- id: c-fufius-cita
+  names:
+    - { text: C. Fufius Cita, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.3'
+      quote: >-
+        Gaius Fufius Cita , a Roman knight of distinction
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    In charge of Caesar's corn supply.
+
+- id: convictolitavis
+  names:
+    - { text: Convictolitavis, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.37'
+      quote: >-
+        Convictolitavis the Aeduan
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Chief magistrate of the Aedui in 52.
+
+- id: sedulius
+  names:
+    - { text: Sedulius, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '7.88'
+      quote: >-
+        Sedulius, commander and chief of the Lemovices
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Chief of the Lemovices.

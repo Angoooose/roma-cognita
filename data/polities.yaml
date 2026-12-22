@@ -7178,3 +7178,49 @@
   review: draft
   note: >-
     The peoples of Britain, taken together as Caesar takes them; his war there was with Cassivellaunus and the states that had given him the command (BG 5.11).
+
+- id: mandubii
+  kind: people
+  names:
+    - { text: Mandubii, lang: la, preferred: true }
+  from: before 52 BCE
+  to: 51 BCE
+  sources:
+    - source: caesar-bg
+      locator: '7.68'
+      quote: >-
+        Alesia , a town of the Mandubii
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        in the campaigns of the previous summers Gaul had been conquered and subdued
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The people of Alesia. Dated from their first mention in Caesar's war to its end, when
+    he judged Gaul conquered (BG 8.46).
+
+- id: sugambri
+  kind: people
+  names:
+    - { text: Sugambri, lang: la, preferred: true }
+  from: before 55 BCE
+  to: after 27 BCE
+  sources:
+    - source: caesar-bg
+      locator: '4.18'
+      quote: >-
+        Caesar pressed on into the territory of Sugambri
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '54.20.4'
+      quote: >-
+        the Sugambri , Usipetes , and Tencteri had first seized in their own territory some of the Romans
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A German people across the Rhine. Dated from their first mention in Caesar's war;
+    Dio has them at war with Rome again under Augustus, after 27.

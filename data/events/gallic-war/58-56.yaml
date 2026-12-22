@@ -1,0 +1,1012 @@
+# Caesar's first three summers in Gaul, 58-56 BCE: the Helvetii, the Germans, the Belgae and the coasts.
+
+- id: battle-of-the-arar
+  kind: battle
+  names:
+    - { text: 'Battle of the Arar', lang: en, preferred: true }
+  summary: >-
+    Romans surprised the part of the migrating Helvetii still waiting to cross the Saône,
+    killing many of them and scattering the rest.
+  from: 58 BCE
+  partOf: [gallic-war]
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '1.12'
+          quote: >-
+            he left camp in the third watch with three legions and came up to the division
+            of the enemy which had not yet crossed.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '1.12'
+          quote: >-
+            put a great number of them to the sword; the remainder betook themselves to
+            flight
+          supports: [outcome]
+        - source: caesar-bg
+          locator: '1.13'
+          quote: >-
+            If the Roman people would make peace with the Helvetii
+          supports: [polity]
+    - people: [t-labienus]
+      polity: rome
+      role: commander
+      outcome: won
+      confidence: uncertain
+      sources:
+        - source: plutarch
+          locator: 'Caesar 18.2'
+          quote: >-
+            The Tigurini were crushed at the river Arar , not by Caesar himself, but by
+            Labienus , his deputy
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'Celt. 15'
+          quote: >-
+            he sent Labienus against the Tigurini , who were the weaker … Labienus , who
+            fell upon the Tigurini unawares on the river bank, defeated them
+          supports: [people, role, outcome]
+        - source: caesar-bg
+          locator: '1.13'
+          quote: >-
+            If the Roman people would make peace with the Helvetii
+          supports: [polity]
+    - polity: helvetii
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '1.12'
+          quote: >-
+            This river the Helvetii proceeded to cross by rafts and boats fastened
+            together.
+          supports: [polity]
+        - source: caesar-bg
+          locator: '1.12'
+          quote: >-
+            He attacked them unawares when they were heavily loaded, and put a great
+            number of them to the sword; the remainder betook themselves to flight
+          supports: [role, outcome]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '1.6'
+      quote: >-
+        The day was the 28th of March, in the consulship of Lucius Piso and Aulus Gabinius
+        .
+      supports: [from]
+    - source: caesar-bg
+      locator: '1.54'
+      quote: >-
+        Two capital campaigns were thus finished in a single summer
+      supports: [from]
+    - source: cassius-dio
+      locator: '38.32.3'
+      quote: >-
+        he fell upon the Helvetii as they were crossing the Arar , annihilating at the
+        very ford those who were bringing up the rear
+      supports: []
+    - source: cassius-dio
+      locator: '38.31'
+      quote: >-
+        they decided to migrate all together
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Those caught were the Tigurini, one of the four cantons of the Helvetii (BG 1.12),
+    about a quarter of their force. Caesar says he led the three legions himself, and Dio
+    (38.32) has him make the attack; Plutarch (Caesar 18) and Appian (Gallic History 15)
+    give the victory to Labienus. Where on the Arar (Saône) they crossed is not said, so
+    no place is marked.
+
+- id: battle-of-bibracte
+  kind: battle
+  names:
+    - { text: 'Battle of Bibracte', lang: en, preferred: true }
+  summary: >-
+    Caesar beat the migrating Helvetii in a long fight near Bibracte. They surrendered
+    soon after, and he sent them back to the land they had left.
+  from: 58 BCE
+  partOf: [gallic-war]
+  after: [battle-of-the-arar]
+  where:
+    near: bibracte
+    confidence: probable
+    note: >-
+      Caesar was no more than eighteen Roman miles from Bibracte the day he turned towards
+      it and the Helvetii followed (BG 1.23). The field itself is not identified by any
+      text.
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '1.25'
+          quote: >-
+            Then after a speech to encourage his troops he joined battle.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '1.26'
+          quote: >-
+            after a long fight, our troops gained possession of the baggage and the camp
+          supports: [outcome]
+        - source: caesar-bg
+          locator: '1.25'
+          quote: >-
+            The Romans wheeled, and advanced in two divisions
+          supports: [polity]
+    - polity: helvetii
+      role: attacker
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '1.23'
+          quote: >-
+            they changed their plan, altered their route, and began to pursue and to annoy
+            the Roman rearguard.
+          supports: [role]
+        - source: caesar-bg
+          locator: '1.27'
+          quote: >-
+            The Helvetii were compelled by lack of all provision to send deputies to him
+            to treat of surrender.
+          supports: [polity, outcome]
+  prominence: 2
+  sources:
+    - source: caesar-bg
+      locator: '1.6'
+      quote: >-
+        The day was the 28th of March, in the consulship of Lucius Piso and Aulus Gabinius
+        .
+      supports: [from]
+    - source: caesar-bg
+      locator: '1.54'
+      quote: >-
+        Two capital campaigns were thus finished in a single summer
+      supports: [from]
+    - source: caesar-bg
+      locator: '1.23'
+      quote: >-
+        he was no more than eighteen miles from Bibracte
+      supports: [where]
+    - source: cassius-dio
+      locator: '38.33.5'
+      quote: >-
+        defeated them and followed both bodies as they fled together to the waggons
+      supports: []
+    - source: caesar-bg
+      locator: '1.28'
+      quote: >-
+        He commanded the Helvetii , Tulingi, and Latobrigi to return to their own borders,
+        whence they had started
+      supports: []
+    - source: plutarch
+      locator: 'Caesar 18.3'
+      quote: >-
+        their wives and children defended themselves to the death and were cut to pieces
+        with the men
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The Boii and Tulingi fought beside the Helvetii (BG 1.25). Caesar gives 130,000
+    survivors of the battle (1.26), and 110,000 counted home of about 368,000 who had set
+    out (1.29). About 6,000 of one canton fled by night during the surrender; he had them
+    brought back and treated as enemies (1.27-28). Dio (38.33) says instead that those who
+    would not give up their arms set out for the Rhine and were destroyed by Rome's allies
+    on the way.
+
+- id: defeat-of-ariovistus
+  kind: battle
+  names:
+    - { text: 'Battle with Ariovistus', lang: en, preferred: true }
+  summary: >-
+    Caesar routed the army of Ariovistus, a German king who had settled in Gaul, and drove
+    it to the Rhine. Ariovistus escaped across the river.
+  from: 58 BCE
+  partOf: [gallic-war]
+  after: [battle-of-bibracte]
+  where:
+    at: [7.36, 48.15]
+    confidence: uncertain
+    note: >-
+      In the plain of Alsace, where Holmes puts Caesar's camp, by Ostheim. Others he reviews put the battle near Cernay, farther south. No ancient text names the place.
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '1.52'
+          quote: >-
+            He himself took station on the right wing … and joined battle.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '1.53'
+          quote: >-
+            all the enemy turned and ran
+          supports: [outcome]
+        - source: cassius-dio
+          locator: '38.49'
+          quote: >-
+            The Romans on seeing them advancing from their tents did not remain quiet
+          supports: [polity]
+    - people: [p-crassus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '1.52'
+          quote: >-
+            Young Publius Crassus , commanding our cavalry, noticed this … he sent the
+            third line in support of our struggling troops.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '1.53'
+          quote: >-
+            So the battle was restored, and all the enemy turned and ran
+          supports: [outcome]
+        - source: cassius-dio
+          locator: '38.49'
+          quote: >-
+            The Romans on seeing them advancing from their tents did not remain quiet
+          supports: [polity]
+    - people: [ariovistus]
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '1.50'
+          quote: >-
+            Ariovistus led his forces back to camp.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '1.53'
+          quote: >-
+            Among these was Ariovistus , who found a skiff moored to the bank and escaped
+            therein
+          supports: [outcome]
+    - polity: suebi
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '1.51'
+          quote: >-
+            the Germans led their own forces out of camp and posted them at equal
+            intervals according to their tribes, Harudes, Marcomani , Triboces , Vangiones
+            , Nemetes , Sedusii, Suebi
+          supports: [polity, role]
+        - source: caesar-bg
+          locator: '1.53'
+          quote: >-
+            all the enemy turned and ran
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: caesar-bg
+      locator: '1.6'
+      quote: >-
+        The day was the 28th of March, in the consulship of Lucius Piso and Aulus Gabinius
+        .
+      supports: [from]
+    - source: caesar-bg
+      locator: '1.54'
+      quote: >-
+        Two capital campaigns were thus finished in a single summer
+      supports: [from]
+    - source: livy-per
+      locator: '104'
+      quote: >-
+        Gaius Caesar led his army against the Germans, who had, commanded by Ariovistus ,
+        invaded Gaul. This had been requested by the Aedui and Sequani
+      supports: []
+    - source: cassius-dio
+      locator: '38.50.3'
+      quote: >-
+        Ariovistus with a few horsemen straightway left the country and set out for the
+        Rhine .
+      supports: []
+    - source: plutarch
+      locator: 'Caesar 19.9'
+      quote: >-
+        Caesar pursued them a distance of four hundred furlongs, as far as the Rhine
+      supports: []
+    - source: caesar-bg
+      locator: '1.31'
+      quote: >-
+        Ariovistus , king of the Germans, has settled within their borders
+      supports: []
+    - source: caesar-bg
+      locator: '1.53'
+      url: https://www.thelatinlibrary.com/caesar/gall1.shtml
+      quote: >-
+        milia passuum ex eo loco circiter L pervenerunt.
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 62'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        probably it was on the river Fecht, between Ostheim and Gemar
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The Aedui and Sequani had asked for help against him (BG 1.31; Livy Per. 104). The
+    Germans' wives died in the rout with many others (BG 1.53; Dio 38.50). How far the
+    Rhine was is disputed: the English translation of BG 1.53 has some five miles, the
+    Latin Library's text fifty (L), and Plutarch four hundred furlongs, about fifty
+    miles. Plutarch also reports 80,000 German dead. No ancient text says where it was
+    fought.
+
+- id: battle-of-the-axona
+  kind: battle
+  names:
+    - { text: 'Battle of the Axona', lang: en, preferred: true }
+  summary: >-
+    A league of Belgic peoples of northern Gaul failed to get past Caesar at the Aisne
+    river, broke up to go home, and was cut down as it went.
+  from: 57 BCE
+  partOf: [gallic-war]
+  after: [defeat-of-ariovistus]
+  where:
+    at: [3.92, 49.42]
+    confidence: probable
+    note: >-
+      The hill of Mauchamp, near Berry-au-Bac, one of two sites Holmes allows for Caesar's camp on the Aisne; the other, Chaudardes, is some five miles off.
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '2.10'
+          quote: >-
+            Caesar led all the cavalry and the light-armed Numidians , slingers and
+            archers, across the bridge, and hastened against the enemy.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '2.11'
+          quote: >-
+            without any danger our men slew as great a host of them as daytime allowed
+          supports: [outcome]
+        - source: cassius-dio
+          locator: '39.1.1'
+          quote: >-
+            devised plans against the Romans
+          supports: [polity]
+    - people: [galba-suessiones]
+      polity: suessiones
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '2.4'
+          quote: >-
+            Galba was now king; to him, by reason of his justice and sagacity, the supreme
+            charge of the campaign was delivered by general consent
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '39.1.1'
+          quote: >-
+            formed a league, placing Galba at their head.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '2.3'
+          quote: >-
+            the Remi had not been able to dissuade even the Suessiones from taking part
+            with them
+          supports: [polity]
+        - source: caesar-bg
+          locator: '2.11'
+          quote: >-
+            each seeking for himself the first place on the road, and hurrying to reach
+            home
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '39.1.1'
+      quote: >-
+        at the end of the winter in which Cornelius Spinther and Metellus Nepos began
+        their consulship, a third war arose. The Belgae
+      supports: [from]
+    - source: cassius-dio
+      locator: '39.5.1'
+      quote: >-
+        When these had been subjugated and others, too … and winter had now set in, he
+        retired to winter-quarters.
+      supports: [from]
+    - source: caesar-bg
+      locator: '2.10'
+      quote: >-
+        decided that it was best for each man to return home
+      supports: []
+    - source: cassius-dio
+      locator: '39.2'
+      quote: >-
+        he surrounded them, cut down the larger part, and received the surrender of the
+        remainder.
+      supports: []
+    - source: plutarch
+      locator: 'Caesar 20.5'
+      quote: >-
+        He fell upon the enemy as they were plundering the Gauls that were in alliance
+        with Rome
+      supports: []
+    - source: caesar-bg
+      locator: '2.9'
+      quote: >-
+        The enemy hurried immediately from their station to the river Axona
+      supports: []
+    - source: caesar-bg
+      locator: '2.10'
+      quote: >-
+        Our troops attacked the enemy while in difficulties in the river, and slew a great
+        number of them
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 465'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        Caesar's camp on the Aisne was either on the hill of Mauchamp, about a mile and a half NNE. of Berry-au-Bac, or on the plateau of Chaudardes
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The Bellovaci, Nervii, Atrebates and others had promised men as well (BG 2.4). The
+    Remi stayed with Rome. Caesar tells of no pitched battle: the Belgae were beaten in
+    trying to ford the Axona (Aisne), ran short of corn, heard that the Aedui were
+    nearing the land of the Bellovaci, and went home, pursued (2.9-11). Dio (39.2) has
+    Caesar overtake and surround them. No ancient text says where on the river this was.
+
+- id: battle-of-the-sabis
+  kind: battle
+  names:
+    - { text: 'Battle of the Sabis', lang: en, preferred: true }
+  summary: >-
+    The Nervii and their allies surprised Caesar's army as it was making camp and came
+    close to beating it, but were cut down with very heavy loss.
+  from: 57 BCE
+  partOf: [gallic-war]
+  after: [battle-of-the-axona]
+  where:
+    at: [3.91, 50.27]
+    confidence: uncertain
+    note: >-
+      The heights of Neuf-Mesnil by the Sambre, where Holmes puts the battle. Others take Caesar's Sabis for the Selle, farther west.
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '2.21'
+          quote: >-
+            Caesar gave the necessary commands
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '39.3'
+          quote: >-
+            he turned back and came upon them as they were engaged in pillage within the
+            entrenchments, where he surrounded and slaughtered them.
+          supports: [outcome]
+        - source: caesar-bg
+          locator: '2.16'
+          quote: >-
+            awaiting there the coming of the Romans
+          supports: [polity]
+    - people: [t-labienus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '2.26'
+          quote: >-
+            Titus Labienus , having taken possession of the enemy's camp … sent the Tenth
+            Legion to support our troops.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '2.27'
+          quote: >-
+            Their arrival wrought a great change in the situation.
+          supports: [outcome]
+        - source: caesar-bg
+          locator: '2.16'
+          quote: >-
+            awaiting there the coming of the Romans
+          supports: [polity]
+    - people: [boduognatus]
+      polity: nervii
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '2.23'
+          quote: >-
+            all the Nervii , led by Boduognatus, their commander-in- chief
+          supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '2.28'
+          quote: >-
+            This engagement brought the name and nation of the Nervii almost to utter
+            destruction.
+          supports: [outcome]
+    - polity: atrebates
+      role: attacker
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '2.16'
+          quote: >-
+            all the Nervii were in position, awaiting there the coming of the Romans ,
+            along with the Atrebates and the Viromandui
+          supports: [polity]
+        - source: caesar-bg
+          locator: '2.19'
+          quote: >-
+            they suddenly dashed forth in full force
+          supports: [role]
+        - source: caesar-bg
+          locator: '2.23'
+          quote: >-
+            speedily drove the Atrebates (the section which happened to face them) into
+            the river
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '39.1.1'
+      quote: >-
+        at the end of the winter in which Cornelius Spinther and Metellus Nepos began
+        their consulship, a third war arose. The Belgae
+      supports: [from]
+    - source: cassius-dio
+      locator: '39.5.1'
+      quote: >-
+        When these had been subjugated and others, too … and winter had now set in, he
+        retired to winter-quarters.
+      supports: [from]
+    - source: plutarch
+      locator: 'Caesar 20.7'
+      quote: >-
+        They routed his cavalry, and surrounded the seventh and twelfth legions and slew
+        all their centurions
+      supports: []
+    - source: livy-per
+      locator: '104'
+      quote: >-
+        He proceeded against the Nervi , another Belgian tribe, and fought a difficult
+        battle against these aggressors
+      supports: []
+    - source: caesar-bg
+      locator: '2.19'
+      quote: >-
+        The moment that the first baggage-detachments of our army were seen by the enemy …
+        they suddenly dashed forth in full force
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 79'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        Suddenly above the ridge of Neuf-Mesnil they appeared
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The Viromandui fought alongside (BG 2.16, 2.23). Caesar gives the Nervii's own
+    report that of sixty thousand men who could bear arms barely five hundred were left,
+    and three senators of six hundred (2.28); Livy's summary and Plutarch repeat such
+    figures. Dio (39.3) tells it differently: the Nervii took the camp, and Caesar
+    turned back and killed them as they plundered it. Caesar calls the river the Sabis.
+    Holmes takes it for the Sambre and notes that Jullian identified it with the Selle.
+
+- id: siege-of-the-aduatuci
+  kind: siege
+  names:
+    - { text: 'Siege of the Aduatuci', lang: en, preferred: true }
+  summary: >-
+    Caesar besieged the stronghold of the Aduatuci, who gave in and then attacked by
+    night. He took the town and sold its people as slaves.
+  from: 57 BCE
+  partOf: [gallic-war]
+  after: [battle-of-the-sabis]
+  where:
+    at: [5.23, 50.53]
+    confidence: uncertain
+    note: >-
+      Mont Falhize, across the Meuse from Huy, which Holmes accepts. Others he reviews prefer the citadel of Namur. Caesar gives only a high town with cliffs all round but one approach (BG 2.29).
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '39.4.1'
+          quote: >-
+            Caesar assaulted it, but was for many days repulsed, until he turned to the
+            construction of engines.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '2.33'
+          quote: >-
+            On the morrow the gates were broken open … then Caesar sold as one lot the
+            booty of the town.
+          supports: [outcome]
+        - source: cassius-dio
+          locator: '39.4.1'
+          quote: >-
+            they gazed at the Romans cutting wood and constructing the machines
+          supports: [polity]
+    - polity: aduatuci
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '39.4.1'
+          quote: >-
+            the Aduatuci … established themselves in one fortified town, the strongest
+            they had.
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: '39.4.3'
+          quote: >-
+            they were beaten back. Not one of the survivors could any longer obtain
+            pardon, and they were all sold.
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '39.1.1'
+      quote: >-
+        at the end of the winter in which Cornelius Spinther and Metellus Nepos began
+        their consulship, a third war arose. The Belgae
+      supports: [from]
+    - source: cassius-dio
+      locator: '39.5.1'
+      quote: >-
+        When these had been subjugated and others, too … and winter had now set in, he
+        retired to winter-quarters.
+      supports: [from]
+    - source: caesar-bg
+      locator: '2.29'
+      quote: >-
+        they gathered all their stuff in one stronghold, which was admirably fortified by
+        Nature.
+      supports: []
+    - source: caesar-bg
+      locator: '2.33'
+      quote: >-
+        The purchasers furnished a return to him of three-and-fifty thousand persons.
+      supports: []
+    - source: caesar-bg
+      locator: '2.33'
+      quote: >-
+        In the third watch they made a sudden sally from the town in full force
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 81'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        concentrated in one town of great strength, situated on Mont Falhize, opposite the modern fortress of Huy
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    They had been on their way to help the Nervii. After offering surrender they kept
+    back arms and made a sortie by night; Caesar gives some 4,000 killed in it and
+    53,000 people sold (BG 2.33). Caesar does not say where the stronghold was.
+
+- id: battle-against-the-veneti
+  kind: battle
+  names:
+    - { text: 'Sea battle with the Veneti', lang: en, preferred: true }
+  summary: >-
+    A Roman fleet under Decimus Brutus crippled the sailing ships of the Veneti. Caesar
+    then killed their council and sold the rest as slaves.
+  from: 56 BCE
+  partOf: [gallic-war]
+  after: [siege-of-the-aduatuci]
+  where:
+    at: [-2.86, 47.48]
+    confidence: uncertain
+    note: >-
+      Quiberon Bay, off St. Gildas, where Holmes has Caesar's army wait and the Venetian fleet lie close by. Caesar says only that it was within sight of his army on the shore (BG 3.14).
+  parties:
+    - people: [d-brutus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '3.11'
+          quote: >-
+            Decimus Brutus the younger was put in command of the fleet
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '3.14'
+          quote: >-
+            Brutus , who commanded the fleet
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '3.15'
+          quote: >-
+            very few, when night came on, reached the land.
+          supports: [outcome]
+        - source: cassius-dio
+          locator: '39.43.3'
+          quote: >-
+            The Romans , to make sure that the wind when it sprang up again should not
+            move the ships
+          supports: [polity]
+    - people: [caesar]
+      polity: rome
+      role: agent
+      sources:
+        - source: caesar-bg
+          locator: '3.16'
+          quote: >-
+            He therefore put the whole of their senate to the sword, and sold the rest of
+            the men as slaves.
+          supports: [role]
+        - source: cassius-dio
+          locator: '39.43.5'
+          quote: >-
+            Of these Caesar slew the most prominent and sold the rest.
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '39.43.3'
+          quote: >-
+            The Romans , to make sure that the wind when it sprang up again should not
+            move the ships
+          supports: [polity]
+    - polity: veneti
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '3.14'
+          quote: >-
+            about two hundred and twenty of their ships … sailed out of harbour and took
+            station opposite ours.
+          supports: [role]
+        - source: strabo
+          locator: '4.4.1'
+          quote: >-
+            the Veneti , who fought a naval battle with Caesar . They had prepared to
+            resist his passage into Britain
+          supports: [polity, role]
+        - source: caesar-bg
+          locator: '3.16'
+          quote: >-
+            Accordingly they surrendered themselves and all they had to Caesar .
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '39.40'
+      quote: >-
+        Caesar in the consulship of Marcellinus and Philippus made an expedition against
+        the Veneti
+      supports: [from]
+    - source: caesar-bg
+      locator: '3.16'
+      quote: >-
+        This engagement finished the campaign against the Veneti and the whole sea-coast.
+      supports: []
+    - source: livy-per
+      locator: '104'
+      quote: >-
+        Gaius Caesar defeated the Veneti , a tribe near the Ocean, in a naval battle.
+      supports: []
+    - source: caesar-bg
+      locator: '3.14'
+      quote: >-
+        as all the hope of the Gallic ships lay in their sails and tackle, when those were
+        torn away all chance of using their ships was taken away also.
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 90'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        encamped on the heights of St. Gildas, south-east of Quiberon Bay. Hard by, in the river Auray, which discharges itself into the bay, the whole Venetian armada was assembled
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The Veneti had detained Roman officers sent for corn, to get their own hostages back
+    (BG 3.8); Caesar gives that detention as the reason for the punishment (3.16).
+    Strabo (4.4.1) says they meant to stop him crossing to Britain. Caesar and Dio have
+    the Romans cut the rigging with hooked poles, and a calm then strand the enemy;
+    Florus (1.45.5) has the ships broken by Roman beaks, which Caesar and Strabo say did
+    not serve. No ancient text places the fight more closely than the Venetian coast.
+
+- id: defeat-of-viridovix
+  kind: battle
+  names:
+    - { text: 'Defeat of Viridovix', lang: en, preferred: true }
+  summary: >-
+    Caesar's officer Sabinus feigned fear, drew the Venelli and their allies into
+    attacking his camp uphill, and routed them.
+  from: 56 BCE
+  partOf: [gallic-war]
+  after: [siege-of-the-aduatuci]
+  parties:
+    - people: [q-titurius-sabinus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '3.19'
+          quote: >-
+            Sabinus exhorted his troops, and gave the signal which they longed for.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '3.19'
+          quote: >-
+            the Gauls immediately turned and ran.
+          supports: [outcome]
+        - source: cassius-dio
+          locator: '39.45.3'
+          quote: >-
+            they straightway started out heedlessly against the Romans
+          supports: [polity]
+    - people: [viridovix]
+      polity: venelli
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '3.17'
+          quote: >-
+            reached the borders of the Venelli . Their chief, Viridovix, held the supreme
+            command of all the revolted states
+          supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '3.19'
+          quote: >-
+            all the states at once surrendered to Sabinus
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '39.40'
+      quote: >-
+        Caesar in the consulship of Marcellinus and Philippus made an expedition against
+        the Veneti
+      supports: [from]
+    - source: cassius-dio
+      locator: '39.45.1'
+      quote: >-
+        While he was still among the Veneti , Quintus Titurius Sabinus , his lieutenant,
+        was dispatched against the Venelli
+      supports: [from]
+    - source: caesar-bg
+      locator: '3.17'
+      quote: >-
+        During these events in the land of the Veneti Quintus Titurius Sabinus
+      supports: [from]
+    - source: caesar-bg
+      locator: '3.18'
+      quote: >-
+        When this impression of timidity had been confirmed
+      supports: []
+    - source: caesar-bg
+      locator: '3.19'
+      quote: >-
+        The position of the camp was on high ground
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The Aulerci Eburovices and the Lexovii had joined Viridovix (BG 3.17). Caesar says
+    Sabinus learnt of the sea battle in the same hour as Caesar of this one (3.19), so the
+    two are not ordered. Where the camp stood is not said, so no place is marked.
+
+- id: crassus-in-aquitania
+  kind: siege
+  names:
+    - { text: 'Crassus in Aquitania', lang: en, preferred: true }
+  summary: >-
+    Young Publius Crassus beat the Sotiates and took their town, then won a second battle,
+    after which most of Aquitania in the south-west submitted.
+  from: 56 BCE
+  partOf: [gallic-war]
+  after: [siege-of-the-aduatuci]
+  where:
+    at: [0.14, 44.06]
+    confidence: probable
+    note: >-
+      The town of the Sotiates, at modern Sos by Holmes' identification. Caesar does not name it.
+  parties:
+    - people: [p-crassus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '3.21'
+          quote: >-
+            Crassus turned direct from his march and began to attack the stronghold of the
+            Sotiates .
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '39.46.1'
+          quote: >-
+            Crassus conquered the Sotiates in battle and captured them by siege.
+          supports: [outcome]
+        - source: caesar-bg
+          locator: '3.21'
+          quote: >-
+            the Romans were eager to have it seen what they could accomplish under a young
+            leader
+          supports: [polity]
+    - people: [adiatunnus]
+      polity: sotiates
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '3.22'
+          quote: >-
+            Adiatunnus, the commander-in-chief, took action from another quarter of the
+            town
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '3.20'
+          quote: >-
+            into the borders of the Sotiates . Hearing of his approach, the Sotiates
+            collected a large force
+          supports: [polity]
+        - source: caesar-bg
+          locator: '3.22'
+          quote: >-
+            Adiatunnus was driven back into the town; but, for all that, he begged and
+            obtained from Crassus the same terms of surrender
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '39.40'
+      quote: >-
+        Caesar in the consulship of Marcellinus and Philippus made an expedition against
+        the Veneti
+      supports: [from]
+    - source: cassius-dio
+      locator: '39.46.1'
+      quote: >-
+        About the same time Publius Crassus , the son of Marcus Crassus , subjugated
+        nearly all of Aquitania .
+      supports: [from]
+    - source: caesar-bg
+      locator: '3.27'
+      quote: >-
+        Upon hearing of this battle the greatest part of Aquitania surrendered to Crassus
+      supports: []
+    - source: holmes-1911
+      locator: 'p. 93'
+      url: https://archive.org/download/caesarsconquesto00holm/caesarsconquesto00holm_djvu.txt
+      quote: >-
+        site of which is now occupied by the town of Sos
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    After the town surrendered, peoples of Aquitania gathered a new army with leaders
+    from Nearer Spain who had served with Sertorius; Crassus took its camp from behind
+    (BG 3.23-26; Dio 39.46). Caesar gives fifty thousand men, of whom scarce a quarter
+    were left (3.26). Neither says where the town of the Sotiates stood.

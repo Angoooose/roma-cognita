@@ -1,0 +1,914 @@
+# The rising of 52 BCE under Vercingetorix, and the last fighting of 51.
+
+- id: massacre-at-cenabum
+  kind: revolt
+  names:
+    - { text: Massacre at Cenabum, lang: en, preferred: true }
+  summary: >-
+    The Carnutes rushed the town of Cenabum and killed the Roman traders settled there,
+    starting a rising that spread across Gaul.
+  from: 52 BCE
+  partOf: [gallic-war]
+  where:
+    place: cenabum
+    confidence: certain
+  parties:
+    - people: [cotuatus, conconnetodumnus]
+      polity: carnutes
+      role: attacker
+      sources:
+        - source: caesar-bg
+          locator: '7.3'
+          quote: >-
+            the Carnutes , under the leadership of two desperate men, Cotuatus and Conconnetodumnus, rushed at a given signal on Cenabum
+          supports: [people, polity, role]
+    - people: [c-fufius-cita]
+      polity: rome
+      role: victim
+      sources:
+        - source: caesar-bg
+          locator: '7.3'
+          quote: >-
+            put to the sword the Roman citizens who had established themselves there for trading purposes — among them Gaius Fufius Cita , a Roman knight of distinction
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '7.1'
+      quote: >-
+        There he heard of the murder of Clodius … These events were speedily reported to Transalpine Gaul … they began with greater freedom and audacity to make plans for a campaign.
+      supports: [from]
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        Publius Clodius was killed on the Via Appia … elected consul for the third time, without colleague … It also contains an account of Caesar 's actions against the Gauls , who had revolted almost without exception under Vercingetorix
+      supports: [from]
+    - source: caesar-bg
+      locator: '7.3'
+      quote: >-
+        rushed at a given signal on Cenabum , put to the sword the Roman citizens who had established themselves there for trading purposes
+      supports: [where]
+    - source: strabo
+      locator: '4.2.3'
+      quote: >-
+        Cenabum , an emporium of the Carnutes
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year is that of Clodius' murder, news of which set the chiefs planning (BG
+    7.1), and of Pompey's third consulship (Per. 107). Cita was in
+    charge of Caesar's corn supply, and the traders' goods were plundered (BG 7.3). Only Caesar
+    tells of the killing at Cenabum. Dio opens the rising with the Arverni under
+    Vercingetorix killing the Romans in their own cities and country (40.33).
+
+- id: siege-of-avaricum
+  kind: siege
+  names:
+    - { text: Siege of Avaricum, lang: en, preferred: true }
+  summary: >-
+    Caesar stormed Avaricum, a great town of the Bituriges, and his soldiers killed
+    nearly everyone inside, the old, the women and the children included.
+  from: 52 BCE
+  partOf: [gallic-war]
+  after: [massacre-at-cenabum]
+  where:
+    place: avaricum
+    confidence: certain
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '7.13'
+          quote: >-
+            Caesar moved off to the town of Avaricum , the largest and best fortified in the territory of the Bituriges
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '40.34.3'
+          quote: >-
+            the Romans suddenly attacked again … got possession of the remaining works, plundered the whole city
+          supports: [polity, outcome]
+    - polity: bituriges
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.15'
+          quote: >-
+            The Bituriges flung themselves at the feet of all the Gauls … They declared that they would easily defend themselves
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: '40.34.3'
+          quote: >-
+            got possession of the remaining works, plundered the whole city, and in anger at the siege and their hardships slew all the people
+          supports: [outcome]
+    - people: [vercingetorix]
+      polity: arverni
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.4'
+          quote: >-
+            Vercingetorix , son of Celtillus, an Arvernian
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '7.16'
+          quote: >-
+            Vercingetorix followed after Caesar by shorter stages … and give such orders as he desired
+          supports: [role]
+        - source: caesar-bg
+          locator: '7.29'
+          quote: >-
+            he comforted them, and exhorted them not greatly to lose heart, nor to be disturbed by the disaster.
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        elected consul for the third time, without colleague … contains accounts of difficult sieges of several towns, such as Avaricum of the Bituriges
+      supports: [from]
+    - source: caesar-bg
+      locator: '7.1'
+      quote: >-
+        There he heard of the murder of Clodius
+      supports: [from]
+    - source: caesar-bg
+      locator: '7.13'
+      quote: >-
+        Caesar moved off to the town of Avaricum
+      supports: [where]
+    - source: caesar-bg
+      locator: '7.28'
+      quote: >-
+        maddened by the massacre at Cenabum and the toil of the siege-work, spared not aged men, nor women, nor children. Eventually of all the number, which was about forty thousand, scarcely eight hundred … reached Vercingetorix in safety.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Caesar gives about forty thousand people in the town, of whom scarcely eight hundred
+    got away to Vercingetorix (BG 7.28). Dio says the Romans "slew all the people"
+    (40.34.4). Vercingetorix had a camp outside, about sixteen miles off (BG 7.16). He
+    had first argued for burning the town and then given way to the Bituriges (7.15). The
+    ramp took twenty-five days (7.24).
+
+- id: siege-of-gergovia
+  kind: siege
+  names:
+    - { text: Siege of Gergovia, lang: en, preferred: true }
+  summary: >-
+    Caesar besieged Gergovia, a hill town of the Arverni. His assault was thrown back
+    with heavy loss and he gave up the siege: a defeat for him.
+  from: 52 BCE
+  partOf: [gallic-war]
+  after: [siege-of-avaricum]
+  where:
+    place: gergovia
+    confidence: certain
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.36'
+          quote: >-
+            Caesar reached Gergovia in five days' march.
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '40.38.1'
+          quote: >-
+            the Romans , by reason of Caesar 's absence, were defeated at Gergovia and entirely withdrew from that place
+          supports: [polity, outcome]
+        - source: suetonius-iul
+          locator: '25'
+          quote: >-
+            he met with adverse fortune but three times in all … in Gallia, when one of his legions was routed at Gergovia
+          supports: [outcome]
+    - people: [vercingetorix]
+      polity: arverni
+      role: defender
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '7.4'
+          quote: >-
+            Vercingetorix , son of Celtillus, an Arvernian
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '7.36'
+          quote: >-
+            Vercingetorix , for his part, had pitched camp near the town
+          supports: [role]
+        - source: caesar-bg
+          locator: '7.51'
+          quote: >-
+            Our troops were hard pressed on every side, and were dislodged from the position … Vercingetorix led his men back from the base of the hill within the fortifications.
+          supports: [outcome]
+    - people: [c-fabius, t-sextius]
+      polity: rome
+      role: commander
+      sources:
+        - source: caesar-bg
+          locator: '7.40'
+          quote: >-
+            he left Gaius Fabius , lieutenant-general, with two legions as camp-garrison
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '7.50'
+          quote: >-
+            Suddenly the Aedui , whom Caesar had sent on the right … grievously alarmed the Romans
+          supports: [polity]
+        - source: caesar-bg
+          locator: '7.49'
+          quote: >-
+            Titus Sextius , the lieutenant-general, whom he had left to guard the lesser camp
+          supports: [people, role]
+    - people: [teutomatus]
+      role: commander
+      sources:
+        - source: caesar-bg
+          locator: '7.46'
+          quote: >-
+            took possession of three camps, and so great was their speed in capturing the camps that Teutomatus, king of the Nitiobriges , caught suddenly in his tent in a noonday sleep, barely escaped
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        elected consul for the third time, without colleague … contains accounts of difficult sieges of several towns, such as Avaricum of the Bituriges and Gergovia of the Arvernians
+      supports: [from]
+    - source: caesar-bg
+      locator: '7.1'
+      quote: >-
+        There he heard of the murder of Clodius
+      supports: [from]
+    - source: strabo
+      locator: '4.2.3'
+      quote: >-
+        Gergovia , a city of the Arverni situated on a lofty mountain
+      supports: [where]
+    - source: cassius-dio
+      locator: '40.36.5'
+      quote: >-
+        there was at this time an uprising among the Aedui … All these considerations led Caesar to raise the siege.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Caesar says his soldiers pressed the assault past the recall, and that forty-six
+    centurions and little less than seven hundred soldiers were lost (BG 7.47,
+    7.51). He presents leaving as something he had already planned because of the
+    Aedui (7.43, 7.53). Suetonius has a legion routed (Iul. 25), and Dio has them
+    fare badly while Caesar was away with the Aedui (40.36-38). Florus 1.45 instead
+    has Caesar starve Gergovia into surrender, against every other account cited
+    here.
+
+- id: revolt-of-the-aedui
+  kind: revolt
+  names:
+    - { text: Revolt of the Aedui, lang: en, preferred: true }
+  summary: >-
+    The Aedui, Rome's long-standing allies, went over to Vercingetorix. Romans among
+    them were killed, and Caesar's depot at Noviodunum was seized and burnt.
+  from: 52 BCE
+  partOf: [gallic-war]
+  after: [siege-of-gergovia]
+  where:
+    place: bibracte
+    confidence: probable
+    note: >-
+      The rising was spread over the Aeduan country: the troops on the march, Cabillonum,
+      Noviodunum. Bibracte is where the magistrate and much of the senate joined it (BG
+      7.55).
+  parties:
+    - people: [litaviccus]
+      polity: aedui
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '40.37.1'
+          quote: >-
+            The Aedui at first lived up to their agreement and sent him assistance, but later they went to war, although reluctantly, being deceived by Litaviccus and others.
+          supports: [people, polity, role]
+    - people: [convictolitavis]
+      polity: aedui
+      role: agent
+      sources:
+        - source: caesar-bg
+          locator: '7.37'
+          quote: >-
+            Convictolitavis the Aeduan
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '7.42'
+          quote: >-
+            Convictolitavis encouraged the general tendency, and urged the common folk to fury
+          supports: [role]
+    - people: [viridomarus, eporedorix]
+      polity: aedui
+      role: attacker
+      sources:
+        - source: caesar-bg
+          locator: '7.54'
+          quote: >-
+            Viridomarus and Eporedorix , the Aeduans
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '7.55'
+          quote: >-
+            So they put to the sword the troops on guard at Noviodunum and the traders who had gathered there
+          supports: [role]
+    - polity: rome
+      role: victim
+      sources:
+        - source: caesar-bg
+          locator: '7.42'
+          quote: >-
+            They plunder the goods of Roman citizens, massacred some, dragged off others into slavery.
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '7.1'
+      quote: >-
+        There he heard of the murder of Clodius
+      supports: [from]
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        elected consul for the third time, without colleague … It also contains an account of Caesar 's actions against the Gauls , who had revolted almost without exception under Vercingetorix
+      supports: [from]
+    - source: caesar-bg
+      locator: '7.55'
+      quote: >-
+        Litaviccus had been received by the Aedui at Bibracte , the town of supreme influence among them; the magistrate, Convictolitavis , and a great part of the senate had gone to join him
+      supports: [where]
+    - source: cassius-dio
+      locator: '40.38.2'
+      quote: >-
+        they came to Noviodunum , where the Romans had deposited their money and grain and many hostages, and with the aid of the natives destroyed the garrisons
+      supports: []
+    - source: plutarch
+      locator: 'Caesar 26.5'
+      quote: >-
+        until the nation of the Aedui also entered the war against him. These up to this time had called themselves brethren of the Romans
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The plot began while Caesar was before Gergovia. Caesar says the magistrate
+    Convictolitavis, bribed by the Arverni, planned it with Litaviccus (BG 7.37).
+    Litaviccus turned the troops he was bringing to Caesar by telling them the
+    Romans had executed Aeduan horsemen, and put to death the Romans travelling with
+    him (7.38). Eporedorix warned Caesar, and he and Viridomarus helped him turn the
+    column back (7.39-40), but the state plundered and killed Romans (7.40-43), and
+    after Gergovia went over openly. Viridomarus and Eporedorix divided the money
+    and horses at Noviodunum, sent the hostages to Bibracte and burnt the town
+    (7.55). The Aedui then claimed the command of the rising, and a council at
+    Bibracte gave it to Vercingetorix (7.63).
+
+- id: battle-of-lutetia
+  kind: battle
+  names:
+    - { text: Battle of Lutetia, lang: en, preferred: true }
+  summary: >-
+    Labienus, cut off near Lutetia (now Paris), crossed the Seine by night and destroyed
+    the army of Camulogenus, then rejoined Caesar.
+  from: 52 BCE
+  partOf: [gallic-war]
+  after: [revolt-of-the-aedui]
+  where:
+    near: lutetia
+    confidence: probable
+    note: >-
+      Labienus crossed the river downstream of his camp opposite the town, some four
+      miles by his boats' course (BG 7.60).
+  parties:
+    - people: [t-labienus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '7.57'
+          quote: >-
+            Labienus had left the draft of recruits newly arrived from Italy at Agedincum to guard the baggage, and with four legions started for Lutetia
+          supports: [people]
+        - source: caesar-bg
+          locator: '7.61'
+          quote: >-
+            it was reported to the enemy that in the Roman camp there was unusual uproar
+          supports: [polity]
+        - source: caesar-bg
+          locator: '7.62'
+          quote: >-
+            By daybreak our own troops had all been carried across … then he gave the signal for action … but all were surrounded and slain.
+          supports: [role, outcome]
+        - source: cassius-dio
+          locator: '40.38.4'
+          quote: >-
+            Labienus , however, occupied the island in the river Sequana after conquering its defenders on the nearer bank
+          supports: [people, outcome]
+    - people: [camulogenus]
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.57'
+          quote: >-
+            The chief command was entrusted to Camulogenus the Aulercan … decided to prevent our troops from crossing.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '7.62'
+          quote: >-
+            Camulogenus met with the same fate.
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '7.1'
+      quote: >-
+        There he heard of the murder of Clodius
+      supports: [from]
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        elected consul for the third time, without colleague … It also contains an account of Caesar 's actions against the Gauls , who had revolted almost without exception under Vercingetorix
+      supports: [from]
+    - source: caesar-bg
+      locator: '7.58'
+      quote: >-
+        advancing from the marsh to the banks of the Seine , they halted opposite Lutetia over against the camp of Labienus
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Camulogenus, an Aulercan, led a force gathered from the neighbouring states, and was
+    killed with those who stood by him (BG 7.57, 7.62). The townsmen's side burnt
+    Lutetia and cut its bridges before the fight (7.58). Labienus then marched back to
+    Agedincum and reached Caesar (7.62). Nearly all of this is Caesar's account: Dio has
+    only Labienus taking the island in the Seine (40.38).
+
+- id: siege-of-alesia
+  kind: siege
+  names:
+    - { text: Siege of Alesia, lang: en, preferred: true }
+  summary: >-
+    Caesar walled Vercingetorix into Alesia and beat the army sent to relieve it.
+    The townspeople, sent out of the town, were refused by the Romans.
+  from: 52 BCE
+  partOf: [gallic-war]
+  after: [battle-of-lutetia]
+  where:
+    place: alesia
+    confidence: certain
+    note: >-
+      Alise-Sainte-Reine is the accepted identification of the town, a hill between two
+      rivers in the country of the Mandubii.
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '40.39.3'
+          quote: >-
+            Caesar did not give ground, but shut up and besieged in Alesia such of the foe as escaped
+          supports: [people, role]
+        - source: livy-per
+          locator: '108'
+          quote: >-
+            Gaius Caesar defeated all Gallic tribes that were in arms at Alesia , and accepted their surrender.
+          supports: [people, outcome]
+        - source: caesar-bg
+          locator: '7.78'
+          quote: >-
+            When they reached the Roman lines … Caesar posted sentries on the rampart
+          supports: [polity]
+    - people:
+        [
+          t-labienus,
+          antony,
+          c-trebonius,
+          c-antistius-reginus,
+          c-caninius-rebilus,
+          d-brutus,
+          c-fabius,
+        ]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '7.81'
+          quote: >-
+            Marcus Antonius and Gaius Trebonius , the lieutenant-generals to whom the defence of these sections had been allotted
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '7.85'
+          quote: >-
+            the Romans anticipated an end of all toils if they could hold their own
+          supports: [polity]
+        - source: caesar-bg
+          locator: '7.83'
+          quote: >-
+            This camp was held by Gaius Antistius Reginus and Gaius Caninius Rebilus , lieutenant-generals, with two legions.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '7.86'
+          quote: >-
+            he sent Labienus with six cohorts to support them in their distress
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '7.87'
+          quote: >-
+            Caesar first sent young Brutus with some cohorts, and then Gaius Fabius , lieutenant-general, with others
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '7.88'
+          quote: >-
+            The enemy turned to flee; the cavalry met them in flight, and a great slaughter ensued.
+          supports: [outcome]
+    - people: [vercingetorix]
+      polity: arverni
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.4'
+          quote: >-
+            Vercingetorix , son of Celtillus, an Arvernian
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '7.81'
+          quote: >-
+            Vercingetorix gave his troops the signal by trumpet, and led them out of the town.
+          supports: [role]
+        - source: caesar-bg
+          locator: '7.89'
+          quote: >-
+            Vercingetorix was surrendered, arms were thrown down.
+          supports: [outcome]
+    - people: [commius]
+      polity: atrebates
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.76'
+          quote: >-
+            the chief command was entrusted to Commius the Atrebatian
+          supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '7.88'
+          quote: >-
+            of the vast host few returned safe to camp … Directly they heard what had happened the Gauls fled from their camp.
+          supports: [outcome]
+    - people: [vercassivellaunus]
+      polity: arverni
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.83'
+          quote: >-
+            In charge of this force they put Vercassivellaunus the Arvernian , one of the four commanders
+          supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '7.88'
+          quote: >-
+            Vercassivellaunus the Arvernian was captured alive in the rout
+          supports: [outcome]
+    - people: [viridomarus, eporedorix]
+      polity: aedui
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.76'
+          quote: >-
+            Viridomarus and Eporedorix the Aeduans , and Vercassivellaunus the Arvernian
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '7.76'
+          quote: >-
+            the chief command was entrusted to Commius the Atrebatian , Viridomarus and Eporedorix the Aeduans
+          supports: [role]
+        - source: caesar-bg
+          locator: '7.88'
+          quote: >-
+            Directly they heard what had happened the Gauls fled from their camp.
+          supports: [outcome]
+    - polity: mandubii
+      role: victim
+      sources:
+        - source: caesar-bg
+          locator: '7.78'
+          quote: >-
+            The Mandubii , whose town had received them, were compelled to leave it with wives and children … Caesar posted sentries on the rampart and prevented their admission.
+          supports: [polity, role]
+    - people: [sedulius]
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '7.88'
+          quote: >-
+            Sedulius, commander and chief of the Lemovices , was killed
+          supports: [people, role, outcome]
+  prominence: 1
+  sources:
+    - source: caesar-bg
+      locator: '7.1'
+      quote: >-
+        There he heard of the murder of Clodius
+      supports: [from]
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        elected consul for the third time, without colleague … It also contains an account of Caesar 's actions against the Gauls , who had revolted almost without exception under Vercingetorix
+      supports: [from]
+    - source: strabo
+      locator: '4.2.3'
+      quote: >-
+        Alesia , a city of the Mandubii , who border on the Arverni ; this city is likewise situated on a high hill, surrounded by mountains, and between two rivers. Here the war was terminated by the capture of their leader.
+      supports: [where]
+    - source: caesar-bg
+      locator: '7.78'
+      quote: >-
+        The Mandubii , whose town had received them, were compelled to leave it with wives and children. When they reached the Roman lines they begged with tears and abject prayers to be received as slaves and helped with food. But Caesar posted sentries on the rampart and prevented their admission.
+      supports: []
+    - source: cassius-dio
+      locator: '40.40.3'
+      quote: >-
+        he forced them all back. 4 Now these perished most miserably between the city and the camp, because neither party would receive them.
+      supports: []
+    - source: velleius
+      locator: '2.47.1'
+      quote: >-
+        His feats about Alesia were of a kind that a mere man would scarcely venture to undertake
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The besieged, short of food, put out those useless for war. Caesar says it was
+    decided in a council of the besieged, that the Mandubii, whose town it was, were
+    made to go with their wives and children, and that he would not take them in,
+    though they begged to be received as slaves (BG 7.78). He does not say what
+    became of them. Dio, who does not name the Mandubii, has Vercingetorix put out
+    the children, the women and the most useless, Caesar force them back, and them
+    die between the town and the camp (40.40). Caesar gives eighty thousand men in
+    the town (7.71), and about eight thousand horse and two hundred and fifty
+    thousand foot in the relieving army (7.76); Plutarch gives 170,000 and 300,000
+    (Caes. 27). Commius, Viridomarus, Eporedorix and Vercassivellaunus commanded the
+    relief, which was beaten; Sedulius of the Lemovices was killed (7.88). Antony,
+    Trebonius, Antistius Reginus, Caninius Rebilus, Labienus, the young Brutus and
+    C. Fabius held or relieved parts of the lines (7.81-87). On the surrender the
+    accounts differ. Caesar has Vercingetorix offer his council to be killed or
+    handed over, and then be surrendered with the other leaders (BG 7.89). Plutarch
+    has him ride out in his finest armour, circle Caesar's seat and sit down at his
+    feet (Caes. 27). Dio has him come unannounced and kneel (40.41). Caesar kept the
+    Aeduan and Arvernian captives back and gave the rest to his soldiers as plunder,
+    one apiece (BG 7.89).
+
+- id: defeat-of-the-bellovaci
+  kind: battle
+  names:
+    - { text: Defeat of the Bellovaci, lang: en, preferred: true }
+  summary: >-
+    The Bellovaci and their neighbours rose again. Their leader Correus was killed
+    when an ambush of his failed, and they submitted to Caesar.
+  from: 51 BCE
+  partOf: [gallic-war]
+  after: [siege-of-alesia]
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '8.7'
+          quote: >-
+            he marched for the country of the Bellovaci
+          supports: [people, role]
+        - source: livy-per
+          locator: '108'
+          quote: >-
+            Gaius Caesar subdued the Bellovaces and other Gallic tribes.
+          supports: [people, outcome]
+        - source: caesar-bg
+          locator: '8.21'
+          quote: >-
+            The rest at once sent deputies to Caesar
+          supports: [outcome]
+        - source: caesar-bg
+          locator: '8.20'
+          quote: >-
+            they thought the Romans were coming upon them
+          supports: [polity]
+    - people: [correus]
+      polity: bellovaci
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '8.6'
+          quote: >-
+            preparing armies under the leadership of Correus of the Bellovaci
+          supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '8.20'
+          quote: >-
+            Correus was slain
+          supports: [outcome]
+    - people: [commius]
+      polity: atrebates
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '8.6'
+          quote: >-
+            under the leadership of Correus of the Bellovaci and Commius of the Atrebates
+          supports: [people, polity, role]
+        - source: caesar-bg
+          locator: '8.21'
+          quote: >-
+            Commius the Atrebatian escaped to the Germans from whom he had borrowed succours for that campaign.
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: caesar-bg
+      locator: '8.48'
+      quote: >-
+        the ensuing year … when Lucius Paulus and Gaius Marcellus were consuls, contains no operations on a large scale in Gaul.
+      supports: [from]
+    - source: livy-per
+      locator: '108'
+      quote: >-
+        Servius Sulpicius and Marcus Marcellus were elected. Gaius Caesar subdued the Bellovaces and other Gallic tribes.
+      supports: [from]
+    - source: cassius-dio
+      locator: '40.42.1'
+      quote: >-
+        The Belgae who lived near by had put at their head Commius , an Atrebatian , and resisted for a long time.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Hirtius' eighth book tells the year before the consulship of Paulus and
+    Marcellus (BG 8.48). Where the fighting was is not known, so no place is given.
+    The decisive fight was an ambush of foot and horse that Correus laid and lost;
+    he would not surrender and was shot down (8.19). Commius escaped to the Germans
+    (8.21), fought on, and later gave Antony hostages (8.47-48; Dio 40.43). Dio
+    names only Commius as their chief and tells it otherwise: two indecisive cavalry
+    battles, then an infantry battle lost to a cavalry attack in the rear (40.42).
+
+- id: siege-of-uxellodunum
+  kind: siege
+  names:
+    - { text: Siege of Uxellodunum, lang: en, preferred: true }
+  summary: >-
+    Caesar cut off the water of Uxellodunum until it gave in, then cut off the hands of
+    all there who had borne arms, as a warning to the rest of Gaul.
+  from: 51 BCE
+  partOf: [gallic-war]
+  after: [defeat-of-the-bellovaci]
+  where:
+    place: uxellodunum
+    confidence: probable
+    note: >-
+      A town of the Cadurci on a hill almost ringed by a river (BG 8.32, 8.40). Its site
+      is an identification, usually the Puy d'Issolud.
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '8.40'
+          quote: >-
+            He reached Uxellodunum altogether unexpected … he began, therefore, to try to cut off their water.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '8.43'
+          quote: >-
+            And so necessity forced them to surrender.
+          supports: [outcome]
+        - source: caesar-bg
+          locator: '8.41'
+          quote: >-
+            All the Romans wished that the townsfolk could be cut off from this spring, but Caesar alone saw how it could be done.
+          supports: [people, polity]
+    - people: [c-caninius-rebilus, c-fabius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '8.37'
+          quote: >-
+            Caninius returned to the blockade of the townsfolk … Next day Gaius Fabius joined him there with his own force and took a part of the town to blockade.
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '8.41'
+          quote: >-
+            All the Romans wished that the townsfolk could be cut off from this spring
+          supports: [polity]
+        - source: caesar-bg
+          locator: '8.43'
+          quote: >-
+            And so necessity forced them to surrender.
+          supports: [outcome]
+    - polity: cadurci
+      role: defender
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '8.32'
+          quote: >-
+            they halted in the country of the Cadurci … he occupied Uxellodunum , formerly a dependency of his … and he added the townsfolk to his force.
+          supports: [polity, role]
+        - source: caesar-bg
+          locator: '8.44'
+          quote: >-
+            while granting them their lives, he cut off the hands of all who had borne arms
+          supports: [outcome]
+    - people: [lucterius]
+      polity: cadurci
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '8.30'
+          quote: >-
+            Lucterius the Cadurcan
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '8.35'
+          quote: >-
+            The commanders divided the duties between them: Drappes stood fast with part of the force to guard the camp, Lucterius escorted the train of animals to the town.
+          supports: [role]
+        - source: caesar-bg
+          locator: '8.44'
+          quote: >-
+            Epasnactus the Arvernian , a devoted friend of the Roman people, put him in bonds without hesitation and brought him in to Caesar
+          supports: [outcome]
+    - people: [drappes]
+      polity: senones
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '8.30'
+          quote: >-
+            Drappes , a Senonian
+          supports: [people, polity]
+        - source: caesar-bg
+          locator: '8.35'
+          quote: >-
+            The commanders divided the duties between them: Drappes stood fast with part of the force to guard the camp, Lucterius escorted the train of animals to the town.
+          supports: [role]
+        - source: caesar-bg
+          locator: '8.36'
+          quote: >-
+            Drappes himself was captured in that engagement.
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '8.48'
+      quote: >-
+        the ensuing year … when Lucius Paulus and Gaius Marcellus were consuls, contains no operations on a large scale in Gaul.
+      supports: [from]
+    - source: caesar-bg
+      locator: '8.46'
+      quote: >-
+        to spend there the campaign season of his last summer
+      supports: []
+    - source: caesar-bg
+      locator: '8.32'
+      quote: >-
+        they halted in the country of the Cadurci … With his own and Drappes ' forces he occupied Uxellodunum
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Hirtius' eighth book, the only account cited, tells the year before the
+    consulship of Paulus and Marcellus (BG 8.48). Lucterius and Drappes held the
+    town and went out to get in corn. Caninius Rebilus cut up Lucterius' convoy,
+    from which he fled, and took Drappes in his camp; C. Fabius joined the blockade,
+    and Caesar came with his cavalry and cut off the spring by mines (8.33-43). He
+    spared the lives of those who had borne arms and cut off their hands (8.44).
+    Drappes died in captivity; Lucterius was handed over to Caesar by the Arvernian
+    Epasnactus (8.44).

@@ -2592,6 +2592,7 @@
   relation: province
   from: 51 BCE
   to: after 27 BCE
+  startedBy: [gallic-war]
   sources:
     - source: caesar-bg
       locator: '8.46'
@@ -9371,6 +9372,7 @@
   relation: province
   from: 51 BCE
   to: after 27 BCE
+  startedBy: [gallic-war]
   sources:
     - source: caesar-bg
       locator: '8.46'
@@ -9484,6 +9486,7 @@
   relation: province
   from: 51 BCE
   to: after 27 BCE
+  startedBy: [gallic-war]
   sources:
     - source: caesar-bg
       locator: '8.46'
@@ -9651,6 +9654,7 @@
   relation: province
   from: 51 BCE
   to: after 27 BCE
+  startedBy: [gallic-war]
   sources:
     - source: caesar-bg
       locator: '7.90'
@@ -9775,6 +9779,7 @@
   relation: province
   from: 51 BCE
   to: after 27 BCE
+  startedBy: [gallic-war]
   sources:
     - source: caesar-bg
       locator: '8.46'
