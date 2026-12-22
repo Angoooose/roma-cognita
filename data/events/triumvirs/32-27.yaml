@@ -1615,7 +1615,7 @@
 - id: settlement-of-27
   kind: decree
   names:
-    - { text: Settlement of January 27 BCE, lang: en, preferred: true }
+    - { text: Settlement of 27 BCE, lang: en, preferred: true }
   summary: >-
     Octavian said he gave the state back to senate and people. He kept the less
     settled provinces for ten years and was named Augustus.
