@@ -1698,7 +1698,9 @@ function material(occlusion: Occlusion, viewM: F) {
   const vex = terrainUniforms.verticalExaggeration
   const ground = attribute('ground', 'float')
   const up = positionLocal.z
-  const years = attribute('years', 'vec4')
+  // Whole years, rounded back to them: interpolated across a face they come out a hair
+  // off, and in the very year a part begins that would decide pixel by pixel.
+  const years = floor(attribute('years', 'vec4').add(0.5))
   const y = modelUniforms.year
   const stands = y.greaterThanEqual(years.x).and(y.lessThanEqual(years.y))
   const unfinished = y.greaterThanEqual(years.z).and(y.lessThanEqual(years.w))
