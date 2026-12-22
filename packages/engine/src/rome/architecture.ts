@@ -451,6 +451,8 @@ export class Frame {
       gable?: THREE.Color | null
       covering?: Covering
       seed?: number
+      /** Whether blocks for ornaments stand on its gables: a temple's, unless it says not. */
+      acroteria?: boolean
     },
   ) {
     const along = opts.along ?? (v1 - v0 >= u1 - u0 ? 'v' : 'u')
@@ -581,7 +583,7 @@ export class Frame {
       }
     }
     // Acroteria: a block at the apex of each pediment and at its corners.
-    for (const a of [a0 + 0.3, a1 - 0.3]) {
+    for (const a of opts.acroteria === false ? [] : [a0 + 0.3, a1 - 0.3]) {
       const [x, y] = along === 'v' ? [cm, a] : [a, cm]
       this.box(x - 0.35, x + 0.35, y - 0.35, y + 0.35, z + rise - 0.1, z + rise + 0.9, g)
     }
@@ -1660,6 +1662,7 @@ export function hall(
     windows?: number
     along?: 'u' | 'v'
     pitch?: number
+    acroteria?: boolean
     /** Called before its roof is built, to date it while it is being built (works.ts). */
     roofing?: (z: number) => void
   } = {},
@@ -1708,5 +1711,6 @@ export function hall(
       tiles: C.roofTemple,
       gable: opts.roof === 'hip' ? null : face,
       pitch: opts.pitch,
+      acroteria: opts.acroteria,
     })
 }

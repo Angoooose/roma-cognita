@@ -13,6 +13,7 @@ import {
   tholos,
 } from './architecture.ts'
 import { type Builder, C, type Pt, SKIN, STONE } from './builder.ts'
+import { beak, horse, rider, spearman, togatus } from './statues.ts'
 import {
   BASILICA_WORKS,
   beds,
@@ -1059,8 +1060,7 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
   if (d.statue) {
     stage(P.finish)
     F.box(-1.4, 1.4, -2.6, 2.6, 0, 2.4, face)
-    F.box(-0.5, 0.5, -1.6, 1.6, 2.4, 4.2, PART.bronze)
-    F.box(-0.35, 0.35, -0.8, 0.2, 4.2, 5.6, PART.bronze)
+    rider(F, 2.4, 1.9, PART.bronze)
   }
   if (d.groves) {
     // Planted once the court is laid out.
@@ -2452,24 +2452,43 @@ const courtHouse: Build<Design & CourtHouse> = (F, d, w, l, face) => {
 }
 
 /**
- * The speakers' platform: a high podium, its front hung with the bronze beaks of
- * captured ships, a balustrade round its top, statues on it, and steps behind.
+ * The speakers' platform, its front hung with the bronze beaks of captured ships and
+ * statues on it: Caesar's a straight podium with a balustrade round its top and steps
+ * behind, the old one a stretch of the Comitium's ring, its front an arcade with a beak
+ * on each pier, open at the back to the ring's top step.
  */
 interface Rostra {
   h: number
+  /** Beaks along the front: on an arcade one to a pier, so its bays are one fewer. */
   beaks: number
   /** Its back a hemicycle of steps (Caesar's), or a plain flight. */
   curved?: boolean
+  /** Its front bent round a centre this far behind its middle, metres (the old one's). */
+  arc?: number
   statues?: number
+  /** The tribunes' long bench. */
+  bench?: boolean
+  /** A gilded statue of a man on horseback before the front (Sulla's). */
+  rider?: boolean
+}
+
+/** Statues of men in togas, life-size and a little over, in a row on their bases. */
+const statueRow = (F: Frame, at: Pt[], z: number, base: THREE.Color) => {
+  for (const [u, v] of at) {
+    F.box(u - 0.5, u + 0.5, v - 0.45, v + 0.45, z, z + 0.22, base)
+    F.box(u - 0.4, u + 0.4, v - 0.36, v + 0.36, z + 0.22, z + 1.15, base)
+    F.box(u - 0.5, u + 0.5, v - 0.45, v + 0.45, z + 1.15, z + 1.3, base)
+    togatus(F, u, v, z + 1.3, 1.95, PART.bronze)
+  }
 }
 
 const rostra: Build<Design & Rostra> = (F, d, w, l, face) => {
+  if (d.arc) return arcRostra(F, d, d.arc, w, l)
   F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, d.h, face)
   F.box(-w / 2 - 0.2, w / 2 + 0.2, -l / 2 - 0.2, l / 2 + 0.2, d.h - 0.4, d.h, face)
-  for (let k = 0; k < d.beaks; k++) {
-    const u = -w / 2 + ((k + 0.5) * w) / d.beaks
-    F.box(u - 0.35, u + 0.35, l / 2, l / 2 + 1.1, d.h * 0.45, d.h * 0.65, PART.bronze)
-  }
+  F.box(-w / 2 - 0.15, w / 2 + 0.15, -l / 2, l / 2 + 0.15, -F.deep, 0.4, face)
+  for (let k = 0; k < d.beaks; k++)
+    beak(F, -w / 2 + ((k + 0.5) * w) / d.beaks, l / 2, d.h * 0.5, 1.1, PART.bronze)
   for (const [u0, u1, v0, v1] of [
     [-w / 2, w / 2, l / 2 - 0.3, l / 2],
     [-w / 2, -w / 2 + 0.3, -l / 2, l / 2],
@@ -2484,7 +2503,7 @@ const rostra: Build<Design & Rostra> = (F, d, w, l, face) => {
         0.1,
         w / 2 - k * 0.4,
         -1,
-        d.h * (1 - k / 6),
+        (d.h * (k + 1)) / 6,
         16,
         face,
         face,
@@ -2492,22 +2511,124 @@ const rostra: Build<Design & Rostra> = (F, d, w, l, face) => {
         Math.PI * 2,
       )
   } else F.steps(-w * 0.3, w * 0.3, -l / 2 - Frame.flight(d.h), -l / 2, 0, d.h, '-v', face)
-  for (let k = 0; k < (d.statues ?? 0); k++) {
-    const u = -w / 2 + 2 + ((w - 4) * k) / Math.max(1, (d.statues ?? 1) - 1)
-    F.box(u - 0.6, u + 0.6, -0.6, 0.6, d.h, d.h + 1.8, face)
-    F.drum(u, 0, 0.35, 0.3, d.h + 1.8, d.h + 3.8, 6, PART.bronze)
+  const n = d.statues ?? 0
+  statueRow(
+    F,
+    Array.from({ length: n }, (_, k): Pt => [
+      -w / 2 + 2 + ((w - 4) * k) / Math.max(1, n - 1),
+      0,
+    ]),
+    d.h,
+    face,
+  )
+}
+
+/** The old Rostra: `w` along the chord of its front, `l` deep, its arc's centre `arc` behind its middle. */
+function arcRostra(F: Frame, d: Design & Rostra, arc: number, w: number, l: number) {
+  const [r0, r1] = [arc - l / 2, arc + l / 2]
+  const half = Math.asin(w / 2 / r1)
+  const [stone, trim] = [PART.tufa, C.travertine]
+  const [a0, a1] = [Math.PI / 2 - half, Math.PI / 2 + half]
+  const bays = d.beaks - 1
+  const sides = bays * 2
+  // The platform behind the arches, its floor and the kerb along its front.
+  const back = r1 - 0.9
+  // A touch over the Comitium's top step, which it laps.
+  F.ring(0, -arc, r0, back, -F.deep, d.h + 0.02, sides, stone, C.tufa, a0, a1)
+  F.ring(0, -arc, back, r1, d.h - 0.16, d.h + 0.02, sides, stone, C.tufa, a0, a1)
+  F.ring(0, -arc, r1 - 0.35, r1 + 0.18, d.h - 0.02, d.h + 0.2, sides, trim, trim, a0, a1)
+  F.ring(0, -arc, r1 - 0.1, r1 + 0.1, d.h - 0.3, d.h - 0.02, sides, trim, trim, a0, a1)
+  // The arcade: each bay a flat panel square to its own radius, so the front bends pier
+  // by pier.
+  const step = (2 * half) / bays
+  const s = r1 * Math.sin(step / 2)
+  const v = r1 * Math.cos(step / 2) - 0.02
+  const pier = 0.36
+  const [open, top] = [s - pier, d.h - 0.3]
+  const spring = top - 0.22 - open
+  for (let k = 0; k < bays; k++) {
+    const B = F.sub(0, -arc, -half + (k + 0.5) * step)
+    for (const e of [-1, 1]) {
+      const [p, q] = [e * s, e * open]
+      B.quad([p, v, -F.deep], [q, v, -F.deep], [q, v, top], [p, v, top], stone)
+      B.quad(
+        [q, v, -F.deep],
+        [q, v - 0.9, -F.deep],
+        [q, v - 0.9, spring],
+        [q, v, spring],
+        stone,
+      )
+      // The impost the arch springs from.
+      B.box(Math.min(p, q), Math.max(p, q), v - 0.1, v + 0.07, spring - 0.14, spring, trim)
+    }
+    const n = 8
+    const on = (j: number): Pt => {
+      const t = (j / n) * Math.PI
+      return [open * Math.cos(t), spring + open * Math.sin(t)]
+    }
+    for (let j = 0; j < n; j++) {
+      const [[x0, z0], [x1, z1]] = [on(j), on(j + 1)]
+      B.quad([x0, v, z0], [x1, v, z1], [x1, v, top], [x0, v, top], stone)
+      B.quad([x0, v, z0], [x1, v, z1], [x1, v - 0.9, z1], [x0, v - 0.9, z0], stone)
+    }
+    B.quad(
+      [-open, v - 0.86, 0],
+      [open, v - 0.86, 0],
+      [open, v - 0.86, top - 0.2],
+      [-open, v - 0.86, top - 0.2],
+      PART.dark,
+    )
+  }
+  for (let k = 0; k <= bays; k++) {
+    // Those at the ends are drawn in from the corner, to hang on their own pier.
+    const a = -half + k * step + (k === 0 ? 1 : k === bays ? -1 : 0) * (0.2 / r1)
+    beak(F.sub(0, -arc, a), 0, r1 - 0.03, d.h * 0.42, 1, PART.bronze)
+  }
+  if (d.bench) {
+    // Drawn on the coin as a long seat on two pairs of legs.
+    F.box(
+      -1.7,
+      1.7,
+      l / 2 - 2.3,
+      l / 2 - 1.75,
+      d.h + 0.42,
+      d.h + 0.54,
+      PART.wood,
+      PART.wood,
+      true,
+    )
+    for (const u of [-1.55, -1.1, 1.1, 1.55])
+      F.box(u - 0.06, u + 0.06, l / 2 - 2.25, l / 2 - 1.8, d.h, d.h + 0.42, PART.wood)
+  }
+  // The statues in two groups, clear of the speaker between them.
+  const n = d.statues ?? 0
+  for (let k = 0; k < n; k++) {
+    const side = k % 2 ? 1 : -1
+    const a = side * (half - (1.2 + 2 * Math.floor(k / 2)) / r1)
+    statueRow(F.sub(0, -arc, a), [[0, r1 - 1.2]], d.h, trim)
+  }
+  if (d.rider) {
+    const S = F.sub(0, l / 2 + 4.2)
+    S.box(-0.95, 0.95, -1.6, 1.6, -1, 0.3, trim)
+    S.box(-0.75, 0.75, -1.4, 1.4, 0.3, 1.75, trim)
+    S.box(-0.9, 0.9, -1.55, 1.55, 1.75, 1.95, trim)
+    rider(S, 1.95, 1.65, PART.gilt)
   }
 }
 
 /**
  * A small shrine: a round enclosure of a low balustrade with statues in it
  * (Cloacina's), a paved place with a railing and an altar (the Lacus Curtius), or a
- * basin of water with a pedestal in it (Juturna's).
+ * basin of water sunk in the ground (Juturna's), a stone kerb round it.
  */
 interface Shrine {
   form: 'round' | 'paved' | 'basin' | 'altar' | 'aedicula'
   h?: number
   statues?: number
+  /** How far a basin lies turned from its bearing, degrees clockwise. */
+  turn?: number
+  /** Whether Castor and Pollux stand in the basin beside their horses. */
+  dioscuri?: boolean
 }
 
 const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
@@ -2519,10 +2640,27 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
     for (let k = 0; k < (d.statues ?? 2); k++)
       F.drum((k - 0.5) * r * 0.8, 0, 0.3, 0.25, 0.4, 2.2, 6, face)
   } else if (d.form === 'basin') {
-    F.box(-w / 2, w / 2, -l / 2, l / 2, -1, 0.9, face, null)
-    F.box(-w / 2 + 0.4, w / 2 - 0.4, -l / 2 + 0.4, l / 2 - 0.4, -1, 0.5, PART.water)
-    F.box(-w * 0.12, w * 0.12, -l * 0.12, l * 0.12, 0.5, 2, face)
-    F.drum(0, 0, 0.35, 0.3, 2, 3.6, 6, face)
+    const B = d.turn ? F.sub(0, 0, (d.turn * Math.PI) / 180) : F
+    const [kerb, top] = [0.55, 0.45]
+    B.box(-w / 2 - 0.9, w / 2 + 0.9, -l / 2 - 0.9, l / 2 + 0.9, -1, 0.12, C.tufa)
+    for (const [u0, u1, v0, v1] of [
+      [-w / 2, w / 2, -l / 2, -l / 2 + kerb],
+      [-w / 2, w / 2, l / 2 - kerb, l / 2],
+      [-w / 2, -w / 2 + kerb, -l / 2 + kerb, l / 2 - kerb],
+      [w / 2 - kerb, w / 2, -l / 2 + kerb, l / 2 - kerb],
+    ])
+      B.box(u0, u1, v0, v1, -1, top, PART.tufaGrey, C.travertine)
+    const [iu, iv] = [w / 2 - kerb, l / 2 - kerb]
+    B.box(-iu, iu, -iv, iv, 0.12, 0.2, PART.water)
+    if (d.dioscuri) {
+      // Their base just clear of the water, the horses side by side, one drinking.
+      B.box(-1.5, 1.5, -1, 1, 0.1, 0.42, C.travertine)
+      const S = B.sub(0, 0, -Math.PI / 2)
+      horse(S.sub(-0.42, 0.15), 0.42, 1.35, STONE.marble.face, true)
+      horse(S.sub(0.42, -0.1), 0.42, 1.35, STONE.marble.face)
+      spearman(S, -0.8, -0.35, 0.42, 1.8, STONE.marble.face)
+      spearman(S, 0.8, 0.3, 0.42, 1.8, STONE.marble.face)
+    }
   } else if (d.form === 'paved') {
     F.box(-w / 2, w / 2, -l / 2, l / 2, -0.3, 0.3, C.tufa)
     F.ring(0, 0, Math.min(w, l) * 0.22, Math.min(w, l) * 0.27, 0.3, 1.1, 12, face)
@@ -2751,32 +2889,114 @@ const enclosure: Build<
 }
 
 /**
- * The Regia: a small irregular building of a hall and two rooms along one side, a
- * court walled round beside it, under a tiled roof.
+ * The Regia: a range of three rooms under a tiled roof along the south, a small room at
+ * its west end, and an irregular court north of it inside a wall, entered through a
+ * covered lobby at the east.
  */
-const regia: Build<Design & { h: number; rooms?: number }> = (F, d, w, l, face, shade) => {
-  const rooms = d.rooms ?? l * 0.42
-  hall(F, -w / 2, w / 2, -l / 2, -l / 2 + rooms, 0, d.h, face, {
-    roof: 'gable',
-    along: 'u',
-    door: 2,
-  })
-  for (const u of [-w / 6, w / 6])
-    F.box(
-      u - 0.35,
-      u + 0.35,
-      -l / 2 + 0.3,
-      -l / 2 + rooms - 0.3,
-      d.h - 0.02,
-      d.h + 0.9,
-      shade,
+interface Regia {
+  /** The range's walls, the lobby's and small room's, and the court's, metres. */
+  h: number
+  low: number
+  wall: number
+  /** Where each part stands, metres: from u0 to u1 and v0 to v1. */
+  range: Rect
+  lobby: Rect
+  room: Rect
+  /** The court wall's line, from the lobby round to the small room. */
+  court: Pt[]
+  /** In the court: its wells, its cistern, and the round base beside that. */
+  wells: Pt[]
+  cistern: Pt
+  altar: Pt
+  laurel?: Pt
+  /** Marble cornices round the walls, and the court paved with marble. */
+  fine?: boolean
+}
+
+const regia: Build<Design & Regia> = (F, d, _w, _l, face) => {
+  const [u0, u1, v0, v1] = d.range
+  const mid = (r: Rect): Pt => [(r[0] + r[1]) / 2, (r[2] + r[3]) / 2]
+  const part = (r: Rect, h: number, along: 'u' | 'v', door?: number) => {
+    const [u, v] = mid(r)
+    const [a, b] = [(r[1] - r[0]) / 2, (r[3] - r[2]) / 2]
+    const H = F.sub(u, v)
+    hall(H, -a, a, -b, b, 0, h, face, {
+      roof: 'gable',
+      along,
+      door,
+      pitch: 0.34,
+      acroteria: false,
+    })
+    H.box(-a - 0.1, a + 0.1, -b - 0.1, b + 0.1, -F.deep, 0.5, face)
+    if (d.fine) {
+      H.box(-a - 0.2, a + 0.2, -b - 0.2, b + 0.2, h - 0.85, h - 0.7, face)
+      H.box(-a - 0.3, a + 0.3, -b - 0.3, b + 0.3, h - 0.28, h, face)
+    }
+  }
+  part(d.range, d.h, 'u', 1.7)
+  part(d.lobby, d.low, 'v', 2)
+  part(d.room, d.low - 0.6, 'u')
+  // The middle room's door on the street towards the Vestals' house, and a small window
+  // high in each room.
+  const uc = (u0 + u1) / 2
+  const on = (a: number, b: number, z0: number, z1: number, v: number, col: THREE.Color) =>
+    F.quad([a, v, z0], [b, v, z0], [b, v, z1], [a, v, z1], col)
+  on(uc - 0.85, uc + 0.85, 0.1, 3.2, v0 - 0.13, PART.door)
+  F.box(uc - 1.15, uc + 1.15, v0 - 0.3, v0, 3.2, 3.5, face)
+  F.box(uc - 1.3, uc + 1.3, v0 - 0.55, v0, -1, 0.12, face)
+  for (const s of [-1, 0, 1]) {
+    const u = uc + (s * (u1 - u0)) / 3
+    if (s) on(u - 0.4, u + 0.4, d.h * 0.62, d.h * 0.78, v0 - 0.04, PART.dark)
+    if (s < 1) on(u - 0.4, u + 0.4, d.h * 0.7, d.h * 0.84, v1 + 0.04, PART.dark)
+  }
+  // The court: its floor, and its wall under a coping of tiles.
+  const line = d.court
+  F.prism(
+    [...line, [d.room[0], v1], [d.lobby[1], v1]],
+    -0.3,
+    0.14,
+    C.tufa,
+    d.fine ? C.travertine : C.tufa,
+  )
+  for (let i = 0; i + 1 < line.length; i++) {
+    const [p, q] = [line[i], line[i + 1]]
+    const n = Math.hypot(q[0] - p[0], q[1] - p[1])
+    const W = F.sub(
+      (p[0] + q[0]) / 2,
+      (p[1] + q[1]) / 2,
+      Math.atan2(q[0] - p[0], q[1] - p[1]),
     )
-  const t = 0.9
-  F.box(-w / 2, w / 2, -l / 2 + rooms, l / 2, -0.2, 0.2, C.tufa)
-  F.box(-w / 2, -w / 2 + t, -l / 2 + rooms, l / 2, -F.deep, d.h * 0.55, face)
-  F.box(w / 2 - t, w / 2, -l / 2 + rooms, l / 2, -F.deep, d.h * 0.55, face)
-  F.box(-w / 2, -1.5, l / 2 - t, l / 2, -F.deep, d.h * 0.55, face)
-  F.box(1.5, w / 2, l / 2 - t, l / 2, -F.deep, d.h * 0.55, face)
+    const [t, e] = [0.28, n / 2 + 0.24]
+    W.box(-t, t, -e, e, -F.deep, d.wall, face)
+    for (const s of [-1, 1]) {
+      W.quad(
+        [s * 0.5, -e, d.wall - 0.02],
+        [s * 0.5, e, d.wall - 0.02],
+        [0, e, d.wall + 0.32],
+        [0, -e, d.wall + 0.32],
+        C.roofTemple,
+      )
+      W.tri(
+        [-0.5, s * e, d.wall - 0.02],
+        [0.5, s * e, d.wall - 0.02],
+        [0, s * e, d.wall + 0.32],
+        face,
+      )
+    }
+  }
+  for (const [u, v] of d.wells) {
+    F.ring(u, v, 0.42, 0.6, 0.1, 0.9, 12, C.travertine)
+    F.drum(u, v, 0.45, 0.45, 0.1, 0.5, 12, PART.dark)
+  }
+  const [cu, cv] = d.cistern
+  F.box(cu - 0.8, cu + 0.8, cv - 0.8, cv + 0.8, 0.1, 0.4, PART.tufaGrey)
+  F.box(cu - 0.45, cu + 0.45, cv - 0.45, cv + 0.45, 0.4, 0.42, PART.dark)
+  const [au, av] = d.altar
+  F.box(au - 1.2, au + 1.2, av - 1.2, av + 1.2, 0.1, 0.45, PART.tufa)
+  F.drum(au, av, 0.85, 0.85, 0.45, 0.6, 14, PART.tufaGrey)
+  F.drum(au, av, 0.7, 0.7, 0.6, 1.15, 14, PART.tufaGrey)
+  F.drum(au, av, 0.85, 0.85, 1.15, 1.3, 14, PART.tufaGrey)
+  if (d.laurel) F.tree(d.laurel[0], d.laurel[1], 1.5, 'oak')
 }
 
 /** The prison: a low block of tufa with a small door, over the Tullianum's cell. */

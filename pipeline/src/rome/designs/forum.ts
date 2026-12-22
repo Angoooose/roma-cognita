@@ -94,10 +94,32 @@ export const DESIGNS_FORUM: Record<string, Design> = {
   },
   regia: {
     model: 'regia',
-    bearing: 18,
+    bearing: 0,
     h: 6.5,
-    rooms: 9,
-    why: 'A wedge-shaped block of three rooms, "a mean length of about 22 metres and a width of 8", on the south side of an irregular court towards the Sacra Via, the whole "about 27 metres" at its widest (P&A, Regia, pp. 440–443); tufa until Calvinus rebuilt it "of solid blocks of white marble" in 36 BCE (Dio 48.42). Its heights are not known.',
+    low: 4.6,
+    wall: 3.2,
+    // Fitted to the surveyed outline, whose south side runs due east and west.
+    range: [-10.4, 11.6, -11.7, -3.7],
+    lobby: [8.6, 13.5, -3.7, 1.7],
+    room: [-15.2, -10.4, -11.3, -6.4],
+    court: [
+      [12.9, 1.9],
+      [-5.6, 17.4],
+      [-8.6, 13],
+      [-9.7, 9],
+      [-12.9, 6.2],
+      [-14.4, -2.3],
+      [-14.9, -6.4],
+    ],
+    wells: [
+      [-9.6, 2.4],
+      [4.6, 4.4],
+    ],
+    cistern: [-3.4, 6.6],
+    altar: [-3.6, 10.4],
+    laurel: [1.6, -1.2],
+    phases: [{ from: -35, fine: true }],
+    why: 'Three rooms in a range along the south, "a mean length of about 22 metres and a width of 8 metres"; north of it towards the Sacra Via an irregular open court "with a covered ante-chamber at the east end, where the main entrance seems to have been", in it "two wells and a cistern" and near that "a base of tufa blocks, with traces of a circular superstructure"; "at the south-west end of the marble building is a small room" (P&A, Regia, pp. 440–443). The middle room had a door on the street (DAR, Regia). This is the plan of Calvinus\' rebuilding of 36 BCE "of solid blocks of white marble", its court paved with marble; the republican building before it, of tufa, stood on foundations "practically identical" (P&A, p. 441). In the fire of 148 BCE one of the two laurels here came through unharmed (Obsequens 19), so one is drawn. Heights, windows and roofs are not known, nor where in the court the wells, the cistern, the base and the laurel stood.',
   },
   'basilica-aemilia': {
     model: 'basilica',
@@ -307,10 +329,13 @@ export const DESIGNS_FORUM: Record<string, Design> = {
   },
   'lacus-iuturnae': {
     model: 'shrine',
-    size: [7.5, 7.5],
+    size: [10, 10],
     bearing: 25,
     form: 'basin',
-    why: 'From 117 BCE a square basin of about 7.5 m, about 2 m deep, with a base in it for the Dioscuri and their horses (P&A, Lacus Iuturnae, pp. 311–313; DAR, after Steinby), aligned with Castor.',
+    // Square to the compass, as the Vestals' precinct is, until it was squared to Castor.
+    turn: -25,
+    phases: [{ from: -116, extent: [7.5, 7.5], turn: 0, dioscuri: true }],
+    why: 'A square basin about 2 m deep, about 10 m across, until Metellus rebuilt Castor in 117 BCE, "when the basin was reduced to c. 7.5 x 7.5 m" (DAR, Lacus Iuturnae, after Steinby). At first it lay square to the precinct of Vesta and "was afterwards made to conform with" the temple of Castor (P&A, Forum, p. 232): turned here with that rebuilding, though the year is not recorded. In it stood a base about 3 m by 2, level with the ground of republican times, "which probably supported marble statues of the Dioscuri with their horses", of which fragments were found, probably work of the fifth century BCE (P&A, pp. 311–313). When they were set up is not known; they are drawn from the rebuilding, as they stand on the denarius of A. Postumius Albinus of about 90 BCE, each with a spear beside his horse, one horse drinking (Grueber, vol. 2, pp. 310–311, pl. XCVI, 12–13). Its kerb and the level of its water are guesses.',
   },
   carcer: {
     model: 'prison',
@@ -333,12 +358,19 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     // On the Comitium's axis against the south side of its ring, its top level with
     // the top step: the ring's southern segment, facing the Forum (Coarelli, in Humm).
     at: [12.48495, 41.892665],
-    size: [20, 10],
+    size: [20, 9],
     bearing: 180,
-    h: 2.2,
-    beaks: 10,
-    statues: 4,
-    why: "The Republican rostra between the Comitium and the Forum, its curved front of tufa steps hung with beaks on the coin of Lollius Palikanus (45 BCE) and its statues of worthies (P&A, Rostra, pp. 450–451; DFR). Its width is not known: about 20 m. On Coarelli's reading it was the southern segment of the Comitium's ring, the curved steps rising to it from the Comitium's floor (P&A, Comitium, p. 136, 'the curved steps of the rostra Vetera ascend' from its third level; Humm 2005, p. 610): placed on the ring's axis against its south side. Given up for Caesar's in 44 BCE.",
+    h: 2.4,
+    beaks: 8,
+    // Bent round the Comitium's centre.
+    arc: 25.4,
+    bench: true,
+    statues: 5,
+    phases: [
+      { from: -81, rider: true },
+      { from: -47, rider: false },
+    ],
+    why: "The Republican rostra between the Comitium and the Forum. Its front is drawn from the denarius of Lollius Palikanus (45 BCE), 'a platform supported by an arcade; each column being ornamented with a ship's beak' (Grueber, vol. 1, p. 517, pl. L, 18), which shows the front curved and a long bench on it; the coin 'is held to' show this platform and not Caesar's (P&A, Rostra, p. 451). About 9 m from the front to the curved steps behind it, paved with Monteverde tufa, 'along the front of which runs a raised kerb' (P&A, p. 451): on Coarelli's reading the southern segment of the Comitium's ring (P&A, Comitium, p. 136; Humm 2005, p. 610), and so bent round its centre. Its width, its height and the number of its arches are not known: about 20 m, level with the Comitium's top step, and seven. The statues are of the four envoys killed at Fidenae and of Cn. Octavius, killed on an embassy in 162 BCE (Cicero, Phil. 9.4; Pliny, NH 34.23–24); there were others. Before it from 82 BCE stood Sulla's gilded equestrian statue (Appian, BC 1.97), taken down in 48 (Dio 42.18). Where the statues stood on it is a guess. Given up for Caesar's in 44 BCE.",
   },
   comitium: {
     model: 'comitium',

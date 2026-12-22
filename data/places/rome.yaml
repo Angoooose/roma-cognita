@@ -542,12 +542,19 @@
         reprPoint: [12.486416922619762, 41.891881364427036]
       supports: [location]
     - { source: osm-rome, locator: relation/1765429 }
+    - source: obsequens
+      locator: '19'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Vasto incendio Romae cum regia quoque ureretur, sacrarium et ex duabus altera
+        laurus ex mediis ignibus inviolatae steterunt.
   confidence: certain
   review: draft
   note: >-
     The seat of the pontifex maximus — Caesar's office from 63 BCE. Burned and
-    restored in 148 BCE, and again in 36 BCE by Cn. Domitius Calvinus, whose
-    irregular pentagon is the plan that survives and the outline.
+    restored in 148 BCE, when one of its two laurels came through the fire unharmed, and
+    again in 36 BCE by Cn. Domitius Calvinus, whose irregular pentagon is the plan that
+    survives and the outline.
 
 - id: basilica-aemilia
   kind: basilica
@@ -1135,6 +1142,9 @@
         a reworking normally associated with Tiberius’ rebuilding of the Temple of
         Castor in A.D. 6
       supports: [to]
+    - source: grueber-1910
+      locator: 'vol. 2, pp. 310–311, and vol. 3, pl. XCVI, 12–13'
+      url: https://archive.org/details/cu31924080136249
   confidence: certain
   review: draft
   note: >-
@@ -6027,7 +6037,16 @@
     - { source: platner-ashby, locator: 'Rostra, pp. 450–451' }
     - { source: digitales-forum-romanum, locator: 'Republikanische Rostra' }
     - { source: cassius-dio, locator: '43.49.1' }
-    - { source: appian, locator: 'BC 1.97' }
+    - source: cassius-dio
+      locator: '42.18'
+      url: https://www.gutenberg.org/ebooks/11607
+      quote: >-
+        they took down the images of Pompey and of Sulla that stood upon the rostra
+    - source: appian
+      locator: 'BC 1.97'
+      url: https://archive.org/details/appiansromanhist03appi
+      quote: >-
+        his gilded equestrian statue was erected in front of the rostra
     - { source: velleius, locator: '2.61.3' }
     - source: platner-ashby
       locator: 'Rostra, pp. 450–451'
@@ -6059,6 +6078,9 @@
         Rostra, which was formerly in the centre of the Forum, was moved back to its
         present position
       supports: [to]
+    - source: grueber-1910
+      locator: 'vol. 1, p. 517, and vol. 3, pl. L, 18'
+      url: https://archive.org/details/cu31924080136231
   confidence: probable
   review: draft
   note: >-
@@ -6067,7 +6089,7 @@
     of Lollius Palikanus (45 BCE). Caesar moved the rostra to the west end of the Forum
     in 45/44 BCE, and the old one was given up. Its width is not known.
     From 82/81 BCE Sulla's gilded equestrian statue stood before it (Appian, BC 1.97;
-    Velleius 2.61.3); it is not drawn.
+    Velleius 2.61.3), until it was taken down in 48 (Dio 42.18).
 
 - id: comitium
   kind: comitium
