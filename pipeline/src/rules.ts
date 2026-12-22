@@ -410,6 +410,10 @@ export function checkDataset(ds: Dataset): Issue[] {
 
   // --- events ----------------------------------------------------------------
 
+  /** Whether the event could have fallen in the years the endpoint covers, widened by `slack` later years. */
+  const meets = (e: Interval, at: Endpoint, slack = 0) =>
+    lowest(e.from) <= highest(at) + slack && lowest(at) <= highest(e.to)
+
   for (const field of ['partOf', 'after'] as const) {
     for (const e of ds.events) {
       for (const id of e[field])
@@ -470,7 +474,11 @@ export function checkDataset(ds: Dataset): Issue[] {
         if (!id) continue
         const party = m.get(id)
         if (!party) error(`missing-${kind}`, p, `unknown ${kind} "${id}"`)
-        else if (!mayOverlap(e, party))
+        // A polity's last year is the one before the event that ended it, which it is in.
+        else if (
+          !mayOverlap(e, party) &&
+          !(kind === 'polity' && !party.to.open && meets(e, party.to, 1))
+        )
           warn(
             `outside-${kind}`,
             p,
@@ -495,9 +503,6 @@ export function checkDataset(ds: Dataset): Issue[] {
   for (const f of ds.factions)
     if (!sided.has(f.id)) warn('unused-faction', f, `"${f.id}" is in no event`)
 
-  /** Whether the event could have fallen in the years the endpoint covers, widened by `slack` later years. */
-  const meets = (e: Interval, at: Endpoint, slack = 0) =>
-    lowest(e.from) <= highest(at) + slack && lowest(at) <= highest(e.to)
   for (const c of ds.claims) {
     for (const [field, at, slack] of [
       ['startedBy', c.from, 0],

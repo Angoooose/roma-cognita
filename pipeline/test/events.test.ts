@@ -238,6 +238,17 @@ describe('events', () => {
     expect(run(mutate).warnings).toContain(rule)
   })
 
+  it('let a polity be in the event that ended it, the year after its last', () => {
+    const last = (to: string) =>
+      run((f) => {
+        f.polities.push({ ...f.polities[0], id: 'regnum', names: names('Regnum'), to })
+        const parties = f.events[2].parties as Row[]
+        parties.push({ polity: 'regnum', role: 'recipient' })
+      }).warnings
+    expect(last('50 BCE')).not.toContain('outside-polity')
+    expect(last('51 BCE')).toContain('outside-polity')
+  })
+
   it('let an event end a claim the year after its last', () => {
     const { all } = run((f) => {
       f.claims[0] = {
