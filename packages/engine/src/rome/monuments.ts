@@ -4010,6 +4010,8 @@ interface Island {
   river?: number
   /** Where the bridges land on it: plane metres, the way onto it, and half the deck's width. */
   landings?: { at: Pt; onto: Pt; half: number }[]
+  /** Where the ways from the bridges meet, plane metres: trodden ground, out to `r`. */
+  crossing?: { at: Pt; r: number }
 }
 
 /**
@@ -4035,6 +4037,9 @@ const EMBANKMENT = {
 const WET = new THREE.Color('#B4AE92')
 /** The island's grass: the map's own open ground, as it is drawn lit. */
 const ISLAND_GROUND = new THREE.Color('#A6A476')
+/** Its grass where it is thick, and its earth where it is walked bare. */
+const ISLAND_LUSH = new THREE.Color('#8C9660')
+const ISLAND_TRODDEN = new THREE.Color('#BFA984')
 
 const island: Build<Design & Island> = (F, d) => {
   if (!d.ship || !d.outline) return
@@ -4042,9 +4047,18 @@ const island: Build<Design & Island> = (F, d) => {
   const wl = (d.water as number | undefined) ?? 2
   const level = d.top ?? wl + 3
   const river = d.river ?? wl - 1
-  const pts = d.outline.map(([x, y]) => F.local(x, y))
-  const [p0, pn] = [pts[0], pts[pts.length - 1]]
-  if (p0[0] === pn[0] && p0[1] === pn[1]) pts.pop()
+  const shore = d.outline.map(([x, y]) => F.local(x, y))
+  const [p0, pn] = [shore[0], shore[shore.length - 1]]
+  if (p0[0] === pn[0] && p0[1] === pn[1]) shore.pop()
+  // Its long sides in short ones, so the wall opens wherever along one a bridge lands.
+  const pts = shore.flatMap((p, i) => {
+    const q = shore[(i + 1) % shore.length]
+    const k = Math.max(1, Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 2))
+    return Array.from({ length: k }, (_, j) => [
+      p[0] + ((q[0] - p[0]) * j) / k,
+      p[1] + ((q[1] - p[1]) * j) / k,
+    ])
+  })
   const n = pts.length
   if (n < 4) return
   // Its winding, so each point's normal is towards the island.
@@ -4202,13 +4216,11 @@ const island: Build<Design & Island> = (F, d) => {
   }
   // The island's top, level out to the embankment under it: the map's terrain is too
   // coarse to hold an edge there, and slopes down to the river inside the wall.
-  const contour = pts.map(([u, v]) => new THREE.Vector2(u, v))
   // Ground, not a roof: it overshadows nothing.
   const z = level + 0.02
   const occludes = F.b.occludes
   F.b.occludes = false
-  for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contour, []))
-    F.tri([...pts[a], z], [...pts[b], z], [...pts[c], z], ISLAND_GROUND)
+  islandTop(F, d, pts, z)
   F.b.occludes = occludes
   // Near the prow on each side the relief of Aesculapius' staff and serpent (drawn as
   // a darker panel), as the ornament survives there.
@@ -4232,6 +4244,69 @@ const island: Build<Design & Island> = (F, d) => {
       )
     }
   }
+}
+
+/**
+ * The island's level top at `z` within its shore `pts`: grass, uneven, walked bare
+ * where the bridges' ways meet. In triangles about `TOP_STEP` across, coloured at their
+ * corners, so its patches have no edges.
+ */
+const TOP_STEP = 6
+function islandTop(F: Frame, d: Island, pts: number[][], z: number) {
+  const hub = d.crossing && F.local(d.crossing.at[0], d.crossing.at[1])
+  const ways = hub
+    ? (d.landings ?? []).map((g) => [F.local(g.at[0], g.at[1]), hub, g.half + 0.5] as const)
+    : []
+  const bare = (p: number[]) => {
+    if (!hub || !ways.length) return 0
+    let far = Math.hypot(p[0] - hub[0], p[1] - hub[1]) - d.crossing!.r
+    for (const [a, b, half] of ways) {
+      const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
+      const t = Math.max(
+        0,
+        Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)),
+      )
+      far = Math.min(far, Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t) - half)
+    }
+    return 1 - Math.max(0, Math.min(1, (far + 1) / 5))
+  }
+  // Long soft patches and short ones, from sines at odd angles to each other.
+  const uneven = ([u, v]: number[]) =>
+    0.5 +
+    0.22 * Math.sin(u * 0.13 + v * 0.07 + 1.3) +
+    0.18 * Math.sin(v * 0.19 - u * 0.11) +
+    0.1 * Math.sin(u * 0.47 + v * 0.31 + 0.6)
+  const colour = (p: number[]) =>
+    new THREE.Color()
+      .lerpColors(ISLAND_LUSH, ISLAND_GROUND, Math.min(1, uneven(p) * 1.3))
+      .lerp(ISLAND_TRODDEN, bare(p))
+  const split = (a: number[], b: number[], c: number[], deep: number) => {
+    // Its longest side halved, which its neighbour along it halves too.
+    const len = (p: number[], q: number[]) => Math.hypot(p[0] - q[0], p[1] - q[1])
+    const [ab, bc, ca] = [len(a, b), len(b, c), len(c, a)]
+    const most = Math.max(ab, bc, ca)
+    if (most <= TOP_STEP * 1.5 || deep > 16) {
+      F.tri([...a, z], [...b, z], [...c, z], [colour(a), colour(b), colour(c)])
+      return
+    }
+    const half = (p: number[], q: number[]) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+    if (most === ab) {
+      const m = half(a, b)
+      split(a, m, c, deep + 1)
+      split(m, b, c, deep + 1)
+    } else if (most === bc) {
+      const m = half(b, c)
+      split(b, m, a, deep + 1)
+      split(m, c, a, deep + 1)
+    } else {
+      const m = half(c, a)
+      split(c, m, b, deep + 1)
+      split(m, a, b, deep + 1)
+    }
+  }
+  const contour = pts.map(([u, v]) => new THREE.Vector2(u, v))
+  for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(contour, []))
+    split(pts[a], pts[b], pts[c], 0)
 }
 
 /** A drain's mouth in a quay's wall: along it, its arch's radius and rings of voussoirs. */

@@ -6844,6 +6844,53 @@
     "probably" on the site of S. Bartolomeo, restored towards the end of the
     Republic. Its form is not known.
 
+- id: aedes-iovis-in-insula
+  kind: temple
+  within: roma
+  location: [12.47727, 41.89086]
+  names:
+    - { text: Aedes Iovis in Insula, lang: la, preferred: true }
+    - { text: Temple of Jupiter on the Island, lang: en }
+  from: 194 BCE
+  to: after 27 BCE
+  prominence: 4
+  sources:
+    - source: livy
+      locator: '34.53.7'
+      url: 'https://www.gutenberg.org/cache/epub/12582/pg12582.txt'
+      quote: >-
+        Caius Servilius, duumvir, also dedicated a temple of Jupiter, in the island.
+        This had been vowed in the Gallic war, six years before
+      supports: [from]
+    - source: vitruvius
+      locator: '3.2.3'
+      url: 'https://www.gutenberg.org/files/20239/20239-h/20239-h.htm'
+      quote: >-
+        An example of this is the temple of Jove and Faunus in the Island of the
+        Tiber.
+      supports: [to]
+    - source: platner-ashby
+      locator: 'Iuppiter Iurarius, p. 296'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        found in 1854 under the cloister of S. Giovanni Calibita in the northern
+        part of the island in the Tiber
+      supports: [location]
+    - source: platner-ashby
+      locator: 'Veiovis, aedes, p. 548'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        the evidence for the existence of which consists of an emended text
+  confidence: uncertain
+  review: draft
+  note: >-
+    Livy's text gives a temple of Jupiter on the island, dedicated in 194 BCE; many
+    scholars correct it to Vediovis. Where it stood is not known. It is placed where a
+    dedication to Jupiter Iurarius was found set in a pavement, by the head of the Pons
+    Fabricius, though that may be another shrine; Ovid (Fasti 1.293–294) has Jupiter's
+    temple joined to that of Aesculapius, his grandson. Vitruvius's "temple of Jove and
+    Faunus" may be one building or two (Digital Augustan Rome, Faunus, Aedes).
+
 - id: aedes-fauni
   kind: temple
   within: roma

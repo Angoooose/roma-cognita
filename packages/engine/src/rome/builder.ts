@@ -317,7 +317,7 @@ export class Builder {
     b: number[],
     c: number[],
     base: number | number[],
-    col: THREE.Color,
+    col: THREE.Color | THREE.Color[],
     normals?: number[][],
   ) {
     const ux = b[0] - a[0]
@@ -343,7 +343,7 @@ export class Builder {
     const b1 = this.base.take(3)
     const lv = this.levels.take(1)
     this.levels.a[lv] = this.level
-    const look = this.look || this.blocksOn(a, b, c, nz, col)
+    const look = this.look || this.blocksOn(a, b, c, nz, Array.isArray(col) ? col[0] : col)
     for (let k = 0; k < 3; k++) {
       const p = k === 0 ? a : k === 1 ? b : c
       const P = this.pos.a
@@ -362,9 +362,10 @@ export class Builder {
       N[nrm + k * 3 + 1] = own ? own[1] : ny
       N[nrm + k * 3 + 2] = own ? own[2] : nz
       const C3 = this.colour.a
-      C3[col3 + k * 3] = col.r
-      C3[col3 + k * 3 + 1] = col.g
-      C3[col3 + k * 3 + 2] = col.b
+      const c3 = Array.isArray(col) ? col[k] : col
+      C3[col3 + k * 3] = c3.r
+      C3[col3 + k * 3 + 1] = c3.g
+      C3[col3 + k * 3 + 2] = c3.b
       const S = this.skin.a
       S[skin + k * 4] = look
       S[skin + k * 4 + 1] = p[3] ?? 0

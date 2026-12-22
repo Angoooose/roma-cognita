@@ -446,6 +446,8 @@ export async function bakePlate(
     ...h.filter((_, i) => water[i] < -4 && reachField[i] < PLATE_REACH_M),
   ].sort((a, b) => a - b)
   const grounds = recordedGrounds(places, groundOutlines)
+  const isle = places.get(ISLAND)
+  const isleShore = isle ? islandRing(riverRings, islandAt(isle.location)) : -1
   const fields = layFields({
     grid,
     smooth,
@@ -467,6 +469,7 @@ export async function bakePlate(
         wobble: 30,
       },
     ],
+    island: isleShore >= 0 ? riverRings[isleShore] : undefined,
     worn: [CAMPUS_WORN.map(([lon, lat]) => projection.forward(lon, lat))],
     grounds,
   })

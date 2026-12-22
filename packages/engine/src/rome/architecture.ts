@@ -137,7 +137,8 @@ export class Frame {
     return [x, y, z, ...s]
   }
 
-  tri(a: number[], b: number[], c: number[], col: THREE.Color) {
+  /** A triangle, in one colour or one at each corner. */
+  tri(a: number[], b: number[], c: number[], col: THREE.Color | THREE.Color[]) {
     this.b.tri(
       this.q(a[0], a[1], a[2]),
       this.q(b[0], b[1], b[2]),
@@ -954,7 +955,15 @@ export interface Temple {
   /** An altar before its steps, this far in front of the podium, metres. */
   altar?: number
   /** A court in front of it, across and along, framed by porticoes (Apollo's on the Palatine). */
-  forecourt?: { w: number; l: number; h: number; order: Order; colour?: string }
+  forecourt?: {
+    w: number
+    l: number
+    h: number
+    order: Order
+    colour?: string
+    /** How wide a gateway opens through the middle of its front, metres. */
+    gate?: number
+  }
   /** While it is being built: which flank its crane stands on (works.ts; default the right). */
   works?: { crane?: 'left' | 'right' }
 }
@@ -1210,6 +1219,7 @@ export function temple(
       shade,
       court: C.travertine,
       sides: [true, true, false, true],
+      gate: fc.gate,
       seed: 0.52,
     })
   }

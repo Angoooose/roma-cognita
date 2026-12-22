@@ -955,6 +955,14 @@ const MADE_GROUND = { shoulder: 2, ease: 10, under: 0.3 }
 /** The farmsteads: tried on a grid this far apart, this share built, between these distances from the wall. */
 const FARMS = { spacing: 170, share: 0.55, from: 550, reach: 2400 }
 
+/** Where the ways across the island meet (designs/south.ts), its (lon, lat) in plane metres. */
+function crossingOf(d: Design) {
+  const c = (d as { crossing?: { at: Pt; r: number } }).crossing
+  if (!c) return undefined
+  const [x, y] = projection.forward(...c.at)
+  return { at: [round(x), round(y)], r: c.r }
+}
+
 export function bakeModel(m: ModelInput) {
   const { grid: g } = m
   const rand = mulberry32(1753)
@@ -1265,6 +1273,7 @@ export function bakeModel(m: ModelInput) {
         ...(kind === 'island' && {
           top: round(isleTop - (waterLevel - 2)),
           river: round(ISLE_RIVER_M + 2),
+          crossing: crossingOf(d),
         }),
         ...(shore && {
           // Each shore point with the island's ground a few metres inland, over its base.

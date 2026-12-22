@@ -122,6 +122,10 @@ const FARM_SHARE = 0.45
 const SCRUB_SLOPE = 0.2
 /** Within this of the river (its field's clamp, plate.ts), a steep slope is its bank. */
 const RIVER_BANK_M = 15.5
+/** How worn the ground between a suburb's houses is: 0 turf, 1 bare earth. */
+const SUBURB_WORN = 0.45
+/** How far what the banks grow is carried on under the river, in the grid's texels. */
+const BANK_TEXELS = 4
 /** Meadow: ground this little over the river's level, within this of it, metres. */
 const MEADOW = { over: 5, within: 500 }
 /** The land is drawn this far beyond everything on the plan; the shader fades it out before. */
@@ -173,7 +177,7 @@ export interface FieldsInput {
   waterLevel: number
   /** Monuments' footprints, left open. */
   monuments: Pt[][]
-  /** Ground outside the wall built up as a town, where no country is drawn (model.ts `builtGround`). */
+  /** Ground outside the wall built up as a town, where no farmland is drawn (model.ts `builtGround`). */
   built: Pt[][]
   /** Markets outside the wall: trodden ground (model.ts `marketGround`). */
   markets: Pt[][]
@@ -182,6 +186,8 @@ export interface FieldsInput {
    * the roads, from the side `at` is on, and its edge wanders a little (`wobble`).
    */
   open: { ring: Pt[]; at: Pt; wobble: number }[]
+  /** The Tiber Island's shore: open turf whole, for the years before its top is laid. */
+  island?: Pt[]
   /** Where the open ground is worn to earth rather than turf; it gives way to grass over `WORN_EDGE_M`. */
   worn: Pt[][]
   grounds: RecordedGround[]
@@ -263,6 +269,8 @@ export function layFields(f: FieldsInput): Fields {
   for (const ring of f.markets) rasterise(g, ring, (i) => (open[i] = market[i] = 1))
   const built = new Uint8Array(n)
   for (const ring of f.built) rasterise(g, ring, (i) => (built[i] = 1))
+  const island = new Uint8Array(n)
+  if (f.island) rasterise(g, f.island, (i) => (island[i] = 1))
   // The edges of the recorded and open grounds, for the lane field below.
   const regionEdges: { ring: Pt[]; wobble: number }[] = [
     ...f.grounds
@@ -508,12 +516,7 @@ export function layFields(f: FieldsInput): Fields {
   }
   for (let i = 0; i < n; i++) {
     // Inside the wall only a recorded ground (Maecenas', over the rampart) is drawn.
-    if (
-      f.reach[i] > FIELDS_REACH_M ||
-      (f.city[i] < 0 && !recorded[i]) ||
-      (built[i] && !recorded[i]) ||
-      f.water[i] < 3
-    )
+    if (f.reach[i] > FIELDS_REACH_M || (f.city[i] < 0 && !recorded[i]) || f.water[i] < 3)
       continue
     const p = at(i)
     const { b, b1, b2, toBlock, toLane, key, w, d, u, v, iu, iv, side, isLane } = plotOf(p)
@@ -535,13 +538,14 @@ export function layFields(f: FieldsInput): Fields {
       ((iu + iv) & 1 ? 1 : -1) *
       (toPlot <= toBlock ? Math.min(EDGE_CLAMP_M, toPlot) : EDGE_CLAMP_M)
     laneAt[i] = side * Math.min(LANE_CLAMP_M, isLane ? toBlock : toBlock + NOT_A_LANE_M)
-    if (open[i] && !recorded[i]) {
-      // Open ground: one tone, and no hedges or lanes drawn (the fields under it
-      // are kept, so the lines round it stay continuous).
+    if ((open[i] || built[i] || island[i]) && !recorded[i]) {
+      // Open ground, and the ground between a suburb's houses: one tone, and no hedges
+      // or lanes drawn (the fields under it are kept, so the lines round it stay
+      // continuous).
       // The tone is how worn it is: 0 turf, 15 earth.
       use[i] = LAND.open
-      let worn = market[i]
-      for (const ring of campus[i] ? f.worn : []) {
+      let worn = island[i] ? 0 : built[i] && !open[i] ? SUBURB_WORN : market[i]
+      for (const ring of campus[i] && !island[i] ? f.worn : []) {
         // Its line wanders, in long bends and short ones.
         const near = noise(p[0] / 70, p[1] / 70, 63) - 0.5
         const q = wobbled([p[0], p[1] + near * 60], 55)
@@ -600,6 +604,26 @@ export function layFields(f: FieldsInput): Fields {
     use[i] = use_
     tone[i] = Math.floor(hash(key * 131 + iu, iv, 11) * 16)
     dirByte[i] = Math.round((a / Math.PI) * 256) % 256
+  }
+
+  // What the land grows, carried on under the river's edge: the shader looks it up in
+  // whole texels a step off, and paints the river over it, so the bank is grown to the
+  // water's edge rather than bare in ragged steps. Only as drawn: nothing is planted
+  // there (`land`).
+  const land = Uint8Array.from(use)
+  for (let pass = 0; pass < BANK_TEXELS; pass++) {
+    const from = Uint8Array.from(use)
+    for (let i = g.width; i < n - g.width; i++) {
+      if (from[i] || f.city[i] < 0 || f.water[i] >= 3) continue
+      const j = [i - 1, i + 1, i - g.width, i + g.width].find((k) => from[k])
+      if (j === undefined) continue
+      use[i] = use[j]
+      tone[i] = tone[j]
+      dirByte[i] = dirByte[j]
+      edge[i] = edge[j]
+      hedgeAt[i] = hedgeAt[j]
+      laneAt[i] = laneAt[j]
+    }
   }
 
   // Where the land's use changes is an edge too (a garden's wall, the scrub's margin).
@@ -697,7 +721,8 @@ export function layFields(f: FieldsInput): Fields {
     rgba[i * 4 + 3] = signedByte(laneAt[i] / LANE_CLAMP_M)
   }
   const counts = new Map<number, number>()
-  for (let i = 0; i < n; i++) if (use[i]) counts.set(use[i], (counts.get(use[i]) ?? 0) + 1)
+  for (let i = 0; i < n; i++)
+    if (land[i]) counts.set(land[i], (counts.get(land[i]) ?? 0) + 1)
   const km2 = (k: number) => (((counts.get(k) ?? 0) * g.texel * g.texel) / 1e6).toFixed(1)
   console.log(
     `fields: ${Object.entries(LAND)
@@ -708,7 +733,7 @@ export function layFields(f: FieldsInput): Fields {
   return {
     rgba,
     blockEdge,
-    use,
+    use: land,
     angle: (i: number) => (dirByte[i] / 256) * Math.PI,
     edge,
     recorded,

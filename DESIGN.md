@@ -788,7 +788,9 @@ What is known and what is generated are kept apart in the data too:
     prow as a ship's sides do and the relief of Aesculapius' staff near it.
     Behind it the island is level, 5 m over the water; the embankment lays the
     island's top itself, since the terrain's cells are too coarse to hold an edge
-    at the wall.
+    at the wall. The whole island was consecrated to Aesculapius, so it is grass with
+    its temples on it and no houses; the ground worn bare between the bridges' heads
+    and the court before Aesculapius' temple are guesses, and their notes say so.
   - **Their stone** is the one Platner & Ashby give for the window (`STONE_OF`,
     model.ts), and changes with the year where a building was refaced in it:
     marble for Saturn from Plancus's rebuilding (42 BCE), the Regia from 36 BCE,

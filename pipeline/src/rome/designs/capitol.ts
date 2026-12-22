@@ -23,9 +23,10 @@ const man = (u: number, v: number, turn = 0): Statue => ({
 
 /** What the sources name in the open court; where each stood is a guess (`why`, below). */
 const STATUES: Statue[] = [
-  // The seven kings and Brutus, and from 45 BCE Caesar beside him.
-  ...Array.from({ length: 8 }, (_, k) => man(-25 + 2.2 * k, 16.5)),
-  { ...man(-7.4, 16.5), from: -44 },
+  // The seven kings and Brutus, and from 45 BCE Caesar beside him; clear of the
+  // builders' stone before the steps while the temple is rebuilt.
+  ...Array.from({ length: 8 }, (_, k) => man(-25 + 2.2 * k, 21.5)),
+  { ...man(-7.4, 21.5), from: -44 },
   // Carvilius's Jupiter, and Carvilius at his feet.
   { what: 'jupiter', at: [-22, 34], h: 8, base: 3.4 },
   man(-22, 37.6),

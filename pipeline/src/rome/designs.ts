@@ -125,7 +125,14 @@ export interface TempleDesign {
   precinct?: [number, number]
   grove?: [number, number]
   terrace?: [number, number, number, number, number]
-  forecourt?: { w: number; l: number; h: number; order: Order; colour?: string }
+  forecourt?: {
+    w: number
+    l: number
+    h: number
+    order: Order
+    colour?: string
+    gate?: number
+  }
   altar?: number
   /** The building's place within its site, across and along, where it is not at the middle. */
   offset?: [number, number]
