@@ -58,6 +58,19 @@ describe('plates', () => {
     }
   })
 
+  it('make way for a neighbour that would cover a name', () => {
+    // As off Egypt: the first's own choice is the only clear spot for the second.
+    const [a, b] = [
+      plate('a', 900, 686, { w: 126 }),
+      plate('b', 778, 692, { rank: 1, w: 245 }),
+    ]
+    const names: Box[] = [[718, 698, 840, 718]]
+    const at = placePlates([a, b], { ...opts, view: [1440, 900], names, points: [a, b] })
+    expect(at.size).toBe(2)
+    expect(apart(boxOf(b, at), names[0])).toBe(true)
+    expect(apart(boxOf(a, at), names[0])).toBe(true)
+  })
+
   it('stay where they are while that is clear', () => {
     const was = { side: 'w' as const, run: 28, dy: 20 }
     const p = plate('a', 300, 300, { was })

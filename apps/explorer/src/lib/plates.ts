@@ -76,20 +76,41 @@ export interface ToPlace extends Point {
 /**
  * An offset for each plate, by rank; none for one with no room, whose point then stands
  * alone. Panels and other plates are never covered. A town's name may be, but only by a
- * plate with nowhere else to go.
+ * plate with nowhere else to go. Where the ranks' order leaves a plate over a name or
+ * without room, those plates choose first instead, if that leaves fewer so.
  */
-export function placePlates(
-  plates: ToPlace[],
-  opts: { view: [number, number]; panels: Box[]; names: Box[]; points: Point[] },
-): Map<string, Offset> {
+export function placePlates(plates: ToPlace[], opts: Around): Map<string, Offset> {
+  const ranked = [...plates].sort((a, b) => a.rank - b.rank)
+  const first = placeInOrder(ranked, opts)
+  if (!first.poor.size) return first.out
+  const turn = (p: ToPlace) => (p.must ? 0 : first.poor.has(p.id) ? 1 : 2)
+  const second = placeInOrder(
+    ranked.sort((a, b) => turn(a) - turn(b)),
+    opts,
+  )
+  // A plate missing is worse than any number over names.
+  const cost = ({ out, poor }: typeof first) => (plates.length - out.size) * 100 + poor.size
+  return cost(second) < cost(first) ? second.out : first.out
+}
+
+interface Around {
+  view: [number, number]
+  panels: Box[]
+  names: Box[]
+  points: Point[]
+}
+
+/** Each plate at its best offset in turn, and those left with a poor one or none. */
+function placeInOrder(plates: ToPlace[], opts: Around) {
   const [w, h] = opts.view
   const out = new Map<string, Offset>()
+  const poor = new Set<string>()
   const taken: Box[] = [...opts.panels]
   const leaders: Segment[] = []
   const marks = (own: Point) =>
     opts.points.filter((p) => p.id !== own.id).map((p): Box => around(p, 9))
   const inView = (b: Box) => b[0] >= 8 && b[1] >= 8 && b[2] <= w - 8 && b[3] <= h - 8
-  for (const p of [...plates].sort((a, b) => a.rank - b.rank)) {
+  for (const p of plates) {
     // A point out of view, or under a panel, has nothing to hang a plate from.
     if (p.x < 0 || p.y < 0 || p.x > w || p.y > h) continue
     if (!p.must && hits(around(p, 2), opts.panels)) continue
@@ -112,8 +133,10 @@ export function placePlates(
       !opts.names.some((n) => !holds(grow(n, 6), p) && cuts(leader(p, o), n))
     const apart = (o: Offset) =>
       !hits(box(o), others) && !others.some((b) => !holds(b, p) && cuts(leader(p, o), b))
+    const good = tries.find((o) => clear(o) && apart(o) && legible(o))
+    if (!good) poor.add(p.id)
     const at =
-      tries.find((o) => clear(o) && apart(o) && legible(o)) ??
+      good ??
       tries.find((o) => clear(o) && apart(o)) ??
       (p.must
         ? (tries.find(clear) ?? tries.find((o) => inView(box(o))) ?? tries[0])
@@ -123,7 +146,7 @@ export function placePlates(
     taken.push(box(at))
     leaders.push(leader(p, at))
   }
-  return out
+  return { out, poor }
 }
 
 const around = (p: Point, r: number): Box => [p.x - r, p.y - r, p.x + r, p.y + r]
