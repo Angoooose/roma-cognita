@@ -62,6 +62,12 @@ interface Placing {
      * is lower: the ground there raised to its level and eased back down beyond.
      */
     street?: [boolean, boolean, boolean, boolean]
+    /**
+     * How far beyond each side the hill starts, metres, where only a thin wall stands
+     * between it and an open floor: nearer than the terrain's mesh can turn, its slope
+     * would come through the wall.
+     */
+    behind?: [number, number, number, number]
   }
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
   approach?: number

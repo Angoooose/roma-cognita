@@ -276,6 +276,15 @@ const ASYLUM_GROVES: [number, number][] = [
  */
 const SITE = { walk: 3, ease: 10, cut: 1.2, run: 8 }
 /**
+ * A site built up as a terrace over falling ground (a design's `level: 'top'`): the
+ * terrain's mesh cannot turn as sharply as its wall, so its edge would show outside as a
+ * ragged bank. The ground under it instead keeps the height it has outside the wall for
+ * `inside` metres in, wider than the mesh's step, and climbs to its level by `level`,
+ * hidden under its floor; `step` is the least drop, metres, this is done for.
+ */
+const TERRACE = { inside: 6, level: 12, step: 1.5 }
+
+/**
  * A site cut into a hillside on some sides only (a design's `cut`): how far beyond its
  * other sides today's higher ground is taken down to its level, how steeply, as a
  * share of the distance, the hill rises again from the top of its retaining wall, and
@@ -1458,6 +1467,17 @@ export function bakeModel(m: ModelInput) {
       return edge + (slope - edge) * smoothstep(0, CUT.inside, -beyond[near])
     }
     const before = new Float32Array(ground)
+    const terrace = d.level === 'top' && !cut
+    let lowOutside = Infinity
+    // Of a terrace, the ground just outside the wall nearest a point under it, if lower.
+    const belowWall = (p: Pt) => {
+      const q = nearestOnRing(p, ring)
+      const L = Math.hypot(q[0] - p[0], q[1] - p[1])
+      if (L >= TERRACE.level) return null
+      const o = L > 0.01 ? [(q[0] - p[0]) / L, (q[1] - p[1]) / L] : [0, 0]
+      const out = sample(before, q[0] + o[0] * 3, q[1] + o[1] * 3, level)
+      return level - out > TERRACE.step ? { out, L } : null
+    }
     const c0 = Math.max(0, Math.floor((x0 - g.x0) / g.texel))
     const c1 = Math.min(g.width - 1, Math.ceil((x1 - g.x0) / g.texel))
     const r0 = Math.max(0, Math.floor((g.y1 - y1) / g.texel))
@@ -1475,7 +1495,14 @@ export function bakeModel(m: ModelInput) {
         // Beside its other sides the ground is only ever lowered, to its level or to the
         // ground at its foot (`cut.foot`): where it stands over lower ground its own
         // walls go down to meet it.
-        if (dist === 0 && cut && foot < level) ground[k] = underBuilt(p)
+        const edge = terrace && dist === 0 ? belowWall(p) : null
+        if (edge) {
+          ground[k] =
+            edge.out +
+            (level - edge.out) * smoothstep(TERRACE.inside, TERRACE.level, edge.L)
+          lowOutside = Math.min(lowOutside, edge.out)
+        } else if (terrace && dist > 0 && level - before[k] > TERRACE.step) continue
+        else if (dist === 0 && cut && foot < level) ground[k] = underBuilt(p)
         else if (cut?.street?.[side] && dist > 0 && alongside(p, side)) {
           // A street along it at its level, where today's ground is lower: raised to
           // it, and eased back down beyond; only alongside it, not past its corners.
@@ -1484,7 +1511,9 @@ export function bakeModel(m: ModelInput) {
             before[k] >= level
               ? Math.min(before[k], level + cut.h + out * CUT.rise)
               : level + (before[k] - level) * smoothstep(0, CUT.lower, out)
-        } else if (dist <= (hill ? CUT.wall : SITE.walk))
+        } else if (hill && dist <= (cut.behind?.[side] ?? 0))
+          ground[k] = Math.min(before[k], level)
+        else if (dist <= (hill ? CUT.wall : SITE.walk))
           // Outside a building cut into a hill the ground is only ever lowered: the hill
           // meets its walls at its own height, and on its open sides it is taken down to
           // the ground at its foot.
@@ -1511,7 +1540,10 @@ export function bakeModel(m: ModelInput) {
         }
       }
     mo.base = level
-    mo.design!.drop = Math.max(mo.design!.drop, level - Math.min(lowUnder, foot))
+    mo.design!.drop = Math.max(
+      mo.design!.drop,
+      level - Math.min(lowUnder, foot, lowOutside),
+    )
     // Retaining walls: along each edge, where the ground just beyond the walk stands
     // more than `SITE.cut` over the level.
     // Each edge's right-hand normal, which points out of a ring wound anticlockwise.
@@ -2952,12 +2984,16 @@ export function bakeModel(m: ModelInput) {
     ),
   ]
   // The footprints the streets are kept off (plate.ts): the known buildings, but not
-  // the bridges and the island they cross, nor the open squares.
+  // the bridges and the island they cross, nor the open squares; and only those that
+  // stood throughout, since the plate is the same every year: a street runs on where a
+  // building is not yet begun, or gone, and one standing covers it itself.
   const covered = monuments
     .filter(
       (mo) =>
         mo.clear !== false &&
         mo.kind !== 'bridge' &&
+        yearsOf(mo.id)[0] <= WINDOW[0] &&
+        yearsOf(mo.id)[1] >= WINDOW[1] &&
         mo.design?.d.model !== 'square' &&
         mo.design?.d.model !== 'quay',
     )
@@ -3099,10 +3135,11 @@ export function orientedBox(r: Pt[]) {
 
 const round = (v: number, k = 10) => Math.round(v * k) / k
 
-/** Shops behind a design's porticoes: how deep, on which sides, and where down the right side they end. */
+/** Shops behind a design's porticoes: how deep, on which sides, and where down the right side they start and end. */
 interface Shops {
   depth: number
   sides: boolean[]
+  from?: number
   to?: number
 }
 
@@ -3124,11 +3161,13 @@ function footprint(d: Design, centre: Pt, size: Pt, axis: Pt) {
   ]
   let ring = rect(mid[0], mid[1], w, l, Math.atan2(axis[1], axis[0]) - Math.PI / 2)
   if (shops?.to !== undefined && shops.sides[1]) {
-    // Shops down the right side that stop short of its front: a notch at that corner.
+    // Shops down the right side that stop short of its ends: a notch at each corner.
     const [x, y, u1] = [size[0] / 2, size[1] / 2, size[0] / 2 + shops.depth]
     ring = [
       [-x - margin[3], -y - margin[2]],
-      [u1, -y - margin[2]],
+      [x, -y - margin[2]],
+      [x, shops.from ?? -y - margin[2]],
+      [u1, shops.from ?? -y - margin[2]],
       [u1, shops.to],
       [x, shops.to],
       [x, y + margin[0]],
@@ -3184,6 +3223,21 @@ function distToRing(p: Pt, ring: Pt[]) {
   for (let i = 0; i + 1 < ring.length; i++)
     d = Math.min(d, segDist(p, ring[i], ring[i + 1]))
   return d
+}
+
+/** The point of a ring's outline nearest `p`. */
+function nearestOnRing(p: Pt, ring: Pt[]): Pt {
+  let best: { q: Pt; d: number } = { q: ring[0], d: Infinity }
+  for (let i = 0; i + 1 < ring.length; i++) {
+    const [a, b] = [ring[i], ring[i + 1]]
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
+    const along = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)
+    const t = Math.max(0, Math.min(1, along))
+    const q: Pt = [a[0] + dx * t, a[1] + dy * t]
+    const d = Math.hypot(p[0] - q[0], p[1] - q[1])
+    if (d < best.d) best = { q, d }
+  }
+  return best.q
 }
 
 function bounds(ring: Pt[], pad: number): [number, number, number, number] {

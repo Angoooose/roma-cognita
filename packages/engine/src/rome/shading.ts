@@ -31,6 +31,7 @@ import { fieldUniforms, groundStanding, plotShown } from './fields.ts'
 import { C } from './builder.ts'
 import { LEVEL, paled, plasterGround } from './evidence.ts'
 import { LANE_CLAMP_M, LANE_TEXEL_M, type LaneField } from './lanes.ts'
+import { OCC_STEP_M } from './occlusionGrid.ts'
 import { seededNoise } from '../terrain/noise.ts'
 
 /**
@@ -49,7 +50,8 @@ import { seededNoise } from '../terrain/noise.ts'
  *   joints drawn close in.
  *
  * - **The walled city's ground** as trodden earth, where it is not paved.
- * - **The model's shadows**, baked, where its ground mesh does not take the real ones.
+ * - **The model's shadows**, baked, where the ground does not take the real ones
+ *   (sun.ts).
  */
 export const planUniforms = {
   enabled: uniform(1),
@@ -66,6 +68,9 @@ export const planUniforms = {
   /** The lanes' field (lanes.ts): its south-west corner, plane metres, and its size in metres. */
   laneOrigin: uniform(new THREE.Vector2(0, 0)),
   laneSize: uniform(new THREE.Vector2(1, 1)),
+  /** The model's own overshadowing (ModelLayer `Occlusion`): its grid's corner and size, metres. */
+  shutOrigin: uniform(new THREE.Vector2(0, 0)),
+  shutSize: uniform(new THREE.Vector2(1, 1)),
   /** The Forum's square: its field's clamp, metres (0 until loaded), and its length's direction. */
   squareClamp: uniform(0),
   squareAxis: uniform(new THREE.Vector2(1, 0)),
@@ -75,7 +80,7 @@ export const planUniforms = {
   flatten: uniform(0),
   /** 0 until the plate has loaded. */
   loaded: uniform(0),
-  /** How far the model stands (ModelLayer's `grow`): its ground mesh takes the shadows. */
+  /** How far the model stands (ModelLayer's `grow`). */
   meshShown: uniform(0),
   /**
    * How much the relief under the city is drawn up, so the hills read from above:
@@ -85,10 +90,10 @@ export const planUniforms = {
    */
   relief: uniform(2),
   /**
-   * How far the terrain lies under the model's own ground mesh, metres. The two are
-   * laid on different grids, so from afar a metre keeps the mesh the one seen; close
-   * in that would stand every doorstep in the air, and the grids agree to a few
-   * centimetres but on terraces and cliffs. ModelLayer sets it from the scale.
+   * How far the terrain lies under the ground the model stands on, metres. The model's
+   * pavings and yards lie a few centimetres over that ground, and the terrain's mesh
+   * is coarser than it: from afar a metre keeps them the ones seen; close in that would
+   * stand every doorstep in the air. ModelLayer sets it from the scale.
    */
   under: uniform(1),
   /** The year shown, astronomical (ModelLayer sets it with the model's). */
@@ -115,6 +120,26 @@ export const planTextures = {
   ],
   ground: texture(blank([0, 0, 0, 255])),
   lanes: texture(blank([255, 255, 255, 255])),
+  shut: texture(blank([0, 0, 0, 255])),
+}
+
+/** Takes up the grid of what stands round each point, for the ground's shade (sun.ts). */
+export function setShut(tex: THREE.Texture, origin: THREE.Vector2, size: THREE.Vector2) {
+  planTextures.shut.value = tex
+  planUniforms.shutOrigin.value.copy(origin)
+  planUniforms.shutSize.value.copy(size)
+}
+
+/**
+ * How open to the sky a point is, `up` metres over its ground, from the grid's `heights`
+ * there: 1 open, less below its neighbours, by `near` for the houses close round it and
+ * `far` for those further off.
+ */
+export function openness(heights: THREE.Node<'vec4'>, up: F, near: number, far: number) {
+  const hs = heights.xy.mul(255 * OCC_STEP_M)
+  const close = hs.x.sub(up).div(6).clamp(0, 1)
+  const round = hs.y.sub(up).div(12).clamp(0, 1)
+  return float(1).sub(close.mul(near)).sub(round.mul(far))
 }
 
 /** Takes up the model's lanes, once it is built (ModelLayer `load`). */
@@ -207,12 +232,11 @@ export function groundLift(mx: F, my: F) {
 }
 
 /**
- * How much of the model's own ground mesh shows (ModelLayer): all of it well inside
- * the laid-smooth ground, fading out before the terrain starts to rise back to its
- * own heights, so the mesh never floats over them. Past it the terrain draws the
- * board on to its ragged edge.
+ * How much the ground takes the model's real shadows (sun.ts): all of them well inside
+ * the laid-smooth ground, fading out before the terrain starts to rise back to its own
+ * heights, off which the model stands. Past it the terrain has them baked.
  */
-export function groundMeshFade(mx: F, my: F) {
+export function groundShadowed(mx: F, my: F) {
   return float(1).sub(smoothstep(REACH_M - 470, REACH_M - 400, reachAt(mx, my)))
 }
 
@@ -354,11 +378,11 @@ function planOver(
     out.assign(mix(out, troddenEarth(ex, past, lane, css(pxM)).mul(lit), worn.mul(0.85)))
   })
 
-  // Baked shadows, as the model rises, where its ground mesh does not take its real ones:
+  // Baked shadows, as the model rises, where the ground does not take its real ones:
   // out in the country, as its fields come in, since most there are its trees'
   // (fields.ts `plotShown`).
   const baked = planUniforms.meshShown
-    .mul(float(1).sub(groundMeshFade(mx, my)))
+    .mul(float(1).sub(groundShadowed(mx, my)))
     .mul(plotShown(mx, my))
   out.assign(out.mul(float(1).sub(p0.r.mul(0.3).mul(baked).mul(plate))))
 

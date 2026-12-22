@@ -41,6 +41,7 @@ import {
   smoothWeight,
   streetsShow,
 } from '../rome/shading.ts'
+import { groundShade, SHADE } from '../rome/sun.ts'
 import { GRATICULE_INK, graticuleNode } from '../edge/graticule.ts'
 import { knownDistanceKm, noise2, paperNode } from '../edge/paper.ts'
 import { toHalf } from './half.ts'
@@ -206,7 +207,7 @@ export function createTerrainMaterial(n: number) {
   // model stands on exactly (rome/shading.ts `groundLift`).
   const vm = origin.add(uv().mul(extent)).mul(1000)
   const lift = groundLift(vm.x, vm.y)
-  // A little under it, so the model's own ground mesh is the one seen.
+  // A little under it, so the model's pavings and yards are the ones seen.
   const h = mix(raw, lift.height.sub(planUniforms.under), lift.weight)
   mat.positionNode = vec3(
     positionLocal.x,
@@ -614,6 +615,12 @@ export function createTerrainMaterial(n: number) {
     const hw = max(fwidth(height.div(500)), 1e-4).toVar()
     const landCover = isLand.toVar()
 
+    // The shade of the model of Rome, while it stands (rome/sun.ts).
+    const shaded = float(0).toVar()
+    If(nearRome.greaterThan(0.5).and(planUniforms.meshShown.greaterThan(0)), () => {
+      shaded.assign(groundShade(mx, my, pxM))
+    })
+
     // The wash, only near the known world's edge; everywhere else it is the map.
     const past = float(0).toVar()
     const unknown = float(0).toVar()
@@ -646,7 +653,7 @@ export function createTerrainMaterial(n: number) {
     If(unknown.greaterThan(0), () => {
       colour.assign(mix(colour, sketchAt(past, kmDx, kmDy, hw), unknown))
     })
-    return colour
+    return mix(colour, vec3(SHADE.r, SHADE.g, SHADE.b), shaded)
   })()
 
   /** Points the material at one tile; called from the tile's `onBeforeRender`. */

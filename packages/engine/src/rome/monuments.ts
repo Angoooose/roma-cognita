@@ -891,8 +891,8 @@ interface Forum {
    * over steps.
    */
   front: { rows: [number, number, number]; gate?: number }
-  /** The shops: how deep, on which sides (front, right, back, left), and where along `v` they end. */
-  shops: { depth: number; sides: boolean[]; to: number }
+  /** The shops: how deep, on which sides (front, right, back, left), and where along `v` they start and end. */
+  shops: { depth: number; sides: boolean[]; from: number; to: number }
   /** Where along `v` the founder's equestrian statue stands. */
   statue: number
 }
@@ -968,12 +968,12 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
     if (open) F.box(u, u + T, ridge, end, -F.deep, eave, wall)
   }
   const bay = d.spacing * 2
-  const shops = Math.floor((d.shops.to - heads) / bay)
+  const shops = Math.floor((d.shops.to - d.shops.from) / bay)
   const inner = F.sub(w / 2 - T, 0, -Math.PI / 2)
   if (shopSide)
     for (let k = 0; k < shops; k++) {
       // In the wall's own frame: across is along the portico, forward is into it.
-      const u = heads + bay * (k + 0.5)
+      const u = d.shops.from + bay * (k + 0.5)
       const [r, spring] = [bay * 0.31, floor + 3.2]
       const arch: number[][] = [
         [u + r, 0.04, floor],
@@ -1130,7 +1130,8 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
     const side = (a: number, c: number): Pt => [s * (U + c), a]
     const deep = s > 0 && shopSide
     lean(side, back - 0.2, under, d.depth + (deep ? 0 : 0.3))
-    if (deep) lean(side, heads - 0.2, d.shops.to + 0.2, d.depth + d.shops.depth + 0.3)
+    if (deep)
+      lean(side, d.shops.from - 0.2, d.shops.to + 0.2, d.depth + d.shops.depth + 0.3)
     // The end over the block at its head, closed under the roof.
     F.tri(
       [...side(back, -lip), eave],
@@ -1174,11 +1175,18 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
     const x = w / 2 + d.shops.depth
     const Z = top(d.depth + d.shops.depth)
     stage(P.walls, [0, Z])
-    F.box(w / 2, x, heads, d.shops.to, -F.deep, H, wall, null)
-    F.quad([x, heads, H], [x, d.shops.to, H], [x, d.shops.to, Z], [x, heads, Z], wall)
-    for (const v of [heads, d.shops.to]) F.tri([w / 2, v, H], [x, v, H], [x, v, Z], wall)
+    F.box(w / 2, x, d.shops.from, d.shops.to, -F.deep, H, wall, null)
+    F.quad(
+      [x, d.shops.from, H],
+      [x, d.shops.to, H],
+      [x, d.shops.to, Z],
+      [x, d.shops.from, Z],
+      wall,
+    )
+    for (const v of [d.shops.from, d.shops.to])
+      F.tri([w / 2, v, H], [x, v, H], [x, v, Z], wall)
     for (let k = 0; k < shops; k++) {
-      const v = heads + bay * (k + 0.5)
+      const v = d.shops.from + bay * (k + 0.5)
       F.quad(
         [x + 0.04, v - 0.6, Z - 3],
         [x + 0.04, v + 0.6, Z - 3],

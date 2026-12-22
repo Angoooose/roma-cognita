@@ -741,7 +741,9 @@ What is known and what is generated are kept apart in the data too:
       about 5 m (§7.1) so it follows the levelled ground.
     - **No street under a building.** Where a recorded or main street's line
       crosses a monument's footprint it stops at its edge (plate.ts), except over
-      the bridges, the island and the open squares.
+      the bridges, the island and the open squares. The plate is the same in every
+      year, so this is done for the buildings that stood throughout; one that came or
+      went covers the street itself while it stands.
   - **Bridges are built as their sources give them, and the river fitted to
     them** (bridges.ts). The plan's river is OpenStreetMap's, the Tiber inside
     its 1870s–1900s embankment walls, so a bridge scaled to it would be the wrong
@@ -1199,8 +1201,8 @@ what the city adds drawn on it:
   where the terrain model is too uncertain to measure against.
 - Inside the walls, the ground between the houses is trodden earth: the
   terrain's colour pulled most of the way to it, its relief kept.
-- Close in, a ground mesh over the same heights draws only the model's shadows.
-  Beyond it the terrain carries them baked: each footprint swept away from the
+- Close in, the terrain takes the model's shadows itself, on its own mesh.
+  Further from the city it carries them baked: each footprint swept away from the
   sun. Only what stands through the whole window casts a baked shadow.
 - The Tiber is drawn in the map's river colour as OpenStreetMap's outline of its
   water, across the whole plate's grid. The map's line of it is OpenStreetMap's

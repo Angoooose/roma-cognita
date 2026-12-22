@@ -227,7 +227,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     // Cut into the Arx behind the shops and into the saddle behind the temple; on the
     // Subura and Argiletum sides built on ground near its level (Delfino 2014).
     level: 14.5,
-    cut: { sides: [false, true, true, false], h: 12 },
+    cut: { sides: [false, true, true, false], h: 12, behind: [0, 0, 6, 0] },
     depth: 13.5,
     h: 8,
     order: 'corinthian',
@@ -235,7 +235,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     heads: { depth: 10.8, apart: 43.4, niche: 4.7 },
     // Caesar's front portico, against the precinct's wall.
     front: { rows: [33.6, 40.2, 47.3], gate: 5 },
-    shops: { depth: 10, sides: [false, true, false, false], to: 45.5 },
+    shops: { depth: 10, sides: [false, true, false, false], from: -60.7, to: 45.5 },
     statue: -10,
     // The Argiletum before its entrance.
     approach: 7,

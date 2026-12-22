@@ -452,6 +452,11 @@ function createGridGeometry(segments: number) {
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
+  // Straight up: what the model of Rome's shadow is taken a little off the ground by
+  // (rome/sun.ts). The relief is lit from its texels.
+  const up = new Float32Array(positions.length)
+  for (let k = 2; k < up.length; k += 3) up[k] = 1
+  g.setAttribute('normal', new THREE.BufferAttribute(up, 3))
   g.setIndex(index)
   return g
 }

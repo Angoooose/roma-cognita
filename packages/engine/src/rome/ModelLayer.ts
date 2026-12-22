@@ -44,13 +44,16 @@ import { LEVEL, paled, plaster } from './evidence.ts'
 import {
   BASALT,
   groundAt,
-  groundMeshFade,
+  groundShadowed,
   planUniforms,
   plateMask,
   reliefWash,
+  openness,
   setLanes,
+  setShut,
   SLAB,
 } from './shading.ts'
+import { SHADE, SHADOW_DEPTH, SHUT_DEPTH, sun } from './sun.ts'
 import { C, LEVELS, STONE } from './builder.ts'
 import {
   BOX_STRIDE,
@@ -64,7 +67,7 @@ import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.t
 import type { BuiltModel } from './buildModel.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown } from './fields.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
-import { OCC_BLUR, OCC_CELL_M, OCC_STEP_M } from './occlusionGrid.ts'
+import { OCC_BLUR, OCC_CELL_M } from './occlusionGrid.ts'
 import type { OcclusionJob, OcclusionResult } from './occlusionWorker.ts'
 
 /**
@@ -79,8 +82,7 @@ import type { OcclusionJob, OcclusionResult } from './occlusionWorker.ts'
  * year (`STONE`), the generated houses plainer and more muted under terracotta, so
  * they read as the backdrop, the wall tufa, the trees muted green. Walls darken a
  * little where they meet the ground, as a model's do. The model stands on the map's
- * own terrain, laid on the smoothed relief; a ground mesh over it that draws only
- * shadows lets them fall on the ground too.
+ * own terrain, laid on the smoothed relief, which takes its shadows (sun.ts).
  *
  * Heights are ground metres (the base) plus metres above it, and the vertex shader
  * scales both by the terrain's vertical exaggeration — so the city sits on the
@@ -113,8 +115,8 @@ const HAZE = new THREE.Color('#DCCFB8')
  * The scale (m per CSS px) the model rises between: flat at the first, standing by
  * the second. Further out the city is its portrait (`paint`, portrait.ts), which it
  * rises out of, so the model is only drawn once its buildings are a few pixels high.
- * It starts after the terrain is laid smooth (18 m/px, RomeMap), so its ground mesh
- * always has the terrain's own ground just under it.
+ * It starts after the terrain is laid smooth (18 m/px, RomeMap), so it always
+ * has the terrain's own ground just under it.
  */
 export const MODEL_MPP: [number, number] = [14, 8]
 
@@ -137,7 +139,7 @@ const LEAF = vec3(1.16, 1.02, 1.04)
 
 /** Towards the sun: north-west, 40° up. */
 const SUN = new THREE.Vector3(-0.54, 0.54, 0.64).normalize()
-/** The ground mesh's grid, metres, and how far past the model it reaches. */
+/** The portrait's ground mesh: its grid, metres, and how far past the model it reaches. */
 const GROUND_STEP_M = 10
 const GROUND_PAD_M = 700
 /** The grid is drawn in squares of this many cells a side, those in view. */
@@ -293,10 +295,7 @@ class Occlusion {
     far = 0.3,
   ) {
     const uv = vec2(x, y).sub(this.origin).div(this.size)
-    const hs = texture(this.tex, uv).xy.mul(255 * OCC_STEP_M)
-    const close = hs.x.sub(up).div(6).clamp(0, 1)
-    const round = hs.y.sub(up).div(12).clamp(0, 1)
-    return float(1).sub(close.mul(near)).sub(round.mul(far))
+    return openness(texture(this.tex, uv), up, near, far)
   }
 }
 
@@ -305,7 +304,7 @@ export class ModelLayer {
   private loaded = false
   // A bright room: the sun sets the shadows, the sky and its bounce keep the shaded
   // walls light, as a model under a window. Flat ground comes out at its own colour.
-  private sun = new THREE.DirectionalLight('#FFF2DF', 2.6)
+  // (The sun itself is sun.ts's: the terrain takes its shadow too.)
   private sky = new THREE.HemisphereLight('#E1EAF4', '#CDBEA6', 2.0)
   /** The model's extent, plane metres: x0, y0, x1, y1. */
   private extent: [number, number, number, number] = [0, 0, 0, 0]
@@ -331,8 +330,10 @@ export class ModelLayer {
   private viewProjection = new THREE.Matrix4()
   /** The buildings, trees and walls: the mesh `release` lets go of the data of. */
   private buildings: THREE.BufferGeometry | null = null
-  /** Those and the ground as they are drawn: a mesh a tile, each only while it is in view. */
+  /** Those as they are drawn: a mesh a tile, each only while it is in view. */
   private city = new THREE.Group()
+  /** What the ground's shade is drawn on where there is no terrain: in its portrait (`paint`). */
+  private sheets = new THREE.Group()
   /** The streets' detail, a mesh a tile, each drawn only while it is in view. */
   private street = new THREE.Group()
   /** The trees, and each of their tiles: from afar one mesh, closer in its parts' two. */
@@ -392,6 +393,8 @@ export class ModelLayer {
     this.buildStreet(built.street, this.occlusion, [ox, oy])
     this.buildTrees(built.trees, this.occlusion, [ox, oy])
     setLanes(built.lanes)
+    const shut = this.occlusion
+    setShut(shut.tex, shut.origin.value, shut.size.value)
 
     this.extent = built.extent
     this.bounds = built.bounds
@@ -412,12 +415,12 @@ export class ModelLayer {
     )
 
     // The sun casts; the shadow camera is fitted to the view (`fit`).
-    this.sun.castShadow = true
-    this.sun.shadow.mapSize.set(4096, 4096)
-    this.sun.shadow.bias = -0.0004
-    this.sun.shadow.normalBias = 0.6
-    this.sun.shadow.radius = 3
-    this.group.add(this.sun, this.sun.target, this.sky)
+    sun.castShadow = true
+    sun.shadow.mapSize.set(4096, 4096)
+    sun.shadow.bias = -0.0004
+    sun.shadow.normalBias = 0.6
+    sun.shadow.radius = 3
+    this.group.add(sun, sun.target, this.sky)
     this.group.visible = false
     await shaded
     this.loaded = true
@@ -555,8 +558,9 @@ export class ModelLayer {
   }
 
   /**
-   * The model's ground: a mesh over the smoothed relief, a little above the terrain
-   * laid on the same heights, that draws nothing but the model's shadows.
+   * The model's ground: its heights, and for its portrait (`paint`), drawn with no
+   * terrain under it, a mesh over them that draws nothing but the model's shadows. On
+   * the map the terrain takes them itself (sun.ts).
    */
   buildGround(g: Ground) {
     if (!this.loaded) return
@@ -643,11 +647,13 @@ export class ModelLayer {
           const mesh = new THREE.Mesh(g, mat)
           mesh.position.set(ox, oy, 0)
           set(mesh)
-          this.city.add(mesh)
+          this.sheets.add(mesh)
         }
     }
-    // Only the shadows: the terrain's own ground shows through it.
-    const mat = new THREE.ShadowNodeMaterial({ color: '#2E2618' })
+    this.sheets.visible = false
+    this.group.add(this.sheets)
+    // Only the shadows: the map's own ground shows through it.
+    const mat = new THREE.ShadowNodeMaterial({ color: SHADE })
     mat.positionNode = vec3(
       positionLocal.x,
       positionLocal.y,
@@ -656,8 +662,8 @@ export class ModelLayer {
     const pxM = fwidth(positionWorld.x)
     // Faded out before the terrain rises back to its own heights; the terrain draws
     // the model's baked shadows beyond.
-    mat.opacityNode = float(0.5)
-      .mul(groundMeshFade(positionWorld.x, positionWorld.y))
+    mat.opacityNode = float(SHADOW_DEPTH)
+      .mul(groundShadowed(positionWorld.x, positionWorld.y))
       .mul(plateMask(positionWorld.x, positionWorld.y, pxM))
     mat.depthWrite = false
     sheet([0, 0, nx - 1, ny - 1], mat, (m) => (m.receiveShadow = true))
@@ -673,16 +679,16 @@ export class ModelLayer {
       Math.min(nx - 1, Math.ceil((bx1 - x0) / GROUND_STEP_M)),
       Math.min(ny - 1, Math.ceil((by1 - y0) / GROUND_STEP_M)),
     ]
-    const dim = new THREE.MeshBasicNodeMaterial({ color: '#2E2618', transparent: true })
+    const dim = new THREE.MeshBasicNodeMaterial({ color: SHADE, transparent: true })
     dim.positionNode = mat.positionNode
     // Mostly the narrow streets and the feet of walls; open courtyards only a little.
     const shut = float(1).sub(
       this.occlusion.at(positionWorld.x, positionWorld.y, float(0), 0.3, 0.1),
     )
     dim.opacityNode = shut
-      .mul(0.7)
+      .mul(SHUT_DEPTH)
       .mul(modelUniforms.grow)
-      .mul(groundMeshFade(positionWorld.x, positionWorld.y))
+      .mul(groundShadowed(positionWorld.x, positionWorld.y))
       .mul(plateMask(positionWorld.x, positionWorld.y, pxM))
     dim.depthWrite = false
     sheet(cells, dim, (m) => (m.renderOrder = 4))
@@ -746,6 +752,7 @@ export class ModelLayer {
       viewM: this.viewM.value,
       visible: this.group.visible,
       shown: this.group.children.map((c) => c.visible),
+      autoUpdate: sun.shadow.autoUpdate,
       target: renderer.getRenderTarget(),
       clear: renderer.getClearColor(new THREE.Color()),
       alpha: renderer.getClearAlpha(),
@@ -757,20 +764,21 @@ export class ModelLayer {
     fieldUniforms.reveal.value = 0
     this.viewM.value = 1e6
     this.group.visible = true
+    sun.shadow.autoUpdate = true
     for (const c of this.group.children) c.visible = c !== this.street
     this.levelTrees(null, 0)
     // `fit` sets the shadow back to the view on the next frame.
     const half = Math.max(cw, ch) * 0.75
     const reach = half * 1.5 + 1000
-    const shadow = this.sun.shadow.camera
+    const shadow = sun.shadow.camera
     shadow.left = shadow.bottom = -half
     shadow.right = shadow.top = half
     shadow.near = 10
     shadow.far = reach * 2
     shadow.updateProjectionMatrix()
-    this.sun.target.position.set(cx, cy, 0)
-    this.sun.position.set(cx + SUN.x * reach, cy + SUN.y * reach, SUN.z * reach)
-    this.sun.target.updateMatrixWorld()
+    sun.target.position.set(cx, cy, 0)
+    sun.position.set(cx + SUN.x * reach, cy + SUN.y * reach, SUN.z * reach)
+    sun.target.updateMatrixWorld()
     this.portraitScene.add(this.group)
     renderer.setRenderTarget(this.portrait)
     renderer.setClearColor(0x000000, 0)
@@ -788,6 +796,7 @@ export class ModelLayer {
     fieldUniforms.reveal.value = was.reveal
     this.viewM.value = was.viewM
     this.group.visible = was.visible
+    sun.shadow.autoUpdate = was.autoUpdate
     this.group.children.forEach((c, i) => (c.visible = was.shown[i]))
 
     portraitTexture.value = this.portrait.texture
@@ -870,17 +879,17 @@ export class ModelLayer {
   fit(target: THREE.Vector3, viewM: number) {
     this.viewM.value = viewM
     const half = Math.min(3200, Math.max(250, viewM * 0.75))
-    const cam = this.sun.shadow.camera
+    const cam = sun.shadow.camera
     cam.left = cam.bottom = -half
     cam.right = cam.top = half
     cam.near = 10
     cam.far = 8000
     cam.updateProjectionMatrix()
     // As far as a few of its texels, so a doorstep keeps its shadow close in.
-    this.sun.shadow.normalBias = Math.min(0.6, half / 1000)
-    this.sun.target.position.set(target.x, target.y, 0)
-    this.sun.position.set(target.x + SUN.x * 3000, target.y + SUN.y * 3000, SUN.z * 3000)
-    this.sun.target.updateMatrixWorld()
+    sun.shadow.normalBias = Math.min(0.6, half / 1000)
+    sun.target.position.set(target.x, target.y, 0)
+    sun.position.set(target.x + SUN.x * 3000, target.y + SUN.y * 3000, SUN.z * 3000)
+    sun.target.updateMatrixWorld()
   }
 
   dispose() {
@@ -917,6 +926,8 @@ export class ModelLayer {
     this.occlusionBuilt = false
     modelUniforms.grow.value = grow
     this.group.visible = grow > 0.001
+    // The terrain reads the shadow map wherever it is: drawn again only for a model shown.
+    sun.shadow.autoUpdate = this.group.visible
     const [none, whole] = STREET_MPP
     modelUniforms.street.value = Math.min(1, Math.max(0, (none - mpp) / (none - whole)))
     this.street.visible = modelUniforms.street.value > 0
