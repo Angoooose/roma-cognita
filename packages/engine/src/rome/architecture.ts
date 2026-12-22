@@ -1341,7 +1341,8 @@ export function tholos(
   }
   const rc = R - D * 0.9
   for (let k = 0; k < t.columns; k++) {
-    const a = Math.PI / 2 + (k / t.columns) * Math.PI * 2
+    // A bay, not a column, before the door.
+    const a = Math.PI / 2 + ((k + 0.5) / t.columns) * Math.PI * 2
     const [u, v] = [Math.cos(a) * rc, Math.sin(a) * rc]
     if (W) {
       // Raised drum by drum, some ahead of others; a bed on each drum laid.
@@ -1404,12 +1405,13 @@ export function tholos(
   } else F.drum(0, 0, 0.5, 0.2, apex - 0.2, apex + 1, 6, face)
   if (t.antefixes)
     for (let k = 0; k < t.columns; k++) {
-      // Each rises from the eaves and curls outwards at its tip.
-      const a = Math.PI / 2 + (k / t.columns) * Math.PI * 2
+      // Each an S, out from the eaves, up, and out again at its tip.
+      const a = Math.PI / 2 + ((k + 0.5) / t.columns) * Math.PI * 2
       const on = (r: number, z: number) => [Math.cos(a) * r, Math.sin(a) * r, eaves + z]
       const r = rc + D * 0.8
-      beam(F, on(r, -0.05), on(r + 0.04, 0.42), 0.26, tiles)
-      beam(F, on(r + 0.02, 0.38), on(r + 0.24, 0.6), 0.17, tiles)
+      beam(F, on(r, -0.05), on(r + 0.24, 0.2), 0.3, tiles)
+      beam(F, on(r + 0.24, 0.14), on(r + 0.13, 0.5), 0.26, tiles)
+      beam(F, on(r + 0.12, 0.46), on(r + 0.38, 0.64), 0.2, tiles)
     }
   if (!W) return
   // The site round it: the scaffold round the colonnade, the crane leaning over the

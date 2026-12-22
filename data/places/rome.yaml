@@ -477,11 +477,17 @@
       supports: [to]
     - { source: osm-rome, locator: relation/1842062 }
     - source: grueber-1910
-      locator: 'p. 482, denarii of Q. Cassius, Type II'
-      url: https://archive.org/details/cu31924080136231
+      locator: 'vol. 1, p. 482, denarii of Q. Cassius, Type II'
+      url: https://archive.org/details/cu31924080136231/page/482
       quote: >-
         The temple of Vesta, circular, surmounted by figure holding sceptre and
         patera, and flanked by ante-fixes
+    - source: grueber-1910
+      locator: 'vol. 3, pl. xlviii, nos. 11–12, photographs of the coins'
+      url: https://archive.org/details/india.history.resource.84713/page/n340
+    - source: babelon-1885
+      locator: 'p. 331, nos. 8–9, engravings of the coins'
+      url: https://archive.org/details/descriptionhisto01babe/page/331
     - source: pliny-nh
       locator: '34.13'
       url: https://topostext.org/work/148

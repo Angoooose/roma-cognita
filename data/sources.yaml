@@ -1316,15 +1316,17 @@
 - id: grueber-1910
   kind: modern
   citation: >-
-    H. A. Grueber, Coins of the Roman Republic in the British Museum, vol. 1 (London,
+    H. A. Grueber, Coins of the Roman Republic in the British Museum, 3 vols. (London,
     1910)
   url: https://archive.org/details/cu31924080136231
   usedBy: pipeline/src/rome/designs/forum.ts
   note: >-
-    P. 450: the denarius of M. Aemilius Lepidus with the Basilica Aemilia, its columns
-    hung with round shields (Crawford, RRC 419/3), dated by Grueber about 65 BCE and by
-    Crawford to 61. P. 482: the denarii of Q. Cassius with the temple of Vesta, a figure
-    on its peak and ornaments at its eaves.
+    The link is to vol. 1; the plates are in vol. 3
+    (https://archive.org/details/india.history.resource.84713). P. 450: the denarius of
+    M. Aemilius Lepidus with the Basilica Aemilia, its columns hung with round shields
+    (Crawford, RRC 419/3), dated by Grueber about 65 BCE and by Crawford to 61. P. 482:
+    the denarii of Q. Cassius with the temple of Vesta, a figure on its peak and
+    ornaments at its eaves.
 
 - id: babelon-1885
   kind: modern
