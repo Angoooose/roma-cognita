@@ -178,7 +178,7 @@ export function sides(e: EventEntry): Side[] {
   )
   const out = new Map<string, Participant[]>()
   for (const p of e.parties) {
-    const title = fought ? sideTitle(p, p.outcome ?? fates.get(sideOf(p))) : did(p.role)
+    const title = fought ? sideTitle(p, p.outcome ?? fates.get(sideOf(p))) : did(e.kind, p)
     const who = out.get(title) ?? []
     out.set(title, who)
     const shared = {
@@ -209,8 +209,12 @@ function sideTitle(
   return role === 'envoy' ? 'Envoy' : 'Took part'
 }
 
-function did(role: string) {
-  if (role === 'victim') return 'Died'
+function did(
+  kind: EventEntry['kind'],
+  { role, people }: Pick<EventEntry['parties'][number], 'role' | 'people'>,
+) {
+  // A people that lost many, or a man a law fell on, did not die of it.
+  if (role === 'victim') return kind === 'death' && people.length ? 'Died' : 'Suffered'
   if (role === 'recipient') return 'Concerning'
   return 'Acting'
 }

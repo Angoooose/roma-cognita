@@ -155,6 +155,13 @@ describe('who took part', () => {
     })
     expect(sides(e).map((s) => s.title)).toEqual(['Died', 'Acting'])
   })
+
+  it('says only of people, and only of a death, that they died', () => {
+    const asia = party({ role: 'victim', polity: { id: 'a', name: 'Asia' } })
+    const cinna = party({ role: 'victim', people: [{ name: 'Cinna' }] })
+    expect(sides(event('a', { kind: 'death', parties: [asia] }))[0].title).toBe('Suffered')
+    expect(sides(event('a', { kind: 'law', parties: [cinna] }))[0].title).toBe('Suffered')
+  })
 })
 
 describe('where it was, and what for', () => {
