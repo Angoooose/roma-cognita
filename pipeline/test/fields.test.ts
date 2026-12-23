@@ -1,0 +1,82 @@
+import { expect, it } from 'vitest'
+import { EDGE_CLAMP_M, type FieldsInput, layFields } from '../src/rome/fields.ts'
+
+/** Flat open country, 1.2 km a side, with one road across it and nothing else. */
+function country() {
+  const grid = { x0: 0, y1: 1200, width: 300, height: 300, texel: 4 }
+  const n = grid.width * grid.height
+  const flat = (v: number) => new Float32Array(n).fill(v)
+  const input: FieldsInput = {
+    grid,
+    smooth: flat(50),
+    water: flat(16),
+    city: flat(48),
+    reach: flat(0),
+    roadDist: flat(100),
+    roads: [
+      [
+        [0, 300],
+        [1200, 700],
+      ],
+    ],
+    circuit: [
+      [-900, 0],
+      [-800, 0],
+      [-800, 100],
+      [-900, 0],
+    ],
+    riverRings: [
+      [
+        [-3000, 0],
+        [-2900, 0],
+        [-2900, 100],
+        [-3000, 0],
+      ],
+    ],
+    waterLevel: 10,
+    monuments: [],
+    built: [],
+    markets: [],
+    open: [],
+    worn: [],
+    grounds: [],
+  }
+  const { rgba, plotAt } = layFields(input)
+  return {
+    ...grid,
+    plot: (i: number) =>
+      plotAt([((i % 300) + 0.5) * 4, 1200 - (Math.floor(i / 300) + 0.5) * 4]).key,
+    hedge: (i: number) => ((rgba[i * 4 + 2] - 128) / 127) * EDGE_CLAMP_M,
+  }
+}
+
+it('crosses from one plot to the next only on the line between them', () => {
+  // A signed distance changes no faster than the ground is crossed; the lanes' wander
+  // stretches it by up to about two thirds. A field that jumped from clamp to clamp would change by 12 m.
+  const { width, height, texel, hedge } = country()
+  let crossings = 0
+  let steepest = 0
+  for (let r = 0; r + 1 < height; r++)
+    for (let c = 0; c + 1 < width; c++) {
+      const i = r * width + c
+      for (const j of [i + 1, i + width]) {
+        if (hedge(i) * hedge(j) >= 0) continue
+        crossings++
+        steepest = Math.max(steepest, Math.abs(hedge(i) - hedge(j)))
+      }
+    }
+  expect(crossings).toBeGreaterThan(1000)
+  expect(steepest).toBeLessThan(texel * 2)
+})
+
+it('leaves a scrap of a plot too small for the grid to the hedge', () => {
+  const { width, height, hedge, plot } = country()
+  const plots = new Map<string, number[]>()
+  for (let i = 0; i < width * height; i++)
+    plots.set(plot(i), [...(plots.get(plot(i)) ?? []), i])
+  const small = [...plots.values()].filter((texels) => texels.length <= 3)
+  expect(small.length).toBeGreaterThan(5)
+  for (const texels of small) for (const i of texels) expect(hedge(i)).toBe(0)
+  for (const texels of plots.values())
+    if (texels.length > 20) expect(texels.some((i) => hedge(i) !== 0)).toBe(true)
+})

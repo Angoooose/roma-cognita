@@ -1107,7 +1107,9 @@ What is known and what is generated are kept apart in the data too:
       far out. The distances to the lanes and hedges are stored signed, so the
       line crosses zero between texel centres and draws unbroken however close
       the camera comes; an unsigned distance on a 4 m grid would break a 3 m lane
-      into dashes.
+      into dashes. Where a block's edge cuts its plots short the hedges' distance
+      falls to zero on it too, so no line is drawn beside it, and a scrap of a plot
+      too small for the grid is left to the hedge.
     - **What each plot grows** is drawn by distance from the wall: market gardens
       and orchards close in, vines and olives in the middle ground, grain,
       fallow and pasture beyond. Vines and olives take the slopes, meadow the
