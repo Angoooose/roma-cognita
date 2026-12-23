@@ -601,6 +601,11 @@
   from: 88 BCE
   after: [mithridates-overruns-asia]
   partOf: [first-mithridatic-war]
+  where:
+    place: ephesus
+    confidence: certain
+    note: >-
+      Ephesus, the first of the cities Appian names; it was done across the province.
   parties:
     - people: [mithridates-vi]
       polity: pontus-regnum
@@ -658,6 +663,12 @@
         province of Asia , men, women, and children, their freedmen and slaves, all who
         were of Italian blood
       supports: []
+    - source: appian
+      locator: Mithr. 23
+      quote: >-
+        The Ephesians tore fugitives, who had taken refuge in the temple of Artemis ,
+        from the very images of the goddess and slew them
+      supports: [where]
   confidence: certain
   review: draft
   note: >-
