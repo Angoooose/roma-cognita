@@ -494,6 +494,8 @@ export const EventKindSchema = z.enum([
   'treaty',
   'embassy',
   'annexation',
+  /** A general's procession at Rome, on the days it was held. */
+  'triumph',
   'death',
 ])
 export type EventKind = z.infer<typeof EventKindSchema>
