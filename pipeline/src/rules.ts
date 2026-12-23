@@ -389,6 +389,9 @@ export function checkDataset(ds: Dataset): Issue[] {
   // years it cannot share with the monument under any reading are worth a word.
   for (const p of ds.places) {
     if (!p.within) continue
+    // Any other tier is a settlement's, and puts its name on the map far outside the plan.
+    if (p.prominence.some((d) => d.value !== 5))
+      error('plan-prominence', p, `stands within "${p.within}", so its prominence is 5`)
     const city = places.get(p.within)
     if (!city) error('missing-place', p, `stands within unknown place "${p.within}"`)
     else if (sane.has(p) && sane.has(city) && !mayOverlap(p, city))

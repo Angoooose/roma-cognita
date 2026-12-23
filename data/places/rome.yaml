@@ -4971,7 +4971,7 @@
     - { text: the street from the Porta Capena, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
-  prominence: 4
+  prominence: 5
   sources:
     - { source: sitar, locator: '16624, 16983' }
     - { source: platner-ashby, locator: 'Porta Capena, p. 405' }
@@ -9284,7 +9284,7 @@
     - { text: Temple of Jupiter on the Island, lang: en }
   from: 194 BCE
   to: after 27 BCE
-  prominence: 4
+  prominence: 5
   sources:
     - source: livy
       locator: '34.53.7'
@@ -10143,7 +10143,7 @@
     - { text: the street to the Pons Aemilius, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
-  prominence: 4
+  prominence: 5
   sources:
     - source: digital-augustan-rome
       locator: 'Porta Flumentana'

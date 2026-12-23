@@ -703,6 +703,27 @@ describe('landscape corrections and their shapes', () => {
   })
 })
 
+it('wants a place within a city to show only on its plan', () => {
+  const rules = (prominence: number) => {
+    const f = base()
+    f.places.push({
+      id: 'aedes',
+      kind: 'temple',
+      within: f.places[0].id,
+      location: [10.6, 43.6],
+      names: [{ text: 'Aedes', preferred: true }],
+      from: '90 BCE',
+      to: '10 BCE',
+      prominence,
+      ...ok,
+    })
+    const { dataset } = readDataset(write(f))
+    return checkDataset(dataset!).map((i) => i.rule)
+  }
+  expect(rules(4)).toContain('plan-prominence')
+  expect(rules(5)).not.toContain('plan-prominence')
+})
+
 describe('how a building’s parts are known', () => {
   const quoted = (supports: string[]) => [
     { source: 'mrr', locator: 'p. 1', quote: 'of white marble', supports },
