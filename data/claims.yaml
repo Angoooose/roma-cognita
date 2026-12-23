@@ -1272,6 +1272,7 @@
         THE FOURTH REGION OF ITALY … in that of the Samnites , who have been
         called Sabelli
       supports: [to]
+  startedBy: [samnites-join-marius-and-cinna]
   confidence: probable
   review: draft
 
@@ -2247,6 +2248,7 @@
     - { source: florus, locator: '2.10.9' }
     - { source: sallust-hist, locator: '2.98 M' }
     - { source: appian, locator: 'BC 1.112–113' }
+  endedBy: [defeat-of-perperna]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -2320,6 +2322,7 @@
       supports: []
     - { source: orosius, locator: '5.23.14' }
     - { source: appian, locator: 'BC 1.112' }
+  endedBy: [defeat-of-perperna]
   confidence: probable
   review: needs-check
   note: >-
@@ -2387,6 +2390,7 @@
         Lusitanians, who are situated next Baetica, and extend as far as the
         outlets of the river Douro
       supports: [relation, to]
+  startedBy: [caesar-in-further-spain]
   confidence: probable
   review: draft
   note: >-
@@ -2827,6 +2831,7 @@
       supports: [to]
     - { source: velleius, locator: '2.38.6' }
     - { source: cassius-dio, locator: '36.17a–19' }
+  startedBy: [metellus-conquest-of-crete]
   confidence: probable
   review: draft
   note: >-
@@ -3044,6 +3049,8 @@
     - { source: appian, locator: 'Mithr. 52' }
     - { source: plutarch, locator: 'Sulla 15.1, 23.1' }
     - { source: cicero-pis, locator: '84' }
+  startedBy: [invasion-of-macedonia]
+  endedBy: [battle-of-chaeronea-86]
   confidence: probable
   review: needs-check
   note: >-
@@ -3140,6 +3147,8 @@
     - { source: plutarch, locator: 'Sulla 14.6, 22.3' }
     - { source: livy-per, locator: '78, 81' }
     - { source: strabo, locator: '10.5.4' }
+  startedBy: [athens-joins-mithridates]
+  endedBy: [peace-of-dardanus]
   confidence: probable
   review: needs-check
   note: >-
@@ -3453,6 +3462,7 @@
         slight inexactitude on the part of Eutropius, have occurred at the end of
         75.
       supports: []
+  startedBy: [bithynia-bequeathed-to-rome]
   confidence: certain
   review: draft
   note: >-
@@ -3494,6 +3504,7 @@
         belong to the people and the senate
       supports: [polity, relation, to]
     - { source: hojte-2009 }
+  startedBy: [pontus-made-a-province]
   confidence: probable
   review: draft
   note: >-
@@ -3537,6 +3548,7 @@
         It has been previously observed that the province of Cilicia was
         probably dismembered soon after Caesar's death.
       supports: [to]
+  startedBy: [cilicia-assigned-to-dolabella]
   confidence: probable
   review: draft
   note: >-
@@ -3602,6 +3614,7 @@
         It has been previously observed that the province of Cilicia was
         probably dismembered soon after Caesar's death.
       supports: [to]
+  startedBy: [pompey-war-on-the-pirates]
   confidence: uncertain
   review: draft
   note: >-
@@ -3764,6 +3777,7 @@
       supports: [to]
     - { source: cicero-deiotaro }
     - { source: strabo, locator: '12.5.1' }
+  startedBy: [pompeys-grants-to-the-kings]
   confidence: probable
   review: needs-check
   note: >-
@@ -3814,6 +3828,7 @@
         of Pharnaceia and Trebizond with its rich hinterland, was assigned to the
         Pontic prince Darius
       supports: [to]
+  startedBy: [pompeys-grants-to-the-kings]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -3884,6 +3899,7 @@
         alone as dictator for the second time, though Calenus and Vatinius,
         appointed near the close of the year, were said to be the consuls.
       supports: [to]
+  startedBy: [pompeys-grants-to-the-kings]
   confidence: probable
   review: needs-check
   note: >-
@@ -4229,6 +4245,7 @@
         till his death c. December 81
       supports: [to]
     - { source: plutarch, locator: 'Lucullus 3.1–3.2' }
+  startedBy: [ptolemy-ix-regains-egypt]
   confidence: probable
   review: needs-check
   note: >-
@@ -4273,6 +4290,7 @@
         Ptolemy Alexander, decided to annex the island.
       supports: [to]
     - { source: strabo, locator: '14.6.6' }
+  startedBy: [death-of-ptolemy-xi]
   confidence: probable
   review: draft
   note: >-
@@ -4315,6 +4333,7 @@
         VIII Id. Nov. AUC 706 = c. 25-30 August 48
       supports: [to]
     - { source: plutarch, locator: 'Cato Minor 34–38' }
+  startedBy: [annexation-of-cyprus]
   confidence: certain
   review: draft
   note: >-
@@ -4441,6 +4460,7 @@
       supports: [polity, relation, to]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+  startedBy: [pompey-makes-syria-a-province]
   confidence: certain
   review: draft
   note: >-
@@ -4483,6 +4503,7 @@
         together with Coele-Syria, as it is called, Phoenicia, Cilicia, Cyprus
         and Egypt, fell at that time to Caesar's share
       supports: [polity, to]
+  startedBy: [pompey-cuts-down-judaea]
   confidence: probable
   review: draft
   note: >-
@@ -4529,6 +4550,7 @@
         eighty-fourth Olympiad, when Caius Domitius Calvinus was consul the
         second time, and Caius Asinius Pollio
       supports: [to]
+  startedBy: [pompey-cuts-down-judaea]
   confidence: certain
   review: draft
   note: >-
@@ -4572,6 +4594,7 @@
         The chief portion of the passage peculiarly rich in material, Antiq.
         xiv. 10. 6, belongs most probably to B.c. 44.
       supports: []
+  startedBy: [pompey-cuts-down-judaea]
   confidence: uncertain
   review: draft
   note: >-
@@ -4826,6 +4849,7 @@
         as far as the Hellespont ; to Cleopatra , the Cyrenaica in Libya
       supports: [to]
     - { source: livy-per, locator: '70' }
+  startedBy: [cyrene-made-a-province]
   confidence: probable
   review: draft
   note: >-
@@ -6413,6 +6437,7 @@
         ended his life … As for Cleopatra, baffling the vigilance of her guards
         she caused an asp to be smuggled in to her, and ended her life
       supports: [to]
+  startedBy: [ptolemy-recognised-as-king]
   confidence: probable
   review: needs-check
   note: >-
@@ -6601,6 +6626,8 @@
         of Dardanus, not far from the ravaged Ilium. 58 Here, in the early
         autumn of 85, the Roman general and the King of Pontus met.
       supports: [to]
+  startedBy: [first-mithridatic-war]
+  endedBy: [bosporan-and-colchian-revolt]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -6645,6 +6672,7 @@
         title of friend from Lucius Lucullus. … Censors Gnaeus Lentulus and
         Lucius Gellius conducted a strict censorship
       supports: [to]
+  startedBy: [mithridates-recovers-bosporus]
   confidence: probable
   review: needs-check
   note: >-
@@ -6707,6 +6735,7 @@
         he slew himself after having been ruler of Bos- porus fourteen years and
         almost independent for the last seven (71 — 65 b.c.)
       supports: [to]
+  startedBy: [capture-of-sinope]
   confidence: probable
   review: needs-check
   note: >-
@@ -6801,6 +6830,7 @@
         ancestors, and so he revolted just at the time of the quarrel between
         Caesar and Pompey
       supports: [to]
+  startedBy: [pharnaces-given-the-bosporus]
   confidence: certain
   review: draft
   note: >-
@@ -7031,6 +7061,7 @@
       supports: [to]
     - { source: appian, locator: 'Mithr. 17–21, 55–58, 88–89, 99–100' }
     - { source: cassius-dio, locator: '36.9–12' }
+  startedBy: [first-mithridatic-war]
   confidence: probable
   review: draft
   note: >-
@@ -7082,6 +7113,7 @@
         the Iberians.
       supports: [to]
     - { source: appian, locator: 'Mithr. 17, 88–89, 99–100' }
+  startedBy: [first-mithridatic-war]
   confidence: probable
   review: draft
   note: >-
@@ -7126,6 +7158,7 @@
         the Iberians.
       supports: [to]
     - { source: appian, locator: 'Mithr. 17, 88–89, 99–100' }
+  startedBy: [first-mithridatic-war]
   confidence: probable
   review: draft
   note: >-
@@ -7165,6 +7198,7 @@
         the Iberians.
       supports: [to]
     - { source: appian, locator: 'Mithr. 82, 88–89, 99–100' }
+  startedBy: [first-mithridatic-war]
   confidence: probable
   review: draft
   note: >-
@@ -7213,6 +7247,7 @@
         no longer caused any injury to the Romans, but had destroyed himself
       supports: [to]
     - { source: appian, locator: 'Mithr. 101–111' }
+  startedBy: [mithridates-takes-the-bosporus]
   confidence: probable
   review: draft
   note: >-
@@ -7393,6 +7428,7 @@
         Mithridates was free to deal with Bosporus, which he speedily
         reconquered.
       supports: [to]
+  startedBy: [first-mithridatic-war]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -7870,6 +7906,7 @@
         in completing the plans for the future of the conquered lands.
       supports: [from]
     - { source: strabo, locator: '12.3.34' }
+  startedBy: [pompeys-grants-to-the-kings]
   confidence: probable
   review: draft
   note: >-
@@ -7941,6 +7978,7 @@
         strongholds which had not already come into the power of the Romans and
         in completing the plans for the future of the conquered lands.
       supports: [from]
+  startedBy: [pompeys-grants-to-the-kings]
   confidence: probable
   review: draft
   note: >-
@@ -7986,6 +8024,7 @@
         embassies to seek our friendship
       supports: []
     - { source: cassius-dio, locator: '37.1–2' }
+  startedBy: [pompey-defeats-the-iberians]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -8037,6 +8076,7 @@
       supports: []
     - { source: plutarch, locator: 'Pompey 35' }
     - { source: cassius-dio, locator: '37.3–5' }
+  startedBy: [battle-of-the-abas]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -8079,6 +8119,7 @@
         Lucius Sempronius Atratinus in his place … Thereupon he arrested him
       supports: [to]
     - { source: plutarch, locator: 'Pompey 33' }
+  startedBy: [surrender-of-tigranes]
   confidence: probable
   review: draft
   note: >-
@@ -8188,6 +8229,7 @@
         of his heir) in 6/5 b.c., his dominions, like those of Amyntas, were
         annexed to Rome’s Empire. Not only eastern Paphlagonia, including Gangra
       supports: [to]
+  startedBy: [pompeys-grants-to-the-kings]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -8987,6 +9029,7 @@
       quote: >-
         when Marcus Cicero had become consul with Gaius Antonius
       supports: [to]
+  startedBy: [m-lucullus-thracian-campaign]
   confidence: probable
   review: needs-check
   note: >-
@@ -11853,6 +11896,7 @@
         formed out of the former Pontic kingdom.
       supports: [polity, relation]
     - { source: hojte-2009 }
+  startedBy: [pontus-made-a-province]
   confidence: probable
   review: draft
   note: >-
@@ -11910,6 +11954,7 @@
       supports: [to]
     - { source: appian, locator: 'Mithr. 17–21, 55–58, 88–89, 99–100' }
     - { source: cassius-dio, locator: '36.9–12' }
+  startedBy: [first-mithridatic-war]
   confidence: probable
   review: draft
   note: >-
@@ -12026,6 +12071,7 @@
         dismembered soon after Caesar's death.
       supports: [to]
     - { source: sherwin-white-1976, locator: 'n. 61' }
+  startedBy: [isaurian-war-of-servilius]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -12083,6 +12129,7 @@
         It has been previously observed that the province of Cilicia was probably
         dismembered soon after Caesar's death.
       supports: [to]
+  startedBy: [cilicia-assigned-to-dolabella]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -13130,6 +13177,7 @@
         eighty-fourth Olympiad, when Caius Domitius Calvinus was consul the
         second time, and Caius Asinius Pollio
       supports: [to]
+  startedBy: [pompey-cuts-down-judaea]
   confidence: certain
   review: draft
   note: >-
@@ -13187,6 +13235,7 @@
         and there put the finishing touch upon the civil wars. Antony promptly
         ended his life
       supports: [to]
+  startedBy: [pompey-cuts-down-judaea]
   confidence: probable
   review: draft
   note: >-
@@ -13243,6 +13292,7 @@
         and there put the finishing touch upon the civil wars. Antony promptly
         ended his life
       supports: [to]
+  startedBy: [pompey-cuts-down-judaea]
   confidence: probable
   review: draft
   note: >-
@@ -13296,6 +13346,7 @@
         Thus he gave her the cities that were within the river Eleutherus, as
         far as Egypt, excepting Tyre and Sidon
       supports: []
+  startedBy: [pompey-cuts-down-judaea]
   confidence: probable
   review: draft
   note: >-
@@ -13350,6 +13401,7 @@
         Thus he gave her the cities that were within the river Eleutherus, as
         far as Egypt, excepting Tyre and Sidon
       supports: []
+  startedBy: [pompey-cuts-down-judaea]
   confidence: probable
   review: draft
   note: >-
@@ -13405,6 +13457,7 @@
         Thus he gave her the cities that were within the river Eleutherus, as
         far as Egypt, excepting Tyre and Sidon
       supports: []
+  startedBy: [pompey-cuts-down-judaea]
   confidence: probable
   review: draft
   note: >-
@@ -13462,6 +13515,7 @@
       supports: [to]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+  startedBy: [pompey-makes-syria-a-province]
   confidence: certain
   review: draft
   note: >-
@@ -13519,6 +13573,7 @@
       supports: [to]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+  startedBy: [pompey-makes-syria-a-province]
   confidence: certain
   review: draft
   note: >-
@@ -13583,6 +13638,7 @@
       supports: [to]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+  startedBy: [pompey-makes-syria-a-province]
   confidence: probable
   review: draft
   note: >-
@@ -15450,6 +15506,8 @@
     - { source: appian, locator: 'Mithr. 21, 23, 48, 52, 55–58' }
     - { source: plutarch, locator: 'Sulla 11.1, 24.1' }
     - { source: kallet-marx-1995 }
+  startedBy: [mithridates-overruns-asia]
+  endedBy: [peace-of-dardanus]
   confidence: certain
   review: draft
   note: >-
@@ -15645,6 +15703,8 @@
         Most of all he dwelt upon his recent victories in the Mithridatic war
         … they proclaimed themselves consuls for the ensuing year
       supports: [to]
+  startedBy: [mithridates-overruns-asia]
+  endedBy: [peace-of-dardanus]
   confidence: certain
   review: draft
   note: >-
@@ -15785,6 +15845,7 @@
       supports: [to]
     - { source: strabo, locator: '13.4.17' }
     - { source: dmitriev-2000, locator: 'n. 80' }
+  startedBy: [murena-overthrows-cibyra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -15997,6 +16058,7 @@
         part of Rome’s empire in the East.
       supports: [relation, to]
     - { source: mitchell-2005 }
+  startedBy: [murena-overthrows-cibyra]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -16114,6 +16176,8 @@
         Most of all he dwelt upon his recent victories in the Mithridatic war
         … they proclaimed themselves consuls for the ensuing year
       supports: [to]
+  startedBy: [mithridates-overruns-asia]
+  endedBy: [peace-of-dardanus]
   confidence: probable
   review: draft
   note: >-
@@ -16167,6 +16231,7 @@
         The Caunians once revolted from the Rhodians, but by a judicial
         decision of the Romans they were restored to them.
       supports: [polity, to]
+  startedBy: [sulla-settles-asia]
   confidence: probable
   review: needs-check
   note: >-
@@ -16448,6 +16513,8 @@
         Most of all he dwelt upon his recent victories in the Mithridatic war
         … they proclaimed themselves consuls for the ensuing year
       supports: [to]
+  startedBy: [mithridates-overruns-asia]
+  endedBy: [peace-of-dardanus]
   confidence: probable
   review: draft
   note: >-
@@ -16564,6 +16631,7 @@
         Syria, had lain hid in a corner of Cilicia
       supports: []
     - { source: appian, locator: 'Syr. 70' }
+  startedBy: [tigranes-conquers-syria]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -16934,6 +17002,8 @@
     - { source: plutarch, locator: 'Lucullus 19, 23, 35.5' }
     - { source: cassius-dio, locator: '36.43.2' }
     - { source: kallet-marx-1995, locator: 'pp. 303, 312' }
+  startedBy: [battle-of-cabira]
+  endedBy: [mithridates-return-to-pontus]
   confidence: probable
   review: draft
   note: >-
@@ -16986,6 +17056,8 @@
         by Triarius.
       supports: [to]
     - { source: appian, locator: 'Mithr. 78–82' }
+  startedBy: [battle-of-cabira]
+  endedBy: [mithridates-return-to-pontus]
   confidence: probable
   review: draft
   note: >-
@@ -17031,6 +17103,8 @@
         pursuing the king as far as Comana, whither he had retired, won a
         victory over him there.
       supports: [to]
+  startedBy: [battle-of-cabira]
+  endedBy: [mithridates-return-to-pontus]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -17083,6 +17157,8 @@
         Meanwhile Mithridates had invaded the other Armenia and the neighbouring
         districts. … and thereupon he promptly recovered most of the districts.
       supports: [to]
+  startedBy: [battle-of-cabira]
+  endedBy: [mithridates-return-to-pontus]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -17226,6 +17302,8 @@
         Pompeius defeated the Marsians in an open battle.
       supports: [to]
     - { source: memnon, locator: '22.5' }
+  startedBy: [kings-of-bithynia-and-cappadocia-driven-out]
+  endedBy: [aquillius-restores-the-kings]
   confidence: probable
   review: needs-check
   note: >-
@@ -17296,6 +17374,8 @@
       supports: [to]
     - { source: appian, locator: 'Mithr. 18–19, 55–58' }
     - { source: strabo, locator: '12.3.40' }
+  startedBy: [battle-of-the-amnias]
+  endedBy: [peace-of-dardanus]
   confidence: certain
   review: draft
   note: >-
@@ -17350,6 +17430,8 @@
       supports: [to]
     - { source: memnon, locator: '27–29' }
     - { source: livy-per, locator: '93.4, 95.3' }
+  startedBy: [battle-of-chalcedon]
+  endedBy: [siege-of-cyzicus]
   confidence: probable
   review: needs-check
   note: >-
@@ -17430,6 +17512,8 @@
     - { source: appian, locator: 'Mithr. 18–21' }
     - { source: justin, locator: '37.4, 38.2' }
     - { source: kallet-marx-1995, locator: 'pp. 242–243' }
+  startedBy: [battle-of-the-amnias]
+  endedBy: [peace-of-dardanus]
   confidence: probable
   review: needs-check
   note: >-
@@ -17477,6 +17561,7 @@
         Such was the result of the battle of Chaeronea between Sulla and
         Archelaus
       supports: []
+  startedBy: [killing-of-the-galatian-tetrarchs]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -17643,6 +17728,8 @@
         Pompeius defeated the Marsians in an open battle.
       supports: [to]
     - { source: kallet-marx-1995, locator: 'pp. 356–359' }
+  startedBy: [kings-of-bithynia-and-cappadocia-driven-out]
+  endedBy: [aquillius-restores-the-kings]
   confidence: probable
   review: needs-check
   note: >-
@@ -17717,6 +17804,7 @@
         saw, Mithridates did not entirely relinquish the disputed region
       supports: [to]
     - { source: appian, locator: 'Mithr. 15–16' }
+  endedBy: [peace-of-dardanus]
   confidence: probable
   review: draft
   note: >-
@@ -17773,6 +17861,7 @@
         consider the matter further.
       supports: [to]
     - { source: kallet-marx-1995, locator: 'p. 295' }
+  startedBy: [second-mithridatic-war]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -17916,6 +18005,7 @@
         Tigranes, accordingly, being invited to the throne of Syria, enjoyed a
         most tranquil reign over it for eighteen years
       supports: [polity]
+  startedBy: [tigranes-conquers-syria]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -17970,6 +18060,7 @@
         Tigranes invoked the assistance of Pompey, who was in Syria
       supports: [to]
     - { source: appian, locator: 'Syr. 70' }
+  startedBy: [antiochus-xiii-restored]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -18064,6 +18155,7 @@
         to B.C. 69.
       supports: [from, to]
     - { source: appian, locator: 'Syr. 48' }
+  startedBy: [tigranes-conquers-syria]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -18324,6 +18416,7 @@
         of Syria. His reign over Syria lasted for fourteen years, from B.C. 83
         to B.C. 69.
       supports: [polity, relation, from, to]
+  startedBy: [tigranes-conquers-syria]
   confidence: uncertain
   review: needs-check
   note: As syria.
@@ -18624,6 +18717,7 @@
       supports: [polity]
     - { source: strabo, locator: '16.2.10, 16.2.18' }
     - { source: sullivan-1990 }
+  startedBy: [pompey-at-damascus]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -18752,6 +18846,7 @@
         to death.
       supports: [relation, to]
     - { source: facella-2006 }
+  startedBy: [pompey-subdues-commagene]
   confidence: probable
   review: draft
   note: >-
@@ -19372,6 +19467,7 @@
         eighty-fourth Olympiad, when Caius Domitius Calvinus was consul the
         second time, and Caius Asinius Pollio
       supports: [to]
+  startedBy: [pompey-cuts-down-judaea]
   confidence: certain
   review: draft
   note: >-
@@ -19626,6 +19722,7 @@
       quote: >-
         brought under Roman rule without fighting, … also Idumea and Ituraea
       supports: [relation]
+  startedBy: [pompey-cuts-down-judaea]
   confidence: probable
   review: draft
   note: >-
@@ -19875,6 +19972,7 @@
         eighty-fourth Olympiad, when Caius Domitius Calvinus was consul the
         second time, and Caius Asinius Pollio
       supports: [to]
+  startedBy: [pompey-cuts-down-judaea]
   confidence: certain
   review: draft
   note: >-
@@ -20794,6 +20892,7 @@
         the campaigns which Alexander Jannäus during the next three years, b.c.
         84—81, carried on in the country east of the Jordan
       supports: [to]
+  startedBy: [jannaeus-gives-up-moab]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -20852,6 +20951,7 @@
         The year following these exploits, in the consulship of Lucius Cotta and
         Lucius Torquatus
       supports: [to]
+  startedBy: [jannaeus-war-beyond-the-jordan]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -20959,6 +21059,7 @@
         thousand Nabatean auxiliary troops took part.
       supports: [polity, relation, to]
     - { source: sullivan-1990 }
+  startedBy: [scaurus-against-aretas]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -21204,6 +21305,7 @@
         eastern bank of the Euphrates
       supports: [polity]
     - { source: plutarch, locator: 'Pompey 33' }
+  startedBy: [surrender-of-tigranes]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -21706,6 +21808,7 @@
         Colchis … The year following these exploits, in the consulship of
         Lucius Cotta and Lucius Torquatus
       supports: [to]
+  startedBy: [first-mithridatic-war]
   confidence: probable
   review: draft
   note: >-
