@@ -380,6 +380,8 @@ export interface ScaffoldFace {
 export interface SitePlan {
   /** The ground it takes up: trodden earth, till it is paved again. */
   ground: Rect
+  /** The rounded part of it, where its building is round: a centre, u, v, the radius and the arc. */
+  groundArc?: [number, number, number, number, number]
   /** Its ground is not carried down to what lies below it: a bridge's. */
   overWater?: boolean
   /** The footings laid in its first years, when it rises from bare ground. */
@@ -427,7 +429,12 @@ export function site(F: Frame, s: SitePlan, works: Works) {
   }
   at(S.ground, null, S.facing[0])
   const [g0, g1, g2, g3] = s.ground
-  F.box(g0, g1, g2, g3, s.overWater ? -0.3 : -F.deep, 0.04, SITE.earth)
+  const under = s.overWater ? -0.3 : -F.deep
+  F.box(g0, g1, g2, g3, under, 0.04, SITE.earth)
+  if (s.groundArc) {
+    const [u, v, r, a0, a1] = s.groundArc
+    F.ring(u, v, 0.01, r, under, 0.04, 32, SITE.earth, SITE.earth, a0, a1)
+  }
   if (works.clearing) ruin(F, s.ruin, works)
   else {
     // The footings, before the base's core covers them: travertine under its walls

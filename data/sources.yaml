@@ -3027,6 +3027,57 @@
   url: https://www.turismoroma.it/it/luoghi/porticus-aemilia
   note: The Porticus Aemilia's 294 piers and its seven aisles going down to the river.
 
+- id: delbrueck-1903
+  kind: modern
+  citation: R. Delbrueck, Die drei Tempel am Forum Holitorium in Rom (Rome, 1903)
+  url: https://archive.org/details/diedreitempelam00delbgoog
+  usedBy: pipeline/src/rome/designs/campus.ts
+  note: >-
+    The three temples under S. Nicola in Carcere as measured: the southern one's section
+    (pl. II C, heights of its podium and entablature, its columns' thickness), the middle
+    one's stair and porch. The scan leaves out most of its folded plates.
+
+- id: middleton-1892
+  kind: modern
+  citation: J. H. Middleton, The Remains of Ancient Rome, vol. 2 (London, 1892)
+  url: https://archive.org/details/remainsofancient02midd
+  usedBy: pipeline/src/rome/designs/campus.ts
+  note: >-
+    Fig. 83, p. 199, a restored plan of the three temples of the Forum Holitorium with a
+    scale: their widths, lengths, steps and the gaps between them, to about half a metre.
+
+- id: gorski-packer-2015
+  kind: modern
+  citation: >-
+    G. J. Gorski and J. E. Packer, The Roman Forum: A Reconstruction and Architectural
+    Guide (Cambridge, 2015)
+  url: https://archive.org/details/gorski-packer-roman-forum-2015
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: >-
+    The Republican temples of Castor (fig. 18.4, tentative plans with a scale), Concord and
+    Saturn, under the imperial ones it reconstructs.
+
+- id: huelsen-1909
+  kind: modern
+  citation: >-
+    C. Huelsen, The Roman Forum: Its History and Its Monuments, trans. J. B. Carter, 2nd
+    ed. (Rome, 1909)
+  url: https://archive.org/details/roman-forum-the-its-history-and-its-monuments-huelsen-christian
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: The Basilica Julia's roofs, and the size of the older temple of Concord.
+
+- id: mattingly-bmcre-1
+  kind: modern
+  citation: >-
+    H. Mattingly, Coins of the Roman Empire in the British Museum, vol. 1: Augustus to
+    Vitellius (London, 1923)
+  url: https://archive.org/details/coinsofromanempi00matt
+  usedBy: pipeline/src/rome/designs/forum.ts
+  note: >-
+    Augustus 631–632, the denarius of 29–27 BCE (RIC I² 266) taken for the Curia Julia; he
+    takes it for the temple of the deified Caesar. The model's front was drawn from
+    photographs of the coin.
+
 - id: delbrueck-1907
   kind: modern
   citation: R. Delbrueck, Hellenistische Bauten in Latium, vol. 1 (Strasbourg, 1907)

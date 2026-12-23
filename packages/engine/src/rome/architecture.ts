@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { CAPITAL, hollowAbacus } from './capitals.ts'
-import { BARE_TUFA, type Builder, C, type Pt, SKIN } from './builder.ts'
+import { BARE_TUFA, type Builder, C, CARVED, type Pt, SKIN } from './builder.ts'
 import {
   athlete,
   amazon,
@@ -81,6 +81,8 @@ export type Covering = 'tile' | 'gilt'
 /** Colours of the parts that are not the building's stone. */
 export const PART = {
   door: new THREE.Color('#5E4C3C'),
+  /** The panels of a door's leaves, standing out of it. */
+  panel: new THREE.Color('#7D6650'),
   dark: new THREE.Color('#6F6252'),
   gilt: new THREE.Color('#C8A45C'),
   /** Statues of white marble, and of painted terracotta. */
@@ -165,9 +167,9 @@ export class Frame {
     normals?: number[][],
   ) {
     this.b.tri(
-      this.q(a[0], a[1], a[2]),
-      this.q(b[0], b[1], b[2]),
-      this.q(c[0], c[1], c[2]),
+      this.q(a[0], a[1], a[2], ...a.slice(3)),
+      this.q(b[0], b[1], b[2], ...b.slice(3)),
+      this.q(c[0], c[1], c[2], ...c.slice(3)),
       this.base,
       col,
       normals,
@@ -241,7 +243,10 @@ export class Frame {
     this.b.look = look
   }
 
-  /** An upright drum or frustum of `sides`, radius r0 at z0 to r1 at z1, capped; shaded `round`. */
+  /**
+   * An upright drum or frustum of `sides`, radius r0 at z0 to r1 at z1, capped; shaded
+   * `round`, and a round one with `flutes` all round it.
+   */
   drum(
     u: number,
     v: number,
@@ -255,11 +260,15 @@ export class Frame {
     a0 = 0,
     a1 = Math.PI * 2,
     round = false,
+    flutes = 0,
   ) {
     const whole = a1 - a0 >= Math.PI * 2 - 1e-6
     const at = (k: number, r: number, z: number) => {
       const a = a0 + ((a1 - a0) * k) / sides
-      return [u + Math.cos(a) * r, v + Math.sin(a) * r, z]
+      const p = [u + Math.cos(a) * r, v + Math.sin(a) * r, z]
+      // How many flutes round, and metres up a shaft how long (`SKIN.carved`).
+      if (flutes) p.push((a / (Math.PI * 2)) * flutes, z - z0, z1 - z0)
+      return p
     }
     // The way it faces at an edge, if its sides are shaded as one rounded surface.
     const out = (k: number) => {
@@ -438,7 +447,14 @@ export class Frame {
       round(r * 1.18, r * 1.05, z0 + baseH * 0.45, s0)
     }
     // The shaft, tapering to five-sixths at the top (Vitruvius 3.3.12).
-    round(r, r * 0.84, s0, s1)
+    if (this.b.fluted && order !== 'tuscan') {
+      // Twenty flutes for the Doric, twenty-four for the others (4.3.9, 3.5.14).
+      const n = order === 'doric' ? 20 : 24
+      const look = this.b.look
+      this.b.look = SKIN.carved * 10 + (order === 'doric' ? CARVED.edged : CARVED.flutes)
+      this.drum(u, v, r, r * 0.84, s0, s1, sides, col, null, a0, a1, true, n)
+      this.b.look = look
+    } else round(r, r * 0.84, s0, s1)
     // The capital's plain form; its carving is laid over it close in (capitals.ts).
     const half = d * cap.half
     if (order === 'corinthian') {
@@ -481,7 +497,9 @@ export class Frame {
   /**
    * An entablature over the rectangle u0–u1 × v0–v1 from z: architrave, frieze and a
    * cornice standing out `over` beyond them. Returns the height of its top. `open`,
-   * it is only its ring of blocks, not yet closed over by a roof (works.ts).
+   * it is only its ring of blocks, not yet closed over by a roof (works.ts). With
+   * `carve` it is dressed as its order's (Vitruvius 3.5.10–11, 4.3.4–6): three bands and
+   * a row of dentils for the Ionic and Corinthian, pegs and triglyphs for the Doric.
    */
   entablature(
     u0: number,
@@ -493,13 +511,159 @@ export class Frame {
     col: THREE.Color,
     over = h * 0.35,
     open = false,
+    carve?: Carving,
   ) {
     const [a, f] = [h * 0.4, h * 0.33]
     const top = open ? null : col
+    if (carve && carve.order !== 'tuscan') {
+      const doric = carve.order === 'doric'
+      const faces = (o: number, z0: number, z1: number, kind: number) =>
+        this.carved(
+          [u0 + o, u1 - o, v0 + o, v1 - o],
+          z0,
+          z1,
+          col,
+          kind,
+          doric ? carve : null,
+        )
+      if (carve.plain) {
+        this.box(u0, u1, v0, v1, z, z + a - 0.08, col, null)
+        this.box(
+          u0 - 0.06,
+          u1 + 0.06,
+          v0 - 0.06,
+          v1 + 0.06,
+          z + a - 0.08,
+          z + a,
+          col,
+          col,
+          true,
+        )
+        this.box(u0 + 0.04, u1 - 0.04, v0 + 0.04, v1 - 0.04, z + a, z + a + f, col, null)
+      } else {
+        faces(0, z, z + a, doric ? CARVED.pegs : CARVED.bands)
+        faces(0.04, z + a, z + a + f, doric ? CARVED.triglyphs : CARVED.dentils)
+      }
+      // The bed under the cornice, and the cornice hung out over it.
+      const [b, c] = [z + a + f, over * 0.4]
+      this.box(u0 - c, u1 + c, v0 - c, v1 + c, b, b + h * 0.09, col, null, true)
+      this.box(
+        u0 - over,
+        u1 + over,
+        v0 - over,
+        v1 + over,
+        b + h * 0.09,
+        z + h,
+        col,
+        top,
+        true,
+      )
+      return z + h
+    }
     this.box(u0, u1, v0, v1, z, z + a, col, top)
     this.box(u0 + 0.04, u1 - 0.04, v0 + 0.04, v1 - 0.04, z + a, z + a + f, col, top)
     this.box(u0 - over, u1 + over, v0 - over, v1 + over, z + a + f, z + h, col, top, true)
     return z + h
+  }
+
+  /**
+   * The four upright faces of an entablature's course, carved as `kind` (`CARVED`): along
+   * in metres, or in triglyphs from the first column's where `by` spaces them.
+   */
+  private carved(
+    [u0, u1, v0, v1]: [number, number, number, number],
+    z0: number,
+    z1: number,
+    col: THREE.Color,
+    kind: number,
+    by: Carving | null,
+  ) {
+    const look = this.b.look
+    this.b.look = SKIN.carved * 10 + kind
+    const h = z1 - z0
+    const at = (x: number, from: [number, number] | undefined) =>
+      by && from ? (x - from[0]) / (from[1] / 2) : x
+    for (const v of [v0, v1]) {
+      const [a, b] = [at(u0, by?.u), at(u1, by?.u)]
+      this.skinQuad(
+        [u0, v, z0, a, 0, h],
+        [u1, v, z0, b, 0, h],
+        [u1, v, z1, b, h, h],
+        [u0, v, z1, a, h, h],
+        col,
+      )
+    }
+    for (const u of [u0, u1]) {
+      const [a, b] = [at(v0, by?.v), at(v1, by?.v)]
+      this.skinQuad(
+        [u, v0, z0, a, 0, h],
+        [u, v1, z0, b, 0, h],
+        [u, v1, z1, b, h, h],
+        [u, v0, z1, a, h, h],
+        col,
+      )
+    }
+    this.b.look = look
+  }
+
+  /**
+   * A temple's door in a wall's face at `v`, `w` wide and `h` high from z: its frame and
+   * the cornice over it (Vitruvius 4.6), and two shut leaves with their panels.
+   */
+  door(u: number, v: number, w: number, z: number, h: number, frame: THREE.Color) {
+    const j = Math.max(0.22, w * 0.14)
+    for (const s of [-1, 1]) {
+      const [a, b] = [u + (s * w) / 2, u + s * (w / 2 + j)]
+      this.box(Math.min(a, b), Math.max(a, b), v - 0.1, v + 0.14, z, z + h, frame)
+    }
+    this.box(
+      u - w / 2 - j * 1.15,
+      u + w / 2 + j * 1.15,
+      v - 0.1,
+      v + 0.16,
+      z + h,
+      z + h + j,
+      frame,
+    )
+    this.box(
+      u - w / 2 - j * 1.9,
+      u + w / 2 + j * 1.9,
+      v - 0.1,
+      v + 0.5,
+      z + h + j,
+      z + h + j * 1.8,
+      frame,
+      frame,
+      true,
+    )
+    const face = (
+      a: number,
+      b: number,
+      z0: number,
+      z1: number,
+      out: number,
+      c: THREE.Color,
+    ) =>
+      this.quad([a, v + out, z0], [b, v + out, z0], [b, v + out, z1], [a, v + out, z1], c)
+    face(u - w / 2, u + w / 2, z, z + h, 0.03, PART.door)
+    const leaf = w / 2
+    const m = leaf * 0.16
+    for (const s of [-1, 0])
+      for (const [a, b] of [
+        [0.05, 0.42],
+        [0.47, 0.6],
+        [0.65, 0.95],
+      ])
+        face(
+          u + s * leaf + m,
+          u + (s + 1) * leaf - m,
+          z + h * a,
+          z + h * b,
+          0.06,
+          PART.panel,
+        )
+    // Where the leaves meet.
+    face(u - 0.03, u + 0.03, z, z + h, 0.07, PART.dark)
   }
 
   /**
@@ -691,8 +855,13 @@ export class Frame {
     bay0 = 0,
     trim = col,
     back = true,
+    corners = false,
   ) {
     const len = u1 - u0
+    // Where another arcade meets it at its ends (`corners`), its piers there are only as
+    // deep as they are wide, so that each looks through the other's arches.
+    const deepAt = (u: number, pier: number) =>
+      corners && Math.min(u - u0, u1 - u) < depth + 0.1 ? Math.min(pier, depth) : depth
     const n = Math.max(1, Math.round(len / bay))
     const B = len / n
     let z = z0
@@ -728,9 +897,9 @@ export class Frame {
       for (let k = 0; k < n; k++) {
         const ua = u0 + k * B
         // The pier between this bay and the last, and at the ends.
-        this.box(ua - pier / 2, ua + pier / 2, v, v + depth, z, top - ent, col)
+        this.box(ua - pier / 2, ua + pier / 2, v, v + deepAt(ua, pier), z, top - ent, col)
         if (k === n - 1)
-          this.box(u1 - pier / 2, u1 + pier / 2, v, v + depth, z, top - ent, col)
+          this.box(u1 - pier / 2, u1 + pier / 2, v, v + deepAt(u1, pier), z, top - ent, col)
         const sa = ua + pier / 2
         const sb = ua + B - pier / 2
         if (s.open) {
@@ -955,6 +1124,21 @@ export class Frame {
   }
 }
 
+/** How an entablature is dressed: its order, and where its first column stands and how far apart they are, across and along. */
+export interface Carving {
+  order: Order
+  /** Its frieze left uncarved, and no pegs under it. */
+  plain?: boolean
+  u: [number, number]
+  v: [number, number]
+}
+
+/** A flight up to a front platform from its side (`stairs: 'corners'`): how far it runs in, and how wide. */
+const CORNER_FLIGHT = [3.4, 3.1]
+
+/** How high a temple's door is, as a share of its columns. */
+const DOOR_H = 0.7
+
 // --- the building types --------------------------------------------------------------------
 
 /**
@@ -974,14 +1158,39 @@ export interface Temple {
   column: number
   /** Its columns' lower diameter, where it is known; otherwise by their height and order. */
   diameter?: number
+  /** Whether its columns are fluted: they are unless known to be plain; the Tuscan's never. */
+  fluted?: boolean
   podium: number
   /**
    * Steps on all four sides, this high in all, standing out round its footprint: under
    * its podium, or with a `podium` of 0 all it stands on (a Greek temple's).
    */
   crepis?: number
-  /** front: a flight across the front; lateral: flights either side of a front platform; none. */
-  stairs: 'front' | 'lateral' | 'none'
+  /**
+   * front: a flight across the front; lateral: flights either side of a front platform;
+   * corners: flights in from the sides at the platform's two front corners; none.
+   */
+  stairs: 'front' | 'lateral' | 'corners' | 'none'
+  /**
+   * Its cella on the lines of its columns, as Roman temples with a ring were laid out:
+   * its side walls behind the second columns of the front and running on past its door
+   * as antae, and between them and the front this many rows of a column each side,
+   * leaving the way to the door open. Its back wall runs right across where no columns
+   * stand behind it.
+   */
+  inner?: number
+  /** How far its front flight runs out, metres, where that is known. */
+  flight?: number
+  /** A block standing in the middle of its flight, across, and how high. */
+  block?: [number, number]
+  /** Its frieze left plain, where the order's would be carved. */
+  plainFrieze?: boolean
+  /** Its entablature's height, metres, where it is known. */
+  entablature?: number
+  /** With no stairs at its front, a flight up to its floor from the ground on its left: across from its edge, and wide. */
+  sideFlight?: [number, number]
+  /** A small free-standing column before it: across, along from its front, and high. */
+  pillar?: [number, number, number]
   /** How much of the front the flight takes (the Temple of Saturn's was a third). */
   stairWidth?: number
   /** The depth of the platform before the porch (a speakers' tribunal), metres, and its height. */
@@ -1097,7 +1306,7 @@ export function temple(
   // The stairs take the front of the footprint, cut into the podium between its cheeks.
   const plat = t.platform ?? 0
   const ph = Math.min(P, t.platformH ?? P)
-  const stairD = t.stairs === 'front' ? Math.min(l * 0.3, Frame.flight(P)) : 0
+  const stairD = t.stairs === 'front' ? (t.flight ?? Math.min(l * 0.3, Frame.flight(P))) : 0
   const lost = t.buried && stairD ? Frame.flight(P + t.buried) - stairD : 0
   const front = l / 2 - lost
   const podFront = front - stairD
@@ -1114,17 +1323,14 @@ export function temple(
       stage(S.base, [0, P], S.facing[0])
       return
     }
-    F.box(-w / 2 - 0.2, w / 2 + 0.2, v0 - 0.2, v1 + (flush ? 0 : 0.2), deep, 0.6, face)
-    F.box(-w / 2, w / 2, v0, v1, 0.6, h - 0.45, face)
-    F.box(
-      -w / 2 - 0.25,
-      w / 2 + 0.25,
-      v0 - 0.25,
-      v1 + (flush ? 0 : 0.25),
-      h - 0.45,
-      h,
-      face,
-    )
+    // A plinth and its moulding, the die, and a crown that steps out to the floor.
+    const course = (out: number, z0: number, z1: number) =>
+      F.box(-w / 2 - out, w / 2 + out, v0 - out, v1 + (flush ? 0 : out), z0, z1, face)
+    course(0.26, deep, 0.42)
+    course(0.13, 0.42, 0.62)
+    course(0, 0.62, h - 0.5)
+    course(0.13, h - 0.5, h - 0.32)
+    course(0.27, h - 0.32, h)
   }
   for (const pass of W && !kept(S.base) ? ['core', 'faced'] : ['faced']) {
     core = pass === 'core'
@@ -1134,9 +1340,26 @@ export function temple(
     if (plat && ph < P) {
       // A lower platform before the temple, and a flight up from it to the porch.
       podium(back, front - plat, P, true)
-      podium(front - plat, front, ph, false)
       const run = Math.min(plat * 0.6, Frame.flight(P - ph))
-      F.steps(-w * 0.3, w * 0.3, front - plat, front - plat + run, ph, P, '+v', face)
+      if (t.stairs === 'corners') {
+        // The platform between its corners, and a flight in each, up from the side.
+        const [out, deepC] = CORNER_FLIGHT
+        podium(front - plat, front - deepC, ph, true)
+        F.box(-w / 2 + out, w / 2 - out, front - deepC, front, deep, ph, face)
+        for (const s of [-1, 1] as const)
+          F.steps(
+            s < 0 ? -w / 2 : w / 2 - out,
+            s < 0 ? -w / 2 + out : w / 2,
+            front - deepC,
+            front,
+            0,
+            ph,
+            s < 0 ? '-u' : '+u',
+            face,
+          )
+      } else podium(front - plat, front, ph, false)
+      const across = w * (t.stairs === 'corners' ? 0.38 : 0.3)
+      F.steps(-across, across, front - plat, front - plat + run, ph, P, '+v', face)
     } else podium(back, podFront, P, stairD > 0)
     if (t.niche && !core) {
       // A dark half-round in the platform's face, where the altar stood.
@@ -1159,7 +1382,25 @@ export function temple(
       const cheek = Math.min(1.6, w * 0.07)
       F.box(-w / 2, -sw + cheek, podFront, front, deep, P - 0.45, face)
       F.box(sw - cheek, w / 2, podFront, front, deep, P - 0.45, face)
-      F.steps(-sw + cheek, sw - cheek, podFront, front, 0, P, '+v', face)
+      if (t.block) {
+        // Two flights, either side of a block that stands a little out before them.
+        const [bw, bh] = t.block
+        F.steps(-sw + cheek, -bw / 2, podFront, front, 0, P, '+v', face)
+        F.steps(bw / 2, sw - cheek, podFront, front, 0, P, '+v', face)
+        F.steps(
+          -bw / 2,
+          bw / 2,
+          podFront,
+          podFront + Frame.flight(P - bh),
+          bh,
+          P,
+          '+v',
+          face,
+        )
+        F.box(-bw / 2, bw / 2, podFront, front + 0.3, deep, bh, face)
+        F.box(-bw / 2 - 0.14, bw / 2 + 0.14, front - 0.4, front + 0.44, deep, 0.32, face)
+        F.box(-bw / 2 - 0.1, bw / 2 + 0.1, front - 0.4, front + 0.4, bh - 0.2, bh, face)
+      } else F.steps(-sw + cheek, sw - cheek, podFront, front, 0, P, '+v', face)
     } else if (t.stairs === 'lateral') {
       // Flights up either side of the front platform, climbing towards the back.
       const sw = Math.min(3.5, Math.max(2, plat * 0.4))
@@ -1171,6 +1412,12 @@ export function temple(
     }
   }
   face = face0
+  if (t.sideFlight && t.stairs === 'none') {
+    const [at, wide] = t.sideFlight
+    const v1 = podFront - at
+    stage(kept(S.base) ? S.base : S.facing)
+    F.steps(-w / 2 - Frame.flight(P), -w / 2, v1 - wide, v1, 0, P, '-u', face)
+  }
   // The columns.
   const colFront = front - stairD - plat - margin
   const iw = (t.porchWidth ?? w) - 2 * margin
@@ -1187,6 +1434,9 @@ export function temple(
         cols.push([u, vv])
     else if (!peripteral) cols.push([us[0], vv], [us[nF - 1], vv])
   }
+  if (t.inner)
+    for (let j = 1; j <= t.inner; j++)
+      for (const u of [us[1], us[nF - 2]]) cols.push([u, colFront - s * j])
   let cellaFront: number
   let colBack = back + margin
   if (peripteral) {
@@ -1207,6 +1457,7 @@ export function temple(
     cellaFront = colFront - s * (rows - 1) - D * 0.9
     colBack = back
   }
+  F.b.fluted = t.fluted ?? true
   cols.forEach(([u, v], i) => {
     if (W) {
       // Raised drum by drum, some ahead of others; a bed on each drum laid.
@@ -1224,25 +1475,56 @@ export function temple(
   // The cella, its walls in line with the outer columns (or inside the peristyle),
   // with a dark doorway in its front.
   const peri = t.plan === 'peripteral'
+  // On its columns' lines, its door one bay behind its antae.
+  const antae = t.inner ? colFront - s * (t.inner + 1) : 0
+  if (t.inner) cellaFront = antae - s
   const cw =
     t.cellaWidth ??
-    (t.engaged
+    (t.engaged || t.inner
       ? iw - s * 2
       : peri
         ? iw - s * 1.1
         : t.plan === 'sine-postico'
           ? iw - s * 0.9
           : iw + D)
-  const cb = t.engaged ? colBack + s : peri ? colBack + s * 0.55 : back + 0.3
+  const cb =
+    t.engaged || (t.inner && peri) ? colBack + s : peri ? colBack + s * 0.55 : back + 0.3
   const cellae = t.cellae ?? 1
   const doors = Array.from({ length: cellae }, (_, k) => {
     const du = cw / cellae
-    return [-cw / 2 + du * (k + 0.5), Math.min(du * 0.35, 4)]
+    return [-cw / 2 + du * (k + 0.5), Math.min(du * 0.35, H * DOOR_H * 0.48)]
   })
   if (W && !kept(S.walls)) cellaWalls(F, W, [-cw / 2, cw / 2, cb, cellaFront], P, H, doors)
   const cellaDone = kept(S.walls) ? S.walls : S.facing
   stage(cellaDone)
   F.box(-cw / 2, cw / 2, cb, cellaFront, P, P + H, shade)
+  if (t.inner) {
+    for (const e of [-1, 1]) {
+      const [a, b] = [e * (cw / 2 - 0.75), (e * cw) / 2]
+      F.box(Math.min(a, b), Math.max(a, b), cellaFront, antae, P, P + H, shade)
+      // The anta, a pillar at its end with a foot and a cap.
+      const [m, half] = [e * (cw / 2 - 0.375), D * 0.46]
+      F.box(m - half, m + half, antae - half, antae + half, P, P + H, face)
+      for (const [z0, z1] of [
+        [P, P + D * 0.4],
+        [P + H - D * 0.35, P + H],
+      ])
+        F.box(
+          m - half - 0.1,
+          m + half + 0.1,
+          antae - half - 0.1,
+          antae + half + 0.1,
+          z0,
+          z1,
+          face,
+        )
+    }
+    if (!peri) {
+      F.box(-iw / 2 - D / 2, iw / 2 + D / 2, cb, cb + 0.8, P, P + H, shade)
+      for (const u of [us[0], us[nF - 1]])
+        F.box(u - D / 2, u + D / 2, cb, cb + D * 1.1, P, P + H, face)
+    }
+  }
   if (t.plan === 'pseudoperipteral') {
     stage(S.walls, [P, P + H])
     // Half-columns engaged in the cella's walls.
@@ -1265,31 +1547,42 @@ export function temple(
       for (let k = 0; k <= bays; k++)
         S1.column(-len / 2 + (len * k) / bays, 0, D * 0.9, P, H, t.order, face, true)
   }
+  F.b.fluted = false
   stage(S.walls, [P, P + H])
   if (t.apse)
     F.drum(0, cb, cw * 0.28, cw * 0.28, P, P + H, 12, shade, shade, Math.PI, Math.PI * 2)
   stage(cellaDone)
   for (const [uc, dw] of doors) {
-    F.quad(
-      [uc - dw / 2, cellaFront + 0.03, P],
-      [uc + dw / 2, cellaFront + 0.03, P],
-      [uc + dw / 2, cellaFront + 0.03, P + H * 0.72],
-      [uc - dw / 2, cellaFront + 0.03, P + H * 0.72],
-      PART.door,
-    )
+    F.door(uc, cellaFront, dw, P, H * DOOR_H, face)
   }
   // Entablature round the columns, and the roof.
   const ext = D * 0.65
   const [eu, ef] = [Math.max(iw / 2 + ext, cw / 2 + 0.3), colFront + ext]
   const eb = peri ? colBack - ext : cb
-  const E = Math.max(1, H * ENTABLATURE)
+  const E = t.entablature ?? Math.max(1, H * ENTABLATURE)
   if (W && !kept(S.upper)) {
     // Set block by block, open over the cella until the roof closes it.
     stage(S.upper, [P + H, P + H + E], S.roof[0])
     F.entablature(-eu, eu, eb, ef, P + H, E, face, E * 0.35, true)
     stage(S.roof)
   }
-  const z = F.entablature(-eu, eu, eb, ef, P + H, E, face)
+  // Its triglyphs stand over the columns and halfway between them.
+  const deepBays = Math.max(1, Math.round((colFront - eb) / s))
+  const z = F.entablature(-eu, eu, eb, ef, P + H, E, face, E * 0.35, false, {
+    order: t.order,
+    plain: t.plainFrieze,
+    u: [us[0], s],
+    v: [
+      colFront,
+      peripteral
+        ? (colFront - colBack) /
+          Math.max(
+            1,
+            cols.filter(([u]) => u === us[0]).length - (t.plan === 'peripteral' ? 1 : 0),
+          )
+        : (colFront - eb) / deepBays,
+    ],
+  })
   // The tiles laid from the eaves up, over the timbers.
   stage(S.roof, [z, z + (eu + 0.45) * PEDIMENT + 1])
   const apex = F.roof(-eu - 0.45, eu + 0.45, eb - 0.45, ef + 0.45, z, {
@@ -1315,6 +1608,13 @@ export function temple(
   if (t.sculpture)
     pediment(F, t.sculpture, { eu, ef, z, apex, us, colFront, D, top: P + H, H, face })
   stage(S.facing)
+  if (t.pillar) {
+    const [u, out, h] = t.pillar
+    const v = front + out
+    F.drum(u, v, 1.1, 1.1, deep, 0.3, 16, C.travertine)
+    F.drum(u, v, 0.8, 0.8, 0.3, 0.6, 16, C.travertine)
+    F.column(u, v, h / 7, 0.6, h, 'tuscan', C.travertine)
+  }
   if (t.altar) {
     const aw = Math.min(8, w * 0.3)
     const v = front + t.altar
@@ -1617,6 +1917,8 @@ export interface Tholos {
   columns: number
   order: Order
   column: number
+  /** Whether its columns are fluted, as a temple's (`Temple.fluted`). */
+  fluted?: boolean
   podium: number
   /** Whether the ring of columns stands on steps all round (Greek) or on a podium with a front flight (Roman). */
   crepis?: boolean
@@ -1750,6 +2052,7 @@ export function tholos(
     }
   }
   const rc = R - D * 0.9
+  F.b.fluted = t.fluted ?? true
   for (let k = 0; k < t.columns; k++) {
     // A bay, not a column, before the door.
     const a = Math.PI / 2 + ((k + 0.5) / t.columns) * Math.PI * 2
@@ -1767,6 +2070,7 @@ export function tholos(
     }
     F.column(u, v, D, P, H, t.order, face)
   }
+  F.b.fluted = false
   // The cella's round wall, a course at a time, a bed on each.
   const rCella = t.walled ? rc - D * 0.3 : rc - D * 1.6
   if (W && !kept(S.walls)) {
@@ -1775,13 +2079,7 @@ export function tholos(
   }
   stage(S.walls, up(P, P + H))
   F.drum(0, 0, rCella, rCella, P, P + H, 20, shade, W && !kept(S.upper) ? null : shade)
-  F.quad(
-    [-1, rCella + 0.02, P],
-    [1, rCella + 0.02, P],
-    [1, rCella + 0.02, P + H * 0.7],
-    [-1, rCella + 0.02, P + H * 0.7],
-    PART.door,
-  )
+  F.door(0, rCella, Math.min(2.4, rCella * 0.7), P, H * DOOR_H, face)
   const E = Math.max(0.8, H * ENTABLATURE * 0.9)
   stage(S.upper, up(P + H, P + H + E))
   F.ring(0, 0, rCella - 0.2, rc + D * 0.65, P + H, P + H + E, 24, face)

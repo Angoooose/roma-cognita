@@ -126,10 +126,20 @@ export interface TempleDesign {
   column: number
   /** Its columns' lower diameter, metres, where it is known. */
   diameter?: number
+  /** False where its columns are known to be plain (the engine's `Temple.fluted`). */
+  fluted?: boolean
   podium: number
   /** Steps on all four sides outside its footprint, this high in all. */
   crepis?: number
-  stairs: 'front' | 'lateral' | 'none'
+  stairs: 'front' | 'lateral' | 'corners' | 'none'
+  /** Its cella on its columns' lines, and what follows (the engine's `Temple`). */
+  inner?: number
+  flight?: number
+  block?: [number, number]
+  plainFrieze?: boolean
+  entablature?: number
+  sideFlight?: [number, number]
+  pillar?: [number, number, number]
   platform?: number
   platformH?: number
   niche?: number
@@ -165,6 +175,7 @@ export interface TempleDesign {
 export interface TholosDesign {
   model: 'tholos'
   columns: number
+  fluted?: boolean
   order: Order
   column: number
   podium: number

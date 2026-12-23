@@ -8,7 +8,7 @@ import type { Order } from './architecture.ts'
  *
  * The proportions are Vitruvius' rules: 4.1.11–12 for the Corinthian, 3.5.5–7 for the
  * Ionic, 4.3.4 for the Doric, 4.7.3 for the Tuscan. How any one temple's were carved is
- * known for few, so all of an order are alike, and shafts are left plain. How the
+ * known for few, so all of an order are alike. How the
  * Corinthian's leaves, stalks and scrolls are set follows the plate in Morgan's
  * translation that draws Vitruvius' capital beside those of Tivoli, Assisi, Cori and Rome.
  */

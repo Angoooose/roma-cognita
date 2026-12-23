@@ -166,13 +166,6 @@ const STONE_OF: Record<
       why: '"pycnostyle … and built of solid marble" (Forum Iulium, p. 226)',
     },
   ],
-  'basilica-iulia': [
-    {
-      from: -100000,
-      stone: 'marble',
-      why: '"the entire outside of the building was constructed originally of white marble" (Basilica Julia, pp. 79–80); the description is mostly of Augustus\' rebuilding, so Caesar\'s may have differed',
-    },
-  ],
   'aedes-iovis-statoris-metelli': [
     {
       from: -100000,
@@ -1781,7 +1774,8 @@ export function bakeModel(m: ModelInput) {
         const w: Pt = [q[0] + n[0] * face, q[1] + n[1] * face]
         const behind = (cut ? CUT.wall : SITE.walk) + 3
         const back: Pt = [q[0] + n[0] * behind, q[1] + n[1] * behind]
-        const beyond = sample(cut ? ground : before, back[0], back[1], level)
+        // The ground as it is left there, eased or not: a wall holds no more than that.
+        const beyond = sample(ground, back[0], back[1], level)
         const covered = coverOf(back)
         if (covered !== cover) {
           flush()

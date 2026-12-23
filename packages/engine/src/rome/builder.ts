@@ -42,7 +42,8 @@ export const ROOF = {
  * back a little from the one under it, so they show through as lines (the Tabularium's
  * Forum face); or a house's garden, its beds and paths (`Builder.beds`); or a known
  * building's wall or podium, in the blocks of its stone (`BLOCKS`, `Builder.blocks`); or a
- * court's paving in slabs (`Frame.paved`), its surface coordinates metres across and along.
+ * court's paving in slabs (`Frame.paved`), its surface coordinates metres across and along;
+ * or carved stone (`CARVED`).
  */
 export const SKIN = {
   none: 0,
@@ -54,6 +55,24 @@ export const SKIN = {
   courses: 6,
   blocks: 7,
   paving: 8,
+  carved: 9,
+}
+
+/**
+ * What is carved on a face of `SKIN.carved`: a shaft's flutes, met at an edge (the Doric's)
+ * or with a flat fillet between them, its surface coordinates how many flutes round and
+ * metres up, and how long the shaft is; or on an entablature, coordinates along it and up,
+ * and how high its face is: an architrave in three bands, the Doric's plain one with the
+ * pegs under each triglyph, the Doric frieze of triglyphs (both along in triglyphs), a frieze
+ * with a row of dentils over it.
+ */
+export const CARVED = {
+  flutes: 0,
+  edged: 1,
+  bands: 2,
+  pegs: 3,
+  triglyphs: 4,
+  dentils: 5,
 }
 
 /**
@@ -274,6 +293,8 @@ export class Builder {
   shade = STONE.stucco.shade
   /** The stone whose blocks the walls being built now show (`BLOCKS`); null for none. */
   blocks: number | null = null
+  /** Whether the columns being built are fluted (`Frame.column`). */
+  fluted = false
   private normal = f32(1 << 16)
   private colour = f32(1 << 16)
   /**

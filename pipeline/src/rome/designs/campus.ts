@@ -5,6 +5,14 @@ import type { Design } from '../designs.ts'
  * is superseded (the Largo Argentina, the Circus Flaminius, Bellona) the numbers are
  * Digital Augustan Rome's entries (DAR), which give the modern literature.
  */
+
+/**
+ * The market before the three temples of the Forum Holitorium, metres above the sea: one
+ * pavement ran before them and between them (Delbrück 1903, p. 23). Its height is not
+ * published: the made ground of the valley there (ground.ts), an inference.
+ */
+const HOLITORIUM = 15.2
+
 export const DESIGNS_CAMPUS: Record<string, Design> = {
   'theatrum-pompei': {
     model: 'theatre',
@@ -228,6 +236,12 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     at: [12.47989, 41.89238],
     size: [18.3, 42.4],
     bearing: 180,
+    // The Capitol's foot comes down to it as a slope.
+    ease: 20,
+    // The ground kept before it for the declaring of war, and its column.
+    approach: 12,
+    worn: [-14, 14, -8, 34],
+    pillar: [5, 15.2, 3],
     // Until its rebuilding of 33/32 BCE the temple of 296, of unknown form: the typical
     // mid-Republican temple (DEFAULT_TEMPLE) on part of the later podium.
     extent: [14, 24],
@@ -245,14 +259,16 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         extent: [18.3, 42.4],
         plan: 'peripteral',
         front: 6,
-        porch: 1,
+        flank: 11,
+        inner: 2,
         order: 'corinthian',
         column: 12,
         podium: 4.5,
+        pillar: [5, 6, 3],
       },
     ],
     guessed: true,
-    why: "Until its rebuilding, probably by Ap. Claudius Pulcher in 33 or 32 BCE, the temple Ap. Claudius Caecus vowed in 296, of which nothing is known: drawn as the typical mid-Republican temple (Vitruvius 4.7). The rebuilt temple: six columns across its front, a deep porch and columns round it on a high platform (DAR, Bellona Aedes), the podium 42.4 by 18.3 m (OpenStreetMap, way 998844739), facing south beside Apollo. The order is taken as Apollo's.",
+    why: "Until its rebuilding, probably by Ap. Claudius Pulcher in 33 or 32 BCE, the temple Ap. Claudius Caecus vowed in 296, of which nothing is known: drawn as the typical mid-Republican temple (Vitruvius 4.7). The rebuilt temple: six columns across its front, a deep porch and columns round it on a high platform (DAR, Bellona Aedes), eleven down each side, which spaces them as the front's are (nine and eleven are both given), the podium 42.4 by 18.3 m (OpenStreetMap, way 998844739), facing south beside Apollo. The order is taken as Apollo's. The small column before it is the Columna Bellica, over which the fetials threw a spear to declare war; a round footing traced on the paving there is taken for it (DAR, after La Rocca): its look and its height are guessed.",
   },
   'area-sacra-largo-argentina': {
     model: 'porticus',
@@ -391,46 +407,69 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'aedes-iani-foro-holitorio': {
     model: 'temple',
-    size: [15, 26],
+    // The northern temple of the three, its columns' front in line with theirs.
+    at: [12.4798767, 41.8912166],
+    size: [14.4, 31.8],
     bearing: 70,
+    level: HOLITORIUM,
+    // Down gently from the theatre's ground beside it, with no wall between them.
+    ease: 24,
     plan: 'sine-postico',
     front: 6,
-    flank: 9,
-    porch: 3,
+    flank: 11,
+    inner: 2,
     order: 'ionic',
-    column: 6.5,
+    column: 7.4,
+    diameter: 0.7,
+    fluted: false,
     podium: 2.5,
     stairs: 'front',
-    why: 'Ionic, six columns across its front and down its sides, none behind, a triple row across the front (Sovrintendenza), of peperino on a travertine-faced podium, as rebuilt early in the 1st century BCE, the columns 0.70 m in diameter (Platner & Ashby, Aedes Iani, pp. 277–278), about 26 by 15 m on a podium with frontal steps; the three temples under S. Nicola in Carcere face the Forum Holitorium to the east, at about 70° (OpenStreetMap, way 123530979).',
+    flight: 4.8,
+    block: [5.1, 1.9],
+    why: 'Ionic, six columns across its front in three rows and a row down each side, none behind (Sovrintendenza), its back wall running right across the platform (Delbrück 1903, p. 15); of peperino on a travertine-faced podium, as rebuilt early in the 1st century BCE. Its columns are 0.70 m thick (Platner & Ashby, Aedes Iani, pp. 277–278) and "ca. 10.5 Durchmesser hoch" (Delbrück, p. 14), so about 7.4 m, their shafts smooth where they can be seen (p. 13). Its plan, 14.4 by 31.8 m with its steps in two flights and about 1 m from its neighbour, is Middleton\'s restored one (1892, 2, fig. 83), scaled to half a metre; the podium is drawn as high as the other two\'s. The three temples under S. Nicola in Carcere face the Forum Holitorium to the east, at about 70° (OpenStreetMap, way 123530979).',
   },
   'aedes-spei-foro-holitorio': {
     model: 'temple',
-    // The southern temple of the three.
-    size: [11, 25],
+    // The southern temple of the three, its columns' front in line with theirs.
+    at: [12.4800177, 41.8909827],
+    size: [11.3, 26.1],
     bearing: 70,
+    level: HOLITORIUM,
     plan: 'peripteral',
     front: 6,
-    flank: 11,
+    flank: 13,
+    inner: 2,
     order: 'doric',
-    column: 6,
-    podium: 2,
+    column: 4.4,
+    diameter: 0.625,
+    fluted: false,
+    podium: 2.53,
+    entablature: 1.28,
+    plainFrieze: true,
     stairs: 'front',
-    why: 'The southern and smallest of the three, Doric, six columns across, of stuccoed travertine, "five of its columns" surviving (Sovrintendenza; Platner & Ashby, Juno Sospita, p. 291, who took it for Juno), six by eleven, about 25 by 11 m (a figure the guides repeat, unsourced). Spes\'s, as Coarelli, Crozzoli Aite and the Sovrintendenza have it; burnt in 31 BCE (Dio 50.10.3) and repaired under Augustus.',
+    flight: 3.7,
+    why: "The southern and smallest of the three, Doric, six columns across, of stuccoed travertine (Sovrintendenza). From Delbrück's measured section (1903, pl. II C): the podium 2.53 m high, the columns 0.625 m thick, the entablature 1.28 m; the columns \"etwa 7 Durchmesser hoch\" (p. 22), so about 4.4 m, with smooth shafts; the frieze plain as it survives (p. 23), though a Renaissance drawing gives it triglyphs and carved metopes (p. 7). Its plan, 11.3 by 26.1 m with one broad flight and about 0.9 m from its neighbour, is Middleton's restored one (1892, 2, fig. 83), scaled to half a metre. Spes's, as Coarelli, Crozzoli Aite and the Sovrintendenza have it; burnt in 31 BCE (Dio 50.10.3) and repaired under Augustus.",
   },
   'aedes-iunonis-sospitae': {
     model: 'temple',
     // The middle temple of the three.
-    size: [15, 30],
+    size: [14, 31.7],
     bearing: 70,
+    level: HOLITORIUM,
+    // The market before the three, trodden and paved.
+    worn: [-26, 23, -22, 34],
     plan: 'peripteral',
     front: 6,
     flank: 11,
-    porch: 3,
+    inner: 2,
     order: 'ionic',
     column: 8.7,
-    podium: 3.3,
+    diameter: 0.9,
+    podium: 2.5,
     stairs: 'front',
-    why: 'The central and largest of the three under S. Nicola in Carcere, "m. 30 x 15 … esastilo, periptero, di ordine ionico, con triplice fila di colonne sulla fronte, duplice sul lato posteriore" (Sovrintendenza, Templi repubblicani di San Nicola in Carcere), its travertine columns 8.70 m high, a flight of 12–13 steps (Platner & Ashby, Aedes Spei, p. 493, who took it for Spes). Juno Sospita\'s, as Coarelli, Crozzoli Aite and the Sovrintendenza have it; its standing remains are of a rebuilding early in the 1st century BCE.',
+    flight: 4.7,
+    block: [4.9, 1.95],
+    why: 'The central and largest of the three under S. Nicola in Carcere, "m. 30 x 15 … esastilo, periptero, di ordine ionico, con triplice fila di colonne sulla fronte" (Sovrintendenza, Templi repubblicani di San Nicola in Carcere), its columns 8.70 m high and 0.90 thick (Platner & Ashby, Aedes Spei, p. 493, who took it for Spes). Delbrück (1903, pp. 20–21) restores six by eleven, 2.53 m from axis to axis, two inner rows of a pair each side before the cella with the way to its door open, and thirteen steps up about 2.5 m, parted by a great block up to the tenth; his spacing gives the length. Its width, 14 m, is that of Middleton\'s restored plan (1892, 2, fig. 83). The Sovrintendenza gives it two rows of columns behind; one is drawn, as on both plans. Juno Sospita\'s, as Coarelli, Crozzoli Aite and the Sovrintendenza have it; its standing remains are of a rebuilding early in the 1st century BCE.',
   },
   'aedes-pietatis-foro-holitorio': {
     model: 'temple',

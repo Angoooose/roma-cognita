@@ -1751,6 +1751,82 @@ function pavingPaint(across: F, along: F) {
     .mul(float(1).sub(joint.mul(close).mul(0.14)))
 }
 
+/** A shaft's flutes shown (`pxOf` its flutes), fading out as they get too fine to draw. */
+const flutesShown = (round: F) => float(1).sub(smoothstep(0.3, 0.75, fwidth(round)))
+/** Within a shaft's length, clear of the plain bands at its foot and head. */
+const flutedAt = (up: F, tall: F, px: F) => band(up, 0.12, tall.sub(0.1), px.max(0.01))
+
+/**
+ * Carved stone (`SKIN.carved`), painted as it would shade: the flutes of a shaft, darkest
+ * in their hollows (their curve is `fluteRelief`'s); the bands of an architrave; the
+ * Doric's triglyphs, with the pegs under them; and dentils. Each comes to its own mean
+ * from afar.
+ */
+function carvedPaint(kind: F, along: F, up: F, tall: F) {
+  const px = max(fwidth(up), 0.004)
+  const shown = float(1).sub(smoothstep(0.05, 0.16, px))
+  // Flutes: `along` counts them.
+  const f = fract(along).sub(0.5).abs().mul(2)
+  const edge = select(kind.lessThan(0.5), float(0.8), float(1))
+  const hollow = float(1).sub(f.div(edge).clamp(0, 1).pow(2))
+  const flutes = mix(
+    float(0.93),
+    float(1).sub(hollow.mul(0.2)).add(0.03),
+    flutesShown(along).mul(flutedAt(up, tall, px)),
+  )
+  const at = up.div(tall)
+  const p = px.div(tall)
+  const line = (h: number, w: number) => band(at, h - w, h, p)
+  // Three bands, each a little out over the one below, and a moulding on top.
+  const bands = float(1)
+    .sub(line(0.27, 0.05).mul(0.2))
+    .sub(line(0.56, 0.05).mul(0.2))
+    .sub(line(0.87, 0.06).mul(0.24))
+  // Triglyphs: `along` is whole at the middle of each.
+  const ax = fwidth(along).max(0.002)
+  const t = fract(along.add(0.5)).sub(0.5).abs()
+  const on = float(1).sub(smoothstep(float(0.2).sub(ax), float(0.2).add(ax), t))
+  const grooves = band(t, 0.045, 0.085, ax).add(band(t, 0.17, 0.22, ax))
+  const below = float(1).sub(smoothstep(float(0.86).sub(p), float(0.86).add(p), at))
+  const triglyphs = float(1)
+    .sub(float(1).sub(on).mul(0.1).mul(below))
+    .sub(grooves.mul(on).mul(below).mul(0.36))
+    .sub(line(0.88, 0.04).mul(0.18))
+  // The ledge along the architrave's top, and under each triglyph a strip and its pegs.
+  const drops = step(0.42, fract(t.div(0.2).mul(3)))
+  const pegs = float(1)
+    .sub(line(0.86, 0.05).mul(0.24))
+    .sub(band(at, 0.7, 0.81, p).mul(on).mul(drops).mul(0.26))
+  // Dentils on the upper part of the frieze, two parts wide to one apart.
+  const pitch = tall.mul(0.36)
+  const d = fract(along.div(pitch))
+  const dx = fwidth(along).div(pitch)
+  const gap = band(d, 0.64, 1, dx)
+  const dentils = float(1)
+    .sub(
+      band(at, 0.68, 0.96, p)
+        .mul(mix(float(0.36), gap, float(1).sub(smoothstep(0.3, 0.8, dx))))
+        .mul(0.45),
+    )
+    .sub(line(0.67, 0.05).mul(0.2))
+  const course = select(
+    kind.lessThan(2.5),
+    bands,
+    select(kind.lessThan(3.5), pegs, select(kind.lessThan(4.5), triglyphs, dentils)),
+  )
+  return select(kind.lessThan(1.5), flutes, mix(float(0.95), course, shown))
+}
+
+/** A shaft's normal in the camera's space, turned across each of its flutes. */
+function fluteRelief(kind: F, along: F, up: F, tall: F): V3 {
+  const f = fract(along).sub(0.5).mul(2)
+  const edge = select(kind.lessThan(0.5), float(0.8), float(1))
+  const tilt = select(f.abs().lessThan(edge), f.div(edge), float(0))
+  const way = gradientOf(along)
+  const shown = flutesShown(along).mul(flutedAt(up, tall, fwidth(up)))
+  return normalView.sub(way.normalize().mul(tilt.mul(shown).mul(0.75))).normalize()
+}
+
 /** A garden's earth, its low hedges, its plants light and dark, and its paths. */
 const BED = {
   earth: new THREE.Color('#86704E'),
@@ -2165,9 +2241,13 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
       surface.greaterThan(6.5),
       vec3(
         select(
-          surface.greaterThan(7.5),
-          pavingPaint(skin.y, skin.z),
-          blocksPaint(surface, kind, built),
+          surface.greaterThan(8.5),
+          carvedPaint(kind, skin.y, skin.z, skin.w),
+          select(
+            surface.greaterThan(7.5),
+            pavingPaint(skin.y, skin.z),
+            blocksPaint(surface, kind, built),
+          ),
         ),
       ),
       vec3(coursesPaint(ground.add(built))),
@@ -2193,7 +2273,11 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   mat.normalNode = select(
     surface.greaterThan(2.5).and(surface.lessThan(3.5)),
     roofRelief(skin.y),
-    normalView,
+    select(
+      surface.greaterThan(8.5).and(kind.lessThan(1.5)),
+      fluteRelief(kind, skin.y, skin.z, skin.w),
+      normalView,
+    ),
   )
   // The relief under the city, washed over it at half strength, so the hills read
   // from above while the buildings keep their own colour and their real shadows

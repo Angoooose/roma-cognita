@@ -156,16 +156,39 @@ export const RIDGES: Ridge[] = [
       "Between the Forum Boarium (above) and the Forum's square at 13.5 m (SITAR 17854, 17890): an open valley between the two (DAR, Velabrum, after Ammerman)",
   },
   {
-    what: 'the Forum Holitorium, north from the Forum Boarium under the Capitol: the terrain stands 22–27 m, modern buildings',
+    what: 'the Forum Holitorium, north from the Forum Boarium under the Capitol, to its three temples: the terrain stands 22–27 m, modern buildings',
     line: [
       [12.48048, 41.89051],
-      [12.47944, 41.89204],
+      [12.480189, 41.890938],
     ],
-    level: [12, 20],
+    level: [12, 15.2],
     flat: 40,
     rise: 0.3,
     source:
       'Inferred from the Forum Boarium beside it, and eased up to the terrain of the Circus Flaminius, where no level is published',
+  },
+  {
+    what: 'the Forum Holitorium before its three temples, which stood on one pavement',
+    line: [
+      [12.480189, 41.890938],
+      [12.479908, 41.891352],
+    ],
+    level: [15.2, 15.2],
+    flat: 40,
+    rise: 0.3,
+    source:
+      'The paving between them lay "im selben Niveau" (Delbrück 1903, Die drei Tempel am Forum Holitorium, p. 23); the height is inferred, as above',
+  },
+  {
+    what: 'the Forum Holitorium, north from its temples to the Circus Flaminius',
+    line: [
+      [12.479908, 41.891352],
+      [12.47944, 41.89204],
+    ],
+    level: [15.2, 20],
+    flat: 40,
+    rise: 0.3,
+    source: 'Inferred, as above',
   },
   {
     what: 'the saddle between the Capitol and the Quirinal, along the Servian Wall by the Porta Fontinalis, before Trajan cut it away: the terrain there stands 33–36 m, the smoothed Vittoriano and the Capitol’s modern north slope',

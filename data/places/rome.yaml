@@ -504,16 +504,15 @@
   to: after 27 BCE
   condition:
     - { value: standing, from: before 133 BCE, to: 43 BCE }
-    - { value: under construction, from: 42 BCE, to: 42 BCE, kept: footings }
-    - { value: standing, from: 41 BCE, to: after 27 BCE }
+    - { value: under construction, from: 42 BCE, to: 30 BCE, kept: footings }
+    - { value: standing, from: 29 BCE, to: after 27 BCE }
   prominence: 5
   form:
     - part: base
       known: >-
         A few blocks of its platform survive, of tufa blocks.
       guessed: >-
-        Its size, height and terrace. Drawn with front stairs; one reconstruction
-        puts the way up on the west.
+        Its size, height and terrace. Drawn with the way up on the west, as one reconstruction has it.
       to: 43 BCE
       sources:
         - source: platner-ashby
@@ -555,7 +554,7 @@
       to: 43 BCE
     - part: walls
       guessed: >-
-        Drawn as one inner room; one reconstruction gives three.
+        Drawn as three inner rooms, as one reconstruction has them.
       to: 43 BCE
       sources:
         - source: digitales-forum-romanum
@@ -594,8 +593,7 @@
           supports: [guessed]
     - part: columns
       guessed: >-
-        Six Ionic across the front and more at the sides, after the much later
-        temple still standing. Their height.
+        Six Ionic across the front, two more at each side and half-columns along the walls, after the much later temple still standing. Their height.
       from: 42 BCE
       sources:
         - source: digitales-forum-romanum
@@ -610,6 +608,12 @@
           url: https://www.digitalaugustanrome.org/records/saturnus-aedes/
           quote: >-
             the surviving superstructure dates to this later period.
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Saturntempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+          quote: >-
+            hochaufragenden Säulen ionischer Ordnung und vorgeblendeten Halbsäulen an den Seitenwänden der Cella
           supports: [guessed]
     - part: capitals
       guessed: >-
@@ -683,6 +687,18 @@
       quote: >-
         must have begun in the late 40s B.C.
       supports: [condition]
+    - source: gorski-packer-2015
+      locator: 'p. 228'
+      url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+      quote: >-
+        The project was thus finally completed in the early 20s BCE
+      supports: [condition]
+    - source: digitales-forum-romanum
+      locator: 'Saturntempel'
+      url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+      quote: >-
+        nach 42 v.Chr. bis kurz nach 31 v.Chr. Errichtung eines Neubaus
+      supports: [condition]
     - source: macrobius-sat
       locator: '1.8.4'
       url: https://archive.org/details/macrobivs00macrgoog
@@ -698,9 +714,10 @@
     in it (P&A, p. 464), so only the footings are kept and the podium rises new.
     The eight columns standing now are from a late-antique restoration, and the
     outline is the podium.
-    Plancus's rebuilding is dated only to its start, 42 BCE (Digital Augustan Rome: it
-    "must have begun in the late 40s"), so the map shows that one year as building, as
-    it does for other works no source dates to their end.
+    Plancus's rebuilding began in 42 BCE. He was away in the East for much of the next
+    ten years, and his temple was finished "in the early 20s" (Gorski & Packer 2015, p.
+    228) or "bis kurz nach 31" (Digitales Forum Romanum), so the map shows it as building
+    until 30.
     The point is the podium's centre.
     Macrobius, about 400 CE, tells of Tritons with trumpets on the temple's gable (P&A,
     p. 464, has them "with horses", which his Latin does not). He may have seen those
@@ -765,21 +782,35 @@
             wahrscheinlich wurde die gesamte Tempelfassade auch in den
             Höhenproportionen sowie im architektonischen Stil modernisiert.
           supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 293'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            without any surviving fragments, their order is uncertain
+          supports: [guessed]
     - part: walls
       guessed: >-
         Drawn with three inner rooms, as the first temple had. Their height and
         make.
       to: 118 BCE
     - part: roof
+      known: >-
+        Of wood, with painted terracotta along its edges and terracotta statues.
       guessed: >-
-        Its shape and its tiles.
+        Its shape. The terracottas are not drawn.
       to: 118 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 293'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            The wooden roof was also enriched with the fine terracotta architectural revetments and statues typical of the period
+          supports: [known]
     - part: base
       known: >-
-        A much higher platform, with a speakers’ platform in front, two narrow side
-        stairs, and steps up to the porch.
+        A much higher platform, with a speakers’ platform in front, two narrow side stairs, and steps up to the porch.
       guessed: >-
-        Its exact height and size.
+        Its height and size, drawn 27 by 40 m after a tentative plan. In 58 BCE Clodius tore out its steps; when they were put back is not known.
       from: 117 BCE
       sources:
         - source: digitales-forum-romanum
@@ -805,12 +836,17 @@
             of Metellus. Leading from this platform to the ground were two narrow
             staircases, at the ends and not in front.
           supports: [known]
+        - source: cicero-sest
+          locator: '34'
+          url: https://www.thelatinlibrary.com/cicero/sestio.shtml
+          quote: >-
+            gradus eiusdem templi tollebantur
+          supports: [guessed]
     - part: columns
       known: >-
-        Eight across the front, with more along the sides. By 70 BCE they were
-        coated white.
+        Eight across the front, with more along the sides, between 1.03 and 1.17 m thick. By 70 BCE they were coated white.
       guessed: >-
-        Eleven down each side, their height, and whether any stood at the back.
+        Nine down each side, their height, and whether any stood at the back.
       from: 117 BCE
       sources:
         - source: digitales-forum-romanum
@@ -833,13 +869,38 @@
           quote: >-
             omnes illae columnae, quas dealbatas videtis
           supports: [known]
+        - source: gorski-packer-2015
+          locator: 'ch. 21, n. 3'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            The diameters of the earlier structure were between 1.03 m and 1.17 m
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'ch. 21, n. 2'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            The order of the republican Temple of Castor had been about the size of the Temple of Caesar
+          supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 293'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            The precise arrangement of the back of the building is not clear. Either the colonnade continued around the rear facade, or, ending at a pier projecting from the back wall of the cella, it left the rear facade blank
+          supports: [guessed]
     - part: capitals
       guessed: >-
-        Drawn Corinthian, like those of the later temple.
+        Drawn Corinthian. They may have been Ionic.
       from: 117 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 293'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            the order was either Corinthian or Ionic (both popular styles at the end of the second century BCE)
+          supports: [guessed]
     - part: walls
       known: >-
-        One large inner room, with columns set along its walls.
+        One large square inner room, 14.5 m across, with columns set along its walls.
       guessed: >-
         Their height and stonework.
       from: 117 BCE
@@ -850,6 +911,12 @@
           quote: >-
             An die Stelle der einst drei Cellae trat nun eine große Cella mit
             vorgestellten Säulen an den Wänden.
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 293'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            the square cella (14.50 m × 14.50 m), much smaller than its predecessor
           supports: [known]
     - part: roof
       guessed: >-
@@ -893,7 +960,8 @@
     by L. Caecilius Metellus. The remains, and so the outline, are of Tiberius'
     rebuilding (dedicated 6 CE) on the same site. The outline is the Augustan podium
     of 6 CE; the Metellan temple of 117 BCE that stood through the window was
-    six-sevenths its scale (Nielsen and Poulsen). Until 117 the archaic temple of
+    smaller (six-sevenths its scale, by Nielsen and Poulsen), and is drawn on Gorski's
+    tentative plan of it (Gorski & Packer 2015, fig. 18.4). Until 117 the archaic temple of
     484 stood, 27.5 by 37–40 m on a podium of cappellaccio 3–5 m high, three cellae
     behind a deep porch of three rows of four tufa columns (Nielsen and Poulsen, as
     the Parco archeologico del Colosseo summarises them).
@@ -1732,7 +1800,7 @@
           supports: [guessed]
     - part: walls
       guessed: >-
-        The raised middle and its windows, after the later building.
+        The raised middle and its windows, after the later building. Drawn plastered: the later one was marble, and none of Caesar’s walls survive.
       sources:
         - source: digitales-forum-romanum
           locator: 'Basilica Sempronia, Basilica Iulia'
@@ -1742,9 +1810,22 @@
             fünfschiffigen Grundriss schon besaß, aber noch in einem kleineren
             Format ausgeführt wurde
           supports: [guessed]
+        - source: huelsen-1909
+          locator: 'p. 70'
+          url: https://archive.org/download/roman-forum-the-its-history-and-its-monuments-huelsen-christian/Roman%20Forum%2C%20The%20-%20Its%20History%20and%20Its%20Monuments%20%28Huelsen%2C%20Christian%29_djvu.txt
+          quote: >-
+            nave was one story higher than over the side aisles and the vestibule
+          supports: [guessed]
     - part: roof
       guessed: >-
-        Its shape and its tiles, after the later building.
+        Flat terraces over the aisles and tiles over the middle, after the later building.
+      sources:
+        - source: huelsen-1909
+          locator: 'p. 69'
+          url: https://archive.org/download/roman-forum-the-its-history-and-its-monuments-huelsen-christian/Roman%20Forum%2C%20The%20-%20Its%20History%20and%20Its%20Monuments%20%28Huelsen%2C%20Christian%29_djvu.txt
+          quote: >-
+            aisles of the basilica had flat roofs with terraces
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Basilica Julia, pp. 78–79'
@@ -2157,9 +2238,9 @@
   form:
     - part: base
       known: >-
-        Its foundations survive under the later building: about 28 by 25 m.
+        Some of its foundations survive under the later building.
       guessed: >-
-        The height of its platform and its steps.
+        Its size, drawn 28 by 25 m. Another study makes it as narrow as the building that stands there. Its height and its steps.
       sources:
         - source: digitales-forum-romanum
           locator: 'Curia'
@@ -2168,10 +2249,16 @@
             Die Mauerstrukturen des tetrarchischen Curia-Neubaus ruhen auf den
             Fundamentmauern der caesarisch-augusteischen Curia, so dass deren
             Grundriss mit den Massen von ca. 28 x 25 m gesichert ist
-          supports: [known]
+          supports: [known, guessed]
+        - source: digital-augustan-rome
+          locator: 'Curia Iulia'
+          url: https://www.digitalaugustanrome.org/records/curia-iulia/
+          quote: >-
+            had the same orientation and dimensions as the Augustan Curia
+          supports: [guessed]
     - part: columns
       guessed: >-
-        Six across the front, from a coin. Some doubt it had them.
+        Four across the front, running out past the walls, from a coin. Some doubt it had them, and some think the coin shows another building.
       sources:
         - source: digitales-forum-romanum
           locator: 'Curia'
@@ -2179,6 +2266,18 @@
           quote: >-
             Unklar hingegen ist die vorgeblendete Säulenstellung, die auf der
             Münzprägung vor dem unteren Teil der Curia erscheint
+          supports: [guessed]
+        - source: mattingly-bmcre-1
+          locator: 'Augustus 631'
+          url: https://archive.org/download/coinsofromanempi00matt/coinsofromanempi00matt_djvu.txt
+          quote: >-
+            colonnade showing four columns
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Curia Iulia'
+          url: https://www.digitalaugustanrome.org/records/curia-iulia/
+          quote: >-
+            a colonnaded porch which extended beyond either end of the façade of the Augustan Curia
           supports: [guessed]
     - part: capitals
       guessed: >-
@@ -2236,7 +2335,7 @@
           supports: [known]
     - part: sculpture
       guessed: >-
-        A Victory on a globe at the roof’s peak, as on a coin.
+        A Victory on a globe at the roof’s peak and an armed figure at each corner, as on a coin. Their gilding. The small figure in the coin’s gable is not drawn.
       sources:
         - source: platner-ashby
           locator: 'Curia Iulia, p. 144'
@@ -2250,6 +2349,18 @@
           url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
           quote: >-
             Eine Victoriastatue ließ er im Inneren der Curia aufstellen
+          supports: [guessed]
+        - source: mattingly-bmcre-1
+          locator: 'Augustus 631'
+          url: https://archive.org/download/coinsofromanempi00matt/coinsofromanempi00matt_djvu.txt
+          quote: >-
+            Uncertain figure in pediment. On the apex of the pediment stands Victory on a globe
+          supports: [guessed]
+        - source: mattingly-bmcre-1
+          locator: 'Augustus 631'
+          url: https://archive.org/download/coinsofromanempi00matt/coinsofromanempi00matt_djvu.txt
+          quote: >-
+            at the angles stand figures of warriors
           supports: [guessed]
   sources:
     - source: platner-ashby
@@ -2473,7 +2584,7 @@
   form:
     - part: base
       guessed: >-
-        All of it. Older walls were found under the later temple, but not its plan.
+        All of it, drawn 25 by 15 m. Older walls were found under the later temple, but not its plan.
       to: 122 BCE
       sources:
         - source: digitales-forum-romanum
@@ -2483,6 +2594,12 @@
             Zudem wurden Mauerreste im Fundamentbereich des späteren Tempels
             beobachtet, die durchaus einen größeren Bau schon aus dem 4. Jh.
             nahelegen könnten
+          supports: [guessed]
+        - source: huelsen-1909
+          locator: 'p. 94'
+          url: https://archive.org/download/roman-forum-the-its-history-and-its-monuments-huelsen-christian/Roman%20Forum%2C%20The%20-%20Its%20History%20and%20Its%20Monuments%20%28Huelsen%2C%20Christian%29_djvu.txt
+          quote: >-
+            it is possible that the old temple of Concord was a rectangular structure 49 ft. by 82 ft.
           supports: [guessed]
     - part: columns
       guessed: >-
@@ -2512,10 +2629,9 @@
       to: 122 BCE
     - part: base
       known: >-
-        Part of its foundations survives inside the later temple’s.
+        Parts of its foundations survive inside the later temple’s: a platform 40.8 by 30 m, at least 4 m high.
       guessed: >-
-        Its size and its long plan. An older study thought it was laid out like the
-        later temple.
+        Its exact height and its steps. An older study thought it was laid out like the later temple.
       from: 121 BCE
       sources:
         - source: digitales-forum-romanum
@@ -2546,10 +2662,17 @@
             they seem to show that the ground plan of the temple of Opimius was
             similar to that of Tiberius
           supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 171'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            it stood on a rectangular podium, 40.80 m × 30 m, at least 4 m high
+          supports: [known]
     - part: columns
+      known: >-
+        Of travertine under plaster, eight across the front and more down each side.
       guessed: >-
-        Eight across the front. Nothing above the foundations is left, so this
-        follows other temples of its time.
+        How many down each side, and their height. One study makes them 1.47 m thick, as drawn, and another base found is only 0.9 m.
       from: 121 BCE
       sources:
         - source: digitales-forum-romanum
@@ -2568,11 +2691,46 @@
             Vergleiche mit jeweils zeitgenössischen Bauten näherungsweise
             rekonstruiert werden
           supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 171'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            indicate that the facade of the porch was octastyle. The Corinthian columns continued around the sides of the cella
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 171'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            The travertine columns, assembled from drums, were faced with stucco
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'ch. 21, n. 2'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            With diameters of approximately 1.47 m
+          supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 171, n. 48'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            0.90 m in diameter
+          supports: [guessed]
     - part: capitals
+      known: >-
+        Corinthian.
       guessed: >-
-        Corinthian, by a general rule.
+        How they were carved.
       from: 121 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 171'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            The Corinthian columns continued around the sides of the cella
+          supports: [known]
     - part: walls
+      known: >-
+        A long room, twice as deep as the porch, of brown tufa blocks. Its back wall runs out to meet the side columns.
       guessed: >-
         Their height and their plaster.
       from: 121 BCE
@@ -2586,6 +2744,24 @@
             Vergleiche mit jeweils zeitgenössischen Bauten näherungsweise
             rekonstruiert werden
           supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 171'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            The cella was twice the length of the porch
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 171'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            terminating at extensions of the cella’s back wall
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 171'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            constructed of rectangular blocks of Gabine stone (brownish tufa)
+          supports: [known]
     - part: roof
       guessed: >-
         Its shape and its tiles.
@@ -9882,11 +10058,9 @@
   form:
     - part: base
       known: >-
-        A platform of concrete faced with travertine, about 26 by 15 m, with steps in
-        front.
+        A platform of concrete faced with travertine, about 26 by 15 m, with steps in front.
       guessed: >-
-        Its height, drawn 2.5 m. The remains are from a rebuilding soon after 100 BCE,
-        and that form is drawn throughout.
+        Its height, drawn as its neighbours’, and its two flights, after an old plan. The remains are from a rebuilding soon after 100 BCE, and that form is drawn throughout.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
@@ -9909,10 +10083,9 @@
           supports: [guessed]
     - part: columns
       known: >-
-        Six across the front in three rows, and a row down each side. Six still stand,
-        0.7 m thick.
+        Six across the front in three rows, the inner ones in pairs, and a row down each side. Six still stand, 0.7 m thick, their shafts smooth. They were ten and a half times as high as thick.
       guessed: >-
-        Their height, drawn 6.5 m. Some date the carving to Augustus.
+        How many stood down each side. Some date the carving to Augustus.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
@@ -9933,6 +10106,18 @@
             These remains have been dated to the Augustan period on the basis of their
             architectural decoration
           supports: [guessed]
+        - source: delbrueck-1903
+          locator: 'p. 14'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            Die Säulen sind ca. 10.5 Durchmesser hoch
+          supports: [known]
+        - source: delbrueck-1903
+          locator: 'p. 13'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            Ueber der Basis beginnt der glatte Schaft
+          supports: [known]
     - part: capitals
       known: >-
         Ionic, of grey volcanic stone.
@@ -9951,7 +10136,7 @@
           supports: [known]
     - part: walls
       known: >-
-        A closed back, with no columns behind it.
+        A closed back wall right across the platform, with no columns behind it.
       guessed: >-
         The room’s size and its door.
       sources:
@@ -9960,6 +10145,12 @@
           url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
           quote: >-
             ma non nel posteriore
+          supports: [known]
+        - source: delbrueck-1903
+          locator: 'p. 15'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            einer quer über die ganze Breite des Podiums von Norden nach Süden laufenden Wand, die nur die Rückwand des Tempels sein kann
           supports: [known]
     - part: roof
       guessed: >-
@@ -10013,9 +10204,10 @@
   prominence: 5
   form:
     - part: base
+      known: >-
+        A travertine platform with a band along its foot and its top.
       guessed: >-
-        Its size, drawn 25 by 11 m, and its height and steps. The remains are from a
-        rebuilding soon after 100 BCE, and that form is drawn throughout.
+        Its size, drawn 26 by 11 m with its steps after an old plan. Its height, 2.5 m, is read from a drawing. The remains are from a rebuilding soon after 100 BCE, and that form is drawn throughout.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
@@ -10029,11 +10221,17 @@
           quote: >-
             nel 212 a.C., all'inizio del I sec. a.C., in età augustea ed in età adrianea
           supports: [guessed]
+        - source: delbrueck-1903
+          locator: 'p. 22'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            sie ist aus Travertin, hat oben und unten je ein vortretendes Band aus einer schmalen Steinschicht
+          supports: [known]
     - part: columns
       known: >-
-        Six across the front and a row all round, of travertine under plaster.
+        Six across the front and a row all round, of travertine under plaster. They were about seven times as high as thick, with smooth shafts.
       guessed: >-
-        How many down each side, drawn as eleven. Their height.
+        How many down each side, drawn as thirteen after an old plan.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
@@ -10042,9 +10240,17 @@
             La cella per il culto era circondata da colonne, di cui sei sulla facciata
             (tempio esastilo periptero), in travertino stuccato
           supports: [known]
+        - source: delbrueck-1903
+          locator: 'p. 22'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            Die Säulen sind etwa 7 Durchmesser hoch, haben glatten
+          supports: [known]
     - part: capitals
       known: >-
-        Plain Doric ones.
+        Plain Doric ones, and a plain band of stone above.
+      guessed: >-
+        A Renaissance drawing shows carving on that band.
       sources:
         - source: digital-augustan-rome
           locator: 'Spes, Aedes (Forum Holitorium)'
@@ -10052,6 +10258,18 @@
           quote: >-
             a Doric hexastyle temple
           supports: [known]
+        - source: delbrueck-1903
+          locator: 'p. 23'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            anscheinend einer Platte; glatten Fries
+          supports: [known]
+        - source: delbrueck-1903
+          locator: 'p. 7'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            Der südliche Tempel hat Triglyphenfries mit sculpierten Metopen
+          supports: [guessed]
     - part: walls
       guessed: >-
         A closed room inside the columns, its size and its door.
@@ -10120,11 +10338,9 @@
   form:
     - part: base
       known: >-
-        A concrete platform, about 30 by 15 m, with a flight of twelve or thirteen
-        steps.
+        A concrete platform, about 30 by 15 m and 2.5 m high. A great block parted its thirteen steps into two flights.
       guessed: >-
-        Its height, drawn 3.3 m. The remains are from a rebuilding soon after 100 BCE,
-        and that form is drawn throughout.
+        What stood on the block: perhaps a rider, perhaps an altar. The remains are from a rebuilding soon after 100 BCE, and that form is drawn throughout.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
@@ -10144,12 +10360,29 @@
           quote: >-
             fase a cui si riferiscono i resti visibili
           supports: [guessed]
+        - source: delbrueck-1903
+          locator: 'p. 21'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            die Höhe, welche die Treppe erreichen muss, sind rund 2,50 m
+          supports: [known]
+        - source: delbrueck-1903
+          locator: 'p. 9'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            allora pure si scopri fra i gradini un gran masso di … per una statua equestre
+          supports: [known, guessed]
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            preceduto da scalinata con altare inserito al centro
+          supports: [guessed]
     - part: columns
       known: >-
-        Fluted travertine, 8.7 m high. Six across the front in three rows, two rows at
-        the back and one down each side.
+        8.7 m high, with twenty flutes. Six across the front and eleven down each side; inside the porch, two pairs on each side leave the way to the door open.
       guessed: >-
-        How many down each side, drawn as eleven.
+        Whether the back had one row or two. One is drawn.
       sources:
         - source: platner-ashby
           locator: 'Spes, aedes, p. 493'
@@ -10162,6 +10395,18 @@
           url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
           quote: >-
             con triplice fila di colonne sulla fronte, duplice sul lato posteriore
+          supports: [known, guessed]
+        - source: delbrueck-1903
+          locator: 'p. 21'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            Der Tempel hatte also 6:11 Säulen
+          supports: [known]
+        - source: delbrueck-1903
+          locator: 'p. 20'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
+          quote: >-
+            mit zwanzig Furchen
           supports: [known]
     - part: capitals
       known: >-
@@ -15271,9 +15516,9 @@
           supports: [guessed]
     - part: columns
       known: >-
-        Six across the front, and columns all round.
+        Six across the front, columns all round and a deep porch.
       guessed: >-
-        Their height.
+        Their height, and eleven down each side. Some count nine.
       from: 32 BCE
       sources:
         - source: digital-augustan-rome
@@ -15302,6 +15547,25 @@
       guessed: >-
         Its shape and its tiles.
       from: 32 BCE
+    - part: court
+      known: >-
+        A small column stood before the temple, where war was declared. A round footing
+        found there is thought to be its base.
+      guessed: >-
+        Its look and its height.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Bellona, Aedes'
+          url: https://www.digitalaugustanrome.org/records/bellona-aedes/
+          quote: >-
+            the footprint of a “roughly circular” monument was traced by La Rocca
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Bellona, Aedes'
+          url: https://www.digitalaugustanrome.org/records/bellona-aedes/
+          quote: >-
+            Literary sources associate this column with middle- and late-Republican … a ritual declaration of war, which took place before the Temple of Bellona
+          supports: [known]
   sources:
     - { source: livy, locator: '10.19.17' }
     - { source: platner-ashby, locator: 'Bellona, aedes, pp. 82–84' }

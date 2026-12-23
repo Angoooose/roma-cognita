@@ -221,6 +221,8 @@ interface Basilica {
   /** The arcade runs along the front only, plain walls round the rest. */
   arcade?: 'front'
   tabernae?: Tabernae
+  /** Flat terraces over its aisles, a parapet round them, in place of a roof of tiles. */
+  flatAisles?: boolean
   /** Clerestory windows in pairs, a pilaster between one pair and the next. */
   paired?: boolean
 }
@@ -620,7 +622,22 @@ const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) 
       [F.sub(-w / 2, 0, Math.PI / 2), l],
     ]
     for (const [Sd, len] of d.arcade === 'front' ? sides.slice(0, 1) : sides)
-      Sd.arcade(-len / 2, len / 2, 0, depth, P, d.storeys, d.bay, face, undefined, rising)
+      Sd.arcade(
+        -len / 2,
+        len / 2,
+        0,
+        depth,
+        P,
+        d.storeys,
+        d.bay,
+        face,
+        undefined,
+        rising,
+        0,
+        face,
+        true,
+        d.arcade !== 'front',
+      )
   }
   // The nave's clerestory, with its windows, over the aisles.
   const N = F.sub(0, mid)
@@ -642,7 +659,9 @@ const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) 
   const pitch = nl / nwin
   // Their sills clear of the aisles' tiles, where those meet the wall.
   const low = row ? 0.2 : 0.14
-  const tiles = P + hallH + 0.2 + ((Math.min(w, front - back) - nw) / 2 + 0.5) * low
+  const tiles = d.flatAisles
+    ? P + hallH + 0.6
+    : P + hallH + 0.2 + ((Math.min(w, front - back) - nw) / 2 + 0.5) * low
   const [sill, head] = [Math.max(eaves - 3.2, tiles + 0.35), eaves - 1.1]
   for (const t of [0, Math.PI]) {
     const L =
@@ -666,16 +685,49 @@ const basilica: Build<Design & Basilica & Building> = (F, d, w, l, face, shade) 
     }
     if (d.paired) L.box(nl / 2 - 0.3, nl / 2, 0, 0.16, sill - 1, eaves - 0.5, face)
   }
+  if (d.flatAisles) {
+    // Three more lights at each end, the middle one taller.
+    const [across, out] = along === 'u' ? [hv, hu] : [hu, hv]
+    for (const s of [-1, 1]) {
+      const L =
+        along === 'u'
+          ? N.sub(s * out, 0, (-s * Math.PI) / 2)
+          : N.sub(0, s * out, s > 0 ? 0 : Math.PI)
+      for (const k of [-1, 0, 1])
+        frame(L, k * across * 0.55, 1.9, sill, head + (k ? 0 : 0.4), face)
+    }
+  }
   cornice(N, [-hu, hu, -hv, hv], eaves, face)
   // The aisles' roof, a low hip of tiles over the whole, under the nave; then the
   // nave's gable over its timbers.
   const aisles = P + hallH + 0.2
   stage(S.roof, [aisles, aisles + (Math.min(w, front - back) / 2) * low + 0.6])
-  F.roof(-w / 2 - 0.5, w / 2 + 0.5, back - 0.5, front + 0.5, aisles, {
-    tiles: C.roofTemple,
-    pitch: low,
-    seed: 0.21,
-  })
+  if (d.flatAisles) {
+    F.box(-w / 2, w / 2, back, front, aisles - 0.2, aisles + 0.1, C.terrace)
+    // The parapet, a block over each pier of the arcades.
+    for (const [Sd, len] of [
+      [F.sub(0, front, Math.PI), w],
+      [F.sub(0, back, 0), w],
+      [F.sub(w / 2, mid, -Math.PI / 2), front - back],
+      [F.sub(-w / 2, mid, Math.PI / 2), front - back],
+    ] as [Frame, number][]) {
+      const n = Math.max(2, Math.round(len / d.bay))
+      Sd.box(-len / 2, len / 2, 0.15, 0.5, aisles, aisles + 0.95, face)
+      Sd.box(-len / 2, len / 2, 0.05, 0.6, aisles + 0.95, aisles + 1.12, face, face, true)
+      for (let k = 0; k <= n; k++) {
+        const u = Math.min(
+          Math.max(-len / 2 + (len * k) / n, -len / 2 + 0.45),
+          len / 2 - 0.45,
+        )
+        Sd.box(u - 0.45, u + 0.45, 0.05, 0.6, aisles, aisles + 0.95, face)
+      }
+    }
+  } else
+    F.roof(-w / 2 - 0.5, w / 2 + 0.5, back - 0.5, front + 0.5, aisles, {
+      tiles: C.roofTemple,
+      pitch: low,
+      seed: 0.21,
+    })
   const ridge = eaves + (along === 'u' ? hv + 0.4 : hu + 0.4) * 0.2
   stage(S.roof, [eaves, ridge + 1])
   N.roof(-hu - 0.5, hu + 0.5, -hv - 0.5, hv + 0.5, eaves, {
@@ -762,7 +814,19 @@ interface Curia {
   h: number
   podium: number
   /** A porch of columns across the front, if it had one. */
-  porch?: { columns: number; order: Order; depth: number }
+  porch?: {
+    columns: number
+    order: Order
+    depth: number
+    /** How far it runs out past the walls either side, metres. */
+    over?: number
+  }
+  /**
+   * The front the coins of 29–27 BCE give the Curia Julia: a panelled door, three tall
+   * windows close together over the colonnade, a heavy architrave across the top and an
+   * armed figure standing at each corner of the gable.
+   */
+  coin?: boolean
   /** A Victory on a globe at the apex of its pediment (the Curia Julia's, on the coins). */
   victory?: boolean
   /** Walls of squared tufa showing, on a tufa foot under a cornice, windows down its sides. */
@@ -779,19 +843,23 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
   const P = d.podium
   const stairs = Frame.flight(P)
   const front = l / 2 - stairs - (d.porch?.depth ?? 0)
+  // Half the porch's width.
+  const pw = w / 2 + (d.porch?.over ?? 0)
   base(F, S, st, [-w / 2, w / 2, -l / 2, front + (d.porch?.depth ?? 0)], P, () => {
     F.box(-w / 2, w / 2, -l / 2, front, -F.deep, P, face)
     F.steps(-w * 0.3, w * 0.3, front + (d.porch?.depth ?? 0), l / 2, 0, P, '+v', face)
-    if (d.porch) F.box(-w / 2, w / 2, front, front + d.porch.depth, -F.deep, P, face)
+    if (d.porch) F.box(-pw, pw, front - 0.01, front + d.porch.depth, -F.deep, P, face)
   })
   if (d.porch) {
-    const ph = d.h * 0.55
+    // A low colonnade, its flat top under the windows' sills.
+    const ph = d.h * 0.37
     stage(S.finish, [P, P + ph + 1])
     const D = Frame.diameter(ph, d.porch.order)
     const n = d.porch.columns
+    F.b.fluted = true
     for (let k = 0; k < n; k++)
       F.column(
-        -w / 2 + D + ((w - 2 * D) * k) / (n - 1),
+        -pw + D + ((pw - D) * 2 * k) / (n - 1),
         front + d.porch.depth - D,
         D,
         P,
@@ -799,13 +867,32 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
         d.porch.order,
         face,
       )
-    F.entablature(-w / 2, w / 2, front, front + d.porch.depth, P + ph, 1, face)
-    stage([S.finish[1] - 0.01, S.finish[1]])
-    F.roof(-w / 2, w / 2, front - 0.2, front + d.porch.depth + 0.2, P + ph + 1, {
-      along: 'u',
-      tiles: C.roofTemple,
-      pitch: 0.2,
-    })
+    F.b.fluted = false
+    const top = F.entablature(
+      -pw + D * 0.4,
+      pw - D * 0.4,
+      front,
+      front + d.porch.depth - D * 0.4,
+      P + ph,
+      1.5,
+      face,
+      0.5,
+      false,
+      {
+        order: d.porch.order,
+        u: [-pw + D, ((pw - D) * 2) / (n - 1)],
+        v: [front + d.porch.depth - D, d.porch.depth - D],
+      },
+    )
+    F.box(
+      -pw + 0.2,
+      pw - 0.2,
+      front,
+      front + d.porch.depth - 0.2,
+      top,
+      top + 0.12,
+      C.terrace,
+    )
   }
   // Its walls, a course at a time, with a bed on each; its roof over its timbers.
   const walls: Rect = [-w / 2, w / 2, -l / 2, front]
@@ -816,7 +903,7 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
   stage(S.walls, [P, P + d.h])
   const ridge = P + d.h + (w / 2 + 0.4) * (2 / 9)
   hall(F, -w / 2, w / 2, -l / 2, front, P, d.h, face, {
-    door: d.sealed ? 0 : 3.2,
+    door: d.sealed || d.coin ? 0 : 3.2,
     windows: d.ashlar && !d.sealed ? 4 : 0,
     along: 'v',
     roof: 'gable',
@@ -850,8 +937,28 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
       F.box(-2.4, 2.4, front, front + 0.45, P + 7, P + 7.7, face)
     }
   }
+  if (d.coin) {
+    F.door(0, front, 3.6, P, 5.8, face)
+    // Three lights side by side in the middle of the wall, divided by piers.
+    const [z0, z1] = [P + d.h * 0.52, P + d.h * 0.8]
+    for (const u of [-3.1, 0, 3.1]) frame(F.sub(0, front), u, 2.2, z0, z1, face)
+    // The architrave across its top, standing out past the walls, under a cornice.
+    const eaves = P + d.h
+    const band = (o: number, a: number, b: number) =>
+      F.box(-w / 2 - o, w / 2 + o, -l / 2 - o, front + o, a, b, face, face, true)
+    band(0.35, eaves - 2.2, eaves - 2)
+    band(0.25, eaves - 2, eaves - 0.55)
+    band(0.45, eaves - 0.55, eaves - 0.35)
+    band(0.75, eaves - 0.35, eaves)
+    stage(S.finish)
+    for (const s of [-1, 1]) {
+      const u = s * (w / 2 - 0.3)
+      F.box(u - 0.7, u + 0.7, front - 0.9, front + 0.5, eaves - 0.2, eaves + 0.9, face)
+      spearman(F, u, front - 0.2, eaves + 0.9, 3.2, PART.gilt, s < 0)
+    }
+  }
   // Three tall windows over the doors.
-  for (const u of d.sealed ? [] : [-w * 0.26, 0, w * 0.26])
+  for (const u of d.sealed || d.coin ? [] : [-w * 0.26, 0, w * 0.26])
     F.quad(
       [u - 1.1, front + 0.04, P + d.h * 0.62],
       [u + 1.1, front + 0.04, P + d.h * 0.62],
@@ -2251,7 +2358,8 @@ const theatre: Build<Design & Theatre & Building> = (F, d, w, l, face, shade) =>
   site(
     S,
     {
-      ground: [-R - 2, R + 2, -R - 2, v1 + 2],
+      ground: [-R - 2, R + 2, 0, v1 + 2],
+      groundArc: [0, 0, R + 2, a0, a1],
       // Under the outer arcade, the ring of radial walls and the seats' inner edge;
       // under the stage building.
       footings: [[-sw, sw, v0, v1]],
