@@ -1,0 +1,185 @@
+import { LAID_TO_M, OWN_FROM_M } from '../rome/lift.ts'
+import { gridErrors, gridIndex } from './adaptive.ts'
+
+/**
+ * Works out each tile's mesh (adaptive.ts), off the main thread: how far every vertex of
+ * its grid would be missed, once, and the index for a limit on that each time the view
+ * comes to need another.
+ */
+
+/** The grid the plate's fields and the smoothed ground under Rome are on (PlanLayer). */
+export interface PlateFrame {
+  /** Its north-west corner, plane metres, a texel's side, and its texels. */
+  x0: number
+  y1: number
+  texel: number
+  width: number
+  height: number
+  /** What a full byte of the reach stands for, metres. */
+  reachClamp: number
+}
+
+export type MeshJob =
+  | { do: 'plate'; plate: PlateFrame }
+  | {
+      do: 'tile'
+      key: string
+      x0: number
+      y0: number
+      side: number
+      /** The tile's own heights, metres, `texels` a side, its edges on their centres. */
+      heights: Float32Array
+      texels: number
+      /** The grid's vertices a side. */
+      size: number
+      /** Whether some of it lies on the smoothed ground under Rome. */
+      laid: boolean
+    }
+  | { do: 'mesh'; key: string; limit: number; ground: Ground; id: number }
+  | { do: 'drop'; key: string }
+
+/** Whether the ground is the terrain's own, the model's smoothed, or somewhere between. */
+export type Ground = 'own' | 'laid' | 'between'
+
+export interface MeshResult {
+  key: string
+  id: number
+  /** Null where it could not be worked out: the plate would not load. */
+  index: Uint16Array | Uint32Array | null
+}
+
+interface Plate extends PlateFrame {
+  /** The smoothed ground's heights, centimetres, and the reach's bytes. */
+  ground: Uint16Array
+  reach: Uint8Array
+}
+
+let plate: Promise<Plate | null> = Promise.resolve(null)
+const tiles = new Map<
+  string,
+  { size: number; own: Float32Array; laid: Float32Array | null; whole: boolean }
+>()
+
+/** An image's bytes as stored, its colour kept where it is see-through, as a 2D canvas would not. */
+async function bytesOf(url: string) {
+  const res = await fetch(url)
+  if (!res.ok) return null
+  const bitmap = await createImageBitmap(await res.blob(), {
+    colorSpaceConversion: 'none',
+    premultiplyAlpha: 'none',
+  })
+  const { width, height } = bitmap
+  const gl = new OffscreenCanvas(1, 1).getContext('webgl2')
+  if (!gl) return null
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, bitmap)
+  gl.bindFramebuffer(gl.FRAMEBUFFER, gl.createFramebuffer())
+  gl.framebufferTexture2D(
+    gl.FRAMEBUFFER,
+    gl.COLOR_ATTACHMENT0,
+    gl.TEXTURE_2D,
+    gl.getParameter(gl.TEXTURE_BINDING_2D),
+    0,
+  )
+  const px = new Uint8Array(width * height * 4)
+  gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, px)
+  const ok = gl.getError() === gl.NO_ERROR
+  gl.getExtension('WEBGL_lose_context')?.loseContext()
+  return ok ? px : null
+}
+
+async function loadPlate(frame: PlateFrame): Promise<Plate | null> {
+  const n = frame.width * frame.height
+  const g = await bytesOf('/rome/ground.png')
+  if (g?.length !== n * 4) return null
+  const ground = new Uint16Array(n)
+  for (let i = 0; i < n; i++) ground[i] = g[i * 4] * 256 + g[i * 4 + 1]
+  const p = await bytesOf('/rome/plate-1.png')
+  if (p?.length !== n * 4) return null
+  const reach = new Uint8Array(n)
+  for (let i = 0; i < n; i++) reach[i] = p[i * 4 + 2]
+  return { ...frame, ground, reach }
+}
+
+/** A field of the plate's at a point, as the GPU's own sampler takes it. */
+function sample(field: ArrayLike<number>, p: PlateFrame, x: number, y: number) {
+  const fx = Math.min(p.width - 1, Math.max(0, (x - p.x0) / p.texel - 0.5))
+  const fy = Math.min(p.height - 1, Math.max(0, (p.y1 - y) / p.texel - 0.5))
+  const i = Math.min(p.width - 2, Math.floor(fx))
+  const j = Math.min(p.height - 2, Math.floor(fy))
+  const [u, v] = [fx - i, fy - j]
+  const k = j * p.width + i
+  return (
+    (field[k] * (1 - u) + field[k + 1] * u) * (1 - v) +
+    (field[k + p.width] * (1 - u) + field[k + p.width + 1] * u) * v
+  )
+}
+
+async function addTile(job: MeshJob & { do: 'tile' }) {
+  const { size, texels, heights } = job
+  const own = new Float32Array(size * size)
+  const per = (texels - 1) / (size - 1)
+  for (let r = 0; r < size; r++)
+    for (let c = 0; c < size; c++) {
+      const [x, y] = [c * per, r * per]
+      const i = Math.min(texels - 2, Math.floor(x))
+      const j = Math.min(texels - 2, Math.floor(y))
+      const [u, v] = [x - i, y - j]
+      const k = j * texels + i
+      own[r * size + c] =
+        (heights[k] * (1 - u) + heights[k + 1] * u) * (1 - v) +
+        (heights[k + texels] * (1 - u) + heights[k + texels + 1] * u) * v
+    }
+  const p = job.laid ? await plate : null
+  let laid: Float32Array | null = null
+  if (p) {
+    laid = new Float32Array(size * size)
+    for (let r = 0; r < size; r++)
+      for (let c = 0; c < size; c++) {
+        const k = r * size + c
+        const x = job.x0 + (c / (size - 1)) * job.side
+        const y = job.y0 + (r / (size - 1)) * job.side
+        // As the shader lays it (rome/shading.ts `groundLift`, terrain/material.ts).
+        const reach = ((sample(p.reach, p, x, y) - 128) / 127) * p.reachClamp
+        const t = Math.min(1, Math.max(0, (reach - LAID_TO_M) / (OWN_FROM_M - LAID_TO_M)))
+        const weight = 1 - t * t * (3 - 2 * t)
+        const under = sample(p.ground, p, x, y) / 100 - 1
+        laid[k] = own[k] * (1 - weight) + under * weight
+      }
+  }
+  tiles.set(job.key, {
+    size,
+    own: gridErrors(own, size),
+    laid: laid && gridErrors(laid, size),
+    whole: !job.laid || !!laid,
+  })
+}
+
+function meshOf(job: MeshJob & { do: 'mesh' }) {
+  const t = tiles.get(job.key)
+  if (!t?.whole) return null
+  if (job.ground === 'own' || !t.laid) return gridIndex(t.own, t.size, job.limit)
+  if (job.ground === 'laid') return gridIndex(t.laid, t.size, job.limit)
+  // Between the two its errors are between theirs.
+  const most = t.own.map((e, i) => Math.max(e, t.laid![i]))
+  return gridIndex(most, t.size, job.limit)
+}
+
+// One at a time, in the order they came.
+let turn: Promise<void> = Promise.resolve()
+self.onmessage = (e: MessageEvent<MeshJob>) => {
+  const job = e.data
+  if (job.do === 'plate') {
+    plate = loadPlate(job.plate).catch(() => null)
+    return
+  }
+  turn = turn.then(async () => {
+    if (job.do === 'tile') await addTile(job)
+    else if (job.do === 'drop') tiles.delete(job.key)
+    else {
+      const index = meshOf(job)
+      const result: MeshResult = { key: job.key, id: job.id, index }
+      self.postMessage(result, { transfer: index ? [index.buffer] : [] })
+    }
+  })
+}

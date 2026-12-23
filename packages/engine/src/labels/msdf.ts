@@ -75,6 +75,18 @@ export async function loadFont(
 
 /** Advance of `text` in atlas pixels, with `tracking` em between letters. */
 export function advanceOf(f: FontData, text: string, tracking = 0) {
+  let known = advances.get(f)
+  if (!known) advances.set(f, (known = new Map()))
+  const key = `${tracking},${text}`
+  let w = known.get(key)
+  if (w === undefined) known.set(key, (w = measure(f, text, tracking)))
+  return w
+}
+
+/** What `advanceOf` has measured, by tracking and text. */
+const advances = new WeakMap<FontData, Map<string, number>>()
+
+function measure(f: FontData, text: string, tracking: number) {
   const cps = [...text].map((c) => c.codePointAt(0)!)
   let w = 0
   for (let i = 0; i < cps.length; i++) {

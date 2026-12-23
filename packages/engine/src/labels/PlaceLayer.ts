@@ -270,6 +270,15 @@ export class PlaceLayer {
   /** Places everything again: its anchors have changed (a year's buildings are shaded). */
   invalidate() {
     this.last.year = NaN
+    this.anchors.clear()
+  }
+
+  /** Each place's anchor in the year last placed: it is the same from every view. */
+  private anchors = new Map<string, Anchor>()
+  private anchored(p: PlaceRecord) {
+    let a = this.anchors.get(p.id)
+    if (!a) this.anchors.set(p.id, (a = this.anchorOf(p)))
+    return a
   }
 
   /** A place's anchor in the world, as the shader lifts it (`screenAnchored`). */
@@ -330,6 +339,7 @@ export class PlaceLayer {
       w !== l.w ||
       h !== l.h
     ) {
+      if (year !== l.year) this.anchors.clear()
       Object.assign(l, { mpp, pitch, heading, w, h, year })
       this.place(camera, w, h, mpp, year, obstacles())
     }
@@ -484,7 +494,7 @@ export class PlaceLayer {
       out.push({
         key: p.id,
         place: p,
-        anchor: this.anchorOf(p),
+        anchor: this.anchored(p),
         seat,
         tier,
         // Seats rank with the provincial capitals: they are the only mark those

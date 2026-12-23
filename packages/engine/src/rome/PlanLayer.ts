@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu'
 import { planTextures, planUniforms } from './shading.ts'
 import { fieldUniforms, GROUND } from './fields.ts'
 import type { Evidence } from './evidence.ts'
+import type { PlateFrame } from '../terrain/meshWorker.ts'
 
 /**
  * The plan of Rome (DESIGN.md §7.7): loads the board the model stands on (the
@@ -39,8 +40,11 @@ const CLOSE_IN_M = 250
 
 export class PlanLayer {
   private outlines: Outline[] = []
+  private byId = new Map<string, Outline>()
   /** The plate's rectangle, plane metres: x0, y0, x1, y1. */
   private plate: [number, number, number, number] | null = null
+  /** Round the plan's outlines, anticlockwise (`beyond`). */
+  private hull: Pt[] = []
   /** The smoothed ground, for the model's own ground mesh (ModelLayer). */
   ground: Ground | null = null
 
@@ -64,6 +68,14 @@ export class PlanLayer {
       x0: pl.x0,
       y1: pl.y0 + pl.height * pl.texel,
       texel: pl.texel,
+    }
+    this.frame = {
+      x0: pl.x0,
+      y1: pl.y0 + pl.height * pl.texel,
+      texel: pl.texel,
+      width: pl.width,
+      height: pl.height,
+      reachClamp: pl.reachClamp,
     }
     planUniforms.plateOrigin.value.set(pl.x0, pl.y0 + pl.height * pl.texel)
     planUniforms.plateSize.value.set(pl.width * pl.texel, pl.height * pl.texel)
@@ -116,7 +128,33 @@ export class PlanLayer {
         ],
       }
     })
+    for (const o of this.outlines) if (!this.byId.has(o.id)) this.byId.set(o.id, o)
+    // Not the recorded grounds, some of which reach out past what the plate's own hull is
+    // drawn round (pipeline plate.ts), so this one lies within that.
+    const grounds = new Set(fl.grounds.map((g: { id: string }) => g.id))
+    this.hull = convexHull(
+      this.outlines.filter((o) => !grounds.has(o.id)).flatMap((o) => o.rings.flat(2)),
+    )
     planUniforms.loaded.value = 1
+  }
+
+  /**
+   * How far a plane point lies beyond everything on the plan, metres: at least as far as
+   * the plate's own reach has it (shading.ts `reachAt`). Infinity while there is no plan.
+   */
+  beyond(x: number, y: number) {
+    const h = this.hull
+    if (h.length < 3) return Infinity
+    let [d, outside] = [Infinity, false]
+    for (let i = 0; i < h.length; i++) {
+      const [[ax, ay], [bx, by]] = [h[i], h[(i + 1) % h.length]]
+      const [ux, uy] = [bx - ax, by - ay]
+      if (ux * (y - ay) - uy * (x - ax) < 0) outside = true
+      const t = ((x - ax) * ux + (y - ay) * uy) / (ux * ux + uy * uy)
+      const k = Math.min(1, Math.max(0, t))
+      d = Math.min(d, Math.hypot(x - ax - ux * k, y - ay - uy * k))
+    }
+    return outside ? d : 0
   }
 
   /**
@@ -132,17 +170,15 @@ export class PlanLayer {
     return CLOSE_IN_M + (normal - CLOSE_IN_M) * t * t * (3 - 2 * t)
   }
 
-  /** The plate's rectangle, plane metres (x0, y0, x1, y1), once loaded. */
-  get rect() {
-    return this.plate
-  }
+  /** The plate's grid, once loaded. */
+  frame: PlateFrame | null = null
 
   /**
    * Whether a plane point is inside a monument's outline, in any year; undefined where
    * it has no outline on the plan.
    */
   covers(id: string, x: number, y: number): boolean | undefined {
-    const o = this.outlines.find((o) => o.id === id)
+    const o = this.byId.get(id)
     if (!o) return undefined
     return (
       x >= o.box[0] &&
@@ -155,8 +191,8 @@ export class PlanLayer {
 
   /** How the form of a recorded thing on the plan is known in `year`; undefined off it. */
   formOf(id: string, year: number): Evidence | undefined {
-    const now = this.outlines
-      .find((o) => o.id === id)
+    const now = this.byId
+      .get(id)
       ?.forms.filter((f) => f.from <= year)
       .pop()
     return now && (now.guessed ? 'guessed' : 'known')
@@ -177,6 +213,26 @@ export class PlanLayer {
     const size = (o: Outline) => (o.box[2] - o.box[0]) * (o.box[3] - o.box[1])
     return hits.sort((a, b) => size(a) - size(b))[0]?.id ?? null
   }
+}
+
+type Pt = [number, number]
+
+/** The convex hull of some points, anticlockwise (Andrew's monotone chain). */
+function convexHull(points: Pt[]): Pt[] {
+  const sorted = [...points].sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  const half = (pts: Pt[]) => {
+    const out: Pt[] = []
+    for (const p of pts) {
+      while (out.length > 1) {
+        const [a, b] = out.slice(-2)
+        if ((b[0] - a[0]) * (p[1] - a[1]) > (b[1] - a[1]) * (p[0] - a[0])) break
+        out.pop()
+      }
+      out.push(p)
+    }
+    return out.slice(0, -1)
+  }
+  return [...half(sorted), ...half(sorted.reverse())]
 }
 
 function inRing(x: number, y: number, ring: [number, number][]) {

@@ -20,14 +20,13 @@ import {
   texture,
   uniform,
   uv,
-  Var,
   vec2,
   vec3,
 } from 'three/tsl'
 import { DATA_RECT, ROOT } from '@roma-cognita/world'
 import { rgb } from '../color.ts'
 import { politicsUniforms } from '../politics/PoliticalLayer.ts'
-import { politicalShading } from '../politics/shading.ts'
+import { type PoliticalNodes, politicalShading } from '../politics/shading.ts'
 import { roadShading } from '../roads/shading.ts'
 import { countryMask, fieldShading } from '../rome/fields.ts'
 import { portraitCover, portraitShading } from '../rome/portrait.ts'
@@ -138,13 +137,14 @@ export interface TileFrame {
   x0: number
   y0: number
   size: number
-  /**
-   * Whether the tile overlaps the plan of Rome. Everything the plan adds to the terrain
-   * fades to nothing outside it, so the tiles that do not skip working it out: a
-   * quarter to a third of the shader's cost, on every other tile of the map.
-   */
-  nearRome: boolean
 }
+
+/**
+ * The coarsest level of tile drawn with the plan of Rome on it. From here down, a tile
+ * over Rome lies wholly inside the known world, so it never needs the sketch past its
+ * edge; coarser ones are only ever drawn too far out for the plan to show.
+ */
+export const ROME_FROM_LEVEL = 4
 
 /** A tile's own data textures, in the order the worker builds them. */
 export interface TileTextures {
@@ -155,13 +155,18 @@ export interface TileTextures {
 }
 
 /**
- * The terrain material, one for every tile. Building a node material's shader is the
- * expensive part — some 30 ms of the main thread for this graph — and three rebuilds it
- * for every material it has not seen, even when the WGSL comes out the same. So there
- * is one graph, and what differs per tile (its textures and where it sits) is swapped in
- * by `bind` just before the tile draws: three keeps each object's bindings apart.
+ * The terrain material: one for the tiles over the plan of Rome (`rome`), and one for
+ * all the rest. Building a node material's shader is the expensive part — some 30 ms of
+ * the main thread for this graph — and three rebuilds it for every material it has not
+ * seen, even when the WGSL comes out the same. So there are only the two graphs, and what
+ * differs per tile (its textures and where it sits) is swapped in by `bind` just before
+ * the tile draws: three keeps each object's bindings apart.
+ *
+ * Two and not one with branches: a GPU sets registers aside for the longest path through
+ * a shader whether a pixel takes it or not, so the plan's cost was felt all over the map;
+ * and together they read more textures than the sixteen every device allows.
  */
-export function createTerrainMaterial(n: number) {
+export function createTerrainMaterial(n: number, rome: boolean) {
   const slots = {
     terrain: texture(blankTile(THREE.RGBAFormat)),
     water: texture(blankTile(THREE.RGBAFormat)),
@@ -176,22 +181,11 @@ export function createTerrainMaterial(n: number) {
   const extent = uniform(1)
   const texelM = uniform(1)
   const lattice = waterLattice(uv().mul(extent))
-  const nearRome = uniform(0)
-  /**
-   * `plan()` on a tile over the plan of Rome; elsewhere `off`, what it comes to there.
-   * The condition is the same across a draw, so the branch is taken or skipped whole.
-   */
+  /** `plan()` on the tiles over the plan of Rome; elsewhere `off`, what it comes to there. */
   const nearRomeOnly = <T extends 'float' | 'vec2' | 'vec3'>(
     off: THREE.Node<T>,
     plan: () => THREE.Node<T>,
-  ): THREE.Node<T> =>
-    Fn(() => {
-      const v = Var<T, THREE.Node<T>>(off)
-      If(nearRome.greaterThan(0.5), () => {
-        v.assign(plan())
-      })
-      return v
-    })() as unknown as THREE.Node<T>
+  ): THREE.Node<T> => (rome ? plan() : off)
 
   const mat = new THREE.MeshBasicNodeMaterial()
   // Skirts face every way; culling them by winding would open the cracks they hide.
@@ -206,9 +200,9 @@ export function createTerrainMaterial(n: number) {
   // Under the model of Rome the ground is laid on its smoothed relief, which the
   // model stands on exactly (rome/shading.ts `groundLift`).
   const vm = origin.add(uv().mul(extent)).mul(1000)
-  const lift = groundLift(vm.x, vm.y)
+  const lift = rome ? groundLift(vm.x, vm.y) : null
   // A little under it, so the model's pavings and yards are the ones seen.
-  const h = mix(raw, lift.height.sub(planUniforms.under), lift.weight)
+  const h = lift ? mix(raw, lift.height.sub(planUniforms.under), lift.weight) : raw
   mat.positionNode = vec3(
     positionLocal.x,
     positionLocal.y,
@@ -216,7 +210,11 @@ export function createTerrainMaterial(n: number) {
       .mul(terrainUniforms.verticalExaggeration)
       .add(positionLocal.z.mul(skirtDepth))
       // Under the model close in, only as far as the ground itself is let down.
-      .sub(standInDrop.mul(mix(float(1), planUniforms.under, lift.weight))),
+      .sub(
+        lift
+          ? standInDrop.mul(mix(float(1), planUniforms.under, lift.weight))
+          : standInDrop,
+      ),
   )
 
   const s = texture(slots.terrain, texUV)
@@ -273,6 +271,16 @@ export function createTerrainMaterial(n: number) {
   const noise = (wavelengthKm: number, seed: number) =>
     seededNoise(km.div(wavelengthKm), seed)
 
+  /**
+   * Noise far broader than the triangles over Rome, worked out at their corners: at most
+   * an eighth of a tile across (`gridIndex`), they are too small beside it for the line
+   * between two corners to stray from it by a step of colour.
+   */
+  const broad = <T extends 'float' | 'vec2'>(v: THREE.Node<T>): THREE.Node<T> =>
+    rome
+      ? ((v as unknown as THREE.Node<'float'>).toVarying() as unknown as THREE.Node<T>)
+      : v
+
   // Slope is the raw gradient — the real steepness, not the exaggerated one the lighting
   // uses — so it means the same at every zoom (coarse tiles smooth it, which is right:
   // cliffs are not visible there).
@@ -287,7 +295,7 @@ export function createTerrainMaterial(n: number) {
   // Climate zones never meet along a line on the ground, so their edges are warped by
   // ~25 km of low-frequency noise: the texture's 3.5 km texels otherwise draw the
   // boundary as a crisp contour at the overview.
-  const warp = vec2(noise(90, 11), noise(90, 12)).mul(25 / rootKm)
+  const warp = broad(vec2(noise(90, 11), noise(90, 12))).mul(25 / rootKm)
   const b = texture(terrainTextures.biome, biomeUV.add(warp))
   const temperate = clamp(float(1).sub(b.r).sub(b.g).sub(b.b).sub(b.a), 0, 1)
   let ground: THREE.Node<'vec3'> = GROUND_TEMPERATE.mul(temperate)
@@ -300,7 +308,7 @@ export function createTerrainMaterial(n: number) {
   // (~60 km), patchwork (~6 km) and grain (~600 m, only once it is resolvable). Each
   // moves lightness a few percent and nudges between the ground's own family and its
   // neighbours, never towards a colour the climate did not pick.
-  const drift = noise(60, 1).mul(0.06)
+  const drift = broad(noise(60, 1)).mul(0.06)
   const patch = detailNoise(6, 2, 0.05)
   const grain = detailNoise(0.6, 3, 0.04)
   ground = ground.mul(float(1).add(drift).add(patch).add(grain))
@@ -404,51 +412,54 @@ export function createTerrainMaterial(n: number) {
   // Politics (politics/shading.ts). The fill is lit by the same light as the ground, but
   // compressed towards flat, so relief still reads through it without muddying it; the
   // glow and the border are printed over the rivers, as ink would be.
-  const pol = politicalShading(slots.politics, n, pxKm)
   const lit = clamp(shade, 0, 1.6).mul(0.4).add(0.6)
-  const litFill = pol.fill.mul(lit)
-  // A focused polity keeps its colour at every zoom, where fills otherwise fade out.
-  const tinted = mix(ground0, litFill, max(pol.fillAlpha, pol.focusInside.mul(0.55)))
-  const glowed = mix(tinted, pol.glow.mul(lit), pol.glowAlpha)
   // On the plan of Rome the plate draws the Tiber's water, so the map's line of it
   // gives way there (rome/shading.ts `riverSwap`).
   const mx = km.x.mul(1000)
   const my = km.y.mul(1000)
-  // The country round Rome, close in: its farmland and gardens, under the rivers and
-  // roads (rome/fields.ts).
-  const withFields = nearRomeOnly(glowed, () => fieldShading(glowed, mx, my, pxM))
-  const withRivers = mix(
-    withFields,
-    RIVER,
-    inRiver.mul(float(1).sub(nearRomeOnly(float(0), () => riverSwap(mx, my, pxM)))),
-  )
-  // Roads over the rivers they cross, under the borders.
-  const road = roadShading(slots.roads, slots.politics, n, pxM)
-  // The plan draws Rome's own streets and roads, so the map's give way there: to its
-  // streets on the board, and to its roads out of the gates as far as the country
-  // round the city reaches, where one road hands over to the other.
-  const planRoads = nearRomeOnly(float(0), () => countryMask(mx, my, pxM))
-  const withRoads = mix(
-    withRivers,
-    road.colour,
-    road.alpha
-      .mul(
-        nearRomeOnly(float(1), () =>
-          float(1).sub(max(plateMask(mx, my, pxM), planRoads).mul(streetsShow(pxM))),
-        ),
-      )
-      .mul(nearRomeOnly(float(1), () => float(1).sub(portraitCover(mx, my, pxM)))),
-  )
-  // The plan of Rome over them, close in: bridges on the river (rome/shading.ts).
-  const withPlan = nearRomeOnly(withRoads, () =>
-    planShading(withRoads, mx, my, pxM, planRoads),
-  )
-  // The city drawn from overhead over it, until its model rises (rome/portrait.ts).
-  const withCity = nearRomeOnly(withPlan, () => portraitShading(withPlan, mx, my, pxM, lit))
-  // A focused polity's outline: a bright line in a thin ink casing, over every border.
-  const bordered = mix(withCity, pol.line, pol.lineAlpha)
-  const cased = mix(bordered, INK, pol.focusCaseAlpha)
-  const landWithRivers = mix(cased, FOCUS_LINE, pol.focusLineAlpha)
+  const landWithRivers = (pol: PoliticalNodes): THREE.Node<'vec3'> => {
+    const litFill = pol.fill.mul(lit)
+    // A focused polity keeps its colour at every zoom, where fills otherwise fade out.
+    const tinted = mix(ground0, litFill, max(pol.fillAlpha, pol.focusInside.mul(0.55)))
+    const glowed = mix(tinted, pol.glow.mul(lit), pol.glowAlpha)
+    // The country round Rome, close in: its farmland and gardens, under the rivers and
+    // roads (rome/fields.ts).
+    const withFields = nearRomeOnly(glowed, () => fieldShading(glowed, mx, my, pxM))
+    const withRivers = mix(
+      withFields,
+      RIVER,
+      inRiver.mul(float(1).sub(nearRomeOnly(float(0), () => riverSwap(mx, my, pxM)))),
+    )
+    // Roads over the rivers they cross, under the borders.
+    const road = roadShading(slots.roads, slots.politics, n, pxM)
+    // The plan draws Rome's own streets and roads, so the map's give way there: to its
+    // streets on the board, and to its roads out of the gates as far as the country
+    // round the city reaches, where one road hands over to the other.
+    const planRoads = nearRomeOnly(float(0), () => countryMask(mx, my, pxM))
+    const withRoads = mix(
+      withRivers,
+      road.colour,
+      road.alpha
+        .mul(
+          nearRomeOnly(float(1), () =>
+            float(1).sub(max(plateMask(mx, my, pxM), planRoads).mul(streetsShow(pxM))),
+          ),
+        )
+        .mul(nearRomeOnly(float(1), () => float(1).sub(portraitCover(mx, my, pxM)))),
+    )
+    // The plan of Rome over them, close in: bridges on the river (rome/shading.ts).
+    const withPlan = nearRomeOnly(withRoads, () =>
+      planShading(withRoads, mx, my, pxM, planRoads),
+    )
+    // The city drawn from overhead over it, until its model rises (rome/portrait.ts).
+    const withCity = nearRomeOnly(withPlan, () =>
+      portraitShading(withPlan, mx, my, pxM, lit),
+    )
+    // A focused polity's outline: a bright line in a thin ink casing, over every border.
+    const bordered = mix(withCity, pol.line, pol.lineAlpha)
+    const cased = mix(bordered, INK, pol.focusCaseAlpha)
+    return mix(cased, FOCUS_LINE, pol.focusLineAlpha)
+  }
 
   // A hairline of ink on the shore, as on an engraved plate.
   const coastLine = float(1).sub(smoothstep(0, px.mul(0.9), abs(shore)))
@@ -463,7 +474,6 @@ export function createTerrainMaterial(n: number) {
   const focusCoast = float(1)
     .sub(smoothstep(px, px.mul(2), abs(shore)))
     .mul(seaSide)
-    .mul(pol.focusInside)
   const nearFocusCoast = politicsUniforms.focusAmount
     .greaterThan(0)
     .and(abs(shore).lessThan(px.mul(2)))
@@ -607,9 +617,11 @@ export function createTerrainMaterial(n: number) {
 
   mat.colorNode = Fn(() => {
     // Derivatives first, and the samples they read, outside the branches below: inside
-    // one, a derivative is undefined, and a sample first taken there is not taken for
-    // pixels that skip it. The pixel size in km is taken by `nearEdge`, in shore metres
-    // by `isLand`.
+    // one, a derivative is undefined, and a value first worked out there is missing for
+    // pixels that skip it. Three writes a value where it is first read, and leaves out
+    // what nothing reads: so the pixel size and the height are read here for a test that
+    // is always true, which the map below is drawn under.
+    const drawn = pxKm.greaterThan(0).and(height.greaterThan(-1e6)).toVar()
     const kmDx = dFdx(km).toVar()
     const kmDy = dFdy(km).toVar()
     const hw = max(fwidth(height.div(500)), 1e-4).toVar()
@@ -617,42 +629,54 @@ export function createTerrainMaterial(n: number) {
 
     // The shade of the model of Rome, while it stands (rome/sun.ts).
     const shaded = float(0).toVar()
-    If(nearRome.greaterThan(0.5).and(planUniforms.meshShown.greaterThan(0)), () => {
-      shaded.assign(groundShade(mx, my, pxM))
-    })
+    if (rome)
+      If(planUniforms.meshShown.greaterThan(0), () => {
+        shaded.assign(groundShade(mx, my, pxM))
+      })
 
-    // The wash, only near the known world's edge; everywhere else it is the map.
-    const past = float(0).toVar()
-    const unknown = float(0).toVar()
-    const pooled = float(0).toVar()
-    If(nearEdge, () => {
-      past.assign(pastWash)
-      unknown.assign(smoothstep(washAA.negate(), washAA, past))
-      pooled.assign(smoothstep(max(pxKm.mul(5), 14).negate(), 0, past))
-    })
-
-    // The coloured map, except where the sketch covers it entirely.
-    const colour = vec3(0).toVar()
-    If(unknown.lessThan(1), () => {
+    // The coloured map.
+    const coloured = () => {
       const sea = water.toVar()
       // Open sea is drawn from the water alone: the land's shading, most of the cost, is
       // mixed in by `isLand`, which is 0 there. So it is only worked out where it shows.
       const land = vec3(0).toVar()
-      If(landCover.greaterThan(0), () => {
-        land.assign(landWithRivers)
+      const focused = float(0).toVar()
+      If(landCover.greaterThan(0).or(nearFocusCoast), () => {
+        const pol = politicalShading(slots.politics, n, pxKm)
+        focused.assign(pol.focusInside)
+        If(landCover.greaterThan(0), () => {
+          land.assign(landWithRivers(pol))
+        })
       })
-      const coloured = mix(mix(sea, land, landCover), INK, coastLine.mul(0.35)).toVar()
-      // The political lookups it needs are only made along a shore, and only with a focus.
+      const c = mix(mix(sea, land, landCover), INK, coastLine.mul(0.35)).toVar()
       If(nearFocusCoast, () => {
-        coloured.assign(mix(coloured, FOCUS_LINE, focusCoast))
+        c.assign(mix(c, FOCUS_LINE, focusCoast.mul(focused)))
       })
-      colour.assign(coloured.mul(float(1).sub(pooled.mul(0.12))))
-    })
+      return c
+    }
 
-    // The sketch, only where some of it shows.
-    If(unknown.greaterThan(0), () => {
-      colour.assign(mix(colour, sketchAt(past, kmDx, kmDy, hw), unknown))
-    })
+    const colour = vec3(0).toVar()
+    // Over Rome it is always the coloured map (`ROME_FROM_LEVEL`).
+    if (rome) If(drawn, () => colour.assign(coloured()))
+    else {
+      // The wash, only near the known world's edge; everywhere else it is the map.
+      const past = float(0).toVar()
+      const unknown = float(0).toVar()
+      const pooled = float(0).toVar()
+      If(nearEdge, () => {
+        past.assign(pastWash)
+        unknown.assign(smoothstep(washAA.negate(), washAA, past))
+        pooled.assign(smoothstep(max(pxKm.mul(5), 14).negate(), 0, past))
+      })
+      // The map, except where the sketch covers it entirely.
+      If(unknown.lessThan(1).and(drawn), () => {
+        colour.assign(coloured().mul(float(1).sub(pooled.mul(0.12))))
+      })
+      // The sketch, only where some of it shows.
+      If(unknown.greaterThan(0), () => {
+        colour.assign(mix(colour, sketchAt(past, kmDx, kmDy, hw), unknown))
+      })
+    }
     return mix(colour, vec3(SHADE.r, SHADE.g, SHADE.b), shaded)
   })()
 
@@ -673,7 +697,6 @@ export function createTerrainMaterial(n: number) {
     extent.value = tile.size / 1000
     texelM.value = tile.size / (n - 1)
     lattice.set(tile)
-    nearRome.value = tile.nearRome ? 1 : 0
   }
   return { material: mat, bind }
 }

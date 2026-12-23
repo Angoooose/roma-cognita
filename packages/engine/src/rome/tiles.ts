@@ -13,10 +13,15 @@ export interface MeshTile {
   max: [number, number, number]
   starts: Uint32Array
   passing: Uint32Array
+  /** 1 in each year something in it is cut off part-built (`cutOffIn`). */
+  works: Uint8Array
 }
 
 /** A tile's side, metres: a close view takes in a few, the whole city some hundreds. */
 const MESH_TILE_M = 300
+
+/** The height a part reached (Builder `rise`) is over this, metres, if it is never cut off. */
+export const WHOLE_M = 5e4
 
 /** The map's years; outside them a tile is drawn as in the nearest. */
 export const FIRST = -132
@@ -46,6 +51,7 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
   const pos = attributes.position.array
   const ground = attributes.ground.array
   const years = attributes.years.array
+  const part = attributes.part.array
   const n = index.length / 3
   const key = new Map<string, number>()
   const of = new Uint32Array(n)
@@ -64,6 +70,7 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
         max: [-Infinity, -Infinity, -Infinity],
         starts: new Uint32Array(YEARS * 3 + 1),
         passing: new Uint32Array(YEARS * 2),
+        works: new Uint8Array(YEARS),
       })
     }
     of[t] = i
@@ -78,6 +85,12 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
         tile.min[a] = Math.min(tile.min[a], at[a])
         tile.max[a] = Math.max(tile.max[a], at[a])
       }
+      if (part[w * 2] < WHOLE_M)
+        tile.works.fill(
+          1,
+          Math.max(0, Math.floor(years[w * 4 + 2]) - FIRST),
+          Math.max(0, Math.ceil(years[w * 4 + 3]) - FIRST + 1),
+        )
     }
   }
   let start = 0
@@ -114,6 +127,12 @@ export function runIn({ starts }: MeshTile, year: number): [number, number] {
   const y = onMap(year)
   const start = starts[YEARS + Math.ceil(y)]
   return [start, starts[YEARS * 2 + Math.floor(y) + 1] - start]
+}
+
+/** Whether some of a tile is part-built in `year`, a building going up or a burnt shell. */
+export function cutOffIn({ works }: MeshTile, year: number) {
+  const y = onMap(year)
+  return works[Math.floor(y)] > 0 || works[Math.ceil(y)] > 0
 }
 
 /** The run with all of a tile that stands in `year` and both comes and goes on the map. */

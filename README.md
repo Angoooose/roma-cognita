@@ -105,6 +105,8 @@ To check the hand-written data on its own, run `npm run data:validate`. It fails
 
 To take screenshots of the map, run `npm run shot -- <view…>`, e.g. `npm run shot -- forum italy --prefix before`. It starts its own server from your checkout, waits until each view has finished drawing, and uses your installed Google Chrome. `npm run shot -- --list` lists the named views; the options are at the top of `scripts/shot.mjs`.
 
+To measure how long the map takes to draw, run `npm run perf -- <view…>`, or `--flights` for how smoothly it moves. To see what a change does to it, measure another checkout by turns with yours: `npm run perf -- --against <dir>`. The options are at the top of `scripts/perf.mjs`.
+
 ## Credits
 
 Built on the work of many others.

@@ -8,12 +8,13 @@ import { polityStyle } from './palette.ts'
  * Who held what, when — the half of the political layer that changes with the year
  * (DESIGN.md §7.3). Terrain tiles carry only which atoms meet where; this turns the
  * claims table into per-atom colour tables for a year, which the terrain shader
- * reads. Changing the year rewrites a 2048×3 texture, never a tile.
+ * reads. Changing the year rewrites a 2048×7 texture, never a tile.
  *
- * Two tables, `from` and `to`, and a third holding how far each atom has faded from
- * one to the other. Each atom fades on its own clock, from the moment its holder
- * changes, so a year step never restarts or disturbs a fade already under way: dragging
- * the timeline, each change of hands dissolves once and is gone.
+ * Two tables, `from` and `to`, and a row holding how far each atom has faded from
+ * one to the other, all in one texture: a shader may read only sixteen. Each atom fades
+ * on its own clock, from the moment its holder changes, so a year step never restarts or
+ * disturbs a fade already under way: dragging the timeline, each change of hands
+ * dissolves once and is gone.
  */
 
 /** Width of the tables: one column per label. Labels are exact in half floats to 2048. */
@@ -21,11 +22,15 @@ export const TABLE_WIDTH = 2048
 /** Rows: 0 fill (linear rgb, alpha), 1 ids (polity, power, evidence, is-sea), 2 border ink (rgb, is-client). */
 const ROWS = 3
 
-function table(rows = ROWS) {
+const tables = new Uint16Array(TABLE_WIDTH * (2 * ROWS + 1) * 4)
+const rows = (first: number, count: number) =>
+  tables.subarray(TABLE_WIDTH * first * 4, TABLE_WIDTH * (first + count) * 4)
+
+function tablesTexture() {
   const t = new THREE.DataTexture(
-    new Uint16Array(TABLE_WIDTH * rows * 4),
+    tables,
     TABLE_WIDTH,
-    rows,
+    2 * ROWS + 1,
     THREE.RGBAFormat,
     THREE.HalfFloatType,
   )
@@ -38,10 +43,12 @@ function table(rows = ROWS) {
 
 /** Shared by every terrain tile's material. */
 export const politicsTables = {
-  from: table(),
-  to: table(),
+  texture: tablesTexture(),
+  /** Each table's rows of it, and the first of them. */
+  from: { data: rows(0, ROWS), row: 0 },
+  to: { data: rows(ROWS, ROWS), row: ROWS },
   /** One row: per label, how far `from` has faded into `to` (x), eased, 0 to 1. */
-  mix: table(1),
+  mix: { data: rows(2 * ROWS, 1), row: 2 * ROWS },
 }
 
 /** How long one atom's change of hands takes to dissolve, ms. */
@@ -257,8 +264,8 @@ export class PoliticalLayer {
   private show(year: number, animate: boolean) {
     const next = new Uint16Array(TABLE_WIDTH * ROWS * 4)
     this.write(next, year)
-    const from = politicsTables.from.image.data as Uint16Array
-    const to = politicsTables.to.image.data as Uint16Array
+    const from = politicsTables.from.data
+    const to = politicsTables.to.data
     const p = this.progress
     const same = (a: Uint16Array, b: Uint16Array, label: number) => {
       for (let r = 0; r < ROWS; r++) {
@@ -292,22 +299,20 @@ export class PoliticalLayer {
       copy(to, next, label)
       p[label] = 0
     }
-    politicsTables.from.needsUpdate = true
-    politicsTables.to.needsUpdate = true
     this.last = performance.now()
     this.writeMix()
   }
 
   /** Eases each label's progress into the mix table; true while any is below 1. */
   private writeMix() {
-    const buf = politicsTables.mix.image.data as Uint16Array
+    const buf = politicsTables.mix.data
     let any = false
     for (let label = 0; label < TABLE_WIDTH; label++) {
       const t = this.progress[label]
       if (t < 1) any = true
       buf[label * 4] = toHalf(t * t * (3 - 2 * t))
     }
-    politicsTables.mix.needsUpdate = true
+    politicsTables.texture.needsUpdate = true
     politicsUniforms.fading.value = any ? 1 : 0
     return any
   }
@@ -339,8 +344,8 @@ export class PoliticalLayer {
     if (politicsUniforms.fading.value) {
       const step = (now - this.last) / FADE_MS
       this.last = now
-      const from = politicsTables.from.image.data as Uint16Array
-      const to = politicsTables.to.image.data as Uint16Array
+      const from = politicsTables.from.data
+      const to = politicsTables.to.data
       const p = this.progress
       for (let label = 0; label < TABLE_WIDTH; label++) {
         if (p[label] >= 1) continue
@@ -350,7 +355,6 @@ export class PoliticalLayer {
           for (let r = 0; r < ROWS; r++) {
             const o = (r * TABLE_WIDTH + label) * 4
             from.set(to.subarray(o, o + 4), o)
-            politicsTables.from.needsUpdate = true
           }
       }
       this.writeMix()

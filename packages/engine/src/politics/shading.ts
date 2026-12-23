@@ -5,7 +5,6 @@ import {
   dot,
   float,
   floor,
-  Fn,
   If,
   int,
   ivec2,
@@ -16,7 +15,9 @@ import {
   smoothstep,
   textureLoad,
   uv,
+  vec2,
   vec3,
+  vec4,
 } from 'three/tsl'
 import { politicsTables, politicsUniforms } from './PoliticalLayer.ts'
 
@@ -59,6 +60,11 @@ export interface PoliticalNodes {
 type V4 = THREE.Node<'vec4'>
 type F = THREE.Node<'float'>
 
+/** No border's line, nor the focus' outline, reaches this far from its boundary. */
+const WIDEST_LINE_PX = 4
+
+/** For use inside a `Fn`, where what it looks up is kept in variables. */
+
 export function politicalShading(
   tex: THREE.TextureNode,
   n: number,
@@ -93,11 +99,24 @@ export function politicalShading(
   const d = mix(mix(align(c00), align(c10), t.x), mix(align(c01), align(c11), t.x), t.y)
   const dPx = abs(d).div(pxKm)
 
+  // The border zone: in pixels at the overview, capped in kilometres close in, where it
+  // becomes the main sign of the border as fills fade (§7.6). It must stay inside the
+  // field's reach — 48 texels of the level drawn, never less than ~30 px or 21 km — or
+  // it would be cut off where the field stops seeing the boundary.
+  const zoneKm = min(pxKm.mul(26), float(15))
+
   // The two years' tables, looked up for both labels.
-  const row = (table: THREE.DataTexture, label: F, r: number) =>
-    textureLoad(table, ivec2(int(label), int(r))) as unknown as V4
+  type Table = { row: number }
+  const row = (table: Table, label: F, r: number) =>
+    textureLoad(
+      politicsTables.texture,
+      ivec2(int(label), int(table.row + r)),
+    ) as unknown as V4
   const side = smoothstep(-0.6, 0.6, d.div(pxKm))
-  const year = (table: THREE.DataTexture) => {
+  const focus = politicsUniforms.focus
+  const isFocus = (id: V4) =>
+    select(id.x.equal(focus).and(focus.greaterThan(0)), float(1), float(0))
+  const year = (table: Table) => {
     const fillLo = row(table, lo, 0)
     const fillHi = row(table, hi, 0)
     const idLo = row(table, lo, 1)
@@ -117,51 +136,65 @@ export function politicalShading(
     const schematic = select(max(idLo.z, idHi.z).greaterThan(1.5), float(1), float(0))
     const fill = mix(fillLo, fillHi, side)
     const ink = select(fillHi.w.greaterThan(fillLo.w), inkHi, inkLo)
-    const focus = politicsUniforms.focus
-    const isFocus = (id: V4) =>
-      select(id.x.equal(focus).and(focus.greaterThan(0)), float(1), float(0))
-    const inLo = isFocus(idLo)
-    const inHi = isFocus(idHi)
-    return { fill, power, province, schematic, ink, inLo, inHi }
+    return {
+      fill,
+      ink,
+      // Whether a border is drawn, as which kind, and whether its line is a convention.
+      kinds: vec3(power, province, schematic),
+      // Whether either side is the focused polity.
+      focused: vec2(isFocus(idLo), isFocus(idHi)),
+    }
   }
+  const { from, to, mix: faded } = politicsTables
+  const fill = vec4(0).toVar()
+  const ink = vec4(0).toVar()
+  const kinds = vec3(0).toVar()
+  const focused = vec2(0).toVar()
   // The year shown, and only while some atom is fading the state it is leaving: at rest
   // the old year's lookups would be multiplied by nothing. Each atom fades on its own
   // clock (PoliticalLayer.show); an area takes its own atom's, and a boundary the less
   // far along of its two, so a border is not drawn before the atom that makes it.
-  const b = year(politicsTables.to)
-  type Year = ReturnType<typeof year>
-  const kLo = () => row(politicsTables.mix, lo, 0).x as F
-  const kHi = () => row(politicsTables.mix, hi, 0).x as F
-  const area = () => mix(kLo(), kHi(), side)
-  const edge = () => min(kLo(), kHi())
-  // Typed as floats inside; the same graph serves the vec4s.
-  const fading = <T extends F | V4>(pick: (y: Year) => T, k: () => F): T =>
-    Fn(() => {
-      const v = (pick(b) as F).toVar()
-      If(politicsUniforms.fading.greaterThan(0), () => {
-        v.assign(mix(pick(year(politicsTables.from)) as F, pick(b) as F, k()))
-      })
-      return v
-    })() as unknown as T
-  const fill = fading((y) => y.fill, area)
-  const power = fading((y) => y.power, edge)
-  const province = fading((y) => y.province, edge)
-  const schematic = fading((y) => y.schematic, edge).mul(power)
-  const ink = fading((y) => y.ink, edge)
+  const fading = politicsUniforms.fading.greaterThan(0)
+  // Beyond the border's zone and every line's width there is nothing but the fill of the
+  // atom the pixel is in, which is nearly all of the map: only that is looked up there.
+  If(abs(d).lessThan(zoneKm).or(dPx.lessThan(WIDEST_LINE_PX)), () => {
+    const now = year(to)
+    fill.assign(now.fill)
+    ink.assign(now.ink)
+    kinds.assign(now.kinds)
+    focused.assign(now.focused)
+    If(fading, () => {
+      const was = year(from)
+      const kLo = row(faded, lo, 0).x
+      const kHi = row(faded, hi, 0).x
+      const edge = min(kLo, kHi)
+      fill.assign(mix(was.fill, now.fill, mix(kLo, kHi, side)))
+      ink.assign(mix(was.ink, now.ink, edge))
+      kinds.assign(mix(was.kinds, now.kinds, edge))
+      focused.assign(mix(was.focused, now.focused, vec2(kLo, kHi)))
+    })
+  }).Else(() => {
+    const own = select(d.greaterThan(0), hi, lo).toVar()
+    fill.assign(row(to, own, 0))
+    focused.assign(vec2(isFocus(row(to, own, 1))))
+    If(fading, () => {
+      const k = row(faded, own, 0).x
+      fill.assign(mix(row(from, own, 0), fill, k))
+      focused.assign(mix(vec2(isFocus(row(from, own, 1))), focused, k))
+    })
+  })
+  const power = kinds.x
+  const province = kinds.y
+  const schematic = kinds.z.mul(power)
   const on = politicsUniforms.enabled
   // Which side of the focused polity's edge this pixel is on, and whether the nearest
   // boundary is that edge at all (one side in, one out).
-  const inLo = fading((y) => y.inLo, kLo)
-  const inHi = fading((y) => y.inHi, kHi)
+  const inLo = focused.x
+  const inHi = focused.y
   const focusAmount = politicsUniforms.focusAmount.mul(on)
   const focusInside = mix(inLo, inHi, side).mul(focusAmount)
   const focusEdge = abs(inLo.sub(inHi)).mul(focusAmount)
 
-  // The border zone: in pixels at the overview, capped in kilometres close in, where it
-  // becomes the main sign of the border as fills fade (§7.6). It must stay inside the
-  // field's reach — 48 texels of the level drawn, never less than ~30 px or 21 km — or
-  // it would be cut off where the field stops seeing the boundary.
-  const zoneKm = min(pxKm.mul(26), float(15))
   const zone = float(1).sub(smoothstep(float(0), zoneKm, abs(d)))
 
   // Lines, in pixels. A schematic boundary is a convention, not a surveyed line

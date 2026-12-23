@@ -44,6 +44,7 @@ import type { Ground } from './PlanLayer.ts'
 import { LEVEL, paled, plaster } from './evidence.ts'
 import {
   BASALT,
+  FADES_FROM_M,
   groundAt,
   groundShadowed,
   planUniforms,
@@ -67,10 +68,11 @@ import { CAPITAL_STRIDE, type Capitals, type Carved, carving } from './capitals.
 import { COURSE } from './works.ts'
 import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
-import { passingIn, runIn } from './tiles.ts'
+import { cutOffIn, type MeshTile, passingIn, runIn, WHOLE_M } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown } from './fields.ts'
 import { finder } from './footprints.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
+import { Ceiling } from './ceiling.ts'
 import { OCC_BLUR, OCC_CELL_M } from './occlusionGrid.ts'
 import type { OcclusionJob, OcclusionResult } from './occlusionWorker.ts'
 
@@ -148,6 +150,25 @@ const TRUNK = C.trunk
 /** What the leaves' colours are drawn by: a little dusty, as a dry summer's are. */
 const LEAF = vec3(1.16, 1.02, 1.04)
 
+/**
+ * The model is drawn before the terrain, and its buildings, nearest first, before the
+ * rest of it: what one of them hides is then never shaded. (`renderOrder`; a building's
+ * tile is given its place up to one before this, `cull`.)
+ */
+const BEFORE_GROUND = -1
+/** A step of the plate's reach (pipeline plate.ts), as fine as it says where a point is, metres. */
+const REACH_STEP_M = 12
+
+/** A tile of the city's mesh, or of what passes in it. */
+interface CityRun {
+  mesh: THREE.Mesh
+  tile: MeshTile
+  /** What of it is drawn in a year: its start and count (tiles.ts). */
+  run: (tile: MeshTile, year: number) => [number, number]
+  /** Whether all of it lies where the plan does not fade out. */
+  inside: boolean
+}
+
 /** Towards the sun: north-west, 40° up. */
 const SUN = new THREE.Vector3(-0.54, 0.54, 0.64).normalize()
 /** The portrait's ground mesh: its grid, metres, and how far past the model it reaches. */
@@ -203,6 +224,12 @@ class Occlusion {
   private year = NaN
   /** The height of what stands in each cell, unblurred, metres over its ground. */
   private raw: Float32Array | null = null
+  /** Called with the heights that stand in a year, once they are known. */
+  private reader?: (raw: Float32Array, nx: number, ny: number) => void
+  onHeights(read: (raw: Float32Array, nx: number, ny: number) => void) {
+    this.reader = read
+    if (this.raw) read(this.raw, this.nx, this.ny)
+  }
   /** The grid's extent, plane metres: x0, y0, x1, y1. */
   readonly bounds: [number, number, number, number]
 
@@ -260,6 +287,7 @@ class Occlusion {
     this.pending.delete(id)
     if (year !== this.year) return done?.(false)
     this.raw = raw
+    this.reader?.(raw, this.nx, this.ny)
     this.tex.image.data = data
     this.tex.needsUpdate = true
     done?.(true)
@@ -325,6 +353,7 @@ export class ModelLayer {
   private waterLevel = 0
   private occlusion: Occlusion | null = null
   private ground: ((x: number, y: number) => number) | null = null
+  private ceiling: Ceiling | null = null
   /** Finds which known building stands at a point in a year (footprints.ts). */
   private known: ReturnType<typeof finder> | null = null
   /** Called when a year's buildings have been shaded: what stands where has changed. */
@@ -351,7 +380,11 @@ export class ModelLayer {
    * where some pass within the map's years. Each draws its `run` of the index in a year.
    */
   private city = new THREE.Group()
-  private cityRuns: { mesh: THREE.Mesh; run: (year: number) => [number, number] }[] = []
+  private cityRuns: CityRun[] = []
+  /** What the city is drawn with, and where none of a tile is cut off or fades out. */
+  private cityMaterials: Record<'cut' | 'whole', THREE.Material> | null = null
+  /** Whether the city is being drawn for its portrait (`paint`). */
+  private painting = false
   /** What the ground's shade is drawn on where there is no terrain: in its portrait (`paint`). */
   private sheets = new THREE.Group()
   /** The streets' detail, a mesh a tile, each drawn only while it is in view. */
@@ -390,7 +423,10 @@ export class ModelLayer {
         new THREE.BufferAttribute(a.array as THREE.TypedArray, a.itemSize, a.normalized),
       )
     geometry.setIndex(new THREE.BufferAttribute(built.mesh.index, 1))
-    const mat = material(this.occlusion, this.viewM)
+    this.cityMaterials = {
+      cut: material(this.occlusion, this.viewM, false),
+      whole: material(this.occlusion, this.viewM, true),
+    }
     const vex = terrainUniforms.verticalExaggeration.value
     for (const t of built.tiles) {
       const box = new THREE.Box3(
@@ -405,13 +441,13 @@ export class ModelLayer {
         g.setIndex(geometry.index)
         g.boundingBox = box
         g.boundingSphere = box.getBoundingSphere(new THREE.Sphere())
-        const mesh = new THREE.Mesh(g, mat)
+        const mesh = new THREE.Mesh(g, this.cityMaterials.cut)
         mesh.position.set(ox, oy, 0)
-        mesh.renderOrder = 5
+        mesh.renderOrder = BEFORE_GROUND
         mesh.castShadow = true
         mesh.receiveShadow = true
         this.city.add(mesh)
-        this.cityRuns.push({ mesh, run: (year) => run(t, year) })
+        this.cityRuns.push({ mesh, tile: t, run, inside: false })
       }
     }
     this.drawYear(modelUniforms.year.value)
@@ -484,7 +520,7 @@ export class ModelLayer {
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x, t.y, 60), t.r + 150)
       const mesh = new THREE.Mesh(g, mat)
       mesh.position.set(ox, oy, 0)
-      mesh.renderOrder = 5
+      mesh.renderOrder = BEFORE_GROUND
       mesh.castShadow = true
       mesh.receiveShadow = true
       this.street.add(mesh)
@@ -547,7 +583,7 @@ export class ModelLayer {
         g.boundingSphere = round
         const mesh = new THREE.Mesh(g, mat)
         mesh.position.set(ox, oy, 0)
-        mesh.renderOrder = 5
+        mesh.renderOrder = BEFORE_GROUND
         // Its column's plain form casts for it.
         mesh.receiveShadow = true
         mesh.visible = false
@@ -612,7 +648,7 @@ export class ModelLayer {
         g.boundingSphere = box.getBoundingSphere(new THREE.Sphere())
         const mesh = new THREE.Mesh(g, level === 0 ? leafy : plain)
         mesh.position.set(ox, oy, 0)
-        mesh.renderOrder = 5
+        mesh.renderOrder = BEFORE_GROUND
         mesh.castShadow = true
         mesh.receiveShadow = true
         this.trees.add(mesh)
@@ -686,6 +722,11 @@ export class ModelLayer {
       )
     }
     this.ground = (x, y) => Math.max(this.waterLevel, heightAt(x, y))
+    if (this.occlusion) {
+      const ceiling = new Ceiling(this.occlusion.bounds, g, this.waterLevel)
+      this.occlusion.onHeights((raw, nx, ny) => ceiling.stand(raw, nx, ny, OCC_CELL_M))
+      this.ceiling = ceiling
+    }
     const vex = terrainUniforms.verticalExaggeration.value
     const pos = new Float32Array(nx * ny * 3)
     const nrm = new Float32Array(nx * ny * 3)
@@ -867,6 +908,8 @@ export class ModelLayer {
     fieldUniforms.reveal.value = 0
     this.viewM.value = 1e6
     this.group.visible = true
+    this.painting = true
+    this.paintCity()
     sun.shadow.autoUpdate = true
     for (const c of this.group.children) c.visible = c !== this.street
     this.levelTiles(null, 0)
@@ -892,6 +935,8 @@ export class ModelLayer {
     renderer.setRenderTarget(was.target)
     renderer.setClearColor(was.clear, was.alpha)
     parent?.add(this.group)
+    this.painting = false
+    this.paintCity()
     modelUniforms.grow.value = was.grow
     modelUniforms.overhead.value = 0
     planUniforms.meshShown.value = was.meshShown
@@ -935,6 +980,13 @@ export class ModelLayer {
     return (this.ground(x, y) + top) * terrainUniforms.verticalExaggeration.value
   }
 
+  /** How far on from `p`, going `d`, nothing of the model or its ground can be met. */
+  clearFrom(p: THREE.Vector3, d: THREE.Vector3) {
+    const grow = modelUniforms.grow.value
+    const vex = terrainUniforms.verticalExaggeration.value
+    return this.ceiling?.clear(p.x, p.y, p.z, d.x, d.y, d.z, grow, vex) ?? 0
+  }
+
   /** The id of the known building drawn at a plane point in `year`, if one is. */
   buildingAt(x: number, y: number, year: number) {
     return this.known?.at(x, y, year) ?? null
@@ -970,11 +1022,38 @@ export class ModelLayer {
 
   /** Draws of the buildings only the runs that hold what stands in `year` (tiles.ts). */
   private drawYear(year: number) {
-    for (const { mesh, run } of this.cityRuns) {
-      const [start, count] = run(year)
+    for (const { mesh, tile, run } of this.cityRuns) {
+      const [start, count] = run(tile, year)
       mesh.geometry.setDrawRange(start, count)
       mesh.visible = count > 0
     }
+    this.paintCity()
+  }
+
+  /** Gives each tile of the city the lighter of its materials that draws all of it right. */
+  private paintCity() {
+    if (!this.cityMaterials) return
+    const { cut, whole } = this.cityMaterials
+    const year = modelUniforms.year.value
+    for (const { mesh, tile, inside } of this.cityRuns)
+      mesh.material = this.painting || !inside || cutOffIn(tile, year) ? cut : whole
+  }
+
+  /**
+   * Takes up how far a plane point lies beyond everything on the plan (PlanLayer
+   * `beyond`), which says what part of the city fades out at its edge.
+   */
+  setBeyond(beyond: (x: number, y: number) => number) {
+    if (!this.cityMaterials) return
+    const [ox, oy] = this.origin
+    // The distance from something convex is greatest at a corner.
+    for (const r of this.cityRuns) {
+      const { min, max } = r.tile
+      r.inside = [min[0], max[0]].every((x) =>
+        [min[1], max[1]].every((y) => beyond(x + ox, y + oy) < FADES_FROM_M - REACH_STEP_M),
+      )
+    }
+    this.paintCity()
   }
 
   /**
@@ -1049,7 +1128,18 @@ export class ModelLayer {
         c.visible = seen
     // Metres a pixel covers, a metre from the eye.
     const scale = (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, heightPx)
-    if (seen) this.levelTiles(camera.position, scale)
+    if (!seen) return
+    this.levelTiles(camera.position, scale)
+    const eye = camera.position
+    for (const { mesh } of this.cityRuns) {
+      const { center } = mesh.geometry.boundingSphere!
+      const away = Math.hypot(
+        center.x + mesh.position.x - eye.x,
+        center.y + mesh.position.y - eye.y,
+        center.z - eye.z,
+      )
+      mesh.renderOrder = BEFORE_GROUND - 1 / (1 + away / 1000)
+    }
   }
 
   /** Called per frame with the scale; true while the city is rising or sinking. */
@@ -1971,7 +2061,12 @@ function treeMaterial(
   return mat
 }
 
-function material(occlusion: Occlusion, viewM: F) {
+/**
+ * What the buildings are drawn with. `whole` is for those that nothing of is cut off or
+ * fades out: a GPU can only pass over what is hidden behind a surface before shading it
+ * where the shader never leaves a pixel of that surface out.
+ */
+function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   // Built by hand, the geometry's winding is not consistent: both faces are drawn,
   // and three turns each face's normal towards the eye.
@@ -2014,14 +2109,15 @@ function material(occlusion: Occlusion, viewM: F) {
   )
   const reached = select(done.greaterThan(0.999), part.y, risen)
   const cut = select(
-    unfinished.and(part.x.lessThan(5e4)),
+    unfinished.and(part.x.lessThan(WHOLE_M)),
     select(burnt, part.x, reached).add(0.02),
     float(1e5),
   )
   // Overhead there is no terrain to hide what is sunk.
-  mat.maskNode = built
-    .lessThanEqual(cut)
-    .and(stands.or(modelUniforms.overhead.lessThan(0.5)))
+  if (!whole)
+    mat.maskNode = built
+      .lessThanEqual(cut)
+      .and(stands.or(modelUniforms.overhead.lessThan(0.5)))
   const soot = select(
     unfinished.and(burnt),
     mix(float(0.8), float(0.45), smoothstep(0, part.x.max(1), built)),
@@ -2092,6 +2188,7 @@ function material(occlusion: Occlusion, viewM: F) {
   const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
   const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
   mat.colorNode = plaster(hazed, paledNear(level), foot.mul(mix(float(1), open, 0.3)))
+  if (whole) return mat
   // Whatever runs out to the edge of the modelled ground (an aqueduct across the
   // Campagna) fades out with it, dithered, rather than stopping in a cut.
   mat.opacityNode = plateMask(positionWorld.x, positionWorld.y, fwidth(positionWorld.x))

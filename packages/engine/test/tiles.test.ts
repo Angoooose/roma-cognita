@@ -25,6 +25,7 @@ it('sorts triangles into tiles, keeping each one whole and inside its tile’s b
       position: { array: Float32Array.from(position), itemSize: 3 },
       ground: { array: new Float32Array(N * 3).fill(20), itemSize: 1 },
       years: { array: Float32Array.from(years), itemSize: 4 },
+      part: { array: new Float32Array(N * 6).fill(1e5), itemSize: 2 },
     },
     index,
   } as unknown as Parameters<typeof tileIndex>[0]

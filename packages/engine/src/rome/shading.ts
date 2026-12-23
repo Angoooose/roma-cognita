@@ -29,7 +29,8 @@ import {
 // shader is built, by when both are loaded.
 import { fieldUniforms, groundStanding, plotShown } from './fields.ts'
 import { C } from './builder.ts'
-import { LEVEL, paled, plasterGround } from './evidence.ts'
+import { LAID_TO_M, OWN_FROM_M } from './lift.ts'
+import { evidenceUniforms, LEVEL, paled, plasterGround } from './evidence.ts'
 import { LANE_CLAMP_M, LANE_TEXEL_M, type LaneField } from './lanes.ts'
 import { OCC_STEP_M } from './occlusionGrid.ts'
 import { FIRST } from './tiles.ts'
@@ -195,6 +196,8 @@ export const css = (pxM: F) => pxM.mul(planUniforms.pixelRatio)
 
 /** How far the board reaches beyond everything on the plan, metres, before its wobble. */
 const REACH_M = 420
+/** Where the plan begins to fade out towards that (`plateMask`), metres. */
+export const FADES_FROM_M = REACH_M - 120
 
 export const plateUV = (mx: F, my: F) =>
   vec2(
@@ -222,7 +225,7 @@ export function groundAt(mx: F, my: F) {
  * the terrain's own over its last 300 m, and only while the board shows.
  */
 export function groundLift(mx: F, my: F) {
-  const inside = float(1).sub(smoothstep(REACH_M - 380, REACH_M - 80, reachAt(mx, my)))
+  const inside = float(1).sub(smoothstep(LAID_TO_M, OWN_FROM_M, reachAt(mx, my)))
   return {
     height: groundAt(mx, my),
     weight: inside
@@ -248,9 +251,7 @@ export function groundShadowed(mx: F, my: F) {
  * streets. `pxM` must be taken outside a branch.
  */
 export function plateMask(mx: F, my: F, pxM: F) {
-  return planZoom(pxM).mul(
-    float(1).sub(smoothstep(REACH_M - 120, REACH_M, reachAt(mx, my))),
-  )
+  return planZoom(pxM).mul(float(1).sub(smoothstep(FADES_FROM_M, REACH_M, reachAt(mx, my))))
 }
 
 /** How much of the plan shows at a scale: all of it from 18 m/px in, none from 26 out. */
@@ -365,7 +366,10 @@ function planOver(
   // A recorded garden standing inside the wall keeps its own ground (fields.ts).
   const walled = float(1)
     .sub(smoothstep(-24, 8, city))
-    .mul(float(1).sub(groundStanding(mx, my)))
+    .toVar()
+  If(walled.greaterThan(0), () => {
+    walled.mulAssign(float(1).sub(groundStanding(mx, my)))
+  })
   out.assign(
     mix(out, rgb(EARTH).mul(lit), walled.mul(0.8).mul(planUniforms.meshShown).mul(plate)),
   )
@@ -392,10 +396,15 @@ function planOver(
   // Baked shadows, as the model rises, where the ground does not take its real ones:
   // out in the country, as its fields come in, since most there are its trees'
   // (fields.ts `plotShown`).
-  const baked = planUniforms.meshShown
+  const baked = p0.r
+    .mul(0.3)
+    .mul(planUniforms.meshShown)
     .mul(float(1).sub(groundShadowed(mx, my)))
-    .mul(plotShown(mx, my))
-  out.assign(out.mul(float(1).sub(p0.r.mul(0.3).mul(baked).mul(plate))))
+    .mul(plate)
+    .toVar()
+  If(baked.greaterThan(0), () => {
+    out.assign(out.mul(float(1).sub(baked.mul(plotShown(mx, my)))))
+  })
 
   // The Forum's square, paved: tufa, then Caesar's travertine. Close in, the joints
   // between its slabs, in rows along its length, and each slab a shade apart.
@@ -406,137 +415,152 @@ function planOver(
   const onSquare = float(1)
     .sub(smoothstep(aa.negate(), aa, toSquare))
     .mul(hasSquare)
-  const sx = mx.sub(planUniforms.plateOrigin.x)
-  const sy = my.sub(planUniforms.plateOrigin.y)
-  const ax = planUniforms.squareAxis
-  const along = sx.mul(ax.x).add(sy.mul(ax.y))
-  const across = sy.mul(ax.x).sub(sx.mul(ax.y)).div(SLAB.row)
-  const row = floor(across)
-  const stagger = fract(row.mul(0.618)).mul(SLAB.length)
-  const slabU = along.add(stagger).div(SLAB.length)
-  const joint = min(
-    float(0.5)
-      .sub(abs(fract(slabU).sub(0.5)))
-      .mul(SLAB.length),
-    float(0.5)
-      .sub(abs(fract(across).sub(0.5)))
-      .mul(SLAB.row),
-  )
-  // Drawn while a row is several pixels wide; coarser, the square is one stone.
-  const close = float(1).sub(smoothstep(SLAB.row / 8, SLAB.row / 4, css(pxM)))
-  const seam = float(1)
-    .sub(smoothstep(max(px.mul(0.35), 0.04), max(px.mul(0.35), 0.04).add(aa), joint))
-    .mul(close)
-  const shade = seededNoise(vec2(row, floor(slabU)).add(0.5), 7)
-    .mul(0.05)
-    .mul(close)
-  const stone = select(
-    planUniforms.year.greaterThanEqual(planUniforms.travertineFrom),
-    rgb(C.travertine),
-    rgb(C.tufa),
-  )
-  const slab = stone
-    .mul(lit)
-    .mul(float(1).add(shade))
-    .mul(float(1).sub(seam.mul(0.14)))
-  out.assign(mix(out, slab, onSquare))
-  out.assign(mix(out, rgb(INK), line(abs(toSquare), 0.6).mul(0.12).mul(hasSquare)))
+  const sx = ex.x
+  const sy = ex.y
+  If(hasSquare.greaterThan(0).and(toSquare.lessThan(px.mul(0.3).add(aa))), () => {
+    const ax = planUniforms.squareAxis
+    const along = sx.mul(ax.x).add(sy.mul(ax.y))
+    const across = sy.mul(ax.x).sub(sx.mul(ax.y)).div(SLAB.row)
+    const row = floor(across)
+    const stagger = fract(row.mul(0.618)).mul(SLAB.length)
+    const slabU = along.add(stagger).div(SLAB.length)
+    const joint = min(
+      float(0.5)
+        .sub(abs(fract(slabU).sub(0.5)))
+        .mul(SLAB.length),
+      float(0.5)
+        .sub(abs(fract(across).sub(0.5)))
+        .mul(SLAB.row),
+    )
+    // Drawn while a row is several pixels wide; coarser, the square is one stone.
+    const close = float(1).sub(smoothstep(SLAB.row / 8, SLAB.row / 4, css(pxM)))
+    const seam = float(1)
+      .sub(smoothstep(max(px.mul(0.35), 0.04), max(px.mul(0.35), 0.04).add(aa), joint))
+      .mul(close)
+    const shade = seededNoise(vec2(row, floor(slabU)).add(0.5), 7)
+      .mul(0.05)
+      .mul(close)
+    const stone = select(
+      planUniforms.year.greaterThanEqual(planUniforms.travertineFrom),
+      rgb(C.travertine),
+      rgb(C.tufa),
+    )
+    const slab = stone
+      .mul(lit)
+      .mul(float(1).add(shade))
+      .mul(float(1).sub(seam.mul(0.14)))
+    out.assign(mix(out, slab, onSquare))
+    out.assign(mix(out, rgb(INK), line(abs(toSquare), 0.6).mul(0.12).mul(hasSquare)))
+  })
 
   // Paved streets and roads. What a line is comes from the nearest texel.
-  const cell = min(
-    floor(uv2.mul(planUniforms.plateTexels)),
-    planUniforms.plateTexels.sub(1),
-  )
-  const code = floor(
-    (
-      textureLoad(
-        planTextures.plate[0],
-        ivec2(int(cell.x), int(cell.y)),
-      ) as unknown as THREE.Node<'vec4'>
-    ).a
-      .mul(255)
-      .add(0.5),
-  )
-  const isRoad = code.lessThan(160)
-  /** Trodden earth, not paved (pipeline plate.ts `EARTH_ROAD`): no blocks, no kerb, a soft edge. */
-  const isEarth = code.lessThan(47)
-  const half = select(isRoad, max(px.mul(2), 5), max(px.mul(1.4), 3))
   const toStreet = p0.b.mul(planUniforms.streetClamp)
-  const soft = select(isEarth, max(aa, 1.8), aa)
-  const paved = float(1).sub(smoothstep(half.sub(soft), half.add(soft), toStreet))
-  const show = streetsShow(pxM).mul(select(isRoad, max(plate, roads), plate))
-  // Close in, the joints between the basalt's polygonal blocks: the edges of cells
-  // round a jittered point in each square of a lattice, each block a shade apart.
-  const blocks = float(1).sub(smoothstep(BLOCK_M / 8, BLOCK_M / 4, css(pxM)))
-  const basalt = rgb(BASALT).mul(lit).toVar()
-  If(paved.mul(show).mul(blocks).greaterThan(0.001).and(isEarth.not()), () => {
-    const q = vec2(sx, sy).div(BLOCK_M)
-    const base = floor(q)
-    const f = q.sub(base)
-    const near = float(8).toVar()
-    const next = float(8).toVar()
-    const tone = float(0).toVar()
-    for (let dy = -1; dy <= 1; dy++)
-      for (let dx = -1; dx <= 1; dx++) {
-        const n = vec2(dx, dy)
-        const k = base.add(n)
-        const h = jitter(k.sub(floor(k.div(289)).mul(289)))
-        const d = length(n.add(h.mul(0.8).add(0.1)).sub(f))
-        If(d.lessThan(near), () => {
-          next.assign(near)
-          near.assign(d)
-          tone.assign(h.x)
-        }).ElseIf(d.lessThan(next), () => {
-          next.assign(d)
-        })
-      }
-    const edge = next.sub(near).mul(0.5 * BLOCK_M)
-    const w = max(px.mul(0.35), 0.03)
-    const seam = float(1)
-      .sub(smoothstep(w, w.add(aa), edge))
-      .mul(blocks)
-    basalt.assign(
-      basalt
-        .mul(float(1).add(tone.sub(0.5).mul(0.08).mul(blocks)))
-        .mul(float(1).sub(seam.mul(0.18))),
+  /** How much of a pixel is street, and how sure its line is (`LEVEL`). */
+  const onStreet = float(0).toVar()
+  const streetLevel = float(0).toVar()
+  // As far from one as the widest is drawn, with its edge.
+  const widest = max(px.mul(2), 5).add(max(aa, 1.8)).add(px.mul(0.3))
+  If(toStreet.lessThan(widest).and(max(plate, roads).greaterThan(0)), () => {
+    const cell = min(
+      floor(uv2.mul(planUniforms.plateTexels)),
+      planUniforms.plateTexels.sub(1),
+    )
+    const code = floor(
+      (
+        textureLoad(
+          planTextures.plate[0],
+          ivec2(int(cell.x), int(cell.y)),
+        ) as unknown as THREE.Node<'vec4'>
+      ).a
+        .mul(255)
+        .add(0.5),
+    )
+    const isRoad = code.lessThan(160)
+    /** Trodden earth, not paved (pipeline plate.ts `EARTH_ROAD`): no blocks, no kerb, a soft edge. */
+    const isEarth = code.lessThan(47)
+    const half = select(isRoad, max(px.mul(2), 5), max(px.mul(1.4), 3))
+    const soft = select(isEarth, max(aa, 1.8), aa)
+    const paved = float(1).sub(smoothstep(half.sub(soft), half.add(soft), toStreet))
+    const show = streetsShow(pxM).mul(select(isRoad, max(plate, roads), plate))
+    // Close in, the joints between the basalt's polygonal blocks: the edges of cells
+    // round a jittered point in each square of a lattice, each block a shade apart.
+    const blocks = float(1).sub(smoothstep(BLOCK_M / 8, BLOCK_M / 4, css(pxM)))
+    const basalt = rgb(BASALT).mul(lit).toVar()
+    If(paved.mul(show).mul(blocks).greaterThan(0.001).and(isEarth.not()), () => {
+      const q = vec2(sx, sy).div(BLOCK_M)
+      const base = floor(q)
+      const f = q.sub(base)
+      const near = float(8).toVar()
+      const next = float(8).toVar()
+      const tone = float(0).toVar()
+      for (let dy = -1; dy <= 1; dy++)
+        for (let dx = -1; dx <= 1; dx++) {
+          const n = vec2(dx, dy)
+          const k = base.add(n)
+          const h = jitter(k.sub(floor(k.div(289)).mul(289)))
+          const d = length(n.add(h.mul(0.8).add(0.1)).sub(f))
+          If(d.lessThan(near), () => {
+            next.assign(near)
+            near.assign(d)
+            tone.assign(h.x)
+          }).ElseIf(d.lessThan(next), () => {
+            next.assign(d)
+          })
+        }
+      const edge = next.sub(near).mul(0.5 * BLOCK_M)
+      const w = max(px.mul(0.35), 0.03)
+      const seam = float(1)
+        .sub(smoothstep(w, w.add(aa), edge))
+        .mul(blocks)
+      basalt.assign(
+        basalt
+          .mul(float(1).add(tone.sub(0.5).mul(0.08).mul(blocks)))
+          .mul(float(1).sub(seam.mul(0.18))),
+      )
+    })
+    const surface = select(isEarth, rgb(TRACK).mul(lit), basalt)
+    out.assign(mix(out, surface, paved.mul(select(isEarth, 0.75, 0.9)).mul(show)))
+    out.assign(
+      mix(
+        out,
+        rgb(INK),
+        line(abs(toStreet.sub(half)), 0.6)
+          .mul(select(isEarth, 0, 0.12))
+          .mul(show),
+      ),
+    )
+    onStreet.assign(paved.mul(show))
+    const isGenerated = code.greaterThan(207).and(code.lessThan(239))
+    const isSure = code.greaterThan(239).or(code.greaterThan(95).and(code.lessThan(160)))
+    streetLevel.assign(
+      select(
+        isGenerated,
+        float(LEVEL.generated),
+        select(isSure, float(LEVEL.known), float(LEVEL.guessed)),
+      ),
     )
   })
-  const surface = select(isEarth, rgb(TRACK).mul(lit), basalt)
-  out.assign(mix(out, surface, paved.mul(select(isEarth, 0.75, 0.9)).mul(show)))
-  out.assign(
-    mix(
-      out,
-      rgb(INK),
-      line(abs(toStreet.sub(half)), 0.6)
-        .mul(select(isEarth, 0, 0.12))
-        .mul(show),
-    ),
-  )
 
   // Where one kind of evidence is shown alone (evidence.ts), the rest of the ground
   // turns to plaster: the streets and roads by how sure their line is, the Forum's
   // square as known, the recorded gardens as guessed; what lies between is the generated city's.
-  const isGenerated = code.greaterThan(207).and(code.lessThan(239))
-  const isSure = code.greaterThan(239).or(code.greaterThan(95).and(code.lessThan(160)))
-  const streetLevel = select(
-    isGenerated,
-    float(LEVEL.generated),
-    select(isSure, float(LEVEL.known), float(LEVEL.guessed)),
-  )
-  const between = mix(
-    paled(float(LEVEL.generated)),
-    paled(float(LEVEL.guessed)),
-    groundStanding(mx, my),
-  )
-  const pale = mix(
-    mix(between, paled(float(LEVEL.known)), onSquare),
-    paled(streetLevel),
-    paved.mul(show),
-  )
-  // It turns with the fields' coming in: farther out the country is the map's own
-  // terrain, which is no part of the model, and the plate's edge would show on it.
-  const mine = max(plate, roads).mul(planUniforms.meshShown).mul(fieldUniforms.reveal)
-  out.assign(plasterGround(out, pale.mul(mine)))
+  const [, known, guessed, generated] = evidenceUniforms.paled
+  If(known.add(guessed).add(generated).greaterThan(0), () => {
+    const between = mix(
+      paled(float(LEVEL.generated)),
+      paled(float(LEVEL.guessed)),
+      groundStanding(mx, my),
+    )
+    const pale = mix(
+      mix(between, paled(float(LEVEL.known)), onSquare),
+      paled(streetLevel),
+      onStreet,
+    )
+    // It turns with the fields' coming in: farther out the country is the map's own
+    // terrain, which is no part of the model, and the plate's edge would show on it.
+    const mine = max(plate, roads).mul(planUniforms.meshShown).mul(fieldUniforms.reveal)
+    out.assign(plasterGround(out, pale.mul(mine)))
+  })
 
   // The Tiber, with a soft darker bank.
   const water = float(1)

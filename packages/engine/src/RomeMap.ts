@@ -14,6 +14,7 @@ import { PlaceLayer, placeUniforms, type PlaceHit } from './labels/PlaceLayer.ts
 import { roadUniforms } from './roads/shading.ts'
 import { type Evidence, showEvidence, tickEvidence } from './rome/evidence.ts'
 import { PlanLayer, PLAN_MPP } from './rome/PlanLayer.ts'
+import { firstMet } from './rome/ceiling.ts'
 import { MODEL_MPP, ModelLayer, modelUniforms } from './rome/ModelLayer.ts'
 import { planUniforms } from './rome/shading.ts'
 import { Miniature } from './rome/miniature.ts'
@@ -99,7 +100,7 @@ export class RomeMap {
     // was clamped before it loaded, so it is asked for again.
     map.view.state.distance = opts.camera.distance
     map.view.apply()
-    if (map.plan.rect) map.terrain.setFineRect(map.plan.rect)
+    if (map.plan.frame) map.terrain.setPlan(map.plan.frame)
     // Rome's monuments hang on the model's ground, and on their roofs while it stands.
     const anchorOf = map.places.anchorOf
     map.places.anchorOf = (p) => {
@@ -129,6 +130,7 @@ export class RomeMap {
     }
     model.then(() => {
       if (map.plan.ground) map.model.buildGround(map.plan.ground)
+      map.model.setBeyond((x, y) => map.plan.beyond(x, y))
       map.model.paint(map.renderer)
       map.places.invalidate()
       map.dirty = true
@@ -153,7 +155,10 @@ export class RomeMap {
     this.prewarmed = true
     const g = this.model.group
     g.visible = true
-    const built = this.renderer.compileAsync(this.scene, this.view.camera)
+    const tiles = this.terrain.samples()
+    this.scene.add(...tiles)
+    const built = this.miniature.compile(this.renderer, this.scene, this.view.camera)
+    this.scene.remove(...tiles)
     g.visible = false
     await built.catch(() => {})
   }
@@ -309,8 +314,7 @@ export class RomeMap {
         (1 - 0.8 * modelUniforms.street.value)
       : 0
     this.miniature.amount.value = tilt
-    if (tilt > 0.01) this.miniature.render()
-    else this.renderer.render(this.scene, this.view.camera)
+    this.miniature.render()
     const renderMs = performance.now() - t0
 
     const info = this.renderer.info.render
@@ -413,12 +417,14 @@ export class RomeMap {
     const highest = MODEL_TOP_M * terrainUniforms.verticalExaggeration.value
     const near = Math.max(0, (this.view.camera.position.z - highest) / down)
     step = Math.max(step, (far - near) / 3000)
-    for (let t = near; t < far; t += step) {
+    const under = (t: number) => {
       ray.at(t, q)
       const top = this.model.surfaceAt(q.x, q.y)
-      if (top !== null && q.z <= top) return q
+      return top !== null && q.z <= top
     }
-    return null
+    const clear = (t: number) => this.model.clearFrom(ray.at(t, q), ray.direction)
+    const t = firstMet(near, far, step, under, clear)
+    return t === null ? null : ray.at(t, q)
   }
 
   /** Everything the reader can search for, named for the year shown. */

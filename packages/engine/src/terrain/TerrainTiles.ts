@@ -1,7 +1,17 @@
 import * as THREE from 'three/webgpu'
 import { DATA_RECT, ROOT, TILE_TEXELS } from '@roma-cognita/world'
-import { createTerrainMaterial, noRoads, type TileTextures } from './material.ts'
+import {
+  createTerrainMaterial,
+  noRoads,
+  ROME_FROM_LEVEL,
+  terrainUniforms,
+  type TileTextures,
+} from './material.ts'
+import { planUniforms } from '../rome/shading.ts'
 import type { TileJob, TileResult } from './heightWorker.ts'
+import type { MeshJob, MeshResult, PlateFrame } from './meshWorker.ts'
+import { edgeOf } from './adaptive.ts'
+import { fromHalf } from './half.ts'
 
 /**
  * A quadtree of terrain tiles over the Albers plane.
@@ -22,15 +32,17 @@ const SEGMENTS = 64
  * Over the model of Rome the mesh must follow the model's ground closely, which the
  * vertex shader lays at 4 m (rome/shading.ts `groundLift`), or the ground's big
  * triangles cut through the buildings. Tiles from this level that overlap its board
- * get a denser grid: up to 512 segments, about 5 m at the deepest level, but never
- * so dense that its quads are under `FINE_QUAD_PX` on screen. Smaller than a pixel,
- * as they are wherever a tile is drawn at its own detail, they draw nothing finer
- * and shading them was half the cost of a frame over Rome; close in, where a tile
- * is magnified, the full grid is used.
+ * are drawn on a denser grid: 512 segments, about 7 m at the deepest level.
  */
-const FINE_SEGMENTS = [128, 256, 512]
-const FINE_QUAD_PX = 4
+const FINE_SEGMENTS = 512
 const FINE_FROM_LEVEL = 9
+/** That grid's stand-in, whole, until a tile's own mesh has been worked out. */
+const FINE_AT_FIRST = 128
+/**
+ * How far, in device pixels, a tile's mesh may stand off its grid (adaptive.ts). Where
+ * the ground is flatter than this shows, its quads are drawn as few large triangles.
+ */
+const MESH_ERROR_PX = 0.25
 const MAX_LEVEL = 11
 /** Split while a texel would cover more than this many device pixels. */
 const SPLIT_TEXEL_PX = 1.25
@@ -40,7 +52,27 @@ const GPU_TILE_LIMIT = 220
 /** How many levels below a missing tile to look for ready descendants to stand in. */
 const STAND_IN_DEPTH = 3
 
+/**
+ * The scale, m per CSS px, that nothing of the plan of Rome shows beyond (its portrait
+ * comes in last, rome/portrait.ts `SHOW_MPP`), and the most its ground stands over the
+ * sea, metres as drawn.
+ */
+const PLAN_SHOWS_MPP = 75
+const ROME_TOP_M = 1000
+
 type State = 'idle' | 'loading' | 'ready'
+
+/** A tile's own mesh. */
+interface TileMesh {
+  node: Node
+  /** Its grid's vertices a side. */
+  size: number
+  geometry?: THREE.BufferGeometry
+  /** What it was last asked for as: its limit and its ground. */
+  mesh: string
+  /** The number of that asking, until it is answered. */
+  asked: number
+}
 
 interface Node {
   key: string
@@ -74,11 +106,20 @@ export class TerrainTiles {
   readonly group = new THREE.Group()
   private root: Node
   private geometry = createGridGeometry(SEGMENTS)
-  private fineGeometries = new Map<number, THREE.BufferGeometry>()
+  private fineAtFirst?: THREE.BufferGeometry
+  /** Each grid's vertices, its tiles' meshes' in common: they differ in their index. */
+  private grids = new Map<number, THREE.BufferGeometry>()
+  private meshes = new Map<string, TileMesh>()
+  private meshWorker: Worker
+  private nextMesh = 1
+  /** Set as a tile's mesh changes, until the next `update`. */
+  private meshed = false
   /** The rectangle, plane metres, where tiles take the fine grid: the model's board. */
   private fineRect: [number, number, number, number] | null = null
-  /** Built with the first tile, once the shared textures it reads have loaded. */
-  private material?: ReturnType<typeof createTerrainMaterial>
+  /** Built with the first tile, once the shared textures they read have loaded. */
+  private materials?: Record<'plain' | 'rome', ReturnType<typeof createTerrainMaterial>>
+  /** Whether the view is close enough for anything of the plan of Rome to show. */
+  private planShows = false
   private workers: Worker[] = []
   private jobs = new Map<number, Node>()
   private nextJob = 1
@@ -98,11 +139,24 @@ export class TerrainTiles {
       w.onmessage = (e: MessageEvent<TileResult>) => this.onResult(e.data)
       this.workers.push(w)
     }
+    this.meshWorker = new Worker(new URL('./meshWorker.ts', import.meta.url), {
+      type: 'module',
+    })
+    this.meshWorker.onmessage = (e: MessageEvent<MeshResult>) => this.onMesh(e.data)
   }
 
-  /** Nothing loading, nothing queued, and every selected tile drawn at its own level. */
+  /**
+   * Nothing loading, nothing queued, and every selected tile drawn at its own level, on
+   * its own mesh.
+   */
   get idle() {
-    return this.jobs.size === 0 && this.queue.length === 0 && this.settled
+    return (
+      this.jobs.size === 0 &&
+      this.queue.length === 0 &&
+      this.settled &&
+      !this.meshed &&
+      [...this.drawn].every((n) => !this.meshes.get(n.key)?.asked)
+    )
   }
   private settled = false
   /**
@@ -131,6 +185,10 @@ export class TerrainTiles {
     this.projScreen.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.projScreen)
     const focalPx = viewportPx / (2 * Math.tan((camera.fov * Math.PI) / 360))
+    // No ground is nearer than the camera is high (that round Rome is low).
+    const nearestMpp =
+      ((camera.position.z - ROME_TOP_M) / focalPx) * planUniforms.pixelRatio.value
+    this.planShows = nearestMpp < PLAN_SHOWS_MPP
 
     // The queue is rebuilt from the current view every frame. Keeping requests from
     // earlier frames loads every intermediate level passed through on a fast zoom, and
@@ -168,7 +226,10 @@ export class TerrainTiles {
     this.lag = Math.max(0, ...lags)
 
     const changed =
-      draw.size !== this.drawn.size || [...draw].some((n) => !this.drawn.has(n))
+      this.meshed ||
+      draw.size !== this.drawn.size ||
+      [...draw].some((n) => !this.drawn.has(n))
+    this.meshed = false
     this.drawn = draw
 
     let maxLevelDrawn = 0
@@ -176,6 +237,7 @@ export class TerrainTiles {
     for (const node of draw) {
       node.mesh!.visible = true
       node.mesh!.geometry = this.geometryFor(node)
+      node.mesh!.material = this.materialFor(node).material
       node.lastUsed = this.frame
       maxLevelDrawn = Math.max(maxLevelDrawn, node.level)
     }
@@ -195,14 +257,16 @@ export class TerrainTiles {
     return changed
   }
 
-  /** Tiles over `rect` (plane metres) take the fine grid from now on, those loaded too. */
-  setFineRect(rect: [number, number, number, number]) {
-    this.fineRect = rect
-    const visit = (n: Node) => {
-      if (n.mesh) n.mesh.geometry = this.geometryFor(n)
-      n.children?.forEach(visit)
-    }
-    visit(this.root)
+  /** Tiles over the plan of Rome's plate take the fine grid from now on, those loaded too. */
+  setPlan(plate: PlateFrame) {
+    const { x0, y1, texel, width, height } = plate
+    this.fineRect = [x0, y1 - height * texel, x0 + width * texel, y1]
+    this.askMesh({ do: 'plate', plate })
+    for (const [key, m] of this.meshes)
+      if (this.isFine(m.node)) {
+        this.meshes.delete(key)
+        this.askMesh({ do: 'drop', key })
+      }
   }
 
   /** Whether the tile overlaps the plan of Rome, the fine rectangle. */
@@ -217,15 +281,111 @@ export class TerrainTiles {
     )
   }
 
+  /** The material with the plan of Rome in it only where some of it is to be drawn. */
+  private materialFor(node: Node) {
+    const m = (this.materials ??= {
+      plain: createTerrainMaterial(TEXELS, false),
+      rome: createTerrainMaterial(TEXELS, true),
+    })
+    return this.planShows && node.level >= ROME_FROM_LEVEL && this.overlapsPlan(node)
+      ? m.rome
+      : m.plain
+  }
+
+  /** A mesh in each material, for their shaders to be built before either is needed. */
+  samples(): THREE.Object3D[] {
+    return Object.values(this.materials ?? {}).map(({ material }) => {
+      const mesh = new THREE.Mesh(this.geometry, material)
+      mesh.frustumCulled = false
+      return mesh
+    })
+  }
+
+  private isFine(node: Node) {
+    return node.level >= FINE_FROM_LEVEL && this.overlapsPlan(node)
+  }
+
+  private askMesh(job: MeshJob) {
+    this.meshWorker.postMessage(
+      job,
+      job.do === 'tile' ? { transfer: [job.heights.buffer] } : {},
+    )
+  }
+
+  /**
+   * The tile's mesh as it stands, asking for the one its scale calls for if it is
+   * another. Until its first has come, it is drawn on the whole grid.
+   */
   private geometryFor(node: Node) {
-    if (node.level < FINE_FROM_LEVEL || !this.overlapsPlan(node)) return this.geometry
-    const texels = TEXELS - 1
-    const segments =
-      FINE_SEGMENTS.findLast((n) => (node.texelPx * texels) / n >= FINE_QUAD_PX) ??
-      FINE_SEGMENTS[0]
-    let g = this.fineGeometries.get(segments)
-    if (!g) this.fineGeometries.set(segments, (g = createGridGeometry(segments)))
-    return g
+    const fine = this.isFine(node)
+    let m = this.meshes.get(node.key)
+    if (!m) {
+      this.meshes.set(node.key, (m = { node, size: 0, mesh: '', asked: 0 }))
+      m.size = (fine ? FINE_SEGMENTS : SEGMENTS) + 1
+      const texture = node.textures!.terrain.image.data as unknown as Uint16Array
+      const heights = new Float32Array(TEXELS * TEXELS)
+      for (let k = 0; k < heights.length; k++) heights[k] = fromHalf(texture[k * 4])
+      this.askMesh({
+        do: 'tile',
+        key: node.key,
+        x0: node.x0,
+        y0: node.y0,
+        side: node.size,
+        heights,
+        texels: TEXELS,
+        size: m.size,
+        laid: fine,
+      })
+    }
+    if (!m.asked) {
+      // In whole steps of twice as much, so a mesh lasts while the view moves a little.
+      const mpp = node.size / (TEXELS - 1) / Math.max(node.texelPx, 1e-6)
+      const step = Math.floor(
+        Math.log2((MESH_ERROR_PX * mpp) / terrainUniforms.verticalExaggeration.value),
+      )
+      const flatten = planUniforms.flatten.value
+      const ground = !fine || flatten === 0 ? 'own' : flatten === 1 ? 'laid' : 'between'
+      const mesh = `${step} ${ground}`
+      if (mesh !== m.mesh) {
+        m.mesh = mesh
+        m.asked = this.nextMesh++
+        const [key, id] = [node.key, m.asked]
+        this.askMesh({ do: 'mesh', key, limit: 2 ** step, ground, id })
+      }
+    }
+    if (m.geometry) return m.geometry
+    return fine ? (this.fineAtFirst ??= createGridGeometry(FINE_AT_FIRST)) : this.geometry
+  }
+
+  private onMesh({ key, id, index }: MeshResult) {
+    const m = this.meshes.get(key)
+    if (!m || m.asked !== id) return
+    m.asked = 0
+    this.meshed = true
+    if (!index) return
+    if (!m.geometry) {
+      let grid = this.grids.get(m.size)
+      if (!grid) this.grids.set(m.size, (grid = createGridGeometry(m.size - 1)))
+      m.geometry = new THREE.BufferGeometry()
+      for (const [name, a] of Object.entries(grid.attributes))
+        m.geometry.setAttribute(name, a)
+    }
+    // Its buffer is kept while the next mesh fits it: three only lets go of one with
+    // its whole geometry, whose vertices all the others share.
+    const held = m.geometry.index
+    if (held && held.array.length >= index.length) {
+      held.array.set(index)
+      held.clearUpdateRanges()
+      held.addUpdateRange(0, index.length)
+      held.needsUpdate = true
+    } else {
+      const roomy = new (index.constructor as typeof Uint32Array)(
+        Math.ceil(index.length * 1.5),
+      )
+      roomy.set(index)
+      m.geometry.setIndex(new THREE.BufferAttribute(roomy, 1))
+    }
+    m.geometry.setDrawRange(0, index.length)
   }
 
   private select(node: Node, eye: THREE.Vector3, focalPx: number, out: Node[]) {
@@ -289,10 +449,10 @@ export class TerrainTiles {
       politics: dataTexture(r.politics, THREE.RGBAFormat),
       roads: r.roads ? dataTexture(r.roads, THREE.RGFormat) : noRoads,
     }
-    const material = (this.material ??= createTerrainMaterial(TEXELS))
-    const mesh = new THREE.Mesh(this.geometryFor(node), material.material)
-    mesh.onBeforeRender = () =>
-      material.bind({ ...node, nearRome: this.overlapsPlan(node) }, textures)
+    node.textures = textures
+    const mesh = new THREE.Mesh(this.geometry, this.materialFor(node).material)
+    node.mesh = mesh
+    mesh.onBeforeRender = () => this.materialFor(node).bind(node, textures)
     mesh.position.set(node.x0, node.y0, 0)
     mesh.scale.set(node.size, node.size, 1)
     mesh.frustumCulled = false
@@ -300,8 +460,6 @@ export class TerrainTiles {
     mesh.userData.ready = true
     this.group.add(mesh)
 
-    node.mesh = mesh
-    node.textures = textures
     node.minHeight = r.minHeight
     node.maxHeight = r.maxHeight
     node.state = 'ready'
@@ -322,6 +480,7 @@ export class TerrainTiles {
       for (const t of Object.values(n.textures!)) if (t !== noRoads) t.dispose()
       n.mesh = n.textures = undefined
       n.state = 'idle'
+      if (this.meshes.delete(n.key)) this.askMesh({ do: 'drop', key: n.key })
     }
   }
 
@@ -330,9 +489,11 @@ export class TerrainTiles {
     walk(this.root, (n) => {
       for (const t of Object.values(n.textures ?? {})) if (t !== noRoads) t.dispose()
     })
-    this.material?.material.dispose()
+    for (const m of Object.values(this.materials ?? {})) m.material.dispose()
     this.geometry.dispose()
-    for (const g of this.fineGeometries.values()) g.dispose()
+    this.meshWorker.terminate()
+    this.fineAtFirst?.dispose()
+    for (const g of this.grids.values()) g.dispose()
   }
 }
 
@@ -432,11 +593,7 @@ function createGridGeometry(segments: number) {
     }
   }
   // Walk the perimeter once, anticlockwise, dropping a skirt vertex under each.
-  const ring: number[] = []
-  for (let c = 0; c < segments; c++) ring.push(c)
-  for (let r = 0; r < segments; r++) ring.push(r * n + segments)
-  for (let c = segments; c > 0; c--) ring.push(segments * n + c)
-  for (let r = segments; r > 0; r--) ring.push(r * n)
+  const ring = edgeOf(n)
   const base = positions.length / 3
   for (const v of ring) {
     positions.push(positions[v * 3], positions[v * 3 + 1], -1)

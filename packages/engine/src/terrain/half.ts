@@ -26,3 +26,13 @@ export function toHalf(value: number): number {
   }
   return sign | (exp << 10) | (mant >> 13)
 }
+
+/** IEEE half → number. */
+export function fromHalf(half: number): number {
+  const sign = half & 0x8000 ? -1 : 1
+  const exp = (half >>> 10) & 0x1f
+  const mant = half & 0x3ff
+  if (exp === 0) return sign * mant * 2 ** -24
+  if (exp === 31) return mant ? NaN : sign * Infinity
+  return sign * (1 + mant / 1024) * 2 ** (exp - 15)
+}
