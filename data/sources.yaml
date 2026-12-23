@@ -653,6 +653,22 @@
   kind: ancient
   citation: Cicero, Pro Balbo
 
+- id: cicero-leg-man
+  kind: ancient
+  citation: Cicero, De imperio Cn. Pompei (Pro lege Manilia)
+
+- id: cicero-mur
+  kind: ancient
+  citation: Cicero, Pro Murena
+
+- id: cicero-flacc
+  kind: ancient
+  citation: Cicero, Pro Flacco
+
+- id: cicero-vat
+  kind: ancient
+  citation: Cicero, In Vatinium
+
 - id: cicero-sull
   kind: ancient
   citation: Cicero, Pro Sulla
@@ -844,6 +860,11 @@
 - id: sallust-jug
   kind: ancient
   citation: Sallust, Bellum Iugurthinum
+  note: Cited by chapter and section; read in Rolfe's Loeb translation on ToposText.
+
+- id: sallust-cat
+  kind: ancient
+  citation: Sallust, Bellum Catilinae
   note: Cited by chapter and section; read in Rolfe's Loeb translation on ToposText.
 
 - id: bennett-ptolemies

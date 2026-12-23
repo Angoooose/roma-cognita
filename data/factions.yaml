@@ -191,3 +191,76 @@
   review: draft
   note: >-
     From his command of the fleet in 43 to his death in Asia.
+
+- id: sullans
+  names:
+    - { text: "Sulla's side", lang: en, preferred: true }
+  from: 88 BCE
+  to: 81 BCE
+  sources:
+    - source: livy-per
+      locator: '77'
+      quote: >-
+        Lucius Sulla entered the city with an army, fought a battle against the factions of Sulpicius and Marius in the city itself, and expelled them
+      supports: [from]
+    - source: livy-per
+      locator: '88'
+      quote: >-
+        Lucretius Ofella of the Sullan faction
+      supports: []
+    - source: livy-per
+      locator: '89'
+      quote: >-
+        In Africa, Gnaeus Pompey defeated and killed the exiled Gnaeus Domitius
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    From Sulla's march on Rome in 88 to Pompey's victory over the last army against him, in Africa.
+
+- id: marians
+  names:
+    - { text: "Marius' and Cinna's side", lang: en, preferred: true }
+  from: 88 BCE
+  to: 81 BCE
+  sources:
+    - source: livy-per
+      locator: '77'
+      quote: >-
+        fought a battle against the factions of Sulpicius and Marius
+      supports: [from]
+    - source: velleius
+      locator: '2.24.4'
+      quote: >-
+        the party of Marius and Cinna were continuously masters of Italy
+      supports: []
+    - source: livy-per
+      locator: '89'
+      quote: >-
+        In Africa, Gnaeus Pompey defeated and killed the exiled Gnaeus Domitius
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Marius died in January 86 and Cinna in 84; Carbo and the younger Marius led the side after them. Sertorius' hold on Spain is told as a power of its own.
+
+- id: catilinarians
+  names:
+    - { text: "Catiline's side", lang: en, preferred: true }
+  from: 63 BCE
+  to: 62 BCE
+  sources:
+    - source: sallust-cat
+      locator: '32'
+      quote: >-
+        he left for the camp of Manlius with a few followers in the dead of night
+      supports: []
+    - source: sallust-cat
+      locator: '60'
+      quote: >-
+        When Catiline saw that his army was routed
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    From the rising in Etruria in the consulship of Cicero, 63, to Catiline's defeat early in 62.

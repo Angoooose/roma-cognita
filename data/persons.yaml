@@ -1869,3 +1869,426 @@
   confidence: certain
   review: draft
   note: The last king of Paphlagonia.
+
+- id: sulla
+  names:
+    - { text: L. Cornelius Sulla, preferred: true }
+  dprr: 1746
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1746 }
+  confidence: certain
+  review: draft
+
+- id: c-marius
+  names:
+    - { text: C. Marius, preferred: true }
+  dprr: 1660
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1660 }
+  confidence: certain
+  review: draft
+
+- id: c-marius-the-younger
+  names:
+    - { text: C. Marius the Younger, preferred: true }
+  dprr: 1983
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1983 }
+  confidence: certain
+  review: draft
+
+- id: l-cinna
+  names:
+    - { text: L. Cornelius Cinna, preferred: true }
+  dprr: 1871
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1871 }
+  confidence: certain
+  review: draft
+
+- id: cn-carbo
+  names:
+    - { text: Cn. Papirius Carbo, preferred: true }
+  dprr: 1843
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1843 }
+  confidence: certain
+  review: draft
+
+- id: cn-octavius
+  names:
+    - { text: Cn. Octavius, preferred: true }
+  dprr: 1873
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1873 }
+  confidence: certain
+  review: draft
+
+- id: p-sulpicius-rufus
+  names:
+    - { text: P. Sulpicius Rufus, preferred: true }
+  dprr: 1886
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1886 }
+  confidence: certain
+  review: draft
+
+- id: q-pompeius-rufus
+  names:
+    - { text: Q. Pompeius Rufus, preferred: true }
+  dprr: 1805
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1805 }
+  confidence: certain
+  review: draft
+
+- id: pompeius-strabo
+  names:
+    - { text: Cn. Pompeius Strabo, preferred: true }
+  dprr: 1767
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1767 }
+  confidence: certain
+  review: draft
+
+- id: metellus-pius
+  names:
+    - { text: Q. Caecilius Metellus Pius, preferred: true }
+  dprr: 1889
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1889 }
+  confidence: certain
+  review: draft
+
+- id: l-flaccus
+  names:
+    - { text: L. Valerius Flaccus, preferred: true }
+  dprr: 1802
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1802 }
+  confidence: certain
+  review: draft
+
+- id: c-fimbria
+  names:
+    - { text: C. Flavius Fimbria, preferred: true }
+  dprr: 1946
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1946 }
+  confidence: certain
+  review: draft
+
+- id: m-aquillius
+  names:
+    - { text: "M'. Aquillius", preferred: true }
+  dprr: 1757
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1757 }
+  confidence: certain
+  review: draft
+
+- id: l-murena
+  names:
+    - { text: L. Licinius Murena, preferred: true }
+  dprr: 1930
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1930 }
+  confidence: certain
+  review: draft
+
+- id: c-norbanus
+  names:
+    - { text: C. Norbanus, preferred: true }
+  dprr: 1777
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1777 }
+  confidence: certain
+  review: draft
+
+- id: l-scipio-asiaticus
+  names:
+    - { text: L. Cornelius Scipio Asiaticus, preferred: true }
+  dprr: 1882
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1882 }
+  confidence: certain
+  review: draft
+
+- id: damasippus
+  names:
+    - { text: L. Iunius Brutus Damasippus, preferred: true }
+  dprr: 1980
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1980 }
+  confidence: certain
+  review: draft
+
+- id: l-domitius-ahenobarbus-cos-94
+  names:
+    - { text: L. Domitius Ahenobarbus, preferred: true }
+  dprr: 1816
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1816 }
+  confidence: certain
+  review: draft
+
+- id: cn-domitius-ahenobarbus-marian
+  names:
+    - { text: Cn. Domitius Ahenobarbus, preferred: true }
+  dprr: 1991
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1991 }
+  confidence: certain
+  review: draft
+
+- id: q-lucretius-ofella
+  names:
+    - { text: Q. Lucretius Ofella, preferred: true }
+  dprr: 2003
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2003 }
+  confidence: certain
+  review: draft
+
+- id: q-sertorius
+  names:
+    - { text: Q. Sertorius, preferred: true }
+  dprr: 1818
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1818 }
+  confidence: certain
+  review: draft
+
+- id: l-hirtuleius
+  names:
+    - { text: L. Hirtuleius, preferred: true }
+  dprr: 2033
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2033 }
+  confidence: certain
+  review: draft
+
+- id: m-perperna
+  names:
+    - { text: M. Perperna Veiento, preferred: true }
+  dprr: 1986
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1986 }
+  confidence: certain
+  review: draft
+
+- id: lepidus-cos-78
+  names:
+    - { text: M. Aemilius Lepidus, preferred: true }
+  dprr: 1993
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1993 }
+  confidence: certain
+  review: draft
+
+- id: q-catulus
+  names:
+    - { text: Q. Lutatius Catulus, preferred: true }
+  dprr: 1949
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1949 }
+  confidence: certain
+  review: draft
+
+- id: crassus
+  names:
+    - { text: M. Licinius Crassus, preferred: true }
+  dprr: 1981
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1981 }
+  confidence: certain
+  review: draft
+
+- id: c-cassius-cos-73
+  names:
+    - { text: C. Cassius Longinus, preferred: true }
+  dprr: 2050
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2050 }
+  confidence: certain
+  review: draft
+
+- id: l-gellius
+  names:
+    - { text: L. Gellius, preferred: true }
+  dprr: 1822
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1822 }
+  confidence: certain
+  review: draft
+
+- id: cn-lentulus-clodianus
+  names:
+    - { text: Cn. Cornelius Lentulus Clodianus, preferred: true }
+  dprr: 2064
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2064 }
+  confidence: certain
+  review: draft
+
+- id: lucullus
+  names:
+    - { text: L. Licinius Lucullus, preferred: true }
+  dprr: 1903
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1903 }
+  confidence: certain
+  review: draft
+
+- id: m-lucullus
+  names:
+    - { text: M. Terentius Varro Lucullus, preferred: true }
+  dprr: 1982
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1982 }
+  confidence: certain
+  review: draft
+
+- id: m-cotta
+  names:
+    - { text: M. Aurelius Cotta, preferred: true }
+  dprr: 2026
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2026 }
+  confidence: certain
+  review: draft
+
+- id: c-triarius
+  names:
+    - { text: C. Valerius Triarius, preferred: true }
+  dprr: 2117
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2117 }
+  confidence: certain
+  review: draft
+
+- id: m-fabius-hadrianus
+  names:
+    - { text: M. Fabius Hadrianus, preferred: true }
+  dprr: 2141
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2141 }
+  confidence: certain
+  review: draft
+
+- id: p-servilius-isauricus
+  names:
+    - { text: P. Servilius Vatia Isauricus, preferred: true }
+  dprr: 1814
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1814 }
+  confidence: certain
+  review: draft
+
+- id: m-antonius-creticus
+  names:
+    - { text: M. Antonius Creticus, preferred: true }
+  dprr: 2077
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2077 }
+  confidence: certain
+  review: draft
+
+- id: metellus-creticus
+  names:
+    - { text: Q. Caecilius Metellus Creticus, preferred: true }
+  dprr: 2078
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2078 }
+  confidence: certain
+  review: draft
+
+- id: a-gabinius
+  names:
+    - { text: A. Gabinius, preferred: true }
+  dprr: 2234
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2234 }
+  confidence: certain
+  review: draft
+
+- id: m-glabrio
+  names:
+    - { text: "M'. Acilius Glabrio", preferred: true }
+  dprr: 2119
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2119 }
+  confidence: certain
+  review: draft
+
+- id: q-marcius-rex
+  names:
+    - { text: Q. Marcius Rex, preferred: true }
+  dprr: 2151
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2151 }
+  confidence: certain
+  review: draft
+
+- id: m-scaurus
+  names:
+    - { text: M. Aemilius Scaurus, preferred: true }
+  dprr: 2262
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2262 }
+  confidence: certain
+  review: draft
+
+- id: metellus-celer
+  names:
+    - { text: Q. Caecilius Metellus Celer, preferred: true }
+  dprr: 2040
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2040 }
+  confidence: certain
+  review: draft
+
+- id: catiline
+  names:
+    - { text: L. Sergius Catilina, preferred: true }
+  dprr: 1998
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1998 }
+  confidence: certain
+  review: draft
+
+- id: p-lentulus-sura
+  names:
+    - { text: P. Cornelius Lentulus Sura, preferred: true }
+  dprr: 2012
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2012 }
+  confidence: certain
+  review: draft
+
+- id: c-cethegus
+  names:
+    - { text: C. Cornelius Cethegus, preferred: true }
+  dprr: 3165
+  sources:
+    - { source: wikidata-dprr, locator: P6863 3165 }
+  confidence: certain
+  review: draft
+
+- id: c-antonius-hybrida
+  names:
+    - { text: C. Antonius Hybrida, preferred: true }
+  dprr: 1969
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1969 }
+  confidence: certain
+  review: draft
+
+- id: p-clodius
+  names:
+    - { text: P. Clodius Pulcher, preferred: true }
+  dprr: 2219
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2219 }
+  confidence: certain
+  review: draft

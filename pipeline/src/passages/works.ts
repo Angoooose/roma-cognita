@@ -71,6 +71,7 @@ export const WORKS: Record<string, WorkEntry> = {
     parts: {
       Pompey: { page: 183 },
       Crassus: { page: 193 },
+      Cicero: { page: 656 },
       Caesar: { page: 184 },
       'Cato Minor': { page: 655 },
       'C. Gracch.': { page: 196 },
@@ -108,6 +109,14 @@ export const WORKS: Record<string, WorkEntry> = {
   'cicero-deiotaro': { page: 719, inline: 'bare' },
   'cicero-balb': { page: 711, inline: 'bare' },
   'cicero-sull': { page: 702, inline: 'bare' },
+  'cicero-mur': { page: 701, inline: 'bare' },
+  'cicero-flacc': { page: 704, inline: 'bare' },
+  'cicero-vat': { page: 721, inline: 'bare' },
+  'cicero-leg-man': {
+    page: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0019:text=Man.',
+    site: 'perseus',
+    levels: ['section'],
+  },
   'cicero-cat': { page: 700, inline: 'book' },
   diodorus: { page: 134, rewrite: [/^34\/35\.2\./, '34.'] },
   'cicero-phil': { page: 720 },
@@ -121,6 +130,7 @@ export const WORKS: Record<string, WorkEntry> = {
   'tacitus-ann': { page: 200 },
   'jordanes-getica': { page: 744 },
   'sallust-jug': { page: 659 },
+  'sallust-cat': { page: 660 },
   'sallust-hist': {
     page: 'https://www.attalus.org/translate/sallust.html',
     site: 'attalus',
