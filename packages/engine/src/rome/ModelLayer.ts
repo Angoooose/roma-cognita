@@ -1817,59 +1817,6 @@ function carvedPaint(kind: F, along: F, up: F, tall: F) {
   return select(kind.lessThan(1.5), flutes, mix(float(0.95), course, shown))
 }
 
-/** The clay's colours, as shares of the cream they are painted on (tuscan.ts `CLAY`). */
-const PAINTED = {
-  red: new THREE.Color('#A65F48'),
-  black: new THREE.Color('#574C42'),
-  on: new THREE.Color('#EADCBC'),
-}
-
-/**
- * Painted terracotta slabs (`CARVED.palmettes`, `strigils`): palmettes red and black by
- * turns, each a fan of leaves from its foot, between a chequered foot and a red and black head;
- * or a gutter's upright leaves, red and black with cream between them. From afar each
- * is its mean colour.
- */
-function clayPaint(kind: F, along: F, up: F, tall: F): V3 {
-  const share = ({ r, g, b }: THREE.Color) =>
-    vec3(r / PAINTED.on.r, g / PAINTED.on.g, b / PAINTED.on.b)
-  const [red, black, cream] = [share(PAINTED.red), share(PAINTED.black), vec3(1)]
-  const at = up.div(tall)
-  const px = max(fwidth(at), 0.008)
-  const palmette = kind.lessThan(6.5)
-  const cell = along.div(select(palmette, tall.mul(0.62), float(0.17)))
-  const cx = max(fwidth(cell), 0.01)
-  const x = fract(cell).sub(0.5).abs()
-  const turn = select(fract(floor(cell).mul(0.5)).lessThan(0.25), red, black)
-  // A palmette: seven leaves fanned from its foot, the middle one the longest.
-  const side = fract(cell).sub(0.5).mul(0.62)
-  const rise = at.sub(0.24)
-  const reach = side.mul(side).add(rise.mul(rise)).sqrt()
-  const way = side
-    .div(max(rise.add(0.03), 0.02))
-    .atan()
-    .div(0.42)
-  const leafy = way.sub(floor(way.add(0.5))).abs()
-  const long = float(0.56).sub(way.abs().mul(0.085)).sub(leafy.mul(leafy).mul(0.3))
-  const soft = px.mul(0.8)
-  const inside = float(1)
-    .sub(smoothstep(long.sub(soft), long.add(soft), reach))
-    .mul(float(1).sub(smoothstep(0.34, 0.42, leafy)))
-    .mul(step(-0.03, rise))
-    .max(float(1).sub(smoothstep(0.09, 0.11, reach)))
-  const odd = step(0.5, fract(cell.mul(2))).add(step(0.07, at))
-  const chequer = select(odd.greaterThan(0.5).and(odd.lessThan(1.5)), black, red)
-  const foot = float(1).sub(smoothstep(float(0.14).sub(px), float(0.14).add(px), at))
-  let slab: V3 = mix(cream, turn, inside)
-  slab = mix(slab, chequer, foot)
-  slab = mix(slab, red, band(at, 0.84, 0.92, px))
-  slab = mix(slab, black, band(at, 0.96, 1.1, px))
-  const leaf = mix(cream, turn, band(x, -1, 0.3, cx).mul(band(at, 0.12, 0.93, px)))
-  const mean = mix(cream, mix(red, black, 0.5), 0.45)
-  const shown = float(1).sub(smoothstep(0.35, 0.9, fwidth(cell)))
-  return mix(mean, select(palmette, slab, leaf), shown)
-}
-
 /** A shaft's normal in the camera's space, turned across each of its flutes. */
 function fluteRelief(kind: F, along: F, up: F, tall: F): V3 {
   const f = fract(along).sub(0.5).mul(2)
@@ -2292,14 +2239,10 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
     surface.greaterThan(5.5),
     select(
       surface.greaterThan(6.5),
-      select(
-        surface.greaterThan(8.5),
+      vec3(
         select(
-          kind.greaterThan(5.5),
-          clayPaint(kind, skin.y, skin.z, skin.w),
-          vec3(carvedPaint(kind, skin.y, skin.z, skin.w)),
-        ),
-        vec3(
+          surface.greaterThan(8.5),
+          carvedPaint(kind, skin.y, skin.z, skin.w),
           select(
             surface.greaterThan(7.5),
             pavingPaint(skin.y, skin.z),

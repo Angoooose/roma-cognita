@@ -243,7 +243,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     worn: [-14, 14, -8, 34],
     pillar: [5, 15.2, 3],
     // Until its rebuilding of 33/32 BCE the temple of 296, of unknown form: the typical
-    // mid-Republican temple (DEFAULT_TEMPLE) on part of the later podium.
+    // mid-Republican temple on part of the later podium.
     extent: [14, 24],
     plan: 'prostyle',
     front: 4,

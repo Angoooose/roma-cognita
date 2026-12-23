@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu'
-import { timberTemple } from './tuscan.ts'
+import { unknownTemple } from './unknownTemple.ts'
 import {
   type Covering,
   Frame,
@@ -6362,9 +6362,9 @@ const BUILD: Record<string, Build<never>> = {
   ara,
   bull,
   horrea: domus,
-  temple: (F, d, w, l, face, shade) =>
-    ((d as Temple).timber ? timberTemple : temple)(F, d as Temple, w, l, face, shade),
+  temple: (F, d, w, l, face, shade) => temple(F, d as Temple, w, l, face, shade),
   tholos: (F, d, w, _l, face, shade) => tholos(F, d as Tholos, w / 2, face, shade),
+  unknownTemple,
   basilica,
   curia,
   forum,

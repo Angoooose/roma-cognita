@@ -131,12 +131,6 @@ export interface TempleDesign {
   podium: number
   /** Steps on all four sides outside its footprint, this high in all. */
   crepis?: number
-  /** An old temple of timber and terracotta, its wings, and what follows (the engine's `Temple`). */
-  timber?: boolean
-  alae?: boolean
-  antefixes?: boolean
-  pilasters?: boolean
-  shrubs?: [number, number, number][]
   stairs: 'front' | 'lateral' | 'corners' | 'none'
   /** Its cella on its columns' lines, and what follows (the engine's `Temple`). */
   inner?: number
@@ -200,6 +194,7 @@ export interface TholosDesign {
 /** Any other building type the engine builds (monuments.ts), with its own fields. */
 export interface OtherDesign {
   model:
+    | 'unknownTemple'
     | 'basilica'
     | 'curia'
     | 'forum'
@@ -250,23 +245,15 @@ export const DESIGNS: Record<string, Design> = {
 }
 
 /**
- * A temple no source describes in detail: the typical mid-Republican temple on its
- * podium — four columns across a deep porch two bays deep, of the Tuscan order under
- * stucco, a flight of steps across its front — placed and sized as the record's point
- * temple is (model.ts `POINT_TEMPLE`), its front downhill. Vitruvius' Tuscan temple
- * (4.7) is the model for its order, the Largo Argentina's Temple C for its podium and porch.
+ * A temple of which no source gives even the outline: a name, a date and a place. It is a
+ * plain shape in the houses' plaster and tiles (the engine's unknownTemple.ts), the same
+ * size and shape for every such temple, so that it stands for one and does not claim to
+ * show it. Its front is downhill where nothing says which way it faced.
  */
 export const DEFAULT_TEMPLE: Design = {
-  model: 'temple',
-  plan: 'prostyle',
-  front: 4,
-  porch: 2,
-  order: 'tuscan',
-  column: 8,
-  podium: 3,
-  stairs: 'front',
+  model: 'unknownTemple',
   guessed: true,
-  why: "A typical mid-Republican temple: its order Vitruvius' (4.7), its podium and porch the Largo Argentina's Temple C.",
+  why: 'Nothing of its form is known: a plain shape, the same for every such temple.',
 }
 
 /** From which years a design's form is guessed or known (`guessed`), the earliest first. */

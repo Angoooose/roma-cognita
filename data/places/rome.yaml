@@ -8841,88 +8841,6 @@
   from: 392 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        Its size, its height and the way it faced. No rebuilding is recorded in its
-        first 360 years, so it’s drawn as an old Tuscan temple, to the shape Vitruvius
-        gives.
-      sources:
-        - source: vitruvius
-          locator: '4.7.1'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            having been divided on its length into six parts, deduct one and let the
-            rest be given to its width
-          supports: [guessed]
-        - source: platner-ashby
-          locator: 'Iuno Regina, templum, p. 290'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            and dedicated by him in 392
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Two rows of four plain ones, far apart, with timber beams on them, as
-        Vitruvius says Tuscan temples were built.
-      sources:
-        - source: vitruvius
-          locator: '3.3.5'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            must have a series of wooden beams laid upon the columns
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Plain Tuscan ones.
-    - part: walls
-      guessed: >-
-        Plastered brick. One room for the goddess, with an open wing on each side.
-      sources:
-        - source: van-buren-1921
-          locator: 'p. 35'
-          url: https://archive.org/download/figurativeterrac00vanbuoft/figurativeterrac00vanbuoft_djvu.txt
-          quote: >-
-            of sun-dried brick, the roof of wood
-          supports: [guessed]
-        - source: platner-ashby
-          locator: 'Iuno Regina, templum, p. 290'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            In this temple was the wooden statue of the goddess brought by Camillus
-            from Veii
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Low and wide, its timber cased in painted clay, with the ends of its beams
-        showing in the gable. Copied from pieces found at other old temples in Latium.
-      sources:
-        - source: van-buren-1921
-          locator: 'p. 35'
-          url: https://archive.org/download/figurativeterrac00vanbuoft/figurativeterrac00vanbuoft_djvu.txt
-          quote: >-
-            partially filled by the ends of the columen or ridge-pole, and the mutuli
-            or side-beams, covered by fictile slabs in high relief
-          supports: [guessed]
-        - source: vitruvius
-          locator: '4.7.5'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            let the mutules project to a distance equal to one quarter of the height
-            of a column
-          supports: [guessed]
-    - part: sculpture
-      guessed: >-
-        Three clay figures on the gable, and the warriors on the beam ends. Tuscan
-        temples had such figures, but nobody says this one did.
-      sources:
-        - source: vitruvius
-          locator: '3.3.5'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            clumsy-roofed, low, broad, and their pediments are adorned in the Tuscan
-            fashion with statues of terra-cotta or gilt bronze
-          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Iuno Regina, templum, p. 290'
@@ -8949,14 +8867,28 @@
       quote: >-
         the temples of Minerva and Queen Juno and Jupiter Libertas on the Aventine
       supports: [to]
+    - source: platner-ashby
+      locator: 'Iuno Regina, templum, p. 290'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        In this temple was the wooden statue of the goddess brought by Camillus from
+        Veii
+      supports: []
+    - source: livy
+      locator: '27.37.12'
+      url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0148:book=27:chapter=37
+      quote: >-
+        two cypress images of Juno Regina were carried
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Vowed by Camillus for the Juno of Veii and "dedicated by him in 392". Two
-    dedications "found near the church of S. Sabina indicate the approximate site"
-    (Platner & Ashby); placed between S. Sabina and the Largo Arrigo VII. Augustus
-    lists it among the temples he built (Res Gestae 19.2).
-
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. Camillus vowed it to the Juno of Veii, the city he
+    was about to take, and dedicated it in 392 BCE. Her wooden statue, brought from
+    Veii, stood inside. In 207 BCE a procession carried two cypress-wood images of her
+    up the hill to it. Two dedications found near S. Sabina show roughly where it was.
+    Augustus lists it among the temples he built (Res Gestae 19.2).
 - id: aedes-minervae-aventinensis
   kind: temple
   within: roma
@@ -9047,75 +8979,6 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        Its size, its height and the way it faced. It was said to go back to the
-        kings, and no rebuilding is recorded, so it’s drawn as an old Tuscan temple,
-        small and rather long.
-      sources:
-        - source: platner-ashby
-          locator: 'Luna, aedes, p. 320'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            ascribed by tradition to Servius Tullius
-          supports: [guessed]
-        - source: van-buren-1921
-          locator: 'p. 34'
-          url: https://archive.org/download/figurativeterrac00vanbuoft/figurativeterrac00vanbuoft_djvu.txt
-          quote: >-
-            in the earliest examples, the length was greater than the breadth
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Two rows of four plain ones, far apart, with timber beams on them, as
-        Vitruvius says Tuscan temples were built.
-      sources:
-        - source: vitruvius
-          locator: '3.3.5'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            must have a series of wooden beams laid upon the columns
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Plain Tuscan ones.
-    - part: walls
-      guessed: >-
-        Plastered brick, with one room behind the columns. Its door is drawn shut. A
-        storm in 182 BCE tore it off.
-      sources:
-        - source: van-buren-1921
-          locator: 'p. 35'
-          url: https://archive.org/download/figurativeterrac00vanbuoft/figurativeterrac00vanbuoft_djvu.txt
-          quote: >-
-            of sun-dried brick, the roof of wood
-          supports: [guessed]
-        - source: livy
-          locator: '40.2.2'
-          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0144:book=40:chapter=2
-          quote: >-
-            carried off the door from the temple of Luna on the Aventine
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Low and wide, its timber cased in painted clay, with the ends of its beams
-        showing in the gable. Copied from pieces found at other old temples in Latium.
-      sources:
-        - source: van-buren-1921
-          locator: 'p. 35'
-          url: https://archive.org/download/figurativeterrac00vanbuoft/figurativeterrac00vanbuoft_djvu.txt
-          quote: >-
-            partially filled by the ends of the columen or ridge-pole, and the mutuli
-            or side-beams, covered by fictile slabs in high relief
-          supports: [guessed]
-        - source: vitruvius
-          locator: '4.7.5'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            let the mutules project to a distance equal to one quarter of the height
-            of a column
-          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Luna, aedes, p. 320'
@@ -9136,13 +8999,33 @@
       quote: >-
         it was burned in the great fire of Nero
       supports: [to]
+    - source: platner-ashby
+      locator: 'Luna, aedes, p. 320'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        ascribed by tradition to Servius Tullius
+      supports: []
+    - source: livy
+      locator: '40.2.2'
+      url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0144:book=40:chapter=2
+      quote: >-
+        carried off the door from the temple of Luna on the Aventine
+      supports: []
+    - source: vitruvius
+      locator: '5.5.8'
+      url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+      quote: >-
+        made a dedicatory offering at the temple of Luna
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Ascribed to Servius Tullius and "first mentioned ... 182 B.C.". Placed "at the
-    extreme northern point of the Aventine, just above the porta Trigemina"
-    (Platner & Ashby): approximate.
-
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. It was said to go back to King Servius Tullius. In
+    182 BCE a storm tore off its door and threw it against the back of the temple of
+    Ceres, below the hill. After sacking Corinth in 146 BCE, Mummius gave some of the
+    spoils to it. It stood at the northern tip of the Aventine, above the Porta
+    Trigemina. Its place is approximate.
 - id: aedes-mercurii
   kind: temple
   within: roma
@@ -9154,84 +9037,6 @@
   from: 495 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      known: >-
-        On the slope of the Aventine, facing the Circus Maximus.
-      guessed: >-
-        Its size and its height. No trace of it has been found. No rebuilding is
-        recorded, so it’s drawn as an old Tuscan temple, to the shape Vitruvius gives.
-      sources:
-        - source: platner-ashby
-          locator: 'Mercurius, aedes, p. 339'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            It was on the slope of the Aventine, above and facing the circus Maximus
-          supports: [known]
-        - source: platner-ashby
-          locator: 'Mercurius, aedes, p. 339'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            but no traces of it have been found
-          supports: [guessed]
-        - source: vitruvius
-          locator: '4.7.1'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            having been divided on its length into six parts, deduct one and let the
-            rest be given to its width
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Two rows of four plain ones, far apart, with timber beams on them, as
-        Vitruvius says Tuscan temples were built. A coin made about 300 years after
-        our period may show it with four pillars carved as heads of Mercury, but that
-        may be a rebuilding.
-      sources:
-        - source: vitruvius
-          locator: '3.3.5'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            must have a series of wooden beams laid upon the columns
-          supports: [guessed]
-        - source: platner-ashby
-          locator: 'Mercurius, aedes, p. 339'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            on which stand four herms in place of columns
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Plain Tuscan ones.
-    - part: walls
-      guessed: >-
-        Plastered brick, with one room behind the columns.
-      sources:
-        - source: van-buren-1921
-          locator: 'p. 35'
-          url: https://archive.org/download/figurativeterrac00vanbuoft/figurativeterrac00vanbuoft_djvu.txt
-          quote: >-
-            of sun-dried brick, the roof of wood
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Low and wide, its timber cased in painted clay, with the ends of its beams
-        showing in the gable. Copied from pieces found at other old temples in Latium.
-      sources:
-        - source: van-buren-1921
-          locator: 'p. 35'
-          url: https://archive.org/download/figurativeterrac00vanbuoft/figurativeterrac00vanbuoft_djvu.txt
-          quote: >-
-            partially filled by the ends of the columen or ridge-pole, and the mutuli
-            or side-beams, covered by fictile slabs in high relief
-          supports: [guessed]
-        - source: vitruvius
-          locator: '4.7.5'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            let the mutules project to a distance equal to one quarter of the height
-            of a column
-          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Mercurius, aedes, p. 339'
@@ -9252,13 +9057,21 @@
         It was standing in the fourth century
       supports: [to]
     - { source: pleiades, locator: places/107133090 }
+    - source: platner-ashby
+      locator: 'Mercurius, aedes, p. 339'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        on which stand four herms in place of columns
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    "Dedicated in 495 B.C. by a centurion, M. Plaetorius", "on the slope of the
-    Aventine, above and facing the circus Maximus ... near its south-east end"
-    (Platner & Ashby): approximate.
-
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. A centurion, M. Plaetorius, dedicated it in 495
+    BCE. It stood on the slope of the Aventine, facing the Circus Maximus near its
+    south-east end. A coin made about 300 years after our period may show it with four
+    pillars carved as heads of Mercury, but that may be a rebuilding. Its place is
+    approximate.
 - id: aedes-quirini
   kind: temple
   within: roma
@@ -9274,101 +9087,6 @@
     - { value: burnt, from: 49 BCE, to: 46 BCE }
     - { value: standing, from: 45 BCE, to: after 27 BCE }
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        Its size and height. The building has never been found.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Quirinus, Aedes'
-          url: https://www.digitalaugustanrome.org/records/quirinus-aedes/
-          quote: >-
-            the site on which it was built remains elusive
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Four slim fluted ones in front, like the first Temple A at Largo Argentina,
-        which was built in the same century.
-      to: 46 BCE
-      sources:
-        - source: zink-largo-2024
-          locator: 'Abstract'
-          quote: >-
-            Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to
-            the earliest … phases of the so-called Temples A and C
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Ionic, as at Temple A.
-      to: 46 BCE
-      sources:
-        - source: zink-largo-2024
-          locator: 'Abstract'
-          quote: >-
-            Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to
-            the earliest … phases of the so-called Temples A and C
-          supports: [guessed]
-    - part: walls
-      guessed: >-
-        A closed room.
-      to: 46 BCE
-    - part: roof
-      guessed: >-
-        Its slope, its tiles and its row of clay ornaments.
-      to: 46 BCE
-    - part: columns
-      guessed: >-
-        After the repair it’s drawn like the Doric temple at Cori: four slender
-        columns in front and two more on each side. Vitruvius describes a much bigger
-        temple, with eight Doric columns in front and two rows all round. That may be
-        this repair or the rebuilding of 16 BCE.
-      from: 45 BCE
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Quirinus, Aedes'
-          url: https://www.digitalaugustanrome.org/records/quirinus-aedes/
-          quote: >-
-            describes the temple as dipteral, octastyle and Doric
-          supports: [guessed]
-        - source: digital-augustan-rome
-          locator: 'Quirinus, Aedes'
-          url: https://www.digitalaugustanrome.org/records/quirinus-aedes/
-          quote: >-
-            would have seen the restoration of 45 B.C.
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Doric, as at Cori.
-      from: 45 BCE
-      sources:
-        - source: delbrueck-1912
-          locator: 'Der dorische Tempel in Cori, pp. 23–36'
-          url: https://archive.org/download/MN40041ucmf_2/MN40041ucmf_2_djvu.txt
-          quote: >-
-            vollständig, mit acht Säulen, Gebälk und Giebel
-          supports: [guessed]
-    - part: walls
-      guessed: >-
-        A closed room with flat pilasters, as at Cori.
-      from: 45 BCE
-      sources:
-        - source: delbrueck-1912
-          locator: 'Der dorische Tempel in Cori, pp. 23–36'
-          url: https://archive.org/download/MN40041ucmf_2/MN40041ucmf_2_djvu.txt
-          quote: >-
-            außen mit je drei Pilasterjochen auf den freien Seiten
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Its slope, its tiles and its row of clay ornaments.
-      from: 45 BCE
-      sources:
-        - source: delbrueck-1912
-          locator: 'Der dorische Tempel in Cori, pp. 23–36'
-          url: https://archive.org/download/MN40041ucmf_2/MN40041ucmf_2_djvu.txt
-          quote: >-
-            Ein tönernes Antefix vom Ziegeldach
-          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Quirinus, aedes, p. 439'
@@ -9409,15 +9127,28 @@
         A final restoration was completed by Augustus in 16 B.C.
       supports: [to, condition]
     - { source: pleiades, locator: places/524616090 }
+    - source: pliny-nh
+      locator: '15.120'
+      url: https://topostext.org/work/148
+      quote: >-
+        two sacred myrtles, which for a long time grew in front of the actual temple
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Quirinus, Aedes'
+      url: https://www.digitalaugustanrome.org/records/quirinus-aedes/
+      quote: >-
+        describes the temple as dipteral, octastyle and Doric
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Vowed by L. Papirius Cursor and "dedicated in 293 by his son"; struck by
-    lightning in 49 BCE. On the "north side of the Alta Semita ... eastern part of
-    the present gardens of the royal palace" (Platner & Ashby): approximate.
-    Burnt in 49 BCE (Dio 41.14.3) and repaired by 45, when the senate set a statue of
-    Caesar in it (Dio 43.45.3); Augustus's great rebuilding was dedicated in 16 BCE.
-
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. It was dedicated in 293 BCE by the son of the man
+    who vowed it. Two myrtles grew in front, one called the patricians’ and the other
+    the people’s. It burned in 49 BCE and was repaired by 45, when the senate set up a
+    statue of Caesar in it. Vitruvius describes a much bigger temple, with eight Doric
+    columns across the front, but that may be Augustus’s rebuilding of 16 BCE. It
+    stood on the north side of the Alta Semita. Its place is approximate.
 - id: aedes-salutis
   kind: temple
   within: roma
@@ -9429,67 +9160,6 @@
   from: 303 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        Its size, its height and the way it faced. The temple of 303 BCE lasted
-        through our period, so it’s drawn like one of that century, the first Temple A
-        at Largo Argentina: narrow, on a high platform.
-      sources:
-        - source: platner-ashby
-          locator: 'Salus, aedes, p. 462'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            were preserved until the building was burned in the time of Claudius
-          supports: [guessed]
-        - source: zink-temple-a-2025
-          locator: 'p. 159'
-          quote: >-
-            a prostyle temple of ca. 22.01 × 9.05 m
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Four slim fluted ones across the front, and one more on each side.
-      sources:
-        - source: zink-largo-2024
-          locator: 'Abstract'
-          quote: >-
-            Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to
-            the earliest … phases of the so-called Temples A and C
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Ionic, as at Temple A.
-      sources:
-        - source: zink-largo-2024
-          locator: 'Abstract'
-          quote: >-
-            Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to
-            the earliest … phases of the so-called Temples A and C
-          supports: [guessed]
-    - part: walls
-      guessed: >-
-        A closed room. Fabius Pictor’s famous paintings were in this temple, but
-        nobody says what they showed, so they aren’t drawn.
-      sources:
-        - source: pliny-nh
-          locator: '35.19'
-          url: https://topostext.org/work/148
-          quote: >-
-            painted the Temple of Health in the year 450 from the foundation of the
-            City
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Its slope, its tiles and its row of clay ornaments.
-      sources:
-        - source: pliny-nh
-          locator: '35.158'
-          url: https://topostext.org/work/148
-          quote: >-
-            there are many pediments of temples, remarkable for their carving and
-            artistic merit
-          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Salus, aedes, p. 462'
@@ -9510,13 +9180,27 @@
         were preserved until the building was burned in the time of Claudius
       supports: [to]
     - { source: pleiades, locator: places/377055053 }
+    - source: platner-ashby
+      locator: 'Salus, aedes, p. 462'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        were preserved until the building was burned in the time of Claudius
+      supports: []
+    - source: pliny-nh
+      locator: '35.19'
+      url: https://topostext.org/work/148
+      quote: >-
+        the first holder of the name himself painted the Temple of Health
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Vowed by C. Junius Bubulcus and "dedicated by him when dictator in 303",
-    painted by Fabius Pictor. "Near the west end of the present royal palace"
-    (Platner & Ashby): approximate.
-
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. C. Junius Bubulcus dedicated it in 303 BCE. Fabius
+    Pictor painted it, and his family took its name, “the painter”, from the art. The
+    paintings lasted until the temple burned under Claudius, but nobody says what they
+    showed. It stood on the Quirinal, near the west end of today’s palace. Its place
+    is approximate.
 - id: aedes-semonis-sanci
   kind: temple
   within: roma
@@ -10227,81 +9911,6 @@
   from: 268 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        Its size, its height and the way it faced. It’s drawn like a temple of the
-        century it was built in, the first Temple A at Largo Argentina: narrow, on a
-        high platform.
-      sources:
-        - source: platner-ashby
-          locator: 'Tellus, aedes, p. 511'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            It was doubtless built at once
-          supports: [guessed]
-        - source: zink-temple-a-2025
-          locator: 'p. 159'
-          quote: >-
-            a prostyle temple of ca. 22.01 × 9.05 m
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Four plain ones across the front, and one more on each side.
-      to: 55 BCE
-    - part: capitals
-      guessed: >-
-        Plain Tuscan ones.
-      to: 55 BCE
-    - part: walls
-      guessed: >-
-        A closed room. Varro met his friends here looking at Italy painted on a wall.
-        The painting isn’t drawn.
-      to: 55 BCE
-      sources:
-        - source: varro-rr
-          locator: '1.2.1'
-          url: https://www.thelatinlibrary.com/varro.rr1.html
-          quote: >-
-            spectantes in pariete pictam Italiam
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Its slope, its tiles and its row of clay ornaments.
-      to: 55 BCE
-    - part: columns
-      guessed: >-
-        Quintus Cicero restored it about 54 BCE, but nobody says how much he changed.
-        From then it’s drawn like the Temple of Portunus: four Ionic columns in front,
-        two more on each side, and half-columns along the walls.
-      from: 54 BCE
-      sources:
-        - source: platner-ashby
-          locator: 'Tellus, aedes, p. 511'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            The latter restored the temple about 54
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Ionic, as at Portunus.
-      from: 54 BCE
-    - part: walls
-      guessed: >-
-        A closed room with half-columns. The painting of Italy that Varro mentions
-        isn’t drawn.
-      from: 54 BCE
-      sources:
-        - source: varro-rr
-          locator: '1.2.1'
-          url: https://www.thelatinlibrary.com/varro.rr1.html
-          quote: >-
-            spectantes in pariete pictam Italiam
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Its slope and its tiles.
-      from: 54 BCE
   sources:
     - { source: platner-ashby, locator: 'Tellus, aedes, p. 511' }
     - { source: pleiades, locator: places/241048343 }
@@ -10328,18 +9937,21 @@
         places the Temple of Tellus in the vicinity of S. Pietro in Vincoli, a site
         securely within the Carinae
       supports: [location]
+    - source: varro-rr
+      locator: '1.2.1'
+      url: https://www.thelatinlibrary.com/varro.rr1.html
+      quote: >-
+        spectantes in pariete pictam Italiam
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Vowed by P. Sempronius Sophus in 268; Q. Cicero "restored the temple about 54
-    B.C.", and the senate met here after Caesar's murder. "In Carinis ... very
-    probably between the present Vie del Colosseo and dei Serpenti" (Platner &
-    Ashby): approximate.
-    Placed near S. Pietro in Vincoli after Palombi's reading of the Marble Plan
-    (Digital Augustan Rome), rather than Platner & Ashby's site between the Vie del
-    Colosseo and dei Serpenti. Q. Cicero restored it about 54 BCE, and the senate met
-    here on 17 March 44 BCE.
-
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. P. Sempronius Sophus vowed it in 268 BCE, when an
+    earthquake struck during a battle. Varro found his friends there looking at Italy
+    painted on a wall. Quintus Cicero, the orator’s brother, restored it about 54 BCE,
+    and the senate met there two days after Caesar’s murder. It’s placed near S.
+    Pietro in Vincoli, after Palombi’s reading of the Marble Plan.
 - id: aedes-honoris-et-virtutis
   kind: temple
   within: roma

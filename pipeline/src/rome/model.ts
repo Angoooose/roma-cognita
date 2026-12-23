@@ -9,7 +9,7 @@
  * - **What is known** is built from the records: each monument's outline raised by
  *   its design (designs.ts: its type, size, columns and stairs, from its sources),
  *   the bridges, and the Servian Wall on its course (servian.ts, `WALL`). A temple with no
- *   design of its own is a typical one (`DEFAULT_TEMPLE`).
+ *   design of its own is a plain shape, the same for each (`DEFAULT_TEMPLE`).
  * - **The city around them is generated** — houses and blocks of flats that nobody
  *   can map building by building for this period. Inside the wall city.ts lays out
  *   streets, blocks and the lots round them; the recorded streets, the monuments and
@@ -106,7 +106,7 @@ const POINT_TEMPLE: {
   /** Temples whose remains fix how they lie: the direction their fronts face, radians from east. */
   facing: Record<string, number>
 } = {
-  size: [14, 24],
+  size: [12, 20],
   sizes: {},
   facing: {},
 }
@@ -1269,7 +1269,7 @@ export function bakeModel(m: ModelInput) {
   // on the footprint its design gives it, which keeps the houses off.
   const designed: [string, Design][] = [
     ...Object.entries(DESIGNS),
-    // Every other temple of the plan is drawn as a typical one.
+    // Every other temple of the plan is drawn as a plain shape.
     ...monuments
       .filter((mo) => mo.kind === 'temple' && !DESIGNS[mo.id])
       .map((mo) => [mo.id, DEFAULT_TEMPLE] as [string, Design]),
