@@ -165,7 +165,7 @@ export function fieldsRevealAt(mpp: number) {
  * How the country thins out towards its edge (`thinAt`), metres: over the last
  * stretch of its reach, and of the plate's grid.
  */
-const THIN_REACH_M: [number, number] = [1000, 60]
+const THIN_REACH_M: [number, number] = [640, 60]
 const THIN_PLATE_M: [number, number] = [700, 60]
 /** How soft one plot's own fade is, as a share of the thinning (`keepPlot`). */
 const PLOT_SOFT = 0.12

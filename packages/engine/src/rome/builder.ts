@@ -23,6 +23,7 @@ export const LOT = {
   wing: 7,
   walk: 8,
   court: 9,
+  hut: 10,
 }
 export const ROOF = {
   along: 0,
@@ -122,6 +123,9 @@ export const C = {
   /** A suburban yard's floor, trodden earth, and a garden's, its beds and greens. */
   yard: new THREE.Color('#BCA784'),
   garden: new THREE.Color('#98A06A'),
+  /** A field hut's walls of clay, and its thatch, weathered. */
+  hut: new THREE.Color('#B79F7C'),
+  thatch: new THREE.Color('#A8926A'),
   /** The low wall round a yard or garden: rough stone under a coat of plaster. */
   yardWall: new THREE.Color('#D6C7AA'),
   /** A flat roof terrace: tiled or trodden mortar, greyer than the roofs. */
@@ -902,7 +906,8 @@ export class Builder {
    * the middle of the lot parallel to the street, at the same height for the same
    * depth: a row of lots of one height makes one long roof, and the rows round a
    * block meet on the mitred corners, hipped. Where a neighbour is lower, or there
-   * is none, the gable end shows. `pitch` is the roof's rise over run.
+   * is none, the gable end shows. `pitch` is the roof's rise over run; a
+   * `thatch`ed one is drawn without tiles.
    */
   lot(
     q: Pt[],
@@ -913,10 +918,12 @@ export class Builder {
     roof = ROOF.along,
     pitch = 0.36,
     eave = 0.4,
+    thatch = false,
   ) {
     const [f0, f1, b1, b0] = q
     const lot = this.look
-    const as = (surface: number) => (this.look = surface * 10 + lot)
+    const as = (surface: number) =>
+      (this.look = thatch && surface === SKIN.roof ? 0 : surface * 10 + lot)
     // Each wall with its own coordinates: along it from its left end, its length, and
     // the height of its eaves; the front to the street, the others behind.
     const side = (a: Pt, c: Pt, surface: number) => {
@@ -1128,9 +1135,10 @@ export class Builder {
     this.look = 0
     this.quad(at(f0, -4), at(f1, -4), at(f1, top), at(f0, top), base, wall)
     this.quad(at(f1, 0), at(f0, 0), at(f0, top), at(f1, top), base, wall)
-    // Its floor's edge and ends, where the terrace stands over lower ground.
+    // Its floor's edges, where the terrace stands over lower ground.
     this.quad(at(f1, -4), at(b1, -4), at(b1, 0.15), at(f1, 0.15), base, wall)
     this.quad(at(b0, -4), at(f0, -4), at(f0, 0.15), at(b0, 0.15), base, wall)
+    this.quad(at(b1, -4), at(b0, -4), at(b0, 0.15), at(b1, 0.15), base, wall)
     this.quad(at(f0, 0.15), at(f1, 0.15), at(b1, 0.15), at(b0, 0.15), base, C.terrace)
     // The architrave the columns carry, seen from the garden.
     this.quad(at(b1, h - 0.35), at(b0, h - 0.35), at(b0, h), at(b1, h), base, wall)

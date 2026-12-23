@@ -1382,6 +1382,7 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
   const flats = step(kind, 0.5)
   const house = step(0.5, kind).mul(step(kind, 1.5))
   const store = step(1.5, kind).mul(step(kind, 2.5))
+  const country = step(2.5, kind).mul(step(kind, 3.5))
   const inside = band(along, 0.5, len.sub(0.5), px)
   // Shops: bays of 3–4 m along the front, most of them open.
   const bayW = len.div(max(float(1), floor(len.div(seed.mul(0.9).add(3.2)))))
@@ -1408,10 +1409,23 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
   const gate = band(along, len.mul(0.5).sub(1.6), len.mul(0.5).add(1.6), px).mul(
     band(up, 0, 3.4, px),
   )
+  // A house outside the wall has a plain door towards one end of its front, and a long
+  // one a second by the other: the farmhouse on the Monte Forco ridge, 11 m long, had two
+  // (Rathbone 2008).
+  const end = seed.mul(0.14).add(0.2)
+  const leafAt = (share: F) =>
+    band(along, len.mul(share).sub(0.6), len.mul(share).add(0.6), px)
+  const plain = max(leafAt(end), leafAt(float(1).sub(end)).mul(step(8.5, len)))
+  const farmDoor = front
+    .mul(country)
+    .mul(plain)
+    .mul(band(up, 0, 2.05, px))
   const rooms = front.mul(
     flats.mul(shop).mul(step(SHOP_FRONT_M, len)).add(house.mul(houseShops)),
   )
-  const doors = front.mul(flats.mul(stair).add(house.mul(door)).add(store.mul(gate)))
+  const doors = front
+    .mul(flats.mul(stair).add(house.mul(door)).add(store.mul(gate)))
+    .add(farmDoor)
   const roomShade = Fn(() => {
     const v = vec3(0.45).toVar()
     If(rooms.greaterThan(0.01), () => {
@@ -1421,7 +1435,8 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     return v
   })() as unknown as V3
   // Windows: storeys over the tall ground floor (city.ts), one every 2.4–3 m.
-  const sz = up.sub(3.8)
+  // Outside the wall the rooms on the ground have them too, small and high up.
+  const sz = up.sub(country.greaterThan(0.5).select(float(0.35), float(3.8)))
   const storey = floor(sz.div(3))
   const inStorey = sz.sub(storey.mul(3))
   const winW = seed.mul(0.6).add(2.4)
@@ -1432,12 +1447,21 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     select(house.greaterThan(0.5), float(0.8), float(0.3)),
     float(0.65),
   )
-  const [w0, w1] = [winW.mul(0.5).sub(0.38), winW.mul(0.5).add(0.38)]
-  const [wz0, wz1] = [float(0.95), store.greaterThan(0.5).select(float(1.5), float(2.0))]
+  const half = country.greaterThan(0.5).select(float(0.27), float(0.38))
+  const [w0, w1] = [winW.mul(0.5).sub(half), winW.mul(0.5).add(half)]
+  const [wz0, wz1] = [
+    country.greaterThan(0.5).select(float(1.35), float(0.95)),
+    select(
+      store.add(country).greaterThan(0.5),
+      float(1.5).add(country.mul(0.4)),
+      float(2.0),
+    ),
+  ]
   const win = band(inCol, w0, w1, px)
     .mul(band(inStorey, wz0, wz1, px))
     .mul(step(0, sz))
     .mul(step(up, top.sub(0.7)))
+    .mul(float(1).sub(front.mul(country).mul(plain).mul(step(up, 3))))
     .mul(step(keep, hash(id.add(col.mul(13)).add(storey.mul(101)).add(surface.mul(7)))))
     .mul(detail)
   // Some closed by wooden shutters, as windows ordinarily were (Mau 1902, on

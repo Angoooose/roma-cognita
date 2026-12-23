@@ -206,7 +206,7 @@ const rgb = (c: THREE.Color) => vec3(c.r, c.g, c.b)
 export const css = (pxM: F) => pxM.mul(planUniforms.pixelRatio)
 
 /** How far the board reaches beyond everything on the plan, metres, before its wobble. */
-const REACH_M = 420
+const REACH_M = 1000
 /** Where the plan begins to fade out towards that (`plateMask`), metres. */
 export const FADES_FROM_M = REACH_M - 120
 
@@ -233,7 +233,7 @@ export function groundAt(mx: F, my: F) {
 /**
  * For the terrain's vertex shader: the smoothed height the ground takes under the
  * model, and how much it takes it — all of it well inside the board, easing back to
- * the terrain's own over its last 300 m, and only while the board shows.
+ * the terrain's own over 300 m, and only while the board shows.
  */
 export function groundLift(mx: F, my: F) {
   const inside = float(1).sub(smoothstep(LAID_TO_M, OWN_FROM_M, reachAt(mx, my)))
@@ -252,11 +252,11 @@ export function groundLift(mx: F, my: F) {
  * heights, off which the model stands. Past it the terrain has them baked.
  */
 export function groundShadowed(mx: F, my: F) {
-  return float(1).sub(smoothstep(REACH_M - 470, REACH_M - 400, reachAt(mx, my)))
+  return float(1).sub(smoothstep(LAID_TO_M - 90, LAID_TO_M - 20, reachAt(mx, my)))
 }
 
 /**
- * How much of the plan shows at a plane point: all of it within ~420 m of everything
+ * How much of the plan shows at a plane point: all of it within ~900 m of everything
  * on it, from 18 m/px in, none from 26 out. The terrain uses it to hold back the
  * coarse river line and the map's roads where the plan draws the Tiber and the
  * streets. `pxM` must be taken outside a branch.

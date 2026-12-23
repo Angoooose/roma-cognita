@@ -85,8 +85,8 @@ const MIN_ISLET_M2 = 2000
 /**
  * The grid, lon/lat: the city, the Campus Martius and the Janiculum across the river,
  * the Marcia's arcade out to Capannelle (aqueducts.ts),
- * with room for the plate's ragged edge, which the shader sets about PLATE_REACH_M
- * beyond the walled city.
+ * with room for the country round them, which the shader thins out towards its edge
+ * (rome/fields.ts `thinAt`).
  */
 const LON = [12.447, 12.585]
 const LAT = [41.826, 41.924]
@@ -96,7 +96,7 @@ const SMOOTH_M = 45
 const SHARP_M = 14
 const CAPITOL = { at: [12.4826, 41.8937] as [number, number], r: 260 }
 const CITY_CLAMP_M = 48
-/** The plate's paper reaches this far beyond everything on the plan (rome/shading.ts REACH_M). */
+/** The river's level is read from the ground under it this near everything on the plan, metres. */
 const PLATE_REACH_M = 420
 /** The plate's edge is measured from the circuit, out to this. */
 const REACH_CLAMP_M = 1400

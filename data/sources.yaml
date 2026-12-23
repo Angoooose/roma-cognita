@@ -2180,21 +2180,81 @@
   kind: ancient
   citation: Varro, De Re Rustica (On Agriculture)
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Varro/de_Re_Rustica/1*.html
-  usedBy: pipeline/src/rome/fields.ts
+  usedBy: pipeline/src/rome/fields.ts, pipeline/src/rome/farms.ts, pipeline/src/rome/model.ts
   note: >-
+    In F. Harrison's translation (Roman Farm Management, 1913; Project Gutenberg #12140):
+    1.12, a farmhouse is best "facing the east", and "you should not build in a hollow.
+    High ground is the best location for a steading"; 1.13, a yard with "a cistern like a
+    little fish pond"; 1.51, the threshing floor "on high ground", "preferably round".
     1.16.3: near a city it pays to grow gardens on a large scale, "of violets and
     roses", and whatever the city buys; 1.29 and 1.32: the fallow ploughed in
     spring and summer, the grain reaped in summer. Written in 37 BCE.
+
+- id: rathbone-2008
+  kind: modern
+  citation: >-
+    D. Rathbone, "Poor Peasants and Silent Sherds", in L. de Ligt and S. J. Northwood
+    (eds), People, Land, and Politics: Demographic Developments and the Transformation of
+    Roman Italy 300 BC–AD 14 (Leiden: Brill, 2008), 305–332
+  usedBy: pipeline/src/rome/farms.ts, pipeline/src/rome/model.ts
+  note: >-
+    pp. 311–316, the small farmhouses excavated in Italy. Monte Forco in the Ager Capenas,
+    of the late 1st century BCE: "a plain rectangle of 11 by 5 m (55 m2), probably
+    one-storey, with two doorways", one of five or six "at roughly 130 m intervals"; near
+    Luna, "a row of domestic rooms, perhaps with a second storey, was flanked by a
+    part-roofed court for stabling animals and storage", "some 9–12 by 15+(?) m"; Posta
+    Crusta, "21 by 19 m (400 m2)". None is nearer Rome than Monte Forco. The same volume
+    (W. Scheidel, p. 49) quotes Witcher's guess of "two farms and one villa per km2"
+    within 50 km of Rome.
+
+- id: rossiter-1977
+  kind: modern
+  citation: >-
+    J. J. Rossiter, The Roman Villa Rustica in Italy (MA thesis, University of Alberta,
+    1977)
+  url: https://archive.org/details/Rossiter1977
+  usedBy: pipeline/src/rome/farms.ts
+  note: >-
+    pp. 13–20 and the table in its notes: Monte Forco 10.95 by 5.10 m; Sambuco near Blera
+    22.6 by 17.3 m, its rooms either side of a court 15 by 3.8 m; Selvasecca near Blera
+    "in the form of a square (36.0 x 35.5 m.) with rooms arranged around a central
+    peristyle and court". Both had plastered mud brick on squared blocks and tiled roofs.
+
+- id: bowes-2011
+  kind: modern
+  citation: >-
+    K. Bowes, M. Ghisleni, C. Grey and E. Vaccaro, "Excavating the Roman Peasant",
+    Expedition 53.2 (2011)
+  url: https://www.penn.museum/documents/publications/expedition/53-2/Bowes.pdf
+  usedBy: pipeline/src/rome/farms.ts
+  note: >-
+    San Martino near Cinigiano, in Tuscany: "a small (8 x 8 m) rural shelter with a
+    single-pitch thatched roof, clay walls, and beaten-earth floor". What the model's field
+    huts are drawn from, smaller, and with a roof of four slopes, which is illustrative.
 
 - id: cato-agr
   kind: ancient
   citation: Cato, De Agri Cultura (On Agriculture)
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cato/De_Agricultura/A*.html
-  usedBy: pipeline/src/rome/fields.ts
+  usedBy: pipeline/src/rome/fields.ts, pipeline/src/rome/farms.ts, pipeline/src/rome/model.ts
   note: >-
+    1: the farm should look south, "in meridiem spectet", at the foot of a hill. 14: a
+    farmhouse of rubble and mortar, or of mud brick on a stone footing, priced by the
+    roof tile. 15: a yard wall five feet high under a coping of one, a foot and a half
+    thick, "altam P. V et columen P. I, crassam P. I S" (Latin Wikisource).
     7.1: on a farm near the city, timber and faggots to sell and several kinds of
     vine; 7.3–4: fruit trees and olives; 8.1: a hay meadow, a water meadow where
     possible; 8.2: near a town, a garden of vegetables and flowers for garlands.
+
+- id: columella-rr
+  kind: ancient
+  citation: Columella, De Re Rustica (On Agriculture)
+  url: https://archive.org/details/L361ColumellaOnAgricultureI14
+  edition: the Loeb text and translation of H. B. Ash (1941)
+  usedBy: pipeline/src/rome/model.ts
+  note: >-
+    Of the 1st century CE. 1.5.7: the house is best "neither on a highway nor far from a
+    highway, at a greater height".
 
 - id: cicero-leg
   kind: ancient

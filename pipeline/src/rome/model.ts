@@ -41,6 +41,7 @@ import { type Fields, fieldTrees, type RecordedGround, TREE } from './fields.ts'
 import { FORUM_PAVING_PIECES, levelOf } from './ground.ts'
 import { ISLAND, islandAt, islandRing } from './island.ts'
 import { type BridgeSite, deckProfile } from './bridges.ts'
+import { type FarmKind, farmKind, layFarm, rangeCorners } from './farms.ts'
 import { tombOf } from './tombs.ts'
 
 type Pt = [number, number]
@@ -507,6 +508,8 @@ const SUBURB = {
   density: [0.55, 0.25],
   /** How far every part of a suburban building keeps from a road's or street's line: its drawn half-width, about 5 m, and a margin. */
   roadClear: 8,
+  /** The most the ground may fall across a house and its yard, metres: they stand on one level. */
+  fall: 2.6,
 }
 /**
  * The Emporium's grid: a cell `cell` along the Porticus Aemilia and `deep` across it,
@@ -1030,8 +1033,32 @@ const BANK_STEEP = 0.9
  * side of the deck, how far it eases back into the land, and how far under the paving.
  */
 const MADE_GROUND = { shoulder: 2, ease: 10, under: 0.3 }
-/** The farmsteads: tried on a grid this far apart, this share built, between these distances from the wall. */
-const FARMS = { spacing: 170, share: 0.55, from: 550, reach: 2400 }
+/**
+ * The farms out in the fields: one is looked for in each square of a grid `spacing` across,
+ * and found in the share `near` the wall falling to `far` at `reach`, so about 10 a square
+ * kilometre down to 5. Surveys find some 3 to 9 sites a square kilometre further out
+ * (Witcher), and farms every 130 m along a ridge (Rathbone 2008): how much thicker they
+ * stood by the city is inferred. `tries` spots are weighed in each; none is nearer than
+ * `apart` to another, and a way to a lane or road is looked for within `way`.
+ */
+const FARMS = {
+  spacing: 230,
+  near: 0.68,
+  far: 0.38,
+  from: 420,
+  reach: 2600,
+  tries: 36,
+  apart: 115,
+  way: 90,
+  huts: 0.3,
+}
+
+/**
+ * How far beyond everything on the plan the country's houses, tombs and trees are raised,
+ * metres: short of where the engine's ground goes back to the terrain's own heights
+ * (rome/lift.ts `LAID_TO_M`), off which they would float or sink.
+ */
+const MODEL_REACH_M = 620
 
 /** Where the ways across the island meet (designs/south.ts), its (lon, lat) in plane metres. */
 function crossingOf(d: Design) {
@@ -2359,7 +2386,6 @@ export function bakeModel(m: ModelInput) {
   const placed = new SpatialHash(30)
   /** Every building's footprint, so a tree keeps off a long one as well as a short one. */
   const lots = new FootprintGrid(30)
-  const [bx0, by0, bx1, by1] = bounds(m.circuit, SUBURB.reach + 20)
   const lot = (
     pts: Pt[],
     h: number,
@@ -2606,6 +2632,10 @@ export function bakeModel(m: ModelInput) {
     return null
   }
 
+  /** The yards, floors, stacks and tracks of the farms, for the engine to draw. */
+  const farms: Record<string, unknown>[] = []
+  const flat = ([x, y]: Pt): Pt => [round(x), round(y)]
+
   const seenPlot = new Set<string>()
   const [ux0, uy0, ux1, uy1] = bounds(
     m.circuit,
@@ -2626,12 +2656,11 @@ export function bakeModel(m: ModelInput) {
         P.foot[0] + P.dir[0] * (U0 + a) + P.n[0] * P.s * b,
         P.foot[1] + P.dir[1] * (U0 + a) + P.n[1] * P.s * b,
       ]
-      const box = (a0: number, a1: number, b0: number, b1: number): Pt[] => [
-        toWorld(a0, b0),
-        toWorld(a1, b0),
-        toWorld(a1, b1),
-        toWorld(a0, b1),
-      ]
+      // Counter-clockwise from its front left, whichever side of the road the plot is on.
+      const box = (a0: number, a1: number, b0: number, b1: number): Pt[] => {
+        const [l, r] = P.s < 0 ? [a1, a0] : [a0, a1]
+        return [toWorld(l, b0), toWorld(r, b0), toWorld(r, b1), toWorld(l, b1)]
+      }
       const front0 = P.iv * P.d
       const zone = zoneOf(toWorld(P.w / 2, front0 + SUBURB.roadClear + 4), P.iv)
       if (!zone || zone.edge <= 0) continue
@@ -2671,6 +2700,7 @@ export function bakeModel(m: ModelInput) {
                 : 'workshop'
       const tone = r()
       const parts: [Pt[], number, number, number][] = []
+      let yardOf: { ring: Pt[]; walls: { pts: Pt[]; h: number }[] } | undefined
       if (type === 'row') {
         // Shops with rooms over them, the plot's whole frontage, so neighbours make a row.
         const depth = 9 + r() * 4
@@ -2740,28 +2770,32 @@ export function bakeModel(m: ModelInput) {
             ROOF.flat,
           ])
       } else {
-        // A farmstead: ranges round a yard, square to the plot (Varro 1.13), set back.
-        const fb = b0 + 6 + r() * 6
-        const fw = Math.min(P.w - 2, 18 + r() * 8)
-        const fa = (P.w - fw) / 2
-        const fd = 16 + r() * 8
-        const rd = 5.5 + r()
-        const h = 4 + r() * 1.2
-        parts.push([box(fa, fa + fw, fb, fb + rd), h + 1.2, LOT_KIND.suburb, ROOF.along])
-        parts.push([box(fa, fa + rd, fb + rd, fb + fd), h, LOT_KIND.suburb, ROOF.lean])
-        if (r() < 0.7)
+        // A farm with its yard to the road, square to the plot, set back.
+        const farm = layFarm('yard', r, [P.w - 2, 17])
+        const fb = b0 + 4 + r() * 6
+        const fa = (P.w - farm.w) / 2
+        for (const g of farm.ranges)
           parts.push([
-            box(fa + fw - rd, fa + fw, fb + rd, fb + fd),
-            h,
-            LOT_KIND.suburb,
-            ROOF.lean,
+            rangeCorners(g).map(([u, v]) =>
+              toWorld(P.s < 0 ? P.w - fa - u : fa + u, fb + v),
+            ),
+            g.h,
+            g.kind,
+            g.roof,
           ])
-        parts.push([
-          box(fa + rd, fa + fw - rd, fb + rd, fb + fd),
-          1.9,
-          LOT_KIND.yard,
-          ROOF.flat,
-        ])
+        const [y0, y1, z0, z1] = farm.yard!
+        yardOf = {
+          ring: [
+            [y0, z0],
+            [y1, z0],
+            [y1, z1],
+            [y0, z1],
+          ].map(([u, v]) => toWorld(P.s < 0 ? P.w - fa - u : fa + u, fb + v)),
+          walls: farm.walls.map(([p, q, h]) => ({
+            pts: [p, q].map(([u, v]) => toWorld(P.s < 0 ? P.w - fa - u : fa + u, fb + v)),
+            h,
+          })),
+        }
       }
       // The buildings first: if they cannot stand, nothing does; a yard that cannot, goes.
       const buildings = parts.filter((q) => q[2] < LOT_KIND.yard)
@@ -2769,10 +2803,24 @@ export function bakeModel(m: ModelInput) {
       const ok = (ring: Pt[]) => inPlot(ring) && fits(ring)
       if (!buildings.length || !buildings.every(([ring]) => ok(ring))) continue
       // Nor does a house stand round ground that is kept, its wings either side of it.
-      const round = hull(buildings.flatMap(([ring]) => ring))
-      if (keptBeside.some((k) => overlaps(round, k))) continue
-      for (const [ring, h, kind, roof] of parts)
-        if (kind < LOT_KIND.yard || ok(ring)) put(ring, h, kind, roof, from, tone)
+      const outline = hull(buildings.flatMap(([ring]) => ring))
+      if (keptBeside.some((k) => overlaps(outline, k))) continue
+      // The house and its yard stand on one level, so no slope comes up through its garden.
+      const stands = parts.filter(([ring, , kind]) => kind < LOT_KIND.yard || ok(ring))
+      const whole = stands.flatMap(([ring]) => ring)
+      const levels = whole.map((c) => at(c[0], c[1]))
+      if (Math.max(...levels) - Math.min(...levels) > SUBURB.fall) continue
+      for (const [ring, h, kind, roof] of stands)
+        put(ring, h, kind, roof, from, tone, undefined, whole)
+      if (yardOf)
+        farms.push({
+          from,
+          to: until(whole),
+          base: round(Math.max(...levels)),
+          tone: round(tone, 1000),
+          floors: [yardOf.ring.map(flat)],
+          walls: yardOf.walls.map(({ pts: [p, q], h }) => [...flat(p), ...flat(q), h]),
+        })
     }
 
   // The Emporium (DESIGN.md §7.7): a grid of blocks square to the Porticus Aemilia, a
@@ -2892,7 +2940,7 @@ export function bakeModel(m: ModelInput) {
   const roadTombs: Record<string, unknown>[] = []
   // Their own draws, so a change to them moves nothing else.
   const toss = mulberry32(2058)
-  const reachOk = (p: Pt) => sample(m.reach, p[0], p[1], 1e9) < m.reachM - 150
+  const reachOk = (p: Pt) => sample(m.reach, p[0], p[1], 1e9) < MODEL_REACH_M
   // Clear of the other roads where one crosses or forks from this, and of the country's
   // lanes, over the whole of its plot.
   const ways = [...m.streets.filter((s) => s.road), ...m.landings.map((pts) => ({ pts }))]
@@ -2956,43 +3004,265 @@ export function bakeModel(m: ModelInput) {
     }
   }
 
-  // --- farmsteads ----------------------------------------------------------------------
-  // Out in the farmland, a farmhouse here and there: ranges round a yard, as Varro
-  // lays out a farm's buildings (On Agriculture 1.13), square to its plot's rows.
-  // Generated, like the houses.
-  const FARM_USES = new Set([2, 3, 5, 6, 7, 8])
-  for (let y = by0 - 1500; y < by1 + 1500; y += FARMS.spacing)
-    for (let x = bx0 - 1500; x < bx1 + 1500; x += FARMS.spacing) {
-      const c: Pt = [
-        x + (rand() - 0.5) * FARMS.spacing * 0.8,
-        y + (rand() - 0.5) * FARMS.spacing * 0.8,
-      ]
-      if (rand() > FARMS.share || !reachOk(c)) continue
-      const fromWall = distToRing(c, m.circuit)
-      if (fromWall < FARMS.from || fromWall > FARMS.reach) continue
-      const i = idx(c[0], c[1])
-      if (i < 0 || !FARM_USES.has(m.fields.use[i]) || m.fields.edge[i] < 3) continue
-      const angle = m.fields.angle(i)
-      const [ca, sa] = [Math.cos(angle), Math.sin(angle)]
-      const at2 = (u: number, v: number): Pt => [
-        c[0] + u * ca - v * sa,
-        c[1] + u * sa + v * ca,
-      ]
-      // The house across the back of the yard, a barn and a byre down its sides.
-      const yard = 12 + rand() * 6
-      const ranges = [
-        { u: 0, v: yard / 2 + 3.5, w: yard + 14, d: 7, h: 6 + rand() * 1.5 },
-        { u: -(yard / 2 + 3.5), v: 0, w: 7, d: yard, h: 4.5 + rand() },
-        { u: yard / 2 + 3.5, v: 0, w: 7, d: yard, h: 4.5 + rand() },
-      ].filter((_, k) => k === 0 || rand() < 0.75)
-      const rects = ranges.map((r) => rect(...at2(r.u, r.v), r.w, r.d, angle))
-      if (!rects.every((q) => q.every((p) => allowed(p, true)))) continue
-      const rr = yard / 2 + 12
-      if (placed.near(c, rr)) continue
-      placed.add(c, rr)
-      const tone = rand()
-      ranges.forEach((r, k) => lot(rects[k], r.h, LOT_KIND.suburb, ROOF.along, tone))
+  // --- farms ---------------------------------------------------------------------------
+  // Out in the farmland, farms of the kinds excavated (farms.ts), on the ground the farm
+  // writers choose: high and not in a hollow, clear of the river's flats, facing east or
+  // south (Varro 1.12; Cato 1), near a road or lane but not on it (Columella 1.5.6–7),
+  // square to the plots. Which stood where is generated, from draws of their own.
+  const pickFarm = mulberry32(5113)
+  const FARMED = new Set([1, 2, 3, 4, 5, 6, 7, 8])
+  const farmAt: Pt[] = []
+  /** Trees by the houses, planted with the rest. */
+  const farmTrees: { at: Pt; r: number; kind: number }[] = []
+  /** How far the ground stands over the ground round it, metres. */
+  const standsOver = (p: Pt) => {
+    let sum = 0
+    for (let k = 0; k < 12; k++) {
+      const [a, d] = [(k / 6) * Math.PI, k < 6 ? 80 : 160]
+      sum += at(p[0] + Math.cos(a) * d, p[1] + Math.sin(a) * d)
     }
+    return at(p[0], p[1]) - sum / 12
+  }
+  /** The nearest lane or road, by the straightest way to it. */
+  const wayOut = (c: Pt): Pt | undefined => {
+    for (let d = 14; d < FARMS.way; d += 4)
+      for (let k = 0; k < 24; k++) {
+        const a = (k / 12) * Math.PI
+        const q: Pt = [c[0] + Math.cos(a) * d, c[1] + Math.sin(a) * d]
+        if (m.fields.toLane(q) < 2 || streetGrid.nearest(q).d < 4) return q
+      }
+  }
+  /** Where a building in the fields may stand: on farmland, off its lanes. */
+  const onFarmland = (p: Pt) => {
+    const i = idx(p[0], p[1])
+    return i >= 0 && FARMED.has(m.fields.use[i]) && m.fields.toLane(p) > 3
+  }
+  const tracks: number[][] = []
+  const settle = (kind: FarmKind, c: Pt, turn: number, r: () => number) => {
+    const farm = layFarm(kind, r)
+    const { w, l } = farm
+    // Its front faces `turn`: `u` runs to its right as one looks at it, `v` back.
+    const [fx, fy] = [Math.cos(turn), Math.sin(turn)]
+    const to = ([u, v]: Pt): Pt => [
+      c[0] - fy * (u - w / 2) - fx * (v - l / 2),
+      c[1] + fx * (u - w / 2) - fy * (v - l / 2),
+    ]
+    const reachOf = farm.ranges.flatMap(rangeCorners)
+    const [us, vs] = [reachOf.map((p) => p[0]), reachOf.map((p) => p[1])]
+    const [u0, u1, v0, v1] = [
+      Math.min(...us),
+      Math.max(...us),
+      Math.min(...vs),
+      Math.max(...vs),
+    ]
+    const whole = [
+      [u0, v0],
+      [u1, v0],
+      [u1, v1],
+      [u0, v1],
+    ].map((p) => to(p as Pt))
+    // Weighed all over its ground, a few metres apart, and out to its threshing floor.
+    const spots: Pt[] = []
+    const near = 3
+    for (let i = 0; i <= 6; i++)
+      for (let j = 0; j <= 6; j++)
+        spots.push(
+          to([
+            u0 - near + ((u1 - u0 + 2 * near) * i) / 6,
+            v0 - near + ((v1 - v0 + 2 * near) * j) / 6,
+          ]),
+        )
+    const house = spots.length
+    if (farm.threshing) {
+      const [u, v, d] = farm.threshing
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 4) * Math.PI
+        spots.push(to([u + Math.cos(a) * (d + 1), v + Math.sin(a) * (d + 1)]))
+      }
+    }
+    if (!spots.every((p) => onFarmland(p) && allowed(p, true) && !placed.near(p, 3)))
+      return false
+    if (!clearOfRoads(whole)) return false
+    const levels = [...whole, ...spots.slice(0, house)].map((p) => at(p[0], p[1]))
+    const under = whole.map((p) => at(p[0], p[1]))
+    if (Math.max(...levels) - Math.min(...levels) > farm.fall) return false
+    const tone = r()
+    for (const g of farm.ranges)
+      lot(rangeCorners(g).map(to), g.h, g.kind, g.roof, tone, undefined, undefined, whole)
+    for (const p of spots) placed.add(p, 4)
+    // Trodden earth round it, ragged, following the ground: rings of points from the middle.
+    const draped = (p: Pt) => [...flat(p), round(at(p[0], p[1]), 100)]
+    const trodden = (mid: Pt, half: Pt, beyond: number, n: number) => {
+      // Wearing out into the grass in slow bends.
+      const [p1, p2] = [r() * 7, r() * 7]
+      const ring = Array.from({ length: n }, (_, k) => {
+        const a = (k / n) * Math.PI * 2
+        const bend = 1 + 0.3 * Math.sin(2 * a + p1) + 0.2 * Math.sin(5 * a + p2)
+        const [cu, sv] = [Math.cos(a), Math.sin(a)]
+        const k4 = 1 / Math.max(Math.abs(cu) / half[0], Math.abs(sv) / half[1])
+        const d = Math.min(k4, Math.hypot(...half) * 0.86) + beyond * bend
+        return [cu * d, sv * d] as Pt
+      })
+      const middle = draped(to(mid))
+      const from = (share: number) =>
+        ring.flatMap(([u, v]) =>
+          draped(to([mid[0] + u * share, mid[1] + v * share])).map((x, i) =>
+            round(x - middle[i], i < 2 ? 10 : 100),
+          ),
+        )
+      return [...middle, ...from(0.86), ...from(1.04)]
+    }
+    const earth = [
+      trodden(
+        [(u0 + u1) / 2, (v0 + v1) / 2],
+        [(u1 - u0) / 2, (v1 - v0) / 2],
+        kind === 'hut' ? 1.5 : 4,
+        kind === 'hut' ? 12 : 28,
+      ),
+    ]
+    const level = (p: Pt) => at(...to(p))
+    if (farm.threshing) {
+      const [u, v, d] = farm.threshing
+      earth.push(trodden([u, v], [d + 0.5, d + 0.5], 3, 16))
+    }
+    // The track out to the nearest lane, from the edge of the trodden ground.
+    const out = wayOut(c)
+    if (out && kind !== 'hut') {
+      const L = Math.hypot(out[0] - c[0], out[1] - c[1])
+      const [dx, dy] = [(out[0] - c[0]) / L, (out[1] - c[1]) / L]
+      const start = Math.min(w, l) / 2
+      const bend = (r() - 0.5) * Math.min(8, (L - start) * 0.25)
+      const n = Math.max(2, Math.ceil((L - start) / 4))
+      const line: number[] = []
+      for (let k = 0; k <= n; k++) {
+        const t = k / n
+        const d = start + (L - start) * t
+        const o = Math.sin(t * Math.PI) * bend
+        const p: Pt = [c[0] + dx * d - dy * o, c[1] + dy * d + dx * o]
+        placed.add(p, -5)
+        for (const s of [-1.2, 1.2]) line.push(...draped([p[0] - dy * s, p[1] + dx * s]))
+      }
+      tracks.push(line)
+    }
+    const yard = farm.yard
+    farms.push({
+      from: -100000,
+      to: until(whole),
+      base: round(Math.max(...under)),
+      tone: round(tone, 1000),
+      floors: yard
+        ? [
+            [
+              [yard[0], yard[2]],
+              [yard[1], yard[2]],
+              [yard[1], yard[3]],
+              [yard[0], yard[3]],
+            ].map((p) => flat(to(p as Pt))),
+          ]
+        : [],
+      walls: farm.walls.map(([p, q, h]) => [...flat(to(p)), ...flat(to(q)), h]),
+      pond: farm.pond && [...flat(to([farm.pond[0], farm.pond[1]])), farm.pond[2]],
+      threshing: farm.threshing && [
+        ...flat(to([farm.threshing[0], farm.threshing[1]])),
+        // Level with the highest ground under it.
+        round(Math.max(...spots.slice(house).map((p) => at(p[0], p[1])))),
+        round(farm.threshing[2]),
+      ],
+      stacks: farm.stacks.map(([u, v, d]) => [
+        ...flat(to([u, v])),
+        round(level([u, v])),
+        round(d),
+      ]),
+      earth,
+      track: out && kind !== 'hut' ? tracks[tracks.length - 1] : undefined,
+    })
+    if (kind !== 'hut') {
+      // A few trees by the house, off its front.
+      const n = 1 + Math.floor(r() * 4)
+      const s = r() < 0.5 ? -1 : 1
+      for (let k = 0; k < n; k++) {
+        const q = to([s < 0 ? u0 - 4 - r() * 3 : u1 + 4 + r() * 3, v0 + (k + r()) * 6])
+        const [u, v, d] = farm.threshing ?? [1e6, 0, 0]
+        const f = to([u, v])
+        if (Math.hypot(q[0] - f[0], q[1] - f[1]) < d + 4) continue
+        if (onFarmland(q) && allowed(q, true) && streetGrid.nearest(q).d > 6)
+          farmTrees.push({
+            at: q,
+            r: 2.2 + r() * 1.6,
+            kind: r() < 0.7 ? TREE.fruit : TREE.oak,
+          })
+      }
+    }
+    return true
+  }
+  const beyond = FARMS.reach + FARMS.spacing
+  const [gx0, gy0, gx1, gy1] = bounds(m.circuit, beyond)
+  const kinds: Record<string, number> = {}
+  for (let y = gy0; y < gy1; y += FARMS.spacing)
+    for (let x = gx0; x < gx1; x += FARMS.spacing) {
+      const r = mulberry32(Math.floor(pickFarm() * 1e9))
+      const middle: Pt = [x + FARMS.spacing / 2, y + FARMS.spacing / 2]
+      const far = distToRing(middle, m.circuit) / FARMS.reach
+      if (r() > FARMS.near + (FARMS.far - FARMS.near) * Math.min(1, far)) continue
+      const spots: { c: Pt; score: number }[] = []
+      for (let k = 0; k < FARMS.tries; k++) {
+        const c: Pt = [x + r() * FARMS.spacing, y + r() * FARMS.spacing]
+        const luck = r()
+        if (!reachOk(c) || inCircuit(c[0], c[1]) || !onFarmland(c)) continue
+        const fromWall = distToRing(c, m.circuit)
+        if (fromWall < FARMS.from || fromWall > FARMS.reach) continue
+        if (at(c[0], c[1]) < waterLevel + 6) continue
+        if (farmAt.some((q) => Math.hypot(q[0] - c[0], q[1] - c[1]) < FARMS.apart)) continue
+        const over = standsOver(c)
+        if (over < -2.5) continue
+        const out = wayOut(c)
+        const way = out ? 1 - Math.hypot(out[0] - c[0], out[1] - c[1]) / FARMS.way : -0.6
+        spots.push({
+          c,
+          score: Math.max(-1, Math.min(1, over / 5)) * 1.2 + way * 0.8 + luck * 0.6,
+        })
+      }
+      spots.sort((a, b) => b.score - a.score)
+      const want = farmKind(r())
+      // The best spot it fits on; a great house that fits on none is a smaller one.
+      const smaller: FarmKind[] = ['villa', 'court', 'yard', 'cottage']
+      let done = false
+      for (const kind of smaller.slice(smaller.indexOf(want))) {
+        for (const { c } of spots) {
+          // Of the four ways the plot's rows allow, the one nearest south-east, or down
+          // the slope where it is steep.
+          const rows = m.fields.angle(idx(c[0], c[1]))
+          const e = 20
+          const down: Pt = [
+            (at(c[0] - e, c[1]) - at(c[0] + e, c[1])) / (2 * e),
+            (at(c[0], c[1] - e) - at(c[0], c[1] + e)) / (2 * e),
+          ]
+          const [wx, wy] = [0.85 + down[0] * 9, -0.5 + down[1] * 9]
+          const turns = [0, 1, 2, 3].map((k) => rows + (k * Math.PI) / 2)
+          turns.sort(
+            (a, b) =>
+              Math.cos(b) * wx + Math.sin(b) * wy - Math.cos(a) * wx - Math.sin(a) * wy,
+          )
+          if (!settle(kind, c, turns[0], r)) continue
+          farmAt.push(c)
+          kinds[kind] = (kinds[kind] ?? 0) + 1
+          done = true
+          break
+        }
+        if (done) break
+      }
+      // A hut out in the plots by itself, for tools and a watch on the crop.
+      if (r() < FARMS.huts && spots.length) {
+        const { c } = spots[Math.floor(r() * spots.length)]
+        if (settle('hut', c, m.fields.angle(idx(c[0], c[1])), r))
+          kinds.hut = (kinds.hut ?? 0) + 1
+      }
+    }
+  console.log(
+    `model: farms, ${Object.entries(kinds)
+      .map(([k, n]) => `${n} ${k}`)
+      .join(', ')}`,
+  )
 
   // --- trees -------------------------------------------------------------------------------
   // x, y, radius, ground, kind (fields.ts `TREE`), and the years it stands.
@@ -3003,7 +3273,7 @@ export function bakeModel(m: ModelInput) {
     m.fields,
     g,
     m.reach,
-    m.reachM - 150,
+    MODEL_REACH_M,
     m.grounds,
     m.circuit,
     (p, inCity) =>
@@ -3095,6 +3365,7 @@ export function bakeModel(m: ModelInput) {
       })
   }
   const fab = new Float32Array(fabric)
+  for (const t of farmTrees) tree(t.at[0], t.at[1], t.r, t.kind)
   for (const {
     at: [x, y],
     years,
@@ -3172,6 +3443,7 @@ export function bakeModel(m: ModelInput) {
       })),
       // The tombs along the roads, generated: designs as designs.ts gives them.
       roadTombs,
+      farms,
       // The Servian Wall (`WALL`): its curtain in runs between the gates, each point
       // x, y, the ground outside and inside its faces and its walk; its gates, each
       // with the way out of the city; the agger's towers; and its build.

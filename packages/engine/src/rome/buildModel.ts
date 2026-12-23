@@ -18,7 +18,7 @@ import {
   type Stone,
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
-import { Frame } from './architecture.ts'
+import { Frame, PART } from './architecture.ts'
 import { LEVEL } from './evidence.ts'
 import { type Footprints, footprints } from './footprints.ts'
 import { mulberry32 } from './random.ts'
@@ -26,6 +26,7 @@ import { builtLanes, laneField, type LaneField } from './lanes.ts'
 import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type MeshTile, tileIndex } from './tiles.ts'
+import { farmGround, type FarmGround } from './farms.ts'
 import { roadTomb, type RoadTomb } from './tombs.ts'
 import { tileTrees, treeForm, type Trees } from './trees.ts'
 import { COURSE, type Kept, Works } from './works.ts'
@@ -172,6 +173,12 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     )
   }
   b.blocks = null
+  // The ground of the farms, their yards and what stands in them (pipeline farms.ts).
+  for (const f of (meta.farms ?? []) as FarmGround[]) {
+    b.dates = [f.from, f.to, 1, 0]
+    farmGround(b, f)
+  }
+  b.dates = ALWAYS
 
   // The aqueducts (pipeline aqueducts.ts): arcades of tufa and peperino striding
   // over the low ground, solid walls where the ground rises under them, and over
@@ -324,17 +331,19 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
    */
   const yard = (q: Pt[], h: number, ground: number, garden: boolean) => {
     const look = b.look
-    // Its kind, so the walls take no shops or windows (ModelLayer `wallPaint`).
-    b.look = SKIN.none * 10 + LOT.yard
     if (garden) b.beds(q, 0.1, ground)
     else {
       const [p0, p1, p2, p3] = q.map(([x, y]) => [x, y, 0.1])
+      b.look = 0
       b.quad(p0, p1, p2, p3, ground, C.yard)
     }
     const T = 0.45
     const wall = (a: Pt, c: Pt) => {
       const L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1
       const [nx, ny] = [(-(c[1] - a[1]) / L) * (T / 2), ((c[0] - a[0]) / L) * (T / 2)]
+      // Its kind, so it takes no shops or windows (ModelLayer `wallPaint`); each time,
+      // since a lot leaves none behind it.
+      b.look = SKIN.none * 10 + LOT.yard
       b.lot(
         [
           [a[0] - nx, a[1] - ny],
@@ -406,6 +415,40 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     // A lean-to's front is inside, and has no shops.
     const look = roof === ROOF.lean && kind === LOT.flats ? LOT.back : kind
     q.forEach((p, k) => houses.push([p, q[(k + 1) % 4], [since, until]]))
+    if (kind === LOT.hut) {
+      // Clay walls under a steep roof of thatch.
+      b.look = LOT.yard
+      b.lot(
+        q,
+        h,
+        ground,
+        shade(C.hut, 0.05, own),
+        shade(C.thatch, 0.08, own),
+        roof,
+        0.95,
+        0.55,
+        true,
+      )
+      // Its door, a hand's breadth out from the wall.
+      b.look = 0
+      const L = Math.hypot(q[1][0] - q[0][0], q[1][1] - q[0][1]) || 1
+      const [ux, uy] = [(q[1][0] - q[0][0]) / L, (q[1][1] - q[0][1]) / L]
+      const jamb = (d: number, z: number) => [
+        q[0][0] + ux * d + uy * 0.06,
+        q[0][1] + uy * d - ux * 0.06,
+        z,
+      ]
+      const [d0, d1] = [L / 2 - 0.5, L / 2 + 0.5]
+      b.quad(
+        jamb(d0, -0.3),
+        jamb(d1, -0.3),
+        jamb(d1, 1.6),
+        jamb(d0, 1.6),
+        ground,
+        PART.door,
+      )
+      continue
+    }
     b.look = look + Math.floor(tone * 900) / 1000
     if (kind === LOT.walk) {
       b.walk(q, h, ground, wall, tiles, STONE.stucco.face)

@@ -4,5 +4,5 @@
  * shader that lays it (shading.ts `groundLift`) and the mesh that has to follow it
  * (terrain/meshWorker.ts).
  */
-export const LAID_TO_M = 40
-export const OWN_FROM_M = 340
+export const LAID_TO_M = 640
+export const OWN_FROM_M = 940

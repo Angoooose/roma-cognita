@@ -1081,7 +1081,8 @@ What is known and what is generated are kept apart in the data too:
     `plotAt`): its front at the plot's road end, the rest left to its crop, so
     the buildings keep the plots' lines and face the roads. Within ~320 m of a
     gate they are rows of shops; then houses and workshops with walled yards;
-    beyond ~650 m farmsteads, ranges round a yard (Varro 1.13). In the Emporium
+    beyond ~650 m farms with their yard to the road. A house and its yard stand on one
+    level, so no slope comes up through its garden. In the Emporium
     (model.ts) a grid of blocks square to the Porticus Aemilia holds the kinds a
     river port's warehouse quarter had on the Marble Plan and at Ostia:
     storerooms round courts, long ranges, timber and stone yards ("inter
@@ -1178,9 +1179,22 @@ What is known and what is generated are kept apart in the data too:
       dry, the gardens, vines and meadows green; vine rows, olive and fruit-tree
       grids and furrows each fading to its average colour when too fine to draw.
     - **Raised close in**: olives and fruit trees on the painted rows, within 1.6
-      km of the wall; farmsteads; and tombs along the roads out of the gates,
+      km of the wall; farms; and tombs along the roads out of the gates,
       thickest near the gates (burial in the city was forbidden: Cicero, _Laws_
       2.58; Purcell 1987), built as the types found there (§7.7, the city growing).
+    - **The farms** (pipeline `farms.ts`, `settle` in model.ts; the engine's `farms.ts`
+      draws their ground) are built to the plans of the nearest ones excavated, since none
+      within 10 km of Rome could be read with its plan and measures: a single range about
+      11 by 5 m (Monte Forco); a row of rooms with a walled yard and a shed (near Luna);
+      two long ranges either side of a narrow court (Sambuco, Posta Crusta); a square of
+      ranges round a court, with a porch (Selvasecca); and a thatched hut in the fields
+      (San Martino). Each stands on trodden earth with a track to its lane, and may have a
+      threshing floor and straw stacks. They are sited as the farm writers advise: on ground
+      higher than what is round it, off the river's flats, looking south-east or down the
+      slope, near a lane and not on it (Varro 1.12, Cato 1, Columella 1.5.7), about 10 a
+      square kilometre by the city down to 5. The mix of kinds, how many there were so near
+      the city, the heights, the colours, the hut's four-sided roof and which stood where are
+      inferred or guessed.
     - The south of the Campus Martius, round the Circus Flaminius, was "a zone of
       urban grandeur" by the 2nd century BCE (Digital Augustan Rome), and is worn earth
       with grass in patches: beaten earth and gravel lay at the Largo Argentina

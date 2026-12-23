@@ -99,6 +99,7 @@ export const LOT_KIND = {
   wing: 7,
   walk: 8,
   court: 9,
+  hut: 10,
 } as const
 
 /**
