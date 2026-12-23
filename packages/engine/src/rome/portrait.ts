@@ -45,7 +45,7 @@ function blank() {
 export const portraitTexture = texture(blank())
 
 /** The scales (m per CSS px) it comes in between: none at the first, all by the second. */
-const SHOW_MPP: [number, number] = [70, 50]
+export const SHOW_MPP: [number, number] = [70, 50]
 
 /** The trodden ground between the houses inside the wall (shading.ts `EARTH`). */
 const EARTH = new THREE.Color('#BCAB88')

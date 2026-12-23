@@ -393,6 +393,8 @@ export class ModelLayer {
   private cityMaterials: Record<'cut' | 'whole', THREE.Material> | null = null
   /** Whether the city is being drawn for its portrait (`paint`). */
   private painting = false
+  /** Whether the `whole` material's shader is built (`wholeSample`): `cut` draws until then. */
+  private wholeBuilt = false
   /** What the ground's shade is drawn on where there is no terrain: in its portrait (`paint`). */
   private sheets = new THREE.Group()
   /** The streets' detail, a mesh a tile, each drawn only while it is in view. */
@@ -1053,7 +1055,25 @@ export class ModelLayer {
     const { cut, whole } = this.cityMaterials
     const year = modelUniforms.year.value
     for (const { mesh, tile, inside } of this.cityRuns)
-      mesh.material = this.painting || !inside || cutOffIn(tile, year) ? cut : whole
+      mesh.material =
+        !this.wholeBuilt || this.painting || !inside || cutOffIn(tile, year) ? cut : whole
+  }
+
+  /** One of the city's tiles in its `whole` material, for that shader to be built. */
+  wholeSample(): THREE.Object3D | null {
+    const run = this.cityRuns[0]
+    if (!run || !this.cityMaterials) return null
+    const mesh = new THREE.Mesh(run.mesh.geometry, this.cityMaterials.whole)
+    mesh.position.copy(run.mesh.position)
+    mesh.castShadow = mesh.receiveShadow = true
+    mesh.frustumCulled = false
+    return mesh
+  }
+
+  /** From now on what nothing is cut off is drawn as `whole`, its shader being built. */
+  useWhole() {
+    this.wholeBuilt = true
+    this.paintCity()
   }
 
   /**
@@ -2271,8 +2291,17 @@ function treeMaterial(
     .mul(wash)
   const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
   const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
-  mat.colorNode = plaster(hazed, paledNear(level), deep)
+  mat.colorNode = opaque(plaster(hazed, paledNear(level), deep))
   return mat
+}
+
+/**
+ * A colour with no alpha of its own. A shadow is drawn with a material's colour for its
+ * alpha alone, and three takes that from the whole of it: told that it is 1, the shadow's
+ * shader has none of the colour in it.
+ */
+function opaque(colour: V3): V3 {
+  return Object.defineProperty(colour, 'a', { value: float(1) })
 }
 
 /**
@@ -2495,7 +2524,9 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   // flatter, so the near streets stand out from the roofs behind them.
   const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
   const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
-  mat.colorNode = plaster(hazed, paledNear(level), foot.mul(mix(float(1), open, 0.3)))
+  mat.colorNode = opaque(
+    plaster(hazed, paledNear(level), foot.mul(mix(float(1), open, 0.3))),
+  )
   if (whole) return mat
   // Whatever runs out to the edge of the modelled ground (an aqueduct across the
   // Campagna) fades out with it, dithered, rather than stopping in a cut.

@@ -174,6 +174,26 @@ export class TerrainTiles {
     return this.lags.filter((l) => l <= levels).length / this.lags.length
   }
   private drawn = new Set<Node>()
+  /** The tiles the view calls for, loaded or not. */
+  private selected: Node[] = []
+
+  /**
+   * Starts loading the tiles for a view that cannot be drawn yet, for the map's first to
+   * come in along with the rest of its data and not after it.
+   */
+  preload(camera: THREE.PerspectiveCamera, viewportPx: number) {
+    const selected: Node[] = []
+    this.queue = []
+    this.updateFrustum(camera)
+    this.select(this.root, camera.position, focalOf(camera, viewportPx), selected)
+    for (const node of selected) this.enqueue(node)
+    this.pump(camera.position)
+  }
+
+  private updateFrustum(camera: THREE.PerspectiveCamera) {
+    this.projScreen.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
+    this.frustum.setFromProjectionMatrix(this.projScreen)
+  }
 
   /**
    * Selects, loads and shows the tiles for this view. True when the set of tiles drawn
@@ -182,9 +202,8 @@ export class TerrainTiles {
    */
   update(camera: THREE.PerspectiveCamera, viewportPx: number): boolean {
     this.frame++
-    this.projScreen.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
-    this.frustum.setFromProjectionMatrix(this.projScreen)
-    const focalPx = viewportPx / (2 * Math.tan((camera.fov * Math.PI) / 360))
+    this.updateFrustum(camera)
+    const focalPx = focalOf(camera, viewportPx)
     // No ground is nearer than the camera is high (that round Rome is low).
     const nearestMpp =
       ((camera.position.z - ROME_TOP_M) / focalPx) * planUniforms.pixelRatio.value
@@ -196,6 +215,7 @@ export class TerrainTiles {
     this.queue = []
     const selected: Node[] = []
     this.select(this.root, camera.position, focalPx, selected)
+    this.selected = selected
 
     // Stand-ins. A tile that is not ready yet is covered by whatever is loaded around it:
     // its ready descendants (what zooming out leaves behind — the sharpest thing we
@@ -283,18 +303,23 @@ export class TerrainTiles {
 
   /** The material with the plan of Rome in it only where some of it is to be drawn. */
   private materialFor(node: Node) {
-    const m = (this.materials ??= {
-      plain: createTerrainMaterial(TEXELS, false),
-      rome: createTerrainMaterial(TEXELS, true),
-    })
+    const m = (this.materials ??= createMaterials())
     return this.planShows && node.level >= ROME_FROM_LEVEL && this.overlapsPlan(node)
       ? m.rome
       : m.plain
   }
 
-  /** A mesh in each material, for their shaders to be built before either is needed. */
-  samples(): THREE.Object3D[] {
-    return Object.values(this.materials ?? {}).map(({ material }) => {
+  /**
+   * A mesh in each material, for their shaders to be built before either is needed: in
+   * all of them, or those the view last given to `update` calls for.
+   */
+  samples(which: 'all' | 'view'): THREE.Object3D[] {
+    const materials = (this.materials ??= createMaterials())
+    const used =
+      which === 'all'
+        ? Object.values(materials)
+        : [...new Set(this.selected.map((n) => this.materialFor(n)))]
+    return used.map(({ material }) => {
       const mesh = new THREE.Mesh(this.geometry, material)
       mesh.frustumCulled = false
       return mesh
@@ -450,7 +475,8 @@ export class TerrainTiles {
       roads: r.roads ? dataTexture(r.roads, THREE.RGFormat) : noRoads,
     }
     node.textures = textures
-    const mesh = new THREE.Mesh(this.geometry, this.materialFor(node).material)
+    // Given its material as it is drawn: that reads textures which may yet be loading.
+    const mesh = new THREE.Mesh(this.geometry)
     node.mesh = mesh
     mesh.onBeforeRender = () => this.materialFor(node).bind(node, textures)
     mesh.position.set(node.x0, node.y0, 0)
@@ -496,6 +522,15 @@ export class TerrainTiles {
     for (const g of this.grids.values()) g.dispose()
   }
 }
+
+const createMaterials = () => ({
+  plain: createTerrainMaterial(TEXELS, false),
+  rome: createTerrainMaterial(TEXELS, true),
+})
+
+/** The camera's focal length in the viewport's pixels. */
+const focalOf = (camera: THREE.PerspectiveCamera, viewportPx: number) =>
+  viewportPx / (2 * Math.tan((camera.fov * Math.PI) / 360))
 
 function makeNode(level: number, i: number, j: number, parent: Node | undefined): Node {
   const size = ROOT.size / 2 ** level

@@ -941,6 +941,8 @@ function screenAnchored(mat: THREE.MeshBasicNodeMaterial) {
   mat.depthTest = false
   mat.depthWrite = false
   mat.side = THREE.DoubleSide
+  // Its two faces are never both seen: one draw, and one shader, for the pair.
+  mat.forceSinglePass = true
 }
 
 /** The soft shade behind a monument's name (`SHADE`). */

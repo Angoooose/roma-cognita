@@ -16,6 +16,7 @@ import { type Evidence, showEvidence, tickEvidence } from './rome/evidence.ts'
 import { PlanLayer, PLAN_MPP } from './rome/PlanLayer.ts'
 import { firstMet } from './rome/ceiling.ts'
 import { MODEL_MPP, ModelLayer, modelUniforms } from './rome/ModelLayer.ts'
+import { SHOW_MPP } from './rome/portrait.ts'
 import { planUniforms } from './rome/shading.ts'
 import { Miniature } from './rome/miniature.ts'
 import { entries, frame, hitFor, type MapRef } from './find.ts'
@@ -92,6 +93,7 @@ export class RomeMap {
       map.plan.load(),
       ...(close ? [model] : []),
     ]
+    map.preloadTerrain()
     let loaded = 0
     opts.onProgress?.(0)
     for (const l of loads) l.then(() => opts.onProgress?.(++loaded / loads.length))
@@ -124,14 +126,14 @@ export class RomeMap {
     // The city from overhead, for the map further out (rome/portrait.ts), drawn again
     // for each year's buildings.
     map.model.onShaded = () => {
-      map.model.paint(map.renderer)
+      map.portraitDue = true
       map.places.invalidate()
       map.dirty = true
     }
     model.then(() => {
       if (map.plan.ground) map.model.buildGround(map.plan.ground)
       map.model.setBeyond((x, y) => map.plan.beyond(x, y))
-      map.model.paint(map.renderer)
+      map.portraitDue = true
       map.places.invalidate()
       map.dirty = true
     })
@@ -155,12 +157,55 @@ export class RomeMap {
     this.prewarmed = true
     const g = this.model.group
     g.visible = true
-    const tiles = this.terrain.samples()
-    this.scene.add(...tiles)
-    const built = this.miniature.compile(this.renderer, this.scene, this.view.camera)
-    this.scene.remove(...tiles)
+    const whole = this.model.wholeSample()
+    const built = this.compile([...this.terrain.samples('all'), ...(whole ? [whole] : [])])
     g.visible = false
-    await built.catch(() => {})
+    await built
+    this.model.useWhole()
+    this.warm = true
+    this.dirty = true
+  }
+  /** Once all of `prewarm`'s shaders are built. */
+  private warm = false
+
+  /** Builds the shaders of all that is visible, and of `samples`, off the main thread. */
+  private compile(samples: THREE.Object3D[]) {
+    this.scene.add(...samples)
+    const built = this.miniature.compile()
+    this.scene.remove(...samples)
+    return built.catch(() => {})
+  }
+
+  /**
+   * The first view's shaders: nothing is drawn until they are built, but the terrain goes
+   * on loading. Built as they are first drawn with, they would hold up the whole page.
+   */
+  private opening: 'due' | 'building' | 'done' = 'due'
+  private async open() {
+    this.opening = 'building'
+    await this.compile(this.terrain.samples('view'))
+    this.opening = 'done'
+    this.dirty = true
+  }
+
+  /** Loads the first view's terrain while there is nothing yet to draw it with. */
+  private preloadTerrain() {
+    const vpPx = this.container.clientHeight * this.renderer.getPixelRatio()
+    const more = () => {
+      if (this.opening !== 'due') return
+      this.terrain.preload(this.view.camera, vpPx)
+      setTimeout(more, 30)
+    }
+    more()
+  }
+
+  /**
+   * Whether the city's portrait (rome/portrait.ts) is to be drawn, for the first time or
+   * again: when the view comes to where it shows, or else once the map has settled.
+   */
+  private portraitDue = false
+  private portraitShows(mpp: number) {
+    return mpp < SHOW_MPP[0] && modelUniforms.grow.value < 1
   }
 
   private container: HTMLElement
@@ -296,7 +341,17 @@ export class RomeMap {
 
     const vpPx = this.container.clientHeight * this.renderer.getPixelRatio()
     if (this.terrain.update(this.view.camera, vpPx)) this.dirty = true
+    if (this.opening === 'due') this.open()
+    if (this.opening !== 'done') return
     if (!this.prewarmed && this.idle && this.model.ready) this.prewarm()
+    if (this.portraitDue && (this.portraitShows(mpp) || (this.warm && this.idle))) {
+      this.portraitDue = false
+      this.model.paint(this.renderer)
+      // In a frame of its own: three works some of what a shader reads out once a frame,
+      // and the map would be drawn with the portrait's sun and scale.
+      this.dirty = true
+      return
+    }
     if (!this.dirty) return
 
     const dt = now - this.lastTime
@@ -492,6 +547,8 @@ export class RomeMap {
     this.renderer.setAnimationLoop(null)
     this.resizeObserver.disconnect()
     this.terrain.dispose()
+    this.opening = 'done'
+    this.miniature.dispose()
     this.model.dispose()
     this.paper?.dispose()
     this.renderer.dispose()
