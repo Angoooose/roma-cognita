@@ -137,6 +137,10 @@ export interface TempleDesign {
     gate?: number
   }
   altar?: number
+  /** An altar known by its size, how much of the podium later ground covered, half-columns on an inner cella (the engine's `Temple`). */
+  ara?: { at: number; size: [number, number, number]; platform?: [number, number] }
+  buried?: number
+  engaged?: boolean
   /** The building's place within its site, across and along, where it is not at the middle. */
   offset?: [number, number]
 }
@@ -153,6 +157,9 @@ export interface TholosDesign {
   platform?: [number, number, number]
   statue?: number
   antefixes?: boolean
+  porch?: [number, number]
+  skirt?: number
+  bases?: { size: [number, number, number]; at: [number, number]; statues: number }
   offset?: [number, number]
 }
 
@@ -210,7 +217,7 @@ export const DESIGNS: Record<string, Design> = {
  * podium — four columns across a deep porch two bays deep, of the Tuscan order under
  * stucco, a flight of steps across its front — placed and sized as the record's point
  * temple is (model.ts `POINT_TEMPLE`), its front downhill. Vitruvius' Tuscan temple
- * (4.7) and the Largo Argentina's Temple C are its models.
+ * (4.7) is the model for its order, the Largo Argentina's Temple C for its podium and porch.
  */
 export const DEFAULT_TEMPLE: Design = {
   model: 'temple',
@@ -222,7 +229,7 @@ export const DEFAULT_TEMPLE: Design = {
   podium: 3,
   stairs: 'front',
   guessed: true,
-  why: "A typical mid-Republican temple: Vitruvius 4.7; the Largo Argentina's Temple C.",
+  why: "A typical mid-Republican temple: its order Vitruvius' (4.7), its podium and porch the Largo Argentina's Temple C.",
 }
 
 /** From which years a design's form is guessed or known (`guessed`), the earliest first. */

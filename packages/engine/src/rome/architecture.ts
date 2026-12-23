@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu'
 import { CAPITAL, hollowAbacus } from './capitals.ts'
 import { BARE_TUFA, type Builder, C, type Pt, SKIN } from './builder.ts'
 import {
+  athlete,
   amazon,
   draped,
   fighter,
@@ -1010,6 +1011,19 @@ export interface Temple {
   porchWidth?: number
   /** An altar before its steps, this far in front of the podium, metres. */
   altar?: number
+  /**
+   * An altar known by its own size: across, along and high, `at` metres before the
+   * foot of its steps (as they first were, for one whose foot is `buried`), and the low
+   * platform it stands on, across and along.
+   */
+  ara?: { at: number; size: [number, number, number]; platform?: [number, number] }
+  /**
+   * How much of its podium lies under ground raised since it was built, metres: the
+   * podium stays where it stood, and its flight loses its lowest steps.
+   */
+  buried?: number
+  /** Inside a peripteral ring, a cella on the line of a second ring, as half-columns on its walls. */
+  engaged?: boolean
   /** A court in front of it, across and along, framed by porticoes (Apollo's on the Palatine). */
   forecourt?: {
     w: number
@@ -1054,12 +1068,13 @@ export function temple(
   const H = t.column
   const D = Math.min(t.diameter ?? Frame.diameter(H, t.order), w / (t.front * 1.9))
   const margin = D * 0.85
-  const front = l / 2
   const back = -l / 2
   // The stairs take the front of the footprint, cut into the podium between its cheeks.
   const plat = t.platform ?? 0
   const ph = Math.min(P, t.platformH ?? P)
   const stairD = t.stairs === 'front' ? Math.min(l * 0.3, Frame.flight(P)) : 0
+  const lost = t.buried && stairD ? Frame.flight(P + t.buried) - stairD : 0
+  const front = l / 2 - lost
   const podFront = front - stairD
   // The podium: a plinth, the die and a crowning moulding. Going up, it is its core,
   // poured in lifts with a bed at every course; faced, moulded and stepped at the end.
@@ -1161,6 +1176,7 @@ export function temple(
     cellaFront =
       colFront - Math.max(2 * sl, (colFront - colBack) * 0.3, s * (rows - 1) + D * 1.2)
     if (t.plan === 'sine-postico') colBack = back
+    if (t.engaged) cellaFront = colFront - sl * rows + D * 0.5
   } else {
     cellaFront = colFront - s * (rows - 1) - D * 0.9
     colBack = back
@@ -1184,8 +1200,14 @@ export function temple(
   const peri = t.plan === 'peripteral'
   const cw =
     t.cellaWidth ??
-    (peri ? iw - s * 1.1 : t.plan === 'sine-postico' ? iw - s * 0.9 : iw + D)
-  const cb = peri ? colBack + s * 0.55 : back + 0.3
+    (t.engaged
+      ? iw - s * 2
+      : peri
+        ? iw - s * 1.1
+        : t.plan === 'sine-postico'
+          ? iw - s * 0.9
+          : iw + D)
+  const cb = t.engaged ? colBack + s : peri ? colBack + s * 0.55 : back + 0.3
   const cellae = t.cellae ?? 1
   const doors = Array.from({ length: cellae }, (_, k) => {
     const du = cw / cellae
@@ -1205,6 +1227,17 @@ export function temple(
       F.column(cw / 2, vv, D, P, H, t.order, face)
     }
     for (const u of us.slice(1, -1)) F.column(u, cb, D, P, H, t.order, face)
+  }
+  if (t.engaged) {
+    stage(S.walls, [P, P + H])
+    const n = Math.max(2, Math.round((cellaFront - cb) / s))
+    for (const [S1, len, bays] of [
+      [F.sub(cw / 2, (cb + cellaFront) / 2, -Math.PI / 2), cellaFront - cb, n],
+      [F.sub(-cw / 2, (cb + cellaFront) / 2, Math.PI / 2), cellaFront - cb, n],
+      [F.sub(0, cb, 0), cw, nF - 3],
+    ] as [Frame, number, number][])
+      for (let k = 0; k <= bays; k++)
+        S1.column(-len / 2 + (len * k) / bays, 0, D * 0.9, P, H, t.order, face, true)
   }
   stage(S.walls, [P, P + H])
   if (t.apse)
@@ -1262,6 +1295,15 @@ export function temple(
     F.box(-aw / 2 - 0.3, aw / 2 + 0.3, v - 1.8, v + 1.8, deep, 0.4, face)
     F.box(-aw / 2, aw / 2, v - 1.5, v + 1.5, 0.4, 1.5, face)
     F.box(-aw / 2 - 0.15, aw / 2 + 0.15, v - 1.65, v + 1.65, 1.3, 1.6, face)
+  }
+  if (t.ara) {
+    const { at, size, platform } = t.ara
+    const v = l / 2 + at
+    if (platform) {
+      const [pw, pl] = platform
+      F.box(-pw / 2, pw / 2, v - pl / 2, v + pl / 2, deep, 0.3, C.tufa)
+    }
+    stoneAltar(F, 0, v, platform ? 0.3 : 0.1, size)
   }
   if (t.forecourt) {
     // Porticoes round a court before the temple, open towards it.
@@ -1513,6 +1555,34 @@ function cellaWalls(
   stretch(across(v1), a, u1 - T)
 }
 
+/**
+ * An altar of peperino in the Republican form of the Largo Argentina's: a block between
+ * a stepped foot and a crown that flares out over it, `size` across, along and high.
+ */
+function stoneAltar(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  [a, b, h]: [number, number, number],
+) {
+  const at = (k: number, z0: number, z1: number) =>
+    F.box(
+      u - a / 2 + k,
+      u + a / 2 - k,
+      v - b / 2 + k,
+      v + b / 2 - k,
+      z + z0 * h - (z0 ? 0 : 0.4),
+      z + z1 * h,
+      C.peperino,
+    )
+  at(0, 0, 0.09)
+  at(0.1, 0.09, 0.2)
+  at(0.2, 0.2, 0.8)
+  at(0.1, 0.8, 0.9)
+  at(0, 0.9, 1)
+}
+
 /** A round temple (a tholos): a round podium, a ring of columns round a round cella, a conical roof. */
 export interface Tholos {
   /** While it is being built: which flank its crane stands on (works.ts; default the right). */
@@ -1532,6 +1602,15 @@ export interface Tholos {
   statue?: number
   /** Whether ornaments stand up round its eaves, one over each column. */
   antefixes?: boolean
+  /** A porch before its door, across and out from the podium, its flight between cheeks. */
+  porch?: [number, number]
+  /** A second skin round its podium, this much wider all round. */
+  skirt?: number
+  /**
+   * Two long bases for statues, one either side of its porch: across, along and high,
+   * and how many naked men of bronze stand on each.
+   */
+  bases?: { size: [number, number, number]; at: [number, number]; statues: number }
 }
 
 export function tholos(
@@ -1600,8 +1679,48 @@ export function tholos(
     F.drum(0, 0, R + 0.2, R + 0.2, -F.deep, 0.6, 24, face)
     F.drum(0, 0, R, R, 0.6, P - 0.4, 24, face)
     F.drum(0, 0, R + 0.25, R + 0.25, P - 0.4, P, 24, face)
+    if (t.skirt) F.drum(0, 0, R + t.skirt, R + t.skirt, -F.deep, P - 0.7, 24, face)
     const run = Frame.flight(P)
-    F.steps(-R * 0.45, R * 0.45, R - 0.8, R + run, 0, P, '+v', face)
+    if (t.porch) {
+      const [pw, out] = t.porch
+      const cheek = 1.3
+      const v1 = R + out
+      F.box(-pw / 2, pw / 2, 0, v1, -F.deep, P - 0.02, face)
+      F.box(-pw / 2 - 0.2, pw / 2 + 0.2, R * 0.6, v1 + 0.2, P - 0.4, P - 0.01, face)
+      for (const s of [-1, 1]) {
+        const u = s * (pw / 2 - cheek / 2)
+        F.box(u - cheek / 2, u + cheek / 2, v1, v1 + run, -F.deep, P - 0.4, face)
+      }
+      F.steps(-pw / 2 + cheek, pw / 2 - cheek, v1, v1 + run, 0, P, '+v', face)
+    } else F.steps(-R * 0.45, R * 0.45, R - 0.8, R + run, 0, P, '+v', face)
+  }
+  if (t.bases) {
+    const [bw, bl, bh] = t.bases.size
+    const n = t.bases.statues
+    for (const s of [-1, 1]) {
+      const [u, v] = [s * t.bases.at[0], t.bases.at[1]]
+      F.box(u - bw / 2, u + bw / 2, v - bl / 2, v + bl / 2, -F.deep, 0.35, face)
+      F.box(
+        u - bw / 2 + 0.15,
+        u + bw / 2 - 0.15,
+        v - bl / 2 + 0.15,
+        v + bl / 2 - 0.15,
+        0.35,
+        bh - 0.25,
+        face,
+      )
+      F.box(u - bw / 2, u + bw / 2, v - bl / 2, v + bl / 2, bh - 0.25, bh, face)
+      for (let k = 0; k < n; k++)
+        athlete(
+          F,
+          u + bw * ((k + 0.5) / n - 0.5),
+          v,
+          bh,
+          1.85,
+          PART.bronze,
+          k + (s > 0 ? n : 0),
+        )
+    }
   }
   const rc = R - D * 0.9
   for (let k = 0; k < t.columns; k++) {
@@ -1754,6 +1873,12 @@ export function quadriporticus(
     gap?: [number, number]
     /** How wide a gateway opens through the middle of its front, metres. */
     gate?: number
+    /** How wide its back wall opens in the middle, onto a building behind it, metres. */
+    door?: number
+    /** Whether its paving lies almost level with the ground, on a side with no portico. */
+    flush?: boolean
+    /** Curtains hung in the bays of its colonnades. */
+    hangings?: THREE.Color
     /**
      * Whether it stands on a terrace: below the court its wall is a retaining wall of
      * squared tufa, standing out under a moulding.
@@ -1778,7 +1903,15 @@ export function quadriporticus(
   const at = opts.stage ?? (() => {})
   at('court', -1, 0, 0.25)
   if (opts.court !== null)
-    F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.25, opts.court ?? face)
+    F.box(
+      -w / 2,
+      w / 2,
+      -l / 2,
+      l / 2,
+      -F.deep,
+      opts.flush ? 0.1 : 0.25,
+      opts.court ?? face,
+    )
   const D = Frame.diameter(h, order)
   const sp = opts.spacing ?? Math.max(3, D * 4.5)
   // Each side in its own frame: facing inwards, its back wall at the outside.
@@ -1800,7 +1933,7 @@ export function quadriporticus(
     // The wall stands outside the court's line, so at such an end it runs on to the
     // corner; its top is just under the tiles lying over it.
     const [w0, w1] = [a - (inA ? 0.9 : 0), b + (inB ? 0.9 : 0)]
-    const g = i === 0 && opts.gate ? opts.gate / 2 : 0
+    const g = ((i === 0 && opts.gate) || (i === 2 && opts.door) || 0) / 2
     const foot = opts.raised ? 0.25 : -S.deep
     if (g) {
       S.box(w0, -g, -0.9, 0, foot, wall - 0.14, shade)
@@ -1833,10 +1966,12 @@ export function quadriporticus(
     for (const vv of rows) {
       let n = Math.max(2, Math.round((ub - ua - 2 * D) / sp))
       // Before a gateway the middle is a bay, not a column.
-      if (i === 0 && opts.gate && n % 2 === 0) n++
+      if (((i === 0 && opts.gate) || (i === 2 && opts.door)) && n % 2 === 0) n++
       for (let k = 0; k <= n; k++) {
         const u = ua + ((ub - ua) * k) / n
         S.column(u, vv, D, 0.4, h, order, face)
+        if (opts.hangings && k < n)
+          hanging(S, u + D * 0.45, u + (ub - ua) / n - D * 0.45, vv, h + 0.4, opts.hangings)
       }
     }
     S.entablature(
@@ -1871,6 +2006,33 @@ export function quadriporticus(
       [b, inB],
     ] as const)
       if (!meets) S.tri([u, 0, z0], [u, depth, z0], [u, 0, wall], shade)
+  }
+}
+
+/**
+ * A curtain hung between two columns from under their architrave, gathered up to
+ * either side: a swag, deep at the columns and shallow in the middle.
+ */
+function hanging(
+  F: Frame,
+  u0: number,
+  u1: number,
+  v: number,
+  top: number,
+  col: THREE.Color,
+) {
+  const N = 6
+  const drop = (k: number) => 0.7 + 1.9 * Math.abs((2 * k) / N - 1) ** 2.2
+  const out = (k: number) => v + (k % 2 ? 0.09 : -0.09)
+  for (let k = 0; k < N; k++) {
+    const [a, b] = [u0 + ((u1 - u0) * k) / N, u0 + ((u1 - u0) * (k + 1)) / N]
+    F.quad(
+      [a, out(k), top - drop(k)],
+      [b, out(k + 1), top - drop(k + 1)],
+      [b, out(k + 1), top],
+      [a, out(k), top],
+      col,
+    )
   }
 }
 

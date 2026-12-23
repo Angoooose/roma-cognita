@@ -3733,6 +3733,113 @@
     - { value: under construction, from: { earliest: 62 BCE, latest: 57 BCE }, to: 56 BCE }
     - { value: standing, from: 55 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Its seats rose round a half-round floor and faced east to the stage. A temple of
+        Venus stood at the top of them.
+      guessed: >-
+        How wide it was, drawn 157 m; studies give 150 to 165. How far the temple stood
+        out behind.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Theatrum Pompeium / Pompeianum'
+          url: https://www.digitalaugustanrome.org/records/theatrum-pompeium-pompeianum/
+          quote: >-
+            was a perfect semicircle
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Theatrum Pompeium / Pompeianum'
+          url: https://www.digitalaugustanrome.org/records/theatrum-pompeium-pompeianum/
+          quote: >-
+            faced E onto the stage building
+          supports: [known]
+        - source: tertullian-spect
+          locator: '10.5'
+          url: https://www.thelatinlibrary.com/tertullian/tertullian.spect.shtml
+          quote: >-
+            Veneris aedem superposuit
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Theatrum Pompei, p. 517'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The diameter of the theatre was 150-160 metres
+          supports: [guessed]
+        - source: letellier-pompee-2016
+          locator: 'p. 582'
+          quote: >-
+            restitue un théâtre de 532 pieds de diamètre, soit 157,31 m exactement
+          supports: [guessed]
+        - source: letellier-pompee-2016
+          locator: 'n. 62'
+          quote: >-
+            Il s’agit de deux murs parallèles en grand appareil … Ils sont adossés au
+            périmètre extérieur de la cavea et distants de 16 m l’un de l’autre
+          supports: [guessed]
+    - part: columns
+      known: >-
+        The curved outer wall had rows of arches with columns.
+      guessed: >-
+        Three storeys of them; some count four. All those on the stage. The temple’s, 12
+        m tall from one broken shaft.
+      sources:
+        - source: platner-ashby
+          locator: 'Theatrum Pompei, p. 517'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            consisted of three series of arcades, adorned with columns
+          supports: [known]
+        - source: monterroso-pompeo-2022
+          locator: '§36'
+          quote: >-
+            Grazie a questo dato è possibile ipotizzare un’altezza di 12 metri per le
+            colonne
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Doric, Ionic and Corinthian going up the outer wall, after an older study. The
+        stage’s and the temple’s.
+    - part: walls
+      known: >-
+        A stage building stood across the front of the seats, about 95 m long.
+      guessed: >-
+        Its depth and height, its doors and its back wall. The theatre’s height, about
+        35 m. The halls at either end of the stage.
+      sources:
+        - source: platner-ashby
+          locator: 'Theatrum Pompei, p. 517'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            length of the scaena about 95 metres
+          supports: [known]
+        - source: temelini-2006
+          locator: 'The theatre-temple complex'
+          quote: >-
+            The scaena was 95 metres long and about ten metres deep
+          supports: [guessed]
+        - source: gleason-1990
+          locator: 'The Garden Portico of Pompey the Great'
+          quote: >-
+            The stage building separating the theater and gardens on the west side bore
+            three ceremonial portals
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        The roofs over the stage, the top colonnade and the temple.
+    - part: sculpture
+      known: >-
+        A statue of Victory stood on the back wall of the theatre until a storm threw it
+        down.
+      guessed: >-
+        Which way it faced, its size and its gilding.
+      to: 32 BCE
+      sources:
+        - source: cassius-dio
+          locator: '50.8.3'
+          quote: >-
+            a statue of Victory fell from the back wall of the theatre
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Theatrum Pompei, p. 515'
@@ -3780,8 +3887,8 @@
   note: >-
     Rome's first permanent theatre, built in stone by Pompey in his second
     consulship and dedicated in 55 BCE. Its curve survives in the street plan
-    east of the Campo de' Fiori, but no surveyed outline is open, so it is drawn
-    as a point.
+    east of the Campo de' Fiori, but no surveyed outline is open, so the record
+    is a point.
     The works began after the plans of the theatre at Mytilene that Pompey had
     drawn on his way home in 62 (Plutarch, Pompey 42.4), and by 57, the year (a.u.c.
     697) under which the Chronicon Paschale puts the laying of the foundations
@@ -10188,6 +10295,94 @@
     - { value: under construction, from: { earliest: 62 BCE, latest: 57 BCE }, to: 56 BCE }
     - { value: standing, from: 55 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A long court behind the stage, about 180 m by 135.
+      guessed: >-
+        How far it reached with its colonnades, drawn 200 m by 160. Its plan, from a map
+        of the city carved over 200 years later.
+      sources:
+        - source: platner-ashby
+          locator: 'Porticus Pompei, p. 428'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            rectangular court, about 180 metres long and 135 wide
+          supports: [known]
+        - source: monterroso-pompeo-2022
+          locator: '§74'
+          quote: >-
+            l’enorme spazio dei Portici Pompeiani, che occupavano 200 metri di
+            profondità e 160 metri di larghezza
+          supports: [guessed]
+    - part: columns
+      known: >-
+        A shady colonnade, famous for its hangings of gold cloth.
+      guessed: >-
+        The columns’ style, height and spacing. How the cloth was hung.
+      sources:
+        - source: propertius
+          locator: '2.32.11–16'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            Pompey’s Portico with its shady colonnade, famed for its canopy of cloth of
+            gold
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic.
+    - part: walls
+      guessed: >-
+        The back walls, plain, and the shops behind the south side.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Porticus Pompeianae'
+          url: https://www.digitalaugustanrome.org/records/porticus-pompeianae/
+          quote: >-
+            The shops to the S are omitted on our map, since they are only partially
+            shown on the Marble Plan
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Single sloping roofs of tiles over the colonnades.
+    - part: court
+      known: >-
+        A garden with even rows of plane trees, and water falling from a sleeping
+        figure.
+      guessed: >-
+        Two long beds with a walk between, their low walls and posts, and the grass on
+        either side; one study thinks the court was open ground. Where the fountain stood.
+      sources:
+        - source: propertius
+          locator: '2.32.11–16'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            its rising rows of evenly planted plane-trees, and the waters that fall from
+            slumbering Maro
+          supports: [known]
+        - source: gleason-1990
+          locator: 'The Garden Portico of Pompey the Great'
+          quote: >-
+            rich brown dirt within this area and … that it was planting soil
+          supports: [guessed]
+        - source: monterroso-pompeo-2022
+          locator: '§82'
+          quote: >-
+            La prima ipotesi quindi, nella quale si immaginano boschi di platani con
+            statue, non si regge in piedi
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Fourteen statues of nations stood around Pompey’s buildings.
+      guessed: >-
+        Where they stood. Drawn along the garden walk, as women in long dress.
+      sources:
+        - source: pliny-nh
+          locator: '36.41'
+          quote: >-
+            it was Coponius who was responsible for the fourteen figures of Nations that
+            stand around the Pompeium
+          supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Porticus Pompei, pp. 428–429' }
     - { source: digital-augustan-rome, locator: 'Porticus Pompeianae' }
@@ -10228,10 +10423,7 @@
   confidence: probable
   review: draft
   note: >-
-    Built with the theatre in 55 BCE behind its stage: a court "about 180 metres
-    long and 135 wide" (Platner & Ashby), porticoes on three sides with shops behind
-    the south one, and in the court the double grove of plane trees the poets
-    describe (Propertius 2.32.11–16). Its outline is known from the Marble Plan and
+    Built with the theatre in 55 BCE behind its stage. Its outline is known from the Marble Plan and
     the modern streets; "no remains of this building are visible". Its works are
     shown with the theatre's: begun between 62, when Pompey had the plans of the
     theatre at Mytilene drawn (Plutarch, Pompey 42.4), and 57, when the Chronicon
@@ -10252,6 +10444,65 @@
     - { value: standing, from: 55 BCE, to: 45 BCE }
     - { value: burnt, from: 44 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A large hall of over 400 square metres, on a platform of tufa blocks at its
+        back.
+      guessed: >-
+        Its size, drawn 24 by 27 m; older studies give 20 by 24. Its floor’s height.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'La Curia di Pompeo'
+          url: https://sovraintendenzaroma.it/sites/default/files/storage/original/application/38bfd61d91c669c8cf0ba222cb29099a.pdf
+          quote: >-
+            una grande sala di oltre 400 mq
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'La Curia di Pompeo'
+          url: https://sovraintendenzaroma.it/sites/default/files/storage/original/application/38bfd61d91c669c8cf0ba222cb29099a.pdf
+          quote: >-
+            un grande podio costruito in blocchi quadrati di tufo che formavano il lato
+            posteriore della struttura
+          supports: [known]
+        - source: marra-curia
+          locator: 'Introduction'
+          quote: >-
+            It was an almost square building (24 x 27 m)
+          supports: [guessed]
+    - part: walls
+      known: >-
+        The inner walls were of concrete, faced with small tufa stones set in a net.
+      guessed: >-
+        Their height, how they were finished outside, the door and the windows.
+      sources:
+        - source: marra-curia
+          locator: 'Introduction'
+          quote: >-
+            the internal walls in … reticulated work of pozzolanic mortar and Tufo
+            Lionato caementa
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its gable and its tiles.
+      to: 45 BCE
+    - part: roof
+      known: >-
+        The hall was burnt at Caesar’s funeral.
+      guessed: >-
+        How much of it fell. Drawn roofless, its doorway walled up from 42 BCE.
+      from: 44 BCE
+      sources:
+        - source: appian
+          locator: 'BC 2.147'
+          quote: >-
+            they burned the senate-chamber where Caesar was slain
+          supports: [known]
+        - source: suetonius-iul
+          locator: '88'
+          quote: >-
+            It was voted that the curia in which he was slain be walled up
+          supports: [guessed]
   sources:
     - { source: platner-ashby, locator: 'Curia Pompeia, p. 146' }
     - { source: digital-augustan-rome, locator: 'Curia Pompei (Pompeiana)' }
@@ -10317,8 +10568,8 @@
     senate-chamber where Caesar was slain" (Appian, BC 2.147), and it was never
     rebuilt: in 42 BCE the triumvirs had it closed up (Dio 47.19.1; Suetonius 88),
     and under Augustus it "remained as a charred, walled-up memorial" (Digital
-    Augustan Rome). So it is shown burnt from 44 BCE. Its tufa walls survive behind Temple B of the Largo Argentina,
-    about 20 by 24 m. Its works are shown with the theatre's: begun between 62
+    Augustan Rome). So it is shown burnt from 44 BCE. The foot of its east
+    end survives behind Temple B of the Largo Argentina. Its works are shown with the theatre's: begun between 62
     (Plutarch, Pompey 42.4) and 57 (the Chronicon Paschale's laying of the
     foundations, Platner & Ashby, Theatrum Pompei, p. 515).
 
@@ -10332,6 +10583,160 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A small temple on a high tufa platform, 18 steps up the front.
+      guessed: >-
+        Its size, drawn 22 by 9 m; an older study gives 16 by 9.5. How much of its foot
+        the raised ground hid.
+      to: 101 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            L’impianto originario sorgeva su un alto podio di tufo con 4 colonne sulla
+            fronte, cui si accedeva tramite una scalinata di 18 gradini
+          supports: [known]
+        - source: zink-temple-a-2025
+          locator: 'p. 159'
+          quote: >-
+            a prostyle temple of ca. 22.01 × 9.05 m
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Four across the front, of grey volcanic stone.
+      guessed: >-
+        Two more down each side. Drawn 5.9 m tall and fluted under white plaster.
+      to: 101 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            su un alto podio di tufo con 4 colonne sulla fronte
+          supports: [known]
+        - source: zink-largo-2024
+          locator: 'Abstract'
+          quote: >-
+            Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to the
+            earliest … phases of the so-called Temples A and C
+          supports: [known]
+    - part: capitals
+      known: >-
+        Ionic, of the Italian kind.
+      guessed: >-
+        Their paint. Drawn plain white.
+      to: 101 BCE
+      sources:
+        - source: zink-largo-2024
+          locator: 'Abstract'
+          quote: >-
+            Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to the
+            earliest … phases of the so-called Temples A and C
+          supports: [known]
+    - part: walls
+      guessed: >-
+        A plain closed room behind the columns, its door and its plaster.
+      to: 101 BCE
+    - part: roof
+      guessed: >-
+        Its shape, its painted clay ornaments and its tiles.
+      to: 101 BCE
+    - part: base
+      known: >-
+        A wider platform, about 15 by 27.5 m.
+      guessed: >-
+        When it was built: about 100 BCE in the newest study, after 50 in older ones.
+        Its height and its steps.
+      from: 100 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple A'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-a/
+          quote: >-
+            the building acquired a new tufa podium (15 x 27.5 m)
+          supports: [known]
+        - source: zink-2021
+          locator: '§ 6'
+          quote: >-
+            am Ende des 2. Jahrhunderts v. Chr. (unsere Phase 2), wurde Tempel A von
+            Grund auf erneuert und erweitert
+          supports: [guessed]
+    - part: columns
+      known: >-
+        A ring of tufa columns coated in white plaster.
+      guessed: >-
+        Six across and nine down each side; an older study makes it eleven. Their
+        height, drawn 9 m.
+      from: 100 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple A'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-a/
+          quote: >-
+            The column shafts were coated with white stucco
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple A'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-a/
+          quote: >-
+            Anio tufa columns with Attic bases and Corinthian capitals
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            con 6 colonne sulla fronte e 9 sui lati lunghi
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        Corinthian, cut in travertine.
+      guessed: >-
+        How they were carved.
+      from: 100 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple A'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-a/
+          quote: >-
+            Anio tufa columns with Attic bases and Corinthian capitals
+          supports: [known]
+        - source: zink-largo-2024
+          locator: 'Conclusions'
+          quote: >-
+            instead choosing Anio tuff for the columns, with capitals … and entablatures
+            carved from travertine
+          supports: [known]
+    - part: walls
+      known: >-
+        The old room was kept inside, with half-columns along its walls.
+      guessed: >-
+        How many half-columns. Its door.
+      from: 100 BCE
+      sources:
+        - source: zink-pflug-2019
+          locator: 'p. 125'
+          quote: >-
+            handelte es sich vielmehr um einen Pseudoperipteros, der von einem …
+            Säulenring umgeben ist
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            l’edificio sacro venne inglobato in un tempio più grande
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape, its clay ornaments and its tiles.
+      from: 100 BCE
+    - part: court
+      guessed: >-
+        A tufa platform before the steps with a stone altar on it, sized from a
+        published drawing.
+      to: 111 BCE
   sources:
     - { source: digital-augustan-rome, locator: 'Area Sacra, Temple A' }
     - { source: sovrintendenza-capitolina, locator: 'I templi repubblicani' }
@@ -10367,13 +10772,11 @@
   review: draft
   note: >-
     The northernmost of the four Republican temples of the Largo Argentina, all facing
-    east. Built c. 250–225 BCE: a small tetrastyle temple of Grotta Oscura tufa, 9.5 by
-    16 m on a podium 4 m high with a flight of 18 steps, its podium cut down by the
-    raising of the ground after 111 BCE. "Nella seconda metà del I secolo a.C."
-    (Sovrintendenza) it was enclosed in a new temple on a podium of about 15 by 27.5 m
-    with a ring of thirty Corinthian columns of Anio tufa, stuccoed: drawn from 50 BCE,
-    the earliest the sources allow. Juturna's (Coarelli) or Feronia's: the god is not
-    known.
+    east. Built c. 250–225 BCE as a small temple, and later enclosed in a larger one:
+    "am Ende des 2. Jahrhunderts v. Chr." for its excavators (Zink, D'Angelo and Ceci
+    2021), drawn so from 100 BCE; in the second half of the 1st century for the
+    Sovrintendenza and Digital Augustan Rome. Juturna's (Coarelli) or Feronia's: the god
+    is not known.
 
 - id: aedes-fortunae-huiusce-diei
   kind: temple
@@ -10385,6 +10788,97 @@
   from: { earliest: 101 BCE, latest: 87 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A round temple on a high platform, with steps and a shallow porch between two
+        long bases for statues.
+      guessed: >-
+        Its height and its steps. The bases’ height.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            Il tempio B, a pianta circolare su alto podio preceduto da una scalinata
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Fortuna Huiusce Diei, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-huiusce-diei-aedes/
+          quote: >-
+            The façade was marked by a shallow porch, flanked by two long bases
+          supports: [known]
+    - part: columns
+      known: >-
+        A ring of eighteen tufa columns coated in plaster.
+      guessed: >-
+        Their height, drawn 11.8 m.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fortuna Huiusce Diei, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-huiusce-diei-aedes/
+          quote: >-
+            18 stuccoed tufa columns with travertine bases and capitals
+          supports: [known]
+    - part: capitals
+      known: >-
+        Cut in travertine.
+      guessed: >-
+        Drawn Corinthian.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fortuna Huiusce Diei, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-huiusce-diei-aedes/
+          quote: >-
+            18 stuccoed tufa columns with travertine bases and capitals
+          supports: [known]
+    - part: walls
+      known: >-
+        A round room stood inside the ring of columns.
+      guessed: >-
+        Its stone, its plaster and its door.
+      to: 69 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fortuna Huiusce Diei, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-huiusce-diei-aedes/
+          quote: >-
+            The original temple had a circular … surrounded by a ring of 18 stuccoed
+            tufa columns
+          supports: [known]
+    - part: walls
+      known: >-
+        New walls between the columns made one wide round room.
+      guessed: >-
+        The year. Drawn from 68 BCE, between two studies. Its door and plaster.
+      from: 68 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fortuna Huiusce Diei, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-huiusce-diei-aedes/
+          quote: >-
+            new tufa walls were built between the columns
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            agli inizi del I secolo a.C. venne trasformato in pseudoperiptero
+          supports: [guessed]
+    - part: sculpture
+      guessed: >-
+        Eight bronze men, four on each base. A temple of this goddess had eight such
+        statues, but perhaps not this one.
+      sources:
+        - source: pliny-nh
+          locator: '34.60'
+          quote: >-
+            his seven nude statues now at the temple of Today’s Fortune and one of an
+            old man
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Drawn as a low cone of tiles.
   sources:
     - { source: platner-ashby, locator: 'Fortuna Huiusce Diei, aedes, p. 216' }
     - { source: digital-augustan-rome, locator: 'Fortuna Huiusce Diei, Aedes' }
@@ -10415,12 +10909,9 @@
   review: draft
   note: >-
     Q. Lutatius Catulus's round temple, vowed at Vercellae in 101 BCE: Varro's "aedes
-    Catuli … tholos columnatus". A ring of eighteen Corinthian columns of stuccoed tufa,
-    18.87 m across, round a cella 11.45 m across, on a podium with nine travertine steps
-    at its front (Caprioli 2010). Later walls were built between the columns, closing it
-    into a drum 15.5 m across: early in the 1st century BCE (Sovrintendenza) or in its
+    Catuli … tholos columnatus". Later walls were built between the columns: early in the 1st century BCE (Sovrintendenza) or in its
     middle (Digital Augustan Rome), so the model shows it open until 68 BCE and walled
-    after, a choice between them. A colossal Fortuna stood inside.
+    after, a choice between them. A colossal goddess, 8 m high, stood inside, out of sight.
 
 - id: aedes-c-largo-argentina
   kind: temple
@@ -10432,6 +10923,106 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A high tufa platform with heavy mouldings, 20 steps up the front.
+      guessed: >-
+        Its size, drawn 17 by 30.5 m with the steps. How much of its foot the raised
+        ground hid.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            su un alto podio in opera quadrata di tufo, preceduto da una scalinata di 20
+            gradini
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple C'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-c/
+          quote: >-
+            The massive tufa podium, with heavy moldings typical of the early 3rd c.
+            B.C.
+          supports: [known]
+    - part: columns
+      known: >-
+        Four across the front and five down each side, none behind, of grey volcanic
+        stone.
+      guessed: >-
+        Drawn 6.8 m tall and fluted, coated white. Whether these still stood after about
+        110 BCE.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            aveva 4 colonne sulla fronte e 5 sui lati
+          supports: [known]
+        - source: zink-largo-2024
+          locator: 'Abstract'
+          quote: >-
+            Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to the
+            earliest … phases of the so-called Temples A and C
+          supports: [known]
+    - part: capitals
+      known: >-
+        Ionic, of the Italian kind.
+      guessed: >-
+        How they were carved. An older study supposed plain Tuscan ones.
+      sources:
+        - source: zink-largo-2024
+          locator: 'Abstract'
+          quote: >-
+            Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to the
+            earliest … phases of the so-called Temples A and C
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple C'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-c/
+          quote: >-
+            widely-spaced façade columns perhaps of the Tuscan order
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        A closed room, its plaster and its door.
+    - part: roof
+      guessed: >-
+        Its shape, its painted clay ornaments and its tiles.
+    - part: court
+      known: >-
+        A large platform with an altar of grey stone in the middle, given by Aulus
+        Postumius Albinus.
+      guessed: >-
+        Their sizes.
+      to: 111 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            davanti al tempio fu realizzata una grande piattaforma con al centro
+            l’altare di peperino, dedicato da Aulo Postumio Albino
+          supports: [known]
+    - part: court
+      known: >-
+        New paving covered the old altar, and another took its place.
+      guessed: >-
+        The new altar’s form. One study thinks the old one was left showing.
+      from: 110 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            una pavimentazione di tufo che obliterò l’altare, sostituito da uno nuovo
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple C'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-c/
+          quote: >-
+            care was taken to leave the altar exposed
+          supports: [guessed]
   sources:
     - { source: digital-augustan-rome, locator: 'Area Sacra, Temple C' }
     - { source: sovrintendenza-capitolina, locator: 'I templi repubblicani' }
@@ -10469,11 +11060,9 @@
   confidence: certain
   review: draft
   note: >-
-    The oldest of the four, of the first half of the 3rd century BCE: four columns
-    across its front and five down its sides, none behind, on a podium of tufa about 3.8
-    m high with a flight of 20 steps, facing east. At the end of the 2nd century BCE the
-    ground before it was raised and paved in tufa, burying the altar A. Postumius
-    Albinus had renewed, and its podium stood lower. Feronia's or Juturna's.
+    The oldest of the four, of the first half of the 3rd century BCE, facing east. At the
+    end of the 2nd century BCE the ground before it was raised about 1.40 m and paved in
+    tufa, and its podium stood lower. Feronia's or Juturna's.
 
 - id: aedes-d-largo-argentina
   kind: temple
@@ -10485,6 +11074,59 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A large platform of concrete.
+      guessed: >-
+        Its size before about 100 BCE, when it was smaller; drawn 23.5 by 37 m
+        throughout. Its height, facing and steps.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            Fu edificato in opera cementizia all’inizio del II secolo a.C.
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple D'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-d/
+          quote: >-
+            a larger cement podium (23.5 x 37 m) was built
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Probably six across the front. Their style, height and spacing.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            la fronte, probabilmente dotata di 6 colonne
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian.
+    - part: walls
+      guessed: >-
+        A room as wide as the platform, after the later one in brick.
+      sources:
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple D'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-d/
+          quote: >-
+            The superstructure, probably a Domitianic restoration, gives few clues
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        A gable and tiles. One writer thinks the temple was open to the sky.
+      sources:
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple D'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-d/
+          quote: >-
+            Richardson suggests the temple was hypaethral
+          supports: [guessed]
   sources:
     - { source: digital-augustan-rome, locator: 'Area Sacra, Temple D' }
     - { source: sovrintendenza-capitolina, locator: 'I templi repubblicani' }
@@ -10518,8 +11160,7 @@
   review: draft
   note: >-
     The largest of the four: built c. 200–150 BCE and large by the late 2nd century at
-    the latest, on a podium of about 23.5 by 37 m, six columns across its front. Its
-    travertine facing and the fountains by its stair are of a complete renewal at the
+    the latest. Its travertine facing and the fountains by its stair are of a complete renewal at the
     end of the 1st century BCE (Sovrintendenza), its brick cella Domitianic, so it is
     drawn stuccoed. Coarelli's Lares Permarini, Zevi's Nymphs; not identified.
 
@@ -10533,6 +11174,62 @@
   from: c. 110 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: court
+      known: >-
+        The ground was raised and paved with tufa slabs, probably after the fire of 111
+        BCE.
+      guessed: >-
+        How far the paving reached, above all to the south.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Area Sacra di Largo Argentina'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/aree_archeologiche/area_sacra_di_largo_argentina
+          quote: >-
+            viene messo in opera il primo pavimento, in lastre di tufo, probabilmente
+            dopo il devastante incendio del 111 a.C.
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Largo Argentina'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-largo-argentina/
+          quote: >-
+            the S boundary remains undetermined
+          supports: [guessed]
+    - part: columns
+      known: >-
+        One colonnade ran just north of the first temple, another ran north to south
+        east of them all.
+      guessed: >-
+        The eastern one’s length and arches; its piers with half-columns are partly
+        found. The northern one’s style.
+      sources:
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Largo Argentina'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-largo-argentina/
+          quote: >-
+            One runs E–W just N of Temple A
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Largo Argentina'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-largo-argentina/
+          quote: >-
+            The other portico, built E of the temples and running N–S
+          supports: [known]
+        - source: guaglianone-minuciae
+          locator: 'VI.8.3, Fase 1: fine II secolo a.C. – età sillana'
+          quote: >-
+            m. 1,65 di larghezza, con un’ampiezza di apertura tra l’uno e l’altro di m.
+            3,50
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Tuscan.
+    - part: walls
+      guessed: >-
+        The northern colonnade’s back wall.
+    - part: roof
+      guessed: >-
+        Tiled roofs over both.
   sources:
     - { source: sovrintendenza-capitolina, locator: 'Area Sacra di Largo Argentina' }
     - { source: caprioli-2010, locator: 'p. 49' }
@@ -10573,13 +11270,12 @@
   note: >-
     The temples of the Largo Argentina stood separately on the old ground until,
     "probably after the devastating fire of 111 BCE" (Sovrintendenza; Obsequens 39),
-    the ground before them was raised about 1.40 m and paved in slabs of tufa, burying
-    their altars, and a portico was built along its north side. Coarelli takes the
+    the ground before them was raised about 1.40 m and paved in slabs of tufa, and
+    porticoes were built along its north and east sides. Coarelli takes the
     paved and porticoed area for the Porticus Minucia Vetus of M. Minucius Rufus (after
     his triumph of 106 BCE); Digital Augustan Rome, Zevi and Claridge put the Minucia
-    east of it, round the temple of Via delle Botteghe Oscure. The model draws the
-    pavement and the north portico, which are found, under neither name; the portico's
-    size is not published.
+    east of it, round the temple of Via delle Botteghe Oscure, the eastern portico's
+    half-columns facing it. The model draws them under neither name.
 
 - id: aedes-via-delle-botteghe-oscure
   kind: temple

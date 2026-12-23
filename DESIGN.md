@@ -710,7 +710,8 @@ What is known and what is generated are kept apart in the data too:
     six columns, three cellae and a gilded roof; Castor's the Metellan octastyle
     with its speakers' tribunal and side stairs; Vesta's a ring of twenty Ionic
     columns on three steps; Pompey's theatre a cavea of three arcaded storeys
-    with Venus Victrix's temple at its top.
+    with Venus Victrix's temple at its top, on a block of its own behind the
+    seats, and a planted portico behind its stage.
     - **Placing.** A design stands on its record's surveyed outline (its box and
       axis) unless it gives a centre, a size and a bearing of its own: where the
       outline is of a later rebuilding (Castor's Augustan podium, Concord's
@@ -724,8 +725,8 @@ What is known and what is generated are kept apart in the data too:
     - **Where nothing is known of a building's form** — most of the temples on the
       Aventine, the Quirinal and the Esquiline — it is the typical mid-Republican
       temple (`DEFAULT_TEMPLE`): four Tuscan columns across a deep porch on a
-      podium with a flight across its front, 14 by 24 m, after Vitruvius 4.7 and
-      the Largo Argentina's Temple C. Buildings with no remains whose form is a
+      podium with a flight across its front, 14 by 24 m: the order after Vitruvius
+      4.7, the podium and porch after the Largo Argentina's Temple C. Buildings with no remains whose form is a
       published hypothesis (the Curia Hostilia, the Basilica Porcia) are drawn to
       it, and their records say so.
     - Proportions a source does not give are Vitruvius' rules of thumb: a column
@@ -830,7 +831,8 @@ What is known and what is generated are kept apart in the data too:
     (`comitium`), rings of low tufa steps round a paved floor, until Sulla's
     curia of 80 took its north side; Jupiter's archaic temple until the fire of
     83, a burnt shell, then Catulus's rising from 81; the Largo Argentina paved
-    over after the fire of 111, its older podia standing lower from then;
+    over after the fire of 111, its older podia standing lower from then, and its
+    Temple A enclosed in a ring of columns from 100;
     Caesar's rostra, curia and forum; Apollo's temple on the Palatine; the
     Theatre of Marcellus's foundations and the Mausoleum rising from 28. A
     building may be part-built more than once (Jupiter's: burnt, then rising), so

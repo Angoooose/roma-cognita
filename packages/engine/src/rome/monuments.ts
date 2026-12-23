@@ -18,6 +18,7 @@ import { type Builder, C, type Pt, SKIN, STONE } from './builder.ts'
 import {
   beak,
   draped,
+  reclining,
   god,
   horse,
   quadriga,
@@ -760,6 +761,10 @@ interface Curia {
   porch?: { columns: number; order: Order; depth: number }
   /** A Victory on a globe at the apex of its pediment (the Curia Julia's, on the coins). */
   victory?: boolean
+  /** Walls of squared tufa showing, on a tufa foot under a cornice, windows down its sides. */
+  ashlar?: boolean
+  /** Whether its doorway and windows are walled up. */
+  sealed?: boolean
 }
 
 const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
@@ -807,8 +812,8 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
   stage(S.walls, [P, P + d.h])
   const ridge = P + d.h + (w / 2 + 0.4) * (2 / 9)
   hall(F, -w / 2, w / 2, -l / 2, front, P, d.h, face, {
-    door: 3.2,
-    windows: 0,
+    door: d.sealed ? 0 : 3.2,
+    windows: d.ashlar && !d.sealed ? 4 : 0,
     along: 'v',
     roof: 'gable',
     roofing: (z) => {
@@ -823,9 +828,26 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
     stage(S.finish)
     victory(F, 0, front, ridge - 0.2, 3.6, PART.gilt)
   }
-  // Three tall windows over the doors.
   stage(S.walls, [P, P + d.h])
-  for (const u of [-w * 0.26, 0, w * 0.26])
+  if (d.ashlar) {
+    // A foot, piers at the corners and a cornice round the walls.
+    const [z0, z1] = [P + 0.9, P + d.h]
+    F.box(-w / 2 - 0.2, w / 2 + 0.2, -l / 2 - 0.2, front + 0.2, -F.deep, z0, PART.tufaGrey)
+    for (const u of [-w / 2, w / 2 - 1.5])
+      for (const v of [-l / 2, front - 1.5])
+        F.box(u - 0.12, u + 1.62, v - 0.12, v + 1.62, z0, z1 - 0.9, face)
+    F.box(-w / 2 - 0.3, w / 2 + 0.3, -l / 2 - 0.3, front + 0.3, z1 - 0.9, z1 - 0.5, face)
+    F.box(-w / 2 - 0.55, w / 2 + 0.55, -l / 2 - 0.55, front + 0.55, z1 - 0.5, z1, face)
+    if (d.sealed) {
+      // The doorway and windows filled with rough blocks, a hand behind the wall's face.
+      F.box(-1.6, 1.6, front, front + 0.05, P, P + 7, PART.tufaGrey)
+    } else {
+      for (const u of [-2.1, 1.6]) F.box(u, u + 0.5, front, front + 0.3, P, P + 7.2, face)
+      F.box(-2.4, 2.4, front, front + 0.45, P + 7, P + 7.7, face)
+    }
+  }
+  // Three tall windows over the doors.
+  for (const u of d.sealed ? [] : [-w * 0.26, 0, w * 0.26])
     F.quad(
       [u - 1.1, front + 0.04, P + d.h * 0.62],
       [u + 1.1, front + 0.04, P + d.h * 0.62],
@@ -1238,6 +1260,11 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
   )
 }
 
+/** Water in the air, whiter than a basin's (`PART.water`). */
+const FALLING_WATER = new THREE.Color('#C4D4D6')
+/** Cloth of gold, dulled by the weather (Propertius 2.32.12). */
+const GOLD_CLOTH = new THREE.Color('#C29A55')
+
 /**
  * A court inside porticoes: a porticus round temples or a garden. The
  * porticoes stand on the sides named (front, right, back, left), single or double;
@@ -1276,6 +1303,177 @@ interface Porticus {
   statues?: Standing[]
   /** Rows of trees in a garden court: how many rows, and their spacing. */
   groves?: { rows: number; spacing: number; kind: 'plane' | 'cypress' | 'oak' }
+  /** Two long planted beds down a garden court (Pompey's). */
+  beds?: Beds
+  /** Curtains of gold cloth hung in the bays of its colonnades. */
+  hangings?: boolean
+  /** How wide its back wall opens in the middle, onto a building behind it. */
+  door?: number
+  /** Whether its paving lies almost level with the ground, on a side with no portico. */
+  flush?: boolean
+  /**
+   * Along its front, a covered way of arches on piers, half-columns on their outer
+   * faces: how deep, how far apart the piers stand and how wide each is.
+   */
+  gallery?: { depth: number; bay: number; pier: number }
+}
+
+/**
+ * Two long beds of trees either side of a walk down the middle of a court, from its back
+ * to its front: each `w` wide behind a low kerb of squared stone, `walk` apart, ending
+ * `end` short of the court's ends, `rows` of trees in each, `spacing` apart. `statues`
+ * stand along the walk, and at its front end is a basin where water falls from a
+ * sleeping figure.
+ */
+interface Beds {
+  w: number
+  walk: number
+  end: number
+  rows: number
+  spacing: number
+  statues: number
+  fountain: boolean
+}
+
+const planted = (
+  F: Frame,
+  d: Porticus,
+  b: Beds,
+  w: number,
+  l: number,
+  face: THREE.Color,
+) => {
+  const z = 0.25
+  const [v0, v1] = [-l / 2 + d.depth + b.end, l / 2 - b.end]
+  const [iu, path] = [w / 2 - d.depth, 5]
+  const [u0, u1] = [b.walk / 2, b.walk / 2 + b.w]
+  // The walks, of beaten gravel: down the middle and round the beds, along the
+  // porticoes, and across either end.
+  const walk = (a: number, c: number, e: number, f: number) =>
+    F.box(a, c, e, f, 0, z + 0.03, C.sand)
+  const [e0, e1] = [-l / 2 + d.depth, l / 2]
+  walk(-iu, iu, e0, v0)
+  walk(-iu, iu, v1, e1)
+  walk(-u0, u0, v0, v1)
+  for (const s of [-1, 1]) {
+    const across = (a: number, c: number): [number, number] => (s > 0 ? [a, c] : [-c, -a])
+    walk(...across(u1, u1 + path), v0, v1)
+    walk(...across(iu - path, iu), v0, v1)
+    const [a, c] = across(u0, u1)
+    F.box(a, c, v0, v1, 0, z + 0.22, PART.earth)
+    // The kerb, and a post on it at every other pace.
+    const t = 0.5
+    const top = z + 0.5
+    F.box(a, a + t, v0, v1, 0, top, PART.tufa)
+    F.box(c - t, c, v0, v1, 0, top, PART.tufa)
+    F.box(a + t, c - t, v0, v0 + t, 0, top, PART.tufa)
+    F.box(a + t, c - t, v1 - t, v1, 0, top, PART.tufa)
+    const n = Math.round((v1 - v0) / 5)
+    for (let k = 0; k <= n; k++) {
+      const v = v0 + t / 2 + ((v1 - v0 - t) * k) / n
+      for (const u of [a + t / 2, c - t / 2])
+        F.box(u - 0.33, u + 0.33, v - 0.33, v + 0.33, top - 0.1, z + 1.25, face)
+    }
+    for (let i = 0; i < b.rows; i++) {
+      const u = a + ((c - a) * (i + 0.5)) / b.rows
+      for (let v = v0 + b.spacing / 2; v < v1 - 2; v += b.spacing)
+        F.tree(u, v, 3.4, 'oak', z)
+    }
+    // Statues at the edge of the walk, facing across it.
+    const m = b.statues / 2
+    for (let k = 0; k < m; k++) {
+      const v = v0 + ((v1 - v0) * (k + 0.5)) / m
+      const S = F.sub(s * (u0 - 0.9), v, (-s * Math.PI) / 2, z)
+      S.box(-0.6, 0.6, -0.6, 0.6, -0.2, 0.3, face)
+      S.box(-0.48, 0.48, -0.48, 0.48, 0.3, 1.35, face)
+      S.box(-0.58, 0.58, -0.58, 0.58, 1.35, 1.5, face)
+      draped(S, 0, 0, 1.5, 2.1, PART.statue, k % 2 ? 'plain' : 'sceptre')
+    }
+  }
+  if (b.fountain) {
+    // A round basin; in the middle a rock, a sleeper on it, and the water falling.
+    const v = v1 + b.end * 0.5
+    const R = 4
+    F.ring(0, v, R - 0.5, R, 0, z + 0.7, 24, face)
+    F.drum(0, v, R - 0.45, R - 0.45, z, z + 0.45, 24, PART.water, PART.water)
+    const stone = PART.tufaGrey
+    for (const [u, w, r0, r1, z1, n] of [
+      [0, 0, 1.9, 1.5, 0.95, 9],
+      [-0.85, 0.15, 1.15, 0.85, 1.5, 7],
+      [0.8, 0.1, 1.25, 0.9, 1.5, 8],
+      [0, 0.1, 1.2, 0.95, 1.5, 7],
+      [1.5, -0.5, 0.75, 0.45, 0.85, 6],
+    ])
+      F.drum(u, v + w, r0, r1, z, z + z1, n, stone, stone)
+    reclining(F.sub(0, v + 0.1, Math.PI), 0, 0, z + 1.5, 2.7, 1, PART.bronze)
+    // The water, over the rock's edge and down its two steps, white as it falls.
+    const [t0, t1] = [v - 0.92, v - 1.72]
+    for (const [w0, w1, a0, a1, z0, z1] of [
+      [0.28, 0.32, t0, t0 - 0.35, 1.53, 0.99],
+      [0.32, 0.42, t0 - 0.35, t1, 0.99, 0.95],
+      [0.42, 0.5, t1, t1 - 0.4, 0.95, 0.47],
+    ])
+      F.quad(
+        [-w0, a0, z + z0],
+        [w0, a0, z + z0],
+        [w1, a1, z + z1],
+        [-w1, a1, z + z1],
+        FALLING_WATER,
+      )
+  }
+}
+
+/** The covered way along a court's front (`Porticus.gallery`), from `u0` to `u1`. */
+const galleryOf = (
+  F: Frame,
+  g: NonNullable<Porticus['gallery']>,
+  h: number,
+  order: Order,
+  at: { u0: number; u1: number; v: number },
+  face: THREE.Color,
+  seed: number,
+) => {
+  const S = F.sub(0, at.v, Math.PI)
+  const [a, b] = [-at.u1, -at.u0]
+  const top = h + 0.4 + porticoEaves(h)
+  S.box(a, b, 0, g.depth, -F.deep, 0.4, face)
+  S.arcade(
+    a + g.pier / 2,
+    b - g.pier / 2,
+    0,
+    1.1,
+    0.4,
+    [{ h: top - 0.4, order, open: true, pier: g.pier }],
+    g.bay,
+    face,
+    PART.dark,
+    undefined,
+    0,
+    face,
+    false,
+  )
+  // Its inner side, a row of columns towards the court.
+  const D = Frame.diameter(h, order)
+  const n = Math.round((b - a) / 3.4)
+  for (let k = 0; k <= n; k++)
+    S.column(a + D + ((b - a - 2 * D) * k) / n, g.depth - D, D, 0.4, h, order, face)
+  S.entablature(
+    a,
+    b,
+    g.depth - D * 1.6,
+    g.depth - D * 0.4,
+    h + 0.4,
+    porticoEaves(h),
+    face,
+    0.2,
+  )
+  S.roof(a - 0.3, b + 0.3, -0.5, g.depth + 0.3, top, {
+    along: 'u',
+    tiles: C.roofTemple,
+    gable: face,
+    pitch: 0.24,
+    seed,
+  })
 }
 
 /**
@@ -1395,6 +1593,9 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
     gap: d.gap,
     gate: d.propylon?.gate,
     raised: d.raised,
+    door: d.door,
+    flush: d.flush,
+    hangings: d.hangings ? GOLD_CLOTH : undefined,
     stage: W
       ? (part, _i, z0, z1) =>
           part === 'court'
@@ -1461,6 +1662,23 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
   }
   if (d.ramp) climb(F, d, w, l, face)
   for (const s of d.statues ?? []) standing(F, s, 0.25, face)
+  if (d.gallery) {
+    stage(P.upper)
+    galleryOf(
+      F,
+      d.gallery,
+      d.h,
+      d.order,
+      // Clear of a portico along its left side.
+      { u0: -w / 2 + (d.sides?.[3] ? d.depth + 0.6 : 0), u1: w / 2, v: l / 2 },
+      face,
+      0.62,
+    )
+  }
+  if (d.beds) {
+    stage(P.facing)
+    planted(F, d, d.beds, w, l, face)
+  }
   if (d.groves) {
     // Planted once the court is laid out.
     stage(P.facing)
@@ -1540,7 +1758,17 @@ interface Theatre {
   storeys: Storey[]
   /** The stage building's depth, and its height over the cavea's. */
   scaena: number
-  temple?: Temple & { size: [number, number] }
+  /** How long the stage building is, where that is known; default nine tenths of the theatre's breadth. */
+  stage?: number
+  /** Doors in the back of the stage building, onto what lies behind it. */
+  back?: boolean
+  /** A Victory on the wall behind the stage. */
+  victory?: boolean
+  /**
+   * A temple at the top of the seats, standing out `behind` the outer wall on a
+   * substructure as wide as itself, its base `down` below the wall's top.
+   */
+  temple?: Temple & { size: [number, number]; behind?: number; down?: number }
 }
 
 const theatre: Build<Design & Theatre & Building> = (F, d, w, l, face, shade) => {
@@ -1640,7 +1868,7 @@ const theatre: Build<Design & Theatre & Building> = (F, d, w, l, face, shade) =>
   stage(T.base, [0, 1.5])
   S.box(-d.orchestra - 12, d.orchestra + 12, 0, platform, -S.deep, 1.5, face)
   // The stage building: its front of columns in storeys, and its roof sloping back.
-  const sw = R * 0.9
+  const sw = d.stage ? d.stage / 2 : R * 0.9
   const v0 = platform
   const v1 = platform + d.scaena
   const scaena: [number, number] = [T.base[0] + 0.07, T.upper[1]]
@@ -1658,16 +1886,13 @@ const theatre: Build<Design & Theatre & Building> = (F, d, w, l, face, shade) =>
     [1.5 + (top - 1.5) * 0.36, (top - 1.5) * 0.32],
     [1.5 + (top - 1.5) * 0.68, (top - 1.5) * 0.3],
   ] as const) {
-    for (let k = 0; k <= nc; k++)
-      S.column(
-        -sw + 1 + ((2 * sw - 2) * k) / nc,
-        v0 - D,
-        D * (h / 9),
-        z,
-        h - 0.8,
-        'corinthian',
-        face,
-      )
+    for (let k = 0; k <= nc; k++) {
+      const u = -sw + 1 + ((2 * sw - 2) * k) / nc
+      // None before the doors.
+      if (d.back && z < 2 && [0, -0.42, 0.42].some((q) => Math.abs(u - q * sw) < 3.4))
+        continue
+      S.column(u, v0 - D, D * (h / 9), z, h - 0.8, 'corinthian', face)
+    }
     S.box(-sw, sw, v0 - D * 1.6, v0, z + h - 0.8, z + h, face)
   }
   const ridge = top + 2 + (d.scaena / 2 + 1.5) * 0.18
@@ -1683,6 +1908,78 @@ const theatre: Build<Design & Theatre & Building> = (F, d, w, l, face, shade) =>
     gable: shade,
     seed: 0.33,
   })
+  if (d.back) {
+    // The actors' three doors in its front, each under a gable on a pair of columns.
+    stage(T.finish, [1.5, top])
+    // A flat leaf rather than a box, which would take a wall's joints.
+    const leaf = (
+      Q: Frame,
+      a: number,
+      b: number,
+      v: number,
+      z: number,
+      z1: number,
+      c: THREE.Color,
+    ) => Q.quad([a, v, z], [b, v, z], [b, v, z1], [a, v, z1], c)
+    const S0 = S.sub(0, v0, Math.PI)
+    for (const [u, dw, dh] of [
+      [0, 4, 7],
+      [-sw * 0.42, 2.8, 5],
+      [sw * 0.42, 2.8, 5],
+    ]) {
+      const f = v0 - 3.2
+      const half = dw / 2 + 1.5
+      S.box(u - half, u + half, f - 0.2, v0, 1.5, 2.1, face)
+      for (const s of [-1, 1])
+        S.column(u + s * (half - 0.5), f + 0.5, 0.8, 2.1, dh + 0.5, 'corinthian', face)
+      const z = S.entablature(u - half, u + half, f, v0, dh + 2.6, 0.9, face)
+      S.roof(u - half - 0.2, u + half + 0.2, f - 0.2, v0, z, {
+        along: 'v',
+        tiles: C.roofTemple,
+        gable: face,
+        pitch: 0.3,
+      })
+      leaf(S0, -u - dw / 2, -u + dw / 2, 0.06, 2.1, 2.1 + dh, PART.door)
+    }
+    // Its back: a string-course under each storey, flat piers, and three doors.
+    stage(T.finish, [0, top])
+    const S1 = S.sub(0, v1)
+    const zs = [0.36, 0.68, 0.98].map((k) => 1.5 + (top - 1.5) * k)
+    for (const z of zs) S1.box(-sw - 0.2, sw + 0.2, -0.5, 0.45, z - 0.7, z, face)
+    const n = 10
+    for (let k = 0; k <= n; k++) {
+      const u = -sw + 0.8 + ((2 * sw - 1.6) * k) / n
+      // The middle one stands on the great door's lintel.
+      S1.box(u - 0.75, u + 0.75, -0.4, 0.25, k * 2 === n ? 10 : -S.deep, top, face)
+    }
+    for (const [u, dw, dh] of [
+      [0, 5, 8.5],
+      [-sw * 0.5 - 1, 3.4, 6],
+      [sw * 0.5 + 1, 3.4, 6],
+    ]) {
+      const door = (
+        a: number,
+        b: number,
+        z0: number,
+        z1: number,
+        v: number,
+        c: THREE.Color,
+      ) => S1.box(a, b, -0.4, v, z0, z1, c)
+      door(u - dw / 2 - 0.7, u + dw / 2 + 0.7, 0, dh + 0.9, 0.35, face)
+      leaf(S1, u - dw / 2, u + dw / 2, 0.4, 0, dh, PART.door)
+      door(u - dw / 2 - 1, u + dw / 2 + 1, dh + 0.9, dh + 1.5, 0.7, face)
+    }
+    // Windows to its stairs and passages, in the storeys above.
+    for (let k = 0; k < n; k++) {
+      const u = -sw + 0.8 + ((2 * sw - 1.6) * (k + 0.5)) / n
+      for (const z of [zs[0] + 3.4, zs[1] + 3])
+        leaf(S1, u - 0.65, u + 0.65, 0.03, z, z + 2.6, PART.dark)
+    }
+  }
+  if (d.victory) {
+    stage(T.finish)
+    victory(S.sub(0, v1 - 1.2), 0, 0, top + 2.2, 4, PART.gilt)
+  }
   // The halls at either end of the stage.
   for (const s of [-1, 1]) {
     const u0 = s < 0 ? -R : sw
@@ -1697,7 +1994,47 @@ const theatre: Build<Design & Theatre & Building> = (F, d, w, l, face, shade) =>
   // seats under it are up, in its own works over the rest of the theatre's.
   if (d.temple) {
     const [tw, tl] = d.temple.size
-    const Tf = S.sub(0, -R + tl / 2 - 2, 0, d.h - 4)
+    const behind = d.temple.behind ?? 2
+    const Tf = S.sub(0, -R + tl / 2 - behind, 0, d.h - (d.temple.down ?? 4))
+    if (d.temple.behind) {
+      // What carries it: two walls out from the arcades and one across, half-columns
+      // on them storey by storey in line with the arcades' own.
+      const out = (z0: number, z1: number, k: number, c: THREE.Color) =>
+        S.box(-hw - k, hw + k, -R - behind - k, -R + 6, z0, z1, c)
+      const hw = tw / 2 + 0.5
+      let z = 0
+      for (const [i, st] of d.storeys.entries()) {
+        const own = part([T.base[0], T.upper[1]], i, n)
+        stage(own, [z, z + st.h])
+        const zt = Math.min(z + st.h, d.h - (d.temple.down ?? 4))
+        if (zt <= z + 2) break
+        out(i ? z : -S.deep, zt, 0, face)
+        const ent = Math.min(1.5, st.h * 0.13)
+        // The top one, cut short by the temple's floor, is a plain attic.
+        const whole = zt >= z + st.h
+        out(zt - ent, zt - 0.4, 0.2, face)
+        out(zt - 0.4, zt, 0.5, face)
+        const D = Frame.diameter(st.h - ent, st.order ?? 'tuscan')
+        const rows: [Frame, number, number][] = [
+          [S.sub(0, -R - behind, 0), 2 * hw, 5],
+          [S.sub(hw, -R - behind / 2, -Math.PI / 2), behind, 2],
+          [S.sub(-hw, -R - behind / 2, Math.PI / 2), behind, 2],
+        ]
+        for (const [Q, len, bays] of whole ? rows : [])
+          for (let k = 0; k <= bays; k++)
+            Q.column(
+              -len / 2 + D * 0.6 + ((len - D * 1.2) * k) / bays,
+              0,
+              D,
+              z,
+              zt - z - ent,
+              st.order ?? 'tuscan',
+              face,
+              true,
+            )
+        z += st.h
+      }
+    }
     const b = F.b
     const whole = b.works
     b.works = whole?.within([T.roof[0], 1]) ?? null

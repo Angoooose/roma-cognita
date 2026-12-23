@@ -1140,6 +1140,38 @@ export function god(
 }
 
 /**
+ * A naked man standing, `h` high at (u, v), bareheaded and without attributes: one of a
+ * row of bronzes, the arms held in one of four ways by `pose`.
+ */
+export function athlete(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+  pose: number,
+) {
+  const carve = carver(F, u, v, z, h, col)
+  naked(carve)
+  const down = (s: number) =>
+    arm(carve, [s * 0.105, 0, 0.778], [s * 0.15, -0.012, 0.62], [s * 0.145, 0.05, 0.48])
+  const out = (s: number) =>
+    arm(carve, [s * 0.105, 0, 0.778], [s * 0.16, 0.01, 0.65], [s * 0.15, 0.15, 0.63])
+  const up = (s: number) =>
+    arm(carve, [s * 0.105, 0, 0.778], [s * 0.2, 0.02, 0.8], [s * 0.15, 0.05, 0.94])
+  const [left, right] = [
+    [down, out],
+    [out, down],
+    [down, up],
+    [down, down],
+  ][pose % 4]
+  left(1)
+  right(-1)
+  head(carve, 0.83, 0.006)
+}
+
+/**
  * A god seated, `h` high from his feet to the crown at (u, v): Jupiter on a throne
  * with his sceptre and thunderbolt, or Hercules resting without his arms, his head on his hand.
  */
