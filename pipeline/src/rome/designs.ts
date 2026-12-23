@@ -120,6 +120,7 @@ export interface TempleDesign {
   front: number
   flank?: number
   porch?: number
+  porchGap?: number
   fullPorch?: boolean
   order: Order
   /** Column height, metres. */

@@ -723,15 +723,18 @@ What is known and what is generated are kept apart in the data too:
       Digitales Forum Romanum for the modern literature, and the Sovrintendenza
       and Musei Capitolini for what the excavations found.
     - **Where only a temple's name, date and rough place are known** — Mercury, Juno
-      Regina and Luna on the Aventine, Salus and Quirinus on the Quirinal, Tellus — it is
+      Regina, Luna and Diana on the Aventine, Salus and Quirinus on the Quirinal, Tellus,
+      Juno Moneta, Aesculapius and Jupiter on the island — it is
       a plain shape (`DEFAULT_TEMPLE`, unknownTemple.ts): a platform, a closed room, a
       porch and a gabled roof, in the houses' own plaster and tiles and no more closely
       drawn than they are, the same size and shape for each. A seat stands for a kingdom
       of unknown extent (§1); this stands for a temple. What is told of it is in its note.
-      A temple gets a model of its own once a source says something of the building: its
-      foundations, its picture on a coin, a description. Buildings with no remains whose form is a
-      published hypothesis (the Curia Hostilia, the Basilica Porcia) are drawn to
-      it, and their records say so.
+      What is recorded round it is drawn with it: Juno Lucina's grove and wall, the two
+      doors of Honos and Virtus, the width of Pietas from the corner of its podium. A
+      temple gets a model of its own once a source says something of the building itself:
+      the plan of its foundations, its picture on a coin, a description. Buildings with
+      no remains whose form is a published hypothesis (the Curia Hostilia, the Basilica
+      Porcia) are drawn to it, and their records say so.
     - Proportions a source does not give are Vitruvius' rules of thumb: a column
       seven diameters high for the Tuscan, nine for the Ionic, ten for the
       Corinthian; an entablature about a quarter of the column; a pediment a

@@ -1499,6 +1499,19 @@
   citation: F. Coarelli, Il Foro Boario dalle origini alla fine della Repubblica (Rome, 1988)
   note: Not read directly; cited through Digital Augustan Rome, which gives its pages.
 
+- id: terrenato-2012
+  kind: modern
+  citation: >-
+    N. Terrenato et al., "The S. Omobono Sanctuary in Rome: Assessing eighty years of
+    fieldwork and exploring perspectives for the future", Internet Archaeology 31 (2012)
+  url: https://doi.org/10.11141/ia.31.1
+  usedBy: pipeline/src/rome/designs/south.ts
+  note: >-
+    The twin temples of Fortuna and Mater Matuta: what each excavation found, and how it
+    has been dated. Its fig. 72 (after Sommella 1968) is a scaled plan of the platform, the
+    two rooms and the foundations of the columns before them, and the design's measures
+    are taken from it.
+
 - id: brock-motta-terrenato-2021
   kind: modern
   citation: >-

@@ -8604,38 +8604,6 @@
   condition:
     - { value: standing, from: before 133 BCE, to: after 27 BCE }
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        All of it. No trace has been found. A map of the city carved over 200 years
-        later shows a wide temple with eight columns in front, but that is a later
-        rebuilding.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Diana Aventina, Aedes'
-          url: https://www.digitalaugustanrome.org/records/diana-aventina-aedes/
-          quote: >-
-            No remains of this temple have been identified
-          supports: [guessed]
-        - source: platner-ashby
-          locator: 'Diana, aedes, p. 150'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            where it is drawn as octostyle and dipteral, surrounded by a double
-            colonnade
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        All of them. Drawn as four plain ones in front.
-    - part: capitals
-      guessed: >-
-        Drawn plain.
-    - part: walls
-      guessed: >-
-        A plain closed room.
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
   sources:
     - source: digital-augustan-rome
       locator: 'Diana Aventina, Aedes'
@@ -8672,20 +8640,28 @@
       quote: >-
         the temple of Diana by Lucius Cornificius
       supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Diana Aventina, Aedes'
+      url: https://www.digitalaugustanrome.org/records/diana-aventina-aedes/
+      quote: >-
+        No remains of this temple have been identified
+      supports: []
+    - source: platner-ashby
+      locator: 'Diana, aedes, p. 150'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        octostyle and dipteral, surrounded by a double
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    The oldest temple on the Aventine, "ascribed by tradition to Servius Tullius",
-    rebuilt under Augustus; Gracchus' followers fortified it in 121 BCE (Appian,
-    Civil Wars 1.26). L. Cornificius rebuilt it, "a L. Cornificio aedes Dianae"
-    (Suetonius), "during the reign of Augustus" (Platner & Ashby). No readable text
-    dates the work: 32 BCE, the year of his African triumph, from whose spoils he
-    presumably paid for it, is not tied to it by anything read, so the temple is
-    shown standing throughout. The Marble Plan
-    shows the new temple "octostyle and dipteral, surrounded by a double colonnade".
-    Placed midway between S. Sabina and S. Prisca, where the Marble Plan's fragment
-    is set (Digital Augustan Rome); Platner & Ashby put it "probably just west of the
-    church of S. Prisca on the clivus Publicius": approximate.
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. It was the oldest and most important temple on the
+    Aventine, said to have been founded by King Servius Tullius for all the Latin
+    towns. Followers of Gaius Gracchus fortified themselves in it in 121 BCE. L.
+    Cornificius rebuilt it under Augustus with eight columns across the front and a
+    double row all round, but no text gives the year, so that temple is not shown. It
+    is placed midway between S. Sabina and S. Prisca: approximate.
 
 - id: aedes-cereris-liberi-liberae
   kind: temple
@@ -9281,29 +9257,6 @@
   from: 344 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        All of it. Two places on the hill are argued for.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Iuno Moneta, Aedes'
-          url: https://www.digitalaugustanrome.org/records/iuno-moneta-aedes/
-          quote: >-
-            Further discussion will certainly be necessary
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        All of them. Drawn as four plain ones in front.
-    - part: capitals
-      guessed: >-
-        Drawn plain.
-    - part: walls
-      guessed: >-
-        A plain closed room.
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
   sources:
     - source: platner-ashby
       locator: 'Iuno Moneta, aedes, p. 289'
@@ -9326,17 +9279,20 @@
         His house stood where now the temple and mint of Juno Moneta stand
       supports: [to]
     - { source: pleiades, locator: places/76518529 }
+    - source: digital-augustan-rome
+      locator: 'Iuno Moneta, Aedes'
+      url: https://www.digitalaugustanrome.org/records/iuno-moneta-aedes/
+      quote: >-
+        Further discussion will certainly be necessary
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Vowed by Camillus and "dedicated in 344"; the mint worked here in the late
-    Republic, and Livy, writing under Augustus, has the temple and mint standing
-    "now" (6.20.13). On the Arx, perhaps "the site of the transepts of the church of
-    S. Maria in Aracoeli" (Platner & Ashby): approximate.
-    Its site is disputed. The older view put it under the transepts of S. Maria in
-    Aracoeli (Hülsen, in Platner & Ashby); Arata (MEFRA 122, 2010) puts it "subito a
-    settentrione dell'Auguraculum", on the Arx's north-east top under the east end of
-    the Vittoriano, and it is placed there. Its form is not known.
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. Camillus vowed it during a war in 345 BCE, and it
+    was dedicated the next year. Rome’s mint worked beside it. Its site on the Arx is
+    disputed: under S. Maria in Aracoeli, or further to the north-east, where it is
+    placed here (after Arata, MEFRA 122, 2010).
 
 - id: aedes-fidei
   kind: temple
@@ -9825,21 +9781,10 @@
   to: after 27 BCE
   prominence: 5
   form:
-    - part: base
-      guessed: >-
-        Its size, its height and which way it faced.
-    - part: columns
-      guessed: >-
-        All of them. Drawn as four plain ones in front.
-    - part: capitals
-      guessed: >-
-        Drawn plain.
     - part: walls
       guessed: >-
-        A plain closed room.
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
+        All of the building: drawn as a plain shape, the same for every
+        temple whose looks nobody knows.
     - part: court
       known: >-
         It stood in a small grove.
@@ -9896,9 +9841,11 @@
   confidence: probable
   review: draft
   note: >-
-    "A temple built in 375 B.C." in the goddess's grove on the Cispius. "Probably
-    not far west of S. Prassede and just north-west of the Torre Cantarelli"
-    (Platner & Ashby): approximate.
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. Its grove was real, and so was the wall round it: a
+    quaestor, Q. Pedius, built or repaired that in 41 BCE. The temple was built in 375
+    BCE for Juno as the goddess of childbirth. It stood on the Cispius, probably not
+    far west of S. Prassede: approximate.
 
 - id: aedes-telluris
   kind: temple
@@ -9956,7 +9903,7 @@
   kind: temple
   within: roma
   pleiades: '387810362'
-  location: [12.4911, 41.88375]
+  location: [12.49123, 41.88385]
   names:
     - { text: Aedes Honoris et Virtutis, lang: la, preferred: true }
     - { text: Temple of Honour and Virtue, lang: en }
@@ -9984,25 +9931,10 @@
           quote: >-
             without archaeological remains
           supports: [guessed]
-    - part: columns
-      guessed: >-
-        All of them. Drawn as six plain ones in front.
-    - part: capitals
-      guessed: >-
-        Drawn plain.
     - part: walls
       guessed: >-
-        Two rooms side by side under one roof.
-      sources:
-        - source: digital-augustan-rome
-          locator: "Honos et Virtus, Aedes ('ad portam Capenam')"
-          url: https://www.digitalaugustanrome.org/records/honos-et-virtus-aedes-ad-portam-capenam/
-          quote: >-
-            as well as added a new
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
+        All of the building: drawn as a plain shape, the same for every
+        temple whose looks nobody knows.
   sources:
     - { source: platner-ashby, locator: 'Honos et Virtus, aedes, pp. 258–259' }
     - { source: pleiades, locator: places/387810362 }
@@ -10036,9 +9968,12 @@
   confidence: probable
   review: draft
   note: >-
-    Honos by Q. Fabius Maximus in 234; Marcellus added Virtus, dedicated by his son
-    in 205. "Outside the gate but very near to it ... probably on the north side of
-    the via Appia" (Platner & Ashby), just outside the Porta Capena: approximate.
+    Nobody knows what this temple looked like, only that it was two shrines in one, so
+    it’s drawn as a plain shape with two doors. Q. Fabius Maximus built a temple to
+    Honour in 234 BCE. Marcellus added a part for Courage, and his son dedicated it in
+    205. It held Greek art that Marcellus had taken from Syracuse. It stood just
+    outside the Porta Capena, probably on the north side of the Via Appia:
+    approximate.
 
 - id: aedes-iani-foro-holitorio
   kind: temple
@@ -10503,18 +10438,10 @@
           quote: >-
             due blocchi modanati della zoccolatura in tufo di Monteverde
           supports: [known]
-    - part: columns
-      guessed: >-
-        All of them. Drawn as four plain ones in front.
-    - part: capitals
-      guessed: >-
-        Drawn plain.
     - part: walls
       guessed: >-
-        A plain closed room.
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
+        All of the building: drawn as a plain shape, the same for every
+        temple whose looks nobody knows.
   sources:
     - { source: platner-ashby, locator: 'Pietas, aedes, p. 390' }
     - { source: vitti-2010, locator: '§7' }
@@ -10532,15 +10459,21 @@
         This temple stood at the east end of the area afterwards occupied by the
         theatre of Marcellus, and was destroyed by Caesar in 44 B.C.
       supports: [location, to]
+    - source: platner-ashby
+      locator: 'Pietas, aedes, p. 390'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        It contained a gilded statue of the elder Glabrio
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Vowed by M'. Acilius Glabrio at Thermopylae and "dedicated in 181 by his son"; it
-    "stood at the east end of the area afterwards occupied by the theatre of Marcellus,
-    and was destroyed by Caesar in 44 B.C." (Platner & Ashby): approximate.
-    The north-west corner of its podium, of Monteverde tufa, was found in 1995–2000 in
-    front of the Theatre of Marcellus, giving a width of about 30 feet, 9 m (Vitti
-    2010).
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape. One
+    back corner of its platform was found in 1995–2000 in front of the Theatre of
+    Marcellus, and gives a width of about 9 m. M’. Acilius Glabrio vowed it at the
+    battle of Thermopylae in 191 BCE and his son dedicated it ten years later, with a
+    gilded statue of his father inside. Caesar pulled it down in 44 BCE to make room
+    for a theatre.
 
 - id: aedes-iovis-statoris-metelli
   kind: temple
@@ -12447,58 +12380,6 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        All of it. It probably stood under the church of San Bartolomeo.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Aesculapius, Aedes'
-          url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
-          quote: >-
-            the temple is archaeologically unknown
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        All of them. Drawn as four plain ones in front.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Aesculapius, Aedes'
-          url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
-          quote: >-
-            A hexastyle temple within a precinct is often reconstructed, but this is
-            completely hypothetical
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Drawn plain.
-    - part: walls
-      guessed: >-
-        A plain closed room. The paintings of horsemen that an ancient writer saw in the
-        old temple are not drawn.
-      sources:
-        - source: platner-ashby
-          locator: 'Aesculapius, aedes, p. 2'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            equites pictos vidi in Aesculapii aede vetere
-          supports: [guessed]
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
-    - part: court
-      guessed: >-
-        A small court with covered walks, from a map of the city carved over 250 years
-        later.
-      from: 62 BCE
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Aesculapius, Aedes'
-          url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
-          quote: >-
-            suggests that the small precinct was composed of a courtyard enclosed with a
-            series of rooms
-          supports: [guessed]
   sources:
     - { source: platner-ashby, locator: 'Aesculapius, aedes, pp. 2–3' }
     - { source: digital-augustan-rome, locator: 'Aesculapius, Aedes' }
@@ -12528,12 +12409,27 @@
       quote: >-
         it probably occupied the site of the present church of S. Bartolomeo
       supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Aesculapius, Aedes'
+      url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
+      quote: >-
+        the temple is archaeologically unknown
+      supports: []
+    - source: platner-ashby
+      locator: 'Aesculapius, aedes, p. 2'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        equites pictos vidi in Aesculapii aede vetere
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    The temple of the healing god whose serpent came to the island in 292 BCE,
-    "probably" on the site of S. Bartolomeo, restored towards the end of the
-    Republic. Its form is not known.
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. It was the temple of the god of healing, whose
+    sacred snake was said to have swum to the island from the ship that brought it
+    from Greece. The sick came here to be cured. Varro saw horsemen painted in the old
+    temple. It was rebuilt or repaired towards the end of the Republic. It probably
+    stood under the church of S. Bartolomeo.
 
 - id: aedes-iovis-in-insula
   kind: temple
@@ -12545,46 +12441,6 @@
   from: 194 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        All of it. Where it stood is not known. Some think the text that names it means
-        another god.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Faunus, Aedes'
-          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
-          quote: >-
-            no archaeological remains can be associated with these structures
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Four in front, as in the temple of Faunus. An ancient writer names the two
-        together, and they may have been one building.
-      sources:
-        - source: vitruvius
-          locator: '3.2.3'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            An example of this is the temple of Jove and Faunus in the Island of the
-            Tiber
-          supports: [guessed]
-        - source: digital-augustan-rome
-          locator: 'Faunus, Aedes'
-          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
-          quote: >-
-            There is disagreement among scholars whether this expression should be
-            interpreted as a temple to Jupiter and Faunus
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Drawn plain.
-    - part: walls
-      guessed: >-
-        A plain closed room.
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
   sources:
     - source: livy
       locator: '34.53.7'
@@ -12612,15 +12468,22 @@
       url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
       quote: >-
         the evidence for the existence of which consists of an emended text
+    - source: digital-augustan-rome
+      locator: 'Faunus, Aedes'
+      url: https://www.digitalaugustanrome.org/records/faunus-aedes/
+      quote: >-
+        There is disagreement among scholars whether this expression should be
+        interpreted as a temple to Jupiter and Faunus
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
-    Livy's text gives a temple of Jupiter on the island, dedicated in 194 BCE; many
-    scholars correct it to Vediovis. Where it stood is not known. It is placed where a
-    dedication to Jupiter Iurarius was found set in a pavement, by the head of the Pons
-    Fabricius, though that may be another shrine; Ovid (Fasti 1.293–294) has Jupiter's
-    temple joined to that of Aesculapius, his grandson. Vitruvius's "temple of Jove and
-    Faunus" may be one building or two (Digital Augustan Rome, Faunus, Aedes).
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. Vitruvius may be describing it when he gives “the
+    temple of Jove and Faunus” on the island as an example of a temple with columns
+    only across its front, but that may be one building or two. Livy says it was
+    dedicated in 194 BCE. Many scholars think he meant the god Vediovis. Where it
+    stood is not known: it is placed where a pavement dedicated to Jupiter was found.
 
 - id: aedes-fauni
   kind: temple
@@ -13513,7 +13376,7 @@
 - id: aedes-fortunae-foro-boario
   kind: temple
   within: roma
-  location: [12.48122, 41.89078]
+  location: [12.48117, 41.89074]
   names:
     - { text: Aedes Fortunae, lang: la, preferred: true }
     - { text: Temple of Fortuna at S. Omobono, lang: en }
@@ -13523,20 +13386,30 @@
   form:
     - part: base
       known: >-
-        It shares one large platform with the temple of Mater Matuta.
+        One big platform, about 47 m square, held this temple and the temple of Mater
+        Matuta. The foundations of its room were found, about 9 m wide, and in front
+        of it two rows of foundations for the columns.
       guessed: >-
-        Its own size, about 10 by 16 m. Which of the two temples is which.
+        Any platform of its own, and its steps. Which of the two temples is which.
       sources:
-        - source: digital-augustan-rome
-          locator: 'Fortuna et Mater Matuta, Aedes'
-          url: https://www.digitalaugustanrome.org/records/fortuna-et-mater-matuta-aedes/
+        - source: terrenato-2012
+          locator: 'The excavations at S. Omobono up to the 1940s'
+          url: https://intarch.ac.uk/journal/issue31/1/33excavations1940s.htm
           quote: >-
-            The temples share a single, large platform and each has an altar in front of
-            it
+            supporting the cellae of two twin temples orientated approximately on a
+            N-S axis
+          supports: [known]
+        - source: terrenato-2012
+          locator: 'Major interpretative debates'
+          url: https://intarch.ac.uk/journal/issue31/1/42secondaryinterpretations.htm
+          quote: >-
+            two parallel foundations of tufo blocks laid across the platform as
+            supports for the columns of the temples of this phase
           supports: [known]
     - part: columns
       guessed: >-
-        All of them. Drawn as four plain ones in front.
+        How many there were, how tall and what they looked like. Drawn as two rows of
+        four plain ones, over the foundations.
     - part: capitals
       guessed: >-
         Drawn plain.
@@ -13546,18 +13419,6 @@
     - part: roof
       guessed: >-
         Its shape and its tiles.
-    - part: court
-      known: >-
-        An altar stood in front.
-      guessed: >-
-        Its size and shape.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Fortuna et Mater Matuta, Aedes'
-          url: https://www.digitalaugustanrome.org/records/fortuna-et-mater-matuta-aedes/
-          quote: >-
-            each has an altar in front of it
-          supports: [known]
   sources:
     - { source: livy, locator: '24.47.15; 25.7.6' }
     - { source: platner-ashby, locator: 'Fortuna, aedes, pp. 214–215' }
@@ -13591,18 +13452,26 @@
         Fortuna, the same day is yours, your temple Founded by the same king, in the
         same place. And whose is that statue hidden under draped robes?
       supports: [to]
+    - source: terrenato-2012
+      locator: 'Major interpretative debates'
+      url: https://intarch.ac.uk/journal/issue31/1/42secondaryinterpretations.htm
+      quote: >-
+        The altars were covered by a third pavement, built of thin tufo slabs
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    One of the twin temples of the sacred area of S. Omobono, burnt in 213 BCE and
-    rebuilt in 212, standing side by side on a common tufa platform about 47 m
-    square, facing south, an altar before each. Which of the pair is Fortuna's and
-    which Mater Matuta's is disputed; their size is not known.
+    One of a pair of temples, side by side on one platform. Its foundations were found
+    by the church of S. Omobono, so where it stood and its ground plan are known, but
+    not how it looked above them. Both burned in 213 BCE and were rebuilt the next
+    year. An old wooden statue draped in two togas survived the fire. Which temple was
+    Fortuna’s and which Mater Matuta’s is disputed. Each once had an altar in front,
+    but new paving had covered both before our period.
 
 - id: aedes-matris-matutae
   kind: temple
   within: roma
-  location: [12.48142, 41.89078]
+  location: [12.48149, 41.89072]
   names:
     - { text: Aedes Matris Matutae, lang: la, preferred: true }
     - { text: Temple of Mater Matuta, lang: en }
@@ -13612,20 +13481,30 @@
   form:
     - part: base
       known: >-
-        It shares one large platform with the temple of Fortune.
+        One big platform, about 47 m square, held this temple and the temple of
+        Fortuna. The foundations of its room were found, about 9 m wide, and in front
+        of it two rows of foundations for the columns.
       guessed: >-
-        Its own size, about 10 by 16 m. Which of the two temples is which.
+        Any platform of its own, and its steps. Which of the two temples is which.
       sources:
-        - source: digital-augustan-rome
-          locator: 'Fortuna et Mater Matuta, Aedes'
-          url: https://www.digitalaugustanrome.org/records/fortuna-et-mater-matuta-aedes/
+        - source: terrenato-2012
+          locator: 'The excavations at S. Omobono up to the 1940s'
+          url: https://intarch.ac.uk/journal/issue31/1/33excavations1940s.htm
           quote: >-
-            The temples share a single, large platform and each has an altar in front of
-            it
+            supporting the cellae of two twin temples orientated approximately on a
+            N-S axis
+          supports: [known]
+        - source: terrenato-2012
+          locator: 'Major interpretative debates'
+          url: https://intarch.ac.uk/journal/issue31/1/42secondaryinterpretations.htm
+          quote: >-
+            two parallel foundations of tufo blocks laid across the platform as
+            supports for the columns of the temples of this phase
           supports: [known]
     - part: columns
       guessed: >-
-        All of them. Drawn as four plain ones in front.
+        How many there were, how tall and what they looked like. Drawn as two rows of
+        four plain ones, over the foundations.
     - part: capitals
       guessed: >-
         Drawn plain.
@@ -13635,18 +13514,6 @@
     - part: roof
       guessed: >-
         Its shape and its tiles.
-    - part: court
-      known: >-
-        An altar stood in front.
-      guessed: >-
-        Its size and shape.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Fortuna et Mater Matuta, Aedes'
-          url: https://www.digitalaugustanrome.org/records/fortuna-et-mater-matuta-aedes/
-          quote: >-
-            each has an altar in front of it
-          supports: [known]
   sources:
     - { source: livy, locator: '24.47.15; 25.7.6' }
     - { source: digital-augustan-rome, locator: 'Fortuna et Mater Matuta, Aedes' }
@@ -13674,11 +13541,21 @@
         Royal hands, consecrated a temple to Mother Matruta. … why she excludes (Since
         she does) female servants from the threshold Of her temple
       supports: [to]
+    - source: terrenato-2012
+      locator: 'Major interpretative debates'
+      url: https://intarch.ac.uk/journal/issue31/1/42secondaryinterpretations.htm
+      quote: >-
+        The altars were covered by a third pavement, built of thin tufo slabs
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    The twin of the temple of Fortuna at S. Omobono (see that record), under the
-    church itself.
+    The twin of the temple of Fortuna, on the same platform, partly under the church
+    of S. Omobono. Its foundations were found, so where it stood and its ground plan
+    are known, but not how it looked above them. Both burned in 213 BCE and were
+    rebuilt the next year. Which temple was Mater Matuta’s and which Fortuna’s is
+    disputed. Each once had an altar in front, but new paving had covered both before
+    our period.
 
 - id: ara-maxima-herculis
   kind: altar

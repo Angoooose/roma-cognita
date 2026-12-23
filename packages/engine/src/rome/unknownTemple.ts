@@ -1,5 +1,5 @@
 import type * as THREE from 'three/webgpu'
-import type { Frame } from './architecture.ts'
+import { type Frame, grove, precinctWall } from './architecture.ts'
 import { C, SKIN } from './builder.ts'
 
 /**
@@ -8,9 +8,10 @@ import { C, SKIN } from './builder.ts'
  * of four plain posts, a gabled roof — in the plaster and tiles of the houses round it,
  * and no more closely drawn than they are. It has no order, capitals, mouldings, stone
  * joints, ornament or paint, and every one is the same: it stands for a temple, and is
- * not a picture of one.
+ * not a picture of one. What is recorded round it is drawn, though: its grove, its wall,
+ * and a second door where it was two shrines in one.
  */
-export function unknownTemple(F: Frame, _d: unknown, w: number, l: number) {
+export function unknownTemple(F: Frame, d: UnknownTemple, w: number, l: number) {
   const wall = C.stucco[6]
   // The platform, its steps the width of the porch.
   const [P, H] = [1.8, 5.2]
@@ -23,13 +24,14 @@ export function unknownTemple(F: Frame, _d: unknown, w: number, l: number) {
   const [u, wallV] = [w / 2 - 0.7, back + (front - back) * 0.66]
   const top = P + H
   plaster(F, [-u, u, back + 0.5, wallV], P, top, wall)
-  F.quad(
-    [-0.9, wallV + 0.03, P],
-    [0.9, wallV + 0.03, P],
-    [0.9, wallV + 0.03, P + 3.4],
-    [-0.9, wallV + 0.03, P + 3.4],
-    DOOR,
-  )
+  for (const c of d.cellae === 2 ? [-u / 2, u / 2] : [0])
+    F.quad(
+      [c - 0.9, wallV + 0.03, P],
+      [c + 0.9, wallV + 0.03, P],
+      [c + 0.9, wallV + 0.03, P + 3.4],
+      [c - 0.9, wallV + 0.03, P + 3.4],
+      DOOR,
+    )
   const [r, postV] = [0.36, front - 0.8]
   for (let k = 0; k < 4; k++)
     F.drum(-u + r + (k * 2 * (u - r)) / 3, postV, r, r * 0.88, P, top, 10, wall, null)
@@ -44,6 +46,19 @@ export function unknownTemple(F: Frame, _d: unknown, w: number, l: number) {
     gable: wall,
     acroteria: false,
   })
+
+  if (d.precinct) precinctWall(F, d.precinct, 6)
+  if (d.grove) grove(F, d.grove, w, back)
+}
+
+/** What is recorded of such a temple besides its name and place. */
+interface UnknownTemple {
+  /** Two where it was a double temple. */
+  cellae?: number
+  /** A wall round it, across and along, metres. */
+  precinct?: [number, number]
+  /** Its grove, across and along, metres. */
+  grove?: [number, number]
 }
 
 /** A house's shut door, as the plaster round it darkens to it (ModelLayer.ts `wallPaint`). */

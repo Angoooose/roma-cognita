@@ -1152,6 +1152,11 @@ export interface Temple {
   flank?: number
   /** Rows of columns in the porch, counting the front; default 2 (prostyle) or 1. */
   porch?: number
+  /**
+   * How far apart its porch's rows stand, and the inner one from the cella, metres, where
+   * that is known; otherwise as far as its front columns.
+   */
+  porchGap?: number
   /** Whether the porch's inner rows are full rows (an Italic temple's deep porch), not only at the sides. */
   fullPorch?: boolean
   order: Order
@@ -1427,8 +1432,9 @@ export function temple(
   const cols: Pt[] = us.map((u) => [u, colFront])
   const peripteral = t.plan === 'peripteral' || t.plan === 'sine-postico'
   const rows = t.porch ?? (peripteral ? 1 : 2)
+  const gap = t.porchGap ?? s
   for (let j = 1; j < rows; j++) {
-    const vv = colFront - s * j
+    const vv = colFront - gap * j
     if (t.fullPorch)
       for (const u of us.slice(peripteral ? 1 : 0, peripteral ? -1 : undefined))
         cols.push([u, vv])
@@ -1454,7 +1460,7 @@ export function temple(
     if (t.plan === 'sine-postico') colBack = back
     if (t.engaged) cellaFront = colFront - sl * rows + D * 0.5
   } else {
-    cellaFront = colFront - s * (rows - 1) - D * 0.9
+    cellaFront = t.porchGap ? colFront - gap * rows : colFront - s * (rows - 1) - D * 0.9
     colBack = back
   }
   F.b.fluted = t.fluted ?? true
@@ -1650,33 +1656,13 @@ export function temple(
     })
   }
   if (t.precinct) {
-    const [pw, pl] = t.precinct
     stage(S.base, [0, 3.2])
-    const g = Math.min(6, w * 0.5)
-    const T = 0.7
-    const h = 3.2
-    F.box(-pw / 2, pw / 2, -pl / 2, -pl / 2 + T, deep, h, C.tufa)
-    F.box(-pw / 2, -pw / 2 + T, -pl / 2, pl / 2, deep, h, C.tufa)
-    F.box(pw / 2 - T, pw / 2, -pl / 2, pl / 2, deep, h, C.tufa)
-    F.box(-pw / 2, -g / 2, pl / 2 - T, pl / 2, deep, h, C.tufa)
-    F.box(g / 2, pw / 2, pl / 2 - T, pl / 2, deep, h, C.tufa)
+    precinctWall(F, t.precinct, Math.min(6, w * 0.5))
   }
   if (t.grove) {
-    // Trees in the ground round the temple, clear of it and of its front; planted last.
+    // Planted last.
     stage(S.facing)
-    const [gw, gl] = t.grove
-    let k = 0
-    for (let v = -gl / 2 + 4; v < gl / 2 - 3; v += 7)
-      for (let u = -gw / 2 + 4; u < gw / 2 - 3; u += 7) {
-        k++
-        if (Math.abs(u) < w / 2 + 3 && v > back - 3) continue
-        F.tree(
-          u + ((k * 37) % 5) - 2,
-          v + ((k * 53) % 5) - 2,
-          2.6 + (k % 3) * 0.5,
-          k % 4 ? 'oak' : 'cypress',
-        )
-      }
+    grove(F, t.grove, w, back)
   }
   if (W)
     templeSite(
@@ -1694,6 +1680,32 @@ export function temple(
       },
       W,
     )
+}
+
+/** A precinct's wall of tufa, across and along, with a gap `gate` wide in its front. */
+export function precinctWall(F: Frame, [pw, pl]: [number, number], gate: number) {
+  const [T, h, deep] = [0.7, 3.2, -F.deep]
+  F.box(-pw / 2, pw / 2, -pl / 2, -pl / 2 + T, deep, h, C.tufa)
+  F.box(-pw / 2, -pw / 2 + T, -pl / 2, pl / 2, deep, h, C.tufa)
+  F.box(pw / 2 - T, pw / 2, -pl / 2, pl / 2, deep, h, C.tufa)
+  F.box(-pw / 2, -gate / 2, pl / 2 - T, pl / 2, deep, h, C.tufa)
+  F.box(gate / 2, pw / 2, pl / 2 - T, pl / 2, deep, h, C.tufa)
+}
+
+/** Trees in the ground round a temple `w` wide, clear of it from its `back` and of its front. */
+export function grove(F: Frame, [gw, gl]: [number, number], w: number, back: number) {
+  let k = 0
+  for (let v = -gl / 2 + 4; v < gl / 2 - 3; v += 7)
+    for (let u = -gw / 2 + 4; u < gw / 2 - 3; u += 7) {
+      k++
+      if (Math.abs(u) < w / 2 + 3 && v > back - 3) continue
+      F.tree(
+        u + ((k * 37) % 5) - 2,
+        v + ((k * 53) % 5) - 2,
+        2.6 + (k % 3) * 0.5,
+        k % 4 ? 'oak' : 'cypress',
+      )
+    }
 }
 
 /** A temple's sculpture (`Temple.sculpture`), its front gable from `z` to `apex`, `eu` half across. */
