@@ -684,7 +684,7 @@ the inspector say it:
   design's note says. The city wall, the aqueducts, the Forum's square and the streets of
   sure line are with these.
 - **Form guessed.** It stood, but no source gives its form, or no more than its
-  foundations are known, as with the Temple of Concord; it is drawn as a likely one of its
+  foundations are known; it is drawn as a likely one of its
   kind, or a temple as a plain shape (`guessed` in `designs.ts`). This follows the year: the Temple of Portunus is a
   guess until its rebuilding. The streets of less certain line are with these, and the
   recorded gardens and groves, whose planting is inferred.
@@ -723,18 +723,20 @@ What is known and what is generated are kept apart in the data too:
       Digitales Forum Romanum for the modern literature, and the Sovrintendenza
       and Musei Capitolini for what the excavations found.
     - **Where only a temple's name, date and rough place are known** — Mercury, Juno
-      Regina, Luna and Diana on the Aventine, Salus and Quirinus on the Quirinal, Tellus,
-      Juno Moneta, Aesculapius and Jupiter on the island — it is
-      a plain shape (`DEFAULT_TEMPLE`, unknownTemple.ts): a platform, a closed room, a
-      porch and a gabled roof, in the houses' own plaster and tiles and no more closely
-      drawn than they are, the same size and shape for each. A seat stands for a kingdom
-      of unknown extent (§1); this stands for a temple. What is told of it is in its note.
-      What is recorded round it is drawn with it: Juno Lucina's grove and wall, the two
-      doors of Honos and Virtus, the width of Pietas from the corner of its podium. A
-      temple gets a model of its own once a source says something of the building itself:
-      the plan of its foundations, its picture on a coin, a description. Buildings with
-      no remains whose form is a published hypothesis (the Curia Hostilia, the Basilica
-      Porcia) are drawn to it, and their records say so.
+      Regina, Luna, Diana and Minerva on the Aventine, Salus and Quirinus on the
+      Quirinal, Tellus, Juno Moneta, Aesculapius, Faunus and Jupiter on the island — it
+      is a plain shape (`DEFAULT_TEMPLE`, unknownTemple.ts): a platform, a closed room,
+      a porch and a gabled roof, in the houses' own plaster and tiles and no more
+      closely drawn than they are, the same size and shape for each. A seat stands for a
+      kingdom of unknown extent (§1); this stands for a temple. What is told of it is in
+      its note. What is recorded round it is drawn with it: Juno Lucina's grove and
+      wall, the two doors of Honos and Virtus, the width of Pietas from the corner of
+      its podium, the column before Bellona. Fides, Concord, Portunus and Bellona are
+      plain until the rebuildings of which something is known. A temple gets a model of
+      its own once a source says something of the building itself: the plan of its
+      foundations, its picture on a coin, a description. Buildings with no remains whose
+      form is a published hypothesis (the Curia Hostilia, the Basilica Porcia) are drawn
+      to it, and their records say so.
     - Proportions a source does not give are Vitruvius' rules of thumb: a column
       seven diameters high for the Tuscan, nine for the Ionic, ten for the
       Corinthian; an entablature about a quarter of the column; a pediment a

@@ -232,7 +232,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     why: 'Sosius\'s temple: a podium of 40 by 21.32 m and about 5.5 m high, columns of about 14 m, six across a deep porch and half-columns down the cella, pycnostyle Corinthian in Luna marble, reached by "two small flights of stairs, one on each side of the podium" since the Theatre of Marcellus left no room for a flight in front; facing south (DAR, Apollo Medicus Sosianus; Viscogliosi 1996). The Republican temple, on the same axis with a frontal flight, stood on a podium "largo 21,45 m (72 piedi) e lungo 25,05 m (85 piedi)" and "alto 7,10 m (24 piedi)", of cappellaccio faced in Monteverde tufa (Vitti, MEFRA 122, 2010, §8, read at second hand), tetrastyle and diastyle (Vitruvius 3.3.4; Viscogliosi 1996, in DAR); its columns, three diameters apart across that width, about 10.5 m (Tuscan proportions, an inference). In Sosius\'s gable the Greek marbles of the battle with the Amazons (Centrale Montemartini), in La Rocca\'s order, which Hafner disputed (Di Mauro 2002); the poses are simplified, and the wall behind them is darkened so that they can be made out.',
   },
   'aedes-bellonae': {
-    model: 'temple',
+    model: 'unknownTemple',
     at: [12.47989, 41.89238],
     size: [18.3, 42.4],
     bearing: 180,
@@ -241,21 +241,16 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     // The ground kept before it for the declaring of war, and its column.
     approach: 12,
     worn: [-14, 14, -8, 34],
-    pillar: [5, 15.2, 3],
-    // Until its rebuilding of 33/32 BCE the temple of 296, of unknown form: the typical
-    // mid-Republican temple on part of the later podium.
-    extent: [14, 24],
-    plan: 'prostyle',
-    front: 4,
-    porch: 2,
-    order: 'tuscan',
-    column: 8,
-    podium: 3,
-    stairs: 'front',
+    pillar: [5, 17.2, 3],
+    // Until its rebuilding of 33/32 BCE the temple of 296, of unknown form, on part of
+    // the later podium.
+    extent: [12, 20],
     phases: [
       {
         from: -31,
+        model: 'temple',
         guessed: false,
+        stairs: 'front',
         extent: [18.3, 42.4],
         plan: 'peripteral',
         front: 6,
@@ -268,7 +263,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
       },
     ],
     guessed: true,
-    why: "Until its rebuilding, probably by Ap. Claudius Pulcher in 33 or 32 BCE, the temple Ap. Claudius Caecus vowed in 296, of which nothing is known: drawn as the typical mid-Republican temple (Vitruvius 4.7). The rebuilt temple: six columns across its front, a deep porch and columns round it on a high platform (DAR, Bellona Aedes), eleven down each side, which spaces them as the front's are (nine and eleven are both given), the podium 42.4 by 18.3 m (OpenStreetMap, way 998844739), facing south beside Apollo. The order is taken as Apollo's. The small column before it is the Columna Bellica, over which the fetials threw a spear to declare war; a round footing traced on the paving there is taken for it (DAR, after La Rocca): its look and its height are guessed.",
+    why: "Until its rebuilding, probably by Ap. Claudius Pulcher in 33 or 32 BCE, the temple Ap. Claudius Caecus vowed in 296, of which nothing is known, so it is the plain shape of DEFAULT_TEMPLE. The rebuilt temple: six columns across its front, a deep porch and columns round it on a high platform (DAR, Bellona Aedes), eleven down each side, which spaces them as the front's are (nine and eleven are both given), the podium 42.4 by 18.3 m (OpenStreetMap, way 998844739), facing south beside Apollo. The order is taken as Apollo's. The small column before it is the Columna Bellica, over which the fetials threw a spear to declare war; a round footing traced on the paving there is taken for it (DAR, after La Rocca): its look and its height are guessed.",
   },
   'area-sacra-largo-argentina': {
     model: 'porticus',

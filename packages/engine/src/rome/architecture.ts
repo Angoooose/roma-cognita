@@ -1615,11 +1615,7 @@ export function temple(
     pediment(F, t.sculpture, { eu, ef, z, apex, us, colFront, D, top: P + H, H, face })
   stage(S.facing)
   if (t.pillar) {
-    const [u, out, h] = t.pillar
-    const v = front + out
-    F.drum(u, v, 1.1, 1.1, deep, 0.3, 16, C.travertine)
-    F.drum(u, v, 0.8, 0.8, 0.3, 0.6, 16, C.travertine)
-    F.column(u, v, h / 7, 0.6, h, 'tuscan', C.travertine)
+    pillar(F, t.pillar, front)
   }
   if (t.altar) {
     const aw = Math.min(8, w * 0.3)
@@ -1680,6 +1676,14 @@ export function temple(
       },
       W,
     )
+}
+
+/** A column standing by itself: across, how far out from a temple's `front`, and how high. */
+export function pillar(F: Frame, [u, out, h]: [number, number, number], front: number) {
+  const v = front + out
+  F.drum(u, v, 1.1, 1.1, -F.deep, 0.3, 16, C.travertine)
+  F.drum(u, v, 0.8, 0.8, 0.3, 0.6, 16, C.travertine)
+  F.column(u, v, h / 7, 0.6, h, 'tuscan', C.travertine)
 }
 
 /** A precinct's wall of tufa, across and along, with a gap `gate` wide in its front. */

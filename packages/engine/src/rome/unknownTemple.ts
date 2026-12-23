@@ -1,5 +1,5 @@
 import type * as THREE from 'three/webgpu'
-import { type Frame, grove, precinctWall } from './architecture.ts'
+import { type Frame, grove, pillar, precinctWall } from './architecture.ts'
 import { C, SKIN } from './builder.ts'
 
 /**
@@ -9,7 +9,7 @@ import { C, SKIN } from './builder.ts'
  * and no more closely drawn than they are. It has no order, capitals, mouldings, stone
  * joints, ornament or paint, and every one is the same: it stands for a temple, and is
  * not a picture of one. What is recorded round it is drawn, though: its grove, its wall,
- * and a second door where it was two shrines in one.
+ * a column before it, and a second door where it was two shrines in one.
  */
 export function unknownTemple(F: Frame, d: UnknownTemple, w: number, l: number) {
   const wall = C.stucco[6]
@@ -49,6 +49,7 @@ export function unknownTemple(F: Frame, d: UnknownTemple, w: number, l: number) 
 
   if (d.precinct) precinctWall(F, d.precinct, 6)
   if (d.grove) grove(F, d.grove, w, back)
+  if (d.pillar) pillar(F, d.pillar, l / 2)
 }
 
 /** What is recorded of such a temple besides its name and place. */
@@ -59,6 +60,8 @@ interface UnknownTemple {
   precinct?: [number, number]
   /** Its grove, across and along, metres. */
   grove?: [number, number]
+  /** A column standing before it: across, out from its steps, and how high, metres. */
+  pillar?: [number, number, number]
 }
 
 /** A house's shut door, as the plaster round it darkens to it (ModelLayer.ts `wallPaint`). */

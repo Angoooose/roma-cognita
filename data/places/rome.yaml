@@ -2584,7 +2584,7 @@
   form:
     - part: base
       guessed: >-
-        All of it, drawn 25 by 15 m. Older walls were found under the later temple, but not its plan.
+        All of it. Older walls were found under the later temple, but not its plan.
       to: 122 BCE
       sources:
         - source: digitales-forum-romanum
@@ -2595,37 +2595,10 @@
             beobachtet, die durchaus einen größeren Bau schon aus dem 4. Jh.
             nahelegen könnten
           supports: [guessed]
-        - source: huelsen-1909
-          locator: 'p. 94'
-          url: https://archive.org/download/roman-forum-the-its-history-and-its-monuments-huelsen-christian/Roman%20Forum%2C%20The%20-%20Its%20History%20and%20Its%20Monuments%20%28Huelsen%2C%20Christian%29_djvu.txt
-          quote: >-
-            it is possible that the old temple of Concord was a rectangular structure 49 ft. by 82 ft.
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Four across the front, as on a usual temple of its time.
-      to: 122 BCE
-      sources:
-        - source: digitales-forum-romanum
-          locator: 'Concordiatempel'
-          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/concordiatempel/concordiatempel
-          quote: >-
-            Was die verlorene aufgehende Architektur des mittel- als auch des
-            spätrepublikanischen Tempels betrifft, so kann diese vorerst nur durch
-            Vergleiche mit jeweils zeitgenössischen Bauten näherungsweise
-            rekonstruiert werden
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Tuscan, by a general rule.
-      to: 122 BCE
     - part: walls
       guessed: >-
-        Their height and their plaster.
-      to: 122 BCE
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
+        All of the building: drawn as a plain shape, the same for every temple whose
+        looks nobody knows.
       to: 122 BCE
     - part: base
       known: >-
@@ -2799,14 +2772,15 @@
   confidence: probable
   review: draft
   note: >-
-    The temple of Concord at the north-west corner of the forum, below the Capitol,
-    said to have been vowed by Camillus in 367 BCE. The senate had it restored by L.
-    Opimius in 121 BCE, after the death of C. Gracchus, and it was then often used
-    for meetings of the senate. The outline is of Tiberius's rebuilding (dedicated
-    10 CE). Opimius's enlarged temple did away with Cn. Flavius's bronze shrine of
-    Concord on the Graecostasis (304 BCE) and the old Senaculum (Platner & Ashby,
-    pp. 138, 470). No source gives the year it was finished: the map shows 121, the
-    year of the senate's order (Appian, BC 1.26), as building, and the temple as
+    Nobody knows what the older temple looked like, so until 121 BCE it’s drawn as a
+    plain shape. The temple of Concord at the north-west corner of the forum, below
+    the Capitol, said to have been vowed by Camillus in 367 BCE. The senate had it
+    restored by L. Opimius in 121 BCE, after the death of C. Gracchus, and it was then
+    often used for meetings of the senate. The outline is of Tiberius's rebuilding
+    (dedicated 10 CE). Opimius's enlarged temple did away with Cn. Flavius's bronze
+    shrine of Concord on the Graecostasis (304 BCE) and the old Senaculum (Platner &
+    Ashby, pp. 138, 470). No source gives the year it was finished: the map shows 121,
+    the year of the senate's order (Appian, BC 1.26), as building, and the temple as
     standing from 120.
 
 - id: atrium-vestae
@@ -8875,49 +8849,6 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      guessed: >-
-        Its size, 22 by 45 m, from a map of the city carved over 200 years later. By
-        then Augustus had rebuilt the temple.
-      sources:
-        - source: platner-ashby
-          locator: 'Minerva, aedes, p. 342'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            about 22 metres wide and 45 long
-          supports: [guessed]
-        - source: digital-augustan-rome
-          locator: 'Minerva, Aedes'
-          url: https://www.digitalaugustanrome.org/records/minerva-aedes/
-          quote: >-
-            The temple was rebuilt by Augustus
-          supports: [guessed]
-    - part: columns
-      guessed: >-
-        Six in front and thirteen down each side, from the same map. Their height.
-      sources:
-        - source: platner-ashby
-          locator: 'Minerva, aedes, p. 342'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            as peripteral hexastyle
-          supports: [guessed]
-        - source: platner-ashby
-          locator: 'Minerva, aedes, p. 342'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            with thirteen columns on each side
-          supports: [guessed]
-    - part: capitals
-      guessed: >-
-        Drawn Ionic.
-    - part: walls
-      guessed: >-
-        A plain closed room.
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
   sources:
     - source: platner-ashby
       locator: 'Minerva, aedes, p. 342'
@@ -8937,13 +8868,27 @@
       quote: >-
         the temples of Minerva and Queen Juno and Jupiter Libertas on the Aventine
       supports: [to]
+    - source: platner-ashby
+      locator: 'Minerva, aedes, p. 342'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        about 22 metres wide and 45 long, with thirteen columns on each side
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Minerva, Aedes'
+      url: https://www.digitalaugustanrome.org/records/minerva-aedes/
+      quote: >-
+        The temple was rebuilt by Augustus
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    The meeting place of scribes and actors in the Second Punic War; "the date of
-    the foundation ... is not known". Placed "probably near the intersection of the
-    modern Vie di S. Sabina and S. Prisca" (Platner & Ashby): approximate. Drawn at
-    the Marble Plan's 22 by 45 m.
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
+    same for every temple like it. Augustus rebuilt it. A map of the city carved over
+    200 years after our period shows a big temple here, about 22 by 45 m, with six
+    columns across the front and thirteen down each side, but that is the later
+    building. Scribes and actors had their headquarters here in the war against
+    Hannibal. It stood between the temples of Diana and Luna: approximate.
 
 - id: aedes-lunae
   kind: temple
@@ -9309,10 +9254,10 @@
     - { value: standing, from: 109 BCE, to: after 27 BCE }
   prominence: 5
   form:
-    - part: base
+    - part: walls
       guessed: >-
-        The first temple’s, whose form is not known. The later one is drawn in its
-        place.
+        All of the building: drawn as a plain shape, the same for every temple whose
+        looks nobody knows.
       to: 116 BCE
     - part: base
       known: >-
@@ -9339,6 +9284,7 @@
       guessed: >-
         Six across the front, a row down each side and none behind, from a map of the
         city carved 300 years later that may show it. Their height.
+      from: 115 BCE
       sources:
         - source: digital-augustan-rome
           locator: 'Fides, Aedes'
@@ -9356,12 +9302,15 @@
     - part: capitals
       guessed: >-
         Drawn Ionic.
+      from: 115 BCE
     - part: walls
       guessed: >-
         A closed room, its stone and its door.
+      from: 115 BCE
     - part: roof
       guessed: >-
         Its shape and its tiles.
+      from: 115 BCE
   sources:
     - { source: platner-ashby, locator: 'Fides, aedes, p. 209' }
     - { source: digital-augustan-rome, locator: 'Fides, Aedes' }
@@ -9406,19 +9355,19 @@
   confidence: uncertain
   review: draft
   note: >-
-    Dedicated by A. Atilius Calatinus "in 254 or 250 B.C., and restored and re-dedicated
-    by M. Aemilius Scaurus in 115 B.C." (Platner & Ashby); built "between 258 and 247
-    B.C." and rebuilt "between 115 and 109 B.C." (Digital Augustan Rome, after
-    Reusser), which the map shows as building. The founding is the range both sources
-    fit; the rebuilding follows Digital Augustan Rome, but Platner & Ashby put the
-    re-dedication in 115, so the record is uncertain. The senate met in it on the day
-    Ti. Gracchus was killed. It stood on the
-    south-west side of the Area Capitolina near its southern corner, over the Tarpeian
-    cliff, where the base of its statue and the treaty tablets once fixed to its walls
-    fell into the Piazza della Consolazione, its back against the precinct wall, facing
+    Nobody knows what the first temple looked like, so until 115 BCE it’s drawn as a
+    plain shape. It was dedicated by A. Atilius Calatinus "in 254 or 250 B.C., and
+    restored and re-dedicated by M. Aemilius Scaurus in 115 B.C." (Platner & Ashby);
+    built "between 258 and 247 B.C." and rebuilt "between 115 and 109 B.C." (Digital
+    Augustan Rome, after Reusser), which the map shows as building. The founding is
+    the range both sources fit; the rebuilding follows Digital Augustan Rome, but
+    Platner & Ashby put the re-dedication in 115, so the record is uncertain. The
+    senate met in it on the day Ti. Gracchus was killed. It stood on the south-west
+    side of the Area Capitolina near its southern corner, over the Tarpeian cliff,
+    where the base of its statue and the treaty tablets once fixed to its walls fell
+    into the Piazza della Consolazione, its back against the precinct wall, facing
     into the precinct (Digital Augustan Rome, after Reusser). Platner & Ashby call the
-    same corner "south-east" in one article and "south-west" in another. The older
-    temple's form is not known, so Scaurus's is drawn throughout.
+    same corner "south-east" in one article and "south-west" in another.
 
 - id: aedes-veiovis
   kind: temple
@@ -12495,53 +12444,6 @@
   from: { earliest: 196 BCE, latest: 194 BCE }
   to: after 27 BCE
   prominence: 5
-  form:
-    - part: base
-      known: >-
-        At the upstream end of the island.
-      guessed: >-
-        Its size, its height and the front steps.
-      sources:
-        - source: digital-augustan-rome
-          locator: 'Faunus, Aedes'
-          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
-          quote: >-
-            at the N end of the Tiber island
-          supports: [known]
-        - source: digital-augustan-rome
-          locator: 'Faunus, Aedes'
-          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
-          quote: >-
-            no archaeological remains can be associated with these structures
-          supports: [guessed]
-    - part: columns
-      known: >-
-        A porch of columns in front and none down the sides.
-      guessed: >-
-        Four of them, plain, and their height.
-      sources:
-        - source: vitruvius
-          locator: '3.2.3'
-          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
-          quote: >-
-            An example of this is the temple of Jove and Faunus in the Island of the
-            Tiber
-          supports: [known]
-        - source: digital-augustan-rome
-          locator: 'Faunus, Aedes'
-          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
-          quote: >-
-            mentions the building as an example of the tetrastyle, prostyle temple
-          supports: [known]
-    - part: capitals
-      guessed: >-
-        Drawn plain.
-    - part: walls
-      guessed: >-
-        A plain closed room.
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
   sources:
     - { source: livy, locator: '33.42.10; 34.53.4' }
     - { source: vitruvius, locator: '3.2.3' }
@@ -12573,13 +12475,26 @@
         A temple was dedicated to Faunus, an ancient Latin god of the forest and its
         prophetic voices … in 196 B.C. at the N end of the Tiber island
       supports: [from, location]
+    - source: digital-augustan-rome
+      locator: 'Faunus, Aedes'
+      url: https://www.digitalaugustanrome.org/records/faunus-aedes/
+      quote: >-
+        mentions the building as an example of the tetrastyle, prostyle temple
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Faunus, Aedes'
+      url: https://www.digitalaugustanrome.org/records/faunus-aedes/
+      quote: >-
+        no archaeological remains can be associated with these structures
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Vowed in 196 and dedicated "two years later" (Platner & Ashby), but "dedicated …
-    in 196 B.C." in Digital Augustan Rome, so it is dated to the range of both. At the island's upstream end (Ovid, Fasti 2.193–194), and
-    Vitruvius's own example of a temple of four columns across its front and none
-    down its sides. Its size is not known.
+    Nobody knows what this temple looked like, except that it had columns across its
+    front and none down its sides, so it’s drawn as a plain shape. Vitruvius gives
+    “the temple of Jove and Faunus” on the island as an example of that kind, but that
+    may be one building or two. It was vowed in 196 BCE and dedicated two years later,
+    or in 196 itself by another account. It stood at the upstream end of the island.
 
 - id: pons-sublicius
   kind: bridge
@@ -13031,6 +12946,11 @@
             had a 6-m-tall podium of Grotta Oscura blocks, and was fronted by a tall,
             arched passageway
           supports: [known]
+    - part: walls
+      guessed: >-
+        All that stood on the podium: drawn as a plain shape, the same for every
+        temple whose looks nobody knows.
+      to: 81 BCE
     - part: base
       known: >-
         A podium 26 m long, 12 wide and 2.5 high, on top of the old one. It still
@@ -13056,10 +12976,6 @@
             The well-preserved Ionic temple
           supports: [known]
     - part: columns
-      guessed: >-
-        All of them. Drawn as four plain ones in front.
-      to: 81 BCE
-    - part: columns
       known: >-
         Four Ionic columns in front and two more down each side of the porch.
         Half-columns run round the walls of the room.
@@ -13080,10 +12996,6 @@
             with five engaged columns in the side walls of the cella and a pronaos
           supports: [known]
     - part: capitals
-      guessed: >-
-        Drawn plain.
-      to: 81 BCE
-    - part: capitals
       known: >-
         Ionic, of travertine.
       from: 80 BCE
@@ -13100,10 +13012,6 @@
           quote: >-
             the capitals of all the columns
           supports: [known]
-    - part: walls
-      guessed: >-
-        A plain closed room.
-      to: 81 BCE
     - part: walls
       known: >-
         One room, of tufa. The ox-skulls and garlands along the frieze, now mostly gone,
@@ -13128,6 +13036,7 @@
     - part: roof
       guessed: >-
         Its shape and its tiles.
+      from: 80 BCE
   sources:
     - { source: platner-ashby, locator: 'Mater Matuta, aedes, pp. 330–331' }
     - { source: digital-augustan-rome, locator: 'Portunus, Aedes' }
@@ -13180,16 +13089,15 @@
   note: >-
     The temple of the god of the harbour by the Pons Aemilius, standing today: Ionic,
     four columns across its front and half-columns down the cella, of Anio tufa and
-    travertine under stucco. Platner & Ashby called it Mater Matuta's; it is now "widely
-    agreed to be that of Portunus". It faces north-north-west, towards the river.
-    It was built about 80/70 BCE (Ruggiero; Coarelli argued for the early 2nd century)
-    on the podium of a temple of the late 4th or early 3rd century, a podium of Grotta
-    Oscura tufa 6 m high with an arched passage in its front. The building years are not
-    recorded: the map shows it rising from 80 and standing from 75. Platner & Ashby
-    date the rebuilding "about the middle of the first century B.C.", so the record is
-    uncertain. What the old temple
-    over its podium looked like is not known, so until 80 it is the typical Tuscan
-    temple.
+    travertine under stucco. Platner & Ashby called it Mater Matuta's; it is now
+    "widely agreed to be that of Portunus". It faces north-north-west, towards the
+    river. It was built about 80/70 BCE (Ruggiero; Coarelli argued for the early 2nd
+    century) on the podium of a temple of the late 4th or early 3rd century, a podium
+    of Grotta Oscura tufa 6 m high with an arched passage in its front. The building
+    years are not recorded: the map shows it rising from 80 and standing from 75.
+    Platner & Ashby date the rebuilding "about the middle of the first century B.C.",
+    so the record is uncertain. What the old temple over its podium looked like is not
+    known, so until 80 it is a plain shape.
 
 - id: aedes-herculis-olivarii
   kind: temple
@@ -15338,25 +15246,10 @@
   to: after 27 BCE
   prominence: 5
   form:
-    - part: base
-      guessed: >-
-        All of the first temple’s platform; its size and its steps.
-      to: 33 BCE
-    - part: columns
-      guessed: >-
-        All of them. Drawn as four plain ones across a deep porch.
-      to: 33 BCE
-    - part: capitals
-      guessed: >-
-        Drawn plain.
-      to: 33 BCE
     - part: walls
       guessed: >-
-        A plain closed room.
-      to: 33 BCE
-    - part: roof
-      guessed: >-
-        Its shape and its tiles.
+        All of the building: drawn as a plain shape, the same for every temple whose
+        looks nobody knows.
       to: 33 BCE
     - part: base
       known: >-
@@ -15466,12 +15359,14 @@
   confidence: probable
   review: draft
   note: >-
-    Vowed by Ap. Claudius Caecus in 296 BCE, where the senate met to grant triumphs.
-    Found in 1932–33 beside Apollo's temple and identified by Coarelli from the Marble
-    Plan (Platner & Ashby, before that, put it north-east of the Circus Flaminius).
-    Rebuilt, probably by Ap. Claudius Pulcher in 33 or 32 BCE, so the new temple is
-    shown from 32; its carving has also been dated to the first two decades CE (De
-    Nuccio, in Bianchini 2010, n. 31), which would make it later than the map.
+    Nobody knows what the first temple looked like, so until 32 BCE it’s drawn as a
+    plain shape. It was vowed by Ap. Claudius Caecus in 296 BCE, where the senate met
+    to grant triumphs. Found in 1932–33 beside Apollo's temple and identified by
+    Coarelli from the Marble Plan (Platner & Ashby, before that, put it north-east of
+    the Circus Flaminius). Rebuilt, probably by Ap. Claudius Pulcher in 33 or 32 BCE,
+    so the new temple is shown from 32; its carving has also been dated to the first
+    two decades CE (De Nuccio, in Bianchini 2010, n. 31), which would make it later
+    than the map.
 
 - id: porticus-metelli
   kind: portico

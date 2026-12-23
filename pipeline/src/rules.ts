@@ -247,8 +247,10 @@ export function checkDataset(ds: Dataset): Issue[] {
         if (now.filter((f) => f.part === part).length > 1)
           error('form-twice', p, `${part}: said twice of the same year`)
       // Each is drawn, so it is known or it is guessed. The Regia is a temple by kind
-      // and a house by its shape.
-      const model = DESIGNS[p.id]?.model ?? p.kind
+      // and a house by its shape; a temple drawn as a plain shape has no parts to tell of.
+      const d = DESIGNS[p.id]
+      const phase = d?.phases?.filter((ph) => ph.from <= y && 'model' in ph).pop()
+      const model = phase?.model ?? d?.model ?? p.kind
       const drawn = model === 'temple' || model === 'tholos' ? TEMPLE_PARTS : []
       for (const part of drawn)
         if (!now.some((f) => f.part === part))
