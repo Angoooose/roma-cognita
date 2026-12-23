@@ -216,6 +216,8 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         podium: 5.5,
         stairs: 'lateral',
         platform: 3,
+        // The theatre's foundations are laid 3 m before its front.
+        works: { yard: false },
         sculpture: 'amazons',
       },
     ],
@@ -317,8 +319,9 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'porticus-metelli': {
     model: 'porticus',
-    at: [12.478853, 41.892829],
-    size: [112, 88],
+    // By its front's surveyed middle, its outer wall where the temple of Apollo cut it.
+    at: [12.478803, 41.892849],
+    size: [110, 88],
     bearing: 209,
     // The court's level, about 2 m over the Circus before it.
     level: 21.3,
@@ -336,14 +339,14 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
       {
         // Cornelia, who was alive at her son Gaius's death in 121.
         from: -119,
-        statues: [{ what: 'matron', at: [-42.5, 22], h: 1.5, turn: 90, base: 1.2 }],
+        statues: [{ what: 'matron', at: [-41.5, 22], h: 1.5, turn: 90, base: 1.2 }],
       },
     ],
-    why: "Metellus's portico had \"un portico frontale rettilineo ad una navata e portici laterali a due navate\", on a high podium with a moulded foot, of squared Anio tufa and opus incertum (Ciancio Rossetto 2022, §3, n. 57); Augustus razed it to the top of its base and kept its level and plan, but took it further back and nearer the Circus (§6), and added its entrance building (DAR, Porticus Octaviae, after Viscogliosi). So its front stands 3 m behind the later one and its back 11 m behind the temples, both guessed, 112 m wide where the later front is 114. The depths of its aisles (6.4 and 11.6 m) and its columns' spacing are measured on her plan of the Severan building (fig. 14); their height and order, the flight and the doorways are guessed. A back portico is not recorded, so a wall closes it. Placed from Albers's plan of the area on the Marble Plan and the remains (2015, Abb. 1), the court at the level of the ground there, 2 m over the Circus.",
+    why: "Metellus's portico had \"un portico frontale rettilineo ad una navata e portici laterali a due navate\", on a high podium with a moulded foot, of squared Anio tufa and opus incertum (Ciancio Rossetto 2022, §3, n. 57); Augustus razed it to the top of its base and kept its level and plan, but took it further back and nearer the Circus (§6), and added its entrance building (DAR, Porticus Octaviae, after Viscogliosi). So its front stands 3 m behind the later one and its back 11 m behind the temples, both guessed, 110 m wide where the later front is 114. The depths of its aisles (6.4 and 11.6 m) and its columns' spacing are measured on her plan of the Severan building (fig. 14); their height and order, the flight and the doorways are guessed. A back portico is not recorded, so a wall closes it. Placed from Albers's plan of the area on the Marble Plan and the remains (2015, Abb. 1), laid over the entrance building and the temple of Apollo that stand (OpenStreetMap, ways 123530471 and 182282759), with its outer wall where the north-west corner of Sosius's podium cut into it (Bianchini 2010, § 14); the court at the level of the ground there, 2 m over the Circus.",
   },
   'aedes-iovis-statoris-metelli': {
     model: 'temple',
-    at: [12.479086, 41.892828],
+    at: [12.479043, 41.892845],
     size: [24.3, 46],
     bearing: 209,
     plan: 'peripteral',
@@ -359,7 +362,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'aedes-iunonis-reginae-metelli': {
     model: 'temple',
-    at: [12.478736, 41.892988],
+    at: [12.478693, 41.893005],
     size: [24.2, 46],
     bearing: 209,
     plan: 'prostyle',
@@ -375,7 +378,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'aedes-herculis-musarum': {
     model: 'musarum',
-    at: [12.477972, 41.893262],
+    at: [12.477922, 41.893282],
     size: [21, 48],
     bearing: 209,
     podium: 1.5,
@@ -553,7 +556,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'porticus-philippi': {
     model: 'porticus',
-    at: [12.477972, 41.893262],
+    at: [12.477922, 41.893282],
     size: [59, 89],
     bearing: 209,
     depth: 7,

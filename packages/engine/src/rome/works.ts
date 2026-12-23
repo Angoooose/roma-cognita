@@ -396,8 +396,8 @@ export interface SitePlan {
    * carries the palm.
    */
   crane?: { foot: Pt2; spread: Pt2; head: number[] }
-  /** The yard: where its stock is laid out, the drums for its columns if it has any, and its stone. */
-  yard: { at: Rect; drums?: number; stone: THREE.Color }
+  /** The yard: where its stock is laid out, the drums for its columns if it has any, its stone, and if there is no room for it. */
+  yard: { at: Rect; drums?: number; stone: THREE.Color; none?: boolean }
   /** The ruin a rebuilding clears in its first year: over what, on how high, and heaps by its flanks. */
   ruin: { at: Rect; z: number; flanks: Pt2[] }
 }
@@ -445,7 +445,7 @@ export function site(F: Frame, s: SitePlan, works: Works) {
     scaffold(F, sc.faces, sc.z0, sc.top)
   }
   if (s.crane) crane(F, s.crane, s.yard.stone, works)
-  yardStock(F, s.yard, S, at)
+  if (!s.yard.none) yardStock(F, s.yard, S, at)
   b.occludes = occludes
 }
 
@@ -678,6 +678,8 @@ export interface TempleSite {
   face: THREE.Color
   /** Which flank the crane stands on: +1 the right, -1 the left. */
   crane?: 1 | -1
+  /** Whether a yard lies before its front (default yes). */
+  yard?: boolean
 }
 
 /**
@@ -686,6 +688,7 @@ export interface TempleSite {
  */
 export function templeSite(F: Frame, s: TempleSite, works: Works) {
   const S = works.plan
+  const yard = s.yard ?? true
   const [w, l] = [s.w, s.l]
   const [front, back] = [l / 2, -l / 2]
   const [cu0, cu1, cv0, cv1] = s.cella
@@ -696,7 +699,7 @@ export function templeSite(F: Frame, s: TempleSite, works: Works) {
   site(
     F,
     {
-      ground: [-w / 2 - 1.5, w / 2 + 1.5, back - 1.5, front + 9.3],
+      ground: [-w / 2 - 1.5, w / 2 + 1.5, back - 1.5, front + (yard ? 9.3 : 1.5)],
       footings: [
         [-w / 2, w / 2, back, back + T],
         [-w / 2, w / 2, front - T, front],
@@ -722,7 +725,12 @@ export function templeSite(F: Frame, s: TempleSite, works: Works) {
         spread: [0, 1],
         head: [(side > 0 ? cu1 : cu0) - side * 0.4, vm, s.top + 3],
       },
-      yard: { at: [-w / 2, w / 2, front + 1.2, front + 9], drums: s.column, stone: s.face },
+      yard: {
+        at: [-w / 2, w / 2, front + 1.2, front + 9],
+        drums: s.column,
+        stone: s.face,
+        none: !yard,
+      },
       ruin: {
         at: s.cella,
         z: works.survived(S.base) ? s.podium : 0,

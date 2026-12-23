@@ -5067,11 +5067,19 @@
       to: 35 BCE
     - part: base
       known: >-
-        A high platform, reached by two small flights of steps at either side.
+        A high platform, reached by two small flights of steps at either side. Its
+        north-west corner cut into the outer wall of the Portico of Metellus.
       guessed: >-
         How far the works had got; the temple was probably finished after 29 BCE.
       from: 34 BCE
       sources:
+        - source: bianchini-2010
+          locator: '§ 14'
+          quote: >-
+            la pulizia dell’angolo nordoccidentale del muro del podio del tempio tardo
+            repubblicano, che qui ha tagliato il muro perimetrale in opera incerta del
+            Portico di Metello
+          supports: [known]
         - source: digital-augustan-rome
           locator: 'Apollo Medicus Sosianus, Aedes'
           url: https://www.digitalaugustanrome.org/records/apollo-medicus-sosianus-aedes/
@@ -15344,7 +15352,7 @@
       known: >-
         A high platform with a moulded foot, of tufa blocks.
       guessed: >-
-        How far it reached at the front and back, drawn 112 m wide and 88 deep. The
+        How far it reached at the front and back, drawn 110 m wide and 88 deep. The
         steps up to it.
       sources:
         - source: ciancio-rossetto-2022
@@ -15383,11 +15391,19 @@
         Drawn Ionic.
     - part: walls
       known: >-
-        Walls of squared blocks and of small stones set in concrete.
+        Walls of squared blocks and of small stones set in concrete. The corner of the
+        new temple of Apollo later cut into the eastern one.
       guessed: >-
         Their height and plaster, the doorways, and the wall across the back. Niches
         along the outside, drawn on both sides after four of the later building.
       sources:
+        - source: bianchini-2010
+          locator: '§ 14'
+          quote: >-
+            la pulizia dell’angolo nordoccidentale del muro del podio del tempio tardo
+            repubblicano, che qui ha tagliato il muro perimetrale in opera incerta del
+            Portico di Metello
+          supports: [known]
         - source: ciancio-rossetto-2022
           locator: '§ 3'
           quote: >-
@@ -15516,7 +15532,7 @@
 - id: porticus-philippi
   kind: portico
   within: roma
-  location: [12.477972, 41.893262]
+  location: [12.477922, 41.893282]
   names:
     - { text: Porticus Philippi, lang: la, preferred: true }
     - { text: Portico of Philippus, lang: en }

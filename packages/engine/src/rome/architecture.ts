@@ -1039,8 +1039,11 @@ export interface Temple {
     /** How wide a gateway opens through the middle of its front, metres. */
     gate?: number
   }
-  /** While it is being built: which flank its crane stands on (works.ts; default the right). */
-  works?: { crane?: 'left' | 'right' }
+  /**
+   * While it is being built (works.ts): which flank its crane stands on (default the
+   * right), and whether there is room for a yard before its front (default yes).
+   */
+  works?: { crane?: 'left' | 'right'; yard?: boolean }
 }
 
 export function temple(
@@ -1387,6 +1390,7 @@ export function temple(
         column: D,
         face,
         crane: t.works?.crane === 'left' ? -1 : 1,
+        yard: t.works?.yard,
       },
       W,
     )
