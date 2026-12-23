@@ -595,10 +595,12 @@ function troddenEarth(at: THREE.Node<'vec2'>, past: F, lane: F, mpp: F) {
     )
   const packed = float(1).sub(smoothstep(1.4, 2.5, lane))
   const lie = rough(9, 31).mul(0.6).add(rough(3.1, 32).mul(0.6)).toVar()
-  const earth = mix(rgb(EARTH), rgb(DAMP), smoothstep(-0.1, 0.5, lie).mul(0.35)).toVar()
+  const unwalked = smoothstep(6, 11, min(lane, past))
+  // Damp in patches in the yards; on open ground the sun dries it more evenly.
+  const damp = smoothstep(-0.1, 0.5, lie).mul(mix(float(0.35), float(0.12), unwalked))
+  const earth = mix(rgb(EARTH), rgb(DAMP), damp).toVar()
   const dusty = float(1).sub(smoothstep(0, 4, past))
   earth.assign(mix(earth, rgb(DUST), dusty.mul(0.4)))
-  const unwalked = smoothstep(6, 11, min(lane, past))
   const tufts = smoothstep(0, 0.45, rough(7, 33).mul(0.7).add(rough(1.7, 34).mul(0.6)))
   earth.assign(mix(earth, rgb(TUFTS), tufts.mul(unwalked).mul(0.28)))
   // Along the feet of the walls, where nobody treads, lies what is swept aside.

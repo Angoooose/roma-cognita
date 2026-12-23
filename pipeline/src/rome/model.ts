@@ -1496,7 +1496,7 @@ export function bakeModel(m: ModelInput) {
       return edge + (slope - edge) * smoothstep(0, CUT.inside, -beyond[near])
     }
     const before = new Float32Array(ground)
-    const terrace = d.level === 'top' && !cut
+    const terrace = (d.level === 'top' || d.ledge) && !cut
     let lowOutside = Infinity
     // Of a terrace, the ground just outside the wall nearest a point under it, if lower.
     const belowWall = (p: Pt) => {

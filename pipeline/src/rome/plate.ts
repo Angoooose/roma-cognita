@@ -20,8 +20,9 @@
  * street or road, A what it is: 255 a street, 223 a generated main street, 191 a
  * street of less certain line, 127 a road, 63 a road of less certain line, 31 a road
  * of earth.
- * plate-1: R signed distance to the circuit, G signed distance to the river, B the
- * distance to the hull of the circuit and everything on the plan, out to
+ * plate-1: R signed distance to the circuit or, outside it, to an open square of trodden
+ * earth (the Circus Flaminius), whichever is nearer, G signed distance to the river,
+ * B the distance to the hull of the circuit and everything on the plan, out to
  * REACH_CLAMP_M, for the board's edge; A signed distance to the edge of a block of
  * the country's plots, where it is a hedge rather than a lane (fields.ts).
  * plate-2: the country outside the wall, its farmland and gardens (fields.ts).
@@ -154,6 +155,11 @@ const CAMPUS_AT: [number, number] = [12.4755, 41.9005]
 const MAIN_STREET = 223
 /** The street field's code for a road of trodden earth. */
 const EARTH_ROAD = 31
+/**
+ * How far out an open square's worn ground is drawn, metres: the shading fades it over
+ * its last 24 (shading.ts `walled`), so it is whole to near the square's edge.
+ */
+const SQUARE_WORN_M = 14
 /** A hill's name goes on its highest ground within this of its location. */
 const SUMMIT_SEARCH_M = 150
 /**
@@ -405,6 +411,15 @@ export async function bakePlate(
       inRiver(x, y),
   })
   const city = signedField(grid, [circuitRing], CITY_CLAMP_M)
+  // The open squares outside the wall that were trodden earth (designs.ts `square`):
+  // the ground there is drawn as the walled city's, worn at its edges into the grass.
+  const squares = designed
+    .filter(({ id }) => {
+      const d = DESIGNS[id] as { model: string; paving?: string }
+      return d.model === 'square' && d.paving === 'earth'
+    })
+    .map((d) => d.ring)
+  const trodden = signedField(grid, squares, CITY_CLAMP_M)
   // The plate reaches round everything on the plan, not just the walled city: the
   // Campus Martius, the Janiculum and the Mausoleum lie well outside the wall.
   // An aqueduct's record stands where its remains are, which may be far out; its
@@ -469,7 +484,7 @@ export async function bakePlate(
     waterLevel: onRiver[Math.floor(onRiver.length * 0.1)] ?? 8,
     monuments: cleared,
     built: builtGround(),
-    markets: marketGround(places),
+    markets: [...marketGround(places), ...squares],
     open: [
       {
         ring: CAMPUS_OPEN.map(([lon, lat]) => projection.forward(lon, lat)),
@@ -556,7 +571,7 @@ export async function bakePlate(
     img0[i * 4 + 1] = signed(square[i], SQUARE_CLAMP_M)
     img0[i * 4 + 2] = unsigned(streetField.d[i], STREET_CLAMP_M)
     img0[i * 4 + 3] = streetField.flag[i]
-    img1[i * 4] = signed(city[i], CITY_CLAMP_M)
+    img1[i * 4] = signed(Math.min(city[i], trodden[i] - SQUARE_WORN_M), CITY_CLAMP_M)
     img1[i * 4 + 1] = signed(water[i], RIVER_CLAMP_M)
     img1[i * 4 + 2] = signed(reachField[i], REACH_CLAMP_M)
     img1[i * 4 + 3] = signed(fields.blockEdge[i], EDGE_CLAMP_M)

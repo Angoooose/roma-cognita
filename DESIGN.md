@@ -755,7 +755,9 @@ What is known and what is generated are kept apart in the data too:
       first, so a temple in a forum stands on the forum: at the mean of the ground
       under it, or its lowest where it was cut into a slope (Caesar's forum, cut
       into the Arx behind a peperino wall "12 m high", Platner & Ashby, p. 227), or
-      its highest where it was built out as a terrace. A walk 3 m wide runs round
+      its highest where it was built out as a terrace. A building with a high front
+      over lower ground may keep its own level and leave the ground below as it is
+      (`ledge`), as Metellus' portico stands 2 m over the Circus Flaminius. A walk 3 m wide runs round
       it at its level; beyond, the ground eases back over 10 m (over 70 round the
       Saepta, since the ground is the same in every year and its outline would show
       in the Campus' grass before it was built), and where the site
@@ -779,6 +781,11 @@ What is known and what is generated are kept apart in the data too:
       where today's bank cuts in (`BANKED`, plate.ts). The second round temple, the
       bronze bull, Stertinius's arches, the harbour and what stood on the Ara Maxima
       are attested, but not their form, and are marked as guessed.
+    - **The Circus Flaminius** was an open space with no edge anyone defined, so it is
+      drawn as ground worn bare, painted into the plate (`trodden`, plate.ts) and faded
+      out at its edges, not as a floor with a border. The buildings round it are
+      placed together from one plan (Albers 2015, Abb. 1), so they stand true to each
+      other; their notes say what the plan is good to.
     - **No street under a building.** Where a recorded or main street's line
       crosses a monument's footprint it stops at its edge (plate.ts), except over
       the bridges, the island and the open squares. The plate is the same in every

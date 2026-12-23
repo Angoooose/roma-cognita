@@ -174,6 +174,12 @@ function carver(
 
 export type Gait = 'standing' | 'pacing' | 'drinking' | 'rearing'
 
+/** The same hand with fewer facets, for a figure in a crowd or high up. */
+const coarse =
+  (by: Carve): Carve =>
+  (o, how = {}) =>
+    by(o, { ...how, smooth: 1, n: Math.ceil((how.n ?? 8) * 0.65) })
+
 /**
  * A horse `h` high at the shoulder: standing, pacing with a forefoot lifted, drinking, or
  * rearing on its hind legs; `rough`, for one far off.
@@ -187,10 +193,7 @@ export function horse(
   rough = false,
 ) {
   const rears = gait === 'rearing'
-  const hand = (by: Carve): Carve =>
-    rough
-      ? (o, how = {}) => by(o, { ...how, smooth: 1, n: Math.ceil((how.n ?? 8) * 0.65) })
-      : by
+  const hand = (by: Carve) => (rough ? coarse(by) : by)
   const carve = hand(carver(F, 0, 0, z, h, col, rears ? REARED : 0))
   const planted = hand(carver(F, 0, 0, z, h, col))
   // The barrel, from the buttocks over the croup, the loins and the girth to the breast.
@@ -789,10 +792,21 @@ export function spearman(
   )
 }
 
-/** A general on horseback, his right hand raised, the horse `h` high at the shoulder. */
-export function rider(F: Frame, z: number, h: number, col: THREE.Color) {
-  horse(F, z, h, col, 'pacing')
-  const carve = carver(F, 0, -0.02 * h, z, h, col)
+/**
+ * A general on horseback, his right hand raised, the horse `h` high at the shoulder;
+ * for one of a crowd of them, `rough` the horse, his hand on his thigh or a spear in it.
+ */
+export function rider(
+  F: Frame,
+  z: number,
+  h: number,
+  col: THREE.Color,
+  gait: 'pacing' | 'standing' = 'pacing',
+  rough = false,
+) {
+  horse(F, z, h, col, gait, rough)
+  const own = carver(F, 0, -0.02 * h, z, h, col)
+  const carve = rough ? coarse(own) : own
   for (const s of [-1, 1]) {
     carve(
       [
@@ -834,10 +848,25 @@ export function rider(F: Frame, z: number, h: number, col: THREE.Color) {
     ],
     { n: 18, folds: 6, flat: true },
   )
-  arm(carve, [-0.14, 0, 1.32], [-0.23, 0.1, 1.25], [-0.21, 0.24, 1.38], 1.3)
+  if (!rough) arm(carve, [-0.14, 0, 1.32], [-0.23, 0.1, 1.25], [-0.21, 0.24, 1.38], 1.3)
+  else if (gait === 'standing')
+    arm(carve, [-0.14, 0, 1.32], [-0.2, 0.0, 1.13], [-0.17, 0.12, 1.02], 1.3)
+  else {
+    // A lance held level at his side, its point forward.
+    arm(carve, [-0.14, 0, 1.32], [-0.22, -0.08, 1.16], [-0.2, 0.08, 1.1], 1.3)
+    carve(
+      [
+        [-0.2, -0.75, 1.03, 0.013, 0.013],
+        [-0.2, 0.95, 1.18, 0.013, 0.013],
+        [-0.2, 1.02, 1.186, 0.026, 0.01],
+        [-0.2, 1.16, 1.198, 0.003, 0.003],
+      ],
+      { n: 5 },
+    )
+  }
   arm(carve, [0.14, 0, 1.32], [0.17, 0.03, 1.14], [0.05, 0.2, 1.1], 1.3)
   const above = carver(F, 0, -0.02 * h, z + 0.36 * h, 1.24 * h, col)
-  head(above, 0.83, 0.008)
+  head(rough ? coarse(above) : above, 0.83, 0.008)
 }
 
 /** A chariot of four, its driver in it, the horses `h` high at the shoulder; its middle at (0, 0). */
@@ -1266,6 +1295,91 @@ export function seated(
   const at = carver(F, u, v + on * s, z, s, col)
   head(at, 0.59, jove ? 0.006 : 0.03)
   beard(at, 0.59, jove ? 0.006 : 0.03)
+}
+
+/**
+ * A matron seated on a stool without arms, `h` high from her feet to the crown at (u, v):
+ * in a long dress, her mantle over her hair and her lap, her hands on her knees.
+ */
+export function matron(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+) {
+  const s = h / 0.76
+  const carve = carver(F, u, v, z, s, col)
+  F.box(u - 0.13 * s, u + 0.13 * s, v - 0.16 * s, v + 0.05 * s, z, z + 0.04 * s, col)
+  for (const k of [-1, 1])
+    for (const y of [-0.14, 0.03])
+      F.box(
+        u + (k * 0.115 - 0.015) * s,
+        u + (k * 0.115 + 0.015) * s,
+        v + (y - 0.015) * s,
+        v + (y + 0.015) * s,
+        z,
+        z + 0.25 * s,
+        col,
+      )
+  F.box(
+    u - 0.14 * s,
+    u + 0.14 * s,
+    v - 0.17 * s,
+    v + 0.06 * s,
+    z + 0.25 * s,
+    z + 0.28 * s,
+    col,
+  )
+  foot(carve, -0.05, 0.27)
+  foot(carve, 0.06, 0.24)
+  // The dress and mantle over her lap, falling from her knees to her feet.
+  carve(
+    [
+      [0, -0.06, 0.33, 0.1, 0.062, 0.05],
+      [0, 0.06, 0.335, 0.115, 0.054, 0.07],
+      [0, 0.18, 0.32, 0.12, 0.054, 0.07],
+      [0, 0.222, 0.24, 0.118, 0.05, 0.1],
+      [0, 0.22, 0.12, 0.115, 0.055, 0.14],
+      [0, 0.22, 0.012, 0.125, 0.07, 0.17],
+    ],
+    { n: 20, folds: 7 },
+  )
+  carve(
+    [
+      [0, -0.045, 0.29, 0.1, 0.078, 0.05],
+      [0, -0.045, 0.39, 0.086, 0.064, 0.06],
+      [0, -0.036, 0.45, 0.092, 0.074, 0.04],
+      [0, -0.035, 0.5, 0.106, 0.072, 0.03],
+      [0, -0.04, 0.548, 0.106, 0.052, 0.02],
+      [0, -0.042, 0.585, 0.066, 0.042],
+      [0, -0.04, 0.602, 0.036, 0.034],
+    ],
+    { n: 20, folds: 7 },
+  )
+  for (const k of [-1, 1])
+    arm(
+      carve,
+      [k * 0.098, -0.035, 0.538],
+      [k * 0.135, 0.02, 0.42],
+      [k * 0.07, 0.165, 0.375],
+      1.25,
+    )
+  head(carver(F, u, v - 0.034 * s, z, s, col), 0.59, 0.012)
+  // The mantle over her hair, down behind her shoulders.
+  carve(
+    [
+      [0, -0.062, 0.745, 0.024, 0.022],
+      [0, -0.07, 0.715, 0.054, 0.044],
+      [0, -0.08, 0.66, 0.06, 0.04, 0.03],
+      [0, -0.086, 0.6, 0.075, 0.032, 0.06],
+      [0, -0.088, 0.53, 0.108, 0.03, 0.08],
+      [0, -0.098, 0.4, 0.104, 0.03, 0.1],
+      [0, -0.1, 0.29, 0.11, 0.034, 0.1],
+    ],
+    { n: 16, folds: 6 },
+  )
 }
 
 /** A figure lying propped on an elbow, `l` long, the head towards +u (`s` 1) or -u. */

@@ -3989,6 +3989,99 @@
     - { value: standing, from: before 133 BCE, to: 35 BCE }
     - { value: under construction, from: 34 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A dark brown tufa platform, 21.45 m wide and 7.1 m high.
+      guessed: >-
+        Its length, drawn 25 m; it survives for up to 38. The front steps.
+      to: 35 BCE
+      sources:
+        - source: vitti-2010
+          locator: '§ 8'
+          url: https://journals.openedition.org/mefra/315
+          quote: >-
+            Si tratta di una platea-podio alta 7,10 m, esclusa la fondazione, il cui
+            paramento è costituito da blocchi di tufo litoide marrone scuro
+          supports: [known]
+        - source: vitti-2010
+          locator: '§ 9'
+          url: https://journals.openedition.org/mefra/315
+          quote: >-
+            La platea era larga 21,45 m mentre la lunghezza totale è ignota (lungh, mas.
+            38,20 m)
+          supports: [known, guessed]
+    - part: columns
+      known: >-
+        Four across the front, set wide apart.
+      guessed: >-
+        Their height, and those behind them in the porch.
+      to: 35 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Apollo Medicus Sosianus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/apollo-medicus-sosianus-aedes/
+          quote: >-
+            This tetrastyle-diastyle Temple of Apollo
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+      to: 35 BCE
+    - part: walls
+      guessed: >-
+        A plain closed room, its stone and its door.
+      to: 35 BCE
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      to: 35 BCE
+    - part: base
+      known: >-
+        A high platform, reached by two small flights of steps at either side.
+      guessed: >-
+        How far the works had got; the temple was probably finished after 29 BCE.
+      from: 34 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Apollo Medicus Sosianus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/apollo-medicus-sosianus-aedes/
+          quote: >-
+            was through two flights of small stairs on either side of the podium
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Apollo Medicus Sosianus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/apollo-medicus-sosianus-aedes/
+          quote: >-
+            Augustus may have been responsible for the completion of the project,
+            presumably after his triumphs in 29 B.C.
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Six across a deep porch, and half-columns along the walls.
+      guessed: >-
+        Their height.
+      from: 34 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Apollo Medicus Sosianus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/apollo-medicus-sosianus-aedes/
+          quote: >-
+            The Augustan temple was a pseudo-peripteral temple with a deep hexastyle
+            pronaos
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian, and how many were up.
+      from: 34 BCE
+    - part: walls
+      guessed: >-
+        How far they had risen.
+      from: 34 BCE
+    - part: roof
+      guessed: >-
+        Whether it was on yet.
+      from: 34 BCE
   sources:
     - { source: platner-ashby, locator: 'Aedes Apollinis in Campo Martio, pp. 15–16' }
     - { source: digital-augustan-rome, locator: 'Apollo Medicus Sosianus, Aedes' }
@@ -6555,6 +6648,45 @@
   from: { earliest: 128 BCE, latest: 101 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A platform of squared tufa blocks, of which only the west side survives.
+      guessed: >-
+        That it was Neptune’s. Its size and its height.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Neptunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/neptunus-aedes/
+          quote: >-
+            podium, of which only the W flank is preserved
+          supports: [known]
+    - part: columns
+      guessed: >-
+        Four across the front, from a coin thought to show it. Their height and spacing.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Neptunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/neptunus-aedes/
+          quote: >-
+            identified with a pseudo-peripteral tetrastyle temple commemorated on a coin
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A closed room with half-columns on its walls, as on the coin.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Neptunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/neptunus-aedes/
+          quote: >-
+            identified with a pseudo-peripteral tetrastyle temple commemorated on a coin
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: digital-augustan-rome
       locator: 'Neptunus, Aedes'
@@ -6587,11 +6719,11 @@
   review: draft
   note: >-
     Neptune had an altar by the Circus Flaminius in 206 BCE (Livy). The temple is
-    identified with a tufa podium at Piazza Costaguti, of which only the west side
-    survives. Its date is disputed: after Cn. Domitius Ahenobarbus' naval victory of
-    128 (Coarelli), which Digital Augustan Rome thinks most reasonable, or between 292
-    and 219 (Ziolkowski); a fragment of Cassius Dio suggests a temple by 218. The start
-    here is the first, to the end of the 2nd century its remains suggest.
+    identified with a tufa podium at Piazza Costaguti. Its date is disputed: after Cn.
+    Domitius Ahenobarbus' naval victory of 128 (Coarelli), which Digital Augustan Rome
+    thinks most reasonable, or between 292 and 219 (Ziolkowski); a fragment of Cassius
+    Dio suggests a temple by 218. The start here is the first, to the end of the 2nd
+    century its remains suggest.
 
 - id: sepulcrum-hirtii
   kind: tomb
@@ -7900,6 +8032,68 @@
   from: { earliest: 146 BCE, latest: 131 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its size, about 24 by 40 m on a map of the city carved over 300 years later. The
+        platform’s height and the front steps.
+      sources:
+        - source: platner-ashby
+          locator: 'Iuppiter Stator, aedes (Porticus Metelli), p. 305'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The existing ruins of both temples are concealed for the most part by modern
+            houses
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Six columns front and back and eleven down each side, on moulded bases.
+      guessed: >-
+        Their height and thickness.
+      sources:
+        - source: vitruvius
+          locator: '3.2.5'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=3:chapter=2:section=5
+          quote: >-
+            A temple will be peripteral that has six columns in front and six in the
+            rear, with eleven on each side including the corner columns
+          supports: [known]
+        - source: vitruvius
+          locator: '3.2.5'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=3:chapter=2:section=5
+          quote: >-
+            as in the cases of the temple of Jupiter Stator by Hermodorus
+          supports: [known]
+        - source: pliny-nh
+          locator: '36.42'
+          quote: >-
+            on the moulded bases of the columns there are still in existence carvings of
+            a lizard and a frog
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic.
+    - part: walls
+      known: >-
+        Marble, with a walk all round between the inner room and the columns.
+      guessed: >-
+        The inner room’s size and its door.
+      sources:
+        - source: vitruvius
+          locator: '3.2.5'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=3:chapter=2:section=5
+          quote: >-
+            thus forming a walk round the cella of the temple, as in the cases of the
+            temple of Jupiter Stator by Hermodorus
+          supports: [known]
+        - source: velleius
+          locator: '1.11.5'
+          quote: >-
+            This same Metellus was the first of all to build a temple of marble
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - {
         source: platner-ashby,
@@ -7935,10 +8129,9 @@
   confidence: probable
   review: draft
   note: >-
-    Built by Q. Caecilius Metellus Macedonicus "after his triumph in 146 B.C."
-    (Platner & Ashby), or "either in 146 (Coarelli 489) or 131 B.C. (Gwyn Morgan)"
-    (Digital Augustan Rome), so it is dated to the range of both.
-    The first temple in Rome "entirely of marble". "Its exact site is known,
+    Built by Q. Caecilius Metellus Macedonicus "after his triumph in 146 B.C." (Platner
+    & Ashby), or "either in 146 (Coarelli 489) or 131 B.C. (Gwyn Morgan)" (Digital
+    Augustan Rome), so it is dated to the range of both. "Its exact site is known,
     beneath the church of S. Maria in Campitelli" (Platner & Ashby).
 
 - id: aedes-iunonis-reginae-metelli
@@ -7951,6 +8144,47 @@
   from: { earliest: 179 BCE, latest: 146 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its size, about 24 by 39 m on a map of the city carved over 300 years later. The
+        platform’s height and the front steps.
+      sources:
+        - source: platner-ashby
+          locator: 'Iuppiter Stator, aedes (Porticus Metelli), p. 305'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The existing ruins of both temples are concealed for the most part by modern
+            houses
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Six across the front.
+      guessed: >-
+        An open porch two columns deep; another account has half-columns round the
+        walls. Their height and thickness.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Porticus Octaviae'
+          url: https://www.digitalaugustanrome.org/records/porticus-octaviae/
+          quote: >-
+            The pseudo-peripteral hexastyle Temple of Iuno Regina
+          supports: [known, guessed]
+        - source: platner-ashby
+          locator: 'Iuppiter Stator, aedes (Porticus Metelli), p. 305'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            that of Juno as hexastyle prostyle
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic. Those that survive nearby are Corinthian, from a later rebuilding.
+    - part: walls
+      guessed: >-
+        A closed room as wide as the platform; its stone and its door.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - {
         source: platner-ashby,
@@ -7989,13 +8223,11 @@
   confidence: probable
   review: draft
   note: >-
-    The twin of Metellus's Jupiter Stator in his porticus, "just west of this, on
-    the opposite side of the Via della Tribuna di Campitelli" (Platner & Ashby). It
-    is now taken to be M. Aemilius Lepidus's temple dedicated in 179 BCE (Livy
-    40.52.1), which Metellus's porticus later enclosed (Digital Augustan Rome,
-    Porticus Octaviae); Platner & Ashby's own article on Juno Regina put that one
-    elsewhere, and their article on Jupiter Stator has Metellus build both temples
-    after his triumph of 146. The start is the range of the two readings. Six columns across its front.
+    It is now taken to be M. Aemilius Lepidus's temple dedicated in 179 BCE (Livy
+    40.52.1), which Metellus's porticus later enclosed (Digital Augustan Rome, Porticus
+    Octaviae); Platner & Ashby's own article on Juno Regina put that one elsewhere, and
+    their article on Jupiter Stator has Metellus build both temples after his triumph of
+    146. The start is the range of the two readings.
 
 - id: aedes-herculis-musarum
   kind: temple
@@ -8008,6 +8240,86 @@
   from: c. 187 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        A platform about 48 by 21 m with niches down its sides, from a map of the city
+        carved over 300 years later. Its height, drawn 1.5 m; another study gives 3.5.
+      sources:
+        - source: albers-2015
+          locator: 'p. 46'
+          quote: >-
+            Zu erkennen ist der langrechteckige Grundriss von ca. 48,00 m x 21,00 m
+            Gesamtfläche
+          supports: [guessed]
+        - source: albers-2015
+          locator: 'p. 61, n. 130'
+          quote: >-
+            ist davon auszugehen, dass das Podium zwischen 1,00 m und 1,50 m hoch
+            gewesen ist
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Porticus Phillippi'
+          url: https://www.digitalaugustanrome.org/records/porticus-phillippi/
+          quote: >-
+            48 x 21 m, H. 3.5 m; Coarelli 476)
+          supports: [guessed]
+    - part: walls
+      known: >-
+        A round tufa wall, 10 to 11.5 m across.
+      guessed: >-
+        Its height, its plaster, the door, and a porch with no columns.
+      sources:
+        - source: albers-2015
+          locator: 'p. 49'
+          quote: >-
+            Cappellaccio-Mauersegment, das durch seine Krümmung zu einem Kreis
+          supports: [known]
+        - source: albers-2015
+          locator: 'p. 49'
+          quote: >-
+            ser von 10,00 m bis 11,50 m zu ergänzen ist
+          supports: [known]
+        - source: albers-2015
+          locator: 'p. 60'
+          quote: >-
+            aber säulenloses Propylon interpretieren
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Whether it had one: one study draws a roof, another leaves it open to the sky.
+        Drawn as a tiled cone.
+      sources:
+        - source: albers-2015
+          locator: 'p. 50'
+          quote: >-
+            den Tempel als einen reinen ummauerten … ohne äußere Säulen mit Dach
+          supports: [guessed]
+        - source: albers-2015
+          locator: 'p. 57'
+          quote: >-
+            immer um einen runden, ummauerten und zum Himmel hin offenen Hof
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Statues of the Muses, brought here from Ambracia.
+      guessed: >-
+        What they looked like and where they stood. Drawn in a row behind, where the
+        later map has nine bases.
+      sources:
+        - source: pliny-nh
+          locator: '35.66'
+          quote: >-
+            when Fulvius Nobilior removed the statues of the Muses from that place to
+            Rome
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus Phillippi'
+          url: https://www.digitalaugustanrome.org/records/porticus-phillippi/
+          quote: >-
+            Just N of the podium is a row of 9 rectangular bases, perhaps for statues of
+            the Muses
+          supports: [guessed]
   sources:
     - { source: platner-ashby, locator: 'Hercules Musarum, aedes, p. 255' }
     - { source: pleiades, locator: places/765376678 }
@@ -8039,17 +8351,16 @@
   confidence: probable
   review: draft
   note: >-
-    Built by M. Fulvius Nobilior after taking Ambracia, "probably after his triumph
-    in 187"; "in 29 B.C. L. Marcius Philippus restored this temple" and put a
-    portico round it (Suetonius, Augustus 29.5; the monument of Philippus in Ovid,
-    Fasti 6.801–812). When the works began is not recorded: no readable text dates
-    them, only the restoration "in 29 B.C." (Platner & Ashby), not tied to
-    Philippus's triumph from Spain in 33, so the temple is drawn standing throughout.
-    Placed from a fragment of the Marble Plan
-    "north-west of the porticus Octaviae" (Platner & Ashby), about 100 m north-west
-    of its entrance, which is where Pleiades puts it. A small
-    round temple on a podium of about 48 by 21 m facing south (Coarelli, in Digital
-    Augustan Rome); the round temple's own size is not known.
+    Built by M. Fulvius Nobilior after taking Ambracia, "probably after his triumph in
+    187"; "in 29 B.C. L. Marcius Philippus restored this temple" and put a portico round
+    it (Suetonius, Augustus 29.5; the monument of Philippus in Ovid, Fasti 6.801–812).
+    When the works began is not recorded: no readable text dates them, only the
+    restoration "in 29 B.C." (Platner & Ashby), not tied to Philippus's triumph from
+    Spain in 33, so the temple is drawn standing throughout. Placed from fragments of
+    the Marble Plan, north-west of the Porticus Metelli and square with it (Albers
+    2015). Its two circles there are the altar and the temple; nothing on it shows a
+    ring of columns. The niches have been taken for the calendar Fulvius put up here
+    (Coarelli) and for basins of water (Albers).
 
 # --- the Forum, further: what stood before Caesar moved it -----------------------
 # For the model's buildings of 68–27 BCE (pipeline/src/rome/designs/forum.ts).
@@ -11288,6 +11599,72 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A platform about 42 by 25 m and nearly 3 m high, with travertine steps round its
+        foot.
+      guessed: >-
+        Whether the first temple already had those steps. The flight up the front.
+      sources:
+        - source: facchin-2011
+          locator: 'p. 29'
+          quote: >-
+            Il podio doveva spiccare, in questa fase, per un’altezza di quasi 3 metri
+          supports: [known]
+        - source: facchin-2011
+          locator: 'p. 29'
+          quote: >-
+            dalle dimensioni consistenti (42 x 25 m, corrispondenti a 142 x 84 piedi
+            romani)
+          supports: [known]
+        - source: facchin-2011
+          locator: 'p. 29'
+          quote: >-
+            era bordato da un crepidoma di tipo greco in travertino, che fiancheggiava
+            il tempio lungo tutto il perimetro
+          supports: [known]
+        - source: facchin-2011
+          locator: 'p. 29'
+          quote: >-
+            La gradinata, tuttavia, non è attribuibile con certezza a questa prima fase
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Eight across the front and twelve down each side, of grey volcanic stone under
+        plaster.
+      guessed: >-
+        Their height, about 10 m.
+      sources:
+        - source: facchin-2011
+          locator: 'p. 27'
+          quote: >-
+            Il tempio è un periptero ottastilo (8 x 12 colonne)
+          supports: [known]
+        - source: facchin-2011
+          locator: 'p. 30'
+          quote: >-
+            Le colonne sono formate da più tamburi in peperino, rifiniti anch’essi da un
+            sottile strato di stucco
+          supports: [known]
+    - part: capitals
+      known: >-
+        Corinthian, cut in travertine.
+      guessed: >-
+        How they were carved.
+      sources:
+        - source: facchin-2011
+          locator: 'p. 30'
+          quote: >-
+            I capitelli in travertino, infine, sono corinzi: rimandano alla fine del II
+            sec. a.C.
+          supports: [known]
+    - part: walls
+      guessed: >-
+        The inner room. The brick one that survives is over a century later.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - {
         source: sovrintendenza-capitolina,
@@ -11325,14 +11702,13 @@
   confidence: probable
   review: draft
   note: >-
-    The largest Republican temple known in the Campus Martius: octastyle and
-    peripteral, twelve columns down its sides, on a travertine-faced podium of 42 by 25
-    m, facing west towards the Largo Argentina. Its podium core is of the 2nd century
-    BCE, its columns redecorated in the mid-1st; its brick cella is Domitianic. Whose it
-    was is disputed: the Nymphs' (Coarelli), whose temple Clodius burnt in 57 BCE
-    (Cicero, Pro Milone 73), or the Lares Permarini's of 179 BCE (Livy 40.52), "in
-    porticu Minucia" (Zevi; Digital Augustan Rome). Placed from its south colonnade by
-    Via delle Botteghe Oscure and its cella under Via Celsa, to about 10 m.
+    The largest Republican temple known in the Campus Martius, facing west towards the
+    Largo Argentina. Its podium core is of the 2nd century BCE, its columns redecorated
+    in the mid-1st; its brick cella is Domitianic. Whose it was is disputed: the Nymphs'
+    (Coarelli), whose temple Clodius burnt in 57 BCE (Cicero, Pro Milone 73), or the
+    Lares Permarini's of 179 BCE (Livy 40.52), "in porticu Minucia" (Zevi; Digital
+    Augustan Rome). Placed from its south colonnade by Via delle Botteghe Oscure and its
+    cella under Via Celsa, to about 10 m.
 
 - id: aedes-martis-in-circo
   kind: temple
@@ -11344,6 +11720,69 @@
   from: { earliest: 138 BCE, latest: 130 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Steps on all four sides, six of them, round a floor about 14.6 by 27.8 m, as one
+        study rebuilds it. It may have stood on a platform.
+      sources:
+        - source: cavallero-2018
+          locator: 'p. 326'
+          url: https://iris.uniroma1.it/retrieve/e3835321-7031-15e8-e053-a505fe0a3de9/Cavallero_tempio-Marte_2018.pdf
+          quote: >-
+            doveva essere periptero, esastilo con undici colonne sui lati e posto su un
+            crepidoma con 6 gradini. Misurava ca. 14.60 m in larghezza per ca. 27.80 m
+            in lunghezza
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Greek marble, about 1.1 m thick.
+      guessed: >-
+        Six across the ends, eleven down each side, and 11 m tall.
+      sources:
+        - source: cavallero-2018
+          locator: 'p. 323'
+          url: https://iris.uniroma1.it/retrieve/e3835321-7031-15e8-e053-a505fe0a3de9/Cavallero_tempio-Marte_2018.pdf
+          quote: >-
+            Era in marmo greco, del diametro di 1.15 m
+          supports: [known]
+        - source: cavallero-2018
+          locator: 'p. 326'
+          url: https://iris.uniroma1.it/retrieve/e3835321-7031-15e8-e053-a505fe0a3de9/Cavallero_tempio-Marte_2018.pdf
+          quote: >-
+            doveva essere periptero, esastilo con undici colonne sui lati
+          supports: [guessed]
+        - source: cavallero-2018
+          locator: 'p. 327'
+          url: https://iris.uniroma1.it/retrieve/e3835321-7031-15e8-e053-a505fe0a3de9/Cavallero_tempio-Marte_2018.pdf
+          quote: >-
+            Le colonne sono alte 11 m ossia dieci volte il loro diametro
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        None survive. Drawn Ionic.
+      sources:
+        - source: cavallero-2018
+          locator: 'p. 327'
+          url: https://iris.uniroma1.it/retrieve/e3835321-7031-15e8-e053-a505fe0a3de9/Cavallero_tempio-Marte_2018.pdf
+          quote: >-
+            Dei capitelli non resta traccia. Accettando l’ipotesi che essi fossero
+            ionici
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        A marble inner room, narrow, with its door to the north-east.
+      sources:
+        - source: cavallero-2018
+          locator: 'p. 326'
+          url: https://iris.uniroma1.it/retrieve/e3835321-7031-15e8-e053-a505fe0a3de9/Cavallero_tempio-Marte_2018.pdf
+          quote: >-
+            La cella, marmorea, è stata definita con forma e dimensioni ricavabili dal
+            disegno che integra il frammento 238a
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: platner-ashby
       locator: 'Aedes Martis#in_circo_Flaminio, p. 328'
@@ -11409,13 +11848,11 @@
   note: >-
     Built from his spoils for D. Iunius Brutus Callaicus after his triumph over the
     Callaeci (about 133 BCE) by the Greek architect Hermodorus of Salamis, with verses
-    of Accius at its entrance and a colossal Mars and a Venus by Scopas inside. Its
-    remains, under S. Salvatore in Campo, are of a marble temple of six columns by
-    eleven on a crepis of six steps, about 14.6 by 27.8 m, facing north-east (Zevi;
-    Cavallero 2018); Tortorici thought a prostyle temple on a podium equally possible.
-    When it was built is disputed: "in 138 B.C." (Platner & Ashby), "between 135 and
-    130 B.C." (Digital Augustan Rome), so it is dated 138–130 and shown from the middle
-    of that span, its works undrawn.
+    of Accius at its entrance. Its remains are under S. Salvatore in Campo; Tortorici
+    thought a prostyle temple on a podium equally possible. When it was built is
+    disputed: "in 138 B.C." (Platner & Ashby), "between 135 and 130 B.C." (Digital
+    Augustan Rome), so it is dated 138–130 and shown from the middle of that span, its
+    works undrawn.
 
 - id: aedes-bellonae
   kind: temple
@@ -11427,6 +11864,88 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of the first temple’s platform; its size and its steps.
+      to: 33 BCE
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones across a deep porch.
+      to: 33 BCE
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+      to: 33 BCE
+    - part: walls
+      guessed: >-
+        A plain closed room.
+      to: 33 BCE
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      to: 33 BCE
+    - part: base
+      known: >-
+        A platform with a core of concrete and tufa.
+      guessed: >-
+        When it was built; one study dates its carving some forty years later. Its
+        height and its steps.
+      from: 32 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Bellona, Aedes'
+          url: https://www.digitalaugustanrome.org/records/bellona-aedes/
+          quote: >-
+            The podium had a concrete core with a mixed aggregate of tufa, attributed to
+            the Augustan period
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Bellona, Aedes'
+          url: https://www.digitalaugustanrome.org/records/bellona-aedes/
+          quote: >-
+            was probably dedicated by Appius Claudius Pulcher (also known as Appius
+            Maior), consul of 38 B.C., in the year 33 or 32 B.C.
+          supports: [guessed]
+        - source: bianchini-2010
+          locator: 'n. 31'
+          quote: >-
+            La decorazione architettonica del tempio di Bellona è stata datata
+            nell’ambito dei primi due decenni del I secolo d.C.
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Six across the front, and columns all round.
+      guessed: >-
+        Their height.
+      from: 32 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Bellona, Aedes'
+          url: https://www.digitalaugustanrome.org/records/bellona-aedes/
+          quote: >-
+            The peripteral, hexastyle temple had a deep
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian. Very little of the marble survives.
+      from: 32 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Bellona, Aedes'
+          url: https://www.digitalaugustanrome.org/records/bellona-aedes/
+          quote: >-
+            very little survives of the marble architectural decoration of the
+            superstructure
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        The inner room, its size and its door.
+      from: 32 BCE
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+      from: 32 BCE
   sources:
     - { source: livy, locator: '10.19.17' }
     - { source: platner-ashby, locator: 'Bellona, aedes, pp. 82–84' }
@@ -11455,13 +11974,12 @@
   confidence: probable
   review: draft
   note: >-
-    Vowed by Ap. Claudius Caecus in 296 BCE, where the senate met to grant
-    triumphs. Found in 1932–33 beside Apollo's temple and identified by Coarelli from
-    the Marble Plan (Platner & Ashby, before that, put it north-east of the Circus
-    Flaminius). Rebuilt with six columns across its front and columns round it on a
-    podium of about 42 by 18 m, probably by Ap. Claudius Pulcher in 33 or 32 BCE;
-    what it was like before is not known, so until 32 BCE the model shows the typical
-    temple of its day, and the rebuilt one from 32.
+    Vowed by Ap. Claudius Caecus in 296 BCE, where the senate met to grant triumphs.
+    Found in 1932–33 beside Apollo's temple and identified by Coarelli from the Marble
+    Plan (Platner & Ashby, before that, put it north-east of the Circus Flaminius).
+    Rebuilt, probably by Ap. Claudius Pulcher in 33 or 32 BCE, so the new temple is
+    shown from 32; its carving has also been dated to the first two decades CE (De
+    Nuccio, in Bianchini 2010, n. 31), which would make it later than the map.
 
 - id: porticus-metelli
   kind: portico
@@ -11473,6 +11991,130 @@
   from: { earliest: 147 BCE, latest: 146 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A high platform with a moulded foot, of tufa blocks.
+      guessed: >-
+        How far it reached at the front and back, drawn 112 m wide and 88 deep. The
+        steps up to it.
+      sources:
+        - source: ciancio-rossetto-2022
+          locator: '§ 3'
+          quote: >-
+            l’alto podio e la modanatura dello zoccolo di base rimandano all’uso italico
+            e romano
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: 'n. 57'
+          quote: >-
+            Alla fase repubblicana appartengono i tratti di muro in opera quadrata con i
+            filari di tufo dell’Aniene perfettamente rifiniti
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: '§ 6'
+          quote: >-
+            il nuovo edificio fu ampliato nella zona posteriore e in quella anteriore
+            verso il Circo Flaminio
+          supports: [guessed]
+    - part: columns
+      known: >-
+        One aisle deep along the front, two aisles deep down the sides.
+      guessed: >-
+        The columns’ number, stone, height and spacing. That those of the front faced
+        the square.
+      sources:
+        - source: ciancio-rossetto-2022
+          locator: '§ 3'
+          quote: >-
+            era costituita da un portico frontale rettilineo ad una navata e portici
+            laterali a due navate
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic.
+    - part: walls
+      known: >-
+        Walls of squared blocks and of small stones set in concrete.
+      guessed: >-
+        Their height and plaster, the doorways, and the wall across the back. Niches
+        along the outside, drawn on both sides after four of the later building.
+      sources:
+        - source: ciancio-rossetto-2022
+          locator: '§ 3'
+          quote: >-
+            come hanno mostrato i resti murari, in opera quadrata e incerta
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus Octaviae'
+          url: https://www.digitalaugustanrome.org/records/porticus-octaviae/
+          quote: >-
+            these niches extended along the entire exterior of the
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Tiled, with a ridge over the front and a single slope down each side.
+    - part: court
+      known: >-
+        It stood round the temples of Juno and Jupiter.
+      guessed: >-
+        Its surface. Drawn as bare earth.
+      sources:
+        - source: velleius
+          locator: '1.11.3'
+          quote: >-
+            built the portico about the two temples without inscriptions
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Bronze horsemen by Lysippus, Alexander among his fallen companions, stood facing
+        the temples.
+      guessed: >-
+        How many there were, drawn as 26, and how they were set out.
+      to: 121 BCE
+      sources:
+        - source: velleius
+          locator: '1.11.3'
+          quote: >-
+            brought from Macedonia the group of equestrian statues which stand facing
+            the temples
+          supports: [known]
+        - source: velleius
+          locator: '1.11.4'
+          quote: >-
+            the horsemen in his own squadron who had fallen at the river Granicus
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: '§ 3'
+          quote: >-
+            Alessandro Magno e 25 etairoi
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Bronze horsemen by Lysippus stood facing the temples. In the portico was a
+        statue of Cornelia, mother of the Gracchi, sitting down.
+      guessed: >-
+        How many horsemen, drawn as 26, and how they were set out. When Cornelia’s
+        statue was set up, drawn after her sons’ deaths, and its place.
+      from: 120 BCE
+      sources:
+        - source: velleius
+          locator: '1.11.3'
+          quote: >-
+            brought from Macedonia the group of equestrian statues which stand facing
+            the temples
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: '§ 3'
+          quote: >-
+            Alessandro Magno e 25 etairoi
+          supports: [guessed]
+        - source: pliny-nh
+          locator: '34.31'
+          quote: >-
+            there is the statue of Cornelia the mother of the Gracchi … This represents
+            her in a sitting position … it stood in the public colonnade of Metellus
+          supports: [known]
   sources:
     - { source: velleius, locator: '1.11.3' }
     - { source: platner-ashby, locator: 'Porticus Octaviae, pp. 427–428' }
@@ -11515,13 +12157,114 @@
   confidence: probable
   review: draft
   note: >-
-    Q. Caecilius Metellus Macedonicus's colonnade round the temples of Jupiter
-    Stator and Juno Regina, fronting the Circus Flaminius: built in 147 BCE (Platner &
-    Ashby) or 146, after his triumph (Digital Augustan Rome), so it spans both.
-    Augustus rebuilt it as the Porticus Octaviae "between 27 and 23 B.C."
-    on the same lines to the south-west and south-east, "118 metres in width and
-    somewhat more in length", extended to the north-east; the Porticus Metelli is
-    drawn a little shorter, about 118 by 115 m.
+    Q. Caecilius Metellus Macedonicus's portico, looking onto the Circus Flaminius:
+    built in 147 BCE (Platner & Ashby) or 146, after his triumph (Digital Augustan
+    Rome), so it spans both. Augustus pulled it down to the top of its base and rebuilt
+    it as the Porticus Octaviae "between 27 and 23 B.C.", at the same level but reaching
+    further back and nearer the Circus (Ciancio Rossetto 2022); the entrance building
+    whose ruin stands is his and Severus's. Its front is drawn 3 m behind that later
+    one.
+
+- id: porticus-philippi
+  kind: portico
+  within: roma
+  location: [12.477972, 41.893262]
+  names:
+    - { text: Porticus Philippi, lang: la, preferred: true }
+    - { text: Portico of Philippus, lang: en }
+  from: { earliest: 33 BCE, latest: 29 BCE }
+  to: after 27 BCE
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A platform 2.6 to 3 m high under a travertine floor.
+      guessed: >-
+        Its size, about 91 by 61 m on a map of the city carved over 200 years later. How
+        it stood over the ground outside, drawn about 2 m on the side of the Circus.
+      sources:
+        - source: albers-2015
+          locator: 'p. 48'
+          quote: >-
+            lässt sich ein ca. 2,60–3,00 m hohes Podium unter dem Laufniveau der Hallen
+            rekonstruieren
+          supports: [known]
+        - source: albers-2015
+          locator: 'p. 45'
+          quote: >-
+            dürfte diese Hallenanlage eine Fläche von ca. 61,00 m x 91,00 m umschlossen
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Of grey volcanic stone, built up in drums, about 3 m apart.
+      guessed: >-
+        Their height, and one row all round, after the later map.
+      sources:
+        - source: albers-2015
+          locator: 'p. 47'
+          quote: >-
+            Wenigstens zwei Peperino-Säulen sind noch in situ erhalten und belegen, dass
+            sie einst aus mehreren Trommeln
+          supports: [known]
+        - source: albers-2015
+          locator: 'p. 47'
+          quote: >-
+            in dem ca. 3,00 m breiten Intercolumnium
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      known: >-
+        A back wall of carefully cut tufa blocks.
+      guessed: >-
+        Its height, its plaster and the way in.
+      sources:
+        - source: albers-2015
+          locator: 'p. 47'
+          quote: >-
+            eine 5,80 m lange Mauer aus sorgfältig … Tuffblöcken
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A single slope of tiles.
+    - part: court
+      guessed: >-
+        Its surface. Drawn paved.
+  sources:
+    - source: platner-ashby
+      locator: 'Hercules Musarum, aedes, p. 255'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        Marcius Philippus restored this temple and built a porticus
+      supports: [from]
+    - source: albers-2015
+      locator: 'p. 43'
+      quote: >-
+        Vermutlich um 29 v. Chr. hatte L. Marcius … Philippus … die aedis Hercules
+        Musarum in der Folge seines … spanischen Triumphes zu erneuern begonnen
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Porticus Phillippi'
+      url: https://www.digitalaugustanrome.org/records/porticus-phillippi/
+      quote: >-
+        Inside the portico a S-facing podium
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Porticus Phillippi'
+      url: https://www.digitalaugustanrome.org/records/porticus-phillippi/
+      quote: >-
+        The Severan Marble Plan must have depicted the original layout of the portico
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Built round the temple of Hercules of the Muses by L. Marcius Philippus, Augustus's
+    stepbrother, from the spoils of Spain, for which he triumphed in 34 or 33 BCE; it is
+    usually put about 29, so it is dated between the two. Pieces of its south end were
+    found in 1890 and after, and its plan is on the Marble Plan. Tufa walls of the early
+    Republic under it may belong to an older enclosure, which is not drawn, since its
+    form is not known.
 
 - id: circus-flaminius
   kind: circus
@@ -11532,6 +12275,41 @@
   from: 221 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A large open space. No remains of stands or of a barrier have been found.
+      guessed: >-
+        Its edges, never clearly defined. Drawn about 250 m by 70 as bare earth, since
+        it was paved only under Augustus.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Circus Flaminius'
+          url: https://www.digitalaugustanrome.org/records/circus-flaminius/
+          quote: >-
+            It seems the borders were never rigorously defined; at least, no
+            archaeological remains that could be interpreted as stands or a barrier have
+            been recovered
+          supports: [known, guessed]
+        - source: digital-augustan-rome
+          locator: 'Circus Flaminius'
+          url: https://www.digitalaugustanrome.org/records/circus-flaminius/
+          quote: >-
+            In the Augustan period the Circus Flaminius was paved
+          supports: [guessed]
+    - part: court
+      known: >-
+        Markets were held here.
+      guessed: >-
+        The stalls: their look, number and places.
+      sources:
+        - source: cicero-att
+          locator: '1.14.1'
+          url: https://topostext.org/work/785
+          quote: >-
+            The meeting was in the circus Flaminius , and there was in the same place
+            that day a crowd of market people
+          supports: [known]
   sources:
     - { source: livy-per, locator: '20' }
     - { source: digital-augustan-rome, locator: 'Circus Flaminius' }
@@ -11559,12 +12337,108 @@
   confidence: probable
   review: draft
   note: >-
-    Laid out by C. Flaminius in 221 BCE: not a circus with stands but "a flat, open
-    space with no constructed banks for spectators", where assemblies met,
-    triumphs formed up and markets were held. Gatti (1960) placed it south of the
-    Porticus Octaviae, between the Theatre of Marcellus and the Tiber; Platner &
-    Ashby's site is the Theatre of Balbus. Its edges are not fixed: about 300 by 100
-    m along the porticoes' fronts.
+    Laid out by C. Flaminius in 221 BCE. Assemblies met here, triumphs formed up and
+    horses ran round turning posts at the Taurian games (Varro, De Lingua Latina 5.154).
+    Gatti (1960) placed it south of the Porticus Octaviae, between the Theatre of
+    Marcellus and the Tiber; Platner & Ashby's site is the Theatre of Balbus.
+
+- id: aedes-castoris-in-circo
+  kind: temple
+  within: roma
+  location: [12.47695, 41.8923]
+  names:
+    - { text: Aedes Castoris in Circo, lang: la, preferred: true }
+    - { text: Temple of Castor and Pollux by the Circus Flaminius, lang: en }
+  from: { earliest: 71 BCE, latest: 46 BCE }
+  to: after 27 BCE
+  prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its size, about 24 m square with its steps, from a drawing of an ancient plan of
+        the city. The platform’s height.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Castor et Pollux, Aedes (Circus Flaminius)'
+          url: https://www.digitalaugustanrome.org/records/castor-et-pollux-aedes-circus-flaminius/
+          quote: >-
+            A fragment of a pre-Severan Marble Plan discovered in Via Anicia depicts the
+            temple
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Columns in front, and more on the right and left of the porch.
+      guessed: >-
+        Four across the front, after the plan. Their height.
+      sources:
+        - source: vitruvius
+          locator: '4.8.4'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=4:chapter=8:section=4
+          quote: >-
+            the temple of Castor in the district of the Circus Flaminius
+          supports: [known]
+        - source: vitruvius
+          locator: '4.8.4'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=4:chapter=8:section=4
+          quote: >-
+            with columns added on the right and left at the flanks of the pronaos
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Castor et Pollux, Aedes (Circus Flaminius)'
+          url: https://www.digitalaugustanrome.org/records/castor-et-pollux-aedes-circus-flaminius/
+          quote: >-
+            Tetrastyle, prostyle temple along the SW side
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian.
+    - part: walls
+      guessed: >-
+        An inner room set crosswise, wider than its porch, after the plan. Its stone and
+        its door.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Castor et Pollux, Aedes (Circus Flaminius)'
+          url: https://www.digitalaugustanrome.org/records/castor-et-pollux-aedes-circus-flaminius/
+          quote: >-
+            characterized by an unusual transverse cella
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Castor et Pollux, Aedes (Circus Flaminius)'
+      url: https://www.digitalaugustanrome.org/records/castor-et-pollux-aedes-circus-flaminius/
+      quote: >-
+        Since the name of this temple is present in the … written before the Caesarian change of the calendar in 46 B.C. … Q. Caecilius
+        Metellus Pius who triumphed in Spain in 71 B.C.
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Castor et Pollux, Aedes (Circus Flaminius)'
+      url: https://www.digitalaugustanrome.org/records/castor-et-pollux-aedes-circus-flaminius/
+      quote: >-
+        Tucci moved the structure further E, under the Scuola Catalana, and rotated the
+        plan in order to have the façade parallel the opposite side of the Circus
+        Flaminius
+      supports: [location]
+    - source: vitruvius
+      locator: '4.8.4'
+      url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=4:chapter=8:section=4
+      quote: >-
+        the temple of Castor in the district of the Circus Flaminius
+      supports: [location, to]
+    - { source: albers-2015, locator: 'p. 40, Abb. 1, t' }
+  confidence: probable
+  review: draft
+  note: >-
+    Known from the calendars, from Vitruvius, who names it for its unusual plan, and
+    from a piece of an ancient marble plan of the city found in Via Anicia, which has
+    its name on it with warehouses behind. Q. Caecilius Metellus Pius probably built it
+    from his Spanish spoils after 71 BCE (Coarelli), and in any case before 46, since
+    calendars older than Caesar's list it. Where it stood is disputed: under S. Tommaso
+    ai Cenci, under the Scuola Catalana, or in Piazza delle Cinque Scole, where a porch
+    was dug up. Drawn at the second (Tucci), some tens of metres from the others.
 
 - id: saepta-iulia
   kind: portico
@@ -11630,6 +12504,19 @@
   to: after 27 BCE
   condition: under construction
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Caesar laid its foundations but did not finish it.
+      guessed: >-
+        How far the work had got by 27 BCE. Drawn as foundations, on the plan of the
+        theatre that stands.
+      sources:
+        - source: cassius-dio
+          locator: '43.49.2'
+          quote: >-
+            he laid the foundations, but did not finish it
+          supports: [known]
   sources:
     - { source: cassius-dio, locator: '43.49.2–3' }
     - { source: suetonius-iul, locator: '44.1' }
@@ -11667,11 +12554,9 @@
   confidence: certain
   review: draft
   note: >-
-    Caesar cleared the site in 44 BCE, pulling down houses and the temple of Pietas,
-    and "laid the foundations, but did not finish it" (Dio 43.49); Augustus bought
-    more ground and dedicated it in 13 or 11 BCE. So through 44–27 BCE it is a
-    building site, drawn as the foundations of the theatre's plan: a half-ring of
-    about 120 m, its stage towards the river.
+    Caesar cleared the site in 44 BCE, pulling down houses and the temple of Pietas, and
+    "laid the foundations, but did not finish it" (Dio 43.49); Augustus bought more
+    ground and dedicated it in 13 or 11 BCE.
 
 # --- aqueducts ------------------------------------------------------------------
 # The aqueducts that ran into Rome in the window. Only the Marcia's arcade stood

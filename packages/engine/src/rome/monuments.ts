@@ -21,6 +21,7 @@ import {
   reclining,
   god,
   horse,
+  matron,
   quadriga,
   rider,
   seated,
@@ -37,6 +38,7 @@ import {
   CURIA_WORKS,
   disc,
   GENERAL_WORKS,
+  lag,
   part,
   rafters,
   type Rect,
@@ -1275,8 +1277,8 @@ interface Porticus {
   h: number
   order: Order
   sides?: [boolean, boolean, boolean, boolean]
-  double?: boolean
-  paving?: 'travertine' | 'tufa' | 'marble' | 'garden'
+  double?: boolean | 'flanks'
+  paving?: 'travertine' | 'tufa' | 'marble' | 'garden' | 'earth'
   /**
    * Shops behind the porticoes on the sides named, this deep: `h` high (the
    * portico's wall, if not given).
@@ -1288,6 +1290,8 @@ interface Porticus {
   }
   /** A gateway in the middle of the front; with `gate`, a way that wide open through the wall behind it. */
   propylon?: { w: number; columns: number; gate?: number }
+  /** A plain way through the middle of its front, `w` wide, with steps up to it from ground `fall` lower. */
+  gate?: { w: number; fall: number }
   /** Where along its right side a building stands against the wall, with no portico. */
   gap?: [number, number]
   /** Whether it stands on a terrace, over a retaining wall of squared tufa. */
@@ -1316,6 +1320,26 @@ interface Porticus {
    * faces: how deep, how far apart the piers stand and how wide each is.
    */
   gallery?: { depth: number; bay: number; pier: number }
+  /** Its front a colonnade facing out, not in (`outwardFront`). */
+  outward?: Outward
+  /** Shallow niches along the outside of its flanks, between broad piers. */
+  niches?: boolean
+  /** A troop of bronze horsemen on one base in its court, facing its back. */
+  horsemen?: { at: Pt; rows: number[]; h: number }
+}
+
+/**
+ * The front of a porticus that looks onto the square outside it: a colonnade one aisle
+ * deep on a base of squared tufa, moulded at its foot and top, since the court lies
+ * `fall` higher than the square; a flight `flight` wide up to it; and behind it the
+ * court's wall, with doorways through it at `doors`, across from its middle.
+ */
+interface Outward {
+  depth: number
+  fall: number
+  flight: number
+  doors: number[]
+  spacing: number
 }
 
 /**
@@ -1481,7 +1505,15 @@ const galleryOf = (
  * from the court's front, on a pedestal `base` high, or a column where that is `column`.
  */
 interface Standing {
-  what: 'jupiter' | 'hercules' | 'apollo' | 'resting' | 'togatus' | 'rider' | 'trophy'
+  what:
+    | 'jupiter'
+    | 'hercules'
+    | 'apollo'
+    | 'resting'
+    | 'matron'
+    | 'togatus'
+    | 'rider'
+    | 'trophy'
   at: Pt
   h: number
   turn?: number
@@ -1501,6 +1533,7 @@ const standing = (F: Frame, s: Standing, z0: number, stone: THREE.Color) => {
     apollo: [0.24, 0.17],
     togatus: [0.2, 0.2],
     resting: [0.28, 0.42],
+    matron: [0.24, 0.34],
     trophy: [0.62, 0.24],
     rider: [0.32, 0.85],
   }[s.what].map((k) => k * h)
@@ -1516,6 +1549,7 @@ const standing = (F: Frame, s: Standing, z0: number, stone: THREE.Color) => {
   if (s.what === 'togatus') togatus(S, 0, 0, base, h, col)
   else if (s.what === 'rider') rider(S, base, h, col)
   else if (s.what === 'trophy') trophy(S, 0, 0, base, h, col)
+  else if (s.what === 'matron') matron(S, 0, -h * 0.06, base, h, col)
   else if (s.what === 'resting') seated(S, 0, -h * 0.05, base, h, col, 'hercules')
   else god(S, 0, 0, base, h, col, s.what)
 }
@@ -1566,7 +1600,138 @@ const climb = (F: Frame, d: Porticus, w: number, l: number, face: THREE.Color) =
   F.box(u2 - t, u2, v0 + 2.2, v1 + 0.1, top, top + p, face)
 }
 
-const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) => {
+/** The colonnade along a porticus's front that faces the square outside (`Porticus.outward`). */
+const outwardFront = (
+  F: Frame,
+  d: Porticus,
+  o: Outward,
+  w: number,
+  l: number,
+  face: THREE.Color,
+  shade: THREE.Color,
+) => {
+  const [v0, v1] = [l / 2 - o.depth, l / 2]
+  const half = w / 2 + 0.9
+  const floor = 0.4
+  // The base: its footing course, its die of squared tufa, its crown.
+  const T = PART.tufa
+  F.box(-half - 0.3, half + 0.3, v0, v1 + 0.3, -F.deep, -o.fall + 0.45, T)
+  F.box(-half, half, v0, v1, -o.fall + 0.45, floor - 0.35, T)
+  F.box(-half - 0.25, half + 0.25, v0, v1 + 0.25, floor - 0.35, floor, face)
+  const run = Frame.flight(o.fall + floor)
+  F.steps(-o.flight / 2, o.flight / 2, v1, v1 + run, -o.fall, floor, '+v', face)
+  for (const s of [-1, 1]) {
+    const u = s * (o.flight / 2 + 0.45)
+    F.box(u - 0.45, u + 0.45, v1, v1 + run, -F.deep, floor - 0.35, T)
+    F.box(u - 0.55, u + 0.55, v1, v1 + run + 0.1, floor - 0.35, floor, face)
+  }
+  // The court's wall, open at its doorways, and the ends of the aisle.
+  const { h, order } = d
+  const D = Frame.diameter(h, order)
+  const E = porticoEaves(h)
+  const top = floor + h
+  const [dw, dh] = [3, 5]
+  let from = -half
+  for (const u of [...o.doors].sort((a, b) => a - b)) {
+    F.box(from, u - dw / 2, v0 - 0.9, v0, 0, top + E, shade)
+    F.box(u - dw / 2, u + dw / 2, v0 - 0.9, v0, floor + dh, top + E, shade, shade, true)
+    F.box(
+      u - dw / 2 - 0.35,
+      u + dw / 2 + 0.35,
+      v0,
+      v0 + 0.12,
+      floor + dh,
+      floor + dh + 0.5,
+      face,
+    )
+    for (const s of [-1, 1]) {
+      const c = u + s * (dw / 2 + 0.17)
+      F.box(c - 0.17, c + 0.17, v0, v0 + 0.12, floor, floor + dh, face)
+    }
+    from = u + dw / 2
+  }
+  F.box(from, half, v0 - 0.9, v0, 0, top + E, shade)
+  // The columns, with a bay in the middle, between piers at the corners.
+  const cv = v1 - D * 0.95
+  const span = 2 * half - D * 1.7
+  let n = Math.round(span / o.spacing)
+  if (n % 2 === 0) n++
+  for (let k = 0; k <= n; k++) {
+    const u = -span / 2 + (span * k) / n
+    if (k === 0 || k === n) {
+      F.box(u - D * 0.55, u + D * 0.55, cv - D * 0.55, cv + D * 0.55, floor, top, face)
+    } else F.column(u, cv, D, floor, h, order, face)
+  }
+  for (const s of [-1, 1]) {
+    const u = s * (half - 0.35)
+    F.box(u - 0.35, u + 0.35, v0, cv, floor, top, shade)
+  }
+  const z = F.entablature(-half, half, v0 - 0.5, cv + D * 0.6, top, E, face, 0.2)
+  F.roof(-half - 0.3, half + 0.3, v0 - 1.1, cv + D * 0.6 + 0.4, z, {
+    along: 'u',
+    tiles: C.roofTemple,
+    gable: shade,
+    pitch: 0.36,
+    seed: 0.4,
+    acroteria: false,
+  })
+}
+
+/** Shallow niches down a porticus's flanks outside (`Porticus.niches`): the piers and bands that frame them. */
+const flankNiches = (
+  F: Frame,
+  w: number,
+  v0: number,
+  v1: number,
+  top: number,
+  col: THREE.Color,
+) => {
+  for (const s of [-1, 1]) {
+    const S = F.sub(s * (w / 2 + 0.9), (v0 + v1) / 2, (-s * Math.PI) / 2 + Math.PI)
+    const half = (v1 - v0) / 2
+    const n = Math.round((v1 - v0) / 7)
+    S.box(-half, half, 0, 0.35, -S.deep, 1.4, col)
+    S.box(-half, half, 0, 0.35, top * 0.62, top - 0.2, col)
+    for (let k = 0; k <= n; k++) {
+      const u = -half + 1 + ((2 * half - 2) * k) / n
+      S.box(u - 1, u + 1, 0, 0.35, 1.4, top * 0.62, col)
+    }
+  }
+}
+
+/** The troop of horsemen in a porticus's court (`Porticus.horsemen`), its leader before them. */
+const troop = (F: Frame, t: NonNullable<Porticus['horsemen']>, stone: THREE.Color) => {
+  const S = F.sub(t.at[0], t.at[1], Math.PI)
+  const [across, deep] = [t.h * 1.6, t.h * 2.2]
+  const wide = Math.max(...t.rows) * across
+  const long = t.rows.length * deep
+  S.box(-wide / 2 - 0.4, wide / 2 + 0.4, -long / 2 - 0.4, long / 2 + 0.4, -0.4, 0.45, stone)
+  S.box(-wide / 2, wide / 2, -long / 2, long / 2, 0.45, 0.7, stone)
+  t.rows.forEach((n, i) => {
+    for (let k = 0; k < n; k++) {
+      const u = (k - (n - 1) / 2) * across
+      // Each a little out of line, as men riding are.
+      const v = long / 2 - deep * (i + 0.5) + (lag(i * 7 + k) - 0.5) * 0.5
+      const Q = S.sub(u, v, (lag(i * 5 + k * 3) - 0.5) * 0.24)
+      const lead = i === 0
+      rider(
+        Q,
+        0.7,
+        lead ? t.h * 1.12 : t.h,
+        PART.bronze,
+        lead || (i + k) % 2 ? 'pacing' : 'standing',
+        !lead,
+      )
+    }
+  })
+}
+
+const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade) => {
+  // A front that faces out stands before the court, whose other sides run back from it.
+  const o = d.outward
+  if (o) outwardFront(F0, d, o, w, l0, face, shade)
+  const F = o ? F0.sub(0, -o.depth / 2) : F0
+  const l = o ? l0 - o.depth : l0
   // While it is being built (works.ts `PORTICUS_WORKS`): the colonnades' floors, then
   // the enclosure walls, the columns and entablature, the lean-to roofs, and the
   // court paved last; the shops rise with the walls, the gateway with the columns.
@@ -1579,7 +1744,9 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
         ? C.tufa
         : d.paving === 'marble'
           ? face
-          : C.travertine
+          : d.paving === 'earth'
+            ? TRODDEN
+            : C.travertine
   quadriporticus(F, w, l, {
     depth: d.depth,
     h: d.h,
@@ -1587,11 +1754,13 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
     face,
     shade,
     court,
-    sides: d.sides,
+    sides: o
+      ? [false, d.sides?.[1] ?? true, d.sides?.[2] ?? true, d.sides?.[3] ?? true]
+      : d.sides,
     double: d.double,
     seed: 0.4,
     gap: d.gap,
-    gate: d.propylon?.gate,
+    gate: d.propylon?.gate ?? d.gate?.w,
     raised: d.raised,
     door: d.door,
     flush: d.flush,
@@ -1661,6 +1830,35 @@ const porticus: Build<Design & Porticus & Building> = (F, d, w, l, face, shade) 
     })
   }
   if (d.ramp) climb(F, d, w, l, face)
+  if (d.gate) {
+    const { w: g, fall } = d.gate
+    stage(P.facing)
+    const v = l / 2 + 0.9
+    F.steps(-g / 2 - 1, g / 2 + 1, v, v + Frame.flight(fall), -fall, 0.25, '+v', face)
+  }
+  // Where no portico stands along its back, the court's wall alone.
+  if (o && d.sides?.[2] === false) {
+    F.box(
+      -w / 2 - 0.9,
+      w / 2 + 0.9,
+      -l / 2 - 0.9,
+      -l / 2,
+      -F.deep,
+      porticoWall(d.h, d.depth) - 0.14,
+      shade,
+    )
+    F.box(
+      -w / 2 - 1,
+      w / 2 + 1,
+      -l / 2 - 1,
+      -l / 2 + 0.1,
+      porticoWall(d.h, d.depth) - 0.14,
+      porticoWall(d.h, d.depth) + 0.1,
+      face,
+    )
+  }
+  if (d.niches) flankNiches(F, w, -l / 2, l / 2, porticoWall(d.h, d.depth), shade)
+  if (d.horsemen) troop(F, d.horsemen, C.travertine)
   for (const s of d.statues ?? []) standing(F, s, 0.25, face)
   if (d.gallery) {
     stage(P.upper)
@@ -4344,18 +4542,213 @@ const prison: Build<Design & { h: number }> = (F, d, w, l) => {
 
 const TRODDEN = new THREE.Color('#BCAB88')
 
-/** An open square, levelled and kept clear of houses (the Circus Flaminius). */
-const square: Build<Design & { paving?: 'earth' | 'tufa' | 'travertine' }> = (
-  F,
-  d,
-  w,
-  l,
-) => {
-  // Trodden earth as the walled city's ground is (rome/shading.ts `EARTH`).
-  const col =
-    d.paving === 'tufa' ? C.tufa : d.paving === 'travertine' ? C.travertine : TRODDEN
+/**
+ * An open square, levelled and kept clear of houses. One of trodden earth is the ground
+ * itself, painted as the walled city's is (rome/shading.ts `EARTH`); a paved one is a
+ * floor laid on it. On its market days (`booths`) stalls stand in rows along its left
+ * side: so many in each row, `at` across, from `from` along.
+ */
+const square: Build<
+  Design & {
+    paving?: 'earth' | 'tufa' | 'travertine'
+    booths?: { at: number; from: number; n: number }[]
+  }
+> = (F, d, w, l) => {
   // Down to the ground below it, where that falls away under its edge.
-  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.12, col)
+  if (d.paving === 'tufa' || d.paving === 'travertine')
+    F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.12, C[d.paving])
+  d.booths?.forEach((row, r) => {
+    for (let k = 0; k < row.n; k++) {
+      const j = r * 17 + k
+      // Pitched by hand: no two quite in line, and gaps where nobody came.
+      if (lag(j * 3 + 1) < 0.24) continue
+      booth(
+        F.sub(
+          row.at + (lag(j) - 0.5) * 3.2,
+          row.from + k * 5.2 + (lag(j + 40) - 0.5) * 1.8,
+          (lag(j + 9) - 0.5) * 0.7 + (r % 2 ? Math.PI / 2 : -Math.PI / 2),
+        ),
+        j,
+      )
+    }
+  })
+}
+
+/** The cloths of market stalls: undyed linen, and wool in madder, ochre and weld. */
+const CLOTHS = ['#D9CDB2', '#C9B48C', '#B4785A', '#D9CDB2', '#C2A15E'].map(
+  (c) => new THREE.Color(c),
+)
+
+/** A market stall: a cloth on four poles over a trestle, with baskets by it; its counter towards +v. */
+const booth = (F: Frame, j: number) => {
+  const cloth = CLOTHS[Math.floor(lag(j + 5) * CLOTHS.length) % CLOTHS.length]
+  const [a, b] = [1.5 + lag(j + 2) * 0.4, 1.1]
+  const [hi, lo] = [2.7, 2.1]
+  for (const u of [-a, a]) {
+    F.box(u - 0.05, u + 0.05, b - 0.05, b + 0.05, -0.3, hi, PART.wood)
+    F.box(u - 0.05, u + 0.05, -b - 0.05, -b + 0.05, -0.3, lo, PART.wood)
+  }
+  const n = 4
+  const sag = (k: number) => -0.22 * Math.sin((Math.PI * k) / n)
+  for (let k = 0; k < n; k++) {
+    const [u0, u1] = [
+      -a - 0.1 + ((2 * a + 0.2) * k) / n,
+      -a - 0.1 + ((2 * a + 0.2) * (k + 1)) / n,
+    ]
+    const quad: [number, number, number][] = [
+      [u0, b + 0.35, hi + sag(k)],
+      [u1, b + 0.35, hi + sag(k + 1)],
+      [u1, -b - 0.1, lo + sag(k + 1)],
+      [u0, -b - 0.1, lo + sag(k)],
+    ]
+    F.quad(quad[0], quad[1], quad[2], quad[3], cloth)
+    F.quad(quad[3], quad[2], quad[1], quad[0], cloth)
+  }
+  F.box(-a + 0.2, a - 0.2, b - 0.75, b - 0.1, 0.72, 0.8, PART.timber)
+  for (const u of [-a + 0.45, a - 0.45])
+    F.box(u - 0.06, u + 0.06, b - 0.65, b - 0.2, -0.3, 0.72, PART.timber)
+  for (let k = 0; k < 3; k++) {
+    const u = -a + 0.6 + lag(j + k * 7) * (2 * a - 1.2)
+    const r = 0.2 + lag(j + k) * 0.12
+    if (k) F.drum(u, b + 0.25, r * 0.8, r, -0.1, 0.4, 8, PART.wood)
+    else F.drum(u, b - 0.42, r * 0.7, r * 0.9, 0.8, 1.02, 8, PART.wood)
+  }
+}
+
+/**
+ * The sanctuary of Hercules of the Muses, after the Marble Plan: a round temple with no
+ * columns, `r` in radius, at the back of a long podium; before it two walls that zigzag
+ * in and out, making niches on both faces, with a passage between them and a round
+ * altar in it; a short flight up from the passage; and a half-round bite out of the
+ * podium's back. The nine Muses stand on bases in a row behind.
+ */
+interface Musarum {
+  /** The podium's height, the temple's radius, its wall's height, and the altar's and the bite's radii. */
+  podium: number
+  r: number
+  h: number
+  altar: number
+  bite: number
+  /** The height of the statues of the Muses, and how far apart they stand. */
+  muses?: { h: number; every: number }
+}
+
+const musarum: Build<Design & Musarum> = (F, d, w, l, face, shade) => {
+  const P = d.podium
+  const deep = -F.deep
+  const T = PART.tufaGrey
+  const seg = l / 13
+  const [out, back] = [w / 2, w / 2 - 1.7]
+  const thick = 3.8
+  // Along each side seven parts stand out and six in, from the front; the first seven
+  // of the thirteen are the walls of the passage, the rest the podium's own body.
+  const wings = 7
+  const cap = (u0: number, u1: number, v0: number, v1: number) => {
+    F.box(u0, u1, v0, v1, deep, P - 0.25, T)
+    F.box(u0 - 0.12, u1 + 0.12, v0 - 0.12, v1 + 0.12, P - 0.25, P, face)
+  }
+  for (let k = 0; k < 13; k++) {
+    const v1 = l / 2 - seg * k
+    const v0 = v1 - seg
+    const e = k % 2 ? back : out
+    if (k < wings) {
+      cap(e - thick, e, v0, v1)
+      cap(-e, -e + thick, v0, v1)
+    } else if (k < 11) cap(-e, e, v0, v1)
+    else {
+      // Either side of the bite in its back, whose curve the last two parts end on.
+      cap(back - 0.6, e, v0, v1)
+      cap(-e, -back + 0.6, v0, v1)
+    }
+  }
+  const [vb, vc] = [-l / 2, -l / 2 + seg * 2]
+  const R = d.bite
+  const N = 10
+  const edge = back - 0.6
+  for (let k = 0; k < N; k++) {
+    const at = (j: number) => {
+      const a = (Math.PI * j) / N
+      return [Math.cos(a) * R, vb + Math.sin(a) * R] as Pt
+    }
+    const [p, q] = [at(k), at(k + 1)]
+    F.quad([p[0], p[1], deep], [q[0], q[1], deep], [q[0], q[1], P], [p[0], p[1], P], T)
+    // The podium's top from the curve out to the body before it.
+    F.quad([p[0], p[1], P], [q[0], q[1], P], [q[0], vc, P], [p[0], vc, P], face)
+  }
+  for (const s of [-1, 1]) {
+    const [a, b] = s < 0 ? [-edge, -R] : [R, edge]
+    F.quad([a, vb, P], [b, vb, P], [b, vc, P], [a, vc, P], face)
+    F.quad([b, vb, deep], [a, vb, deep], [a, vb, P], [b, vb, P], T)
+  }
+  // The passage between the walls, its altar, and the flight up to the temple.
+  const vs = l / 2 - seg * wings
+  F.box(-back + thick, back - thick, vs, l / 2, deep, 0.12, C.tufa)
+  F.steps(-1.9, 1.9, vs, vs + Frame.flight(P), 0.12, P, '+v', face)
+  const va = l / 2 - 20.3
+  const A = d.altar
+  F.drum(0, va, A + 0.25, A + 0.25, 0.1, 0.4, 24, face)
+  F.drum(0, va, A, A, 0.4, 1.15, 24, face)
+  F.drum(0, va, A + 0.18, A + 0.18, 1.15, 1.35, 24, face)
+  // The round temple: a plain wall on a low plinth, a cornice, and a cone of tiles.
+  const cv = l / 2 - 35.9
+  const S = F.sub(0, cv, 0, P)
+  const { r, h } = d
+  S.drum(0, 0, r + 0.2, r + 0.2, -0.3, 0.45, 40, face)
+  S.drum(0, 0, r, r, 0.45, h, 40, shade)
+  S.ring(0, 0, r - 0.4, r + 0.25, h - 0.9, h - 0.45, 40, face)
+  S.ring(0, 0, r - 0.4, r + 0.55, h - 0.45, h, 40, face)
+  const look = F.b.look
+  F.b.look = SKIN.roof * 10 + 0.45 * 0.9
+  const [eave, apex] = [r + 0.75, h + r * 0.45]
+  const run = Math.hypot(eave, apex - h)
+  for (let k = 0; k < 40; k++) {
+    const on = (j: number, q: number, z: number, down: number) => {
+      const a = (j / 40) * Math.PI * 2
+      return [Math.cos(a) * q, Math.sin(a) * q, z, a * eave, down, run]
+    }
+    S.skinQuad(
+      on(k, eave, h, run),
+      on(k + 1, eave, h, run),
+      on(k + 1, 0.3, apex, 0),
+      on(k, 0.3, apex, 0),
+      C.roofTemple,
+    )
+  }
+  F.b.look = look
+  S.drum(0, 0, 0.45, 0.3, apex - 0.15, apex + 0.5, 10, face)
+  // Its porch: two short walls and a gable before the door, with no columns.
+  const [pw, pd] = [3.8, r + 1.8]
+  const ph = h * 0.72
+  for (const s of [-1, 1]) {
+    const u = s * (pw - 0.4)
+    S.box(u - 0.4, u + 0.4, r * 0.6, pd, 0, ph, shade)
+    S.box(u - 0.5, u + 0.5, pd - 0.9, pd + 0.1, ph - 0.5, ph, face)
+  }
+  S.box(-pw, pw, r * 0.6, pd, -0.2, 0.04, face)
+  const zt = S.entablature(-pw, pw, r * 0.5, pd, ph, 0.8, face, 0.2)
+  S.roof(-pw - 0.3, pw + 0.3, r * 0.4, pd + 0.3, zt, {
+    along: 'v',
+    tiles: C.roofTemple,
+    gable: face,
+  })
+  S.box(-1.7, 1.7, r - 0.3, r + 0.12, 0, ph * 0.86, face)
+  S.quad(
+    [-1.3, r + 0.15, 0],
+    [1.3, r + 0.15, 0],
+    [1.3, r + 0.15, ph * 0.78],
+    [-1.3, r + 0.15, ph * 0.78],
+    PART.door,
+  )
+  if (!d.muses) return
+  const { h: mh, every } = d.muses
+  const held = ['plain', 'sceptre', 'plain', 'wreath', 'plain'] as const
+  for (let k = 0; k < 9; k++) {
+    const M = F.sub((k - 4) * every, -l / 2 - 3.4, Math.PI)
+    M.box(-0.75, 0.75, -0.75, 0.75, -0.5, 0.3, face)
+    M.box(-0.6, 0.6, -0.6, 0.6, 0.3, 1.15, face)
+    M.box(-0.7, 0.7, -0.7, 0.7, 1.15, 1.35, face)
+    draped(M.sub(0, 0, (lag(k) - 0.5) * 0.3), 0, 0, 1.35, mh, PART.bronze, held[k % 5])
+  }
 }
 
 /**
@@ -4867,6 +5260,7 @@ const bull: Build<Design & { h: number }> = (F, d, w, l) => {
 
 const BUILD: Record<string, Build<never>> = {
   square,
+  musarum,
   comitium,
   island,
   quay,

@@ -1569,6 +1569,43 @@
     Summarises the Siena excavations of 1996–98 at the temple of Via delle Botteghe
     Oscure, with its size and phases. Cited by its pages.
 
+- id: ciancio-rossetto-2022
+  kind: modern
+  citation: >-
+    P. Ciancio Rossetto, "Il portico d'Ottavia all'inizio del III secolo. Dall'analisi
+    archeologica e architettonica nuovi elementi per la ricostruzione tridimensionale",
+    in Topographie et urbanisme de la Rome antique (Presses universitaires de Caen, 2022)
+  url: https://books.openedition.org/puc/29024
+  usedBy: pipeline/src/rome/designs/campus.ts
+  note: >-
+    The excavator of the Porticus Octaviae on its remains, with what is left of the
+    Porticus Metelli under it. Its figure 14, a plan to scale of the Severan building and
+    its two temples, is measured for the model; none of its drawing is copied. Cited by
+    its numbered paragraphs and notes.
+
+- id: albers-2015
+  kind: modern
+  citation: >-
+    J. Albers, "Zur Rekonstruktion des Heiligtums für Hercules Musarum am flaminischen
+    Circus in Rom", Kölner und Bonner Archaeologica 5 (2015), 39–62
+  url: https://www.iak.uni-bonn.de/de/institut/abteilungen/klassische-archaeologie/klassische-archaeologie-akm/forschungen-medien/kuba-medien/beitraege-kuba-5-2015/kuba_2015_albers.pdf
+  usedBy: pipeline/src/rome/designs/campus.ts
+  note: >-
+    The temple of Hercules of the Muses and the portico of Philippus on the Marble Plan
+    and in their remains. Its plan of the whole area (p. 40, Abb. 1), the Marble Plan's
+    fragments and the remains on today's streets, is measured to place the buildings
+    round the Circus Flaminius; none of its drawing is copied.
+
+- id: bianchini-2010
+  kind: modern
+  citation: >-
+    M. Bianchini, "Le sostruzioni del tempio di Apollo Sosiano e del portico adiacente",
+    Mélanges de l'École française de Rome, Antiquité 122.2 (2010), 525–548
+  url: https://journals.openedition.org/mefra/313
+  note: >-
+    The building site of the temples of Apollo and Bellona and the theatre, and the order
+    they went up in. Cited by its numbered paragraphs and notes.
+
 - id: vitti-2010
   kind: modern
   citation: >-

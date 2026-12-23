@@ -975,6 +975,11 @@ export interface Temple {
   /** Its columns' lower diameter, where it is known; otherwise by their height and order. */
   diameter?: number
   podium: number
+  /**
+   * Steps on all four sides, this high in all, standing out round its footprint: under
+   * its podium, or with a `podium` of 0 all it stands on (a Greek temple's).
+   */
+  crepis?: number
   /** front: a flight across the front; lateral: flights either side of a front platform; none. */
   stairs: 'front' | 'lateral' | 'none'
   /** How much of the front the flight takes (the Temple of Saturn's was a third). */
@@ -1064,6 +1069,23 @@ export function temple(
     F.box(du - tw / 2, du + tw / 2, dv - tl / 2, dv + tl / 2, deep, th, C.tufa)
     F = F.sub(0, 0, 0, th)
   }
+  if (t.crepis) {
+    const n = Math.max(2, Math.round(t.crepis / 0.25))
+    for (let k = 0; k < n; k++) {
+      const o = (n - k) * TREAD_M
+      const z = (t.crepis * (k + 1)) / n
+      F.box(
+        -w / 2 - o,
+        w / 2 + o,
+        -l / 2 - o,
+        l / 2 + o,
+        k ? z - t.crepis / n : deep,
+        z,
+        face,
+      )
+    }
+    F = F.sub(0, 0, 0, t.crepis)
+  }
   const P = t.podium
   const H = t.column
   const D = Math.min(t.diameter ?? Frame.diameter(H, t.order), w / (t.front * 1.9))
@@ -1081,6 +1103,7 @@ export function temple(
   const face0 = face
   let core = false
   const podium = (v0: number, v1: number, h: number, flush: boolean) => {
+    if (h <= 0) return
     if (core) {
       F.box(-w / 2, w / 2, v0, v1, deep, h, SITE_COLOURS.core)
       stage(S.base, [0, P], S.base[1])
@@ -1865,7 +1888,8 @@ export function quadriporticus(
     shade: THREE.Color
     court?: THREE.Color | null
     sides?: [boolean, boolean, boolean, boolean]
-    double?: boolean
+    /** Two aisles deep, a row of columns down the middle: every side, or its flanks alone. */
+    double?: boolean | 'flanks'
     wall?: number
     spacing?: number
     seed?: number
@@ -1960,7 +1984,8 @@ export function quadriporticus(
     S.box(a, b, 0, depth, -0.2, 0.4, face)
     const E = porticoEaves(h)
     at('colonnade', i, 0.4, h + 0.4 + E)
-    const rows = opts.double ? [depth * 0.45, depth - D] : [depth - D]
+    const twofold = opts.double === 'flanks' ? i % 2 === 1 : opts.double
+    const rows = twofold ? [depth * 0.45, depth - D] : [depth - D]
     const ua = a + (inA ? depth - D : D)
     const ub = b - (inB ? depth - D : D)
     for (const vv of rows) {

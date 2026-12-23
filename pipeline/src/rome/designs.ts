@@ -40,6 +40,11 @@ interface Placing {
    */
   level?: 'low' | 'mean' | 'top' | number
   /**
+   * Its site was built out over falling ground as a ledge (as `level: 'top'` is), at
+   * another level: outside its walls the ground keeps its own height.
+   */
+  ledge?: boolean
+  /**
    * How far beyond its walk the ground eases back, metres, where that is longer than
    * usual (model.ts `SITE`). There is one ground for every year, so a big site begun
    * inside the window on a nearly level plain would otherwise print its outline on the
@@ -112,6 +117,8 @@ export interface TempleDesign {
   /** Its columns' lower diameter, metres, where it is known. */
   diameter?: number
   podium: number
+  /** Steps on all four sides outside its footprint, this high in all. */
+  crepis?: number
   stairs: 'front' | 'lateral' | 'none'
   platform?: number
   platformH?: number
@@ -190,6 +197,7 @@ export interface OtherDesign {
     | 'hut'
     | 'enclosure'
     | 'square'
+    | 'musarum'
     | 'comitium'
     | 'quay'
     | 'horrea'
