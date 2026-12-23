@@ -1538,8 +1538,9 @@
         - source: appian
           locator: Mithr. 51
           quote: >-
-            Cinna
-          supports: [faction]
+            Cinna sent Flaccus … a man of senatorial rank named Fimbria , who was
+            skilled in military affairs, accompanied him as a volunteer
+          supports: [people, faction]
     - people: [sulla]
       faction: sullans
       role: commander
