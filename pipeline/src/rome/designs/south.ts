@@ -77,6 +77,10 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     piers: [8],
     rise: 0.36,
     flood: 5,
+    dressed: true,
+    herms: true,
+    pilasters: true,
+    text: true,
     why: '"62 metres long", its two arches "24.25 and 24.50 metres wide" (P&A, Pons Fabricius, p. 400), 5.5 m wide (DAR), slightly flattened, a small flood arch through the central pier, of concrete and squared Gabine stone and tufa faced with travertine (Sovrintendenza). Built by L. Fabricius in 62 BCE and standing as built through the window; restored in 21 BCE.',
   },
   'pons-cestius': {
@@ -88,6 +92,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     // Its arch's rise is not recorded: a judgement, a shallow segment like the
     // bridge's surviving form, not a sourced figure.
     rise: 0.3,
+    dressed: true,
     guessed: true,
     why: 'Its Republican form is not known; the late bridge on its line was "48 metres long and 8.20 wide, with one central arch, 23.65 metres in span, and a small arch on each side, 5.80 metres wide", and "the general appearance and form of the two bridges were doubtless about the same" (P&A, Pons Cestius, p. 400).',
   },

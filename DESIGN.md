@@ -774,8 +774,8 @@ What is known and what is generated are kept apart in the data too:
     - **The Forum Boarium** lies at about 12 m, between two published levels (floods
       had raised it to 9 by the mid-Republic; the twin temples' platform stood at 13:
       Brock, Motta and Terrenato 2021), where the modern terrain stands 19–27 m. The
-      model's water stands at 9 m and the ancient river's lay lower, so what is kept
-      is how the parts stood to each other: Portunus's precinct below the market, the
+      model's water stands at about 10 m and the ancient river's lay lower, so what is
+      kept is how the parts stood to each other: Portunus's precinct below the market, the
       round temple by the Tiber on a platform 2–3 m above it. Its river front is the
       tufa embankment Lanciani recorded, with the river's outline filled out to it
       where today's bank cuts in (`BANKED`, plate.ts). The second round temple, the
@@ -798,8 +798,8 @@ What is known and what is generated are kept apart in the data too:
       The Villa Publica is built from Capito's coin.
     - **The river port** takes its heights over the water from Gatti's section
       (Bernardo 2014, fig. 8), since the modern terrain there stands 5–10 m too high.
-      A quay with a `landing` has the river's bed laid before its wall (model.ts), so
-      its ledge and boats stand in the water. The Porticus Aemilia's vaults are bare
+      A quay with a `landing` has the ground before its wall laid at the water
+      (model.ts), so its ledge and boats stand in the river. The Porticus Aemilia's vaults are bare
       and step down to the river, as Gatti and Rodriguez Almeida reconstruct them. The
       imperial quay, its ramps and Monte Testaccio are later and are not drawn.
     - **Ground kept beside a building** (`kept`): no generated house stands on it or
@@ -810,6 +810,14 @@ What is known and what is generated are kept apart in the data too:
       the bridges, the island and the open squares. The plate is the same in every
       year, so this is done for the buildings that stood throughout; one that came or
       went covers the street itself while it stands.
+  - **The Tiber is one level surface.** It is painted on the ground, so the ground under
+    it is laid flat at the water's height, 3 m under the river the surface model
+    records, and the banks rise from a narrow strand past its edge (`STRAND_M`,
+    model.ts): a bank beginning at the shore would carry the water up its side, since
+    the terrain's cells are about 7 m. Bridges, quays and the island all take their
+    heights from it. Close in it has its own colour (`riverWater`, shading.ts), green
+    over the channel and tawny by the banks, as Horace's "yellow Tiber" was; farther
+    out it is the map's river blue.
   - **Bridges are built as their sources give them, and the river fitted to
     them** (bridges.ts). The plan's river is OpenStreetMap's, the Tiber inside
     its 1870s–1900s embankment walls, so a bridge scaled to it would be the wrong
@@ -822,6 +830,12 @@ What is known and what is generated are kept apart in the data too:
     houses off, runs the length of its approaches. The Cestius' arch rises 0.3 of
     its span, like the bridge's surviving form: its rise is not recorded, so this
     is a judgement.
+    The Pons Fabricius has what its remains and P&A give it: travertine facing with
+    grey stone under the arches, pilasters by the flood arch, the builder's name over
+    the arches, and a parapet of bronze rails between posts with four-faced heads. The
+    Cestius is faced the same but has a plain parapet. The Sublicius is carpentry
+    (`timberBridge`): paired, sloping piles as in Caesar's Rhine bridge, the one timber
+    bridge its builder describes, on low stone footings.
     Where no road reaches a bridge's end on open ground, a way is worn over the
     grass to the nearest: that one led there is certain, its line is not, so it is
     drawn as worn ground and not as a road.

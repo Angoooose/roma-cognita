@@ -123,6 +123,20 @@ const STONE_OF: Record<
   string,
   { from: number; stone: 'stucco' | 'marble' | 'travertine'; why: string }[]
 > = {
+  'pons-fabricius': [
+    {
+      from: -100000,
+      stone: 'travertine',
+      why: '"built of tufa and peperino faced with travertine" (Pons Fabricius, p. 400)',
+    },
+  ],
+  'pons-cestius': [
+    {
+      from: -100000,
+      stone: 'travertine',
+      why: 'as the Fabricius: "the general appearance and form of the two bridges were doubtless about the same" (Pons Cestius, p. 400)',
+    },
+  ],
   'aedes-saturni': [
     {
       from: -41,
@@ -996,10 +1010,21 @@ const ISLE_TOP_M = 5
 const ISLE_BANK_M = 16
 /** How far in from its shore that bank starts: behind the embankment's face. */
 const ISLE_BANK_FROM_M = 4
-/** How far under the water's level the river's bed is laid, which the river is painted on. */
-const BED_M = 3
-/** The river round the Tiber Island, level, metres against the water's level. */
-const ISLE_RIVER_M = -1
+/**
+ * How far the river stands under the water the surface model records, metres: the
+ * ancient river lay lower, and the quays' levels over it (designs/south.ts) are met here.
+ */
+const RIVER_LOW_M = 3
+/**
+ * The river's strand, metres from its shore: level with the water to the first, and up
+ * to the ground behind by the second. The terrain's cells are about 7 m, and a bank
+ * that began at the shore would lift the river's edge up its side. Its end has to lie
+ * within the reach of the river's distance field (`RIVER_CLAMP_M`, plate.ts): past that
+ * every texel reads alike, and all of Rome would be taken for bank (`bakeModel` checks).
+ */
+const STRAND_M = [5, 14] as const
+/** How steeply a bank may rise from it at most, metres a metre. */
+const BANK_STEEP = 0.9
 /**
  * The made ground under a bridge's ramps and approaches, metres: its shoulder either
  * side of the deck, how far it eases back into the land, and how far under the paving.
@@ -1030,25 +1055,30 @@ export function bakeModel(m: ModelInput) {
   }
 
   // --- the ground -------------------------------------------------------------------
-  // The water surface is the river's lowest tenth under the surface model, which
-  // records the water itself, within the plan (the river falls on beyond it); the bed
-  // is laid 3 m below it so the terrain never shows through, with a light blur so the
-  // banks are not cliffs.
+  // The river is painted on the ground, so its ground is laid level at the water's
+  // surface: RIVER_LOW_M under the lowest tenth of what the surface model, which
+  // records the water itself, gives it within the plan (the river falls on beyond it).
+  // The banks rise from a narrow strand (`STRAND_M`), lightly blurred so they are not
+  // cliffs.
+  const reaches = m.water.reduce((a, b) => Math.max(a, b), 0)
+  if (reaches <= STRAND_M[1])
+    throw new Error(`the river's distances reach ${reaches} m, short of its strand's end`)
   const onRiver: number[] = []
   for (let i = 0; i < m.water.length; i++)
     if (m.water[i] < -4 && m.reach[i] < m.reachM) onRiver.push(m.raw[i])
   onRiver.sort((a, b) => a - b)
-  const waterLevel = onRiver[Math.floor(onRiver.length * 0.1)] ?? 8
+  const waterLevel = (onRiver[Math.floor(onRiver.length * 0.1)] ?? 8) - RIVER_LOW_M
   const cut = new Float32Array(m.smooth)
   for (let i = 0; i < cut.length; i++) {
-    const t = Math.min(1, Math.max(0, (6 - m.water[i]) / 10))
-    cut[i] = cut[i] * (1 - t) + Math.min(cut[i], waterLevel - BED_M) * t
+    const s = (m.water[i] - STRAND_M[0]) / (STRAND_M[1] - STRAND_M[0])
+    const t = Math.min(1, Math.max(0, s))
+    cut[i] = waterLevel + (cut[i] - waterLevel) * t * t * (3 - 2 * t)
   }
   const ground = blur(cut, g.width, g.height, 2)
+  for (let i = 0; i < ground.length; i++)
+    if (m.water[i] < STRAND_M[0]) ground[i] = waterLevel
   // The Tiber Island (island.ts): its top level, ISLE_TOP_M over the water, and the
-  // river round it level at ISLE_RIVER_M, where its embankment's face meets the water
-  // it is painted on (the river is drawn on the ground at its bed, not as a surface of
-  // its own). Between them a bank ISLE_BANK_M wide rising from its shore: the
+  // river round it to its shore. Between them a bank ISLE_BANK_M wide rising from its shore: the
   // terrain's cells are coarser than the texels, and a step at the shore would come
   // out through the embankment's face as a slope. From the wall's years the
   // embankment lays its own top over the bank (monuments.ts `island`).
@@ -1059,7 +1089,6 @@ export function bakeModel(m: ModelInput) {
     const shore = m.riverRings[shoreAt]
     const xs = shore.map((p) => p[0])
     const ys = shore.map((p) => p[1])
-    const river = waterLevel + ISLE_RIVER_M
     // Out as far as the blur carried the island's old ground into the river.
     for (let x = Math.min(...xs) - 24; x <= Math.max(...xs) + 24; x += g.texel)
       for (let y = Math.min(...ys) - 24; y <= Math.max(...ys) + 24; y += g.texel) {
@@ -1073,8 +1102,8 @@ export function bakeModel(m: ModelInput) {
         if (inRing([cx, cy], shore)) {
           const d = distToRing([cx, cy], shore) - ISLE_BANK_FROM_M
           const t = Math.min(1, Math.max(0, d / ISLE_BANK_M))
-          ground[i] = river + (isleTop - river) * t * t * (3 - 2 * t)
-        } else if (m.water[i] < 0) ground[i] = river
+          ground[i] = waterLevel + (isleTop - waterLevel) * t * t * (3 - 2 * t)
+        } else if (m.water[i] < 0) ground[i] = waterLevel
       }
   }
   const at = (x: number, y: number) => sample(ground, x, y, waterLevel)
@@ -1325,7 +1354,7 @@ export function bakeModel(m: ModelInput) {
         // embankment.
         ...(kind === 'island' && {
           top: round(isleTop - (waterLevel - 2)),
-          river: round(ISLE_RIVER_M + 2),
+          river: 2,
           crossing: crossingOf(d),
         }),
         ...(shore && {
@@ -1623,7 +1652,7 @@ export function bakeModel(m: ModelInput) {
       }
     const landing = (d as { landing?: unknown }).landing
     if (landing) {
-      // A quay's landing stands in the river: before its wall the ground is the bed.
+      // A quay's landing stands in the river: before its wall the ground is the water's.
       const c = mo.design!.centre
       for (let r = r0; r <= r1; r++)
         for (let col = c0; col <= c1; col++) {
@@ -1634,7 +1663,7 @@ export function bakeModel(m: ModelInput) {
           const [u, v] = [x * right[0] + y * right[1], x * axis[0] + y * axis[1]]
           if (Math.abs(u) > sw / 2 + 1 || v < sl / 2 - 5 || v > sl / 2 + 25) continue
           const k = r * g.width + col
-          ground[k] = Math.min(ground[k], waterLevel - BED_M)
+          ground[k] = Math.min(ground[k], waterLevel)
         }
     }
     if (d.arena) {
@@ -1841,8 +1870,9 @@ export function bakeModel(m: ModelInput) {
 
   // The made ground under each bridge's ramps and approaches (bridges.ts): laid just
   // under its deck across its width and a shoulder, and eased back into the land round
-  // it, so the ground meets the bridge rather than the bridge the ground. Not in the
-  // river, nor on the Tiber Island, whose embankment lays its own top.
+  // it, so the ground meets the bridge rather than the bridge the ground. It rises from
+  // the river's strand, as its banks do, against the abutment's walls; and it is not on
+  // the Tiber Island, whose embankment lays its own top.
   for (const mo of monuments) {
     const deck = mo.extra?.deck as { from: number; z: number[] } | undefined
     if (!deck || !mo.design) continue
@@ -1873,10 +1903,29 @@ export function bakeModel(m: ModelInput) {
         if (shoreAt >= 0 && inRing([cx, cy], m.riverRings[shoreAt])) continue
         const w =
           (1 - smoothstep(half, half + E, v)) *
-          (1 - smoothstep(0, E, Math.max(u0 - u, u - u1, 0)))
+          (1 - smoothstep(0, E, Math.max(u0 - u, u - u1, 0))) *
+          smoothstep(...STRAND_M, m.water[k])
         const line = zAt(u) - MADE_GROUND.under
         ground[k] += (line - ground[k]) * w
       }
+  }
+
+  // Whatever was levelled beside the river, its strand stays at the water and the ground
+  // rises from it no steeper than a bank, or the terrain's cells would carry the water's
+  // edge up with them: a quay's wall or an abutment's stands in front of what is higher.
+  // The Tiber Island's embankment is on its shore, and lays its own top.
+  for (let i = 0; i < ground.length; i++) {
+    const off = m.water[i]
+    if (off >= STRAND_M[1] || ground[i] <= waterLevel) continue
+    if (shoreAt >= 0) {
+      const [c, r] = [i % g.width, Math.floor(i / g.width)]
+      const p: Pt = [g.x0 + (c + 0.5) * g.texel, g.y1 - (r + 0.5) * g.texel]
+      if (inRing(p, m.riverRings[shoreAt])) continue
+    }
+    ground[i] = Math.min(
+      ground[i],
+      waterLevel + Math.max(0, off - STRAND_M[0]) * BANK_STEEP,
+    )
   }
 
   const png = new Uint8Array(g.width * g.height * 4)
@@ -3118,7 +3167,7 @@ export function bakeModel(m: ModelInput) {
           ...(mo.kind === 'island' && landingPhases(mo.design.d.phases ?? [])),
           // The water's surface over its ground, for what stands in the river; at a
           // quay, as it is seen there, painted on the bed.
-          water: round(waterLevel - (mo.design.d.model === 'quay' ? BED_M : 0) - mo.base),
+          water: round(waterLevel - mo.base),
         },
       })),
       // The tombs along the roads, generated: designs as designs.ts gives them.

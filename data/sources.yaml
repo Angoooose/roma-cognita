@@ -1113,6 +1113,26 @@
     yet drawn.
   usedBy: pipeline/src/rome/model.ts, pipeline/src/rome/city.ts
 
+- id: lanciani-1897-ruins
+  kind: modern
+  citation: >-
+    R. Lanciani, The Ruins and Excavations of Ancient Rome: A Companion Book for
+    Students and Travelers (Boston and New York: Houghton, Mifflin, 1897)
+  url: https://archive.org/details/ruinsexcavations00lanc
+  note: >-
+    Public domain. Read for the bridges (pp. 16–20), which he saw as the river was
+    embanked in the 1880s. Locators are its pages.
+
+- id: camardo-rossetto-ponti
+  kind: modern
+  citation: >-
+    C. Camardo and P. Rossetto, I ponti Fabricio e Cestio all'isola Tiberina (Rome:
+    Sovraintendenza ai Beni Culturali, Comune di Roma), leaflet
+  url: https://www.sovraintendenzaroma.it/sites/default/files/storage/original/application/10ca51a6208eb64e25c4a259d3ff184a.pdf
+  note: >-
+    Written after the restoration of the Pons Fabricius for the Jubilee of 2000,
+    which showed how it is built. Locators are its headings.
+
 - id: lanciani-pcr
   kind: modern
   citation: R. Lanciani, Pagan and Christian Rome (Boston and New York, 1892)

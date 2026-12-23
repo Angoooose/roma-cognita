@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import {
   abs,
+  cameraPosition,
   clamp,
   dot,
   float,
@@ -16,6 +17,8 @@ import {
   min,
   mix,
   normalize,
+  positionWorld,
+  pow,
   select,
   smoothstep,
   texture,
@@ -182,6 +185,14 @@ export const BASALT = C.basalt
 const BLOCK_M = 0.7
 /** The river: the map's own river colour (terrain/material.ts). */
 const WATER = new THREE.Color('#3D7A8E')
+/**
+ * The Tiber seen close: green over its channel and tawny with silt along its banks.
+ * Horace calls it "flavus", the yellow Tiber (Odes 1.2.13, 1.8.8, 2.3.18); how strongly
+ * is a judgement.
+ */
+const CHANNEL = new THREE.Color('#4B7873')
+const SILT = new THREE.Color('#8E8A63')
+const SKY = new THREE.Color('#B9CBD0')
 const INK = new THREE.Color('#2A241E')
 const LIGHT = new THREE.Vector3(-0.5, 0.5, 0.707).normalize()
 
@@ -566,16 +577,78 @@ function planOver(
   const water = float(1)
     .sub(smoothstep(aa.negate(), aa, river))
     .mul(tiber)
-  out.assign(mix(out, rgb(WATER), water))
+  // Close in, its own colour.
+  const close = float(1).sub(smoothstep(5, 16, css(pxM)))
+  If(water.greaterThan(0), () => {
+    const seen = rgb(WATER).toVar()
+    If(close.greaterThan(0), () =>
+      seen.assign(mix(seen, riverWater(ex, river, css(pxM)), close)),
+    )
+    out.assign(mix(out, seen, water))
+  })
   // The bank only while its line fits well inside the river field's clamp; coarser,
   // every texel near the water would read as bank.
   const bank = float(1).sub(
     smoothstep(0.3, 0.6, px.mul(0.7).div(planUniforms.plateClamps.z)),
   )
   out.assign(
-    mix(out, rgb(WATER).mul(0.75), line(abs(river), 1.4).mul(0.6).mul(bank).mul(tiber)),
+    mix(
+      out,
+      mix(rgb(WATER).mul(0.75), rgb(SILT).mul(0.7), close),
+      line(abs(river), 1.4).mul(0.6).mul(bank).mul(tiber),
+    ),
   )
   return out
+}
+
+/**
+ * The Tiber's surface at `at`, metres from the plate's corner, `river` metres from its
+ * shore (negative in the water): shallow and silty by the banks, drawn out in streaks
+ * along them by the current, its face broken by ripples that catch the light and, seen
+ * low, the sky. Each size of ripple goes as it gets too fine to draw at `mpp`, metres
+ * per CSS pixel.
+ */
+function riverWater(at: THREE.Node<'vec2'>, river: F, mpp: F) {
+  const fine = (across: number) =>
+    float(1).sub(smoothstep(across * 0.12, across * 0.4, mpp))
+  const out = river.negate()
+  // Broken a little, so the shallows do not keep one width.
+  const drift = seededNoise(at.div(34), 51).toVar()
+  const shallow = float(1).sub(smoothstep(0, 12, out.add(drift.mul(5))))
+  const streak = seededNoise(vec2(out.div(2.6), at.x.add(at.y).div(38)), 52)
+    .mul(fine(5))
+    .mul(float(1).sub(smoothstep(9, 15, out)))
+  const cloud = drift.mul(0.5).add(seededNoise(at.div(vec2(11, 15)), 53).mul(0.5))
+  const silt = clamp(
+    shallow.mul(0.6).add(cloud.mul(0.16)).add(streak.mul(0.14)).add(0.12),
+    0,
+    0.85,
+  )
+  const colour = mix(rgb(CHANNEL), rgb(SILT), silt).toVar()
+  // The surface's slope, from two sizes of ripple.
+  const ripple = (across: number, seed: number, amp: number) => {
+    const p = at.div(across)
+    const e = 0.35
+    const h = seededNoise(p, seed)
+    return vec2(
+      seededNoise(p.add(vec2(e, 0)), seed).sub(h),
+      seededNoise(p.add(vec2(0, e)), seed).sub(h),
+    )
+      .div(e)
+      .mul(fine(across))
+      .mul(amp)
+  }
+  const g = ripple(4.2, 54, 0.12)
+    .add(ripple(1.5, 55, 0.13))
+    .toVar()
+  const n = normalize(vec3(g.x.negate(), g.y.negate(), 1))
+  const V = normalize(cameraPosition.sub(positionWorld))
+  const L = vec3(LIGHT.x, LIGHT.y, LIGHT.z)
+  colour.mulAssign(clamp(dot(n, L).div(LIGHT.z).sub(1).mul(0.9).add(1), 0.88, 1.12))
+  const sky = pow(float(1).sub(clamp(dot(n, V), 0, 1)), 4)
+  colour.assign(mix(colour, rgb(SKY), sky.mul(0.6)))
+  const glint = pow(clamp(dot(n, normalize(L.add(V))), 0, 1), 220)
+  return mix(colour, rgb(SKY), glint.mul(0.45))
 }
 
 /**

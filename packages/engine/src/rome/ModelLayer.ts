@@ -738,9 +738,9 @@ export class ModelLayer {
         const k = (j * nx + i) * 3
         pos[k] = x - ox
         pos[k + 1] = y - oy
-        // The river lies flat at its surface: its cut bed would catch the light.
+        // The river lies flat at its surface, its ground laid level there (model.ts).
         const z = heightAt(x, y)
-        const wet = z < this.waterLevel
+        const wet = z < this.waterLevel + 0.05
         pos[k + 2] = wet ? this.waterLevel : z
         if (wet) {
           nrm[k + 2] = 1

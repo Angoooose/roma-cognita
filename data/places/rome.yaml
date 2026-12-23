@@ -273,11 +273,34 @@
       known: >-
         Two arches, 24.25 and 24.5 m wide, with a small one between them for floods. It
         is 62 m long and 5.5 wide, of tufa and grey volcanic stone faced with
-        travertine.
+        travertine, with grey stone under the arches and pilasters either side of the
+        small one. Its builder’s name was cut over the arches.
       guessed: >-
-        The parapet, drawn plain. It had bronze rails between posts with four-faced
-        heads.
+        The parapet’s details. It had bronze rails between posts with four-faced heads:
+        how far apart the posts stood and the rails’ pattern are not known. Its long
+        ramps stood on small arches, now buried, which are not drawn.
       sources:
+        - source: camardo-rossetto-ponti
+          locator: 'Ponte Fabricio'
+          quote: >-
+            i piloni ed i sottarchi sono costruiti in grandi blocchi di pietra gabina
+          supports: [known]
+        - source: camardo-rossetto-ponti
+          locator: 'Ponte Fabricio'
+          quote: >-
+            le lesene che inquadrano l'arco di piena e la cornice di base del parapetto
+          supports: [known]
+        - source: camardo-rossetto-ponti
+          locator: 'Ponte Fabricio'
+          quote: >-
+            Il nome del costruttore è ripetuto quattro volte nelle ghiere degli archi
+          supports: [known]
+        - source: camardo-rossetto-ponti
+          locator: 'Ponte Fabricio'
+          quote: >-
+            molto lunghe erano le rampe che raccordavano la struttura a terra, sorretta
+            da archi più piccoli
+          supports: [guessed]
         - source: platner-ashby
           locator: 'Pons Fabricius, p. 400'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -294,7 +317,8 @@
           locator: 'Pons Fabricius, p. 400'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            supporting four-faced hermae and connected by a bronze balustrade
+            the original was divided into panels by pilasters supporting four-faced
+            hermae and connected by a bronze balustrade
           supports: [guessed]
   sources:
     - source: platner-ashby
@@ -357,7 +381,7 @@
     - part: walls
       guessed: >-
         One wide arch between two small ones, 48 m long in all, as in the later bridge.
-        The two probably looked alike.
+        The two probably looked alike, so it is faced in travertine too.
       sources:
         - source: platner-ashby
           locator: 'Pons Cestius, p. 400'
@@ -12445,9 +12469,23 @@
       known: >-
         A bridge on wooden piles, built without any metal.
       guessed: >-
-        How many piles and how they were braced. Some give them stone footings. Where it
-        crossed.
+        Where it crossed, how many supports it had, and how they were built. They are
+        drawn on low stone footings, as Lanciani and the Digital Augustan Rome
+        have it, with paired sloping piles like those of Caesar’s bridge over the Rhine.
       sources:
+        - source: lanciani-1897-ruins
+          locator: 'p. 16'
+          url: https://archive.org/download/ruinsexcavations00lanc/ruinsexcavations00lanc_djvu.txt
+          quote: >-
+            foundations in mid-stream must have been of solid masonry
+          supports: [guessed]
+        - source: caesar-bg
+          locator: '4.17'
+          url: https://www.gutenberg.org/cache/epub/10657/pg10657.txt
+          quote: >-
+            not quite perpendicularly, like a stake, but bending forward and sloping, so
+            as to incline in the direction of the current of the river
+          supports: [guessed]
         - source: platner-ashby
           locator: 'Pons Sublicius, p. 401'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -12468,7 +12506,7 @@
           supports: [guessed]
     - part: walls
       guessed: >-
-        The roadway and its rails, their width and height.
+        The roadway of planks and its rails, their width and height.
   sources:
     - { source: dionysius, locator: '3.45' }
     - { source: cassius-dio, locator: '50.8.3' }

@@ -34,6 +34,7 @@ import {
 import { galbasTomb } from './tombs.ts'
 import {
   BASILICA_WORKS,
+  beam,
   beds,
   COURSE,
   CURIA_WORKS,
@@ -3053,8 +3054,8 @@ const mausoleum: Build<Design & Mausoleum> = (F, d, w, _l, face) => {
  * pointed cutwaters, a small flood arch through a pier where it had one, abutments to
  * its full length, and the deck its design sets — clearing its arches, coming down on
  * ramps to its banks and running on as its approaches. The river and the ground are
- * fitted to it, not it to them. A timber bridge (the Sublicius) is a deck on trestles
- * of piles.
+ * fitted to it, not it to them. A timber bridge (the Sublicius) is another thing
+ * (`timberBridge`).
  */
 interface Bridge {
   /** The arches' spans, bank to bank, metres; and the piers' widths between them. */
@@ -3064,8 +3065,16 @@ interface Bridge {
   rise?: number
   /** A flood arch through each pier, of this span. */
   flood?: number
-  /** A timber bridge on trestles of piles. */
+  /** A timber bridge on trestles of piles (`timberBridge`). */
   timber?: boolean
+  /** Faced in travertine, its piers and the undersides of its arches in grey peperino. */
+  dressed?: boolean
+  /** Its parapet of bronze rails between posts with four-faced heads, not a wall. */
+  herms?: boolean
+  /** Pilasters framing its flood arch. */
+  pilasters?: boolean
+  /** Its builder's name cut over its arches, on both faces. */
+  text?: boolean
   /** The water's surface over its ground, metres (from the model). */
   water?: number
   /**
@@ -3084,28 +3093,197 @@ const PARAPET_FOOT = { h: 0.5, over: 3 }
  * deck; its parapet's height and thickness; the string course along its faces at the
  * deck, how deep and how far it stands out; the ring of voussoirs round each arch, how
  * deep and how far it stands out; how high the hood over each cutwater rises to the
- * pier's face; and how far under its deck its walls run down into the made ground.
+ * pier's face; how far under its deck its walls run down into the made ground, and how
+ * far from the river they run down to the water instead, its strand being level with it.
  */
 const BRIDGE = {
   fascia: 1.2,
   parapet: 1.1,
   parapetThick: 0.35,
   string: 0.3,
-  stringOut: 0.12,
+  stringOut: 0.22,
   ring: 0.7,
   ringOut: 0.08,
   hood: 1.4,
   footing: 4,
+  strand: 20,
+}
+/**
+ * A parapet of rails and posts, metres: how far apart its posts stand, their width and
+ * height, the heads on them, the kerb between them and the rails' thickness.
+ */
+const HERMS = { every: 3.2, post: 0.42, h: 1.15, head: 0.17, kerb: 0.22, rail: 0.07 }
+/**
+ * The timber bridge's carpentry, metres. Its piles' section, their pairs, slope and
+ * cross-beams follow the one Roman timber bridge described by its builder (Caesar,
+ * Gallic War 4.17: piles a foot and a half thick in pairs two feet apart, sloping with
+ * and against the stream, beams two feet thick between them); its footings' and rails'
+ * sizes are guesses.
+ */
+const TIMBER = {
+  pile: 0.44,
+  pair: 0.6,
+  splay: 1.5,
+  beam: 0.55,
+  string: 0.34,
+  plank: 0.14,
+  rail: 1.05,
+  footing: { wide: 2.6, over: 1.1, point: 2 },
+}
+
+/**
+ * The timber bridge: trestles on low footings of masonry in the stream, each two pairs
+ * of piles leaning in to a cross-beam, a tie and braces between them; long beams from
+ * trestle to trestle, propped near their ends; a deck of planks; and a post and rail
+ * either side. On its banks its deck runs onto made ground held by masonry.
+ */
+function timberBridge(
+  S: Frame,
+  d: Bridge,
+  w: number,
+  wl: number,
+  T: number,
+  deck: (u: number) => number,
+  [uA, uB]: Pt,
+  [rA, rB]: Pt,
+) {
+  const [wood, pale, stone] = [PART.timber, PART.wood, C.tufa]
+  const K = TIMBER
+  const n = d.spans.length
+  const h = w / 2
+  // The planks across it, a pace of them in one tone and the next in another, so they
+  // read; and its edges.
+  const worn = [pale.clone().lerp(C.paving, 0.18), pale.clone().lerp(wood, 0.25)]
+  const count = Math.round(uB - uA)
+  for (let k = 0; k < count; k++) {
+    const [a, b] = [uA + ((uB - uA) * k) / count, uA + ((uB - uA) * (k + 1)) / count]
+    const [za, zb] = [deck(a), deck(b)]
+    S.quad([a, -h, za], [b, -h, zb], [b, h, zb], [a, h, za], worn[k % 2])
+    for (const v of [-h, h])
+      S.quad([a, v, za - K.plank], [b, v, zb - K.plank], [b, v, zb], [a, v, za], wood)
+    S.quad(
+      [a, -h, za - K.plank],
+      [b, -h, zb - K.plank],
+      [b, h, zb - K.plank],
+      [a, h, za - K.plank],
+      wood,
+    )
+  }
+  // The made ground's walls past its ends, down into the banks.
+  for (const [a, b] of [
+    [uA, -T / 2],
+    [T / 2, uB],
+  ]) {
+    const m = Math.max(1, Math.ceil((b - a) / 2))
+    for (let k = 0; k < m; k++) {
+      const [p, q] = [a + ((b - a) * k) / m, a + ((b - a) * (k + 1)) / m]
+      const [zp, zq] = [deck(p) - K.plank, deck(q) - K.plank]
+      for (const v of [-h + 0.15, h - 0.15])
+        S.quad([p, v, wl - 4], [q, v, wl - 4], [q, v, zq], [p, v, zp], stone)
+    }
+    for (const u of [a, b])
+      S.quad(
+        [u, -h + 0.15, wl - 4],
+        [u, h - 0.15, wl - 4],
+        [u, h - 0.15, deck(u) - K.plank],
+        [u, -h + 0.15, deck(u) - K.plank],
+        stone,
+      )
+  }
+  const at = (j: number) => -T / 2 + (T * j) / n
+  // Under the planks the long beams, under those the cross-beam.
+  const strung = (u: number) => deck(u) - K.plank - K.string / 2
+  const capped = (u: number) => strung(u) - K.string / 2 - K.beam / 2
+  for (let j = 0; j <= n; j++) {
+    const u = at(j)
+    const top = capped(u)
+    const bank = j === 0 || j === n
+    const foot = wl + 0.8
+    if (!bank) {
+      const [a, o] = [K.footing.wide / 2, h + K.splay + K.footing.over]
+      S.prism(
+        [
+          [u - a, -o],
+          [u, -o - K.footing.point],
+          [u + a, -o],
+          [u + a, o],
+          [u, o + K.footing.point],
+          [u - a, o],
+        ],
+        wl - 3,
+        foot,
+        stone,
+        stone.clone().lerp(C.paving, 0.4),
+      )
+      const lean = (z: number) => h - 0.35 + K.splay * ((top - z) / (top - foot))
+      for (const s of [-1, 1])
+        for (const e of [-1, 1])
+          beam(
+            S,
+            [u + (e * K.pair) / 2, s * lean(foot), foot],
+            [u + (e * K.pair) / 2, s * lean(top), top],
+            K.pile,
+            wood,
+          )
+      const [low, high] = [foot + (top - foot) * 0.12, top - 0.35]
+      const tie = foot + (top - foot) * 0.5
+      beam(S, [u, -lean(tie) - 0.5, tie], [u, lean(tie) + 0.5, tie], 0.32, wood)
+      for (const s of [-1, 1])
+        beam(
+          S,
+          [u + s * 0.12, -s * lean(low), low],
+          [u + s * 0.12, s * lean(high), high],
+          0.24,
+          pale,
+        )
+    }
+    beam(S, [u, -h - 0.6, top], [u, h + 0.6, top], K.beam, wood)
+    if (j === n) continue
+    // The long beams of this bay, and the props under the outer two.
+    const q = at(j + 1)
+    const m = (u + q) / 2
+    for (const v of [-h + 0.35, -h / 3, h / 3, h - 0.35])
+      for (const [a, b] of [
+        [u, m],
+        [m, q],
+      ])
+        beam(S, [a, v, strung(a)], [b, v, strung(b)], K.string, wood)
+    for (const v of [-h + 0.35, h - 0.35])
+      for (const [a, s] of [
+        [u, 1],
+        [q, -1],
+      ])
+        if (Math.abs(a) < T / 2 - 1)
+          beam(
+            S,
+            [a + s * 0.3, v * 1.06, capped(a) - 1.5],
+            [a + s * 2.6, v, strung(a + s * 2.6) - 0.1],
+            0.22,
+            pale,
+          )
+  }
+  const posts = Math.round((rB - rA) / 2.75)
+  for (const v of [-h + 0.12, h - 0.12])
+    for (let k = 0; k <= posts; k++) {
+      const u = rA + ((rB - rA) * k) / posts
+      beam(S, [u, v, deck(u)], [u, v, deck(u) + K.rail + 0.08], 0.16, wood)
+      if (k === posts) continue
+      const q = rA + ((rB - rA) * (k + 1)) / posts
+      for (const z of [K.rail * 0.5, K.rail])
+        beam(S, [u, v, deck(u) + z], [q, v, deck(q) + z], 0.11, pale)
+    }
 }
 
 const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
   const wl = d.water ?? 2
   // Along the bridge in a frame turned so its u runs from bank to bank.
   const S = F.sub(0, 0, Math.PI / 2)
-  const wall = d.timber ? PART.timber : face
+  const wall = face
   // Its copings, string courses and arch rings: the face's stone, a shade lighter.
-  const trim = d.timber ? PART.timber : face.clone().lerp(C.paving, 0.45)
-  const deckCol = d.timber ? PART.timber : C.paving
+  const trim = face.clone().lerp(C.paving, 0.45)
+  const deckCol = C.paving
+  // The undersides of its arches: grey where it was faced, its own stone where not.
+  const soffit = d.dressed ? C.peperino : face.clone().lerp(PART.dark, 0.3)
   // Its arches and piers at their sourced size, centred, its abutments out to its
   // length; its deck as the model set it from its design, or level where it set none.
   const T = d.spans.reduce((s, x) => s + x, 0) + d.piers.reduce((s, x) => s + x, 0)
@@ -3131,17 +3309,20 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
     const t = Math.min(1, Math.max(0, Math.min(u - rA, rB - u) / PARAPET_FOOT.over))
     return PARAPET_FOOT.h + (BRIDGE.parapet - PARAPET_FOOT.h) * t
   }
-  // Its walls run down into the made ground under its ramps and approaches.
-  const under = (u: number) => deck(u) - BRIDGE.footing
+  if (d.timber) return timberBridge(S, d, w, wl, T, deck, [uA, uB], [rA, rB])
+  // Its walls run down into the made ground under its ramps and approaches, and by the
+  // river, where that falls to the strand, to under the water.
+  const under = (u: number) =>
+    Math.abs(u) < T / 2 + BRIDGE.strand ? wl - 2 : deck(u) - BRIDGE.footing
   const step = 2
   const us: number[] = []
   for (let u = uA; u < uB; u += step) us.push(u)
   us.push(uB, rA, rB)
   us.sort((a, b) => a - b)
   // A stone face laid in courses (`SKIN.ashlar`), as the island's embankment is, or
-  // the timber bridge's planks left plain.
+  // the blocks of its facing (`Builder.blocks`).
   const coursed = (on: boolean) => {
-    if (!d.timber) S.b.look = on ? SKIN.ashlar * 10 + 0.61 * 0.9 : 0
+    if (!d.dressed) S.b.look = on ? SKIN.ashlar * 10 + 0.61 * 0.9 : 0
   }
   // A quad of a face along the bridge (points u, v, z), with its place in the courses.
   const faceQuad = (
@@ -3166,7 +3347,7 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
       const v = (s * w) / 2
       const pv = v - s * P.parapetThick
       // Past its parapets' ends, the face only up to the paving.
-      const open = parapetAt(a) === 0 || parapetAt(b) === 0
+      const open = !!d.herms || parapetAt(a) === 0 || parapetAt(b) === 0
       const [ta, tb] = open ? [za, zb] : [za + parapetAt(a), zb + parapetAt(b)]
       coursed(true)
       faceQuad([a, v, za - P.fascia], [b, v, zb - P.fascia], [b, v, tb], [a, v, ta], wall)
@@ -3175,12 +3356,15 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
         S.quad([a, pv, za], [b, pv, zb], [b, pv, tb], [a, pv, ta], wall)
         S.quad([a, v, ta], [b, v, tb], [b, pv, tb], [a, pv, ta], trim)
       }
-      if (d.timber) continue
       const sv = v + s * P.stringOut
       const [s0a, s0b, s1a, s1b] = [za - P.string, zb - P.string, za, zb]
       S.quad([a, sv, s0a], [b, sv, s0b], [b, sv, s1b], [a, sv, s1a], trim)
       S.quad([a, v, s1a], [b, v, s1b], [b, sv, s1b], [a, sv, s1a], trim)
       S.quad([a, v, s0a], [b, v, s0b], [b, sv, s0b], [a, sv, s0a], trim)
+      // Its bed moulding, sloping in under it.
+      const [m0a, m0b] = [s0a - P.string * 0.7, s0b - P.string * 0.7]
+      const nv = v + s * P.stringOut * 0.7
+      S.quad([a, v, m0a], [b, v, m0b], [b, nv, s0b], [a, nv, s0a], trim)
     }
   }
   // The deck's ends, closed down into the ground, and its parapets' ends.
@@ -3188,24 +3372,91 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
     const z = deck(u)
     S.quad([u, -w / 2, under(u)], [u, w / 2, under(u)], [u, w / 2, z], [u, -w / 2, z], wall)
   }
-  for (const u of [rA, rB]) {
+  for (const u of d.herms ? [] : [rA, rB]) {
     const [z, h] = [deck(u), PARAPET_FOOT.h]
     for (const s of [-1, 1]) {
       const [v, pv] = [(s * w) / 2, (s * w) / 2 - s * P.parapetThick]
       S.quad([u, v, z], [u, pv, z], [u, pv, z + h], [u, v, z + h], wall)
     }
   }
-  if (d.timber) {
-    // Bents of piles across the stream under the deck, with a cross beam on each.
-    const n = d.spans.length
-    for (let j = 0; j <= n; j++) {
-      const u = -T / 2 + (T * j) / n
-      const z = deck(u) - 0.5
-      for (const v of [-w / 2 + 0.4, 0, w / 2 - 0.4])
-        S.drum(u, v, 0.25, 0.25, wl - 3, z, 5, PART.wood, null)
-      S.box(u - 0.3, u + 0.3, -w / 2, w / 2, z - 0.5, z, PART.wood)
+  if (d.herms) {
+    // Posts with four-faced heads, a kerb between them and bronze rails on it.
+    const H = HERMS
+    const n = Math.round((rB - rA) / H.every)
+    for (const s of [-1, 1]) {
+      const v = s * (w / 2 - H.post / 2)
+      for (let k = 0; k <= n; k++) {
+        const u = rA + ((rB - rA) * k) / n
+        const [z, a] = [deck(u), H.post / 2]
+        S.box(u - a, u + a, v - a, v + a, z - 0.2, z + H.h, trim)
+        S.box(
+          u - a - 0.05,
+          u + a + 0.05,
+          v - a - 0.05,
+          v + a + 0.05,
+          z + H.h,
+          z + H.h + 0.1,
+          trim,
+        )
+        const top = z + H.h + 0.1
+        S.drum(u, v, H.head, H.head * 0.62, top, top + 0.14, 8, trim, null)
+        S.drum(u, v, H.head * 0.8, H.head * 1.1, top + 0.14, top + 0.3, 8, trim, null)
+        S.drum(u, v, H.head * 1.1, H.head * 0.6, top + 0.3, top + 0.48, 8, trim)
+        if (k === n) continue
+        const q = rA + ((rB - rA) * (k + 1)) / n
+        const [p0, p1] = [u + a, q - a]
+        const [y0, y1] = [deck(p0), deck(p1)]
+        for (const e of [-1, 1])
+          S.quad(
+            [p0, v + e * 0.14, y0],
+            [p1, v + e * 0.14, y1],
+            [p1, v + e * 0.14, y1 + H.kerb],
+            [p0, v + e * 0.14, y0 + H.kerb],
+            trim,
+          )
+        S.quad(
+          [p0, v - 0.14, y0 + H.kerb],
+          [p1, v - 0.14, y1 + H.kerb],
+          [p1, v + 0.14, y1 + H.kerb],
+          [p0, v + 0.14, y0 + H.kerb],
+          trim,
+        )
+        const [lo, hi] = [H.kerb + 0.1, H.h - 0.12]
+        const rail = (z0: number, z1: number) =>
+          beam(S, [p0, v, y0 + z0], [p1, v, y1 + z1], H.rail, PART.bronze)
+        rail(lo, lo)
+        rail(hi, hi)
+        rail(lo, hi)
+        rail(hi, lo)
+      }
     }
-    return
+  }
+  if (d.text) {
+    // A line of letters under the cornice over each arch, broken into words.
+    let u = -T / 2
+    d.spans.forEach((span, i) => {
+      const m = u + span / 2
+      u += span + (d.piers[i] ?? 0)
+      for (const s of [-1, 1]) {
+        const v = s * (w / 2 + 0.02)
+        for (const [a, b] of [
+          [-5.2, -4.4],
+          [-4, -1.4],
+          [-1, -0.5],
+          [-0.1, 0.3],
+          [0.7, 1.6],
+          [2, 3],
+          [3.4, 5.2],
+        ])
+          S.quad(
+            [m + a, v, deck(m + a) - 0.86],
+            [m + b, v, deck(m + b) - 0.86],
+            [m + b, v, deck(m + b) - 0.52],
+            [m + a, v, deck(m + a) - 0.52],
+            face.clone().lerp(PART.dark, 0.35),
+          )
+      }
+    })
   }
   // Solid masonry up to the deck, from under the ground or the river: at each end,
   // onto the land, and the piers.
@@ -3234,7 +3485,8 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
   // An arch from sa to sb springing at `spring`, rising `r0` of its span: its ring of
   // voussoirs, its spandrels up to the deck on both faces, its soffit dark.
   const arch = (sa: number, sb: number, spring: number, r0: number) => {
-    const N = 16
+    // Edges of about a metre, fine enough to read as a curve.
+    const N = Math.max(12, Math.round((sb - sa) * 1.3))
     const r = (sb - sa) / 2
     const um = (sa + sb) / 2
     const crown = spring + (sb - sa) * r0
@@ -3288,7 +3540,7 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
         [q[0], -w / 2, q[1]],
         [q[0], w / 2, q[1]],
         [p[0], w / 2, p[1]],
-        PART.dark,
+        soffit,
       )
     }
     return spring
@@ -3328,6 +3580,16 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
       S.tri([pa, v0, zh], [pb, v0, zh], [m, tip, zt], trim)
       S.tri([pa, v0, zt], [m, tip, zt], [pa, v0, zh], trim)
       S.tri([pb, v0, zt], [m, tip, zt], [pb, v0, zh], trim)
+      if (d.pilasters && d.flood) {
+        // Either side of the flood arch, from the hood up to the cornice.
+        const [f, e] = [Math.min(d.flood, p * 0.6) / 2, v0 + s * 0.16]
+        for (const c of [m - f - 0.75, m + f + 0.75]) {
+          const [z0, z1] = [zh - 0.9, deck(c) - P.string]
+          const [lo, hi] = [Math.min(v0, e), Math.max(v0, e)]
+          S.box(c - 0.38, c + 0.38, lo, hi, z0, z1, trim)
+          S.box(c - 0.48, c + 0.48, lo - 0.06, hi + 0.06, z1 - 0.38, z1, trim)
+        }
+      }
     }
     u = pb
   })
