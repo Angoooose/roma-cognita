@@ -224,6 +224,8 @@ export interface Fields {
   }
   /** The recorded ground at each texel: its index in `grounds` plus 1, or 0. */
   recorded: Uint8Array
+  /** How far a point is from the middle of the nearest lane, metres, to `LANE_CLAMP_M`. */
+  toLane: (p: Pt) => number
 }
 
 export function layFields(f: FieldsInput): Fields {
@@ -752,6 +754,10 @@ export function layFields(f: FieldsInput): Fields {
     angle: (i: number) => (dirByte[i] / 256) * Math.PI,
     edge,
     recorded,
+    toLane: (p: Pt) => {
+      const i = texelAt(g, p)
+      return i < 0 ? LANE_CLAMP_M : Math.abs(laneAt[i])
+    },
     plotAt: (p: Pt) => {
       const { key, iu, iv, w, d, b, rel } = plotOf(p)
       const n: Pt = [-b.dir[1], b.dir[0]]

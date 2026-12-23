@@ -1155,6 +1155,8 @@
     pass through, and its reconstructions of three of their courses (the Via
     Flaminia, 16890; the Appia's first mile, 19681; the Latina, 19682), are copied
     into data/geometry/rome-roads.geojson (pipeline/src/rome/roads.ts).
+    Its funerary finds give the types, sizes, stones and dates of the tombs generated
+    along the roads (pipeline/src/rome/tombs.ts).
 
 - id: van-deman-1909
   kind: modern
@@ -2213,6 +2215,36 @@
     Gräberstrassen: Selbstdarstellung – Status – Standard (Munich, 1987), 25–41
   usedBy: pipeline/src/rome/model.ts
   note: The tombs along the roads out of Rome, and the suburb they stood in.
+
+- id: gerding-2002-metella
+  kind: modern
+  citation: >-
+    H. Gerding, The tomb of Caecilia Metella: tumulus, tropaeum and thymele (doctoral
+    thesis, Lund University, 2002)
+  usedBy: pipeline/src/rome/tombs.ts
+  note: Its catalogue of round tombs near Rome, with their widths, heights and dates.
+
+- id: corrado-2023-aedicula
+  kind: modern
+  citation: >-
+    C. Corrado, A. Prieto and M. L. Goldman, "Aedicula tombs and statues in Rome:
+    reconsidering the monument of Eurysaces", American Journal of Archaeology 127.3
+    (2023), 365–396
+  url: https://doi.org/10.1086/724514
+  usedBy: pipeline/src/rome/tombs.ts
+  note: >-
+    Tombs with statues of the dead in a small temple front on a tall base, common at
+    Pompeii and argued to have been so at Rome.
+
+- id: parco-appia-antica
+  kind: modern
+  citation: >-
+    Parco Archeologico dell'Appia Antica, "Tomba dei Licinii e Sepolcro Dorico"
+  url: https://www.parcoarcheologicoappiaantica.it/luoghi/via-appia-antica/tomba-dei-licinii-e-sepolcro-dorico/
+  usedBy: pipeline/src/rome/tombs.ts
+  note: >-
+    A tomb front of peperino blocks with a Doric frieze, put together again by Canina in
+    the 19th century.
 
 - id: purcell-1987-town
   kind: modern

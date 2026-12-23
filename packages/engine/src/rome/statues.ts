@@ -1670,3 +1670,109 @@ export function amazon(F: Frame, z: number, h: number, col: THREE.Color) {
     0.006,
   )
 }
+
+/**
+ * The statue of someone who has died, `h` high, for a tomb by the road: a man in a toga
+ * or a woman with her mantle drawn over her head, standing square to the front with one
+ * arm across the breast in its folds, as the portraits on Rome's tombs do. A quarter of
+ * the facets of a public statue: there are many, small and in the shade of their niches.
+ */
+export function effigy(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+  woman = false,
+) {
+  const carve = carver(F, u, v, z, h, col)
+  // The gown or toga, from its hem to the shoulders.
+  carve(
+    [
+      [0, 0, 0, 0.125, 0.095, 0.09],
+      [0, 0, 0.3, 0.12, 0.09, 0.07],
+      [0, 0, 0.56, 0.127, 0.092, 0.04],
+      [0, 0, 0.76, 0.14, 0.076, 0.02],
+      [0, 0, 0.83, 0.07, 0.045],
+    ],
+    { n: 12, folds: 4, flat: true },
+  )
+  // The edge of the cloth, slanting from the knee up over the left shoulder.
+  carve(
+    [
+      [-0.09, 0.055, 0.42, 0.032, 0.022],
+      [0.07, 0.074, 0.68, 0.034, 0.022],
+      [0.09, 0, 0.8, 0.03, 0.02],
+    ],
+    { n: 4, side: [0, 0, 1], flat: true },
+  )
+  // The right arm bent across the breast, held in the cloth.
+  carve(
+    [
+      [-0.13, 0, 0.76, 0.034, 0.036],
+      [-0.14, 0.035, 0.6, 0.036, 0.036],
+      [0.02, 0.107, 0.69, 0.026, 0.024],
+    ],
+    { n: 5, flat: true },
+  )
+  carve(
+    [
+      [0, 0.002, 0.84, 0.03, 0.03],
+      [0, 0.012, 0.9, 0.046, 0.054],
+      [0, 0.008, 0.955, 0.046, 0.054],
+    ],
+    { n: 7 },
+  )
+  if (woman)
+    // The mantle over her head, falling to both shoulders.
+    carve(
+      [
+        [0, -0.02, 0.78, 0.105, 0.055],
+        [0, -0.022, 0.88, 0.068, 0.056],
+        [0, -0.014, 0.975, 0.054, 0.058],
+      ],
+      { n: 8, flat: true },
+    )
+}
+
+/**
+ * A head and shoulders `h` high in relief, looking out of a tomb's wall: a man, or a
+ * woman with her mantle over her head.
+ */
+export function bust(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+  woman = false,
+) {
+  const carve = carver(F, u, v, z, h, col)
+  carve(
+    [
+      [0, 0, 0.02, 0.44, 0.14],
+      [0, 0, 0.28, 0.4, 0.15],
+      [0, 0, 0.42, 0.13, 0.1],
+    ],
+    { n: 6, flat: true },
+  )
+  carve(
+    [
+      [0, 0.05, 0.4, 0.12, 0.12],
+      [0, 0.06, 0.64, 0.165, 0.17],
+      [0, 0.04, 0.88, 0.11, 0.12],
+    ],
+    { n: 6, flat: true },
+  )
+  if (woman)
+    carve(
+      [
+        [0, -0.04, 0.3, 0.32, 0.12],
+        [0, -0.02, 0.64, 0.24, 0.14],
+        [0, 0, 0.94, 0.16, 0.13],
+      ],
+      { n: 6, flat: true },
+    )
+}

@@ -1099,6 +1099,18 @@ What is known and what is generated are kept apart in the data too:
     - **The tombs** along the roads thicken, ×0.4 of the most in 133, ×0.6 by
       80, ×1.0 by 45, as SITAR's dated tombs within 4 km do (17 before 133, 45 in
       133–81, 58 in 80–28).
+    - **The types of tomb** (pipeline `tombs.ts`, drawn by the engine's `tombs.ts`) are
+      ones found along these roads, in the sizes and stones they were found in, and from
+      the years they were built: squared blocks of peperino, some with limestone pillars
+      at the corners or a Doric frieze (SITAR; the Appia's "Sepolcro Dorico"); giant
+      altars with rolled bolsters, and block fronts with a door between carved shields or
+      with the dead in relief over it (by the Via Statilia); walled plots; from 80 a small
+      temple front on a tall base with statues in it (Corrado, Prieto and Goldman 2023);
+      and from 50 drums under a mound of earth (Gerding 2002) and small urn-houses of
+      net-faced concrete, stones marking their plots. The stone is left bare, as they are
+      recorded. The mix of types leans on SITAR's counts. Which stood where, what the
+      lines of letters say and what stood on the flat tops are not known; the letters
+      are only marks, and the tops are left plain.
   - None of it is a claim about any building. The records, the inspector and
     search know only the monuments.
 - **The country round the city.** The land outside the wall was farmed hard, and
@@ -1149,7 +1161,7 @@ What is known and what is generated are kept apart in the data too:
     - **Raised close in**: olives and fruit trees on the painted rows, within 1.6
       km of the wall; farmsteads; and tombs along the roads out of the gates,
       thickest near the gates (burial in the city was forbidden: Cicero, _Laws_
-      2.58; Purcell 1987).
+      2.58; Purcell 1987), built as the types found there (§7.7, the city growing).
     - The south of the Campus Martius, round the Circus Flaminius, was "a zone of
       urban grandeur" by the 2nd century BCE (Digital Augustan Rome), and is worn earth
       with grass in patches: beaten earth and gravel lay at the Largo Argentina

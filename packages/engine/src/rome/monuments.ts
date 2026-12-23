@@ -31,6 +31,7 @@ import {
   trophy,
   victory,
 } from './statues.ts'
+import { galbasTomb } from './tombs.ts'
 import {
   BASILICA_WORKS,
   beds,
@@ -4255,12 +4256,12 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
   }
 }
 
-/** A tomb: a façade on a podium with a door (Bibulus', the Sempronii's), an altar on a base, a drum, or a façade cut into a hillside (the Scipios'). */
+/** A known tomb: a plain façade (the Sempronii's), a square block (Galba's), or a façade cut into a hillside (the Scipios'). */
 interface Tomb {
-  form: 'facade' | 'altar' | 'drum' | 'rock'
+  form: 'facade' | 'block' | 'rock'
   h: number
   order?: Order
-  /** A façade with no columns: a plain arched door, its sill this high above the road, under a frieze and cornice. */
+  /** A façade's plain arched door, under a frieze and cornice: its sill this high above the road. */
   sill?: number
 }
 
@@ -4288,11 +4289,7 @@ const archedWall = (
 }
 
 const tomb: Build<Design & Tomb> = (F, d, w, l, face, shade) => {
-  if (d.form === 'drum') {
-    F.drum(0, 0, w / 2, w / 2, -F.deep, d.h, 24, face)
-    F.drum(0, 0, w / 2 - 1, 0.5, d.h, d.h + w * 0.2, 16, PART.earth, null)
-    return
-  }
+  if (d.form === 'block') return galbasTomb(F, w, l, d.h)
   if (d.form === 'rock') {
     // The hill behind, and the façade against it: a podium with arched openings, and
     // over it half-columns with a statue in a niche in each of their three bays.
@@ -4333,40 +4330,20 @@ const tomb: Build<Design & Tomb> = (F, d, w, l, face, shade) => {
     F.box(-w / 2, w / 2, f - 1.5, f + 0.4, d.h + 0.35, d.h + 0.6, face)
     return
   }
-  if (d.sill !== undefined) {
-    const f = l / 2
-    F.box(-w / 2, w / 2, -f, f - 0.6, -F.deep, d.h, face)
-    F.box(-w / 2, w / 2, f - 0.6, f, -F.deep, 0, face)
-    archedWall(F, [-w / 2, w / 2], f, 0.6, [0, d.h], [0], 0.6, d.sill, d.sill + 1.4, face)
-    F.quad(
-      [-0.6, f - 0.55, d.sill],
-      [0.6, f - 0.55, d.sill],
-      [0.6, f - 0.55, d.sill + 2],
-      [-0.6, f - 0.55, d.sill + 2],
-      PART.door,
-    )
-    F.box(-w / 2, w / 2, -f, f + 0.06, d.h, d.h + 0.4, shade)
-    F.box(-w / 2 - 0.15, w / 2 + 0.15, -f, f + 0.25, d.h + 0.4, d.h + 0.62, face)
-    return
-  }
-  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, d.h * 0.35, face)
-  F.box(-w / 2 + 0.2, w / 2 - 0.2, -l / 2 + 0.2, l / 2 - 0.2, d.h * 0.35, d.h, face)
-  if (d.form === 'facade') {
-    for (const u of [-w / 2 + 0.4, w / 2 - 0.4])
-      F.column(u, l / 2 - 0.1, 0.45, d.h * 0.35, d.h * 0.6, d.order ?? 'tuscan', face)
-    F.quad(
-      [-0.6, l / 2 - 0.17, d.h * 0.35],
-      [0.6, l / 2 - 0.17, d.h * 0.35],
-      [0.6, l / 2 - 0.17, d.h * 0.75],
-      [-0.6, l / 2 - 0.17, d.h * 0.75],
-      PART.door,
-    )
-    F.box(-w / 2, w / 2, -l / 2, l / 2, d.h, d.h + 0.6, face)
-  } else {
-    F.box(-w / 2 - 0.2, w / 2 + 0.2, -l / 2 - 0.2, l / 2 + 0.2, d.h, d.h + 0.4, face)
-    for (const s of [-1, 1])
-      F.drum(s * (w / 2 - 0.4), 0, 0.4, 0.4, d.h + 0.4, d.h + 0.8, 8, face)
-  }
+  const f = l / 2
+  const sill = d.sill ?? 0
+  F.box(-w / 2, w / 2, -f, f - 0.6, -F.deep, d.h, face)
+  F.box(-w / 2, w / 2, f - 0.6, f, -F.deep, 0, face)
+  archedWall(F, [-w / 2, w / 2], f, 0.6, [0, d.h], [0], 0.6, sill, sill + 1.4, face)
+  F.quad(
+    [-0.6, f - 0.55, sill],
+    [0.6, f - 0.55, sill],
+    [0.6, f - 0.55, sill + 2],
+    [-0.6, f - 0.55, sill + 2],
+    PART.door,
+  )
+  F.box(-w / 2, w / 2, -f, f + 0.06, d.h, d.h + 0.4, shade)
+  F.box(-w / 2 - 0.15, w / 2 + 0.15, -f, f + 0.25, d.h + 0.4, d.h + 0.62, face)
 }
 
 /** A plain building: walls `h` high under a hipped or gabled roof, a door on its front. */

@@ -41,6 +41,7 @@ import { type Fields, fieldTrees, type RecordedGround, TREE } from './fields.ts'
 import { FORUM_PAVING_PIECES, levelOf } from './ground.ts'
 import { ISLAND, islandAt, islandRing } from './island.ts'
 import { type BridgeSite, deckProfile } from './bridges.ts'
+import { tombOf } from './tombs.ts'
 
 type Pt = [number, number]
 
@@ -933,8 +934,12 @@ const TOMBS = {
   density: 0.5,
   fall: 1100,
   roadHalf: 5,
+  // How far they keep from the middle of a country lane, metres.
+  lane: 4,
   // Clear of the road as it is drawn, which widens a little when seen from far off.
   gap: 2.5,
+  // How much further back some stand, metres.
+  stagger: 2,
 }
 /**
  * How high the Tiber Island's level top stands over the river, metres: an
@@ -2780,11 +2785,30 @@ export function bakeModel(m: ModelInput) {
   // --- tombs along the roads ------------------------------------------------------------
   // No one was buried or burned in the city (the Twelve Tables, in Cicero, Laws 2.58),
   // so the roads out of it were lined with tombs, thickest near the gates (Purcell
-  // 1987). Generated, like the houses: an altar on its base, a façade with a door, or
-  // a drum under a mound of earth, the forms the known tombs take (designs.ts), each
+  // 1987). Generated, like the houses, as the types found along them (tombs.ts), each
   // facing the road a few metres back from it.
   const roadTombs: Record<string, unknown>[] = []
+  // Their own draws, so a change to them moves nothing else.
+  const toss = mulberry32(2058)
   const reachOk = (p: Pt) => sample(m.reach, p[0], p[1], 1e9) < m.reachM - 150
+  // Clear of the other roads where one crosses or forks from this, and of the country's
+  // lanes, over the whole of its plot.
+  const ways = m.streets.filter((s) => s.road)
+  const onAnyRoad = ([c, ...corners]: Pt[]) => {
+    const across = [0.25, 0.5, 0.75].flatMap((s) =>
+      corners.map((p, k): Pt => {
+        const q = corners[(k + 1) % corners.length]
+        return [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s]
+      }),
+    )
+    const at = [c, ...corners, ...across]
+    return (
+      at.some((p) => m.fields.toLane(p) < TOMBS.lane) ||
+      ways.some(({ pts }) =>
+        pts.slice(1).some((q, k) => at.some((p) => segDist(p, pts[k], q) < TOMBS.roadHalf)),
+      )
+    )
+  }
   // (None is attested along the southern Campus' roads of earth.)
   for (const l of m.streets.filter((s) => s.road && !s.earth)) {
     for (let k = 0; k + 1 < l.pts.length; k++) {
@@ -2799,45 +2823,30 @@ export function bakeModel(m: ModelInput) {
             continue
           // The tombs stood thickest at the end of the window (`GROWN.tombs`): the most
           // there were, a fifth more than the curve's ×1.0 of about 45 BCE.
-          if (rand() > 1.2 * TOMBS.density * Math.exp(-fromWall / TOMBS.fall)) continue
-          const from = builtFrom(GROWN.tombs, rand()) ?? -26
-          // Altars on their dados and façades throughout; the drums under their mounds
-          // only from about 50 BCE (the Salaria's, Cornelia's of about 40–30, the
-          // Casa Tonda: SITAR; DAR).
-          const r = rand()
-          const form = r < 0.55 ? 'altar' : r < 0.8 || from < -49 ? 'facade' : 'drum'
-          const w = form === 'drum' ? 6 + rand() * 7 : 2.6 + rand() * 2.4
-          const d = form === 'drum' ? w : 2.6 + rand() * 2.6
-          const h =
-            form === 'drum'
-              ? 2.5 + rand() * 2
-              : form === 'altar'
-                ? 2.2 + rand() * 1.8
-                : 4 + rand() * 2.5
-          const back = TOMBS.roadHalf + TOMBS.gap + d / 2 + rand() * 3
+          if (toss() > 1.2 * TOMBS.density * Math.exp(-fromWall / TOMBS.fall)) continue
+          const from = builtFrom(GROWN.tombs, toss()) ?? -26
+          const { w, l: d, h, ...as } = tombOf(from, toss)
+          const back = TOMBS.roadHalf + TOMBS.gap + d / 2 + toss() * TOMBS.stagger
           const c: Pt = [on[0] - uy * side * back, on[1] + ux * side * back]
           // Its front to the road: across it, towards the road's line.
           const angle = Math.atan2(uy, ux)
           const corners = rect(c[0], c[1], w + 1, d + 1, angle)
           if (!reachOk(c) || !corners.every((q) => allowed(q, true)) || !allowed(c, true))
             continue
+          if (onAnyRoad([c, ...corners])) continue
           const rr = Math.hypot(w, d) / 2
           if (placed.near(c, rr + 1.5)) continue
           placed.add(c, rr)
-          // Tufa and peperino under stucco at first; travertine more often from about
-          // 50 BCE (SITAR's early tombs are peperino and tufa dado tombs).
-          const stone =
-            rand() < (from < -79 ? 0.1 : from < -49 ? 0.2 : 0.35) ? 'travertine' : 'stucco'
           roadTombs.push({
-            model: 'tomb',
-            form,
+            model: 'roadTomb',
+            ...as,
+            roll: round(as.roll, 100),
             h: round(h),
             centre: [round(c[0]), round(c[1])],
             size: [round(w), round(d)],
             // Radians clockwise from north, as designs.ts has it.
             bearing: round(Math.atan2(uy * side, -ux * side), 1000),
             base: round(Math.min(...corners.map((q) => at(q[0], q[1])))),
-            stone,
             // The first year it stands.
             from,
           })

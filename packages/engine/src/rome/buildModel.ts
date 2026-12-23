@@ -18,6 +18,7 @@ import {
   type Stone,
 } from './builder.ts'
 import { buildDesign, type Design } from './monuments.ts'
+import { Frame } from './architecture.ts'
 import { LEVEL } from './evidence.ts'
 import { type Footprints, footprints } from './footprints.ts'
 import { mulberry32 } from './random.ts'
@@ -25,6 +26,7 @@ import { builtLanes, laneField, type LaneField } from './lanes.ts'
 import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type MeshTile, tileIndex } from './tiles.ts'
+import { roadTomb, type RoadTomb } from './tombs.ts'
 import { tileTrees, treeForm, type Trees } from './trees.ts'
 import { COURSE, type Kept, Works } from './works.ts'
 import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from './wall.ts'
@@ -154,19 +156,22 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   b.blocks = null
 
   b.level = LEVEL.generated
-  // The tombs along the roads (pipeline model.ts): generated, built as the known
-  // tombs' designs are, in stucco or travertine.
-  for (const t of (meta.roadTombs ?? []) as (Design & {
-    base: number
-    stone: Stone
-    from?: number
-  })[]) {
+  // The tombs along the roads (pipeline tombs.ts): generated, each as a type found there,
+  // its bare walls showing their blocks.
+  b.blocks = BLOCKS.travertine
+  for (const t of (meta.roadTombs ?? []) as (Design &
+    RoadTomb & { base: number; from?: number })[]) {
     // Each from the year it was built (pipeline model.ts `GROWN.tombs`).
     b.dates = [t.from ?? ALWAYS[0], ALWAYS[1], 1, 0]
-    b.face = STONE[t.stone].face
-    b.shade = STONE[t.stone].shade
-    buildDesign(b, t, t.base)
+    b.face = b.shade = STONE.travertine.face
+    roadTomb(
+      new Frame(b, t.centre[0], t.centre[1], t.bearing, t.base),
+      t.size[0],
+      t.size[1],
+      t,
+    )
   }
+  b.blocks = null
 
   // The aqueducts (pipeline aqueducts.ts): arcades of tufa and peperino striding
   // over the low ground, solid walls where the ground rises under them, and over

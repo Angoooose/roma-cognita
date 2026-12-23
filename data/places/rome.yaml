@@ -12770,9 +12770,11 @@
   form:
     - part: walls
       known: >-
-        A small square tomb of fine tufa blocks, with a cornice of grey volcanic stone.
+        A small square tomb of fine tufa blocks, with a cornice of grey volcanic stone
+        and an inscription naming him.
       guessed: >-
-        Its height, and what stood on top. The panel with his name is not drawn.
+        Its height, where the inscription was, and what stood on top. The consul's
+        bundles of rods are not drawn.
       sources:
         - source: digital-augustan-rome
           locator: 'Sepulcrum: Ser. Sulpicius Galba'
@@ -12780,6 +12782,13 @@
           quote: >-
             Constructed of fine Monte Verde tufa masonry with peperino blocks for its
             cornice
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Ser. Sulpicius Galba'
+          url: https://www.digitalaugustanrome.org/records/sepulcrum-ser-sulpicius-galba/
+          quote: >-
+            a prominent member of the Sulpicii Galbae family, according to the building
+            inscription
           supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Horrea Galbae, p. 261' }

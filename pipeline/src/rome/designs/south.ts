@@ -199,7 +199,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     at: [12.4747, 41.8799],
     size: [3.7, 3.7],
     bearing: 46,
-    form: 'altar',
+    form: 'block',
     h: 3.5,
     // Its plot, thirty feet square, and the street it faced.
     kept: [-9, 9, -6, 16],
