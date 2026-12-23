@@ -2023,15 +2023,6 @@
   confidence: certain
   review: draft
 
-- id: l-domitius-ahenobarbus-cos-94
-  names:
-    - { text: L. Domitius Ahenobarbus, preferred: true }
-  dprr: 1816
-  sources:
-    - { source: wikidata-dprr, locator: P6863 1816 }
-  confidence: certain
-  review: draft
-
 - id: cn-domitius-ahenobarbus-marian
   names:
     - { text: Cn. Domitius Ahenobarbus, preferred: true }
@@ -2221,15 +2212,6 @@
   confidence: certain
   review: draft
 
-- id: q-marcius-rex
-  names:
-    - { text: Q. Marcius Rex, preferred: true }
-  dprr: 2151
-  sources:
-    - { source: wikidata-dprr, locator: P6863 2151 }
-  confidence: certain
-  review: draft
-
 - id: m-scaurus
   names:
     - { text: M. Aemilius Scaurus, preferred: true }
@@ -2292,3 +2274,750 @@
     - { source: wikidata-dprr, locator: P6863 2219 }
   confidence: certain
   review: draft
+
+- id: mithridates-vi
+  names:
+    - { text: Mithridates VI Eupator, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 112'
+      quote: >-
+        So died Mithridates , who was the sixteenth in descent from Darius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Pontus.
+
+- id: tigranes-ii
+  names:
+    - { text: Tigranes II, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 104'
+      quote: >-
+        Tigranes was resolved to fight no longer.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Armenia.
+
+- id: tigranes-the-younger
+  names:
+    - { text: Tigranes the Younger, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '36.50.1'
+      quote: >-
+        the young Tigranes had risen against his father
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Tigranes II of Armenia.
+
+- id: phraates-iii
+  names:
+    - { text: Phraates III, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '36.45.3'
+      quote: >-
+        Pompey anticipated him by quickly establishing friendship with Phraates
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Parthians.
+
+- id: oroeses
+  names:
+    - { text: Oroeses, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '36.54.1'
+      quote: >-
+        Oroeses , king of the Albanians dwelling beyond the Cyrnus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Albanians of the Caucasus.
+
+- id: artoces
+  names:
+    - { text: Artoces, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '37.1.1'
+      quote: >-
+        and Artoces , their king
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Iberians of the Caucasus.
+
+- id: machares
+  names:
+    - { text: Machares, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '36.50.1'
+      quote: >-
+        after so terrifying Machares , his son
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Mithridates VI, ruler on the Bosporus.
+
+- id: antiochus-xiii
+  names:
+    - { text: Antiochus XIII, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Syr. 70'
+      quote: >-
+        The son of Pius and Selene , who was brought up in Asia and was for that reason called Asiaticus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Seleucid king of Syria, called Asiaticus.
+
+- id: aristobulus-ii
+  names:
+    - { text: Aristobulus II, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '14.46–47'
+      quote: >-
+        Pompey had heard the causes of these two, and had condemned Aristobulus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King and high priest of the Jews, brother of Hyrcanus II.
+
+- id: aretas-iii
+  names:
+    - { text: Aretas III, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 106'
+      quote: >-
+        the Arabs of Nabathaei, whose king was Aretas
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Nabataeans.
+
+- id: ptolemy-mennaeus
+  names:
+    - { text: Ptolemy son of Mennaeus, preferred: true }
+  sources:
+    - source: strabo
+      locator: '16.2.10'
+      quote: >-
+        Heliopolis and Chalcis , which were subject to Ptolemy, son of Mennaeus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Ituraean ruler.
+
+- id: attalus-of-paphlagonia
+  names:
+    - { text: Attalus of Paphlagonia, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 114'
+      quote: >-
+        He made Attalus prince of Paphlagonia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Paphlagonian ruler set up by Pompey.
+
+- id: aristarchus-of-colchis
+  names:
+    - { text: Aristarchus of Colchis, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 114'
+      quote: >-
+        Aristarchus prince of Colchis
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Ruler of Colchis set up by Pompey.
+
+- id: archelaus-of-comana
+  names:
+    - { text: Archelaus of Comana, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 114'
+      quote: >-
+        He also appointed Archelaus to the priesthood of the goddess worshipped at Comana
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Priest-ruler of Comana in Pontus from Pompey's settlement.
+
+- id: ariobarzanes-i
+  names:
+    - { text: Ariobarzanes I, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 105'
+      quote: >-
+        To Ariobarzanes he gave back the kingdom of Cappadocia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Cappadocia.
+
+- id: c-manilius
+  names:
+    - { text: C. Manilius, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '36.42.1'
+      quote: >-
+        Gaius Manilius , at the time when the latter was tribune
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Tribune of the plebs, 66 BCE.
+
+- id: l-flaccus-pr-63
+  names:
+    - { text: L. Valerius Flaccus, preferred: true }
+  dprr: 1992
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1992 }
+  confidence: certain
+  review: draft
+
+- id: q-catulus-cos-102
+  names:
+    - { text: Q. Lutatius Catulus (consul 102), preferred: true }
+  dprr: 1731
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1731 }
+  confidence: certain
+  review: draft
+
+- id: l-merula
+  names:
+    - { text: L. Cornelius Merula, preferred: true }
+  dprr: 1872
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1872 }
+  confidence: certain
+  review: draft
+
+- id: m-antonius-orator
+  names:
+    - { text: M. Antonius the orator, preferred: true }
+  dprr: 1705
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1705 }
+  confidence: certain
+  review: draft
+
+- id: c-carrinas
+  names:
+    - { text: C. Carrinas, preferred: true }
+  dprr: 1977
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1977 }
+  confidence: certain
+  review: draft
+
+- id: c-censorinus
+  names:
+    - { text: C. Marcius Censorinus, preferred: true }
+  dprr: 1947
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1947 }
+  confidence: certain
+  review: draft
+
+- id: l-flaccus-interrex
+  names:
+    - { text: L. Valerius Flaccus (interrex 82), preferred: true }
+  dprr: 1815
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1815 }
+  confidence: certain
+  review: draft
+
+- id: pontius-telesinus
+  names:
+    - { text: Pontius Telesinus, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.27.1'
+      quote: >-
+        Pontius Telesinus , a Samnite chief
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: m-lamponius
+  names:
+    - { text: M. Lamponius, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.90'
+      quote: >-
+        Marcus Lamponius from Lucania
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: hiarbas
+  names:
+    - { text: Hiarbas, preferred: true }
+  sources:
+    - source: plutarch
+      locator: 'Pompey 12.4'
+      quote: >-
+        King Iarbas also, the confederate of Domitius , was captured
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: hiempsal-ii
+  names:
+    - { text: Hiempsal II, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.80'
+      quote: >-
+        to restore Hiempsal (who had been expelled by the Numidians ) to his kingdom
+      supports: []
+  confidence: probable
+  review: draft
+
+- id: m-marius
+  names:
+    - { text: M. Marius, preferred: true }
+  dprr: 2053
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2053 }
+  confidence: certain
+  review: draft
+
+- id: appius-claudius-cos-54
+  names:
+    - { text: Ap. Claudius Pulcher, preferred: true }
+  dprr: 2140
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2140 }
+  confidence: certain
+  review: draft
+
+- id: l-murena-cos-62
+  names:
+    - { text: L. Licinius Murena the younger, preferred: true }
+  dprr: 2085
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2085 }
+  confidence: certain
+  review: draft
+
+- id: p-lentulus-marcellinus
+  names:
+    - { text: P. Cornelius Lentulus Marcellinus, preferred: true }
+  dprr: 2071
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2071 }
+  confidence: certain
+  review: draft
+
+- id: l-octavius-pirates
+  names:
+    - { text: L. Octavius, preferred: true }
+  dprr: 2243
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2243 }
+  confidence: certain
+  review: draft
+
+- id: nicomedes-iv
+  names:
+    - { text: Nicomedes IV of Bithynia, preferred: true }
+  sources:
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        Nicomedes , king of Bithynia , died, appointing by his will the Roman people his heir.
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: zenicetes
+  names:
+    - { text: Zenicetes, preferred: true }
+  sources:
+    - source: strabo
+      locator: '14.5.7'
+      quote: >-
+        Near the mountain ridges of the Taurus lies the piratical stronghold of Zenicetes
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: lasthenes
+  names:
+    - { text: Lasthenes, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.34.1'
+      quote: >-
+        this island, under the leadership of Panares and Lasthenes
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: panares
+  names:
+    - { text: Panares, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.34.1'
+      quote: >-
+        this island, under the leadership of Panares and Lasthenes
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: spartacus
+  names:
+    - { text: Spartacus, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.116'
+      quote: >-
+        Spartacus , a Thracian by birth
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: crixus
+  names:
+    - { text: Crixus, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.116'
+      quote: >-
+        two gladiators named Oenomaus and Crixus
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: l-domitius-calvinus
+  names:
+    - { text: L. Domitius Calvinus, preferred: true }
+  dprr: 2022
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2022 }
+  confidence: certain
+  review: draft
+
+- id: l-manlius-procos-78
+  names:
+    - { text: L. Manlius (proconsul 78), preferred: true }
+  sources:
+    - source: livy-per
+      locator: '90'
+      quote: >-
+        Proconsul Lucius Manlius and Marcus Domitius , his deputy, were defeated
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: c-herennius
+  names:
+    - { text: C. Herennius, preferred: true }
+  sources:
+    - source: sallust-hist
+      locator: '2.98M'
+      quote: >-
+        the destruction of Gaius Herennius , leader of the enemy
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: m-iunius-brutus-tr-83
+  names:
+    - { text: M. Iunius Brutus (tribune 83), preferred: true }
+  dprr: 1973
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1973 }
+  confidence: certain
+  review: draft
+
+- id: l-marcius-philippus
+  names:
+    - { text: L. Marcius Philippus, preferred: true }
+  dprr: 1764
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1764 }
+  confidence: certain
+  review: draft
+
+- id: p-varinius
+  names:
+    - { text: P. Varinius, preferred: true }
+  dprr: 2102
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2102 }
+  confidence: certain
+  review: draft
+
+- id: c-claudius-glaber
+  names:
+    - { text: C. Claudius Glaber, preferred: true }
+  dprr: 3427
+  sources:
+    - { source: wikidata-dprr, locator: P6863 3427 }
+  confidence: certain
+  review: draft
+
+- id: q-arrius
+  names:
+    - { text: Q. Arrius, preferred: true }
+  dprr: 2098
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2098 }
+  confidence: certain
+  review: draft
+
+- id: c-memmius
+  names:
+    - { text: C. Memmius, preferred: true }
+  dprr: 2020
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2020 }
+  confidence: certain
+  review: draft
+
+- id: c-manlius
+  names:
+    - { text: C. Manlius, preferred: true }
+  sources:
+    - source: sallust-cat
+      locator: '30'
+      quote: >-
+        Gaius Manlius had taken the field with a large force
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: c-pomptinus
+  names:
+    - { text: C. Pomptinus, preferred: true }
+  dprr: 2311
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2311 }
+  confidence: certain
+  review: draft
+
+- id: catugnatus
+  names:
+    - { text: Catugnatus, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '37.47.3'
+      quote: >-
+        Catugnatus , the leader of their whole tribe
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: ptolemy-xii
+  names:
+    - { text: Ptolemy XII Auletes, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '39.12.1'
+      quote: >-
+        on account of King Ptolemy
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: ptolemy-of-cyprus
+  names:
+    - { text: Ptolemy of Cyprus, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '38.30.5'
+      quote: >-
+        Ptolemy , who then held Cyprus
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: archelaus-general
+  names:
+    - { text: Archelaus, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 17'
+      quote: >-
+        He had for generals Neoptolemus and Archelaus , two brothers.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    General of Mithridates VI. Not Archelaus of Comana.
+
+- id: aristion
+  names:
+    - { text: Aristion, preferred: true }
+  sources:
+    - source: plutarch
+      locator: 'Sulla 12.1'
+      quote: >-
+        Athens was compelled by the tyrant Aristion to side with Mithridates
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Tyrant of Athens.
+
+- id: arcathias
+  names:
+    - { text: Arcathias, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 35'
+      quote: >-
+        Arcathias , the son of Mithridates
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    A son of Mithridates VI.
+
+- id: socrates-chrestus
+  names:
+    - { text: Socrates Chrestus, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 10'
+      quote: >-
+        Socrates , surnamed Chrestus , the brother of Nicomedes , king of Bithynia
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: ptolemy-ix
+  names:
+    - { text: Ptolemy IX Lathyrus, preferred: true }
+  sources:
+    - source: strabo
+      locator: '17.1.11'
+      quote: >-
+        He was succeeded by Ptolemy surnamed Lathyrus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Egypt.
+
+- id: ptolemy-x
+  names:
+    - { text: Ptolemy X Alexander I, preferred: true }
+  sources:
+    - source: justin
+      locator: '39.4'
+      quote: >-
+        sending, at the same time, for her younger son Alexander , and making him king in his brother's room
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Egypt, brother of Ptolemy IX.
+
+- id: ptolemy-xi
+  names:
+    - { text: Ptolemy XI Alexander II, preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.102'
+      quote: >-
+        Alexander (the son of Alexander the former sovereign of Egypt )
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Egypt, son of Ptolemy X.
+
+- id: q-oppius
+  names:
+    - { text: Q. Oppius, preferred: true }
+  dprr: 1892
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1892 }
+  confidence: certain
+  review: draft
+
+- id: l-cassius-asia
+  names:
+    - { text: L. Cassius, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Mithr. 17'
+      quote: >-
+        Lucius Cassius , the governor of Asia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Governor of Asia when the war with Mithridates broke out.
+
+- id: c-curio-cos-76
+  names:
+    - { text: C. Scribonius Curio (consul 76), preferred: true }
+  dprr: 1876
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1876 }
+  confidence: certain
+  review: draft
+
+- id: cn-dolabella-pr-81
+  names:
+    - { text: Cn. Cornelius Dolabella (praetor 81), preferred: true }
+  dprr: 2007
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2007 }
+  confidence: certain
+  review: draft
+
+- id: alexander-jannaeus
+  names:
+    - { text: Alexander Jannaeus, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '13.382'
+      quote: >-
+        Now as Alexander fled to the mountains
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Hasmonean king of Judaea.

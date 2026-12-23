@@ -1,0 +1,2260 @@
+# Rome and the West, 80-58 BCE: Sertorius in Spain, Lepidus, Spartacus, Catiline, and the
+# pact and consulship of 60-59 with what followed.
+
+- id: sertorian-war
+  kind: war
+  names:
+    - { text: War with Sertorius, lang: en, preferred: true }
+  summary: >-
+    Sertorius, a Roman of the beaten Marian side, held much of Spain against Rome's
+    generals until he was murdered and his successor was crushed.
+  from: 80 BCE
+  to: 72 BCE
+  parties:
+    - people: [q-sertorius]
+      polity: sertorius
+      role: commander
+      outcome: lost
+      sources:
+        - source: florus
+          locator: '2.10'
+          quote: >-
+            it was waged by the Lusitani and Celtiberi under a Roman leader. 2 Sertorius
+            , an exile and fugitive
+          supports: [people, role]
+        - source: livy-per
+          locator: '96'
+          quote: >-
+            At a banquet, Sertorius was killed by Marcus Perpenna
+          supports: [people, outcome]
+        - source: appian
+          locator: BC 1.108
+          quote: >-
+            drove out of Spain the former praetors
+          supports: [polity]
+    - people: [m-perperna]
+      polity: sertorius
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.115
+          quote: >-
+            Perpenna was defeated all along the line
+          supports: [people, outcome]
+        - source: appian
+          locator: BC 1.114
+          quote: >-
+            they obeyed him as praetor (for he held the next rank to Sertorius )
+          supports: [polity, role]
+    - people: [metellus-pius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: eutropius
+          locator: '6.1'
+          quote: >-
+            The generals sent against him were Quintus Caecilius Metellus
+          supports: [people, polity, role]
+        - source: velleius
+          locator: 2.30.1
+          quote: >-
+            Metellus and Pompey won triumphs for their victories in Spain.
+          supports: [people, outcome]
+    - people: [pompey]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: eutropius
+          locator: '6.1'
+          quote: >-
+            Cnaeus Pompey was sent into Spain. Thus, two generals being opposed to him
+          supports: [people, polity, role]
+        - source: velleius
+          locator: 2.30.1
+          quote: >-
+            Metellus and Pompey won triumphs for their victories in Spain.
+          supports: [people, outcome]
+    - people: [c-memmius]
+      polity: rome
+      role: commander
+      sources:
+        - source: plutarch
+          locator: Sertorius 21.1
+          quote: >-
+            Memmius , the most capable of Pompey 's generals, fell in the thickest of
+            the battle
+          supports: [people, polity, role]
+  prominence: 2
+  sources:
+    - source: eutropius
+      locator: '6.1'
+      quote: >-
+        Sertorius . who had taken the side of Marius , dreading the fate of others who
+        had been cut off, excited the Spaniards to a war.
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 81 B.C., p. 77
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Expelled from Spain by the Proconsul C. Annius, he won support in Africa and in
+        80 returned at the invitation of the Lusitanians
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 72 B.C., p. 118
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        After the murder of Sertorius Pompey defeated Perperna and crushed the remnants
+        of resistance in Spain
+      supports: [to]
+    - source: livy-per
+      locator: '96'
+      quote: >-
+        Leadership of his faction was transferred to Marcus [Perpenna], who was
+        defeated, captured and killed by Gnaeus Pompey , after the latter had recovered
+        the Spanish provinces in the almost tenth year after the beginning of the war.
+      supports: [to]
+    - source: florus
+      locator: '2.10'
+      quote: >-
+        it was waged by the Lusitani and Celtiberi under a Roman leader
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dated from his return at the Lusitanians' invitation in 80 to Perperna's defeat in
+    72. Florus is unsure whether to call it a foreign war or a civil one. Appian (BC
+    1.108) calls it what remained of the Sullan troubles and counts it eight years old
+    when Lepidus' army reached him.
+
+- id: sertorius-returns-to-spain
+  kind: march
+  names:
+    - { text: Sertorius' return to Spain, lang: en, preferred: true }
+  summary: >-
+    Invited by the Lusitanians, the exiled Sertorius crossed from Africa back to Spain
+    and became their leader against Rome.
+  from: 80 BCE
+  partOf: [sertorian-war]
+  parties:
+    - polity: lusitani
+      role: agent
+      sources:
+        - source: plutarch
+          locator: Sertorius 10.1
+          quote: >-
+            the Lusitanians sent ambassadors and invited him to be their leader
+          supports: [role]
+    - people: [q-sertorius]
+      polity: sertorius
+      role: commander
+      sources:
+        - source: plutarch
+          locator: Sertorius 10.1
+          quote: >-
+            the Lusitanians sent ambassadors and invited him to be their leader
+          supports: [role]
+        - source: plutarch
+          locator: Sertorius 12.2
+          quote: >-
+            with the twenty-six hundred men whom he called Romans, and a motley band of
+            seven hundred Libyans who crossed over into Lusitania with him
+          supports: [people]
+        - source: appian
+          locator: BC 1.108
+          quote: >-
+            He had been chosen governor of Spain while he was cooperating with Carbo
+            against Sulla
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 81 B.C., p. 77
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Expelled from Spain by the Proconsul C. Annius, he won support in Africa and in
+        80 returned at the invitation of the Lusitanians
+      supports: [from]
+    - source: plutarch
+      locator: Sertorius 12.2
+      quote: >-
+        seven hundred Libyans who crossed over into Lusitania with him
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Sulla's commander Annius had driven him out of Spain in 81 (Plut. Sert. 7). Plutarch
+    (Sert. 11-12) goes on to his victories once back, over Cotta at sea and Fufidius on
+    the Baetis, without giving their year.
+
+- id: sertorius-defeats-the-governors
+  kind: battle
+  names:
+    - {
+        text: Hirtuleius' defeat of the governors of Spain and Gaul,
+        lang: en,
+        preferred: true,
+      }
+  summary: >-
+    Sertorius' quaestor Hirtuleius beat the governor of Hither Spain, who was killed,
+    and then the governor who came from Gaul to help.
+  from: 79 BCE
+  to: 78 BCE
+  after: [sertorius-returns-to-spain]
+  partOf: [sertorian-war]
+  parties:
+    - people: [l-hirtuleius]
+      polity: sertorius
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '90'
+          quote: >-
+            were defeated in battle by quaestor Hirtuleius
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Sertorius 12.3
+          quote: >-
+            was defeated at the hands of his quaestor
+          supports: [polity]
+    - people: [l-domitius-calvinus]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Sertorius 12.3
+          quote: >-
+            Lucius Domitius , who was pro-consul of the other Spain, was defeated at the
+            hands of his quaestor
+          supports: [people, polity, role, outcome]
+    - people: [l-manlius-procos-78]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '90'
+          quote: >-
+            Proconsul Lucius Manlius and Marcus Domitius , his deputy, were defeated in
+            battle by quaestor Hirtuleius.
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Sertorius 12.4
+          quote: >-
+            Lucius Manlius came from Gallia Narbonensis to help him
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 79 B.C., p. 83
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Proconsul in Nearer Spain (Sall. Hist. 1.111M; Plut. Sert. 12.8: cf. Liv. Per.
+        90, Legatus). Defeated and killed in battle on the Anas by Hirtuleius
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 78 B.C., p. 87
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        where he defeated L. Manlius, Proconsul in Gaul, when he came to support
+        Metellus in Spain
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Broughton puts Domitius' death, on the Anas, in 79 and Manlius' defeat in 78; Livy's
+    summary tells both in its book 90, after Sulla's death. The praenomen and rank of
+    Domitius differ: Plutarch has Lucius, proconsul; Livy has Marcus, Manlius' deputy;
+    Eutropius (6.1) has Lucius, praetor, and says he was killed. Plutarch also has
+    Thoranius slain.
+
+- id: lepidus-revolt
+  kind: revolt
+  names:
+    - { text: Lepidus' revolt, lang: en, preferred: true }
+  summary: >-
+    The consul Lepidus, out to undo Sulla's acts, took up arms against the senate. He
+    was beaten, fled to Sardinia and died there.
+  from: 78 BCE
+  to: 77 BCE
+  parties:
+    - people: [lepidus-cos-78]
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.107
+          quote: >-
+            he came with his whole army, intending to bring them into the city with him
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.107
+          quote: >-
+            Lepidus was defeated
+          supports: [outcome]
+    - people: [m-iunius-brutus-tr-83]
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Pompey 16.2
+          quote: >-
+            was employing Brutus to hold Cisalpine Gaul with an army
+          supports: [people, role]
+        - source: plutarch
+          locator: Pompey 16.4
+          quote: >-
+            put himself in the hands of Pompey
+          supports: [outcome]
+        - source: plutarch
+          locator: Pompey 16.4
+          quote: >-
+            he was slain by Geminius , who was sent by Pompey to do the deed
+          supports: []
+    - people: [q-catulus]
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '90'
+          quote: >-
+            He was expelled form Italy by his colleague Quintus Catulus
+          supports: [people, role, outcome]
+    - people: [pompey]
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Pompey 16.2
+          quote: >-
+            He took the side of the nobility, and was appointed commander of an army
+            against Lepidus
+          supports: [people, role]
+        - source: plutarch
+          locator: Pompey 16.4
+          quote: >-
+            he had brought the war to a close without a battle
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: BC 1.107
+      quote: >-
+        sailed shortly afterward to Sardinia , where he died of a wasting disease.
+      supports: []
+    - source: florus
+      locator: '2.11'
+      quote: >-
+        In the consulship of Marcus Lepidus and Quintus Catulus , a civil war which
+        arose was suppressed almost as soon as it began.
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 77 B.C., p. 89
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        His insurrection and march on Rome were crushed near Rome in this year
+      supports: [to]
+    - source: livy-per
+      locator: '90'
+      quote: >-
+        Marcus Lepidus , who tried to revoke the acts of Sulla , caused a war.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Pompey besieged Brutus at Mutina; Brutus gave himself up, or his army changed sides,
+    and Pompey had him killed the next day (Plut. Pomp. 16; Livy Per. 90). Lepidus died
+    in Sardinia of a wasting disease (App. BC 1.107). His army went on to Sertorius
+    under Perperna.
+
+- id: lepidus-defeated-at-rome
+  kind: battle
+  names:
+    - { text: Lepidus' defeat before Rome, lang: en, preferred: true }
+  summary: >-
+    Lepidus led his army on Rome. Catulus met him near the Campus Martius and beat him,
+    and he fled to Sardinia.
+  from: 77 BCE
+  partOf: [lepidus-revolt]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [lepidus-cos-78]
+      role: attacker
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.107
+          quote: >-
+            A battle was fought not far from the Campus Martius . Lepidus was defeated
+          supports: [people, outcome]
+        - source: florus
+          locator: '2.11'
+          quote: >-
+            thence directed his arms and troops against Rome
+          supports: [role]
+    - people: [q-catulus]
+      role: defender
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.107
+          quote: >-
+            he ordered his men under arms and Catulus did the same on the other side
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.107
+          quote: >-
+            Lepidus was defeated
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 77 B.C., p. 89
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        His insurrection and march on Rome were crushed near Rome in this year
+      supports: [from]
+    - source: appian
+      locator: BC 1.107
+      quote: >-
+        A battle was fought not far from the Campus Martius .
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Florus has both Catulus and Pompey drive Lepidus back; Plutarch (Pompey 16) has
+    Pompey at Mutina while Lepidus sat before Rome, and Appian names only Catulus.
+    Broughton notes that Florus is wrong to put Pompey's fight at Rome.
+
+- id: pompey-sent-to-spain
+  kind: decree
+  names:
+    - { text: Pompey sent against Sertorius, lang: en, preferred: true }
+  summary: >-
+    The senate sent Pompey, not yet a senator, to Spain with a proconsul's power to help
+    Metellus against Sertorius.
+  from: 77 BCE
+  after: [lepidus-defeated-at-rome]
+  partOf: [sertorian-war]
+  parties:
+    - people: [l-marcius-philippus]
+      polity: rome
+      role: proposer
+      sources:
+        - source: plutarch
+          locator: Pompey 17.3
+          quote: >-
+            until the senate gave him the command, on motion of Lucius Philippus
+          supports: [people, role]
+    - people: [pompey]
+      polity: rome
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '91'
+          quote: >-
+            Although Gnaeus Pompey was still a Roman knight, he was sent out against
+            Sertorius with the powers of a proconsul.
+          supports: [people, role]
+        - source: plutarch
+          locator: Pompey 17.3
+          quote: >-
+            tried to get himself sent out to reinforce Metellus
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 77 B.C., p. 90
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        until be received command pro consule against Sertorius in Spain
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Catulus had ordered Pompey to disband his army; he stayed in arms until he had the
+    command (Plut. Pomp. 17). He crossed the Alps by a route of his own (App. BC 1.109).
+
+- id: siege-of-lauro
+  kind: siege
+  names:
+    - { text: Siege of Lauro, lang: en, preferred: true }
+  summary: >-
+    Sertorius took and burned the town of Lauro while Pompey, outmanoeuvred, could only
+    look on.
+  from: 76 BCE
+  after: [pompey-sent-to-spain]
+  partOf: [sertorian-war]
+  parties:
+    - people: [q-sertorius]
+      polity: sertorius
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Sertorius 18.2
+          quote: >-
+            For Sertorius was besieging that city
+          supports: [people, role]
+        - source: plutarch
+          locator: Pompey 18.3
+          quote: >-
+            the capture of Lauron by Sertorius
+          supports: [polity, outcome]
+    - people: [pompey]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Sertorius 18.2
+          quote: >-
+            Pompey came to its assistance with all his forces
+          supports: [people, polity, role]
+        - source: plutarch
+          locator: Pompey 18.3
+          quote: >-
+            had to look on while the city was burned before his eyes
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 76 B.C., p. 94
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        His advance toward the plain of Valencia was stopped by his defeat at Lauro
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Plutarch (Sert. 18) says Sertorius let the people go and burned the town; Appian (BC
+    1.109) says he plundered and destroyed it. Where Lauro lay no quoted text says.
+
+- id: battle-of-valentia
+  kind: battle
+  names:
+    - { text: Battle of Valentia, lang: en, preferred: true }
+  summary: >-
+    Pompey beat Herennius and Perperna near Valentia. He wrote to the senate that he had
+    destroyed Herennius, his army and the city.
+  from: 75 BCE
+  after: [siege-of-lauro]
+  partOf: [sertorian-war]
+  where:
+    at: [-0.377, 39.47]
+    confidence: certain
+    note: >-
+      The site of Valentia (Pleiades 266090), modern Valencia.
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Pompey 18.3
+          quote: >-
+            near Valentia he conquered Herennius and Perpenna
+          supports: [people, role, outcome]
+        - source: sallust-hist
+          locator: 2.98M
+          quote: >-
+            the destruction of Gaius Herennius , leader of the enemy, together with his
+            army and the city of Valentia
+          supports: [outcome]
+    - people: [c-herennius, m-perperna]
+      polity: sertorius
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Pompey 18.3
+          quote: >-
+            he conquered Herennius and Perpenna , men of military experience among the
+            refugees with Sertorius , and generals under him, and slew more than ten
+            thousand of their men
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 75 B.C., p. 100
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Defeated by Pompey before Valencia
+      supports: [from]
+    - source: plutarch
+      locator: Pompey 18.3
+      quote: >-
+        near Valentia he conquered Herennius and Perpenna
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Pompey's letter to the senate, as Sallust gives it (Hist. 2.98M), names the
+    destruction of Herennius with his army and the city. Plutarch puts the number of
+    dead at more than ten thousand.
+
+- id: battle-of-the-sucro
+  kind: battle
+  names:
+    - { text: Battle of the Sucro, lang: en, preferred: true }
+  summary: >-
+    Pompey and Sertorius fought by the river Sucro. Pompey was wounded; by Plutarch each
+    side won on one wing, by Appian Sertorius beat him.
+  from: 75 BCE
+  after: [battle-of-valentia]
+  partOf: [sertorian-war]
+  where:
+    at: [-0.438, 39.15]
+    confidence: probable
+    note: >-
+      Pleiades' town of Sucro (266052), on the river. Plutarch says by the river, Appian
+      near the town.
+  parties:
+    - people: [q-sertorius]
+      polity: sertorius
+      role: commander
+      outcome: indecisive
+      sources:
+        - source: plutarch
+          locator: Pompey 19.2
+          quote: >-
+            the struggle had a doubtful issue, for one wing on each side was victorious;
+            but of the generals, Sertorius bore away the more honour
+          supports: [people, outcome]
+        - source: plutarch
+          locator: Sertorius 19.2
+          quote: >-
+            Sertorius , too, wished to fight the issue out with Pompey before Metellus
+            came up, and therefore drew out his forces
+          supports: [polity, role]
+    - people: [pompey]
+      polity: rome
+      role: attacker
+      outcome: indecisive
+      sources:
+        - source: appian
+          locator: BC 1.110
+          quote: >-
+            Sertorius defeated Pompey , who received a dangerous wound
+          supports: [people]
+        - source: plutarch
+          locator: Pompey 19.1
+          quote: >-
+            he made all haste to attack Sertorius himself, that Metellus might not share
+            in the victory
+          supports: [polity, role]
+        - source: plutarch
+          locator: Pompey 19.2
+          quote: >-
+            the struggle had a doubtful issue, for one wing on each side was victorious
+          supports: [outcome]
+    - people: [l-afranius]
+      polity: rome
+      role: commander
+      sources:
+        - source: plutarch
+          locator: Sertorius 19.3
+          quote: >-
+            but with Afranius , who commanded Pompey 's left
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: plutarch
+      locator: Pompey 19.2
+      quote: >-
+        the struggle had a doubtful issue, for one wing on each side was victorious
+      supports: []
+    - source: plutarch
+      locator: Pompey 19.2
+      quote: >-
+        Pompey was merely wounded
+      supports: []
+    - source: plutarch
+      locator: Pompey 19.3
+      quote: >-
+        his troops being now routed, he made his escape
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 75 B.C., p. 99
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        He was defeated by Sertorius on the Sucro
+      supports: [from]
+    - source: plutarch
+      locator: Pompey 19.1
+      quote: >-
+        By the river Sucro , though it was now late in the day, they joined battle
+      supports: [where]
+    - source: appian
+      locator: BC 1.110
+      quote: >-
+        They met near the town of Sucro .
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The accounts differ on who won. Plutarch (Pomp. 19) calls it doubtful, one wing on
+    each side winning; Appian says Sertorius defeated Pompey while Metellus, who in his
+    account fought, defeated Perperna; Livy's summary (92) has Metellus beat both
+    Sertorius and Perperna and Pompey fight with a doubtful result. Plutarch has
+    Metellus only arrive the next day. Pompey's letter speaks of taking the enemy's camp
+    at Sucro.
+
+- id: battle-near-segontia
+  kind: battle
+  names:
+    - { text: Battle near Segontia, lang: en, preferred: true }
+  summary: >-
+    Sertorius beat Pompey in a battle that lasted from noon till night, while Metellus
+    destroyed much of Perperna's army.
+  from: 75 BCE
+  after: [battle-of-the-sucro]
+  partOf: [sertorian-war]
+  parties:
+    - people: [q-sertorius]
+      polity: sertorius
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.110
+          quote: >-
+            Sertorius fought on horseback and vanquished Pompey
+          supports: [people, polity, role, outcome]
+    - people: [pompey]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.110
+          quote: >-
+            Sertorius fought on horseback and vanquished Pompey , killing nearly 6000 of
+            his men
+          supports: [people, polity, role, outcome]
+    - people: [metellus-pius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.110
+          quote: >-
+            Metellus at the same time destroyed about 5000 of Perpenna 's army.
+          supports: [people, polity, role, outcome]
+    - people: [m-perperna]
+      polity: sertorius
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.110
+          quote: >-
+            Metellus at the same time destroyed about 5000 of Perpenna 's army.
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Pompey 18.3
+          quote: >-
+            he conquered Herennius and Perpenna , men of military experience among the
+            refugees with Sertorius , and generals under him
+          supports: [people, polity]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: BC 1.110
+      quote: >-
+        Not long afterward Sertorius fought a great battle near Seguntia
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 75 B.C., p. 99
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        He was defeated by Sertorius on the Sucro
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Told by Appian, after the Sucro in the same summer. Which Seguntia is meant is not
+    stated, so it is not placed. Plutarch (Sert. 21) tells of a fight in the plains of
+    Saguntum where Pompey's general Memmius fell and Metellus was wounded and drove
+    Sertorius off; whether that is this battle no quoted text says.
+
+- id: sertorius-treaty-with-mithridates
+  kind: treaty
+  names:
+    - { text: Sertorius' treaty with Mithridates, lang: en, preferred: true }
+  summary: >-
+    Sertorius agreed to let King Mithridates have lands in Asia Minor and sent him a
+    general, joining the two wars against Rome.
+  from: 75 BCE
+  partOf: [sertorian-war]
+  parties:
+    - people: [q-sertorius]
+      polity: sertorius
+      role: signatory
+      sources:
+        - source: appian
+          locator: Mithr. 68
+          quote: >-
+            So he made a treaty with Mithridates to give him Asia , Bithynia ,
+            Paphlagonia , Cappadocia , and Galatia , and sent Marcus Varius to him as a
+            general
+          supports: [role]
+        - source: appian
+          locator: Mithr. 68
+          quote: >-
+            Sertorius , the governor of Spain
+          supports: [people, polity]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: signatory
+      sources:
+        - source: appian
+          locator: Mithr. 68
+          quote: >-
+            Mithridates fell in with this suggestion and sent ambassadors to Sertorius .
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 75 B.C., p. 99
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        dates his alliance with Mithridates of Pontus by 75 at the latest
+      supports: [from]
+    - source: appian
+      locator: Mithr. 68
+      quote: >-
+        So he made a treaty with Mithridates
+      supports: []
+    - source: cicero-leg-man
+      locator: '9'
+      quote: >-
+        sent ambassadors and letters as far as Spain to those chiefs with whom we were
+        at war at the time
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year is a modern argument, Schulten's as Broughton reports it: by 75 at the
+    latest. Livy's summary (93) has the treaty and Mithridates' war in one book.
+    Appian's terms give Mithridates Asia; Plutarch (Sert. 23-24) says Sertorius would
+    not give up the Roman province of Asia, only Bithynia and Cappadocia. Cicero speaks
+    only of envoys and letters.
+
+- id: murder-of-sertorius
+  kind: death
+  names:
+    - { text: Murder of Sertorius, lang: en, preferred: true }
+  summary: >-
+    Perperna and other officers killed Sertorius at a banquet, and Perperna took over
+    what was left of his command.
+  from: { earliest: 73 BCE, latest: 72 BCE }
+  after: [battle-near-segontia]
+  partOf: [sertorian-war]
+  where:
+    at: [-0.407, 42.139]
+    confidence: certain
+    note: >-
+      Osca, Pleiades 246539, modern Huesca.
+  parties:
+    - people: [q-sertorius]
+      polity: sertorius
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '96'
+          quote: >-
+            At a banquet, Sertorius was killed
+          supports: [people, role]
+    - people: [m-perperna]
+      polity: sertorius
+      role: agent
+      sources:
+        - source: velleius
+          locator: 2.30.1
+          quote: >-
+            Marcus Perpenna , an ex-praetor, one of those who had been proscribed, a man
+            more distinguished for his birth than for his character, assassinated
+            Sertorius
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.114
+          quote: >-
+            they obeyed him as praetor (for he held the next rank to Sertorius )
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 72 B.C., p. 118
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        After the murder of Sertorius Pompey defeated Perperna
+      supports: [from]
+    - source: livy-per
+      locator: '96'
+      quote: >-
+        At a banquet, Sertorius was killed by Marcus Perpenna , Marcus Antonius and
+        other conspirators, during the eighth year of his command
+      supports: [from]
+    - source: velleius
+      locator: 2.30.1
+      quote: >-
+        assassinated Sertorius at Osca at a banquet
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The year is 73 or 72: the eighth year of a command begun in 80, and Perperna's
+    defeat followed in 72. Plutarch (Sert. 26) names the others in the plot, among them
+    Manlius and Aufidius.
+
+- id: defeat-of-perperna
+  kind: battle
+  names:
+    - { text: Perperna's defeat, lang: en, preferred: true }
+  summary: >-
+    Pompey crushed Perperna, had him put to death, and so ended the war in Spain.
+  from: 72 BCE
+  after: [murder-of-sertorius]
+  partOf: [sertorian-war]
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.115
+          quote: >-
+            Pompey , as might have been expected, soon got the better of this inferior
+            general and disaffected army.
+          supports: [people, outcome]
+        - source: appian
+          locator: BC 1.115
+          quote: >-
+            he considered it no longer a difficult task for Pompey alone to vanquish
+            Perpenna
+          supports: [polity, role]
+    - people: [m-perperna]
+      polity: sertorius
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.115
+          quote: >-
+            Perpenna was defeated all along the line
+          supports: [people, outcome]
+        - source: plutarch
+          locator: Sertorius 27.1
+          quote: >-
+            taking under his command those who remained, Perpenna attempted to do
+            something
+          supports: [polity, role]
+        - source: plutarch
+          locator: Sertorius 27.1
+          quote: >-
+            he attacked Pompey
+          supports: [role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 72 B.C., p. 118
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        After the murder of Sertorius Pompey defeated Perperna and crushed the remnants
+        of resistance in Spain
+      supports: [from]
+    - source: florus
+      locator: '2.10'
+      quote: >-
+        the cities also of Osca , Termes , Ulia , Valentia , Auxuma and Calagurris (the
+        last after suffering all the extremities of starvation) themselves entered in
+        allegiance with Rome
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Perperna offered to tell Pompey of factions at Rome; Pompey had him killed before he
+    was brought to him (App. BC 1.115).
+
+- id: spartacus-war
+  kind: war
+  names:
+    - { text: War of Spartacus, lang: en, preferred: true }
+  summary: >-
+    Gladiators led by Spartacus broke out at Capua, raised a great army of slaves in
+    Italy and beat Roman armies until Crassus destroyed them.
+  from: 73 BCE
+  to: 71 BCE
+  parties:
+    - people: [spartacus, crixus]
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.120
+          quote: >-
+            Spartacus was wounded in the thigh with a spear
+          supports: [outcome]
+        - source: plutarch
+          locator: Crassus 8.1
+          quote: >-
+            is generally called the war of Spartacus
+          supports: [people]
+        - source: livy-per
+          locator: '95'
+          quote: >-
+            began a war under command of Crixus and Spartacus
+          supports: [people, role]
+    - people: [crassus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.30.6
+          quote: >-
+            The glory of ending this war belongs to Marcus Crassus
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Crassus 10.1
+          quote: >-
+            chose Crassus to conduct the war
+          supports: [polity]
+  prominence: 1
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 73 B.C., p. 109
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Attempted unsuccessfully to hem in Spartacus and his followers on Mt. Vesuvius
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 72 B.C., p. 118
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        he completed the war in six months (in the latter part of 72 and the first part
+        of 71)
+      supports: [to]
+    - source: livy-per
+      locator: '95'
+      quote: >-
+        Seventy-four gladiators escaped from the school of Lentulus at Capua , gathered
+        a large number of slaves and workhouse prisoners, began a war under command of
+        Crixus and Spartacus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Also told in Eutropius (6.7) and Florus (2.8). Crixus was killed in 72; Spartacus
+    led to the end. Pompey, back from Spain, cut down fugitives and claimed to have
+    ended the war (Plut. Pomp. 21).
+
+- id: spartacus-breakout
+  kind: revolt
+  names:
+    - { text: Spartacus' breakout from Capua, lang: en, preferred: true }
+  summary: >-
+    Some seventy gladiators escaped from a training school at Capua, took refuge on
+    Vesuvius, drew slaves to them and routed the forces sent after them.
+  from: 73 BCE
+  partOf: [spartacus-war]
+  where:
+    place: capua
+    confidence: certain
+  parties:
+    - people: [spartacus, crixus]
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.116
+          quote: >-
+            persuaded about seventy of his comrades to strike for their own freedom
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.116
+          quote: >-
+            having for subordinate officers two gladiators named Oenomaus and Crixus
+          supports: [people]
+        - source: appian
+          locator: BC 1.116
+          quote: >-
+            When they attacked Spartacus they were beaten.
+          supports: [outcome]
+    - people: [c-claudius-glaber]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Crassus 9.1
+          quote: >-
+            Then Clodius the praetor was sent out from Rome against them with three
+            thousand soldiers
+          supports: [role, polity]
+        - source: plutarch
+          locator: Crassus 9.2
+          quote: >-
+            put them to flight, and took their camp
+          supports: [outcome]
+        - source: broughton-mrr
+          locator: vol. II, 73 B.C., p. 109
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            C. CLAUDIUS GLABER
+          supports: [people]
+    - people: [p-varinius]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Crassus 9.4
+          quote: >-
+            Publius Varinus , the praetor, was sent out against them
+          supports: [people, role, polity]
+        - source: appian
+          locator: BC 1.116
+          quote: >-
+            so narrowly did a Roman praetor escape being captured by a gladiator
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: BC 1.116
+      quote: >-
+        They armed themselves with clubs and daggers that they took from people on the
+        roads and took refuge on Mount Vesuvius .
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 73 B.C., p. 109
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Attempted unsuccessfully to hem in Spartacus and his followers on Mt. Vesuvius
+      supports: [from]
+    - source: livy-per
+      locator: '95'
+      quote: >-
+        Seventy-four gladiators escaped from the school of Lentulus at Capua
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The first praetor is Clodius in Plutarch, Clodius Glabrus in Florus (2.8) and
+    Claudius Pulcher, a deputy of Varinius, in Livy's summary; Broughton takes him for
+    C. Claudius Glaber. Numbers differ: seventy-eight (Plut.), about seventy (App.),
+    seventy-four (Livy), sixty-four (Velleius), thirty or rather more (Florus).
+
+- id: spartacus-defeats-the-consuls
+  kind: battle
+  names:
+    - { text: Spartacus' defeat of the consuls, lang: en, preferred: true }
+  summary: >-
+    A Roman force killed Crixus, but Spartacus then beat both consuls, separately and
+    together.
+  from: 72 BCE
+  after: [spartacus-breakout]
+  partOf: [spartacus-war]
+  parties:
+    - people: [spartacus]
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.117
+          quote: >-
+            He turned upon them one after the other and beat them in detail.
+          supports: [outcome]
+        - source: appian
+          locator: BC 1.117
+          quote: >-
+            Spartacus endeavored to make his way through the Apennines
+          supports: [people, role]
+    - people: [crixus]
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.117
+          quote: >-
+            overcame Crixus with 30,000 men near Mount Garganus , two-thirds of whom
+            perished together with himself
+          supports: [people, role, outcome]
+    - people: [cn-lentulus-clodianus, l-gellius]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '96'
+          quote: >-
+            Consul Gnaeus Lentulus , however, unsuccessfully fought against Spartacus .
+            Consul Lucius Gellius and praetor Quintus Arrius were defeated by the same
+            leader.
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Crassus 10.1
+          quote: >-
+            the Senate angrily ordered the consuls to keep quiet, and chose Crassus to
+            conduct the war
+          supports: [polity]
+    - people: [q-arrius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '96'
+          quote: >-
+            Praetor Quintus Arrius crushed Crixus , the leader of the runaway slaves,
+            and 20,000 men.
+          supports: [people, role, outcome, polity]
+      confidence: probable
+    - people: [c-cassius-cos-73]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '96'
+          quote: >-
+            Proconsul Gaius Cassius and praetor Gnaeus Manlius unsuccessfully fought
+            against Spartacus
+          supports: [people, role, outcome, polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 72 B.C., p. 116
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Both Consuls were defeated, first separately and then together, by Spartacus
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Who killed Crixus differs: Livy's summary says the praetor Arrius, who was then
+    beaten with Gellius; Appian says one of the consuls, near Mount Garganus. Spartacus
+    sacrificed 300 Roman prisoners to Crixus' shade (App. BC 1.117). The praetor Cn.
+    Manlius also fought him without success, beside the proconsul C. Cassius (Livy Per.
+    96).
+
+- id: crassus-given-the-slave-war
+  kind: decree
+  names:
+    - { text: Crassus given command against Spartacus, lang: en, preferred: true }
+  summary: >-
+    After the consuls failed, Crassus was put in charge of the war against Spartacus.
+  from: 72 BCE
+  after: [spartacus-defeats-the-consuls]
+  partOf: [spartacus-war]
+  parties:
+    - people: [crassus]
+      polity: rome
+      role: recipient
+      sources:
+        - source: plutarch
+          locator: Crassus 10.1
+          quote: >-
+            the Senate angrily ordered the consuls to keep quiet, and chose Crassus to
+            conduct the war
+          supports: [people, role, polity]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 72 B.C., p. 118
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        After the defeat of the Consuls the Senate placed Crassus in charge of
+        operations against Spartacus
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Appian (BC 1.118) has no one stand for the praetorship until Crassus took it and
+    marched with six new legions, and dates this to the war's third year; Plutarch has
+    the senate choose him.
+
+- id: defeat-of-spartacus
+  kind: battle
+  names:
+    - { text: Last battle of Spartacus, lang: en, preferred: true }
+  summary: >-
+    Crassus destroyed Spartacus' army and Spartacus fell. Six thousand captives were
+    crucified along the road from Capua to Rome.
+  from: 71 BCE
+  after: [crassus-given-the-slave-war]
+  partOf: [spartacus-war]
+  parties:
+    - people: [spartacus]
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.120
+          quote: >-
+            Spartacus was wounded in the thigh with a spear and sank upon his knee,
+            holding his shield in front of him and contending in this way against his
+            assailants until he and the great mass of those with him were surrounded and
+            slain.
+          supports: [people, role, outcome]
+    - people: [crassus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '97'
+          quote: >-
+            Then he completely defeated Spartacus , who was killed with 60,000 people.
+          supports: [outcome]
+        - source: plutarch
+          locator: Crassus 11.5
+          quote: >-
+            Crassus , therefore, pressed on to finish the struggle himself
+          supports: [people, role]
+        - source: plutarch
+          locator: Crassus 10.1
+          quote: >-
+            chose Crassus to conduct the war
+          supports: [polity]
+    - people: [pompey]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Pompey 21.2
+          quote: >-
+            five thousand fugitives from the battle fell in his way, all of whom he slew
+          supports: [people, polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: BC 1.120
+      quote: >-
+        until they all perished except 6000, who were captured and crucified along the
+        whole road from Capua to Rome .
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 72 B.C., p. 118
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        he completed the war in six months (in the latter part of 72 and the first part
+        of 71)
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Where it was fought is not agreed: Appian has Spartacus make for Brundisium,
+    Eutropius (6.7) says Apulia, Plutarch (Crass. 11) has him turn back through Lucania.
+    It is not placed. His body was not found (App. BC 1.120). The crucified were 6,000
+    of those who escaped the battle and fought on in the mountains (App. BC 1.120).
+    Pompey killed five thousand fugitives (Plut. Pomp. 21).
+
+- id: tribunes-powers-restored
+  kind: law
+  names:
+    - { text: Restoration of the tribunes' powers, lang: en, preferred: true }
+  summary: >-
+    As consuls, Pompey and Crassus gave the tribunes of the plebs back the powers Sulla
+    had taken from them.
+  from: 70 BCE
+  parties:
+    - people: [pompey, crassus]
+      polity: rome
+      role: proposer
+      sources:
+        - source: livy-per
+          locator: '97'
+          quote: >-
+            Marcus Crassus and Gnaeus Pompey were made consuls ( Pompey after a special
+            senatorial decree, because he had not occupied the quaestorship and was
+            still a Roman knight), and reconstituted the tribunicial powers.
+          supports: [people, role]
+        - source: velleius
+          locator: 2.30.4
+          quote: >-
+            In this consulship Pompey restored the power of the tribunes, of which Sulla
+            had left the shadow without the substance.
+          supports: [people, role, polity]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '97'
+      quote: >-
+        Marcus Crassus and Gnaeus Pompey were made consuls
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Velleius credits Pompey; Livy's summary both consuls, who otherwise quarrelled
+    (Plut. Crass. 12).
+
+- id: catilines-war
+  kind: war
+  names:
+    - { text: Catiline's conspiracy and war, lang: en, preferred: true }
+  summary: >-
+    Catiline, beaten for the consulship, plotted to seize Rome and raised an army in
+    Etruria. The plotters were executed and he fell in battle.
+  from: 63 BCE
+  to: 62 BCE
+  parties:
+    - people: [catiline]
+      faction: catilinarians
+      role: commander
+      outcome: lost
+      sources:
+        - source: sallust-cat
+          locator: '60'
+          quote: >-
+            When Catiline saw that his army was routed
+          supports: [people, faction, outcome]
+        - source: sallust-cat
+          locator: '36'
+          quote: >-
+            hastened to join Manlius in his camp
+          supports: [role]
+    - people: [cicero, c-antonius-hybrida]
+      role: commander
+      outcome: won
+      sources:
+        - source: florus
+          locator: '2.12'
+          quote: >-
+            conspiracy happened to fall into the consulship of Cicero and Antonius , of
+            whom the former by his diligence laid bare the plot, while the latter
+            suppressed it by force of arms
+          supports: [people, role, outcome]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: 2.34.3
+      quote: >-
+        At this time the conspiracy of Sergius Catiline , Lentulus , Cethegus , and
+        other men of both the equestrian and senatorial orders was detected by the
+        extraordinary courage, firmness, and careful vigilance of the consul Marcus
+        Cicero
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 62 B.C., p. 175
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Early in 62 his army routed that of Catiline, who died on the field
+      supports: [to]
+    - source: livy-per
+      locator: '102'
+      quote: >-
+        Lucius Catilina , who had twice been defeated during consular elections,
+        conspired with praetor Lentulus , Cethegus and many others. They wanted to kill
+        the consuls and senators, set fire to the city, and overthrow the republic.
+        Their army was ready in Etruria .
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The evidence for the plot is largely from Cicero, Catiline's enemy, and from
+    Sallust. From the rising of 63 to the battle early in 62.
+
+- id: senate-decree-against-catiline
+  kind: decree
+  names:
+    - { text: The senate's emergency decree against Catiline, lang: en, preferred: true }
+  summary: >-
+    The senate charged the consuls to see that the state came to no harm, giving them
+    supreme power against the plot.
+  from: 63 BCE
+  partOf: [catilines-war]
+  parties:
+    - people: [cicero, c-antonius-hybrida]
+      role: agent
+      sources:
+        - source: sallust-cat
+          locator: '29'
+          quote: >-
+            When these events were reported to Cicero
+          supports: [people]
+        - source: sallust-cat
+          locator: '29'
+          quote: >-
+            The power which according to Roman usage is thus conferred upon a magistrate
+            by the senate is supreme
+          supports: [role]
+        - source: sallust-cat
+          locator: '24'
+          quote: >-
+            Marcus Tullius and Gaius Antonius were proclaimed consuls
+          supports: [people]
+    - people: [catiline]
+      faction: catilinarians
+      role: recipient
+      sources:
+        - source: cicero-cat
+          locator: '1.4'
+          quote: >-
+            according to this decree you ought, O Catiline , to be put to death this
+            instant
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: florus
+      locator: '2.12'
+      quote: >-
+        conspiracy happened to fall into the consulship of Cicero and Antonius
+      supports: [from]
+    - source: sallust-cat
+      locator: '29'
+      quote: >-
+        the senate voted “that the consuls would take heed that the commonwealth suffer
+        no harm.”
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero, speaking against Catiline some twenty days later, says the decree lay unused
+    (Cat. 1.4). Manlius took the field in Etruria on 27 October, by the letter read in
+    the senate (Sall. Cat. 30).
+
+- id: arrest-of-the-conspirators
+  kind: decree
+  names:
+    - { text: Arrest of Catiline's fellow conspirators, lang: en, preferred: true }
+  summary: >-
+    Cicero had envoys of the Allobroges stopped with letters from the plotters, and the
+    senate put Lentulus, Cethegus and others under guard.
+  from: 63 BCE
+  after: [senate-decree-against-catiline]
+  partOf: [catilines-war]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [cicero]
+      role: agent
+      sources:
+        - source: sallust-cat
+          locator: '46'
+          quote: >-
+            ordered Lentulus , Cethegus , Statilius , and Gabinius to be brought before
+            him
+          supports: [people, role]
+        - source: cicero-cat
+          locator: '3.5'
+          quote: >-
+            I explained to them the whole matter, and showed them what I wished to have
+            done.
+          supports: [role]
+    - people: [l-flaccus-pr-63, c-pomptinus]
+      role: agent
+      sources:
+        - source: cicero-cat
+          locator: '3.5'
+          quote: >-
+            Therefore, yesterday I summoned Lucius Flaccus and C. Pomtinus, the praetors
+          supports: [people, role]
+    - people: [p-lentulus-sura, c-cethegus]
+      faction: catilinarians
+      role: recipient
+      sources:
+        - source: sallust-cat
+          locator: '46'
+          quote: >-
+            ordered Lentulus , Cethegus , Statilius , and Gabinius to be brought before
+            him
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cicero-cat
+      locator: '3.4'
+      quote: >-
+        had been sent with letters and messages to Catiline
+      supports: []
+    - source: florus
+      locator: '2.12'
+      quote: >-
+        conspiracy happened to fall into the consulship of Cicero and Antonius
+      supports: [from]
+    - source: cicero-cat
+      locator: '3.5'
+      quote: >-
+        went secretly to the Mulvian bridge
+      supports: [where]
+    - source: sallust-cat
+      locator: '47'
+      quote: >-
+        the senate voted that after Lentulus had resigned his office he and the rest
+        should be held in free custody
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Statilius, Gabinius and Caeparius were held with them (Sall. Cat. 46-47). Cicero's
+    own account of the ambush is Cat. 3.4-6. Lentulus was praetor and had to resign.
+
+- id: execution-of-the-conspirators
+  kind: death
+  names:
+    - { text: Execution of Catiline's fellow conspirators, lang: en, preferred: true }
+  summary: >-
+    On the senate's advice and without a trial, Cicero had Lentulus, Cethegus and three
+    others put to death in prison.
+  from: { year: 63 BCE, month: 12, day: 5, calendar: roman-republican }
+  after: [arrest-of-the-conspirators]
+  partOf: [catilines-war]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [cicero]
+      role: agent
+      sources:
+        - source: velleius
+          locator: 2.34.4
+          quote: >-
+            were put to death in prison on the order of the consul, supported by the
+            authority of the senate
+          supports: [role]
+        - source: velleius
+          locator: 2.34.3
+          quote: >-
+            the consul Marcus Cicero
+          supports: [people]
+    - people: [cato]
+      role: proposer
+      sources:
+        - source: sallust-cat
+          locator: '55'
+          quote: >-
+            After the senate had adopted the recommendation of Cato
+          supports: [people, role]
+    - people: [p-lentulus-sura, c-cethegus]
+      faction: catilinarians
+      role: victim
+      sources:
+        - source: velleius
+          locator: 2.34.4
+          quote: >-
+            Lentulus , a man of consular rank and twice a praetor, Cethegus , and other
+            men of illustrious family were put to death in prison
+          supports: [people, role]
+    - people: [caesar]
+      role: proposer
+      outcome: lost
+      sources:
+        - source: sallust-cat
+          locator: '51.43'
+          quote: >-
+            that their goods be confiscated and that they themselves be kept imprisoned
+            in the strongest of the free towns
+          supports: [role]
+        - source: sallust-cat
+          locator: '50'
+          quote: >-
+            Gaius Caesar
+          supports: [people]
+        - source: sallust-cat
+          locator: '55'
+          quote: >-
+            After the senate had adopted the recommendation of Cato
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '103'
+      quote: >-
+        because he had ordered the executions of Roman citizens without trial
+      supports: []
+    - source: sallust-cat
+      locator: '55'
+      quote: >-
+        Cethegus , Statilius , Gabinius , and Caeparius suffered the same punishment.
+      supports: []
+    - source: florus
+      locator: '2.12'
+      quote: >-
+        conspiracy happened to fall into the consulship of Cicero and Antonius
+      supports: [from]
+    - source: cicero-att
+      locator: '2.1'
+      quote: >-
+        a tenth in the senate on the 5th of December
+      supports: [from]
+    - source: cicero-att
+      locator: '1.19'
+      quote: >-
+        the famous fifth of December
+      supports: [from]
+    - source: sallust-cat
+      locator: '55'
+      quote: >-
+        After the senate had adopted the recommendation of Cato , as I have said, the
+        consul thought it best to forestall any new movement during the approaching
+        night.
+      supports: [from]
+    - source: sallust-cat
+      locator: '56'
+      quote: >-
+        While this was taking place in Rome
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    5 December, the Nones: the day of the debate by Cicero's list of his speeches, and
+    Sallust has the executions follow before night. Statilius, Gabinius and Caeparius
+    died with them (Sall. Cat. 55). Silanus, consul-elect, first proposed death; Caesar
+    argued for prison and the loss of their goods, Cato for death (Sall. Cat. 50-52).
+    The execution of citizens without trial was the ground for Cicero's exile in 58
+    (Livy Per. 103).
+
+- id: battle-of-pistoria
+  kind: battle
+  names:
+    - { text: Battle of Pistoria, lang: en, preferred: true }
+  summary: >-
+    Catiline, shut in near Pistoria, gave battle and was killed with his army.
+  from: 62 BCE
+  after: [execution-of-the-conspirators]
+  partOf: [catilines-war]
+  where:
+    at: [10.918, 43.933]
+    confidence: probable
+    note: >-
+      Pistoriae, Pleiades 403254. Sallust puts the army in the neighbourhood of
+      Pistoria, hemmed in below the mountains.
+  parties:
+    - people: [catiline]
+      faction: catilinarians
+      role: commander
+      outcome: lost
+      sources:
+        - source: sallust-cat
+          locator: '60'
+          quote: >-
+            When Catiline saw that his army was routed
+          supports: [people, faction, outcome]
+        - source: sallust-cat
+          locator: '59'
+          quote: >-
+            led his army in order of battle down into the plain
+          supports: [role]
+    - people: [c-manlius]
+      faction: catilinarians
+      role: commander
+      outcome: lost
+      sources:
+        - source: sallust-cat
+          locator: '59'
+          quote: >-
+            He gave the charge of the right wing to Gaius Manlius
+          supports: [people, role]
+        - source: sallust-cat
+          locator: '60'
+          quote: >-
+            Manlius and the man from Faesulae were among the first to fall, sword in
+            hand.
+          supports: [outcome]
+    - people: [c-antonius-hybrida]
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '103'
+          quote: >-
+            Catilina and his army were destroyed by proconsul Gaius Antonius .
+          supports: [people, role, outcome]
+    - people: [m-petreius]
+      role: commander
+      outcome: won
+      sources:
+        - source: sallust-cat
+          locator: '59'
+          quote: >-
+            heº trusted his army to Marcus Petreius , his lieutenant
+          supports: [people, role]
+        - source: sallust-cat
+          locator: '60'
+          quote: >-
+            threw them into confusion, and slew those who resisted
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: sallust-cat
+      locator: '57'
+      quote: >-
+        Catiline perceived that he was shut in between the mountains and the forces of
+        his enemies
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 62 B.C., p. 175
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Early in 62 his army routed that of Catiline, who died on the field
+      supports: [to]
+    - source: sallust-cat
+      locator: '57'
+      quote: >-
+        to the neighbourhood of Pistoria
+      supports: [where]
+    - source: cassius-dio
+      locator: 37.39.1
+      quote: >-
+        Catiline perished at the very opening of the year in which Junius Silanus and
+        Lucius Licinius held office
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Antonius was ill, or said he was, and Petreius led his army (Sall. Cat. 59; Dio
+    37.39, who says Antonius feigned it). Metellus Celer held the way north with three
+    legions (Sall. Cat. 57). Dio has Antonius and Celer besieging Faesulae.
+
+- id: revolt-of-the-allobroges
+  kind: revolt
+  names:
+    - { text: Revolt of the Allobroges, lang: en, preferred: true }
+  summary: >-
+    The Allobroges rose and raided the Roman province in Gaul until its governor
+    Pomptinus subdued them.
+  from: 62 BCE
+  to: 61 BCE
+  parties:
+    - people: [catugnatus]
+      polity: allobroges
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 37.47.1
+          quote: >-
+            The Allobroges were devastating Gallia Narbonensis
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: 37.47.3
+          quote: >-
+            Catugnatus , the leader of their whole tribe
+          supports: [people]
+        - source: cassius-dio
+          locator: 37.48.2
+          quote: >-
+            After that he more easily subjugated the remaining districts.
+          supports: [outcome]
+    - people: [c-pomptinus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 37.47.1
+          quote: >-
+            Gaius Pomptinus , the governor, sent his lieutenants against the enemy
+          supports: [people, polity, role]
+        - source: livy-per
+          locator: '103'
+          quote: >-
+            Praetor Gaius Pontinus subdued the rebellious Allobrogians
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 62 B.C., p. 176
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        in 62 and 61 he checked and repressed a rebellion of the Allobroges
+      supports: [from, to]
+    - source: livy-per
+      locator: '103'
+      quote: >-
+        Praetor Gaius Pontinus subdued the rebellious Allobrogians
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dio (37.47-48) tells it under 61, with the legates Manlius Lentinus, L. Marius and
+    Servius Galba; the Allobroges held out at Solonium until Pomptinus took it,
+    Catugnatus escaping.
+
+- id: caesar-in-further-spain
+  kind: war
+  names:
+    - { text: Caesar's war on the Lusitanians and Callaeci, lang: en, preferred: true }
+  summary: >-
+    As governor of Further Spain, Caesar made war on the Lusitanians and Callaeci and
+    pushed Roman power to the ocean.
+  from: 61 BCE
+  to: 60 BCE
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Caesar 12.1
+          quote: >-
+            Then he led his army against the Callaici and Lusitani, overpowered them,
+            and marched on as far as the outer sea
+          supports: [people, role, outcome]
+        - source: suetonius-iul
+          locator: '18'
+          quote: >-
+            Being allotted the province of Hispania Ulterior after his praetorship
+          supports: [polity]
+    - polity: lusitani
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Caesar 12.1
+          quote: >-
+            Then he led his army against the Callaici and Lusitani, overpowered them
+          supports: [polity, role, outcome]
+    - polity: callaeci
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Caesar 12.1
+          quote: >-
+            Then he led his army against the Callaici and Lusitani, overpowered them
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 61 B.C., p. 180
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Governor, probably with the title Proconsul, in Farther Spain
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 61 B.C., p. 180
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        where he carried on a war with the Callaeci and Lusitani
+      supports: [from]
+    - source: livy-per
+      locator: '103'
+      quote: >-
+        When this man was a candidate for the consulship
+      supports: [to]
+    - source: suetonius-iul
+      locator: '18'
+      quote: >-
+        without waiting for the arrival of his successor, to sue at the same time for a
+        triumph and the consulship
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Plutarch says the tribes he reached had not before obeyed Rome. Dio (37.52) says he
+    picked the quarrel, ordering the people of the Herminian mountains down into the
+    plain. Suetonius (Iul. 54) says he sacked Lusitanian towns that had opened their
+    gates. He left before his successor came, to stand for the consulship of 59.
+
+- id: pact-of-pompey-crassus-and-caesar
+  kind: treaty
+  names:
+    - { text: 'Pact of Pompey, Crassus and Caesar', lang: en, preferred: true }
+  summary: >-
+    Caesar reconciled Pompey and Crassus, and the three agreed that nothing should be
+    done in public affairs that any of them opposed.
+  from: { earliest: 60 BCE, latest: 59 BCE }
+  parties:
+    - people: [pompey, crassus, caesar]
+      role: signatory
+      sources:
+        - source: livy-per
+          locator: '103'
+          quote: >-
+            a pact was concluded between the three leading citizens, Gnaeus Pompey ,
+            Marcus Crassus , and Gaius Caesar
+          supports: [people, role]
+  prominence: 1
+  sources:
+    - source: livy-per
+      locator: '103'
+      quote: >-
+        When this man was a candidate for the consulship, and wanted to seize control of
+        the republic, a pact was concluded between the three leading citizens
+      supports: [from]
+    - source: velleius
+      locator: 2.44.1
+      quote: >-
+        It was in Caesar 's consulship that there was formed between himself, Gnaeus
+        Pompeius and Marcus Crassus the partnership in political power
+      supports: [from]
+    - source: suetonius-iul
+      locator: '19'
+      quote: >-
+        Then he so made a compact with both of them, that no step should be taken in
+        public affairs which did not suit any one of the three.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Livy's summary, Suetonius (Iul. 19) and Dio (37.54-57) put it at Caesar's candidacy
+    in 60; Velleius in his consulship, 59. Dio (37.57) says the three confirmed it with
+    oaths; Appian (BC 2.9) has Pompey swear to support Caesar for the consulship. It was
+    no office and had no legal standing that these texts give.
+
+- id: caesars-agrarian-law
+  kind: law
+  names:
+    - { text: Caesar's agrarian law, lang: en, preferred: true }
+  summary: >-
+    Against his colleague Bibulus and much of the senate, the consul Caesar carried a
+    law giving public land in Campania to poorer citizens.
+  from: 59 BCE
+  after: [pact-of-pompey-crassus-and-caesar]
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: proposer
+      sources:
+        - source: velleius
+          locator: 2.44.4
+          quote: >-
+            In this consulship, Caesar , with Pompey 's backing, passed a law
+            authorizing a distribution to the plebs of the public domain in Campania .
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: BC 2.10
+      quote: >-
+        brought before the Senate measures for the relief of the poor by the
+        distribution of the public land to them
+      supports: []
+    - source: livy-per
+      locator: '103'
+      quote: >-
+        When Caesar was consul, agrarian laws were passed after much strife, against the
+        wishes of the Senate and the other consul, Marcus Bibulus .
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 59 B.C., p. 187
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        59 B.C. A.U.C. 695 Consuls C. Ivtius C. f. C. n. Cagsag.
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    About twenty thousand citizens were settled there (Velleius 2.44.4). Bibulus was
+    driven from the Forum and shut himself in his house for the rest of the year (Suet.
+    Iul. 20; App. BC 2.11-12).
+
+- id: lex-vatinia
+  kind: law
+  names:
+    - { text: Vatinian law giving Caesar his command, lang: en, preferred: true }
+  summary: >-
+    A law of the tribune Vatinius gave Caesar command of Cisalpine Gaul and Illyricum;
+    the senate added Transalpine Gaul.
+  from: 59 BCE
+  after: [pact-of-pompey-crassus-and-caesar]
+  parties:
+    - people: [p-vatinius]
+      polity: rome
+      role: proposer
+      sources:
+        - source: suetonius-iul
+          locator: '22'
+          quote: >-
+            by the bill of Vatinius he received only Gallia Cisalpina with the addition
+            of Illyricum
+          supports: [people, role]
+    - people: [caesar]
+      polity: rome
+      role: recipient
+      sources:
+        - source: suetonius-iul
+          locator: '22'
+          quote: >-
+            by the bill of Vatinius he received only Gallia Cisalpina with the addition
+            of Illyricum ; but presently he was assigned Gallia Comata as well by the
+            senate
+          supports: [role]
+        - source: suetonius-iul
+          locator: '22'
+          quote: >-
+            out of all the numerous provinces he made Gallia his choice
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 59 B.C., p. 187
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        59 B.C. A.U.C. 695 Consuls C. Ivtius C. f. C. n. Cagsag.
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 59 B.C., p. 188
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        command of Cisalpine Gaul and Illyricum by the Vatinian law
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Velleius (2.44.5) gives the Gallic provinces for five years. The war that followed
+    is told apart.
+
+- id: ptolemy-recognised-as-king
+  kind: decree
+  names:
+    - { text: Rome recognises Ptolemy XII as king, lang: en, preferred: true }
+  summary: >-
+    In Caesar's consulship, and for a huge sum, Ptolemy XII was confirmed as king of
+    Egypt and named friend and ally of Rome.
+  from: 59 BCE
+  parties:
+    - people: [caesar, pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: broughton-mrr
+          locator: vol. II, 59 B.C., p. 188
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            In return for a huge sum he ratified the position of Ptolemy Auletes as king
+            of Egypt
+          supports: [role]
+        - source: suetonius-iul
+          locator: '54'
+          quote: >-
+            he extorted from Ptolemy alone in his own name and that of Pompeius nearly
+            six thousand talents
+          supports: [people, role]
+    - people: [ptolemy-xii]
+      polity: aegyptus
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 39.12.1
+          quote: >-
+            in order to have his rule confirmed and to receive the name of friend and
+            ally
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 39.12.3
+          quote: >-
+            he fled from Egypt
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 59 B.C., p. 187
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        59 B.C. A.U.C. 695 Consuls C. Ivtius C. f. C. n. Cagsag.
+      supports: [from]
+    - source: caesar-bc
+      locator: '3.107'
+      url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0076:book=3:chapter=107
+      quote: >-
+        the alliance with Ptolemy, the father, had been contracted during his former
+        consulship
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 59 B.C., p. 188
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        In return for a huge sum he ratified the position of Ptolemy Auletes as king of
+        Egypt
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Caesar (BC 3.107) dates the alliance to his first consulship. The money was promised
+    to Caesar and Pompey (Suet. Iul. 54). Dio (39.12) tells of it looking back, when the
+    Egyptians' anger at the cost drove Ptolemy out.
+
+- id: annexation-of-cyprus
+  kind: annexation
+  names:
+    - { text: Annexation of Cyprus, lang: en, preferred: true }
+  summary: >-
+    A law of the tribune Clodius took Cyprus from its king, who killed himself, and sent
+    Cato to take over the island and its treasure.
+  from: 58 BCE
+  parties:
+    - people: [p-clodius]
+      polity: rome
+      role: proposer
+      sources:
+        - source: strabo
+          locator: 14.6.6
+          quote: >-
+            when he became tribune of the people, he was so powerful that he had Marcus
+            Cato sent to take Cypros away from its possessor
+          supports: [role]
+        - source: velleius
+          locator: 2.45.1
+          quote: >-
+            Publius Clodius , a man of noble birth
+          supports: [people]
+        - source: cicero-sest
+          locator: '62'
+          quote: >-
+            the motion was made about Cato mentioning him expressly by name
+          supports: [polity]
+    - people: [cato]
+      polity: rome
+      role: agent
+      sources:
+        - source: strabo
+          locator: 14.6.6
+          quote: >-
+            Cato went over and took Cypros and disposed of the king's property and
+            carried the money to the Roman treasury
+          supports: [people, role, polity]
+    - people: [ptolemy-of-cyprus]
+      polity: cyprus-ptolemaic
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 38.30.5
+          quote: >-
+            to avenge himself upon Ptolemy , who then held Cyprus
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: strabo
+      locator: 14.6.6
+      quote: >-
+        Now the king killed himself beforehand
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 58 B.C., p. 198
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Appointed under a law of Clodius as Quaestor pro praetore
+      supports: [from]
+    - source: cassius-dio
+      locator: 38.30.5
+      quote: >-
+        Hence he declared the island the property of the state and despatched Cato
+      supports: []
+    - source: strabo
+      locator: 14.6.6
+      quote: >-
+        From that time the island became a province
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Strabo and Dio give Clodius' grudge: the king had sent too little to ransom him from
+    pirates. Cicero, no friend of Clodius, protests that the king had done no wrong,
+    though the senate had not yet styled him an ally (Sest. 57, 59). Livy's summary
+    (104) tells the law in its book for 57. Ptolemy of Cyprus was brother of the king of
+    Egypt.

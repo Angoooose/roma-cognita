@@ -7322,3 +7322,77 @@
   note: >-
     The people of Pannonia, dated from Octavian's campaign against them; Augustus has
     them conquered only later, by Tiberius.
+
+- id: isauri
+  kind: people
+  names:
+    - { text: Isauri, lang: la, preferred: true }
+  from: before 75 BCE
+  to: after 75 BCE
+  sources:
+    - source: livy-per
+      locator: '93'
+      quote: >-
+        In Cilicia , proconsul Publius Servilius conquered the Isaurians
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The hill people of Isauria, known here from P. Servilius' war on them.
+
+- id: bessi
+  kind: people
+  names:
+    - { text: Bessi, lang: la, preferred: true }
+  from: before 72 BCE
+  to: after 72 BCE
+  sources:
+    - source: eutropius
+      locator: '6.10'
+      quote: >-
+        was the first of the Romans that made war upon the Bessi , defeating them in a great battle on Mount Haemus
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A Thracian people of the Haemus, known here from M. Lucullus' war on them.
+
+- id: allobroges
+  kind: people
+  names:
+    - { text: Allobroges, lang: la, preferred: true }
+  from: before 62 BCE
+  to: after 61 BCE
+  sources:
+    - source: cassius-dio
+      locator: '37.47.1'
+      quote: >-
+        The Allobroges were devastating Gallia Narbonensis
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of Gaul, known here from their war with Rome in Pomptinus' time.
+
+- id: lusitani
+  kind: people
+  names:
+    - { text: Lusitani, lang: la, preferred: true }
+  from: before 80 BCE
+  to: after 61 BCE
+  sources:
+    - source: plutarch
+      locator: 'Sertorius 10.1'
+      quote: >-
+        the Lusitanians sent ambassadors and invited him to be their leader
+      supports: [kind, from]
+    - source: livy-per
+      locator: '103'
+      quote: >-
+        subdued the Lusitanians
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The people of western Spain who called Sertorius back and against whom Caesar
+    campaigned in 61.

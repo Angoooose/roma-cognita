@@ -111,7 +111,6 @@ export const WORKS: Record<string, WorkEntry> = {
   'cicero-sull': { page: 702, inline: 'bare' },
   'cicero-mur': { page: 701, inline: 'bare' },
   'cicero-flacc': { page: 704, inline: 'bare' },
-  'cicero-vat': { page: 721, inline: 'bare' },
   'cicero-leg-man': {
     page: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0019:text=Man.',
     site: 'perseus',

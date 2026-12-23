@@ -1,0 +1,2072 @@
+# The East, 89-75 BCE: the first and second Mithridatic wars and what moved ground
+# around them in Asia Minor, Syria, Egypt and Cyprus.
+
+- id: first-mithridatic-war
+  kind: war
+  names:
+    - { text: First Mithridatic War, lang: en, preferred: true }
+  summary: >-
+    Mithridates of Pontus overran Asia Minor and Greece. Sulla drove him back, and at
+    Dardanus in 85 the king gave up his conquests.
+  from: { earliest: 89 BCE, latest: 88 BCE }
+  to: 85 BCE
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 58
+          quote: >-
+            He delivered up the ships and everything else that had been required, and
+            went back to his paternal kingdom of Pontus as his sole possession. And thus
+            the first war between Mithridates and the Romans came to an end.
+          supports: [people, polity, outcome]
+        - source: appian
+          locator: Mithr. 17
+          quote: >-
+            The king took charge of the greater number in person.
+          supports: [role]
+    - people: [sulla]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 22
+          quote: >-
+            When the consuls cast lots, the government of Asia and the Mithridatic war
+            fell to Cornelius Sulla .
+          supports: [people, polity, role]
+        - source: appian
+          locator: Mithr. 58
+          quote: >-
+            until I had recovered Macedonia and delivered Greece from your grasp … the
+            king yielded to his fears and consented to the terms
+          supports: [people, outcome]
+  prominence: 2
+  sources:
+    - source: kallet-marx-1995
+      locator: p. 252
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        It is now clear that the Mithridatic War began in 89
+      supports: [from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        when Sulla. the consul, was sent to conduct the war against Mithridates, who had
+        possessed himself of Asia and Achaia
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: pp. 261–262
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        he therefore entered into negotiations with the Pontic king which occupied much
+        of 85, as the imperator marched through Macedonia and toward the Hellespont.
+        Terms of peace were agreed upon at Dardanus in the Troad late in that year.
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian (Mithr. 19) has the first fighting begun by the Roman envoys and generals
+    "without any public decree"; the senate declared war when word of the invasion of
+    Asia reached Rome (Mithr. 22), in Sulla's consulship, 88. Kallet-Marx starts the war
+    in 89. The treaty was never written out (Mithr. 64).
+
+- id: second-mithridatic-war
+  kind: war
+  names:
+    - { text: Second Mithridatic War, lang: en, preferred: true }
+  summary: >-
+    Sulla's lieutenant Murena raided Mithridates' lands, was beaten, and was ordered by
+    Sulla to stop. The king kept part of Cappadocia.
+  from: 83 BCE
+  to: 81 BCE
+  after: [peace-of-dardanus]
+  where:
+    place: comana
+    confidence: certain
+    note: >-
+      Where Murena opened the war; he went on across the Halys, and was beaten on a
+      river Appian does not name.
+  parties:
+    - people: [l-murena]
+      polity: rome
+      role: attacker
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 64
+          quote: >-
+            Murena marched suddenly through Cappadocia and attacked Comana , a very
+            large country town belonging to Mithridates
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 65
+          quote: >-
+            Mithridates prevailed, crossed the river, and got the better of Murena
+            decidedly.
+          supports: [people, outcome]
+        - source: appian
+          locator: Mithr. 64
+          quote: >-
+            Murena , who had been left by Sulla with Fimbria 's two legions
+          supports: [polity]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: defender
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 65
+          quote: >-
+            Mithridates prevailed, crossed the river, and got the better of Murena
+            decidedly.
+          supports: [people, polity, outcome]
+        - source: appian
+          locator: Mithr. 65
+          quote: >-
+            The latter, thinking that open war had been ordered by the Romans, directed
+            his general, Gordius , to retaliate
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: kallet-marx-1995
+      locator: p. 263
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Murena thus attempted to force Mithridates to relinquish all of Cappadocia and
+        so to adhere fully to the terms of the agreement, initiating the "Second
+        Mithridatic War" in 83.
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 263
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        In 81 Gabinius arranged a meeting between the two kings
+      supports: [to]
+    - source: appian
+      locator: Mithr. 66
+      quote: >-
+        Thus the second war between Mithridates and the Romans, lasting about three
+        years, came to an end.
+      supports: []
+    - source: appian
+      locator: Mithr. 64
+      quote: >-
+        Murena marched suddenly through Cappadocia and attacked Comana
+      supports: [where]
+    - source: appian
+      locator: Mithr. 67
+      quote: >-
+        Sulla commanded Mithridates to give up Cappadocia .
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian (Mithr. 65) gives Mithridates a decisive victory; Memnon (26.4) says the
+    king's side led in the skirmishes but the battle that followed was even. Murena
+    still triumphed (Cicero, Mur. 15; Leg. Man. 8). Sulla sent A. Gabinius to stop him;
+    Ariobarzanes was betrothed to the king's daughter and the king kept part of
+    Cappadocia (Mithr. 66). The same war is dated 83-81.
+
+- id: kings-of-bithynia-and-cappadocia-driven-out
+  kind: march
+  names:
+    - {
+        text: Mithridates ousts the kings of Bithynia and Cappadocia,
+        lang: en,
+        preferred: true,
+      }
+  summary: >-
+    Mithridates backed a rival who seized Bithynia from Nicomedes IV, while Ariobarzanes
+    was driven out of Cappadocia.
+  from: { earliest: 92 BCE, latest: 91 BCE }
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 10
+          quote: >-
+            he put an army at the service of Socrates , surnamed Chrestus , the brother
+            of Nicomedes , king of Bithynia , who overthrew the latter and usurped the
+            government.
+          supports: [people, role]
+    - people: [socrates-chrestus]
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 10
+          quote: >-
+            Socrates , surnamed Chrestus , the brother of Nicomedes , king of Bithynia ,
+            who overthrew the latter and usurped the government.
+          supports: [people, role]
+    - people: [nicomedes-iv]
+      polity: bithynia-regnum
+      role: victim
+      sources:
+        - source: appian
+          locator: Mithr. 10
+          quote: >-
+            Socrates , surnamed Chrestus , the brother of Nicomedes , king of Bithynia ,
+            who overthrew the latter
+          supports: [people, role]
+    - people: [ariobarzanes-i]
+      polity: cappadocia
+      role: victim
+      sources:
+        - source: appian
+          locator: Mithr. 10
+          quote: >-
+            Mithraas and Bagoas drove out Ariobarzanes , whom the Romans had confirmed
+            as king of Cappadocia , and installed Ariarthes in his place.
+          supports: [people, role, polity]
+  prominence: 3
+  sources:
+    - source: kallet-marx-1995
+      locator: pp. 250–251
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Perhaps in 92 one Socrates Chrestus, backed by Mithridates, wrested Bithynia and
+        Paphlagonia from his half brother Nicomedes IV … At about the same time the
+        young king of Armenia, Tigranes, now Mithridates' son-in-law, had Ariobarzanes
+        expelled from Cappadocia
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 207
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        early in 91 a decree was passed by which Nicomedes IV was recognized as king. …
+        Supported by a Pontic army, Socrates conquered Bithynia without difficulty
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Justin (38.3) has the Cappadocian expulsion done by Tigranes of Armenia at
+    Mithridates' prompting; Appian (Mithr. 10) names Mithraas and Bagoas. Appian's
+    margin dates differ and are not used.
+
+- id: aquillius-restores-the-kings
+  kind: embassy
+  names:
+    - { text: Aquillius' embassy to Asia, lang: en, preferred: true }
+  summary: >-
+    A Roman embassy under M'. Aquillius put Nicomedes and Ariobarzanes back, then pushed
+    them to raid Pontus. Nicomedes did, which led to war.
+  from: { earliest: 91 BCE, latest: 89 BCE }
+  after: [kings-of-bithynia-and-cappadocia-driven-out]
+  parties:
+    - people: [m-aquillius]
+      polity: rome
+      role: envoy
+      sources:
+        - source: appian
+          locator: Mithr. 11
+          quote: >-
+            sent thither for this purpose an embassy, of which Manius Aquilius was the
+            chief
+          supports: [people, role, polity]
+        - source: appian
+          locator: Mithr. 11
+          quote: >-
+            They urged them at the same time, as they were neighbors of Mithridates , to
+            make incursions into his territory and stir up a war
+          supports: [people]
+    - people: [l-cassius-asia]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 11
+          quote: >-
+            ordered Lucius Cassius , who was in charge of the Asiatic country around
+            Pergamus and had a small army under his command, to cooperate in their
+            mission.
+          supports: [people, polity, role]
+    - people: [nicomedes-iv]
+      polity: bithynia-regnum
+      role: attacker
+      sources:
+        - source: appian
+          locator: Mithr. 11
+          quote: >-
+            Nicomedes , who had agreed to pay a large sum of money to the generals and
+            ambassadors for restoring him to power … made an attack reluctantly on the
+            territory of Mithridates and plundered it as far as the city of Amastris
+          supports: [people, role]
+    - people: [ariobarzanes-i]
+      polity: cappadocia
+      role: recipient
+      sources:
+        - source: appian
+          locator: Mithr. 11
+          quote: >-
+            restored Nicomedes to Bithynia and Ariobarzanes to Cappadocia
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: kallet-marx-1995
+      locator: p. 254
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        successfully completed their mission to restore the kings in 90
+      supports: [from]
+    - source: livy-per
+      locator: '74'
+      quote: >-
+        In Bithynia Nicomedes was restored to the throne and Ariobarzanes in the kingdom
+        of Cappadocia. … Consul Gnaeus Pompeius defeated the Marsians
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Kallet-Marx dates the restoration to 90; Magie (I 208) has it perhaps after a law of
+    early 89. Livy's summary tells it in book 74, the year of Pompeius Strabo's
+    consulship (89). Appian (Mithr. 11, 15) makes the Roman envoys the authors of the
+    war; Mithridates then sent his son to drive Ariobarzanes out again (Mithr. 15).
+
+- id: battle-of-the-amnias
+  kind: battle
+  names:
+    - { text: Battle of the river Amnias, lang: en, preferred: true }
+  summary: >-
+    Mithridates' generals routed the army of Nicomedes IV of Bithynia, the first battle
+    of the war.
+  from: { earliest: 89 BCE, latest: 88 BCE }
+  after: [aquillius-restores-the-kings]
+  partOf: [first-mithridatic-war]
+  parties:
+    - people: [archelaus-general, arcathias]
+      polity: pontus-regnum
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 18
+          quote: >-
+            Neoptolemus and Archelaus had only their light infantry and the cavalry of
+            Arcathias
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 18
+          quote: >-
+            When Nicomedes and the generals of Mithridates came in sight of each other …
+            After the greater part of his men had fallen, Nicomedes fled
+          supports: [polity, outcome]
+    - people: [nicomedes-iv]
+      polity: bithynia-regnum
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 18
+          quote: >-
+            Nicomedes had his entire army in hand
+          supports: [people, role, polity]
+        - source: appian
+          locator: Mithr. 18
+          quote: >-
+            After the greater part of his men had fallen, Nicomedes fled with the
+            remainder into Paphlagonia
+          supports: [people, outcome]
+  prominence: 3
+  sources:
+    - source: memnon
+      locator: '22.6'
+      quote: >-
+        Later, when Sulla and Marius were engaged in fighting for control of the Roman
+        state, Mithridates gave 40,000 foot-soldiers and 10,000 cavalry to his general
+        Archelaus , and ordered him to march against the Bithynians.
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 252
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        It is now clear that the Mithridatic War began in 89
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The plain bordered by the Amnias (App. Mithr. 18), in Paphlagonia; no point on it is
+    identified, so no place is given. Strabo (12.3.40) says Mithridates was not there.
+    Appian names Neoptolemus beside Archelaus; Memnon (22.6) only Archelaus. Aquillius
+    was then beaten at Protophachium (Mithr. 19).
+
+- id: mithridates-overruns-asia
+  kind: march
+  names:
+    - { text: Mithridates conquers Bithynia and Asia, lang: en, preferred: true }
+  summary: >-
+    Mithridates took Bithynia, then overran Phrygia and the Roman province of Asia and
+    captured the general Q. Oppius.
+  from: 88 BCE
+  after: [battle-of-the-amnias]
+  partOf: [first-mithridatic-war]
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 20
+          quote: >-
+            Having subverted the whole dominion of Nicomedes at one blow, Mithridates
+            took possession of it … He overran the rest of Phrygia , together with Mysia
+            and those parts of Asia which had been lately acquired by the Romans. Then
+            he sent his officers to the adjoining provinces and subjugated Lycia ,
+            Pamphylia , and the rest as far as Ionia .
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '78'
+          quote: >-
+            Mithridates occupied Asia , cast into chains proconsul Quintus Oppius
+          supports: [polity, outcome]
+      note: >-
+        Lycia went on resisting (Mithr. 21, 24, 27).
+    - people: [q-oppius]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 20
+          quote: >-
+            the Roman general, Quintus Oppius , had arrived with his cavalry and certain
+            mercenaries at their town and was defending it … led Oppius himself to
+            Mithridates
+          supports: [people, polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '77'
+      quote: >-
+        had used violence against the opposing consuls Quintus Pompeius and Lucius Sulla
+        … King Mithridates of Pontus , having occupied Bithynia and Cappadocia and
+        having expelled governor Aquilius , invaded Phrygia
+      supports: [from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        when Sulla. the consul, was sent to conduct the war against Mithridates, who had
+        possessed himself of Asia and Achaia
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Strabo (12.3.40) has him take Asia "as far as Caria and Lycia". Magnesia held out
+    (Livy Per. 81). Kallet-Marx starts the war in 89, so the march may have begun then;
+    Livy's summary tells it under the consuls of 88.
+
+- id: death-of-aquillius
+  kind: death
+  names:
+    - { text: Death of Manius Aquillius, lang: en, preferred: true }
+  summary: >-
+    The people of Mytilene gave Aquillius up. Mithridates paraded him and, Appian says,
+    killed him at Pergamum by pouring molten gold down his throat.
+  from: 88 BCE
+  after: [mithridates-overruns-asia]
+  partOf: [first-mithridatic-war]
+  where:
+    place: pergamum
+    confidence: probable
+  parties:
+    - people: [m-aquillius]
+      polity: rome
+      role: victim
+      sources:
+        - source: appian
+          locator: Mithr. 21
+          quote: >-
+            Finally, at Pergamus , Mithridates poured molten gold down his throat
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 21
+          quote: >-
+            Manius Aquilius , one of the ambassadors and the one who was most to blame
+            for this war
+          supports: [people, polity]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 21
+          quote: >-
+            Mithridates poured molten gold down his throat, thus rebuking the Romans for
+            their bribe-taking.
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.18.1–3
+      quote: >-
+        the people of Mytilene , who handed Manius Aquilius and other Romans over to
+        Mithridates in chains … the province of Asia fell to the lot of Sulla
+      supports: [from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        when Sulla. the consul, was sent to conduct the war against Mithridates, who had
+        possessed himself of Asia and Achaia
+      supports: [from]
+    - source: appian
+      locator: Mithr. 21
+      quote: >-
+        Finally, at Pergamus , Mithridates poured molten gold down his throat
+      supports: [where]
+    - source: appian
+      locator: Mithr. 21
+      quote: >-
+        Mithridates led him around, bound on an ass
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The manner of death is Appian's. Livy's summary (Per. 78) says only that Aquillius
+    was put in chains.
+
+- id: massacre-of-the-romans-in-asia
+  kind: death
+  names:
+    - { text: Massacre of the Romans and Italians in Asia, lang: en, preferred: true }
+  summary: >-
+    On Mithridates' order the cities of Asia killed the Romans and Italians living
+    there, with their wives and children, all on one day.
+  from: 88 BCE
+  after: [mithridates-overruns-asia]
+  partOf: [first-mithridatic-war]
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 22
+          quote: >-
+            he wrote secretly to all his satraps and magistrates that on the thirtieth
+            day thereafter they should set upon all Romans and Italians in their towns,
+            and upon their wives and children and their domestics of Italian birth, kill
+            them
+          supports: [people, role]
+        - source: cicero-leg-man
+          locator: '7'
+          quote: >-
+            he, who in one day marked down by one order, and one single letter, all the
+            Roman citizens in all Asia , scattered as they were over so many cities, for
+            slaughter and butchery
+          supports: [people, role]
+    - polity: rome
+      role: victim
+      sources:
+        - source: appian
+          locator: Mithr. 23
+          quote: >-
+            Such was the awful fate that befell the Romans and Italians throughout the
+            province of Asia
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: Mithr. 22
+      quote: >-
+        When the consuls cast lots, the government of Asia and the Mithridatic war fell
+        to Cornelius Sulla . … he wrote secretly to all his satraps and magistrates that
+        on the thirtieth day thereafter they should set upon all Romans and Italians in
+        their towns
+      supports: [from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        when Sulla. the consul, was sent to conduct the war against Mithridates, who had
+        possessed himself of Asia and Achaia
+      supports: [from]
+    - source: appian
+      locator: Mithr. 23
+      quote: >-
+        Such was the awful fate that befell the Romans and Italians throughout the
+        province of Asia , men, women, and children, their freedmen and slaves, all who
+        were of Italian blood
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The number killed is disputed: 80,000 in Memnon (22.9), 150,000 in Plutarch (Sulla
+    24.4). Appian (Mithr. 23) names Ephesus, Pergamum, Adramyttium, Caunus and Tralles;
+    Dio (fr. 101.1) agrees that the Trallians hired a Paphlagonian to do it. Cicero,
+    writing in 66, says twenty-three years had passed.
+
+- id: siege-of-rhodes
+  kind: siege
+  names:
+    - { text: Siege of Rhodes by Mithridates, lang: en, preferred: true }
+  summary: >-
+    Mithridates attacked Rhodes, where Romans had taken refuge, by sea and land. The
+    Rhodians held out and he gave up.
+  from: 88 BCE
+  after: [massacre-of-the-romans-in-asia]
+  partOf: [first-mithridatic-war]
+  where:
+    place: rhodus
+    confidence: certain
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 27
+          quote: >-
+            Mithridates despaired of his undertaking and retired from Rhodes
+          supports: [people, outcome]
+        - source: appian
+          locator: Mithr. 24
+          quote: >-
+            Mithridates approached with his fleet
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 26
+          quote: >-
+            the land forces of Mithridates set sail
+          supports: [polity]
+    - polity: rhodus
+      role: defender
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 24
+          quote: >-
+            the Rhodians strengthened their walls and their harbor and erected engines
+            of war everywhere
+          supports: [polity, role]
+        - source: appian
+          locator: Mithr. 27
+          quote: >-
+            Nevertheless the Rhodians awaited its attack with firmness. … Mithridates
+            despaired of his undertaking and retired from Rhodes
+          supports: [polity, outcome]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: Mithr. 22
+      quote: >-
+        When the consuls cast lots, the government of Asia and the Mithridatic war fell
+        to Cornelius Sulla . … In the meantime Mithridates built a large number of ships
+        for an attack on Rhodes
+      supports: [from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        when Sulla. the consul, was sent to conduct the war against Mithridates, who had
+        possessed himself of Asia and Achaia
+      supports: [from]
+    - source: livy-per
+      locator: '78'
+      quote: >-
+        He attacked the city of Rhodes , which alone had remained faithful to the Roman
+        people, but was defeated in several naval battles, and retired.
+      supports: []
+    - source: appian
+      locator: Mithr. 24
+      quote: >-
+        He encamped near the city and continually tried to gain entrance to the harbor
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: athens-joins-mithridates
+  kind: revolt
+  names:
+    - { text: Athens and Greece go over to Mithridates, lang: en, preferred: true }
+  summary: >-
+    Archelaus took a fleet to Greece, Aristion made himself tyrant of Athens for the
+    king, and much of southern Greece joined him.
+  from: 88 BCE
+  after: [mithridates-overruns-asia]
+  partOf: [first-mithridatic-war]
+  where:
+    place: athenae
+    confidence: certain
+  parties:
+    - people: [archelaus-general]
+      polity: pontus-regnum
+      role: commander
+      sources:
+        - source: appian
+          locator: Mithr. 28
+          quote: >-
+            Archelaus , sailing thither with abundant supplies and a large fleet,
+            possessed himself by force and violence of Delos … he brought the Athenians
+            into alliance with him.
+          supports: [people, role]
+        - source: livy-per
+          locator: '78'
+          quote: >-
+            Archelaus , the deputy of the king, went to Greece with an army
+          supports: [people, polity]
+    - people: [aristion]
+      polity: pontus-regnum
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 28
+          quote: >-
+            These soldiers Aristion made use of to make himself master of the country,
+            putting to death immediately some of those who favored the Romans
+          supports: [people, role]
+        - source: plutarch
+          locator: Sulla 12.1
+          quote: >-
+            Athens was compelled by the tyrant Aristion to side with Mithridates
+          supports: [people, polity]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '78'
+      quote: >-
+        Archelaus , the deputy of the king, went to Greece with an army and occupied
+        Athens .
+      supports: [from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        when Sulla. the consul, was sent to conduct the war against Mithridates, who had
+        possessed himself of Asia and Achaia
+      supports: [from]
+    - source: livy-per
+      locator: '78'
+      quote: >-
+        Archelaus , the deputy of the king, went to Greece with an army and occupied
+        Athens .
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian (Mithr. 28) says Archelaus killed 20,000 people, most of them Italians, on
+    Delos and the places he took with it. He then won the Achaeans, the Lacedaemonians
+    and most of Boeotia (Mithr. 29). The Macedonian legate Bruttius Sura fought him at
+    Chaeronea before Sulla came (Mithr. 29; Plut. Sulla 11.4-5).
+
+- id: invasion-of-macedonia
+  kind: march
+  names:
+    - { text: Mithridatic conquest of Macedonia, lang: en, preferred: true }
+  summary: >-
+    A son of Mithridates led an army through Thrace into Macedonia, overcame the small
+    Roman force and set satraps over the country.
+  from: 87 BCE
+  partOf: [first-mithridatic-war]
+  parties:
+    - people: [arcathias]
+      polity: pontus-regnum
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 35
+          quote: >-
+            Arcathias , the son of Mithridates , with another army invaded Macedonia and
+            without difficulty overcame the small Roman force there, subjugated the
+            whole country, appointed satraps to govern it
+          supports: [people, role, outcome, polity]
+  prominence: 3
+  sources:
+    - source: plutarch
+      locator: Sulla 11.1–2
+      quote: >-
+        about the time when Sulla was moving his armament from Italy … Ariarathes was
+        overrunning Thrace and Macedonia with a large army
+      supports: [from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        having appointed Cnaeus Octavius and Lucius Cornelius Cinna the consuls for the
+        year ensuing, set out for Asia
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian calls the son Arcathias and says he fell sick and died while marching on
+    against Sulla; Plutarch calls him Ariarathes. Memnon (22.12) credits the general
+    Taxiles with winning Amphipolis and then Macedonia. Appian tells it during the siege
+    of Athens.
+
+- id: siege-of-athens
+  kind: siege
+  names:
+    - { text: Sulla's siege and sack of Athens, lang: en, preferred: true }
+  summary: >-
+    Sulla starved Athens into collapse, stormed it on 1 March 86 and let his soldiers
+    kill and plunder. He then took and burned the Piraeus.
+  from: 87 BCE
+  to: { year: 86 BCE, month: 3, day: 1, calendar: roman-republican }
+  after: [athens-joins-mithridates]
+  partOf: [first-mithridatic-war]
+  where:
+    place: athenae
+    confidence: certain
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Sulla 12.1
+          quote: >-
+            Sulla led up all his forces, and investing the Piraeus , laid siege to it
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 38
+          quote: >-
+            the Romans rushed into the city. A great and pitiless slaughter ensued in
+            Athens
+          supports: [outcome]
+        - source: appian
+          locator: Mithr. 30
+          quote: >-
+            Sulla , who had been appointed general of the Mithridatic war by the Romans
+          supports: [people, polity]
+    - people: [aristion]
+      polity: pontus-regnum
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Sulla 14.7
+          quote: >-
+            the tyrant took refuge in the Acropolis , and was besieged there by Curio …
+            was driven by the pangs of thirst to give himself up.
+          supports: [people, outcome]
+        - source: plutarch
+          locator: Sulla 12.1
+          quote: >-
+            Athens was compelled by the tyrant Aristion to side with Mithridates
+          supports: [people, polity, role]
+    - people: [archelaus-general]
+      polity: pontus-regnum
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 40
+          quote: >-
+            Archelaus was dumbfounded by their senseless and mad persistence, and
+            abandoned the walls to them
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '81'
+          quote: >-
+            Archelaus , an officer of Mithridates
+          supports: [polity]
+    - people: [c-curio-cos-76]
+      role: agent
+      sources:
+        - source: plutarch
+          locator: Sulla 14.7
+          quote: >-
+            was besieged there by Curio , who was appointed to this task
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        having appointed Cnaeus Octavius and Lucius Cornelius Cinna the consuls for the
+        year ensuing, set out for Asia
+      supports: [from]
+    - source: livy-per
+      locator: '81'
+      quote: >-
+        Lucius Sulla besieged Athens , which had been occupied by Archelaus , an officer
+        of Mithridates
+      supports: []
+    - source: plutarch
+      locator: Sulla 14.4
+      quote: >-
+        He took Athens , as he says himself in his Memoirs, on the Calends of March
+      supports: [to]
+    - source: velleius
+      locator: 2.23.1–3
+      quote: >-
+        Cinna then entered upon his second consulship, and Marius upon his seventh …
+        Sulla fought with the generals of Mithridates at Athens , in Boeotia , and in
+        Macedonia
+      supports: [to]
+    - source: plutarch
+      locator: Sulla 14.3
+      quote: >-
+        after he had thrown down and levelled with the ground the wall between the
+        Piraic and the Sacred Gate , led his army into the city at midnight
+      supports: [where]
+    - source: appian
+      locator: Mithr. 38
+      quote: >-
+        Knowing that the defenders of Athens were severely pressed by hunger
+      supports: []
+    - source: plutarch
+      locator: Sulla 14.7
+      quote: >-
+        Not long after, Sulla took the Piraeus also, and burnt most of it
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The day, "the Calends of March", is from Sulla's memoirs as Plutarch reports them.
+    Sulla ordered a massacre that spared neither women nor children, sold the slaves and
+    executed Aristion (App. Mithr. 38-39); Plutarch (Sulla 23.2) says Aristion was
+    poisoned. The Acropolis and the Piraeus fell some time after the city.
+
+- id: battle-of-chaeronea-86
+  kind: battle
+  names:
+    - { text: Battle of Chaeronea, lang: en, preferred: true }
+  summary: >-
+    Sulla, heavily outnumbered, destroyed the king's army under Archelaus near Chaeronea
+    in Boeotia.
+  from: 86 BCE
+  after: [siege-of-athens]
+  partOf: [first-mithridatic-war]
+  where:
+    at: [22.8414, 38.494]
+    confidence: probable
+    note: >-
+      Pleiades' Chaeronea (540701). The fight was in the plain near the town.
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 45
+          quote: >-
+            Such was the result of the battle of Chaeronea between Sulla and Archelaus ,
+            the general of Mithridates
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 44
+          quote: >-
+            burst into the camp with the fugitives, and made their victory complete.
+          supports: [outcome]
+        - source: appian
+          locator: Mithr. 30
+          quote: >-
+            Sulla , who had been appointed general of the Mithridatic war by the Romans
+          supports: [polity]
+    - people: [archelaus-general]
+      polity: pontus-regnum
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 41
+          quote: >-
+            Each nationality had its own general, but Archelaus had supreme command over
+            all.
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 45
+          quote: >-
+            Archelaus and the rest, who made their escape singly, came together at
+            Chalcis . Not more than 10,000 of the 120,000 remained.
+          supports: [people, outcome]
+        - source: appian
+          locator: Mithr. 45
+          quote: >-
+            Archelaus , the general of Mithridates
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: 2.23.1–3
+      quote: >-
+        Cinna then entered upon his second consulship, and Marius upon his seventh …
+        Sulla fought with the generals of Mithridates at Athens , in Boeotia , and in
+        Macedonia
+      supports: [from]
+    - source: livy-per
+      locator: '82'
+      quote: >-
+        Sulla defeated in battle the army of the king, which had occupied Macedonia and
+        entered Thessalia … consul Lucius Valerius Flaccus , the colleague of Cinna
+      supports: [from]
+    - source: appian
+      locator: Mithr. 42
+      quote: >-
+        When he saw the enemy encamped in a rocky region near Chaeronea
+      supports: [where]
+    - source: appian
+      locator: Mithr. 41
+      quote: >-
+        they were not one-third the number of the enemy.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Numbers follow Sulla's memoirs and are not to be trusted: Appian (Mithr. 45) has
+    10,000 of 120,000 survive and 15 Romans lost, two of whom came back; Plutarch (Sulla
+    19.4) 14 missing, two of whom returned. Plutarch names Murena, Hortensius and Galba
+    among Sulla's officers and Taxiles with the king's (Sulla 17.7, 19.2).
+
+- id: killing-of-the-galatian-tetrarchs
+  kind: death
+  names:
+    - { text: Mithridates kills the Galatian tetrarchs, lang: en, preferred: true }
+  summary: >-
+    After Chaeronea Mithridates killed the Galatian tetrarchs and their families and
+    garrisoned the country. The three who escaped drove his men out.
+  from: 86 BCE
+  after: [battle-of-chaeronea-86]
+  partOf: [first-mithridatic-war]
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 46
+          quote: >-
+            he put to death the tetrarchs of Galatia with their wives and children
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 58
+          quote: >-
+            You brought the tetrarchs of Galatia together at a banquet and slew them.
+          supports: [people, role]
+    - polity: galatia
+      role: victim
+      sources:
+        - source: appian
+          locator: Mithr. 46
+          quote: >-
+            he put to death the tetrarchs of Galatia with their wives and children … all
+            except three who escaped
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.23.1–3
+      quote: >-
+        Cinna then entered upon his second consulship, and Marius upon his seventh …
+        Sulla fought with the generals of Mithridates at Athens , in Boeotia , and in
+        Macedonia
+      supports: [from]
+    - source: appian
+      locator: Mithr. 46
+      quote: >-
+        When Mithridates heard of this great disaster … First, he put to death the
+        tetrarchs of Galatia with their wives and children
+      supports: []
+    - source: appian
+      locator: Mithr. 46
+      quote: >-
+        But the tetrarchs who had escaped raised an army from the country people
+        forthwith, expelled him and his garrisons
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian (Mithr. 46) also tells the deportation of the people of Chios to Pontus that
+    followed; Memnon (23.2) says the Heracleians rescued them on the way.
+
+- id: battle-of-orchomenus
+  kind: battle
+  names:
+    - { text: Battle of Orchomenus, lang: en, preferred: true }
+  summary: >-
+    A second royal army under Archelaus met Sulla at Orchomenus, in Boeotia, and was
+    destroyed in its camp.
+  from: 86 BCE
+  after: [battle-of-chaeronea-86]
+  partOf: [first-mithridatic-war]
+  where:
+    at: [22.9747, 38.4933]
+    confidence: probable
+    note: >-
+      Pleiades' Orchomenus (540987). The fight was in the plain between the town and the
+      marshes.
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 49
+          quote: >-
+            Sulla had taken a position against Archelaus near Orchomenus
+          supports: [people, role]
+        - source: livy-per
+          locator: '82'
+          quote: >-
+            Later, the war was renewed and Sulla defeated and destroyed a second army of
+            the king.
+          supports: [people, outcome]
+        - source: appian
+          locator: Mithr. 30
+          quote: >-
+            Sulla , who had been appointed general of the Mithridatic war by the Romans
+          supports: [polity]
+    - people: [archelaus-general]
+      polity: pontus-regnum
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 49
+          quote: >-
+            Mithridates assembled an army of 80,000 men, which Dorylaus led to Archelaus
+            in Greece
+          supports: [polity]
+        - source: appian
+          locator: Mithr. 49
+          quote: >-
+            Sulla had taken a position against Archelaus near Orchomenus
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 50
+          quote: >-
+            Archelaus hid in a marsh, where he found a small boat by which he reached
+            Chalcis
+          supports: [people, outcome]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.23.1–3
+      quote: >-
+        Cinna then entered upon his second consulship, and Marius upon his seventh …
+        Sulla fought with the generals of Mithridates at Athens , in Boeotia , and in
+        Macedonia
+      supports: [from]
+    - source: plutarch
+      locator: Sulla 20.1
+      quote: >-
+        After this, learning that Flaccus , a man of the opposite faction, had been
+        chosen consul and was crossing the Ionian Sea with an army
+      supports: [from]
+    - source: appian
+      locator: Mithr. 49
+      quote: >-
+        Sulla had taken a position against Archelaus near Orchomenus
+      supports: [where]
+    - source: plutarch
+      locator: Sulla 21.4
+      quote: >-
+        he engaged with them and routed them … and he took their camp by storm.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dorylaus (Appian, Plutarch) brought the new army over and at first pressed for
+    battle (Plut. Sulla 20.2-3). Livy's summary says Archelaus and the fleet surrendered
+    to Sulla (Per. 82); Appian and Plutarch have him escape and treat later.
+
+- id: killing-of-flaccus
+  kind: death
+  names:
+    - { text: Killing of the consul Flaccus, lang: en, preferred: true }
+  summary: >-
+    Fimbria turned Flaccus' army against him, chased him to Nicomedia, killed him and
+    took command.
+  from: { earliest: 86 BCE, latest: 85 BCE }
+  partOf: [first-mithridatic-war]
+  where:
+    place: nicomedia
+    confidence: certain
+  parties:
+    - people: [c-fimbria]
+      faction: marians
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 52
+          quote: >-
+            Fimbria overcame the place, found him concealed in a well, and killed him
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 51
+          quote: >-
+            Cinna sent Flaccus , whom he had caused to be chosen as his colleague in the
+            consulship, to Asia … a man of senatorial rank named Fimbria … accompanied
+            him
+          supports: [people, faction]
+    - people: [l-flaccus]
+      faction: marians
+      role: victim
+      sources:
+        - source: appian
+          locator: Mithr. 52
+          quote: >-
+            found him concealed in a well, and killed him, although he was a Roman
+            consul and the commanding officer of this war
+          supports: [people, role]
+        - source: plutarch
+          locator: Sulla 20.1
+          quote: >-
+            Flaccus , a man of the opposite faction, had been chosen consul
+          supports: [people, faction]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.23.1–3
+      quote: >-
+        Cinna then entered upon his second consulship, and Marius upon his seventh … In
+        his place was chosen as consul suffectus Valerius Flaccus
+      supports: [from]
+    - source: velleius
+      locator: 2.23.1–3
+      quote: >-
+        an act for which a well-deserved punishment overtook him within two years
+      supports: [from]
+    - source: appian
+      locator: Mithr. 52
+      quote: >-
+        fled first to Chalcedon and afterward to Nicomedia , and closed the gates of the
+        city. Fimbria overcame the place
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian (Mithr. 52) and Livy's summary (Per. 82) make Fimbria the killer; Memnon
+    (24.3) says two of the soldiers murdered Flaccus. Dio (fr. 104) has the quarrel
+    begin at Byzantium.
+
+- id: fimbria-war-in-asia
+  kind: march
+  names:
+    - { text: Fimbria's campaign in Asia, lang: en, preferred: true }
+  summary: >-
+    Fimbria beat the king's forces, drove Mithridates from Pergamum, sacked the cities
+    that would not receive him and burned Ilium.
+  from: 85 BCE
+  after: [killing-of-flaccus]
+  partOf: [first-mithridatic-war]
+  parties:
+    - people: [c-fimbria]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 52
+          quote: >-
+            he appointed himself commander of the army and fought several successful
+            battles with the son of Mithridates . He drove the king himself into
+            Pergamus .
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '83'
+          quote: >-
+            After defeating in Asia several commanders of Mithridates in battle, Flavius
+            Fimbria captured the city of Pergamon
+          supports: [people, polity, outcome]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 52
+          quote: >-
+            He drove the king himself into Pergamus . The latter escaped from Pergamus
+            to Pitane … Then the king fled to Mitylene on a ship.
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: kallet-marx-1995
+      locator: pp. 261–262
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        he therefore entered into negotiations with the Pontic king which occupied much
+        of 85
+      supports: []
+    - source: velleius
+      locator: 2.24.1
+      quote: >-
+        Before the arrival of Sulla , Gaius Flavius Fimbria , prefect of horse , had put
+        to death Valerius Flaccus … and had succeeded in defeating Mithridates in
+        battle. Now, on the eve of Sulla 's arrival, he took his own life.
+      supports: []
+    - source: livy-per
+      locator: '83'
+      quote: >-
+        After defeating in Asia several commanders of Mithridates in battle, Flavius
+        Fimbria captured the city of Pergamon … When Lucius Cinna and Gnaeus Papirius
+        Carbo , who had made themselves consuls for two years
+      supports: [from]
+    - source: appian
+      locator: Mithr. 53
+      quote: >-
+        devastated the territory of the towns that did not open their gates to him. … he
+        made an indiscriminate slaughter and burned the whole town.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Memnon (24.4) has a son of Mithridates, with Taxiles, Diophantus and Menander,
+    routed at a river crossing. Appian (Mithr. 53) says Fimbria massacred the people of
+    Ilium and burned the town; Dio (fr. 104.7) the same.
+
+- id: peace-of-dardanus
+  kind: treaty
+  names:
+    - { text: Peace of Dardanus, lang: en, preferred: true }
+  summary: >-
+    Sulla and Mithridates met at Dardanus. The king gave up Asia, Bithynia, Cappadocia
+    and Paphlagonia, paid and handed over ships, and kept Pontus.
+  from: 85 BCE
+  after: [battle-of-orchomenus, fimbria-war-in-asia]
+  partOf: [first-mithridatic-war]
+  where:
+    at: [26.3744, 40.0797]
+    confidence: probable
+    note: >-
+      Pleiades' Dardanus (501393), in the Troad.
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: signatory
+      sources:
+        - source: plutarch
+          locator: Sulla 24.1
+          quote: >-
+            They met, accordingly, at Dardanus , in the Troad , Mithridates having two
+            hundred ships there … Sulla , on the other hand, having four cohorts and two
+            hundred horse
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 58
+          quote: >-
+            the king yielded to his fears and consented to the terms that had been
+            offered through Archelaus
+          supports: [people]
+    - people: [sulla]
+      polity: rome
+      role: signatory
+      sources:
+        - source: plutarch
+          locator: Sulla 24.3
+          quote: >-
+            asked him again if he would keep the agreements made through Archelaus . And
+            when he said that he would, then Sulla greeted him with an embrace and a
+            kiss
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 30
+          quote: >-
+            Sulla , who had been appointed general of the Mithridatic war by the Romans
+          supports: [polity]
+    - people: [archelaus-general]
+      polity: pontus-regnum
+      role: envoy
+      sources:
+        - source: appian
+          locator: Mithr. 54
+          quote: >-
+            he sent word to Archelaus to make peace on the best terms possible. The
+            latter had an interview with Sulla
+          supports: [people, role, polity]
+  prominence: 2
+  sources:
+    - source: kallet-marx-1995
+      locator: pp. 261–262
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Terms of peace were agreed upon at Dardanus in the Troad late in that year.
+      supports: [from]
+    - source: livy-per
+      locator: '83'
+      quote: >-
+        Lucius Cinna and Gnaeus Papirius Carbo , who had made themselves consuls for two
+        years … Sulla crossed into Asia and made peace with Mithridates , so that he
+        ceded the provinces of Asia , Bithynia , and Cappadocia .
+      supports: [from]
+    - source: plutarch
+      locator: Sulla 24.1
+      quote: >-
+        They met, accordingly, at Dardanus , in the Troad
+      supports: [where]
+    - source: plutarch
+      locator: Sulla 22.5
+      quote: >-
+        Mithridates was to renounce Asia and Paphlagonia , restore Bithynia to Nicomedes
+        and Cappadocia to Ariobarzanes , pay down to the Romans two thousand talents,
+        and give them seventy bronze-armoured ships
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Terms were first agreed with Archelaus near Delium (Plut. Sulla 22.3-5). Memnon
+    (25.2) gives 80 triremes and 3,000 talents; Plutarch 70 ships and 2,000 talents.
+    Appian (Mithr. 55) does not give a sum.
+
+- id: death-of-fimbria
+  kind: death
+  names:
+    - { text: Death of Fimbria, lang: en, preferred: true }
+  summary: >-
+    Sulla camped beside Fimbria, whose soldiers went over to him. Fimbria killed himself.
+  from: 85 BCE
+  after: [peace-of-dardanus]
+  partOf: [first-mithridatic-war]
+  parties:
+    - people: [c-fimbria]
+      faction: marians
+      role: victim
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 60
+          quote: >-
+            So perished Fimbria
+          supports: [people, role]
+        - source: plutarch
+          locator: Sulla 25.1
+          quote: >-
+            the soldiers of Fimbria came forth from their camp … and welcomed Sulla 's
+            soldiers … Fimbria saw this change in their allegiance
+          supports: [people, outcome]
+    - people: [sulla]
+      faction: sullans
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 60
+          quote: >-
+            The army of Fimbria came over to him
+          supports: [outcome]
+        - source: appian
+          locator: Mithr. 59
+          quote: >-
+            Sulla now advanced within two stades of Fimbria and ordered him to deliver
+            up his army
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '83'
+      quote: >-
+        Lucius Cinna and Gnaeus Papirius Carbo , who had made themselves consuls for two
+        years … Sulla crossed into Asia and made peace with Mithridates
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: pp. 261–262
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Terms of peace were agreed upon at Dardanus in the Troad late in that year.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Plutarch (Sulla 25.1) puts the camps near Thyatira; Appian (Mithr. 60) has Fimbria
+    die at Pergamum. No place is given here. The factions are those of the civil war
+    then beginning.
+
+- id: sulla-settles-asia
+  kind: decree
+  names:
+    - { text: Sulla's settlement of Asia, lang: en, preferred: true }
+  summary: >-
+    Sulla rewarded Rhodes and other loyal cities with freedom, and punished Asia with
+    five years of taxes and the cost of the war, all due at once.
+  from: { earliest: 85 BCE, latest: 84 BCE }
+  after: [peace-of-dardanus]
+  partOf: [first-mithridatic-war]
+  where:
+    place: ephesus
+    confidence: certain
+    note: >-
+      Where Sulla summoned the leading men of the province to hear his sentence.
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 61
+          quote: >-
+            Having settled the affairs of Asia , Sulla bestowed freedom on the
+            inhabitants of Ilium , Chios , Lycia , Rhodes , Magnesia
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 30
+          quote: >-
+            Sulla , who had been appointed general of the Mithridatic war by the Romans
+          supports: [polity]
+    - polity: rhodus
+      role: recipient
+      sources:
+        - source: appian
+          locator: Mithr. 61
+          quote: >-
+            Sulla bestowed freedom on the inhabitants of Ilium , Chios , Lycia , Rhodes
+          supports: [polity, role]
+        - source: kallet-marx-1995
+          locator: pp. 275–276
+          url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+          quote: >-
+            Rhodes received Caunus
+          supports: [polity]
+    - polity: asia
+      role: recipient
+      sources:
+        - source: appian
+          locator: Mithr. 62
+          quote: >-
+            the Greek race and name so celebrated throughout Asia … I shall only impose
+            upon you the taxes of five years
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: kallet-marx-1995
+      locator: p. 304
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        that employed by Sulla in 85-84
+      supports: [from]
+    - source: appian
+      locator: Mithr. 62
+      quote: >-
+        I shall only impose upon you the taxes of five years, to be paid at once,
+        together with the cost of the war
+      supports: []
+    - source: appian
+      locator: Mithr. 61
+      quote: >-
+        commanding the principal citizens to come to Ephesus on a certain day to meet
+        Sulla
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Freed slaves were ordered back to their masters, and revolting towns were stormed
+    and their people killed or sold (App. Mithr. 61). Caunus and islands given to Rhodes
+    (Cicero, Q. fr. 1.1.33). Nicomedes and Ariobarzanes were restored by Curio (Mithr.
+    60). Plutarch (Sulla 25.2) puts the fine at 20,000 talents.
+
+- id: bosporan-and-colchian-revolt
+  kind: revolt
+  names:
+    - { text: Revolt of the Bosporus and Colchis, lang: en, preferred: true }
+  summary: >-
+    The Colchians and the peoples of the Cimmerian Bosporus broke away from Mithridates
+    during his war with Rome.
+  from: { earliest: 87 BCE, latest: 85 BCE }
+  parties:
+    - polity: bosporus
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 64
+          quote: >-
+            the tribes around the Cimmerian Bosporus who had revolted from him
+          supports: [polity, role]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: defender
+      sources:
+        - source: appian
+          locator: Mithr. 64
+          quote: >-
+            Mithridates , after his return to Pontus , went to war with the Colchians
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: memnon
+      locator: '25.3'
+      quote: >-
+        set about subduing many of the nations which had revolted from his rule after
+        the disaster which he suffered
+      supports: [from]
+    - source: appian
+      locator: Mithr. 64
+      quote: >-
+        Mithridates , after his return to Pontus , went to war with the Colchians and
+        the tribes around the Cimmerian Bosporus who had revolted from him.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    No text dates the outbreak; both say only that it was under way when the king came
+    home in 85. Memnon (25.3) puts it after his disaster, which would mean 86 or later.
+    The Colchians, who rose too, returned when given the king's son as ruler (App.
+    Mithr. 64); the Bosporus was subdued after Murena's war (Mithr. 67).
+
+- id: murena-overthrows-cibyra
+  kind: annexation
+  names:
+    - { text: Murena ends the tyranny of Cibyra, lang: en, preferred: true }
+  summary: >-
+    Murena overthrew the ruler of Cibyra, broke up its league of four cities and gave
+    Bubon and Balbura to the Lycians.
+  from: { earliest: 84 BCE, latest: 82 BCE }
+  parties:
+    - people: [l-murena]
+      polity: rome
+      role: agent
+      sources:
+        - source: strabo
+          locator: 13.4.17
+          quote: >-
+            the tyranny ended in the time of Moagetes , when Murena overthrew it and
+            included Balbura and Bubon within the territory of the Lycians
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 64
+          quote: >-
+            Murena , who had been left by Sulla with Fimbria 's two legions to settle
+            affairs of the rest of Asia
+          supports: [polity]
+    - polity: cibyra
+      role: victim
+      sources:
+        - source: strabo
+          locator: 13.4.17
+          quote: >-
+            It was always ruled by tyrants; but still they ruled it with moderation.
+            However, the tyranny ended in the time of Moagetes
+          supports: [polity, role]
+    - polity: lycia
+      role: recipient
+      sources:
+        - source: strabo
+          locator: 13.4.17
+          quote: >-
+            included Balbura and Bubon within the territory of the Lycians
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 516
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        established in 84 b.c., when Murena, having dissolved the “Tetrapolis” headed by
+        Cibyra, incorporated the latter into the province of Asia
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: pp. 113–114
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        remained under its own tyrants until captured by L. Murena in 83
+      supports: [from]
+    - source: sherwin-white-1976
+      locator: n. 6
+      quote: >-
+        Further east the tetrapolis of Cibyra survived as independent to c. 82
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Strabo gives no year. Magie has 84, Kallet-Marx 83, Sherwin-White c. 82.
+
+- id: tigranes-conquers-syria
+  kind: annexation
+  names:
+    - { text: Tigranes takes Syria and Cilicia, lang: en, preferred: true }
+  summary: >-
+    Tigranes of Armenia took Syria from the Seleucid kings, with Phoenicia and the
+    Cilician plain, and put a general over them.
+  from: 83 BCE
+  parties:
+    - people: [tigranes-ii]
+      polity: armenia
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            Tigranes conquered all of the Syrian peoples this side of the Euphrates as
+            far as Egypt . He took Cilicia at the same time
+          supports: [people, role, outcome]
+        - source: strabo
+          locator: 11.14.15
+          quote: >-
+            by main strength took Syria itself and Phoenicia
+          supports: [role]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            Tigranes , the son of Tigranes , king of Armenia
+          supports: [people, polity]
+    - polity: seleucid
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            attacked the Seleucidae because they would not acknowledge his supremacy.
+            Antiochus Pius was not able to withstand him.
+          supports: [polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: schurer-1891
+      locator: p. 182
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Tigranes, king of Armenia, took possession for himself of the kingdom of Syria.
+        His reign over Syria lasted for fourteen years, from B.C. 83 to B.C. 69.
+      supports: [from]
+    - source: appian
+      locator: Syr. 48
+      quote: >-
+        put his general, Magadates, in command of all these conquests for fourteen years.
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    Appian's fourteen years, ending with Lucullus' victories in 69, give 83. Justin
+    (40.1) has Tigranes invited in by the Syrians and gives him eighteen years, which
+    would start c. 87. Some modern work puts the conquest later.
+
+- id: ptolemy-ix-regains-egypt
+  kind: revolt
+  names:
+    - { text: Ptolemy IX returns to Alexandria, lang: en, preferred: true }
+  summary: >-
+    The Alexandrians drove out Ptolemy X and took back his brother Ptolemy IX, who then
+    held both Egypt and Cyprus. Ptolemy X died trying to take Cyprus.
+  from: 88 BCE
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [ptolemy-ix]
+      polity: aegyptus
+      role: recipient
+      outcome: won
+      sources:
+        - source: justin
+          locator: '39.5'
+          quote: >-
+            the crown was restored to Ptolemy , who was recalled, because he had refused
+            to make war against his mother
+          supports: [role, outcome]
+        - source: bennett-ptolemies
+          locator: Ptolemy IX
+          url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+          quote: >-
+            recalled to Alexandria to replace Ptolemy X c. May 88
+          supports: [people, polity]
+    - people: [ptolemy-x]
+      role: victim
+      outcome: lost
+      sources:
+        - source: justin
+          locator: '39.5'
+          quote: >-
+            he was driven, by an insurrection of the people, into banishment
+          supports: [role, outcome]
+        - source: bennett-ptolemies
+          locator: Ptolemy X
+          url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_x.htm
+          quote: >-
+            expelled from Alexandria and replaced by Ptolemy IX
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy X
+      url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_x.htm
+      quote: >-
+        expelled from Alexandria and replaced by Ptolemy IX in c. May 88
+      supports: [from]
+    - source: bennett-ptolemies
+      locator: Ptolemy X
+      url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_x.htm
+      quote: >-
+        died while attempting to invade Cyprus in late summer 88 or spring / summer 87
+      supports: []
+    - source: bennett-ptolemies
+      locator: Ptolemy IX
+      url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+      quote: >-
+        recalled to Alexandria to replace Ptolemy X c. May 88
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Justin (39.5) says the rising followed Ptolemy X's killing of his mother.
+
+- id: jannaeus-gives-up-moab
+  kind: treaty
+  names:
+    - { text: Jannaeus gives Moab back to the Nabataeans, lang: en, preferred: true }
+  summary: >-
+    Pressed by civil war, Alexander Jannaeus of Judaea handed Moab and Gilead back to
+    the king of Arabia.
+  from: { earliest: 88 BCE, latest: 87 BCE }
+  parties:
+    - people: [alexander-jannaeus]
+      polity: judaea
+      role: agent
+      sources:
+        - source: josephus-aj
+          locator: '13.382'
+          quote: >-
+            Now as Alexander fled to the mountains … he was forced to deliver back to
+            the king of Arabia the land of Moab and Gilead
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '13.392'
+          quote: >-
+            He also made thence an expedition against Judea , and beat Alexander in
+            battle
+          supports: [polity]
+    - polity: nabataea
+      role: recipient
+      sources:
+        - source: josephus-aj
+          locator: '13.382'
+          quote: >-
+            deliver back to the king of Arabia the land of Moab and Gilead
+          supports: [polity, role]
+  prominence: 4
+  sources:
+    - source: josephus-aj
+      locator: '13.382'
+      quote: >-
+        he was forced to deliver back to the king of Arabia the land of Moab and Gilead
+        , which he had subdued
+      supports: []
+    - source: schurer-1891
+      locator: p. 302
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        they called to their aid Demetrius III. Eucärus, a son of Antiochus Grypos
+      supports: [from]
+    - source: schurer-1891
+      locator: p. 302
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        somewhere about b.c. 88
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Josephus gives no year; he tells it after Demetrius III's invasion, which Schürer
+    dates about 88. He does not name the Arabian king.
+
+- id: jannaeus-war-beyond-the-jordan
+  kind: war
+  names:
+    - { text: Jannaeus reconquers beyond the Jordan, lang: en, preferred: true }
+  summary: >-
+    In three years of campaigning Alexander Jannaeus took towns east of the Jordan;
+    afterwards the Jews held places in Moab.
+  from: 84 BCE
+  to: 81 BCE
+  parties:
+    - people: [alexander-jannaeus]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.393'
+          quote: >-
+            Alexander marched again to the city Dia , and took it
+          supports: [people, role, outcome]
+        - source: josephus-aj
+          locator: '13.393'
+          quote: >-
+            when the Jews joyfully received him upon this his good success
+          supports: [polity, outcome]
+  prominence: 4
+  sources:
+    - source: schurer-1891
+      locator: p. 304
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        the campaigns which Alexander Jannäus during the next three years, b.c. 84—81,
+        carried on in the country east of the Jordan
+      supports: [from, to]
+    - source: josephus-aj
+      locator: 13.393–395
+      quote: >-
+        after he had spent three years in this war, he returned to his own country
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    Josephus (AJ 13.393-397) lists Heshbon, Medeba and Zoara among the towns "in the
+    country of Moab" that the Jews then held, but does not say when each was taken.
+
+- id: death-of-ptolemy-xi
+  kind: death
+  names:
+    - { text: Killing of Ptolemy XI, lang: en, preferred: true }
+  summary: >-
+    Sulla sent Ptolemy XI to rule Egypt. The Alexandrians killed him after nineteen
+    days, and two sons of Ptolemy IX got Egypt and Cyprus.
+  from: 80 BCE
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [ptolemy-xi]
+      polity: aegyptus
+      role: victim
+      sources:
+        - source: appian
+          locator: BC 1.102
+          quote: >-
+            the Alexandrians , on the nineteenth day of his reign, dragged him from the
+            palace to the gymnasium and put him to death
+          supports: [role]
+        - source: appian
+          locator: BC 1.102
+          quote: >-
+            Sulla decreed that Alexander (the son of Alexander the former sovereign of
+            Egypt ) … should be king of Alexandria
+          supports: [people, polity]
+    - polity: aegyptus
+      role: agent
+      sources:
+        - source: appian
+          locator: BC 1.102
+          quote: >-
+            the Alexandrians , on the nineteenth day of his reign, dragged him from the
+            palace to the gymnasium and put him to death
+          supports: [polity, role]
+    - people: [sulla]
+      role: proposer
+      sources:
+        - source: appian
+          locator: BC 1.102
+          quote: >-
+            Sulla decreed that Alexander
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 384
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In 80, when the possessions of Ptolemy VIII Lathyrus were divided between his
+        two illegitimate sons, the older, nicknamed "Auletes," succeeded to the throne
+        of Egypt and Cyprus fell to the share of the younger.
+      supports: [from]
+    - source: bennett-ptolemies
+      locator: Ptolemy IX
+      url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+      quote: >-
+        till his death c. December 81
+      supports: []
+    - source: appian
+      locator: BC 1.102
+      quote: >-
+        the Alexandrians , on the nineteenth day of his reign, dragged him from the
+        palace to the gymnasium
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian gives the killing on the nineteenth day of the reign, no year; 80 is the year
+    Magie gives for the sons' succession. Magie numbers Ptolemy IX as VIII. Ptolemy of
+    Cyprus became the island's king in 80 (Bennett).
+
+- id: cilicia-assigned-to-dolabella
+  kind: decree
+  names:
+    - { text: Cilicia given to Dolabella, lang: en, preferred: true }
+  summary: >-
+    Cilicia was assigned as a province to Cn. Dolabella, whose officer Verres raised
+    grain and plunder across Pamphylia and Pisidia.
+  from: 80 BCE
+  parties:
+    - people: [cn-dolabella-pr-81]
+      polity: rome
+      role: recipient
+      sources:
+        - source: cicero-verr
+          locator: 2.1.44
+          quote: >-
+            After Cilicia was appointed to Cnaeus Dolabella as his province
+          supports: [people, role, polity]
+  prominence: 4
+  sources:
+    - source: kallet-marx-1995
+      locator: p. 293
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        in 80 Cilicia was assigned to a consul of 79
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, pp. 79–80
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Consuls L. CoRNELIUS L. f. P. n. SULLA FELIX Pat. … Q. CaEcrLIUS Q. f. L. n.
+        METELLUS Prus … Cw. CORNELIUS DOLABELLA Pat. … Pr. … Proconsul (Ps.-Ascon. …
+        Stangl; Schol. Gron. … Stangl) in Cilieia
+      supports: [from]
+    - source: cicero-verr
+      locator: 2.1.95
+      quote: >-
+        he oppressed Lycia, Pamphylia, Pisidia, and all Phrygia, in his levying corn
+        from them
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Kallet-Marx (293) has a Cn. Dolabella, praetor, in command in 80-79, and says that
+    in 80 the province was assigned to a consul of 79.
+
+- id: mithridates-recovers-bosporus
+  kind: march
+  names:
+    - { text: Mithridates subdues the Bosporus, lang: en, preferred: true }
+  summary: >-
+    After the war with Murena, Mithridates brought the Bosporan peoples back under him
+    and made his son Machares their king.
+  from: { earliest: 80 BCE, latest: 79 BCE }
+  after: [second-mithridatic-war, bosporan-and-colchian-revolt]
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 67
+          quote: >-
+            he subdued the tribes of the Bosporus and appointed Machares , one of his
+            sons, king over them.
+          supports: [role, outcome]
+        - source: appian
+          locator: Mithr. 67
+          quote: >-
+            As Mithridates was now at leisure
+          supports: [people, polity]
+    - people: [machares]
+      polity: bosporus
+      role: recipient
+      sources:
+        - source: appian
+          locator: Mithr. 67
+          quote: >-
+            appointed Machares , one of his sons, king over them
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: minns-1913
+      locator: p. 587
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        After the defeat of Murena and the conclusion of peace {81 h.c.) Mithridates was
+        free to deal with Bosporus, which he speedily reconquered. … Meanwhile Machares
+        was installed as viceroy of Bosporus (B.C. 79)
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian gives no year; Minns puts Machares in place in 79, after the peace of 81.

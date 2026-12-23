@@ -1,0 +1,1913 @@
+# The civil wars at Rome and in the West, 88-79 BCE.
+
+- id: civil-war-of-87
+  kind: war
+  names:
+    - { text: Civil war of 87, lang: en, preferred: true }
+  summary: >-
+    Cinna, driven from Rome, came back in arms with Marius against his fellow consul
+    Octavius, and they took the city.
+  from: 87 BCE
+  parties:
+    - faction: marians
+      people: [l-cinna, c-marius, q-sertorius, cn-carbo]
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.67
+          quote: >-
+            Cinna and Carbo opposite the city, Sertorius above it, and Marius toward the
+            sea
+          supports: [people, role]
+        - source: velleius
+          locator: 2.24.4
+          quote: >-
+            the party of Marius and Cinna were continuously masters of Italy
+          supports: [faction]
+        - source: livy-per
+          locator: '80'
+          quote: >-
+            Cinna and Marius were received in the city
+          supports: [outcome]
+        - source: appian
+          locator: BC 1.65
+          quote: >-
+            certain senators of his party joined him, among them Gaius Milo , Quintus
+            Sertorius , and Gaius Marius the younger
+          supports: [people, faction]
+        - source: appian
+          locator: BC 1.76
+          quote: >-
+            Carbo and Cinna were in such fear of him
+          supports: [faction]
+    - people: [cn-octavius, metellus-pius, pompeius-strabo, l-merula]
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.66
+          quote: >-
+            the consuls, Octavius and Merula , fortified the city with trenches
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.69
+          quote: >-
+            Octavius , Crassus , and Metellus had taken position against them at the
+            Alban Mount
+          supports: [people, role]
+        - source: velleius
+          locator: '2.21'
+          quote: >-
+            In the end, however, he fought against Cinna in a great and bloody battle.
+          supports: [role]
+        - source: appian
+          locator: BC 1.67
+          quote: >-
+            Pompeius came and encamped before the Colline gate
+          supports: [people, role]
+        - source: livy-per
+          locator: '80'
+          quote: >-
+            the optimates had lost all hope of holding out … Consul Gnaeus Octavius was
+            killed
+          supports: [people, outcome]
+  prominence: 2
+  sources:
+    - source: florus
+      locator: '2.9'
+      quote: >-
+        In the consulship of Cornelius Cinna and Gnaeus Octavius , the flames, which had
+        been imperfectly extinguished, burst forth afresh
+      supports: [from]
+    - source: cicero-cat
+      locator: '3.24'
+      quote: >-
+        Cnaeus Octavius the consul drove his colleague by force of arms out of the city
+        … afterwards Cinna and Marius got the upper hand
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Velleius (2.21) has Pompeius Strabo waver between the sides before he fought Cinna;
+    Livy's summary (79) calls it treason. Granius Licinianus says he plotted with Cinna
+    while screening it from Octavius. Strabo did not live to see the end: Appian (BC
+    1.68) and Plutarch (Pompey 1) have him killed by lightning, Velleius (2.21) tells
+    his death with the plague that struck both armies.
+
+- id: civil-war-of-83
+  kind: war
+  names:
+    - { text: Sulla's civil war, lang: en, preferred: true }
+  summary: >-
+    Sulla came back from the East with his army and defeated the followers of Marius and
+    Cinna in Italy, Sicily and Africa.
+  from: 83 BCE
+  to: 81 BCE
+  parties:
+    - faction: sullans
+      people: [sulla, metellus-pius, pompey, crassus]
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.80
+          quote: >-
+            He was met on the road by Caecilius Metellus Pius … After Metellus , came
+            Pompey
+          supports: [people, role]
+        - source: plutarch
+          locator: Sulla 28.8
+          quote: >-
+            His other plans were carried out with like success by his generals, Pompey ,
+            Crassus , Metellus , and Servilius
+          supports: [people, role, outcome]
+        - source: appian
+          locator: BC 1.86
+          quote: >-
+            caused Metellus , and all the other senators who had joined Sulla , to be
+            decreed public enemies
+          supports: [people, faction]
+        - source: appian
+          locator: BC 1.90
+          quote: >-
+            Pompey and Crassus , both Sulla 's officers
+          supports: [people, faction]
+        - source: velleius
+          locator: 2.28.1
+          quote: >-
+            several leaders of his party had routed the enemy in successful engagements
+          supports: [faction]
+    - faction: marians
+      people: [cn-carbo, c-marius-the-younger, c-norbanus, l-scipio-asiaticus]
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Sertorius 6
+          quote: >-
+            the younger Marius , against the wishes of Sertorius and contrary to the
+            laws, assumed the consulship; and such men as Carbo , Norbanus , and Scipio
+            were unsuccessfully opposing Sulla 's advance upon Rome ; and the cause of
+            the popular party was being ruined and lost
+          supports: [people, role, outcome, faction]
+        - source: livy-per
+          locator: '84'
+          quote: >-
+            the faction of Carbo and the adherents of Marius
+          supports: [faction]
+  prominence: 1
+  sources:
+    - source: velleius
+      locator: '2.25'
+      quote: >-
+        By a fortunate issue of events he overcame the consuls Scipio and Norbanus near
+        Capua
+      supports: [from]
+    - source: appian
+      locator: BC 1.84
+      quote: >-
+        the war lasted three years in Italy alone, until Sulla had secured the supreme
+        power, but in Spain it continued even after Sulla 's death
+      supports: [to]
+    - source: livy-per
+      locator: '89'
+      quote: >-
+        In Africa, Gnaeus Pompey defeated and killed the exiled Gnaeus Domitius … and at
+        the age of twenty-four, celebrated his African triumph
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    From Sulla's landing to Pompey's victory in Africa. Appian (BC 1.84) gives the war
+    in Italy three years and says it went on in Spain after Sulla's death. Towns held
+    out in Italy later still: Nola and Volaterrae.
+
+- id: laws-of-sulpicius
+  kind: law
+  names:
+    - { text: Laws of Sulpicius, lang: en, preferred: true }
+  summary: >-
+    The tribune Sulpicius forced through laws that spread the new citizens among all the
+    voting tribes and gave Marius Sulla's command against Mithridates.
+  from: 88 BCE
+  parties:
+    - people: [p-sulpicius-rufus]
+      role: proposer
+      sources:
+        - source: appian
+          locator: BC 1.56
+          quote: >-
+            Sulpicius enacted his law, and Marius , for whose sake it was done, was
+            forthwith chosen commander of the war against Mithridates in place of Sulla
+          supports: [people, role]
+    - people: [c-marius]
+      role: recipient
+    - people: [sulla, q-pompeius-rufus]
+      role: victim
+      sources:
+        - source: appian
+          locator: BC 1.56
+          quote: >-
+            those who had been armed drew their daggers and threatened to kill the
+            consuls, who were making opposition. Finally Pompeius escaped secretly and
+            Sulla withdrew
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.56
+          quote: >-
+            ordered the consuls, Cornelius Sulla and Quintus Pompeius
+          supports: [people]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: BC 1.56
+      quote: >-
+        ordered the consuls, Cornelius Sulla and Quintus Pompeius , to put an end to it
+        at once, in order to proceed to the enactment of laws … Sulpicius enacted his
+        law, and Marius , for whose sake it was done, was forthwith chosen commander
+      supports: [from, parties]
+    - source: livy-per
+      locator: '77'
+      quote: >-
+        Publius Sulpicius , on the instigation of Caius Marius , had proposed dangerous
+        laws (that the exiles would be recalled, new citizens and freedmen would be
+        divided in voting districts, and Marius would be appointed leader against
+        Mithridates
+      supports: []
+    - source: appian
+      locator: BC 1.55
+      quote: >-
+        to hope that they should be distributed among all the tribes
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Livy's summary (77) adds the recall of exiles and the freedmen; Appian speaks of the
+    new Italian citizens. The same summary says Sulpicius used violence on the consuls.
+    Sulla had the laws annulled once he held the city (Appian, BC 1.59).
+
+- id: murder-of-q-pompeius-rufus
+  kind: death
+  names:
+    - { text: Murder of the consul Q. Pompeius Rufus, lang: en, preferred: true }
+  summary: >-
+    Soldiers of Gnaeus Pompeius Strabo killed the consul Quintus Pompeius, who had been
+    sent to take over their army.
+  from: 88 BCE
+  after: [sulla-march-on-rome]
+  parties:
+    - people: [q-pompeius-rufus]
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.20'
+          quote: >-
+            Quintus Pompeius , the colleague of Sulla , was slain by the army of Gnaeus
+            Pompeius the proconsul in a mutiny which their general himself had stirred
+            up.
+          supports: [people, role]
+    - people: [pompeius-strabo]
+      role: agent
+      confidence: uncertain
+      sources:
+        - source: velleius
+          locator: '2.20'
+          quote: >-
+            slain by the army of Gnaeus Pompeius the proconsul in a mutiny which their
+            general himself had stirred up
+          supports: [people, role]
+        - source: livy-per
+          locator: '77'
+          quote: >-
+            Consul Quintus Pompeius set out to take over the army of proconsul Gnaeus
+            Pompeius , but was killed by the latter
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.20'
+      quote: >-
+        Quintus Pompeius , the colleague of Sulla , was slain by the army of Gnaeus
+        Pompeius
+      supports: [from, parties]
+    - source: appian
+      locator: BC 1.63
+      quote: >-
+        a little later a crowd that had collected around the consul under pretence of
+        listening to him killed him. After the guilty ones had fled, Gnaeus came to the
+        camp in a high state of indignation
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The accounts differ on Strabo's part. Velleius says he stirred up the mutiny, Livy's
+    summary (77) that the consul was killed by him, Appian that he came back indignant
+    at the killing and took up the command again. Velleius calls it the first time Roman
+    soldiers shed a consul's blood.
+
+- id: sulla-march-on-rome
+  kind: march
+  names:
+    - { text: Sulla's march on Rome, lang: en, preferred: true }
+  summary: >-
+    Sulla led his army into Rome, the first Roman to take the city so. Marius and
+    Sulpicius fled and were outlawed; Sulpicius was killed.
+  from: 88 BCE
+  after: [laws-of-sulpicius]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - faction: sullans
+      people: [sulla, q-pompeius-rufus]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.58
+          quote: >-
+            Sulla took possession of the Coelian gate and of the adjoining wall with one
+            legion of soldiers, and Pompeius occupied the Colline gate with another
+          supports: [people, role]
+        - source: livy-per
+          locator: '77'
+          quote: >-
+            Lucius Sulla entered the city with an army, fought a battle against the
+            factions of Sulpicius and Marius in the city itself, and expelled them
+          supports: [people, faction, outcome]
+        - source: appian
+          locator: BC 1.57
+          quote: >-
+            his colleague, Pompeius , came to meet him
+          supports: [people, faction]
+    - faction: marians
+      people: [c-marius, p-sulpicius-rufus]
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.58
+          quote: >-
+            Marius and Sulpicius went, with some forces they had hastily armed, to meet
+            the invaders near the Aesquiline forum
+          supports: [people, role]
+        - source: livy-per
+          locator: '77'
+          quote: >-
+            fought a battle against the factions of Sulpicius and Marius in the city
+            itself, and expelled them
+          supports: [people, faction, outcome]
+  prominence: 1
+  sources:
+    - source: appian
+      locator: BC 1.60
+      quote: >-
+        now the first army of her own citizens had invaded Rome as a hostile country
+      supports: [where]
+    - source: appian
+      locator: BC 1.56
+      quote: >-
+        ordered the consuls, Cornelius Sulla and Quintus Pompeius
+      supports: [from]
+    - source: appian
+      locator: BC 1.60
+      quote: >-
+        Sulpicius , who still held the office of tribune, together with Marius , who had
+        been consul six times … had been voted enemies of the Roman people … They caught
+        Sulpicius and killed him.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Twelve men were declared enemies (Livy's summary 77; Appian, BC 1.60). Marius
+    escaped to Africa. Plutarch (Sulla 9) has Sulla set out from Nola with six legions.
+
+- id: cinna-driven-from-rome
+  kind: decree
+  names:
+    - { text: Expulsion of Cinna, lang: en, preferred: true }
+  summary: >-
+    The consul Octavius drove his colleague Cinna out of Rome after fighting in the
+    Forum. The senate stripped Cinna of office and Cinna raised an army.
+  from: 87 BCE
+  partOf: [civil-war-of-87]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [cn-octavius]
+      role: agent
+      sources:
+        - source: cicero-cat
+          locator: '3.24'
+          quote: >-
+            Cnaeus Octavius the consul drove his colleague by force of arms out of the
+            city
+          supports: [people, role]
+    - faction: marians
+      people: [l-cinna]
+      role: recipient
+      sources:
+        - source: appian
+          locator: BC 1.65
+          quote: >-
+            The Senate decreed that since Cinna had left the city in danger while
+            holding the office of consul, and had offered freedom to the slaves, he
+            should no longer be consul, or even a citizen
+          supports: [people, role]
+        - source: velleius
+          locator: 2.24.4
+          quote: >-
+            the party of Marius and Cinna
+          supports: [faction]
+    - people: [l-merula]
+      role: recipient
+      sources:
+        - source: appian
+          locator: BC 1.65
+          quote: >-
+            elected in his stead Lucius Merula , the priest of Jupiter
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: florus
+      locator: '2.9'
+      quote: >-
+        In the consulship of Cornelius Cinna and Gnaeus Octavius … Cinna fled from his
+        country and joined his confederates.
+      supports: [from]
+    - source: cicero-cat
+      locator: '3.24'
+      quote: >-
+        Cnaeus Octavius the consul drove his colleague by force of arms out of the city;
+        all this place was crowded with heaps of carcasses and flowed with the blood of
+        citizens
+      supports: [where]
+    - source: appian
+      locator: BC 1.64
+      quote: >-
+        burst into the forum like a torrent … and drove Cinna away
+      supports: [where]
+    - source: velleius
+      locator: 2.20.4
+      quote: >-
+        Cinna was then received by the army at Nola
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    What the fight was over differs: Appian (BC 1.64) says the spreading of the new
+    citizens among the tribes, Florus the recall of the exiles, Livy's summary (79) only
+    Cinna's "dangerous laws".
+
+- id: samnites-join-marius-and-cinna
+  kind: treaty
+  names:
+    - { text: Agreement of the Samnites with Marius and Cinna, lang: en, preferred: true }
+  summary: >-
+    The Samnites, still in arms from the Social War, got from Cinna's side the terms the
+    senate's general had refused, citizenship among them, and joined it.
+  from: 87 BCE
+  after: [cinna-driven-from-rome]
+  partOf: [civil-war-of-87]
+  parties:
+    - polity: italici
+      role: signatory
+      sources:
+        - source: livy-per
+          locator: '80'
+          quote: >-
+            The Samnites , the only ones to take up arms again, sided with Cinna and
+            Marius
+          supports: [polity, role]
+    - faction: marians
+      people: [c-marius, l-cinna]
+      role: signatory
+      sources:
+        - source: appian
+          locator: BC 1.68
+          quote: >-
+            when Marius heard of this he made an engagement with them to grant all that
+            they asked from Metellus . In this way the Samnites became allies of Marius
+            .
+          supports: [people, role]
+        - source: granius-licinianus
+          locator: book 35
+          url: https://archive.org/download/granilicinianiqu00liciuoft/granilicinianiqu00liciuoft_djvu.txt
+          quote: >-
+            Fimbriam legibus, quas | postulabant, eos recepit | et copiis suis iunxit.
+          supports: [role]
+        - source: velleius
+          locator: 2.24.4
+          quote: >-
+            the party of Marius and Cinna
+          supports: [faction]
+        - source: livy-per
+          locator: '80'
+          quote: >-
+            The Samnites , the only ones to take up arms again, sided with Cinna and
+            Marius
+          supports: [people]
+    - people: [metellus-pius]
+      role: envoy
+      sources:
+        - source: cassius-dio
+          locator: 30.102.7
+          quote: >-
+            sent for Metellus , bidding him come to terms with the Samnites as best he
+            might … Nevertheless, he did not conclude a truce with them, since they
+            demanded that citizenship be given not alone to themselves but also to those
+            who had deserted to their side
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '80'
+      quote: >-
+        Citizenship was given to the Italian nations by the Senate. The Samnites , the
+        only ones to take up arms again, sided with Cinna and Marius … Consul Gnaeus
+        Octavius was killed
+      supports: [from]
+    - source: florus
+      locator: '2.9'
+      quote: >-
+        In the consulship of Cornelius Cinna and Gnaeus Octavius
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian (BC 1.68) names Marius as the one who agreed; Licinianus, in Latin, has Cinna
+    do it through Flavius Fimbria. Dio says the Samnites asked for citizenship for
+    themselves and for those who had gone over to them, their booty kept and their
+    prisoners back. No passage read names the Lucanians in this agreement; Appian (BC
+    1.53) says the Lucanians and Samnites got what they wanted somewhat later than the
+    rest of Italy.
+
+- id: capture-of-rome-87
+  kind: siege
+  names:
+    - { text: Capture of Rome by Marius and Cinna, lang: en, preferred: true }
+  summary: >-
+    Cinna and Marius starved and took Rome, then had their opponents killed: the consul
+    Octavius and leading senators, whose heads were set up in the Forum.
+  from: 87 BCE
+  after: [samnites-join-marius-and-cinna]
+  partOf: [civil-war-of-87]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - faction: marians
+      people: [c-marius, l-cinna]
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.71
+          quote: >-
+            Accordingly Cinna and Marius entered the city and everybody received them
+            with fear. Straightway they began to plunder without restraint the goods of
+            those who were supposed to be of the opposite party.
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.24.4
+          quote: >-
+            the party of Marius and Cinna
+          supports: [faction]
+    - people: [cn-octavius]
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.22'
+          quote: >-
+            Octavius the consul, a man of the mildest temper, was slain by the command
+            of Cinna
+          supports: [people, role]
+    - people: [c-censorinus]
+      faction: marians
+      role: agent
+      sources:
+        - source: appian
+          locator: BC 1.71
+          quote: >-
+            he was attacked by Censorinus with a body of horse … Censorinus cut off his
+            head and carried it to Cinna
+          supports: [people, role, faction]
+    - people: [m-antonius-orator]
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.22'
+          quote: >-
+            Marcus Antonius , the foremost statesman and orator of Rome , was struck
+            down, at the order of Marius and Cinna , by the swords of soldiers
+          supports: [people, role]
+    - people: [l-merula, q-catulus-cos-102]
+      role: victim
+      sources:
+        - source: appian
+          locator: BC 1.74
+          quote: >-
+            Accusation was also brought against Lutatius Catulus … So these two men
+            perished.
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.74
+          quote: >-
+            accusers were suborned to make false charges against Merula , the priest of
+            Jupiter
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '80'
+      quote: >-
+        Cinna and Marius were received in the city, which they treated with murder and
+        rape as if it were conquered. Consul Gnaeus Octavius was killed and all noble
+        members of the opposite party butchered
+      supports: [from]
+    - source: florus
+      locator: '2.9'
+      quote: >-
+        In the consulship of Cornelius Cinna and Gnaeus Octavius
+      supports: [from]
+    - source: appian
+      locator: BC 1.69
+      quote: >-
+        Having cut off their supplies by land in this manner, he advanced boldly against
+        Rome
+      supports: [where]
+    - source: cassius-dio
+      locator: 30.102.11
+      quote: >-
+        the slaughter continued through five days and an equal number of nights
+      supports: []
+    - source: appian
+      locator: BC 1.73
+      quote: >-
+        his head, with that of the orator Antonius , and those of others who had been
+        consuls and praetors, was exposed in the forum
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The senate gave way and let them in (Appian, BC 1.70; Diodorus 38.3-4). Florus puts
+    the deaths of the senators in early January, in Marius' seventh consulship, while
+    Appian and Livy's summary put the killing at the entry in 87. Merula and Catulus,
+    accused, took their own lives. Appian also names Gaius and Lucius Julius and the two
+    Crassi among the dead.
+
+- id: death-of-marius
+  kind: death
+  names:
+    - { text: Death of Marius, lang: en, preferred: true }
+  summary: >-
+    Marius, consul for the seventh time, fell ill and died within weeks of taking office.
+  from: { year: 86 BCE, month: 1, calendar: roman-republican }
+  after: [capture-of-rome-87]
+  parties:
+    - people: [c-marius]
+      faction: marians
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.23'
+          quote: >-
+            An illness which came upon Marius at the very beginning of his year of
+            office ended the life of this man
+          supports: [people, role]
+        - source: velleius
+          locator: 2.24.4
+          quote: >-
+            the party of Marius and Cinna
+          supports: [faction]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: '2.23'
+      quote: >-
+        Cinna then entered upon his second consulship, and Marius upon his seventh
+      supports: [from]
+    - source: livy-per
+      locator: '80'
+      quote: >-
+        After many crimes, Marius died on the Ides of January.
+      supports: [from]
+    - source: plutarch
+      locator: Marius 46.5
+      quote: >-
+        Marius died, seventeen days after entering upon his seventh consulship. And
+        immediately Rome was filled with great rejoicing
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Both give January 86: Livy's summary the Ides, the 13th, and Plutarch the
+    seventeenth day of his consulship. No day is given here.
+
+- id: death-of-cinna
+  kind: death
+  names:
+    - { text: Killing of Cinna, lang: en, preferred: true }
+  summary: >-
+    Cinna was killed in a mutiny of his own soldiers, whom he was trying to ship across
+    the Adriatic to meet Sulla. Carbo was left sole consul.
+  from: 84 BCE
+  parties:
+    - people: [l-cinna]
+      faction: marians
+      role: victim
+      sources:
+        - source: velleius
+          locator: 2.24.4
+          quote: >-
+            Before Lucius Sulla 's arrival Cinna was slain in a mutiny of his army.
+          supports: [people, role]
+        - source: velleius
+          locator: 2.24.4
+          quote: >-
+            the party of Marius and Cinna
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: BC 1.77
+      quote: >-
+        they proclaimed themselves consuls for the ensuing year
+      supports: [from]
+    - source: appian
+      locator: BC 1.75
+      quote: >-
+        The following year Cinna was chosen consul for the second time, and Marius for
+        the seventh time
+      supports: [from]
+    - source: appian
+      locator: BC 1.78
+      quote: >-
+        those who were near him drew their swords and stabbed him. So Cinna also
+        perished during his consulship.
+      supports: [from]
+    - source: appian
+      locator: BC 1.78
+      quote: >-
+        they refused to cross to Liburnia . Cinna was angry and called them to an
+        assembly in order to coerce them.
+      supports: []
+    - source: livy-per
+      locator: '83'
+      quote: >-
+        who had made themselves consuls for two years
+      supports: [from]
+    - source: velleius
+      locator: 2.24.5
+      quote: >-
+        Carbo remained sole consul throughout the year
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year rests on the count of his consulships: the second in the year of Marius'
+    seventh, and he died consul after having himself declared consul again. No place is
+    named in the passages read.
+
+- id: sulla-lands-at-brundisium
+  kind: march
+  names:
+    - { text: Sulla's return to Italy, lang: en, preferred: true }
+  summary: >-
+    Sulla crossed from Greece with his army and landed in Italy, where Metellus Pius and
+    the young Pompey joined him.
+  from: 83 BCE
+  partOf: [civil-war-of-83]
+  where:
+    place: brundisium
+    confidence: probable
+    note: >-
+      Appian and Velleius say Brundisium; Plutarch (Sulla 27) has him sacrifice where he
+      landed, at Tarentum.
+  parties:
+    - people: [sulla]
+      faction: sullans
+      role: commander
+      sources:
+        - source: appian
+          locator: BC 1.79
+          quote: >-
+            sailed from Patrae to Brundusium in 1600 ships. The Brundusians received him
+            without a fight
+          supports: [people, role]
+        - source: velleius
+          locator: 2.28.1
+          quote: >-
+            several leaders of his party had routed the enemy in successful engagements
+          supports: [faction]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: BC 1.82
+      quote: >-
+        Gaius Norbanus and Lucius Scipio , who were then the consuls … marched against
+        Sulla in detachments.
+      supports: [from]
+    - source: velleius
+      locator: '2.24'
+      quote: >-
+        Returning to Italy he landed at Brundisium , having not more than thirty
+        thousand men
+      supports: [where]
+    - source: appian
+      locator: BC 1.79
+      quote: >-
+        sailed from Patrae to Brundusium in 1600 ships
+      supports: [where]
+    - source: appian
+      locator: BC 1.80
+      quote: >-
+        He was met on the road by Caecilius Metellus Pius … After Metellus , came Pompey
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    His numbers differ: Velleius 30,000, Appian about 40,000.
+
+- id: battle-of-mount-tifata
+  kind: battle
+  names:
+    - { text: Battle of Mount Tifata, lang: en, preferred: true }
+  summary: >-
+    Sulla beat the army of the consul Norbanus, who fell back on Capua.
+  from: 83 BCE
+  after: [sulla-lands-at-brundisium]
+  partOf: [civil-war-of-83]
+  where:
+    near: capua
+    confidence: probable
+    note: >-
+      Velleius puts it as Sulla was going up Mount Tifata, above Capua; Florus at the
+      Volturnus near Capua; Appian at Canusium, in Apulia.
+  parties:
+    - people: [sulla, metellus-pius]
+      faction: sullans
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.84
+          quote: >-
+            Sulla and Metellus fought a battle against Norbanus at Canusium and killed
+            6000 of his men
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.28.1
+          quote: >-
+            several leaders of his party had routed the enemy in successful engagements
+          supports: [faction]
+        - source: appian
+          locator: BC 1.86
+          quote: >-
+            caused Metellus , and all the other senators who had joined Sulla , to be
+            decreed public enemies
+          supports: [people, faction]
+    - people: [c-norbanus]
+      faction: marians
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.25'
+          quote: >-
+            It was while Sulla was ascending Mount Tifata that he had encountered Gaius
+            Norbanus .
+          supports: [people, role]
+        - source: velleius
+          locator: '2.25'
+          quote: >-
+            Norbanus was defeated in battle
+          supports: [outcome]
+        - source: livy-per
+          locator: '84'
+          quote: >-
+            the faction of Carbo and the adherents of Marius
+          supports: []
+        - source: plutarch
+          locator: Sertorius 6
+          quote: >-
+            such men as Carbo , Norbanus , and Scipio were unsuccessfully opposing Sulla
+            's advance upon Rome ; and the cause of the popular party was being ruined
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: florus
+      locator: '2.9'
+      quote: >-
+        In the consulship of Scipio and Norbanus … Their forces first met at the River
+        Vulturnus near Capua
+      supports: [from, where]
+    - source: velleius
+      locator: '2.25'
+      quote: >-
+        he overcame the consuls Scipio and Norbanus near Capua
+      supports: [from, where]
+    - source: plutarch
+      locator: Sulla 27.5
+      quote: >-
+        Sulla … routed the enemy and shut up Norbanus in the city of Capua , after
+        slaying seven thousand of his men.
+      supports: [where]
+    - source: appian
+      locator: BC 1.84
+      quote: >-
+        at Canusium and killed 6000 of his men, while Sulla 's loss was seventy …
+        Norbanus retreated to Capua .
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The place differs between the writers (see where). Plutarch also has the younger
+    Marius in command beside Norbanus, which no other passage read does.
+
+- id: desertion-of-scipios-army
+  kind: march
+  names:
+    - { text: Desertion of Scipio's army, lang: en, preferred: true }
+  summary: >-
+    During talks near Teanum the whole army of the consul Scipio went over to Sulla, who
+    took Scipio prisoner and let him go.
+  from: 83 BCE
+  after: [battle-of-mount-tifata]
+  partOf: [civil-war-of-83]
+  where:
+    at: [14.07, 41.25]
+    confidence: probable
+    note: >-
+      Teanum Sidicinum (Pleiades 433146), near which Appian has Sulla when Scipio came
+      against him.
+  parties:
+    - people: [sulla]
+      faction: sullans
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.85
+          quote: >-
+            made a secret agreement with Sulla to go over to him if he would draw
+            nearer. This he did and straightway they all went over en masse
+          supports: [people, role, outcome]
+        - source: appian
+          locator: BC 1.85
+          quote: >-
+            The Sullan faction knew this and sent envoys to Scipio
+          supports: [faction]
+    - people: [l-scipio-asiaticus]
+      faction: marians
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.85
+          quote: >-
+            the consul, Scipio , and his son Lucius, alone of the whole army, were left
+            nonplussed in their tent, where they were captured by Sulla
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Sertorius 6
+          quote: >-
+            such men as Carbo , Norbanus , and Scipio were unsuccessfully opposing Sulla
+            's advance upon Rome ; and the cause of the popular party was being ruined
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.25'
+      quote: >-
+        he overcame the consuls Scipio and Norbanus near Capua . Norbanus was defeated
+        in battle, while Scipio , deserted and betrayed by his army, was allowed by
+        Sulla to go unharmed.
+      supports: [from]
+    - source: appian
+      locator: BC 1.85
+      quote: >-
+        While Sulla and Metellus were near Teanum , L. Scipio advanced against them with
+        another army
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Plutarch (Sulla 28) says Sulla's men won Scipio's over by money, promises and
+    flattery during the talks; Appian that the army was already longing for peace.
+
+- id: battle-of-sacriportus
+  kind: battle
+  names:
+    - { text: Battle of Sacriportus, lang: en, preferred: true }
+  summary: >-
+    Sulla routed the army of the consul Marius, the great Marius' son, who fled to
+    Praeneste and was besieged there.
+  from: 82 BCE
+  after: [desertion-of-scipios-army]
+  partOf: [civil-war-of-83]
+  where:
+    near: praeneste
+    confidence: probable
+    note: >-
+      The site of Sacriportus is not known from the passages read. Appian calls the
+      defeat a battle near Praeneste; Plutarch puts it at Signia.
+  parties:
+    - people: [sulla]
+      faction: sullans
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '87'
+          quote: >-
+            After routing and destroying his army at Sacriportus , Sulla besieged Gaius
+            Marius in the town of Praeneste
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.28.1
+          quote: >-
+            several leaders of his party had routed the enemy in successful engagements
+          supports: [faction]
+    - people: [c-marius-the-younger]
+      faction: marians
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.26'
+          quote: >-
+            Defeated by Sulla at Sacriportus he retired with his army to Praeneste
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Sertorius 6
+          quote: >-
+            the younger Marius … assumed the consulship … and the cause of the popular
+            party was being ruined
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.26'
+      quote: >-
+        Carbo now became consul for the third time, in conjunction with Gaius Marius
+      supports: [from]
+    - source: appian
+      locator: BC 1.87
+      quote: >-
+        Marius , the other consul, had been defeated in a great battle near Praeneste
+      supports: [from, where]
+    - source: plutarch
+      locator: Sulla 28.4
+      quote: >-
+        After this, at Signia , Marius , with eighty-five cohorts, challenged Sulla to
+        battle.
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Plutarch gives Sulla's own count, 20,000 of the enemy killed for 23 of his. Appian
+    (BC 1.87) says Sulla killed all the Samnites among his prisoners. Before the city
+    fell to Sulla, the praetor Damasippus, on Marius' orders, killed leading men in the
+    senate, among them the pontifex maximus Q. Mucius Scaevola (Livy's summary 86;
+    Appian, BC 1.88).
+
+- id: battle-of-faventia
+  kind: battle
+  names:
+    - { text: Battle of Faventia, lang: en, preferred: true }
+  summary: >-
+    Carbo and Norbanus attacked Metellus Pius at Faventia towards nightfall and were
+    heavily beaten.
+  from: 82 BCE
+  partOf: [civil-war-of-83]
+  where:
+    at: [11.883507, 44.286236]
+    confidence: certain
+    note: >-
+      Faventia, modern Faenza (Pleiades 393420).
+  parties:
+    - people: [metellus-pius]
+      faction: sullans
+      role: defender
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.91
+          quote: >-
+            Carbo and Norbanus went by a short road to attack the camp of Metellus in
+            Faventia just before nightfall … But they were beaten
+          supports: [people, role, outcome]
+        - source: appian
+          locator: BC 1.80
+          quote: >-
+            Caecilius Metellus Pius … now offered himself as a volunteer ally
+          supports: [faction]
+        - source: appian
+          locator: BC 1.86
+          quote: >-
+            caused Metellus , and all the other senators who had joined Sulla , to be
+            decreed public enemies
+          supports: [people, faction]
+    - people: [cn-carbo, c-norbanus]
+      faction: marians
+      role: attacker
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.91
+          quote: >-
+            Carbo and Norbanus went by a short road to attack the camp of Metellus in
+            Faventia just before nightfall … But they were beaten
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Sertorius 6
+          quote: >-
+            such men as Carbo , Norbanus , and Scipio were unsuccessfully opposing Sulla
+            's advance upon Rome ; and the cause of the popular party was being ruined
+          supports: [faction]
+  prominence: 4
+  sources:
+    - source: velleius
+      locator: '2.28'
+      quote: >-
+        the two Servilii at Clusium , Metellus Pius at Faventia , and Marcus Lucullus in
+        the vicinity of Fidentia
+      supports: [where]
+    - source: appian
+      locator: BC 1.87
+      quote: >-
+        The consuls for the following year were Papirius Carbo again and Marius
+      supports: [from]
+    - source: appian
+      locator: BC 1.91
+      quote: >-
+        suffered a heavy slaughter, losing some 10,000 men
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    One of a run of defeats in 82: at Clusium, where Appian (BC 1.89) has Sulla and
+    Carbo fight a day without a result and Velleius credits the two Servilii, and near
+    Fidentia, won by M. Lucullus. Norbanus then left for Rhodes, where he later took his
+    own life.
+
+- id: battle-of-the-colline-gate
+  kind: battle
+  names:
+    - { text: Battle of the Colline Gate, lang: en, preferred: true }
+  summary: >-
+    A Samnite and Lucanian army marched on Rome and Sulla beat it outside the Colline
+    Gate. Days later he had thousands of prisoners slaughtered.
+  from: { year: 82 BCE, month: 11, day: 1, calendar: roman-republican }
+  after: [battle-of-sacriportus]
+  partOf: [civil-war-of-83]
+  where:
+    near: roma
+    confidence: certain
+  parties:
+    - people: [sulla, crassus]
+      faction: sullans
+      role: defender
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Sulla 29.5
+          quote: >-
+            the right wing, where Crassus was posted, was brilliantly successful; but
+            the left was hard pressed and in a sorry plight, when Sulla came to its
+            assistance
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.93
+          quote: >-
+            On the right wing Sulla was victorious.
+          supports: [people, outcome]
+        - source: velleius
+          locator: 2.28.1
+          quote: >-
+            several leaders of his party had routed the enemy in successful engagements
+          supports: [faction]
+        - source: appian
+          locator: BC 1.90
+          quote: >-
+            Pompey and Crassus , both Sulla 's officers
+          supports: [people, faction]
+    - people: [pontius-telesinus, m-lamponius]
+      role: attacker
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Sulla 29
+          quote: >-
+            he had collected a large force, and was hastening, together with Lamponius
+            the Lucanian , to Praeneste
+          supports: [people]
+        - source: velleius
+          locator: '2.27'
+          quote: >-
+            Pontius Telesinus , a Samnite chief … fought with Sulla , near the Colline
+            gate
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.93
+          quote: >-
+            The generals, Telesinus and Albinus , were killed and their camp was taken.
+            Lamponius the Lucanian , Marcius , and Carinas, and the other generals of
+            the faction of Carbo , fled.
+          supports: [people, outcome]
+    - people: [c-carrinas, c-censorinus, damasippus]
+      faction: marians
+      role: attacker
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.92
+          quote: >-
+            Carinas, Marcius , and Damasippus went with all the forces they had to the
+            pass in order to force their way through it in conjunction with the Samnites
+            . Failing in the attempt, they marched to Rome
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.93
+          quote: >-
+            Marcius , and Carinas, and the other generals of the faction of Carbo , fled.
+          supports: [people, faction, outcome]
+        - source: velleius
+          locator: 2.26.2
+          quote: >-
+            the praetor Damasippus murdered in the Curia Hostilia , as supposed
+            partisans of Sulla
+          supports: [people, faction]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: '2.27'
+      quote: >-
+        While Carbo and Marius were still consuls, one hundred and nine years ago, on
+        the Kalends of November … fought with Sulla , near the Colline gate
+      supports: [from, where]
+    - source: strabo
+      locator: 5.4.11
+      quote: >-
+        he joined battle with them before the walls; and some of them he cut down in the
+        battle (for he had ordered that none be taken alive), while the rest, who had
+        flung their arms (about three or four thousand men, it is said) he brought down
+        to the Villa Publica in the Campus Martius and imprisoned; three days later,
+        however, he let soldiers loose upon them and thus slaughtered them all
+      supports: []
+    - source: livy-per
+      locator: '88'
+      quote: >-
+        In the Villa publica, he killed 8,000 people who had already surrendered
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The Kalends of November, 1 November. The number killed in the Villa Publica differs:
+    Strabo three or four thousand, Florus four thousand, Livy's summary eight thousand;
+    Appian (BC 1.93) has more than 8,000 prisoners, mostly Samnites, shot down with
+    darts; Plutarch (Sulla 30) six thousand in the circus, within hearing of the senate.
+    Appian and Plutarch have the left wing beaten while the right won.
+
+- id: fall-of-praeneste
+  kind: siege
+  names:
+    - { text: Fall of Praeneste, lang: en, preferred: true }
+  summary: >-
+    Praeneste surrendered and the younger Marius died. Sulla had its men and the
+    Samnites there massacred and plundered the town.
+  from: 82 BCE
+  after: [battle-of-the-colline-gate]
+  partOf: [civil-war-of-83]
+  where:
+    place: praeneste
+    confidence: certain
+  parties:
+    - people: [q-lucretius-ofella, sulla]
+      faction: sullans
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.94
+          quote: >-
+            they surrendered their city to Lucretius … The others he massacred to the
+            last man.
+          supports: [people, role, outcome]
+        - source: appian
+          locator: BC 1.88
+          quote: >-
+            Sulla , having shut Marius up in Praeneste , drew a line of circumvallation
+            around the town a considerable distance from it and left the work in charge
+            of Lucretius Ofella
+          supports: [people, role]
+        - source: livy-per
+          locator: '88'
+          quote: >-
+            Lucretius Ofella of the Sullan faction
+          supports: [faction]
+    - people: [c-marius-the-younger]
+      faction: marians
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Marius 46.6
+          quote: >-
+            he was shut up in Praeneste by Sulla … when the city was captured and he
+            could not escape, he slew himself.
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Sertorius 6
+          quote: >-
+            the younger Marius … assumed the consulship … and the cause of the popular
+            party was being ruined
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.26'
+      quote: >-
+        Carbo now became consul for the third time, in conjunction with Gaius Marius …
+        he retired with his army to Praeneste
+      supports: [from]
+    - source: appian
+      locator: BC 1.94
+      quote: >-
+        When the Praenestians saw them and knew that Carbo 's army was completely
+        destroyed … they surrendered their city to Lucretius
+      supports: [where]
+    - source: livy-per
+      locator: '88'
+      quote: >-
+        ordered the murder of all unarmed Praenestines
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Appian says Sulla pardoned the Romans, killed the Samnites and Praenestines and let
+    their women and children go. Plutarch (Sulla 32) says twelve thousand were gathered
+    in one place and slaughtered. The accounts differ on whether Marius died by his own
+    hand (Velleius 2.27). Norba, another town that held out, was betrayed at night to an
+    Aemilius Lepidus (Appian, BC 1.94).
+
+- id: sullan-proscriptions
+  kind: decree
+  names:
+    - { text: Sulla's proscriptions, lang: en, preferred: true }
+  summary: >-
+    Sulla posted lists of men anyone might kill for a reward. Their goods were sold and
+    their sons barred from office.
+  from: 82 BCE
+  after: [battle-of-the-colline-gate]
+  partOf: [civil-war-of-83]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [sulla]
+      faction: sullans
+      role: agent
+      sources:
+        - source: appian
+          locator: BC 1.95
+          quote: >-
+            After saying this he forthwith proscribed about forty senators and 1600
+            knights.
+          supports: [people, role]
+        - source: velleius
+          locator: 2.28.1
+          quote: >-
+            several leaders of his party had routed the enemy in successful engagements
+          supports: [faction]
+  prominence: 1
+  sources:
+    - source: velleius
+      locator: '2.28'
+      quote: >-
+        He was the first to set the precedent for proscription … a premium for the
+        murder of a citizen was now publicly announced … the goods of the proscribed
+        were sold, and their children were not only deprived of their fathers' property
+        but were also debarred from the right of seeking public office
+      supports: []
+    - source: appian
+      locator: BC 1.87
+      quote: >-
+        The consuls for the following year were Papirius Carbo again and Marius
+      supports: [from]
+    - source: appian
+      locator: BC 1.95
+      quote: >-
+        Sulla himself called the Roman people together in an assembly … After saying
+        this he forthwith proscribed about forty senators and 1600 knights.
+      supports: [from]
+    - source: plutarch
+      locator: Sulla 31
+      quote: >-
+        murders without number or limit filled the city
+      supports: [where]
+    - source: plutarch
+      locator: Sulla 31.5
+      quote: >-
+        proscriptions were made not only in Rome , but also in every city of Italy
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The numbers differ: Appian some forty senators and 1,600 knights, with more added;
+    Plutarch lists of 80, 220 and as many again; Florus 2,000. For the whole war Appian
+    (BC 1.103) counts ninety senators, fifteen former consuls and 2,600 knights
+    destroyed, the banished included.
+
+- id: sulla-dictator
+  kind: law
+  names:
+    - { text: Sulla made dictator, lang: en, preferred: true }
+  summary: >-
+    With both consuls dead, the interrex Flaccus had Sulla made dictator with no fixed
+    end, to make laws and settle the state.
+  from: 82 BCE
+  after: [fall-of-praeneste, pompey-kills-carbo]
+  parties:
+    - people: [l-flaccus-interrex]
+      role: proposer
+      sources:
+        - source: appian
+          locator: BC 1.98
+          quote: >-
+            They chose Valerius Flaccus … Sulla wrote to Flaccus to bring before the
+            people the proposition
+          supports: [people, role]
+    - people: [sulla]
+      faction: sullans
+      role: recipient
+      sources:
+        - source: appian
+          locator: BC 1.99
+          quote: >-
+            chose Sulla their absolute master for as long a time as he pleased
+          supports: [people, role]
+        - source: velleius
+          locator: 2.28.1
+          quote: >-
+            several leaders of his party had routed the enemy in successful engagements
+          supports: [faction]
+  prominence: 1
+  sources:
+    - source: appian
+      locator: BC 1.98
+      quote: >-
+        There were no consuls at this time, Carbo having lost his life in Sicily and
+        Marius in Praeneste . So Sulla went out of the city for a time and ordered the
+        Senate to choose an Interrex.
+      supports: [from]
+    - source: appian
+      locator: BC 1.87
+      quote: >-
+        The consuls for the following year were Papirius Carbo again and Marius
+      supports: [from]
+    - source: appian
+      locator: BC 1.99
+      quote: >-
+        So, in the absence of everything else, they welcomed this pretence of an
+        election … they chose him dictator for the enactment of such laws as he might
+        deem best and for the regulation of the commonwealth.
+      supports: []
+    - source: velleius
+      locator: '2.28'
+      quote: >-
+        Being made dictator (the office had been obsolete for one hundred and twenty
+        years
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    After Carbo's death and before the consuls of 81 (Appian, BC 1.98-100), so late in
+    82. Livy's summary (89) tells it with events its translator marks 81. Plutarch
+    (Sulla 33) says the act cleared him for all he had done and gave him power of life
+    and death and of confiscation.
+
+- id: sullas-laws
+  kind: law
+  names:
+    - { text: Sulla's laws, lang: en, preferred: true }
+  summary: >-
+    As dictator Sulla cut down the tribunes' powers, added some 300 members to the
+    senate, fixed the order of offices and settled soldiers on land taken in Italy.
+  from: 81 BCE
+  after: [sulla-dictator]
+  parties:
+    - people: [sulla]
+      faction: sullans
+      role: proposer
+      sources:
+        - source: appian
+          locator: BC 1.100
+          quote: >-
+            He repealed laws and he enacted others.
+          supports: [people, role]
+        - source: velleius
+          locator: 2.28.1
+          quote: >-
+            several leaders of his party had routed the enemy in successful engagements
+          supports: [faction]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: BC 1.100
+      quote: >-
+        Marcus Tullius and Cornelius Dolabella were chosen. But Sulla , like a reigning
+        sovereign, was dictator over the consuls.
+      supports: [from]
+    - source: appian
+      locator: BC 1.100
+      quote: >-
+        He forbade anybody to hold the office of praetor until after he had held that of
+        quaestor, or to be consul before he had been praetor … He reduced the
+        tribunician power to such an extent that it seemed to be destroyed … To the
+        Senate itself, which had been much thinned by the seditions and wars, he added
+        about 300 members from the best of the knights … he distributed to the
+        twenty-three legions that had served under him a great deal of land
+      supports: []
+    - source: livy-per
+      locator: '89'
+      quote: >-
+        With new laws, he strengthened the republic, diminished the powers of the
+        tribunes of the plebs by taking away from them the right to introduce
+        legislation
+      supports: []
+    - source: velleius
+      locator: '2.30'
+      quote: >-
+        Pompey restored the power of the tribunes, of which Sulla had left the shadow
+        without the substance.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The laws were passed over his dictatorship and are dated here by its first full
+    year. The ten thousand slaves of the proscribed whom he freed were named Cornelii
+    (Appian, BC 1.100).
+
+- id: pompey-kills-carbo
+  kind: death
+  names:
+    - { text: Death of Carbo in Sicily, lang: en, preferred: true }
+  summary: >-
+    Pompey took Sicily for Sulla, caught the consul Carbo and had him put to death.
+  from: 82 BCE
+  after: [fall-of-praeneste]
+  partOf: [civil-war-of-83]
+  parties:
+    - people: [pompey]
+      faction: sullans
+      role: agent
+      sources:
+        - source: appian
+          locator: BC 1.96
+          quote: >-
+            Pompey sent a force and captured Carbo … he caused to be brought before his
+            feet in chains, and after making a public harangue at him, killed him and
+            sent his head to Sulla .
+          supports: [people, role]
+        - source: plutarch
+          locator: Pompey 10.5
+          quote: >-
+            Pompey was compelled to punish those enemies of Sulla
+          supports: [faction]
+    - people: [cn-carbo]
+      faction: marians
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '89'
+          quote: >-
+            Gnaeus Pompey , sent to Sicily by the Senate with special powers, killed
+            Gnaeus [Papirius] Carbo
+          supports: [people, role]
+        - source: livy-per
+          locator: '84'
+          quote: >-
+            the faction of Carbo and the adherents of Marius
+          supports: [faction]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: BC 1.98
+      quote: >-
+        There were no consuls at this time, Carbo having lost his life in Sicily and
+        Marius in Praeneste .
+      supports: [from]
+    - source: appian
+      locator: BC 1.87
+      quote: >-
+        The consuls for the following year were Papirius Carbo again and Marius
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Appian and Orosius (5.21.11) have Carbo caught on or from the island of Cossyra; no
+    passage read says in which town of Sicily he died. Plutarch (Pompey 10) has Perpenna
+    give up the island without a fight.
+
+- id: pompey-in-africa
+  kind: battle
+  names:
+    - { text: Pompey's campaign in Africa, lang: en, preferred: true }
+  summary: >-
+    Pompey crushed Domitius Ahenobarbus and King Hiarbas in Africa. Domitius was killed,
+    and Numidia's throne went back to Hiempsal.
+  from: { earliest: 82 BCE, latest: 81 BCE }
+  after: [pompey-kills-carbo]
+  partOf: [civil-war-of-83]
+  where:
+    near: utica
+    confidence: probable
+    note: >-
+      Orosius puts the slaughter of the army about Utica; Hiarbas was caught later, at
+      Bulla.
+  parties:
+    - people: [pompey]
+      faction: sullans
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Pompey 12.3
+          quote: >-
+            they routed the enemy with great slaughter (it is said that out of twenty
+            thousand only three thousand escaped), and hailed Pompey as Imperator.
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Pompey 10.5
+          quote: >-
+            Pompey was compelled to punish those enemies of Sulla
+          supports: [faction]
+    - people: [cn-domitius-ahenobarbus-marian]
+      faction: marians
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Pompey 12.4
+          quote: >-
+            The camp was soon taken, and Domitius was slain.
+          supports: [people, outcome]
+        - source: orosius
+          locator: 5.21.13
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            quo bello Domitius dux Marianus dum inter primores pugnat, occisus est.
+          supports: [people, faction, role]
+    - people: [hiarbas]
+      polity: numidia
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Pompey 12.4
+          quote: >-
+            King Iarbas also, the confederate of Domitius , was captured, and his
+            kingdom given to Hiempsal .
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '89'
+          quote: >-
+            Gnaeus Pompey defeated and killed the exiled Gnaeus Domitius and king Hierta
+            of Numidia
+          supports: [people, polity, outcome]
+    - people: [hiempsal-ii]
+      polity: numidia
+      role: recipient
+      sources:
+        - source: plutarch
+          locator: Pompey 12.4
+          quote: >-
+            his kingdom given to Hiempsal
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.80
+          quote: >-
+            to restore Hiempsal (who had been expelled by the Numidians ) to his kingdom
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '89'
+      quote: >-
+        In Africa, Gnaeus Pompey defeated and killed the exiled Gnaeus Domitius and king
+        Hierta of Numidia (who were stirring up war), and at the age of twenty-four,
+        celebrated his African triumph
+      supports: [from]
+    - source: plutarch
+      locator: Pompey 12.5
+      quote: >-
+        It took him only forty days all told, they say, to bring his enemies to naught,
+        get Africa into his power, and adjust the relations of its kings, though he was
+        but twenty-four years of age.
+      supports: [from]
+    - source: velleius
+      locator: '2.29'
+      quote: >-
+        Just before the arrival of Lucius Sulla in Italy , Gnaeus Pompeius … though but
+        twenty-three years of age
+      supports: [from]
+    - source: bridoux-2020
+      locator: ¶151
+      url: https://books.openedition.org/efr/31990
+      quote: >-
+        En 81 av. J.-C., Hiempsal II est détrôné par Hiarbas, un partisan de Marius
+      supports: []
+    - source: orosius
+      locator: 5.21.13
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        eruptione circa Uticam facta decem et octo milia hominum interfecit
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Twenty-three when Sulla landed in 83 and twenty-four in Africa: 82 or 81. The
+    sources differ on Hiarbas: Plutarch has him captured, Livy's summary and Orosius
+    (5.21.14) killed, Orosius at Bulla after Bocchus' son Bogud had stripped him of his
+    forces; Eutropius (5.9) calls him king of Mauretania. Bridoux (¶151) takes Hiarbas
+    to have dethroned Hiempsal in 81.
+
+- id: sulla-lays-down-power
+  kind: decree
+  names:
+    - { text: Sulla lays down the dictatorship, lang: en, preferred: true }
+  summary: >-
+    Sulla held a consulship, gave up his dictatorship of his own accord and retired to
+    private life near Cumae.
+  from: { earliest: 80 BCE, latest: 79 BCE }
+  after: [sullas-laws]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [sulla]
+      role: agent
+      sources:
+        - source: appian
+          locator: BC 1.103
+          quote: >-
+            voluntarily laid down the supreme power, although nobody was troubling him
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: BC 1.103
+      quote: >-
+        The following year Sulla , although he was dictator, undertook the consulship a
+        second time, with Metellus Pius for his colleague … The next year the people, in
+        order to pay court to Sulla , chose him consul again, but he refused the office
+        and nominated Servilius Isauricus and Claudius Pulcher for their suffrages, and
+        voluntarily laid down the supreme power
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 79 B.C., p. 82
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        He resigned the dictatorship after the election of the Consuls for 78
+      supports: [from]
+    - source: plutarch
+      locator: Sulla 34.3
+      quote: >-
+        he laid down his office of dictator, and put the consular elections in the hands
+        of the people; and when they were held, he did not go near them himself, but
+        walked up and down the Forum like a private man
+      supports: [where]
+    - source: appian
+      locator: BC 1.104
+      quote: >-
+        he retired to his own estate at Cumae in Italy
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian has him give up power when he refused a third consulship, at the elections
+    for 79; Broughton, after the elections for 78, in 79.
+
+- id: surrender-of-nola
+  kind: siege
+  names:
+    - { text: Surrender of Nola, lang: en, preferred: true }
+  summary: >-
+    The Samnites holding Nola since the Social War gave it up to Sulla for fear of a
+    siege.
+  from: { earliest: 81 BCE, latest: 79 BCE }
+  where:
+    place: nola
+    confidence: certain
+  parties:
+    - people: [sulla]
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '89'
+          quote: >-
+            Sulla recaptured Nola in Samnium
+          supports: [people, role, outcome]
+  prominence: 4
+  sources:
+    - source: granius-licinianus
+      locator: book 36
+      url: https://archive.org/download/granilicinianiqu00liciuoft/granilicinianiqu00liciuoft_djvu.txt
+      quote: >-
+        quos equites a consu|libus Claudio et Servilio | missi conciderunt. Iam | ante
+        [anno superiore] | et Samnites, qui Nolae |
+      supports: [from]
+    - source: livy-per
+      locator: '89'
+      quote: >-
+        Sulla recaptured Nola in Samnium
+      supports: [where]
+    - source: granius-licinianus
+      locator: book 36
+      url: https://archive.org/download/granilicinianiqu00liciuoft/granilicinianiqu00liciuoft_djvu.txt
+      quote: >-
+        et Samnites, qui Nolae | … erant, idem fecerant me|tu obsidionis.
+      supports: []
+    - source: velleius
+      locator: 2.18.4
+      quote: >-
+        that city … still persisted in maintaining armed resistance to Rome and was
+        being besieged by a Roman army
+      supports: []
+    - source: livy-per
+      locator: '89'
+      quote: >-
+        Sulla was made dictator
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Licinianus tells it as already done before Volaterrae's fall under the consuls of
+    79; "the year before", which would give 80, is an editor's restoration of his text.
+    Livy's summary puts it among events of Sulla's rule. The Samnites holding the town
+    are no party here: their league is drawn only to 88.
+
+- id: siege-of-volaterrae
+  kind: siege
+  names:
+    - { text: Siege of Volaterrae, lang: en, preferred: true }
+  summary: >-
+    Etruscans and proscribed men held Volaterrae against Sulla's forces for about two
+    years before surrendering on terms.
+  from: { earliest: 81 BCE, latest: 80 BCE }
+  to: 79 BCE
+  where:
+    place: volaterrae
+    confidence: certain
+  parties:
+    - people: [sulla]
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '89'
+          quote: >-
+            He besieged Volaterrae , a town still putting up resistance, and accepted
+            its surrender.
+          supports: [people, role, outcome]
+  prominence: 4
+  sources:
+    - source: strabo
+      locator: 5.2.6
+      quote: >-
+        sustained a siege for two years, and at last secured articles of truce before
+        surrendering the place
+      supports: [from]
+    - source: granius-licinianus
+      locator: book 36
+      url: https://archive.org/download/granilicinianiqu00liciuoft/granilicinianiqu00liciuoft_djvu.txt
+      quote: >-
+        Volaterrani se … dediderunt an|te occiso per seditionem
+      supports: []
+    - source: granius-licinianus
+      locator: book 36
+      url: https://archive.org/download/granilicinianiqu00liciuoft/granilicinianiqu00liciuoft_djvu.txt
+      quote: >-
+        quos equites a consu|libus Claudio et Servilio | missi conciderunt.
+      supports: [to]
+    - source: livy-per
+      locator: '89'
+      quote: >-
+        He besieged Volaterrae
+      supports: [where]
+    - source: strabo
+      locator: 5.2.6
+      quote: >-
+        certain of the Tyrrhenians and of those proscribed by Sulla , took their stand
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Licinianus has the town surrender and the proscribed let go from it cut down by
+    horsemen whom the consuls of 79 sent. The defenders are no party here: no source
+    gives them a side by name. The start is counted back from Strabo's two years.

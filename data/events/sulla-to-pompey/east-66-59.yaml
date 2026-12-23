@@ -1,0 +1,1812 @@
+# Pompey in the East and what followed from it, 66-59 BCE.
+
+- id: manilian-law
+  kind: law
+  names:
+    - { text: Law of Manilius, lang: en, preferred: true }
+  summary: >-
+    A tribune's law gave Pompey the war against Mithridates and Tigranes, taking over
+    the command of Lucullus and others.
+  from: 66 BCE
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [c-manilius]
+      polity: rome
+      role: proposer
+      sources:
+        - source: velleius
+          locator: 2.33.1
+          quote: >-
+            Manilius , tribune of the people, a man of venal character always, and ready
+            to abet the ambitions of others, proposed a law that Pompey should be given
+            the chief command in the Mithridatic war
+          supports: [people, role]
+    - people: [pompey]
+      polity: rome
+      role: recipient
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.33.1
+          quote: >-
+            proposed a law that Pompey should be given the chief command in the
+            Mithridatic war. 2 The law was passed
+          supports: [people, role, outcome]
+    - people: [lucullus]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Pompey 30.1
+          quote: >-
+            proposed a law giving Pompey all the country and forces which Lucullus
+            commanded
+          supports: [people, role]
+        - source: plutarch
+          locator: Pompey 30.3
+          quote: >-
+            Lucullus was thus robbed of the glory of his achievements, and was receiving
+            a successor
+          supports: [people, outcome]
+    - people: [m-glabrio]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Pompey 30.1
+          quote: >-
+            proposed a law giving Pompey all the country and forces which Lucullus
+            commanded, with the addition, too, of Bithynia , which Glabrio had
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 36.42.3
+      quote: >-
+        the first of the month, the day on which Lucius Tullus and Aemilius Lepidus
+        entered upon their consulship
+      supports: [from]
+    - source: cassius-dio
+      locator: 36.42.3
+      quote: >-
+        He went so far as to offer him command of the war against Tigranes and that
+        against Mithridates , and the governorship of Bithynia and Cilicia at the same
+        time.
+      supports: []
+    - source: cassius-dio
+      locator: 36.43.1
+      quote: >-
+        nevertheless voted to do as Manilius proposed. They were urged to this course
+        very strongly by Caesar and Marcus Cicero .
+      supports: []
+    - source: plutarch
+      locator: Pompey 30.4
+      quote: >-
+        all held their peace except Catulus ; he denounced the law at great length
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The year is that of Lepidus and Tullus, 66. Plutarch's translator spells the tribune
+    Manlius. Cicero, then praetor, and Caesar backed the bill (Dio 36.43); Catulus spoke
+    against it (Plutarch, Pompey 30.4). It also gave Pompey Bithynia, held by Glabrio
+    (Plutarch).
+
+- id: pompey-defeats-mithridates-by-night
+  kind: battle
+  names:
+    - { text: Night battle in Lesser Armenia, lang: en, preferred: true }
+  summary: >-
+    Pompey trapped and routed Mithridates' army by night in Lesser Armenia. The king
+    escaped towards Colchis and the Bosporus.
+  from: 66 BCE
+  after: [manilian-law]
+  partOf: [third-mithridatic-war]
+  where:
+    near: nicopolis-armenia-minor
+    confidence: probable
+    note: >-
+      Pompey founded Nicopolis where he had beaten Mithridates (Dio 36.50.3, Appian,
+      Mithr. 105). Strabo names a mountain near Dasteira in Acilisene as the king's
+      position, with Nicopolis near by (12.3.28).
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '101'
+          quote: >-
+            After he had defeated Mithridates during the night, Gnaeus Pompey forced him
+            to flee to the Bosporan kingdom.
+          supports: [people, role, outcome]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '101'
+          quote: >-
+            After he had defeated Mithridates during the night, Gnaeus Pompey forced him
+            to flee to the Bosporan kingdom.
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 36.49.7
+          quote: >-
+            A considerable number also escaped, among them Mithridates .
+          supports: [people, outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 37.1.1
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and Lucius
+        Torquatus , Pompey engaged in warfare
+      supports: [from]
+    - source: plutarch
+      locator: Pompey 32.3
+      quote: >-
+        led it against him at midnight
+      supports: []
+    - source: appian
+      locator: Mithr. 105
+      quote: >-
+        founded a city on the place where he had overcome Mithridates in battle, which
+        is called Nicopolis
+      supports: [where]
+    - source: eutropius
+      locator: '6.12'
+      quote: >-
+        overcame Mithridates in Armenia Minor in a battle by night
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    The year is the one before the consulship of Cotta and Torquatus, so 66. Dio
+    (36.48–49) has an ambush in a defile on a dark night, Plutarch (32) a midnight
+    attack by a setting moon, Florus (1.40.23) the same moon. Appian (Mithr. 99–100)
+    differs: the flight was by night, but the rout came after daybreak, from a panic in
+    the king's camp. The dead are over ten thousand in Plutarch, about ten thousand in
+    Appian, forty thousand in Eutropius (6.12).
+
+- id: surrender-of-tigranes
+  kind: treaty
+  names:
+    - { text: Surrender of Tigranes to Pompey, lang: en, preferred: true }
+  summary: >-
+    Tigranes of Armenia gave himself up to Pompey. He kept his old kingdom as Rome's
+    friend, lost Syria and his later conquests, and paid.
+  from: 66 BCE
+  after: [pompey-defeats-mithridates-by-night]
+  partOf: [third-mithridatic-war]
+  where:
+    near: artaxata
+    confidence: probable
+    note: >-
+      Near Artaxata. Eutropius (6.13) puts Pompey's camp sixteen miles from it.
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: signatory
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 36.53.2
+          quote: >-
+            when Pompey had heard the claims of both, he restored to the elder all his
+            hereditary domain
+          supports: [people, role]
+    - people: [tigranes-ii]
+      polity: armenia
+      role: signatory
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 36.53.2
+          quote: >-
+            he restored to the elder all his hereditary domain; but what he had acquired
+            later (chiefly portions of Cappadocia and Syria , as well as Phoenicia and
+            the large district of Sophene bordering on Armenia ) he took away, and
+            demanded money of him besides.
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 36.52.1
+          quote: >-
+            Tigranes surrendered the city to him and came voluntarily into his camp
+          supports: [people, role, outcome]
+    - people: [phraates-iii]
+      polity: parthia
+      role: attacker
+      sources:
+        - source: cassius-dio
+          locator: 36.51.1
+          quote: >-
+            he was persuaded to invade Armenia . 2 So they came as far as Artaxata
+          supports: [role]
+        - source: cassius-dio
+          locator: 36.51.1
+          quote: >-
+            though Phraates , in view of the treaty made with Pompey , hesitated about
+            what he ought to do
+          supports: [people]
+    - people: [tigranes-the-younger]
+      role: recipient
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 36.53.2
+          quote: >-
+            To the younger he assigned Sophene only.
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 36.53.4
+          quote: >-
+            Pompey was vexed and put Tigranes in chains
+          supports: [people, outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 37.1.1
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and Lucius
+        Torquatus , Pompey engaged in warfare
+      supports: [from]
+    - source: cassius-dio
+      locator: 36.53.6
+      quote: >-
+        he shortly afterwards enrolled the king among the friends and allies of the
+        Roman people
+      supports: []
+    - source: appian
+      locator: Mithr. 105
+      quote: >-
+        To Ariobarzanes he gave back the kingdom of Cappadocia and added to it Sophene
+        and Gordyene
+      supports: []
+    - source: cassius-dio
+      locator: 36.52.1
+      quote: >-
+        Pompey had crossed the Araxes and drawn near to Artaxata , 2 then at last
+        Tigranes surrendered the city to him and came voluntarily into his camp
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Year as for the night battle. Phraates of Parthia, at Pompey's urging, had invaded
+    Armenia with the younger Tigranes (Dio 36.45.3, 36.51). The son was first given
+    Sophene, then chained and kept for the triumph; Appian (Mithr. 105) gives him
+    Sophene and Gordyene, which then went to Ariobarzanes. Tigranes paid six thousand
+    talents (Plutarch 33.4, Appian 104). No passage here names Atropatene among what he
+    lost. Appian also has the son named heir to the rest of Armenia.
+
+- id: albanian-attack-at-the-saturnalia
+  kind: battle
+  names:
+    - { text: Albanian attack at the Saturnalia, lang: en, preferred: true }
+  summary: >-
+    King Oroeses of the Albanians attacked Pompey's divided winter camps during the
+    Saturnalia and was beaten off everywhere.
+  from: 66 BCE
+  after: [surrender-of-tigranes]
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [oroeses]
+      polity: albania
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 36.54.1
+          quote: >-
+            Oroeses , king of the Albanians dwelling beyond the Cyrnus , made an
+            expedition against them just at the time of the Saturnalia
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 36.54.3
+          quote: >-
+            he accomplished nothing at any point
+          supports: [people, outcome]
+    - people: [pompey, metellus-celer, l-flaccus-pr-63]
+      polity: rome
+      role: defender
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 36.54.2
+          quote: >-
+            Oroeses himself marched against Metellus Celer , in whose charge Tigranes
+            was, and sent some against Pompey and others against Lucius Flaccus , the
+            commander of a third of the army
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 36.54.3
+          quote: >-
+            Celer vigorously repulsed Oroeses . Flaccus , being unable to save the whole
+            circuit of his entrenchments
+          supports: [people]
+        - source: cassius-dio
+          locator: 36.54.4
+          quote: >-
+            Pompey , having already learned of the attempt which the barbarians had made
+            on the others, came, much to their surprise, to meet the detachment that was
+            proceeding against him, conquered it
+          supports: [people, outcome]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: 37.1.1
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and Lucius
+        Torquatus , Pompey engaged in warfare
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The Saturnalia fall in December, and the year following, Cotta and Torquatus', is
+    65, so this is December 66. Plutarch (34.2–3) has the Albanians first grant Pompey
+    passage and attack with forty thousand men as he let them cross the Cyrnus. L.
+    Flaccus is taken to be the praetor of 63.
+
+- id: mithridates-takes-the-bosporus
+  kind: march
+  names:
+    - { text: Mithridates' flight to the Bosporus, lang: en, preferred: true }
+  summary: >-
+    Beaten, Mithridates went round the Black Sea through Colchis and took back the
+    Bosporus. His son Machares, who ruled there, died.
+  from: 66 BCE
+  to: 65 BCE
+  after: [pompey-defeats-mithridates-by-night]
+  partOf: [third-mithridatic-war]
+  where:
+    place: panticapaeum
+    confidence: probable
+    note: >-
+      Appian ends the journey at Panticapaeum (Mithr. 107).
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 36.50.2
+          quote: >-
+            He also recovered that country, after so terrifying Machares , his son, who
+            had espoused the cause of the Romans and was then ruling there
+          supports: [people, role, outcome]
+        - source: appian
+          locator: Mithr. 107
+          quote: >-
+            Mithridates had completed his circuit of the Euxine
+          supports: [people]
+    - people: [machares]
+      role: victim
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 102
+          quote: >-
+            When his son, Machares , learned that he had made such a journey
+          supports: [people]
+        - source: appian
+          locator: Mithr. 102
+          quote: >-
+            he anticipated his fate by killing himself
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 356
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        But the indomitable old man, setting forth in the spring of 65, overcame all
+        obstacles.
+      supports: [to]
+    - source: appian
+      locator: Mithr. 101
+      quote: >-
+        Mithridates wintered at Dioscurias in Colchis
+      supports: []
+    - source: cassius-dio
+      locator: 36.50.2
+      quote: >-
+        and he likewise caused this son to be killed by his associates, to whom he
+        promised to grant immunity and money
+      supports: []
+    - source: appian
+      locator: Mithr. 107
+      quote: >-
+        Mithridates had completed his circuit of the Euxine and occupied Panticapaeum ,
+        a European market-town at the outlet of that sea.
+      supports: [where]
+    - source: cassius-dio
+      locator: 36.50.1
+      quote: >-
+        he turned aside into Colchis
+      supports: [from]
+    - source: cassius-dio
+      locator: 37.1.1
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and Lucius
+        Torquatus
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    He left after the battle of 66 and wintered at Dioscurias (Appian, Mithr. 101);
+    Magie has him set out again in spring 65. Appian says Machares killed himself; Dio
+    (36.50.2) that Mithridates had him killed by his associates. Appian (Mithr. 107)
+    puts his arrival at Panticapaeum while Pompey was in Syria, which may mean 64.
+
+- id: pompey-defeats-the-iberians
+  kind: battle
+  names:
+    - { text: Pompey's campaign against the Iberians, lang: en, preferred: true }
+  summary: >-
+    Pompey invaded the Caucasian Iberia, beat King Artoces, and made peace once the king
+    had sent his children as hostages.
+  from: 65 BCE
+  after: [albanian-attack-at-the-saturnalia]
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 37.2.3
+          quote: >-
+            Upon perceiving this Pompey pursued, overtook, and conquered him.
+          supports: [people, role, outcome]
+    - people: [artoces]
+      polity: iberia-caucasia
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 37.1.3
+          quote: >-
+            Pompey , learning of this also in good season, invaded the territory of
+            Artoces
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 37.2.7
+          quote: >-
+            then at last he sent his children to Pompey and concluded a treaty
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 37.2.3
+          quote: >-
+            Pompey pursued, overtook, and conquered him
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 37.1.1
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and Lucius
+        Torquatus , Pompey engaged in warfare with both the Albanians and the Iberians
+      supports: [from]
+    - source: plutarch
+      locator: Pompey 34.5
+      quote: >-
+        Pompey routed this people also in a great battle, in which nine thousand of them
+        were slain and more than ten thousand taken prisoners
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Fought on the Cyrnus and then the Pelorus (Dio 37.1–2). The sites are not known.
+    Appian (Mithr. 103) has Artoces and Oroeses lay one ambush together on the river,
+    and Livy's summary (101) joins the two peoples as beaten for refusing passage.
+    Plutarch (34) puts the Albanian fighting before the Iberian.
+
+- id: battle-of-the-abas
+  kind: battle
+  names:
+    - { text: Battle of the Abas, lang: en, preferred: true }
+  summary: >-
+    Pompey crossed into Albania and beat King Oroeses' army at the river Abas, then
+    granted the Albanians peace.
+  from: 65 BCE
+  after: [pompey-defeats-the-iberians]
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 37.3.3
+          quote: >-
+            while he himself directed his course against the Albanians
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 37.5.1
+          quote: >-
+            Pompey granted peace to the Albanians
+          supports: [outcome]
+    - people: [oroeses]
+      polity: albania
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 37.4.1
+          quote: >-
+            After they had already got across the river it was announced that Oroeses
+            was coming up.
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 37.4.4
+          quote: >-
+            Each force slaughtered many there, and burned to death others who had fled
+            into the woods
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 37.5.1
+          quote: >-
+            Pompey granted peace to the Albanians
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 37.1.1
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and Lucius
+        Torquatus , Pompey engaged in warfare with both the Albanians and the Iberians
+      supports: [from]
+    - source: cassius-dio
+      locator: 37.3.6
+      quote: >-
+        they marched on to the Abas river
+      supports: []
+    - source: plutarch
+      locator: Pompey 35.2
+      quote: >-
+        He found them drawn up on the river Abas
+      supports: []
+    - source: plutarch
+      locator: Pompey 35.3
+      quote: >-
+        Pompey ran him through the body and killed him
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Plutarch (35) calls this a second rising of the Albanians and says their army was
+    led by the king's brother Cosis, whom Pompey killed with his own hand. Dio names
+    Oroeses and no brother. The site on the river is not known.
+
+- id: pompey-subdues-commagene
+  kind: treaty
+  names:
+    - { text: Pompey and Antiochus of Commagene, lang: en, preferred: true }
+  summary: >-
+    Pompey made war on King Antiochus of Commagene until the king came to terms, and
+    gave him Seleucia on the Euphrates.
+  from: 64 BCE
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 106
+          quote: >-
+            Pompey then passed over Mount Taurus and made … war against Antiochus , the
+            king of Commagene , until the latter entered into friendly relations with
+            him.
+          supports: [people, role, outcome]
+    - people: [antiochus-i-commagene]
+      polity: commagene
+      role: defender
+      sources:
+        - source: appian
+          locator: Mithr. 106
+          quote: >-
+            war against Antiochus , the king of Commagene , until the latter entered
+            into friendly relations with him
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 114
+          quote: >-
+            To Antiochus of Commagene he turned over Seleucia and the parts of
+            Mesopotamia that he conquered.
+          supports: [people]
+  prominence: 4
+  sources:
+    - source: magie-1950
+      locator: vol. II, p. 1216
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        For the submission of AntiOchus to Pompey in 64 see above p. 376.
+      supports: [from]
+    - source: strabo
+      locator: 16.2.3
+      quote: >-
+        near it is situated Seleuceia , a fortress of Mesopotamia , assigned by Pompey
+        to the Commageneans
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 64 B.C., p. 163
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        In 64 he advanced from Pontus into Syria, receiving the submission of Commagene
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The year is given by Magie and Broughton. Appian goes on to the defeat of Darius the
+    Mede in the same passage.
+
+- id: pompey-makes-syria-a-province
+  kind: annexation
+  names:
+    - { text: Pompey's annexation of Syria, lang: en, preferred: true }
+  summary: >-
+    Pompey refused Antiochus XIII his father's throne and made Syria, with Phoenicia, a
+    Roman province.
+  from: 64 BCE
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: agent
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Pompey 39.2
+          quote: >-
+            he himself went down into Syria, and since this country had no legitimate
+            kings, he declared it to be a province and possession of the Roman people
+          supports: [people, role]
+    - people: [antiochus-xiii]
+      polity: seleucid
+      role: recipient
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Syr. 49
+          quote: >-
+            Pompey , the successor of Lucullus , when he had overthrown Mithridates ,
+            allowed Tigranes to reign in Armenia and expelled Antiochus from the
+            government of Syria
+          supports: [role, outcome]
+        - source: appian
+          locator: Syr. 70
+          quote: >-
+            The son of Pius and Selene , who was brought up in Asia and was for that
+            reason called Asiaticus , was deprived of the government of Syria by Pompey
+          supports: [people, role, outcome]
+    - people: [l-afranius]
+      polity: rome
+      role: commander
+      sources:
+        - source: plutarch
+          locator: Pompey 39.2
+          quote: >-
+            After his legate Afranius had subdued for him the Arabians about Amanus , he
+            himself went down into Syria
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 37.6.4–7.1
+      quote: >-
+        This was in the consulship of Lucius Caesar and Gaius Figulus . … when Tigranes
+        invoked the assistance of Pompey , who was in Syria
+      supports: [from]
+    - source: appian
+      locator: Syr. 50
+      quote: >-
+        In this way the Romans, without fighting, came into possession of Cilicia and
+        both inland Syria and Coele-Syria , Phoenicia , Palestine
+      supports: []
+    - source: justin
+      locator: '40.2'
+      quote: >-
+        He in consequence reduced Syria to the condition of a province
+      supports: []
+    - source: cassius-dio
+      locator: 37.7.5
+      quote: >-
+        Coele-Syria and Phoenicia , which had lately rid themselves of their kings and
+        had been ravaged by the Arabians and Tigranes , were united by him.
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 64 B.C., p. 163
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        In 64 he advanced from Pontus into Syria, receiving the submission of Commagene
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Pompey was in Syria in the consulship of L. Caesar and Figulus, 64 (Dio 37.6.4–5).
+    Dio tells the uniting of Coele-Syria and Phoenicia (37.7a) before he opens that
+    year. No ancient passage read here tells of anything Pompey did at Emesa.
+
+- id: scaurus-intervenes-in-judaea
+  kind: decree
+  names:
+    - { text: Scaurus raises the siege of Jerusalem, lang: en, preferred: true }
+  summary: >-
+    Two brothers fought for Judaea. Scaurus, Pompey's officer, took Aristobulus' money
+    and ordered Aretas, Hyrcanus' ally, to withdraw.
+  from: { earliest: 66 BCE, latest: 64 BCE }
+  where:
+    place: hierosolyma
+    confidence: probable
+    note: >-
+      Aretas was besieging Aristobulus in Jerusalem.
+  parties:
+    - people: [m-scaurus]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-aj
+          locator: 14.29–33
+          quote: >-
+            Pompey sent Scaurus into Syria , while he was himself in Armenia , and
+            making war with Tigranes
+          supports: [people]
+        - source: josephus-aj
+          locator: 14.29–33
+          quote: >-
+            He therefore made an agreement with Aristobulus , for the reasons before
+            mentioned, and took his money, and raised the siege, and ordered Aretas to
+            depart
+          supports: [role]
+    - people: [aristobulus-ii]
+      polity: judaea
+      role: recipient
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: 14.29–33
+          quote: >-
+            he accepted of Aristobulus 's promise
+          supports: [people, role, outcome]
+    - people: [hyrcanus-ii, aretas-iii]
+      role: recipient
+      outcome: lost
+      sources:
+        - source: josephus-bj
+          locator: '1.128'
+          quote: >-
+            there came ambassadors from both the brothers, each of them desiring his
+            assistance; but Aristobulus 's three hundred talents had more weight
+          supports: [role]
+        - source: josephus-bj
+          locator: '1.128'
+          quote: >-
+            he sent a herald to Hyrcanus and the Arabians , and threatened them
+          supports: [people, role, outcome]
+        - source: josephus-bj
+          locator: '1.128'
+          quote: >-
+            So Aretas was terrified, and retired out of Judea
+          supports: [people, outcome]
+  prominence: 4
+  sources:
+    - source: josephus-aj
+      locator: 14.29–33
+      quote: >-
+        Pompey sent Scaurus into Syria , while he was himself in Armenia , and making
+        war with Tigranes
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.128'
+      quote: >-
+        threatened them with the resentment of the Romans and of Pompey , unless they
+        would raise the siege. So Aretas was terrified, and retired out of Judea to
+        Philadelphia
+      supports: [where]
+    - source: broughton-mrr
+      locator: vol. II, 64 B.C., p. 165
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        the events referred to above may with probability be dated in 65 or early 64
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.127'
+      quote: >-
+        had not come and seasonably interposed himself, and raised the siege
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Josephus dates it only to Pompey's war in Armenia against Tigranes (66), after
+    Damascus had fallen to Lollius and Metellus; Broughton puts it in 65 or early 64. He
+    gives Aristobulus' offer as four hundred talents in the Antiquities and three
+    hundred in the War (1.128). Aristobulus afterwards beat Aretas and Hyrcanus at
+    Papyron.
+
+- id: pompey-at-damascus
+  kind: decree
+  names:
+    - { text: Pompey's hearing at Damascus, lang: en, preferred: true }
+  summary: >-
+    Marching south, Pompey let an Ituraean ruler buy him off; at Damascus he heard
+    Hyrcanus and Aristobulus and blamed Aristobulus.
+  from: 63 BCE
+  after: [scaurus-intervenes-in-judaea]
+  where:
+    place: damascus
+    confidence: certain
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-aj
+          locator: 14.46–47
+          quote: >-
+            When Pompey had heard the causes of these two, and had condemned Aristobulus
+            for his violent procedure
+          supports: [people, role]
+    - people: [hyrcanus-ii]
+      polity: judaea
+      role: recipient
+      sources:
+        - source: josephus-aj
+          locator: 14.37–45
+          quote: >-
+            Hyrcanus complained, that although he were the elder brother, he was
+            deprived of the prerogative of his birth by Aristobulus
+          supports: [people, role]
+    - people: [aristobulus-ii]
+      polity: judaea
+      role: recipient
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: 14.46–47
+          quote: >-
+            had condemned Aristobulus for his violent procedure
+          supports: [people, role, outcome]
+    - people: [ptolemy-mennaeus]
+      polity: ituraea
+      role: recipient
+      sources:
+        - source: josephus-aj
+          locator: 14.37–45
+          quote: >-
+            took cognizance of the country of Ptolemy Menneus , a wicked man, and not
+            less so than Dionysius of Tripoli , who had been beheaded, who was also his
+            relation by marriage; yet did he buy off the punishment of his crimes for a
+            thousand talents
+          supports: [people, role]
+        - source: strabo
+          locator: 16.2.10
+          quote: >-
+            Heliopolis and Chalcis , which were subject to Ptolemy, son of Mennaeus ,
+            who possessed the Massyas and the mountainous country of the Ituraeans
+          supports: [people, polity]
+  prominence: 4
+  sources:
+    - source: josephus-aj
+      locator: 14.48–53
+      quote: >-
+        certain persons came out of Pontus , and informed Pompey , as he was on the way,
+        and conducting his army against Aristobulus , that Mithridates was dead
+      supports: [from]
+    - source: cassius-dio
+      locator: 37.10.4
+      quote: >-
+        when Marcus Cicero had become consul with Gaius Antonius , and Mithridates no
+        longer caused any injury to the Romans, but had destroyed himself
+      supports: [from]
+    - source: josephus-aj
+      locator: 14.37–45
+      quote: >-
+        he came from Pella to Damascus ; and there it was that he heard the causes of
+        the Jews , and of their governors Hyrcanus and Aristobulus
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    It was in the spring (AJ 14.38), shortly before the march on Jerusalem during which
+    news of Mithridates' death arrived, so 63. Josephus also has a third party at the
+    hearing, speaking against both brothers. The Ituraean was bought off on the way,
+    before Damascus (AJ 14.38–40). Eutropius (6.14) says Pompey subdued the Ituraeans.
+    Dio (37.15) tells it otherwise: Pompey marched on Palestine because its people had
+    ravaged Phoenicia, won Hyrcanus over and put Aristobulus in chains.
+
+- id: siege-of-jerusalem-63
+  kind: siege
+  names:
+    - { text: Pompey's siege of Jerusalem, lang: en, preferred: true }
+  summary: >-
+    Hyrcanus' party let Pompey into Jerusalem. Aristobulus' men held the Temple until it
+    was stormed, with great slaughter; Pompey entered it.
+  from: 63 BCE
+  after: [pompey-at-damascus]
+  where:
+    place: hierosolyma
+    confidence: certain
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 37.15.3
+          quote: >-
+            had trouble in besieging Jerusalem
+          supports: [role]
+        - source: livy-per
+          locator: '102'
+          quote: >-
+            Gnaeus Pompey subdued the Jews and captured their shrine at Jerusalem
+          supports: [people, role, outcome]
+    - polity: judaea
+      role: defender
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: 14.58–63
+          quote: >-
+            Aristobulus 's party exhorted them to shut the gates, because he was kept in
+            prison. Now these prevented the others, and seized upon the temple
+          supports: [role]
+        - source: cassius-dio
+          locator: 37.16.4
+          quote: >-
+            the defenders were captured on the day of Saturn , without making any
+            defence, and all the wealth was plundered.
+          supports: [polity, outcome]
+    - people: [aristobulus-ii]
+      polity: judaea
+      role: recipient
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: 14.54–57
+          quote: >-
+            Pompey was very angry, and put Aristobulus into prison
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 37.16.4
+          quote: >-
+            Aristobulus was carried away
+          supports: [people, outcome]
+    - people: [hyrcanus-ii]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: 14.58–63
+          quote: >-
+            he encompassed all the places thereabout with a wall, wherein Hyrcanus did
+            gladly assist him on all occasions
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 37.16.4
+          quote: >-
+            The kingdom was given to Hyrcanus
+          supports: [outcome]
+        - source: cassius-dio
+          locator: 37.16.1
+          quote: >-
+            Most of the city, to be sure, he took without any trouble, as he was
+            received by the party of Hyrcanus
+          supports: [people, role]
+    - people: [faustus-sulla]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: 14.69–76
+          quote: >-
+            Cornelius Faustus , the son of Sylla , with his soldiers, first of all
+            ascended the wall
+          supports: [people, role, outcome]
+    - people: [a-gabinius]
+      polity: rome
+      role: envoy
+      sources:
+        - source: josephus-aj
+          locator: 14.54–57
+          quote: >-
+            sent Gabinius , and soldiers with him, to receive the money and the city
+          supports: [people, role]
+  prominence: 1
+  sources:
+    - source: josephus-aj
+      locator: 14.64–68
+      quote: >-
+        the city was taken on the third month, on the day of the fast, upon the hundred
+        and seventy-ninth Olympiad , when Caius Antonius and Marcus Tullius Cicero were
+        consuls
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.149'
+      quote: >-
+        it was in the third month of the siege before the Romans could even with great
+        difficulty overthrow one of the towers
+      supports: []
+    - source: strabo
+      locator: 16.2.40
+      quote: >-
+        The city was taken, it is said, by waiting for the day of fast, on which the
+        Jews were in the habit of abstaining from all work.
+      supports: []
+    - source: cassius-dio
+      locator: 37.16.4
+      quote: >-
+        the defenders were captured on the day of Saturn
+      supports: []
+    - source: josephus-aj
+      locator: 14.69–76
+      quote: >-
+        Of the Jews there fell twelve thousand, but of the Romans very few.
+      supports: []
+    - source: josephus-aj
+      locator: 14.69–76
+      quote: >-
+        yet did Pompey touch nothing of all this
+      supports: []
+    - source: josephus-aj
+      locator: 14.54–57
+      quote: >-
+        came himself to the city, which was strong on every side, excepting the north
+      supports: [where]
+    - source: josephus-aj
+      locator: 14.69–76
+      quote: >-
+        for Pompey went into it
+      supports: []
+    - source: cicero-flacc
+      locator: '67'
+      quote: >-
+        after he had taken Jerusalem , though he was a conqueror, touched nothing which
+        was in that temple
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Josephus dates the fall to the third month, on the day of the fast, in the
+    consulship of Cicero and Antonius; the War counts three months of siege. Strabo too
+    has a fast day, Dio (37.16.4) the day of Saturn. No day is given here. Priests were
+    cut down at the altars; Josephus says most of the dead were killed by Jews of the
+    other party. Pompey took nothing from the Temple (also Cicero, Flacc. 67, speaking
+    for a defendant). A legate Piso held the palace and city. Aristobulus was already a
+    prisoner when the siege began. Appian (Syr. 50) says Pompey destroyed the city;
+    Josephus speaks of its wall thrown down (AJ 14.82).
+
+- id: pompey-cuts-down-judaea
+  kind: annexation
+  names:
+    - { text: Pompey's settlement of Judaea, lang: en, preferred: true }
+  summary: >-
+    Pompey made Hyrcanus high priest, put Jerusalem under tribute, gave the Jews'
+    conquered cities to Syria and took Aristobulus to Rome.
+  from: 63 BCE
+  after: [siege-of-jerusalem-63]
+  where:
+    place: hierosolyma
+    confidence: probable
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-aj
+          locator: 14.69–76
+          quote: >-
+            yet did Pompey touch nothing of all this
+          supports: [people]
+        - source: josephus-aj
+          locator: 14.69–76
+          quote: >-
+            he made Jerusalem tributary to the Romans, and took away those cities of
+            Coele Syria which the inhabitants of Judea had subdued
+          supports: [role]
+    - people: [hyrcanus-ii]
+      polity: judaea
+      role: recipient
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: 14.69–76
+          quote: >-
+            restored the high priesthood to Hyrcanus
+          supports: [people, role, outcome]
+    - people: [aristobulus-ii]
+      polity: judaea
+      role: recipient
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: 14.77–79
+          quote: >-
+            He also carried bound along with him Aristobulus and his children
+          supports: [people, role, outcome]
+    - people: [m-scaurus]
+      polity: rome
+      role: commander
+      sources:
+        - source: josephus-aj
+          locator: 14.77–79
+          quote: >-
+            Pompey committed Coele Syria , as far as the river Euphrates and Egypt , to
+            Scaurus , with two Roman legions
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: josephus-aj
+      locator: 14.64–68
+      quote: >-
+        the city was taken on the third month, on the day of the fast, upon the hundred
+        and seventy-ninth Olympiad , when Caius Antonius and Marcus Tullius Cicero were
+        consuls
+      supports: [from]
+    - source: josephus-aj
+      locator: 14.69–76
+      quote: >-
+        All these Pompey left in a state of freedom, and joined them to the province of
+        Syria.
+      supports: []
+    - source: josephus-bj
+      locator: '1.155'
+      quote: >-
+        reduced Judea within its proper bounds
+      supports: []
+    - source: strabo
+      locator: 16.2.46
+      quote: >-
+        Pompey curtailed the territory which had been forcibly appropriated by the Jews
+        , and assigned to Hyrcanus the priesthood.
+      supports: []
+    - source: josephus-aj
+      locator: 14.69–76
+      quote: >-
+        he made Jerusalem tributary to the Romans
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The cities named include Gadara, Hippos, Scythopolis, Pella, Samaria, Marisa,
+    Azotus, Iamnia, Gaza, Joppa, Dora and Strato's Tower (AJ 14.74–76). Scaurus was left
+    Coele-Syria as far as the Euphrates and Egypt in the Antiquities (14.79); the War
+    (1.157) adds Judaea.
+
+- id: death-of-mithridates
+  kind: death
+  names:
+    - { text: Death of Mithridates VI, lang: en, preferred: true }
+  summary: >-
+    His son Pharnaces and the army turned against him, and Mithridates died at
+    Panticapaeum, by his own will or at another's hand.
+  from: 63 BCE
+  after: [mithridates-takes-the-bosporus]
+  partOf: [third-mithridatic-war]
+  where:
+    place: panticapaeum
+    confidence: certain
+  parties:
+    - people: [pharnaces-ii]
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 37.12.3
+          quote: >-
+            Pharnaces , followed both by the men he had made ready and by those whom his
+            father had sent to arrest him, — for he won these over very easily, —
+            hastened directly against his father himself.
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 111
+          quote: >-
+            saluted Pharnaces as king
+          supports: [outcome]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: victim
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 112
+          quote: >-
+            So died Mithridates
+          supports: [people, role, outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 37.10.4
+      quote: >-
+        when Marcus Cicero had become consul with Gaius Antonius , and Mithridates no
+        longer caused any injury to the Romans, but had destroyed himself
+      supports: [from]
+    - source: appian
+      locator: Mithr. 109
+      quote: >-
+        He proposed to turn his course to the Gauls , whose friendship he had cultivated
+        a long time for this purpose, and with them to invade Italy
+      supports: []
+    - source: appian
+      locator: Mithr. 110
+      quote: >-
+        Pharnaces , the son whom he was most fond of and whom he had often designated as
+        his successor
+      supports: []
+    - source: appian
+      locator: Mithr. 111
+      quote: >-
+        Bituitus , thus appealed to, rendered the king the service that he desired.
+      supports: []
+    - source: cassius-dio
+      locator: 37.13.4
+      quote: >-
+        though eager to kill himself was unable to do so
+      supports: []
+    - source: appian
+      locator: Mithr. 108
+      quote: >-
+        All the neighboring castles that had been lately occupied by Mithridates now
+        revolted from him in emulation of the Phanagoreans , namely, Chersonesus ,
+        Theodosia , Nymphaeum
+      supports: []
+    - source: cassius-dio
+      locator: 37.12.3
+      quote: >-
+        The old king was in Panticapaion when he learned this
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    He was planning to march on Italy by way of the Danube (Dio 37.11) or through the
+    Gauls (Appian 109). Phanagoria revolted first, then Chersonesus and other places
+    (Appian 108), then the army for Pharnaces. Appian has the king killed at his own
+    request by a Gallic officer; Dio (37.13) by soldiers he had sent against his son,
+    after he had tried to kill himself, though he also says outright that Pharnaces put
+    his father to death (37.12).
+
+- id: pharnaces-given-the-bosporus
+  kind: decree
+  names:
+    - { text: Pompey gives Pharnaces the Bosporus, lang: en, preferred: true }
+  summary: >-
+    Pharnaces sent his father's body to Pompey, who made him king of the Bosporus and
+    Rome's friend, leaving Phanagoria free.
+  from: 63 BCE
+  after: [death-of-mithridates]
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 37.14.1
+          quote: >-
+            Pharnaces embalmed his body and sent it to Pompey as a proof of what had
+            been done
+          supports: [people]
+        - source: cassius-dio
+          locator: 37.14.2
+          quote: >-
+            Nevertheless he granted the kingdom of Bosporus to Pharnaces
+          supports: [role]
+    - people: [pharnaces-ii]
+      polity: bosporus
+      role: recipient
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 113
+          quote: >-
+            Pharnaces , for delivering Italy from much trouble, was inscribed as a
+            friend and ally of the Romans, and was given Bosporus as his kingdom, except
+            Phanagoria , whose inhabitants were made free and independent
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 37.10.4
+      quote: >-
+        when Marcus Cicero had become consul with Gaius Antonius , and Mithridates no
+        longer caused any injury to the Romans, but had destroyed himself
+      supports: [from]
+    - source: cassius-dio
+      locator: 37.14.2
+      quote: >-
+        he granted the kingdom of Bosporus to Pharnaces as the wages of his bloody deed,
+        and enrolled him as a friend and ally
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Pompey had Mithridates buried with the kings at Sinope (Appian 113, Plutarch 42.3).
+
+- id: pontus-made-a-province
+  kind: annexation
+  names:
+    - { text: Pompey's organisation of Pontus, lang: en, preferred: true }
+  summary: >-
+    Pompey joined most of Mithridates' kingdom to Bithynia as one province, divided into
+    eleven states.
+  from: 64 BCE
+  to: { earliest: 63 BCE, latest: 62 BCE }
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '102'
+          quote: >-
+            Gnaeus Pompey organized Pontus as a province.
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 360
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In the spring of 64 Pompey advanced to Amisus, and here, as the arbiter of Asia
+        Minor, the conqueror announced his plans for the disposal of his conquests.
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 365
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The winter of 63-62 Pompey spent in Pontus, in taking over the few strongholds
+        which had not already come into the power of the Romans and in completing the
+        plans for the future of the conquered lands.
+      supports: [to]
+    - source: strabo
+      locator: 12.3.1
+      quote: >-
+        the remaining parts he divided into eleven states and added them to Bithynia ,
+        so that out of both there was formed a single province
+      supports: []
+    - source: plutarch
+      locator: Pompey 38.1
+      quote: >-
+        while Mithridates was supreme in Bosporus and had collected a formidable force,
+        just as though the whole struggle was ended
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The work was spread out. Pompey began regulating the provinces at Amisus while
+    Mithridates still lived (Plutarch 38; Magie dates this to spring 64) and finished
+    after returning to Pontus from the south (Dio 37.20.1; Magie, winter 63–62).
+    Elsewhere (I 368) Magie puts the beginning at Amisus in the winter of 65-64.
+
+- id: pompeys-grants-to-the-kings
+  kind: decree
+  names:
+    - { text: Pompey's grants to kings and priests, lang: en, preferred: true }
+  summary: >-
+    Pompey shared out other lands: to Deiotarus, Ariobarzanes, Attalus in Paphlagonia,
+    Aristarchus in Colchis and Archelaus at Comana.
+  from: 64 BCE
+  to: { earliest: 63 BCE, latest: 62 BCE }
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 114
+          quote: >-
+            He let some of the subjugated nations go free and made them allies. Others
+            he placed at once under Roman rule, and others he distributed to kings
+          supports: [role]
+        - source: plutarch
+          locator: Pompey 38.2
+          quote: >-
+            regulating the provinces and distributing gifts
+          supports: [role]
+        - source: eutropius
+          locator: '6.14'
+          quote: >-
+            Armenia Minor he conferred upon Deiotarus , the king of Galatia
+          supports: [role]
+        - source: strabo
+          locator: 12.3.13
+          quote: >-
+            was given to Deiotarus by Pompey
+          supports: [people, role]
+    - people: [deiotarus]
+      polity: galatia
+      role: recipient
+      outcome: won
+      sources:
+        - source: strabo
+          locator: 12.3.13
+          quote: >-
+            the other was given to Deiotarus by Pompey , as also the regions of
+            Pharnacia and Trapezusia as far as Colchis and Lesser Armenia . Pompey
+            appointed him king of all these, when he was already in possession of his
+            ancestral Galatian tetrarchy
+          supports: [people, role, outcome]
+    - people: [ariobarzanes-i]
+      polity: cappadocia
+      role: recipient
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 105
+          quote: >-
+            To Ariobarzanes he gave back the kingdom of Cappadocia and added to it
+            Sophene and Gordyene
+          supports: [people, role, outcome]
+    - people: [attalus-of-paphlagonia]
+      polity: paphlagonia
+      role: recipient
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 114
+          quote: >-
+            He made Attalus prince of Paphlagonia
+          supports: [people, role, outcome]
+    - people: [aristarchus-of-colchis]
+      polity: colchis
+      role: recipient
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 114
+          quote: >-
+            Aristarchus prince of Colchis
+          supports: [people, role, outcome]
+    - people: [archelaus-of-comana]
+      polity: comana-pontica
+      role: recipient
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 114
+          quote: >-
+            He also appointed Archelaus to the priesthood of the goddess worshipped at
+            Comana , which is a royal prerogative.
+          supports: [people, role, outcome]
+        - source: strabo
+          locator: 12.3.34
+          quote: >-
+            but when Pompey took over the authority, he appointed Archelaus priest
+          supports: [people, role, polity]
+  prominence: 3
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 360
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In the spring of 64 Pompey advanced to Amisus, and here, as the arbiter of Asia
+        Minor, the conqueror announced his plans for the disposal of his conquests.
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 365
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The winter of 63-62 Pompey spent in Pontus, in taking over the few strongholds
+        which had not already come into the power of the Romans and in completing the
+        plans for the future of the conquered lands.
+      supports: [to]
+    - source: strabo
+      locator: 12.3.1
+      quote: >-
+        he gave over to the descendants of Pylaemenes the office of king over certain of
+        the Paphlagonians situated in the interior between them, just as he gave over
+        the Galatians to the hereditary tetrarchs
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Dated like the settlement of Pontus. Eutropius (6.14) has Paphlagonia restored to
+    Attalus and Pylaemenes. Appian (114) says Deiotarus and others were made tetrarchs
+    of the Galatians; his Syrian book (50) that four tetrarchs were confirmed.
+
+- id: scaurus-against-aretas
+  kind: march
+  names:
+    - { text: Scaurus' expedition against the Nabataeans, lang: en, preferred: true }
+  summary: >-
+    Scaurus, left in charge of Syria, marched against the Nabataean king Aretas and
+    withdrew on payment of three hundred talents.
+  from: 62 BCE
+  after: [pompey-cuts-down-judaea]
+  where:
+    near: petra
+    confidence: probable
+    note: >-
+      Josephus calls it an expedition against Petra; in the War the difficulty of the
+      country round it stopped him.
+  parties:
+    - people: [m-scaurus]
+      polity: rome
+      role: attacker
+      sources:
+        - source: josephus-aj
+          locator: 14.80–81
+          quote: >-
+            SCAURUS made now an expedition against Petraea , in Arabia
+          supports: [people, role]
+    - people: [aretas-iii]
+      polity: nabataea
+      role: defender
+      sources:
+        - source: josephus-aj
+          locator: 14.80–81
+          quote: >-
+            he persuaded Aretas to give Scaurus a sum of money, to prevent the burning
+            of his country
+          supports: [people, role]
+    - people: [antipater]
+      role: envoy
+      sources:
+        - source: josephus-aj
+          locator: 14.80–81
+          quote: >-
+            when he was sent to Aretas , as an ambassador by Scaurus , because he had
+            lived with him formerly, he persuaded Aretas
+          supports: [role]
+        - source: josephus-bj
+          locator: '1.159'
+          quote: >-
+            provisions by the means of Antipater ; whom also Scaurus sent to Aretas
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 62 B.C., p. 175
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        62 B.C. A.U.C. 692 Consuls … Remained in charge in Syria when Pompey returned to
+        Asia Minor (see 63, and below, 62, Promagistrates, on Pompey). Began an invasion
+        of Nabatean Arabia, but desisted in return for a payment of 300 talents
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.159'
+      quote: >-
+        Scaurus made an expedition into Arabia , but was stopped by the difficulty of
+        the places about Petra
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The year is Broughton's. Dio (37.15.1–2) speaks only of Pompey marching on Aretas
+    and overcoming him, and Plutarch (41–42) has Pompey turn back before Petra on the
+    news of Mithridates' death.
+
+- id: antonius-defeated-near-istros
+  kind: battle
+  names:
+    - { text: Defeat of C. Antonius near Istros, lang: en, preferred: true }
+  summary: >-
+    C. Antonius Hybrida, governor of Macedonia, was beaten near Istros by Bastarnae who
+    came to help Rome's ill-used allies, and fled.
+  from: { earliest: 62 BCE, latest: 60 BCE }
+  where:
+    near: istros
+    confidence: probable
+  parties:
+    - people: [c-antonius-hybrida]
+      polity: rome
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 38.10.3
+          quote: >-
+            When he tried the same tactics on the allies in Moesia , he was defeated
+            near the city of the Istrians by the Bastarnian Scythians who came to their
+            aid; and thereupon he ran away.
+          supports: [role, outcome]
+        - source: cassius-dio
+          locator: 51.26.5
+          quote: >-
+            the standards which the Bastarnae had taken from Gaius Antonius near the
+            city of the Istrians
+          supports: [people, outcome]
+    - polity: bastarnae
+      role: defender
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 38.10.3
+          quote: >-
+            he was defeated near the city of the Istrians by the Bastarnian Scythians
+            who came to their aid
+          supports: [role, outcome]
+        - source: cassius-dio
+          locator: 51.26.5
+          quote: >-
+            the standards which the Bastarnae had taken from Gaius Antonius
+          supports: [polity, outcome]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 62 B.C., p. 175
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        He then proceeded to his province of Macedonia, where defeats at the hands of
+        the Dardani and Bastarni, and his own extor- tions (Cic. Fam. 5.5, and 6; Att.
+        1.12.1-2, and 16.16; Dio 38.10.1-2; Obseq. 61a), caused his prosecution for
+        maiestas and for extortion upon his return in 59
+      supports: [from]
+    - source: cassius-dio
+      locator: 38.10.1
+      quote: >-
+        had suffered many disasters in return
+      supports: []
+    - source: cassius-dio
+      locator: 38.10.3
+      quote: >-
+        he was defeated near the city of the Istrians by the Bastarnian Scythians who
+        came to their aid
+      supports: [where]
+    - source: broughton-mrr
+      locator: vol. II, 62 B.C., p. 175
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Early in 62 his army routed that of Catiline
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    No text gives the year of the defeat. Antonius went out to Macedonia after his
+    consulship of 63 and was tried on his return in 59, so it falls in 62–60. Dio tells
+    it when he comes to the trial. No passage read ties Burebista's rule over the Pontic
+    cities to this.
+
+- id: pompeys-eastern-triumph
+  kind: triumph
+  names:
+    - { text: Pompey's triumph over the East, lang: en, preferred: true }
+  summary: >-
+    Pompey celebrated his third triumph, two days long, over the pirates and the peoples
+    and kings of the East.
+  from: { year: 61 BCE, month: 9, day: 28, calendar: roman-republican }
+  to: { year: 61 BCE, month: 9, day: 29, calendar: roman-republican }
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: velleius
+          locator: 2.40.3
+          quote: >-
+            There he celebrated, for a period of two days, a most magnificent triumph
+            over the many kings whom he had conquered
+          supports: [role]
+        - source: pliny-nh
+          locator: '37.13'
+          quote: >-
+            Pompey 's third triumph was held on his own birthday
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: pliny-nh
+      locator: '7.98'
+      url: https://la.wikisource.org/wiki/Naturalis_Historia/Liber_VII
+      quote: >-
+        triumphi vero, quem duxit a. d. III kal. Oct. M. Pisone M. Messala cos.
+      supports: [from]
+    - source: pliny-nh
+      locator: '37.13'
+      url: https://la.wikisource.org/wiki/Naturalis_Historia/Liber_XXXVII
+      quote: >-
+        M. Pisone M. Messala cos. pr. k. Octobres natali suo egit
+      supports: [to]
+    - source: plutarch
+      locator: Pompey 45.1
+      quote: >-
+        although it was distributed over two days, still the time would not suffice
+      supports: [to]
+    - source: appian
+      locator: Mithr. 117
+      quote: >-
+        Among them were Tigranes , the son of Tigranes , and five sons of Mithridates
+      supports: []
+    - source: appian
+      locator: Mithr. 117
+      quote: >-
+        When he arrived at the Capitol
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Pliny gives the third day before the Kalends of October (28 September, the month
+    then having 29 days) and, elsewhere, the day before the Kalends (29 September),
+    Pompey's birthday: the two days of the triumph. Tigranes the younger and Aristobulus
+    walked in it. Appian says Aristobulus was put to death soon after; Josephus has him
+    alive years later (AJ 14.92).
+
+- id: ratification-of-pompeys-acts
+  kind: law
+  names:
+    - { text: Ratification of Pompey's eastern settlement, lang: en, preferred: true }
+  summary: >-
+    Caesar, as consul, had Pompey's arrangements in the East ratified, after the Senate
+    had held them up.
+  from: 59 BCE
+  after: [pompeys-eastern-triumph]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: proposer
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 38.7.4
+          quote: >-
+            By this means Caesar attached the plebs to his cause
+          supports: [people]
+        - source: cassius-dio
+          locator: 38.7.5
+          quote: >-
+            he first ratified all the acts of Pompey
+          supports: [role]
+        - source: velleius
+          locator: 2.44.2
+          quote: >-
+            secure through Caesar as consul the long delayed ratification of his acts
+          supports: [people, role]
+    - people: [pompey]
+      polity: rome
+      role: recipient
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.44.2
+          quote: >-
+            Pompey 's motive in the adoption of this policy had been to secure through
+            Caesar as consul the long delayed ratification of his acts in the provinces
+            across the seas
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: 2.44.1
+      quote: >-
+        It was in Caesar 's consulship that there was formed between himself, Gnaeus
+        Pompeius and Marcus Crassus the partnership
+      supports: [from]
+    - source: velleius
+      locator: 2.44.2
+      quote: >-
+        secure through Caesar as consul the long delayed ratification of his acts
+      supports: [from]
+    - source: cassius-dio
+      locator: 37.49.4
+      quote: >-
+        demanding that he render an account individually and separately of everything
+        that he had done instead of asking for the approval of all his acts at once
+      supports: []
+    - source: appian
+      locator: BC 2.13
+      quote: >-
+        caused all of Pompey 's acts to be ratified, as he had promised him
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Lucullus, with Cato and Metellus Celer, had blocked a single vote on the acts the
+    year before (Dio 37.49–50; Appian, BC 2.9).

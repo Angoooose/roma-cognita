@@ -1,0 +1,2407 @@
+# The East and the sea, 78-67 BCE: the war with Mithridates under Lucullus, and the
+# wars on the pirates and Crete.
+
+- id: third-mithridatic-war
+  kind: war
+  names:
+    - { text: Third Mithridatic War, lang: en, preferred: true }
+  summary: >-
+    Mithridates of Pontus, later joined by Tigranes of Armenia, fought Rome's commanders
+    Lucullus and then Pompey, until his death in 63.
+  from: { earliest: 74 BCE, latest: 73 BCE }
+  to: 63 BCE
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: commander
+      sources:
+        - source: appian
+          locator: Mithr. 68
+          quote: >-
+            Two generals were sent against Mithridates from Rome ; the first, Lucullus
+          supports: [people, polity, role]
+    - people: [pompey]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 68
+          quote: >-
+            the second, Pompey , by whom the whole of his dominions, and the adjoining
+            territory as far as the river Euphrates , under the pretext and impetus of
+            the Mithridatic war, were brought under Roman sway.
+          supports: [people, polity, role, outcome]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 68
+          quote: >-
+            With their assistance Mithridates began his third and last war against the
+            Romans, in the course of which he lost his entire kingdom
+          supports: [people, polity, role, outcome]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            by Mithridates , king of Pontus
+          supports: [people, polity]
+    - people: [tigranes-ii]
+      polity: armenia
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 21.7
+          quote: >-
+            he replied to Appius that he would not surrender Mithridates , and that if
+            the Romans began war, he would defend himself.
+          supports: [people, role]
+        - source: livy-per
+          locator: '101'
+          quote: >-
+            Pompey accepted the surrender of Tigranes and restored him to his own
+            kingdom, Armenia , after he had deprived him of Syria , Phoenicia and
+            Cilicia .
+          supports: [people, polity, outcome]
+  prominence: 2
+  sources:
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in the consulate of Lucius Licinius Lucullus and Marcus Aurelius Cotta .
+        Nicomedes , king of Bithynia , died, appointing by his will the Roman people his
+        heir. Mithridates , breaking the peace, again proceeded to invade Bithynia and
+        Asia .
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 302
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        invading Bithynia at the opening of the campaigning season in the spring of 73
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 324
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In the spring of 73 he formally opened the war … he burst upon Bithynia after a
+        rapid march.
+      supports: [from]
+    - source: cassius-dio
+      locator: 37.10.4
+      quote: >-
+        when Marcus Cicero had become consul with Gaius Antonius, and Mithridates no
+        longer caused any injury to the Romans, but had destroyed himself
+      supports: [to]
+    - source: appian
+      locator: Mithr. 71
+      quote: >-
+        he invaded Bithynia . Nicomedes had lately died childless and bequeathed his
+        kingdom to the Romans.
+      supports: []
+    - source: cicero-leg-man
+      locator: '9'
+      quote: >-
+        sent ambassadors and letters as far as Spain to those chiefs with whom we were
+        at war at the time
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The start is disputed. Eutropius (6.6) tells the invasion of Bithynia under the
+    consuls of 74, and Plutarch (Lucullus 5-8) sends Lucullus out in his consulship;
+    Kallet-Marx (302) and Magie (324) date the opening of the war to the spring of 73,
+    as other modern work does; Broughton (II 106-109) weighs the case for 74. Appian
+    (Mithr. 68) has Mithridates' treaty with Sertorius behind it; Florus (1.40) and
+    Memnon (27) tell it as a renewal of the earlier wars. Lucullus commanded to 67,
+    Pompey from 66; the war ended with the king's death in 63.
+
+- id: isaurian-war-of-servilius
+  kind: war
+  names:
+    - { text: Servilius' war on the pirates and Isaurians, lang: en, preferred: true }
+  summary: >-
+    P. Servilius took pirate strongholds on the south coast of Asia Minor and conquered
+    the Isaurians in the Taurus, earning the name Isauricus.
+  from: { earliest: 78 BCE, latest: 77 BCE }
+  to: { earliest: 75 BCE, latest: 74 BCE }
+  where:
+    at: [32.245, 37.19]
+    confidence: probable
+    note: >-
+      Old Isaura, one of the two Isauras Strabo names, at Pleiades' point. The war was
+      also fought on the coast of Lycia and Pamphylia.
+  parties:
+    - people: [p-servilius-isauricus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '93'
+          quote: >-
+            In Cilicia , proconsul Publius Servilius conquered the Isaurians and
+            captured several cities of the pirates .
+          supports: [people, polity, role, outcome]
+    - polity: isauri
+      role: defender
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '6.3'
+          quote: >-
+            The Isauri he also attacked, and compelled to surrender
+          supports: [polity, role, outcome]
+    - people: [zenicetes]
+      role: defender
+      outcome: lost
+      sources:
+        - source: strabo
+          locator: 14.5.7
+          quote: >-
+            the piratical stronghold of Zenicetes — I mean Olympus , both mountain and
+            fortress … but when the mountain was captured by Isauricus
+          supports: [people, role, outcome]
+      note: >-
+        A pirate chief on the Lycian coast. Strabo has him die as the mountain was taken.
+  prominence: 3
+  sources:
+    - source: eutropius
+      locator: '6.3'
+      quote: >-
+        Publius Servilius , an energetic man, was sent, after his consulate, into
+        Cilicia and Pamphilia .
+      supports: [from]
+    - source: appian
+      locator: BC 1.103
+      quote: >-
+        The next year the people … nominated Servilius Isauricus and Claudius Pulcher
+        for their suffrages
+      supports: [from]
+    - source: eutropius
+      locator: '6.3'
+      quote: >-
+        within three years, put an end to the war.
+      supports: [to]
+    - source: broughton-mrr
+      locator: vol. II, 75 B.C., pp. 96–99
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Consuls … L. Octavius On. f. C. n. … Proconsul in Cilicia (see 78-76,
+        Promagistrates). In 75 may be placed his advance across the Taurus and reduction
+        of the Isaurians on the northern slopes
+      supports: [to]
+    - source: strabo
+      locator: 12.6.2
+      quote: >-
+        Publius Servilius, surnamed Isauricus, with whom I was acquainted; he subjected
+        these places to the Romans and also destroyed most of the strongholds of the
+        pirates that were situated on the sea.
+      supports: []
+    - source: florus
+      locator: '1.41'
+      quote: >-
+        he overthrew their strongest cities, full of spoil collected over a long period,
+        Phaselis , Olympus and the city of the Isauri
+      supports: []
+    - source: strabo
+      locator: 12.6.2
+      quote: >-
+        To Lycaonia belongs also Isaurice , near the Taurus itself, which has the two
+        Isauras, villages bearing the same name, one of which is called Old Isaura
+      supports: [where]
+    - source: pleiades
+      locator: places/648652
+      url: https://pleiades.stoa.org/places/648652/json
+      quote: >-
+        An ancient settlement, modern Bozkır in Turkey.
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Servilius was consul in 79 and went out after it. Eutropius gives the war three
+    years. Broughton places the reduction of the Isaurians in 75; the end is given as
+    75-74. Appian (Mithr. 93) says he accomplished nothing worth mention against the
+    pirates, and Florus (1.41) that they took to the sea again once he had gone.
+
+- id: bithynia-bequeathed-to-rome
+  kind: annexation
+  names:
+    - { text: Bithynia left to Rome, lang: en, preferred: true }
+  summary: >-
+    Nicomedes, king of Bithynia, died and left his kingdom to the Roman people, and it
+    was made a province.
+  from: 74 BCE
+  parties:
+    - people: [nicomedes-iv]
+      polity: bithynia-regnum
+      role: agent
+      sources:
+        - source: eutropius
+          locator: '6.6'
+          quote: >-
+            Nicomedes , king of Bithynia , died, appointing by his will the Roman people
+            his heir.
+          supports: [people, polity, role]
+    - polity: rome
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '93'
+          quote: >-
+            King Nicomedes of Bithynia made the Roman nation his heir and his kingdom
+            was transformed into a province.
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in the consulate of Lucius Licinius Lucullus and Marcus Aurelius Cotta .
+        Nicomedes , king of Bithynia , died
+      supports: [from]
+    - source: appian
+      locator: BC 1.111
+      quote: >-
+        Bithynia was left to them by Nicomedes , and Cyrene by Ptolemy Apion
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Eutropius puts the death in the consulship of Lucullus and Cotta, 74. Broughton
+    allows that it may have fallen at the end of 75. ToposText's year over Livy Per. 93
+    is the site's heading.
+
+- id: cyrene-made-a-province
+  kind: annexation
+  names:
+    - { text: Cyrene made a province, lang: en, preferred: true }
+  summary: >-
+    Rome sent a quaestor, P. Lentulus Marcellinus, to Cyrene, left to it years before by
+    King Apion's will, and ran it as a province.
+  from: { earliest: 75 BCE, latest: 74 BCE }
+  where:
+    place: cyrene
+    confidence: probable
+  parties:
+    - people: [p-lentulus-marcellinus]
+      polity: rome
+      role: agent
+      sources:
+        - source: sallust-hist
+          locator: '2.43'
+          quote: >-
+            P. Lentulus Marcellinus was sent out as quaestor to the new province of
+            Cyrene .
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: sallust-hist
+      locator: '2.42'
+      quote: >-
+        Then L. Octavius and C. Cotta became consuls
+      supports: [from]
+    - source: sallust-hist
+      locator: '2.43'
+      quote: >-
+        P. Lentulus Marcellinus was sent out as quaestor to the new province of Cyrene .
+        This province had been given to us by the will of the deceased king Apion
+      supports: [from, where]
+    - source: appian
+      locator: BC 1.111
+      quote: >-
+        The following year, which was in the 176th Olympiad , two countries were
+        acquired by the Romans by bequest. Bithynia was left to them by Nicomedes , and
+        Cyrene by Ptolemy Apion
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 75 B.C., p. 97
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Sent to Cyrene (Sall. Hist. 2.43M, in 75, Maurenbrecher, or 74, Münzer, RE)
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 308
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        as far back as 96
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Sallust's fragment follows, in Maurenbrecher's order, the one naming the consuls of
+    75. Appian puts the bequests of Bithynia and Cyrene together in one year of the
+    176th Olympiad, and Eutropius (6.11) tells of Apion's will much later, during the
+    Cretan war. The year is given as 75-74.
+
+- id: battle-of-chalcedon
+  kind: battle
+  names:
+    - { text: Battle of Chalcedon, lang: en, preferred: true }
+  summary: >-
+    Mithridates invaded Bithynia, beat the consul Cotta by land and sea at Chalcedon,
+    took or burned his fleet and shut him up in the city.
+  from: { earliest: 74 BCE, latest: 73 BCE }
+  after: [bithynia-bequeathed-to-rome]
+  partOf: [third-mithridatic-war]
+  where:
+    at: [29.023, 40.998]
+    confidence: certain
+    note: >-
+      Chalcedon, at Pleiades' point.
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 71
+          quote: >-
+            Mithridates made good use of his success. He moved his ships up to the
+            harbor the same day, broke the brazen chain that closed the entrance, burned
+            four of the enemy's ships, and towed the remaining sixty away.
+          supports: [people, role, outcome]
+        - source: memnon
+          locator: '27'
+          quote: >-
+            the generals of the two sides were Mithridates and Cotta
+          supports: [people, role]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            by Mithridates , king of Pontus
+          supports: [people, polity]
+    - people: [m-cotta]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 8.2
+          quote: >-
+            But he was defeated by sea and land, lost sixty vessels, crews and all, and
+            four thousand foot-soldiers, while he himself was shut up in Chalcedon and
+            besieged there
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '93'
+          quote: >-
+            how consul Marcus Aurelius Cotta was defeated by the king at Calchedon
+          supports: [people, polity, outcome]
+  prominence: 3
+  sources:
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in the consulate of Lucius Licinius Lucullus and Marcus Aurelius Cotta .
+        Nicomedes , king of Bithynia , died, appointing by his will the Roman people his
+        heir. Mithridates , breaking the peace, again proceeded to invade Bithynia and
+        Asia .
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 302
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        invading Bithynia at the opening of the campaigning season in the spring of 73
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 324
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In the spring of 73 he formally opened the war … he burst upon Bithynia after a
+        rapid march.
+      supports: [from]
+    - source: pleiades
+      locator: places/520988
+      url: https://pleiades.stoa.org/places/520988/json
+      quote: >-
+        Chalcedon was an ancient maritime city of Bithynia.
+      supports: [where]
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in a battle near Chalcedon
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The year follows the war's disputed start. Losses differ: Appian (Mithr. 71) has
+    about 3,000 Romans lost, with Lucius Manlius, a senator, and sixty-four ships burned
+    or towed off; Plutarch 4,000 foot and sixty ships; Memnon (27) 8,000 killed and
+    4,500 taken at sea and 5,300 killed on land. Cotta's naval prefect Nudus commanded
+    on land in Appian.
+
+- id: siege-of-cyzicus
+  kind: siege
+  names:
+    - { text: Siege of Cyzicus, lang: en, preferred: true }
+  summary: >-
+    Mithridates besieged Cyzicus. Lucullus cut off his supplies, hunger and plague
+    wasted the king's army, and it was cut up as it fled.
+  from: { earliest: 74 BCE, latest: 73 BCE }
+  to: { earliest: 73 BCE, latest: 72 BCE }
+  after: [battle-of-chalcedon]
+  partOf: [third-mithridatic-war]
+  where:
+    place: cyzicus
+    confidence: certain
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 76
+          quote: >-
+            Mithridates began to think of flight. He fled by night, going himself with
+            his fleet to Parium , and his army by land to Lampsacus .
+          supports: [people, role, outcome]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            by Mithridates , king of Pontus
+          supports: [people, polity]
+    - people: [lucullus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cicero-leg-man
+          locator: '20'
+          quote: >-
+            the city of Cyzicus , was besieged by the king in person, with an enormous
+            army, and that the siege had been pressed most vigorously, when Lucius
+            Lucullus, by his valour, and perseverance, and wisdom, relieved it
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '95'
+          quote: >-
+            proconsul Lucius Lucullus destroyed the army of Mithridates with starvation
+            and swords
+          supports: [people, polity, outcome]
+  prominence: 2
+  sources:
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in the consulate of Lucius Licinius Lucullus and Marcus Aurelius Cotta .
+        Nicomedes , king of Bithynia , died, appointing by his will the Roman people his
+        heir. Mithridates , breaking the peace, again proceeded to invade Bithynia and
+        Asia .
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 302
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        invading Bithynia at the opening of the campaigning season in the spring of 73
+      supports: [from]
+    - source: appian
+      locator: Mithr. 76
+      quote: >-
+        When winter came Mithridates was deprived of his supplies by sea … so that his
+        whole army suffered from hunger, and many of them died.
+      supports: []
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in a single winter and summer, almost a hundred thousand men on the king's side
+        were cut off by Lucullus .
+      supports: []
+    - source: kallet-marx-1995
+      locator: p. 303
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        In the winter of 73-72 the besiegers became the besieged, and Mithridates
+        attempted to move off but was heavily defeated on land and sea as he did so.
+      supports: [to]
+    - source: appian
+      locator: Mithr. 73
+      quote: >-
+        pressed the siege of Cyzicus with the apparatus he had prepared
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The siege ran through a winter: 73-72 for Kallet-Marx, 74-73 on the earlier
+    reckoning of the war's start. M. Marius, the general Sertorius had sent, was among
+    the king's commanders (Memnon 28). Lucullus cut up the horse and the disabled men
+    sent off to Bithynia at the Rhyndacus (Appian Mithr. 75; Plutarch 11), and the
+    retreating army at the Aesepus (Appian 76; Memnon 28). Appian has the Cyziceans' own
+    courage and Lucullus' famine save the city.
+
+- id: lucullus-sea-victories
+  kind: battle
+  names:
+    - { text: Lucullus' sea victories in the Aegean, lang: en, preferred: true }
+  summary: >-
+    Lucullus' fleet caught the king's ships off Tenedos and Lemnos; M. Marius, sent by
+    Sertorius, was captured and put to death.
+  from: { earliest: 73 BCE, latest: 72 BCE }
+  after: [siege-of-cyzicus]
+  partOf: [third-mithridatic-war]
+  where:
+    at: [26.035, 39.821]
+    confidence: probable
+    note: >-
+      Tenedos, at Pleiades' point. Another fight was on a small island near Lemnos
+      (Appian Mithr. 77).
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 77
+          quote: >-
+            At the harbor of the Achaeans Lucullus captured thirteen of the enemy's
+            ships. He overtook Varius and Alexander and Dionysius on a barren island
+            near Lemnos
+          supports: [people, role]
+        - source: eutropius
+          locator: '6.6'
+          quote: >-
+            Lucullus also vanquished his commanders in a sea-fight.
+          supports: [people, outcome]
+        - source: livy-per
+          locator: '95'
+          quote: >-
+            proconsul Lucius Lucullus destroyed the army of Mithridates
+          supports: [polity]
+    - people: [m-marius]
+      polity: pontus-regnum
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 12.5
+          quote: >-
+            among the captives there was brought in Marius , the general sent from
+            Sertorius .
+          supports: [people, role, outcome]
+        - source: appian
+          locator: Mithr. 77
+          quote: >-
+            Lucullus gave orders that Varius be put to death
+          supports: [outcome]
+        - source: appian
+          locator: Mithr. 68
+          quote: >-
+            So he made a treaty with Mithridates … and sent Marcus Varius to him as a
+            general
+          supports: [people, polity, role]
+  prominence: 4
+  sources:
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in the consulate of Lucius Licinius Lucullus and Marcus Aurelius Cotta .
+        Nicomedes , king of Bithynia , died, appointing by his will the Roman people his
+        heir. Mithridates , breaking the peace, again proceeded to invade Bithynia and
+        Asia .
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 302
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        invading Bithynia at the opening of the campaigning season in the spring of 73
+      supports: [from]
+    - source: memnon
+      locator: '29'
+      quote: >-
+        the Pontic navy had been defeated in two sea battles, which it had fought with
+        Lucullus near Tenedos and in the Aegean
+      supports: [from, where]
+    - source: cicero-mur
+      locator: '33'
+      quote: >-
+        that naval battle at Tenedos , when the enemy's fleet were hastening on with
+        rapid course and under most eager admirals towards Italy
+      supports: [where]
+    - source: pleiades
+      locator: places/550912
+      url: https://pleiades.stoa.org/places/550912/json
+      quote: >-
+        An island located in the Aegean Sea 5 km off the coast of Troas. Modern Bozcaada.
+      supports: [where]
+    - source: kallet-marx-1995
+      locator: p. 303
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        In the winter of 73-72 the besiegers became the besieged
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian calls the Sertorian general Varius, Plutarch and Memnon Marius; that he was
+    put to death is Appian. Memnon (33) has a further fight off Tenedos in which
+    Triarius destroyed the squadron returning from Crete and Spain. The year follows
+    that of Cyzicus.
+
+- id: m-lucullus-thracian-campaign
+  kind: war
+  names:
+    - { text: M. Lucullus' war in Thrace and on the Black Sea, lang: en, preferred: true }
+  summary: >-
+    M. Lucullus, governor of Macedonia, beat the Thracian Bessi and took or destroyed
+    the Greek cities on the west coast of the Black Sea.
+  from: 72 BCE
+  to: 71 BCE
+  parties:
+    - people: [m-lucullus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '97'
+          quote: >-
+            Proconsul Marcus Lucullus subdued Thrace .
+          supports: [people, polity, role, outcome]
+    - polity: bessi
+      role: defender
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '6.10'
+          quote: >-
+            was the first of the Romans that made war upon the Bessi , defeating them in
+            a great battle on Mount Haemus
+          supports: [polity, role, outcome]
+    - polity: pontic-cities
+      role: defender
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '6.10'
+          quote: >-
+            He then besieged several cities lying above Pontus , where he destroyed
+            Apollonia , Calatis, Parthenopolis , Tomi , Histros , and Burziaone
+          supports: [polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: eutropius
+      locator: '6.8'
+      quote: >-
+        in the consulate of Publius Cornelius Lentulus and Cnaeus Aufidius Orestes ,
+        there were but two wars of any importance throughout the Roman empire, the
+        Mithridatic and the Macedonian .
+      supports: [to]
+    - source: eutropius
+      locator: '6.7'
+      quote: >-
+        In the six hundred and seventy-eighth year of Rome , Marcus Licinius Lucullus …
+        obtained the province of Macedonia .
+      supports: [from]
+    - source: livy-per
+      locator: '97'
+      quote: >-
+        Proconsul Marcus Lucullus subdued Thrace . … Marcus Crassus and Gnaeus Pompey
+        were made consuls
+      supports: [from, to]
+    - source: appian
+      locator: Ill. 30
+      quote: >-
+        arrived at the river outlets where six Grecian cities lie adjacent to the Mysian
+        [Moesian] territory
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The years are those of M. Lucullus' governorship as usually given, after his
+    consulship of 73; Eutropius shows him at war under the consuls of 71, and Livy's
+    epitome before the consuls of 70. Eutropius puts his appointment in the year of Rome
+    678, two after the consuls of 74 (6.6, 676). Appian names six cities: Istrus,
+    Dionysopolis, Odessus, Mesembria, Callatis and Apollonia; from Apollonia Lucullus
+    took the great statue of Apollo (Strabo 7.6.1). Eutropius (6.10) lists others among
+    the cities destroyed: Parthenopolis, Tomi and Burziaone.
+
+- id: antonius-cretan-war
+  kind: war
+  names:
+    - { text: M. Antonius' war on the Cretans, lang: en, preferred: true }
+  summary: >-
+    M. Antonius, sent against the pirates with wide powers, attacked Crete, lost, and
+    died there.
+  from: { earliest: 74 BCE, latest: 72 BCE }
+  to: { earliest: 72 BCE, latest: 71 BCE }
+  parties:
+    - people: [m-antonius-creticus]
+      polity: rome
+      role: attacker
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '97'
+          quote: >-
+            Praetor Marcus Antonius unsuccessfully fought a war against the Cretans ,
+            which came to an end with his own dead.
+          supports: [people, polity, role, outcome]
+    - polity: creta-koinon
+      role: defender
+      outcome: won
+      sources:
+        - source: florus
+          locator: '1.42'
+          quote: >-
+            Marcus Antonius made the first attack upon the island … for the enemy cut
+            off most of his ships and hung the bodies of their prisoners from the sails
+            and tackle; and then spreading their sails the Cretans returned in triumph
+            to their harbours.
+          supports: [polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: velleius
+      locator: '2.31'
+      quote: >-
+        Seven years before, it is true, like power had been decreed to Marcus Antonius
+        as praetor.
+      supports: [from]
+    - source: velleius
+      locator: '2.31'
+      quote: >-
+        Aulus Gabinius , a tribune, proposed an enactment to the effect that Gnaeus
+        Pompeius should be sent to crush them
+      supports: []
+    - source: livy-per
+      locator: '97'
+      quote: >-
+        Praetor Marcus Antonius unsuccessfully fought a war against the Cretans , which
+        came to an end with his own dead. … Marcus Crassus and Gnaeus Pompey were made
+        consuls
+      supports: [to]
+    - source: cassius-dio
+      locator: 36.24.3
+      quote: >-
+        it was in the year of Piso and Acilius that these events took place
+      supports: []
+    - source: diodorus
+      locator: 40.1.1
+      quote: >-
+        Marcus Antonius agreed peace terms with the Cretans , which they observed for
+        some time
+      supports: []
+    - source: kallet-marx-1995
+      locator: p. 309, note
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Antonius's death in Crete, in the midst of operations, cannot be dated more
+        closely than 72-71
+      supports: [from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The start is Velleius' count of seven years before Gabinius' law of 67; it dates the
+    command against the pirates, not the landing on Crete, which Kallet-Marx puts a year
+    or two later. Livy's epitome puts his death before the consuls of 70. Diodorus
+    (40.1) has him agree peace terms with the Cretans, which Livy and Florus do not
+    tell. Florus says the island was thought to have supported Mithridates.
+
+- id: battle-of-cabira
+  kind: battle
+  names:
+    - { text: Battle of Cabira, lang: en, preferred: true }
+  summary: >-
+    Near Cabira in Pontus Lucullus routed Mithridates' army; the king fled to his
+    son-in-law Tigranes in Armenia.
+  from: { earliest: 72 BCE, latest: 71 BCE }
+  after: [siege-of-cyzicus]
+  partOf: [third-mithridatic-war]
+  where:
+    at: [37.02, 40.589]
+    confidence: probable
+    note: >-
+      Cabira, at Pleiades' point. The fighting was in the country round it.
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: eutropius
+          locator: '6.8'
+          quote: >-
+            In a second battle, near the city Cabira , where Mithridates had assembled a
+            vast army from all parts of his kingdom, thirty thousand of the king's
+            chosen troops were cut in pieces by five thousand of the Romans
+          supports: [people, polity, role, outcome]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: defender
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '6.8'
+          quote: >-
+            Mithridates was put to flight and his camp plundered.
+          supports: [people, outcome]
+        - source: plutarch
+          locator: Lucullus 15.1
+          quote: >-
+            marched against Mithridates , who had taken his stand at Cabira , and
+            intended to await the Roman onset there.
+          supports: [people, role]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            by Mithridates , king of Pontus
+          supports: [people, polity]
+  prominence: 3
+  sources:
+    - source: eutropius
+      locator: '6.8'
+      quote: >-
+        in the consulate of Publius Cornelius Lentulus and Cnaeus Aufidius Orestes ,
+        there were but two wars of any importance throughout the Roman empire, the
+        Mithridatic and the Macedonian .
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 336
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        With the King’s flight from Pontus in the summer of 71 all opposition to the
+        Romans, except in isolated places, collapsed at once.
+      supports: [from]
+    - source: appian
+      locator: Mithr. 81
+      quote: >-
+        When Mithridates heard the disorderly rush he dashed out of his tent among them
+        and attempted to say something, but nobody would listen to him.
+      supports: []
+    - source: appian
+      locator: Mithr. 79
+      quote: >-
+        Lucullus now passed over the mountains without difficulty and came down to Cabira
+      supports: [where]
+    - source: pleiades
+      locator: places/857177
+      url: https://pleiades.stoa.org/places/857177/json
+      quote: >-
+        An ancient place, cited: BAtlas 87 B4
+        Kabeira/Neocaesarea/Diospolis/Sebaste/Hadriane
+      supports: [where]
+    - source: broughton-mrr
+      locator: vol. II, 74 B.C., additional note, p. 106
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        72. Defeat of Mithridates at Cabira.
+      supports: [from]
+    - source: eutropius
+      locator: '6.8'
+      quote: >-
+        Mithridates was, however, received after his flight by Tigranes , the king of
+        Armenia
+      supports: []
+    - source: appian
+      locator: Mithr. 78
+      quote: >-
+        his son-in-law, Tigranes the Armenian
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The sources differ on how the army broke. Appian (80-81) has a fight over the Roman
+    supply train, then a panic when the king and his friends began to leave; Plutarch
+    (17) the same in outline; Memnon (29) a rout of two generals; Eutropius a set
+    battle. Livy's epitome (97) puts Lucullus' success in Pontus before the consuls of
+    70. Mithridates escaped while the pursuers stopped to plunder a mule laden with gold
+    (Appian 82; Plutarch 17; Memnon 30). The year follows the war's disputed start: 72
+    for Broughton, 71 for Magie.
+
+- id: deaths-of-mithridates-household
+  kind: death
+  names:
+    - { text: Deaths of Mithridates' sisters and wives, lang: en, preferred: true }
+  summary: >-
+    Fleeing into Armenia, Mithridates sent a eunuch to put his sisters, wives and
+    concubines to death.
+  from: { earliest: 72 BCE, latest: 71 BCE }
+  after: [battle-of-cabira]
+  partOf: [third-mithridatic-war]
+  where:
+    at: [38.398, 40.919]
+    confidence: probable
+    note: >-
+      Pharnacia, at Pleiades' point, where Plutarch places the sisters and wives.
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 82
+          quote: >-
+            Mithridates , in utter despair of his kingdom, sent the eunuch Bacchus to
+            his palace to put his sisters, wives, and concubines to death as he could.
+          supports: [people, role]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            by Mithridates , king of Pontus
+          supports: [people, polity]
+  prominence: 4
+  sources:
+    - source: eutropius
+      locator: '6.8'
+      quote: >-
+        in the consulate of Publius Cornelius Lentulus and Cnaeus Aufidius Orestes ,
+        there were but two wars of any importance throughout the Roman empire, the
+        Mithridatic and the Macedonian .
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 336
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        With the King’s flight from Pontus in the summer of 71 all opposition to the
+        Romans, except in isolated places, collapsed at once.
+      supports: [from]
+    - source: memnon
+      locator: '30'
+      quote: >-
+        After he had suffered this manifest disaster, Mithridates ordered that the
+        princesses of the royal house should be killed
+      supports: []
+    - source: plutarch
+      locator: Lucullus 18.2
+      quote: >-
+        the sisters and wives of the king who were thought to be at farthest remove from
+        danger and quietly hidden away in Pharnacia , perished pitifully
+      supports: [where]
+    - source: pleiades
+      locator: places/857185
+      url: https://pleiades.stoa.org/places/857185/json
+      quote: >-
+        An ancient place, cited: BAtlas 87 D4 Kerasous/Pharnakeia
+      supports: [where]
+    - source: broughton-mrr
+      locator: vol. II, 74 B.C., additional note, p. 106
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        72. Defeat of Mithridates at Cabira.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Plutarch (18) names two sisters, Roxana and Statira, and two wives, Berenice of
+    Chios and Monime of Miletus, and calls the eunuch Bacchides. Some killed themselves
+    and others were killed. Another sister, Nyssa, was captured and lived.
+
+- id: siege-of-heraclea-pontica
+  kind: siege
+  names:
+    - { text: Siege and sack of Heraclea, lang: en, preferred: true }
+  summary: >-
+    After a siege of two years Heraclea on the Black Sea was betrayed; Roman troops
+    killed citizens, plundered the city and set it on fire.
+  from: { earliest: 73 BCE, latest: 72 BCE }
+  to: { earliest: 71 BCE, latest: 70 BCE }
+  after: [siege-of-cyzicus]
+  partOf: [third-mithridatic-war]
+  where:
+    place: heraclea-pontica
+    confidence: certain
+  parties:
+    - people: [m-cotta]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: memnon
+          locator: '32'
+          quote: >-
+            Cotta marched with the Roman army against Heracleia
+          supports: [people, polity, role]
+        - source: memnon
+          locator: '39'
+          quote: >-
+            he had captured Heracleia.
+          supports: [people, outcome]
+    - people: [c-triarius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: memnon
+          locator: '35'
+          quote: >-
+            Damopheles then opened the gates, and Triarius and the Roman army poured
+            into the city
+          supports: [people, polity, role, outcome]
+    - polity: pontus-regnum
+      role: defender
+      outcome: lost
+      sources:
+        - source: memnon
+          locator: '29'
+          quote: >-
+            established a garrison of 4,000 men, with Connacorex as commander of the
+            garrison
+          supports: [role]
+        - source: appian
+          locator: Mithr. 82
+          quote: >-
+            captured Amastris , Heraclea , and some others
+          supports: [outcome]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            by Mithridates , king of Pontus
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in the consulate of Lucius Licinius Lucullus and Marcus Aurelius Cotta .
+        Nicomedes , king of Bithynia , died, appointing by his will the Roman people his
+        heir. Mithridates , breaking the peace, again proceeded to invade Bithynia and
+        Asia .
+      supports: [from]
+    - source: memnon
+      locator: '29'
+      quote: >-
+        they decided that Lucullus should march with most of the army through the inland
+        districts into Cappadocia , in order to attack Mithridates and his entire
+        kingdom; that Cotta should attack Heracleia
+      supports: [from, where]
+    - source: memnon
+      locator: '35'
+      quote: >-
+        The city had withstood the siege for two years before it was captured.
+      supports: [to]
+    - source: kallet-marx-1995
+      locator: p. 303
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        By the end of 70 the last Pontic strongholds at Amisus, Sinope, Amasea, and
+        Heraclea fell
+      supports: [to]
+    - source: memnon
+      locator: '35'
+      quote: >-
+        Some of them surrendered, and others were killed. Their valuables and their
+        other possessions were looted
+      supports: []
+    - source: kallet-marx-1995
+      locator: p. 303
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        In the winter of 73-72 the besiegers became the besieged
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Nearly all of this is Memnon, a historian of Heraclea. Appian (Mithr. 82) says only
+    that Lucullus' fleet captured it. The garrison commander Connacorex sold the city to
+    Triarius and sailed away. Cotta then treated the prisoners with cruelty, stripped
+    the temples and burned much of the city; back in Rome he was put out of the senate
+    for it, and the Heracleians were given back their land and freedom from slavery
+    (Memnon 39).
+
+- id: siege-of-amisus
+  kind: siege
+  names:
+    - { text: Siege of Amisus, lang: en, preferred: true }
+  summary: >-
+    Lucullus took Amisus by assault. Citizens were killed and the city was burned and
+    plundered; he then restored it and gave it its freedom.
+  from: { earliest: 73 BCE, latest: 72 BCE }
+  to: { earliest: 72 BCE, latest: 70 BCE }
+  after: [siege-of-cyzicus]
+  partOf: [third-mithridatic-war]
+  where:
+    place: amisus
+    confidence: certain
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 78
+          quote: >-
+            Lucullus laid siege to Amisus and also to Eupatoria
+          supports: [people, role]
+        - source: plutarch
+          locator: Lucullus 19.2
+          quote: >-
+            Lucullus , who made a sudden attack at just that time of day when
+            Callimachus was accustomed to draw his soldiers off
+          supports: [people, role, outcome]
+        - source: eutropius
+          locator: '6.8'
+          quote: >-
+            He took Sinope and Amisus , two most eminent cities of Pontus .
+          supports: [people, polity, outcome]
+    - polity: pontus-regnum
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Mithr. 78
+          quote: >-
+            Mithridates sent them plenty of supplies and arms and soldiers from Cabira
+          supports: [polity, role]
+        - source: eutropius
+          locator: '6.8'
+          quote: >-
+            He took Sinope and Amisus , two most eminent cities of Pontus .
+          supports: [outcome]
+    - people: [l-murena-cos-62]
+      polity: rome
+      role: attacker
+      sources:
+        - source: plutarch
+          locator: Lucullus 15.1
+          quote: >-
+            he left Murena in charge of the siege
+          supports: [people, polity, role]
+  prominence: 4
+  sources:
+    - source: eutropius
+      locator: '6.6'
+      quote: >-
+        in the consulate of Lucius Licinius Lucullus and Marcus Aurelius Cotta .
+        Nicomedes , king of Bithynia , died, appointing by his will the Roman people his
+        heir. Mithridates , breaking the peace, again proceeded to invade Bithynia and
+        Asia .
+      supports: [from]
+    - source: appian
+      locator: Mithr. 78
+      quote: >-
+        Lucullus laid siege to Amisus
+      supports: [from, where]
+    - source: kallet-marx-1995
+      locator: p. 303
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        By the end of 70 the last Pontic strongholds at Amisus, Sinope, Amasea, and
+        Heraclea fell
+      supports: [to]
+    - source: memnon
+      locator: '30'
+      quote: >-
+        Many of the citizens of Amisus were slaughtered immediately, but then Lucullus
+        put an end to the killing. He restored the city and its territory to the
+        remaining citizens
+      supports: []
+    - source: appian
+      locator: Mithr. 83
+      quote: >-
+        he gave the city its freedom and recalled the citizens with all haste.
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 74 B.C., additional note, p. 106
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        73—72. Siege of Amisus.
+      supports: [to]
+    - source: kallet-marx-1995
+      locator: p. 303
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        In the winter of 73-72 the besiegers became the besieged
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    The siege began before Cabira and ended after it; its years follow from the war's
+    disputed start. Plutarch (19) has the Pontic commander Callimachus set the city on
+    fire as he left and Lucullus' soldiers, out of control, destroy most of the houses
+    in plundering it; Lucullus rebuilt much. Memnon (30) has many citizens killed before
+    he stopped it.
+
+- id: capture-of-sinope
+  kind: siege
+  names:
+    - { text: Capture of Sinope, lang: en, preferred: true }
+  summary: >-
+    Lucullus took Sinope, Mithridates' chief city, after its garrison looted and burned
+    it and sailed away; he made it a free city.
+  from: { earliest: 71 BCE, latest: 70 BCE }
+  after: [battle-of-cabira]
+  partOf: [third-mithridatic-war]
+  where:
+    place: sinope
+    confidence: certain
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Lucullus 23.3
+          quote: >-
+            Lucullus saw what was going on, made his way into the city, and slew eight
+            thousand of the Cilicians who were still there.
+          supports: [people, role, outcome]
+        - source: eutropius
+          locator: '6.8'
+          quote: >-
+            He took Sinope and Amisus , two most eminent cities of Pontus .
+          supports: [people, polity, outcome]
+    - polity: pontus-regnum
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 23.2
+          quote: >-
+            laid siege to Sinope , or rather, to the Cilicians who were occupying that
+            city for the king.
+          supports: [polity, role]
+        - source: eutropius
+          locator: '6.8'
+          quote: >-
+            He took Sinope and Amisus , two most eminent cities of Pontus .
+          supports: [outcome]
+    - people: [machares]
+      polity: bosporus
+      role: recipient
+      sources:
+        - source: appian
+          locator: Mithr. 83
+          quote: >-
+            He entered into friendly relations with Machares , the son of Mithridates
+            and ruler of the Bosporus , who sent him a crown of gold.
+          supports: [people, polity, role]
+      note: >-
+        Mithridates' son, who went over to Rome during the siege.
+  prominence: 4
+  sources:
+    - source: kallet-marx-1995
+      locator: p. 303
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        By the end of 70 the last Pontic strongholds at Amisus, Sinope, Amasea, and
+        Heraclea fell
+      supports: [from]
+    - source: appian
+      locator: Mithr. 83
+      quote: >-
+        Lucullus at once made it a free city
+      supports: []
+    - source: memnon
+      locator: '37'
+      quote: >-
+        there was a considerable slaughter [of the citizens]; but Lucullus took pity on
+        them, and put an end to the killing.
+      supports: []
+    - source: plutarch
+      locator: Lucullus 23.2
+      quote: >-
+        These slew many of the Sinopians , fired the city, and set out to fly by night.
+      supports: []
+    - source: strabo
+      locator: 12.3.11
+      quote: >-
+        still it was twice captured, first by Pharnaces , who unexpectedly attacked it
+        all of a sudden, and later by Lucullus
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Who did the killing differs: Plutarch has the Cilician garrison kill many
+    townspeople and Lucullus kill 8,000 of the Cilicians; Memnon has the garrison murder
+    citizens during the siege and the Roman soldiers kill many on entering; Appian says
+    the inhabitants sailed away. Amaseia held out a little longer (Memnon 37).
+
+- id: lucullus-relief-of-asia
+  kind: decree
+  names:
+    - { text: Lucullus' debt relief in Asia, lang: en, preferred: true }
+  summary: >-
+    Lucullus capped interest and repayments for the cities of Asia, crushed by debts
+    grown from Sulla's levy.
+  from: { earliest: 71 BCE, latest: 70 BCE }
+  after: [battle-of-cabira]
+  where:
+    place: ephesus
+    confidence: probable
+    note: >-
+      Plutarch has him stay at Ephesus after setting Asia in order; no passage says
+      where the orders were issued.
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: agent
+      sources:
+        - source: plutarch
+          locator: Lucullus 20.3
+          quote: >-
+            he ordered that the monthly rate of interest should be reckoned at one per
+            cent., and no more; in the second place, he cut off all interest that
+            exceeded the principal; third, and most important of all, he ordained that
+            the lender should receive not more than the fourth part of his debtor's
+            income
+          supports: [people, role]
+        - source: livy-per
+          locator: '94'
+          quote: >-
+            Consul Lucius [Licinius] Lucullus successfully fought equestrian battles
+            against Mithridates
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: plutarch
+      locator: Lucullus 23.1
+      quote: >-
+        during his stay at Ephesus gratified the cities with processions and triumphal
+        festivals
+      supports: [where]
+    - source: plutarch
+      locator: Lucullus 20.5
+      quote: >-
+        These men, accordingly, considered themselves outraged, and raised a clamour
+        against Lucullus at Rome .
+      supports: []
+    - source: appian
+      locator: Mithr. 83
+      quote: >-
+        When the instalment of tribute imposed by Sulla became due he levied upon
+        one-fourth of the harvest, and imposed a house-tax and a slave-tax.
+      supports: []
+    - source: kallet-marx-1995
+      locator: p. 312
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        from as far back as 71-70, when he took measures for debt relief in Asia
+      supports: [from]
+    - source: plutarch
+      locator: Lucullus 20.4
+      quote: >-
+        This public debt had its origin in the twenty thousand talents which Sulla had
+        laid upon Asia as a contribution
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Plutarch says the debts were paid within four years. He puts the measures in the
+    pause after Cabira and before the war on Tigranes. Appian (Mithr. 83) tells only of
+    the taxes Lucullus raised to pay what Sulla had imposed. Those who had lent the
+    money complained at Rome.
+
+- id: embassy-to-tigranes
+  kind: embassy
+  names:
+    - { text: Demand to Tigranes for Mithridates, lang: en, preferred: true }
+  summary: >-
+    Lucullus sent Ap. Claudius to demand Mithridates from Tigranes of Armenia, on pain
+    of war. Tigranes refused.
+  from: { earliest: 71 BCE, latest: 70 BCE }
+  after: [battle-of-cabira]
+  partOf: [third-mithridatic-war]
+  where:
+    place: antiochia
+    confidence: probable
+    note: >-
+      Plutarch has Appius go to Antioch and wait there for the king.
+  parties:
+    - people: [appius-claudius-cos-54]
+      polity: rome
+      role: envoy
+      sources:
+        - source: plutarch
+          locator: Lucullus 21.5
+          quote: >-
+            told the king plainly that he was come to take back Mithridates , as an
+            ornament due to the triumph of Lucullus , or else to declare war against
+            Tigranes .
+          supports: [people, role]
+        - source: memnon
+          locator: '31'
+          quote: >-
+            Lucullus sent Appius Claudius as an ambassador to Tigranes, to demand the
+            surrender of Mithridates
+          supports: [people, polity, role]
+    - people: [tigranes-ii]
+      polity: armenia
+      role: recipient
+      sources:
+        - source: plutarch
+          locator: Lucullus 21.7
+          quote: >-
+            he replied to Appius that he would not surrender Mithridates , and that if
+            the Romans began war, he would defend himself.
+          supports: [people, role]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            Tigranes , the son of Tigranes , king of Armenia
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: eutropius
+      locator: '6.8'
+      quote: >-
+        in the consulate of Publius Cornelius Lentulus and Cnaeus Aufidius Orestes ,
+        there were but two wars of any importance throughout the Roman empire, the
+        Mithridatic and the Macedonian .
+      supports: [from]
+    - source: memnon
+      locator: '38'
+      quote: >-
+        Mithridates had stayed in the region of Armenia for a year and eight months
+      supports: []
+    - source: magie-1950
+      locator: vol. I, p. 336
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        With the King’s flight from Pontus in the summer of 71 all opposition to the
+        Romans, except in isolated places, collapsed at once.
+      supports: [from]
+    - source: plutarch
+      locator: Lucullus 21.1
+      quote: >-
+        crossed the Euphrates and came to Antioch by Daphne .
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    The envoy left after Cabira (Plutarch 19; Memnon 31), and the refusal led to
+    Lucullus' invasion of Armenia in 69. The man Plutarch calls Appius Clodius was
+    brother to Lucullus' wife.
+
+- id: battle-of-tigranocerta
+  kind: battle
+  names:
+    - { text: Battle of Tigranocerta, lang: en, preferred: true }
+  summary: >-
+    Lucullus, far outnumbered, routed Tigranes as the king came to relieve his new city,
+    which the Romans then took and plundered.
+  from: { year: 69 BCE, month: 10, day: 6, calendar: roman-republican }
+  after: [embassy-to-tigranes]
+  partOf: [third-mithridatic-war]
+  where:
+    place: tigranocerta
+    confidence: probable
+    note: >-
+      The battle was fought by a river in the plain before the city. The city's own site
+      is disputed.
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: eutropius
+          locator: '6.9'
+          quote: >-
+            Tigranocerta , the most noble city of Armenia , he succeeded in taking; the
+            king himself, who advanced against him … he so completely defeated with a
+            force of only eighteen thousand, that he annihilated a great part of the
+            Armenians .
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 36.1.1
+          quote: >-
+            Lucius Lucullus at this time had defeated in battle the lords of Asia ,
+            Mithridates and Tigranes the Armenian
+          supports: [people, outcome]
+        - source: livy-per
+          locator: '98'
+          quote: >-
+            In several battles in Armenia , Lucius Lucullus routed Mithridates ,
+            Tigranes and their giant armies.
+          supports: [polity, outcome]
+    - people: [tigranes-ii]
+      polity: armenia
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 28.5
+          quote: >-
+            Tigranes rode away at the very outset with a few attendants, and took to
+            flight.
+          supports: [people, outcome]
+        - source: appian
+          locator: Mithr. 85
+          quote: >-
+            With the rest of his army Tigranes marched against Lucullus .
+          supports: [people, role]
+        - source: plutarch
+          locator: Lucullus 27.4
+          quote: >-
+            Now, the Barbarian army lay to the east of the river.
+          supports: []
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            Tigranes , the son of Tigranes , king of Armenia
+          supports: [polity]
+    - polity: atropatene
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 27.6
+          quote: >-
+            assigning the left wing to the king of the Adiabeni , the right to the king
+            of the Medes .
+          supports: [polity, role]
+        - source: plutarch
+          locator: Lucullus 28.5
+          quote: >-
+            all those tens of thousands were defeated
+          supports: [outcome]
+    - people: [l-murena-cos-62]
+      polity: rome
+      role: attacker
+      sources:
+        - source: plutarch
+          locator: Lucullus 27.2
+          quote: >-
+            Murena , with six thousand footmen, he left behind in charge of the siege
+          supports: [people, polity, role]
+  prominence: 2
+  sources:
+    - source: plutarch
+      locator: Lucullus 27.6
+      quote: >-
+        Now the day was the sixth of October.
+      supports: [from]
+    - source: cassius-dio
+      locator: 36.1.1
+      quote: >-
+        When the consuls drew lots, Hortensius obtained the war against the Cretans …
+        Lucius Lucullus at this time had defeated in battle the lords of Asia ,
+        Mithridates and Tigranes the Armenian , and after forcing them to avoid battle
+        was besieging Tigranocerta .
+      supports: [from]
+    - source: appian
+      locator: Mithr. 86
+      quote: >-
+        In this way was Tigranocerta taken, and the immense wealth, appertaining to a
+        newly built and nobly peopled city, plundered.
+      supports: []
+    - source: plutarch
+      locator: Lucullus 26.1
+      quote: >-
+        proceeded to Tigranocerta , which city he invested and began to besiege.
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Mithridates was not there (Plutarch 29; Appian 85 has him advise against fighting).
+    The numbers are very unsure: Appian gives Tigranes about 300,000, Memnon 80,000,
+    Eutropius 700,000; Plutarch's 100,000 dead against five Romans is not credible. The
+    city fell afterwards, let in by Greek mercenaries (Appian 86; Plutarch 29 says the
+    Greeks in it), by the deported Cilicians (Dio 36.2.3) or by the king's own generals
+    (Memnon 38). Adiabenians, Gordyenians, Arabs, Albanians and Iberians also marched
+    with Tigranes, by Plutarch (26).
+
+- id: antiochus-xiii-restored
+  kind: decree
+  names:
+    - { text: Antiochus XIII takes Syria, lang: en, preferred: true }
+  summary: >-
+    With Tigranes beaten, Antiochus XIII, of the old Seleucid house, took up the rule of
+    Syria with Lucullus' consent.
+  from: 69 BCE
+  after: [battle-of-tigranocerta]
+  parties:
+    - people: [antiochus-xiii]
+      polity: seleucid
+      role: recipient
+      sources:
+        - source: appian
+          locator: Syr. 49
+          quote: >-
+            Antiochus , the son of Antiochus Pius , entered Syria clandestinely and
+            assumed the government with the consent of the people.
+          supports: [people, polity, role]
+    - people: [lucullus]
+      polity: rome
+      role: agent
+      sources:
+        - source: justin
+          locator: '40.2'
+          quote: >-
+            After Tigranes was conquered by Lucullus , Antiochus , the son of Cyzicenus
+            , was made king of Syria by his authority.
+          supports: [people, role]
+        - source: livy-per
+          locator: '98'
+          quote: >-
+            In several battles in Armenia , Lucius Lucullus routed Mithridates ,
+            Tigranes and their giant armies.
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: 36.1.1
+      quote: >-
+        When the consuls drew lots, Hortensius obtained the war against the Cretans …
+        Lucius Lucullus at this time had defeated in battle the lords of Asia ,
+        Mithridates and Tigranes the Armenian , and after forcing them to avoid battle
+        was besieging Tigranocerta .
+      supports: [from]
+    - source: justin
+      locator: '40.2'
+      quote: >-
+        After Tigranes was conquered by Lucullus , Antiochus , the son of Cyzicenus ,
+        was made king of Syria by his authority.
+      supports: [from]
+    - source: appian
+      locator: Syr. 49
+      quote: >-
+        Nor did Lucullus , who first made war on Tigranes and wrested his newly acquired
+        territory from him, object to Antiochus exercising his ancestral authority.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Accounts differ on Lucullus' part: Appian says Antiochus came in secretly and
+    Lucullus did not object, Justin that Lucullus made him king. Appian calls him son of
+    Antiochus Pius, Justin son of Cyzicenus. Pompey removed him.
+
+- id: metellus-conquest-of-crete
+  kind: war
+  names:
+    - { text: Metellus' conquest of Crete, lang: en, preferred: true }
+  summary: >-
+    Q. Metellus conquered Crete in three years of war, quarrelling with Pompey, whom
+    besieged Cretans asked to take their surrender.
+  from: 69 BCE
+  to: { earliest: 67 BCE, latest: 66 BCE }
+  where:
+    place: cydonia
+    confidence: certain
+    note: >-
+      Cydonia, which Livy's epitome has him besiege; the war ran across the island.
+  parties:
+    - people: [metellus-creticus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.34.1
+          quote: >-
+            the island of Crete was brought under the sovereignty of the Roman people by
+            Quintus Metellus
+          supports: [people, polity, role, outcome]
+    - people: [lasthenes, panares]
+      polity: creta-koinon
+      role: defender
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: 2.34.1
+          quote: >-
+            this island, under the leadership of Panares and Lasthenes who had collected
+            a force of twenty-four thousand men
+          supports: [people, polity, role]
+        - source: velleius
+          locator: 2.34.1
+          quote: >-
+            the island of Crete was brought under the sovereignty of the Roman people
+          supports: [outcome]
+    - people: [l-octavius-pirates]
+      polity: rome
+      role: envoy
+      sources:
+        - source: plutarch
+          locator: Pompey 29.2
+          quote: >-
+            sent them one of his own officers as general, namely, Lucius Octavius
+          supports: [people, polity]
+        - source: cassius-dio
+          locator: 36.18.1
+          quote: >-
+            Octavius , who was there, had no troops and so kept quiet; in fact he had
+            not been sent to do any fighting, but to take over the cities.
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 36.1.1
+      quote: >-
+        When the consuls drew lots, Hortensius obtained the war against the Cretans . …
+        Metellus accordingly set out for Crete
+      supports: [from]
+    - source: cassius-dio
+      locator: 36.4.1
+      quote: >-
+        in the year of Quintus Marcius
+      supports: []
+    - source: cassius-dio
+      locator: 36.19.3
+      quote: >-
+        In this way the Cretans , who had been free through all preceding ages and had
+        never had a foreign master, became enslaved
+      supports: []
+    - source: livy-per
+      locator: '100'
+      quote: >-
+        Having subdued the Cretans , Quintus Metellus gave laws to their island, which
+        had until then been independent.
+      supports: [to]
+    - source: livy-per
+      locator: '98'
+      quote: >-
+        Proconsul Quintus Metellus took over the war against the Cretans and besieged
+        the city of Cydonia .
+      supports: [where]
+    - source: eutropius
+      locator: '6.11'
+      quote: >-
+        secured the whole province, by a succession of great battles, within three years
+      supports: [to]
+    - source: livy-per
+      locator: '100'
+      quote: >-
+        tribune Gaius Manilius passed a law that transferred the [Third] Mithridatic War
+        to Pompey
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Metellus was consul with Hortensius in 69, when the war fell to him; Broughton has
+    him in Crete from 68. Three years of war reach 67; Livy's epitome tells the
+    law-giving in the book that opens with Manilius' law of 66. Pompey claimed the
+    island under his pirate command and sent L. Octavius, who ended by fighting beside
+    the besieged; Metellus went on regardless (Plutarch 29; Dio 36.18-19). Florus (1.42)
+    says most prisoners died by their own hands, others offering surrender to Pompey.
+
+- id: battle-of-arsanias
+  kind: battle
+  names:
+    - { text: Battle of the Arsanias, lang: en, preferred: true }
+  summary: >-
+    Marching on Artaxata, the Armenian capital, Lucullus beat Tigranes and Mithridates
+    at the river Arsanias, but his army would go no further.
+  from: 68 BCE
+  after: [battle-of-tigranocerta]
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Lucullus 31.5
+          quote: >-
+            Lucullus sacrificed to the gods, in full assurance that the victory was
+            already his, and then crossed the river with twelve cohorts in the van
+          supports: [people, role]
+        - source: plutarch
+          locator: Lucullus 32.1
+          quote: >-
+            Elated and emboldened by this victory, Lucullus purposed to advance further
+            into the interior
+          supports: [people, outcome]
+        - source: cassius-dio
+          locator: 36.3.3
+          quote: >-
+            Lucullus this year subdued many parts of Armenia
+          supports: []
+        - source: livy-per
+          locator: '98'
+          quote: >-
+            In several battles in Armenia , Lucius Lucullus routed Mithridates ,
+            Tigranes and their giant armies.
+          supports: [polity, outcome]
+    - people: [tigranes-ii]
+      polity: armenia
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 31.4
+          quote: >-
+            Tigranes could not suffer it quietly, but put himself at the head of his
+            forces, and on the fourth day encamped over against the Romans, keeping the
+            river Arsania between himself and them
+          supports: [people, role]
+        - source: livy-per
+          locator: '98'
+          quote: >-
+            Lucius Lucullus routed Mithridates , Tigranes
+          supports: [outcome]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            Tigranes , the son of Tigranes , king of Armenia
+          supports: [polity]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 31.7
+          quote: >-
+            Of three kings who together confronted the Romans, Mithridates of Pontus
+            seems to have fled most disgracefully
+          supports: [people, outcome]
+        - source: livy-per
+          locator: '98'
+          quote: >-
+            Lucius Lucullus routed Mithridates
+          supports: [outcome]
+        - source: plutarch
+          locator: Lucullus 31.7
+          quote: >-
+            Mithridates of Pontus
+          supports: [polity, role]
+    - polity: atropatene
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 31.7
+          quote: >-
+            set upon the Atropateni , who were stationed opposite him … sent them off in
+            panic flight
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 36.4.1
+      quote: >-
+        in the year of Quintus Marcius — this man held office alone, although not the
+        only consul appointed
+      supports: [from]
+    - source: plutarch
+      locator: Lucullus 31.1
+      quote: >-
+        it being now the height of summer.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The battle is Plutarch's (31). Dio (36.4-6) tells of the same summer as ravaging and
+    a fight with mounted archers, after which Lucullus, short of food and with many
+    wounded, turned to Nisibis; he does not name the river. Where the Romans crossed the
+    Arsanias is not known.
+
+- id: siege-of-nisibis
+  kind: siege
+  names:
+    - { text: Capture of Nisibis, lang: en, preferred: true }
+  summary: >-
+    Refused a march on Artaxata by his men, Lucullus turned south and took Nisibis, held
+    by Tigranes' brother, and wintered there.
+  from: 68 BCE
+  to: { earliest: 68 BCE, latest: 67 BCE }
+  after: [battle-of-arsanias]
+  partOf: [third-mithridatic-war]
+  where:
+    place: nisibis
+    confidence: certain
+  parties:
+    - people: [lucullus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Lucullus 32.4
+          quote: >-
+            Lucullus established his camp before it, laid siege to it in every way, and
+            in a short time took the city by storm.
+          supports: [people, role, outcome]
+        - source: eutropius
+          locator: '6.9'
+          quote: >-
+            Marching from thence to Nisibis , he took that city also, and made the
+            king's brother prisoner.
+          supports: [people, outcome]
+        - source: livy-per
+          locator: '98'
+          quote: >-
+            Lucius Lucullus routed Mithridates , Tigranes
+          supports: [polity]
+    - polity: armenia
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 36.6.1
+          quote: >-
+            Tigranes , who had seized it from the Parthians , had deposited in it his
+            treasures and most of his other possessions, and had stationed his brother
+            as guard over it.
+          supports: [polity, role]
+        - source: eutropius
+          locator: '6.9'
+          quote: >-
+            Marching from thence to Nisibis , he took that city also
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: 36.4.1
+      quote: >-
+        in the year of Quintus Marcius — this man held office alone, although not the
+        only consul appointed
+      supports: [from]
+    - source: cassius-dio
+      locator: 36.6.3
+      quote: >-
+        Lucullus reached this city in the summer time
+      supports: []
+    - source: cassius-dio
+      locator: 36.6.7
+      quote: >-
+        when winter set in … Lucullus waited for a moonless night
+      supports: [to]
+    - source: plutarch
+      locator: Lucullus 32.3
+      quote: >-
+        a large and populous city, called Nisibis by the Barbarians, Antioch in Mygdonia
+        by the Greeks.
+      supports: [where]
+    - source: cassius-dio
+      locator: 36.6.7
+      quote: >-
+        and passed the winter there
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dio has a long siege from summer ended by a night assault in winter, Plutarch a
+    short one. The city's engineer was Callimachus, who had defended Amisus; Lucullus
+    had him put in chains. While Lucullus lay there Tigranes and Mithridates regained
+    ground elsewhere (Dio 36.8).
+
+- id: mutiny-of-lucullus-army
+  kind: revolt
+  names:
+    - { text: Mutiny of Lucullus' army, lang: en, preferred: true }
+  summary: >-
+    Lucullus' soldiers, stirred up by his brother-in-law P. Clodius, refused to follow
+    him further, and many left as the command passed to others.
+  from: { earliest: 68 BCE, latest: 67 BCE }
+  to: 67 BCE
+  after: [battle-of-arsanias]
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [p-clodius]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 36.14.3
+          quote: >-
+            But it was largely a certain Publius Clodius (called Claudius by some) who
+            through innate love of revolution brought the mutiny to a head, although his
+            sister was married to Lucullus .
+          supports: [people, role]
+        - source: plutarch
+          locator: Lucullus 34.2
+          quote: >-
+            he worked secretly upon the soldiers who had been commanded by Fimbria , and
+            tried to incite them against Lucullus
+          supports: [people, polity, role]
+    - people: [lucullus]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 36.16.1
+          quote: >-
+            was unable to control his men, and that they were always revolting and
+            finally deserted him.
+          supports: [people, role, outcome]
+        - source: eutropius
+          locator: '6.9'
+          quote: >-
+            While Lucullus , after the reduction of Nisibis , was preparing for an
+            expedition against the Persians , a successor was sent out to take his
+            place.
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: 36.4.1
+      quote: >-
+        in the year of Quintus Marcius — this man held office alone, although not the
+        only consul appointed
+      supports: [from]
+    - source: cassius-dio
+      locator: 36.12.1
+      quote: >-
+        The following year, in the consulship of Manius Acilius and Gaius Piso ,
+        Mithridates encamped opposite Triarius
+      supports: [from, to]
+    - source: livy-per
+      locator: '98'
+      quote: >-
+        A revolt of soldiers who did not want to go any further, prevented Lucullus from
+        pursuing Mithridates and Tigranes and obtaining the ultimate victory
+      supports: []
+    - source: plutarch
+      locator: Lucullus 35.6
+      quote: >-
+        departed from the camp, calling men to witness that the time had expired during
+        which they had agreed to remain with Lucullus .
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    It was not one event. Plutarch has refusals after the Arsanias (32), in Gordyene
+    (30, 34) and a last departure at the end of a summer (35); Dio names the Valerians,
+    restless since Nisibis (36.14-16). The tribunes' and people's vote releasing
+    soldiers and replacing Lucullus lay behind it (Plutarch 33; Cicero, pro Lege Manilia
+    26). The Valerians were Fimbria's old troops, a part of the army. The soldiers in
+    Pontus had already refused to march in the winter of 69-68 (Plutarch 30).
+
+- id: mithridates-return-to-pontus
+  kind: battle
+  names:
+    - { text: Mithridates returns to Pontus, lang: en, preferred: true }
+  summary: >-
+    Mithridates came back into his kingdom, routed Lucullus' legate M. Fabius and was
+    wounded; many of his former subjects joined him.
+  from: 68 BCE
+  to: { earliest: 68 BCE, latest: 67 BCE }
+  after: [battle-of-arsanias]
+  partOf: [third-mithridatic-war]
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 88
+          quote: >-
+            Mithridates made haste and attacked Fabius , who had been left in command by
+            Lucullus , put him to flight, and killed 500 of his men.
+          supports: [people, role, outcome]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            by Mithridates , king of Pontus
+          supports: [people, polity]
+    - people: [m-fabius-hadrianus]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 36.9.2
+          quote: >-
+            Consequently they sided with Mithridates and later conquered Marcus Fabius ,
+            who was leader of the Romans there.
+          supports: [people, polity, role, outcome]
+    - people: [c-triarius]
+      polity: rome
+      role: commander
+      sources:
+        - source: cassius-dio
+          locator: 36.10.1
+          quote: >-
+            Fabius was subsequently shut up and besieged in Cabira , but was rescued by
+            Triarius .
+          supports: [people, role]
+        - source: appian
+          locator: Mithr. 88
+          quote: >-
+            Triarius , the other general of Lucullus , now came with his own army to the
+            assistance of Fabius
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 36.4.1
+      quote: >-
+        in the year of Quintus Marcius — this man held office alone, although not the
+        only consul appointed
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 312
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Mithridates was able to slip back into his kingdom in 68 with a new army
+        provided by Tigranes
+      supports: [from]
+    - source: cassius-dio
+      locator: 36.8.1
+      quote: >-
+        the latter was occupied around Nisibis
+      supports: []
+    - source: cassius-dio
+      locator: 36.12.1
+      quote: >-
+        The following year, in the consulship of Manius Acilius and Gaius Piso ,
+        Mithridates encamped opposite Triarius
+      supports: [to]
+    - source: appian
+      locator: Mithr. 88
+      quote: >-
+        Mithridates was struck by a stone on the knee and wounded by a dart under the eye
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells it while Lucullus was at Nisibis. Triarius then pursued the king to Comana
+    and fought him there (Dio 36.10).
+
+- id: battle-of-zela-67
+  kind: battle
+  names:
+    - { text: Battle of Zela, lang: en, preferred: true }
+  summary: >-
+    Mithridates crushed the army of Lucullus' legate Triarius near Zela. Over 7,000
+    Romans were said to have fallen.
+  from: 67 BCE
+  after: [mithridates-return-to-pontus]
+  partOf: [third-mithridatic-war]
+  where:
+    at: [35.89, 40.304]
+    confidence: probable
+    note: >-
+      Zela, at Pleiades' point; the Bellum Alexandrinum puts the field some three miles
+      from the town.
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Mithr. 89
+          quote: >-
+            the king made a powerful charge on that division of the enemy that was
+            opposed to him and decided the battle.
+          supports: [people, outcome]
+        - source: appian
+          locator: Syr. 48
+          quote: >-
+            by Mithridates , king of Pontus
+          supports: [people, polity]
+        - source: cassius-dio
+          locator: 36.12.3
+          quote: >-
+            the barbarians fell upon him
+          supports: [role]
+    - people: [c-triarius]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Lucullus 35.1
+          quote: >-
+            Triarius , who was ambitious to snatch the victory, which he thought
+            assured, before Lucullus , who was near, should come up, was defeated in a
+            great battle.
+          supports: [people, outcome]
+        - source: cassius-dio
+          locator: 36.12.3
+          quote: >-
+            the barbarians fell upon him, surrounded and overwhelmed by their numbers
+            those near at hand
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '98'
+          quote: >-
+            A deputy of Lucullus , Gaius Triarius , fought unsuccessfully against
+            Mithridates .
+          supports: [people, polity, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: 36.12.1
+      quote: >-
+        The following year, in the consulship of Manius Acilius and Gaius Piso ,
+        Mithridates encamped opposite Triarius
+      supports: [from]
+    - source: cassius-dio
+      locator: 36.17.1
+      quote: >-
+        After this action of the soldiers Mithridates won back almost all his domain and
+        caused great havoc in Cappadocia
+      supports: []
+    - source: plutarch
+      locator: Lucullus 35.1
+      quote: >-
+        It is said that over seven thousand Romans fell, among whom were a hundred and
+        fifty centurions, and twenty-four tribunes
+      supports: []
+    - source: bellum-alexandrinum
+      locator: '72'
+      quote: >-
+        one of these — a very lofty one — which enjoys no little fame in those parts
+        thanks to the victory of Mithridates , and the misfortune of Triarius and defeat
+        of our army, is all but linked to the town
+      supports: [where]
+    - source: pleiades
+      locator: places/857382
+      url: https://pleiades.stoa.org/places/857382/json
+      quote: >-
+        Zela (modern Zile, Turkey) was an important ancient city of north-central Asia
+        Minor
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Who began it differs: in Appian (89) Triarius attacks by night, in Dio (36.12) he is
+    drawn out to save the baggage fort of Dadasa near Gaziura. The king was wounded by a
+    Roman in disguise. Livy's epitome tells the defeat among the events of 69. After
+    Lucullus' own soldiers had then refused to go on, the king won back almost all his
+    kingdom (Dio 36.17).
+
+- id: lex-gabinia
+  kind: law
+  names:
+    - { text: Law of Gabinius against the pirates, lang: en, preferred: true }
+  summary: >-
+    The tribune A. Gabinius carried a law giving Pompey command for three years over the
+    sea and its coasts to fight the pirates, over senators' objections.
+  from: 67 BCE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [a-gabinius]
+      polity: rome
+      role: proposer
+      sources:
+        - source: velleius
+          locator: '2.31'
+          quote: >-
+            Aulus Gabinius , a tribune, proposed an enactment to the effect that Gnaeus
+            Pompeius should be sent to crush them
+          supports: [people, polity, role]
+    - people: [pompey]
+      polity: rome
+      role: recipient
+      sources:
+        - source: plutarch
+          locator: Pompey 25.2
+          quote: >-
+            Gabinius , one of Pompey 's intimates, drew up a law which gave him, not an
+            admiralty, but an out-and out monarchy
+          supports: [people, role]
+        - source: velleius
+          locator: '2.31'
+          quote: >-
+            Gnaeus Pompeius should be sent to crush them
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 36.24.3
+      quote: >-
+        it was in the year of Piso and Acilius that these events took place
+      supports: [from]
+    - source: appian
+      locator: Mithr. 94
+      quote: >-
+        they made Gnaeus Pompey , who was then their man of greatest reputation,
+        commander by law for three years, with absolute power over the whole sea within
+        the Pillars of Hercules
+      supports: []
+    - source: cassius-dio
+      locator: 36.24.1
+      quote: >-
+        immediately all except the senate turned to Pompey
+      supports: []
+    - source: plutarch
+      locator: Pompey 26.1
+      quote: >-
+        On hearing, however, that the law had been passed, he entered the city by night
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Q. Catulus spoke against it (Velleius 2.32; Plutarch 25), and Plutarch says Caesar
+    alone of the senators spoke for it. Dio (36.23) has Gabinius propose an unnamed
+    ex-consul, meaning Pompey. The limit inland was 400 stades (Appian 94; Plutarch 25)
+    or fifty miles (Velleius).
+
+- id: pompey-war-on-the-pirates
+  kind: war
+  names:
+    - { text: Pompey's war on the pirates, lang: en, preferred: true }
+  summary: >-
+    Within months Pompey cleared the Mediterranean of pirates, took their surrender in
+    Cilicia and settled many of them in half-empty towns.
+  from: 67 BCE
+  after: [lex-gabinia]
+  where:
+    at: [31.994, 36.534]
+    confidence: probable
+    note: >-
+      Coracesium, where Plutarch has the last battle. The war covered the whole sea.
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '99'
+          quote: >-
+            Gnaeus Pompey was ordered by a law, passed by the People's Assembly, to
+            pursue the pirates , who had cut off the food supply. Within forty days he
+            expelled them from the entire sea, brought the war against them to Cilicia ,
+            and gave land and cities to the pirates that surrendered to him.
+          supports: [people, role, outcome]
+        - source: eutropius
+          locator: '6.12'
+          quote: >-
+            The war against these pirates , therefore, was committed to Cnaeus Pompey ,
+            who, with surprising success and celerity, finished it in the course of a
+            few months.
+          supports: [people, outcome]
+        - source: velleius
+          locator: '2.31'
+          quote: >-
+            Gnaeus Pompeius should be sent to crush them
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 36.24.3
+      quote: >-
+        it was in the year of Piso and Acilius that these events took place
+      supports: [from]
+    - source: cicero-leg-man
+      locator: '35'
+      quote: >-
+        Cnaeus Pompeius at the end of winter prepared, at the beginning of spring
+        undertook, and by the middle of summer terminated, this most important war
+      supports: []
+    - source: plutarch
+      locator: Pompey 28.1
+      quote: >-
+        awaited Pompey 's attack near the promontory of Coracesium in Cilicia ; here
+        they were defeated in a battle and then besieged.
+      supports: [where]
+    - source: appian
+      locator: Mithr. 96
+      quote: >-
+        Those pirates who had evidently fallen into this way of life not from
+        wickedness, but from poverty consequent upon the war, Pompey settled in Mallos ,
+        Adana , and Epiphanea
+      supports: []
+    - source: pleiades
+      locator: places/638933
+      url: https://pleiades.stoa.org/places/638933/json
+      quote: >-
+        An ancient place, cited: BAtlas 65 G4 Korakesion
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Livy's summary and Florus give forty days for clearing the sea; Plutarch says all
+    was over in less than three months, with more than 20,000 captured whom Pompey did
+    not think of putting to death; Appian says about 10,000 pirates were slain in
+    battles and has no great fight at the end. Cicero, speaking the next year, has it
+    begun in spring and ended by midsummer. The pirates are no party here: they were no
+    one people. Some were settled at Soli, renamed Pompeiopolis, and some at Dyme in
+    Achaea (Plutarch 28; Strabo 14.3.3).
