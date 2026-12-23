@@ -45,10 +45,10 @@ import {
 } from './fields.ts'
 import { ancientGround, capRidges } from './ground.ts'
 import { ISLAND, islandAt, islandRing, shipShore } from './island.ts'
-import { fitRiver, placeBridges } from './bridges.ts'
+import { endsOf, fitRiver, landings, placeBridges } from './bridges.ts'
 import { COURSES } from './aqueducts.ts'
 import { DESIGNS, designFootprints } from './designs.ts'
-import { bakeModel, builtGround, marketGround, writeGround } from './model.ts'
+import { aggerDitches, bakeModel, builtGround, marketGround, writeGround } from './model.ts'
 import { CACHE_DIR } from '../load.ts'
 
 const CACHE = join(CACHE_DIR, 'mapterhorn-rome')
@@ -160,6 +160,8 @@ const EARTH_ROAD = 31
  * its last 24 (shading.ts `walled`), so it is whole to near the square's edge.
  */
 const SQUARE_WORN_M = 14
+/** How wide a way worn from a bridge's end to the road is, before that fading, metres. */
+const LANDING_WIDE_M = 4
 /** A hill's name goes on its highest ground within this of its location. */
 const SUMMIT_SEARCH_M = 150
 /**
@@ -420,7 +422,33 @@ export async function bakePlate(
     })
     .map((d) => d.ring)
   const worn = designed.flatMap((d) => (d.worn ? [d.worn] : []))
-  const trodden = signedField(grid, [...squares, ...worn], CITY_CLAMP_M)
+  // The way worn from the Pons Cestius to the road (bridges.ts `landings`).
+  const isle = places.get(ISLAND)
+  const isleShore = isle ? islandRing(riverRings, islandAt(isle.location)) : -1
+  const landed = landings(
+    bridges.flatMap((b) => endsOf(b, DESIGNS[b.id])),
+    streets.filter((l) => l.road).map((l) => l.pts),
+    (p) =>
+      inRing(p, circuitRing) ||
+      inRiver(...p) ||
+      (isleShore >= 0 && inRing(p, riverRings[isleShore])),
+  )
+  for (const [a, b] of landed)
+    console.log(
+      `  a way worn from a bridge to the road, ${Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(0)} m`,
+    )
+  const ways = landed.map(([a, b]) => {
+    const [w, l] = [LANDING_WIDE_M / 2, Math.hypot(b[0] - a[0], b[1] - a[1])]
+    const n: Pt = [(-(b[1] - a[1]) / l) * w, ((b[0] - a[0]) / l) * w]
+    const ring: Pt[] = [
+      [a[0] + n[0], a[1] + n[1]],
+      [b[0] + n[0], b[1] + n[1]],
+      [b[0] - n[0], b[1] - n[1]],
+      [a[0] - n[0], a[1] - n[1]],
+    ]
+    return [...ring, ring[0]]
+  })
+  const trodden = signedField(grid, [...squares, ...worn, ...ways], CITY_CLAMP_M)
   // The plate reaches round everything on the plan, not just the walled city: the
   // Campus Martius, the Janiculum and the Mausoleum lie well outside the wall.
   // An aqueduct's record stands where its remains are, which may be far out; its
@@ -470,8 +498,6 @@ export async function bakePlate(
     ...h.filter((_, i) => water[i] < -4 && reachField[i] < PLATE_REACH_M),
   ].sort((a, b) => a - b)
   const grounds = recordedGrounds(places, groundOutlines)
-  const isle = places.get(ISLAND)
-  const isleShore = isle ? islandRing(riverRings, islandAt(isle.location)) : -1
   const fields = layFields({
     grid,
     smooth,
@@ -492,6 +518,8 @@ export async function bakePlate(
         at: projection.forward(...CAMPUS_AT),
         wobble: 30,
       },
+      // The agger's ditch, turf down its sides.
+      ...aggerDitches(course).map((d) => ({ ...d, wobble: 0, across: true })),
     ],
     island: isleShore >= 0 ? riverRings[isleShore] : undefined,
     worn: [CAMPUS_WORN.map(([lon, lat]) => projection.forward(lon, lat))],
@@ -509,6 +537,7 @@ export async function bakePlate(
     streets,
     riverRings,
     bridges,
+    landings: landed,
     water,
     reach: reachField,
     reachM: PLATE_REACH_M,

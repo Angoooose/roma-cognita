@@ -57,6 +57,8 @@ export interface ModelInput {
   riverRings: Pt[][]
   /** The bridges placed over the river, which is fitted to them (bridges.ts). */
   bridges: BridgeSite[]
+  /** The worn ways from a bridge's end to the road it met (bridges.ts `landings`). */
+  landings: Pt[][]
   /** Signed distance to the river, metres, clamped (plate.ts). */
   water: Float32Array
   /** Signed distance to the hull of the plan, metres (plate.ts). */
@@ -359,7 +361,10 @@ const WALL = {
  * ("more than a hundred feet broad where it is narrowest, and thirty feet deep",
  * Dionysius 9.68; the section Lanciani saw cut in 1861–62 agrees); behind it a bank of
  * earth `bank` high with a flat top `top` wide, sloping down to the city over `run`
- * (Middleton 1892, fig. 18; Platner & Ashby, Agger). It runs out over `ends` at the
+ * (Middleton 1892, fig. 18; Platner & Ashby, Agger). The ground rises to it only from
+ * `behind` the wall, over `rise`: the terrain's cells are too coarse for its height to
+ * stop at the wall's inner face, and it would stand out through the outer one. The
+ * wall lays the bank's top over the gap itself (engine wall.ts `bankTop`). It runs out over `ends` at the
  * gates at its ends; each of its gates crosses the ditch on a causeway `causeway`
  * wide either side of its road, and cuts through the bank `cut` wide.
  */
@@ -368,11 +373,52 @@ const AGGER = {
   ditch: 30,
   depth: 9,
   bank: 10,
+  behind: 4,
+  rise: 1,
   top: 13,
   run: 16,
   ends: 40,
   causeway: 7,
   cut: 5,
+}
+/** How far behind the wall's inner face the terrain has reached the bank's top, metres. */
+const BANK_TOP_M = 9
+
+/**
+ * The agger's berm and ditch, stretch by stretch between its gates: a ring round each,
+ * plane metres, and a point in it. Turf, not fields (plate.ts).
+ */
+export function aggerDitches(course: Course): { ring: Pt[]; at: Pt }[] {
+  const { ring, gates } = course
+  const [a0, a1] = course.agger
+  const out = (i: number, d: number): Pt => {
+    // Square to the course over ~100 m, so its bends do not fold the far side on itself.
+    const [p, q] = [ring[Math.max(a0, i - 12)], ring[Math.min(a1, i + 12)]]
+    const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
+    return [ring[i][0] + ((q[1] - p[1]) / L) * d, ring[i][1] - ((q[0] - p[0]) / L) * d]
+  }
+  const far = WALL.thick / 2 + AGGER.berm + AGGER.ditch + 4
+  const stops = [a0, ...gates.map((g) => g.i).filter((i) => i > a0 && i < a1), a1]
+  return [...new Set(stops)]
+    .sort((a, b) => a - b)
+    .flatMap((from, k, all) => {
+      const to = all[k + 1]
+      if (to === undefined || to - from < 4) return []
+      const along = Array.from({ length: to - from + 1 }, (_, j) => from + j)
+      const line = [
+        ...along.map((i) => out(i, 0)),
+        ...along.reverse().map((i) => out(i, far)),
+      ]
+      return [
+        {
+          ring: [...line, line[0]],
+          at: out(
+            Math.round((from + to) / 2),
+            WALL.thick / 2 + AGGER.berm + AGGER.ditch / 2,
+          ),
+        },
+      ]
+    })
 }
 
 /** The suburb's detached houses: their spacing, the gap between them, and where they may stand. */
@@ -1776,16 +1822,18 @@ export function bakeModel(m: ModelInput) {
         const e = across - WALL.thick / 2 - AGGER.berm
         if (e > 0 && e < AGGER.ditch) {
           const w = ends * smoothstep(AGGER.causeway, AGGER.causeway + 10, fromGate)
-          const depth = Math.min(AGGER.depth, e, AGGER.ditch - e)
+          // Its lips and floor rounded, as earth lies.
+          const depth =
+            AGGER.depth * smoothstep(0, AGGER.ditch / 2, Math.min(e, AGGER.ditch - e))
           ground[k] = Math.min(before[k], before[k] - (before[k] - (g0[i] - depth)) * w)
         }
         const f = -across - WALL.thick / 2
-        if (f > -1 && f < AGGER.top + AGGER.run) {
+        if (f > AGGER.behind && f < AGGER.top + AGGER.run) {
           const w = ends * smoothstep(AGGER.cut, AGGER.cut + 12, fromGate)
           const h =
-            f < AGGER.top
-              ? AGGER.bank
-              : AGGER.bank * (1 - smoothstep(AGGER.top, AGGER.top + AGGER.run, f))
+            AGGER.bank *
+            smoothstep(AGGER.behind, AGGER.behind + AGGER.rise, f) *
+            (1 - smoothstep(AGGER.top, AGGER.top + AGGER.run, f))
           ground[k] = Math.max(before[k], before[k] + (g0[i] + h - before[k]) * w)
         }
       }
@@ -1846,11 +1894,14 @@ export function bakeModel(m: ModelInput) {
   // the hill behind it; on the agger its walk is the bank's top. Smoothed along the
   // wall, so it rises and falls with the ground in long runs, not a step at a time.
   const face = WALL.thick / 2 + 1
+  // On the agger the ground inside is the bank's top, past where it rises to it.
+  const bankAt = WALL.thick / 2 + BANK_TOP_M
   const sides = ring.slice(0, N).map((p, i) => {
     const n = outward(i)
+    const inside = i >= a0 && i <= a1 ? bankAt : face
     return {
       out: at(p[0] + n[0] * face, p[1] + n[1] * face),
-      in: at(p[0] - n[0] * face, p[1] - n[1] * face),
+      in: at(p[0] - n[0] * inside, p[1] - n[1] * inside),
       mid: at(p[0], p[1]),
     }
   })
@@ -2244,6 +2295,8 @@ export function bakeModel(m: ModelInput) {
     if (monumentGrid.nearest(p).d < FABRIC.monumentClear || insideMonument(p)) return false
     if (isOpen(p)) return false
     if (onWall(p)) return false
+    if (m.landings.some((l) => segDist(p, l[0], l[1]) < FABRIC.streetClear * 2))
+      return false
     if (slopeAt(p[0], p[1]) > FABRIC.maxSlope) return false
     // Nothing is built in a grove or garden that stood through the window.
     if (m.grounds.some((gr) => gr.years[0] <= WINDOW[0] && inRing(p, gr.ring))) return false
@@ -2793,7 +2846,7 @@ export function bakeModel(m: ModelInput) {
   const reachOk = (p: Pt) => sample(m.reach, p[0], p[1], 1e9) < m.reachM - 150
   // Clear of the other roads where one crosses or forks from this, and of the country's
   // lanes, over the whole of its plot.
-  const ways = m.streets.filter((s) => s.road)
+  const ways = [...m.streets.filter((s) => s.road), ...m.landings.map((pts) => ({ pts }))]
   const onAnyRoad = ([c, ...corners]: Pt[]) => {
     const across = [0.25, 0.5, 0.75].flatMap((s) =>
       corners.map((p, k): Pt => {

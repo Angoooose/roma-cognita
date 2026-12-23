@@ -152,6 +152,8 @@ export const C = {
    */
   wallTufa: new THREE.Color('#CEC09D'),
   wallWalk: new THREE.Color('#B9AC8E'),
+  /** The agger's top, as the walled city's trodden earth beside it is drawn (shading.ts). */
+  bankTop: new THREE.Color('#BCA682'),
   wallShade: new THREE.Color('#8C8270'),
   /** A retaining wall of squared tufa, and its coping. */
   retaining: new THREE.Color('#C2AE8A'),

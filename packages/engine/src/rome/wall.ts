@@ -40,6 +40,13 @@ const FOOT_M = 1.5
 /** The parapet's sill between the battlements, over the walk, and its thickness, metres. */
 const SILL_M = 0.95
 const PARAPET_THICK_M = 0.6
+/**
+ * The agger's top behind the wall, which the wall lays itself where the bank stands
+ * more than `from` over the ground outside: how far back it reaches, to where the
+ * terrain has risen to it (pipeline model.ts `BANK_TOP_M`), and how far it dips under
+ * the terrain there, metres.
+ */
+const BANK_TOP = { from: 1, reach: 13, dip: 0.6 }
 /** A tower's size along the wall and how far it stands out beyond the outer face, and its height over the walk. */
 const TOWER = { wide: 6.4, proud: 3.2, over: 3.4 }
 /**
@@ -96,9 +103,11 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number) {
     z1: (i: number) => number,
     g1: (i: number) => number,
     col: THREE.Color,
+    where?: (i: number) => boolean,
   ) => {
     for (let i = 0; i + 1 < n; i++) {
       const [j, k] = [i, i + 1]
+      if (where && !(where(j) && where(k))) continue
       const pa = off(j, d0)
       const pb = off(k, d0)
       const pc = off(k, d1)
@@ -126,6 +135,12 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number) {
   // The parapet's sill and the walk.
   strip(half, sill, gOut, half - PARAPET_THICK_M, sill, gOut, C.wallTufa)
   strip(half - PARAPET_THICK_M, walk, gOut, -half, walk, gIn, C.wallWalk)
+  // The bank's top, from the walk back to the terrain's.
+  const bankTop = (i: number) => gIn(i) + 0.15
+  const back = -half - BANK_TOP.reach
+  const banked = (i: number) => gIn(i) - gOut(i) > BANK_TOP.from
+  strip(-half, bankTop, gIn, back + 4, bankTop, gIn, C.bankTop, banked)
+  strip(back + 4, bankTop, gIn, back, (i) => gIn(i) - BANK_TOP.dip, gIn, C.bankTop, banked)
   // The battlements, one every bay along the parapet.
   const L = along[n - 1]
   const bays = Math.floor(L / W.bay)

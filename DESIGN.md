@@ -822,6 +822,9 @@ What is known and what is generated are kept apart in the data too:
     houses off, runs the length of its approaches. The Cestius' arch rises 0.3 of
     its span, like the bridge's surviving form: its rise is not recorded, so this
     is a judgement.
+    Where no road reaches a bridge's end on open ground, a way is worn over the
+    grass to the nearest: that one led there is certain, its line is not, so it is
+    drawn as worn ground and not as a road.
   - **The Tiber Island's ship** is a travertine embankment on the island's own
     shore, smoothed of the modern embankment's steps and drawn to a point at the
     prow downstream (island.ts, which gives the river's outline too, so the water,
@@ -910,7 +913,9 @@ What is known and what is generated are kept apart in the data too:
     - **The agger** from the Porta Collina to the Porta Esquilina, where the flat
       plateau gave the wall no brow: its ditch about 30 m wide and 9 m deep
       (Dionysius 9.68) and its earth bank 10 m high behind it (Middleton), with
-      towers along it every ~36 m.
+      towers along it every ~36 m. The ditch is turf, its sides rounded. The wall
+      lays the bank's top behind it itself, since the terrain's cells are too
+      coarse to step 10 m inside the wall's thickness.
     - **Fourteen gates**, placed by their surveyed remains or SITAR's sites, and the
       Porta Flumentana where the street from the Pons Aemilius meets the wall: each
       a passage 3.6 m wide between two bastions, and behind it a court closing in

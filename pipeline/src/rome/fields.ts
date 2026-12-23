@@ -108,6 +108,8 @@ const WANDER_M = 45
 const blockSide = (b: number) => (hash(b, 0, 14) < 0.5 ? 1 : -1)
 /** The lane field along a block edge that is not a lane is pushed this far out, so no lane is drawn there. */
 const NOT_A_LANE_M = 4
+/** How far short of an open ground laid across the fields their hedges stop, metres. */
+const HEDGE_STOPS_M = 6
 /**
  * The plots, width along the road by depth back from it, metres, near the city and
  * far out (ZONES' first and last `at`), interpolated between.
@@ -190,12 +192,20 @@ export interface FieldsInput {
    * Open ground: the Campus Martius. Its outline is loose; it stops at the river and
    * the roads, from the side `at` is on, and its edge wanders a little (`wobble`).
    */
-  open: { ring: Pt[]; at: Pt; wobble: number }[]
+  open: OpenGround[]
   /** The Tiber Island's shore: open turf whole, for the years before its top is laid. */
   island?: Pt[]
   /** Where the open ground is worn to earth rather than turf; it gives way to grass over `WORN_EDGE_M`. */
   worn: Pt[][]
   grounds: RecordedGround[]
+}
+
+export interface OpenGround {
+  ring: Pt[]
+  at: Pt
+  wobble: number
+  /** Laid across the fields: their hedges stop short of it, so its edge runs clean. */
+  across?: boolean
 }
 
 export interface Fields {
@@ -279,11 +289,11 @@ export function layFields(f: FieldsInput): Fields {
   const island = new Uint8Array(n)
   if (f.island) rasterise(g, f.island, (i) => (island[i] = 1))
   // The edges of the recorded and open grounds, for the lane field below.
-  const regionEdges: { ring: Pt[]; wobble: number }[] = [
+  const regionEdges: { ring: Pt[]; wobble: number; across?: boolean }[] = [
     ...f.grounds
       .filter((gr) => gr.kind === 'garden')
       .map((gr) => ({ ring: gr.ring, wobble: 0 })),
-    ...f.open.map((o) => ({ ring: o.ring, wobble: o.wobble })),
+    ...f.open.map(({ ring, wobble, across }) => ({ ring, wobble, across })),
     ...f.monuments.map((ring) => ({ ring: grow(ring, MONUMENT_CLEAR_M), wobble: 0 })),
     ...[...f.built, ...f.markets].map((ring) => ({ ring, wobble: 0 })),
   ]
@@ -677,15 +687,29 @@ export function layFields(f: FieldsInput): Fields {
   // is drawn along it, but the shader looks up the land's use a step away from it,
   // so it runs smooth across the texels instead of stepping along them. (A garden's
   // walk is measured from it too.)
-  for (const { ring, wobble } of regionEdges) {
+  for (const { ring, wobble, across } of regionEdges) {
     const reach = LANE_CLAMP_M - NOT_A_LANE_M + wobble
     const closed = ring[0] === ring[ring.length - 1] ? ring : [...ring, ring[0]]
     const segs = closed.slice(0, -1).map((q, k) => [q, closed[k + 1]] as [Pt, Pt])
-    rasterise(g, grow(ring, reach + wobble), (i) => {
-      const q = wobbled(at(i), wobble)
-      const d = nearestSeg(segs, q).d + NOT_A_LANE_M
-      if (d < Math.abs(laneAt[i])) laneAt[i] = Math.sign(laneAt[i] || 1) * d
-    })
+    // Round each stretch of its edge, so a long, bent ground's is reached all along.
+    for (const seg of segs) {
+      const [x0, y0, x1, y1] = box(seg)
+      const r = reach + wobble
+      const near: Pt[] = [
+        [x0 - r, y0 - r],
+        [x1 + r, y0 - r],
+        [x1 + r, y1 + r],
+        [x0 - r, y1 + r],
+      ]
+      rasterise(g, [...near, near[0]], (i) => {
+        const d = nearestSeg([seg], wobbled(at(i), wobble)).d + NOT_A_LANE_M
+        if (d < Math.abs(laneAt[i])) laneAt[i] = Math.sign(laneAt[i] || 1) * d
+        // (The shader steps off the nearest hedge first.)
+        if (!across || d - NOT_A_LANE_M > HEDGE_STOPS_M) return
+        hedgeAt[i] = Math.sign(hedgeAt[i] || 1) * EDGE_CLAMP_M
+        toBlockAt[i] = EDGE_CLAMP_M
+      })
+    }
   }
 
   // The second colouring, each connected run of blocks met only by hedges taken

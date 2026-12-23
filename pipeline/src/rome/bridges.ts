@@ -289,3 +289,47 @@ function area(r: Pt[]) {
   for (let i = 0; i + 1 < r.length; i++) s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]
   return s / 2
 }
+
+/** How far a bridge's end may lie from the road it met for a way to be worn between them, metres. */
+const LANDING = { from: 12, to: 120 }
+
+/**
+ * The ways worn from a bridge's end on open ground to the road nearest it, where none
+ * reaches it: the Pons Cestius' on the right bank. That a bridge was reached from a
+ * road is certain; no source gives the line, so it is the shortest, and is drawn as
+ * worn ground, as between the bridges on the island, not as a road. `shut` is where
+ * none is wanted: the island, the walled city, the river.
+ */
+export function landings(
+  bridges: { end: Pt }[],
+  roads: Pt[][],
+  shut: (p: Pt) => boolean,
+): Pt[][] {
+  return bridges.flatMap(({ end }) => {
+    if (shut(end)) return []
+    let best: { p: Pt; d: number } | undefined
+    for (const l of roads)
+      for (let k = 0; k + 1 < l.length; k++) {
+        const [a, b] = [l[k], l[k + 1]]
+        const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
+        const t = ((end[0] - a[0]) * dx + (end[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)
+        const s = Math.max(0, Math.min(1, t))
+        const p: Pt = [a[0] + dx * s, a[1] + dy * s]
+        const d = Math.hypot(p[0] - end[0], p[1] - end[1])
+        if (!best || d < best.d) best = { p, d }
+      }
+    return best && best.d > LANDING.from && best.d < LANDING.to ? [[end, best.p]] : []
+  })
+}
+
+/** Both ends of a bridge's approaches, plane metres. */
+export function endsOf(site: BridgeSite, design: unknown): { end: Pt }[] {
+  const deck = deckProfile(design, 5)
+  const half = Math.max(-deck.from, deck.from + deck.z.length - 1)
+  return [-1, 1].map((s) => ({
+    end: [
+      site.centre[0] + site.axis[0] * half * s,
+      site.centre[1] + site.axis[1] * half * s,
+    ],
+  }))
+}
