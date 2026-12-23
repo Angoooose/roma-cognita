@@ -1972,7 +1972,8 @@
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/2*.html
   usedBy: >-
     pipeline/src/rome/city.ts, packages/engine/src/rome/builder.ts,
-    packages/engine/src/rome/capitals.ts, pipeline/src/rome/designs/forum.ts
+    packages/engine/src/rome/capitals.ts, packages/engine/src/rome/tuscan.ts,
+    pipeline/src/rome/designs/forum.ts, pipeline/src/rome/designs/south.ts
   note: >-
     5.1.2–3 (M. H. Morgan's translation, Project Gutenberg #20239): a forum's colonnades
     with bankers' offices in them and balconies over, the upper columns a quarter smaller
@@ -1985,7 +1986,10 @@
     set as Morgan's plate of it beside those of Tivoli, Assisi, Cori and Rome draws them;
     3.5.5–7 the Ionic, its abacus an eighteenth broader than the column; 4.3.4 the Doric and
     4.7.3 the Tuscan, half as high as the column is thick, in three equal parts. Rules
-    again: no one temple's capitals are drawn from its own remains.
+    again: no one temple's capitals are drawn from its own remains. 4.7: the Tuscan temple,
+    six long to five wide, its cella or three in the back half, two rows of columns before
+    it, beams of timber, and eaves a quarter of a column's height out; 3.3.5, its figures of
+    clay.
 
 # --- the aqueducts of Rome (DESIGN.md §7.7) --------------------------------------
 # For the aqueduct records in places/rome.yaml and their
@@ -3086,3 +3090,27 @@
   note: >-
     Pp. 23–46 and Tafeln III–IX, the Tabularium as measured, with its heights: the model's
     levels, walls, gallery and stair.
+
+- id: delbrueck-1912
+  kind: modern
+  citation: R. Delbrueck, Hellenistische Bauten in Latium, vol. 2 (Strasbourg, 1912)
+  url: https://archive.org/details/MN40041ucmf_2
+  usedBy: pipeline/src/rome/designs/south.ts
+  note: >-
+    Pp. 23–36, the Doric temple at Cori as measured: four slender columns across its front
+    and two more down each side of its porch, flat pilasters on its cella, a clay antefix
+    from its roof. The model of a late Republican temple whose own form is not known.
+
+- id: van-buren-1921
+  kind: modern
+  citation: >-
+    E. D. Van Buren, Figurative Terra-cotta Revetments in Etruria and Latium in the VI. and
+    V. Centuries B.C. (London, 1921)
+  url: https://archive.org/details/figurativeterrac00vanbuoft
+  usedBy: packages/engine/src/rome/tuscan.ts, pipeline/src/rome/designs/south.ts
+  note: >-
+    Pp. 13–24, antefixes with a woman's head in a shell of leaves; pp. 33–36, how the old
+    Italic temple was built, of brick and timber, its gable open and its beams' ends cased
+    in clay; p. 47, the palmette from the peak of the temple at Satricum; pp. 48–50, the
+    slabs on the beams' ends there, and the slope they give the roof; the colours found on
+    them, cream, red and black. No piece is from the temples drawn after them.

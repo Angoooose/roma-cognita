@@ -131,6 +131,12 @@ export interface TempleDesign {
   podium: number
   /** Steps on all four sides outside its footprint, this high in all. */
   crepis?: number
+  /** An old temple of timber and terracotta, its wings, and what follows (the engine's `Temple`). */
+  timber?: boolean
+  alae?: boolean
+  antefixes?: boolean
+  pilasters?: boolean
+  shrubs?: [number, number, number][]
   stairs: 'front' | 'lateral' | 'corners' | 'none'
   /** Its cella on its columns' lines, and what follows (the engine's `Temple`). */
   inner?: number

@@ -722,11 +722,16 @@ What is known and what is generated are kept apart in the data too:
       phases of the Forum) the designs follow Digital Augustan Rome and the
       Digitales Forum Romanum for the modern literature, and the Sovrintendenza
       and Musei Capitolini for what the excavations found.
-    - **Where nothing is known of a building's form** — most of the temples on the
-      Aventine, the Quirinal and the Esquiline — it is the typical mid-Republican
-      temple (`DEFAULT_TEMPLE`): four Tuscan columns across a deep porch on a
-      podium with a flight across its front, 14 by 24 m: the order after Vitruvius
-      4.7, the podium and porch after the Largo Argentina's Temple C. Buildings with no remains whose form is a
+    - **Where nothing is known of a temple's form** — most of those on the Aventine, the
+      Quirinal and the Esquiline — it is drawn as one of its period, by the last rebuilding
+      on record. One first built before the 3rd century and never recorded rebuilt is the
+      old Tuscan temple of timber and painted clay (`timber`, tuscan.ts), to Vitruvius'
+      proportions, its clay after the finds from Latium; one of about 300 BCE or later is
+      narrow and high, after the first Temple A of the Largo Argentina; one restored in the
+      late Republic is after Portunus or the Doric temple at Cori. Size, height and facing
+      are guesses, each its design's own, and the record says what it was drawn after. A
+      temple with no design at all is a plain four-column one (`DEFAULT_TEMPLE`), its podium
+      and porch after the Largo Argentina's Temple C. Buildings with no remains whose form is a
       published hypothesis (the Curia Hostilia, the Basilica Porcia) are drawn to
       it, and their records say so.
     - Proportions a source does not give are Vitruvius' rules of thumb: a column

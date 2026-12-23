@@ -64,7 +64,8 @@ export const SKIN = {
  * metres up, and how long the shaft is; or on an entablature, coordinates along it and up,
  * and how high its face is: an architrave in three bands, the Doric's plain one with the
  * pegs under each triglyph, the Doric frieze of triglyphs (both along in triglyphs), a frieze
- * with a row of dentils over it.
+ * with a row of dentils over it; or painted on terracotta slabs (tuscan.ts), palmettes red
+ * and black by turns between bands, or a gutter's upright strigils.
  */
 export const CARVED = {
   flutes: 0,
@@ -73,6 +74,8 @@ export const CARVED = {
   pegs: 3,
   triglyphs: 4,
   dentils: 5,
+  palmettes: 6,
+  strigils: 7,
 }
 
 /**

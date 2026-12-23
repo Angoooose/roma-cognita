@@ -15,6 +15,7 @@ import {
   winged,
 } from './statues.ts'
 import { TREE } from './trees.ts'
+import { antefix, palmette } from './tuscan.ts'
 import {
   beam,
   beds,
@@ -186,6 +187,14 @@ export class Frame {
     const w = (p: number[]) => this.q(p[0], p[1], p[2], ...p.slice(3))
     this.b.tri(w(a), w(b), w(c), this.base, col)
     this.b.tri(w(a), w(c), w(d), this.base, col)
+  }
+
+  /** Draws what `build` does in a surface's `look` (`SKIN`). */
+  skinned(look: number, build: () => void) {
+    const was = this.b.look
+    this.b.look = look
+    build()
+    this.b.look = was
   }
 
   /** A box between u0–u1, v0–v1 and z0–z1; its top in `top`, and its underside if `under`. */
@@ -570,7 +579,7 @@ export class Frame {
    * The four upright faces of an entablature's course, carved as `kind` (`CARVED`): along
    * in metres, or in triglyphs from the first column's where `by` spaces them.
    */
-  private carved(
+  carved(
     [u0, u1, v0, v1]: [number, number, number, number],
     z0: number,
     z1: number,
@@ -688,6 +697,8 @@ export class Frame {
       seed?: number
       /** Whether blocks for ornaments stand on its gables: a temple's, unless it says not. */
       acroteria?: boolean
+      /** Its gables left to the caller: only the slopes and the ridge are drawn. */
+      open?: boolean
     },
   ) {
     const along = opts.along ?? (v1 - v0 >= u1 - u0 ? 'v' : 'u')
@@ -769,6 +780,7 @@ export class Frame {
       return z + rise
     }
     b.look = look
+    if (opts.open) return z + rise
     const g = opts.gable!
     // The pediments: the tympanum a little behind the raking cornice, which is the
     // roof's own edge thickened.
@@ -1167,6 +1179,14 @@ export interface Temple {
    */
   crepis?: number
   /**
+   * An old temple of timber and painted terracotta (tuscan.ts), of which only its size,
+   * its column's height, its podium, its stairs' width, 2 or 4 columns across, its
+   * `alae` and `tuscan` figures are taken from here.
+   */
+  timber?: boolean
+  /** Its cella stands between two wings open to the porch (Vitruvius 4.7.2). */
+  alae?: boolean
+  /**
    * front: a flight across the front; lateral: flights either side of a front platform;
    * corners: flights in from the sides at the platform's two front corners; none.
    */
@@ -1215,6 +1235,12 @@ export interface Temple {
    * standing on its peak and corners (Ceres').
    */
   sculpture?: Sculpture
+  /** A row of terracotta antefixes along its eaves, and a palmette on each gable's peak. */
+  antefixes?: boolean
+  /** The cella's walls marked out in flat pilasters, not half-columns (pseudoperipteral). */
+  pilasters?: boolean
+  /** Bushes in the ground before it: across, along from its front, and how big, metres. */
+  shrubs?: [number, number, number][]
   /** A precinct wall round it, across and along, metres. */
   precinct?: [number, number]
   /** A grove round it, across and along: trees inside its precinct. */
@@ -1527,14 +1553,32 @@ export function temple(
   }
   if (t.plan === 'pseudoperipteral') {
     stage(S.walls, [P, P + H])
+    const pilaster = (u: number, v: number) => {
+      const [r, o] = [D * 0.42, 0.14]
+      F.box(u - Math.max(r, o), u + Math.max(r, o), v - r, v + r, P, P + H - D * 0.3, face)
+      F.box(
+        u - r - 0.1,
+        u + r + 0.1,
+        v - r - 0.1,
+        v + r + 0.1,
+        P + H - D * 0.3,
+        P + H,
+        face,
+        face,
+        true,
+      )
+    }
     // Half-columns engaged in the cella's walls.
     const nL = Math.max(3, Math.round((cellaFront - cb) / s) + 1)
     for (let j = 1; j < nL; j++) {
       const vv = cellaFront - ((cellaFront - cb) * j) / (nL - 1)
-      F.column(-cw / 2, vv, D, P, H, t.order, face)
-      F.column(cw / 2, vv, D, P, H, t.order, face)
+      for (const s of [-1, 1])
+        if (t.pilasters) pilaster((s * cw) / 2, vv)
+        else F.column((s * cw) / 2, vv, D, P, H, t.order, face)
     }
-    for (const u of us.slice(1, -1)) F.column(u, cb, D, P, H, t.order, face)
+    for (const u of us.slice(1, -1))
+      if (t.pilasters) pilaster(u, cb)
+      else F.column(u, cb, D, P, H, t.order, face)
   }
   if (t.engaged) {
     stage(S.walls, [P, P + H])
@@ -1592,12 +1636,29 @@ export function temple(
     // In the shadow of its cornice, so that marble figures stand out from marble.
     tympanum: t.sculpture === 'amazons' ? face.clone().multiplyScalar(0.55) : undefined,
     covering: t.covering,
+    acroteria: !t.antefixes,
   })
   if (W && !kept(S.roof)) {
     stage(S.roof, null, S.finish[0])
     rafters(F, -eu - 0.45, eu + 0.45, eb - 0.45, ef + 0.45, z, apex)
   }
   stage(S.finish)
+  if (t.antefixes) {
+    const [r0, r1] = [eb - 0.45, ef + 0.45]
+    const n = Math.round((r1 - r0) / 0.95)
+    for (const s of [-1, 1])
+      for (let k = 0; k < n; k++)
+        antefix(
+          F.sub(s * (eu + 0.47), r0 + ((k + 0.5) / n) * (r1 - r0), (s * Math.PI) / 2),
+          0,
+          0,
+          z,
+          0.27,
+          true,
+        )
+    for (const G of [F.sub(0, r1), F.sub(0, r0, Math.PI)])
+      palmette(G, 0, -0.2, apex + 0.5, 0.9)
+  }
   if (t.quadriga) {
     // A chariot of four on the front apex, on a block over the ridge.
     const q = t.sculpture === 'jupiter' || t.sculpture === 'shields' ? 2.1 : 1.5
@@ -1615,6 +1676,7 @@ export function temple(
     F.drum(u, v, 0.8, 0.8, 0.3, 0.6, 16, C.travertine)
     F.column(u, v, h / 7, 0.6, h, 'tuscan', C.travertine)
   }
+  for (const [u, out, r] of t.shrubs ?? []) F.tree(u, front + out, r, 'oak')
   if (t.altar) {
     const aw = Math.min(8, w * 0.3)
     const v = front + t.altar
