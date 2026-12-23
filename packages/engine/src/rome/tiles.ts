@@ -19,8 +19,8 @@ export interface MeshTile {
 const MESH_TILE_M = 300
 
 /** The map's years; outside them a tile is drawn as in the nearest. */
-const FIRST = -132
-const LAST = -26
+export const FIRST = -132
+export const LAST = -26
 const YEARS = LAST - FIRST + 1
 
 /**

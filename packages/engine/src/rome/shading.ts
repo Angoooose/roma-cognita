@@ -32,6 +32,7 @@ import { C } from './builder.ts'
 import { LEVEL, paled, plasterGround } from './evidence.ts'
 import { LANE_CLAMP_M, LANE_TEXEL_M, type LaneField } from './lanes.ts'
 import { OCC_STEP_M } from './occlusionGrid.ts'
+import { FIRST } from './tiles.ts'
 import { seededNoise } from '../terrain/noise.ts'
 
 /**
@@ -144,7 +145,7 @@ export function openness(heights: THREE.Node<'vec4'>, up: F, near: number, far: 
 
 /** Takes up the model's lanes, once it is built (ModelLayer `load`). */
 export function setLanes({ data, x0, y0, nx, ny }: LaneField) {
-  const t = new THREE.DataTexture(data, nx, ny, THREE.RedFormat)
+  const t = new THREE.DataTexture(data, nx, ny)
   t.minFilter = t.magFilter = THREE.LinearFilter
   t.needsUpdate = true
   planTextures.lanes.value = t
@@ -374,7 +375,17 @@ function planOver(
   If(worn.greaterThan(0.01), () => {
     const past = p0.b.mul(planUniforms.streetClamp).sub(3)
     const at = vec2(mx, my).sub(planUniforms.laneOrigin).div(planUniforms.laneSize)
-    const lane = texture(planTextures.lanes, at).level(float(0)).r.mul(LANE_CLAMP_M)
+    // The lanes worn in every year, and the nearest worn in some, if the year shown is one.
+    const lanes = texture(planTextures.lanes, at).level(float(0))
+    const texels = planUniforms.laneSize.div(LANE_TEXEL_M)
+    const cell = clamp(floor(at.mul(texels)), vec2(0), texels.sub(1))
+    const years = textureLoad(planTextures.lanes, ivec2(int(cell.x), int(cell.y)))
+      .ba.mul(255)
+      .add(FIRST)
+    const stands = planUniforms.year
+      .greaterThan(years.x.sub(0.5))
+      .and(planUniforms.year.lessThan(years.y.add(0.5)))
+    const lane = min(lanes.r, select(stands, lanes.g, 1)).mul(LANE_CLAMP_M)
     out.assign(mix(out, troddenEarth(ex, past, lane, css(pxM)).mul(lit), worn.mul(0.85)))
   })
 
