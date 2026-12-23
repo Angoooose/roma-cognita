@@ -4264,12 +4264,6 @@
         the senate … who, lastly, was a king, and if not yet an ally, still most
         certainly not an enemy
       supports: [relation]
-    - source: bennett-ptolemies
-      locator: 'Ptolemy of Cyprus'
-      url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/cyprus.htm
-      quote: >-
-        committed suicide by poison in 58
-      supports: [to]
     - source: magie-1950
       locator: 'vol. I, p. 384'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
