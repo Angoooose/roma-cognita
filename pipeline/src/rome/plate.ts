@@ -376,6 +376,14 @@ export async function bakePlate(
     ...outlines.flatMap((o) => o.polys.map((poly) => poly[0])),
     ...designed.map((d) => d.ring),
   ]
+  // Those the country keeps open ground round (fields.ts): not the city's wall, whose
+  // foot the plots run up to.
+  const cleared = [
+    ...outlines
+      .filter((o) => o.kind !== 'city-wall')
+      .flatMap((o) => o.polys.map((poly) => poly[0])),
+    ...designed.map((d) => d.ring),
+  ]
   // The roads out of the city are routed over kilometres, so what they keep off is
   // looked up in bands rather than tested against every ring's every edge.
   const inMonument = insideAny(monumentRings)
@@ -459,7 +467,7 @@ export async function bakePlate(
     circuit: circuitRing,
     riverRings,
     waterLevel: onRiver[Math.floor(onRiver.length * 0.1)] ?? 8,
-    monuments: monumentRings,
+    monuments: cleared,
     built: builtGround(),
     markets: marketGround(places),
     open: [
