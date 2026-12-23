@@ -3688,8 +3688,12 @@ const arch: Build<Design & Arch> = (F, d, w, l, face, shade) => {
  */
 interface Tabularium {
   gallery: Storey
-  /** The upper storey: its height over the platform, and how far it is set in from the platform's edges. */
-  upper?: { h: number; set: number }
+  /**
+   * The storey on top: the order of the arcade over the gallery, the height of the
+   * ranges round the court behind it, and how far those are set in from the platform's
+   * edges.
+   */
+  upper?: { order: Order; h: number; set: number }
   bays: number
   windows: number
   /** A corner left open, across and along (u0, u1, v0, v1): Veiovis's temple, built round. */
@@ -3701,8 +3705,10 @@ interface Tabularium {
  * 23–46; designs/capitol.ts): on the Forum side its substructure, battered and under a
  * projecting top course, with small windows and the door of its stair; on it the
  * gallery, its floor the building's level, under a low attic and a paved walk; behind
- * it a platform at the gallery's top over the substructures and rooms, and on it a
- * light upper storey drawn as two plain ranges; its south-west end closed, with
+ * it a platform at the gallery's top over the substructures and rooms. What stood on
+ * top is lost; it is drawn as the Digitales Forum Romanum reconstructs it, a second
+ * arcade as high as the first under a roof of tiles, and behind it ranges round a
+ * court, one of them against Veiovis's corner; its south-west end closed, with
  * wall strips and a deep niche; a travertine socle along its north-west front.
  */
 const tabularium: Build<Design & Tabularium> = (F, d, w, l, face) => {
@@ -3838,24 +3844,70 @@ const tabularium: Build<Design & Tabularium> = (F, d, w, l, face) => {
     C.travertine,
     C.travertine,
   )
-  // The upper storey, light (p. 46): a range behind the gallery and, behind it, a
-  // second beside Veiovis's corner, their roofs of tiles side by side meeting in a
-  // valley, set in from the platform's edges; its form drawn plain, not being known.
   if (d.upper) {
-    const { h, set } = d.upper
-    const front = d.notch ? m1 + set : -l / 2 + set
-    const ranges: [number, number, number, number][] = [
-      [-w / 2 + set, w / 2 - set, front, back - set],
-    ]
-    if (d.notch) ranges.push([-w / 2 + set, n0 - set, -l / 2 + set, front])
-    for (const [k, [u0, u1, v0, v1]] of ranges.entries()) {
-      F.box(u0, u1, v0, v1, z, z + h, face, null)
-      F.roof(u0 - 0.4, u1 + 0.4, v0 - (k ? 0.4 : 0), v1 + (k ? 0 : 0.4), z + h, {
-        along: 'u',
+    const { order, h, set } = d.upper
+    const tiled = (
+      u0: number,
+      u1: number,
+      v0: number,
+      v1: number,
+      top: number,
+      along: 'u' | 'v',
+      seed: number,
+    ) =>
+      F.roof(u0 - 0.5, u1 + 0.5, v0 - 0.5, v1 + 0.5, top, {
+        along,
         tiles: C.roofTemple,
-        pitch: 0.25,
-        seed: 0.45 + k * 0.1,
+        pitch: 0.32,
+        seed,
       })
+    // Over the gallery a second arcade, standing on the first's attic, with a range of
+    // rooms behind it, under one roof.
+    const z1 = z + 1.1
+    const front = l / 2 - inset
+    G.box(-w / 2, w / 2, 0.6, g, z, z1, face, null)
+    const z2 = G.arcade(-end0, end0, 0, g, z1, [{ ...s, order }], (2 * end0) / d.bays, face)
+    const rooms = back - TABULARIUM.rooms
+    // A little behind the arcade's back wall, not in its plane.
+    F.box(-w / 2, w / 2, rooms, back - 0.05, z, z2, face, null)
+    tiled(-w / 2, w / 2, rooms, front, z2, 'u', 0.45)
+    // Behind it the court, open to the sky, colonnades along two of its sides under the
+    // eaves of the ranges behind them; a third range against Veiovis's corner, and
+    // between that and the back a wall.
+    const K = TABULARIUM.court
+    const [c0, c1] = [-w / 2 + set + K.range, (d.notch ? n0 : w / 2) - set]
+    const [v0, v1] = [-l / 2 + set, -l / 2 + set + K.range]
+    const e = z + h
+    const storey: Storey = { h, order, open: true, lintel: true }
+    F.box(-w / 2 + set, c1, v0, v1 - K.aisle, z, e, face, null)
+    F.sub(0, v1, Math.PI).arcade(-c1, -c0, 0, K.aisle, z, [storey], K.bay, face, face)
+    tiled(-w / 2 + set, c1, v0, v1, e, 'u', 0.55)
+    F.box(-w / 2 + set, c0 - K.aisle, v1 - K.aisle, rooms, z, e, face, null)
+    F.sub(c0, 0, -Math.PI / 2).arcade(v1, rooms, 0, K.aisle, z, [storey], K.bay, face, face)
+    tiled(-w / 2 + set, c0, v0, rooms - 0.5, e, 'v', 0.65)
+    // Small windows high in the outer walls, a row to each range.
+    const lit = (W: Frame, a: number, b: number, top: number) => {
+      const n = Math.round((b - a) / 4)
+      for (let k = 0; k < n; k++) {
+        const u = a + ((k + 0.5) * (b - a)) / n
+        const o = [0.5, 0.03, top - 2.6, top - 1.2]
+        W.quad(
+          [u - o[0], o[1], o[2]],
+          [u + o[0], o[1], o[2]],
+          [u + o[0], o[1], o[3]],
+          [u - o[0], o[1], o[3]],
+          PART.dark,
+        )
+      }
+    }
+    lit(F.sub(0, v0, Math.PI), -c1, w / 2 - set, e)
+    lit(F.sub(-w / 2 + set, 0, -Math.PI / 2), v0, rooms, e)
+    lit(F.sub(0, rooms, Math.PI), -w / 2, w / 2, z2)
+    if (d.notch) {
+      F.box(c1, w / 2 - set, m1 + set, rooms, z, e, face, null)
+      tiled(c1, w / 2 - set, m1 + set, rooms - 0.5, e, 'u', 0.6)
+      lit(F.sub(w / 2 - set, 0, Math.PI / 2), -rooms, -(m1 + set), e)
+      F.box(c1 - 0.6, c1, v1, m1 + set, z, z + h * 0.6, face, C.travertine)
     }
   }
   // The south-west end, where it stands (to Veiovis's corner): three wall strips under
@@ -3879,7 +3931,8 @@ const tabularium: Build<Design & Tabularium> = (F, d, w, l, face) => {
  * given; drawn), its floor (lost: drawn on the ground at its foot, at the higher end
  * of its slope, 1.9 m under the gallery's floor, as a shelter for the gate's guard,
  * which Delbrück suggests it may have been, would open on the street) and its
- * lintel's height (drawn).
+ * lintel's height (drawn); and the court on top: how deep the ranges round it are, the
+ * colonnades under their eaves, and how far apart those columns stand (all drawn).
  */
 const TABULARIUM = {
   g: 5,
@@ -3887,6 +3940,7 @@ const TABULARIUM = {
   course: 0.6,
   rooms: 6,
   niche: { w: 3.6, deep: 2.4, floor: -1.9, lintel: 1.1 },
+  court: { range: 8.5, aisle: 3.2, bay: 3.2 },
 }
 
 /**

@@ -4268,8 +4268,9 @@
       known: >-
         Doric half-columns between the eleven arches of the gallery.
       guessed: >-
-        A colonnade over the gallery is not drawn. Its remains are over a century later,
-        and whether it replaced an older one is not known.
+        The upper arcade, with its Ionic half-columns, after the Digitales Forum Romanum.
+        Pieces of a taller Corinthian order were found below. They look over a century
+        later, and may be from a temple.
       sources:
         - source: platner-ashby
           locator: 'Tabularium, p. 507'
@@ -4283,9 +4284,19 @@
           quote: >-
             it is impossible to say whether this story was an addition or restoration
           supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Das Tabularium, p. 3'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/tabularium/druckversion_tabularium.pdf
+          quote: >-
+            eine Rekonstruktion mit einem zweiten, gleich hohen Geschoss mit
+            Arkadengalerie entschieden (wobei alternierend zur dorischen Ordnung unten
+            hier eine ionische Ordnung vorgeschlagen wird)
+          supports: [guessed]
     - part: capitals
       known: >-
-        Plain Doric ones of travertine.
+        Plain Doric ones of travertine on the gallery.
+      guessed: >-
+        Ionic ones on the arcade above.
       sources:
         - source: platner-ashby
           locator: 'Tabularium, p. 508'
@@ -4299,7 +4310,8 @@
         A gallery of eleven arches, 7.5 m high, open to the Forum. A stair of 66 steps
         ran up from a door at the bottom.
       guessed: >-
-        The rooms behind, and all of the storey on top, drawn plain.
+        The rooms behind, and all of the storey on top: a second arcade, with rooms
+        round an open court behind it.
       sources:
         - source: platner-ashby
           locator: 'Tabularium, p. 507'
@@ -4320,9 +4332,16 @@
             attested only by architectural fragments and from observations of the
             surviving foundations
           supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Das Tabularium, p. 3'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/tabularium/druckversion_tabularium.pdf
+          quote: >-
+            Da die einst folgende(n) Etage(n) über dieser Arkadengalerie fehlen, ist
+            unklar, wie der Bau konkret im weiteren oberen Aufbau zu rekonstruieren ist
+          supports: [guessed]
     - part: roof
       guessed: >-
-        Two tiled roofs side by side over the top storey, their shape and height.
+        Tiled roofs round the court, their shape and height.
   sources:
     - source: platner-ashby
       locator: 'Tabularium, p. 506'
