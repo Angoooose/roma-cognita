@@ -14,7 +14,8 @@
     "test": "vitest run",
     "data:validate": "npm run validate -w pipeline",
     "shot": "node scripts/shot.mjs",
-    "perf": "node scripts/perf.mjs"
+    "perf": "node scripts/perf.mjs",
+    "icons": "node scripts/draw-buildings.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.64.1",

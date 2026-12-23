@@ -1,7 +1,7 @@
 import type { MapEntry } from '@roma-cognita/engine'
 import type { PersonRecord } from '@roma-cognita/schema'
 import { defaultFilter } from 'cmdk'
-import { ArrowUpRight, BookOpen, Search as SearchIcon } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
@@ -16,6 +16,7 @@ import {
   Town,
 } from '@/components/Legend.tsx'
 import { About } from '@/components/About.tsx'
+import { SearchIcon, SourcesIcon } from '@/components/icons/menu.tsx'
 import {
   Command,
   CommandEmpty,
@@ -293,7 +294,7 @@ function TitleBlock({ years, onSearch }: { years: string; onSearch: () => void }
         <button
           type="button"
           onClick={onSearch}
-          className="group flex w-full items-center gap-2 rounded-md px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60 [&_svg]:size-4"
+          className="group flex w-full items-center gap-2 rounded-md px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
         >
           <SearchIcon className="text-muted-foreground transition-colors group-hover:text-primary" />
           <span className="transition-colors group-hover:text-primary">Search</span>
@@ -303,11 +304,11 @@ function TitleBlock({ years, onSearch }: { years: string; onSearch: () => void }
           href="/sources"
           target="_blank"
           rel="noopener"
-          className="group flex w-full items-center gap-2 rounded-md px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60 [&_svg]:size-4"
+          className="group flex w-full items-center gap-2 rounded-md px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
         >
-          <BookOpen className="text-muted-foreground transition-colors group-hover:text-primary" />
+          <SourcesIcon className="text-muted-foreground transition-colors group-hover:text-primary" />
           <span className="transition-colors group-hover:text-primary">Sources</span>
-          <ArrowUpRight className="ml-auto text-muted-foreground" />
+          <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
         </a>
         <LegendRow />
         <About years={years} />

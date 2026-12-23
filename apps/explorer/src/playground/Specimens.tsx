@@ -66,6 +66,8 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
+import { AboutIcon, LegendIcon, SearchIcon, SourcesIcon } from '@/components/icons/menu.tsx'
 import { Fleuron } from '@/components/Marks.tsx'
 import { SectionHead } from './InSitu.tsx'
 
@@ -81,6 +83,7 @@ export function Specimens() {
         <Controls />
         <Choices />
         <TabsSpecimen />
+        <Icons />
         <Overlays />
         <SourcesSpecimen />
         <SearchSpecimen />
@@ -400,6 +403,27 @@ function TabsSpecimen() {
             <TabsTrigger value="status">Status</TabsTrigger>
           </TabsList>
         </Tabs>
+      </div>
+    </Specimen>
+  )
+}
+
+function Icons() {
+  return (
+    <Specimen title="Signa" note="our own icons: the menu’s, and how a form is known">
+      <div className="flex items-center gap-4 text-muted-foreground">
+        <SearchIcon />
+        <SourcesIcon />
+        <LegendIcon />
+        <AboutIcon />
+      </div>
+      <div className="flex flex-wrap items-end gap-4">
+        {EVIDENCE.map(({ kind }) => (
+          <EvidenceIcon key={kind} kind={kind} width={96} />
+        ))}
+        {EVIDENCE.map(({ kind }) => (
+          <EvidenceIcon key={kind} kind={kind} />
+        ))}
       </div>
     </Specimen>
   )

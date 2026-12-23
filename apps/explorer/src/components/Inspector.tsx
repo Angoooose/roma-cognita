@@ -185,7 +185,7 @@ function FormParts({ parts }: { parts: FormPartRecord[] }) {
             said.length > 0 && (
               <div key={kind}>
                 <h4 className="mb-1 flex items-center gap-2">
-                  <EvidenceIcon kind={kind} />
+                  <EvidenceIcon kind={kind} width={40} className="-ml-1" />
                   {kind === 'known' ? 'Known from sources' : 'Guessed or disputed'}
                 </h4>
                 <dl className="grid grid-cols-[4.25rem_1fr] gap-x-2 gap-y-1 text-xs leading-snug">
@@ -218,7 +218,7 @@ function FormLine({ kind }: { kind: Evidence }) {
   const { title, line } = EVIDENCE.find((e) => e.kind === kind)!
   return (
     <div className="flex items-center gap-3">
-      <EvidenceIcon kind={kind} />
+      <EvidenceIcon kind={kind} className="-ml-1.5" />
       <div className="leading-tight">
         {title}
         <div className="text-xs text-muted-foreground">{line}</div>
@@ -232,7 +232,8 @@ function GeneratedBody({ onClose }: { onClose: () => void }) {
   return (
     <>
       <Header title="Generated" standing="Not a recorded building" onClose={onClose} />
-      <CardContent className="space-y-3 text-sm">
+      <CardContent className="flex items-start gap-3 text-sm">
+        <EvidenceIcon kind="generated" className="mt-0.5" />
         <p className="text-pretty">
           We don’t know what stood on this spot. What you see here was made up to fit what
           texts and excavations say about Rome in general: how crowded it was, how high it

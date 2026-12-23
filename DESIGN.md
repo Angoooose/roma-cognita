@@ -1474,7 +1474,8 @@ it keeps its colours and all else turns to plaster, as an architect's model is, 
 names of the buildings fading with them. A click keeps it so while the reader moves
 about, and closing the legend brings the colours back. The stones are its second
 column, a plain key. **A click** on a known building says in the same words how its form
-is known; on a generated one, that nobody knows what stood there.
+is known; on a generated one, that nobody knows what stood there. Each way has its
+picture (§8.3), the same in the legend and the inspector.
 
 **Names** are few: the hills in widely spaced capitals bowed over each hill's
 long axis, as the engraved plans set them; the quarters and the Tiber in italic;
@@ -1595,6 +1596,20 @@ Roma`); what is not on the map in the year shown is greyed with its years,
     and going to it moves the timeline to the first. With nothing typed it
     offers the year's largest polities and its great cities. The map stays
     sharp behind it under a thin paper wash.
+  - **Icons** are our own where they stand for something of this atlas, and
+    lucide's for plain controls (arrows, close, ticks). Ours are in
+    `src/components/icons`, as components and not `.svg` files, which cannot see the
+    theme. No colour is written into one: a line takes its text's colour, and a picture
+    takes the `--icon-*` colours of `index.css`, which has a set for each mode.
+    - _Menu icons_ (`menu.tsx`) are the plain, familiar shape of the thing, on an 18 px
+      grid in one line of 1.2, with flat ends and sharp corners (`Icon.tsx`), as the
+      rules and the serif type are. A detail is there only if it is the atlas's own: the
+      legend's bullets are a town's dot, a seat's diamond and a colour.
+    - _The buildings_ that say how a form is known (§7.7) are pictures, built in the
+      round from measured solids by `scripts/draw-buildings.mjs`, from one viewpoint and
+      in one light, so that they stand as a set. The guessed temple is the known one,
+      faint, on a podium as solid; its broken line is the map's for doubt. To change
+      one, change the script and run `npm run icons`. They need 40 px or more.
   - Italic is kept to short phrases. Tooltips and notes are upright: Garamond
     italic thins out over a sentence, and light-on-dark type at 13 px breaks
     up as Garamond Regular does on the map (§7.4).

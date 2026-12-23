@@ -4,10 +4,10 @@ import {
   type PoliticsLegend,
   UNCERTAIN_ALPHA,
 } from '@roma-cognita/engine'
-import { LayoutList } from 'lucide-react'
 import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
 import { create } from 'zustand'
 import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
+import { LegendIcon } from '@/components/icons/menu.tsx'
 import { cn } from '@/lib/utils'
 import { useExplorer } from '@/store.ts'
 
@@ -61,9 +61,9 @@ export function LegendRow() {
       onClick={toggle}
       aria-expanded={open}
       aria-controls="legend-key"
-      className="group flex w-full items-center gap-2 rounded-md px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60 [&_svg]:size-4"
+      className="group flex w-full items-center gap-2 rounded-md px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
     >
-      <LayoutList
+      <LegendIcon
         className={cn(
           'transition-colors group-hover:text-primary',
           open ? 'text-primary' : 'text-muted-foreground',
@@ -270,7 +270,7 @@ function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: s
     <div className={cn('flex gap-4 text-sm', className)}>
       {/* Left as a whole: the gap between two rows is no leaving. */}
       <div
-        className="-mx-2 flex w-[290px] flex-col justify-between"
+        className="-mx-2 flex w-[308px] flex-col justify-between"
         onPointerLeave={() => setOver(null)}
       >
         {EVIDENCE.map(({ kind, title, line }) => (

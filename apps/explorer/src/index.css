@@ -123,6 +123,30 @@
   --sidebar-accent-foreground: #2a241e;
   --sidebar-border: rgb(42 36 30 / 0.2);
   --sidebar-ring: #a6803b;
+
+  /* The buildings that say how a form is known (components/icons/buildings.tsx). */
+  --icon-line: #3a2f26;
+  --icon-marble: #fffaf0;
+  --icon-marble-top: #f3ead8;
+  --icon-marble-shade: #cdbd9f;
+  --icon-floor: #e2d5bb;
+  --icon-porch: #54463a;
+  --icon-tile: #c06f52;
+  --icon-tile-shade: #a35339;
+  /* A guess: the same temple, faint. */
+  --icon-ghost: #f3eee2;
+  --icon-ghost-shade: #dcd4c5;
+  --icon-ghost-line: #9c9080;
+  --icon-ghost-front: #e9e2d4;
+  --icon-ghost-flank: #d9d1c2;
+  --icon-ghost-roof: #cfc6b6;
+  /* The generated houses. */
+  --icon-house-line: #7d6c58;
+  --icon-house-opening: #86745f;
+  --icon-house-tile: #cf9a7f;
+  --icon-house-tile-shade: #bb8268;
+  --icon-plaster: #eadfc8;
+  --icon-plaster-shade: #cbbb9e;
 }
 
 /* Ink & gold: the sea's voice. */
@@ -168,6 +192,27 @@
   --sidebar-accent-foreground: #f3ebda;
   --sidebar-border: rgb(201 161 90 / 0.2);
   --sidebar-ring: #d4ae66;
+
+  --icon-line: #2b221b;
+  --icon-marble: #f3ead8;
+  --icon-marble-top: #ddd0b8;
+  --icon-marble-shade: #a8967a;
+  --icon-floor: #7f7058;
+  --icon-porch: #3a2e25;
+  --icon-tile: #c97757;
+  --icon-tile-shade: #a4563c;
+  --icon-ghost: #857966;
+  --icon-ghost-shade: #61564a;
+  --icon-ghost-line: #b0a28a;
+  --icon-ghost-front: #332d25;
+  --icon-ghost-flank: #423a30;
+  --icon-ghost-roof: #4d4438;
+  --icon-house-line: #2b221b;
+  --icon-house-opening: #4a3d31;
+  --icon-house-tile: #a96f55;
+  --icon-house-tile-shade: #865440;
+  --icon-plaster: #b8a98d;
+  --icon-plaster-shade: #8a7b64;
 }
 
 /* Paper grain: fractal noise, tinted by the ink colour through its opacity. */

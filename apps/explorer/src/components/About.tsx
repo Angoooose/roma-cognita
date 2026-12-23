@@ -1,4 +1,3 @@
-import { Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import {
@@ -8,6 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog'
+import { AboutIcon } from '@/components/icons/menu.tsx'
 import { Fleuron, Section } from '@/components/Marks.tsx'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -25,9 +25,9 @@ export function About({ years }: { years: string }) {
       <DialogTrigger asChild>
         <button
           type="button"
-          className="group flex w-full items-center gap-2 rounded-md px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60 [&_svg]:size-4"
+          className="group flex w-full items-center gap-2 rounded-md px-3 py-1 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
         >
-          <Info className="text-muted-foreground transition-colors group-hover:text-primary" />
+          <AboutIcon className="text-muted-foreground transition-colors group-hover:text-primary" />
           <span className="transition-colors group-hover:text-primary">About</span>
         </button>
       </DialogTrigger>
