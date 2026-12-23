@@ -414,8 +414,9 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'theatrum-marcelli': {
     model: 'theatre',
-    // `at` is the orchestra's centre.
-    at: [12.4787, 41.8917],
+    // `at` is the orchestra's centre: that of the circle its outer arcade stands on
+    // (radius 59.4 m, fitted to the outline of the way cited below).
+    at: [12.47929, 41.89169],
     atLocal: [0, 15],
     size: [120, 90],
     bearing: 235,
