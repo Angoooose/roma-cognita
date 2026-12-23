@@ -216,7 +216,6 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     podium: 2.5,
     stairs: 'front',
     guessed: true,
-    phases: [{ from: -114, guessed: false }],
     why: 'Scaurus\'s temple of 115 BCE on the south edge of the Area Capitolina: hexastyle, columns down the flanks and none behind, on a podium "at least 2 m high, about 20 × 30–35 m" (DAR, Fides, after Reusser 1993; Freyburger); columns of about 10–12 m. Rebuilt by Scaurus between 115 and 109 (Cicero, ND 2.61; DAR, after Reusser, pp. 55, 64); Calatinus\'s temple of the 250s before it is of unknown form, so Scaurus\'s is drawn throughout, rising 115–110. It stood "on the SW edge of the Area Capitolina", on the evidence of the statue base of Fides and the treaty tablets fallen into the Piazza della Consolazione, a Marble Plan temple "facing into the Area Capitolina" (DAR; Reusser 1993, 62, 78), near the Tarpeian cliff (Jordan, in P&A, p. 510): placed there against the precinct wall, facing across the precinct. Platner & Ashby call the same corner south-east in one article and south-west in another.',
   },
   // The sacred ground on the south-west Palatine, where the three temples stood together.

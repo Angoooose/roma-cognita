@@ -70,6 +70,66 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        A natural bank, on the island’s outline today. The older wooden bridges are not
+        drawn, since where they crossed is not known.
+      to: 63 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Pons Fabricius, p. 400'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It is probable that this stone bridge replaced an earlier one of wood
+          supports: [guessed]
+    - part: base
+      known: >-
+        Walled to look like a ship. Part of its travertine end can still be seen,
+        downstream.
+      guessed: >-
+        When it was built: drawn with the bridge of 62 BCE. How far the walls ran along
+        the sides.
+      from: 62 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Insula Tiberina, p. 281'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            a wall was erected which in shape reproduced exactly the sides of a Roman
+            ship
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Insula Tiberina, p. 281'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            We are not informed as to the time when this was done
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        A head of Aesculapius, and his staff with the snake, carved on the prow.
+      guessed: >-
+        Their size. The head is not drawn.
+      from: 62 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Aesculapius, Aedes'
+          url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
+          quote: >-
+            head of Aesculapius and a staff entwined with a serpent
+          supports: [known]
+    - part: court
+      known: >-
+        The whole island was sacred to Aesculapius.
+      guessed: >-
+        The grass, the trees and the worn ground between the bridges.
+      sources:
+        - source: platner-ashby
+          locator: 'Insula Tiberina, p. 281'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the island was consecrated as its temenos
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Insula Tiberina, pp. 281–282'
@@ -108,6 +168,45 @@
   from: 179 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Stone piers in the river, contracted for in 179 BCE.
+      guessed: >-
+        Five in the water, after the bridge’s later form.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pons Aemilius'
+          url: https://www.digitalaugustanrome.org/records/pons-aemilius/
+          quote: >-
+            on foundations laid out by M. Aemilius Lepidus and M. Fulvius Nobilior in
+            179 B.C.
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pons Aemilius'
+          url: https://www.digitalaugustanrome.org/records/pons-aemilius/
+          quote: >-
+            on its six-pier structure
+          supports: [guessed]
+    - part: walls
+      known: >-
+        Rome’s first stone bridge, its arches finished in 142 BCE.
+      guessed: >-
+        Six arches, their shape, and its width, drawn 8 m. The arch that stands belongs
+        to a later rebuilding on a slightly different line.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pons Aemilius'
+          url: https://www.digitalaugustanrome.org/records/pons-aemilius/
+          quote: >-
+            The first stone bridge of Republican Rome
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pons Aemilius'
+          url: https://www.digitalaugustanrome.org/records/pons-aemilius/
+          quote: >-
+            on a slightly different axis than the Augustan rebuilding
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Pons Aemilius, p. 397'
@@ -158,6 +257,45 @@
     - { value: under construction, from: 62 BCE, to: 62 BCE }
     - { value: standing, from: 61 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        One pier in mid-river. The bridge still stands and is in use.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pons Fabricius'
+          url: https://www.digitalaugustanrome.org/records/pons-fabricius/
+          quote: >-
+            The ancient bridge, with its two arches resting on a single pier, is still
+            in use
+          supports: [known]
+    - part: walls
+      known: >-
+        Two arches, 24.25 and 24.5 m wide, with a small one between them for floods. It
+        is 62 m long and 5.5 wide, of tufa and grey volcanic stone faced with
+        travertine.
+      guessed: >-
+        The parapet, drawn plain. It had bronze rails between posts with four-faced
+        heads.
+      sources:
+        - source: platner-ashby
+          locator: 'Pons Fabricius, p. 400'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The bridge is 62 metres long, and the arches are 24.25 and 24.50 metres wide
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Pons Fabricius, p. 400'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It is built of tufa and peperino faced with travertine
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Pons Fabricius, p. 400'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            supporting four-faced hermae and connected by a bronze balustrade
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Pons Fabricius, p. 400'
@@ -204,6 +342,37 @@
   from: { earliest: 49 BCE, latest: 43 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Two piers, after the bridge that replaced it about 400 years later.
+      sources:
+        - source: platner-ashby
+          locator: 'Pons Cestius, p. 400'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            very little of the earlier pons Cestius could have survived in the later
+            structure
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        One wide arch between two small ones, 48 m long in all, as in the later bridge.
+        The two probably looked alike.
+      sources:
+        - source: platner-ashby
+          locator: 'Pons Cestius, p. 400'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            was 48 metres long and 8.20 wide, with one central arch, 23.65 metres in
+            span
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Pons Cestius, p. 400'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the general appearance and form of the two bridges were doubtless about the
+            same
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Pons Cestius, p. 399'
@@ -3498,7 +3667,7 @@
           supports: [known, guessed]
         - source: pliny-nh
           locator: '36.13'
-          url: https://topostext.org/work/153
+          url: https://topostext.org/work/148
           quote: >-
             At Rome there are statues by them on the angles of the pediment of the
             temple of Apollo on the Palatine
@@ -3562,7 +3731,7 @@
     - { source: osm-rome, locator: way/132881964 }
     - source: pliny-nh
       locator: '36.13'
-      url: https://topostext.org/work/153
+      url: https://topostext.org/work/148
       quote: >-
         At Rome there are statues by them on the angles of the pediment of the temple of
         Apollo on the Palatine
@@ -3721,6 +3890,230 @@
     - { value: being finished, from: 68 BCE, to: 62 BCE }
     - { value: standing, from: 61 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A huge tufa platform, about 62 by 53 m. The later temple went up on the same
+        foundations.
+      guessed: >-
+        Its height: studies give from 3.6 to 5 m, drawn 4.5. The front steps, of which
+        nothing survives. Some think the temple was smaller than its platform.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Iuppiter Optimus Maximus Capitolinus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/iuppiter-optimus-maximus-capitolinus-aedes/
+          quote: >-
+            Excavations undertaken since 1865
+          supports: [known]
+        - source: dionysius
+          locator: '4.61.4'
+          url: https://topostext.org/work/139
+          quote: >-
+            was erected upon the same foundations
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Iuppiter Optimus Maximus Capitolinus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/iuppiter-optimus-maximus-capitolinus-aedes/
+          quote: >-
+            yet nothing survives of these steps in the archaeological record
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Iuppiter Optimus Maximus Capitolinus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/iuppiter-optimus-maximus-capitolinus-aedes/
+          quote: >-
+            Several new studies have questioned the previous assumptions about the size
+            and layout of the temple
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Whitened with stucco in 179 BCE.
+      guessed: >-
+        Three rows of six in front and a row down each side, as in the temple that
+        replaced it. Their height, drawn 1.5 m less than the later ones.
+      to: 82 BCE
+      sources:
+        - source: livy
+          locator: '40.51.3'
+          url: https://www.thelatinlibrary.com/livy/liv.40.shtml
+          quote: >-
+            aedem Iouis in Capitolio, columnasque circa poliendas albo locauit
+          supports: [known]
+        - source: dionysius
+          locator: '4.61.4'
+          url: https://topostext.org/work/139
+          quote: >-
+            differed from the ancient structure in nothing but the costliness of the
+            materials
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Three rows of columns in front and one down each side. On coins they are plain
+        Doric.
+      guessed: >-
+        Their height, about 13.5 m, and their stone.
+      from: 81 BCE
+      sources:
+        - source: dionysius
+          locator: '4.61.4'
+          url: https://topostext.org/work/139
+          quote: >-
+            having three rows of columns on the front, facing the south, and a single
+            row on each side
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            represent those standing as Doric
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The kind of stone employed is not known
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain, as Tuscan ones.
+      to: 82 BCE
+    - part: capitals
+      known: >-
+        Plain ones, on coins of about 43 BCE.
+      guessed: >-
+        Their exact shape.
+      from: 81 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            represent those standing as Doric
+          supports: [known]
+    - part: walls
+      known: >-
+        Three rooms side by side, for Jupiter, Juno and Minerva, with a wall closing the
+        back.
+      guessed: >-
+        Their height, and the doors.
+      sources:
+        - source: dionysius
+          locator: '4.61.4'
+          url: https://topostext.org/work/139
+          quote: >-
+            The temple consists of three parallel shrines, separated by party walls
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Iuppiter Optimus Maximus Capitolinus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/iuppiter-optimus-maximus-capitolinus-aedes/
+          quote: >-
+            three narrow … set behind a deep porch
+          supports: [known]
+    - part: roof
+      known: >-
+        On wooden beams, and lower than the one that replaced it.
+      guessed: >-
+        Its slope, its height and its clay tiles.
+      to: 82 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 298'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The entablature was of wood
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            except that it was higher
+          supports: [known]
+    - part: roof
+      known: >-
+        Low and wide, on wooden beams, covered with plates of gilded bronze.
+      guessed: >-
+        Its slope and height.
+      from: 81 BCE
+      sources:
+        - source: vitruvius
+          locator: '3.3.5'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            in appearance these temples are clumsy-roofed, low, broad
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            covered with plates of gilt bronze
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Jupiter in a four-horse chariot on the peak, set up in 296 BCE. Gilded shields
+        on the gable, from 193.
+      guessed: >-
+        How many shields, drawn as five. The painted clay figures the gable also had are
+        not drawn.
+      to: 82 BCE
+      sources:
+        - source: livy
+          locator: '10.23.12'
+          url: https://www.thelatinlibrary.com/livy/liv.10.shtml
+          quote: >-
+            Iovemque in culmine cum quadrigis
+          supports: [known]
+        - source: livy
+          locator: '35.10.12'
+          url: https://www.thelatinlibrary.com/livy/liv.35.shtml
+          quote: >-
+            clupea inaurata in fastigio Iouis aedis posuerunt
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 298'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            There is no doubt that pediment and roof were decorated with terra cotta
+            figures
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Coins of about 43 BCE show half-horses at the corners of the gable, armed
+        figures up its slopes, a chariot on the peak, and ornaments hanging between the
+        columns.
+      guessed: >-
+        The three figures in the gable, which the coins show too small to be sure of.
+        Their size and gilding.
+      from: 81 BCE
+      sources:
+        - source: grueber-1910
+          locator: 'vol. 1, p. 571, no. 4217'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            between three of which are hang- ing ornaments
+          supports: [known]
+        - source: grueber-1910
+          locator: 'vol. 1, p. 571, no. 4217'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            demi-horses at the sides, and a demi - horseman at the apex
+          supports: [known]
+        - source: grueber-1910
+          locator: 'vol. 1, p. 571, no. 4217'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            tympanum, an eagle (?)
+          supports: [guessed]
+    - part: court
+      known: >-
+        The great altar of Jupiter stood before the steps.
+      guessed: >-
+        Its size and shape.
+      sources:
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 298'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            front of the steps was the great altar of Jupiter
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Aedes Jovis Capitolini, p. 298'
@@ -3826,6 +4219,86 @@
     - { value: under construction, from: 78 BCE, to: 66 BCE }
     - { value: standing, from: 65 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A huge wall of squared blocks from the ground above the Forum almost to the
+        level of the hill, with six narrow windows.
+      guessed: >-
+        The ground level at its north end.
+      sources:
+        - source: platner-ashby
+          locator: 'Tabularium, p. 507'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            with a series of six recesses out of which narrow windows open
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Tabularium, p. 508'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It is wholly of opus quadratum, with blocks uniformly two Roman feet in
+            height and width
+          supports: [known]
+    - part: columns
+      known: >-
+        Doric half-columns between the eleven arches of the gallery.
+      guessed: >-
+        A colonnade over the gallery is not drawn. Its remains are over a century later,
+        and whether it replaced an older one is not known.
+      sources:
+        - source: platner-ashby
+          locator: 'Tabularium, p. 507'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Its front was an arcade of the Doric order, with engaged columns of peperino
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Tabularium, p. 507'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            it is impossible to say whether this story was an addition or restoration
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        Plain Doric ones of travertine.
+      sources:
+        - source: platner-ashby
+          locator: 'Tabularium, p. 508'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            bases and capitals of the half-columns and the imposts of the arches of
+            travertine
+          supports: [known]
+    - part: walls
+      known: >-
+        A gallery of eleven arches, 7.5 m high, open to the Forum. A stair of 66 steps
+        ran up from a door at the bottom.
+      guessed: >-
+        The rooms behind, and all of the storey on top, drawn plain.
+      sources:
+        - source: platner-ashby
+          locator: 'Tabularium, p. 507'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            There were eleven arches, 7.50 metres in height and 3.54-3.60 in width
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Tabularium, p. 507'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            a long flight of sixty-six steps
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Tabularium'
+          url: https://www.digitalaugustanrome.org/records/tabularium/
+          quote: >-
+            attested only by architectural fragments and from observations of the
+            surviving foundations
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Two tiled roofs side by side over the top storey, their shape and height.
   sources:
     - source: platner-ashby
       locator: 'Tabularium, p. 506'
@@ -3887,6 +4360,188 @@
     - { value: burnt, from: 31 BCE, to: 31 BCE }
     - { value: standing, from: 30 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A long track with one round end, in the valley between two hills. Most people
+        sat on wooden stands along parts of the two long sides, with some stone seats
+        for the leading men.
+      guessed: >-
+        How long the stands were and where they stood, and how deep they went. The
+        track, drawn as long as Caesar’s.
+      to: 47 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            most spectators sat in wooden stands erected along portions of the long
+            sides of the Circus; limited stone seating was reserved for the élite
+          supports: [known]
+    - part: base
+      known: >-
+        Caesar’s stands ran round both long sides and the curved end, in three tiers.
+        The lowest had stone seats and the upper two wooden ones. Between them and the
+        track was a ditch of water ten feet wide.
+      guessed: >-
+        Their depth, about 30 m, and their height. The stairs and gangways.
+      from: 46 BCE
+      sources:
+        - source: dionysius
+          locator: '3.68.2'
+          url: https://topostext.org/work/139
+          quote: >-
+            of which the lowest story has stone seats, gradually rising, as in the
+            theatres, one above the other, and the two upper stories wooden seats
+          supports: [known]
+        - source: dionysius
+          locator: '3.68.2'
+          url: https://topostext.org/work/139
+          quote: >-
+            a canal has been dug, ten feet in depth and width, to receive water
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            the extant remains proved insufficient to determine the full depth of the
+            Augustan stands
+          supports: [guessed]
+    - part: walls
+      known: >-
+        Twelve starting gates across the west end, their front a row of arches in tufa
+        with wooden doors.
+      guessed: >-
+        The magistrate’s box over the middle, the towers at the ends, the curve they
+        stand on and the colour of the doors.
+      to: 47 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            wooden stalls with an arcaded, tufa façade facing the track
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            12 starting gates
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Circus Maximus, p. 118'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            At each end of the carceres were towers and battlements suggesting a walled
+            town
+          supports: [guessed]
+    - part: walls
+      known: >-
+        Twelve starting gates with arches of tufa and wooden doors. Round the outside
+        ran one storey of shops with rooms over them, and a way in at every shop.
+      guessed: >-
+        The magistrate’s box, the towers and the curve of the gates. The shops’ size and
+        number.
+      from: 46 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            wooden stalls with an arcaded, tufa façade facing the track
+          supports: [known]
+        - source: dionysius
+          locator: '3.68.4'
+          url: https://topostext.org/work/139
+          quote: >-
+            there is another portico of one story which has shops in it and habitations
+            over them
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Statues on columns stood along the middle, with seven eggs to count the laps and
+        a turning post at each end.
+      guessed: >-
+        Where each stood, their size and their look. The turning posts were wood, drawn
+        as three cones as on later reliefs.
+      to: 34 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            their axis was adorned with statues set on columns
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Circus Maximus, p. 115'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            or sets of seven large eggs of wood, with which to record the number of laps
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Circus Maximus, p. 116'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            in place of the earlier wooden metae
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            so their location remains hypothetical
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Statues on columns stood along the middle, with a turning post at each end. In
+        33 BCE Agrippa added seven dolphins and a second set of eggs to count the laps.
+      guessed: >-
+        Where each stood, their size and their look. The frame the dolphins stand on.
+      from: 33 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            their axis was adorned with statues set on columns
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            In 33 B.C. Agrippa erected the famous set of 7 dolphins and a second set of
+            … both along the axis
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            so their location remains hypothetical
+          supports: [guessed]
+    - part: court
+      known: >-
+        There was no wall down the middle of the track yet. An altar of Consus lay under
+        the ground by the far turning post, with a shrine of Murcia near it.
+      guessed: >-
+        A raised wooden box for the gods, on the Palatine side: its size and place.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            in the Republican period, there was no continuous central barrier wall
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            was an underground altar belonging to the archaic deity Consus
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pulvinar ad Circum Maximum'
+          url: https://www.digitalaugustanrome.org/records/pulvinar-ad-circum-maximum/
+          quote: >-
+            was probably a raised wood platform shielded by an awning
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Circus Maximus, pp. 114–115'
@@ -3955,7 +4610,7 @@
       locator: 'Pulvinar ad Circum Maximum'
       url: https://www.digitalaugustanrome.org/records/pulvinar-ad-circum-maximum/
       quote: >-
-        The Republican pulvinar was probably a raised wood platform shielded by an awning
+        The Republican … was probably a raised wood platform shielded by an awning
       supports: []
     - source: cicero-div
       locator: '1.107–108'
@@ -4196,6 +4851,51 @@
   to: after 27 BCE
   condition: under construction
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A round building 87 to 89 m across, with its door on the south.
+      guessed: >-
+        How far the work had got by 27 BCE.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Mausoleum: Augustus'
+          url: https://www.digitalaugustanrome.org/records/mausoleum-augustus/
+          quote: >-
+            A lofty travertine socle (diam. 89 m) formed a monumental base
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Mausoleo di Augusto'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_augusto
+          quote: >-
+            al centro del quale si apriva a sud una porta preceduta da una breve
+            scalinata
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Mausoleum: Augustus'
+          url: https://www.digitalaugustanrome.org/records/mausoleum-augustus/
+          quote: >-
+            the construction may not have been complete
+          supports: [guessed]
+    - part: walls
+      known: >-
+        Its outer ring was of travertine blocks and rose about 12 m.
+      guessed: >-
+        How much of it was up. The rings inside, drawn rising with it.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Mausoleo di Augusto'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_augusto
+          quote: >-
+            Il monumento si componeva di un corpo cilindrico rivestito in blocchi di
+            travertino
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Mausoleo di Augusto'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_augusto
+          quote: >-
+            Su di un basamento alto circa m 12
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Mausoleum Augusti, p. 332'
@@ -4558,6 +5258,74 @@
   from: { earliest: 200 BCE, latest: 101 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A plain base 4.76 m high and 6.5 m long, faced with travertine.
+      guessed: >-
+        Its width, drawn 5 m.
+      sources:
+        - source: platner-ashby
+          locator: 'Sepulcrum Bibuli, p. 477'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Its stereobate is 4.76 metres high and 6.50 wide
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: C. Publicius Bibulus'
+          url: https://www.digitalaugustanrome.org/records/sepulcrum-c-publicius-bibulus/
+          quote: >-
+            The façade remains, but the rear of the tomb is not known
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Two in a shallow porch on the short side to the road, as its restorers rebuild
+        it. That side is lost.
+      sources:
+        - source: archeometra-bibulus
+          locator: 'Monumentum'
+          url: https://bibulus.archeometra.it/en/monumentum/
+          quote: >-
+            The monument is an example of distyle in antis
+          supports: [guessed]
+        - source: archeometra-bibulus
+          locator: 'Ricostruzioni'
+          url: https://bibulus.archeometra.it/en/ricostruzioni/
+          quote: >-
+            The no longer extant short northern side comprised the facade
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain, after the one left on the long side.
+      sources:
+        - source: archeometra-bibulus
+          locator: 'Ricostruzioni'
+          url: https://bibulus.archeometra.it/en/ricostruzioni/
+          quote: >-
+            A single capital still supports the architrave
+          supports: [guessed]
+    - part: walls
+      known: >-
+        The long side still stands, with four flat Tuscan pilasters and a carved band of
+        garlands, rosettes and ox skulls.
+      guessed: >-
+        Its height, and the other three sides.
+      sources:
+        - source: platner-ashby
+          locator: 'Sepulcrum Bibuli, p. 477'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            four Tuscan pilasters with a fragment of the entablature
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Sepulcrum Bibuli, p. 477'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The frieze was decorated with garlands, rosettes and ox-skulls
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: platner-ashby, locator: 'Sepulcrum Bibuli, p. 477' }
     - { source: pleiades, locator: places/503777175 }
@@ -4617,13 +5385,82 @@
   kind: tomb
   within: roma
   pleiades: '999196280'
-  location: [12.50041, 41.8759]
+  location: [12.50055, 41.876]
   names:
     - { text: Sepulcrum Scipionum, lang: la, preferred: true }
     - { text: Tomb of the Scipios, lang: en }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        The front was the rock of the hill, cut straight and plastered for about 25 m,
+        with arched openings. It had paintings of figures, which are not drawn.
+      guessed: >-
+        Its height, and three openings.
+      sources:
+        - source: platner-ashby
+          locator: 'Sepulcrum Scipionum, p. 485'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            which had been hewn vertically and coated with plaster for a length of some
+            25 m
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Sepolcro degli Scipioni'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/sepolcro_degli_scipioni
+          quote: >-
+            mentre il podio era decorato da affreschi figurati, di cui si conservano
+            alcuni tratti
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Cornelii Scipiones'
+          url: https://www.digitalaugustanrome.org/records/sepulcrum-cornelii-scipiones/
+          quote: >-
+            this elevated theatrical façade rested upon a plain base relieved by three
+            arched entrances
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Half-columns stood along the upper part.
+      guessed: >-
+        Four of them, and their height.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Sepolcro degli Scipioni'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/sepolcro_degli_scipioni
+          quote: >-
+            la cui parte superiore era un prospetto architettonico scandito da
+            semicolonne
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic.
+    - part: walls
+      guessed: >-
+        Three niches between the half-columns. Others rebuild the front differently.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Cornelii Scipiones'
+          url: https://www.digitalaugustanrome.org/records/sepulcrum-cornelii-scipiones/
+          quote: >-
+            Coarelli suggests that these were placed into three large niches framed by
+            an engaged colonnade
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Livy saw three statues at the tomb, said to be Publius and Lucius Scipio and the
+        poet Ennius.
+      guessed: >-
+        Where on the front they stood, their pose and their stone.
+      sources:
+        - source: livy
+          locator: '38.56.4'
+          url: https://www.thelatinlibrary.com/livy/liv.38.shtml
+          quote: >-
+            in Scipionum monumento tres statuae sunt
+          supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Sepulcrum Scipionum, pp. 484–486' }
     - { source: pleiades, locator: places/999196280 }
@@ -4653,8 +5490,7 @@
   note: >-
     The family tomb of the Cornelii Scipiones by the Via Appia, cut into the tufa
     rock, with a painted front about 25 metres long. The first burial was L. Scipio
-    Barbatus, consul in 298 BCE; the poet Ennius was also buried here. Drawn as a
-    point, since the tomb is underground.
+    Barbatus, consul in 298 BCE; the poet Ennius was also buried here.
 
 - id: sepulcrum-semproniorum
   kind: tomb
@@ -4667,6 +5503,38 @@
   from: { earliest: 50 BCE, latest: 27 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Its doorstep was 2 m above the road.
+      guessed: >-
+        How wide it was, drawn 5 m.
+      sources:
+        - source: platner-ashby
+          locator: 'sepulcra, Semproniorum, p. 486'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The threshold was 2 metres above the pavement of the road
+          supports: [known]
+    - part: walls
+      known: >-
+        A travertine front with a plain arched door, under a carved frieze and a
+        cornice. The burial room behind is cut into the hill.
+      guessed: >-
+        Its height. The frieze’s pattern, drawn plain.
+      sources:
+        - source: platner-ashby
+          locator: 'sepulcra, Semproniorum, p. 486'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            had a plain arched entrance into the sepulchral chamber
+          supports: [known]
+        - source: platner-ashby
+          locator: 'sepulcra, Semproniorum, p. 486'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            over the doorway was a decorated frieze and cornice
+          supports: [known]
   sources:
     - { source: platner-ashby, locator: 'sepulcra#Semproniorum, p. 486' }
     - { source: pleiades, locator: places/323719627 }
@@ -4697,7 +5565,7 @@
     The tomb of the Sempronii, which Platner & Ashby date only to "the end of the
     republic" (so it is shown from the middle of 100–27 BCE), just outside the
     Porta Sanqualis at the top of the present Via della Dataria. It has a travertine front with an arched door into a chamber cut in
-    the rock, and was excavated in 1863. Drawn as a point.
+    the rock, and was excavated in 1863.
     Digital Augustan Rome dates it to the second half of the 1st century BCE from its
     lettering and decoration, so it may well be later than the window; the map takes
     the part of that span that falls within it.
@@ -7509,6 +8377,38 @@
   condition:
     - { value: standing, from: before 133 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of it. No trace has been found. A map of the city carved over 200 years
+        later shows a wide temple with eight columns in front, but that is a later
+        rebuilding.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Diana Aventina, Aedes'
+          url: https://www.digitalaugustanrome.org/records/diana-aventina-aedes/
+          quote: >-
+            No remains of this temple have been identified
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Diana, aedes, p. 150'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            where it is drawn as octostyle and dipteral, surrounded by a double
+            colonnade
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones in front.
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: digital-augustan-rome
       locator: 'Diana Aventina, Aedes'
@@ -7574,6 +8474,90 @@
     - { value: standing, from: 493 BCE, to: 32 BCE }
     - { value: burnt, from: 31 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        On the slope of the Aventine, just above the starting gates of the Circus.
+      guessed: >-
+        Its size, about 20 by 24 m, its height and which way it faced.
+      sources:
+        - source: platner-ashby
+          locator: 'Ceres Liber Liberaque, aedes, p. 109'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            a temple on the slope of the Aventine hill, near the west end of the circus
+            Maximus
+          supports: [known]
+    - part: columns
+      known: >-
+        Plain Tuscan ones, set wide apart.
+      guessed: >-
+        Four in front, and their height.
+      sources:
+        - source: platner-ashby
+          locator: 'Ceres Liber Liberaque, aedes, p. 109'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It was araeostyle, with columns of the Tuscan order
+          supports: [known]
+    - part: capitals
+      known: >-
+        Tuscan.
+      guessed: >-
+        Their exact shape.
+      sources:
+        - source: platner-ashby
+          locator: 'Ceres Liber Liberaque, aedes, p. 109'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            with columns of the Tuscan order
+          supports: [known]
+    - part: walls
+      known: >-
+        Two Greek artists decorated them with paintings and reliefs, which are not
+        drawn.
+      guessed: >-
+        Three rooms side by side, one for each god.
+      sources:
+        - source: platner-ashby
+          locator: 'Ceres Liber Liberaque, aedes, p. 110'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The walls of the cella were decorated with frescoes and reliefs by two Greek
+            artists
+          supports: [known]
+    - part: roof
+      known: >-
+        Low and wide, on wooden beams.
+      guessed: >-
+        Its slope and its clay tiles.
+      sources:
+        - source: vitruvius
+          locator: '3.3.5'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            in appearance these temples are clumsy-roofed, low, broad
+          supports: [known]
+        - source: vitruvius
+          locator: '3.3.5'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            but must have a series of wooden beams laid upon the columns
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Statues of clay or gilded bronze stood on the gable.
+      guessed: >-
+        Which gods they were, and how many, drawn as three of clay.
+      sources:
+        - source: vitruvius
+          locator: '3.3.5'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            their pediments are adorned in the Tuscan fashion with statues of
+            terra-cotta or gilt bronze: for example, near the Circus Maximus, the temple
+            of Ceres
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Ceres Liber Liberaque, aedes, p. 110'
@@ -7674,6 +8658,49 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its size, 22 by 45 m, from a map of the city carved over 200 years later. By
+        then Augustus had rebuilt the temple.
+      sources:
+        - source: platner-ashby
+          locator: 'Minerva, aedes, p. 342'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            about 22 metres wide and 45 long
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Minerva, Aedes'
+          url: https://www.digitalaugustanrome.org/records/minerva-aedes/
+          quote: >-
+            The temple was rebuilt by Augustus
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Six in front and thirteen down each side, from the same map. Their height.
+      sources:
+        - source: platner-ashby
+          locator: 'Minerva, aedes, p. 342'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            as peripteral hexastyle
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Minerva, aedes, p. 342'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            with thirteen columns on each side
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: platner-ashby
       locator: 'Minerva, aedes, p. 342'
@@ -7749,6 +8776,45 @@
   from: 495 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        On the slope of the Aventine, facing the Circus Maximus.
+      guessed: >-
+        Its size and its height. No trace of it has been found.
+      sources:
+        - source: platner-ashby
+          locator: 'Mercurius, aedes, p. 339'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It was on the slope of the Aventine, above and facing the circus Maximus
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Mercurius, aedes, p. 339'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            but no traces of it have been found
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        All of them. A coin made about 300 years later may show it with four pillars
+        carved as heads of Mercury, but that may be a rebuilding.
+      sources:
+        - source: platner-ashby
+          locator: 'Mercurius, aedes, p. 339'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on which stand four herms in place of columns
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: platner-ashby
       locator: 'Mercurius, aedes, p. 339'
@@ -7791,6 +8857,44 @@
     - { value: burnt, from: 49 BCE, to: 46 BCE }
     - { value: standing, from: 45 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its size and height. The building has never been found.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Quirinus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/quirinus-aedes/
+          quote: >-
+            the site on which it was built remains elusive
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Four plain ones in front. Vitruvius describes a much bigger temple, with eight
+        Doric columns in front and two rows all round. That may be the repair of 45 BCE
+        or the rebuilding of 16 BCE.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Quirinus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/quirinus-aedes/
+          quote: >-
+            describes the temple as dipteral, octastyle and Doric
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Quirinus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/quirinus-aedes/
+          quote: >-
+            would have seen the restoration of 45 B.C.
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: platner-ashby
       locator: 'Quirinus, aedes, p. 439'
@@ -7889,6 +8993,35 @@
   from: 466 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its size, about 10 by 15 m.
+    - part: walls
+      guessed: >-
+        A low wall round a court, with a small shrine in it.
+      sources:
+        - source: platner-ashby
+          locator: 'Semo Sancus, aedes, p. 469'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the shrine of this deity was open to the sky
+          supports: [guessed]
+    - part: roof
+      known: >-
+        Its roof had an opening, so that the sky could be seen.
+      guessed: >-
+        Drawn with the whole court open, which is how some take it.
+      sources:
+        - source: varro-ll
+          locator: '5.66'
+          url: https://www.thelatinlibrary.com/varro.ll5.html
+          quote: >-
+            eius perforatum tectum, ut ea videatur divum, id est caelum
+          supports: [known]
+    - part: court
+      guessed: >-
+        The altar and the paving.
   sources:
     - source: platner-ashby
       locator: 'Semo Sancus, aedes, p. 469'
@@ -7929,6 +9062,29 @@
   from: 344 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of it. Two places on the hill are argued for.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Iuno Moneta, Aedes'
+          url: https://www.digitalaugustanrome.org/records/iuno-moneta-aedes/
+          quote: >-
+            Further discussion will certainly be necessary
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones in front.
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: platner-ashby
       locator: 'Iuno Moneta, aedes, p. 289'
@@ -7977,6 +9133,60 @@
     - { value: under construction, from: 115 BCE, to: 110 BCE }
     - { value: standing, from: 109 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        The first temple’s, whose form is not known. The later one is drawn in its
+        place.
+      to: 116 BCE
+    - part: base
+      known: >-
+        Pieces found at the foot of the hill point to a large temple, about 20 by 30 to
+        35 m, on a platform at least 2 m high.
+      guessed: >-
+        That the pieces are from this temple. Its length and the front steps.
+      from: 115 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fides, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fides-aedes/
+          quote: >-
+            suggest that it was a large temple, with a podium at least 2 m high
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Fides, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fides-aedes/
+          quote: >-
+            cannot be known for sure, given that this part of the Capitol has been lost
+            through landslides
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Six across the front, a row down each side and none behind, from a map of the
+        city carved 300 years later that may show it. Their height.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fides, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fides-aedes/
+          quote: >-
+            which shows the rear corner of a large peripteral
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Fides, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fides-aedes/
+          quote: >-
+            Reusser reconstructs a hexastyle temple on the orientation given by the
+            Marble Plan
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic.
+    - part: walls
+      guessed: >-
+        A closed room, its stone and its door.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: platner-ashby, locator: 'Fides, aedes, p. 209' }
     - { source: digital-augustan-rome, locator: 'Fides, Aedes' }
@@ -8046,6 +9256,74 @@
   from: 192 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A high platform of concrete faced with travertine, with steps in front.
+      guessed: >-
+        Its height, drawn 3 m, and the years before its last rebuilding, soon after 100
+        BCE. That form is drawn throughout.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Tempio di Veiove'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/tempio_di_veiove
+          quote: >-
+            del tempio ha un nucleo interno in calcestruzzo rivestito esternamente di
+            travertino
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Tempio di Veiove'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/tempio_di_veiove
+          quote: >-
+            databile nel primo quarto del I sec. a.C.
+          supports: [guessed]
+    - part: columns
+      known: >-
+        A porch of four, narrower than the room behind.
+      guessed: >-
+        Their height, and that they were Ionic.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Tempio di Veiove'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/tempio_di_veiove
+          quote: >-
+            presenta un pronao a quattro colonne nella parte centrale, preceduto da una
+            scalinata
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic.
+    - part: walls
+      known: >-
+        A room set crosswise, 15 m wide and 8.9 deep, of tufa blocks.
+      guessed: >-
+        Its height and its door.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Tempio di Veiove'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/tempio_di_veiove
+          quote: >-
+            la cui larghezza ha dimensioni quasi doppie rispetto alla profondità (m. 15
+            x 8,90)
+          supports: [known]
+        - source: musei-capitolini
+          locator: 'Galleria trasversale'
+          url: https://museicapitolini.org/it/percorsi/percorsi_per_sale/tabularium/galleria_trasversale
+          quote: >-
+            i muri della cella sono in blocchi di tufo di Grotta Oscura
+          supports: [known]
+    - part: roof
+      known: >-
+        A wooden roof.
+      guessed: >-
+        Its shape and its tiles.
+      sources:
+        - source: musei-capitolini
+          locator: 'Galleria trasversale'
+          url: https://museicapitolini.org/it/percorsi/percorsi_per_sale/tabularium/galleria_trasversale
+          quote: >-
+            è stata sostituita la copertura in legno con una volta cementizia
+          supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Veiovis, aedes, pp. 548–549' }
     - { source: pleiades, locator: places/243075423 }
@@ -8327,6 +9605,54 @@
   from: 375 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its size, its height and which way it faced.
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones in front.
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+    - part: court
+      known: >-
+        It stood in a small grove.
+      guessed: >-
+        How far the grove reached, and its trees.
+      to: 42 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Iuno Lucina, Aedes'
+          url: https://www.digitalaugustanrome.org/records/iuno-lucina-aedes/
+          quote: >-
+            It was situated in a small grove
+          supports: [known]
+    - part: court
+      known: >-
+        It stood in a small grove. In 41 BCE a wall was built or repaired round it.
+      guessed: >-
+        How far it reached, drawn 40 by 60 m, and how high the wall was.
+      from: 41 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Iuno Lucina, Aedes'
+          url: https://www.digitalaugustanrome.org/records/iuno-lucina-aedes/
+          quote: >-
+            It was situated in a small grove
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iuno Lucina, aedes, p. 289'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            a quaestor, Q. Pedius, either built or restored a wall
+          supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Iuno Lucina, aedes, pp. 288–289' }
     - source: platner-ashby
@@ -8415,6 +9741,46 @@
   from: 234 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A double temple, just outside the Porta Capena. Marcellus repaired the old
+        temple of Honour and built a new part for Courage.
+      guessed: >-
+        Its size, and which way it faced. Nothing of it has been found.
+      sources:
+        - source: platner-ashby
+          locator: 'Honos et Virtus, aedes, p. 259'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Marcellus restored the temple of Honos, and built a new part for Virtus,
+            making a double shrine
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: "Honos et Virtus, Aedes ('ad portam Capenam')"
+          url: https://www.digitalaugustanrome.org/records/honos-et-virtus-aedes-ad-portam-capenam/
+          quote: >-
+            without archaeological remains
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        All of them. Drawn as six plain ones in front.
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        Two rooms side by side under one roof.
+      sources:
+        - source: digital-augustan-rome
+          locator: "Honos et Virtus, Aedes ('ad portam Capenam')"
+          url: https://www.digitalaugustanrome.org/records/honos-et-virtus-aedes-ad-portam-capenam/
+          quote: >-
+            as well as added a new
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: platner-ashby, locator: 'Honos et Virtus, aedes, pp. 258–259' }
     - { source: pleiades, locator: places/387810362 }
@@ -8462,6 +9828,91 @@
   from: c. 260 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A platform of concrete faced with travertine, about 26 by 15 m, with steps in
+        front.
+      guessed: >-
+        Its height, drawn 2.5 m. The remains are from a rebuilding soon after 100 BCE,
+        and that form is drawn throughout.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            Era di discrete proporzioni (m. 26 x 15), preceduto da gradinata
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            in cementizio rivestito in blocchi di travertino
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            fu rifatto all'inizio del I a. C. (a questa fase appartengono i resti
+            visibili)
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Six across the front in three rows, and a row down each side. Six still stand,
+        0.7 m thick.
+      guessed: >-
+        Their height, drawn 6.5 m. Some date the carving to Augustus.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            con triplice fila di colonne sulla fronte, un colonnato nei lati lunghi
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Ianus, aedes, p. 277'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            six of its columns, 0.70 metre in diameter, are still standing
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Ianus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/ianus-aedes/
+          quote: >-
+            These remains have been dated to the Augustan period on the basis of their
+            architectural decoration
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        Ionic, of grey volcanic stone.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            le colonne con basi e capitelli sono in peperino
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Ianus, aedes, p. 277'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            that on the north is next in size and also Ionic
+          supports: [known]
+    - part: walls
+      known: >-
+        A closed back, with no columns behind it.
+      guessed: >-
+        The room’s size and its door.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            ma non nel posteriore
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: platner-ashby, locator: 'Ianus, aedes, pp. 277–278' }
     - {
@@ -8509,6 +9960,53 @@
     - { value: burnt, from: 31 BCE, to: 31 BCE }
     - { value: standing, from: 30 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its size, drawn 25 by 11 m, and its height and steps. The remains are from a
+        rebuilding soon after 100 BCE, and that form is drawn throughout.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            era il più piccolo
+          supports: [guessed]
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            nel 212 a.C., all'inizio del I sec. a.C., in età augustea ed in età adrianea
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Six across the front and a row all round, of travertine under plaster.
+      guessed: >-
+        How many down each side, drawn as eleven. Their height.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            La cella per il culto era circondata da colonne, di cui sei sulla facciata
+            (tempio esastilo periptero), in travertino stuccato
+          supports: [known]
+    - part: capitals
+      known: >-
+        Plain Doric ones.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Spes, Aedes (Forum Holitorium)'
+          url: https://www.digitalaugustanrome.org/records/spes-aedes/
+          quote: >-
+            a Doric hexastyle temple
+          supports: [known]
+    - part: walls
+      guessed: >-
+        A closed room inside the columns, its size and its door.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: platner-ashby, locator: 'Spes, aedes, pp. 493–494' }
     - {
@@ -8568,6 +10066,79 @@
   from: 194 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A concrete platform, about 30 by 15 m, with a flight of twelve or thirteen
+        steps.
+      guessed: >-
+        Its height, drawn 3.3 m. The remains are from a rebuilding soon after 100 BCE,
+        and that form is drawn throughout.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            il più grande (m. 30 x 15) era esastilo, periptero, di ordine ionico
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Spes, aedes, p. 493'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            twelve or thirteen in number, led up to the pronaos
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            fase a cui si riferiscono i resti visibili
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Fluted travertine, 8.7 m high. Six across the front in three rows, two rows at
+        the back and one down each side.
+      guessed: >-
+        How many down each side, drawn as eleven.
+      sources:
+        - source: platner-ashby
+          locator: 'Spes, aedes, p. 493'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            metres in height and 0.90 in diameter, are built into the facade
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Templi repubblicani di San Nicola in Carcere'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
+          quote: >-
+            con triplice fila di colonne sulla fronte, duplice sul lato posteriore
+          supports: [known]
+    - part: capitals
+      known: >-
+        Ionic.
+      guessed: >-
+        How they were carved.
+      sources:
+        - source: platner-ashby
+          locator: 'Ianus, aedes, p. 277'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The central and largest is Ionic
+          supports: [known]
+    - part: walls
+      known: >-
+        Parts of the inner room’s walls survive in the church.
+      guessed: >-
+        Its size and its door.
+      sources:
+        - source: platner-ashby
+          locator: 'Spes, aedes, p. 493'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            portions of the cella wall and of other columns have been incorporated
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: platner-ashby, locator: 'Iuno Sospita, aedes (1), p. 291' }
     - {
@@ -8621,6 +10192,38 @@
   from: 181 BCE
   to: 45 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        One back corner of the platform was found: moulded blocks of tufa on a broad
+        foundation.
+      guessed: >-
+        Its size, drawn 9 by 15 m, its height and the steps.
+      sources:
+        - source: vitti-2010
+          locator: '§ 7'
+          url: https://journals.openedition.org/mefra/315
+          quote: >-
+            una piccola porzione dell’angolo posteriore nord-ovest
+          supports: [known]
+        - source: vitti-2010
+          locator: '§ 7'
+          url: https://journals.openedition.org/mefra/315
+          quote: >-
+            due blocchi modanati della zoccolatura in tufo di Monteverde
+          supports: [known]
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones in front.
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: platner-ashby, locator: 'Pietas, aedes, p. 390' }
     - { source: vitti-2010, locator: '§7' }
@@ -9989,6 +11592,35 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Over the road at the top of the climb to the Capitol.
+      guessed: >-
+        The exact spot, and its size.
+      sources:
+        - source: platner-ashby
+          locator: 'Fornix Scipionis, p. 212'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            at the top of the clivus Capitolinus
+          supports: [known]
+    - part: walls
+      guessed: >-
+        All of it. Drawn as a plain arch with one opening. Nothing of it has been found.
+    - part: sculpture
+      known: >-
+        Seven gilded statues, two horses, and two marble basins in front.
+      guessed: >-
+        Who the statues were, and how they were set out.
+      sources:
+        - source: livy
+          locator: '37.3'
+          url: https://www.gutenberg.org/cache/epub/44318/pg44318.txt
+          quote: >-
+            with seven gilded statues and two horses, and placed two marble cisterns in
+            the front of the arch
+          supports: [known]
   sources:
     - source: livy
       locator: '37.3'
@@ -10023,6 +11655,116 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A built-up platform of something over one hectare. It reached about 35 m east of
+        the temple.
+      guessed: >-
+        How far it reached on the other sides. The way up to the gate, of which nothing
+        is left.
+      sources:
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            something more than one hectare of surface
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            which prove that the area extended in this direction about 35 metres from
+            the temple
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            On the west it was probably not more than 30 metres wide, and in front from
+            40 to 45
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Clivus Capitolinus, p. 123'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            No trace remains of the upper part of the clivus
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Covered walks along the inside of the wall, built in 159 BCE.
+      guessed: >-
+        How many columns, their height and their stone.
+      sources:
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            on the inner side of the wall
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      known: >-
+        A wall all round, with its main gate in the middle of the south-east side.
+      guessed: >-
+        Its height, and the look of the gate.
+      sources:
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The area was surrounded by a wall, and a porticus built in 159 B.C.
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            was in the middle of the south-east side, opposite the front of the great
+            temple
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+    - part: court
+      known: >-
+        Crowded with smaller temples, altars, trophies and bronze tablets.
+      guessed: >-
+        Most of these are not drawn, since where they stood is not known. The paving.
+      sources:
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            a considerable number of temples
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Each statue is one that writers name, and stands in the years they give. The
+        Apollo was 45 feet high.
+      guessed: >-
+        Where each one stood, and the size of all but the Apollo. The unnamed men in
+        togas stand for many others.
+      sources:
+        - source: pliny-nh
+          locator: '34.39'
+          url: https://topostext.org/work/148
+          quote: >-
+            Such is the Apollo on the Capitol
+          supports: [known]
+        - source: appian
+          locator: 'BC 1.16'
+          url: https://topostext.org/work/498
+          quote: >-
+            was slain at the door close by the statues of the kings
+          supports: [known]
+        - source: cassius-dio
+          locator: '43.45.3–4'
+          url: https://topostext.org/work/219
+          quote: >-
+            another on the Capitol beside the former kings of Rome
+          supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Area Capitolina, pp. 47–50' }
     - { source: velleius, locator: '2.1.2' }
@@ -10414,6 +12156,58 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of it. It probably stood under the church of San Bartolomeo.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Aesculapius, Aedes'
+          url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
+          quote: >-
+            the temple is archaeologically unknown
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones in front.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Aesculapius, Aedes'
+          url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
+          quote: >-
+            A hexastyle temple within a precinct is often reconstructed, but this is
+            completely hypothetical
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room. The paintings of horsemen that an ancient writer saw in the
+        old temple are not drawn.
+      sources:
+        - source: platner-ashby
+          locator: 'Aesculapius, aedes, p. 2'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            equites pictos vidi in Aesculapii aede vetere
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+    - part: court
+      guessed: >-
+        A small court with covered walks, from a map of the city carved over 250 years
+        later.
+      from: 62 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Aesculapius, Aedes'
+          url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
+          quote: >-
+            suggests that the small precinct was composed of a courtyard enclosed with a
+            series of rooms
+          supports: [guessed]
   sources:
     - { source: platner-ashby, locator: 'Aesculapius, aedes, pp. 2–3' }
     - { source: digital-augustan-rome, locator: 'Aesculapius, Aedes' }
@@ -10460,6 +12254,46 @@
   from: 194 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of it. Where it stood is not known. Some think the text that names it means
+        another god.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Faunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
+          quote: >-
+            no archaeological remains can be associated with these structures
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Four in front, as in the temple of Faunus. An ancient writer names the two
+        together, and they may have been one building.
+      sources:
+        - source: vitruvius
+          locator: '3.2.3'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            An example of this is the temple of Jove and Faunus in the Island of the
+            Tiber
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Faunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
+          quote: >-
+            There is disagreement among scholars whether this expression should be
+            interpreted as a temple to Jupiter and Faunus
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - source: livy
       locator: '34.53.7'
@@ -10507,6 +12341,53 @@
   from: { earliest: 196 BCE, latest: 194 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        At the upstream end of the island.
+      guessed: >-
+        Its size, its height and the front steps.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Faunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
+          quote: >-
+            at the N end of the Tiber island
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Faunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
+          quote: >-
+            no archaeological remains can be associated with these structures
+          supports: [guessed]
+    - part: columns
+      known: >-
+        A porch of columns in front and none down the sides.
+      guessed: >-
+        Four of them, plain, and their height.
+      sources:
+        - source: vitruvius
+          locator: '3.2.3'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            An example of this is the temple of Jove and Faunus in the Island of the
+            Tiber
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Faunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/faunus-aedes/
+          quote: >-
+            mentions the building as an example of the tetrastyle, prostyle temple
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: livy, locator: '33.42.10; 34.53.4' }
     - { source: vitruvius, locator: '3.2.3' }
@@ -10559,6 +12440,35 @@
     - { value: under construction, from: 32 BCE, to: 32 BCE }
     - { value: standing, from: 31 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A bridge on wooden piles, built without any metal.
+      guessed: >-
+        How many piles and how they were braced. Some give them stone footings. Where it
+        crossed.
+      sources:
+        - source: platner-ashby
+          locator: 'Pons Sublicius, p. 401'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            it was constructed of wood without metal of any sort whatsoever
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pons Sublicius'
+          url: https://www.digitalaugustanrome.org/records/pons-sublicius/
+          quote: >-
+            It stayed mainly as a timber construction on stone pile foundations
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Pons Sublicius'
+          url: https://www.digitalaugustanrome.org/records/pons-sublicius/
+          quote: >-
+            Its exact location is still unknown
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        The roadway and its rails, their width and height.
   sources:
     - { source: dionysius, locator: '3.45' }
     - { source: cassius-dio, locator: '50.8.3' }
@@ -10928,6 +12838,119 @@
     - { value: under construction, from: 80 BCE, to: 76 BCE }
     - { value: standing, from: 75 BCE, to: after 27 BCE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A podium of yellow tufa 6 m high, with a tall arched passage in its front. Much
+        of it was buried when the ground was raised.
+      guessed: >-
+        How much of it still showed.
+      to: 81 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/portunus-aedes/
+          quote: >-
+            had a 6-m-tall podium of Grotta Oscura blocks, and was fronted by a tall,
+            arched passageway
+          supports: [known]
+    - part: base
+      known: >-
+        A podium 26 m long, 12 wide and 2.5 high, on top of the old one. It still
+        stands.
+      from: 80 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Mater Matuta, aedes, p. 330'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            stands on a podium 2.50 metres in height and originally 26 metres long
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/portunus-aedes/
+          quote: >-
+            The current temple was built on the same podium
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/portunus-aedes/
+          quote: >-
+            The well-preserved Ionic temple
+          supports: [known]
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones in front.
+      to: 81 BCE
+    - part: columns
+      known: >-
+        Four Ionic columns in front and two more down each side of the porch.
+        Half-columns run round the walls of the room.
+      guessed: >-
+        Their height, drawn 8.5 m.
+      from: 80 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/portunus-aedes/
+          quote: >-
+            Tetrastyle and pseudoperipteral in its arrangement
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Mater Matuta, aedes, p. 331'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            with five engaged columns in the side walls of the cella and a pronaos
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+      to: 81 BCE
+    - part: capitals
+      known: >-
+        Ionic, of travertine.
+      from: 80 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Mater Matuta, aedes, p. 330'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The temple is Ionic
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Mater Matuta, aedes, p. 331'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the capitals of all the columns
+          supports: [known]
+    - part: walls
+      guessed: >-
+        A plain closed room.
+      to: 81 BCE
+    - part: walls
+      known: >-
+        One room, of tufa. The ox-skulls and garlands along the frieze, now mostly gone,
+        are not drawn.
+      guessed: >-
+        The white stucco over the stone.
+      from: 80 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Mater Matuta, aedes, p. 331'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The cella walls and engaged columns, except those at the angles, are of tufa
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Mater Matuta, aedes, p. 331'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The frieze was decorated with ox-skulls and garlands, but most of this
+            decoration has disappeared
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
   sources:
     - { source: platner-ashby, locator: 'Mater Matuta, aedes, pp. 330–331' }
     - { source: digital-augustan-rome, locator: 'Portunus, Aedes' }
@@ -11001,6 +13024,88 @@
   from: { earliest: 100 BCE, latest: 51 BCE }
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A round tufa podium 2 m high, on a raised strip by the river.
+      guessed: >-
+        The steps round it.
+      sources:
+        - source: platner-ashby
+          locator: 'Portunium, p. 431'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            stands on a podium of tufa, 2 metres high
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Tiberis'
+          url: https://www.digitalaugustanrome.org/records/round-temple-tiberis/
+          quote: >-
+            The temple was elevated on an artificial platform, some 12 m above the Tiber
+          supports: [known]
+    - part: columns
+      known: >-
+        A ring of twenty columns of marble brought from Greece. It still stands, partly
+        repaired later in another marble.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Tiberis'
+          url: https://www.digitalaugustanrome.org/records/round-temple-tiberis/
+          quote: >-
+            The well-preserved Round Temple
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Tiberis'
+          url: https://www.digitalaugustanrome.org/records/round-temple-tiberis/
+          quote: >-
+            with its ring of 20 Corinthian columns surrounding a circular
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Tiberis'
+          url: https://www.digitalaugustanrome.org/records/round-temple-tiberis/
+          quote: >-
+            Luna marble was used in place of the original, imported Pentelic marble
+          supports: [known]
+    - part: capitals
+      known: >-
+        Corinthian, probably cut by Greek masons.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Tiberis'
+          url: https://www.digitalaugustanrome.org/records/round-temple-tiberis/
+          quote: >-
+            the presence of Greek masons can be plausibly deduced from the workmanship
+            of the original capitals
+          supports: [known]
+    - part: walls
+      known: >-
+        A round room of solid marble blocks, 10 m across.
+      guessed: >-
+        Its door and windows.
+      sources:
+        - source: platner-ashby
+          locator: 'Portunium, p. 431'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            built of white marble, the blocks of the cella being solid
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Portunium, p. 431'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The cella is 10 metres in diameter
+          supports: [known]
+    - part: roof
+      guessed: >-
+        All of it. The ancient roof and the stones under it are lost. Drawn as a low
+        cone.
+      sources:
+        - source: platner-ashby
+          locator: 'Portunium, p. 431'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The entablature is missing, and the roof is modern
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Portunium, p. 430'
@@ -11101,6 +13206,44 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        It shares one large platform with the temple of Mater Matuta.
+      guessed: >-
+        Its own size, about 10 by 16 m. Which of the two temples is which.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fortuna et Mater Matuta, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-et-mater-matuta-aedes/
+          quote: >-
+            The temples share a single, large platform and each has an altar in front of
+            it
+          supports: [known]
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones in front.
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+    - part: court
+      known: >-
+        An altar stood in front.
+      guessed: >-
+        Its size and shape.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fortuna et Mater Matuta, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-et-mater-matuta-aedes/
+          quote: >-
+            each has an altar in front of it
+          supports: [known]
   sources:
     - { source: livy, locator: '24.47.15; 25.7.6' }
     - { source: platner-ashby, locator: 'Fortuna, aedes, pp. 214–215' }
@@ -11152,6 +13295,44 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        It shares one large platform with the temple of Fortune.
+      guessed: >-
+        Its own size, about 10 by 16 m. Which of the two temples is which.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fortuna et Mater Matuta, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-et-mater-matuta-aedes/
+          quote: >-
+            The temples share a single, large platform and each has an altar in front of
+            it
+          supports: [known]
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain ones in front.
+    - part: capitals
+      guessed: >-
+        Drawn plain.
+    - part: walls
+      guessed: >-
+        A plain closed room.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+    - part: court
+      known: >-
+        An altar stood in front.
+      guessed: >-
+        Its size and shape.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Fortuna et Mater Matuta, Aedes'
+          url: https://www.digitalaugustanrome.org/records/fortuna-et-mater-matuta-aedes/
+          quote: >-
+            each has an altar in front of it
+          supports: [known]
   sources:
     - { source: livy, locator: '24.47.15; 25.7.6' }
     - { source: digital-augustan-rome, locator: 'Fortuna et Mater Matuta, Aedes' }
@@ -11195,6 +13376,57 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A solid mass of tufa blocks faced with travertine, more than 20 by 30 m. It is
+        taken to be this altar.
+      guessed: >-
+        Its height, and the steps up to it.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Hercules, Ara Maxima'
+          url: https://www.digitalaugustanrome.org/records/hercules-ara-maxima/
+          quote: >-
+            The remains of a large, solidly built podium, exceeding 20 x 30 m, of Anio
+            tufa blocks with travertine facing
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Hercules, Ara Maxima'
+          url: https://www.digitalaugustanrome.org/records/hercules-ara-maxima/
+          quote: >-
+            have convincingly been attributed to the altar
+          supports: [known]
+    - part: walls
+      guessed: >-
+        Everything on top. Drawn as a long altar table with a low wall round it. Writers
+        speak of an enclosure here, but may mean the round temple’s.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Hercules, Ara Maxima'
+          url: https://www.digitalaugustanrome.org/records/hercules-ara-maxima/
+          quote: >-
+            with a purely speculative superstructure
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        The Cattle Market had an old bronze Hercules, dressed as a general for triumphs.
+      guessed: >-
+        Whether it stood here or in the round temple. Its pose and its size.
+      sources:
+        - source: pliny-nh
+          locator: '34.33'
+          url: https://la.wikisource.org/wiki/Naturalis_Historia/Liber_XXXIV
+          quote: >-
+            in foro boario, qui triumphalis vocatur atque per triumphos vestitur habitu
+            triumphali
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Hercules Invictus, Ara Maxima, p. 254'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            may have been in this ancient precinct of the ara rather than in the temple
+          supports: [guessed]
   sources:
     - { source: platner-ashby, locator: 'Ara Maxima Herculis, pp. 253–254' }
     - { source: digital-augustan-rome, locator: 'Hercules, Ara Maxima' }
@@ -11249,6 +13481,54 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A round temple. It was pulled down in the 15th century.
+      guessed: >-
+        Its size, drawn 21 m across. It may have been bigger than the round temple by
+        the river.
+      sources:
+        - source: livy
+          locator: '10.23.3'
+          url: https://www.thelatinlibrary.com/livy/liv.10.shtml
+          quote: >-
+            ad aedem rotundam Herculis
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Forum Bovarium'
+          url: https://www.digitalaugustanrome.org/records/round-temple-forum-bovarium/
+          quote: >-
+            This temple may have been larger than the well-preserved
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        A ring of plain columns, as in Renaissance drawings of the ruin. They may belong
+        to a later rebuilding. Their number and height.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Forum Bovarium'
+          url: https://www.digitalaugustanrome.org/records/round-temple-forum-bovarium/
+          quote: >-
+            which show an exterior colonnade in the Tuscan order, possibly the result of
+            an Augustan-period renovation
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Tuscan, as in the same drawings.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Forum Bovarium'
+          url: https://www.digitalaugustanrome.org/records/round-temple-forum-bovarium/
+          quote: >-
+            which show an exterior colonnade in the Tuscan order
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        A plain round room, and which way its door faced.
+    - part: roof
+      guessed: >-
+        Its shape, drawn as a low cone.
   sources:
     - source: digital-augustan-rome
       locator: 'Round Temple: Forum Bovarium'
@@ -11295,6 +13575,22 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its plinth, and where in the market it stood.
+    - part: sculpture
+      known: >-
+        A bronze bull, taken from the Greek island of Aegina.
+      guessed: >-
+        Its pose and its size, drawn as large as life.
+      sources:
+        - source: pliny-nh
+          locator: '34.10'
+          url: https://la.wikisource.org/wiki/Naturalis_Historia/Liber_XXXIV
+          quote: >-
+            bos aereus inde captus in foro boario est Romae
+          supports: [known]
   sources:
     - source: pliny-nh
       locator: '34.10'
@@ -11331,6 +13627,35 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Two arches in front of the temples of Fortune and Mater Matuta.
+      guessed: >-
+        Exactly where, and their size. Drawn one before each temple.
+      sources:
+        - source: livy
+          locator: '33.27.4'
+          url: https://www.thelatinlibrary.com/livy/liv.33.shtml
+          quote: >-
+            duos fornices in foro bouario ante Fortunae aedem et matris Matutae
+          supports: [known]
+    - part: walls
+      guessed: >-
+        All of them. Drawn as plain arches with one opening each. Nothing of them has
+        been found.
+    - part: sculpture
+      known: >-
+        Gilded statues stood on top.
+      guessed: >-
+        How many, whom they showed and their size.
+      sources:
+        - source: livy
+          locator: '33.27.4'
+          url: https://www.thelatinlibrary.com/livy/liv.33.shtml
+          quote: >-
+            et his fornicibus signa aurata imposuit
+          supports: [known]
   sources:
     - source: livy
       locator: '33.27.4'
@@ -11357,6 +13682,53 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        It ran 200 m along the bank, up to the Pons Aemilius.
+      guessed: >-
+        The height of its top above the river.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Tiberis: Grand Embankment'
+          url: https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/
+          quote: >-
+            The 200-m-long embankment wall retained the E bank
+          supports: [known]
+    - part: walls
+      known: >-
+        Tufa blocks round a core of concrete, 2 to 3 m thick. It still stood 6 m high
+        when it was recorded in the 1800s. The great drain came out through three
+        arches, one inside another.
+      guessed: >-
+        The smaller drain’s mouth. The arches of the great drain date to about 100 BCE,
+        but are drawn from the start.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Tiberis: Grand Embankment'
+          url: https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/
+          quote: >-
+            the massive wall was built of tufa blocks with a core of
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Tiberis: Grand Embankment'
+          url: https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/
+          quote: >-
+            Documented by Lanciani shortly before its destruction in the course of the
+            late-19th c.
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Cloaca Maxima, p. 127'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The three concentric arches at the mouth of it
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Cloaca Maxima, p. 127'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            are assigned to 100 B.C. or slightly before
+          supports: [guessed]
   sources:
     - source: digital-augustan-rome
       locator: 'Tiberis: Grand Embankment'
@@ -11409,6 +13781,38 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A harbour just upstream of the Pons Aemilius, contracted for in 179 BCE.
+      guessed: >-
+        All of its shape. Drawn as a quay with stairs down to a landing. It may have
+        been a basin cut into the bank.
+      sources:
+        - source: livy
+          locator: '40.51.4'
+          url: https://www.thelatinlibrary.com/livy/liv.40.shtml
+          quote: >-
+            portum et pilas pontis in Tiberi
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Tiberis: Grand Embankment'
+          url: https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/
+          quote: >-
+            the artificial harbor of the
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Portunium, p. 430'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            must mean here a quay along the river, not a warehouse
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        The quay wall, its height and its stone.
+    - part: court
+      guessed: >-
+        The boats, their shape and number.
   sources:
     - source: livy
       locator: '40.51.4'

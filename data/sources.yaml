@@ -2914,3 +2914,12 @@
   citation: Turismo Roma, the city's guide to its monuments
   url: https://www.turismoroma.it/it/luoghi/porticus-aemilia
   note: The Porticus Aemilia's 294 piers and its seven aisles going down to the river.
+
+- id: delbrueck-1907
+  kind: modern
+  citation: R. Delbrueck, Hellenistische Bauten in Latium, vol. 1 (Strasbourg, 1907)
+  url: https://archive.org/details/hellenistischeba01delb
+  usedBy: pipeline/src/rome/designs/capitol.ts
+  note: >-
+    Pp. 23–46 and Tafeln III–IX, the Tabularium as measured, with its heights: the model's
+    levels, walls, gallery and stair.

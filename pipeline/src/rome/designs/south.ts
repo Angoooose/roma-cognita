@@ -234,7 +234,6 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     stairs: 'front',
     cellae: 3,
     sculpture: 'tuscan',
-    guessed: true,
     why: 'A Tuscan temple, araeostyle, its gable set with statues of terracotta or gilt bronze (Vitruvius 3.3.5), three figures being a guess, "directly above the starting gates" (Dionysius 6.94.3), a triad\'s three cellae likely; its size, about 20 by 24 m, is conjectural. Burnt in 31 BCE (Dio 50.10.3) and a ruin through the window. Facing the Circus and the Forum Boarium, conjecturally.',
   },
   'aedes-minervae-aventinensis': {
@@ -248,7 +247,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     column: 10,
     podium: 3,
     stairs: 'front',
-    why: '"Peripteral hexastyle, about 22 metres wide and 45 long, with thirteen columns on each side" on the Marble Plan (P&A, Minerva, p. 342), taken as unchanged; its facing is not known.',
+    guessed: true,
+    why: '"Peripteral hexastyle, about 22 metres wide and 45 long, with thirteen columns on each side" on the Marble Plan (P&A, Minerva, p. 342), which shows the rebuilding by Augustus (Res Gestae 19); the older temple is drawn alike, a guess; its facing is not known.',
   },
   'aedes-mercurii': {
     model: 'temple',
@@ -324,12 +324,15 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   },
   'sepulcrum-scipionum': {
     model: 'tomb',
+    at: [12.50055, 41.876],
     size: [25, 14],
     bearing: 324,
+    // The cross road it fronted: no other tomb before it.
+    kept: [-13, 13, 7, 24],
     form: 'rock',
     h: 9,
     order: 'ionic',
-    why: 'Cut in the rock early in the 3rd century BCE, its façade rebuilt about 150 BCE (Sovrintendenza): "the natural rock … hewn vertically and coated with plaster for a length of some 25 m" (P&A, Sepulcrum Scipionum, pp. 484–486), a podium with arched openings and above it half-columns framing niches with the statues of the two Africani and Ennius (Livy 38.56.4; Cicero, Pro Archia 22), facing north-west onto the road between the Appia and the Latina.',
+    why: 'Cut in the rock early in the 3rd century BCE, its façade rebuilt about 150 BCE (Sovrintendenza): "the natural rock … hewn vertically and coated with plaster for a length of some 25 m" (P&A, Sepulcrum Scipionum, pp. 484–486), a plain podium with three arched openings and above it an engaged colonnade framing three niches (DAR, after Coarelli; other reconstructions exist) with the statues Livy saw (38.56.4), said to be Publius and Lucius Scipio and Ennius. The figures painted on the podium, of which scraps survive (Sovrintendenza), are not drawn; the order of the half-columns and the height are conjectural. Set on the outline of the excavated tomb, its front on the north-west side (OpenStreetMap, way 254710670), it faces north-west onto the road between the Appia and the Latina.',
   },
   'sepulcrum-semproniorum': {
     model: 'tomb',
@@ -337,7 +340,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     bearing: 290,
     form: 'facade',
     h: 5,
-    why: 'A small travertine front with "a plain arched entrance … 2 metres above the pavement of the road, and over the doorway … a decorated frieze and cornice" (P&A, sepulcra, p. 486), against the tufa hill on the Vicus Salutis.',
+    sill: 2,
+    why: 'A small travertine front with "a plain arched entrance … 2 metres above the pavement of the road, and over the doorway … a decorated frieze and cornice" (P&A, sepulcra, p. 486), against the tufa hill on the Vicus Salutis. The size of the front and the pattern of its frieze are not known from a text read here: about 5 m each way, the frieze plain.',
   },
   'aedes-portuni': {
     model: 'temple',
@@ -448,7 +452,6 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     size: [2.4, 4.2],
     bearing: 200,
     h: 1.55,
-    guessed: true,
     why: 'The bronze bull, taken from Aegina (Pliny, NH 34.10), that stood in the Forum Boarium where Romulus was said to have begun his furrow (Tacitus, Annals 12.24). Where in the market it stood and its pose are not known: life-size, standing, in the open middle.',
   },
   'fornices-stertinii': {

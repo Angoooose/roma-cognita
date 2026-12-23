@@ -4255,11 +4255,36 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
   }
 }
 
-/** A tomb: a façade on a podium with a door (Bibulus'), an altar on a base, a drum, or a façade cut into a hillside (the Scipios'). */
+/** A tomb: a façade on a podium with a door (Bibulus', the Sempronii's), an altar on a base, a drum, or a façade cut into a hillside (the Scipios'). */
 interface Tomb {
   form: 'facade' | 'altar' | 'drum' | 'rock'
   h: number
   order?: Order
+  /** A façade with no columns: a plain arched door, its sill this high above the road, under a frieze and cornice. */
+  sill?: number
+}
+
+/** A wall from u0 to u1 and z0 to z1, its face at v and `t` thick, with arched openings `half` wide either side of each `at`. */
+const archedWall = (
+  F: Frame,
+  [u0, u1]: Pt,
+  v: number,
+  t: number,
+  [z0, z1]: Pt,
+  at: number[],
+  half: number,
+  sill: number,
+  spring: number,
+  col: THREE.Color,
+) => {
+  let u = u0
+  for (const a of at) {
+    F.box(u, a - half, v - t, v, z0, z1, col)
+    if (sill > z0) F.box(a - half, a + half, v - t, v, z0, sill, col)
+    F.arch(a - half, a + half, v - t, t, spring, spring + half, z1, col, PART.dark)
+    u = a + half
+  }
+  F.box(u, u1, v - t, v, z0, z1, col)
 }
 
 const tomb: Build<Design & Tomb> = (F, d, w, l, face, shade) => {
@@ -4269,29 +4294,59 @@ const tomb: Build<Design & Tomb> = (F, d, w, l, face, shade) => {
     return
   }
   if (d.form === 'rock') {
-    // The hill behind, and the façade against it: a podium with arched doors and
-    // half-columns on its upper storey.
-    F.box(-w / 2, w / 2, -l / 2, l / 2 - 1.5, -F.deep, d.h + 2, PART.earth)
-    F.box(-w / 2, w / 2, l / 2 - 1.5, l / 2, -F.deep, d.h * 0.45, face)
-    for (const u of [-w / 4, 0, w / 4])
-      F.quad(
-        [u - 0.8, l / 2 + 0.03, 0],
-        [u + 0.8, l / 2 + 0.03, 0],
-        [u + 0.8, l / 2 + 0.03, 2.4],
-        [u - 0.8, l / 2 + 0.03, 2.4],
-        PART.door,
-      )
-    F.box(-w / 2, w / 2, l / 2 - 1.2, l / 2 - 0.2, d.h * 0.45, d.h, shade)
+    // The hill behind, and the façade against it: a podium with arched openings, and
+    // over it half-columns with a statue in a niche in each of their three bays.
+    const z = d.h * 0.45
+    const f = l / 2
+    const bay = (w - 1.2) / 3
+    const bays = [-bay, 0, bay]
+    F.box(-w / 2, w / 2, -f, f - 1.5, -F.deep, d.h + 2, PART.earth)
+    F.box(-w / 2, w / 2, f - 1.5, f - 1, -F.deep, z, PART.dark)
+    F.box(-w / 2, w / 2, f - 1, f, -F.deep, 0, face)
+    archedWall(F, [-w / 2, w / 2], f, 1, [0, z], bays, 0.9, 0, 1.9, face)
+    F.box(-w / 2, w / 2, f - 1.5, f + 0.15, z, z + 0.25, face)
+    F.box(-w / 2, w / 2, f - 1.4, f - 1.1, z + 0.25, d.h, shade)
+    archedWall(
+      F,
+      [-w / 2, w / 2],
+      f - 0.3,
+      0.8,
+      [z + 0.25, d.h],
+      bays,
+      0.75,
+      z + 0.7,
+      z + 2.7,
+      face,
+    )
+    for (const u of bays) togatus(F, u, f - 0.7, z + 0.7, 2, PART.statue)
     for (let k = 0; k < 4; k++)
       F.column(
-        -w / 2 + 0.6 + ((w - 1.2) * k) / 3,
-        l / 2 - 0.2,
-        0.5,
-        d.h * 0.45,
-        d.h * 0.55,
+        -w / 2 + 0.6 + bay * k,
+        f - 0.3,
+        0.45,
+        z + 0.25,
+        d.h - z - 0.25,
         d.order ?? 'ionic',
         face,
       )
+    F.box(-w / 2, w / 2, f - 1.5, f + 0.2, d.h, d.h + 0.35, face)
+    F.box(-w / 2, w / 2, f - 1.5, f + 0.4, d.h + 0.35, d.h + 0.6, face)
+    return
+  }
+  if (d.sill !== undefined) {
+    const f = l / 2
+    F.box(-w / 2, w / 2, -f, f - 0.6, -F.deep, d.h, face)
+    F.box(-w / 2, w / 2, f - 0.6, f, -F.deep, 0, face)
+    archedWall(F, [-w / 2, w / 2], f, 0.6, [0, d.h], [0], 0.6, d.sill, d.sill + 1.4, face)
+    F.quad(
+      [-0.6, f - 0.55, d.sill],
+      [0.6, f - 0.55, d.sill],
+      [0.6, f - 0.55, d.sill + 2],
+      [-0.6, f - 0.55, d.sill + 2],
+      PART.door,
+    )
+    F.box(-w / 2, w / 2, -f, f + 0.06, d.h, d.h + 0.4, shade)
+    F.box(-w / 2 - 0.15, w / 2 + 0.15, -f, f + 0.25, d.h + 0.4, d.h + 0.62, face)
     return
   }
   F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, d.h * 0.35, face)
