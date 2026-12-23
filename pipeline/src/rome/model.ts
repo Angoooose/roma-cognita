@@ -32,7 +32,7 @@ import sharp from 'sharp'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { excavatedPieces, type StreetLine } from './streets.ts'
-import { HALF, HOUSE_TERRACE_M, layCity, LOT_KIND, ROOF } from './city.ts'
+import { HALF, HOUSE_TERRACE_M, layCity, LOT_KIND, overlaps, ROOF } from './city.ts'
 import { layFurniture } from './furniture.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
@@ -945,6 +945,8 @@ const ISLE_TOP_M = 5
 const ISLE_BANK_M = 16
 /** How far in from its shore that bank starts: behind the embankment's face. */
 const ISLE_BANK_FROM_M = 4
+/** How far under the water's level the river's bed is laid, which the river is painted on. */
+const BED_M = 3
 /** The river round the Tiber Island, level, metres against the water's level. */
 const ISLE_RIVER_M = -1
 /**
@@ -989,7 +991,7 @@ export function bakeModel(m: ModelInput) {
   const cut = new Float32Array(m.smooth)
   for (let i = 0; i < cut.length; i++) {
     const t = Math.min(1, Math.max(0, (6 - m.water[i]) / 10))
-    cut[i] = cut[i] * (1 - t) + Math.min(cut[i], waterLevel - 3) * t
+    cut[i] = cut[i] * (1 - t) + Math.min(cut[i], waterLevel - BED_M) * t
   }
   const ground = blur(cut, g.width, g.height, 2)
   // The Tiber Island (island.ts): its top level, ISLE_TOP_M over the water, and the
@@ -1568,6 +1570,22 @@ export function bakeModel(m: ModelInput) {
           ground[k] = before[k] - off * t * near
         }
       }
+    const landing = (d as { landing?: unknown }).landing
+    if (landing) {
+      // A quay's landing stands in the river: before its wall the ground is the bed.
+      const c = mo.design!.centre
+      for (let r = r0; r <= r1; r++)
+        for (let col = c0; col <= c1; col++) {
+          const [x, y] = [
+            g.x0 + (col + 0.5) * g.texel - c[0],
+            g.y1 - (r + 0.5) * g.texel - c[1],
+          ]
+          const [u, v] = [x * right[0] + y * right[1], x * axis[0] + y * axis[1]]
+          if (Math.abs(u) > sw / 2 + 1 || v < sl / 2 - 5 || v > sl / 2 + 25) continue
+          const k = r * g.width + col
+          ground[k] = Math.min(ground[k], waterLevel - BED_M)
+        }
+    }
     if (d.arena) {
       // An arena sunk below the street outside it: its floor a little under the sand
       // laid in it, rising from its edge under the stands, and behind the gates.
@@ -1646,7 +1664,8 @@ export function bakeModel(m: ModelInput) {
       if (L < 0.5) continue
       const n: Pt = [((b[1] - a[1]) / L) * outward, (-(b[0] - a[0]) / L) * outward]
       const steps = Math.max(1, Math.round(L / 3))
-      const walled = !cut || cut.sides[sideOf([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])]
+      const side = sideOf([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])
+      const walled = cut ? cut.sides[side] : !(landing && side === 0)
       for (let k = 0; k <= steps; k++) {
         const t = k / steps
         const q: Pt = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
@@ -2040,6 +2059,18 @@ export function bakeModel(m: ModelInput) {
       at(u - w / 2, v + l / 2),
     ])
   }
+  const keptBeside: Pt[][] = []
+  for (const mo of monuments) {
+    const k = mo.design?.d.kept
+    if (!k) continue
+    const { centre, axis } = mo.design!
+    const at = (u: number, v: number): Pt => [
+      centre[0] + axis[1] * u + axis[0] * v,
+      centre[1] - axis[0] * u + axis[1] * v,
+    ]
+    keptBeside.push([at(k[0], k[2]), at(k[1], k[2]), at(k[1], k[3]), at(k[0], k[3])])
+  }
+  open.push(...keptBeside)
   // The way into the Circus from the Forum Boarium, down to its starting gates.
   for (const mo of monuments) {
     const a = mo.design?.d.arena
@@ -2361,6 +2392,7 @@ export function bakeModel(m: ModelInput) {
   const fits = (ring: Pt[]) =>
     ring.every((c) => allowed(c, true)) &&
     clearOfRoads(ring) &&
+    !keptBeside.some((k) => overlaps(ring, k)) &&
     !kept.some((k) => ring.some((c) => inRing(c, k)))
   /** A lot's corners, round from the front left, and whether it can stand. */
   const put = (
@@ -2629,6 +2661,9 @@ export function bakeModel(m: ModelInput) {
       // The plots do not overlap, so only the plot, the ground and the roads decide.
       const ok = (ring: Pt[]) => inPlot(ring) && fits(ring)
       if (!buildings.length || !buildings.every(([ring]) => ok(ring))) continue
+      // Nor does a house stand round ground that is kept, its wings either side of it.
+      const round = hull(buildings.flatMap(([ring]) => ring))
+      if (keptBeside.some((k) => overlaps(round, k))) continue
       for (const [ring, h, kind, roof] of parts)
         if (kind < LOT_KIND.yard || ok(ring)) put(ring, h, kind, roof, from, tone)
     }
@@ -3019,8 +3054,9 @@ export function bakeModel(m: ModelInput) {
           ...placedDesign(mo.design, facing(mo)),
           ...mo.extra,
           ...(mo.kind === 'island' && landingPhases(mo.design.d.phases ?? [])),
-          // The water's surface over its ground, for what stands in the river.
-          water: round(waterLevel - mo.base),
+          // The water's surface over its ground, for what stands in the river; at a
+          // quay, as it is seen there, painted on the bed.
+          water: round(waterLevel - (mo.design.d.model === 'quay' ? BED_M : 0) - mo.base),
         },
       })),
       // The tombs along the roads, generated: designs as designs.ts gives them.

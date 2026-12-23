@@ -1273,6 +1273,10 @@ const GOLD_CLOTH = new THREE.Color('#C29A55')
  * the court is paved, or a garden of trees in rows.
  */
 interface Porticus {
+  /** A plain wall closes its back, where no portico stands there. */
+  closed?: boolean
+  /** Its court set out for an assembly to vote in. */
+  voting?: Voting
   depth: number
   h: number
   order: Order
@@ -1837,7 +1841,7 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
     F.steps(-g / 2 - 1, g / 2 + 1, v, v + Frame.flight(fall), -fall, 0.25, '+v', face)
   }
   // Where no portico stands along its back, the court's wall alone.
-  if (o && d.sides?.[2] === false) {
+  if ((o || d.closed) && d.sides?.[2] === false) {
     F.box(
       -w / 2 - 0.9,
       w / 2 + 0.9,
@@ -1859,6 +1863,7 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
   }
   if (d.niches) flankNiches(F, w, -l / 2, l / 2, porticoWall(d.h, d.depth), shade)
   if (d.horsemen) troop(F, d.horsemen, C.travertine)
+  if (d.voting) voting(F, d.voting)
   for (const s of d.statues ?? []) standing(F, s, 0.25, face)
   if (d.gallery) {
     stage(P.upper)
@@ -3637,11 +3642,13 @@ interface Domus {
   /** Courts given in full: across, along, their centre across and along, and whether gardens. */
   courts?: [number, number, number, number, boolean][]
   /** Which of `courts` has a colonnade round it, its columns on the court's edge. */
-  colonnade?: number
+  colonnade?: number | 'all'
   /** A range without a court at its right end, that wide, under a roof of its own. */
   wing?: number
   /** A row of shops along the street before it (`shopRow`). */
   row?: ShopRow
+  /** Great rooms side by side open on the back of its first court, their mouths this wide. */
+  halls?: { n: number; w: number }
   /** A warehouse's rooms opening on its courts, not a house's front door. */
   store?: boolean
 }
@@ -3669,7 +3676,7 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
     })
   // The courts: their walls down to the ground, a pool, a garden or a paved yard.
   courts.forEach(([cw, cl, cu, cv, garden], k) => {
-    const walk = d.colonnade === k ? WALK : 0
+    const walk = d.colonnade === 'all' ? WALK + 0.8 : d.colonnade === k ? WALK : 0
     const [u0, u1] = [cu - cw / 2, cu + cw / 2]
     const [v0, v1] = [cv - cl / 2, cv + cl / 2]
     F.box(
@@ -3697,7 +3704,9 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
         [u1, u1 + D, v0, v1],
       ])
         F.box(a, b, c, e, H - beam, H, face, null, true)
-      const [nu, nv] = [cw, cl].map((s) => Math.max(2, Math.round(s / 3.2)))
+      const [nu, nv] = [cw, cl].map((s) =>
+        Math.max(2, Math.round(s / (d.store ? 5.5 : 3.2))),
+      )
       const at = new Map<string, [number, number]>()
       const post = (u: number, v: number) =>
         at.set(`${u.toFixed(2)},${v.toFixed(2)}`, [u, v])
@@ -3706,15 +3715,15 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
       for (let i = 0; i <= nv; i++)
         for (const u of [u0 - D / 2, u1 + D / 2]) post(u, v0 - D / 2 + ((cl + D) * i) / nv)
       for (const [u, v] of at.values())
-        F.column(u, v, 0.5, 0.06, H - beam - 0.06, 'tuscan', C.travertine)
-      return
+        F.column(u, v, d.store ? 0.7 : 0.5, 0.06, H - beam - 0.06, 'tuscan', C.travertine)
+      if (!d.store) return
     }
     if (d.store) {
       // Doors all round the yard, one to each storeroom.
-      const n = Math.max(2, Math.round(cl / 4.5))
+      const n = Math.max(2, Math.round(cl / 5.5))
       for (let i = 0; i < n; i++) {
         const v = v0 + ((i + 0.5) * cl) / n
-        for (const u of [u0 + 0.05, u1 - 0.05])
+        for (const u of [u0 - walk + 0.05, u1 + walk - 0.05])
           F.quad(
             [u, v - 0.8, 0],
             [u, v + 0.8, 0],
@@ -3732,6 +3741,30 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
       ])
         F.tree(u, v, 2, 'oak')
   })
+  if (d.halls) {
+    const [cw, cl, cu, cv] = courts[0]
+    const v = cv - cl / 2 + 0.03
+    const { n, w: hw } = d.halls
+    for (let k = 0; k < n; k++) {
+      const u = cu - cw / 2 + ((k + 0.5) * cw) / n
+      F.box(
+        u - hw / 2 - 0.25,
+        u + hw / 2 + 0.25,
+        v,
+        v + 0.12,
+        0,
+        H * 0.62 + 0.3,
+        C.travertine,
+      )
+      F.quad(
+        [u - hw / 2, v + 0.14, 0.06],
+        [u + hw / 2, v + 0.14, 0.06],
+        [u + hw / 2, v + 0.14, H * 0.62],
+        [u - hw / 2, v + 0.14, H * 0.62],
+        PART.dark,
+      )
+    }
+  }
   if (d.row) shopRow(F, d.row, l / 2, face)
   const dw = d.store ? 3 : 1
   F.quad(
@@ -4298,87 +4331,219 @@ const plain: Build<Design & Plain> = (F, d, w, l, face) => {
 }
 
 /**
- * A great warehouse of parallel vaulted halls side by side (the hall at the
- * Emporium): each hall runs back from the river front, its barrel vault showing as a
- * rounded roof, and the roofs step down in terraces towards the river (+v).
+ * The great hall at the Emporium, after Gatti's section and Rodriguez Almeida's drawing
+ * of it: vaults side by side, each running back from the river front (+v), the floors
+ * and the roofs going down to the river in steps, and light coming in over each step;
+ * the front open in arches as wide as the vaults, the back wall pierced with openings.
  */
 interface Navalia {
   halls: number
-  h: number
-  terraces?: number
+  /** From the front floor to where the front vaults spring, and how thick the walls between vaults are. */
+  spring: number
+  wall: number
+  /** Each step from the front: how deep it is, and how far its roof and floor stand over the last's. */
+  steps: { l: number; roof: number; floor: number }[]
 }
 
-const navalia: Build<Design & Navalia> = (F, d, w, l, _face) => {
-  const col = PART.tufa
+const navalia: Build<Design & Navalia> = (F, d, w, l) => {
+  const wall = PART.tufaGrey
+  const vault = new THREE.Color('#BDB3A0')
+  const inside = new THREE.Color('#8D8373')
   const hw = w / d.halls
-  const terr = d.terraces ?? 1
-  const tl = l / terr
-  for (let k = 0; k < d.halls; k++) {
-    const u0 = -w / 2 + k * hw
-    const r = (hw - 0.8) / 2
-    const um = u0 + r
-    for (let t = 0; t < terr; t++) {
-      // Terrace t from the back (-v) to the river front (+v), each lower than the last.
-      const v0 = -l / 2 + t * tl
-      const v1 = v0 + tl
-      const z0 = (terr - 1 - t) * 1.6
-      F.box(u0, u0 + hw - 0.8, v0, v1, -F.deep, z0 + d.h, col, null)
-      F.box(u0 + hw - 0.8, u0 + hw, v0, v1, -F.deep, z0 + d.h + 0.4, col)
-      const N = 6
-      const look = F.b.look
-      F.b.look = SKIN.roof * 10 + 0.3 * 0.9
-      for (let j = 0; j < N; j++) {
-        const [a, b] = [Math.PI * (j / N), Math.PI * ((j + 1) / N)]
-        F.skinQuad(
-          [um + Math.cos(a) * r, v0, z0 + d.h + Math.sin(a) * r * 0.7, 0, 0, 1],
-          [um + Math.cos(b) * r, v0, z0 + d.h + Math.sin(b) * r * 0.7, 0, 0, 1],
-          [um + Math.cos(b) * r, v1, z0 + d.h + Math.sin(b) * r * 0.7, tl, 0, 1],
-          [um + Math.cos(a) * r, v1, z0 + d.h + Math.sin(a) * r * 0.7, tl, 0, 1],
-          C.roofTemple,
+  // The vault inside and its back outside, which shows above the filled valleys.
+  const [ri, ro] = [(hw - d.wall) / 2, hw / 2 - 0.22]
+  const valley = 2.1
+  const N = 8
+  const arc = (r: number, k: number, from = 0): Pt => {
+    const a = from + ((Math.PI - 2 * from) * k) / N
+    return [-Math.cos(a) * r, Math.sin(a) * r]
+  }
+  const low = Math.asin(valley / ro)
+  const front = l / 2
+  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.12, wall)
+  const open = d.steps[0].l - 1
+  let [v1, zs, zf] = [front, d.spring, 0]
+  d.steps.forEach((step, t) => {
+    const v0 = v1 - step.l
+    const last = zs + ro
+    zs += step.roof
+    zf += step.floor
+    const top = zs + ro + 0.35
+    for (let k = 0; k < d.halls; k++) {
+      const um = -w / 2 + (k + 0.5) * hw
+      for (let n = 0; n < N; n++) {
+        const [p, q] = [arc(ro, n, low), arc(ro, n + 1, low)]
+        F.quad(
+          [um + p[0], v1, zs + p[1]],
+          [um + q[0], v1, zs + q[1]],
+          [um + q[0], v0, zs + q[1]],
+          [um + p[0], v0, zs + p[1]],
+          vault,
         )
+        // Its end over the step before it.
+        if (t)
+          F.quad(
+            [um + p[0], v1, zs + valley - 3],
+            [um + q[0], v1, zs + valley - 3],
+            [um + q[0], v1, zs + q[1]],
+            [um + p[0], v1, zs + p[1]],
+            wall,
+          )
       }
-      F.b.look = look
-      // The vault's end over the lower terrace in front.
-      F.drum(um, v1, r, r, z0 + d.h, z0 + d.h + 0.01, 8, col, col, 0, Math.PI)
+      if (t) {
+        const [r, z] = [1.25, last + 0.12]
+        for (let n = 0; n < 6; n++) {
+          const at = (m: number) => [
+            um - Math.cos((Math.PI * m) / 6) * r,
+            v1 + 0.04,
+            z + Math.sin((Math.PI * m) / 6) * Math.min(r, step.roof - 0.4),
+          ]
+          F.tri([um, v1 + 0.04, z], at(n + 1), at(n), PART.dark)
+        }
+      }
+      if (k) {
+        const u = um - hw / 2
+        F.box(u - 0.75, u + 0.75, v0, v1, zs + valley - 3, zs + valley, wall)
+      }
     }
-    // An arched door in each hall's end towards the river.
+    for (const s of [-1, 1]) {
+      const u = s * (w / 2 - d.wall / 4)
+      F.box(u - d.wall / 4, u + d.wall / 4, v0, v1, 0, top, wall)
+    }
+    v1 = v0
+  })
+  // The front: an arch to each vault, seen into as far as the first row of piers.
+  const crown = d.spring + ro + 0.35
+  for (let k = 0; k <= d.halls; k++) {
+    const u = -w / 2 + k * hw
+    const [a, b] = [Math.max(-w / 2, u - d.wall / 2), Math.min(w / 2, u + d.wall / 2)]
+    F.box(a, b, front - 1.3, front, 0, crown, wall)
+    F.box(a, b, front - open, front - 1.3, 0, d.spring, inside, null)
+    if (k === d.halls) break
+    const um = u + hw / 2
+    for (let n = 0; n < N; n++) {
+      const [p, q] = [arc(ri, n), arc(ri, n + 1)]
+      const z = d.spring
+      F.quad(
+        [um + q[0], front, z + q[1]],
+        [um + p[0], front, z + p[1]],
+        [um + p[0], front, crown],
+        [um + q[0], front, crown],
+        wall,
+      )
+      F.quad(
+        [um + p[0], front, z + p[1]],
+        [um + q[0], front, z + q[1]],
+        [um + q[0], front - open, z + q[1]],
+        [um + p[0], front - open, z + p[1]],
+        inside,
+      )
+    }
     F.quad(
-      [um - r * 0.5, l / 2 + 0.03, 0],
-      [um + r * 0.5, l / 2 + 0.03, 0],
-      [um + r * 0.5, l / 2 + 0.03, d.h * 0.7],
-      [um - r * 0.5, l / 2 + 0.03, d.h * 0.7],
+      [um - ri, front - open, 0],
+      [um + ri, front - open, 0],
+      [um + ri, front - open, crown - 0.4],
+      [um - ri, front - open, crown - 0.4],
       PART.dark,
     )
+    // The arches through the walls between the vaults.
+    for (const s of [-1, 1]) {
+      const x = um + s * (ri - 0.04)
+      const [p, q] = s < 0 ? [front - 9, front - 4] : [front - 4, front - 9]
+      F.quad([x, p, 0.12], [x, q, 0.12], [x, q, 6.2], [x, p, 6.2], PART.dark)
+    }
+  }
+  F.box(-w / 2, w / 2, front - 1.3, front + 0.12, crown, crown + 0.25, wall)
+  // The back wall: buttresses, and in each bay a tall opening, a pair and a small one.
+  const back = -l / 2
+  const top = zs + ro + 0.35
+  F.box(-w / 2, w / 2, back, back + 1.2, 0, top, wall)
+  const hole = (u: number, z: number, uw: number, h: number) =>
+    F.quad(
+      [u + uw / 2, back - 0.04, z],
+      [u - uw / 2, back - 0.04, z],
+      [u - uw / 2, back - 0.04, z + h],
+      [u + uw / 2, back - 0.04, z + h],
+      PART.dark,
+    )
+  for (let k = 0; k < d.halls; k++) {
+    const um = -w / 2 + (k + 0.5) * hw
+    hole(um, zf + 1.5, 1.63, 2.7)
+    for (const s of [-1, 1]) hole(um + s * 2, zf + 5.6, 1.1, 1.8)
+    hole(um, zf + 8.6, 0.9, 1.4)
+    if (k) F.box(um - hw / 2 - 0.6, um - hw / 2 + 0.6, back - 0.9, back, -F.deep, zs, wall)
   }
 }
 
-/** A thatched hut of wattle and daub, oval, under a steep roof of straw (the Casa Romuli). */
+/**
+ * A hut of sticks and reeds (the Casa Romuli): an oblong with round corners, its posts
+ * showing in the daub, under a steep hipped roof of thatch laid in courses, its ridge
+ * held down by crossed poles; its door in the short end.
+ */
 const hut: Build<Design & { h: number }> = (F, d, w, l) => {
-  const walls = new THREE.Color('#B09A7A')
-  const thatch = new THREE.Color('#A8925E')
-  const S = F.sub(0, 0)
-  const sides = 12
-  const pts: Pt[] = Array.from({ length: sides }, (_, k) => {
-    const a = (k / sides) * Math.PI * 2
-    return [Math.cos(a) * (w / 2), Math.sin(a) * (l / 2)]
-  })
-  S.prism(pts, -0.5, d.h, walls, null)
-  for (let k = 0; k < sides; k++) {
-    const [a, b] = [pts[k], pts[(k + 1) % sides]]
-    S.tri(
-      [a[0] * 1.15, a[1] * 1.15, d.h - 0.2],
-      [b[0] * 1.15, b[1] * 1.15, d.h - 0.2],
-      [0, 0, d.h + Math.max(w, l) * 0.55],
-      thatch,
-    )
+  const daub = new THREE.Color('#A8957A')
+  const straw = ['#93825F', '#A08E68', '#8A7A5A'].map((c) => new THREE.Color(c))
+  // The outline at `grow` past the wall: a square whose corners are rounded off.
+  const N = 28
+  const on = (k: number, grow: number): Pt => {
+    const a = ((k + 0.5) / N) * Math.PI * 2
+    const [c, s] = [Math.cos(a), Math.sin(a)]
+    const r = 1 / (Math.abs(c) ** 3.2 + Math.abs(s) ** 3.2) ** (1 / 3.2)
+    return [c * r * (w / 2 + grow), s * r * (l / 2 + grow)]
   }
-  S.quad(
-    [-0.5, l / 2 + 0.03, 0],
-    [0.5, l / 2 + 0.03, 0],
-    [0.5, l / 2 + 0.03, 1.7],
-    [-0.5, l / 2 + 0.03, 1.7],
-    PART.door,
+  F.prism(
+    Array.from({ length: N }, (_, k) => on(k, 0)),
+    -1.5,
+    d.h,
+    daub,
+    null,
   )
+  for (let k = 0; k < N; k += 2) {
+    const [u, v] = on(k, 0.02)
+    if (v > 0 && Math.abs(u) < 0.7) continue
+    F.drum(u, v, 0.09, 0.07, -0.5, d.h, 5, PART.wood)
+  }
+  // The thatch, each course hanging a little over the one below; it draws in to a ridge.
+  const rise = w * 0.85
+  const ridge = Math.max(0.2, l / 2 - w * 0.36)
+  const courses = 5
+  const at = (k: number, t: number, z: number, out = 0): [number, number, number] => {
+    const [u, v] = on(k, 0.55 + out)
+    const end = Math.max(-ridge, Math.min(ridge, v))
+    return [u * (1 - t), v + (end - v) * t, z]
+  }
+  for (let c = 0; c < courses; c++) {
+    const [t0, t1] = [c / courses, (c + 1) / courses]
+    const [z0, z1] = [d.h - 0.35 + rise * t0, d.h - 0.35 + rise * t1]
+    for (let k = 0; k < N; k++) {
+      const col = straw[Math.floor(lag(k * 5 + c * 31) * straw.length) % straw.length]
+      const ragged = (i: number) => (lag((i % N) + c * 53) - 0.5) * 0.1
+      const [a, b] = [
+        at(k, t0, z0 + ragged(k), 0.08),
+        at(k + 1, t0, z0 + ragged(k + 1), 0.08),
+      ]
+      F.quad(a, b, at(k + 1, t1, z1), at(k, t1, z1), col)
+      F.quad(at(k, t0, z0 - 0.16, 0), at(k + 1, t0, z0 - 0.16, 0), b, a, straw[2])
+    }
+  }
+  const top = d.h - 0.35 + rise
+  F.box(-0.16, 0.16, -ridge - 0.1, ridge + 0.1, top - 0.15, top + 0.1, straw[2])
+  for (let k = 0; k <= 3; k++) {
+    const v = -ridge + (2 * ridge * k) / 3
+    for (const s of [-1, 1])
+      F.quad(
+        [s * 0.62, v - 0.05, top - 0.62],
+        [s * 0.62, v + 0.05, top - 0.62],
+        [-s * 0.3, v + 0.05, top + 0.42],
+        [-s * 0.3, v - 0.05, top + 0.42],
+        PART.wood,
+      )
+  }
+  const v = l / 2 + 0.04
+  F.quad([-0.5, v, 0], [0.5, v, 0], [0.5, v, 1.6], [-0.5, v, 1.6], PART.dark)
+  for (const s of [-1, 1])
+    F.box(s * 0.58 - 0.08, s * 0.58 + 0.08, v - 0.1, v + 0.08, -0.5, 1.7, PART.wood)
+  F.box(-0.7, 0.7, v - 0.1, v + 0.08, 1.6, 1.74, PART.wood)
 }
 
 /** A precinct wall round an open area, with a gate in its front, and an altar and a small shrine in it if it had them (Semo Sancus' was open to the sky). */
@@ -4552,11 +4717,13 @@ const square: Build<
   Design & {
     paving?: 'earth' | 'tufa' | 'travertine'
     booths?: { at: number; from: number; n: number }[]
+    voting?: Voting
   }
 > = (F, d, w, l) => {
   // Down to the ground below it, where that falls away under its edge.
   if (d.paving === 'tufa' || d.paving === 'travertine')
     F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.12, C[d.paving])
+  if (d.voting) voting(F, d.voting)
   d.booths?.forEach((row, r) => {
     for (let k = 0; k < row.n; k++) {
       const j = r * 17 + k
@@ -4572,6 +4739,301 @@ const square: Build<
       )
     }
   })
+}
+
+/**
+ * A terrace round temples on a slope: a paved floor held up by walls of squared tufa. In
+ * front it may run out over the street below on vaults (`deck`), whose outer wall opens
+ * in shops and whose ends let the street through; a stepped way goes down from its
+ * front (`stair`), and a basin is sunk in its floor.
+ */
+interface Terrace {
+  paving: 'tufa' | 'travertine'
+  /** From and to across, how far out, how many shops, and how wide the street under it is. */
+  deck?: { u: [number, number]; out: number; shops: number; street: number }
+  /** From and to across, how far it runs out, and how far it goes down. */
+  stair?: { u: [number, number]; out: number; fall: number }
+  /** Its middle, and its size across and along. */
+  basin?: { at: Pt; size: Pt }
+}
+
+const terrace: Build<Design & Terrace> = (F, d, w, l, face) => {
+  const floor = 0.12
+  const kerb = 0.45
+  const T = PART.tufaGrey
+  const slab = (u0: number, u1: number, v0: number, v1: number) =>
+    F.box(u0, u1, v0, v1, -F.deep, floor, T, C[d.paving])
+  slab(-w / 2, w / 2, -l / 2, l / 2)
+  // A coping along the edges that stand over lower ground, open where something meets them.
+  const cope = (from: number, to: number, v: number) => {
+    if (to - from > 0.5) F.box(from, to, v - 0.7, v + 0.12, floor - 0.3, kerb, face)
+  }
+  const gaps = [d.deck?.u, d.stair?.u].filter((g) => !!g).sort((a, b) => a[0] - b[0])
+  let from = -w / 2
+  for (const [a, b] of gaps) {
+    cope(from, a, l / 2)
+    from = b
+  }
+  cope(from, w / 2, l / 2)
+  F.box(w / 2 - 0.7, w / 2 + 0.12, -l / 2, l / 2 + 0.12, floor - 0.3, kerb, face)
+  if (d.deck) {
+    const { u, out, shops, street } = d.deck
+    const [v0, v1] = [l / 2, l / 2 + out]
+    slab(u[0], u[1], v0, v1)
+    cope(u[0], u[1], v1)
+    for (const s of [0, 1])
+      F.box(
+        s ? u[1] - 0.7 : u[0] - 0.12,
+        s ? u[1] + 0.12 : u[0] + 0.7,
+        v0,
+        v1 + 0.12,
+        floor - 0.3,
+        kerb,
+        face,
+      )
+    const bay = (u[1] - u[0]) / shops
+    for (let k = 0; k < shops; k++)
+      mouth(F.sub(u[0] + bay * (k + 0.5), v1), bay * 0.31, -2.4, face)
+    mouth(F.sub(u[1], v0 + street / 2 + 0.6, Math.PI / 2), street / 2, -2.2, face)
+    mouth(F.sub(u[0], v0 + street / 2 + 0.6, -Math.PI / 2), street / 2, -2.2, face)
+  }
+  if (d.stair) {
+    const { u, out, fall } = d.stair
+    const [v0, v1] = [l / 2, l / 2 + out]
+    for (const e of u) {
+      const [a, b, p, q] = [e - 0.2, e + 0.2, floor + 0.5, floor - fall + 0.5]
+      const low = -fall - 3
+      F.quad([a, v1, q], [b, v1, q], [b, v0, p], [a, v0, p], face)
+      F.quad([b, v1, low], [b, v0, low], [b, v0, p], [b, v1, q], T)
+      F.quad([a, v0, low], [a, v1, low], [a, v1, q], [a, v0, p], T)
+      F.quad([a, v1, low], [b, v1, low], [b, v1, q], [a, v1, q], T)
+    }
+    // A paved slope with a step every two metres or so.
+    const n = Math.round(out / 2)
+    const at = (k: number) => floor - (fall * k) / n
+    for (let k = 0; k < n; k++) {
+      const [a, b] = [v0 + ((v1 - v0) * k) / n, v0 + ((v1 - v0) * (k + 1)) / n]
+      const [za, zb] = [at(k) - 0.14, at(k + 1)]
+      F.quad([u[0], b, zb], [u[1], b, zb], [u[1], a, za], [u[0], a, za], C.tufa)
+      F.box(u[0], u[1], b - 0.35, b, zb - 0.4, zb + 0.02, face)
+    }
+  }
+  if (d.basin) {
+    const [[u, v], [a, b]] = [d.basin.at, d.basin.size]
+    F.box(u - a / 2 - 0.4, u + a / 2 + 0.4, v - b / 2 - 0.4, v + b / 2 + 0.4, 0, 0.3, T)
+    F.box(u - a / 2, u + a / 2, v - b / 2, v + b / 2, 0.3, 0.32, PART.dark)
+  }
+}
+
+/**
+ * An assembly set out to vote: a lane for each tribe between post-and-rail fences, the
+ * voters coming in at its far end (+v); at its near end a narrow raised gangway
+ * (`pons`), and beyond them a long low platform with the jar each voter drops a tablet
+ * in, and the presiding magistrate's bench (the denarius of P. Licinius Nerva shows
+ * gangway, rail, tablet and jar).
+ */
+interface Voting {
+  lanes: number
+  /** How wide the lanes are together, where they start and how long they are. */
+  w: number
+  from: number
+  long: number
+}
+
+const voting = (F: Frame, d: Voting) => {
+  const { lanes, w, from, long } = d
+  const each = w / lanes
+  const W = PART.wood
+  const high = 1
+  const [gang, deep] = [5, 7]
+  const p1 = from - gang
+  F.box(-w / 2, w / 2, p1 - deep, p1, -0.4, high, W, PART.timber)
+  for (const s of [-1, 1]) {
+    const u = s * (w / 2)
+    const [a, b] = s < 0 ? [u - 1.6, u] : [u, u + 1.6]
+    F.steps(a, b, p1 - 5, p1 - 2, 0, high, s < 0 ? '-u' : '+u', W)
+  }
+  for (let k = 0; k <= lanes; k++) {
+    const u = -w / 2 + each * k
+    const n = Math.round(long / 7.5)
+    for (let j = 0; j <= n; j++) {
+      const v = from + (long * j) / n
+      F.box(u - 0.07, u + 0.07, v - 0.07, v + 0.07, -0.4, 1.25, W, W)
+    }
+    for (const z of [0.6, 1.08])
+      F.box(u - 0.035, u + 0.035, from, from + long, z, z + 0.1, W)
+    if (k === lanes) break
+    const m = u + each / 2
+    // The gangway: up a short slope, then level to the platform, a rail along one side.
+    const g = 0.42
+    const up = from + 1.6
+    F.quad(
+      [m - g, up, 0.05],
+      [m + g, up, 0.05],
+      [m + g, from, high],
+      [m - g, from, high],
+      PART.timber,
+    )
+    F.box(m - g, m + g, p1, from, high - 0.16, high, W, PART.timber)
+    for (const v of [from, from - gang / 2])
+      F.box(m - g, m + g, v - 0.1, v, -0.4, high - 0.16, W)
+    F.box(m - g - 0.04, m - g + 0.03, p1, from, high + 0.82, high + 0.92, W)
+    for (const v of [p1 + 0.06, from - gang / 2, from - 0.06])
+      F.box(m - g - 0.04, m - g + 0.03, v - 0.05, v + 0.05, high, high + 0.92, W)
+    F.drum(m, p1 - 0.8, 0.2, 0.3, high, high + 0.75, 7, PART.terracotta)
+  }
+  F.box(-1.6, 1.6, p1 - deep + 0.8, p1 - deep + 2.6, high, high + 0.5, W, PART.timber)
+  F.box(-0.9, 0.9, p1 - deep + 1.2, p1 - deep + 1.7, high + 0.5, high + 1, PART.timber)
+}
+
+/**
+ * A public hall in its own walled ground, after the denarius of P. Fonteius Capito (the
+ * Villa Publica): below, `arches` springing from columns under a plain band of wall;
+ * over it a narrower storey set back, open between columns, under a tiled roof. It
+ * stands at the back, its front to the gate.
+ */
+interface Villa {
+  /** The hall's breadth and depth; how high its lower columns, its band of wall and its upper columns are. */
+  hall: Pt
+  columns: number
+  band: number
+  upper: number
+  arches: number
+  wall: number
+  gate: number
+}
+
+const villa: Build<Design & Villa> = (F, d, w, l, face, shade) => {
+  const [hw, hl] = d.hall
+  const front = -l / 2 + hl + 3
+  const S = F.sub(0, front - hl / 2)
+  const [x0, y0] = [hw / 2, hl / 2]
+  const gallery = 3.6
+  const floor = 0.4
+  S.box(-x0, x0, -y0, y0, -F.deep, floor, face)
+  const bay = hw / d.arches
+  const D = Frame.diameter(d.columns, 'tuscan')
+  const r = bay / 2 - D * 0.5
+  const spring = floor + d.columns
+  const top = spring + r + 0.35 + d.band
+  const v = y0 - D * 0.7
+  const [vi, vo] = [v - D * 0.45, v + D * 0.45]
+  const N = 8
+  for (let k = 0; k <= d.arches; k++) {
+    const u = Math.max(-x0 + D * 0.6, Math.min(x0 - D * 0.6, -x0 + bay * k))
+    S.column(u, v, D, floor, d.columns, 'tuscan', face)
+    if (k === d.arches) break
+    const m = -x0 + bay * (k + 0.5)
+    const on = (i: number): Pt => {
+      const a = Math.PI * (1 - i / N)
+      return [m + Math.cos(a) * r, spring + Math.sin(a) * r]
+    }
+    // The wall over the arch, front and back, and the arch's own underside.
+    for (let i = 0; i < N; i++) {
+      const [p, q] = [on(i), on(i + 1)]
+      S.quad([p[0], vo, p[1]], [q[0], vo, q[1]], [q[0], vo, top], [p[0], vo, top], face)
+      S.quad([q[0], vi, q[1]], [p[0], vi, p[1]], [p[0], vi, top], [q[0], vi, top], face)
+      S.quad([p[0], vi, p[1]], [q[0], vi, q[1]], [q[0], vo, q[1]], [p[0], vo, p[1]], face)
+    }
+    for (const [a, b] of [
+      [m - bay / 2, m - r],
+      [m + r, m + bay / 2],
+    ])
+      S.box(a, b, vi, vo, spring, top, face)
+  }
+  S.box(-x0, x0, vo, vo + 0.14, spring + r + 0.2, spring + r + 0.42, face)
+  // The rooms behind the walk, a dark doorway in every other bay, and the flat roof.
+  S.box(-x0, x0, -y0, v - gallery, floor, top, shade)
+  for (let k = 1; k < d.arches; k += 2) {
+    const m = -x0 + bay * (k + 0.5)
+    const w0 = v - gallery + 0.03
+    S.quad(
+      [m - 0.7, w0, floor],
+      [m + 0.7, w0, floor],
+      [m + 0.7, w0, floor + 2.7],
+      [m - 0.7, w0, floor + 2.7],
+      PART.door,
+    )
+  }
+  for (const s of [-1, 1]) {
+    const u = s * (x0 - 0.3)
+    S.box(u - 0.3, u + 0.3, v - gallery, vi, floor, top, shade)
+  }
+  S.box(-x0, x0, -y0, vo, top - 0.3, top, shade, C.travertine)
+  S.box(-x0 - 0.2, x0 + 0.2, vo - 0.4, vo + 0.3, top - 0.1, top + 0.3, face)
+  // The upper storey, set back all round.
+  const [ux, uy0, uy1] = [x0 * 0.7, -y0 + 1.2, y0 - 2.6]
+  const ud = Frame.diameter(d.upper, 'tuscan')
+  S.box(-ux, ux, uy0, uy1 - 2.6, top, top + d.upper, shade)
+  const n = d.arches
+  for (let k = 0; k <= n; k++)
+    S.column(
+      -ux + ud + ((2 * ux - 2 * ud) * k) / n,
+      uy1 - ud,
+      ud,
+      top,
+      d.upper,
+      'tuscan',
+      face,
+    )
+  for (const s of [-1, 1])
+    S.column(s * (ux - ud), uy1 - 1.7, ud, top, d.upper, 'tuscan', face)
+  S.box(-ux - 0.1, ux + 0.1, uy0 - 0.1, uy1 + 0.1, top + d.upper, top + d.upper + 0.5, face)
+  S.roof(-ux - 0.7, ux + 0.7, uy0 - 0.7, uy1 + 0.7, top + d.upper + 0.5, {
+    along: 'u',
+    tiles: C.roofTemple,
+    pitch: 0.4,
+    seed: 0.3,
+  })
+  const H = d.wall
+  const fence = (u0: number, u1: number, v0: number, v1: number) => {
+    F.box(u0, u1, v0, v1, -F.deep, H, shade)
+    F.box(u0 - 0.12, u1 + 0.12, v0 - 0.12, v1 + 0.12, H, H + 0.18, C.roofTemple)
+  }
+  const [x, y, t] = [w / 2, l / 2, 0.55]
+  fence(-x, -d.gate / 2, y - t, y)
+  fence(d.gate / 2, x, y - t, y)
+  fence(-x, x, -y, -y + t)
+  fence(-x, -x + t, -y + t, y - t)
+  fence(x - t, x, -y + t, y - t)
+  for (const s of [-1, 1]) {
+    const u = s * (d.gate / 2 + 0.5)
+    F.box(u - 0.5, u + 0.5, y - 1, y + 0.2, -F.deep, H + 0.7, face)
+  }
+  for (const [u, v] of [
+    [-0.36, 0.12],
+    [-0.38, 0.32],
+    [0.37, 0.2],
+    [0.35, -0.02],
+  ])
+    F.tree(u * w, v * l, 3, 'oak')
+}
+
+/** The mouth of a vault in a wall (at v = 0, facing +v): dark, `r` in radius, its crown at `z`, a ring of voussoirs round it. */
+const mouth = (F: Frame, r: number, z: number, ring: THREE.Color) => {
+  const N = 10
+  const spring = z - r
+  const on = (q: number, k: number, v: number) => {
+    const a = Math.PI * (1 - k / N)
+    return [Math.cos(a) * q, v, spring + Math.sin(a) * q]
+  }
+  F.quad(
+    [-r, 0.05, -F.deep],
+    [r, 0.05, -F.deep],
+    [r, 0.05, spring],
+    [-r, 0.05, spring],
+    PART.dark,
+  )
+  for (let k = 0; k < N; k++) {
+    F.tri([0, 0.05, spring], on(r, k, 0.05), on(r, k + 1, 0.05), PART.dark)
+    F.quad(
+      on(r, k, 0.09),
+      on(r, k + 1, 0.09),
+      on(r + 0.5, k + 1, 0.09),
+      on(r + 0.5, k, 0.09),
+      ring,
+    )
+  }
 }
 
 /** The cloths of market stalls: undyed linen, and wool in madder, ochre and weld. */
@@ -5103,13 +5565,112 @@ interface Outlet {
   rings: number
 }
 
+/** A wine jar of the Republic (Dressel 1): long and thin, with a tall neck. */
+const jar = (F: Frame, u: number, v: number, z: number, col: THREE.Color) => {
+  F.drum(u, v, 0.05, 0.15, z, z + 0.3, 6, col)
+  F.drum(u, v, 0.15, 0.14, z + 0.3, z + 0.72, 6, col)
+  F.drum(u, v, 0.07, 0.08, z + 0.72, z + 1.1, 6, col)
+}
+
+/** Jars standing in rows, `n` by `m`, a few gone. */
+const jars = (F: Frame, n: number, m: number, seed: number) => {
+  const cols = ['#B98560', '#C39A74', '#AE7A58'].map((c) => new THREE.Color(c))
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < m; j++) {
+      const k = i * 13 + j * 7 + seed * 29
+      if (lag(k) < 0.12) continue
+      const at = [(i - (n - 1) / 2) * 0.4, (j - (m - 1) / 2) * 0.4]
+      jar(F, at[0], at[1], 0, cols[Math.floor(lag(k + 3) * 3) % 3])
+    }
+}
+
 /**
- * A quay of tufa along a river (the Emporium): its paved top at the bank's level, its
- * wall down to the water, with stones for mooring along its edge and `flights` of
- * steps where it was a landing place, and the mouths of the drains that empty through
- * it (`outlets`), half under water.
+ * A river boat on the water, its bow towards +v: a round-bellied open hull, decked at
+ * its ends, with a short mast forward for the rope it was towed by.
  */
-const quay: Build<Design & { water?: number; flights?: number; outlets?: Outlet[] }> = (
+const boat = (F: Frame, long: number, beam: number, load: number) => {
+  const n = 10
+  const plank = new THREE.Color('#8A6A4C')
+  const [out, deck] = [plank, PART.timber]
+  // Along it: how wide at the rail and at the water, and how high the rail.
+  const st = (k: number) => {
+    const t = (k / n) * 2 - 1
+    const full = Math.pow(1 - Math.abs(t) ** 2.6, 0.7)
+    const rail = 0.95 + 0.85 * Math.abs(t) ** 2.4 * (t > 0 ? 1.25 : 1)
+    return { v: (t * long) / 2, a: (full * beam) / 2, b: (full * beam) / 2.9, z: rail }
+  }
+  for (let k = 0; k < n; k++) {
+    const [p, q] = [st(k), st(k + 1)]
+    for (const s of [-1, 1]) {
+      const side = [
+        [s * p.b, p.v * 0.94, -0.4],
+        [s * q.b, q.v * 0.94, -0.4],
+        [s * q.a, q.v, q.z],
+        [s * p.a, p.v, p.z],
+      ]
+      const [i0, i1, i2, i3] = s < 0 ? [1, 0, 3, 2] : [0, 1, 2, 3]
+      F.quad(side[i0], side[i1], side[i2], side[i3], out)
+      F.quad(side[i1], side[i0], side[i3], side[i2], out)
+      const w = 0.12
+      F.quad(
+        [s * p.a, p.v, p.z + 0.02],
+        [s * q.a, q.v, q.z + 0.02],
+        [s * Math.max(0, q.a - w), q.v, q.z + 0.02],
+        [s * Math.max(0, p.a - w), p.v, p.z + 0.02],
+        PART.wood,
+      )
+    }
+    const ends = k < 2 || k >= n - 2
+    const lift = ends ? 0.62 : 0.05
+    F.quad(
+      [-p.a * 0.94, p.v, lift],
+      [p.a * 0.94, p.v, lift],
+      [q.a * 0.94, q.v, lift],
+      [-q.a * 0.94, q.v, lift],
+      deck,
+    )
+  }
+  const m = long * 0.2
+  F.drum(0, m, 0.13, 0.08, 0, 5.2, 6, PART.wood)
+  for (const s of [-1, 1]) {
+    F.box(
+      s * (beam / 2) - 0.06,
+      s * (beam / 2) + 0.06,
+      -long * 0.42,
+      -long * 0.3,
+      0.9,
+      1.05,
+      PART.wood,
+    )
+  }
+  F.quad(
+    [beam * 0.42, -long * 0.36, 1.2],
+    [beam * 0.46, -long * 0.33, 1.2],
+    [beam * 0.62, -long * 0.5, -0.4],
+    [beam * 0.52, -long * 0.53, -0.4],
+    PART.wood,
+  )
+  if (load) jars(F.sub(0, -long * 0.08, 0, 0.05), 6, load, load)
+}
+
+/** A landing place at the foot of a quay, and what is going on at it (the Emporium's). */
+interface Landing {
+  /** How far the ledge stands out from the wall, and how high over the water it is. */
+  out: number
+  over: number
+  /** Pairs of stairs down the wall to it, and boats lying at it. */
+  stairs: number
+  boats: number
+  /** A fence of posts along the quay's edge. */
+  fence?: boolean
+}
+
+/**
+ * A quay of tufa along a river: its paved top at the bank's level, its wall down to the
+ * water, a landing at its foot (`landing`), and the mouths of the drains that empty
+ * through it (`outlets`), half under water.
+ */
+const quay: Build<Design & { water?: number; landing?: Landing; outlets?: Outlet[] }> = (
   F,
   d,
   w,
@@ -5118,20 +5679,95 @@ const quay: Build<Design & { water?: number; flights?: number; outlets?: Outlet[
   const top = 0.3
   F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, top - 0.45, C.tufa)
   F.box(-w / 2, w / 2, -l / 2, l / 2 + 0.15, top - 0.45, top, C.peperino, C.tufa)
-  const flights = d.flights ?? 0
   const water = Math.min(-0.5, d.water ?? -2)
-  const run = Frame.flight(top - water)
-  const at = (k: number) => -w / 2 + ((k + 0.5) * w) / flights
-  const onStairs = (u: number) =>
-    Array.from({ length: flights }, (_, k) => at(k)).some((s) => Math.abs(u - s) < 3.5)
-  if (flights)
-    for (let k = 0; k < Math.round(w / 8); k++) {
-      const u = -w / 2 + ((k + 0.5) * w) / Math.round(w / 8)
-      if (onStairs(u)) continue
-      F.box(u - 0.35, u + 0.35, l / 2 - 0.6, l / 2 + 0.15, top, top + 0.6, C.travertine)
+  if (d.landing) {
+    const { out, over, stairs, boats, fence } = d.landing
+    const v = l / 2
+    const z = water + over
+    F.box(-w / 2, w / 2, v, v + out, -F.deep, z, PART.tufaGrey, C.tufa)
+    const run = Frame.flight(top - z)
+    const heads: number[] = []
+    for (let k = 0; k < stairs; k++) {
+      const u = -w / 2 + ((k + 0.5) * w) / stairs
+      // Two flights down along the wall from one head.
+      F.box(u - 1.3, u + 1.3, v, v + 1.9, z, top, C.tufa)
+      F.steps(u + 1.3, u + 1.3 + run, v, v + 1.9, z, top, '+u', C.tufa)
+      F.steps(u - 1.3 - run, u - 1.3, v, v + 1.9, z, top, '-u', C.tufa)
+      heads.push(u)
+      // From the ledge into the water, for the boats to unload at.
+      const at = u + w / stairs / 2.6
+      if (at < w / 2 - 3)
+        F.steps(
+          at - 2,
+          at + 2,
+          v + out,
+          v + out + Frame.flight(over + 0.3),
+          water - 0.3,
+          z,
+          '+v',
+          C.tufa,
+        )
     }
-  for (let k = 0; k < flights; k++)
-    F.steps(at(k) - 2.5, at(k) + 2.5, l / 2, l / 2 + run, water, top, '+v', C.tufa)
+    if (fence) {
+      const n = Math.round(w / 2.4)
+      for (let k = 0; k < n; k++) {
+        const [a, b] = [-w / 2 + (w * k) / n + 0.2, -w / 2 + (w * (k + 1)) / n + 0.2]
+        F.box(a - 0.1, a + 0.1, v - 0.5, v - 0.3, top - 0.3, top + 1.15, PART.wood)
+        if (heads.some((h) => Math.abs((a + b) / 2 - h) < 1.9)) continue
+        F.box(a, Math.min(b, w / 2), v - 0.43, v - 0.37, top + 0.85, top + 0.97, PART.wood)
+      }
+    }
+    // Stones to make fast to, standing out of the ledge's face.
+    const moor = Math.round(w / 11)
+    for (let k = 0; k < moor; k++) {
+      const u = -w / 2 + ((k + 0.5) * w) / moor
+      F.box(u - 0.3, u + 0.3, v + out, v + out + 0.6, z - 0.75, z - 0.2, C.travertine)
+      F.quad(
+        [u - 0.13, v + out + 0.61, z - 0.6],
+        [u + 0.13, v + out + 0.61, z - 0.6],
+        [u + 0.13, v + out + 0.61, z - 0.35],
+        [u - 0.13, v + out + 0.61, z - 0.35],
+        PART.dark,
+      )
+    }
+    for (let k = 0; k < boats; k++) {
+      const u = -w / 2 + ((k + 0.5) * w) / boats + (lag(k + 2) - 0.5) * 9
+      const long = 12 + lag(k + 11) * 4
+      const beam = long * 0.29
+      const at = v + out + beam / 2 + 0.7
+      boat(
+        F.sub(u, at, (k % 2 ? 1 : -1) * (Math.PI / 2) + (lag(k + 5) - 0.5) * 0.05, water),
+        long,
+        beam,
+        k % 3 ? 5 + (k % 3) * 2 : 0,
+      )
+    }
+    // What has come ashore: jars on the ledge and on the quay, sacks by them.
+    for (let k = 0; k < boats * 3; k++) {
+      const u = -w / 2 + 6 + lag(k + 21) * (w - 12)
+      if (heads.some((h) => Math.abs(u - h) < run + 3)) continue
+      const up = k % 3 > 0
+      const S = F.sub(
+        u,
+        up ? v - 4 - lag(k + 31) * (l - 9) : v + out * 0.45,
+        lag(k + 8) * 0.5,
+        up ? top : z,
+      )
+      if (k % 4 === 3)
+        for (let i = 0; i < 9; i++)
+          S.drum(
+            ((i % 3) - 1) * 0.7,
+            (Math.floor(i / 3) - 1) * 0.6,
+            0.34,
+            0.2,
+            0,
+            0.55 + lag(i + k) * 0.2,
+            7,
+            new THREE.Color('#C4B08A'),
+          )
+      else jars(S, 5 + (k % 3) * 2, up ? 6 : 4, k)
+    }
+  }
   for (const o of d.outlets ?? []) {
     // Its springing under water, as far as leaves the outer ring clear of the coping.
     const ring = 0.7
@@ -5260,6 +5896,8 @@ const bull: Build<Design & { h: number }> = (F, d, w, l) => {
 
 const BUILD: Record<string, Build<never>> = {
   square,
+  terrace,
+  villa,
   musarum,
   comitium,
   island,

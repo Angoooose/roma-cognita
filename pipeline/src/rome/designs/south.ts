@@ -144,35 +144,55 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   emporium: {
     model: 'quay',
     size: [165, 30],
-    bearing: 316,
-    flights: 3,
-    why: 'The quay of 193 BCE, "paved with stone" and given "steps up from the Tiber" by the censors of 174 (Livy 35.10.12, 41.27.8), its tufa embankments along the left bank for 165 m here (OpenStreetMap, relation 5660515), with stones for mooring (P&A, Emporium, p. 200). How many flights of steps there were, and where, is not known: three are drawn, evenly spaced. It is laid at the level of the bank behind it, cut and fill balanced.',
+    // Along the river's edge as it is mapped.
+    bearing: 317.7,
+    // The bank about 3.5 m over the river as Gatti's section draws it before the Empire
+    // raised it; the river's level is the map's.
+    level: 13.8,
+    ease: 40,
+    worn: [-84, 84, -62, 14],
+    landing: { out: 6.5, over: 1.3, stairs: 4, boats: 5, fence: true },
+    why: 'The landing place of 193 BCE, "paved with stone", fenced with posts and given "steps up from the Tiber" by the censors of 174 (Livy 35.10.12, 41.27.8), its tufa embankments along the left bank for 165 m here (OpenStreetMap, relation 5660515), with corbels for mooring (P&A, Emporium, p. 200). Its height over the river, and a landing about 1.3 m over the water at its foot, are measured on Gatti\'s section from the river to the Porticus Aemilia (Bernardo 2014, fig. 8, scale bar 50 m), which gives the embankment itself to the 2nd century CE. The vaulted quay of popular accounts is imperial and is not drawn. How many stairs there were and how they went down, the fence\'s form and the mooring stones\' spacing are guessed; so are the boats, which had to be small enough to be "rowed and towed up to Rome" (Dionysius 3.44.3), and what lies on the quay: wine jars of the type Dressel 1.',
   },
   'porticus-aemilia': {
     model: 'navalia',
     at: [12.47431, 41.8804],
     size: [487, 60],
     bearing: 316,
+    // Its front floor about 6.8 m over the river (Gatti's section).
+    level: 17.1,
+    ease: 60,
+    worn: [-246, 246, -75, 52],
+    // The street along its river side.
+    kept: [-243, 243, 30, 46],
     halls: 50,
-    h: 8,
-    terraces: 4,
-    why: '"Lungo m. 487 e largo m. 60", fifty transverse halls under barrel vaults, "digradanti … verso il fiume" in four levels (Sovrintendenza, Porticus Aemilia; DAR, after Étienne), of concrete faced in tufa opus incertum; its footprint between the Via Vespucci and the Via Branca, the river side to the north-west. Its identity is disputed (Gatti; Tucci; Arata and Felici 2011; Burgers et al. 2015), its height unpublished.',
+    spring: 7.3,
+    wall: 1.44,
+    steps: [
+      { l: 14.5, roof: 0, floor: 0 },
+      { l: 14.5, roof: 2, floor: 1.4 },
+      { l: 14, roof: 2.3, floor: 1 },
+      { l: 17, roof: 1.8, floor: 1.1 },
+    ],
+    why: "\"Lungo m. 487 e largo m. 60\", fifty bays 8.30 m wide under barrel vaults, going down to the river in four levels (Sovrintendenza, Porticus Aemilia; DAR, after Étienne), of concrete faced in tufa opus incertum with squared tufa at the corners (Tucci 2012); its footprint between the Via Vespucci and the Via Branca, the river side to the north-west. The heights and steps are measured on Gatti's reconstructed section (Bernardo 2014, fig. 8, scale bar 50 m, to about a metre): the vaults spring about 7.3 m and crown about 11.5 m over the front floor, each roof about 2 m over the one before it. The vaults' bare backs, the light over each step and the back wall's openings follow Rodriguez Almeida's drawing (Burgers et al. 2015, fig. 2); the river front open in arches is Tucci's reading. Its identity is disputed (Gatti; Tucci; Arata and Felici 2011; Burgers et al. 2015), and some date its concrete to the 1st century BCE.",
   },
   'horrea-galbana': {
     model: 'horrea',
     at: [12.4755, 41.8785],
     size: [200, 155],
     bearing: 153,
-    h: 8,
+    h: 6.5,
     store: true,
+    colonnade: 'all',
     // Before them the family's estate, the praedia Galbana (DAR; the Marble Plan).
     open: true,
+    worn: [-106, 106, -84, 100],
     courts: [
-      [38, 115, -64, 0, false],
-      [38, 115, 0, 0, false],
-      [38, 115, 64, 0, false],
+      [25, 122, -59, 0, false],
+      [25, 122, 0, 0, false],
+      [25, 122, 59, 0, false],
     ],
-    why: '"A rectangle … about 200 metres long and 155 wide … divided symmetrically into sections separated by courts … three in number" (P&A, Horrea Galbae, pp. 261–262), on either side of the Via Bodoni, built about 100 BCE, most probably by Ser. Sulpicius Galba, consul in 108, whose tomb of about 100 stood beside them (DAR, after Coarelli; Rickman dated the walls excavated in 1955 to the mid-1st century). Drawn as single-storey storerooms round three long yards; the courts\' colonnades may be later and are left out.',
+    why: '"A rectangle … about 200 metres long and 155 wide … divided symmetrically into sections separated by courts … three in number" (P&A, Horrea Galbae, pp. 261–262), on either side of the Via Bodoni, built about 100 BCE, most probably by Ser. Sulpicius Galba, consul in 108, whose tomb of about 100 stood beside them (DAR, after Coarelli; Rickman dated the walls excavated in 1955 to the mid-1st century). The courts were "surrounded by travertine colonnades, through which opened the chambers" (P&A). Drawn on the Marble Plan (Bernardo 2014, fig. 2): courts about 25 by 122 m, 59 m from middle to middle, columns 5–6 m apart, two rows of rooms back to back between them. That plan was carved about 300 years later, and no source dates the colonnades; the height, one storey and the tiled roofs are guessed.',
   },
   'sepulcrum-sulpicii-galbae': {
     model: 'tomb',
@@ -181,6 +201,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     bearing: 46,
     form: 'altar',
     h: 3.5,
+    // Its plot, thirty feet square, and the street it faced.
+    kept: [-9, 9, -6, 16],
     why: 'The tomb of Ser. Sulpicius Galba, consul in 108 BCE, "of fine Monte Verde tufa masonry with peperino blocks for its cornice … dated to c. 100 B.C." (DAR, Sepulcrum: Ser. Sulpicius Galba, after Coarelli and Blake), found in 1885 in the Via Giovanni Branca between the Porticus Aemilia and the Horrea Galbana, facing the street between them (Lanciani, FUR pl. 40): a square monument with an inscribed travertine panel and the consul\'s fasces, on a plot "30 feet square" (CIL VI 31617). Its size is that of the monument as re-erected on the Caelian (OpenStreetMap, way 1301816462), about 3.7 m square; its height and exact facing are conjectural.',
   },
   'aedes-dianae-aventinensis': {
@@ -450,7 +472,6 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     size: [188, 8],
     bearing: 265.7,
     level: 12,
-    flights: 0,
     // The mouths of the Cloaca Maxima and of the Circus valley's drain, along it.
     outlets: [
       { u: 32, r: 2.25, rings: 3 },
@@ -464,8 +485,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     size: [58, 14],
     bearing: 240.7,
     level: 12,
-    flights: 2,
+    landing: { out: 3, over: 0.7, stairs: 2, boats: 2 },
     guessed: true,
-    why: 'The city\'s old river port, "just N of" the Pons Aemilius (DAR, Portunus; Tiberis: Grand Embankment), built or rebuilt in 179 BCE by M. Fulvius with the piers of the bridge (Livy 40.51.4). Its form and size are not known, and it may have been a basin cut into the bank: drawn as a quay along it with two flights of steps, as the Emporium\'s had.',
+    why: 'The city\'s old river port, "just N of" the Pons Aemilius (DAR, Portunus; Tiberis: Grand Embankment), built or rebuilt in 179 BCE by M. Fulvius with the piers of the bridge (Livy 40.51.4). Its form and size are not known, and it may have been a basin cut into the bank: drawn as a quay along it with two pairs of stairs down to a landing, as the Emporium\'s had steps, and two boats at it.',
   },
 }

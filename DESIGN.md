@@ -786,6 +786,25 @@ What is known and what is generated are kept apart in the data too:
       out at its edges, not as a floor with a border. The buildings round it are
       placed together from one plan (Albers 2015, Abb. 1), so they stand true to each
       other; their notes say what the plan is good to.
+    - **The south-west Palatine** is one terrace (`terrace`, monuments.ts) with the
+      temples of the Magna Mater and Victory and Cato's shrine on it, placed from one
+      plan (Rose 2025, fig. 5) that lies on OpenStreetMap's outlines to about a metre.
+      After the fire of 111 BCE it runs out over the street on vaults with shops in
+      them. The House of Livia's sunk court is drawn level: the ground is too coarse.
+    - **The Saepta and the Ovile** are one piece of ground (Humm 2019, after
+      Castagnoli). Both are shown set out for a vote, with a lane for each of the 35
+      tribes and the raised gangways of Nerva's coin, since that is what they were for;
+      the fences were movable, and the parts say that their layout is a guess.
+      The Villa Publica is built from Capito's coin.
+    - **The river port** takes its heights over the water from Gatti's section
+      (Bernardo 2014, fig. 8), since the modern terrain there stands 5–10 m too high.
+      A quay with a `landing` has the river's bed laid before its wall (model.ts), so
+      its ledge and boats stand in the water. The Porticus Aemilia's vaults are bare
+      and step down to the river, as Gatti and Rodriguez Almeida reconstruct them. The
+      imperial quay, its ramps and Monte Testaccio are later and are not drawn.
+    - **Ground kept beside a building** (`kept`): no generated house stands on it or
+      round it, as round Galba's tomb. Ground a port or warehouse wore bare is painted
+      as the squares' is (`worn`).
     - **No street under a building.** Where a recorded or main street's line
       crosses a monument's footprint it stops at its edge (plate.ts), except over
       the bridges, the island and the open squares. The plate is the same in every

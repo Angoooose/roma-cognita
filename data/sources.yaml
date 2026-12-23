@@ -1381,11 +1381,12 @@
     E. Babelon, Description historique et chronologique des monnaies de la République
     romaine vulgairement appelées monnaies consulaires, vol. 1 (Paris, 1885)
   url: https://archive.org/details/descriptionhisto01babe
-  usedBy: pipeline/src/rome/designs/forum.ts
+  usedBy: pipeline/src/rome/designs/forum.ts, pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/monuments.ts
   note: >-
     P. 129, no. 25, an engraving of the same coin: two storeys of columns, a shield on
     each where the storeys meet, and a tiled roof over them. P. 331, nos. 8–9, engravings
-    of Q. Cassius's temple of Vesta.
+    of Q. Cassius's temple of Vesta. P. 455, the coin of P. Fonteius Capito with the Villa
+    Publica.
 
 - id: smith-antiquities
   kind: modern
@@ -1527,6 +1528,7 @@
 - id: tucci-2012
   kind: modern
   citation: P. L. Tucci, "La controversa storia della Porticus Aemilia", Archeologia Classica 63 (2012), 575–591
+  url: https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/ItalyWest/Portus/PorticusAemilia-Tucci2012.pdf
 
 - id: arata-felici-2011
   kind: modern
@@ -2849,3 +2851,66 @@
   usedBy: pipeline/src/rome/designs/forum.ts
   note: >-
     The same denarius, 36 BCE: the star is Caesar's, and the temple perhaps already begun.
+
+- id: rose-2025
+  kind: modern
+  citation: >-
+    C. B. Rose, "The Magna Mater, Victoria, and Victoria Virgo in Rome", Journal of Roman
+    Archaeology 38.2 (2025), 682–700
+  url: https://doi.org/10.1017/S1047759425100627
+  usedBy: pipeline/src/rome/designs/capitol.ts
+  note: >-
+    Open access. The plan of the south-west Palatine (fig. 5, after Carandini's Atlas) from
+    which the temples and the terrace before them are placed, and of the three temples (fig. 6).
+
+- id: pensabene-gallocchio-2022
+  kind: modern
+  citation: >-
+    P. Pensabene and E. Gallocchio, "Problemi ricostruttivi negli ambienti della Casa di
+    Augusto sul Palatino", in Topographie et urbanisme de la Rome antique (Caen, 2022)
+  url: https://books.openedition.org/puc/29079
+  usedBy: pipeline/src/rome/designs/capitol.ts
+  note: >-
+    Plans of the lower house's western court (fig. 6) and of the House of Livia (fig. 11).
+    Cited by the paragraph numbers of the open page.
+
+- id: gros-2009
+  kind: modern
+  citation: >-
+    P. Gros, "Les limites d'un compromis historique : de la domus vitruvienne à la maison
+    augustéenne du Palatin", in Le principat d'Auguste (Rennes, 2009)
+  url: https://books.openedition.org/pur/125841
+  note: The two courts of Octavian's unfinished house. Cited by the paragraph numbers of the open page.
+
+- id: cicero-har
+  kind: ancient
+  citation: Cicero, De haruspicum responso (C. D. Yonge's translation)
+  url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0020%3Atext%3DHar.
+
+- id: humm-2019
+  kind: modern
+  citation: >-
+    M. Humm, "Les espaces comitiaux à Rome pendant la période républicaine", in Voter en
+    Grèce, à Rome et en Gaule (Lyon, MOM Éditions, 2019)
+  url: https://books.openedition.org/momeditions/6468
+  usedBy: pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/monuments.ts
+  note: >-
+    Gatti's plan of the Saepta with a scale (fig. 4), Coarelli's of the Campus about 100 BCE
+    (fig. 5), and a photograph of the denarius of P. Licinius Nerva with voters on a gangway
+    (RRC 292/1, fig. 6). Cited by the paragraph and note numbers of the open page.
+
+- id: bernardo-2014
+  kind: modern
+  citation: >-
+    G. C. Bernardo, "Porticus Aemilia: Emporium, Navalia e Horrea", Mare Nostrum 5 (2014)
+  url: https://revistas.usp.br/marenostrum/article/download/105878/104567
+  usedBy: pipeline/src/rome/designs/south.ts, packages/engine/src/rome/monuments.ts
+  note: >-
+    Used for its figures: Gatti's section from the river to the back of the Porticus Aemilia,
+    with a scale (fig. 8), and the Marble Plan's pieces of the Horrea Galbana (fig. 2).
+
+- id: turismo-roma
+  kind: modern
+  citation: Turismo Roma, the city's guide to its monuments
+  url: https://www.turismoroma.it/it/luoghi/porticus-aemilia
+  note: The Porticus Aemilia's 294 piers and its seven aisles going down to the river.

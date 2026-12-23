@@ -419,7 +419,8 @@ export async function bakePlate(
       return d.model === 'square' && d.paving === 'earth'
     })
     .map((d) => d.ring)
-  const trodden = signedField(grid, squares, CITY_CLAMP_M)
+  const worn = designed.flatMap((d) => (d.worn ? [d.worn] : []))
+  const trodden = signedField(grid, [...squares, ...worn], CITY_CLAMP_M)
   // The plate reaches round everything on the plan, not just the walled city: the
   // Campus Martius, the Janiculum and the Mausoleum lie well outside the wall.
   // An aqueduct's record stands where its remains are, which may be far out; its

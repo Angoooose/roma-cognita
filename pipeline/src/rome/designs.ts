@@ -85,6 +85,16 @@ interface Placing {
   on?: string
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
   approach?: number
+  /**
+   * Ground beside it kept clear of houses at its own height, across from and to and
+   * along from and to: a street below it, a slope a stair went down.
+   */
+  kept?: [number, number, number, number]
+  /**
+   * Ground round it trodden bare, across from and to and along from and to (plate.ts
+   * `trodden`): a port's or a warehouse's, outside the walled city.
+   */
+  worn?: [number, number, number, number]
   /** How much of it stands while it is being built, as a share of its height. */
   progress?: number
   /**
@@ -197,6 +207,8 @@ export interface OtherDesign {
     | 'hut'
     | 'enclosure'
     | 'square'
+    | 'terrace'
+    | 'villa'
     | 'musarum'
     | 'comitium'
     | 'quay'
@@ -257,7 +269,7 @@ export function formsOf(d: Design): { from: number; guessed: boolean }[] {
  */
 export function designFootprints(
   places: Map<string, Place>,
-): { id: string; ring: [number, number][] }[] {
+): { id: string; ring: [number, number][]; worn?: [number, number][] }[] {
   return Object.entries(DESIGNS).flatMap(([id, d]) => {
     const p = places.get(id)
     if (!p || !d.size) return []
@@ -271,16 +283,19 @@ export function designFootprints(
     // With the shops behind its porticoes (front, right, back, left).
     const shops = (d as { shops?: { depth: number; sides: boolean[] } }).shops
     const [mf, mr, mb, ml] = [0, 1, 2, 3].map((i) => (shops?.sides[i] ? shops.depth : 0))
-    const ring = [
-      [-w / 2 - ml, -l / 2 - mb],
-      [w / 2 + mr, -l / 2 - mb],
-      [w / 2 + mr, l / 2 + mf],
-      [-w / 2 - ml, l / 2 + mf],
-      [-w / 2 - ml, -l / 2 - mb],
-    ].map(
-      ([u, v]) => [ox + r[0] * u + f[0] * v, oy + r[1] * u + f[1] * v] as [number, number],
-    )
-    return [{ id, ring }]
+    const box = (u0: number, u1: number, v0: number, v1: number) =>
+      [
+        [u0, v0],
+        [u1, v0],
+        [u1, v1],
+        [u0, v1],
+        [u0, v0],
+      ].map(
+        ([u, v]) =>
+          [ox + r[0] * u + f[0] * v, oy + r[1] * u + f[1] * v] as [number, number],
+      )
+    const ring = box(-w / 2 - ml, w / 2 + mr, -l / 2 - mb, l / 2 + mf)
+    return [{ id, ring, ...(d.worn && { worn: box(...d.worn) }) }]
   })
 }
 

@@ -1402,7 +1402,7 @@ function frontagePlots(
 }
 
 /** Whether two convex lots overlap by more than a wall's thickness (separating axes). */
-function overlaps(a: Pt[], b: Pt[]) {
+export function overlaps(a: Pt[], b: Pt[]) {
   const shrink = (q: Pt[]) => {
     const c = centroid(q)
     return q.map((p) => {
