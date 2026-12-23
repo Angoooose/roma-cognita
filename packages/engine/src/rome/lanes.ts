@@ -3,8 +3,15 @@
  * the ground lies from the middle of the nearest: the trodden earth between the houses
  * is worn along them (shading.ts). The paved streets are the plate's.
  */
+import { FIRST, LAST } from './tiles.ts'
+
 export interface LaneField {
-  /** Metres to the nearest lane's middle, 0–255 over 0–`LANE_CLAMP_M`; rows run north. */
+  /**
+   * Four bytes a texel; rows run north. Metres to the middle of the nearest lane worn in
+   * every year of the map, and of the nearest worn in some of them, each 0–255 over
+   * 0–`LANE_CLAMP_M`; and that second one's first and last years, from `FIRST`. So the
+   * field is made once, and the shader picks the lanes of the year shown.
+   */
   data: Uint8Array
   /** Its south-west corner, plane metres, and its size in texels. */
   x0: number
@@ -24,76 +31,159 @@ const GAP_M = 24
 /** How far apart it is looked for whether a lane has houses, metres. */
 const STEP_M = 3
 
+type Years = readonly [from: number, to: number]
+
+/** A stretch of a lane, and the first and last of the map's years it is worn in. */
+export interface LanePiece {
+  pts: number[][]
+  years: Years
+}
+
+const ALWAYS: Years = [FIRST, LAST]
+const inYears = (year: number, spans: readonly Years[]) =>
+  spans.some(([from, to]) => from <= year && year <= to)
+
 /**
- * The stretches of the lanes with houses beside them: none are worn across a market or
- * another open ground, where the city's plan has lanes but nothing is built on them.
- * `houses` are their walls, each side from one corner to the next, plane metres.
+ * The stretches of the lanes with houses beside them, in the years those houses stand:
+ * none are worn across a market or another open ground, where the city's plan has lanes
+ * but nothing is built on them, nor over the ground of a known building while it stands.
+ * `houses` are their walls, each side from one corner to the next, plane metres, and
+ * their years, all of the map's where none are given; `grounds` the known buildings'.
  */
 export function builtLanes(
   lanes: number[][][],
-  houses: Iterable<[number[], number[]]>,
-): number[][][] {
+  houses: Iterable<[a: number[], b: number[], years?: Years]>,
+  grounds: { ring: number[][]; years: Years }[] = [],
+): LanePiece[] {
   const cell = (v: number) => Math.floor(v / BESIDE_M)
   const key = (x: number, y: number) => x * 2 ** 24 + y
-  const built = new Set<number>()
-  for (const [a, b] of houses) {
+  /** Only the map's years, so what stands in all of them is one span, `ALWAYS`. */
+  const onMap = ([from, to]: Years): Years =>
+    from <= FIRST && to >= LAST ? ALWAYS : [Math.max(FIRST, from), Math.min(LAST, to)]
+  const built = new Map<number, Years[]>()
+  const everyYear = [ALWAYS]
+  for (const [a, b, dates = ALWAYS] of houses) {
+    const years = onMap(dates)
+    if (years[0] > years[1]) continue
     const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / BESIDE_M))
     for (let s = 0; s <= n; s++) {
       const [x, y] = [0, 1].map((c) => cell(a[c] + ((b[c] - a[c]) * s) / n))
       for (let i = -1; i <= 1; i++)
-        for (let j = -1; j <= 1; j++) built.add(key(x + i, y + j))
+        for (let j = -1; j <= 1; j++) {
+          const k = key(x + i, y + j)
+          const had = built.get(k)
+          if (had === everyYear) continue
+          if (years === ALWAYS) built.set(k, everyYear)
+          else if (!had) built.set(k, [years])
+          else if (!had.some(([from, to]) => from <= years[0] && years[1] <= to))
+            had.push(years)
+        }
     }
   }
-  const out: number[][][] = []
-  for (const l of lanes) {
-    let run: number[][] = []
-    // The points since the last with a house by it, and how far they reach.
-    let gap: number[][] = []
-    let reach = 0
-    const end = () => {
-      if (run.length > 1) out.push(run)
-      run = []
-      gap = []
-      reach = 0
+  const sites = grounds.map(({ ring, years }) => {
+    const [xs, ys] = [0, 1].map((c) => ring.map((p) => p[c]))
+    return {
+      ring,
+      years: onMap(years),
+      box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)],
     }
+  })
+  const out: LanePiece[] = []
+  for (const l of lanes) {
+    // Points along it, how far along each is, and the years houses stand by it and
+    // known buildings on it.
+    const pts: number[][] = []
+    const along: number[] = []
     for (let k = 0; k + 1 < l.length; k++) {
       const [a, b] = [l[k], l[k + 1]]
       const L = Math.hypot(b[0] - a[0], b[1] - a[1])
       const n = Math.max(1, Math.ceil(L / STEP_M))
       for (let s = k ? 1 : 0; s <= n; s++) {
-        const p = [a[0] + ((b[0] - a[0]) * s) / n, a[1] + ((b[1] - a[1]) * s) / n]
-        reach += L / n
-        if (built.has(key(cell(p[0]), cell(p[1])))) {
-          if (run.length && reach > GAP_M) end()
-          run.push(...gap, p)
-          gap = []
-          reach = 0
-        } else if (run.length) gap.push(p)
+        pts.push([a[0] + ((b[0] - a[0]) * s) / n, a[1] + ((b[1] - a[1]) * s) / n])
+        along.push(along.length ? along[along.length - 1] + L / n : 0)
       }
     }
-    end()
+    const beside = pts.map(([x, y]) => built.get(key(cell(x), cell(y))) ?? [])
+    const under = pts.map(([x, y]) =>
+      sites
+        .filter(
+          ({ ring, box }) =>
+            x >= box[0] && y >= box[1] && x <= box[2] && y <= box[3] && inRing(x, y, ring),
+        )
+        .map((site) => site.years),
+    )
+    // The years between two of these changes are all alike, so one of each will do.
+    const starts = [
+      ...new Set([...beside, ...under].flat().flatMap(([from, to]) => [from, to + 1])),
+    ].filter((year) => year > FIRST && year <= LAST)
+    starts.push(FIRST)
+    starts.sort((a, b) => a - b)
+    /** The years each step, from the point before to this, is worn in. */
+    const worn: [number, number][][] = pts.map(() => [])
+    starts.forEach((from, i) => {
+      const to = (starts[i + 1] ?? LAST + 1) - 1
+      // The last point with a house by it that the lane can be carried on from.
+      let last = -1
+      for (let k = 0; k < pts.length; k++) {
+        if (inYears(from, under[k])) last = -1
+        else if (inYears(from, beside[k])) {
+          if (last >= 0 && along[k] - along[last] <= GAP_M)
+            for (let s = last + 1; s <= k; s++) {
+              const before = worn[s][worn[s].length - 1]
+              if (before?.[1] === from - 1) before[1] = to
+              else worn[s].push([from, to])
+            }
+          last = k
+        }
+      }
+    })
+    // Steps on end worn in the same years are one piece.
+    let going: LanePiece[] = []
+    for (let k = 1; k < pts.length; k++) {
+      going = worn[k].map((years) => {
+        const on = going.find((p) => p.years[0] === years[0] && p.years[1] === years[1])
+        if (on) {
+          on.pts.push(pts[k])
+          return on
+        }
+        const piece = { pts: [pts[k - 1], pts[k]], years }
+        out.push(piece)
+        return piece
+      })
+    }
   }
   return out
 }
 
-export function laneField(lanes: number[][][]): LaneField {
+function inRing(x: number, y: number, ring: number[][]) {
+  let c = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [[xi, yi], [xj, yj]] = [ring[i], ring[j]]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c
+  }
+  return c
+}
+
+export function laneField(lanes: LanePiece[]): LaneField {
   const [T, R] = [LANE_TEXEL_M, LANE_CLAMP_M]
   let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
-  for (const l of lanes)
-    for (const [x, y] of l) {
+  for (const { pts } of lanes)
+    for (const [x, y] of pts) {
       x0 = Math.min(x0, x)
       y0 = Math.min(y0, y)
       x1 = Math.max(x1, x)
       y1 = Math.max(y1, y)
     }
-  if (x0 > x1) return { data: new Uint8Array([255]), x0: 0, y0: 0, nx: 1, ny: 1 }
+  if (x0 > x1) return { data: new Uint8Array([255, 255, 0, 0]), x0: 0, y0: 0, nx: 1, ny: 1 }
   // Its edge is out of every lane's reach, so it can be held on past it.
   x0 -= R + T
   y0 -= R + T
   const nx = Math.ceil((x1 + R + T - x0) / T)
   const ny = Math.ceil((y1 + R + T - y0) / T)
-  const data = new Uint8Array(nx * ny).fill(255)
-  for (const l of lanes)
+  const data = new Uint8Array(nx * ny * 4)
+  for (let i = 0; i < data.length; i += 4) data[i] = data[i + 1] = 255
+  for (const { pts: l, years } of lanes) {
+    const passes = years[0] > FIRST || years[1] < LAST
     for (let k = 0; k + 1 < l.length; k++) {
       const [[ax, ay], [bx, by]] = [l[k], l[k + 1]]
       const [dx, dy] = [bx - ax, by - ay]
@@ -108,8 +198,15 @@ export function laneField(lanes: number[][][]): LaneField {
           const t = Math.max(0, Math.min(1, (px * dx + py * dy) / L2))
           const d = Math.hypot(px - dx * t, py - dy * t)
           const v = Math.round((d / R) * 255)
-          if (v < data[j * nx + i]) data[j * nx + i] = v
+          const at = (j * nx + i) * 4
+          if (!passes) data[at] = Math.min(data[at], v)
+          else if (v < data[at + 1]) {
+            data[at + 1] = v
+            data[at + 2] = years[0] - FIRST
+            data[at + 3] = years[1] - FIRST
+          }
         }
     }
+  }
   return { data, x0, y0, nx, ny }
 }

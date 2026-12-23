@@ -81,6 +81,8 @@ interface Monument {
   roof: string
   podium: number
   years: [number, number]
+  /** False if houses and lanes stand within its outline, as on the Tiber Island. */
+  clear?: boolean
   /**
    * The spans of its years when it was building or lay burnt, in order; for works
    * rebuilding it, what they kept of it (pipeline model.ts `dates`).
@@ -361,8 +363,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   if (meta.furniture) street.furniture(meta.furniture)
   const shade = (c: THREE.Color, k: number, r: () => number) =>
     c.clone().multiplyScalar(1 - k + r() * k * 2)
-  /** The walls of its buildings, corner to corner. */
-  const houses: [Pt, Pt][] = []
+  /** The walls of its buildings, corner to corner, and the years they stand. */
+  const houses: [Pt, Pt, [number, number]][] = []
   for (let i = 0; i < nF; i++) {
     const v = f.subarray(i * FABRIC_STRIDE, (i + 1) * FABRIC_STRIDE)
     const q: Pt[] = [0, 2, 4, 6].map((k) => [v[k], v[k + 1]])
@@ -398,7 +400,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     // The lot's kind and its building's seed for its doors and windows, for the shader.
     // A lean-to's front is inside, and has no shops.
     const look = roof === ROOF.lean && kind === LOT.flats ? LOT.back : kind
-    q.forEach((p, k) => houses.push([p, q[(k + 1) % 4]]))
+    q.forEach((p, k) => houses.push([p, q[(k + 1) % 4], [since, until]]))
     b.look = look + Math.floor(tone * 900) / 1000
     if (kind === LOT.walk) {
       b.walk(q, h, ground, wall, tiles, STONE.stucco.face)
@@ -481,6 +483,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     bounds[3] = Math.max(bounds[3], y + R)
   }
   const tops = b.tops
+  // The Tiber Island's outline is its whole ground, lanes and all.
+  const sites = (meta.monuments as Monument[])
+    .filter((m) => m.clear !== false)
+    .flatMap((m) => m.rings.map((ring) => ({ ring, years: m.years })))
   return {
     mesh,
     tiles,
@@ -493,7 +499,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     street: street.done(),
     capitals: gather(b.capitals, ox, oy, COURSE),
     trees,
-    lanes: laneField(builtLanes(meta.streets?.local ?? [], houses)),
+    lanes: laneField(builtLanes(meta.streets?.local ?? [], houses, sites)),
   }
 }
 

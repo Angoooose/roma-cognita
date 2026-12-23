@@ -118,6 +118,11 @@ const PLOT = {
 }
 /** A plot takes its block's main use this often, so a farm reads as one. */
 const FARM_SHARE = 0.45
+/**
+ * A plot that a block's edge cuts down to this many texels or fewer is left to the hedge:
+ * a corner too small to work, and too small for the grid to draw hedges round.
+ */
+const SCRAP_TEXELS = 3
 /** Steeper than this (rise over run) is left to scrub. */
 const SCRUB_SLOPE = 0.2
 /** Within this of the river (its field's clamp, plate.ts), a steep slope is its bank. */
@@ -488,6 +493,7 @@ export function layFields(f: FieldsInput): Fields {
   // lane's its block's side.
   const hedgeAt = new Float32Array(n).fill(EDGE_CLAMP_M)
   const laneAt = new Float32Array(n).fill(LANE_CLAMP_M)
+  const plots = new Map<string, number[]>()
   // A block's edge that is not a lane is a hedge too, but the hedge field cannot carry
   // it: its sign is the plot's, and two blocks' plots meet along it at random. So the
   // block edges have a field of their own (plate-1 alpha), signed by the block's own
@@ -530,13 +536,14 @@ export function layFields(f: FieldsInput): Fields {
     const toRoad = Math.max(0, f.roadDist[i] - 4)
     edge[i] = Math.min(EDGE_CLAMP_M, toU, toV, toBlock, toRoad)
     lane[i] = Math.min(LANE_CLAMP_M, toLane)
-    // Nearer a block's edge than a plot's, the hedge field stands at its clamp.
-    const toPlot = Math.min(toU, toV)
-    // Each plot keeps its sign throughout, so the field crosses zero only on a plot's
-    // edge, and on a block's edge between two plots of opposite sign.
-    hedgeAt[i] =
-      ((iu + iv) & 1 ? 1 : -1) *
-      (toPlot <= toBlock ? Math.min(EDGE_CLAMP_M, toPlot) : EDGE_CLAMP_M)
+    // Each plot keeps its sign throughout, and a block's edge cuts its plots short, so
+    // the field falls to zero there as on a plot's own edge. Two plots of opposite sign
+    // meet across it at zero, on the line: held away from zero up to it, the field
+    // would jump from one clamp to the other, and cross zero in steps between texels.
+    hedgeAt[i] = ((iu + iv) & 1 ? 1 : -1) * Math.min(EDGE_CLAMP_M, toU, toV, toBlock)
+    const plot = `${key},${iu},${iv}`
+    if (plots.has(plot)) plots.get(plot)!.push(i)
+    else plots.set(plot, [i])
     laneAt[i] = side * Math.min(LANE_CLAMP_M, isLane ? toBlock : toBlock + NOT_A_LANE_M)
     if ((open[i] || built[i] || island[i]) && !recorded[i]) {
       // Open ground, and the ground between a suburb's houses: one tone, and no hedges
@@ -605,6 +612,14 @@ export function layFields(f: FieldsInput): Fields {
     tone[i] = Math.floor(hash(key * 131 + iu, iv, 11) * 16)
     dirByte[i] = Math.round((a / Math.PI) * 256) % 256
   }
+
+  let scraps = 0
+  for (const texels of plots.values())
+    if (texels.length <= SCRAP_TEXELS) {
+      scraps++
+      for (const i of texels) hedgeAt[i] = 0
+    }
+  console.log(`fields: ${plots.size} plots, ${scraps} scraps of them left to the hedges`)
 
   // What the land grows, carried on under the river's edge: the shader looks it up in
   // whole texels a step off, and paints the river over it, so the bank is grown to the
