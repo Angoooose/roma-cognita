@@ -675,11 +675,11 @@
   to: after 27 BCE
   sources:
     - source: appian
-      locator: 'BC 1.50–52'
+      locator: 'BC 1.52'
       quote: >-
-        Gnaeus Pompeius, who was now consul … Gnaeus Pompeius brought the
-        Marsians, the Marrucini, and the Vestini under subjection.
-      supports: [from]
+        Gnaeus Pompeius brought the Marsians, the Marrucini, and the Vestini
+        under subjection.
+      supports: []
     - source: diodorus
       locator: '37.2.8–9'
       quote: >-
@@ -711,8 +711,8 @@
   confidence: probable
   review: draft
   note: >-
-    Brought under in Pompeius Strabo's consulship, 89 (App. BC 1.50–52;
-    Diodorus 37.2.8–9), and citizens once they had given in (Vell. 2.17.1;
+    Brought under in Pompeius Strabo's consulship, 89 (Diodorus 37.2.8–9;
+    App. BC 1.52), and citizens once they had given in (Vell. 2.17.1;
     Strabo 5.4.2).
 
 - atom: italia-campania
