@@ -38,6 +38,7 @@ import {
   uniform,
   vec2,
   vec3,
+  vec4,
 } from 'three/tsl'
 import { TILE_DROP, terrainUniforms } from '../terrain/material.ts'
 import type { Ground } from './PlanLayer.ts'
@@ -1392,6 +1393,44 @@ const STOCK_M = 2.4
 /** The share of the fronts with shops whose piers are of squared stone: a guess. */
 const STONE_PIERS = 0.4
 
+/** The rough coat of lime and sand under stucco, bared where its finish has gone: a share of the wall's colour. */
+const ROUGH_COAT = [0.88, 0.87, 0.86] as const
+
+/**
+ * A wall of small irregular stones set in mortar ("opus incertum", Vitruvius 2.8.1), as a
+ * share of its colour: stones a hand or so across, each its own shade and lit on its
+ * crown, with the mortar sunk between them. `at` is metres along and up the wall. Fades to
+ * its average as the stones get too fine to draw.
+ */
+function rubblePaint(at: THREE.Node<'vec2'>, px: F) {
+  const p = vec2(at.x.mul(5.2), at.y.mul(6.6))
+  const cell = floor(p)
+  const f = fract(p)
+  const nearest = float(8).toVar()
+  const second = float(8).toVar()
+  const which = float(0).toVar()
+  for (let i = -1; i <= 1; i++)
+    for (let j = -1; j <= 1; j++) {
+      const own = cell.x.add(i).mul(57).add(cell.y.add(j).mul(131)).abs()
+      const off = vec2(hash(own), hash(own.add(7919)))
+        .mul(0.76)
+        .add(vec2(i + 0.12, j + 0.12))
+        .sub(f)
+      const d = off.length().toVar()
+      second.assign(second.min(nearest.max(d)))
+      which.assign(select(d.lessThan(nearest), own, which))
+      nearest.assign(nearest.min(d))
+    }
+  const fine = float(1).sub(smoothstep(0.05, 0.16, px))
+  const soft = px.mul(3)
+  const joint = float(1).sub(smoothstep(0.03, soft.add(0.15), second.sub(nearest)))
+  const shade = hash(which.add(31)).sub(0.5).mul(0.26)
+  const warm = hash(which.add(67)).sub(0.5).mul(0.07)
+  const crown = float(0.4).sub(nearest).mul(0.16)
+  const stone = vec3(warm, 0, warm.negate()).add(shade.add(crown).add(1.04))
+  return mix(vec3(1), mix(stone, vec3(0.76, 0.75, 0.73), joint), fine)
+}
+
 /**
  * The walls of the generated houses, painted on (`SKIN`), after the street fronts of
  * Pompeii and Herculaneum (Wallace-Hadrill 1994; Ellis 2018; DESIGN.md §7.7): on the
@@ -1562,25 +1601,55 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     .mul(upTo(FINISH_TO.framed))
     .mul(float(1).sub(upTo(FINISH_TO.worn)))
     .mul(step(FRAMED_FROM_M, top))
+  // What shows of it: the wall's paint, and in w how much of it is bare stone, which
+  // takes neither the plaster's colour nor its dado.
   const face = Fn(() => {
-    const v = vec3(1).toVar()
+    const v = vec4(1, 1, 1, 0).toVar()
     const wall = surface.greaterThan(0.5).and(surface.lessThan(2.5))
     If(wall.and(broad.greaterThan(0.01)), () => {
       If(rubble.greaterThan(0.5), () => {
-        // Small stones in rough courses, each its own shade.
-        const stones = mx_noise_float(vec2(at.x.mul(3.6), at.y.mul(5.2)))
         const beds = mx_noise_float(vec2(at.x.mul(0.5), at.y.mul(2.1)))
-        v.assign(vec3(stones.mul(0.15).mul(detail).add(beds.mul(0.08)).add(1)))
+        v.assign(vec4(rubblePaint(at, px).mul(beds.mul(0.09).add(1)).mul(broad), 1))
+        v.xyz.addAssign(float(1).sub(broad))
       })
-      If(worn.greaterThan(0.5), () => {
-        // The stucco gone in ragged patches, most of them low down, where the damp rises.
-        const edge = mx_noise_float(at.mul(3.4)).mul(0.22)
-        const low = float(1)
-          .sub(smoothstep(0.3, 4, up))
-          .mul(0.34)
-        const lost = mx_noise_float(at.mul(0.75)).add(edge).add(low)
-        const stones = mx_noise_float(at.mul(4.4)).mul(0.12).mul(detail).add(1)
-        v.assign(mix(v, vec3(0.88, 0.83, 0.76).mul(stones), smoothstep(0.36, 0.5, lost)))
+      // Drawn while a patch is many pixels across: smaller, it would be a stain.
+      const near = float(1).sub(smoothstep(0.08, 0.24, px))
+      If(worn.greaterThan(0.5).and(near.greaterThan(0.01)), () => {
+        // How far gone the stucco is: most at the wall's foot, where the damp rises, at its
+        // corners and under its eaves; elsewhere seldom, in one broad piece.
+        const goneAt = (z: F) => {
+          const q = vec2(at.x, at.y.add(z))
+          const h = up.add(z)
+          return mx_noise_float(q.mul(0.42))
+            .add(mx_noise_float(q.mul(2.3)).mul(0.13))
+            .add(mx_noise_float(q.mul(7.5)).mul(0.05))
+            .add(
+              float(1)
+                .sub(smoothstep(0.2, 2.6, h))
+                .mul(0.42),
+            )
+            .add(
+              float(1)
+                .sub(smoothstep(0, 1.5, along.min(len.sub(along))))
+                .mul(0.2),
+            )
+            .add(smoothstep(top.sub(1.3), top, h).mul(0.14))
+        }
+        const soft = px.mul(0.45).add(0.006)
+        const past = (gone: F, to: number) =>
+          smoothstep(float(to).sub(soft), float(to).add(soft), gone)
+        const gone = goneAt(float(0))
+        // The finishing coat goes first, and the rough one under it farther in.
+        const [coat, bare] = [past(gone, 0.52), past(gone, 0.58)]
+        const base = attribute('colour', 'vec4').xyz
+        const rough = vec3(...ROUGH_COAT)
+        const stone = rgbOf(C.rubble[1]).div(base).mul(rubblePaint(at, px))
+        // The coats stand out from the stone, and shade it under their upper edge.
+        const lip = bare
+          .mul(float(1).sub(past(goneAt(float(0.07)), 0.58)))
+          .mul(float(1).sub(smoothstep(0.03, 0.09, px)))
+        const under = mix(rough, stone.mul(float(1).sub(lip.mul(0.42))), bare)
+        v.assign(vec4(under, coat.mul(near)))
       })
       If(framed.greaterThan(0.5), () => {
         // Hair cracks down the posts of the floors above the masonry one, here and there.
@@ -1589,12 +1658,13 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
         const off = fract(along.div(1.9)).sub(0.5).mul(1.9).add(wander).abs()
         const post = float(1).sub(smoothstep(0.015, px.mul(0.7).add(0.035), off))
         const cracked = smoothstep(0.05, 0.3, mx_noise_float(at.mul(0.45)))
-        v.assign(v.mul(float(1).sub(post.mul(cracked).mul(step(3.8, up)).mul(0.18))))
+        const crack = post.mul(cracked).mul(step(3.8, up)).mul(0.18).mul(broad)
+        // All of it, dado too, so that it darkens whatever the plaster is there.
+        v.assign(vec4(vec3(float(1).sub(crack)), 0))
       })
-      v.assign(mix(vec3(1), v, broad))
     })
     return v
-  })() as unknown as V3
+  })() as unknown as THREE.Node<'vec4'>
   // The piers between the shops, squared stone on some fronts ("piers of stone",
   // Vitruvius 2.8.17): a block about half a metre high to each course.
   const piers = front
@@ -1610,7 +1680,9 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     .mul(detail)
   const pier = vec3(0.86, 0.82, 0.74).mul(float(1).sub(bed.mul(0.3)))
   const coat = mix(vec3(1), dadoCol, dado.mul(mix(0.5, 1, broad)).mul(float(1).sub(rubble)))
-  const plaster = mix(coat.mul(face), pier, piers)
+  // Stucco keeps its cracks (`face`, w 0); where it is gone the stone shows instead.
+  const stuccoed = coat.mul(mix(face.xyz, vec3(1), step(1e-4, face.w)))
+  const plaster = mix(mix(stuccoed, face.xyz, face.w), pier, piers)
     .mul(weather)
     .mul(mix(float(1), float(0.8), eaves))
     .mul(mix(float(0.95), float(1), broad))
@@ -2078,6 +2150,17 @@ function ashlarPaint(seed: F, along: F, height: F, up: F) {
 }
 
 /** What the streets' detail is drawn with (street.ts): each box placed by its own numbers. */
+/** The side of the terrain's tiles under Rome close in, its deepest (TerrainTiles), metres. */
+const TILE_M = 3453
+/**
+ * How far under the model's ground the open earth and the streets are drawn, in metres of
+ * the ground's own height: `under`, and by a share of its tile's size (terrain/material.ts).
+ */
+const earthDrop = () =>
+  planUniforms.under.mul(
+    float(1).add(float(TILE_M * TILE_DROP).div(terrainUniforms.verticalExaggeration)),
+  )
+
 function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   const at = attribute('boxAt', 'vec4')
@@ -2091,10 +2174,10 @@ function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const x = at.x.add(at.z.mul(p.x)).sub(u.y.mul(size.x).mul(p.y))
   const north = at.y.add(at.w.mul(p.x)).add(u.x.mul(size.x).mul(p.y))
   const up = mix(size.y, size.z, p.z.add(0.5))
-  // On its building's ground, or on the street's own under each corner.
+  // On its building's ground, or on the street's own under each corner, as low as it is drawn.
   const ground = select(
     size.w.lessThan(ON_GROUND + 1),
-    groundAt(x.add(origin.x), north.add(origin.y)),
+    groundAt(x.add(origin.x), north.add(origin.y)).sub(earthDrop()),
     size.w,
   )
   // Its foot goes down as far as the ground it is let into, drawn out, falls away.
@@ -2368,9 +2451,6 @@ function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F) {
 }
 const rgbOf = (c: THREE.Color) => vec3(c.r, c.g, c.b)
 
-/** The side of the terrain's tiles under Rome close in, its deepest (TerrainTiles), metres. */
-const TILE_M = 3453
-
 function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   // Built by hand, the geometry's winding is not consistent: both faces are drawn,
@@ -2405,7 +2485,7 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
       .sub(
         select(
           look.greaterThan(ON_EARTH - 0.5).and(look.lessThan(10)),
-          planUniforms.under.mul(float(1).add(float(TILE_M * TILE_DROP).div(vex))),
+          earthDrop(),
           float(0),
         ),
       )

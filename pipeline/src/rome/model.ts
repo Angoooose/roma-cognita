@@ -2834,7 +2834,7 @@ export function bakeModel(m: ModelInput) {
     if (!isOpen(q))
       courtyardTrees.push({ at: q, years: [since([q], LOT_KIND.house), crownUntil(q)] })
 
-  // The streets' walks and basins (furniture.ts), on open street inside the wall.
+  // The streets' basins (furniture.ts), on open street inside the wall.
   const lotsAt = new Map<string, Pt[][]>()
   const cellKey = (x: number, y: number) => `${Math.floor(x / 30)},${Math.floor(y / 30)}`
   for (const l of city.lots) {
@@ -2859,7 +2859,7 @@ export function bakeModel(m: ModelInput) {
     !isOpen(p) &&
     !inLot(p) &&
     !monuments.some((mo) => inRing(p, mo.rings[0]))
-  const furniture = layFurniture(wide, lanes, openStreet, inLot, mulberry32(4127))
+  const furniture = layFurniture(wide, lanes, openStreet, mulberry32(4127))
   // The crossroads' shrines (shrines.ts), against walls no shop or door opens in.
   const walls = new Map<string, Wall[]>()
   for (const l of city.lots) {
@@ -3966,7 +3966,7 @@ export function bakeModel(m: ModelInput) {
           pts: r.pts.map((q) => q.map((v) => round(v))),
         })),
       })),
-      // The main streets' raised walks and the basins at their corners (furniture.ts).
+      // The basins at the main streets' corners (furniture.ts).
       furniture,
       // The shrines of the crossroads (shrines.ts).
       shrines,
@@ -3985,7 +3985,7 @@ export function bakeModel(m: ModelInput) {
       .map(([k, f]) => `${shrines.filter((s) => s[3] === f).length} ${k}`)
       .join(
         ', ',
-      )}), ${furniture.walks.length / 5} pieces of walk, ${fab.length / FABRIC_STRIDE} buildings, ${tre.length / TREE_STRIDE} trees, the wall in ${wall.length} runs with ${gates.length} gates and ${towers.length} towers, water at ${waterLevel.toFixed(1)} m`,
+      )}), ${fab.length / FABRIC_STRIDE} buildings, ${tre.length / TREE_STRIDE} trees, the wall in ${wall.length} runs with ${gates.length} gates and ${towers.length} towers, water at ${waterLevel.toFixed(1)} m`,
   )
   // The footprints drawn for monuments with no surveyed outline, for picking.
   // The wall is picked along its course: a band its width, out one side and back.

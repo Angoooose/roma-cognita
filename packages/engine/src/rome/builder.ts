@@ -175,8 +175,6 @@ export const C = {
     new THREE.Color('#CBB084'),
     new THREE.Color('#D8CBB2'),
   ],
-  /** A street's raised walk: beaten earth and mortar behind a kerb. */
-  walk: new THREE.Color('#C6BCA8'),
   /** A street basin's slabs, grey stone, and the water in it. */
   basin: new THREE.Color('#A39C90'),
   water: new THREE.Color('#7E9A9C'),

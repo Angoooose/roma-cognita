@@ -5,9 +5,9 @@ import { hash } from './finish.ts'
 /**
  * The detail of the generated streets, drawn only close in (ModelLayer): the beams,
  * sills, counters and doors of the shop fronts the walls have painted on them, the
- * joists under what hangs over the street, the raised walks of the main streets and
- * their basins of water. All of it is boxes, each `BOX_STRIDE` numbers, drawn as
- * copies of one, so that some hundred thousand cost a few megabytes.
+ * joists under what hangs over the street, and the basins of water at the main
+ * streets' corners. All of it is boxes, each `BOX_STRIDE` numbers, drawn as copies of
+ * one, so that some hundred thousand cost a few megabytes.
  *
  * What it shows follows Pompeii's shops and streets (Mau 1902, on the shops and
  * on the streets) and what the texts say of Rome's; where each stands is
@@ -176,12 +176,8 @@ export class StreetBuilder {
     }
   }
 
-  /** The walks and basins the pipeline laid out (furniture.ts). */
-  furniture(f: { walks: number[]; basins: [number, number, number, number | null][] }) {
-    for (let i = 0; i < f.walks.length; i += 5) {
-      const [ax, ay, cx, cy, w] = f.walks.slice(i, i + 5)
-      this.box([ax, ay], [cx, cy], w, -0.5, 0.17, ON_GROUND, C.walk)
-    }
+  /** The basins the pipeline laid out (furniture.ts). */
+  furniture(f: { basins: [number, number, number, number | null][] }) {
     for (const [x, y, angle, from] of f.basins) {
       this.years = [from ?? -100000, 100000]
       const u: Pt = [Math.cos(angle), Math.sin(angle)]
@@ -190,7 +186,7 @@ export class StreetBuilder {
         y + u[1] * s + u[0] * t,
       ]
       // Four slabs on edge, the water in them, and the standard its spout is in, at
-      // the back by the walk.
+      // the back by the street's edge.
       const [l, w] = [0.9, 0.6]
       this.box(at(-l, w), at(l, w), 0.18, -0.5, 0.78, ON_GROUND, C.basin)
       this.box(at(-l, -w), at(l, -w), 0.18, -0.5, 0.78, ON_GROUND, C.basin)

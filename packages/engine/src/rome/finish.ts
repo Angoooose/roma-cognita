@@ -10,7 +10,7 @@
 export const FINISH = { stucco: 0, worn: 1, rubble: 2, framed: 3 } as const
 
 /** Where each finish ends on a building's draw, 0–1; the rest are stucco. */
-export const FINISH_TO = { rubble: 0.16, worn: 0.34, framed: 0.48 }
+export const FINISH_TO = { rubble: 0.16, worn: 0.24, framed: 0.38 }
 
 /** The number added to a building's own for its draw, for the shader and `finishOf` alike. */
 export const FINISH_SALT = 5003

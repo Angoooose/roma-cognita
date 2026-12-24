@@ -1207,20 +1207,21 @@ What is known and what is generated are kept apart in the data too:
     - **Upper floors** stand out over the street on one block of flats in seven, as at
       Pompeii's House of the Hanging Balcony. They are few because Rome's censors
       pulled down what projected into public ground (Livy 39.44).
-    - **Raised walks** run along the main streets, only before buildings, since at
-      Pompeii they were the frontagers' to lay. The censors of 174 BCE contracted for
-      raised footways (Livy 41.27), perhaps only outside the city.
     - **Basins** of water stand at the corners of the main streets, 70 m apart or more:
       a quarter of them throughout, the rest from 33 BCE, when Agrippa added 700
       (Pliny, _Natural History_ 36.121).
     - Left out: arcades along the streets, which came with Nero (Suetonius, _Nero_
-      16.1); outside stairs; awnings; and shop shutters, which Mau has at Pompeii but
+      16.1); raised walks along the streets, which are Pompeii's (Mau 1902): the censors
+      of 174 BCE contracted for raised footways (Livy 41.27), but perhaps only outside
+      the city; outside stairs; awnings; and shop shutters, which Mau has at Pompeii but
       Ellis (2018) finds spreading mostly under the empire.
   - The houses are plainer than the known buildings: walls in a narrow range of muted
     colours under one terracotta. Their finishes (`packages/engine/src/rome/finish.ts`)
     are after what Vitruvius says of Rome's own walls, and how common each was is a
-    guess: about half are stucco; one in six is rubble left bare ("opus incertum",
-    2.8.1); one in five has stucco fallen from the rubble in patches; and one in seven
+    guess: about six in ten are stucco; one in six is rubble left bare, small irregular
+    stones set in mortar ("opus incertum", 2.8.1); one in twelve has stucco fallen from
+    the rubble, at the foot, the corners and the eaves more than elsewhere, drawn only
+    close in, as from farther off the patches look like stains; and one in seven
     has fine cracks down its upper floors, where the stucco covers the posts of wattle
     and daub (2.8.20). Four in ten rows of shops have piers of squared stone between them
     ("piers of stone", 2.8.17). Atrium houses are always stuccoed.
