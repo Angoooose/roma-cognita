@@ -5334,9 +5334,11 @@
   form:
     - part: base
       known: >-
-        A round building 87 to 89 m across, with its door on the south.
+        A round building 87 to 89 m across on a thick bed of concrete, with its door
+        on the south.
       guessed: >-
-        How far the work had got by 27 BCE.
+        How far the work had got in each year. The yard round it, with its heaps and
+        stacks.
       sources:
         - source: digital-augustan-rome
           locator: 'Mausoleum: Augustus'
@@ -5359,10 +5361,54 @@
           supports: [guessed]
     - part: walls
       known: >-
-        Its outer ring was of travertine blocks and rose about 12 m.
+        Its outer ring was of travertine blocks and rose about 12 m. Inside it were
+        four more rings round a core, with earth packed between walls of concrete. It was all
+        raised together, a layer at a time, on the packed earth instead of scaffolding.
       guessed: >-
-        How much of it was up. The rings inside, drawn rising with it.
+        How much of it was up in each year, and the cranes and the ramp of earth.
       sources:
+        - source: cordingley-richmond-1927
+          locator: 'p. 34'
+          url: https://archive.org/details/papers-of-the-british-school-at-rome_1927_10
+          quote: >-
+            So we can imagine the building being constructed, rising layer by layer
+            evenly over its whole area, and the ramming of earth into the
+            buttress-compartments taking place as each layer had hardened, thereby
+            facilitating access to the work in progress
+          supports: [known]
+        - source: cordingley-richmond-1927
+          locator: 'p. 34'
+          url: https://archive.org/details/papers-of-the-british-school-at-rome_1927_10
+          quote: >-
+            As the stones were laid, course by course, the concrete followed
+          supports: [known]
+        - source: cordingley-richmond-1927
+          locator: 'p. 28'
+          url: https://archive.org/details/papers-of-the-british-school-at-rome_1927_10
+          quote: >-
+            nor are the walls provided with off-sets, corbels or putlog holes to carry
+            centring
+          supports: [known]
+        - source: ozdengiz-mausoleum
+          locator: 'p. 35'
+          url: https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf
+          quote: >-
+            the plan consists of five concentric walls around a central core
+          supports: [known]
+        - source: vitruvius
+          locator: '10.2.7'
+          url: https://lexundria.com/vitr/10.2.7/mg
+          quote: >-
+            men can tread in it and accomplish the work more expeditiously
+          supports: [guessed]
+        - source: pliny-nh
+          locator: '36.21 (36.96)'
+          url: https://www.gutenberg.org/cache/epub/62704/pg62704.txt
+          quote: >-
+            This, however, the architect effected by means of bags filled with sand,
+            which he piled up upon an inclined plane until they reached beyond the
+            capitals of the columns
+          supports: [guessed]
         - source: sovrintendenza-capitolina
           locator: 'Mausoleo di Augusto'
           url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_augusto
@@ -5431,7 +5477,8 @@
     The tomb Augustus built for himself and his family in the northern Campus Martius.
     The style of its stonework suggests it was begun before 31 BCE. Suetonius dates it
     to 28, but it was still being built in 23, so the map shows it under construction
-    to the end of our period.
+    to the end of our period. How it was built can still be read in its concrete; how
+    far it had got in each year is our guess.
   reasoning: >-
     Built by Augustus for himself and his family in the northern Campus Martius.
     Von Hesberg, from the style of its Doric entablature, argues the works began
@@ -5442,6 +5489,23 @@
     certain extent": it is shown under construction through 27. Platner & Ashby's
     "as early as 28" is Suetonius's date for a building already put up, not for its
     start.
+
+    Its rings, their thicknesses and the bed under them are drawn from von Hesberg's
+    plan and section, and the niches, chambers and passage from Cordingley and
+    Richmond's survey. They read the method off the concrete: each course of the stone
+    facing laid and the concrete filled in behind it; walls without a stone face built
+    behind short planks held by the earth fill; every layer carried right round before
+    the next. Its passages were vaulted over timber. They infer that the wedge-shaped
+    chambers were packed with earth too, since their vaults show no print of planks;
+    those are now thought to have been left empty, so the earth shown in them while
+    building is less sure than in the niches, where digging found it.
+    The years are shared out so that the bed is being laid in 31, the outer wall is
+    near its height in 28, Suetonius's year for it, and in 27 the inner rings stand
+    above it with the mound begun and no trees or statue yet. The cranes are
+    Vitruvius's. The ramp is a known way of raising heavy things, not recorded here;
+    the yard's sorted heaps follow the building site found at Pompeii as it was left in
+    79 CE; and its travertine lies towards the Tiber because Strabo says such stone came
+    to Rome by river.
 
 # --- the Campus Martius, the river quarter and the tombs -------------------------
 

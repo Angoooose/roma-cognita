@@ -186,17 +186,10 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     model: 'mausoleum',
     size: [89, 89],
     bearing: 180,
-    drum: 12,
-    terraces: [
-      [19, 30],
-      [25, 16],
-      [30, 7],
-    ],
-    statue: 5,
-    entrance: 3.5,
-    // Begun in 28 BCE: by 27 its drum is rising.
-    progress: 0.3,
-    why: '"87 metres in external diameter at the base" (Platner & Ashby, Mausoleum Augusti, p. 332; 89 m for von Hesberg, in DAR), a travertine drum "alto circa m 12" with its door to the south (Sovrintendenza Capitolina), and the mound over it "thickly covered with evergreen trees to the very summit", a bronze statue of Augustus on top (Strabo 5.3.8). About 30 m to the top of the mound, the Sovrintendenza\'s figure. Begun in 28 BCE (Suetonius, Augustus 100), so within the window only its drum is going up.',
+    // The ground of its site: its yard, and the ways round it.
+    apron: 24,
+    ease: 24,
+    why: '89 m across (von Hesberg, in DAR; "300 piedi romani (circa m 87)", Sovrintendenza Capitolina), its door on the south, its outer wall "alto circa m 12" (Sovrintendenza). Its ring walls 0 to 5, the bed of concrete under them and the vaults over its passages are at von Hesberg’s sizes (his plan and section, in the METU thesis, fig. 27); the twelve niches with their ribs, the twelve wedge-shaped chambers and the passage from the survey of 1927 (Cordingley and Richmond, pls X and XIV). Built as that survey found: course by course, earth rammed in behind, with no scaffold (engine mausoleum.ts). How far it had got in each year from 31 to 27 BCE is a guess.',
   },
   'aedes-apollinis': {
     model: 'temple',

@@ -1677,6 +1677,7 @@ export function bakeModel(m: ModelInput) {
     const d = mo.design!.d
     const cut = d.cut
     const ease = d.ease ?? SITE.ease
+    const walk = d.apron ?? SITE.walk
     // A site cut in on some sides only: its footprint with the shops behind its
     // porticoes, which were cut into the hill with it, and which side of it each point
     // is beyond (front, right, back, left).
@@ -1706,7 +1707,7 @@ export function bakeModel(m: ModelInput) {
     const outOf: Pt[] = [axis, right, [-axis[0], -axis[1]], [-right[0], -right[1]]]
     const [x0, y0, x1, y1] = bounds(
       ring,
-      SITE.walk + (cut ? Math.max(ease, CUT.lower) : ease) + g.texel,
+      walk + (cut ? Math.max(ease, CUT.lower) : ease) + g.texel,
     )
     // Its level: of the ground under it now (the larger sites round it already level).
     const under: number[] = []
@@ -1793,14 +1794,14 @@ export function bakeModel(m: ModelInput) {
         else if (cut?.street?.[side] && dist > 0 && alongside(p, side)) {
           // A street along it at its level, where today's ground is lower: raised to
           // it, and eased back down beyond; only alongside it, not past its corners.
-          const out = Math.max(0, dist - SITE.walk)
+          const out = Math.max(0, dist - walk)
           ground[k] =
             before[k] >= level
               ? Math.min(before[k], level + cut.h + out * CUT.rise)
               : level + (before[k] - level) * smoothstep(0, CUT.lower, out)
         } else if (hill && dist <= (cut.behind?.[side] ?? 0))
           ground[k] = Math.min(before[k], level)
-        else if (dist <= (hill ? CUT.wall : SITE.walk))
+        else if (dist <= (hill ? CUT.wall : walk))
           // Outside a building cut into a hill the ground is only ever lowered: the hill
           // meets its walls at its own height, and on its open sides it is taken down to
           // the ground at its foot.
@@ -1809,20 +1810,20 @@ export function bakeModel(m: ModelInput) {
           // Where it was cut into the hill, the hill rising from its retaining wall's top;
           // elsewhere today's higher ground, the fill of later centuries, taken down and
           // eased back.
-          const out = dist - (hill ? CUT.wall : SITE.walk)
+          const out = dist - (hill ? CUT.wall : walk)
           if (hill) ground[k] = Math.min(before[k], level + cut.h + out * CUT.rise)
           else if (before[k] > foot && out < CUT.lower)
             ground[k] = foot + (before[k] - foot) * smoothstep(0, CUT.lower, out)
-        } else if (d.ease && dist < SITE.walk + ease) {
+        } else if (d.ease && dist < walk + ease) {
           // On open, nearly level ground: all the way back to the land, however far off
           // the level it is, with no crease at either end.
-          ground[k] = level + (before[k] - level) * smoothstep(0, ease, dist - SITE.walk)
-        } else if (dist < SITE.walk + SITE.ease) {
+          ground[k] = level + (before[k] - level) * smoothstep(0, ease, dist - walk)
+        } else if (dist < walk + SITE.ease) {
           // Eased back where the ground is near the level; left where it is not, for the
           // wall or the building's own foundations to meet it.
           const off = before[k] - level
           const near = Math.min(1, Math.max(0, 1 - (Math.abs(off) - 1) / 2))
-          const t = 1 - (dist - SITE.walk) / SITE.ease
+          const t = 1 - (dist - walk) / SITE.ease
           ground[k] = before[k] - off * t * near
         }
       }

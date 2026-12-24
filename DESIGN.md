@@ -959,7 +959,7 @@ What is known and what is generated are kept apart in the data too:
     over after the fire of 111, its older podia standing lower from then, and its
     Temple A enclosed in a ring of columns from 100;
     Caesar's rostra, curia and forum; Apollo's temple on the Palatine; the
-    Theatre of Marcellus's foundations and the Mausoleum rising from 28. A
+    Theatre of Marcellus's foundations and the Mausoleum rising from 31. A
     building may be part-built more than once (Jupiter's: burnt, then rising), so
     each spell of its `condition` is shown as itself (model.ts `dates`,
     buildModel.ts).
@@ -1467,10 +1467,16 @@ What is known and what is generated are kept apart in the data too:
     (`THEATRE_WORKS`, the seating and outer arcade rising together as one
     structure of radial walls and vaults, on deep foundations, Vitruvius 5.3.3),
     porticoes and forums (`PORTICUS_WORKS`, the court as the yard), and every
-    other type (`GENERAL_WORKS`, rising a course at a time). The Mausoleum has no
-    scaffold: its rings were raised with the earth between them filled in, each
-    fill the floor for the next lift, "instead of scaffolding" (its excavators,
-    2021). A bridge has none either.
+    other type (`GENERAL_WORKS`, rising a course at a time). A bridge has
+    no scaffold.
+  - **The Mausoleum of Augustus is only ever a building site**, since our period ends
+    before it was finished, so it has a model of its own (`mausoleum.ts`), a state for
+    each year from 31 to 27 BCE. Its plan is von Hesberg's. Its method is Cordingley and
+    Richmond's, read off its concrete (_PBSR_ 10, 1927, pp. 28, 34): the travertine
+    laid course by course and the concrete behind it, inner walls cast between short
+    planks tied over the top, earth rammed into the hollows as each lift hardened, all
+    of it rising together with no scaffold. What stood in each year, the cranes' places,
+    the ramp and the yard are guesses, and its record says so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.
@@ -1487,8 +1493,7 @@ What is known and what is generated are kept apart in the data too:
     _Divus Iulius_ 15). The inspector's Fabric lane hatches it more sparsely than
     building.
   - Works still going on when the map ends get as far as their design says
-    (`progress`): the Theatre of Marcellus only its foundations by 27 BCE, the
-    Mausoleum a third of its height.
+    (`progress`): the Theatre of Marcellus only its foundations by 27 BCE.
   - Works are dated only where the sources date them (the Pons Fabricius in 62
     BCE, CIL VI 1305; Venus Genetrix from its vow at Pharsalus in 48 to its
     dedication in 46; Pompey's theatre from his triumph of 61 to 55). Where no

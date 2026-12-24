@@ -1,5 +1,5 @@
 import { EXAGGERATION } from '@roma-cognita/world'
-import type { Mesh } from './builder.ts'
+import { type Mesh, RAW, SKIN } from './builder.ts'
 
 /**
  * A run of the mesh's index, and the box its triangles lie in: local plane metres,
@@ -14,7 +14,7 @@ export interface MeshTile {
   max: [number, number, number]
   starts: Uint32Array
   passing: Uint32Array
-  /** 1 in each year something in it is cut off part-built (`cutOffIn`). */
+  /** 1 in each year something in it is cut off: part-built, or a site's ground at its edge (`cutOffIn`). */
   works: Uint8Array
 }
 
@@ -53,6 +53,7 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
   const ground = attributes.ground.array
   const years = attributes.years.array
   const part = attributes.part.array
+  const skin = attributes.skin?.array
   const n = index.length / 3
   const key = new Map<string, number>()
   const of = new Uint32Array(n)
@@ -92,6 +93,13 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
           Math.max(0, Math.floor(years[w * 4 + 2]) - FIRST),
           Math.max(0, Math.ceil(years[w * 4 + 3]) - FIRST + 1),
         )
+      // A building site's ground is cut where it is all turf (ModelLayer.ts `material`).
+      if (skin && Math.floor(skin[w * 4] + 1e-3) === SKIN.raw * 10 + RAW.ground)
+        tile.works.fill(
+          1,
+          Math.max(0, Math.floor(years[w * 4]) - FIRST),
+          Math.max(0, Math.ceil(years[w * 4 + 1]) - FIRST + 1),
+        )
     }
   }
   let start = 0
@@ -130,7 +138,7 @@ export function runIn({ starts }: MeshTile, year: number): [number, number] {
   return [start, starts[YEARS * 2 + Math.floor(y) + 1] - start]
 }
 
-/** Whether some of a tile is part-built in `year`, a building going up or a burnt shell. */
+/** Whether some of a tile is cut off in `year`: a building going up, a burnt shell, or the edge of a site's ground. */
 export function cutOffIn({ works }: MeshTile, year: number) {
   const y = onMap(year)
   return works[Math.floor(y)] > 0 || works[Math.ceil(y)] > 0

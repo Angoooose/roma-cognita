@@ -218,7 +218,7 @@ const bales = (F: Frame, seed: number) => {
 }
 
 /** Squared timbers stacked on bearers, `long` along v. */
-const timbers = (F: Frame, long: number, seed: number, z = 0) => {
+export const timbers = (F: Frame, long: number, seed: number, z = 0) => {
   for (const s of [-0.32, 0.32])
     F.box(-1, 1, s * long - 0.1, s * long + 0.1, z, z + 0.14, DYE.wale)
   for (let h = 0; h < 3; h++)
@@ -239,7 +239,7 @@ const timbers = (F: Frame, long: number, seed: number, z = 0) => {
 }
 
 /** A two-wheeled cart, its pole down on the ground towards +v. */
-const cart = (F: Frame, load: boolean, seed: number) => {
+export const cart = (F: Frame, load: boolean, seed: number) => {
   const [r, z] = [0.62, 0.8]
   for (const s of [-1, 1]) {
     const [a, b] = [s * 0.86, s * 0.96]

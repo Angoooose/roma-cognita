@@ -23,6 +23,7 @@ import {
   min,
   mix,
   mx_noise_float,
+  mx_worley_noise_vec2,
   normalView,
   positionGeometry,
   positionLocal,
@@ -60,7 +61,7 @@ import {
 } from './shading.ts'
 import { REEDS_M_PX, reedMesh, riverMesh, riverSurface } from './river.ts'
 import { SHADE, SHADOW_DEPTH, SHUT_DEPTH, sun } from './sun.ts'
-import { C, LEVELS, ON_EARTH, STONE } from './builder.ts'
+import { BLOCK, C, LEVELS, LIFT, ON_EARTH, STONE } from './builder.ts'
 import {
   BOX_STRIDE,
   DOOR_CLEAR_M,
@@ -2581,6 +2582,144 @@ function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F, along: F) {
 }
 const rgbOf = (c: THREE.Color) => vec3(c.r, c.g, c.b)
 
+/** The bare ground of a building site: dry earth, and where it is trodden hardest. */
+const BARE_EARTH = {
+  dry: new THREE.Color('#B59C74'),
+  trodden: new THREE.Color('#A08863'),
+}
+/**
+ * What a great building site is made of (`SKIN.raw`, builder.ts `RAW`): its ground, worn
+ * from the turf round it; concrete, lumps of tufa bedded in mortar; tufa set in a net,
+ * point down, with a level seam between one lift and the next, where "at each course there
+ * was a slight pause in the work" (Cordingley and Richmond 1927, p. 34); thrown earth; and
+ * travertine in courses, a row of headers over a row of stretchers. Each scale of it fades
+ * out as it gets too fine to draw, and `far` leaves out what has faded by `FAR_PX_M`.
+ */
+function rawPaint(on: THREE.Node<'bool'>, kind: F, a: F, b: F, c: F, far: boolean) {
+  const px = max(fwidth(a), fwidth(b)).max(0.004)
+  return Fn(() => {
+    const out = vec3(1).toVar()
+    If(on, () => {
+      const p = vec2(a, b)
+      const shown = (scale: number) => float(1).sub(smoothstep(scale * 0.3, scale, px))
+      const faded = (q: THREE.Node<'vec2'>, scale: number, seed: number) =>
+        seededNoise(q.div(scale), seed).mul(shown(scale))
+      If(kind.lessThan(0.5), () => {
+        const at = positionWorld.xy
+        const mottle = (scale: number, seed: number) =>
+          seededNoise(at.div(scale), seed).mul(shown(scale))
+        const grass = turf(mottle).grass.mul(float(1).add(mottle(3.2, 61).mul(0.1)))
+        const wear = faded(p, 9, 71)
+          .mul(0.6)
+          .add(faded(p, 2.6, 72).mul(0.4))
+        const earth = mix(
+          rgbOf(BARE_EARTH.dry),
+          rgbOf(BARE_EARTH.trodden),
+          clamp(float(0.45).add(wear), 0, 1),
+        ).mul(float(1).add(faded(p, 0.5, 73).mul(0.1)))
+        const bare = smoothstep(0.34, 0.66, c.add(wear.mul(0.5)))
+        out.assign(mix(grass.mul(0.9), earth.mul(0.94), bare))
+      })
+      if (far) {
+        If(kind.greaterThan(0.5), () => {
+          const pick = (rubble: number, net: number, earth: number, blocks: number) =>
+            select(
+              kind.lessThan(1.5),
+              float(rubble),
+              select(
+                kind.lessThan(2.5),
+                float(net),
+                select(kind.lessThan(3.5), float(earth), float(blocks)),
+              ),
+            )
+          const scale = pick(3.4, 1.7, 5, 4.5)
+          const mottled = seededNoise(p.div(scale), 75)
+            .mul(float(1).sub(smoothstep(scale.mul(0.3), scale, px)))
+            .mul(pick(0.12, 0.12, 0.34, 0.08))
+          out.assign(vec3(pick(0.874, 1, 1, 1).add(mottled)))
+        })
+        return
+      }
+      If(kind.greaterThan(0.5), () => {
+        If(kind.lessThan(1.5), () => {
+          const cells = mx_worley_noise_vec2(p.div(0.26))
+          const stone = smoothstep(0.06, 0.22, cells.y.sub(cells.x)).mul(shown(0.26))
+          const tone = faded(p, 0.34, 74)
+            .mul(0.3)
+            .add(faded(p, 3.4, 75).mul(0.12))
+          out.assign(vec3(float(0.97).add(stone.sub(0.6).mul(0.16)).add(tone)))
+        })
+          .ElseIf(kind.lessThan(2.5), () => {
+            // Tufa cubes 9 cm across, set point down.
+            const q = vec2(a.add(b), a.sub(b)).div(0.128)
+            const near = float(1).sub(smoothstep(0.02, 0.05, px))
+            const f = fract(q).sub(0.5).abs()
+            const joint = smoothstep(0.38, 0.48, max(f.x, f.y)).mul(near)
+            const cell = floor(q)
+            const tone = hash(cell.x.mul(131).add(cell.y.mul(17)).abs())
+              .sub(0.5)
+              .mul(0.2)
+              .mul(near)
+            const up = fract(b.sub(1.8).div(LIFT)).mul(LIFT)
+            const seam = float(1)
+              .sub(band(up, 0.035, LIFT - 0.035, px))
+              .mul(float(1).sub(smoothstep(0.08, 0.3, px)))
+            out.assign(
+              vec3(
+                float(1)
+                  .add(tone)
+                  .add(faded(p, 1.7, 75).mul(0.12))
+                  .add(joint.mul(0.1))
+                  .add(seam.mul(0.16)),
+              ),
+            )
+          })
+          .ElseIf(kind.lessThan(3.5), () => {
+            out.assign(
+              vec3(
+                float(1)
+                  .add(faded(p, 5, 75).mul(0.34))
+                  .add(faded(p, 1.3, 78).mul(0.3))
+                  .add(faded(p, 0.3, 79).mul(0.16)),
+              ),
+            )
+          })
+          .Else(() => {
+            const lines = float(1).sub(smoothstep(0.06, 0.24, px))
+            const row = floor(b.sub(2.5).div(LIFT).add(1e-3))
+            const inRow = b.sub(2.5).sub(row.mul(LIFT))
+            const len = mix(float(BLOCK), float(BLOCK / 2), fract(row.mul(0.5)).mul(2))
+            const shifted = a.add(fract(row.mul(0.5)).mul(BLOCK / 2))
+            const col = floor(shifted.div(len))
+            const inCol = shifted.sub(col.mul(len))
+            const w = px.mul(0.6).max(0.018)
+            const joint = float(1)
+              .sub(
+                band(inRow, w, float(LIFT).sub(w), px).mul(band(inCol, w, len.sub(w), px)),
+              )
+              .mul(lines)
+            const tone = hash(row.mul(131).add(col.mul(17)).abs())
+              .sub(0.5)
+              .mul(0.13)
+              .mul(float(1).sub(smoothstep(0.3, 1, px)))
+            // The stone's own beds, pitted along them.
+            const beds = faded(vec2(a.mul(0.18), b), 0.12, 80).mul(0.12)
+            out.assign(
+              vec3(
+                float(1)
+                  .add(tone)
+                  .add(beds)
+                  .add(faded(p, 4.5, 75).mul(0.08))
+                  .mul(float(1).sub(joint.mul(0.3))),
+              ),
+            )
+          })
+      })
+    })
+    return out
+  })()
+}
+
 /**
  * What the buildings are drawn with. `whole` is for those that nothing of is cut off or
  * fades out: a GPU can only pass over what is hidden behind a surface before shading it
@@ -2616,7 +2755,13 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
     ground
       .sub(sink)
       // Sculpted ground lies with the terrain round it, which is let down a little.
-      .sub(select(surface.greaterThan(9.5), planUniforms.under, float(0)))
+      .sub(
+        select(
+          surface.greaterThan(9.5).and(surface.lessThan(10.5)),
+          planUniforms.under,
+          float(0),
+        ),
+      )
       // What stands on the open earth goes down with it as far as it is drawn: its tile
       // lies lower again by a share of its size (terrain/material.ts).
       .sub(
@@ -2654,6 +2799,8 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
     mat.maskNode = built
       .lessThanEqual(cut)
       .and(stands.or(modelUniforms.overhead.lessThan(0.5)))
+      // A building site's ground stops where it is all turf, and the land's own shows.
+      .and(surface.lessThan(10.5).or(look.greaterThan(110.5)).or(skin.w.greaterThan(0.06)))
   const soot = select(
     unfinished.and(burnt),
     mix(float(0.8), float(0.45), smoothstep(0, part.x.max(1), built)),
@@ -2666,18 +2813,20 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
   const over = built.max(
     ground.sub(groundAt(positionWorld.x, positionWorld.y)).mul(vex).add(built),
   )
-  // Sculpted ground is the ground itself.
-  const sculpted = surface.greaterThan(9.5)
+  const rest = look.sub(surface.mul(10))
+  const kind = floor(rest)
+  // Sculpted ground is the ground itself, and so is a building site's.
+  const sculpted = surface.greaterThan(9.5).and(surface.lessThan(10.5))
+  const raw = surface.greaterThan(10.5)
+  const siteGround = raw.and(kind.lessThan(0.5))
   const foot = select(
-    sculpted,
+    sculpted.or(siteGround),
     float(1),
     mix(float(0.92), float(1), smoothstep(0, 3, over)),
   )
   const open = occlusion.at(positionWorld.x, positionWorld.y, over)
   mat.aoNode = open
   // The houses' walls and roofs, painted (`SKIN`).
-  const rest = look.sub(surface.mul(10))
-  const kind = floor(rest)
   const seed = fract(rest).div(0.9)
   const paint = select(
     surface.greaterThan(5.5),
@@ -2728,11 +2877,21 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
   // show the slopes.
   const washed = mix(float(1), reliefWash(positionWorld.x, positionWorld.y), 0.5)
   // Sculpted ground shades by its own slopes: the ground under it is let down.
-  const wash = select(sculpted, float(1), washed)
+  const wash = select(sculpted.or(siteGround), float(1), washed)
   const stored = attribute('colour', 'vec4')
   const level = floor(stored.w.mul(LEVELS).add(0.5)).toVarying()
   const lit = stored.xyz
-    .mul(select(sculpted, cragPaint(sculpted, skin.y, ground, skin.z), paint))
+    .mul(
+      select(
+        surface.greaterThan(9.5),
+        select(
+          sculpted,
+          cragPaint(sculpted, skin.y, ground, skin.z),
+          rawPaint(raw, kind, skin.y, skin.z, skin.w, far),
+        ),
+        paint,
+      ),
+    )
     .mul(foot)
     .mul(mix(float(1), open, 0.25))
     .mul(wash)

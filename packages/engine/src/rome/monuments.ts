@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu'
+import { mausoleum } from './mausoleum.ts'
 import { unknownTemple } from './unknownTemple.ts'
 import {
   type Covering,
@@ -39,9 +40,7 @@ import {
   BASILICA_WORKS,
   beam,
   beds,
-  COURSE,
   CURIA_WORKS,
-  disc,
   GENERAL_WORKS,
   lag,
   part,
@@ -101,6 +100,7 @@ const STAGED_TYPES = new Set([
   'theatre',
   'porticus',
   'forum',
+  'mausoleum',
 ])
 
 /**
@@ -125,18 +125,8 @@ function rising(F: Frame, d: Design, w: number, l: number, build: Build<never>) 
   if (b.rise) b.riseSince(start, [0, top * reach])
   const high = top * reach
   if (high < 3) return
-  // The Mausoleum's rings were raised about 70 cm at a time with the earth between
-  // them filled in as they went, each fill the floor for the next lift, "instead of
-  // scaffolding" (the excavators of 2021, as reported at its reopening): earth
-  // floors rise inside it, and no scaffold stands round it. A bridge's works stand in
-  // the river, where no scaffold of poles on the ground could.
-  const mausoleum = d.model === 'mausoleum'
-  const open = mausoleum || d.model === 'bridge'
-  if (mausoleum) {
-    W.stage(b, share, [0, high], 1)
-    for (let z = COURSE; z < high - 0.05; z += COURSE)
-      disc(F, 0, 0, w / 2 - 0.6, z, 36, SITE_COLOURS.earth)
-  }
+  // A bridge's works stand in the river, where no scaffold of poles on the ground could.
+  const open = d.model === 'bridge'
   const side = (d.works as { crane?: string } | undefined)?.crane === 'left' ? -1 : 1
   site(
     F,
@@ -3132,76 +3122,6 @@ function dolphin(F: Frame, z: number, h: number, col: THREE.Color) {
     F.tri(at(s * 0.1, 0.2, 0.18), at(s * 0.3, 0.05, 0.08), at(s * 0.1, 0.08, 0.24), col)
   }
   F.tri(at(0, 0.12, 0.45), at(0, 0.02, 0.68), at(0, -0.02, 0.52), col)
-}
-
-/**
- * A great round tomb: a drum faced in stone, and above it a mound of earth planted
- * with evergreens, rising in terraces to a core that carries a statue. Inside, ring
- * walls one within another hold the earth: while it is being built they are what
- * shows.
- */
-interface Mausoleum {
-  /** The drum's height, and the heights and radii of the terraces above it. */
-  drum: number
-  terraces: [number, number][]
-  statue?: number
-  entrance?: number
-}
-
-const mausoleum: Build<Design & Mausoleum> = (F, d, w, _l, face) => {
-  const R = w / 2
-  F.drum(0, 0, R + 0.4, R + 0.4, -F.deep, 0.8, 40, face, null)
-  F.drum(0, 0, R, R, 0.8, d.drum - 0.8, 40, face, null)
-  F.ring(0, 0, R - 2.5, R + 0.4, d.drum - 0.8, d.drum, 40, face, face)
-  // The mound's surface: from the drum's top at its rim up the terraces to the core.
-  const pts: [number, number][] = [
-    [R - 2.5, d.drum],
-    ...d.terraces.map(([z, r]) => [r, z] as [number, number]),
-  ]
-  const surface = (r: number) => {
-    for (let i = 0; i + 1 < pts.length; i++) {
-      const [[ra, za], [rb, zb]] = [pts[i], pts[i + 1]]
-      if (r <= ra && r >= rb) return za + ((zb - za) * (ra - r)) / (ra - rb)
-    }
-    return pts[pts.length - 1][1]
-  }
-  // The ring walls inside, just under the earth, in reticulate.
-  for (const k of [0.8, 0.62, 0.44, 0.27]) {
-    const r = R * k
-    F.ring(0, 0, r - 1.2, r, 0, surface(r) - 0.6, 36, PART.tufaGrey, PART.tufaGrey)
-  }
-  let [z, r] = [d.drum, R - 2.5]
-  for (const [hz, rr] of d.terraces) {
-    F.drum(0, 0, r, rr, z, hz, 36, PART.earth, PART.earth)
-    const trees = Math.round((2 * Math.PI * (r + rr)) / 2 / 5)
-    for (let k = 0; k < trees; k++) {
-      const a = (k / trees) * Math.PI * 2 + z
-      const rt = (r + rr) / 2
-      F.tree(
-        Math.cos(a) * rt,
-        Math.sin(a) * rt,
-        2.4 + (k % 3) * 0.4,
-        k % 2 ? 'cypress' : 'oak',
-        surface(rt),
-      )
-    }
-    ;[z, r] = [hz, rr]
-  }
-  // The core, faced like the drum, with the statue on it.
-  F.drum(0, 0, r, r, z - 1, z + 3, 24, face)
-  if (d.statue) {
-    F.box(-1.5, 1.5, -1.5, 1.5, z + 3, z + 5, face)
-    togatus(F, 0, 0, z + 5, d.statue, PART.bronze)
-  }
-  if (d.entrance) {
-    F.quad(
-      [-d.entrance / 2, R + 0.45, 0.8],
-      [d.entrance / 2, R + 0.45, 0.8],
-      [d.entrance / 2, R + 0.45, 0.8 + d.entrance * 1.6],
-      [-d.entrance / 2, R + 0.45, 0.8 + d.entrance * 1.6],
-      PART.door,
-    )
-  }
 }
 
 /**
@@ -6253,7 +6173,7 @@ const BUILD: Record<string, Build<never>> = {
   porticus,
   theatre,
   circus,
-  mausoleum,
+  mausoleum: (F, _d, _w, _l, face) => mausoleum(F, face),
   bridge,
   arch,
   tabularium,

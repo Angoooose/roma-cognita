@@ -525,23 +525,19 @@ function scaffold(F: Frame, faces: ScaffoldFace[], z0: number, top: number) {
   }
 }
 
+/** Where a crane stands: its feet about `foot`, spread along `spread`, leaning to its head. */
+export type Crane = NonNullable<SitePlan['crane']>
+
 /**
- * The crane (Vitruvius 10.2): two legs bolted together at the head and spread at the
+ * A crane (Vitruvius 10.2): two legs bolted together at the head and spread at the
  * foot, leaning in over the wall; ropes from the head to stakes behind it; the
  * hoisting tackle hanging from the head with a block in its grips; at its foot the
- * great wheel, trodden by men, on the axle the rope winds on. At the end of the
- * roofing it carries the palm (the Haterii relief).
+ * great wheel, trodden by men, on the axle the rope winds on. It stands on `z0`, and its
+ * block hangs `hang` under its head.
  */
-function crane(
-  F: Frame,
-  c: NonNullable<SitePlan['crane']>,
-  stone: THREE.Color,
-  works: Works,
-) {
-  const S = works.plan
-  const b = F.b
+export function hoist(F: Frame, c: Crane, stone: THREE.Color, z0 = 0, hang = 3.4) {
   const head = c.head
-  const hc = head[2]
+  const hc = head[2] - z0
   const [su, sv] = c.spread
   // Out: from the head over the work back to the foot, level.
   const ou0 = c.foot[0] - head[0]
@@ -551,12 +547,10 @@ function crane(
   const R = 2.4
   const spread = hc * 0.3
   const legs = [
-    [c.foot[0] - (su * spread) / 2, c.foot[1] - (sv * spread) / 2, 0],
-    [c.foot[0] + (su * spread) / 2, c.foot[1] + (sv * spread) / 2, 0],
+    [c.foot[0] - (su * spread) / 2, c.foot[1] - (sv * spread) / 2, z0],
+    [c.foot[0] + (su * spread) / 2, c.foot[1] + (sv * spread) / 2, z0],
   ]
   const along = (p: number[], t: number) => p.map((x, i) => x + (head[i] - x) * t)
-  works.stage(b, [S.base[0], S.finish[1]], null, S.facing[0])
-  const standing = b.dates
   for (const g of legs) beam(F, g, head, 0.46, SITE.legs)
   // A spreader between the legs, above the wheel.
   const sp = (2 * R + 1.2) / hc
@@ -587,14 +581,14 @@ function crane(
   const out = [c.foot[0] + ou * hc * 0.55, c.foot[1] + ov * hc * 0.55]
   for (const d of [-hc * 0.3, hc * 0.3]) {
     const [u, v] = [out[0] + su * d, out[1] + sv * d]
-    beam(F, head, [u, v, 0.6], 0.06, SITE.rope)
-    beam(F, [u, v, -0.4], [u + ou * 0.25, v + ov * 0.25, 0.7], 0.14, SITE.pole)
+    beam(F, head, [u, v, z0 + 0.6], 0.06, SITE.rope)
+    beam(F, [u, v, z0 - 0.4], [u + ou * 0.25, v + ov * 0.25, z0 + 0.7], 0.14, SITE.pole)
   }
-  const drop = hc - 3.4
+  const drop = head[2] - hang
   for (const d of [-0.12, 0.12])
     beam(
       F,
-      [head[0] + su * d, head[1] + sv * d, hc],
+      [head[0] + su * d, head[1] + sv * d, head[2]],
       [head[0] + su * d, head[1] + sv * d, drop + 0.35],
       0.06,
       SITE.rope,
@@ -602,6 +596,17 @@ function crane(
   beam(F, head, hub, 0.06, SITE.rope)
   // What it lifts: a block in its grips, long along the spread.
   F.obox(head[0], head[1], Math.atan2(su, sv), 0.9, 2.2, drop - 0.7, drop, stone)
+}
+
+/** The crane of a building's works; at the end of the roofing it carries the palm (the Haterii relief). */
+function crane(F: Frame, c: Crane, stone: THREE.Color, works: Works) {
+  const S = works.plan
+  const b = F.b
+  const head = c.head
+  const hc = head[2]
+  works.stage(b, [S.base[0], S.finish[1]], null, S.facing[0])
+  const standing = b.dates
+  hoist(F, c, stone)
   // The palm at its head, once the roof is on.
   // Never after the crane is gone: in works of few years the two can fall in one.
   works.stage(b, S.finish, null, S.facing[0])

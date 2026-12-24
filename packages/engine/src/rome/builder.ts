@@ -60,7 +60,21 @@ export const SKIN = {
   carved: 9,
   /** Sculpted ground, rock where it is steep and turf where it is not (crag.ts). */
   crag: 10,
+  /** What a great building site is made of (`RAW`, mausoleum.ts). */
+  raw: 11,
 }
+
+/** A lift of the works of a great building site, metres, and a stretcher's length on it (mausoleum.ts). */
+export const LIFT = 0.7
+export const BLOCK = 1.4
+/**
+ * What a face of `SKIN.raw` is: the site's ground, trodden bare or turf by its third
+ * surface coordinate, 1 to 0; the top of a lift of concrete, its rubble showing; a wall
+ * faced in reticulate; earth thrown in and trodden down; or squared travertine in courses
+ * of `LIFT`, headers and stretchers by turns. The first two coordinates are metres across
+ * and along what lies flat, and along and up what stands.
+ */
+export const RAW = { ground: 0, concrete: 1, reticulate: 2, earth: 3, ashlar: 4 }
 
 /**
  * `Builder.look` for plain things standing on the open earth, clear of anything built: the

@@ -756,8 +756,11 @@
 - id: strabo
   kind: ancient
   citation: Strabo, Geography
-  usedBy: pipeline/src/rome/city.ts
+  usedBy: pipeline/src/rome/city.ts, packages/engine/src/rome/mausoleum.ts
   note: >-
+    5.3.11 (the same translation, Project Gutenberg #44884), of the travertine and tufa
+    quarries on the Anio: "As both the carriage from the quarries and the conveyance by
+    river are easy, most of the Roman edifices are built of materials from hence."
     5.3.7 (H. C. Hamilton and W. Falconer's translation, on ToposText): Augustus
     ruled that new buildings along the public ways "should not exceed seventy feet
     in height": the most storeys a generated block of flats has. The rule comes
@@ -1053,8 +1056,11 @@
   usedBy: >-
     packages/engine/src/rome/ModelLayer.ts, packages/engine/src/rome/trees.ts,
     pipeline/src/rome/furniture.ts, pipeline/src/rome/fields.ts,
-    pipeline/src/rome/city.ts, pipeline/src/rome/shrines.ts
+    pipeline/src/rome/city.ts, pipeline/src/rome/shrines.ts,
+    packages/engine/src/rome/mausoleum.ts
   note: >-
+    36.96 (36.21 in J. Bostock and H. T. Riley's translation, Project Gutenberg #62704):
+    the architraves of the temple at Ephesus raised up "an inclined plane" of bags of sand.
     3.66: 265 crossroads of the Lares in the Rome of 73 CE. 36.121 (on
     https://www.attalus.org/pliny/hn36b.html): Agrippa's 170 baths open free of charge in
     33 BCE, "a number which at Rome has now been infinitely increased". 16.36: Rome roofed with shingles until the war with Pyrrhus, so with tiles in
@@ -1283,6 +1289,49 @@
     its reconstructions of buildings with no remains (the Curia Hostilia, the
     Basilicae Porcia and Opimia) are hypotheses and are drawn as such. Locators are
     its building pages. Nothing is copied.
+
+- id: cordingley-richmond-1927
+  kind: modern
+  citation: >-
+    R. A. Cordingley and I. A. Richmond, "The Mausoleum of Augustus", Papers of the British
+    School at Rome 10 (1927), pp. 23–35, pls IX–XIX
+  url: https://archive.org/details/papers-of-the-british-school-at-rome_1927_10
+  usedBy: packages/engine/src/rome/mausoleum.ts, pipeline/src/rome/designs/campus.ts
+  note: >-
+    A survey of the ruin before the clearances of the 1930s. How it was built, from the
+    marks in its concrete: "the concrete followed" the stones "course by course"; unfaced
+    walls cast in "short pieces of plank shuttering, kept firm and parallel by ties at the
+    top and supported at the bottom by the earth-filling" (p. 34); no holes for scaffold or
+    centring (p. 28); the passage in courses of 2 ft 3 in to 2 ft 6 in, its vault "centred
+    on wood" (p. 27). Its outer face on a tall base mould, "in headers and stretchers", from
+    Peruzzi's drawing. Its compartments and passage are the model's (pls X, XIV).
+
+- id: ozdengiz-mausoleum
+  kind: modern
+  citation: >-
+    M. Özdengiz Başak, Reading the Mausoleum of Augustus in Rome (master's thesis, Middle
+    East Technical University, 2020)
+  url: https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf
+  usedBy: packages/engine/src/rome/mausoleum.ts, pipeline/src/rome/designs/campus.ts
+  note: >-
+    Pp. 33–39 report H. von Hesberg and S. Panciera, Das Mausoleum des Augustus (1994), and
+    fig. 27 reproduces its plan and section, from which the model's rings, vaults and bed of
+    concrete are measured. The earth in the half-round niches was found by excavation
+    (p. 36); the wedge-shaped chambers are thought to have "been left empty" (p. 37). A
+    landing on the Tiber "probable" for its building stone (p. 16).
+
+- id: vaserman-2025
+  kind: modern
+  citation: >-
+    E. Vaserman et al., "An unfinished Pompeian construction site reveals ancient Roman
+    building technology", Nature Communications 16 (2025)
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690119/
+  usedBy: packages/engine/src/rome/mausoleum.ts
+  note: >-
+    A house at Pompeii under repair in 79 CE: "The materials were also sorted and stored in
+    different rooms according to type and purpose", with stacked tufa, chips where it was
+    dressed, and piles of lime and pozzolana. The model's yard for the Mausoleum is laid out
+    after it, a century too late and a house's, not a great tomb's.
 
 - id: sovrintendenza-capitolina
   kind: modern
@@ -2213,7 +2262,8 @@
     pipeline/src/rome/city.ts, packages/engine/src/rome/builder.ts,
     packages/engine/src/rome/finish.ts, packages/engine/src/rome/capitals.ts,
     packages/engine/src/rome/harbour.ts, packages/engine/src/rome/bath.ts,
-    pipeline/src/rome/designs/forum.ts
+    pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/works.ts,
+    packages/engine/src/rome/mausoleum.ts
   note: >-
     5.10: the small baths' hot and warm rooms side by side on one furnace, a third as
     broad as long, their vaults of masonry or hung from the roof, the washbowl under a
@@ -2234,6 +2284,10 @@
     3.5.5–7 the Ionic, its abacus an eighteenth broader than the column; 4.3.4 the Doric and
     4.7.3 the Tuscan, half as high as the column is thick, in three equal parts. Rules
     again: no one temple's capitals are drawn from its own remains.
+    A building site's stuffs: 2.5.1, mortar of three parts of pit sand to one of slaked
+    lime; 2.8.7, workmen "devote themselves only to the facings of the walls, setting them
+    upright but filling the space between with a lot of broken stones and mortar thrown in
+    anyhow". 10.2.7: a great wheel in place of a capstan, in which "men can tread".
     10.2.1–10: hoisting machines, of two timbers bolted at the head and spread at the foot
     or of one timber held by ropes, which also load and unload ships, "some kinds being set
     upright, and others placed horizontally on revolving platforms".

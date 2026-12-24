@@ -52,6 +52,8 @@ interface Placing {
    * grass before it was there.
    */
   ease?: number
+  /** How far out from it the ground is level, metres: a building site's (3 m, without). */
+  apron?: number
   /**
    * The sides (front, right, back, left) where its site was cut into a hillside, behind
    * retaining walls no higher than `h`, metres. On its other sides the ground stood
