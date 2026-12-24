@@ -1519,6 +1519,14 @@ What is known and what is generated are kept apart in the data too:
     "nondum perfectum" (Cicero, _Verr._ 2.4.64). The order of the work, how far each year
     had got, the relaid courses, the roof's frame, the cranes, the scaffolds and the yard
     are guesses, and its record says so.
+  - **Paullus's basilica goes up in two halves** (`aemilia.ts`), a state for each year from
+    55 to 35 BCE. Cicero saw it "paene" roofed "isdem antiquis columnis" in the summer of 54
+    (_Att._ 4.16.8), yet it was dedicated only in 34. So the hall rises first, on its old
+    columns, behind the old shops still trading; then the shops and the front with Caesar's
+    1,500 talents of about 50 (Appian, _BC_ 2.26); and the site lies idle from Paullus's
+    proscription in 43 (_BC_ 4.12) until his son takes it up. Only the four dates are known:
+    the order, the pause's length and how far each other year had got are guesses, and its
+    record says so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.

@@ -143,6 +143,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     hallH: 9.8,
     naveH: 14.8,
     platform: 1,
+    ownWorks: 'basilica-aemilia',
     phases: [
       {
         // After Marius's victory over the Cimbri in 101 BCE: the shield he hung there.
@@ -174,8 +175,8 @@ export const DESIGNS_FORUM: Record<string, Design> = {
         extent: [94, 44],
         offset: [0, 0],
         storeys: [
-          { h: 9, order: 'doric', open: true },
-          { h: 7, order: 'ionic', open: true },
+          { h: 9, order: 'doric', open: true, deep: 1.7 },
+          { h: 7, order: 'ionic', open: true, deep: 1.7 },
         ],
         bay: 6.27,
         depth: 7.5,
@@ -186,7 +187,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
         platform: 1.8,
       },
     ],
-    why: 'A hall "about 90 metres long and 27 wide" (P&A, Basilica Aemilia, p. 74), which is the surveyed outline; "outside the south-west wall of the nave was a row of small chambers (tabernae)", and before them the front, down to the Shrine of Cloacina "at the foot of the steps" (pp. 74–75). That leaves about 18 m for shops and portico; how it was shared between them is a guess. The front of 179 BCE stood 3 m behind the later one; its row "probably consisted of 20 rooms divided between the 10th and the 11th room by a larger passage" (Zampieri 2017, p. 259, after Bauer), reaching further east than the later building by an unknown amount, which is not drawn. It was "a single-story construction with a nave and two aisles on either side" (Basilica Aemilia online, DAI and Köln, after Freyberger and Ertel 2016), so its shops carry the balconies for watching the games, the maeniana (P&A, Tabernae circa Forum, p. 505): "a projecting balcony" (Smith, Maenianum), drawn in timber. Marius\'s Cimbric shield with a painted Gaul hung "sub Novis" (Cicero, De or. 2.266), a shop\'s sign to Quintilian (6.3.38); Pliny (NH 35.24–25) has the picture at the Old Shops. Which shop, and the year he hung it, are not recorded. The consul M. Lepidus hung the building with portrait shields in 78 BCE (Pliny, NH 35.13), and his son\'s coin shows two storeys of columns under a tiled roof "with circular shields attached to the columns" (Grueber 1910, p. 450), at the level between the storeys (Babelon 1885, p. 129, engraving): the second storey is taken to be his, an inference. The shields are drawn in bronze with silver portraits, as Pliny describes such shields in his own day (35.4). Paullus\'s rebuilding, dedicated in 34 (Dio 49.42.2), had a two-storey front of "large piers with half-columns" carrying a terrace for watching the games, the shops kept behind it (DFR, Basilica Fulvia, phase 2); its fifteen bays, the three doors into the nave and the double windows between pilasters are recorded of the building after 14 BCE, which changed little in "extent and plan" (P&A, pp. 73–74). Upper columns a quarter shorter than the lower (Vitruvius 5.1.3); the orders before 34, all heights, and the plain outer walls of the hall are conjectural.',
+    why: 'A hall "about 90 metres long and 27 wide" (P&A, Basilica Aemilia, p. 74), which is the surveyed outline; "outside the south-west wall of the nave was a row of small chambers (tabernae)", and before them the front, down to the Shrine of Cloacina "at the foot of the steps" (pp. 74–75). That leaves about 18 m for shops and portico; how it was shared between them is a guess. The front of 179 BCE stood 3 m behind the later one; its row "probably consisted of 20 rooms divided between the 10th and the 11th room by a larger passage" (Zampieri 2017, p. 259, after Bauer), reaching further east than the later building by an unknown amount, which is not drawn. It was "a single-story construction with a nave and two aisles on either side" (Basilica Aemilia online, DAI and Köln, after Freyberger and Ertel 2016), so its shops carry the balconies for watching the games, the maeniana (P&A, Tabernae circa Forum, p. 505): "a projecting balcony" (Smith, Maenianum), drawn in timber. Marius\'s Cimbric shield with a painted Gaul hung "sub Novis" (Cicero, De or. 2.266), a shop\'s sign to Quintilian (6.3.38); Pliny (NH 35.24–25) has the picture at the Old Shops. Which shop, and the year he hung it, are not recorded. The consul M. Lepidus hung the building with portrait shields in 78 BCE (Pliny, NH 35.13), and his son\'s coin shows two storeys of columns under a tiled roof "with circular shields attached to the columns" (Grueber 1910, p. 450), at the level between the storeys (Babelon 1885, p. 129, engraving): the second storey is taken to be his, an inference. The shields are drawn in bronze with silver portraits, as Pliny describes such shields in his own day (35.4). Paullus\'s rebuilding, dedicated in 34 (Dio 49.42.2), had a two-storey front of "large piers with half-columns" carrying a terrace for watching the games, the shops kept behind it (DFR, Basilica Fulvia, phase 2); its fifteen bays, the three doors into the nave and the double windows between pilasters are recorded of the building after 14 BCE, which changed little in "extent and plan" (P&A, pp. 73–74). A walk runs behind its piers before the shops, as deep as they leave it; their own depth is a guess. Its building years, 55 to 35 BCE, are drawn on their own evidence (aemilia.ts). Upper columns a quarter shorter than the lower (Vitruvius 5.1.3); the orders before 34, all heights, and the plain outer walls of the hall are conjectural.',
   },
   'basilica-sempronia': {
     model: 'basilica',

@@ -686,6 +686,7 @@
 - id: appian
   kind: ancient
   citation: Appian, Roman History
+  usedBy: packages/engine/src/rome/aemilia.ts
 
 - id: plutarch
   kind: ancient
@@ -713,6 +714,7 @@
 - id: cicero-att
   kind: ancient
   citation: Cicero, Epistulae ad Atticum
+  usedBy: packages/engine/src/rome/aemilia.ts
 
 - id: cicero-pis
   kind: ancient
@@ -1518,7 +1520,7 @@
     E. Zampieri, Rebuilding the Republic: The Propaganda in Architecture of Caesar and
     Pompey in Rome (PhD thesis, University of Leicester, 2017)
   url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
-  usedBy: pipeline/src/rome/designs/forum.ts
+  usedBy: pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/aemilia.ts
   note: >-
     Gazetteer, pp. 258–262: the Basilica Fulvia and Aemilia phase by phase, following
     Bauer's excavations (Bauer 1993, 1999, not read directly): the row of twenty shops

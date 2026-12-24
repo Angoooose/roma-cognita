@@ -1658,7 +1658,8 @@
           supports: [known]
     - part: base
       known: >-
-        Rebuilt as deep as before, but shorter from end to end.
+        Rebuilt as deep as before, but shorter from end to end. New footings of
+        concrete and stone were cut into the old ones.
       guessed: >-
         Its exact size and its steps.
       from: 55 BCE
@@ -1671,13 +1672,29 @@
             toward the Forum and to the N toward the *Macellum, while shortening its
             extension along its E–W axis
           supports: [known]
+        - source: zampieri-2017
+          locator: 'Basilica Fulvia – Aemilia (Paulli), p. 260'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            The new column foundations were laid down by excavating a pit on the old
+            foundations, filling this with opus caementicium and placing over this
+            Anio tufa and travertine blocks
+          supports: [known]
     - part: columns
       known: >-
-        Big piers with half-columns, joined by arches, carried the front.
+        Big piers with half-columns, joined by arches, carried the front. Inside,
+        the old building’s columns were used again.
       guessed: >-
-        Fifteen arches, as counted in the later building.
+        Fifteen arches, as counted in the later building. The piers’ depth. That the
+        front went up last.
       from: 55 BCE
       sources:
+        - source: cicero-att
+          locator: '4.16.8'
+          url: https://www.thelatinlibrary.com/cicero/att4.shtml
+          quote: >-
+            Paulus in medio foro basilicam iam paene texerat isdem antiquis columnis
+          supports: [known]
         - source: digitales-forum-romanum
           locator: 'Basilica Fulvia, Basilica Paulli'
           url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
@@ -1721,9 +1738,17 @@
       known: >-
         Shops before the hall, rebuilt in red tufa about this time.
       guessed: >-
-        Twelve rooms, three doors and the windows, after the later building.
+        Twelve rooms, three doors and the windows, after the later building. That
+        the old shops stayed open until the hall was done.
       from: 55 BCE
       sources:
+        - source: digitales-forum-romanum
+          locator: 'Basilica Fulvia, Basilica Paulli, Phase 2'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
+          quote: >-
+            Die Läden an der Südseite blieben jedoch erhalten, da sie strukturell
+            nicht zum eigentlichen Basilica-Bau gehörten
+          supports: [guessed]
         - source: zampieri-2017
           locator: 'Basilica Fulvia – Aemilia (Paulli), p. 260'
           url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
@@ -1741,11 +1766,25 @@
           supports: [guessed]
     - part: roof
       known: >-
-        A terrace above the front, for watching events in the Forum.
+        A terrace above the front, for watching events in the Forum. The hall was
+        almost roofed in the summer of 54.
       guessed: >-
-        The raised middle roof, as in the later building.
+        The raised middle roof, as in the later building. How much stood in every
+        other year, and that work stopped from 43 to 38.
       from: 55 BCE
       sources:
+        - source: cicero-att
+          locator: '4.16.8'
+          url: https://www.thelatinlibrary.com/cicero/att4.shtml
+          quote: >-
+            Paulus in medio foro basilicam iam paene texerat isdem antiquis columnis
+          supports: [known]
+        - source: appian
+          locator: 'Civil Wars 4.12'
+          url: https://cts.perseids.org/read/greekLit/tlg0551/tlg017/perseus-eng2/4.2.9-4.3.12
+          quote: >-
+            his brother Paulus was the first on the list of the proscribed
+          supports: [guessed]
         - source: digitales-forum-romanum
           locator: 'Basilica Fulvia, Basilica Paulli'
           url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-fulvia/basilica-fulvia-basilica-paulli
@@ -1871,6 +1910,27 @@
       quote: >-
         The row of the tabernae probably consisted of 20 rooms divided between the … room by a larger passage
       supports: []
+    - source: appian
+      locator: 'Civil Wars 2.26'
+      url: https://cts.perseids.org/read/greekLit/tlg0551/tlg017/perseus-eng2/2.4.26-2.4.31
+      quote: >-
+        With the money thus obtained Paulus built and dedicated to the Roman people
+        the Basilica that bears his name
+      supports: []
+    - source: appian
+      locator: 'Civil Wars 4.37'
+      url: https://cts.perseids.org/read/greekLit/tlg0551/tlg017/perseus-eng2/4.6.37-4.6.41
+      quote: >-
+        After the death of Brutus he went to Miletus, which he refused to leave
+        after peace was restored
+      supports: []
+    - source: plutarch
+      locator: 'Caesar 29'
+      url: https://www.gutenberg.org/cache/epub/674/pg674.txt
+      quote: >-
+        gave Paulus, then consul, fifteen hundred talents, with which he built the
+        noble court of justice adjoining the forum
+      supports: []
     - { source: digital-augustan-rome, locator: 'Basilica Paulli' }
     - { source: basilica-aemilia-online, locator: 'project description' }
     - { source: freyberger-ertel-2016 }
@@ -1880,9 +1940,10 @@
     A great public hall built by the censors of 179 BCE behind a row of bankers’
     shops. M. Aemilius Lepidus restored it in 78 and hung it with shields bearing his
     ancestors’ portraits. The map takes its second storey to be his work, but that’s
-    an inference from a coin. L. Aemilius Paullus began rebuilding it in 55, and his
-    son dedicated it in 34. The outline is of a later rebuilding, which seems to have
-    changed the plan very little.
+    an inference from a coin. L. Aemilius Paullus began rebuilding it in 55, and
+    Cicero saw it nearly roofed the next summer. Caesar gave him a fortune for it about
+    50, but in 43 he was outlawed and fled. His son dedicated it in 34. The outline is
+    of a later rebuilding, which seems to have changed the plan very little.
   reasoning: >-
     Built by the censors of 179 BCE behind the New Shops, the Tabernae Novae,
     bankers' shops leased by the state; "in the early years of the 1st century B.C."
@@ -1893,7 +1954,18 @@
     design shows it from 77; no works are shown in 78, which Platner & Ashby give
     only as "probably restored it somewhat"). The aedile L. Aemilius Paullus began
     rebuilding it in 55 BCE, and his son dedicated the work in 34; from then it was
-    often called the basilica Paulli. It burned in 14 BCE and was rebuilt, but
+    often called the basilica Paulli. The years between are drawn to fit four fixed
+    points: in the summer of 54 he "had almost roofed" it with its old columns
+    (Cicero, Att. 4.16.8); as consul in 50 he had 1,500 talents from Caesar, with which
+    he built it (Appian, BC 2.26; Plutarch, Caes. 29); late in 43 he was the first
+    proscribed, and lived on at Miletus (Appian, BC 4.12, 4.37); his son finished it at
+    his own expense (Dio 49.42.2). So the hall is shown going up first, the shops and
+    portico, which were separate structures (DFR), after it, the front mostly with
+    Caesar's money, and nothing done from Paullus's flight until 37: that order, and
+    the pause, are inferences. The second building in Cicero's sentence, "illam autem
+    quam locavit", is usually taken for the Basilica Julia (Zampieri 2017, p. 122);
+    Platner & Ashby (p. 72) reject a second contract for this one. Which remains are
+    of 55–34 and which of the rebuilding after 14 BCE is often not clear (DFR). It burned in 14 BCE and was rebuilt, but
     Platner & Ashby find little change in its extent and plan, so the surviving
     outline stands for the whole period. That outline is the hall alone. The
     building of 179 "behind the new bankers' houses" (Livy 40.51) and its shops were

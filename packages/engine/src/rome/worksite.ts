@@ -1,7 +1,7 @@
 /**
  * What a great building site is made of, for the buildings whose works are drawn year by
  * year from their own evidence (mausoleum.ts, tabularium.ts, marcellus.ts, sosianus.ts,
- * pompey.ts, capitolinus.ts): surfaces of concrete, earth and stone (`RAW`), shuttering, and the stuffs heaped and stacked about it. Sand, lime and
+ * pompey.ts, capitolinus.ts, aemilia.ts): surfaces of concrete, earth and stone (`RAW`), shuttering, and the stuffs heaped and stacked about it. Sand, lime and
  * stone lie sorted in heaps as on the site at Pompeii left half done in 79 CE (Vaserman et
  * al., Nature Communications 16, 2025).
  */
@@ -412,6 +412,31 @@ export function yearly(F: Frame, years: number, build: (S: Site, i: number) => v
     b.dates = [y, y, 1, 0]
     build(new Site(F), Math.max(0, years - 1 - (W.to - y)))
   }
+  b.works = W
+  b.dates = ALWAYS
+}
+
+/**
+ * Builds once what stands alike from year `a` to `z` of its works, 0 the first of `years`
+ * counted back from the last, within those being built now.
+ */
+export function during(
+  F: Frame,
+  years: number,
+  a: number,
+  z: number,
+  build: (S: Site) => void,
+) {
+  const b = F.b
+  const W = b.works
+  if (!W) return
+  const first = W.to - (years - 1)
+  const [from, to] = [Math.max(first + a, W.first), Math.min(first + z, W.last)]
+  if (from > to) return
+  b.works = null
+  b.rise = null
+  b.dates = [from, to, 1, 0]
+  build(new Site(F))
   b.works = W
   b.dates = ALWAYS
 }

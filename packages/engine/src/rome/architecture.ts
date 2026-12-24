@@ -1047,6 +1047,15 @@ export class Frame {
         trim,
         0.25,
       )
+      // The ceiling of the walk behind piers no deeper than `deep`.
+      if (s.deep && s.open && !back)
+        this.quad(
+          [u0, v, top - ent],
+          [u1, v, top - ent],
+          [u1, v + depth, top - ent],
+          [u0, v + depth, top - ent],
+          inner,
+        )
       z = top
     }
     return z
