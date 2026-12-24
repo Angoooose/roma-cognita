@@ -168,6 +168,7 @@ const PART_NAME: Record<FormPartRecord['part'], string> = {
   roof: 'Roof',
   sculpture: 'Decoration',
   court: 'Court',
+  gates: 'Gates',
 }
 
 /**

@@ -206,6 +206,8 @@ export interface FieldsInput {
    * the roads, from the side `at` is on, and its edge wanders a little (`wobble`).
    */
   open: OpenGround[]
+  /** The line the strip kept open at the wall's foot ends at, round the city. The lanes come out on it. */
+  foot: Pt[]
   /** The Tiber Island's shore: open turf whole, for the years before its top is laid. */
   island?: Pt[]
   /** Where the open ground is worn to earth rather than turf; it gives way to grass over `WORN_EDGE_M`. */
@@ -295,6 +297,9 @@ export function layFields(f: FieldsInput): Fields {
   const campus = open.slice()
   for (const ring of f.monuments)
     rasterise(g, grow(ring, MONUMENT_CLEAR_M), (i) => (open[i] = 1))
+  rasterise(g, f.foot, (i) => {
+    if (f.city[i] >= 0) open[i] = 1
+  })
   const market = new Uint8Array(n)
   for (const ring of f.markets) rasterise(g, ring, (i) => (open[i] = market[i] = 1))
   const built = new Uint8Array(n)
@@ -321,6 +326,7 @@ export function layFields(f: FieldsInput): Fields {
       .filter((gr) => gr.kind === 'garden')
       .map((gr) => ({ ring: gr.ring, wobble: 0 })),
     ...f.open.map(({ ring, wobble, across }) => ({ ring, wobble, across })),
+    { ring: f.foot, wobble: 0 },
     ...clearings.map((ring) => ({ ring, wobble: 0, clearing: true })),
     ...[...f.built, ...f.markets].map((ring) => ({ ring, wobble: 0 })),
   ]

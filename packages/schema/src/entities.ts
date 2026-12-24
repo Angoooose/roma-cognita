@@ -317,6 +317,7 @@ export const FormPartSchema = z.enum([
   'roof',
   'sculpture',
   'court',
+  'gates',
 ])
 
 /**

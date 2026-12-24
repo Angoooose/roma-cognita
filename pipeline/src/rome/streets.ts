@@ -5,7 +5,8 @@
  * - **City streets** are the lines data/geometry/rome.geojson holds for each street
  *   and road record. Those traced along a modern street (TRACED) are cut to what
  *   lies inside the walls, since Platner & Ashby's identification is of the street
- *   within the city, and marked less certain.
+ *   within the city, and marked less certain. One that would meet the wall a little off
+ *   a gate is led to the gate.
  * - **Streets drawn from the evidence** (routes.ts) run through the finds and the
  *   points the sources fix, and over the easiest ground between them; marked so too.
  * - **Consular roads** (roads.ts) run from the gate each left by, or the bridge it
@@ -22,7 +23,7 @@ import type { Place } from '@roma-cognita/schema'
 import { DATA_DIR, ROOT_DIR } from '../load.ts'
 import { ROADS } from './roads.ts'
 import { ROUTES, type Stop } from './routes.ts'
-import { middleLine } from './servian.ts'
+import { type CourseGate, middleLine } from './servian.ts'
 
 type Pt = [number, number]
 
@@ -93,6 +94,98 @@ function clipInside(line: Pt[], ring: Pt[]): Pt[][] {
   return out
 }
 
+/** A street that meets the wall this near a gate is led to the gate, metres. */
+const TO_GATE_M = 70
+/** A line whose ends on the wall, near a gate, are led to the gate from this far back, metres. */
+function toGates(line: Pt[], circuit: Pt[], gates: CourseGate[]): Pt[] {
+  const led = (l: Pt[]) => {
+    const end = l[l.length - 1]
+    if (nearestAlongRing(circuit, end) > 1) return l
+    const g = gates.reduce((a, b) => (dist(b.at, end) < dist(a.at, end) ? b : a))
+    return dist(g.at, end) > TO_GATE_M ? l : [...trimEnd(l, TO_GATE_M), g.inner, g.at]
+  }
+  return led([...led([...line].reverse())].reverse())
+}
+const nearestAlongRing = (ring: Pt[], p: Pt) => dist(nearestAlong(ring, p).q, p)
+
+/**
+ * The way out of each gate no recorded road leaves by, trodden earth: to the nearest
+ * road in sight of it outside the wall, over the easiest ground. Which gate had which road is not
+ * recorded for these, only that a gate had a way through it.
+ */
+export function waysOut(
+  gates: CourseGate[],
+  roads: Pt[][],
+  outside: (p: Pt) => boolean,
+  route: (a: Pt, b: Pt) => Pt[],
+): { gate: string; pts: Pt[] }[] {
+  // Not a road on the far side of a bend of the wall.
+  const sees = (a: Pt, b: Pt) => {
+    const n = Math.ceil(dist(a, b) / 10)
+    return Array.from({ length: n }, (_, i) => (i + 1) / n).every((t) =>
+      outside([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]),
+    )
+  }
+  return gates
+    .filter((g) => !roads.some((l) => nearestAlongRing(l, g.outer) < 5))
+    .map((g) => {
+      let best = { q: g.outer, d: Infinity }
+      for (const l of roads)
+        for (let i = 0; i + 1 < l.length; i++) {
+          const n = Math.max(1, Math.ceil(dist(l[i], l[i + 1]) / 10))
+          for (let k = 0; k <= n; k++) {
+            const q: Pt = [
+              l[i][0] + ((l[i + 1][0] - l[i][0]) * k) / n,
+              l[i][1] + ((l[i + 1][1] - l[i][1]) * k) / n,
+            ]
+            const d = dist(q, g.outer)
+            if (d < best.d && sees(g.outer, q)) best = { q, d }
+          }
+        }
+      return { gate: g.name, pts: [g.at, ...route(g.outer, best.q)] }
+    })
+}
+
+/** A line with each end carried on to the point of the roads nearest it. */
+export function onRoads(line: Pt[], roads: Pt[][]): Pt[] {
+  const to = (p: Pt) =>
+    roads
+      .map((l) => nearestAlong(l, p).q)
+      .reduce((a, b) => (dist(b, p) < dist(a, p) ? b : a))
+  return [to(line[0]), ...line, to(line[line.length - 1])]
+}
+
+/**
+ * Where lines meet the wall anywhere but at a gate: nothing should, as a street the
+ * wall cuts is a mistake in one or the other.
+ */
+export function cutByWall(
+  lines: { id: string; pts: Pt[] }[],
+  circuit: Pt[],
+  gates: CourseGate[],
+): string[] {
+  const out: string[] = []
+  for (const { id, pts } of lines)
+    for (let i = 0; i + 1 < pts.length; i++)
+      for (let k = 0; k + 1 < circuit.length; k++) {
+        const [a, b, p, q] = [pts[i], pts[i + 1], circuit[k], circuit[k + 1]]
+        if (Math.min(dist(a, p), dist(b, p)) > dist(a, b) + 10) continue
+        const d = (b[0] - a[0]) * (q[1] - p[1]) - (b[1] - a[1]) * (q[0] - p[0])
+        if (!d) continue
+        const t = ((p[0] - a[0]) * (q[1] - p[1]) - (p[1] - a[1]) * (q[0] - p[0])) / d
+        const u = ((p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])) / d
+        if (t < 0 || t > 1 || u < 0 || u >= 1) continue
+        const x: Pt = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+        const near = gates.reduce((m, g) => (dist(g.at, x) < dist(m.at, x) ? g : m))
+        const off = dist(near.at, x)
+        if (off > AT_GATE_M)
+          out.push(`${id} crosses the wall ${Math.round(off)} m from the ${near.name}`)
+      }
+  return out
+}
+/** A line this near a gate's middle passes through it, metres. */
+const AT_GATE_M = 2.5
+
 /** The built Itiner-e lines by name (build/roads, see pipeline/src/roads/build.ts). */
 export function itinere(): Map<string, { pts: Pt[]; certain: boolean }[]> {
   const dir = join(ROOT_DIR, 'build/roads')
@@ -127,7 +220,7 @@ export interface Ground {
 interface Context {
   drawn: StreetLine[]
   ground: Ground
-  gates: Map<string, Pt>
+  gates: Map<string, CourseGate>
   itinere: Map<string, { pts: Pt[]; certain: boolean }[]>
   /** Each end of each bridge as it is built (bridges.ts `endsOf`). */
   bridges: { id: string; end: Pt }[]
@@ -137,7 +230,7 @@ export function streetLines(
   geometry: Map<string, [number, number][][]>,
   places: Map<string, Place>,
   circuit: Pt[],
-  gates: Map<string, Pt>,
+  gates: Map<string, CourseGate>,
   ground: Ground,
   bridges: { id: string; end: Pt }[],
 ): StreetLine[] {
@@ -146,7 +239,9 @@ export function streetLines(
     const road = places.get(id)?.kind === 'road'
     for (const l of lines) {
       const pts = l.map(([lon, lat]) => projection.forward(lon, lat))
-      const parts = TRACED.has(id) ? clipInside(pts, circuit) : [pts]
+      const parts = TRACED.has(id)
+        ? clipInside(pts, circuit).map((p) => toGates(p, circuit, [...gates.values()]))
+        : [pts]
       for (const p of parts) out.push({ id, pts: p, road, known: !TRACED.has(id) })
     }
   }
@@ -286,6 +381,12 @@ function drawRoute(stops: Stop[], ctx: Context): Pt[] {
     if (!g) throw new Error(`roads.ts: no gate "${name}"`)
     return g
   }
+  // Straight through a gate, from the side of the stop before to that of the one after.
+  const through = (g: CourseGate, before?: Pt | null, after?: Pt | null): Pt[] => {
+    const side = (p: Pt) =>
+      (p[0] - g.at[0]) * g.out[0] + (p[1] - g.at[1]) * g.out[1] > 0 ? g.outer : g.inner
+    return [...(before ? [side(before)] : []), g.at, ...(after ? [side(after)] : [])]
+  }
   // Where each stop is, roughly: to order a piece's ends, and to find where a street
   // it runs onto is nearest.
   const rough: (Pt | null)[] = stops.map((s) =>
@@ -296,7 +397,7 @@ function drawRoute(stops: Stop[], ctx: Context): Pt[] {
       : s.sitar !== undefined
         ? centre(piece(s.sitar))
         : s.gate
-          ? gate(s.gate)
+          ? gate(s.gate).at
           : s.along !== undefined
             ? s.to
               ? projection.forward(...s.to)
@@ -317,8 +418,14 @@ function drawRoute(stops: Stop[], ctx: Context): Pt[] {
       const from =
         rough[i - 1] ?? (rough[i + 1] ? mirror(rough[i + 1]!, centre([a, b])) : a)
       points = dist(from, a) <= dist(from, b) ? [a, b] : [b, a]
-    } else if (s.gate) points = [gate(s.gate)]
-    else if (s.along !== undefined) {
+    } else if (s.gate) {
+      const after = stops[i + 1]
+      points = through(
+        gate(s.gate),
+        end,
+        after && (rough[i + 1] ?? nearestOnStreet(after.onto!, drawn, gate(s.gate).at)),
+      )
+    } else if (s.along !== undefined) {
       if (!end) throw new Error(`roads.ts: SITAR ${s.along} cannot begin a road`)
       const to = s.to ? projection.forward(...s.to) : rough[i + 1]
       points = alongBand(roadPart(s.along)!, end, to ?? null)

@@ -178,10 +178,17 @@ export const C = {
   warehouse: new THREE.Color('#CFC1A2'),
   stone: new THREE.Color('#D2C4AA'),
   /**
-   * The Servian Wall's Grotta Oscura tufa, pale yellow-grey (Platner & Ashby, Murus
-   * Servii Tullii; Middleton 1892); its walk, trodden; and the shade of its passages.
+   * The Servian Wall's Grotta Oscura tufa, a greyish yellow (Platner & Ashby, Murus
+   * Servii Tullii; Lanciani 1897); the paler dressed slabs of its string-courses and
+   * caps; its walk, trodden; the shade of its passages and of its slits; the voussoirs of
+   * its gates; and those of the Aventine's openings, "a hard red tufa" (Middleton
+   * 1892, vol. 1, p. 141).
    */
-  wallTufa: new THREE.Color('#CEC09D'),
+  wallTufa: new THREE.Color('#CDBD98'),
+  wallCap: new THREE.Color('#D9CCAE'),
+  wallDark: new THREE.Color('#5B5143'),
+  wallVoussoir: [new THREE.Color('#DACDAF'), new THREE.Color('#C6B58F')],
+  wallArch: [new THREE.Color('#B98A6C'), new THREE.Color('#AC7D62')],
   wallWalk: new THREE.Color('#B9AC8E'),
   /** The agger's top, as the walled city's trodden earth beside it is drawn (shading.ts). */
   bankTop: new THREE.Color('#BCA682'),

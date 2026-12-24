@@ -460,6 +460,127 @@
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        Across the Esquiline the wall held up a bank of earth, behind a ditch more than
+        a hundred feet wide and thirty deep. Along part of it, massive buttresses stood
+        close together on the outer face. A road ran along the ditch’s edge.
+      guessed: >-
+        How far the buttresses went on. They are drawn along the whole bank.
+      sources:
+        - source: dionysius
+          locator: '9.68.3'
+          url: https://topostext.org/work/139
+          quote: >-
+            there is a ditch excavated in front of it more than one hundred feet in breadth where it is narrowest, and thirty in depth; and above this ditch rises a wall supported on the inside by an earthen rampart
+          supports: [known]
+        - source: middleton-1892-1
+          locator: 'p. 137'
+          url: https://archive.org/download/remainsofancient01midd/remainsofancient01midd_djvu.txt
+          quote: >-
+            In certain parts massive buttresses closely set project on the outside
+          supports: [known, guessed]
+        - source: middleton-1892-1
+          locator: 'p. 137'
+          url: https://archive.org/download/remainsofancient01midd/remainsofancient01midd_djvu.txt
+          quote: >-
+            A road ran along the top edge of the fossa
+          supports: [known]
+    - part: walls
+      known: >-
+        Blocks of yellowish grey tufa two Roman feet high, laid without mortar, one
+        course lengthwise and the next crosswise. The stretch by Termini station still
+        stands more than 10 metres high. Towers stood along the bank. On the Aventine the
+        top of the wall had a row of arches of hard red tufa.
+      guessed: >-
+        The walk along the top, its battlements and the stairs up to it, and the
+        number, size and spacing of the towers. The arches may have been for catapults.
+        How many there were is not known, nor when they were made: scholars have dated them
+        with the wall itself, or to about 90–80 BCE. They are drawn from 87 BCE, when the
+        consuls set engines on the walls.
+      sources:
+        - source: lanciani-1897-ruins
+          locator: 'p. 60'
+          url: https://archive.org/download/ruinsexcavations00lanc/ruinsexcavations00lanc_djvu.txt
+          quote: >-
+            blocks of tufa, exactly 2 feet high (0.59 metre), placed alternately lengthwise and crosswise, the tufa being of an inferior quality and yellowish gray in color
+          supports: [known]
+        - source: middleton-1892-1
+          locator: 'p. 137'
+          url: https://archive.org/download/remainsofancient01midd/remainsofancient01midd_djvu.txt
+          quote: >-
+            no mortar or iron clamps are used
+          supports: [known]
+        - source: museo-mura
+          locator: 'Servian Walls'
+          url: https://museovirtualedellemura.romasitounesco.it/en/mura-serviane-english-version/
+          quote: >-
+            The best preserved section is certainly the one next to Termini station, more than 10 metres high
+          supports: [known]
+        - source: strabo
+          locator: '5.3.7'
+          quote: >-
+            This terrace he surmounted with a wall flanked with towers, and extending from the Colline to the Esquiline gate.
+          supports: [known]
+        - source: middleton-1892-1
+          locator: 'p. 140'
+          url: https://archive.org/download/remainsofancient01midd/remainsofancient01midd_djvu.txt
+          quote: >-
+            In the upper part of the wall there were semicircular open arches 11 feet 6 inches wide, of which one is perfect and the start of the next exists … The arches are built of a hard red tufa
+          supports: [known]
+        - source: middleton-1892-1
+          locator: 'p. 141'
+          url: https://archive.org/download/remainsofancient01midd/remainsofancient01midd_djvu.txt
+          quote: >-
+            they have every sign of being contemporary with the rest of the wall … it has been suggested they are openings in which balistae or catapults were set
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Murus Servii Tullii, p. 354'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            as it stands, it is attributed to 90-80 B.c.
+          supports: [guessed]
+        - source: appian
+          locator: 'BC 1.66'
+          quote: >-
+            repaired the walls, and planted engines on them
+          supports: [guessed]
+    - part: gates
+      known: >-
+        The Porta Carmentalis appears to have had two openings. The Porta Trigemina
+        probably had three, going by its name, and the Porta Raudusculana was probably
+        strengthened with bronze. An early arch found near the Trigemina is 3.3 metres wide.
+      guessed: >-
+        The pair of towers at each gate and the court behind it, after the plans
+        found at three of the gates; the height of both, the wooden doors, and one
+        opening at every other gate.
+      sources:
+        - source: platner-ashby
+          locator: 'Porta Carmentalis, p. 406'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            to have had two openings
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Porta Trigemina, p. 418'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The name is best explained by supposing that the gate had three openings, to accommodate the heavy traffic of this district
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Porta Raudusculana, p. 414'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The most probable explanation of the name is that the gate was strengthened with plates or hinges of bronze.
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Murus Servii Tullii, p. 352'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            an arch with a span of 12 Roman feet (3.30 metres)
+          supports: [known]
+        - { source: sitar, locator: '19701 (the plan of the Porta Collina)' }
   sources:
     - source: platner-ashby
       locator: 'Murus Servii Tullii, p. 351'
@@ -512,6 +633,9 @@
     planted engines on them" (Appian, Civil Wars 1.66), and manned in 87 and 82, though the city
     had long outgrown it and pressed against it. The Aurelian Walls, which most
     maps of Rome show, are of 271 CE.
+    The Aventine’s arches are of disputed date. Middleton thought them part of the
+    first wall; Frank, whom Platner & Ashby follow, dated the wall there, as it stands,
+    to 90–80 BCE. They are drawn from 87, the year Appian has engines set on the walls.
 
 # --- the Forum -----------------------------------------------------------------
 

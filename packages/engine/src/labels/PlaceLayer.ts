@@ -89,7 +89,7 @@ export interface PlaceRecord {
 
 /** How one part of a building is known: what its sources say, and what is drawn by guess. */
 export interface FormPartRecord {
-  part: 'base' | 'columns' | 'capitals' | 'walls' | 'roof' | 'sculpture' | 'court'
+  part: 'base' | 'columns' | 'capitals' | 'walls' | 'roof' | 'sculpture' | 'court' | 'gates'
   known?: string
   guessed?: string
   years: [number, number]

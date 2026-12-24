@@ -32,7 +32,16 @@ import { wharf, type WharfLine } from './harbour.ts'
 import { roadTomb, type RoadTomb } from './tombs.ts'
 import { tileTrees, TREE, treeForm, type Trees } from './trees.ts'
 import { COURSE, type Kept, Works } from './works.ts'
-import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from './wall.ts'
+import {
+  curtain,
+  engineBay,
+  type Engines,
+  type Gate,
+  gatehouse,
+  type Tower,
+  tower,
+  type WallBuild,
+} from './wall.ts'
 
 /** Floats per tree in model.bin: x, y, radius, ground, kind, first and last year (pipeline model.ts). */
 const TREE_STRIDE = 7
@@ -328,11 +337,14 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   b.dates = ALWAYS
   for (const p of (meta.crags ?? []) as Patch[]) crag(b, p)
   // The Servian Wall (wall.ts): the curtain in its runs between the gates, the
-  // agger's towers, and a gatehouse at each gate.
+  // agger's towers, the openings for engines on the Aventine, and a gatehouse at each gate.
   const W = meta.wallBuild as WallBuild
-  for (const [k, w] of (meta.wall as { pts: number[][] }[]).entries())
-    curtain(b, w.pts, W, k * 97.3)
-  for (const [k, t] of ((meta.towers ?? []) as Tower[]).entries()) tower(b, t, W, k * 0.37)
+  const towers = (meta.towers ?? []) as Tower[]
+  const engines = meta.engines as Engines
+  for (const [k, w] of (meta.wall as { pts: number[][]; agger: boolean }[]).entries())
+    curtain(b, w.pts, W, k * 97.3, { agger: w.agger, towers, engines })
+  for (const [k, t] of towers.entries()) tower(b, t, W, k * 0.37)
+  for (const [k, e] of engines.bays.entries()) engineBay(b, e, engines, W, k * 0.23)
   for (const [k, g] of ((meta.gates ?? []) as Gate[]).entries())
     gatehouse(b, g, W, k * 0.61)
 

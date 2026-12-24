@@ -1111,7 +1111,9 @@
     have stood; its identifications predate the excavations of the 1930s (Largo
     Argentina, the Forum Boarium temples), which is why those monuments are not
     yet drawn.
-  usedBy: pipeline/src/rome/model.ts, pipeline/src/rome/city.ts
+  usedBy: >-
+    pipeline/src/rome/model.ts, pipeline/src/rome/city.ts, pipeline/src/rome/servian.ts,
+    packages/engine/src/rome/wall.ts
 
 - id: lanciani-1897-ruins
   kind: modern
@@ -1121,7 +1123,8 @@
   url: https://archive.org/details/ruinsexcavations00lanc
   note: >-
     Public domain. Read for the bridges (pp. 16–20), which he saw as the river was
-    embanked in the 1880s. Locators are its pages.
+    embanked in the 1880s, and for the Servian Wall (pp. 60–66). Locators are its pages.
+  usedBy: pipeline/src/rome/model.ts, packages/engine/src/rome/builder.ts
 
 - id: camardo-rossetto-ponti
   kind: modern
@@ -3114,6 +3117,26 @@
     The three temples under S. Nicola in Carcere as measured: the southern one's section
     (pl. II C, heights of its podium and entablature, its columns' thickness), the middle
     one's stair and porch. The scan leaves out most of its folded plates.
+
+- id: middleton-1892-1
+  kind: modern
+  citation: J. H. Middleton, The Remains of Ancient Rome, vol. 1 (London, 1892)
+  url: https://archive.org/details/remainsofancient01midd
+  usedBy: >-
+    pipeline/src/rome/model.ts, packages/engine/src/rome/wall.ts,
+    packages/engine/src/rome/ModelLayer.ts
+  note: >-
+    Public domain. The Servian Wall as it stood in his day, pp. 132–143: fig. 18, p. 136,
+    the wall at the agger with its buttresses, measured; fig. 20, p. 140, the arches on the Aventine.
+    Quoted from archive.org's scanned text.
+
+- id: museo-mura
+  kind: modern
+  citation: >-
+    Sovrintendenza Capitolina ai Beni Culturali, Museo Virtuale delle Mura di Roma,
+    "Servian Walls"
+  url: https://museovirtualedellemura.romasitounesco.it/en/mura-serviane-english-version/
+  usedBy: pipeline/src/rome/model.ts
 
 - id: middleton-1892
   kind: modern

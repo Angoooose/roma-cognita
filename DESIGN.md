@@ -974,24 +974,38 @@ What is known and what is generated are kept apart in the data too:
     river outside (SITAR, after Coarelli); the older view had the river close the
     circuit.
     - **As it was built**, from the remains and the sources: a curtain of squared
-      pale Grotta Oscura tufa 3.8 m thick, laid dry in courses of two Roman feet
-      (painted on, `SKIN.ashlar`), with patches of the darker Anio tufa from 87,
-      when the consuls "repaired the walls" (Appian, Civil Wars 1.66); its walk
-      7.5 m over its ground. No top of it survives: the battlemented parapet is a
-      reconstruction, as Strabo's "wall with towers" and Livy's repairs of walls
-      and towers allow.
+      yellowish grey Grotta Oscura tufa 3.8 m thick, on a projecting footing, laid dry in
+      courses of two Roman feet (painted on, `SKIN.ashlar`: each block a little lighter
+      or darker, its joints and boss drawn close in, damp at the foot and streaked by
+      rain), with patches of the darker Anio tufa from 87, when the consuls "repaired
+      the walls" (Appian, Civil Wars 1.66). With its parapet it stands a little over
+      10 m, as at Termini. No top of it survives: the walk, the string-course, the
+      capped battlements and the stairs up its inner face are a reconstruction, as
+      Strabo's "wall flanked with towers" and Livy's repairs of walls and towers allow.
+    - **The Aventine's arches**: a row of openings in the wall's upper part, of red
+      tufa, measured from the one that stands (Middleton 1892, fig. 20), at the
+      surveyed stretch on the Via di Sant'Anselmo. They may have been for catapults.
+      Their date is disputed, so they come in 87, when the consuls "planted engines"
+      on the walls; battlements stand there before.
     - **The agger** from the Porta Collina to the Porta Esquilina, where the flat
       plateau gave the wall no brow: its ditch about 30 m wide and 9 m deep
       (Dionysius 9.68) and its earth bank 10 m high behind it (Middleton), with
-      towers along it every ~36 m. The ditch is turf, its sides rounded. The wall
-      lays the bank's top behind it itself, since the terrain's cells are too
-      coarse to step 10 m inside the wall's thickness.
+      towers along it every ~36 m, buttresses between them of the size Middleton
+      measured (fig. 18), and a road along the ditch's outer edge. The ditch is turf,
+      its sides rounded. The wall lays the bank's top behind it itself, since the
+      terrain's cells are too coarse to step 10 m inside the wall's thickness.
     - **Fourteen gates**, placed by their surveyed remains or SITAR's sites, and the
       Porta Flumentana where the street from the Pons Aemilius meets the wall: each
       a passage 3.6 m wide between two bastions, and behind it a court closing in
       to an inner arch, after the plans of the Porta Collina, Viminalis and
-      Sanqualis. Those whose site is unknown or disputed are not drawn. Where
-      the drawn course would cut a building that stands, it is bent past it.
+      Sanqualis. The Carmentalis has two passages and the Trigemina three, and the
+      Raudusculana's leaves are plated with bronze (Platner & Ashby). Those whose site is
+      unknown or disputed are not drawn. Where the drawn course would cut a building that
+      stands, it is bent past it.
+    - **Streets cross it only at a gate**, square to it and straight through the
+      court. Routes keep off the wall and its foot, a gate no recorded road leaves by
+      has an earth way to the nearest road outside, and the build stops if any line
+      cuts the wall elsewhere (`streets.ts` `cutByWall`).
     - Houses keep 3 m from its inner face and off the agger's bank, and the
       ground at its foot outside is kept open for 12 m. Known buildings placed
       only roughly that would stand on it (Juno Moneta, Luna) are moved in off

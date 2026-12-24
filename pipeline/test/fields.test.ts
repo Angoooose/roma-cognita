@@ -38,6 +38,7 @@ function country(monuments: FieldsInput['monuments'] = []) {
     built: [],
     markets: [],
     open: [],
+    foot: [],
     worn: [],
     grounds: [],
   }

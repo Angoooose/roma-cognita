@@ -65,7 +65,7 @@ research changed it goes in the commit message, not in either: they are about th
 past, and git keeps the history of our work on it.
 
 **A building of Rome says how each part of it is known** (`form`, DESIGN §7.7): its
-base, columns, capitals, walls, roof, sculpture and court, each with what is `known` of it
+base, columns, capitals, walls, roof, sculpture, court and (for the city's wall) gates, each with what is `known` of it
 for this building, what is `guessed` or disputed, or both, in words for the reader. The
 part cites for itself, and `known` needs a quote that `supports: [known]`, so a part nobody
 has cited is a guess. `supports: [guessed]` cites what the doubt rests on. A building

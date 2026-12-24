@@ -47,6 +47,18 @@ const LOOP_M = 20
 const LOOP_MIN_M = 150
 /** A surveyed gate further than this off the course bends it through the gate, metres. */
 const BEND_M = 6
+/**
+ * The wall runs straight through a gate, `whole` metres either side of it, easing back
+ * to its course over `ease`: a gatehouse is square to its road, and SITAR's band turns
+ * at some of the sites it gives them.
+ */
+const STRAIGHT = { whole: 10, ease: 16, chord: 16 }
+/**
+ * How far a road runs straight on out of a gate, metres: clear of the bastions, and on
+ * the agger over the ditch's causeway; and how far straight on inside, clear of the
+ * court, and on the agger through the bank.
+ */
+const RUN = { out: 16, in: 20, aggerOut: 43, aggerIn: 36 }
 
 /**
  * The gates, clockwise round the circuit from the Capitol: each placed by the SITAR
@@ -55,17 +67,23 @@ const BEND_M = 6
  * its outline; or, with no SITAR record, by the point its sources give (`at`, lon/lat).
  * Gates whose site nobody knows — the Ratumena, the Lavernalis, the Querquetulana, whose
  * site is disputed — are not drawn.
+ *
+ * Each had one opening but where a source gives it more (`openings`); `bronze`: its
+ * leaves were plated with it.
  */
 export const GATES: {
   name: string
   sitar?: number
   at?: [number, number]
+  openings?: number
+  bronze?: boolean
   what: string
 }[] = [
   {
     name: 'Porta Carmentalis',
     sitar: 16526,
-    what: 'SITAR\'s site, by S. Omobono at the Capitol\'s south-west corner; it "could also be interpreted as the Porta Triumphalis or Ratumena"',
+    openings: 2,
+    what: 'SITAR\'s site, by S. Omobono at the Capitol\'s south-west corner; it "could also be interpreted as the Porta Triumphalis or Ratumena". It "appears to have had two openings" (Platner & Ashby, Porta Carmentalis, p. 406, from Livy 2.49 and Ovid, Fasti 2.201)',
   },
   {
     name: 'Porta Fontinalis',
@@ -120,12 +138,14 @@ export const GATES: {
   {
     name: 'Porta Raudusculana',
     sitar: 16525,
-    what: "SITAR's site, at the Piazza Albania between the two Aventines",
+    bronze: true,
+    what: 'SITAR\'s site, at the Piazza Albania between the two Aventines. Its name is most probably from being "strengthened with plates or hinges of bronze" (Platner & Ashby, Porta Raudusculana, p. 414)',
   },
   {
     name: 'Porta Trigemina',
     sitar: 16527,
-    what: "SITAR's site, by S. Maria in Cosmedin, between the Aventine and the river",
+    openings: 3,
+    what: 'SITAR\'s site, by S. Maria in Cosmedin, between the Aventine and the river. "The name is best explained by supposing that the gate had three openings, to accommodate the heavy traffic of this district" (Platner & Ashby, Porta Trigemina, p. 418)',
   },
   {
     name: 'Porta Flumentana',
@@ -150,13 +170,28 @@ const PAST: { at: [number, number]; by: Pt; reach: number; what: string }[] = [
 /** The gates the agger runs between, north to south. */
 const AGGER: [string, string] = ['Porta Collina', 'Porta Esquilina']
 
+export interface CourseGate {
+  name: string
+  i: number
+  at: Pt
+  /** Out of the city, square to the wall. */
+  out: Pt
+  /** Where a road through it is clear of its court inside, and of its bastions outside. */
+  inner: Pt
+  outer: Pt
+  openings: number
+  bronze: boolean
+  surveyed: boolean
+  what: string
+}
+
 export interface Course {
   /** The course, plane metres, every `STEP_M`, counter-clockwise (the city on its left), closed. */
   ring: Pt[]
   /** Whether each point lies along a surveyed stretch. */
   surveyed: boolean[]
   /** The gates, at their points of the course. */
-  gates: { name: string; i: number; at: Pt; surveyed: boolean; what: string }[]
+  gates: CourseGate[]
   /** The agger's points of the course, from its first to its last (it does not wrap). */
   agger: [number, number]
   /** Metres of the course along surveyed stretches, and of the whole. */
@@ -253,7 +288,31 @@ export function servianCourse(): Course {
       return [x + p.by[0] * w, y + p.by[1] * w]
     })
   }
-  ring = resample(closed(ring), STEP_M)
+  ring = resample(closed(ring), STEP_M).slice(0, -1)
+
+  // Straight through each gate.
+  const M = ring.length
+  const outs = GATES.map((_, k): Pt => {
+    const i = nearestIndex(ring, gatePts[k])
+    const o = Math.round(STRAIGHT.chord / STEP_M)
+    const [p, q] = [ring[(i - o + M) % M], ring[(i + o) % M]]
+    const L = Math.hypot(q[0] - p[0], q[1] - p[1])
+    return [(q[1] - p[1]) / L, -(q[0] - p[0]) / L]
+  })
+  GATES.forEach((_, k) => {
+    const i = nearestIndex(ring, gatePts[k])
+    const [at, n] = [ring[i], outs[k]]
+    const reach = Math.ceil((STRAIGHT.whole + STRAIGHT.ease) / STEP_M)
+    for (let o = -reach; o <= reach; o++) {
+      const j = (i + o + M) % M
+      const p = ring[j]
+      const off = (p[0] - at[0]) * n[0] + (p[1] - at[1]) * n[1]
+      const past = (Math.abs(o) * STEP_M - STRAIGHT.whole) / STRAIGHT.ease
+      const w = Math.cos((Math.min(1, Math.max(0, past)) * Math.PI) / 2) ** 2
+      ring[j] = [p[0] - n[0] * off * w, p[1] - n[1] * off * w]
+    }
+  })
+  ring = closed(ring)
 
   const surveyedPieces = geo.features
     .filter(
@@ -268,17 +327,26 @@ export function servianCourse(): Course {
   const surveyed = ring.map((p) =>
     surveyedPieces.some((r) => inRing(p, r) || distToLine(p, r) < SURVEYED_M),
   )
-  const gates = GATES.map((g, k) => {
-    const i = nearestIndex(ring, gatePts[k])
+  const spots = GATES.map((_, k) => nearestIndex(ring, gatePts[k]))
+  const [a, b] = AGGER.map((n) => spots[GATES.findIndex((g) => g.name === n)])
+  const gates = GATES.map((g, k): CourseGate => {
+    const i = spots[k]
+    const [at, out] = [ring[i], outs[k]]
+    const onAgger = i > Math.min(a, b) && i < Math.max(a, b)
+    const along = (d: number): Pt => [at[0] + out[0] * d, at[1] + out[1] * d]
     return {
       name: g.name,
       i,
-      at: ring[i],
+      at,
+      out,
+      inner: along(-(onAgger ? RUN.aggerIn : RUN.in)),
+      outer: along(onAgger ? RUN.aggerOut : RUN.out),
+      openings: g.openings ?? 1,
+      bronze: g.bronze ?? false,
       surveyed: certain(g),
       what: g.what,
     }
   })
-  const [a, b] = AGGER.map((n) => gates.find((g) => g.name === n)!.i)
   let lengthSurveyed = 0
   for (let i = 0; i + 1 < ring.length; i++)
     if (surveyed[i] && surveyed[i + 1])

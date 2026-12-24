@@ -45,7 +45,7 @@ import { cragRings, onPlane, type Patch, sculpt, scrubOn } from './crag.ts'
 import { layFurniture } from './furniture.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
-import { type Course, STEP_M } from './servian.ts'
+import { type Course, type CourseGate, STEP_M } from './servian.ts'
 import {
   type Fields,
   fieldTrees,
@@ -395,28 +395,60 @@ const FORUM = { ease: 30 }
  *   free (Termini; the Via di Sant'Anselmo on the Aventine), laid dry in courses of two
  *   Roman feet (Platner & Ashby, Murus Servii Tullii; Middleton 1892).
  * - `walk`: its wall-walk over the ground, where it stands free or crowns a hill's
- *   brow; nothing of its top survives anywhere, but the Aventine's stands 13–15 m on
- *   its outer face and the stretches across the valleys 8–10 m (Lanciani 1897).
+ *   brow, which with the parapet makes it a little over 10 m high: the stretch at
+ *   Termini still stands "more than 10 metres high" (Museo Virtuale delle Mura), and the
+ *   Aventine's 13–15 m on its outer face (Lanciani 1897; Middleton 1892).
  * - `parapet` over the walk, with battlements `merlon` wide every `bay`: a reasonable
  *   reconstruction, not a survival. Strabo (5.3.7) has the agger carry "a wall with
  *   towers", and the city's walls and towers were repaired in 353, 217 and 212 BCE
  *   (Livy 7.20, 22.8, 25.7).
  * - `clear`: how far the generated houses keep from its inner face, and `clearOut`
  *   from its outer face, where the ground at its foot was kept open.
- * - `gate`: half a gatehouse's length along the wall, where the curtain stops.
+ * - `gate`: a gatehouse, two bastions `bastion` wide either side of its openings, each
+ *   `passage` wide (the one early opening measured is 3.3 m, Platner & Ashby, Porta
+ *   Trigemina) with a `pier` between two of them. They stand out `proud` of the wall's outer
+ *   face; behind it a court closes in to an inner gate `court` deep, after the plans of the
+ *   Portae Collina, Viminalis and Sanqualis.
  * - `tower`: the agger's towers, how far apart (the spacing is not recorded).
+ * - `buttress`: the agger's buttresses, `wide` along the wall and standing out `deep` from
+ *   it, `gap` apart: 9 ft, 7 ft 9 in and 11 ft 6 in (Middleton 1892, vol. 1, fig. 18).
  */
 const WALL = {
   thick: 3.8,
-  walk: 7.5,
+  walk: 8.5,
   parapet: 1.8,
   merlon: 1.6,
   bay: 2.8,
   clear: 3,
   clearOut: 12,
-  gate: 8,
+  gate: { passage: 3.6, pier: 1.8, bastion: 6.2, proud: 4, court: 11 },
   tower: 36,
+  buttress: { wide: 2.74, gap: 3.5, deep: 2.36 },
 }
+/** Half a gatehouse's length along the wall. */
+const gateHalf = (openings: number) =>
+  (openings * WALL.gate.passage + (openings - 1) * WALL.gate.pier) / 2 + WALL.gate.bastion
+/**
+ * The middle of a gatehouse, on the wall. Its road runs through the middle opening, or
+ * with two of them the left as one leaves the city: the right one of the Porta Carmentalis was
+ * unlucky, the Fabii having gone out by it to their deaths (Livy 2.49).
+ */
+const gateMiddle = (gt: CourseGate): Pt => {
+  const side = gt.openings % 2 ? 0 : (WALL.gate.passage + WALL.gate.pier) / 2
+  return [gt.at[0] + gt.out[1] * side, gt.at[1] - gt.out[0] * side]
+}
+/** How far the curtain runs on into a gatehouse's bastions, so no gap shows between them. */
+const INTO_BASTION_M = 4
+/**
+ * The row of arched openings in the wall's upper part on the Aventine: at the surveyed
+ * stretch along the Via di Sant'Anselmo, whose wall is thought to have carried them
+ * for catapults. Of the row one arch stands whole and the start of the next, 11 ft
+ * 6 in wide with about 9 ft of wall between (Middleton 1892, vol. 1, pp. 140–141,
+ * fig. 20); how many there were is not known. They are drawn from 87 BCE, when the consuls "planted
+ * engines" on the walls (Appian, Civil Wars 1.66); Platner & Ashby date them 90–80 BCE, Middleton with
+ * the wall itself.
+ */
+const ENGINES = { near: [12.48208, 41.880409], bays: 5, bay: 6.25, from: -86 } as const
 /**
  * The agger on the Esquiline plateau, from the Porta Collina to the Porta Esquilina,
  * metres: in front of the wall a `berm`, then a ditch `ditch` wide and `depth` deep
@@ -428,7 +460,8 @@ const WALL = {
  * stop at the wall's inner face, and it would stand out through the outer one. The
  * wall lays the bank's top over the gap itself (engine wall.ts `bankTop`). It runs out over `ends` at the
  * gates at its ends; each of its gates crosses the ditch on a causeway `causeway`
- * wide either side of its road, and cuts through the bank `cut` wide.
+ * wide either side of its road, and cuts through the bank `cut` wide. A road runs along the
+ * ditch's outer edge, its middle `brink` beyond it (`ditchRoad`).
  */
 const AGGER = {
   berm: 4,
@@ -439,6 +472,7 @@ const AGGER = {
   rise: 1,
   top: 13,
   run: 16,
+  brink: 7,
   ends: 40,
   causeway: 7,
   cut: 5,
@@ -451,14 +485,9 @@ const BANK_TOP_M = 9
  * plane metres, and a point in it. Turf, not fields (plate.ts).
  */
 export function aggerDitches(course: Course): { ring: Pt[]; at: Pt }[] {
-  const { ring, gates } = course
+  const { gates } = course
   const [a0, a1] = course.agger
-  const out = (i: number, d: number): Pt => {
-    // Square to the course over ~100 m, so its bends do not fold the far side on itself.
-    const [p, q] = [ring[Math.max(a0, i - 12)], ring[Math.min(a1, i + 12)]]
-    const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
-    return [ring[i][0] + ((q[1] - p[1]) / L) * d, ring[i][1] - ((q[0] - p[0]) / L) * d]
-  }
+  const out = (i: number, d: number) => offAgger(course, i, d)
   const far = WALL.thick / 2 + AGGER.berm + AGGER.ditch + 4
   const stops = [a0, ...gates.map((g) => g.i).filter((i) => i > a0 && i < a1), a1]
   return [...new Set(stops)]
@@ -481,6 +510,31 @@ export function aggerDitches(course: Course): { ring: Pt[]; at: Pt }[] {
         },
       ]
     })
+}
+
+/**
+ * The road along the outer brink of the agger's ditch, between the gates at its ends: "a
+ * road ran along the top edge of the fossa" (Middleton 1892, vol. 1, p. 137 and fig. 18;
+ * Lanciani 1897, p. 62).
+ */
+export function ditchRoad(course: Course): Pt[] {
+  const [a0, a1] = course.agger
+  const d = WALL.thick / 2 + AGGER.berm + AGGER.ditch + AGGER.brink
+  const off: Pt[] = []
+  // From where the ditch has run out to its full width.
+  const clear = Math.round(AGGER.ends / STEP_M)
+  for (let i = a0 + clear; i <= a1 - clear; i += 4) off.push(offAgger(course, i, d))
+  return off.map((q, i) => {
+    const [p, r] = [off[Math.max(0, i - 1)], off[Math.min(off.length - 1, i + 1)]]
+    return [(p[0] + 2 * q[0] + r[0]) / 4, (p[1] + 2 * q[1] + r[1]) / 4]
+  })
+}
+
+/** A point `d` metres out from the agger's course at `i`, square to it over ~100 m, so its bends do not fold the far side on itself. */
+function offAgger({ ring, agger: [a0, a1] }: Course, i: number, d: number): Pt {
+  const [p, q] = [ring[Math.max(a0, i - 12)], ring[Math.min(a1, i + 12)]]
+  const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
+  return [ring[i][0] + ((q[1] - p[1]) / L) * d, ring[i][1] - ((q[0] - p[0]) / L) * d]
 }
 
 /** The suburb's detached houses: their spacing, the gap between them, and where they may stand. */
@@ -2169,10 +2223,11 @@ export function bakeModel(m: ModelInput) {
   })
   const rawWalk = sides.map((sd) => Math.max(sd.mid + WALL.walk, sd.in + 0.4))
   const walk = smoothCyclic(rawWalk, 3).map((v, i) => Math.max(v, sides[i].mid + 5.5))
-  const nearGate = (i: number, half: number) =>
+  /** Within `more` metres of a gatehouse, along the wall. */
+  const nearGate = (i: number, more: number) =>
     m.course.gates.some((gt) => {
       const d = Math.min(Math.abs(i - gt.i), N - Math.abs(i - gt.i)) * STEP_M
-      return d < half
+      return d < gateHalf(gt.openings) + more
     })
   // The curtain in runs between the gatehouses.
   const wall: { pts: number[][]; agger: boolean }[] = []
@@ -2182,7 +2237,7 @@ export function bakeModel(m: ModelInput) {
     let runAgger = false
     for (let k = 0; k <= N; k++) {
       const i = (start + k) % N
-      if (nearGate(i, WALL.gate) || k === N) {
+      if (nearGate(i, -INTO_BASTION_M) || k === N) {
         if (run.length > 1) wall.push({ pts: run, agger: runAgger })
         run = []
         runAgger = false
@@ -2201,16 +2256,47 @@ export function bakeModel(m: ModelInput) {
   }
   const gates = m.course.gates.map((gt) => ({
     name: gt.name,
-    at: gt.at.map((v) => round(v)),
-    out: outward(gt.i).map((v) => Math.round(v * 1e4) / 1e4),
+    at: gateMiddle(gt).map((v) => round(v)),
+    out: gt.out.map((v) => Math.round(v * 1e4) / 1e4),
+    openings: gt.openings,
+    bronze: gt.bronze,
+    half: round(gateHalf(gt.openings)),
     ground: round(sides[gt.i % N].mid),
     walk: round(walk[gt.i % N]),
     surveyed: gt.surveyed,
   }))
+  // The arched openings for engines on the Aventine, a bay each along the course.
+  const engines: { at: number[]; out: number[]; ground: number; walk: number }[] = []
+  {
+    const near = projection.forward(...(ENGINES.near as unknown as [number, number]))
+    let mid = 0
+    let best = Infinity
+    for (let i = 0; i < N; i++) {
+      const d = Math.hypot(ring[i][0] - near[0], ring[i][1] - near[1])
+      if (d < best) [best, mid] = [d, i]
+    }
+    for (let k = 0; k < ENGINES.bays; k++) {
+      const s = mid + ((k - (ENGINES.bays - 1) / 2) * ENGINES.bay) / STEP_M
+      const i = Math.floor(s)
+      const t = s - i
+      const [p, q] = [pt(i), pt(i + 1)]
+      const along = Math.hypot(q[0] - p[0], q[1] - p[1])
+      const mix = (a: number, b: number) => round(a + (b - a) * t)
+      const [j, l] = [(i + N) % N, (i + 1 + N) % N]
+      engines.push({
+        at: [mix(p[0], q[0]), mix(p[1], q[1])],
+        out: [(q[1] - p[1]) / along, -(q[0] - p[0]) / along].map(
+          (v) => Math.round(v * 1e4) / 1e4,
+        ),
+        ground: mix(sides[j].out, sides[l].out),
+        walk: mix(walk[j], walk[l]),
+      })
+    }
+  }
   // Towers along the agger, clear of its gates.
   const towers: { at: number[]; out: number[]; ground: number; walk: number }[] = []
   for (let i = a0; i <= a1; i += Math.round(WALL.tower / STEP_M)) {
-    if (nearGate(i, WALL.gate + 16)) continue
+    if (nearGate(i, 16)) continue
     towers.push({
       at: ring[i].map((v) => round(v)),
       out: outward(i).map((v) => Math.round(v * 1e4) / 1e4),
@@ -2257,6 +2343,24 @@ export function bakeModel(m: ModelInput) {
       Math.atan2(q[1] - p[1], q[0] - p[0]) - Math.PI / 2,
     )
   })
+  // And the gatehouses, their courts and their bastions.
+  for (const gt of m.course.gates) {
+    const [front, back] = [
+      WALL.thick / 2 + WALL.gate.proud,
+      WALL.thick / 2 + 1 + WALL.gate.court,
+    ]
+    const c = gateMiddle(gt)
+    const v = (front - back) / 2
+    wallBands.push(
+      rect(
+        c[0] + gt.out[0] * v,
+        c[1] + gt.out[1] * v,
+        gateHalf(gt.openings) * 2,
+        front + back,
+        Math.atan2(gt.out[1], gt.out[0]) - Math.PI / 2,
+      ),
+    )
+  }
   // Known buildings on the wall's line: the build says so.
   for (const mo of monuments) {
     if (mo.clear === false || mo.kind === 'bridge') continue
@@ -2618,7 +2722,7 @@ export function bakeModel(m: ModelInput) {
   // Inside the wall: streets, blocks and lots (city.ts).
   const city = layCity({
     circuit: m.circuit,
-    gates: m.course.gates.map((gt) => gt.at),
+    gates: m.course.gates,
     streets: m.streets,
     pieces: excavatedPieces(),
     forum: forumCore,
@@ -3730,6 +3834,7 @@ export function bakeModel(m: ModelInput) {
       wall,
       gates,
       towers,
+      engines: { from: ENGINES.from, bay: ENGINES.bay, bays: engines },
       wallBuild: WALL,
       // The retaining walls round the levelled sites: each a line along its edge at the
       // site's level, with the wall's height at each point, and its monument's years.

@@ -45,6 +45,7 @@
  * reynolds-expedition, poehler-2017, pecs-cosa, livy, tacitus-ann, varro-ll,
  * cicero-agr, vitruvius).
  */
+import type { CourseGate } from './servian.ts'
 import type { StreetLine } from './streets.ts'
 import { growStreets } from './growth.ts'
 
@@ -52,7 +53,8 @@ type Pt = [number, number]
 
 export interface CityInput {
   circuit: Pt[]
-  gates: Pt[]
+  /** The wall's gates, and how a street leaves each. */
+  gates: Pick<CourseGate, 'at' | 'out' | 'inner'>[]
   streets: StreetLine[]
   /** The Forum's square: where the main streets lead. */
   forum: Pt[]
@@ -1109,22 +1111,18 @@ function mainStreets(
     }
   }
   // From each gate, a little inside the wall, back along the cheapest way.
-  const mid: Pt = [
-    c.circuit.reduce((s, p) => s + p[0], 0) / c.circuit.length,
-    c.circuit.reduce((s, p) => s + p[1], 0) / c.circuit.length,
-  ]
   const lines: Pt[][] = []
   for (const gate of c.gates) {
-    const l = Math.hypot(mid[0] - gate[0], mid[1] - gate[1])
+    // Straight in through its court, then the nearest ground a street can take.
     let start = -1
-    for (let s = 8; s < 60 && start < 0; s += 4) {
-      const i = Math.floor((gate[0] + ((mid[0] - gate[0]) * s) / l - g.x0) / S)
-      const j = Math.floor((gate[1] + ((mid[1] - gate[1]) * s) / l - g.y0) / S)
+    for (let s = 0; s < 60 && start < 0; s += 4) {
+      const i = Math.floor((gate.inner[0] - gate.out[0] * s - g.x0) / S)
+      const j = Math.floor((gate.inner[1] - gate.out[1] * s - g.y0) / S)
       if (i >= 0 && j >= 0 && i < mx && j < my && Number.isFinite(dist[j * mx + i]))
         start = j * mx + i
     }
     if (start < 0) continue
-    const path: Pt[] = [gate]
+    const path: Pt[] = [gate.at, gate.inner]
     for (let k = start; k >= 0 && dist[k] > 0; k = prev[k])
       path.push([px(k % mx), py(Math.floor(k / mx))])
     if (path.length < 3) continue

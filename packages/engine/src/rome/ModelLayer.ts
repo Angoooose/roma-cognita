@@ -1917,9 +1917,13 @@ function coursesPaint(height: F) {
  * or darker; the joints a thin shadow, there being no mortar; and here and there a
  * stretch of darker, redder blocks, the Anio tufa of the repairs of the first century
  * BCE (Frank, AJA 1918), from 87 BCE. `along` is how far along the face, `height` metres above the sea,
- * so the courses run level. Fades to its average as it gets too fine to draw.
+ * so the courses run level. Close in, each block's top edge catches the light and its foot is in
+ * shade, "worked to a sort of bossy surface, in some cases with a smooth band or draught
+ * round the joints" (Middleton 1892, vol. 1, p. 137). `up` is 10 and its height over
+ * its ground, where the wall gives it (wall.ts `UP`): the foot is darker with damp, and
+ * rain has streaked the face below its string-course. Fades to its average as it gets too fine to draw.
  */
-function ashlarPaint(seed: F, along: F, height: F) {
+function ashlarPaint(seed: F, along: F, height: F, up: F) {
   const px = max(fwidth(along), fwidth(height)).max(0.005)
   const joints = float(1).sub(smoothstep(0.06, 0.22, px))
   const blocks = float(1).sub(smoothstep(0.2, 0.8, px))
@@ -1940,7 +1944,7 @@ function ashlarPaint(seed: F, along: F, height: F) {
     .mul(131)
     .add(col.mul(17))
     .add(floor(seed.mul(997)))
-  const tone = float(1).add(hash(id.abs()).sub(0.5).mul(0.1))
+  const tone = float(1).add(hash(id.abs()).sub(0.5).mul(0.17))
   // The repairs, in patches some 20–40 m along and a few courses high, made when the
   // consuls "repaired the walls, and planted engines on them" in 87 BCE (Appian, Civil
   // Wars 1.66): from then only.
@@ -1956,8 +1960,35 @@ function ashlarPaint(seed: F, along: F, height: F) {
     .mul(step(0.45, hash(id.abs().add(11))))
     .mul(repaired)
   const repair = mix(vec3(1), vec3(0.93, 0.86, 0.8), patch.mul(blocks))
+  // The boss: its upper edge lit, its lower one shaded.
+  const boss = smoothstep(0.62, 0.8, inRow.div(course))
+    .mul(0.07)
+    .sub(
+      float(1)
+        .sub(smoothstep(0.12, 0.34, inRow.div(course)))
+        .mul(0.1),
+    )
+    .mul(joints)
+  // The weather: damp at the foot, and streaks a metre or so apart running down the face.
+  const weathered = step(5, up)
+  const over = up.sub(10)
+  const damp = float(1)
+    .sub(smoothstep(0.2, 2.6, over))
+    .mul(0.13)
+  const across = along.div(0.9)
+  const cell = floor(across)
+  const f = fract(across)
+  const ease = f.mul(f).mul(float(3).sub(f.mul(2)))
+  const from = floor(seed.mul(613))
+  const streak = mix(hash(cell.add(from).abs()), hash(cell.add(1).add(from).abs()), ease)
+  const run = smoothstep(0.55, 0.95, streak)
+    .mul(smoothstep(1, 7.5, over))
+    .mul(0.13)
+  const weather = float(1).sub(damp.add(run.mul(blocks)).mul(weathered))
   return repair
     .mul(mix(float(1), tone, blocks))
+    .mul(boss.add(1))
+    .mul(weather)
     .mul(mix(float(1), float(0.68), joint.mul(joints)))
 }
 
@@ -2357,7 +2388,7 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
       bedsPaint(surface, skin.y, skin.z, skin.w),
       select(
         surface.greaterThan(3.5),
-        ashlarPaint(seed, skin.y, skin.z),
+        ashlarPaint(seed, skin.y, skin.z, skin.w),
         select(
           surface.greaterThan(2.5),
           vec3(roofPaint(surface, seed, skin.y, skin.z, skin.w)),

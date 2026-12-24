@@ -39,9 +39,12 @@ import {
   type Ground,
   itinere,
   overGround,
+  cutByWall,
+  onRoads,
   streetLines,
   TAKEN_UP,
   trimEnd,
+  waysOut,
 } from './streets.ts'
 import {
   EDGE_CLAMP_M,
@@ -59,6 +62,7 @@ import { courseOver } from './riverside.ts'
 import { DESIGNS, designFootprints } from './designs.ts'
 import {
   aggerDitches,
+  ditchRoad,
   bakeModel,
   builtGround,
   marketGround,
@@ -112,6 +116,27 @@ const SMOOTH_M = 45
 const SHARP_M = 14
 const CAPITOL = { at: [12.4826, 41.8937] as [number, number], r: 260 }
 const CITY_CLAMP_M = 48
+/** How far off the wall's middle a street or a plot keeps, metres: a reasonable guess, its foot kept open. */
+const WALL_FOOT_M = 13
+/** The line that far outside the wall, taken in chords and rounded, so it runs clean and its bends do not fold. */
+function footOf(circuit: Pt[]): Pt[] {
+  const n = circuit.length
+  const foot: Pt[] = []
+  for (let i = 0; i < n; i += 4) {
+    const [p, q] = [circuit[(i + n - 5) % n], circuit[(i + 5) % n]]
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
+    foot.push([
+      circuit[i][0] + ((q[1] - p[1]) / l) * WALL_FOOT_M,
+      circuit[i][1] - ((q[0] - p[0]) / l) * WALL_FOOT_M,
+    ])
+  }
+  const m = foot.length
+  const round = foot.map(([x, y], i): Pt => {
+    const [p, q] = [foot[(i + m - 1) % m], foot[(i + 1) % m]]
+    return [(p[0] + 2 * x + q[0]) / 4, (p[1] + 2 * y + q[1]) / 4]
+  })
+  return [...round, round[0]]
+}
 /** The river's level is read from the ground under it this near everything on the plan, metres. */
 const PLATE_REACH_M = 420
 /** The plate's edge is measured from the circuit, out to this. */
@@ -355,7 +380,7 @@ export async function bakePlate(
   const course = servianCourse()
   const circuitRing = course.ring
   const circuit = circuitRing.slice(0, -1)
-  const gateAt = new Map(course.gates.map((g) => [g.name, g.at]))
+  const gateAt = new Map(course.gates.map((g) => [g.name, g]))
 
   const grid = { x0, y1, width, height, texel: TEXEL_M }
   const water = signedField(grid, riverRings, RIVER_CLAMP_M)
@@ -412,8 +437,8 @@ export async function bakePlate(
     ...outlines.flatMap((o) => o.polys.map((poly) => poly[0])),
     ...designed.map((d) => d.ring),
   ]
-  // Those the country keeps open ground round (fields.ts): not the city's wall, whose
-  // foot the plots run up to.
+  // Those the country keeps open ground round (fields.ts): not the city's wall, which
+  // has a strip of its own (`foot`).
   const cleared = [
     ...outlines
       .filter((o) => o.kind !== 'city-wall')
@@ -437,6 +462,19 @@ export async function bakePlate(
       ? water[r * width + c] < BANK_M
       : inRiver(x, y)
   }
+  const city = signedField(grid, [circuitRing], CITY_CLAMP_M)
+  /** On the wall or at its foot, where a street comes only at a gate. */
+  const atWall = (x: number, y: number) => {
+    const c = Math.floor((x - x0) / TEXEL_M)
+    const r = Math.floor((y1 - y) / TEXEL_M)
+    return (
+      c >= 0 &&
+      r >= 0 &&
+      c < width &&
+      r < height &&
+      Math.abs(city[r * width + c]) < WALL_FOOT_M
+    )
+  }
   const streetGround: Ground = {
     onBoard: onGrid,
     height: (x, y) => {
@@ -447,6 +485,7 @@ export async function bakePlate(
     keepOff: (x, y) =>
       pointTemples.some((q) => Math.hypot(q[0] - x, q[1] - y) < 14) ||
       inMonument(x, y) ||
+      atWall(x, y) ||
       onBank(x, y),
   }
   // The plate reaches round everything on the plan, not just the walled city: the
@@ -494,7 +533,6 @@ export async function bakePlate(
     streetGround,
     bridgeEnds,
   )
-  const city = signedField(grid, [circuitRing], CITY_CLAMP_M)
   // The open squares outside the wall that were trodden earth (designs.ts `square`):
   // the ground there is drawn as the walled city's, worn at its edges into the grass.
   const squares = designed
@@ -525,6 +563,7 @@ export async function bakePlate(
     keepOff: (x, y) =>
       pointTemples.some((q) => Math.hypot(q[0] - x, q[1] - y) < 14) ||
       inBuilding(x, y) ||
+      atWall(x, y) ||
       onBank(x, y),
   }
   const landed = landings(
@@ -542,6 +581,25 @@ export async function bakePlate(
         .toFixed(0)} m`,
     )
   landed.push(...ways.lines)
+  // The road along the outer brink of the agger's ditch, and a way out of each gate
+  // that no recorded road leaves by.
+  const outside = (p: Pt) => !inRing(p, circuitRing)
+  const outer = streets.filter((l) => l.pts.some(outside)).map((l) => l.pts)
+  const brink = onRoads(ditchRoad(course), outer)
+  landed.push(trimEnd(trimEnd(brink, 2 * STREET_HALF_M).reverse(), 2 * STREET_HALF_M))
+  const clearOfWall = (p: Pt) => outside(p) && !atWall(...p)
+  for (const w of waysOut(course.gates, [...outer, brink], clearOfWall, (a, b) =>
+    overGround(a, b, landingGround),
+  )) {
+    console.log(`  a way from the ${w.gate} to the nearest road outside`)
+    landed.push(trimEnd(w.pts, 2 * STREET_HALF_M))
+  }
+  const cut = cutByWall(
+    [...streets, ...landed.map((pts) => ({ id: 'a way', pts }))],
+    circuitRing,
+    course.gates,
+  )
+  if (cut.length) throw new Error(`plate: ${cut.join('; ')}`)
   const trodden = signedField(grid, [...squares, ...worn], CITY_CLAMP_M)
   // --- the country ---------------------------------------------------------------------
   // The roads the plots face: the plan's, and the map's own (Itiner-e) across the grid,
@@ -586,6 +644,7 @@ export async function bakePlate(
       // The agger's ditch, turf down its sides.
       ...aggerDitches(course).map((d) => ({ ...d, wobble: 0, across: true })),
     ],
+    foot: footOf(circuit),
     island: isleShore >= 0 ? riverRings[isleShore] : undefined,
     worn: [CAMPUS_WORN.map(([lon, lat]) => projection.forward(lon, lat))],
     grounds,

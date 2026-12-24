@@ -12,10 +12,11 @@
  *   corner Platner & Ashby name.
  * - `onto`: where it meets another recorded street: the point of that street
  *   nearest `at`, or nearest the next stop.
+ * - `gate`: a gate of the Servian Wall, by name, where servian.ts places it. The street
+ *   runs straight through it, square to the wall.
  *
  * The consular roads (roads.ts) have three more:
  *
- * - `gate`: a gate of the Servian Wall, by name, where servian.ts places it.
  * - `along`: a SITAR reconstruction of a road's course, drawn as a narrow band (by its
  *   number in data/geometry/rome-roads.geojson): the road runs along its middle line,
  *   from the point nearest where it has got to, to the point nearest `to` or the next
@@ -27,7 +28,7 @@
  * - `bridge`: the end of that bridge as it is built (bridges.ts), on the bank `at` is on.
  *
  * Between stops a street takes the easiest way over the ground, as the streets of
- * the valleys did, keeping off the monuments; or, where the finds lie on one line,
+ * the valleys did, keeping off the monuments and the wall; or, where the finds lie on one line,
  * runs straight. Every line here is marked less certain than a surveyed one. The finds are
  * SITAR's (CC BY-SA 4.0); which streets there were and where they ran is Platner &
  * Ashby's, checked against Digital Augustan Rome.
@@ -105,7 +106,7 @@ export const ROUTES: Route[] = [
           what: 'the south-west end of its mapped stretch, by the temple of Saturn (OSM way/1000529940)',
         },
         {
-          at: [12.4819, 41.8909],
+          gate: 'Porta Carmentalis',
           what: 'the Porta Carmentalis, "very near the intersection of the present Via della Consolazione and the Via della Bocca della Verità" (Platner & Ashby, Porta Carmentalis, pp. 405–406)',
         },
       ],
@@ -186,12 +187,8 @@ export const ROUTES: Route[] = [
     lines: [
       [
         {
-          at: [12.491, 41.884],
-          what: 'the Porta Capena, where the Via Appia left the city (Platner & Ashby, Porta Capena, p. 405)',
-        },
-        {
-          sitar: 16624,
-          what: "the Appia's paving at the gate, on Parker and Gori's plan of the excavation (SITAR 16624)",
+          gate: 'Porta Capena',
+          what: "the Porta Capena, where the Via Appia left the city (Platner & Ashby, Porta Capena, p. 405), its paving at the gate on Parker and Gori's plan of the excavation (SITAR 16624)",
         },
         {
           sitar: 16983,

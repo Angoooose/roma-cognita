@@ -1,12 +1,13 @@
 import type * as THREE from 'three/webgpu'
-import { Frame } from './architecture.ts'
-import { type Builder, C, SKIN } from './builder.ts'
+import { Frame, PART } from './architecture.ts'
+import { ALWAYS, type Builder, C, SKIN } from './builder.ts'
 
 /**
  * The Servian Wall (DESIGN.md §7.7), from what the pipeline laid out along its course
- * (model.ts `WALL`): a curtain of squared tufa laid in courses, its faces running down
- * to the ground either side, a walk along its top behind a battlemented parapet;
- * towers along the agger; and at each gate a gatehouse.
+ * (model.ts `WALL`): a curtain of squared tufa laid in courses on a projecting footing,
+ * a walk along its top behind a battlemented parapet, and stairs up to it; buttresses
+ * and towers along the agger; a gatehouse at each gate; and on the Aventine a row of
+ * arched openings for engines.
  */
 export interface WallBuild {
   thick: number
@@ -14,6 +15,8 @@ export interface WallBuild {
   parapet: number
   merlon: number
   bay: number
+  gate: { passage: number; pier: number; bastion: number; proud: number; court: number }
+  buttress: { wide: number; gap: number; deep: number }
 }
 
 /** A point of the curtain: x, y, the ground outside and inside its faces, and its walk. */
@@ -26,6 +29,10 @@ export interface Gate {
   out: [number, number]
   ground: number
   walk: number
+  /** How many passages it has, whether its leaves are plated with bronze, and half its length. */
+  openings: number
+  bronze: boolean
+  half: number
 }
 
 export interface Tower {
@@ -35,11 +42,30 @@ export interface Tower {
   walk: number
 }
 
+/** The arched openings on the Aventine: the year they come, a bay's length, and each bay. */
+export interface Engines {
+  from: number
+  bay: number
+  bays: Tower[]
+}
+
+/** What stands along a run of the curtain, that it is built round. */
+export interface Along {
+  agger: boolean
+  towers: Tower[]
+  engines: Engines
+}
+
 /** How far each face's foot runs below its ground, metres, so no slope shows under it. */
 const FOOT_M = 1.5
+/** The footing's top over the ground, and how far it stands out (Middleton 1892, vol. 1, fig. 18), metres. */
+const FOOTING = { high: 0.55, out: 0.28 }
 /** The parapet's sill between the battlements, over the walk, and its thickness, metres. */
 const SILL_M = 0.95
 const PARAPET_THICK_M = 0.6
+/** The string-course at the walk's level, and the slabs that cap the battlements, metres. */
+const STRING = { high: 0.32, out: 0.2 }
+const CAP = { high: 0.2, out: 0.09 }
 /**
  * The agger's top behind the wall, which the wall lays itself where the bank stands
  * more than `from` over the ground outside: how far back it reaches, to where the
@@ -48,26 +74,51 @@ const PARAPET_THICK_M = 0.6
  */
 const BANK_TOP = { from: 1, reach: 13, dip: 0.6 }
 /** A tower's size along the wall and how far it stands out beyond the outer face, and its height over the walk. */
-const TOWER = { wide: 6.4, proud: 3.2, over: 3.4 }
-/**
- * A gatehouse (after the plans of the Porta Collina, Viminalis and Sanqualis): a
- * passage `passage` wide through the wall between two bastions standing out in front,
- * and behind it a court whose side walls close in to an inner gate, `court` deep.
- * The one early opening measured is twelve Roman feet (3.3 m).
- */
-const GATE = { passage: 3.6, bastion: 6.2, proud: 4, court: 11, courtIn: 3.4 }
+const TOWER = { wide: 6.8, proud: 3.4, over: 4 }
+/** Stairs up the wall's inner face: how far apart, how wide, and a step's rise and tread, metres. */
+const STAIR = { every: 120, wide: 1.4, rise: 0.29, tread: 0.32 }
+/** A course of the wall: two Roman feet (Platner & Ashby, Murus Servii Tullii), metres. */
+const COURSE_M = 0.59
+/** An opening for an engine: 11 ft 5 in wide and 9 ft 5 in high (Middleton 1892, vol. 1, fig. 20), metres. */
+const OPENING = { wide: 3.5, high: 2.87 }
 
 /**
  * Stone laid in courses (`SKIN.ashlar`): a point's surface coordinates are how far
- * along the face it is and its height above the sea, so the courses run level
- * whatever the ground does.
+ * along the face it is, its height above the sea, so the courses run level
+ * whatever the ground does, and its height over its ground (`UP`), for the weather.
  */
 const ashlar = (b: Builder, seed: number) => {
   b.look = SKIN.ashlar * 10 + (seed % 1) * 0.9
 }
+/** Added to a point's height over its ground, so that a face with none given reads as such (ModelLayer.ts `ashlarPaint`). */
+const UP = 10
+
+/** One merlon of the battlements and the slab that caps it, in a frame facing out. */
+function merlon(
+  F: Frame,
+  u: number,
+  v: number,
+  turn: number,
+  wide: number,
+  z: number,
+  W: WallBuild,
+) {
+  const top = z + W.parapet - CAP.high
+  F.obox(u, v, turn, wide, PARAPET_THICK_M, z + SILL_M - 0.05, top, C.wallTufa, null)
+  F.obox(
+    u,
+    v,
+    turn,
+    wide + CAP.out * 2,
+    PARAPET_THICK_M + CAP.out * 2,
+    top,
+    top + CAP.high,
+    C.wallCap,
+  )
+}
 
 /** One run of the curtain, from gatehouse to gatehouse. */
-export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number) {
+export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, has: Along) {
   const n = pts.length
   if (n < 2) return
   const half = W.thick / 2
@@ -113,10 +164,10 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number) {
       const pc = off(k, d1)
       const pd = off(j, d1)
       b.quad(
-        [pa[0], pa[1], z0(j) - g0(j), along[j] + seed, z0(j)],
-        [pb[0], pb[1], z0(k) - g0(k), along[k] + seed, z0(k)],
-        [pc[0], pc[1], z1(k) - g1(k), along[k] + seed, z1(k)],
-        [pd[0], pd[1], z1(j) - g1(j), along[j] + seed, z1(j)],
+        [pa[0], pa[1], z0(j) - g0(j), along[j] + seed, z0(j), UP + z0(j) - g0(j)],
+        [pb[0], pb[1], z0(k) - g0(k), along[k] + seed, z0(k), UP + z0(k) - g0(k)],
+        [pc[0], pc[1], z1(k) - g1(k), along[k] + seed, z1(k), UP + z1(k) - g1(k)],
+        [pd[0], pd[1], z1(j) - g1(j), along[j] + seed, z1(j), UP + z1(j) - g1(j)],
         [g0(j), g0(k), g1(k), g1(j)],
         col,
       )
@@ -125,15 +176,25 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number) {
   const sill = (i: number) => walk(i) + SILL_M
   const outFoot = (i: number) => gOut(i) - FOOT_M
   const inFoot = (i: number) => gIn(i) - FOOT_M
+  const footing = (i: number) => gOut(i) + FOOTING.high
+  const under = (i: number) => walk(i) - STRING.high
+  const [foot, string] = [half + FOOTING.out, half + STRING.out]
   ashlar(b, seed)
-  // The outer face, from below the ground to the parapet's sill.
-  strip(half, outFoot, gOut, half, sill, gOut, C.wallTufa)
+  // The outer face: its footing, the wall over it, and the parapet to its sill.
+  strip(foot, outFoot, gOut, foot, footing, gOut, C.wallTufa)
+  strip(half, footing, gOut, half, under, gOut, C.wallTufa)
+  strip(half, walk, gOut, half, sill, gOut, C.wallTufa)
   // The inner face, up to the walk, and the parapet's back.
   strip(-half, inFoot, gIn, -half, walk, gIn, C.wallTufa)
   strip(half - PARAPET_THICK_M, walk, gOut, half - PARAPET_THICK_M, sill, gOut, C.wallTufa)
   b.look = 0
+  strip(foot, footing, gOut, half, footing, gOut, C.wallTufa)
+  // The string-course at the walk's level.
+  strip(half, under, gOut, string, under, gOut, C.wallShade)
+  strip(string, under, gOut, string, walk, gOut, C.wallCap)
+  strip(string, walk, gOut, half, walk, gOut, C.wallCap)
   // The parapet's sill and the walk.
-  strip(half, sill, gOut, half - PARAPET_THICK_M, sill, gOut, C.wallTufa)
+  strip(half, sill, gOut, half - PARAPET_THICK_M, sill, gOut, C.wallCap)
   strip(half - PARAPET_THICK_M, walk, gOut, -half, walk, gIn, C.wallWalk)
   // The bank's top, from the walk back to the terrain's.
   const bankTop = (i: number) => gIn(i) + 0.15
@@ -141,35 +202,72 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number) {
   const banked = (i: number) => gIn(i) - gOut(i) > BANK_TOP.from
   strip(-half, bankTop, gIn, back + 4, bankTop, gIn, C.bankTop, banked)
   strip(back + 4, bankTop, gIn, back, (i) => gIn(i) - BANK_TOP.dip, gIn, C.bankTop, banked)
-  // The battlements, one every bay along the parapet.
   const L = along[n - 1]
-  const bays = Math.floor(L / W.bay)
-  const start = (L - bays * W.bay) / 2
-  for (let k = 0; k < bays; k++) {
-    const s = start + (k + 0.5) * W.bay
+  /** A frame on the course `s` along the run, facing out, and the heights there. */
+  const spot = (s: number) => {
     let i = 0
     while (i + 2 < n && along[i + 1] < s) i++
     const t = (s - along[i]) / (along[i + 1] - along[i] || 1)
     const lerp = (a: number, c: number) => a + (c - a) * t
     const nx = lerp(normal[i][0], normal[i + 1][0])
     const ny = lerp(normal[i][1], normal[i + 1][1])
-    const cx = lerp(pts[i][0], pts[i + 1][0]) + nx * (half - PARAPET_THICK_M / 2)
-    const cy = lerp(pts[i][1], pts[i + 1][1]) + ny * (half - PARAPET_THICK_M / 2)
-    const g = lerp(gOut(i), gOut(i + 1))
-    const z = lerp(walk(i), walk(i + 1))
-    b.block(
-      cx,
-      cy,
-      Math.atan2(ny, nx),
-      PARAPET_THICK_M,
-      W.merlon,
-      z + SILL_M - 0.05 - g,
-      z + W.parapet - g,
-      'flat',
-      g,
-      C.wallTufa,
-      C.wallTufa,
+    const [x, y] = [lerp(pts[i][0], pts[i + 1][0]), lerp(pts[i][1], pts[i + 1][1])]
+    return {
+      x,
+      y,
+      out: [nx, ny],
+      bearing: Math.atan2(nx, ny),
+      gOut: lerp(gOut(i), gOut(i + 1)),
+      gIn: lerp(gIn(i), gIn(i + 1)),
+      walk: lerp(walk(i), walk(i + 1)),
+    }
+  }
+  // The battlements, one every bay along the parapet; where the engines' openings come,
+  // only until they do.
+  const bays = Math.floor(L / W.bay)
+  const start = (L - bays * W.bay) / 2
+  for (let k = 0; k < bays; k++) {
+    const p = spot(start + (k + 0.5) * W.bay)
+    const F = new Frame(b, p.x, p.y, p.bearing, p.gOut)
+    const givesWay = has.engines.bays.some(
+      (e) => Math.hypot(e.at[0] - p.x, e.at[1] - p.y) < (has.engines.bay + W.merlon) / 2,
     )
+    if (givesWay) b.dates = [ALWAYS[0], has.engines.from - 1, 1, 0]
+    merlon(F, 0, half - PARAPET_THICK_M / 2, 0, W.merlon, p.walk - p.gOut, W)
+    b.dates = ALWAYS
+  }
+  // The agger's buttresses, evenly between one tower or gatehouse and the next.
+  if (has.agger) {
+    const { wide, gap, deep } = W.buttress
+    const stops = [4, L - 4]
+    for (const t of has.towers) {
+      const i = pts.findIndex((p) => Math.hypot(p[0] - t.at[0], p[1] - t.at[1]) < 1)
+      if (i >= 0) stops.push(along[i] - TOWER.wide / 2, along[i] + TOWER.wide / 2)
+    }
+    stops.sort((p, q) => p - q)
+    for (let k = 0; k + 1 < stops.length; k += 2) {
+      const room = stops[k + 1] - stops[k]
+      const count = Math.floor((room - gap * 0.8) / (wide + gap))
+      for (let j = 0; j < count; j++) {
+        const p = spot(stops[k] + (room * (j + 1)) / (count + 1))
+        const F = new Frame(b, p.x, p.y, p.bearing, p.gOut)
+        const top = p.walk - p.gOut - STRING.high
+        const [u, v] = [wide / 2, half + deep]
+        coursedBox(F, -u, u, half - 0.1, v, -FOOT_M, top, seed + k + j * 0.17, C.wallCap)
+        plinth(F, -u, u, half, v)
+      }
+    }
+  }
+  // Stairs up the inner face, where no bank rises to it and the wall runs straight.
+  for (let s = STAIR.every / 2; s < L - 25; s += STAIR.every) {
+    if (s < 25) continue
+    const p = spot(s)
+    const high = p.walk - p.gIn
+    const steps = Math.round(high / STAIR.rise)
+    const long = steps * STAIR.tread
+    const [q, m] = [spot(s - long / 2), spot(s + long / 2)]
+    if (high < 2.5 || q.out[0] * m.out[0] + q.out[1] * m.out[1] < 0.998) continue
+    stair(new Frame(b, p.x, p.y, p.bearing, p.gIn), steps, high, half, seed + s)
   }
   // Its ends, where a gatehouse meets it.
   for (const i of [0, n - 1]) {
@@ -185,7 +283,42 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number) {
   }
 }
 
-/** Stone courses on the sides of a box in a frame (`Frame.box`), its top plain. */
+/** A flight of solid stone against the wall's inner face, climbing along it to the walk. */
+function stair(F: Frame, steps: number, high: number, half: number, seed: number) {
+  const [v0, v1] = [-half - STAIR.wide, -half + 0.02]
+  const u0 = (-steps * STAIR.tread) / 2
+  for (let k = 0; k < steps; k++) {
+    const [a, c] = [u0 + k * STAIR.tread, u0 + (k + 1) * STAIR.tread]
+    const [z0, z1] = [(high * k) / steps, (high * (k + 1)) / steps]
+    F.quad([a, v0, z0], [a, v1, z0], [a, v1, z1], [a, v0, z1], C.wallTufa)
+    F.quad([a, v0, z1], [c, v0, z1], [c, v1, z1], [a, v1, z1], C.wallWalk)
+    ashlar(F.b, seed)
+    F.skinQuad(
+      [a, v0, -FOOT_M, a, F.base - FOOT_M, UP - FOOT_M],
+      [c, v0, -FOOT_M, c, F.base - FOOT_M, UP - FOOT_M],
+      [c, v0, z1, c, F.base + z1, UP + z1],
+      [a, v0, z1, a, F.base + z1, UP + z1],
+      C.wallTufa,
+    )
+    F.b.look = 0
+  }
+  // Its high end.
+  F.quad(
+    [-u0, v0, -FOOT_M],
+    [-u0, v1, -FOOT_M],
+    [-u0, v1, high],
+    [-u0, v0, high],
+    C.wallTufa,
+  )
+}
+
+/** The footing's projecting course round a box that stands out of the wall from v0. */
+function plinth(F: Frame, u0: number, u1: number, v0: number, v1: number) {
+  const o = FOOTING.out
+  coursedBox(F, u0 - o, u1 + o, v0, v1 + o, -FOOT_M, FOOTING.high, 0.7, C.wallTufa)
+}
+
+/** Stone courses on the sides of a box in a frame (`Frame.box`), its top in `top`. */
 function coursedBox(
   F: Frame,
   u0: number,
@@ -195,6 +328,7 @@ function coursedBox(
   z0: number,
   z1: number,
   seed: number,
+  top: THREE.Color = C.wallWalk,
 ) {
   const c: [number, number][] = [
     [u0, v0],
@@ -208,19 +342,25 @@ function coursedBox(
     const [a, d] = [c[i], c[(i + 1) % 4]]
     const len = Math.hypot(d[0] - a[0], d[1] - a[1])
     F.skinQuad(
-      [a[0], a[1], z0, s, F.base + z0],
-      [d[0], d[1], z0, s + len, F.base + z0],
-      [d[0], d[1], z1, s + len, F.base + z1],
-      [a[0], a[1], z1, s, F.base + z1],
+      [a[0], a[1], z0, s, F.base + z0, UP + z0],
+      [d[0], d[1], z0, s + len, F.base + z0, UP + z0],
+      [d[0], d[1], z1, s + len, F.base + z1, UP + z1],
+      [a[0], a[1], z1, s, F.base + z1, UP + z1],
       C.wallTufa,
     )
     s += len
   }
   F.b.look = 0
-  F.quad([u0, v0, z1], [u1, v0, z1], [u1, v1, z1], [u0, v1, z1], C.wallWalk)
+  F.quad([u0, v0, z1], [u1, v0, z1], [u1, v1, z1], [u0, v1, z1], top)
 }
 
-/** Battlements round the top of a box in a frame, standing on `z`. */
+/** A string-course round a box in a frame, its top at z. */
+function stringCourse(F: Frame, u0: number, u1: number, v0: number, v1: number, z: number) {
+  const o = STRING.out
+  F.box(u0 - o, u1 + o, v0 - o, v1 + o, z - STRING.high, z, C.wallCap, C.wallCap, true)
+}
+
+/** Battlements round the top of a box in a frame, standing on `z` behind a parapet. */
 function battlements(
   F: Frame,
   u0: number,
@@ -231,104 +371,280 @@ function battlements(
   W: WallBuild,
 ) {
   const t = PARAPET_THICK_M
-  const edge = (a: [number, number], d: [number, number]) => {
-    const len = Math.hypot(d[0] - a[0], d[1] - a[1])
-    const bays = Math.max(1, Math.round(len / W.bay))
-    const [du, dv] = [(d[0] - a[0]) / len, (d[1] - a[1]) / len]
-    for (let k = 0; k < bays; k++) {
-      const s = ((k + 0.5) * len) / bays
-      const [u, v] = [a[0] + du * s, a[1] + dv * s]
-      // Inset by half the parapet's thickness, towards the middle.
-      const [iu, iv] = [
-        u + (u < (u0 + u1) / 2 ? t / 2 : -t / 2) * Math.abs(dv),
-        v + (v < (v0 + v1) / 2 ? t / 2 : -t / 2) * Math.abs(du),
-      ]
-      F.obox(iu, iv, Math.atan2(du, dv), t, W.merlon, z, z + W.parapet, C.wallTufa)
-    }
+  // The parapet, four walls to the sill.
+  coursedBox(F, u0, u1, v1 - t, v1, z, z + SILL_M, 0.3, C.wallCap)
+  coursedBox(F, u0, u1, v0, v0 + t, z, z + SILL_M, 0.3, C.wallCap)
+  coursedBox(F, u0, u0 + t, v0 + t, v1 - t, z, z + SILL_M, 0.3, C.wallCap)
+  coursedBox(F, u1 - t, u1, v0 + t, v1 - t, z, z + SILL_M, 0.3, C.wallCap)
+  // A merlon at each corner of a side and evenly between.
+  const row = (long: number, put: (s: number, wide: number) => void) => {
+    const wide = Math.min(W.merlon, long / 4)
+    const n = Math.max(1, Math.round((long - wide) / W.bay))
+    for (let k = 0; k <= n; k++) put(wide / 2 + ((long - wide) * k) / n, wide)
   }
-  edge([u0, v0], [u1, v0])
-  edge([u1, v0], [u1, v1])
-  edge([u1, v1], [u0, v1])
-  edge([u0, v1], [u0, v0])
+  for (const v of [v0 + t / 2, v1 - t / 2])
+    row(u1 - u0, (s, wide) => merlon(F, u0 + s, v, 0, wide, z, W))
+  for (const u of [u0 + t / 2, u1 - t / 2])
+    row(v1 - v0, (s, wide) => merlon(F, u, v0 + s, Math.PI / 2, wide, z, W))
+}
+
+/** Narrow slits in a face at v, `z` up. */
+function slits(F: Frame, us: number[], v: number, z: number) {
+  for (const u of us) F.box(u - 0.11, u + 0.11, v - 0.05, v + 0.02, z, z + 1.25, C.wallDark)
+}
+
+/**
+ * The wall over an arch, laid in courses, on the face at `v`: from the arch's curve up
+ * to `top`, over the opening `r` either side of `u`.
+ */
+function overArch(
+  F: Frame,
+  u: number,
+  r: number,
+  v: number,
+  spring: number,
+  top: number,
+  seed: number,
+) {
+  const N = 10
+  ashlar(F.b, seed)
+  for (let k = 0; k < N; k++) {
+    const [p, q] = [k, k + 1].map((j) => {
+      const a = Math.PI * (1 - j / N)
+      return [u + Math.cos(a) * r, spring + Math.sin(a) * r]
+    })
+    const at = (x: number, z: number) => [x, v, z, x + seed * 37, F.base + z, UP + z]
+    F.skinQuad(at(p[0], p[1]), at(q[0], q[1]), at(q[0], top), at(p[0], top), C.wallTufa)
+  }
+  F.b.look = 0
+}
+
+/** An arch's ring of voussoirs, each its own stone, standing a little out of the face at `v`. */
+function voussoirs(
+  F: Frame,
+  u: number,
+  r: number,
+  v: number,
+  spring: number,
+  deep: number,
+  col: THREE.Color[],
+) {
+  const N = 11
+  const [proud, back] = [v + 0.1, v - 0.02]
+  for (let k = 0; k < N; k++) {
+    const [a, c] = [k + 0.04, k + 0.96].map((j) => Math.PI * (1 - j / N))
+    const R = r + deep + (k === (N - 1) / 2 ? 0.14 : 0)
+    const at = (g: number, d: number, w: number) => [
+      u + Math.cos(g) * d,
+      w,
+      spring + Math.sin(g) * d,
+    ]
+    const tone = col[k % col.length]
+    F.quad(at(a, r, proud), at(c, r, proud), at(c, R, proud), at(a, R, proud), tone)
+    F.quad(at(a, R, proud), at(c, R, proud), at(c, R, back), at(a, R, back), tone)
+    F.quad(at(a, r, back), at(c, r, back), at(c, r, proud), at(a, r, proud), tone)
+  }
+}
+
+/** The underside of an arch from v0 to v1. */
+function soffit(F: Frame, u: number, r: number, v0: number, v1: number, spring: number) {
+  const N = 10
+  for (let k = 0; k < N; k++) {
+    const [p, q] = [k, k + 1].map((j) => {
+      const a = Math.PI * (1 - j / N)
+      return [u + Math.cos(a) * r, spring + Math.sin(a) * r]
+    })
+    F.quad(
+      [p[0], v0, p[1]],
+      [q[0], v0, q[1]],
+      [q[0], v1, q[1]],
+      [p[0], v1, p[1]],
+      C.wallShade,
+    )
+  }
 }
 
 /** A tower on the agger: a square of coursed tufa standing out from the outer face. */
 export function tower(b: Builder, t: Tower, W: WallBuild, seed: number) {
   const F = new Frame(b, t.at[0], t.at[1], Math.atan2(t.out[0], t.out[1]), t.ground)
-  const top = t.walk - t.ground + TOWER.over
+  const walkZ = t.walk - t.ground
+  const top = walkZ + TOWER.over
   const [u0, u1] = [-TOWER.wide / 2, TOWER.wide / 2]
   const [v0, v1] = [-W.thick / 2 + 0.2, W.thick / 2 + TOWER.proud]
   coursedBox(F, u0, u1, v0, v1, -FOOT_M, top, seed)
+  plinth(F, u0, u1, W.thick / 2, v1)
+  stringCourse(F, u0, u1, v0, v1, walkZ)
+  stringCourse(F, u0, u1, v0, v1, top)
+  slits(F, [-1.6, 1.6], v1, walkZ + 1.2)
+  slits(F, [0], v1, walkZ * 0.5)
   battlements(F, u0, u1, v0, v1, top, W)
 }
 
 /**
- * A gatehouse: two bastions of coursed tufa either side of an arched passage through
- * the wall, the wall carried over it; behind it the court, its side walls closing in
- * to the inner gate.
+ * A bay of the openings for engines: the wall's upper part, set back a little from its
+ * face, pierced by one arch of hard red tufa over its sill.
+ */
+export function engineBay(b: Builder, t: Tower, E: Engines, W: WallBuild, seed: number) {
+  const F = new Frame(b, t.at[0], t.at[1], Math.atan2(t.out[0], t.out[1]), t.ground)
+  b.dates = [E.from, ALWAYS[1], 1, 0]
+  const walkZ = t.walk - t.ground
+  const [v0, v1] = [W.thick / 2 - 1.9, W.thick / 2 - 0.3]
+  const r = OPENING.wide / 2
+  const sill = walkZ + SILL_M
+  const spring = sill + OPENING.high - r
+  // One level along the row, over its highest arch.
+  const highest = Math.max(...E.bays.map((e) => e.walk)) - t.ground
+  const top = highest + SILL_M + OPENING.high + COURSE_M * 2.5
+  const end = E.bay / 2 + 0.05
+  for (const [u0, u1] of [
+    [-end, -r],
+    [r, end],
+  ])
+    coursedBox(F, u0, u1, v0, v1, walkZ - 0.05, top, seed + u0 * 0.1)
+  coursedBox(F, -r, r, v0, W.thick / 2 - 0.02, walkZ - 0.05, sill, seed, C.wallCap)
+  for (const v of [v0, v1]) overArch(F, 0, r, v, spring, top, seed)
+  soffit(F, 0, r, v0, v1, spring)
+  voussoirs(F, 0, r, v1, spring, 0.62, C.wallArch)
+  F.quad([-r, v0, top], [r, v0, top], [r, v1, top], [-r, v1, top], C.wallWalk)
+  F.box(
+    -end,
+    end,
+    v0 - CAP.out,
+    v1 + STRING.out,
+    top,
+    top + STRING.high,
+    C.wallCap,
+    C.wallCap,
+    true,
+  )
+  b.dates = ALWAYS
+}
+
+/** A gate's leaf, standing open: boards or bronze plates `wide` across, with its bands. */
+function leaf(
+  F: Frame,
+  u: number,
+  v: number,
+  turn: number,
+  wide: number,
+  high: number,
+  bronze: boolean,
+) {
+  const L = F.sub(u, v, turn)
+  const [face, band] = bronze ? [PART.bronze, PART.shield] : [PART.timber, PART.door]
+  L.box(-0.07, 0.07, -wide, 0, 0.05, high, face)
+  for (const z of [0.35, high * 0.5, high - 0.45])
+    L.box(-0.11, 0.11, -wide + 0.05, -0.05, z, z + (bronze ? 0.24 : 0.14), band)
+}
+
+/**
+ * A gatehouse: two bastions of coursed tufa either side of its arched passages through
+ * the wall, the wall carried over them; behind it the court, its side walls closing in
+ * to the inner gate, with as many openings.
  */
 export function gatehouse(b: Builder, g: Gate, W: WallBuild, seed: number) {
   const F = new Frame(b, g.at[0], g.at[1], Math.atan2(g.out[0], g.out[1]), g.ground)
-  const walkZ = Math.max(6, g.walk - g.ground)
+  const G = W.gate
+  const walkZ = Math.max(6.5, g.walk - g.ground)
   const top = walkZ + TOWER.over + 0.6
-  const p = GATE.passage / 2
+  const r = G.passage / 2
   const half = W.thick / 2
+  const mid = g.half - G.bastion
+  const pitch = G.passage + G.pier
+  const doors = Array.from(
+    { length: g.openings },
+    (_, k) => (k - (g.openings - 1) / 2) * pitch,
+  )
+  const [vB, vF] = [-half - 1, half + G.proud]
   // The bastions.
   for (const s of [-1, 1]) {
-    const [u0, u1] = s < 0 ? [-p - GATE.bastion, -p] : [p, p + GATE.bastion]
-    coursedBox(F, u0, u1, -half - 1, half + GATE.proud, -FOOT_M, top, seed + s)
-    battlements(F, u0, u1, -half - 1, half + GATE.proud, top, W)
+    const [u0, u1] = s < 0 ? [-g.half, -mid] : [mid, g.half]
+    coursedBox(F, u0, u1, vB, vF, -FOOT_M, top, seed + s)
+    // The footing, but not into the way through.
+    const [p0, p1] = s < 0 ? [u0, u1 - FOOTING.out] : [u0 + FOOTING.out, u1]
+    plinth(F, p0, p1, half, vF)
+    stringCourse(F, u0, u1, vB, vF, walkZ)
+    stringCourse(F, u0, u1, vB, vF, top)
+    const c = (u0 + u1) / 2
+    slits(F, [c - 1.5, c + 1.5], vF, walkZ + 1.4)
+    slits(F, [c], vF, walkZ * 0.48)
+    battlements(F, u0, u1, vB, vF, top, W)
   }
-  // The passage's arch, the wall's courses over it up to the parapet's sill.
-  const spring = Math.min(3.8, walkZ - 2.6)
-  const crown = spring + p
-  F.arch(
-    -p,
-    p,
-    -half - 1,
-    W.thick + 1,
-    spring,
-    crown,
-    walkZ + SILL_M,
-    C.wallTufa,
-    C.wallShade,
+  // The passages' arches, the wall's courses over them, and the piers between.
+  const spring = Math.min(3.7, walkZ - 2.9)
+  const over = walkZ + 1.3
+  for (const u of doors) {
+    for (const v of [vB, half]) overArch(F, u, r, v, spring, over, seed)
+    soffit(F, u, r, vB, half, spring)
+    voussoirs(F, u, r, half, spring, 0.72, C.wallVoussoir)
+    for (const s of [-1, 1]) {
+      leaf(F, u + s * (r - 0.1), vB, s * 0.12, r - 0.1, spring - 0.1, g.bronze)
+      // The impost the arch springs from.
+      const w = u + s * r
+      F.box(w - 0.12, w + 0.12, half - 0.6, half + 0.14, spring - 0.3, spring, C.wallCap)
+    }
+  }
+  for (let k = 0; k + 1 < doors.length; k++)
+    coursedBox(F, doors[k] + r, doors[k + 1] - r, vB, half, -FOOT_M, over, seed + k * 0.3)
+  F.quad(
+    [-mid, vB, over],
+    [mid, vB, over],
+    [mid, half, over],
+    [-mid, half, over],
+    C.wallWalk,
   )
-  F.box(-p, p, -half - 1, half, walkZ, walkZ + SILL_M, C.wallTufa, C.wallWalk)
-  F.box(-p, p, half - 0.1, half + 0.5, walkZ + SILL_M, walkZ + W.parapet, C.wallTufa)
+  F.box(
+    -mid,
+    mid,
+    half - 0.1,
+    half + STRING.out,
+    over - STRING.high,
+    over,
+    C.wallCap,
+    C.wallCap,
+    true,
+  )
+  for (const v of [vB, half - PARAPET_THICK_M])
+    coursedBox(F, -mid, mid, v, v + PARAPET_THICK_M, over, over + SILL_M, 0.3, C.wallCap)
+  const crenels = Math.max(1, Math.round((mid * 2) / W.bay))
+  for (let k = 0; k < crenels; k++) {
+    const u = -mid + (mid * 2 * (k + 0.5)) / crenels
+    merlon(F, u, half - PARAPET_THICK_M / 2, 0, W.merlon, over, W)
+  }
   // The court: its side walls from the curtain's inner face, closing in to the inner
   // gate, a little lower than the walk.
-  const courtH = walkZ - 1
-  const [vA, vB] = [-half - 1, -half - 1 - GATE.court]
+  const courtH = Math.min(walkZ - 1.5, 6.5)
+  const [vA, vC] = [vB, vB - G.court]
   for (const s of [-1, 1]) {
-    const [ua, ub] = [s * (p + GATE.bastion - 0.6), s * (GATE.courtIn / 2 + 0.9)]
-    const [um, vm] = [(ua + ub) / 2, (vA + vB) / 2]
-    const len = Math.hypot(ub - ua, vB - vA)
-    F.obox(
-      um,
-      vm,
-      Math.atan2(ub - ua, vB - vA),
-      1.2,
-      len,
-      -FOOT_M,
-      courtH,
-      C.wallTufa,
-      C.wallWalk,
-    )
+    const [ua, ub] = [s * (g.half - 0.6), s * (mid + 0.9)]
+    const turn = Math.atan2(ub - ua, vC - vA)
+    const len = Math.hypot(ub - ua, vC - vA)
+    const S = F.sub((ua + ub) / 2, (vA + vC) / 2, turn)
+    coursedBox(S, -0.6, 0.6, -len / 2, len / 2, -FOOT_M, courtH, seed + s * 0.2, C.wallCap)
   }
-  // The inner gate: an arch between two short piers at the court's inner end.
-  const q = GATE.courtIn / 2
-  F.box(-q - 1.6, -q, vB - 1.4, vB, -FOOT_M, courtH, C.wallTufa, C.wallWalk)
-  F.box(q, q + 1.6, vB - 1.4, vB, -FOOT_M, courtH, C.wallTufa, C.wallWalk)
-  F.arch(
-    -q,
-    q,
-    vB - 1.4,
-    1.4,
-    Math.min(3, courtH - 2.2),
-    Math.min(3, courtH - 2.2) + q,
+  // The inner gate: arches between short piers at the court's inner end.
+  const [w0, w1] = [vC, vC + 1.5]
+  const inner = Math.min(3.1, courtH - 2.7)
+  for (const s of [-1, 1]) {
+    const [u0, u1] = s < 0 ? [-mid - 1.7, -mid] : [mid, mid + 1.7]
+    coursedBox(F, u0, u1, w0, w1, -FOOT_M, courtH, seed + s * 0.4, C.wallCap)
+  }
+  for (let k = 0; k + 1 < doors.length; k++)
+    coursedBox(F, doors[k] + r, doors[k + 1] - r, w0, w1, -FOOT_M, courtH, seed + k * 0.7)
+  for (const u of doors) {
+    for (const v of [w0, w1]) overArch(F, u, r, v, inner, courtH, seed)
+    soffit(F, u, r, w0, w1, inner)
+    voussoirs(F, u, r, w1, inner, 0.6, C.wallVoussoir)
+  }
+  F.box(
+    -mid - 1.7 - CAP.out,
+    mid + 1.7 + CAP.out,
+    w0 - CAP.out,
+    w1 + CAP.out,
     courtH,
-    C.wallTufa,
-    C.wallShade,
+    courtH + CAP.high,
+    C.wallCap,
+    C.wallCap,
+    true,
   )
-  F.box(-q, q, vB - 1.4, vB, courtH, courtH + 0.01, C.wallTufa, C.wallWalk)
 }
