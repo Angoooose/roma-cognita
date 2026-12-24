@@ -10,8 +10,8 @@
  *
  * Its deck is the design's too, not the ground's: over each arch it clears the arch's
  * crown, it is level or rises gently between them, and past the outermost arches it
- * comes down at BRIDGE_GRADE to the height of its banks — the same at both ends — on
- * ramps of made ground, then runs on level a few metres as its approach. The ground is
+ * comes down at BRIDGE_GRADE to the height of the bank at each end, on ramps of made
+ * ground, then runs on level a few metres as its approach, past the river's strand. The ground is
  * fitted to the approaches (model.ts), not the deck to the ground.
  */
 import polygonClipping from 'polygon-clipping'
@@ -50,7 +50,9 @@ export interface BridgeSite {
 export const BRIDGE = { spring: 0.3, cover: 1.6 }
 /** How steeply a deck comes down to its banks past its outermost arches, and how far it runs on level. */
 const BRIDGE_GRADE = 0.22
-const APPROACH_M = 6
+const APPROACH_M = 2
+/** How far from the water an approach on a natural bank ends at least, past where the bank rises to its full height, metres. */
+const PAST_STRAND_M = 18
 /** How long the curve at a ramp's foot is, metres. */
 const FOOT_M = 8
 /** A timber bridge's deck over the water, metres. */
@@ -186,10 +188,15 @@ export function fitRiver(
 /**
  * A bridge's deck from its design, metres over the water: its height every metre
  * along it, in the order its design gives its arches (the engine's u, from -; at
- * index i, u = from + i), and where its ramps come down to its banks. `bank` is the
- * height of its banks over the water, the same at both ends.
+ * index i, u = from + i), and where its ramps come down to its banks. `banks` are the
+ * heights of its banks over the water, at its - and + ends; `walled` whether each is an
+ * embankment, high to the water's edge.
  */
-export function deckProfile(design: unknown, bank: number) {
+export function deckProfile(
+  design: unknown,
+  banks: [number, number],
+  walled: [boolean, boolean] = [false, false],
+) {
   const d = design as BridgeDesign
   const [, l] = d.size
   const T = total(d)
@@ -241,15 +248,15 @@ export function deckProfile(design: unknown, bank: number) {
   const [first, last] = [tops[0], tops[n - 1]]
   // Where each ramp reaches its banks.
   const feet = [
-    first.x - Math.max(0, first.z - bank) / BRIDGE_GRADE,
-    last.x + Math.max(0, last.z - bank) / BRIDGE_GRADE,
+    first.x - Math.max(0, first.z - banks[0]) / BRIDGE_GRADE,
+    last.x + Math.max(0, last.z - banks[1]) / BRIDGE_GRADE,
   ]
-  const foot = (x: number, top: { x: number; L: number }) => ({
+  const foot = (x: number, top: { x: number; L: number }, bank: number) => ({
     x,
     z: bank,
     L: Math.min(FOOT_M, 2 * Math.max(0, Math.abs(top.x - x) - top.L / 2)),
   })
-  const verts = [foot(feet[0], first), ...tops, foot(feet[1], last)]
+  const verts = [foot(feet[0], first, banks[0]), ...tops, foot(feet[1], last, banks[1])]
   // The line through them, level beyond its feet, and each vertex's curve.
   const grade = (k: number) =>
     k < 0 || k >= verts.length - 1
@@ -272,10 +279,11 @@ export function deckProfile(design: unknown, bank: number) {
   }
   // Its parapets run the length of its ramps, never short of its abutments.
   const ramps: [number, number] = [Math.min(-l / 2, feet[0]), Math.max(l / 2, feet[1])]
-  const from = Math.floor(ramps[0] - APPROACH_M)
-  const to = Math.ceil(ramps[1] + APPROACH_M)
+  const past = walled.map((w) => (w ? 0 : T / 2 + PAST_STRAND_M))
+  const from = Math.floor(Math.min(ramps[0] - APPROACH_M, -past[0]))
+  const to = Math.ceil(Math.max(ramps[1] + APPROACH_M, past[1]))
   const z = Array.from({ length: to - from + 1 }, (_, i) =>
-    Math.max(bank, deckAt(from + i)),
+    Math.max(Math.min(...banks), deckAt(from + i)),
   )
   // Each arch's springing over the water, under the deck at its crown.
   const springs = crowns.map(([cu], i) =>
@@ -291,20 +299,29 @@ function area(r: Pt[]) {
 }
 
 /** How far a bridge's end may lie from the road it met for a way to be worn between them, metres. */
-const LANDING = { from: 12, to: 120 }
+const LANDING = { from: 12, to: 180 }
 
 /**
- * The ways worn from a bridge's end on open ground to the road nearest it, where none
- * reaches it: the Pons Cestius' on the right bank. That a bridge was reached from a
- * road is certain; no source gives the line, so it is the shortest, and is drawn as
- * worn ground, as between the bridges on the island, not as a road. `shut` is where
- * none is wanted: the island, the walled city, the river.
+ * The ways from a bridge's end to the street or road nearest it, where none reaches it.
+ * That a bridge was reached from a road is certain; no source gives the line, so it is
+ * the easiest over the ground (`route`), and is drawn as a track of trodden earth, its
+ * line a guess. `shut` is where none is wanted: the island, the river; `covered` is where
+ * a street cannot be joined, a building standing over it.
  */
 export function landings(
   bridges: { end: Pt }[],
   roads: Pt[][],
   shut: (p: Pt) => boolean,
+  covered: (p: Pt) => boolean,
+  route: (a: Pt, b: Pt) => Pt[],
 ): Pt[][] {
+  // A street over the river is no way on from this bank.
+  const across = (a: Pt, b: Pt) => {
+    const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4)
+    return Array.from({ length: n }, (_, i) => (i + 1) / n).some((t) =>
+      shut([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]),
+    )
+  }
   return bridges.flatMap(({ end }) => {
     if (shut(end)) return []
     let best: { p: Pt; d: number } | undefined
@@ -314,22 +331,52 @@ export function landings(
         const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
         const t = ((end[0] - a[0]) * dx + (end[1] - a[1]) * dy) / (dx * dx + dy * dy || 1)
         const s = Math.max(0, Math.min(1, t))
-        const p: Pt = [a[0] + dx * s, a[1] + dy * s]
-        const d = Math.hypot(p[0] - end[0], p[1] - end[1])
-        if (!best || d < best.d) best = { p, d }
+        // The nearest point of this stretch, and points along it if that is built over.
+        const steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 4))
+        for (const t of [s, ...Array.from({ length: steps + 1 }, (_, i) => i / steps)]) {
+          const p: Pt = [a[0] + dx * t, a[1] + dy * t]
+          const d = Math.hypot(p[0] - end[0], p[1] - end[1])
+          if ((best && d >= best.d) || d > LANDING.to || covered(p) || across(end, p))
+            continue
+          best = { p, d }
+        }
       }
-    return best && best.d > LANDING.from && best.d < LANDING.to ? [[end, best.p]] : []
+    return best && best.d > LANDING.from && best.d < LANDING.to ? [route(end, best.p)] : []
   })
 }
 
-/** Both ends of a bridge's approaches, plane metres. */
-export function endsOf(site: BridgeSite, design: unknown): { end: Pt }[] {
-  const deck = deckProfile(design, 5)
-  const half = Math.max(-deck.from, deck.from + deck.z.length - 1)
-  return [-1, 1].map((s) => ({
-    end: [
-      site.centre[0] + site.axis[0] * half * s,
-      site.centre[1] + site.axis[1] * half * s,
-    ],
-  }))
+/** The ground a little way in from the water at a bridge's `s` end, along its axis: `height`'s mean there. */
+export function bankOf(site: BridgeSite, s: number, height: (p: Pt) => number) {
+  const past = [20, 28, 36].map((d) =>
+    height([
+      site.centre[0] + site.axis[0] * s * (site.water / 2 + d),
+      site.centre[1] + site.axis[1] * s * (site.water / 2 + d),
+    ]),
+  )
+  return past.reduce((a, z) => a + z, 0) / past.length
+}
+
+/** How far inside the end of a bridge's approach the way to it ends, metres. */
+const LAPPED_M = 3
+
+/**
+ * Each end of a bridge's approaches, where the streets meet it, and the ground its ramp
+ * to there covers, plane metres. `bank` is the height of its bank over the water.
+ */
+export function endsOf(site: BridgeSite, design: unknown, bank: (s: number) => number) {
+  const [w] = (design as BridgeDesign).size
+  // The deck's u runs against the axis.
+  const deck = deckProfile(design, [bank(1), bank(-1)])
+  const on = (u: number, v: number): Pt => [
+    site.centre[0] - site.axis[0] * u - site.axis[1] * v,
+    site.centre[1] - site.axis[1] * u + site.axis[0] * v,
+  ]
+  return [deck.from, deck.from + deck.z.length - 1].map((u) => {
+    const [a, b] = [(Math.sign(u) * site.water) / 2, u]
+    const ramp = [on(a, -w / 2), on(b, -w / 2), on(b, w / 2), on(a, w / 2)]
+    return {
+      end: on(u - Math.sign(u) * LAPPED_M, 0),
+      ramp: [...ramp, ramp[0]],
+    }
+  })
 }

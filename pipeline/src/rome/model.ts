@@ -49,7 +49,7 @@ import { type Course, STEP_M } from './servian.ts'
 import { type Fields, fieldTrees, type RecordedGround, TREE } from './fields.ts'
 import { FORUM_PAVING_PIECES, levelOf } from './ground.ts'
 import { ISLAND, islandAt, islandRing } from './island.ts'
-import { type BridgeSite, deckProfile } from './bridges.ts'
+import { bankOf, type BridgeSite, deckProfile } from './bridges.ts'
 import { type FarmKind, farmKind, layFarm, rangeCorners } from './farms.ts'
 import { tombOf } from './tombs.ts'
 
@@ -67,7 +67,7 @@ export interface ModelInput {
   riverRings: Pt[][]
   /** The bridges placed over the river, which is fitted to them (bridges.ts). */
   bridges: BridgeSite[]
-  /** The worn ways from a bridge's end to the road it met (bridges.ts `landings`). */
+  /** The ways from a bridge's end to the street it met (bridges.ts `landings`). */
   landings: Pt[][]
   /** Signed distance to the river, metres, clamped (plate.ts). */
   water: Float32Array
@@ -1051,7 +1051,7 @@ const ISLE_BANK_FROM_M = 4
  * How far the river stands under the water the surface model records, metres: the
  * ancient river lay lower, and the quays' levels over it (designs/south.ts) are met here.
  */
-const RIVER_LOW_M = 3
+export const RIVER_LOW_M = 3
 /**
  * The river's strand, metres from its shore: level with the water to the first, and up
  * to the ground behind by the second. The terrain's cells are about 7 m, and a bank
@@ -1064,9 +1064,10 @@ const STRAND_M = [5, 14] as const
 const BANK_STEEP = 0.9
 /**
  * The made ground under a bridge's ramps and approaches, metres: its shoulder either
- * side of the deck, how far it eases back into the land, and how far under the paving.
+ * side of the deck, how far it eases back into the land, how far under the paving, and
+ * between which heights over the land it gives way to the ramp's own walls.
  */
-const MADE_GROUND = { shoulder: 2, ease: 10, under: 0.3 }
+const MADE_GROUND = { shoulder: 2, ease: 10, under: 0.3, walled: [0.8, 2] as const }
 /**
  * The farms out in the fields: one is looked for in each square of a grid `spacing` across,
  * and found in the share `near` the wall falling to `far` at `reach`, so about 10 a square
@@ -1357,25 +1358,28 @@ export function bakeModel(m: ModelInput) {
     }
     const kind = own[0]?.kind ?? p.kind
     // A bridge at its sourced size, over the middle of the water it crosses, the river
-    // fitted to it (bridges.ts); its deck from its design, its banks the same height at
-    // both ends: on the Tiber Island its level top, elsewhere the mean of the ground
-    // past its abutments, to which the ground is fitted (below). Its footprint runs the
-    // length of its ramps and approaches, so they keep the houses off.
+    // fitted to it (bridges.ts); its deck from its design, coming down to each bank: on
+    // the Tiber Island its level top, elsewhere the ground a little way in. Its footprint
+    // runs the length of its ramps and approaches, so they keep the houses off.
     let deck: ReturnType<typeof deckProfile> | null = null
     let reach: Pt = size
     const site = kind === 'bridge' ? m.bridges.find((b) => b.id === id) : undefined
     if (site) {
       centre[0] = site.centre[0]
       centre[1] = site.centre[1]
-      const ends = [-1, 1].map((s): Pt => [
-        centre[0] + (axis[0] * s * (size[1] + 12)) / 2,
-        centre[1] + (axis[1] * s * (size[1] + 12)) / 2,
-      ])
-      const onIsle = ends.some((e) => shoreAt >= 0 && inRing(e, m.riverRings[shoreAt]))
-      const bank = onIsle
-        ? isleTop
-        : ends.reduce((s, e) => s + at(e[0], e[1]), 0) / ends.length
-      deck = deckProfile(d, Math.max(bank - waterLevel, 1))
+      // Its - and + ends as the engine's u runs, against the model's axis.
+      const inland = (s: number, d: number): Pt => [
+        centre[0] - axis[0] * s * (site.water / 2 + d),
+        centre[1] - axis[1] * s * (site.water / 2 + d),
+      ]
+      const walled = [-1, 1].map(
+        (s) => shoreAt >= 0 && inRing(inland(s, 12), m.riverRings[shoreAt]),
+      ) as [boolean, boolean]
+      const banks = [-1, 1].map((s, i) => {
+        const bank = walled[i] ? isleTop : bankOf(site, -s, (p) => at(p[0], p[1]))
+        return Math.max(bank - waterLevel, 1)
+      }) as [number, number]
+      deck = deckProfile(d, banks, walled)
       const half = Math.max(-deck.from, deck.from + deck.z.length - 1)
       reach = [size[0] + 2 * MADE_GROUND.shoulder, 2 * half]
     }
@@ -2036,7 +2040,8 @@ export function bakeModel(m: ModelInput) {
   // The made ground under each bridge's ramps and approaches (bridges.ts): laid just
   // under its deck across its width and a shoulder, and eased back into the land round
   // it, so the ground meets the bridge rather than the bridge the ground. It rises from
-  // the river's strand, as its banks do, against the abutment's walls; and it is not on
+  // the river's strand, as its banks do; where the deck stands high over the land, it is
+  // the abutment's walls that show and not a mound against them; and it is not on
   // the Tiber Island, whose embankment lays its own top.
   for (const mo of monuments) {
     const deck = mo.extra?.deck as { from: number; z: number[] } | undefined
@@ -2070,8 +2075,11 @@ export function bakeModel(m: ModelInput) {
           (1 - smoothstep(half, half + E, v)) *
           (1 - smoothstep(0, E, Math.max(u0 - u, u - u1, 0))) *
           smoothstep(...STRAND_M, m.water[k])
-        const line = zAt(u) - MADE_GROUND.under
-        ground[k] += (line - ground[k]) * w
+        // Up to the paving where the approach ends, and on past it.
+        const inside = Math.min(u - u0, u1 - u)
+        const line = zAt(u) - MADE_GROUND.under * smoothstep(0, 8, inside)
+        const lift = line - ground[k]
+        ground[k] += lift * (1 - smoothstep(...MADE_GROUND.walled, lift)) * w
       }
   }
 
@@ -2518,7 +2526,11 @@ export function bakeModel(m: ModelInput) {
     if (monumentGrid.nearest(p).d < FABRIC.monumentClear || insideMonument(p)) return false
     if (isOpen(p)) return false
     if (onWall(p)) return false
-    if (m.landings.some((l) => segDist(p, l[0], l[1]) < FABRIC.streetClear * 2))
+    if (
+      m.landings.some((l) =>
+        l.slice(1).some((q, i) => segDist(p, l[i], q) < FABRIC.streetClear * 2),
+      )
+    )
       return false
     if (slopeAt(p[0], p[1]) > FABRIC.maxSlope) return false
     // Nothing is built in a grove or garden that stood through the window.

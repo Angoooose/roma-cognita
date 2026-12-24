@@ -3272,7 +3272,7 @@ const HERMS = { every: 3.2, post: 0.42, h: 1.15, head: 0.17, kerb: 0.22, rail: 0
  * cross-beams follow the one Roman timber bridge described by its builder (Caesar,
  * Gallic War 4.17: piles a foot and a half thick in pairs two feet apart, sloping with
  * and against the stream, beams two feet thick between them); its footings' and rails'
- * sizes are guesses.
+ * sizes, how far its planks run onto the bank (`landing`) and its ramps' kerbs are guesses.
  */
 const TIMBER = {
   pile: 0.44,
@@ -3282,14 +3282,30 @@ const TIMBER = {
   string: 0.34,
   plank: 0.14,
   rail: 1.05,
+  landing: 1.5,
+  kerb: 0.35,
+  kerbWide: 0.4,
   footing: { wide: 2.6, over: 1.1, point: 2 },
+}
+
+/**
+ * How a bridge's approach ends, metres: its surface runs on this far past its end, down
+ * this far into the ground. Seen from far off the ground is laid 1 m low (`under`,
+ * shading.ts), so it goes deeper than that; it is short, or it would show as a flap.
+ */
+const TOE = { run: 1.6, down: 1.2 }
+
+/** The end of an approach (`TOE`) from `u` out, `s` its way, `h` its half-width. */
+function toe(S: Frame, u: number, s: number, h: number, z: number, c: THREE.Color) {
+  const [q, y] = [u + s * TOE.run, z - TOE.down]
+  S.quad([u, -h, z], [q, -h, y], [q, h, y], [u, h, z], c)
 }
 
 /**
  * The timber bridge: trestles on low footings of masonry in the stream, each two pairs
  * of piles leaning in to a cross-beam, a tie and braces between them; long beams from
  * trestle to trestle, propped near their ends; a deck of planks; and a post and rail
- * either side. On its banks its deck runs onto made ground held by masonry.
+ * either side. On its banks its planks give onto a ramp of earth held by masonry.
  */
 function timberBridge(
   S: Frame,
@@ -3299,7 +3315,6 @@ function timberBridge(
   T: number,
   deck: (u: number) => number,
   [uA, uB]: Pt,
-  [rA, rB]: Pt,
 ) {
   const [wood, pale, stone] = [PART.timber, PART.wood, C.tufa]
   const K = TIMBER
@@ -3308,9 +3323,10 @@ function timberBridge(
   // The planks across it, a pace of them in one tone and the next in another, so they
   // read; and its edges.
   const worn = [pale.clone().lerp(C.paving, 0.18), pale.clone().lerp(wood, 0.25)]
-  const count = Math.round(uB - uA)
+  const [pA, pB] = [-T / 2 - K.landing, T / 2 + K.landing]
+  const count = Math.round(pB - pA)
   for (let k = 0; k < count; k++) {
-    const [a, b] = [uA + ((uB - uA) * k) / count, uA + ((uB - uA) * (k + 1)) / count]
+    const [a, b] = [pA + ((pB - pA) * k) / count, pA + ((pB - pA) * (k + 1)) / count]
     const [za, zb] = [deck(a), deck(b)]
     S.quad([a, -h, za], [b, -h, zb], [b, h, zb], [a, h, za], worn[k % 2])
     for (const v of [-h, h])
@@ -3323,7 +3339,8 @@ function timberBridge(
       wood,
     )
   }
-  // The made ground's walls past its ends, down into the banks.
+  // The ramps past its ends: earth between walls that run down into the banks and stand
+  // a kerb's height over it.
   for (const [a, b] of [
     [uA, -T / 2],
     [T / 2, uB],
@@ -3332,8 +3349,19 @@ function timberBridge(
     for (let k = 0; k < m; k++) {
       const [p, q] = [a + ((b - a) * k) / m, a + ((b - a) * (k + 1)) / m]
       const [zp, zq] = [deck(p) - K.plank, deck(q) - K.plank]
-      for (const v of [-h + 0.15, h - 0.15])
-        S.quad([p, v, wl - 4], [q, v, wl - 4], [q, v, zq], [p, v, zp], stone)
+      S.quad([p, -h, zp], [q, -h, zq], [q, h, zq], [p, h, zp], C.bankTop)
+      // No kerb under the planks, nor on the level where the way comes in.
+      const kerb = (u: number) =>
+        u < pA || u > pB
+          ? K.kerb * Math.min(1, Math.max(0, deck(u) - deck(u < 0 ? uA : uB)))
+          : 0
+      const [tp, tq] = [zp + kerb(p), zq + kerb(q)]
+      for (const s of [-1, 1]) {
+        const [v, i] = [s * h, s * (h - K.kerbWide)]
+        S.quad([p, v, wl - 4], [q, v, wl - 4], [q, v, tq], [p, v, tp], stone)
+        S.quad([p, i, zp], [q, i, zq], [q, i, tq], [p, i, tp], stone)
+        S.quad([p, v, tp], [q, v, tq], [q, i, tq], [p, i, tp], stone)
+      }
     }
     for (const u of [a, b])
       S.quad(
@@ -3344,6 +3372,8 @@ function timberBridge(
         stone,
       )
   }
+  toe(S, uA, -1, h, deck(uA) - K.plank, C.bankTop)
+  toe(S, uB, 1, h, deck(uB) - K.plank, C.bankTop)
   const at = (j: number) => -T / 2 + (T * j) / n
   // Under the planks the long beams, under those the cross-beam.
   const strung = (u: number) => deck(u) - K.plank - K.string / 2
@@ -3416,6 +3446,7 @@ function timberBridge(
             pale,
           )
   }
+  const [rA, rB] = [pA, pB]
   const posts = Math.round((rB - rA) / 2.75)
   for (const v of [-h + 0.12, h - 0.12])
     for (let k = 0; k <= posts; k++) {
@@ -3463,7 +3494,7 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
     const t = Math.min(1, Math.max(0, Math.min(u - rA, rB - u) / PARAPET_FOOT.over))
     return PARAPET_FOOT.h + (BRIDGE.parapet - PARAPET_FOOT.h) * t
   }
-  if (d.timber) return timberBridge(S, d, w, wl, T, deck, [uA, uB], [rA, rB])
+  if (d.timber) return timberBridge(S, d, w, wl, T, deck, [uA, uB])
   // Its walls run down into the made ground under its ramps and approaches, and by the
   // river, where that falls to the strand, to under the water.
   const under = (u: number) =>
@@ -3521,6 +3552,8 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
       S.quad([a, v, m0a], [b, v, m0b], [b, nv, s0b], [a, nv, s0a], trim)
     }
   }
+  toe(S, uA, -1, w / 2, deck(uA), deckCol)
+  toe(S, uB, 1, w / 2, deck(uB), deckCol)
   // The deck's ends, closed down into the ground, and its parapets' ends.
   for (const u of [uA, uB]) {
     const z = deck(u)

@@ -191,6 +191,45 @@ export const RIDGES: Ridge[] = [
     source: 'Inferred, as above',
   },
   {
+    what: 'the left bank at the head of the Pons Fabricius, from the Forum Holitorium: the terrain stands 20–24 m, the modern embankment road',
+    line: [
+      [12.4792, 41.8911],
+      [12.47855, 41.8917],
+      [12.478, 41.8923],
+    ],
+    level: 15.3,
+    flat: 30,
+    rise: 0.4,
+    source:
+      'Inferred from the ground at its two ends: the Forum Holitorium beside it (above), and the Tiber Island, which the bridge joins to it',
+  },
+  {
+    what: 'the right bank of the Tiber across from the Forum Boarium: the terrain stands 20–24 m, modern buildings and the embankment road',
+    line: [
+      [12.4752, 41.8903],
+      [12.4768, 41.8891],
+      [12.4779, 41.8878],
+      [12.4781, 41.8866],
+    ],
+    level: 12,
+    flat: 110,
+    rise: 0.2,
+    source:
+      'Inferred between the Forum Boarium across the river (above) and the plain behind (below)',
+  },
+  {
+    what: 'the plain of Trastevere: the terrain stands 18–22 m, modern buildings',
+    line: [
+      [12.4768, 41.8891],
+      [12.4722, 41.885],
+    ],
+    level: 12,
+    flat: 140,
+    rise: 0.2,
+    source:
+      'SITAR 27552, a Roman building cored at its south-west end: its wall stood from about 8.8 m above the sea, on foundations below that, under some 7 m of later ground. Kept at the 12 m of the Forum Boarium, since the river is drawn at 10.3',
+  },
+  {
     what: 'the saddle between the Capitol and the Quirinal, along the Servian Wall by the Porta Fontinalis, before Trajan cut it away: the terrain there stands 33–36 m, the smoothed Vittoriano and the Capitol’s modern north slope',
     line: [
       [12.48415, 41.89412],
@@ -313,9 +352,10 @@ export function ancientGround(grid: Grid, terrain: Float32Array) {
 /**
  * The ridges (`RIDGES`) capped on `terrain` once its valleys are corrected: the change
  * at every texel of `grid`, metres (never above nothing), and what each found. Its
- * level is published, so it is not held to `CHANGE_M`.
+ * level is published, so it is not held to `CHANGE_M`. One on a bank of the river
+ * (`water`, metres to its edge, less than nothing in it) says nothing of the other.
  */
-export function capRidges(grid: Grid, terrain: Float32Array) {
+export function capRidges(grid: Grid, terrain: Float32Array, water: Float32Array) {
   const { width: W, height: H, texel: T } = grid
   const change = new Float32Array(W * H)
   const found: { what: string; level: number; floor: number; change: number }[] = []
@@ -338,6 +378,15 @@ export function capRidges(grid: Grid, terrain: Float32Array) {
     const [r0, r1] = [Math.max(...ys) + reach, Math.min(...ys) - reach].map((y) =>
       Math.round((grid.y1 - y) / T),
     )
+    const across = (p: Pt, q: Pt) => {
+      const steps = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / (4 * T))
+      for (let s = 1; s < steps; s++) {
+        const c = Math.floor((p[0] + ((q[0] - p[0]) * s) / steps - grid.x0) / T)
+        const r = Math.floor((grid.y1 - p[1] - ((q[1] - p[1]) * s) / steps) / T)
+        if (c >= 0 && r >= 0 && c < W && r < H && water[r * W + c] < 0) return true
+      }
+      return false
+    }
     let deepest = 0
     let floor = -Infinity
     for (let r = Math.max(0, r0); r <= Math.min(H - 1, r1); r++)
@@ -346,13 +395,19 @@ export function capRidges(grid: Grid, terrain: Float32Array) {
         const p: Pt = [grid.x0 + (c + 0.5) * T, grid.y1 - (r + 0.5) * T]
         // The nearest point of the line, and how far along it that is.
         let [d, along] = [Infinity, 0]
+        let foot = p
         for (let n = 0; n + 1 < pts.length; n++) {
           const [dd, t] = segNear(p, pts[n], pts[n + 1])
-          if (dd < d) [d, along] = [dd, at[n] + t * (at[n + 1] - at[n])]
+          if (dd >= d) continue
+          ;[d, along] = [dd, at[n] + t * (at[n + 1] - at[n])]
+          foot = [
+            pts[n][0] + t * (pts[n + 1][0] - pts[n][0]),
+            pts[n][1] + t * (pts[n + 1][1] - pts[n][1]),
+          ]
         }
         if (d < k.flat) floor = Math.max(floor, terrain[i])
         const cap = levelOf(along / length) + Math.max(0, d - k.flat) * k.rise
-        if (terrain[i] + change[i] > cap) change[i] = cap - terrain[i]
+        if (terrain[i] + change[i] > cap && !across(p, foot)) change[i] = cap - terrain[i]
         deepest = Math.min(deepest, change[i])
       }
     found.push({ what: k.what, level: levelOf(1), floor, change: deepest })

@@ -129,6 +129,8 @@ interface Context {
   ground: Ground
   gates: Map<string, Pt>
   itinere: Map<string, { pts: Pt[]; certain: boolean }[]>
+  /** Each end of each bridge as it is built (bridges.ts `endsOf`). */
+  bridges: { id: string; end: Pt }[]
 }
 
 export function streetLines(
@@ -137,6 +139,7 @@ export function streetLines(
   circuit: Pt[],
   gates: Map<string, Pt>,
   ground: Ground,
+  bridges: { id: string; end: Pt }[],
 ): StreetLine[] {
   const out: StreetLine[] = []
   for (const [id, lines] of geometry) {
@@ -147,7 +150,7 @@ export function streetLines(
       for (const p of parts) out.push({ id, pts: p, road, known: !TRACED.has(id) })
     }
   }
-  const ctx: Context = { drawn: out, ground, gates, itinere: itinere() }
+  const ctx: Context = { drawn: out, ground, gates, bridges, itinere: itinere() }
   for (const r of ROUTES) {
     if (!places.has(r.id)) throw new Error(`routes.ts: no place "${r.id}"`)
     for (const stops of r.lines)
@@ -271,7 +274,13 @@ function nearestOnStreet(id: string, drawn: StreetLine[], p: Pt): Pt {
 
 /** A street or road through its stops (routes.ts, roads.ts), in plane metres. */
 function drawRoute(stops: Stop[], ctx: Context): Pt[] {
-  const { drawn, ground, gates } = ctx
+  const { drawn, ground, gates, bridges } = ctx
+  // A bridge's end on the bank `near` is on.
+  const bridgeEnd = (id: string, near: Pt) => {
+    const ends = bridges.filter((b) => b.id === id).map((b) => b.end)
+    if (!ends.length) throw new Error(`routes.ts: no bridge "${id}"`)
+    return ends.reduce((a, b) => (dist(b, near) < dist(a, near) ? b : a))
+  }
   const gate = (name: string) => {
     const g = gates.get(name)
     if (!g) throw new Error(`roads.ts: no gate "${name}"`)
@@ -281,7 +290,9 @@ function drawRoute(stops: Stop[], ctx: Context): Pt[] {
   // it runs onto is nearest.
   const rough: (Pt | null)[] = stops.map((s) =>
     s.at
-      ? projection.forward(...s.at)
+      ? s.bridge
+        ? bridgeEnd(s.bridge, projection.forward(...s.at))
+        : projection.forward(...s.at)
       : s.sitar !== undefined
         ? centre(piece(s.sitar))
         : s.gate
@@ -314,7 +325,7 @@ function drawRoute(stops: Stop[], ctx: Context): Pt[] {
     } else if (s.itinere) {
       if (i !== stops.length - 1) throw new Error(`roads.ts: ${s.itinere} must come last`)
       points = alongItinere(s.itinere, projection.forward(...s.at!), ctx)
-    } else points = [projection.forward(...s.at!)]
+    } else points = [rough[i]!]
     if (!end) {
       line = [...points]
       return
@@ -488,7 +499,7 @@ const SLOPE_COST = 25
  * the river: a cheapest path over a grid, where a step costs its length and more on
  * a slope, smoothed. It keeps to the valleys, and climbs a hill across its slope.
  */
-function overGround(a: Pt, b: Pt, g: Ground): Pt[] {
+export function overGround(a: Pt, b: Pt, g: Ground): Pt[] {
   const S = ROUTE_STEP_M
   const pad = Math.max(80, dist(a, b) * 0.35)
   const x0 = Math.min(a[0], b[0]) - pad

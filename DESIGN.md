@@ -852,9 +852,10 @@ What is known and what is generated are kept apart in the data too:
     size. Each bridge stands at its sourced size over the middle of the water on
     its axis, and the river's banks are moved to meet its abutments, cut back or
     made up; the build reports how far each bank moved. Its deck clears its
-    arches' crowns and comes down on ramps at 22% to level approaches, every
-    change of grade rounded as a road over a hump is, and the ground is fitted to
-    the bridge, not the bridge to the ground. Its footprint, which keeps the
+    arches' crowns and comes down at 22% on ramps of its own walls to the height of
+    each bank, past the river's strand, every change of grade rounded as a road over a
+    hump is; the ground is made up to its paving there, and the paving's end runs under
+    the ground, so it has no edge. Its footprint, which keeps the
     houses off, runs the length of its approaches. The Cestius' arch rises 0.3 of
     its span, like the bridge's surviving form: its rise is not recorded, so this
     is a judgement.
@@ -864,9 +865,13 @@ What is known and what is generated are kept apart in the data too:
     Cestius is faced the same but has a plain parapet. The Sublicius is carpentry
     (`timberBridge`): paired, sloping piles as in Caesar's Rhine bridge, the one timber
     bridge its builder describes, on low stone footings.
-    Where no road reaches a bridge's end on open ground, a way is worn over the
-    grass to the nearest: that one led there is certain, its line is not, so it is
-    drawn as worn ground and not as a road.
+    The streets and roads the record leads to a bridge begin at its end as built.
+    Where none reaches one, a track of trodden earth runs to the nearest, by the
+    easiest ground and round the buildings: that one led there is certain, its line
+    is not.
+    The banks at the bridges are drawn at their ancient height (`RIDGES`, ground.ts):
+    today's stand 5–10 m higher, on the embankments and the city's fill. No level is
+    published for them, so theirs is inferred from the ground found nearest.
   - **The Tiber Island's ship** is a travertine embankment on the island's own
     shore, smoothed of the modern embankment's steps and drawn to a point at the
     prow downstream (island.ts, which gives the river's outline too, so the water,

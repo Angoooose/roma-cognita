@@ -308,6 +308,7 @@ export const ROADS: Road[] = [
       [
         {
           at: [12.4786, 41.8892],
+          bridge: 'pons-aemilius',
           what: 'the right-bank end of the Pons Aemilius: it "led from the pons Aemilius across the low ground on the right bank of the Tiber" (Platner & Ashby, Via Aurelia, p. 561)',
         },
         {
@@ -347,6 +348,7 @@ export const ROADS: Road[] = [
       [
         {
           at: [12.4786, 41.8892],
+          bridge: 'pons-aemilius',
           what: 'the right-bank end of the Pons Aemilius: its first stretch was the later Via Portuensis\', which "started from the pons Aemilius" (Platner & Ashby, Via Campana, p. 561; Via Portuensis, p. 566)',
         },
         {

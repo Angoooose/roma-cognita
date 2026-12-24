@@ -35,7 +35,7 @@ import sharp from 'sharp'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { servianCourse } from './servian.ts'
-import { itinere, streetLines, TAKEN_UP } from './streets.ts'
+import { type Ground, itinere, overGround, streetLines, TAKEN_UP } from './streets.ts'
 import {
   EDGE_CLAMP_M,
   FIELDS_REACH_M,
@@ -45,10 +45,17 @@ import {
 } from './fields.ts'
 import { ancientGround, capRidges } from './ground.ts'
 import { ISLAND, islandAt, islandRing, shipShore } from './island.ts'
-import { endsOf, fitRiver, landings, placeBridges } from './bridges.ts'
+import { bankOf, endsOf, fitRiver, landings, placeBridges } from './bridges.ts'
 import { COURSES } from './aqueducts.ts'
 import { DESIGNS, designFootprints } from './designs.ts'
-import { aggerDitches, bakeModel, builtGround, marketGround, writeGround } from './model.ts'
+import {
+  aggerDitches,
+  bakeModel,
+  builtGround,
+  marketGround,
+  RIVER_LOW_M,
+  writeGround,
+} from './model.ts'
 import { CACHE_DIR } from '../load.ts'
 
 const CACHE = join(CACHE_DIR, 'mapterhorn-rome')
@@ -160,8 +167,6 @@ const EARTH_ROAD = 31
  * its last 24 (shading.ts `walled`), so it is whole to near the square's edge.
  */
 const SQUARE_WORN_M = 14
-/** How wide a way worn from a bridge's end to the road is, before that fading, metres. */
-const LANDING_WIDE_M = 4
 /** A hill's name goes on its highest ground within this of its location. */
 const SUMMIT_SEARCH_M = 150
 /**
@@ -358,7 +363,7 @@ export async function bakePlate(
     smooth[i] += k
   }
   // The ridges capped on the valleys' ground, on land.
-  const ridges = capRidges(grid, smooth)
+  const ridges = capRidges(grid, smooth, water)
   for (let i = 0; i < h.length; i++) {
     if (water[i] <= 4) continue
     h[i] += ridges.change[i]
@@ -401,7 +406,15 @@ export async function bakePlate(
   /** On the board, or near enough that the plots on it face a road there. */
   const onGrid = (q: Pt) =>
     q[0] > x0 - 2000 && q[0] < gx1 + 2000 && q[1] > gy0 - 2000 && q[1] < y1 + 2000
-  const streets = streetLines(streetGeometry, places, circuitRing, gateAt, {
+  /** In the river, or on its sloping bank. */
+  const onBank = (x: number, y: number) => {
+    const c = Math.floor((x - x0) / TEXEL_M)
+    const r = Math.floor((y1 - y) / TEXEL_M)
+    return c >= 0 && r >= 0 && c < width && r < height
+      ? water[r * width + c] < BANK_M
+      : inRiver(x, y)
+  }
+  const streetGround: Ground = {
     onBoard: onGrid,
     height: (x, y) => {
       const c = Math.min(width - 1, Math.max(0, Math.round((x - x0) / TEXEL_M - 0.5)))
@@ -411,45 +424,8 @@ export async function bakePlate(
     keepOff: (x, y) =>
       pointTemples.some((q) => Math.hypot(q[0] - x, q[1] - y) < 14) ||
       inMonument(x, y) ||
-      inRiver(x, y),
-  })
-  const city = signedField(grid, [circuitRing], CITY_CLAMP_M)
-  // The open squares outside the wall that were trodden earth (designs.ts `square`):
-  // the ground there is drawn as the walled city's, worn at its edges into the grass.
-  const squares = designed
-    .filter(({ id }) => {
-      const d = DESIGNS[id] as { model: string; paving?: string }
-      return d.model === 'square' && d.paving === 'earth'
-    })
-    .map((d) => d.ring)
-  const worn = designed.flatMap((d) => (d.worn ? [d.worn] : []))
-  // The way worn from the Pons Cestius to the road (bridges.ts `landings`).
-  const isle = places.get(ISLAND)
-  const isleShore = isle ? islandRing(riverRings, islandAt(isle.location)) : -1
-  const landed = landings(
-    bridges.flatMap((b) => endsOf(b, DESIGNS[b.id])),
-    streets.filter((l) => l.road).map((l) => l.pts),
-    (p) =>
-      inRing(p, circuitRing) ||
-      inRiver(...p) ||
-      (isleShore >= 0 && inRing(p, riverRings[isleShore])),
-  )
-  for (const [a, b] of landed)
-    console.log(
-      `  a way worn from a bridge to the road, ${Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(0)} m`,
-    )
-  const ways = landed.map(([a, b]) => {
-    const [w, l] = [LANDING_WIDE_M / 2, Math.hypot(b[0] - a[0], b[1] - a[1])]
-    const n: Pt = [(-(b[1] - a[1]) / l) * w, ((b[0] - a[0]) / l) * w]
-    const ring: Pt[] = [
-      [a[0] + n[0], a[1] + n[1]],
-      [b[0] + n[0], b[1] + n[1]],
-      [b[0] - n[0], b[1] - n[1]],
-      [a[0] - n[0], a[1] - n[1]],
-    ]
-    return [...ring, ring[0]]
-  })
-  const trodden = signedField(grid, [...squares, ...worn, ...ways], CITY_CLAMP_M)
+      onBank(x, y),
+  }
   // The plate reaches round everything on the plan, not just the walled city: the
   // Campus Martius, the Janiculum and the Mausoleum lie well outside the wall.
   // An aqueduct's record stands where its remains are, which may be far out; its
@@ -473,7 +449,72 @@ export async function bakePlate(
   ]
   const hull = convexHull([...circuit, ...planned])
   const reachField = signedField(grid, [[...hull, hull[0]]], REACH_CLAMP_M)
-
+  // The river's level, as the model takes it: the lowest tenth of the ground under it
+  // within the plan, where the model stands (the board carries it kilometres beyond).
+  const onRiver = [
+    ...h.filter((_, i) => water[i] < -4 && reachField[i] < PLATE_REACH_M),
+  ].sort((a, b) => a - b)
+  const riverHigh = onRiver[Math.floor(onRiver.length * 0.1)] ?? 8
+  const bridgeEnds = bridges.flatMap((b) =>
+    endsOf(b, DESIGNS[b.id], (s) =>
+      Math.max(
+        1,
+        bankOf(b, s, ([x, y]) => streetGround.height(x, y)) - (riverHigh - RIVER_LOW_M),
+      ),
+    ).map((e) => ({ id: b.id, ...e })),
+  )
+  const streets = streetLines(
+    streetGeometry,
+    places,
+    circuitRing,
+    gateAt,
+    streetGround,
+    bridgeEnds,
+  )
+  const city = signedField(grid, [circuitRing], CITY_CLAMP_M)
+  // The open squares outside the wall that were trodden earth (designs.ts `square`):
+  // the ground there is drawn as the walled city's, worn at its edges into the grass.
+  const squares = designed
+    .filter(({ id }) => {
+      const d = DESIGNS[id] as { model: string; paving?: string }
+      return d.model === 'square' && d.paving === 'earth'
+    })
+    .map((d) => d.ring)
+  const worn = designed.flatMap((d) => (d.worn ? [d.worn] : []))
+  // The ways from the bridges' ends to the streets nearest them (bridges.ts `landings`).
+  const isle = places.get(ISLAND)
+  const isleShore = isle ? islandRing(riverRings, islandAt(isle.location)) : -1
+  // They cross the open squares, and the bridges' own ramps.
+  const inBuilding = insideAny([
+    ...outlines
+      .filter((o) => o.kind !== 'bridge')
+      .flatMap((o) => o.polys.map((poly) => poly[0])),
+    ...designed
+      .filter(({ id }) => (DESIGNS[id] as { model: string }).model !== 'square')
+      .map((d) => d.ring),
+  ])
+  const landingGround: Ground = {
+    ...streetGround,
+    keepOff: (x, y) =>
+      pointTemples.some((q) => Math.hypot(q[0] - x, q[1] - y) < 14) ||
+      inBuilding(x, y) ||
+      onBank(x, y),
+  }
+  const landed = landings(
+    bridgeEnds,
+    streets.map((l) => l.pts),
+    (p) => inRiver(...p) || (isleShore >= 0 && inRing(p, riverRings[isleShore])),
+    ([x, y]) => landingGround.keepOff(x, y),
+    (a, b) => overGround(a, b, landingGround),
+  )
+  for (const l of landed)
+    console.log(
+      `  a way from a bridge to the nearest street, ${l
+        .slice(1)
+        .reduce((m, q, i) => m + Math.hypot(q[0] - l[i][0], q[1] - l[i][1]), 0)
+        .toFixed(0)} m`,
+    )
+  const trodden = signedField(grid, [...squares, ...worn], CITY_CLAMP_M)
   // --- the country ---------------------------------------------------------------------
   // The roads the plots face: the plan's, and the map's own (Itiner-e) across the grid,
   // but for those the plan takes up (streets.ts TAKEN_UP) and Itiner-e's lines into the
@@ -493,11 +534,6 @@ export async function bakePlate(
     roads.flatMap((l) => l.slice(1).map((q, i) => [l[i], q] as [Pt, Pt])),
     ROAD_CLAMP_M,
   ).d
-  // The river's level, as the model takes it: the lowest tenth of the ground under it
-  // within the plan, where the model stands (the board carries it kilometres beyond).
-  const onRiver = [
-    ...h.filter((_, i) => water[i] < -4 && reachField[i] < PLATE_REACH_M),
-  ].sort((a, b) => a - b)
   const grounds = recordedGrounds(places, groundOutlines)
   const fields = layFields({
     grid,
@@ -509,8 +545,8 @@ export async function bakePlate(
     roads,
     circuit: circuitRing,
     riverRings,
-    waterLevel: onRiver[Math.floor(onRiver.length * 0.1)] ?? 8,
-    monuments: cleared,
+    waterLevel: riverHigh,
+    monuments: [...cleared, ...bridgeEnds.map((e) => e.ramp)],
     built: builtGround(),
     markets: [...marketGround(places), ...squares],
     open: [
@@ -558,6 +594,9 @@ export async function bakePlate(
         seg: [l.pts[i], q] as [Pt, Pt],
         code: l.earth ? EARTH_ROAD : (l.road ? 127 : 255) - (l.known ? 0 : 64),
       })),
+    ),
+    ...landed.flatMap((l) =>
+      l.slice(1).map((q, i) => ({ seg: [l[i], q] as [Pt, Pt], code: EARTH_ROAD })),
     ),
     ...model.mains.flatMap((l) =>
       l.slice(1).map((q, i) => ({ seg: [l[i], q] as [Pt, Pt], code: MAIN_STREET })),
@@ -804,6 +843,9 @@ function unsignedField(
   })
   return { d, flag }
 }
+
+/** How far from the water's edge a street or road keeps, off its sloping bank, metres. */
+const BANK_M = 14
 
 /** How tall a band of `insideAny`'s index is, metres. */
 const BAND_M = 8

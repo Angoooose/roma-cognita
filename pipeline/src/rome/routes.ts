@@ -24,6 +24,7 @@
  *   from its point nearest `at`, the road runs on along it away from the city, past
  *   the edge of the board, so the board's road meets the map's where one gives way to
  *   the other. Always the last stop.
+ * - `bridge`: the end of that bridge as it is built (bridges.ts), on the bank `at` is on.
  *
  * Between stops a street takes the easiest way over the ground, as the streets of
  * the valleys did, keeping off the monuments; or, where the finds lie on one line,
@@ -39,6 +40,7 @@ export interface Stop {
   sitar?: number
   onto?: string
   gate?: string
+  bridge?: string
   along?: number
   /** With `along`: where to leave the reconstruction, when not for the next stop. */
   to?: LonLat
@@ -78,6 +80,7 @@ export const ROUTES: Route[] = [
       [
         {
           at: [12.48037, 41.88951],
+          bridge: 'pons-aemilius',
           next: 'straight',
           what: 'the city end of the Pons Aemilius, whose bridgehead is excavated (Digital Augustan Rome, Pons Aemilius)',
         },
