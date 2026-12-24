@@ -2017,6 +2017,7 @@
     - { source: livy-per, locator: '59' }
     - { source: cassius-dio, locator: '39.54' }
     - { source: richardson-1996, locator: 'ch. 3' }
+  startedBy: [fall-of-numantia]
   confidence: uncertain
   review: draft
   note: >-
@@ -2132,6 +2133,7 @@
         Palma and Pollentia, enjoying the rights of Roman citizens
       supports: [relation, to]
     - { source: orosius, locator: '5.13.1' }
+  startedBy: [conquest-of-the-balearics]
   confidence: probable
   review: draft
   note: >-
@@ -2437,6 +2439,7 @@
     - { source: livy-per, locator: '47, 60–61' }
     - { source: velleius, locator: '2.10.2, 2.39.1' }
     - { source: strabo, locator: '4.1.5, 4.1.11' }
+  startedBy: [transalpine-province-organised]
   confidence: probable
   review: needs-check
   note: >-
@@ -2584,6 +2587,7 @@
         Aquitania, and Belgica
       supports: [polity, relation, to]
     - { source: orosius, locator: '5.15.25' }
+  startedBy: [caepio-takes-tolosa]
   confidence: probable
   review: draft
   note: >-
@@ -2989,6 +2993,7 @@
       supports: [to]
     - { source: lex-provinciis-praetoriis, locator: 'Knidos IV 6–11; Delphi B 27–29' }
     - { source: cicero-pis, locator: '61' }
+  startedBy: [didius-caenic-chersonese-101]
   confidence: probable
   review: needs-check
   note: >-
@@ -3213,6 +3218,7 @@
     - { source: strabo, locator: '14.1.38' }
     - { source: kallet-marx-1995, locator: 'pp. 112–115' }
     - { source: broughton-mrr }
+  startedBy: [attalus-iii-bequest]
   confidence: probable
   review: needs-check
   note: >-
@@ -3297,6 +3303,7 @@
         locator: 'n. 80 (coins of C. Fabius, proconsul of Asia in 57)',
       }
     - { source: mcging-1980, locator: 'pp. 35–42' }
+  startedBy: [phrygia-taken-from-pontus]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -4135,6 +4142,7 @@
       quote: >-
         replaced Ptolemy IX as junior ruler under Cleopatra III in September 107
       supports: [to]
+  startedBy: [ptolemy-x-king-of-cyprus]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -4176,6 +4184,7 @@
       quote: >-
         took control of Cyprus in 105
       supports: [to]
+  startedBy: [ptolemy-ix-driven-from-egypt]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -4209,6 +4218,7 @@
         recalled to Alexandria to replace Ptolemy X c. May 88
       supports: [to]
     - { source: bennett-ptolemies, locator: 'Ptolemy Apion' }
+  startedBy: [ptolemy-ix-takes-cyprus]
   confidence: probable
   review: needs-check
   note: >-
@@ -4807,6 +4817,7 @@
         successive tyrannies and wars, he restored it to order, and fixed its
         constitution
       supports: []
+  startedBy: [apion-leaves-cyrene-to-rome]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -4955,6 +4966,7 @@
         Numidia was ended and that Jugurtha was being brought captive to Rome
       supports: [to]
     - { source: sallust-jug, locator: '47, 75–76, 89–92, 102.1' }
+  startedBy: [jugurthine-war]
   confidence: certain
   review: draft
   note: >-
@@ -5011,6 +5023,7 @@
       supports: [to]
     - { source: braund-1984 }
     - { source: bridoux-2020, locator: '¶153' }
+  startedBy: [settlement-of-numidia]
   confidence: probable
   review: draft
   note: >-
@@ -5153,6 +5166,7 @@
         Numidia was ended and that Jugurtha was being brought captive to Rome
       supports: [to]
     - { source: sallust-jug, locator: '102.1' }
+  startedBy: [jugurthine-war]
   confidence: certain
   review: draft
   note: As numidia. Marius was at Cirta in 106/105 (Sall. Jug. 102.1).
@@ -5189,6 +5203,7 @@
         de Juba I. Au moment de la chute de Juba I, en 46 av. J.-C.
       supports: [polity, to]
     - { source: bridoux-2020, locator: '¶102' }
+  startedBy: [settlement-of-numidia]
   confidence: probable
   review: draft
   note: Cirta was Juba's capital.
@@ -5303,6 +5318,7 @@
         consuls who should next be elected. The consuls in question were Publius
         Scipio Nasica and Lucius Calpurnius Bestia
       supports: [to]
+  startedBy: [siege-of-cirta]
   confidence: probable
   review: draft
   note: >-
@@ -5334,6 +5350,7 @@
         defeated by the Gauls … But when it was announced that the war in
         Numidia was ended and that Jugurtha was being brought captive to Rome
       supports: [to]
+  startedBy: [jugurthine-war]
   confidence: probable
   review: draft
   note: Jugurtha's kingdom at war with Rome; see numidia.
@@ -5368,6 +5385,7 @@
         À la mort de Gauda, sans doute survenue en 88 av. J.-C., se constituent
         deux royaumes numides
       supports: [to]
+  startedBy: [settlement-of-numidia]
   confidence: probable
   review: draft
   note: >-
@@ -5518,6 +5536,7 @@
         consuls who should next be elected. The consuls in question were Publius
         Scipio Nasica and Lucius Calpurnius Bestia
       supports: [to]
+  startedBy: [siege-of-cirta]
   confidence: probable
   review: draft
 
@@ -5546,6 +5565,7 @@
         defeated by the Gauls … But when it was announced that the war in
         Numidia was ended and that Jugurtha was being brought captive to Rome
       supports: [to]
+  startedBy: [jugurthine-war]
   confidence: probable
   review: draft
 
@@ -5579,6 +5599,7 @@
         À la mort de Gauda, sans doute survenue en 88 av. J.-C., se constituent
         deux royaumes numides
       supports: [to]
+  startedBy: [settlement-of-numidia]
   confidence: probable
   review: draft
 
@@ -5789,6 +5810,7 @@
         it is your realm that he now holds by force of arms, and it is I, whom
         you made ruler of Numidia, that he is besieging
       supports: [relation]
+  startedBy: [siege-of-cirta]
   confidence: probable
   review: draft
 
@@ -5821,6 +5843,7 @@
         Numidia was ended and that Jugurtha was being brought captive to Rome,
         Marius was made consul in his absence
       supports: [to]
+  startedBy: [jugurthine-war]
   confidence: probable
   review: draft
   note: >-
@@ -5866,6 +5889,7 @@
         À la mort de Gauda, sans doute survenue en 88 av. J.-C., se
         constituent deux royaumes numides
       supports: [to]
+  startedBy: [settlement-of-numidia]
   confidence: probable
   review: draft
   note: >-
@@ -6050,6 +6074,7 @@
         royaume de son frère. Un an plus tard, contre l’avis des commissaires
         romains, il s’empare de Cirta et fait massacrer Adherbal.
       supports: [from, to]
+  startedBy: [division-of-numidia]
   confidence: probable
   review: needs-check
   note: >-
@@ -6090,6 +6115,7 @@
         it is your realm that he now holds by force of arms, and it is I, whom
         you made ruler of Numidia, that he is besieging
       supports: [relation]
+  startedBy: [siege-of-cirta]
   confidence: probable
   review: draft
 
@@ -6128,6 +6154,7 @@
         Numidia was ended and that Jugurtha was being brought captive to Rome,
         Marius was made consul in his absence
       supports: [to]
+  startedBy: [jugurthine-war]
   confidence: probable
   review: draft
   note: >-
@@ -6200,6 +6227,7 @@
         death of Bocchus he gave his kingdom to no one else, but enrolled it
         among the Roman provinces.
       supports: [to]
+  startedBy: [settlement-of-numidia]
   confidence: probable
   review: draft
   note: >-
@@ -6330,6 +6358,7 @@
         année. Bogud règne sur la Maurétanie occidentale, Bocchus II sur la
         Maurétanie orientale.
       supports: [to]
+  startedBy: [capture-of-jugurtha]
   confidence: probable
   review: draft
   note: >-
@@ -6565,6 +6594,7 @@
         declared war against him … When the consuls cast lots, the government of
         Asia and the Mithridatic war fell to Cornelius Sulla.
       supports: [to]
+  startedBy: [diophantus-war-on-the-scythians]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -7381,6 +7411,7 @@
         Asia and the Mithridatic war fell to Cornelius Sulla.
       supports: [to]
     - { source: diophantus-decree }
+  startedBy: [diophantus-war-on-the-scythians]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -8545,6 +8576,7 @@
         Mithridates no longer caused any injury to the Romans, but had destroyed
         himself
       supports: [to]
+  startedBy: [diophantus-war-on-the-scythians]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -8977,6 +9009,7 @@
         Proconsul Marcus Lucullus subdued Thrace. … Marcus Crassus and Gnaeus
         Pompey were made consuls
       supports: [to]
+  startedBy: [diophantus-war-on-the-scythians]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -9164,6 +9197,7 @@
         again themselves and caused the Norici to be subjected to the same
         slavery.
       supports: [to]
+  startedBy: [carbo-defeat-noreia]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -15588,6 +15622,7 @@
         against Aristonicus.
       supports: [to]
     - { source: kallet-marx-1995, locator: 'pp. 112–115' }
+  startedBy: [attalus-iii-bequest]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -15658,6 +15693,7 @@
         Pontus and left free for a time.
       supports: [to]
     - { source: appian, locator: 'Mithr. 11, 13, 57' }
+  startedBy: [aquillius-settles-asia]
   confidence: probable
   review: needs-check
   note: >-
@@ -16300,6 +16336,7 @@
         Aristonicus.
       supports: [to]
     - { source: kallet-marx-1995, locator: 'pp. 112–115' }
+  startedBy: [attalus-iii-bequest]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -16344,6 +16381,7 @@
         i.e. Pamphylia and Pisidia, was given with Lycaonia, cf. also Jones op.
         cit. (n. 2), 131, and restored to the Roman province before 102
       supports: []
+  startedBy: [aquillius-settles-asia]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -16397,6 +16435,7 @@
         Promagistrates). In 75 may be placed his advance across the Taurus and
         reduction of the Isaurians on the northern slopes
       supports: [to]
+  startedBy: [law-on-the-praetorian-provinces]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -16458,6 +16497,7 @@
     - { source: sherwin-white-1976, locator: 'nn. 18, 25, 41' }
     - { source: borgia-2017, locator: 'pp. 299–300' }
     - { source: de-viris-illustribus, locator: '75.4' }
+  startedBy: [antonius-against-the-pirates]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -17644,6 +17684,8 @@
         in 96 or 95
       supports: [to]
     - { source: memnon, locator: '22.1' }
+  startedBy: [mithridates-takes-cappadocia]
+  endedBy: [senate-takes-cappadocia]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -18285,6 +18327,7 @@
     - { source: cng-tyre-shekel }
     - { source: schurer-vermes-ii }
     - { source: josephus-aj, locator: '15.95' }
+  startedBy: [tyre-becomes-free]
   confidence: probable
   review: needs-check
   note: >-
@@ -18361,6 +18404,7 @@
       supports: []
     - { source: livius-sidon }
     - { source: schurer-vermes-ii }
+  startedBy: [sidon-becomes-free]
   confidence: probable
   review: needs-check
   note: >-
@@ -19065,6 +19109,7 @@
         he met his death in b.c. 128.
       supports: []
     - { source: josephus-aj, locator: '13.254' }
+  startedBy: [antiochus-vii-parthian-campaign]
   confidence: probable
   review: draft
   note: >-
@@ -19173,6 +19218,7 @@
         In B.c. 129 he undertook a campaign against the Parthians, and in it
         he met his death in b.c. 128.
       supports: []
+  startedBy: [antiochus-vii-parthian-campaign]
   confidence: probable
   review: draft
   note: >-
@@ -19286,6 +19332,7 @@
         hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
         Tullius Cicero were consuls
       supports: [to]
+  startedBy: [antiochus-vii-parthian-campaign]
   confidence: probable
   review: draft
   note: >-
@@ -19666,6 +19713,7 @@
         Tullius Cicero were consuls
       supports: [to]
     - { source: schurer-vermes }
+  startedBy: [hyrcanus-takes-shechem-and-idumaea]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -19911,6 +19959,7 @@
         Tullius Cicero were consuls
       supports: [to]
     - { source: schurer-vermes }
+  startedBy: [aristobulus-takes-ituraea]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -20201,6 +20250,7 @@
         Tullius Cicero were consuls
       supports: [to]
     - { source: schurer-vermes }
+  startedBy: [siege-of-samaria]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -20308,6 +20358,7 @@
         hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
         Tullius Cicero were consuls
       supports: [to]
+  startedBy: [siege-of-samaria]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -20555,6 +20606,7 @@
         hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
         Tullius Cicero were consuls
       supports: [to]
+  startedBy: [war-over-ptolemais]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -20682,6 +20734,7 @@
         Tullius Cicero were consuls
       supports: [to]
     - { source: gitler-master-2010 }
+  startedBy: [war-over-ptolemais]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -20787,6 +20840,7 @@
         Tullius Cicero were consuls
       supports: [to]
     - { source: schurer-vermes }
+  startedBy: [fall-of-gaza]
   confidence: probable
   review: draft
   note: >-
