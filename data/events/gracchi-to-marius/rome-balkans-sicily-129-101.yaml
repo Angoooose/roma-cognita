@@ -5,8 +5,8 @@
   names:
     - { text: Tuditanus against the Iapydes, lang: en, preferred: true }
   summary: >-
-    The consul Tuditanus fought the Iapydes, an Alpine people. After a first setback D. Junius
-    Brutus won him the victory.
+    The consul Tuditanus fought the Iapydes, an Alpine people. After a first setback D.
+    Junius Brutus won him the victory.
   from: 129 BCE
   parties:
     - people: [c-tuditanus, d-brutus-callaicus, ti-pandusa]
@@ -17,8 +17,8 @@
         - source: livy-per
           locator: '59'
           quote: >-
-            Consul Gaius Sempronius … a victory won through the qualities of Decimus Junius
-            Brutus
+            Consul Gaius Sempronius … a victory won through the qualities of Decimus
+            Junius Brutus
           supports: [people, outcome, role]
         - source: appian
           locator: Ill. 10
@@ -39,8 +39,9 @@
     - source: livy-per
       locator: '59'
       quote: >-
-        Consul Gaius Sempronius at first fought unsuccessfully against the Iapydes , but the
-        defeat was compensated by a victory won through the qualities of Decimus Junius Brutus
+        Consul Gaius Sempronius at first fought unsuccessfully against the Iapydes , but
+        the defeat was compensated by a victory won through the qualities of Decimus
+        Junius Brutus
       supports: [parties, from]
     - source: fasti-triumphales
       locator: 129 BCE
@@ -61,17 +62,17 @@
   confidence: probable
   review: draft
   note: >-
-    The year is Tuditanus' consulship. The Roman triumph lists give his triumph over the Iapydes
-    on 1 October (Broughton). Appian only says the Iapydes seem to have been subjugated and
-    soon revolted again (Ill. 10).
+    The year is Tuditanus' consulship. The Roman triumph lists give his triumph over the
+    Iapydes on 1 October (Broughton). Appian only says the Iapydes seem to have been
+    subjugated and soon revolted again (Ill. 10).
 
 - id: opimius-acquitted-120
   kind: decree
   names:
     - { text: Opimius is acquitted, lang: en, preferred: true }
   summary: >-
-    Tried before the people for putting citizens in prison without trial in the killings of
-    121, the former consul L. Opimius was acquitted.
+    Tried before the people for putting citizens in prison without trial in the killings
+    of 121, the former consul L. Opimius was acquitted.
   from: 120 BCE
   parties:
     - people: [l-opimius]
@@ -84,7 +85,7 @@
       outcome: lost
     - people: [c-papirius-carbo-cos-120]
       polity: rome
-      role: envoy
+      role: agent
       sources:
         - source: cicero-de-oratore
           locator: '2.106'
@@ -100,28 +101,31 @@
       locator: '2.106'
       url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
       quote: >-
-        ut cum L. Opimi causam defendebat apud populum, audiente me, C. Carbo consul, nihil
-        de C. Gracchi nece negabat, sed id iure pro salute patriae factum esse dicebat
+        ut cum L. Opimi causam defendebat apud populum, audiente me, C. Carbo consul,
+        nihil de C. Gracchi nece negabat, sed id iure pro salute patriae factum esse
+        dicebat
       supports: [from]
     - source: livy-per
       locator: '61'
       quote: >-
-        Lucius Opimius , accused before the people by Quintus Decius , tribune of the plebs,
-        on the charge that he had sent citizens to jail without trial, was acquitted.
+        Lucius Opimius , accused before the people by Quintus Decius , tribune of the
+        plebs, on the charge that he had sent citizens to jail without trial, was
+        acquitted.
       supports: [parties]
   confidence: certain
   review: draft
   note: >-
-    Carbo defended him while consul, which dates the trial to 120. Cicero has Carbo argue
-    that the killing of C. Gracchus was lawful.
+    Carbo defended him while consul, which dates the trial to 120. Cicero has Carbo
+    argue that the killing of C. Gracchus was lawful. Livy's summary calls the
+    prosecutor Quintus Decius; Broughton has Publius.
 
 - id: pompeius-scordisci-119
   kind: battle
   names:
     - { text: Sex. Pompeius is killed by the Scordisci, lang: en, preferred: true }
   summary: >-
-    The Scordisci invaded Macedonia and killed the governor, Sex. Pompeius. His quaestor M.
-    Annius then beat them off.
+    The Scordisci invaded Macedonia and killed the governor, Sex. Pompeius. His quaestor
+    M. Annius then beat them off.
   from: 119 BCE
   parties:
     - people: [sex-pompeius-pr-119]
@@ -132,8 +136,8 @@
         - source: kallet-marx-1995
           locator: ch. 1, pp. 38–39
           quote: >-
-            The praetor Sex. Pompeius (grandfather of Magnus) advanced against them but fell
-            in the battle.
+            The praetor Sex. Pompeius (grandfather of Magnus) advanced against them but
+            fell in the battle.
           supports: [people, polity, role, outcome]
     - people: [m-annius]
       polity: rome
@@ -152,8 +156,8 @@
         - source: kallet-marx-1995
           locator: ch. 1, pp. 38–39
           quote: >-
-            "Gauls"—Scordisci, evidently—had, surely that very summer, invaded the area around
-            Argos on the Axius River.
+            "Gauls"—Scordisci, evidently—had, surely that very summer, invaded the area
+            around Argos on the Axius River.
           supports: [polity, role]
         - source: kallet-marx-1995
           locator: ch. 1, pp. 38–39
@@ -176,18 +180,18 @@
   confidence: probable
   review: draft
   note: >-
-    Known from an inscription of Lete (SIG3 700), not opened here; Kallet-Marx and Broughton
-    report it. The inscription's "Gauls" are taken to be the Scordisci. The fight was near
-    Argos on the Axius, a site not placed. Lete says the Gauls came back with a Maedic chieftain
-    and Annius beat them again.
+    Known from an inscription of Lete (SIG3 700), not opened here; Kallet-Marx and
+    Broughton report it. The inscription's "Gauls" are taken to be the Scordisci. The
+    fight was near Argos on the Axius, a site not placed. Lete says the Gauls came back
+    with a Maedic chieftain and Annius beat them again.
 
 - id: marius-voting-law-119
   kind: law
   names:
     - { text: Marius narrows the voting gangways, lang: en, preferred: true }
   summary: >-
-    As tribune, Marius passed a law on voting that the consul Cotta and the senate opposed;
-    he threatened the consul Metellus with prison to force it through.
+    As tribune Marius carried a law on voting that the senate opposed, after threatening
+    the consul Cotta, and then a Metellus, with prison.
   from: 119 BCE
   parties:
     - people: [c-marius]
@@ -213,8 +217,8 @@
         - source: plutarch
           locator: Marius 4.3
           quote: >-
-            Cotta then turned to Metellus and asked him to express his opinion … Marius called
-            in the officer and ordered him to conduct Metellus himself to prison.
+            Cotta then turned to Metellus and asked him to express his opinion … Marius
+            called in the officer and ordered him to conduct Metellus himself to prison.
           supports: [people, role]
         - source: plutarch
           locator: Marius 4.3
@@ -226,10 +230,10 @@
     - source: plutarch
       locator: Marius 4.2
       quote: >-
-        he introduced a law concerning the mode of voting, which, as it was thought, would
-        lessen the power of the nobles in judicial cases; whereupon Cotta the consul opposed
-        him
-      supports: [from, parties]
+        he introduced a law concerning the mode of voting, which, as it was thought,
+        would lessen the power of the nobles in judicial cases; whereupon Cotta the
+        consul opposed him
+      supports: [parties]
     - source: broughton-mrr
       locator: vol. I, 119 B.C., p. 526
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
@@ -245,16 +249,16 @@
   confidence: probable
   review: draft
   note: >-
-    Cotta and Metellus were the consuls of 119. Broughton takes the Metellus threatened with
-    prison to be the consul; Plutarch also names a Metellus as Marius' patron.
+    Cotta and Metellus were the consuls of 119. Broughton takes the Metellus threatened
+    with prison to be the consul; Plutarch also names a Metellus as Marius' patron.
 
 - id: cotta-metellus-segestani-119
   kind: war
   names:
     - { text: Cotta and Metellus against the Segestani, lang: en, preferred: true }
   summary: >-
-    The consuls Cotta and Metellus apparently subdued the Segestani, an Illyrian people, who
-    soon revolted again.
+    The consuls Cotta and Metellus apparently subdued the Segestani, an Illyrian people,
+    who soon revolted again.
   from: 119 BCE
   parties:
     - people: [l-cotta-cos-119, metellus-delmaticus]
@@ -275,23 +279,23 @@
     - source: appian
       locator: Ill. 10
       quote: >-
-        Lucius Cotta and Metellus seem … to have subjugated the Segestani ; but both tribes
-        revolted not long afterward.
-      supports: [parties, from]
+        Lucius Cotta and Metellus seem … to have subjugated the Segestani ; but both
+        tribes revolted not long afterward.
+      supports: [parties]
   confidence: uncertain
   review: draft
   note: >-
-    Appian says only that they "seem" to have done it. Broughton puts it in their consulship,
-    119, with Cotta's share only probable. The Segesta meant is the later Siscia on the Save,
-    which no passage quoted here states, so no place is given.
+    Appian says only that they "seem" to have done it. Broughton puts it in their
+    consulship, 119, with Cotta's share only probable. The Segesta meant is the later
+    Siscia on the Save, which no passage quoted here states, so no place is given.
 
 - id: metellus-dalmatian-war-119
   kind: war
   names:
     - { text: Metellus' Dalmatian war, lang: en, preferred: true }
   summary: >-
-    L. Metellus went to war with the Dalmatians to earn a triumph, wintered peaceably at Salona,
-    and triumphed. Other accounts say he subdued them.
+    Appian says L. Metellus attacked the Dalmatians only to win a triumph and wintered
+    peaceably at Salona; Livy's summary says he subdued them. He triumphed.
   from: 119 BCE
   to: 117 BCE
   where:
@@ -308,8 +312,8 @@
         - source: appian
           locator: Ill. 11
           quote: >-
-            war was declared … because he desired a triumph … he returned to Rome and was
-            awarded a triumph
+            war was declared … because he desired a triumph … he returned to Rome and
+            was awarded a triumph
           supports: [role, outcome]
         - source: livy-per
           locator: '62'
@@ -329,10 +333,10 @@
     - source: appian
       locator: Ill. 11
       quote: >-
-        in the consulship of Caecilius Metellus , war was declared … against the Dalmatians
-        , although they had been guilty of no offence, because he desired a triumph. They
-        received him as a friend and he wintered among them at the town of Salona , after
-        which he returned to Rome and was awarded a triumph.
+        in the consulship of Caecilius Metellus , war was declared … against the
+        Dalmatians , although they had been guilty of no offence, because he desired a
+        triumph. They received him as a friend and he wintered among them at the town of
+        Salona , after which he returned to Rome and was awarded a triumph.
       supports: [from, where, parties]
     - source: livy-per
       locator: '62'
@@ -353,24 +357,24 @@
     - source: eutropius
       locator: '4.23'
       quote: >-
-        Afterwards a triumph was obtained over Dalmatia by the consuls Lucius Metellus and
-        Quintus Mucius Scaevola
+        Afterwards a triumph was obtained over Dalmatia by the consuls Lucius Metellus
+        and Quintus Mucius Scaevola
       supports: []
   confidence: probable
   review: draft
   note: >-
-    Appian says the Dalmatians had done no wrong and received him as a friend; Livy's summary
-    says he subdued them. The triumph, with the surname Delmaticus, was in 117 (Roman triumph
-    lists). Eutropius gives it to the consuls of 117, Metellus and Scaevola, which confuses
-    the consul with the triumphing proconsul of 119.
+    Appian says the Dalmatians had done no wrong and received him as a friend; Livy's
+    summary says he subdued them. The triumph, with the surname Delmaticus, was in 117
+    (Roman triumph lists). Eutropius gives it to the consuls of 117, Metellus and
+    Scaevola, which confuses the consul with the triumphing proconsul of 119.
 
 - id: scaurus-carni-115
   kind: war
   names:
     - { text: Scaurus against the Carnian Gauls, lang: en, preferred: true }
   summary: >-
-    The consul M. Aemilius Scaurus beat a people called Carnian Gauls or Ligurian Taurisci,
-    and held a triumph.
+    The consul M. Aemilius Scaurus beat a people called Carnian Gauls or Ligurian
+    Taurisci, and held a triumph.
   from: 115 BCE
   parties:
     - people: [m-scaurus-cos-115]
@@ -386,8 +390,8 @@
       locator: vol. I, 115 B.C., p. 531
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        He subdued some Gallic and Ligurian tribesmen and celebrated a triumph de Galleis
-        Karneis
+        He subdued some Gallic and Ligurian tribesmen and celebrated a triumph de
+        Galleis Karneis
       supports: [parties, from]
     - source: fasti-triumphales
       locator: 115 BCE
@@ -403,16 +407,15 @@
   confidence: probable
   review: draft
   note: >-
-    The triumph lists name Carnian Gauls; De Viris Illustribus calls the enemy Ligures Taurisci.
-    No place is given.
+    The triumph lists name Carnian Gauls; De Viris Illustribus calls the enemy Ligures
+    Taurisci. No place is given.
 
 - id: cato-scordisci-114
   kind: battle
   names:
     - { text: The Scordisci destroy Cato's army, lang: en, preferred: true }
   summary: >-
-    The consul C. Porcius Cato was beaten by the Scordisci, a Gallic people on Macedonia's
-    northern edge.
+    The consul C. Porcius Cato was beaten in Thrace by the Scordisci.
   from: 114 BCE
   parties:
     - people: [c-porcius-cato]
@@ -432,27 +435,29 @@
     - source: eutropius
       locator: '4.24'
       quote: >-
-        the consul Caius Cato made war upon the Scordisci , and fought with them to his dishonour.
+        the consul Caius Cato made war upon the Scordisci , and fought with them to his
+        dishonour.
       supports: [parties, from]
     - source: florus
       locator: '1.39'
       quote: >-
-        An army, therefore, was not only routed and put to flight by them, but — what almost
-        seemed like a miracle — entirely cut up under the command of a Cato .
+        An army, therefore, was not only routed and put to flight by them, but — what
+        almost seemed like a miracle — entirely cut up under the command of a Cato .
       supports: [parties]
   confidence: certain
   review: draft
   note: >-
-    Florus says the army was wiped out. Where it happened is not said beyond Thrace. Cato
-    was later condemned for extortion (Velleius 2.8.1).
+    Florus says the army was wiped out. Livy's summary puts it in Thrace, Broughton in
+    Macedonia; no place is named. Cato was later condemned for extortion (Velleius
+    2.8.1).
 
 - id: vestal-trials-114
   kind: decree
   names:
     - { text: The trials of the Vestals, lang: en, preferred: true }
   summary: >-
-    Three Vestal virgins were tried for unchastity. Two the priests acquitted were then condemned
-    and put to death by a special court under L. Cassius.
+    Three Vestal virgins were tried for unchastity. Two the priests acquitted were then
+    condemned and put to death by a special court under L. Cassius.
   from: 114 BCE
   to: 113 BCE
   parties:
@@ -464,7 +469,8 @@
         - source: livy-per
           locator: '63'
           quote: >-
-            The Vestal virgins Aemilia , Licinia , and Marcia were condemned for unchastity.
+            The Vestal virgins Aemilia , Licinia , and Marcia were condemned for
+            unchastity.
           supports: [people, role, outcome]
     - people: [l-cassius-ravilla]
       polity: rome
@@ -474,8 +480,8 @@
           locator: vol. I, 113 B.C., p. 537
           url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
           quote: >-
-            he condemned and put to death the two who had been acquitted by the Pontifices,
-            and others besides
+            he condemned and put to death the two who had been acquitted by the
+            Pontifices, and others besides
           supports: [people, role]
     - people: [metellus-delmaticus]
       polity: rome
@@ -512,25 +518,33 @@
       locator: 5.15.22
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
-        L. Veturius eques Romanus Aemiliam uirginem Vestalem furtiuo stupro polluit. duas
-        praeterea uirgines Vestales eadem Aemilia ad participationem incesti sollicitatas
-        contubernalibus sui corruptoris exposuit ac tradidit. indicio per seruum facto supplicium
-        de omnibus sumptum est.
+        L. Veturius eques Romanus Aemiliam uirginem Vestalem furtiuo stupro polluit.
+        duas praeterea uirgines Vestales eadem Aemilia ad participationem incesti
+        sollicitatas contubernalibus sui corruptoris exposuit ac tradidit. indicio per
+        seruum facto supplicium de omnibus sumptum est.
       supports: []
+    - source: obsequens
+      locator: '37'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Tres uno tempore virgines Vestales nobilissimae cum aliquot equitibus Romanis
+        incesti poenas subierunt.
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
-    Cassius put to death the two the priests had acquitted, and others, not without suspicion
-    of political bias (Broughton, from Asconius and others). Livy's summary and Dio (26.87)
-    take the women's guilt as fact.
+    Obsequens has the condemnation under the consuls of 114. Sex. Peducaeus' law set up
+    Cassius' court, which put to death the two the priests had acquitted, and others,
+    not without suspicion of political bias (Broughton, from Asconius and others).
+    Livy's summary and Dio (26.87) take the women's guilt as fact.
 
 - id: forum-boarium-sacrifice-113
   kind: decree
   names:
     - { text: Two Greeks and two Gauls buried alive, lang: en, preferred: true }
   summary: >-
-    On the word of the Sibylline books, after the Vestals' trials, Rome buried two Greeks
-    and two Gauls alive in the Forum Boarium as a sacrifice.
+    On the word of the Sibylline books, after the Vestals' trials, Rome buried two
+    Greeks and two Gauls alive in the Forum Boarium as a sacrifice.
   from: { earliest: 114 BCE, latest: 113 BCE }
   after: [vestal-trials-114]
   where:
@@ -542,15 +556,30 @@
       locator: Roman Questions 83
       url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:2008.01.0211:section=83
       quote: >-
-        they themselves, not many years before, had buried alive two men and two women, two
-        of them Greeks, two Gauls, in the place called the Forum Boarium.
+        they themselves, not many years before, had buried alive two men and two women,
+        two of them Greeks, two Gauls, in the place called the Forum Boarium.
       supports: [where]
     - source: plutarch
       locator: Roman Questions 83
       url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:2008.01.0211:section=83
       quote: >-
-        The Vestals, accordingly, were convicted and punished ; but, since the deed was plainly
-        atrocious, it was resolved that the priests should consult the Sibylline books.
+        The Vestals, accordingly, were convicted and punished ; but, since the deed was
+        plainly atrocious, it was resolved that the priests should consult the Sibylline
+        books.
+      supports: [from]
+    - source: obsequens
+      locator: '37'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Tres uno tempore virgines Vestales nobilissimae cum aliquot equitibus Romanis
+        incesti poenas subierunt.
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. I, 113 B.C., p. 537
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        he condemned and put to death the two who had been acquitted by the Pontifices,
+        and others besides
       supports: [from]
   confidence: probable
   review: draft
@@ -562,7 +591,8 @@
   names:
     - { text: Drusus beats the Scordisci, lang: en, preferred: true }
   summary: >-
-    The consul M. Livius Drusus beat the Scordisci and drove them back, and later held a triumph.
+    The consul M. Livius Drusus beat the Scordisci and drove them back, and later held a
+    triumph.
   from: 112 BCE
   to: 111 BCE
   parties:
@@ -578,8 +608,8 @@
     - source: livy-per
       locator: '63'
       quote: >-
-        In Thrace , consul Livius Drusus successfully fought against the Scordiscians , a
-        nation of Gallic descent.
+        In Thrace , consul Livius Drusus successfully fought against the Scordiscians ,
+        a nation of Gallic descent.
       supports: [parties]
     - source: broughton-mrr
       locator: vol. I, 112 B.C., p. 538
@@ -607,19 +637,19 @@
   confidence: probable
   review: draft
   note: >-
-    He stayed in Macedonia as proconsul and triumphed over the Scordisci and Macedonians on
-    1 May 110 (triumph lists, in Broughton). Dio (26.88) says his glory was greater than his
-    deeds.
+    He stayed in Macedonia as proconsul and triumphed over the Scordisci and Macedonians
+    on 1 May 110 (triumph lists, in Broughton). Dio (26.88) says his glory was greater
+    than his deeds.
 
 - id: minucius-thracian-campaigns-110
   kind: war
   names:
     - { text: Minucius beats the Scordisci and Thracians, lang: en, preferred: true }
   summary: >-
-    M. Minucius Rufus fought the Scordisci, the Bessi and other Thracians for several years
-    and triumphed.
+    M. Minucius Rufus fought the Scordisci, the Bessi and other Thracians for several
+    years and triumphed.
   from: 110 BCE
-  to: 107 BCE
+  to: { earliest: 107 BCE, latest: 106 BCE }
   after: [drusus-scordisci-112]
   parties:
     - people: [m-minucius-rufus]
@@ -680,8 +710,8 @@
       locator: vol. I, 106 B.C., p. 554
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        Celebrated as Proconsul (Pro cos., Act. Tr.) a triumph over Scordisci and other Thracian
-        tribes
+        Celebrated as Proconsul (Pro cos., Act. Tr.) a triumph over Scordisci and other
+        Thracian tribes
       supports: [to]
     - source: eutropius
       locator: '4.27'
@@ -691,59 +721,77 @@
   confidence: probable
   review: draft
   note: >-
-    Livy's summary puts a victory over the Thracians by the proconsul under 108. His triumph
-    was on 1 August 106 (triumph lists). Florus says he lost many men crossing the frozen
-    Hebrus (1.39).
+    Livy's summary puts a victory over the Thracians by the proconsul under 108. His
+    triumph was in 106, on a day before the Kalends of August whose number is lost
+    (triumph lists). Florus says he lost many men crossing the frozen Hebrus (1.39).
 
 - id: gracchan-land-distribution-ends
   kind: law
   names:
     - { text: The Gracchan land distribution is wound up, lang: en, preferred: true }
   summary: >-
-    Later laws let holders sell their allotments, stopped the sharing out of public land,
-    and then ended the rent on it.
+    Later laws let holders sell their allotments, stopped the sharing out of public
+    land, and then ended the rent on it.
   from: { earliest: 121 BCE, latest: 111 BCE }
   prominence: 3
   sources:
     - source: appian
       locator: BC 1.27
       quote: >-
-        Not long afterward a law was enacted to permit the holders to sell the land about
-        which they had quarrelled
+        Not long afterward a law was enacted to permit the holders to sell the land
+        about which they had quarrelled
       supports: [from]
     - source: appian
       locator: BC 1.27
       quote: >-
-        Spurius Borius, a tribune of the people, brought in a law providing that the work
-        of distributing the public domain should no longer be continued, but that the land
-        should belong to those in possession of it, who should pay rent for it to the people
+        Spurius Borius, a tribune of the people, brought in a law providing that the
+        work of distributing the public domain should no longer be continued, but that
+        the land should belong to those in possession of it, who should pay rent for it
+        to the people
       supports: []
     - source: appian
       locator: BC 1.27
       quote: >-
         a little later the rent itself was abolished at the instance of another tribune
       supports: []
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        he was routed and killed by consul Lucius Opimius
+      supports: [from]
     - source: broughton-mrr
       locator: vol. I, 119 B.C., p. 526
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        probably continued in existence until the passage of the
+        probably continued in existence until the passage of the … Lex Thoria
+      supports: []
+    - source: broughton-mrr
+      locator: vol. I, 111 B.C., p. 541
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        law to regulate the vectigal on public lands
+      supports: [from]
+    - source: appian
+      locator: BC 1.27
+      quote: >-
+        about fifteen years after the enactment of the law of Gracchus , the laws
+        themselves fell into abeyance
       supports: []
   confidence: uncertain
   review: draft
   note: >-
-    Appian dates none of the three laws; he has them come after C. Gracchus' fall, and says
-    the laws of the Gracchi had lapsed about fifteen years after the first (about 118). Broughton
-    thinks the land commission probably lasted until the law usually called the Lex Thoria,
-    of 111. The range 121-111 covers these.
+    Appian dates none of the three laws; he has them come after C. Gracchus' fall, and
+    says the laws of the Gracchi had lapsed about fifteen years after the first (about
+    118). Broughton thinks the land commission probably lasted until the law usually
+    called the Lex Thoria, of 111. The range 121-111 covers these.
 
 - id: caepio-court-law-106
   kind: law
   names:
     - { text: Caepio's law on the juries, lang: en, preferred: true }
   summary: >-
-    The consul Q. Caepio passed a law that put senators back on the juries, either alone or
-    beside the equestrians.
+    The consul Q. Caepio carried a law that put senators back on the juries of the
+    extortion court, either alone or beside the equestrians.
   from: 106 BCE
   parties:
     - people: [q-caepio-cos-106]
@@ -754,8 +802,10 @@
           locator: vol. I, 106 B.C., p. 553
           url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
           quote: >-
-            Servilius secured passage of a law to restore senators to the juries
-          supports: [people, role]
+            Servilius secured passage of a law to restore senators to the juries in the
+            quaestio de repetundis
+          supports: [people, role, outcome]
+      outcome: won
   prominence: 3
   sources:
     - source: obsequens
@@ -773,21 +823,22 @@
       locator: vol. I, 106 B.C., p. 553
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        Servilius secured passage of a law to restore senators to the juries
+        Servilius secured passage of a law to restore senators to the juries in the
+        quaestio de repetundis
       supports: [parties, from]
   confidence: probable
   review: draft
   note: >-
-    Whether the law shared the juries between senators and equestrians (Obsequens, the Livian
-    tradition) or gave them wholly back to the senate (Tacitus) is disputed.
+    Whether the law shared the juries between senators and equestrians (Obsequens, the
+    Livian tradition) or gave them wholly back to the senate (Tacitus) is disputed.
 
 - id: saturninus-ostia-104
   kind: decree
   names:
     - { text: Saturninus loses charge of the grain supply, lang: en, preferred: true }
   summary: >-
-    When grain grew dear, the senate took its supply at Ostia away from the quaestor Saturninus
-    and gave it to Scaurus; Saturninus turned popular.
+    When grain grew dear, the senate took its supply at Ostia away from the quaestor
+    Saturninus and gave it to Scaurus; Saturninus turned popular.
   from: 104 BCE
   where:
     place: ostia
@@ -799,42 +850,49 @@
       outcome: lost
     - people: [m-scaurus-cos-115]
       polity: rome
-      role: commander
+      role: agent
   prominence: 3
   sources:
     - source: diodorus
       locator: '36.12'
       quote: >-
-        When he was quaestor, he had been put in charge of the transport of all the corn from
-        Ostia to Rome; but owing to his laziness and his debased character, he was removed
-        from this office by the senate
+        When he was quaestor, he had been put in charge of the transport of all the corn
+        from Ostia to Rome; but owing to his laziness and his debased character, he was
+        removed from this office by the senate
       supports: [parties, where]
     - source: cicero-sest
       locator: '39'
       url: https://www.thelatinlibrary.com/cicero/sestio.shtml
       quote: >-
-        qui quod a se quaestore Ostiensi per ignominiam ad principem et senatus et civitatis,
-        M. Scaurum, rem frumentariam tralatam sciebat
+        qui quod a se quaestore Ostiensi per ignominiam ad principem et senatus et
+        civitatis, M. Scaurum, rem frumentariam tralatam sciebat
       supports: [parties, where]
     - source: broughton-mrr
       locator: vol. I, 104 B.C., p. 560
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        Quaestor at Ostia, and when a rise in the price of grain became an
+        Quaestor at Ostia, and when a rise in the price of grain became an excuse for
+        the Senate to transfer his duties to Aemilius Scaurus
       supports: [from]
+    - source: cicero-har-resp
+      locator: '43'
+      url: https://www.thelatinlibrary.com/cicero/haruspicum.shtml
+      quote: >-
+        scimus dolore factum esse popularem
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Diodorus blames Saturninus' idleness; Cicero (De Haruspicum Responsis 43 too) puts it
-    down to the grain being dear. The year 104 is Broughton's.
+    Diodorus blames Saturninus' idleness; Cicero (De Haruspicum Responsis 43 too) puts
+    it down to the grain being dear. The year 104 is Broughton's.
 
 - id: lex-domitia-103
   kind: law
   names:
     - { text: Domitius' law on the priesthoods, lang: en, preferred: true }
   summary: >-
-    The tribune Cn. Domitius had priests chosen by a vote of part of the people, not by their
-    own colleges.
+    The tribune Cn. Domitius had priests chosen by a vote of part of the people, not by
+    their own colleges.
   from: { earliest: 104 BCE, latest: 103 BCE }
   parties:
     - people: [cn-domitius-cos-96]
@@ -846,17 +904,18 @@
     - source: velleius
       locator: 2.12.3
       quote: >-
-        The third was consumed in preparation for this war. In this year Gnaeus Domitius ,
-        the tribune of the people, passed a law that the priests, who had previously been
-        chosen by their colleagues, should now be elected by the people.
+        The third was consumed in preparation for this war. In this year Gnaeus Domitius
+        , the tribune of the people, passed a law that the priests, who had previously
+        been chosen by their colleagues, should now be elected by the people.
       supports: [parties, from]
     - source: cicero-agr
       locator: '2.18'
       url: https://www.thelatinlibrary.com/cicero/legagr2.shtml
       quote: >-
-        Atque hoc idem de ceteris sacerdotiis Cn. Domitius, tribunus plebis, vir clarissimus,
-        tulit, quod populus per religionem sacerdotia mandare non poterat, ut minor pars populi
-        vocaretur; ab ea parte qui esset factus, is a conlegio cooptaretur.
+        Atque hoc idem de ceteris sacerdotiis Cn. Domitius, tribunus plebis, vir
+        clarissimus, tulit, quod populus per religionem sacerdotia mandare non poterat,
+        ut minor pars populi vocaretur; ab ea parte qui esset factus, is a conlegio
+        cooptaretur.
       supports: [parties]
     - source: livy-per
       locator: '67'
@@ -866,17 +925,17 @@
   confidence: probable
   review: draft
   note: >-
-    Velleius puts it in Marius' third consulship, 103; Broughton places Domitius' tribunate
-    in 104. Cicero says a minority of the people voted and the college then co-opted the man
-    chosen.
+    Velleius puts it in Marius' third consulship, 103; Broughton places Domitius'
+    tribunate in 104. Cicero says a minority of the people voted and the college then
+    co-opted the man chosen.
 
 - id: caepio-mallius-prosecutions-103
   kind: decree
   names:
     - { text: Caepio is condemned for the lost army, lang: en, preferred: true }
   summary: >-
-    The tribune C. Norbanus prosecuted Q. Caepio for losing his army to the Cimbri; after
-    riots Caepio was convicted and went into exile.
+    The tribune C. Norbanus prosecuted Q. Caepio for losing his army to the Cimbri.
+    After riots Caepio was convicted; accounts of his end differ.
   from: 103 BCE
   parties:
     - people: [c-norbanus]
@@ -907,6 +966,19 @@
           quote: >-
             Prosecuted Q. Servilius Caepio before the people
           supports: [people, role]
+    - people: [cn-mallius]
+      polity: rome
+      role: recipient
+      outcome: lost
+      confidence: uncertain
+      sources:
+        - source: granius-licinianus
+          locator: '33'
+          url: https://www.attalus.org/translate/granius.html
+          quote: >-
+            Cn. Mallius was sent into exile on the same charge as Caepio , by a decree
+            of the people
+          supports: [people, polity, role, outcome]
   prominence: 3
   sources:
     - source: broughton-mrr
@@ -919,37 +991,46 @@
       locator: '2.124'
       url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
       quote: >-
-        illam Norbani seditionem ex luctu civium et ex Caepionis odio, qui exercitum amiserat,
-        neque reprimi potuisse
+        illam Norbani seditionem ex luctu civium et ex Caepionis odio, qui exercitum
+        amiserat, neque reprimi potuisse
       supports: [parties]
     - source: broughton-mrr
       locator: vol. I, 103 B.C., p. 564
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        Aemilius Scaurus was struck on the head with a stone. Caepio was con- victed and imprisoned?
-        but the Tribune L. Reginus freed him and later went into exile with him at Smyrna.
+        Aemilius Scaurus was struck on the head with a stone. Caepio was con- victed and
+        imprisoned? but the Tribune L. Reginus freed him and later went into exile with
+        him at Smyrna.
       supports: [parties]
     - source: granius-licinianus
       locator: '33'
       url: https://www.attalus.org/translate/granius.html
       quote: >-
-        Cn. Mallius was sent into exile on the same charge as Caepio , by a decree of the
-        people which was proposed by Saturninus
+        Cn. Mallius was sent into exile on the same charge as Caepio , by a decree of
+        the people which was proposed by Saturninus
+      supports: []
+    - source: valerius-maximus
+      locator: 6.9.13
+      url: https://www.thelatinlibrary.com/valmax6.html
+      quote: >-
+        in publicis uinculis spiritum deposuit
       supports: []
   confidence: probable
   review: draft
   note: >-
-    Broughton dates Norbanus' tribunate to 103 by argument; it is not certain. Granius Licinianus
-    (in words the translation brackets) says Cn. Mallius, the consul of 105 beaten with him,
-    was exiled on Saturninus' motion.
+    Broughton dates Norbanus' tribunate to 103 by argument; it is not certain. Granius
+    Licinianus (in words the translation brackets) says Cn. Mallius, the consul of 105
+    beaten with him, was exiled on Saturninus' motion. Broughton has a tribune free
+    Caepio and go with him into exile at Smyrna; Valerius Maximus (6.9.13) has him die
+    in prison. Livy's summary tells the conviction under 105.
 
 - id: saturninus-africa-land-law-103
   kind: law
   names:
     - { text: Saturninus' land for Marius' veterans, lang: en, preferred: true }
   summary: >-
-    The tribune Saturninus passed a law giving each of Marius' veterans 100 iugera of land
-    in Africa, driving off a colleague who objected.
+    The tribune Saturninus passed a law giving each of Marius' veterans 100 iugera of
+    land in Africa, driving off a colleague who objected.
   from: 103 BCE
   parties:
     - people: [l-saturninus]
@@ -962,94 +1043,91 @@
       locator: '73.1'
       url: https://www.thelatinlibrary.com/victor.ill.html
       quote: >-
-        Lucius Apuleius Saturninus, tribunus plebis seditiosus, ut gratiam Marianorum militum
-        pararet, legem tulit, ut veteranis centena agri iugera in Africa dividerentur; intercedentem
-        Baebium collegam facta per populum lapidatione submovit.
+        Lucius Apuleius Saturninus, tribunus plebis seditiosus, ut gratiam Marianorum
+        militum pararet, legem tulit, ut veteranis centena agri iugera in Africa
+        dividerentur; intercedentem Baebium collegam facta per populum lapidatione
+        submovit.
       supports: [parties]
     - source: broughton-mrr
       locator: vol. I, 103 B.C., p. 563
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        he carried a law to assign 100 iugera of land in Africa to each of Marius’ veterans
+        he carried a law to assign 100 iugera of land in Africa to each of Marius’
+        veterans
       supports: [from, parties]
   confidence: probable
   review: draft
   note: >-
-    The date is Broughton's, for the first tribunate; he allows the settlement may have waited
-    until 100.
+    The date is Broughton's, for the first tribunate; he allows the settlement may have
+    waited until 100.
 
 - id: saturninus-grain-law
   kind: law
   names:
     - { text: Saturninus' grain law, lang: en, preferred: true }
   summary: >-
-    Saturninus passed a law selling grain cheaply, over his colleagues' veto and the resistance
-    of the quaestor Caepio. Its year is disputed.
+    Saturninus moved to sell grain cheaply over his colleagues' veto, and the quaestor
+    Caepio broke up the vote. Whether it passed, and when, is unclear.
   from: { earliest: 103 BCE, latest: 100 BCE }
   parties:
     - people: [l-saturninus]
       polity: rome
       role: proposer
-      outcome: won
       sources:
-        - source: broughton-mrr
-          locator: vol. I, 100 B.C., p. 575
-          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+        - source: rhet-her
+          locator: '1.21'
+          url: https://la.wikisource.org/wiki/Rhetorica_ad_Herennium/Liber_I
           quote: >-
-            which set a low price for grain, and was carried over the veto of his colleagues
-          supports: [role, outcome]
-        - source: broughton-mrr
-          locator: vol. I, 103 B.C., p. 563
-          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
-          quote: >-
-            A Tribune in the popular interest
-          supports: [people]
+            Lucius Saturninus legem frumentariam de semissibus et trientibus laturus
+            esset
+          supports: [people, polity, role]
     - people: [q-caepio-quaestor-100]
       polity: rome
       role: agent
-      outcome: lost
       sources:
-        - source: broughton-mrr
-          locator: vol. I, 100 B.C., p. 576
-          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+        - source: rhet-her
+          locator: '1.21'
+          url: https://la.wikisource.org/wiki/Rhetorica_ad_Herennium/Liber_I
           quote: >-
-            Caepio protested the burden of
-          supports: [people, role]
-        - source: broughton-mrr
-          locator: vol. I, 100 B.C., p. 575
-          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
-          quote: >-
-            carried over the veto of his colleagues and the violence organized by the Quaestor
-            Caepio
-          supports: [outcome]
+            qui per id temporis quaestor urbanus erat, docuit senatum aerarium pati non
+            posse largitionem tantam
+          supports: [people, polity, role]
   prominence: 3
   sources:
+    - source: rhet-her
+      locator: '1.21'
+      url: https://la.wikisource.org/wiki/Rhetorica_ad_Herennium/Liber_I
+      quote: >-
+        pontes disturbat, cistas deicit, impedimento est, quo setius feratur
+      supports: []
+    - source: broughton-mrr
+      locator: vol. I, p. 578
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        The terminus post quem for the grain law of Saturninus is 103, his first
+        tribunate, and the terminus ante quem is his second in 100
+      supports: [from]
     - source: broughton-mrr
       locator: vol. I, 100 B.C., p. 575
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
         probably to be dated in 100
-      supports: [from]
-    - source: broughton-mrr
-      locator: vol. I, 100 B.C., p. 576
-      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
-      quote: >-
-        Caepio protested the burden of
-      supports: [parties]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
-    Known from the Rhetorica ad Herennium (1.21), not opened. Broughton puts it probably in
-    the second tribunate, 100; others in the first, 103, which no text read here states. The
-    range covers both.
+    The Rhetorica ad Herennium, the only ancient account, tells how Caepio obstructed
+    the vote and was tried for it, not whether the law passed; Broughton takes it as
+    carried. He puts it probably in Saturninus' second tribunate, 100, but allows the
+    first, 103, which Last prefers.
 
 - id: vettius-rising-104
   kind: revolt
   names:
     - { text: Vettius' rising near Capua, lang: en, preferred: true }
   summary: >-
-    A Roman knight, T. Vettius, deep in debt, armed his slaves near Capua and called himself
-    king. The praetor Lucullus crushed it; Vettius killed himself.
+    A Roman knight, T. Vettius, deep in debt, armed his slaves near Capua and called
+    himself king. The praetor Lucullus crushed it; Vettius killed himself.
   from: 104 BCE
   where:
     near: capua
@@ -1080,9 +1158,9 @@
     - source: diodorus
       locator: 36.2.6
       quote: >-
-        When Vettius heard with what speed Lucullus was advancing towards him, he took possession
-        of a strong hill … Apollonius duly co-operated with the Romans, and attacked Vettius
-        , who slew himself
+        When Vettius heard with what speed Lucullus was advancing towards him, he took
+        possession of a strong hill … Apollonius duly co-operated with the Romans, and
+        attacked Vettius , who slew himself
       supports: [parties]
     - source: diodorus
       locator: 36.2.5
@@ -1104,21 +1182,38 @@
       quote: >-
         And these were like prologues to that great revolt in Sicily
       supports: [from]
+    - source: diodorus
+      locator: 36.2a.1
+      quote: >-
+        A certain Titus Vettius , a Roman knight
+      supports: []
+    - source: diodorus
+      locator: 36.2.3
+      quote: >-
+        he bought five hundred panoplies
+      supports: []
+    - source: broughton-mrr
+      locator: vol. I, 104 B.C., p. 559
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Received command against the slaves at Capua who revolted under Minucius
+      supports: [from, where]
   confidence: probable
   review: draft
   note: >-
-    Diodorus calls him Titus Minutius in one excerpt (36.2.2) and Titus Vettius in another
-    (36.2a); he sets the rising just before the Sicilian one, which began in 104.
+    Diodorus calls him Titus Minutius in one excerpt (36.2.2) and Titus Vettius in
+    another (36.2a); he sets the rising just before the Sicilian one, which began in
+    104.
 
 - id: second-sicilian-slave-war
   kind: war
   names:
     - { text: Second Sicilian slave war, lang: en, preferred: true }
   summary: >-
-    Sicily's slaves rose under Salvius and Athenion, held much of the island for some four
-    years, and were crushed by the consul M'. Aquillius.
+    Sicily's slaves rose under Salvius and Athenion, held much of the island for some
+    four years, and were crushed by the consul M'. Aquillius.
   from: 104 BCE
-  to: { earliest: 101 BCE, latest: 99 BCE }
+  to: { earliest: 101 BCE, latest: 100 BCE }
   parties:
     - people: [salvius-tryphon, athenion-sicily]
       polity: sicily-tryphon
@@ -1133,13 +1228,12 @@
         - source: diodorus
           locator: 36.10.1
           quote: >-
-            defeated them in a great battle; like a hero, he fought hand to hand with Athenion
-            the king of the rebels, and killed him
+            defeated them in a great battle; like a hero, he fought hand to hand with
+            Athenion the king of the rebels, and killed him
           supports: [outcome]
-    - people: [p-licinius-nerva, l-lucullus-pr-104, c-servilius-pr-102, m-aquillius]
+    - people: [p-licinius-nerva, l-lucullus-pr-104, c-servilius-pr-102]
       polity: rome
       role: commander
-      outcome: won
       sources:
         - source: diodorus
           locator: 36.3.5
@@ -1149,14 +1243,21 @@
         - source: diodorus
           locator: 36.8.1
           quote: >-
-            Lucius Licinius Lucullus was chosen general by the senate of Rome, to go against
-            the rebels.
+            Lucius Licinius Lucullus was chosen general by the senate of Rome, to go
+            against the rebels.
           supports: [people, role]
         - source: diodorus
           locator: 36.9.1
           quote: >-
             Gaius Servilius , who succeeded Lucullus
           supports: [people, role]
+      note: >-
+        Governors before Aquillius, none of whom ended the rising.
+    - people: [m-aquillius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
         - source: diodorus
           locator: 36.10.1
           quote: >-
@@ -1178,66 +1279,59 @@
     - source: diodorus
       locator: 36.3.2
       quote: >-
-        Licinius Nerva , then praetor in Sicily , appointed hearings and set free so many
-        slaves
+        Licinius Nerva , then praetor in Sicily , appointed hearings and set free so
+        many slaves
       supports: [parties]
     - source: diodorus
       locator: 36.10.3
       quote: >-
-        This was the tragic end of the slave war, after it had continued for the space of
-        almost four years.
+        This was the tragic end of the slave war, after it had continued for the space
+        of almost four years.
       supports: [to]
     - source: livy-per
       locator: '69'
       quote: >-
-        Proconsul Manius Aquilius put an end to the war against the slaves that had originated
-        in Sicily .
+        Proconsul Manius Aquilius put an end to the war against the slaves that had
+        originated in Sicily .
       supports: [to, parties]
+    - source: obsequens
+      locator: '45'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Fugitivi in Sicilia proeliis trucidati.
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Diodorus has Aquillius sent out in Marius' fifth consulship, 101; Obsequens records the
-    slaves cut down under the consuls of 100, and Broughton has Aquillius proconsul there
-    in 100. The end is left between 101 and 99. Servilius, praetor in 102, did nothing worth
-    telling and was banished (Diodorus 36.9.1).
+    Diodorus has Aquillius sent out in Marius' fifth consulship, 101; Obsequens records
+    the slaves cut down under the consuls of 100, and Broughton has Aquillius proconsul
+    there in 100. The end is left between 101 and 100. Servilius, praetor in 102, did
+    nothing worth telling and was banished (Diodorus 36.9.1).
 
 - id: nerva-hearings-rising-104
   kind: revolt
   names:
     - { text: The slaves rise after Nerva stops freeing them, lang: en, preferred: true }
   summary: >-
-    The praetor Nerva began freeing wrongly enslaved men, then stopped under the owners' pressure.
-    Slaves rose and chose Salvius as king.
+    The praetor Nerva began freeing wrongly enslaved men, then stopped under the owners'
+    pressure. Slaves rose and chose Salvius as king.
   from: 104 BCE
   partOf: [second-sicilian-slave-war]
   parties:
     - people: [p-licinius-nerva]
       polity: rome
       role: agent
-      outcome: lost
       sources:
         - source: diodorus
           locator: 36.3.2
           quote: >-
-            Licinius Nerva , then praetor in Sicily , appointed hearings and set free so many
-            slaves
+            Licinius Nerva , then praetor in Sicily , appointed hearings and set free so
+            many slaves
           supports: [people, polity, role]
-        - source: diodorus
-          locator: 36.4.3
-          quote: >-
-            now all the slaves were ready to revolt
-          supports: [outcome]
     - people: [salvius-tryphon]
       polity: sicily-tryphon
       role: attacker
-      outcome: won
       sources:
-        - source: diodorus
-          locator: 36.4.3
-          quote: >-
-            This Titinius fought the rebels, who (having the advantage both of place and number)
-            routed him
-          supports: [outcome]
         - source: diodorus
           locator: 36.4.4
           quote: >-
@@ -1248,8 +1342,8 @@
     - source: diodorus
       locator: 36.3.3
       quote: >-
-        The most eminent Sicilians therefore approached the the praetor, and asked him to
-        desist from making any more free.
+        The most eminent Sicilians therefore approached the the praetor, and asked him
+        to desist from making any more free.
       supports: [parties]
     - source: diodorus
       locator: 36.4.4
@@ -1265,19 +1359,21 @@
   confidence: probable
   review: draft
   note: >-
-    Dio (26.93) says Nerva invited the slaves to bring charges against their masters, then
-    sent them away, and they turned to robbery. Diodorus says he may have been bribed.
+    Dio (26.93) says Nerva invited the slaves to bring charges against their masters,
+    then sent them away, and they turned to robbery. Diodorus says he may have been
+    bribed. Nerva put down a first rising, under Varius, before Salvius was chosen
+    (36.3.4-6), and rebels then routed his officer Titinius (36.4.3).
 
 - id: morgantina-siege-104
   kind: siege
   names:
     - { text: Salvius besieges Morgantina, lang: en, preferred: true }
   summary: >-
-    King Salvius besieged Morgantina and routed the praetor's relief army, but the city's
-    slaves held it with their masters and he gave up.
+    King Salvius besieged Morgantina and routed the praetor's relief army, but the
+    city's slaves held it with their masters and he gave up.
   from: 104 BCE
-  partOf: [second-sicilian-slave-war]
   after: [nerva-hearings-rising-104]
+  partOf: [second-sicilian-slave-war]
   where:
     at: [14.47698222009114, 37.42884538079721]
     confidence: probable
@@ -1292,8 +1388,8 @@
         - source: diodorus
           locator: 36.4.8
           quote: >-
-            Having in this way made himself absolute master of the open country, he again
-            besieged Morgantina
+            Having in this way made himself absolute master of the open country, he
+            again besieged Morgantina
           supports: [people, role]
         - source: diodorus
           locator: 36.4.8
@@ -1308,8 +1404,8 @@
         - source: diodorus
           locator: 36.4.6
           quote: >-
-            The Roman general marched out in the night, with about ten thousand men from Italy
-            and Sicily , with the intention of relieving the city.
+            The Roman general marched out in the night, with about ten thousand men from
+            Italy and Sicily , with the intention of relieving the city.
           supports: [role]
         - source: diodorus
           locator: 36.4.7
@@ -1337,9 +1433,9 @@
     - source: diodorus
       locator: 36.4.8
       quote: >-
-        their masters promised the same to them, if they would be faithful, and join with
-        them in the defence of the place; and they chose rather to accept what was offered
-        by their masters.
+        their masters promised the same to them, if they would be faithful, and join
+        with them in the defence of the place; and they chose rather to accept what was
+        offered by their masters.
       supports: []
     - source: broughton-mrr
       locator: vol. I, 104 B.C., p. 559
@@ -1350,19 +1446,19 @@
   confidence: probable
   review: draft
   note: >-
-    Diodorus calls the Roman only "the general"; that he is the praetor Nerva follows from
-    the narrative and Broughton.
+    Diodorus calls the Roman only "the general"; that he is the praetor Nerva follows
+    from the narrative and Broughton.
 
 - id: athenion-lilybaeum-104
   kind: siege
   names:
     - { text: Athenion besieges Lilybaeum, lang: en, preferred: true }
   summary: >-
-    In the west of Sicily the Cilician steward Athenion led a second rising, was made king,
-    and besieged Lilybaeum without success.
+    In the west of Sicily the Cilician steward Athenion led a second rising, was made
+    king, and besieged Lilybaeum without success.
   from: 104 BCE
-  partOf: [second-sicilian-slave-war]
   after: [nerva-hearings-rising-104]
+  partOf: [second-sicilian-slave-war]
   where:
     place: lilybaeum
     confidence: certain
@@ -1376,14 +1472,14 @@
     - source: diodorus
       locator: 36.5.1
       quote: >-
-        all the slaves in the territories of Segesta and Lilybaeum were likewise infected
-        with this desire of rebellion. Their leader was one Athenion
+        all the slaves in the territories of Segesta and Lilybaeum were likewise
+        infected with this desire of rebellion. Their leader was one Athenion
       supports: [parties]
     - source: diodorus
       locator: 36.5.3
       quote: >-
-        he was so daring as to besiege Lilybaeum , a city considered to be impregnable. But
-        since he failed to make any headway, he abandoned the enterprise
+        he was so daring as to besiege Lilybaeum , a city considered to be impregnable.
+        But since he failed to make any headway, he abandoned the enterprise
       supports: [where, parties]
     - source: diodorus
       locator: 36.5.1
@@ -1398,25 +1494,31 @@
     - source: diodorus
       locator: 36.6.1
       quote: >-
-        At the same time great disorders, and an Iliad of calamities, spread over the whole
-        of Sicily .
+        At the same time great disorders, and an Iliad of calamities, spread over the
+        whole of Sicily .
       supports: []
+    - source: broughton-mrr
+      locator: vol. I, 104 B.C., p. 559
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Many of the slaves conspired and revolted
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
-    No year is stated; it is in the first months of the war. A Mauretanian fleet under Gomon
-    surprised him as he withdrew (36.5.4).
+    No year is stated; it is in the first months of the war. A Mauretanian fleet under
+    Gomon surprised him as he withdrew (36.5.4).
 
 - id: scirthaea-103
   kind: battle
   names:
     - { text: Battle of Scirthaea, lang: en, preferred: true }
   summary: >-
-    L. Lucullus routed the army of Tryphon and Athenion, with heavy slaughter, and the survivors
-    fled to their stronghold at Triocala.
+    L. Lucullus routed the army of Tryphon and Athenion, with heavy slaughter, and the
+    survivors fled to their stronghold at Triocala.
   from: 103 BCE
-  partOf: [second-sicilian-slave-war]
   after: [morgantina-siege-104, athenion-lilybaeum-104]
+  partOf: [second-sicilian-slave-war]
   parties:
     - people: [l-lucullus-pr-104]
       polity: rome
@@ -1426,8 +1528,8 @@
         - source: diodorus
           locator: 36.8.1
           quote: >-
-            Lucius Licinius Lucullus was chosen general by the senate of Rome, to go against
-            the rebels.
+            Lucius Licinius Lucullus was chosen general by the senate of Rome, to go
+            against the rebels.
           supports: [people, polity, role]
         - source: diodorus
           locator: 36.8.4
@@ -1442,8 +1544,8 @@
         - source: diodorus
           locator: 36.8.2
           quote: >-
-            Tryphon released Athenion , and consulted with him how to manage the war against
-            the Romans.
+            Tryphon released Athenion , and consulted with him how to manage the war
+            against the Romans.
           supports: [people]
         - source: diodorus
           locator: 36.8.3
@@ -1455,13 +1557,14 @@
     - source: diodorus
       locator: 36.8.2
       quote: >-
-        they marched out and encamped near Scirthaea, with no fewer than forty thousand men
+        they marched out and encamped near Scirthaea, with no fewer than forty thousand
+        men
       supports: [parties]
     - source: diodorus
       locator: 36.8.4
       quote: >-
-        the Romans, having now gained a glorious victory, forced Tryphon himself to take to
-        his heels, and in the pursuit slew at least twenty thousand men.
+        the Romans, having now gained a glorious victory, forced Tryphon himself to take
+        to his heels, and in the pursuit slew at least twenty thousand men.
       supports: [parties]
     - source: broughton-mrr
       locator: vol. I, 103 B.C., p. 564
@@ -1469,22 +1572,28 @@
       quote: >-
         in Sicily against the slaves (Diod. 36.8.1-8
       supports: [from]
+    - source: diodorus
+      locator: 36.8.4
+      quote: >-
+        got away to Triocala
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    The site of Scirthaea is unknown. The casualty figures are Diodorus'. Florus (2.7) has
-    the slaves take the camps of Servilius and Lucullus.
+    The site of Scirthaea is unknown. The casualty figures are Diodorus'. Florus (2.7)
+    has the slaves take the camps of Servilius and Lucullus. Diodorus (36.9.2) says
+    Lucullus burned his own works before handing over to Servilius.
 
 - id: triocala-siege-103
   kind: siege
   names:
     - { text: Lucullus fails before Triocala, lang: en, preferred: true }
   summary: >-
-    Nine days after his victory Lucullus besieged the rebels' capital, Triocala, but had to
-    withdraw, and was later tried at Rome.
+    Nine days after his victory Lucullus besieged the rebels' capital, Triocala, but had
+    to withdraw, and was later tried at Rome.
   from: 103 BCE
-  partOf: [second-sicilian-slave-war]
   after: [scirthaea-103]
+  partOf: [second-sicilian-slave-war]
   where:
     place: triocala
     confidence: certain
@@ -1516,16 +1625,16 @@
         - source: diodorus
           locator: 36.8.5
           quote: >-
-            the Roman praetor began to besiege Triocala … he was obliged to withdraw and leave
-            the place. Upon this the rebels recovered their spirits
+            the Roman praetor began to besiege Triocala … he was obliged to withdraw and
+            leave the place. Upon this the rebels recovered their spirits
           supports: [role, outcome]
   prominence: 3
   sources:
     - source: diodorus
       locator: 36.8.5
       quote: >-
-        Nine days later, the Roman praetor began to besiege Triocala ; but after much slaughter
-        on both sides, he was obliged to withdraw and leave the place.
+        Nine days later, the Roman praetor began to besiege Triocala ; but after much
+        slaughter on both sides, he was obliged to withdraw and leave the place.
       supports: [where, parties]
     - source: broughton-mrr
       locator: vol. I, 103 B.C., p. 564
@@ -1541,12 +1650,12 @@
   names:
     - { text: Aquillius ends the Sicilian rising, lang: en, preferred: true }
   summary: >-
-    The consul M'. Aquillius beat the rebels and killed their king Athenion. The last thousand
-    gave up, and in Rome they died by each other's hands.
+    The consul M'. Aquillius beat the rebels and killed their king Athenion. The last
+    thousand gave themselves up, were taken to Rome and died there.
   from: 101 BCE
-  to: { earliest: 101 BCE, latest: 99 BCE }
-  partOf: [second-sicilian-slave-war]
+  to: { earliest: 101 BCE, latest: 100 BCE }
   after: [triocala-siege-103]
+  partOf: [second-sicilian-slave-war]
   parties:
     - people: [m-aquillius]
       polity: rome
@@ -1556,8 +1665,8 @@
         - source: diodorus
           locator: 36.10.1
           quote: >-
-            Aquilius was sent as general against the rebels; and through his personal valour
-            he defeated them in a great battle
+            Aquilius was sent as general against the rebels; and through his personal
+            valour he defeated them in a great battle
           supports: [people, polity, role, outcome]
     - people: [athenion-sicily, satyrus-sicily]
       polity: sicily-tryphon
@@ -1572,48 +1681,51 @@
         - source: diodorus
           locator: 36.10.2
           quote: >-
-            led by Satyrus ; at first Aquilius determined to reduce them by force; but later
-            they sent envoys and made their submission
+            led by Satyrus ; at first Aquilius determined to reduce them by force; but
+            later they sent envoys and made their submission
           supports: [people, role, outcome]
   prominence: 3
   sources:
     - source: diodorus
       locator: 36.10.1
       quote: >-
-        In the following year, Gaius Marius was elected as consul at Rome for the fifth time,
-        and with him Gaius Aquilius . Aquilius was sent as general against the rebels
+        In the following year, Gaius Marius was elected as consul at Rome for the fifth
+        time, and with him Gaius Aquilius . Aquilius was sent as general against the
+        rebels
       supports: [from, parties]
     - source: diodorus
       locator: 36.10.2
       quote: >-
         There remained now only a thousand, led by Satyrus
       supports: [parties]
-    - source: diodorus
-      locator: 36.10.3
-      quote: >-
-        they scorned to fight with beasts, but slew each other at the public altars
-      supports: []
     - source: livy-per
       locator: '69'
       quote: >-
-        Proconsul Manius Aquilius put an end to the war against the slaves that had originated
-        in Sicily .
+        Proconsul Manius Aquilius put an end to the war against the slaves that had
+        originated in Sicily .
+      supports: [to]
+    - source: obsequens
+      locator: '45'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Fugitivi in Sicilia proeliis trucidati.
       supports: [to]
   confidence: probable
   review: draft
   note: >-
-    Diodorus says Aquillius first put off their punishment and, at Rome, consigned them to
-    fight wild beasts; instead they killed one another, and Satyrus, last, killed himself.
-    Florus (2.7) has Athenion taken alive and torn apart by his captors, against Diodorus'
-    account that Aquillius killed him in the fight. For the end date see the war.
+    Diodorus says Aquillius first put off their punishment and, at Rome, consigned them
+    to fight wild beasts; they died before it could be done, and Satyrus killed himself.
+    Florus (2.7) has Athenion taken alive and torn apart by his captors, against
+    Diodorus' account that Aquillius killed him in the fight. For the end date see the
+    war.
 
 - id: didius-caenic-chersonese-101
   kind: war
   names:
     - { text: Didius takes the Caenic Chersonese, lang: en, preferred: true }
   summary: >-
-    T. Didius, governor of Macedonia, conquered the Caenic Chersonese in eastern Thrace in
-    war and held a triumph.
+    T. Didius, governor of Macedonia, conquered the Caenic Chersonese in eastern Thrace
+    in war and held a triumph.
   from: 101 BCE
   to: 100 BCE
   parties:
@@ -1634,8 +1746,8 @@
       locator: p. 218
       url: https://grbs.library.duke.edu/index.php/grbs/article/download/7401/4923/14785
       quote: >-
-        It is virtually certain that he was praetor in 101, propraetor or proconsul of Macedonia
-        in 100.
+        It is virtually certain that he was praetor in 101, propraetor or proconsul of
+        Macedonia in 100.
       supports: [from, to]
     - source: sumner-1978
       locator: p. 219
@@ -1652,13 +1764,14 @@
     - source: cicero-pis
       locator: '61'
       quote: >-
-        Titus Didius , and multitudes of others, inflamed with empty desires, have celebrated
-        triumphs
+        Titus Didius , and multitudes of others, inflamed with empty desires, have
+        celebrated triumphs
       supports: []
   confidence: probable
   review: draft
   note: >-
-    Dated by his praetorship in 101 and command in 100; the law of 101/100 sends the next
-    governor straight to the Chersonese. Florus (1.39) and Broughton speak of a victory over
-    the Scordisci in Thrace; Cicero (In Pisonem 61) lists Didius among those who triumphed
-    from Macedonia.
+    Dated by his praetorship in 101 and command in 100; the law of 101/100 sends the
+    next governor straight to the Chersonese. Florus (1.39) and Broughton speak of a
+    victory over the Scordisci in Thrace; Cicero (In Pisonem 61) lists Didius among
+    those who triumphed from Macedonia. Florus sets his victory before that of Drusus in
+    112.

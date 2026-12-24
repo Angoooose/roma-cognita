@@ -920,6 +920,13 @@
         it was a storm coming from another quarter — from an iniquitous judicial
         derision which crushed that illustrious citizen
       supports: []
+    - source: cicero-brutus
+      locator: '127'
+      url: https://www.attalus.org/cicero/brutus2.html
+      quote: >-
+        being tried by the Mamilian law, as a party concerned in the conspiracy to
+        support Jugurtha
+      supports: []
   confidence: probable
   review: draft
   note: >-

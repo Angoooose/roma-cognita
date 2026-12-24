@@ -892,11 +892,17 @@
       quote: >-
         127, Pennus on December 10
       supports: [from]
-  confidence: probable
+    - source: cicero-brutus
+      locator: '109'
+      url: https://www.attalus.org/cicero/brutus1.html
+      quote: >-
+        was tribune , in the consulship of M. Lepidus and L. Orestes
+      supports: [from]
+  confidence: certain
   review: draft
   note: >-
-    Cited from Broughton, who rests it on Cicero (Brutus 109; De officiis 3.47) and
-    Festus. He took office as tribune in December 127.
+    Cicero (Brutus 109) dates his tribunate by the consuls of 126. The terms of the law
+    are cited from Broughton, who rests them on Cicero (De officiis 3.47) and Festus.
 
 - id: flaccus-citizenship-bill
   kind: law
@@ -1088,7 +1094,7 @@
     The consul Quintus Metellus conquered the Balearic islands, whose people were
     accused of piracy, and settled 3,000 colonists from Spain there.
   from: 123 BCE
-  to: 122 BCE
+  to: 121 BCE
   parties:
     - polity: rome
       people: [metellus-balearicus]
@@ -1139,7 +1145,7 @@
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
         Continued his reduction and settlement of the Balearic islands
-      supports: [to]
+      supports: []
     - source: strabo
       locator: 3.5.1
       quote: >-
@@ -1151,14 +1157,14 @@
       url: https://www.attalus.org/translate/fasti.html
       quote: >-
         Q. Caecilius Q.f. Q.n. Metellus Balearicus, proconsul, over the Baleares
-      supports: []
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
     The dates are Broughton's, from the consulship of 123 and the triumph lists. Strabo
     says only a few islanders had joined pirates. No passage says where the fighting
-    was; Palma and Pollentia are the towns Metellus is said to have built. The triumph
-    was in 121.
+    was; Palma and Pollentia are the towns Metellus is said to have built. The end is
+    the year of his triumph, 121.
 
 - id: gracchan-grain-law
   kind: law

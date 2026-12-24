@@ -1322,6 +1322,18 @@
   url: https://www.thelatinlibrary.com/cicero/amic.shtml
   edition: The Latin text on The Latin Library
 
+- id: rhet-her
+  kind: ancient
+  citation: Rhetorica ad Herennium
+  url: https://la.wikisource.org/wiki/Rhetorica_ad_Herennium/Liber_I
+  edition: The Latin text on Wikisource
+
+- id: cicero-har-resp
+  kind: ancient
+  citation: Cicero, De haruspicum responsis
+  url: https://www.thelatinlibrary.com/cicero/haruspicum.shtml
+  edition: The Latin text on The Latin Library
+
 - id: cicero-rab-perd
   kind: ancient
   citation: Cicero, Pro Rabirio perduellionis reo
