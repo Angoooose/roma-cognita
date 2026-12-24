@@ -1339,6 +1339,12 @@
   citation: Andrea M. Berlin and Paul J. Kosmin (eds.), The Middle Maccabees (SBL Press, 2021)
   url: https://www.sbl-site.org/wp-content/uploads/2024/12/9780884145035.pdf
 
+- id: seneca-ben
+  kind: ancient
+  citation: Seneca, De beneficiis
+  url: https://www.gutenberg.org/cache/epub/3794/pg3794.txt
+  edition: Aubrey Stewart's translation (1887), on Project Gutenberg
+
 - id: cicero-rab-perd
   kind: ancient
   citation: Cicero, Pro Rabirio perduellionis reo

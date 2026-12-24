@@ -3,22 +3,22 @@
 - id: social-war
   kind: war
   names:
-    - text: Social War
-      lang: en
-      preferred: true
+    - { text: Social War, lang: en, preferred: true }
   summary: >-
-    Rome's Italian allies, refused citizenship, rose in arms. Rome got the better
-    of them after heavy fighting and granted citizenship.
+    Rome's Italian allies, refused citizenship, rose in arms. Rome got the better of
+    them after heavy fighting and granted citizenship.
   from: 91 BCE
   to: 88 BCE
   parties:
     - people:
-        - p-rutilius-lupus
-        - l-caesar-cos-90
-        - pompeius-strabo
-        - l-porcius-cato-cos-89
-        - c-marius
-        - sulla
+        [
+          p-rutilius-lupus,
+          l-caesar-cos-90,
+          pompeius-strabo,
+          l-porcius-cato-cos-89,
+          c-marius,
+          sulla,
+        ]
       polity: rome
       role: commander
       outcome: won
@@ -27,36 +27,26 @@
           locator: BC 1.40
           quote: >-
             The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
-            Lupus … to Rutilius , Gnaeus Pompeius … Gaius Marius … to Sextus Caesar
-            … Cornelius Sulla
-          supports:
-            - people
-            - polity
-            - role
+            Lupus … to Rutilius , Gnaeus Pompeius … Gaius Marius … to Sextus Caesar …
+            Cornelius Sulla
+          supports: [people, polity, role]
         - source: livy-per
           locator: '73'
           quote: >-
             Lucius Julius Caesar , the consul, lost a battle against the Samnites
-          supports:
-            - people
-            - role
+          supports: [people, role]
         - source: livy-per
           locator: '75'
-          quote: consul Lucius Porcius fell while storming one of their camps
-          supports:
-            - people
-            - role
+          quote: >-
+            consul Lucius Porcius fell while storming one of their camps
+          supports: [people, role]
         - source: diodorus
           locator: 37.2.3
           quote: >-
             the Romans with much difficulty got the better, and regained their former
             power and sovereignty
-          supports:
-            - polity
-            - outcome
-    - people:
-        - q-poppaedius-silo
-        - c-papius-mutilus
+          supports: [polity, outcome]
+    - people: [q-poppaedius-silo, c-papius-mutilus]
       polity: italici
       role: commander
       outcome: lost
@@ -66,80 +56,77 @@
           quote: >-
             Quintus Pompaedius Silo , a Marsian … and Gaius Aponius Motylus , a Samnite
             … were chosen consuls
-          supports:
-            - people
-            - role
+          supports: [people, role]
         - source: diodorus
           locator: 37.2.3
-          quote: the Romans with much difficulty got the better
-          supports:
-            - outcome
+          quote: >-
+            the Romans with much difficulty got the better
+          supports: [outcome]
         - source: strabo
           locator: 5.4.2
           quote: >-
-            They decreed that Corfinium , the metropolis of the Peligni , should be
-            the capital for all the Italians instead of Rome
-          supports:
-            - polity
+            They decreed that Corfinium , the metropolis of the Peligni , should be the
+            capital for all the Italians instead of Rome
+          supports: [polity]
+        - source: velleius
+          locator: 2.16.1
+          quote: >-
+            On the Italian side the most celebrated generals were Silo Popaedius … and
+            Papius Mutilus
+          supports: [people, role]
   prominence: 2
   sources:
     - source: diodorus
       locator: 37.2.2
       quote: >-
-        these were the sparks which at length broke forth into a flame at the time
-        when Lucius Marcius Philippus and Sextus Julius were consuls
-      supports:
-        - from
+        these were the sparks which at length broke forth into a flame at the time when
+        Lucius Marcius Philippus and Sextus Julius were consuls
+      supports: [from]
     - source: velleius
       locator: 2.17.1
       quote: >-
         the Italian war was now in large measure ended … This was the year in which
         Quintus Pompeius and Lucius Cornelius Sulla entered upon the consulship
-      supports:
-        - to
+      supports: [to]
     - source: appian
       locator: BC 1.53
       quote: >-
-        until the whole of Italy came into the Roman state except the Lucanians and
-        the Samnites . These also seem to have obtained what they desired somewhat
-        later
-      supports:
-        - to
+        until the whole of Italy came into the Roman state except the Lucanians and the
+        Samnites . These also seem to have obtained what they desired somewhat later
+      supports: []
     - source: strabo
       locator: 5.4.2
       quote: >-
         having demanded the liberty and rights of citizens, and being denied, they
-        revolted and kindled the Marsian war … until they had obtained the rights
-        for which they struggled
+        revolted and kindled the Marsian war … until they had obtained the rights for
+        which they struggled
       supports: []
     - source: velleius
       locator: 2.15.1
-      quote: in the consulship of Lucius Caesar and Publius Rutilius
+      quote: >-
+        in the consulship of Lucius Caesar and Publius Rutilius
       supports: []
   confidence: certain
   review: draft
   note: >-
-    Also called the Marsic war (Diodorus 37.2.1; Strabo 5.4.2). The Roman side had
-    the consuls of 90, L. Julius Caesar and P. Rutilius Lupus, and of 89, Cn. Pompeius
-    Strabo and L. Porcius Cato, with Marius and Sulla among the lieutenants. Appian
-    (BC 1.40) calls the consul of 90 Sextus; he was Lucius. Diodorus and Appian (BC
-    1.38-39) put the outbreak in 91, Velleius (2.15.1) in 90. The end is not one date:
-    the war was largely over in 88 (Velleius 2.17.1), while some Samnites and Lucanians
-    stayed in arms into the civil war that followed (Appian BC 1.53; Diodorus 37.2.14).
-    Eutropius (5.3) has it run to a fifth year.
+    Also called the Marsic war (Diodorus 37.2.1; Strabo 5.4.2). The Roman side had the
+    consuls of 90, L. Julius Caesar and P. Rutilius Lupus, and of 89, Cn. Pompeius
+    Strabo and L. Porcius Cato, with Marius and Sulla among the lieutenants. Appian (BC
+    1.40) calls the consul of 90 Sextus; he was Lucius. Diodorus (37.2.2), Eutropius
+    (5.3) and Obsequens (54) put the outbreak in 91, Velleius (2.15.1) in 90. The end is
+    not one date: the war was largely over in 88 (Velleius 2.17.1), while some Samnites
+    and Lucanians stayed in arms into the civil war that followed (Appian BC 1.53;
+    Diodorus 37.2.14). Eutropius (5.3) has it run to a fifth year.
 
 - id: rising-at-asculum
   kind: revolt
   names:
-    - text: Massacre of the Romans at Asculum
-      lang: en
-      preferred: true
+    - { text: Massacre of the Romans at Asculum, lang: en, preferred: true }
   summary: >-
-    The people of Asculum killed the Roman magistrate Servilius, his legate Fonteius
-    and every Roman in the town. The Social War began.
+    The people of Asculum killed the Roman magistrate Servilius, his legate Fonteius and
+    every Roman in the town. The Social War began.
   from: 91 BCE
-  partOf:
-    - social-war
+  partOf: [social-war]
   where:
     place: asculum
     confidence: certain
@@ -152,25 +139,17 @@
           quote: >-
             The first act of war was by the Picentes , who killed proconsul Quintus
             Servilius in the town Asculum
-          supports:
-            - polity
-            - role
-    - people:
-        - q-servilius-pr-91
-        - fonteius-legate-91
+          supports: [polity, role]
+    - people: [q-servilius-pr-91, fonteius-legate-91]
       polity: rome
       role: victim
       sources:
         - source: appian
           locator: BC 1.38
           quote: >-
-            they put him to death, supposing that the plot was discovered. They also
-            killed Fonteius , his legate … none of the other Romans in Asculum were
-            spared
-          supports:
-            - people
-            - polity
-            - role
+            Servilius hastened to Asculum … they put him to death … They also killed
+            Fonteius , his legate … none of the other Romans in Asculum were spared
+          supports: [people, polity, role]
   prominence: 2
   sources:
     - source: appian
@@ -178,46 +157,38 @@
       quote: >-
         Servilius hastened to Asculum and indulged in very menacing language to the
         people, who were celebrating a festival, and they put him to death
-      supports:
-        - where
+      supports: [where]
     - source: obsequens
       locator: '54'
       url: https://www.thelatinlibrary.com/obsequens.html
       quote: >-
         L. Marcio Sex. Iulio coss. … Asculo per ludos Romani trucidati.
-      supports:
-        - from
-        - where
+      supports: [from, where]
     - source: velleius
       locator: 2.15.1
       quote: >-
         The rebellion began with the people of Asculum , who had put to death the
         praetor Servilius and Fonteius , his deputy
-      supports:
-        - parties
+      supports: [parties]
   confidence: certain
   review: draft
   note: >-
     Servilius is proconsul in Livy's summary and Appian, praetor in Velleius and Orosius
-    (5.18.8, who calls him a legate as well). He is not Q. Servilius Caepio. Appian
-    says he had heard of an exchange of hostages and threatened the townspeople during
-    a festival; Florus (2.6.9) says the victims were representatives from Rome, butchered
+    (5.18.8, who calls him a legate as well). He is not Q. Servilius Caepio. Appian says
+    he had heard of an exchange of hostages and threatened the townspeople during a
+    festival; Florus (2.6.9) says the victims were representatives from Rome, butchered
     amid the crowd at the games. Obsequens dates it to the consuls of 91.
 
 - id: italian-embassy-of-91
   kind: embassy
   names:
-    - text: The allies' embassy to the senate
-      lang: en
-      preferred: true
+    - { text: The allies' embassy to the senate, lang: en, preferred: true }
   summary: >-
-    The rebel peoples sent envoys to complain that they had been denied citizenship.
-    The senate would hear them only if they repented.
+    The rebel peoples sent envoys to complain that they had been denied citizenship. The
+    senate would hear them only if they repented.
   from: 91 BCE
-  partOf:
-    - social-war
-  after:
-    - rising-at-asculum
+  after: [rising-at-asculum]
+  partOf: [social-war]
   where:
     place: roma
     confidence: certain
@@ -229,22 +200,18 @@
           locator: BC 1.39
           quote: >-
             They sent ambassadors to Rome to complain that although they had cooperated
-            in all ways with the Romans in building up the empire, the latter had
-            not been willing to admit their helpers to citizenship.
-          supports:
-            - polity
-            - role
+            in all ways with the Romans in building up the empire, the latter had not
+            been willing to admit their helpers to citizenship.
+          supports: [polity, role]
     - polity: rome
       role: agent
       sources:
         - source: appian
           locator: BC 1.39
           quote: >-
-            The Senate answered sternly that if they repented of what they had done
-            they could send ambassadors, otherwise not.
-          supports:
-            - polity
-            - role
+            The Senate answered sternly that if they repented of what they had done they
+            could send ambassadors, otherwise not.
+          supports: [polity, role]
   prominence: 3
   sources:
     - source: appian
@@ -252,39 +219,30 @@
       quote: >-
         When the revolt broke out all the neighboring peoples showed their preparedness
         at the same time … They sent ambassadors to Rome
-      supports:
-        - where
-        - parties
+      supports: [where]
     - source: diodorus
       locator: 37.2.2
       quote: >-
-        these were the sparks which at length broke forth into a flame at the time
-        when Lucius Marcius Philippus and Sextus Julius were consuls
-      supports:
-        - from
+        these were the sparks which at length broke forth into a flame at the time when
+        Lucius Marcius Philippus and Sextus Julius were consuls
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
-    Only Appian tells it, just after the outbreak at Asculum, which the consuls date
-    to 91. He says the Italians then went on preparing for war, with about 100,000
-    foot and horse in common, and that Rome sent an equal force.
+    Only Appian tells it, just after the outbreak at Asculum, which the consuls date to
+    91. He says the Italians then went on preparing for war, with about 100,000 foot and
+    horse in common, and that Rome sent an equal force.
 
 - id: corfinium-made-italica
   kind: decree
   names:
-    - text: Corfinium made the capital of Italia
-      lang: en
-      preferred: true
+    - { text: Corfinium made the capital of Italia, lang: en, preferred: true }
   summary: >-
-    The rebels made Corfinium their common capital, renamed it Italica, and set up
-    a senate of 500, two consuls and twelve generals.
-  from:
-    earliest: 91 BCE
-    latest: 90 BCE
-  partOf:
-    - social-war
-  after:
-    - rising-at-asculum
+    The rebels made Corfinium their common capital, renamed it Italica, and set up a
+    senate of 500, two consuls and twelve generals.
+  from: { earliest: 91 BCE, latest: 90 BCE }
+  after: [rising-at-asculum]
+  partOf: [social-war]
   where:
     place: corfinium
     confidence: certain
@@ -295,41 +253,35 @@
         - source: strabo
           locator: 5.4.2
           quote: >-
-            They decreed that Corfinium , the metropolis of the Peligni , should be
-            the capital for all the Italians instead of Rome … new-named it Italica
-            . Then, having convoked deputies from all the people friendly to their
-            design, they created consuls and praetors
-          supports:
-            - polity
-            - role
+            They decreed that Corfinium , the metropolis of the Peligni , should be the
+            capital for all the Italians instead of Rome … new-named it Italica . Then,
+            having convoked deputies from all the people friendly to their design, they
+            created consuls and praetors
+          supports: [polity, role]
   prominence: 3
   sources:
     - source: velleius
       locator: 2.16.4
       quote: >-
         The Italians chose Corfinium as their capital, and named it Italica.
-      supports:
-        - where
-        - parties
+      supports: [where, parties]
     - source: diodorus
       locator: 37.2.5
       quote: >-
-        They had likewise a senate consisting of five hundred members … who made a
-        law that two consuls should be chosen every year, and twelve generals.
-      supports:
-        - parties
+        They had likewise a senate consisting of five hundred members … who made a law
+        that two consuls should be chosen every year, and twelve generals.
+      supports: [parties]
     - source: diodorus
       locator: 37.2.6
       quote: >-
-        Quintus Pompaedius Silo , a Marsian … and Gaius Aponius Motylus , a Samnite
-        … were chosen consuls
+        Quintus Pompaedius Silo , a Marsian … and Gaius Aponius Motylus , a Samnite …
+        were chosen consuls
       supports: []
     - source: diodorus
       locator: 37.2.2
       quote: >-
         at the time when Lucius Marcius Philippus and Sextus Julius were consuls
-      supports:
-        - from
+      supports: [from]
     - source: appian
       locator: BC 1.40
       quote: >-
@@ -341,24 +293,18 @@
   note: >-
     No writer dates the choice; it belongs to the start of the war, 91 or 90. Diodorus
     calls the city Italia (37.2.7), Velleius and Strabo Italica. Diodorus' first two
-    consuls are Q. Poppaedius Silo and C. Papius Mutilus. The rebels later left Corfinium
-    for Aesernia (Diodorus 37.2.9).
+    consuls are Q. Poppaedius Silo and C. Aponius Motylus, taken to be C. Papius
+    Mutilus. The rebels later left Corfinium for Aesernia (Diodorus 37.2.9).
 
 - id: siege-of-alba-fucens
   kind: siege
   names:
-    - text: Siege of Alba Fucens
-      lang: en
-      preferred: true
+    - { text: Siege of Alba Fucens, lang: en, preferred: true }
   summary: >-
     The rebels besieged Alba Fucens, a Latin colony that stayed with Rome.
-  from:
-    earliest: 91 BCE
-    latest: 90 BCE
-  partOf:
-    - social-war
-  after:
-    - rising-at-asculum
+  from: { earliest: 91 BCE, latest: 90 BCE }
+  after: [rising-at-asculum]
+  partOf: [social-war]
   where:
     place: alba-fucens
     confidence: certain
@@ -370,24 +316,19 @@
           locator: '72'
           quote: >-
             The colonies of Aesernia and Alba were besieged by the Italians .
-          supports:
-            - polity
-            - role
+          supports: [polity, role]
   prominence: 4
   sources:
     - source: livy-per
       locator: '72'
       quote: >-
         The colonies of Aesernia and Alba were besieged by the Italians .
-      supports:
-        - where
-        - parties
+      supports: [where, parties]
     - source: diodorus
       locator: 37.2.2
       quote: >-
         at the time when Lucius Marcius Philippus and Sextus Julius were consuls
-      supports:
-        - from
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -397,18 +338,14 @@
 - id: defeat-of-c-perperna
   kind: battle
   names:
-    - text: Defeat of Perperna
-      lang: en
-      preferred: true
+    - { text: Defeat of Perperna, lang: en, preferred: true }
   summary: >-
     The Italian commander Praesentius routed Perperna's 10,000 men. The consul Rutilius
     dismissed Perperna and gave his troops to Marius.
   from: 90 BCE
-  partOf:
-    - social-war
+  partOf: [social-war]
   parties:
-    - people:
-        - p-praesentius
+    - people: [p-praesentius]
       polity: italici
       role: commander
       outcome: won
@@ -417,19 +354,14 @@
           locator: BC 1.41
           quote: >-
             Publius Presenteius defeated Perpenna , who had 10,000 men under his command
-          supports:
-            - people
-            - role
-            - outcome
+          supports: [people, role, outcome]
         - source: appian
           locator: BC 1.39
           quote: >-
-            The Italians , in despair of any other remedy, went on with their preparations
-            for war.
-          supports:
-            - polity
-    - people:
-        - c-perperna-legate-90
+            The Italians , in despair of any other remedy, went on with their
+            preparations for war.
+          supports: [polity]
+    - people: [c-perperna-legate-90]
       polity: rome
       role: commander
       outcome: lost
@@ -437,20 +369,17 @@
         - source: appian
           locator: BC 1.41
           quote: >-
-            Publius Presenteius defeated Perpenna , who had 10,000 men under his command,
-            killed 4000 and captured the arms of the greater part of the others, for
-            which reason the consul Rutilius deprived Perpenna of his command
-          supports:
-            - people
-            - role
-            - outcome
+            Publius Presenteius defeated Perpenna , who had 10,000 men under his
+            command, killed 4000 and captured the arms of the greater part of the
+            others, for which reason the consul Rutilius deprived Perpenna of his
+            command
+          supports: [people, role, outcome]
         - source: appian
           locator: BC 1.40
           quote: >-
             to Rutilius , Gnaeus Pompeius , the father of Pompey the Great, Quintus
             Caepio , Gaius Perpenna
-          supports:
-            - polity
+          supports: [polity]
   prominence: 4
   sources:
     - source: appian
@@ -458,8 +387,7 @@
       quote: >-
         The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
         Lupus
-      supports:
-        - from
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -468,32 +396,21 @@
 - id: battle-of-the-tolenus
   kind: battle
   names:
-    - text: Battle of the Tolenus
-      lang: en
-      preferred: true
+    - { text: Battle of the Tolenus, lang: en, preferred: true }
   summary: >-
     The Marsi ambushed and killed the consul Rutilius Lupus. Marius then crossed the
     river and took the Italian camp.
-  from:
-    year: 90 BCE
-    month: 6
-    day: 11
-    calendar: roman-republican
-  partOf:
-    - social-war
-  after:
-    - defeat-of-c-perperna
+  from: { year: 90 BCE, month: 6, day: 11, calendar: roman-republican }
+  after: [defeat-of-c-perperna]
+  partOf: [social-war]
   where:
-    at:
-      - 12.92
-      - 42.281
+    at: [12.92, 42.281]
     confidence: uncertain
     note: >-
-      A point Pleiades gives for the river Tolenus; no writer says where on it the
-      battle was, and Appian names the Liris.
+      Pleiades' point for the river Tolenus, which it takes to be the modern Turano; no
+      writer says where on it the battle was, and Appian names the Liris.
   parties:
-    - people:
-        - vettius-scato
+    - people: [vettius-scato]
       polity: italici
       role: attacker
       outcome: indecisive
@@ -501,27 +418,23 @@
         - source: appian
           locator: BC 1.43
           quote: >-
-            Vettius Cato pitched his camp opposite them … and placed an ambush by
-            night in some ravines around the bridge of Rutilius … killed a large number
-            of the enemy
-          supports:
-            - people
-            - role
+            Vettius Cato pitched his camp opposite them … and placed an ambush by night
+            in some ravines around the bridge of Rutilius … killed a large number of the
+            enemy
+          supports: [people, role]
         - source: appian
           locator: BC 1.43
           quote: >-
-            captured the camp of Cato , which was guarded by only a small force, so
-            that Cato was obliged to spend the night where he had won his victory
-          supports:
-            - outcome
+            captured the camp of Cato , which was guarded by only a small force, so that
+            Cato was obliged to spend the night where he had won his victory
+          supports: [outcome]
         - source: orosius
           locator: 5.18.12
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
-          quote: seseque in insidias Marsorum
-          supports:
-            - polity
-    - people:
-        - p-rutilius-lupus
+          quote: >-
+            seseque in insidias Marsorum
+          supports: [polity]
+    - people: [p-rutilius-lupus]
       polity: rome
       role: commander
       outcome: lost
@@ -529,23 +442,16 @@
         - source: appian
           locator: BC 1.43
           quote: >-
-            In this fight Rutilius himself was wounded in the head by a missile and
-            died soon afterward.
-          supports:
-            - people
-            - outcome
+            In this fight Rutilius himself was wounded in the head by a missile and died
+            soon afterward.
+          supports: [people, outcome]
         - source: livy-per
           locator: '73'
           quote: >-
-            consul Publius Rutilius had fought against the Marsians , with mixed results,
-            and had fallen in battle
-          supports:
-            - people
-            - polity
-            - role
-            - outcome
-    - people:
-        - c-marius
+            consul Publius Rutilius had fought against the Marsians , with mixed
+            results, and had fallen in battle
+          supports: [people, polity, role, outcome]
+    - people: [c-marius]
       polity: rome
       role: commander
       outcome: won
@@ -553,89 +459,75 @@
         - source: appian
           locator: BC 1.43
           quote: >-
-            he pushed away those in his front, crossed the river, and captured the
-            camp of Cato
-          supports:
-            - people
-            - role
-            - outcome
+            Marius was on the other bridge … he pushed away those in his front, crossed
+            the river, and captured the camp of Cato
+          supports: [people, role, outcome]
         - source: appian
           locator: BC 1.40
-          quote: to Rutilius , Gnaeus Pompeius … Gaius Marius
-          supports:
-            - polity
+          quote: >-
+            to Rutilius , Gnaeus Pompeius … Gaius Marius
+          supports: [polity]
   prominence: 2
   sources:
     - source: ovid-fasti
       locator: 6.563-566
-      url: >-
-        https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php
+      url: https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php
       quote: >-
-        They say she asked you, Rutilius , ‘Where are you rushing? As consul you’ll
-        fall to the Marsian enemy on my day.’ Her words were fulfilled, the Tolenus
-        Flowed purple
-      supports:
-        - from
-        - to
+        They say she asked you, Rutilius , ‘Where are you rushing? As consul you’ll fall
+        to the Marsian enemy on my day.’ Her words were fulfilled, the Tolenus Flowed
+        purple
+      supports: [from, to]
     - source: ovid-fasti
       locator: '6.475'
-      url: >-
-        https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php
-      quote: Good mothers (since the Matralia is your festival)
-      supports:
-        - from
-        - to
+      url: https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php
+      quote: >-
+        Good mothers (since the Matralia is your festival)
+      supports: [from, to]
     - source: appian
       locator: BC 1.40
       quote: >-
         The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
         Lupus
-      supports:
-        - from
+      supports: [from]
     - source: orosius
       locator: 5.18.13
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         arma et corpora interfectorum in conspectum Marii legati Tolenus fluuius pertulit
-      supports:
-        - where
+      supports: [where]
     - source: pleiades
       locator: places/413345
       url: https://pleiades.stoa.org/places/413345/json
       quote: >-
         A river of Lazio and Abruzzo that is a tributary of the Velino.
-      supports:
-        - where
+      supports: [where]
     - source: cassius-dio
       locator: 29.98.2
-      quote: Marius suspected Lupus, although a relative … bade him delay
+      quote: >-
+        Marius suspected Lupus, although a relative … bade him delay
       supports: []
   confidence: certain
   review: draft
   note: >-
-    Ovid puts Rutilius' death on the day of the Matralia, a.d. III Id. Iun., 11 June.
-    Appian (BC 1.43) has the two bridges and the fighting on the Liris; Ovid and Orosius
-    (5.18.12-13) name the Tolenus. Orosius says Marius then killed 8,000 Marsi, and
-    Obsequens (55) that Rutilius lost his army. Orosius and Dio (29.98.2) say Rutilius
-    would not wait as Marius advised.
+    Ovid puts Rutilius' death on the day of the Matralia, which the Roman calendar, not
+    his words, puts on 11 June. Appian (BC 1.43) has the two bridges and the fighting on
+    the Liris; Ovid and Orosius (5.18.12-13) name the Tolenus. Orosius says Marius then
+    killed 8,000 Marsi, and Obsequens (55) that Rutilius lost his army. Orosius
+    (5.18.11-12) says Rutilius scorned Marius' advice to delay; Dio (29.98.2) has Marius
+    give it.
 
 - id: ambush-of-caepio
   kind: battle
   names:
-    - text: Ambush of Q. Servilius Caepio
-      lang: en
-      preferred: true
+    - { text: Ambush of Q. Servilius Caepio, lang: en, preferred: true }
   summary: >-
-    Poppaedius Silo, posing as a deserter, led Caepio into an ambush, where Caepio
-    was killed and most of his army cut down.
+    Poppaedius Silo, posing as a deserter, led Caepio into an ambush, where Caepio was
+    killed and most of his army cut down.
   from: 90 BCE
-  partOf:
-    - social-war
-  after:
-    - battle-of-the-tolenus
+  after: [battle-of-the-tolenus]
+  partOf: [social-war]
   parties:
-    - people:
-        - q-poppaedius-silo
+    - people: [q-poppaedius-silo]
       polity: italici
       role: attacker
       outcome: won
@@ -643,23 +535,18 @@
         - source: appian
           locator: BC 1.44
           quote: >-
-            The opposing general, Q. Pompaedius , fled as a pretended deserter to
-            this Caepio … The latter sprang out of their concealment and cut Caepio
-            and most of his force in pieces.
-          supports:
-            - people
-            - role
-            - outcome
+            The opposing general, Q. Pompaedius , fled as a pretended deserter to this
+            Caepio … The latter sprang out of their concealment and cut Caepio and most
+            of his force in pieces.
+          supports: [people, role, outcome]
         - source: orosius
           locator: 5.18.14
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
-            Caepio autem a Vestinis et Marsis deductus in insidias, cum exercitu trucidatus
-            est.
-          supports:
-            - polity
-    - people:
-        - q-caepio-quaestor-100
+            Caepio autem a Vestinis et Marsis deductus in insidias, cum exercitu
+            trucidatus est.
+          supports: [polity]
+    - people: [q-caepio-quaestor-100]
       polity: rome
       role: commander
       outcome: lost
@@ -669,11 +556,7 @@
           quote: >-
             When Quintus Caepio , deputy of Rutilius … was trapped in an ambush, and
             fell in the rout of his army.
-          supports:
-            - people
-            - polity
-            - role
-            - outcome
+          supports: [people, polity, role, outcome]
   prominence: 3
   sources:
     - source: appian
@@ -681,33 +564,26 @@
       quote: >-
         The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
         Lupus
-      supports:
-        - from
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
-    Appian and Livy's summary say the senate or people had by then given Caepio command
-    with Marius over Rutilius' army. Orosius (5.18.14) says Vestini and Marsi drew
-    him into the trap.
+    Appian says the senate had given Caepio command with Marius over Rutilius' army;
+    Livy's summary that he was given equal powers with Marius. Orosius (5.18.14) says
+    Vestini and Marsi drew him into the trap.
 
 - id: defeat-of-the-marsi-90
   kind: battle
   names:
-    - text: Victory of Marius and Sulla over the Marsi
-      lang: en
-      preferred: true
+    - { text: Victory of Marius and Sulla over the Marsi, lang: en, preferred: true }
   summary: >-
     Marius and Sulla beat the Marsi, killing more than 6,000. In Marius' victory over
     them Herius Asinius, general of the Marrucini, died.
   from: 90 BCE
-  partOf:
-    - social-war
-  after:
-    - battle-of-the-tolenus
+  after: [battle-of-the-tolenus]
+  partOf: [social-war]
   parties:
-    - people:
-        - c-marius
-        - sulla
+    - people: [c-marius, sulla]
       polity: rome
       role: commander
       outcome: won
@@ -717,17 +593,13 @@
           quote: >-
             Cornelius Sulla and Gaius Marius defeated the Marsians , who had attacked
             them.
-          supports:
-            - people
-            - role
-            - outcome
+          supports: [people, role, outcome]
         - source: appian
           locator: BC 1.40
           quote: >-
             to Rutilius , Gnaeus Pompeius … Gaius Marius … to Sextus Caesar … Cornelius
             Sulla
-          supports:
-            - polity
+          supports: [polity]
     - polity: italici
       role: attacker
       outcome: lost
@@ -737,17 +609,13 @@
           quote: >-
             Cornelius Sulla and Gaius Marius defeated the Marsians , who had attacked
             them.
-          supports:
-            - role
-            - outcome
+          supports: [role, outcome]
         - source: livy-per
           locator: '72'
           quote: >-
             The following Italian nations revolted: the Picentes , Vestini , Marsians
-          supports:
-            - polity
-    - people:
-        - herius-asinius
+          supports: [polity]
+    - people: [herius-asinius]
       polity: italici
       role: commander
       outcome: lost
@@ -756,19 +624,15 @@
         - source: livy-per
           locator: '73'
           quote: >-
-            Gaius Marius routed the Marsians , and Hierius Asinius , the commander
-            of the Marrucinians , was killed
-          supports:
-            - people
-            - role
-            - outcome
+            Gaius Marius routed the Marsians , and Hierius Asinius , the commander of
+            the Marrucinians , was killed
+          supports: [people, role, outcome]
         - source: livy-per
           locator: '72'
           quote: >-
-            The following Italian nations revolted: the Picentes , Vestini , Marsians
-            , Paelignians , Marrucinians
-          supports:
-            - polity
+            The following Italian nations revolted: the Picentes , Vestini , Marsians ,
+            Paelignians , Marrucinians
+          supports: [polity]
   prominence: 3
   sources:
     - source: appian
@@ -776,8 +640,7 @@
       quote: >-
         The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
         Lupus
-      supports:
-        - from
+      supports: [from]
     - source: plutarch
       locator: Marius 33.2
       quote: >-
@@ -786,29 +649,22 @@
   confidence: probable
   review: draft
   note: >-
-    Appian (BC 1.46) describes a battle of Marius and Sulla among vineyard walls,
-    where more than 6,000 Marsi fell. Livy's summary tells of Marius routing the Marsi
-    and of Asinius' death, without naming Sulla; Orosius (5.18.15) gives Marius 6,000
-    Marsi killed. They are taken here for one fight, which no writer says. No place
-    is given.
+    Appian (BC 1.46) describes a battle of Marius and Sulla among vineyard walls, where
+    more than 6,000 Marsi fell. Livy's summary tells of Marius routing the Marsi and of
+    Asinius' death, without naming Sulla; Orosius (5.18.15) gives Marius 6,000 Marsi
+    killed. They are taken here for one fight, which no writer says. No place is given.
 
 - id: battle-of-mount-falerinus
   kind: battle
   names:
-    - text: Battle of Mount Falerinus
-      lang: en
-      preferred: true
+    - { text: Battle of Mount Falerinus, lang: en, preferred: true }
   summary: >-
     Vidacilius, Lafrenius and Ventidius joined forces, beat Pompeius Strabo and drove
     him into Firmum.
   from: 90 BCE
-  partOf:
-    - social-war
+  partOf: [social-war]
   parties:
-    - people:
-        - c-vidacilius
-        - t-lafrenius
-        - p-ventidius-picene
+    - people: [c-vidacilius, t-lafrenius, p-ventidius-picene]
       polity: italici
       role: commander
       outcome: won
@@ -816,21 +672,16 @@
         - source: appian
           locator: BC 1.47
           quote: >-
-            Judacilius and T. Lafrenius and P. Ventidius united their forces near
-            Mount Falerinus and defeated Gnaeus Pompeius
-          supports:
-            - people
-            - role
-            - outcome
+            Judacilius and T. Lafrenius and P. Ventidius united their forces near Mount
+            Falerinus and defeated Gnaeus Pompeius
+          supports: [people, role, outcome]
         - source: appian
           locator: BC 1.40
           quote: >-
             The Italians had generals for their united forces … The chief commanders
             were Titus Lafrenius
-          supports:
-            - polity
-    - people:
-        - pompeius-strabo
+          supports: [polity]
+    - people: [pompeius-strabo]
       polity: rome
       role: commander
       outcome: lost
@@ -839,18 +690,13 @@
           locator: BC 1.47
           quote: >-
             defeated Gnaeus Pompeius and pursued him to the city of Firmum
-          supports:
-            - people
-            - outcome
+          supports: [people, outcome]
         - source: appian
           locator: BC 1.40
           quote: >-
             they sent their most renowned men as lieutenant-generals to aid the consuls:
             to Rutilius , Gnaeus Pompeius
-          supports:
-            - people
-            - polity
-            - role
+          supports: [people, polity, role]
   prominence: 4
   sources:
     - source: appian
@@ -858,38 +704,33 @@
       quote: >-
         The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
         Lupus
-      supports:
-        - from
+      supports: [from]
     - source: appian
       locator: BC 1.50
-      quote: Gnaeus Pompeius , who was now consul
+      quote: >-
+        Gnaeus Pompeius , who was now consul
       supports: []
   confidence: probable
   review: draft
   note: >-
-    Only Appian tells it. Pompeius was then a lieutenant, before his consulship of
-    89. The site of Mount Falerinus is not known.
+    Only Appian tells it. Pompeius was then a lieutenant, before his consulship of 89.
+    The site of Mount Falerinus is not known.
 
 - id: siege-of-firmum
   kind: siege
   names:
-    - text: Siege of Firmum
-      lang: en
-      preferred: true
+    - { text: Siege of Firmum, lang: en, preferred: true }
   summary: >-
     Lafrenius besieged Pompeius Strabo in Firmum. A sally and an attack from behind
-    broke his army, and he was killed.
+    broke his army, and Lafrenius was killed.
   from: 90 BCE
-  partOf:
-    - social-war
-  after:
-    - battle-of-mount-falerinus
+  after: [battle-of-mount-falerinus]
+  partOf: [social-war]
   where:
     place: firmum
     confidence: certain
   parties:
-    - people:
-        - t-lafrenius
+    - people: [t-lafrenius]
       polity: italici
       role: attacker
       outcome: lost
@@ -899,20 +740,14 @@
           quote: >-
             Lafrenius besieged Pompeius , who had shut himself up in Firmum … for
             Lafrenius had fallen in the battle.
-          supports:
-            - people
-            - role
-            - outcome
+          supports: [people, role, outcome]
         - source: appian
           locator: BC 1.40
           quote: >-
             The Italians had generals for their united forces … The chief commanders
             were Titus Lafrenius
-          supports:
-            - polity
-    - people:
-        - pompeius-strabo
-        - sulpicius-legate-strabo
+          supports: [polity]
+    - people: [pompeius-strabo, sulpicius-legate-strabo]
       polity: rome
       role: defender
       outcome: won
@@ -920,17 +755,14 @@
         - source: appian
           locator: BC 1.47
           quote: >-
-            he sent Sulpicius around to take Lafrenius in the rear while he made a
-            sally in front … they fled to Asculum in disorder
-          supports:
-            - people
-            - role
-            - outcome
+            he sent Sulpicius around to take Lafrenius in the rear while he made a sally
+            in front … they fled to Asculum in disorder
+          supports: [people, role, outcome]
         - source: appian
           locator: BC 1.40
-          quote: to Rutilius , Gnaeus Pompeius
-          supports:
-            - polity
+          quote: >-
+            to Rutilius , Gnaeus Pompeius
+          supports: [polity]
   prominence: 4
   sources:
     - source: appian
@@ -938,99 +770,79 @@
       quote: >-
         The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
         Lupus
-      supports:
-        - from
+      supports: [from]
     - source: appian
       locator: BC 1.47
       quote: >-
         Lafrenius besieged Pompeius , who had shut himself up in Firmum
-      supports:
-        - where
+      supports: [where]
   confidence: probable
   review: draft
   note: >-
-    Only Appian gives the story. Which Sulpicius set fire to the Italian camp is uncertain.
+    Only Appian gives the story. Which Sulpicius set fire to the Italian camp is
+    uncertain.
 
 - id: siege-of-asculum
   kind: siege
   names:
-    - text: Siege of Asculum
-      lang: en
-      preferred: true
+    - { text: Siege of Asculum, lang: en, preferred: true }
   summary: >-
     Pompeius Strabo besieged Asculum, where the war began, and took it late in 89.
   from: 90 BCE
   to: 89 BCE
-  partOf:
-    - social-war
-  after:
-    - siege-of-firmum
+  after: [siege-of-firmum]
+  partOf: [social-war]
   where:
     place: asculum
     confidence: certain
   parties:
-    - people:
-        - pompeius-strabo
-        - sex-caesar-cos-91
-        - c-baebius-89
+    - people: [pompeius-strabo, sex-caesar-cos-91, c-baebius-89]
       polity: rome
       role: attacker
       outcome: won
       sources:
         - source: appian
           locator: BC 1.47
-          quote: Pompeius then advanced and laid siege to Asculum .
-          supports:
-            - people
-            - role
-        - source: appian
-          locator: BC 1.48
           quote: >-
-            He died of a disease while pushing the long siege of Asculum ; the Senate
-            appointed Gaius Baebius his successor.
-          supports:
-            - people
-            - role
-        - source: appian
-          locator: BC 1.48
-          quote: >-
-            Sextus Caesar was invested with the consular power by the Senate
-          supports:
-            - people
-            - polity
+            Pompeius then advanced and laid siege to Asculum .
+          supports: [people, role]
         - source: livy-per
           locator: '76'
-          quote: Gnaeus Pompeius captured Asculum .
-          supports:
-            - people
-            - outcome
+          quote: >-
+            Gnaeus Pompeius captured Asculum .
+          supports: [people, outcome]
+        - source: appian
+          locator: BC 1.48
+          quote: >-
+            Sextus Caesar was invested with the consular power by the Senate … He died
+            of a disease while pushing the long siege of Asculum ; the Senate appointed
+            Gaius Baebius his successor
+          supports: [people, polity, role]
     - polity: italici
       role: defender
       outcome: lost
       sources:
         - source: appian
           locator: BC 1.47
-          quote: they fled to Asculum in disorder
+          quote: >-
+            they fled to Asculum in disorder
           supports: []
         - source: appian
           locator: BC 1.48
           quote: >-
-            Asculum was the native town of Judacilius … The inhabitants were afraid
-            to do so
-          supports:
-            - role
+            make a sally against the besiegers … The inhabitants were afraid to do so
+          supports: [role]
         - source: livy-per
           locator: '72'
           quote: >-
             The first act of war was by the Picentes , who killed proconsul Quintus
             Servilius in the town Asculum
-          supports:
-            - polity
+          supports: [polity]
         - source: livy-per
           locator: '76'
-          quote: Gnaeus Pompeius captured Asculum .
-          supports:
-            - outcome
+          quote: >-
+            Gnaeus Pompeius captured Asculum .
+          supports: [outcome]
   prominence: 2
   sources:
     - source: appian
@@ -1038,131 +850,110 @@
       quote: >-
         The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
         Lupus
-      supports:
-        - from
+      supports: [from]
     - source: appian
       locator: BC 1.47
-      quote: Pompeius then advanced and laid siege to Asculum .
-      supports:
-        - from
-        - where
+      quote: >-
+        Pompeius then advanced and laid siege to Asculum .
+      supports: [from, where]
     - source: broughton-mrr
       locator: vol. II, 89 B.C., p. 32
-      url: >-
-        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
         Pompeius held command in the northern theatre of war, first at the siege of
         Asculum, which he captured late in the year
-      supports:
-        - to
+      supports: [to]
     - source: orosius
       locator: 5.18.18
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         Cn. Pompeio L. Porcio Catone consulibus Pompeius diu obsedit Asculum ciuitatem
-      supports:
-        - to
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Appian (BC 1.48) says Sextus Caesar, with consular power after his term, died
-    while pushing the siege; which Caesar he means is doubtful, since Appian calls
-    the consul of 90 Sextus too.
+    Appian (BC 1.48) says Sextus Caesar, with consular power after his term, died while
+    pushing the siege; which Caesar he means is doubtful, since Appian calls the consul
+    of 90 Sextus too.
 
 - id: death-of-vidacilius
   kind: death
   names:
-    - text: Death of Vidacilius
-      lang: en
-      preferred: true
+    - { text: Death of Vidacilius, lang: en, preferred: true }
   summary: >-
-    Vidacilius broke into besieged Asculum, his home town, despaired of saving it,
-    and killed himself.
-  from:
-    earliest: 90 BCE
-    latest: 89 BCE
-  partOf:
-    - social-war
+    Vidacilius broke into besieged Asculum, his home town, despaired of saving it, and
+    killed himself.
+  from: { earliest: 90 BCE, latest: 89 BCE }
+  partOf: [social-war]
   where:
     place: asculum
     confidence: certain
   parties:
-    - people:
-        - c-vidacilius
+    - people: [c-vidacilius]
       polity: italici
       role: victim
       sources:
         - source: appian
           locator: BC 1.48
           quote: >-
-            Judacilius forced his way into the city through the midst of the enemy
-            … Thus perished Judacilius
-          supports:
-            - people
-            - role
+            Judacilius forced his way into the city through the midst of the enemy …
+            Thus perished Judacilius
+          supports: [people, role]
         - source: appian
           locator: BC 1.40
           quote: >-
             The Italians had generals for their united forces … The chief commanders
             were Titus Lafrenius … Gaius Judacilius
-          supports:
-            - people
-            - polity
+          supports: [people, polity]
   prominence: 4
   sources:
     - source: appian
       locator: BC 1.48
       quote: >-
-        Asculum was the native town of Judacilius , and as he feared for its safety
-        he hastened to its relief with eight cohorts.
-      supports:
-        - where
+        Asculum was the native town of Judacilius , and as he feared for its safety he
+        hastened to its relief with eight cohorts.
+      supports: [where]
     - source: appian
       locator: BC 1.40
       quote: >-
         The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius
         Lupus
-      supports:
-        - from
+      supports: [from]
     - source: orosius
       locator: 5.18.18
-      quote: Cn. Pompeio L. Porcio Catone consulibus
-      supports:
-        - from
+      quote: >-
+        Cn. Pompeio L. Porcio Catone consulibus
+      supports: [from]
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
     - source: orosius
       locator: 5.18.21
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         eadem die Picentes congressi et uicti sunt, quorum dux Vidacilius
-      supports:
-        - from
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
     He took his own life. Appian tells it early in the siege, before Sextus Caesar's
-    death, in his account of 90; Orosius puts it on the day of a battle near Asculum
-    in 89. Appian says he first put to death his enemies in the town.
+    death, in his account of 90; Orosius puts it on the day of a battle near Asculum in
+    89. Appian says he first put to death his enemies in the town.
 
 - id: battle-near-asculum
   kind: battle
   names:
-    - text: Great battle near Asculum
-      lang: en
-      preferred: true
+    - { text: Great battle near Asculum, lang: en, preferred: true }
   summary: >-
-    Pompeius Strabo won a great battle near besieged Asculum against the Italians
-    who came out or came to its relief.
+    Pompeius Strabo won a great battle near besieged Asculum, where its people burst out
+    and many Marsi fell.
   from: 89 BCE
-  partOf:
-    - social-war
+  partOf: [social-war]
   where:
     near: asculum
     confidence: probable
-    note: Near Asculum, as Velleius says; the field is not identified.
+    note: >-
+      Near Asculum, as Velleius says; the field is not identified.
   parties:
-    - people:
-        - pompeius-strabo
+    - people: [pompeius-strabo]
       polity: rome
       role: commander
       outcome: won
@@ -1171,22 +962,17 @@
           locator: 5.18.18
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
-            nisi populum in campum prorumpentem grauissima oppressione uicisset
-          supports:
-            - people
-            - outcome
+            Pompeius diu obsedit Asculum ciuitatem; nec tamen expugnauisset, nisi
+            populum in campum prorumpentem grauissima oppressione uicisset
+          supports: [people, role, outcome]
         - source: velleius
           locator: 2.21.1
           quote: >-
             he had taken Asculum , in the vicinity of which … seventy-five thousand
-            Roman citizens and more than sixty thousand Italians had met in battle
-            on a single day
-          supports:
-            - people
-            - polity
-            - role
-    - people:
-        - fraucus
+            Roman citizens and more than sixty thousand Italians had met in battle on a
+            single day
+          supports: [people, polity]
+    - people: [fraucus]
       polity: italici
       role: commander
       outcome: lost
@@ -1196,17 +982,8 @@
           locator: 5.18.18
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
-            decem et octo milia Marsorum in ea pugna cum Frauco imperatore suo caesa
-            sunt
-          supports:
-            - people
-            - role
-            - outcome
-        - source: velleius
-          locator: 2.21.1
-          quote: more than sixty thousand Italians had met in battle
-          supports:
-            - polity
+            decem et octo milia Marsorum in ea pugna cum Frauco imperatore suo caesa sunt
+          supports: [people, role, outcome, polity]
   prominence: 3
   sources:
     - source: orosius
@@ -1214,43 +991,35 @@
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         Cn. Pompeio L. Porcio Catone consulibus Pompeius diu obsedit Asculum ciuitatem
-      supports:
-        - from
-        - where
+      supports: [from, where]
     - source: velleius
       locator: 2.21.1
       quote: >-
         in the vicinity of which, though armies were scattered in other regions also
-      supports:
-        - where
+      supports: [where]
   confidence: probable
   review: draft
   note: >-
-    Velleius gives 75,000 Romans and more than 60,000 Italians fighting on one day
-    near Asculum, not naming a victor. Orosius has Pompeius crush the townspeople
-    as they burst out, with 18,000 Marsi and their commander Fraucus killed. That
-    these are one battle is not stated. The numbers are the writers'.
+    Velleius gives 75,000 Romans and more than 60,000 Italians fighting on one day near
+    Asculum, not naming a victor. Orosius has Pompeius crush the townspeople as they
+    burst out, with 18,000 Marsi and their commander Fraucus killed. That these are one
+    battle is not stated. The numbers are the writers'.
 
 - id: punishment-of-asculum
   kind: decree
   names:
-    - text: Punishment of Asculum
-      lang: en
-      preferred: true
+    - { text: Punishment of Asculum, lang: en, preferred: true }
   summary: >-
-    Pompeius Strabo beheaded Asculum's officers and leading men, sold its slaves and
+    Pompeius Strabo executed Asculum's officers and leading men, sold its slaves and
     goods, and drove the free people out with nothing.
   from: 89 BCE
-  partOf:
-    - social-war
-  after:
-    - siege-of-asculum
+  after: [siege-of-asculum]
+  partOf: [social-war]
   where:
     place: asculum
     confidence: certain
   parties:
-    - people:
-        - pompeius-strabo
+    - people: [pompeius-strabo]
       polity: rome
       role: agent
       sources:
@@ -1258,19 +1027,15 @@
           locator: 5.18.26
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
-            Pompeius Asculum ingressus praefectos centuriones cunctosque principes
-            eorum uirgis cecidit securique percussit
-          supports:
-            - people
-            - role
+            Pompeius Asculum ingressus praefectos centuriones cunctosque principes eorum
+            uirgis cecidit securique percussit
+          supports: [people, role]
         - source: velleius
           locator: 2.21.1
           quote: >-
-            Gnaeus Pompeius , the father of Pompeius Magnus … the state had made use
-            of his distinguished services in the Marsian war … he had taken Asculum
-          supports:
-            - people
-            - polity
+            Gnaeus Pompeius , the father of Pompeius Magnus … the state had made use of
+            his distinguished services in the Marsian war … he had taken Asculum
+          supports: [people, polity]
     - polity: italici
       role: recipient
       sources:
@@ -1280,75 +1045,62 @@
           quote: >-
             seruos praedamque omnem sub hasta uendidit, reliquos liberos quidem sed
             nudos et egentes abire praecepit
-          supports:
-            - role
+          supports: [role]
         - source: livy-per
           locator: '72'
           quote: >-
             The first act of war was by the Picentes , who killed proconsul Quintus
             Servilius in the town Asculum
-          supports:
-            - polity
+          supports: [polity]
   prominence: 3
   sources:
     - source: broughton-mrr
       locator: vol. II, 89 B.C., p. 32
-      url: >-
-        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
         first at the siege of Asculum, which he captured late in the year
-      supports:
-        - from
+      supports: [from]
     - source: orosius
       locator: 5.18.26
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         Pompeius Asculum ingressus praefectos centuriones cunctosque principes eorum
         uirgis cecidit securique percussit, seruos praedamque omnem sub hasta uendidit
-      supports:
-        - where
+      supports: [where]
     - source: florus
       locator: 2.6.14
       quote: >-
-        Pompeius Strabo wasted the whole country with fire and sword and did not make
-        an end of slaughter until, by the destruction of Asculum
+        Pompeius Strabo wasted the whole country with fire and sword and did not make an
+        end of slaughter until, by the destruction of Asculum
       supports: []
     - source: orosius
       locator: 5.18.26
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
-      quote: nihil tamen Pompeius ex ea egenti aerario contulit
+      quote: >-
+        nihil tamen Pompeius ex ea egenti aerario contulit
       supports: []
   confidence: probable
   review: draft
   note: >-
-    The detail is Orosius', who adds that Pompeius gave the empty treasury nothing
-    from the booty. Florus calls it the destruction of Asculum. Pompeius' son was
-    later prosecuted over booty from the town (Plutarch, Pompey 4).
+    The detail is Orosius', who adds that Pompeius gave the empty treasury nothing from
+    the booty. Florus calls it the destruction of Asculum. Pompeius' son was later
+    prosecuted over booty from the town (Plutarch, Pompey 4).
 
 - id: triumph-of-pompeius-strabo
   kind: triumph
   names:
-    - text: Triumph of Pompeius Strabo
-      lang: en
-      preferred: true
+    - { text: Triumph of Pompeius Strabo, lang: en, preferred: true }
   summary: >-
     Strabo held a triumph over the people of Asculum. A captive child in the procession,
     P. Ventidius, later became consul and triumphed too.
-  from:
-    year: 89 BCE
-    month: 12
-    day: 25
-    calendar: roman-republican
-  partOf:
-    - social-war
-  after:
-    - punishment-of-asculum
+  from: { year: 89 BCE, month: 12, day: 25, calendar: roman-republican }
+  after: [punishment-of-asculum]
+  partOf: [social-war]
   where:
     place: roma
     confidence: certain
   parties:
-    - people:
-        - pompeius-strabo
+    - people: [pompeius-strabo]
       polity: rome
       role: agent
       sources:
@@ -1356,55 +1108,49 @@
           locator: Cn. Pompeius Strabo, 89
           url: https://www.attalus.org/translate/fasti.html
           quote: >-
-            Cn. Pompeius Sex.f. Cn.n. Strabo, consul, over the Picentes of Asculum,
-            6 k.Jan.
-          supports:
-            - people
-            - polity
-            - role
-    - people:
-        - p-ventidius
+            Cn. Pompeius Sex.f. Cn.n. Strabo, consul, over the Picentes of Asculum, 6
+            k.Jan.
+          supports: [people, polity, role]
+    - people: [p-ventidius]
       role: victim
       sources:
         - source: valerius-maximus
           locator: 6.9.9
           url: https://www.thelatinlibrary.com/valmax6.html
           quote: >-
-            Asculo capto Cn. Pompei<us> Magni pater P. Ventidium aetate <in>puberem
-            in triumpho suo populi oculis subiecit.
-          supports:
-            - people
-            - role
+            Asculo capto Cn. Pompei<us> Magni pater P. Ventidium aetate <in>puberem in
+            triumpho suo populi oculis subiecit.
+          supports: [people, role]
   prominence: 3
   sources:
     - source: fasti-triumphales
       locator: Cn. Pompeius Strabo, 89
       url: https://www.attalus.org/translate/fasti.html
       quote: >-
-        89 Cn. Pompeius Sex.f. Cn.n. Strabo, consul, over the Picentes of Asculum,
-        6 k.Jan.
-      supports:
-        - from
-        - where
-        - parties
+        89 Cn. Pompeius Sex.f. Cn.n. Strabo, consul, over the Picentes of Asculum, 6
+        k.Jan.
+      supports: [from, where, parties]
+    - source: valerius-maximus
+      locator: 6.9.9
+      url: https://www.thelatinlibrary.com/valmax6.html
+      quote: >-
+        hic est Ventidius, qui postea Romae ex Parthis
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    The stone gives a.d. VI Kal. Ian., 25 December by the calendar before Caesar,
-    when December had 29 days; the translation's page reads it as 25 December too.
+    The stone gives a.d. VI Kal. Ian., 25 December by the calendar before Caesar, when
+    December had 29 days; the translation's page reads it as 25 December too.
 
 - id: etruscan-and-umbrian-rising
   kind: revolt
   names:
-    - text: Rising of the Etruscans and Umbrians
-      lang: en
-      preferred: true
+    - { text: Rising of the Etruscans and Umbrians, lang: en, preferred: true }
   summary: >-
-    Some Etruscans and Umbrians rose against Rome and were beaten by L. Porcius Cato
-    and A. Plotius.
+    Some Etruscans and Umbrians rose against Rome and were beaten by L. Porcius Cato and
+    A. Plotius.
   from: 90 BCE
-  partOf:
-    - social-war
+  partOf: [social-war]
   parties:
     - polity: italici
       role: attacker
@@ -1414,20 +1160,16 @@
         - source: livy-per
           locator: '74'
           quote: >-
-            Deputy Aulus Plotius defeated the Umbrians and praetor Lucius Porcius
-            the Etruscans . Both nations had revolted.
-          supports:
-            - role
-            - outcome
+            Deputy Aulus Plotius defeated the Umbrians and praetor Lucius Porcius the
+            Etruscans . Both nations had revolted.
+          supports: [polity, role, outcome]
         - source: appian
           locator: BC 1.49
           quote: >-
-            the inhabitants of Etruria and Umbria and other neighboring peoples on
-            the other side of Rome heard of them and all were excited to revolt
+            the inhabitants of Etruria and Umbria and other neighboring peoples on the
+            other side of Rome heard of them and all were excited to revolt
           supports: []
-    - people:
-        - l-porcius-cato-cos-89
-        - a-plotius-legate-90
+    - people: [l-porcius-cato-cos-89, a-plotius-legate-90]
       polity: rome
       role: commander
       outcome: won
@@ -1438,19 +1180,15 @@
           quote: >-
             Porcius Cato praetor Etruscos, Plotius legatus Vmbros plurimo sanguine
             inpenso et difficillimo labore uicerunt.
-          supports:
-            - people
-            - polity
-            - role
-            - outcome
+          supports: [people, polity, role, outcome]
   prominence: 3
   sources:
     - source: orosius
       locator: 5.18.17
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
-      quote: Porcius Cato praetor Etruscos, Plotius legatus Vmbros
-      supports:
-        - from
+      quote: >-
+        Porcius Cato praetor Etruscos, Plotius legatus Vmbros
+      supports: [from]
     - source: appian
       locator: BC 1.49
       quote: >-
@@ -1459,34 +1197,35 @@
       supports: []
     - source: florus
       locator: 2.6.13
-      quote: Cato scattered the Etruscans
+      quote: >-
+        Cato scattered the Etruscans
       supports: []
+    - source: appian
+      locator: BC 1.50
+      quote: >-
+        before they learned of the change of sentiment among the Etruscans … Gnaeus
+        Pompeius , who was now consul
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
-    Orosius calls Cato praetor and tells the victory before the consuls of 89, when
-    Cato was consul; Livy's summary has it in the book that opens the campaigns of
-    89. Appian says the senate's grant of citizenship to the loyal held the Etruscans.
+    Orosius and Livy's summary (74) call Cato praetor, so before his consulship of 89.
+    Appian says the senate's grant of citizenship to the loyal held the Etruscans.
     Florus (2.6.6) lists Plotius as leading the Umbrians, against Livy and Orosius.
     Whether the two peoples joined the rebel league is not said.
 
 - id: relief-march-to-etruria
   kind: battle
   names:
-    - text: Pompeius Strabo cuts up a march to Etruria
-      lang: en
-      preferred: true
+    - { text: Pompeius Strabo cuts up a march to Etruria, lang: en, preferred: true }
   summary: >-
     In winter the rebels sent 15,000 men to help the Etruscans. Pompeius Strabo killed
     5,000, and many of the rest died on the way home.
   from: 89 BCE
-  partOf:
-    - social-war
-  after:
-    - etruscan-and-umbrian-rising
+  after: [etruscan-and-umbrian-rising]
+  partOf: [social-war]
   parties:
-    - people:
-        - pompeius-strabo
+    - people: [pompeius-strabo]
       polity: rome
       role: attacker
       outcome: won
@@ -1494,13 +1233,8 @@
         - source: appian
           locator: BC 1.50
           quote: >-
-            Gnaeus Pompeius , who was now consul, fell upon them and killed 5000 of
-            them.
-          supports:
-            - people
-            - polity
-            - role
-            - outcome
+            Gnaeus Pompeius , who was now consul, fell upon them and killed 5000 of them.
+          supports: [people, polity, role, outcome]
     - polity: italici
       role: defender
       outcome: lost
@@ -1508,20 +1242,17 @@
         - source: appian
           locator: BC 1.50
           quote: >-
-            The insurgents along the Adriatic coast … sent 15,000 men to their assistance
-            … The rest made their way homeward through a trackless region, in a severe
-            winter, living on acorns; and half of them perished.
-          supports:
-            - polity
-            - role
-            - outcome
+            The insurgents along the Adriatic coast … sent 15,000 men to their
+            assistance … The rest made their way homeward through a trackless region, in
+            a severe winter, living on acorns; and half of them perished.
+          supports: [polity, role, outcome]
   prominence: 4
   sources:
     - source: appian
       locator: BC 1.50
-      quote: Gnaeus Pompeius , who was now consul
-      supports:
-        - from
+      quote: >-
+        Gnaeus Pompeius , who was now consul
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -1531,26 +1262,20 @@
 - id: death-of-cato-89
   kind: battle
   names:
-    - text: Death of the consul Cato at the Fucine lake
-      lang: en
-      preferred: true
+    - { text: Death of the consul Cato at the Fucine lake, lang: en, preferred: true }
   summary: >-
-    The consul L. Porcius Cato was killed fighting the Marsi near the Fucine lake,
-    and the battle was lost.
+    The consul L. Porcius Cato was killed fighting the Marsi near the Fucine lake, and
+    the battle was lost.
   from: 89 BCE
-  partOf:
-    - social-war
+  partOf: [social-war]
   where:
-    at:
-      - 13.547
-      - 41.995
+    at: [13.547, 41.995]
     confidence: probable
     note: >-
-      Orosius puts the fighting by the Fucine lake; the point is Pleiades' for the
-      lake, not for the camp.
+      Orosius puts the fighting by the Fucine lake; the point is Pleiades' for the lake,
+      not for the camp.
   parties:
-    - people:
-        - l-porcius-cato-cos-89
+    - people: [l-porcius-cato-cos-89]
       polity: rome
       role: commander
       outcome: lost
@@ -1559,21 +1284,15 @@
           locator: '75'
           quote: >-
             After a successful campaign and repeatedly routing the Marsians , consul
-            Lucius Porcius fell while storming one of their camps. This event gave
-            the victory in that battle to the enemies.
-          supports:
-            - people
-            - role
-            - outcome
+            Lucius Porcius fell while storming one of their camps. This event gave the
+            victory in that battle to the enemies.
+          supports: [people, role, outcome]
         - source: appian
           locator: BC 1.50
           quote: >-
             Porcius Cato , the colleague of Pompeius , was killed while fighting with
             the Marsians
-          supports:
-            - people
-            - polity
-            - outcome
+          supports: [people, polity, outcome]
     - polity: italici
       role: defender
       outcome: won
@@ -1583,63 +1302,57 @@
           quote: >-
             consul Lucius Porcius fell while storming one of their camps. This event
             gave the victory in that battle to the enemies.
-          supports:
-            - role
-            - outcome
+          supports: [role, outcome]
         - source: livy-per
           locator: '72'
           quote: >-
             The following Italian nations revolted: the Picentes , Vestini , Marsians
-          supports:
-            - polity
+          supports: [polity]
   prominence: 3
   sources:
     - source: appian
       locator: BC 1.50
       quote: >-
         The same winter Porcius Cato , the colleague of Pompeius , was killed
-      supports:
-        - from
+      supports: [from]
     - source: orosius
       locator: 5.18.24
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         cum ad lacum Fucinum contra Marsos bellum gereret, a filio C. Marii in tumultu
         belli quasi ab incerto auctore prostratus est
-      supports:
-        - where
+      supports: [where]
     - source: pleiades
       locator: places/432853
       url: https://pleiades.stoa.org/places/432853/json
       quote: >-
         A lake of ancient Italy, the site of a major battle of 89 BC.
-      supports:
-        - where
+      supports: [where]
+    - source: appian
+      locator: BC 1.50
+      quote: >-
+        Gnaeus Pompeius , who was now consul … The same winter Porcius Cato , the
+        colleague of Pompeius , was killed
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
-    Appian puts it in the winter at the start of 89; Livy's summary after some successes,
-    at the storming of a camp. Orosius says the younger Marius struck him down in
-    the confusion, as if by an unknown hand, after Cato had boasted that he had done
-    as much as Marius; no other writer quoted here says so.
+    Appian puts it in the winter at the start of 89; Livy's summary after some
+    successes, at the storming of a camp. Orosius says the younger Marius struck him
+    down in the confusion, as if by an unknown hand, after Cato had boasted that he had
+    done as much as Marius; no other writer quoted here says so.
 
 - id: submission-of-the-marsi
   kind: treaty
   names:
-    - text: Surrender of the Marsi and their neighbours
-      lang: en
-      preferred: true
+    - { text: Surrender of the Marsi and their neighbours, lang: en, preferred: true }
   summary: >-
     Beaten repeatedly, the Marsi, Vestini, Paeligni and Marrucini gave up the fight.
   from: 89 BCE
-  to:
-    earliest: 89 BCE
-    latest: 88 BCE
-  partOf:
-    - social-war
+  to: { earliest: 89 BCE, latest: 88 BCE }
+  partOf: [social-war]
   parties:
-    - people:
-        - pompeius-strabo
+    - people: [pompeius-strabo]
       polity: rome
       role: attacker
       outcome: won
@@ -1647,31 +1360,21 @@
         - source: appian
           locator: BC 1.52
           quote: >-
-            Gnaeus Pompeius brought the Marsians , the Marrucini , and the Vestini
-            under subjection.
-          supports:
-            - people
-            - role
-            - outcome
+            Gnaeus Pompeius brought the Marsians , the Marrucini , and the Vestini under
+            subjection.
+          supports: [people, role, outcome]
         - source: livy-per
           locator: '76'
           quote: >-
             Proconsul Gnaeus Pompeius accepted the surrender of the Vestinians and
             Paelignians
-          supports:
-            - people
-            - role
-            - outcome
+          supports: [people, role, outcome]
         - source: velleius
           locator: 2.21.1
           quote: >-
             the state had made use of his distinguished services in the Marsian war
-          supports:
-            - polity
-    - people:
-        - l-cinna
-        - metellus-pius
-        - sulpicius-legate-strabo
+          supports: [polity]
+    - people: [l-cinna, metellus-pius, sulpicius-legate-strabo]
       polity: rome
       role: attacker
       outcome: won
@@ -1682,18 +1385,13 @@
             Commander Sulpicius slaughtered all Marrucinians and accepted the surrender
             of the entire region … The Marsians , broken in several battles by the
             deputies Lucius Cinna and Caecilius Pius , started to beg for peace.
-          supports:
-            - people
-            - role
-            - outcome
+          supports: [people, role, outcome]
         - source: orosius
           locator: 5.18.25
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
             Marrucini Vestinique Sulpicio legato Pompei persequente uastati sunt.
-          supports:
-            - people
-            - polity
+          supports: [people, polity]
     - polity: italici
       role: defender
       outcome: lost
@@ -1702,16 +1400,13 @@
           locator: '76'
           quote: >-
             The Marsians , broken in several battles … started to beg for peace.
-          supports:
-            - role
-            - outcome
+          supports: [role, outcome]
         - source: livy-per
           locator: '72'
           quote: >-
-            The following Italian nations revolted: the Picentes , Vestini , Marsians
-            , Paelignians , Marrucinians
-          supports:
-            - polity
+            The following Italian nations revolted: the Picentes , Vestini , Marsians ,
+            Paelignians , Marrucinians
+          supports: [polity]
   prominence: 3
   sources:
     - source: appian
@@ -1722,14 +1417,14 @@
       supports: []
     - source: appian
       locator: BC 1.50
-      quote: Gnaeus Pompeius , who was now consul
-      supports:
-        - from
+      quote: >-
+        Gnaeus Pompeius , who was now consul
+      supports: []
     - source: diodorus
       locator: 37.2.9
       quote: >-
-        since the Marsi and other neighbouring nations had gone over to the Romans,
-        they agreed to abandon Corfinium
+        since the Marsi and other neighbouring nations had gone over to the Romans, they
+        agreed to abandon Corfinium
       supports: []
     - source: livy-per
       locator: '74'
@@ -1738,36 +1433,34 @@
       supports: []
     - source: broughton-mrr
       locator: vol. II, 88 B.C., p. 45
-      url: >-
-        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
-      quote: Perhaps the Vestini surrendered in 89 and the Paeligni in 88
-      supports:
-        - to
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Perhaps the Vestini surrendered in 89 and the Paeligni in 88
+      supports: [to]
+    - source: diodorus
+      locator: 37.2.8
+      quote: >-
+        until Gnaeus Pompeius was made consul and commander in the war
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
     Not one act but several. Livy's summary has Sulpicius take the Marrucini, Pompeius
-    as proconsul the Vestini and Paeligni (the Vestini already in its book 75), and
-    the Marsi ask for peace from Cinna and Metellus Pius; Appian gives all to Pompeius.
-    Most fell in 89; what Pompeius did as proconsul may be 88.
+    as proconsul the Vestini and Paeligni (the Vestini already in its book 75), and the
+    Marsi ask for peace from Cinna and Metellus Pius; Appian gives all to Pompeius. Most
+    fell in 89; what Pompeius did as proconsul may be 88.
 
 - id: death-of-vettius
   kind: death
   names:
-    - text: Death of the Italian commander Vettius
-      lang: en
-      preferred: true
+    - { text: Death of the Italian commander Vettius, lang: en, preferred: true }
   summary: >-
-    When his own troops seized the commander Vettius to hand him to Pompeius, his
-    slave killed him to spare him.
-  from:
-    earliest: 90 BCE
-    latest: 88 BCE
-  partOf:
-    - social-war
+    When the Italian commander Vettius had been seized and was to be handed to the Roman
+    general, his slave killed him.
+  from: { earliest: 90 BCE, latest: 88 BCE }
+  partOf: [social-war]
   parties:
-    - people:
-        - c-vettius-paelignus
+    - people: [c-vettius-paelignus]
       polity: italici
       role: victim
       sources:
@@ -1777,20 +1470,23 @@
           quote: >-
             Vettium Pelignum Italicensem conprehensum a cohortibus suis, ut Pompeio
             traderetur, servus eius occidit
-          supports:
-            - people
-            - polity
-            - role
+          supports: [people, polity, role]
+        - source: seneca-ben
+          locator: '3.23'
+          url: https://www.gutenberg.org/cache/epub/3794/pg3794.txt
+          quote: >-
+            When Vettius, the praetor of the Marsi, was being led into the presence of
+            the Roman general
+          supports: [people, role]
   prominence: 4
   sources:
     - source: macrobius-sat
       locator: 1.11.24
       url: https://la.wikisource.org/wiki/Saturnalia/I
       quote: >-
-        Vettium Pelignum Italicensem conprehensum a cohortibus suis, ut Pompeio traderetur
-      supports:
-        - from
-        - to
+        Vettium Pelignum Italicensem conprehensum a cohortibus suis, ut Pompeio
+        traderetur
+      supports: [from, to]
     - source: cicero-phil
       locator: '12.27'
       quote: >-
@@ -1800,7 +1496,8 @@
   confidence: uncertain
   review: draft
   note: >-
-    Only Macrobius is quoted, and he gives no year; the Italian war and a surrender
-    to Pompeius put it between 90 and 88. He calls the man a Paelignian. He is often
-    taken to be P. Vettius Scato, the Marsian general who met Pompeius Strabo between
-    the camps (Cicero, Philippics 12.27), which no quoted text says.
+    Macrobius and Seneca (Ben. 3.23) tell it and give no year; the Italian war puts it
+    between 90 and 88. Macrobius calls him a Paelignian seized by his own cohorts,
+    Seneca praetor of the Marsi. He is often taken to be P. Vettius Scato, the Marsian
+    general who met Pompeius Strabo between the camps (Cicero, Philippics 12.27), which
+    no quoted text says.
