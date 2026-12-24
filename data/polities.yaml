@@ -7676,3 +7676,21 @@
   review: draft
   note: >-
     One of Rome's allied towns in Latium, named apart from the rest of the allies only for its rising alone.
+
+- id: maedi
+  kind: people
+  names:
+    - { text: Maedi, lang: la, preferred: true }
+  from: before 92 BCE
+  to: after 92 BCE
+  sources:
+    - source: obsequens
+      locator: '53'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Maedorum in Macedonia gens provinciam cruente vastavit.
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A Thracian people bordering Macedonia, known here from their raid of 92.

@@ -4689,3 +4689,435 @@
     - { source: wikidata-dprr, locator: P6863 1524 }
   confidence: certain
   review: draft
+
+- id: l-postumius-pr-90
+  names:
+    - { text: 'L. Postumius (praetor 90)', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        praetor Lucius Postumus , who was executed by them
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Killed when the Samnites took Nola.
+
+- id: oxyntas
+  names:
+    - { text: 'Oxyntas', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.42'
+      quote: >-
+        a son of Jugurtha , formerly king of Numidia , named Oxynta
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Jugurtha, held under Roman guard at Venusia until Papius took him out.
+
+- id: p-crassus-cos-97
+  names:
+    - { text: 'P. Licinius Crassus (consul 97)', preferred: true }
+  dprr: 1780
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1780 }
+    - source: appian
+      locator: 'BC 1.40'
+      quote: >-
+        Licinius Crassus
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Legate in the Social War; Appian gives no praenomen, and he is taken to be the consul of 97.
+
+- id: l-scipio-aesernia
+  names:
+    - { text: 'L. Scipio (commander at Aesernia)', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.41'
+      quote: >-
+        L. Scipio and L. Acilius , who were in command here
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Held Aesernia in 90; which L. Scipio is not stated.
+
+- id: l-acilius-aesernia
+  names:
+    - { text: 'L. Acilius (commander at Aesernia)', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.41'
+      quote: >-
+        L. Scipio and L. Acilius , who were in command here
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Held Aesernia in 90.
+
+- id: minatius-magius
+  names:
+    - { text: 'Minatius Magius', preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.16.2'
+      quote: >-
+        Minatius Magius of Aeculanum
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Raised a legion among the Hirpini and fought for Rome.
+
+- id: l-cluentius
+  names:
+    - { text: 'L. Cluentius', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.50'
+      quote: >-
+        Lucius Cluentius pitched his camp
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    General of the Italians, killed at Nola in 89.
+
+- id: trebatius
+  names:
+    - { text: 'Trebatius', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.52'
+      quote: >-
+        Trebatius sent word to Cosconius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    General of the Italians in Apulia.
+
+- id: lucanus-legate-89
+  names:
+    - { text: 'Lucanus (officer of 89)', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '75'
+      quote: >-
+        Cosconius and Lucanus defeated the Samnites
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Roman commander with Cosconius; nothing more is said of him.
+
+- id: a-gabinius-legate-89
+  names:
+    - { text: 'A. Gabinius (legate 89)', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '76'
+      quote: >-
+        Deputy Aulus Gabinius had successfully waged war against the Lucanians
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Killed besieging a camp. Orosius (5.18.25) calls him C. Gabinius.
+
+- id: mam-aemilius-legate-89
+  names:
+    - { text: 'Mamercus Aemilius (legate 89)', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '76'
+      quote: >-
+        deputy Aemilius Mamercus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Roman commander against Poppaedius Silo.
+
+- id: tiberius-cleptius
+  names:
+    - { text: 'Ti. Cleptius', preferred: true }
+  sources:
+    - source: diodorus
+      locator: '37.2.13'
+      quote: >-
+        Marcus Lamponius and Tiberius Cleptius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Lucanian commander, named with Lamponius; spelt Clepitius at 37.2.11.
+
+- id: pompeius-italian-general
+  names:
+    - { text: 'Pompeius (Italian general)', preferred: true }
+  sources:
+    - source: diodorus
+      locator: '37.2.13'
+      quote: >-
+        and also Pompeius , the generals of those Italians who were left remaining in Bruttium
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    An Italian commander in Bruttium, not one of the Roman Pompeii.
+
+- id: q-servilius-pr-91
+  names:
+    - { text: 'Q. Servilius (killed at Asculum)', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '72'
+      quote: >-
+        proconsul Quintus Servilius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Roman magistrate killed at Asculum in 91; not Q. Servilius Caepio.
+
+- id: fonteius-legate-91
+  names:
+    - { text: 'Fonteius (legate 91)', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.38'
+      quote: >-
+        Fonteius , his legate
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Legate of Servilius, killed with him at Asculum.
+
+- id: c-perperna-legate-90
+  names:
+    - { text: 'C. Perperna (legate 90)', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.40'
+      quote: >-
+        Gaius Perpenna
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Legate of the consul Rutilius in the Social War.
+
+- id: p-praesentius
+  names:
+    - { text: 'P. Praesentius', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.41'
+      quote: >-
+        Publius Presenteius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Italian commander; Appian spells him Presenteius.
+
+- id: p-ventidius-picene
+  names:
+    - { text: 'P. Ventidius (commander of 90)', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.47'
+      quote: >-
+        P. Ventidius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander with the Picentes in 90; not the consul of 43, who was then a child.
+
+- id: sulpicius-legate-strabo
+  names:
+    - { text: 'Sulpicius (legate of Pompeius Strabo)', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.47'
+      quote: >-
+        he sent Sulpicius around to take Lafrenius in the rear
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Which Sulpicius is uncertain.
+
+- id: c-baebius-89
+  names:
+    - { text: 'C. Baebius (at Asculum)', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.48'
+      quote: >-
+        the Senate appointed Gaius Baebius his successor
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander at the siege of Asculum.
+
+- id: a-plotius-legate-90
+  names:
+    - { text: 'A. Plotius (legate 90)', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '74'
+      quote: >-
+        Deputy Aulus Plotius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Roman legate against the Umbrians.
+
+- id: fraucus
+  names:
+    - { text: 'Fraucus', preferred: true }
+  sources:
+    - source: orosius
+      locator: '5.18.18'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        cum Frauco imperatore suo
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander of the Marsi killed near Asculum; only Orosius names him.
+
+- id: c-vettius-paelignus
+  names:
+    - { text: 'C. Vettius (Paelignian commander)', preferred: true }
+  sources:
+    - source: macrobius-sat
+      locator: '1.11.24'
+      url: https://la.wikisource.org/wiki/Saturnalia/I
+      quote: >-
+        Vettium Pelignum Italicensem
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Italian commander; often taken to be the Scato of Appian and Cicero, which no quoted text says.
+
+- id: q-calidius-tr
+  names:
+    - { text: 'Q. Calidius', preferred: true }
+  dprr: 1812
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1812 }
+  confidence: certain
+  review: draft
+
+- id: c-canuleius-tr
+  names:
+    - { text: 'C. Canuleius', preferred: true }
+  dprr: 1813
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1813 }
+  confidence: certain
+  review: draft
+
+- id: c-saufeius
+  names:
+    - { text: 'C. Saufeius', preferred: true }
+  dprr: 1809
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1809 }
+  confidence: certain
+  review: draft
+
+- id: c-nonius
+  names:
+    - { text: 'Nonius (candidate for tribune)', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.28'
+      quote: >-
+        Nonius , a man of noble birth
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Rival of Saturninus for a tribunate, killed at the election; Florus calls him Aulus Ninnius.
+
+- id: c-caelius-pr-90
+  names:
+    - { text: 'C. Caelius', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Gaius Caelius defeated the rebellious Salluvians
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Praetor in Transalpine Gaul in 90.
+
+- id: orobazus
+  names:
+    - { text: 'Orobazus', preferred: true }
+  sources:
+    - source: plutarch
+      locator: 'Sulla 5.4'
+      quote: >-
+        Orobazus , a Parthian
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Parthian envoy to Sulla.
+
+- id: obodas-i
+  names:
+    - { text: 'Obodas I', preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '13.375'
+      quote: >-
+        Obedas, king of the Arabians
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Nabataeans.
+
+- id: demetrius-iii
+  names:
+    - { text: 'Demetrius III Eucaerus', preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '13.377'
+      quote: >-
+        Demetrius came with an army
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Seleucid king; Josephus calls him Demetrius Eucerus.
+
+- id: c-cotta-cos-75
+  names:
+    - { text: 'C. Aurelius Cotta (consul 75)', preferred: true }
+  dprr: 1866
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1866 }
+  confidence: certain
+  review: draft

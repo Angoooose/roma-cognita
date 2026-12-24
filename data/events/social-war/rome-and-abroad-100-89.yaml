@@ -1,0 +1,2052 @@
+# Rome and the provinces, 100-89 BCE, apart from the fighting of the Social War.
+
+- id: saturninus-land-law-100
+  kind: law
+  names:
+    - { text: Land law of Saturninus, lang: en, preferred: true }
+  summary: >-
+    Tribune again, Saturninus forced through a law sharing out land in Gaul that
+    senators had to swear to obey. His rival Nonius had been murdered.
+  from: 100 BCE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [l-saturninus]
+      polity: rome
+      role: proposer
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.29
+          quote: >-
+            Saturninus brought forward a law to divide the land which the Cimbri
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.30
+          quote: >-
+            The latter were rallied by Saturninus ; they attacked the city folks with
+            clubs, overcame them, and passed the law.
+          supports: [people, outcome]
+        - source: livy-per
+          locator: '69'
+          quote: >-
+            Lucius Appuleius Saturninus , who had the support of Gaius Marius , and
+            whose rival Aulus Nunnius had been killed by soldiers, was made tribune of
+            the plebs
+          supports: [people]
+    - people: [c-nonius]
+      polity: rome
+      role: victim
+      sources:
+        - source: appian
+          locator: BC 1.28
+          quote: >-
+            Nonius , a man of noble birth … was chosen for the office. As they feared
+            lest he should punish them as tribune, they made a rush upon him … and
+            stabbed him.
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: BC 1.29
+      quote: >-
+        Gaius Marius , who was then in his sixth consulship … Saturninus brought
+        forward a law to divide the land … in the country now called Gaul
+      supports: [from, where]
+    - source: appian
+      locator: BC 1.30
+      quote: >-
+        the city folks … dispersed the rustics. The latter were rallied by Saturninus
+      supports: []
+    - source: plutarch
+      locator: Marius 29.1
+      quote: >-
+        Then, as tribune, Saturninus introduced his agrarian law, to which was added a
+        clause providing that the senators should come forward and take oath
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Appian says the city people disliked the law because it gave the larger share to the
+    Italian allies, and that it was passed by violence, after thunder had been
+    reported. The man killed is Nonius in Appian and Plutarch, Aulus Nunnius in Livy's
+    summary, Ninnius in Florus. Rome as the place follows from the assembly and the
+    Rostra in Appian.
+
+- id: metellus-numidicus-exiled
+  kind: decree
+  names:
+    - { text: Exile of Metellus Numidicus, lang: en, preferred: true }
+  summary: >-
+    Metellus Numidicus alone refused to swear to Saturninus' land law. He left Rome,
+    and was banished from fire and water.
+  from: 100 BCE
+  after: [saturninus-land-law-100]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [l-saturninus, c-glaucia]
+      polity: rome
+      role: proposer
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.31
+          quote: >-
+            Glaucia and Saturninus hastened to the country people and told them that
+            they would never get the land … unless Metellus were banished. They
+            proposed a decree of banishment against him
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.31
+          quote: >-
+            Saturninus got the decree ratified
+          supports: [outcome]
+    - people: [c-marius]
+      polity: rome
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '69'
+          quote: >-
+            Gaius Marius , who was responsible for the riot … confirmed Metellus '
+            exile.
+          supports: [people, role]
+    - people: [metellus-numidicus]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.32
+          quote: >-
+            In this way was Metellus , a most admirable man, sent into banishment.
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: BC 1.29
+      quote: >-
+        Metellus was banished by them at the instigation of Gaius Marius , who was
+        then in his sixth consulship
+      supports: [from]
+    - source: appian
+      locator: BC 1.31
+      quote: >-
+        Metellus alone refused to swear … he withdrew from the city. Saturninus got
+        the decree ratified
+      supports: [where]
+    - source: livy-per
+      locator: '69'
+      quote: >-
+        He was defended by the better citizens, but went into voluntary exile at
+        Rhodes
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: memmius-murdered
+  kind: death
+  names:
+    - { text: Murder of Memmius, lang: en, preferred: true }
+  summary: >-
+    At the elections for consul, men sent by Saturninus and Glaucia clubbed to death
+    Glaucia's rival, Gaius Memmius.
+  from: 100 BCE
+  after: [metellus-numidicus-exiled]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [l-saturninus, c-glaucia]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: BC 1.32
+          quote: >-
+            Glaucia and Saturninus were fearful of the result. So they sent a gang of
+            ruffians to attack him with clubs
+          supports: [people, role]
+    - people: [c-memmius-tr-111]
+      polity: rome
+      role: victim
+      sources:
+        - source: appian
+          locator: BC 1.32
+          quote: >-
+            The aforesaid Glaucia and Memmius contended for the other place … They
+            fell upon him in the midst of the comitia and beat him to death in the
+            sight of all.
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.12.6'
+      quote: >-
+        during this term as consul he restrained by arms the mad acts of Servilius
+        Glaucia and Saturninus Apuleius who were shattering the constitution by
+        continuing in office, and were breaking up the elections with armed violence
+        and bloodshed
+      supports: [from]
+    - source: appian
+      locator: BC 1.32
+      quote: >-
+        When the election for consuls came on … beat him to death in the sight of all
+      supports: [where]
+    - source: livy-per
+      locator: '69'
+      quote: >-
+        The same tribune Appuleius Saturninus assassinated Gaius Memmius , a candidate
+        for the consulship
+      supports: []
+    - source: florus
+      locator: '2.4'
+      quote: >-
+        he ordered the murder of his opponent Gaius Memmius
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: saturninus-and-glaucia-killed
+  kind: death
+  names:
+    - { text: Killing of Saturninus and Glaucia, lang: en, preferred: true }
+  summary: >-
+    Declared public enemies, Saturninus and Glaucia surrendered to Marius on the
+    Capitol. A crowd stoned them to death in the senate house.
+  from: 100 BCE
+  after: [memmius-murdered]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [c-marius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Marius 30.3
+          quote: >-
+            he led his soldiers into the Forum , forced the insurgents to take refuge
+            on the Capitol , and compelled them to surrender for lack of water
+          supports: [role, outcome]
+        - source: appian
+          locator: BC 1.32
+          quote: >-
+            Marius shut them up in the senate-house
+          supports: [people]
+    - people: [l-saturninus, c-glaucia, c-saufeius]
+      polity: rome
+      role: victim
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.32
+          quote: >-
+            with Glaucia and Gaius Saufeius , the quaestor, seized the Capitol . The
+            Senate voted them public enemies.
+          supports: [people]
+        - source: appian
+          locator: BC 1.32
+          quote: >-
+            The crowd considered this a mere pretext. They tore the tiles off the roof
+            and stoned them to death, including a quaestor, a tribune, and a praetor
+          supports: [role, outcome]
+    - people: [l-equitius]
+      polity: rome
+      role: victim
+      sources:
+        - source: appian
+          locator: BC 1.33
+          quote: >-
+            Among them was that other tribune who was supposed to be the son of
+            Gracchus
+          supports: [role]
+        - source: broughton-mrr
+          locator: 'vol. II, 100 B.C., tribunes of the plebs'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            L. EqurrIUS (3) The two Tribunes were killed on their first day of office,
+            December 10, 100 B.C.
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: '2.12.6'
+      quote: >-
+        during this term as consul he restrained by arms the mad acts of Servilius
+        Glaucia and Saturninus Apuleius … and caused these dangerous men to be put to
+        death in the Curia Hostilia
+      supports: [from, where]
+    - source: livy-per
+      locator: '69'
+      quote: >-
+        put Saturninus down, together with the praetor Glaucia and other allies who
+        accompanied him in his madness, and had him killed in something like a battle
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    No ancient text read here gives the day; Broughton puts it on 10 December, the day
+    the new tribunes took office. The accounts differ on Marius: Appian has him shut the
+    prisoners up to deal with them lawfully before the crowd stoned them, Velleius has
+    him cause them to be put to death, Livy's summary has Saturninus killed "in
+    something like a battle".
+
+- id: metellus-recalled
+  kind: law
+  names:
+    - { text: Recall of Metellus Numidicus, lang: en, preferred: true }
+  summary: >-
+    Over the veto of the tribune Publius Furius and after much pleading by his son,
+    Metellus Numidicus was let back from exile.
+  from: { earliest: 99 BCE, latest: 98 BCE }
+  after: [saturninus-and-glaucia-killed]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [q-calidius-tr]
+      polity: rome
+      role: proposer
+      outcome: won
+      sources:
+        - source: broughton-mrr
+          locator: 'vol. II, 98 B.C., tribunes of the plebs'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            Q. Cauipius* (5) Pr. 79 | Carried the law which recalled Metellus
+            Numidicus from exile
+          supports: [people, role, outcome]
+    - people: [p-furius-tr-100]
+      polity: rome
+      role: agent
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.33
+          quote: >-
+            the Senate and people clamored for the recall of Metellus , but Publius
+            Furius , a tribune … boldly resisted them
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.33
+          quote: >-
+            Metellus was allowed to return
+          supports: [outcome]
+    - people: [metellus-pius]
+      polity: rome
+      role: agent
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.15'
+          quote: >-
+            the son had effected his restoration through his own devotion, aided by the
+            authority of the senate and the unanimous sentiment of the whole state
+          supports: [role, outcome]
+        - source: appian
+          locator: BC 1.33
+          quote: >-
+            From this spectacle the son ever afterward bore the name of Metellus Pius
+          supports: [people]
+    - people: [metellus-numidicus]
+      polity: rome
+      role: recipient
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '69'
+          quote: >-
+            With the approval of the entire community, Quintus Caecilius Metellus was
+            recalled from exile.
+          supports: [people, role, outcome]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: BC 1.33
+      quote: >-
+        When the party of Saturninus was destroyed the Senate and people clamored for
+        the recall of Metellus … The following year Furius was called to account
+      supports: [from]
+    - source: broughton-mrr
+      locator: 'vol. II, 98 B.C., tribunes of the plebs'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Carried the law which recalled Metellus Numidicus from exile
+      supports: [from, where]
+  confidence: probable
+  review: draft
+  note: >-
+    Broughton puts Calidius' law in 98. Appian's "following year" for the trial of
+    Furius leaves the order of veto, recall and trial loose, and allows 99.
+
+- id: death-of-furius
+  kind: death
+  names:
+    - { text: Killing of Publius Furius, lang: en, preferred: true }
+  summary: >-
+    Put on trial for blocking Metellus' return, the former tribune Publius Furius was
+    torn to pieces by the people in the assembly.
+  from: { earliest: 99 BCE, latest: 98 BCE }
+  after: [saturninus-and-glaucia-killed]
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [c-canuleius-tr]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: BC 1.33
+          quote: >-
+            Furius was called to account for his obstinacy by the new tribune, Gaius
+            Canuleius
+          supports: [people, role]
+    - people: [p-furius-tr-100]
+      polity: rome
+      role: victim
+      sources:
+        - source: appian
+          locator: BC 1.33
+          quote: >-
+            Furius was called to account … The people did not wait for the argument,
+            but tore Furius in pieces.
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: BC 1.33
+      quote: >-
+        When the party of Saturninus was destroyed … The following year Furius was
+        called to account
+      supports: [from]
+    - source: cassius-dio
+      locator: '28.95.3'
+      quote: >-
+        Publius Furius , under indictment for the acts he had performed while
+        tribune, was slain by the Romans in the very assembly.
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Broughton (MRR II, 98) notes that some scholars hold the sources confused and that
+    there was only one prosecution, by the tribune Appuleius Decianus.
+
+- id: senate-forbids-human-sacrifice
+  kind: decree
+  names:
+    - { text: Senate forbids human sacrifice, lang: en, preferred: true }
+  summary: >-
+    The senate passed a resolution forbidding human sacrifice.
+  from: 97 BCE
+  parties:
+    - polity: rome
+      role: agent
+      sources:
+        - source: pliny-nh
+          locator: '30.12'
+          quote: >-
+            there was passed a resolution of the Senate forbidding human sacrifice
+          supports: [polity, role]
+  prominence: 4
+  sources:
+    - source: pliny-nh
+      locator: '30.12'
+      quote: >-
+        It was not until the 657th year of the City … in the consulship of Gnaeus
+        Cornelius Lentulus and Publius Licinius Crassus there was passed a resolution
+        of the Senate forbidding human sacrifice
+      supports: [from]
+    - source: broughton-mrr
+      locator: 'vol. II, 97 B.C.'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Under these Consuls a decree of the Senate forbade human sacrifice
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: lex-licinia-mucia
+  kind: law
+  names:
+    - { text: Law of Crassus and Scaevola on the Italians, lang: en, preferred: true }
+  summary: >-
+    The consuls Crassus and Scaevola sent Italians who were passing as Roman citizens
+    back to their own states. It embittered the leading Italians.
+  from: 95 BCE
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [l-licinius-crassus, q-scaevola-pontifex]
+      polity: rome
+      role: proposer
+      sources:
+        - source: asconius
+          locator: 'Corn. 67–68 C'
+          url: https://www.attalus.org/latin/asconius3.html
+          quote: >-
+            L. Licinium Crassum oratorem et Q. Mucium Scaevolam pont. max. eundemque
+            et oratorem et iuris consultum significat. Hi enim legem eam de qua
+            loquitur de redigendis in suas civitates sociis in consulatu tulerunt.
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 95 B.C., consuls'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        They carried a law to send Italians resident at Rome back to their own towns,
+        and set up a quaestio to enforce it
+      supports: [from, where]
+    - source: asconius
+      locator: 'Corn. 67–68 C'
+      url: https://www.attalus.org/latin/asconius3.html
+      quote: >-
+        ea vel maxima causa belli Italici quod post triennium exortum est fuerit
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Asconius calls it perhaps the chief cause of the Italian war that broke out three
+    years later. Broughton speaks of Italians resident at Rome; Asconius of Italians
+    passing as citizens.
+
+- id: trial-of-norbanus
+  kind: decree
+  names:
+    - { text: Trial of Norbanus, lang: en, preferred: true }
+  summary: >-
+    Gaius Norbanus was tried for treason over the riots in which he had prosecuted
+    Caepio. Marcus Antonius defended him and he was acquitted.
+  from: 94 BCE
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [p-sulpicius-rufus]
+      polity: rome
+      role: agent
+      outcome: lost
+      sources:
+        - source: cicero-de-oratore
+          locator: '2.197'
+          url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
+          quote: >-
+            qui in accusando sodali meo tantum incendium non oratione solum, sed etiam
+            multo magis vi et dolore et ardore animi concitaras
+          supports: [role]
+        - source: cicero-de-oratore
+          locator: '2.197'
+          url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
+          quote: >-
+            hoc vos doceo, Sulpici
+          supports: [people]
+        - source: broughton-mrr
+          locator: 'vol. I, 103 B.C., tribunes of the plebs'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            defended by the orator M. Antonius and acquitted
+          supports: [outcome]
+    - people: [m-antonius-orator]
+      polity: rome
+      role: agent
+      outcome: won
+      sources:
+        - source: broughton-mrr
+          locator: 'vol. I, 103 B.C., tribunes of the plebs'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            defended by the orator M. Antonius and acquitted
+          supports: [people, role, outcome]
+    - people: [c-norbanus]
+      polity: rome
+      role: recipient
+      outcome: won
+      sources:
+        - source: broughton-mrr
+          locator: 'vol. I, 103 B.C., tribunes of the plebs'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            Norbanus was prosecuted in 94 for his part in these proceedings upon a
+            charge of minuta maiestas under the Appuleian law, but was defended by the
+            orator M. Antonius and acquitted
+          supports: [people, role, outcome]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 103 B.C., tribunes of the plebs'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Norbanus was prosecuted in 94
+      supports: [from]
+    - source: cicero-de-oratore
+      locator: '2.197'
+      url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
+      quote: >-
+        Erant optimi cives iudices, bonorum virorum plenum forum
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    The year 94 is Broughton's argument; others put the trial in 95 or so. His own
+    footnote says an earlier view dated Norbanus' tribunate, and the riots, later.
+
+- id: trial-of-rutilius-rufus
+  kind: decree
+  names:
+    - { text: Trial and exile of Rutilius Rufus, lang: en, preferred: true }
+  summary: >-
+    Rutilius Rufus, who had curbed the tax farmers in Asia, was convicted of
+    extortion by an equestrian court and went to live in Asia.
+  from: 92 BCE
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [p-rutilius-rufus]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '28.97.1'
+          quote: >-
+            Rutilius , an upright man, they most unjustly condemned; for he was brought
+            into court by a preconcerted plan of the knights on the charge of having
+            received bribes while serving in Asia as lieutenant under Quintus Mucius ,
+            and was fined by them.
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 98 B.C., note 2'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        the interval between the acts of Scaevola's Legate, Rutilius Rufus, and his
+        prosecution in 92
+      supports: [from]
+    - source: livy-per
+      locator: '70'
+      quote: >-
+        Publius Rutilius , a man of supreme innocence, was hated by the equestrian
+        order, which controlled the law courts and sent him into exile because of
+        extortion.
+      supports: []
+    - source: velleius
+      locator: '2.13.2'
+      quote: >-
+        had brought to trial on a charge of extortion and had condemned, to the great
+        sorrow of all the citizens, Publius Rutilius
+      supports: []
+    - source: cassius-dio
+      locator: '28.97.3'
+      quote: >-
+        Rutilius , indignant at the conduct of affairs in the city … withdrew,
+        though under no compulsion, and actually went back to Asia
+      supports: [where]
+    - source: diodorus
+      locator: '37.5.1'
+      quote: >-
+        when he was sent as proconsul to Asia , he chose Quintus Rutilius , the
+        worthiest of his friends, to be his legate
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Rome is taken from the court. The year of Scaevola's and Rutilius' government of
+    Asia is disputed: Balsdon puts it after Scaevola's praetorship, about 97, and Magie
+    after his consulship, 94 (both as reported by Broughton). Dio says Rutilius went
+    of his own accord, Livy's summary that he was sent into exile.
+
+- id: latin-rhetors-closed
+  kind: decree
+  names:
+    - { text: Censors close the Latin schools of rhetoric, lang: en, preferred: true }
+  summary: >-
+    The censors Crassus and Domitius issued an edict against the new teachers of
+    public speaking in Latin.
+  from: 92 BCE
+  parties:
+    - people: [l-licinius-crassus]
+      polity: rome
+      role: agent
+      sources:
+        - source: cicero-de-oratore
+          locator: '3.93'
+          url: https://www.thelatinlibrary.com/cicero/oratore3.shtml
+          quote: >-
+            quos ego censor edicto meo sustuleram
+          supports: [role]
+        - source: cicero-de-oratore
+          locator: '3.91'
+          url: https://www.thelatinlibrary.com/cicero/oratore3.shtml
+          quote: >-
+            Tum Crassus
+          supports: [people]
+    - people: [cn-domitius-cos-96]
+      polity: rome
+      role: agent
+      sources:
+        - source: broughton-mrr
+          locator: 'vol. II, 92 B.C., censors'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            Domitius attacking his colleague's love of luxury
+          supports: [people]
+        - source: broughton-mrr
+          locator: 'vol. II, 92 B.C., censors'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            The Censors issued an edict against the Latin rhetors
+          supports: [role]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 92 B.C., censors'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        The Censors issued an edict against the Latin rhetors
+      supports: [from]
+    - source: cicero-de-oratore
+      locator: '3.93'
+      url: https://www.thelatinlibrary.com/cicero/oratore3.shtml
+      quote: >-
+        etiam Latini, si dis placet, hoc biennio magistri dicendi exstiterunt; quos ego
+        censor edicto meo sustuleram
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Crassus is the speaker in Cicero's dialogue, and says the schools had appeared
+    within two years and taught only impudence.
+
+- id: laws-of-drusus
+  kind: law
+  names:
+    - { text: Laws of Livius Drusus, lang: en, preferred: true }
+  summary: >-
+    The tribune Drusus passed laws on land, grain and the courts, and raised the
+    allies' hopes of Roman citizenship.
+  from: 91 BCE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [m-livius-drusus-tr-91]
+      polity: rome
+      role: proposer
+      sources:
+        - source: livy-per
+          locator: '71'
+          quote: >-
+            with their help, he carried by force laws on the distribution of land and
+            grain, and also carried a law on jurisdiction
+          supports: [role]
+        - source: appian
+          locator: BC 1.35
+          quote: >-
+            After them the tribune Livius Drusus
+          supports: [people]
+    - people: [l-marcius-philippus]
+      polity: rome
+      role: agent
+      sources:
+        - source: florus
+          locator: '2.5'
+          quote: >-
+            Philippus the consul, nevertheless, ventured to oppose the bills
+          supports: [people, role]
+    - polity: italici
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '71'
+          quote: >-
+            appealed to the allies and Italian nations and made them hope for the Roman
+            citizenship
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '70'
+      quote: >-
+        It was supported by tribune Marcus Livius Drusus , who, to obtain more power,
+        stirred up the people with the dangerous hope of a largesse.
+      supports: []
+    - source: asconius
+      locator: 'Corn. 68–69 C'
+      url: https://www.attalus.org/latin/asconius3.html
+      quote: >-
+        ut L. Marcio Sex. Iulio coss. de legibus Liviis
+      supports: [from]
+    - source: appian
+      locator: BC 1.35
+      quote: >-
+        promised the Italians , at their urgent request, that he would bring forward a
+        new law to give them citizenship
+      supports: []
+    - source: florus
+      locator: '2.5'
+      quote: >-
+        Thus the bills were brought forward and passed by violence.
+      supports: [where]
+    - source: diodorus
+      locator: '37.11.1'
+      quote: >-
+        If, by the law of Drusus , I become a citizen, I will regard Rome as my my
+        homeland, and Drusus as my greatest benefactor.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Diodorus' excerpt gives the words of an oath by which the Italians bound
+    themselves to Drusus. Accounts differ on the courts: Velleius (2.13.2) says he
+    meant to give them back to the senate, Appian (BC 1.35) that he would add 300
+    equestrians to the senate and draw the juries from all, Livy's summary that juries
+    would be half senators and half equestrians. Appian says nothing of a citizenship
+    law being passed; none was. Rome is taken from the forum and the consul's
+    opposition.
+
+- id: drusus-laws-annulled
+  kind: decree
+  names:
+    - { text: Senate annuls the laws of Drusus, lang: en, preferred: true }
+  summary: >-
+    On the consul Philippus' motion the senate struck down all of Drusus' laws as
+    passed against the auspices.
+  from: 91 BCE
+  after: [laws-of-drusus]
+  parties:
+    - people: [l-marcius-philippus]
+      polity: rome
+      role: proposer
+      outcome: won
+      sources:
+        - source: asconius
+          locator: 'Corn. 68–69 C'
+          url: https://www.attalus.org/latin/asconius3.html
+          quote: >-
+            Itaque Philippus cos. qui ei inimicus erat obtinuit a senatu ut leges eius
+            omnes uno S.C. tollerentur.
+          supports: [people, role, outcome]
+    - people: [m-livius-drusus-tr-91]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: asconius
+          locator: 'Corn. 68–69 C'
+          url: https://www.attalus.org/latin/asconius3.html
+          quote: >-
+            Puto vos reminisci has esse leges Livias quas illis consulibus M. Livius
+            Drusus tribunus plebis tulerit … obtinuit a senatu ut leges eius omnes uno
+            S.C. tollerentur. Decretum est enim contra auspicia esse latas neque eis
+            teneri populum.
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: asconius
+      locator: 'Corn. 68–69 C'
+      url: https://www.attalus.org/latin/asconius3.html
+      quote: >-
+        ut L. Marcio Sex. Iulio coss. de legibus Liviis. Puto vos reminisci has esse
+        leges Livias quas illis consulibus
+      supports: [from]
+    - source: broughton-mrr
+      locator: 'vol. II, 91 B.C., consuls'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Though at first a supporter of Livius Drusus, Philippus turned against him
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: murder-of-drusus
+  kind: death
+  names:
+    - { text: Murder of Livius Drusus, lang: en, preferred: true }
+  summary: >-
+    Drusus was stabbed at his own house by an assassin who was never named, and died.
+  from: 91 BCE
+  after: [laws-of-drusus]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [m-livius-drusus-tr-91]
+      polity: rome
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.14.1'
+          quote: >-
+            returning from the forum … he was stabbed in the area before his house and
+            died in a few hours, the assassin leaving the weapon in his side
+          supports: [role]
+        - source: livy-per
+          locator: '71'
+          quote: >-
+            Livius Drusus became hated even in the Senate … and he was assassinated by
+            an unknown person in his own house
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: eutropius
+      locator: '5.3'
+      quote: >-
+        In the consulship of Sextus Julius Caesar and Lucius Marcius Philippus … the
+        Piceni , Marsi , and Peligni , excited a most dangerous war in Italy
+      supports: []
+    - source: appian
+      locator: BC 1.38
+      quote: >-
+        When the Italians learned of the killing of Drusus … they decided to revolt
+      supports: []
+    - source: broughton-mrr
+      locator: 'vol. II, 91 B.C., tribunes of the plebs'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Eleoted Tribune of the Plebs? for 91
+      supports: [from]
+    - source: velleius
+      locator: '2.14.1'
+      quote: >-
+        returning from the forum … he was stabbed in the area before his house
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Appian (BC 1.36) says the wound was in the hip, from a shoemaker's knife.
+
+- id: varian-court
+  kind: law
+  names:
+    - { text: Varian law on treason, lang: en, preferred: true }
+  summary: >-
+    The tribune Varius forced through a court to try those who had encouraged the
+    allies' revolt, and leading senators were driven into exile.
+  from: { earliest: 91 BCE, latest: 90 BCE }
+  after: [murder-of-drusus]
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [q-varius]
+      polity: rome
+      role: proposer
+      outcome: won
+      sources:
+        - source: appian
+          locator: BC 1.37
+          quote: >-
+            persuaded the tribune Quintus Varius to bring forward a law to prosecute
+            those who should, either openly or secretly, aid the Italians
+          supports: [people, role]
+        - source: appian
+          locator: BC 1.37
+          quote: >-
+            the knights surrounded them with drawn daggers and enacted the measure
+          supports: [outcome]
+    - people: [c-cotta-cos-75]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: appian
+          locator: BC 1.37
+          quote: >-
+            After him Cotta went before the court … He, too, departed from the city
+            before the vote of the judges was taken.
+          supports: [role, outcome]
+        - source: broughton-mrr
+          locator: 'vol. II, 90 B.C., tribunes of the plebs'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            C. Cotta went into exile
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 90 B.C., tribunes of the plebs'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        With equestrian aid and against the veto of his colleagues, Varius carried a
+        Lex Varia de Maiestate
+      supports: [from]
+    - source: appian
+      locator: BC 1.37
+      quote: >-
+        Thus was Drusus also slain while serving as tribune. The knights … persuaded
+        the tribune Quintus Varius
+      supports: [from]
+    - source: appian
+      locator: BC 1.37
+      quote: >-
+        whereupon accusers at once brought actions against the most illustrious of the
+        senators
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian names Bestia, Cotta and Mummius among those who went into exile. Broughton
+    puts Varius among the tribunes of 90, whose year of office began in December 91.
+
+- id: lex-julia-on-citizenship
+  kind: law
+  names:
+    - { text: Julian law on citizenship, lang: en, preferred: true }
+  summary: >-
+    The consul Lucius Caesar carried a law offering Roman citizenship to the Latins
+    and the allies who had stayed loyal.
+  from: 90 BCE
+  partOf: [social-war]
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [l-caesar-cos-90]
+      polity: rome
+      role: proposer
+      sources:
+        - source: broughton-mrr
+          locator: 'vol. II, 90 B.C., consuls'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            L. Ivurus L. f. Sex. n. CaEsaR Pat. (142) Pr. 95? … In Rome he carried
+            his law to give citizenship to all Latins and
+          supports: [people, role]
+    - polity: italici
+      role: recipient
+      sources:
+        - source: cicero-balb
+          locator: '21'
+          quote: >-
+            the Julian law itself, by which the rights of citizenship were given to the
+            allies and to the Latins
+          supports: [role]
+        - source: velleius
+          locator: '2.16.4'
+          quote: >-
+            admitting to the citizenship those who had not taken arms or had not been
+            slow to lay them down again
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 90 B.C., consuls'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        In Rome he carried his law to give citizenship to all Latins and
+      supports: [from, where]
+    - source: cicero-balb
+      locator: '21'
+      quote: >-
+        by the Julian law itself, by which the rights of citizenship were given to the
+        allies and to the Latins , it was decreed that those people who did not ratify
+        the law should not have the freedom of the city
+      supports: []
+    - source: appian
+      locator: BC 1.49
+      quote: >-
+        The Senate also voted that those Italians who had adhered to their alliance
+        should be admitted to citizenship
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Appian tells it as a vote of the senate and says the new citizens were put in ten
+    new tribes that voted last; Velleius (2.20.2) says eight tribes. Each community had
+    to accept the law (Cicero).
+
+- id: lex-plautia-papiria
+  kind: law
+  names:
+    - { text: Plautian-Papirian law, lang: en, preferred: true }
+  summary: >-
+    The tribunes Silvanus and Carbo carried a law giving citizenship to members of
+    allied states living in Italy who reported to a praetor within sixty days.
+  from: 89 BCE
+  partOf: [social-war]
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [m-plautius-silvanus]
+      polity: rome
+      role: proposer
+      sources:
+        - source: cicero-arch
+          locator: '7'
+          quote: >-
+            in accordance with the provisions of the law of Silvanus and Carbo
+          supports: [role]
+        - source: broughton-mrr
+          locator: 'vol. II, 89 B.C., tribunes of the plebs'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            M. PLAUTIUS SrLvANUS? (29) Along with his colleague Papirius Carbo, he
+            carried a law to grant citizenship
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 89 B.C., tribunes of the plebs'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Along with his colleague Papirius Carbo, he carried a law to grant citizenship
+        to all citizens of allied states who were resident in Italy
+      supports: [from, where]
+    - source: cicero-arch
+      locator: '7'
+      quote: >-
+        If any men had been enrolled as citizens of the confederate cities, and if, at
+        the time that the law was passed, they had a residence in Italy , and if
+        within sixty days they had made a return or themselves to the praetor.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The tribune Carbo is C. Papirius Carbo Arvina, for whom no person is recorded here.
+    Rome is taken from the law being a tribunes' law.
+
+- id: lex-pompeia-transpadanes
+  kind: law
+  names:
+    - { text: Pompeian law on the land beyond the Po, lang: en, preferred: true }
+  summary: >-
+    A law of the consul Pompeius Strabo gave the towns north of the Po Latin rights,
+    by which their magistrates could become Roman citizens.
+  from: 89 BCE
+  partOf: [social-war]
+  parties:
+    - people: [pompeius-strabo]
+      polity: rome
+      role: proposer
+      sources:
+        - source: asconius-pis
+          locator: '3 C'
+          quote: >-
+            Cn. Pompeius Strabo, pater Cn. Pompei Magni, Transpadanas colonias
+            deduxerit. Pompeius enim non novis colonis eas constituit sed veteribus
+            incolis manentibus ius dedit Latii
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 89 B.C., consuls'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        A Lex Pompeia confirmed the citizenship of the Cispadane towns in Gaul, the
+        Latin right of the Transpadane ones, and attached native tribes to some of
+        these towns
+      supports: [from]
+    - source: asconius-pis
+      locator: '3 C'
+      quote: >-
+        ut possent habere ius quod ceterae Latinae coloniae, id est ut petendo
+        magistratus civitatem Romanam adipiscerentur
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    North of the Po the grant was Latin rights, not full citizenship. Broughton adds
+    that the law confirmed citizenship south of the Po; Asconius speaks only of the
+    colonies beyond it.
+
+- id: murder-of-asellio
+  kind: death
+  names:
+    - { text: Killing of the praetor Asellio, lang: en, preferred: true }
+  summary: >-
+    Moneylenders killed the praetor Asellio as he sacrificed in the Forum, because he
+    let debtors invoke an old law against interest.
+  from: 89 BCE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [a-sempronius-asellio]
+      polity: rome
+      role: victim
+      sources:
+        - source: appian
+          locator: BC 1.54
+          quote: >-
+            The lenders, exasperated that the old law should be revived, killed the
+            praetor
+          supports: [role]
+        - source: livy-per
+          locator: '74'
+          quote: >-
+            praetor Aulus Sempronius Asellio , who was deciding cases in favor of the
+            debtors, was killed in the Forum by usurers
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '74'
+      quote: >-
+        Consul Gnaeus Pompeius defeated the Marsians in an open battle. Because the
+        citizenry was oppressed by debts, praetor Aulus Sempronius Asellio … was
+        killed in the Forum
+      supports: [from, where]
+    - source: appian
+      locator: BC 1.54
+      quote: >-
+        slain at the second hour of the day, in the midst of the forum
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Livy's summary dates it by the consulship of Gnaeus Pompeius, 89; the "[88 BCE]"
+    before the sentence on the ToposText page is the site's. Appian (BC 1.54) says
+    nobody was brought to justice.
+
+- id: didius-war-in-celtiberia
+  kind: war
+  names:
+    - { text: War of Didius in Celtiberia, lang: en, preferred: true }
+  summary: >-
+    Titus Didius fought the Celtiberians in Spain, moved Termes down to the plain
+    without walls, and took Colenda after nine months, selling its people.
+  from: 97 BCE
+  to: 93 BCE
+  parties:
+    - people: [t-didius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Hisp. 99
+          quote: >-
+            When the Cimbri were driven out Titus Didius was sent to Spain, and he slew
+            about 20,000 of the Arevaci .
+          supports: [people, polity, role, outcome]
+    - polity: celtiberi
+      role: defender
+      outcome: lost
+      sources:
+        - source: fasti-triumphales
+          locator: 93 BCE
+          url: https://www.attalus.org/translate/fasti.html
+          quote: >-
+            from Spain over the Celtiberi
+          supports: [polity, outcome]
+        - source: livy-per
+          locator: '70'
+          quote: >-
+            Proconsul Titus Didius successfully fought against the Celtiberians .
+          supports: [polity, role, outcome]
+    - people: [q-sertorius]
+      polity: rome
+      role: commander
+      sources:
+        - source: broughton-mrr
+          locator: 'vol. II, 97 B.C., tribunes of the soldiers'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            Served under Didius in Nearer Spain
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 95 B.C., promagistrates'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Proconsul in Nearer Spain (see 98, Consuls, and 97-93, Promagis- trates)
+      supports: [from, to]
+    - source: appian
+      locator: Hisp. 99
+      quote: >-
+        He also removed Termesum, a large city always insubordinate to the Romans ,
+        from a place of security into the plain, and ordered the inhabitants to live
+        without walls. … He also besieged the city of Colenda and captured it nine
+        months after he had invested it, and sold the inhabitants with their wives and
+        children.
+      supports: []
+    - source: livy-per
+      locator: '70'
+      quote: >-
+        Proconsul Titus Didius successfully fought against the Celtiberians .
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The years are Broughton's. Obsequens reports Spaniards beaten in several battles
+    in 98, and Celtiberians subdued in 97. The numbers are Appian's. No place record
+    exists for Termes or Colenda.
+
+- id: didius-massacre-of-settlers
+  kind: death
+  names:
+    - { text: Massacre of a Celtiberian town by Didius, lang: en, preferred: true }
+  summary: >-
+    Didius lured the people of a town near Colenda into a camp by promising them land,
+    then surrounded them and killed them all, women and children included.
+  from: { earliest: 97 BCE, latest: 93 BCE }
+  partOf: [didius-war-in-celtiberia]
+  parties:
+    - people: [t-didius]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: Hisp. 100
+          quote: >-
+            Didius , with the concurrence of the ten legates who were still present,
+            resolved to destroy them. … Didius surrounded them with his army and killed
+            them all
+          supports: [people, role]
+    - polity: celtiberi
+      role: victim
+      sources:
+        - source: appian
+          locator: Hisp. 100
+          quote: >-
+            There was another city near Colenda inhabited by mixed tribes of
+            Celtiberians
+          supports: [polity]
+        - source: appian
+          locator: Hisp. 100
+          quote: >-
+            told them to communicate it to their people, and to come with their wives
+            and children … Didius surrounded them with his army and killed them all
+          supports: [role]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: Hisp. 99
+      quote: >-
+        When the Cimbri were driven out Titus Didius was sent to Spain
+      supports: []
+    - source: broughton-mrr
+      locator: 'vol. II, 95 B.C., promagistrates'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Proconsul in Nearer Spain (see 98, Consuls, and 97-93, Promagis- trates)
+      supports: [from]
+    - source: appian
+      locator: Hisp. 100
+      quote: >-
+        and for this he was honored with a triumph
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Only Appian tells it. He says these were Celtiberians whom Marcus Marius had
+    settled there five years before, with the senate's approval, and who were living
+    by robbery out of poverty. The town is not named.
+
+- id: triumph-of-didius-93
+  kind: triumph
+  names:
+    - { text: Triumph of Didius over the Celtiberians, lang: en, preferred: true }
+  summary: >-
+    Titus Didius held a triumph at Rome for his war on the Celtiberians.
+  from: { year: 93 BCE, month: 6, day: 10, calendar: roman-republican }
+  after: [didius-war-in-celtiberia]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [t-didius]
+      polity: rome
+      role: agent
+      sources:
+        - source: fasti-triumphales
+          locator: 93 BCE
+          url: https://www.attalus.org/translate/fasti.html
+          quote: >-
+            T. Didius T.f. Ser.n. {II}, proconsul, from Spain over the Celtiberi, 4
+            id.Jun.
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: fasti-triumphales
+      locator: 93 BCE
+      url: https://www.attalus.org/translate/fasti.html
+      quote: >-
+        T. Didius T.f. Ser.n. {II}, proconsul, from Spain over the Celtiberi, 4 id.Jun.
+      supports: [from, where]
+  confidence: certain
+  review: draft
+  note: >-
+    4 id. Jun. is 10 June in the calendar before 45. A triumph was held at Rome.
+
+- id: crassus-war-on-the-lusitanians
+  kind: war
+  names:
+    - { text: War of Publius Crassus in Further Spain, lang: en, preferred: true }
+  summary: >-
+    Publius Crassus, consul in 97, governed Further Spain and fought the Lusitanians.
+  from: 96 BCE
+  to: 93 BCE
+  parties:
+    - people: [p-crassus-cos-97]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: broughton-mrr
+          locator: 'vol. II, 93 B.C., promagistrates'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            P. Lictntus Crassus (61) Cos. 97 Proconsul in Farther Spain, whence he
+            returned to celebrate a triumph de Lusitaneis
+          supports: [people, role, outcome]
+    - polity: lusitani
+      role: defender
+      outcome: lost
+      sources:
+        - source: fasti-triumphales
+          locator: 93 BCE
+          url: https://www.attalus.org/translate/fasti.html
+          quote: >-
+            P. Licinius M.f. P.n. Crassus, proconsul, over the Lusitani
+          supports: [polity, outcome]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 96 B.C., promagistrates'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Proconsul in Farther Spain (Act. Tr. for 93
+      supports: [from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The years are Broughton's, from the province after his consulship to his triumph.
+    No ancient account of the fighting was read.
+
+- id: triumph-of-p-crassus-93
+  kind: triumph
+  names:
+    - { text: Triumph of Publius Crassus over the Lusitanians, lang: en, preferred: true }
+  summary: >-
+    Publius Crassus held a triumph at Rome over the Lusitanians.
+  from: { year: 93 BCE, month: 6, day: 12, calendar: roman-republican }
+  after: [crassus-war-on-the-lusitanians]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [p-crassus-cos-97]
+      polity: rome
+      role: agent
+      sources:
+        - source: fasti-triumphales
+          locator: 93 BCE
+          url: https://www.attalus.org/translate/fasti.html
+          quote: >-
+            P. Licinius M.f. P.n. Crassus, proconsul, over the Lusitani, pr. id.Jun.
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: fasti-triumphales
+      locator: 93 BCE
+      url: https://www.attalus.org/translate/fasti.html
+      quote: >-
+        P. Licinius M.f. P.n. Crassus, proconsul, over the Lusitani, pr. id.Jun.
+      supports: [from, where]
+  confidence: certain
+  review: draft
+  note: >-
+    pr. id. Jun. is 12 June in the calendar before 45. A triumph was held at Rome.
+
+- id: flaccus-celtiberian-revolt
+  kind: revolt
+  names:
+    - { text: Celtiberian rising crushed by Flaccus, lang: en, preferred: true }
+  summary: >-
+    The Celtiberians rose again and Gaius Valerius Flaccus killed 20,000 of them. At
+    Belgida the people had burned their own hesitating senate.
+  from: { earliest: 93 BCE, latest: 92 BCE }
+  after: [didius-war-in-celtiberia]
+  parties:
+    - people: [c-valerius-flaccus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: Hisp. 100
+          quote: >-
+            the Celtiberians having revolted again, Flaccus was sent against them and
+            slew 20,000
+          supports: [role, outcome]
+        - source: broughton-mrr
+          locator: 'vol. II, 92 B.C., promagistrates'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            C. VaLERIUS Fuaccus? Pat. (168) Cos. 93 Proconsul in Nearer Spain, where
+            he crushed a revolt of the Cel- tiberi about Belgida
+          supports: [people, polity, role]
+    - polity: celtiberi
+      role: attacker
+      outcome: lost
+      sources:
+        - source: appian
+          locator: Hisp. 100
+          quote: >-
+            the Celtiberians having revolted again, Flaccus was sent against them and
+            slew 20,000
+          supports: [polity, outcome]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. II, 93 B.C., consuls'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Flaccus was sent to Spain to quell a Celtiberian revolt, either during or
+        immediately after his consulship
+      supports: [from]
+    - source: appian
+      locator: Hisp. 100
+      quote: >-
+        The people of the town of Belgida were eager for revolt, and when their senate
+        hesitated they set fire to the senate-house and burned the senators. When
+        Flaccus arrived there he put the authors of this crime to death.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian gives no year. The 20,000 is his figure. Belgida has no place record.
+
+- id: maedi-defeat-sentius
+  kind: battle
+  names:
+    - { text: Thracians defeat Sentius, lang: en, preferred: true }
+  summary: >-
+    Gaius Sentius, governing Macedonia, fought the Thracians without success, and the
+    Maedi ravaged the province.
+  from: 92 BCE
+  parties:
+    - people: [c-sentius]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '70'
+          quote: >-
+            Praetor Gaius Sentius unsuccessfully fought against the Thracians .
+          supports: [people, role, outcome]
+    - polity: maedi
+      role: attacker
+      outcome: won
+      sources:
+        - source: obsequens
+          locator: '53'
+          url: https://www.thelatinlibrary.com/obsequens.html
+          quote: >-
+            Maedorum in Macedonia gens provinciam cruente vastavit.
+          supports: [polity, role]
+        - source: kallet-marx-1995
+          locator: p. 227
+          url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+          quote: >-
+            Sentius was defeated by the Maedi in 92 and forced to yield the province to
+            their ravages.
+          supports: [polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: obsequens
+      locator: '53'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        C. Claudio M. Perpenna coss. … Maedorum in Macedonia gens provinciam cruente
+        vastavit.
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: p. 227
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Sentius was defeated by the Maedi in 92
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Livy's summary speaks of Thracians and Obsequens of the Maedi; Kallet-Marx takes
+    them together. The site is unknown. Diodorus (37.5a) tells of a young pretender to
+    Macedonia about this time whom Sentius was warned of.
+
+- id: salluvian-revolt-90
+  kind: revolt
+  names:
+    - { text: Revolt of the Salluvii, lang: en, preferred: true }
+  summary: >-
+    The Salluvii of southern Gaul rose against Rome and were defeated by the praetor
+    Gaius Caelius.
+  from: 90 BCE
+  parties:
+    - people: [c-caelius-pr-90]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '73'
+          quote: >-
+            In Transalpine Gaul , Gaius Caelius defeated the rebellious Salluvians .
+          supports: [people, role, outcome]
+    - polity: salluvii
+      role: attacker
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '73'
+          quote: >-
+            Gaius Caelius defeated the rebellious Salluvians
+          supports: [polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Lucius Julius Caesar , the consul, lost a battle against the Samnites … In
+        Transalpine Gaul , Gaius Caelius defeated the rebellious Salluvians .
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Broughton marks the praetor's identification with a query. No site is given.
+
+- id: sulla-installs-ariobarzanes
+  kind: march
+  names:
+    - { text: Sulla puts Ariobarzanes on the throne, lang: en, preferred: true }
+  summary: >-
+    Sent from Cilicia with a small force, Sulla drove out Gordius and his Armenian
+    helpers and made Ariobarzanes king of Cappadocia.
+  from: { earliest: 96 BCE, latest: 92 BCE }
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Sulla 5.3
+          quote: >-
+            after slaying many of the Cappadocians themselves, and yet more of the
+            Armenians who came to their aid, he drove out Gordius , and made
+            Ariobarzanes king again
+          supports: [role, outcome]
+        - source: appian
+          locator: Mithr. 57
+          quote: >-
+            Sulla replied … I restored Ariobarzanes to the throne of Cappadocia by
+            decree of the Senate when I was governor in Cilicia
+          supports: [people, role]
+    - people: [gordius]
+      role: defender
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Sulla 5.3
+          quote: >-
+            he drove out Gordius
+          supports: [people, role, outcome]
+    - people: [ariobarzanes-i]
+      polity: cappadocia
+      role: recipient
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '70'
+          quote: >-
+            Ariobarzanes was brought back to the kingdom of Cappadocia by Lucius
+            Cornelius Sulla .
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: kallet-marx-1995
+      locator: p. 360
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        the evidence of the Cappadocian regal coinage points toward the installation of
+        Ariobarzanes ca. 96-95
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 206'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Sulla’s entry into Cappadocia in the summer of 92 b.c.
+      supports: [from]
+    - source: plutarch
+      locator: Sulla 5.3
+      quote: >-
+        After his praetorship, he was sent out to Cappadocia , ostensibly to reinstate
+        Ariobarzanes , but really to check the restless activities of Mithridates
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year is disputed: Kallet-Marx gives 96 or 95, Magie and Debevoise 92. Livy's
+    summary and Appian speak of restoring Ariobarzanes; Kallet-Marx argues this was in
+    fact his first installation. Appian (Mithr. 10) has Mithridates obey the order to
+    give him the kingdom. No place record stands for the fighting.
+
+- id: sulla-meets-orobazus
+  kind: embassy
+  names:
+    - { text: Sulla receives a Parthian envoy, lang: en, preferred: true }
+  summary: >-
+    On the Euphrates Sulla received Orobazus, sent by the Parthian king to seek
+    Rome's friendship: the first meeting of the two powers.
+  from: { earliest: 96 BCE, latest: 92 BCE }
+  after: [sulla-installs-ariobarzanes]
+  parties:
+    - people: [orobazus]
+      polity: parthia
+      role: envoy
+      sources:
+        - source: plutarch
+          locator: Sulla 5.4
+          quote: >-
+            he received a visit from Orobazus , a Parthian , who came as an ambassador
+            from king Arsaces
+          supports: [people, polity, role]
+    - people: [sulla]
+      polity: rome
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '70'
+          quote: >-
+            Envoys of the Parthians , sent by the Arsacid king, came to Sulla to ask
+            for the friendship of the Roman people.
+          supports: [people, polity, role]
+  prominence: 2
+  sources:
+    - source: plutarch
+      locator: Sulla 5.4
+      quote: >-
+        up to this time the two nations had held no intercourse with one another
+      supports: []
+    - source: kallet-marx-1995
+      locator: p. 360
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        the evidence of the Cappadocian regal coinage points toward the installation of
+        Ariobarzanes ca. 96-95
+      supports: [from]
+    - source: debevoise-1938
+      locator: p. 46
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        Rome deemed it time to interfere in 92 B.c. and commissioned Sulla
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The year follows the dispute over Sulla's command, 96-95 or 92. Plutarch says the
+    Parthian king later had Orobazus put to death. Debevoise puts the meeting probably
+    near Melitene; no text places it more closely than the Euphrates.
+
+- id: tigranes-made-king
+  kind: annexation
+  names:
+    - { text: Tigranes returns to rule Armenia, lang: en, preferred: true }
+  summary: >-
+    Tigranes, long a hostage of the Parthians, was sent home to take the throne of
+    Armenia, giving them seventy valleys for it.
+  from: 95 BCE
+  parties:
+    - people: [tigranes-ii]
+      polity: armenia
+      role: recipient
+      outcome: won
+      sources:
+        - source: justin
+          locator: '38.3'
+          quote: >-
+            Tigranes , who had long before been committed as a hostage to the Parthians
+            , but had subsequently been sent back to take possession of his father's
+            throne
+          supports: [people, polity, role, outcome]
+    - polity: parthia
+      role: agent
+      sources:
+        - source: strabo
+          locator: 11.14.15
+          quote: >-
+            at first he was a hostage among the Parthians ; and then through them he
+            obtained the privilege of returning home, they receiving as reward therefore
+            seventy valleys in Armenia
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: magie-1950
+      locator: 'vol. II, p. 1099, n. 16'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        For Tigranes I of Armenia see Geyer in R.E. vi a 970L He began to reign in 95
+        b.c.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Debevoise puts the accession about 94. The seventy valleys are not located.
+
+- id: tigranes-takes-sophene
+  kind: annexation
+  names:
+    - { text: Tigranes takes Sophene, lang: en, preferred: true }
+  summary: >-
+    Tigranes overcame Artanes, king of Sophene, and made himself lord of all Armenia.
+  from: { earliest: 95 BCE, latest: 93 BCE }
+  after: [tigranes-made-king]
+  parties:
+    - people: [tigranes-ii]
+      polity: armenia
+      role: attacker
+      outcome: won
+      sources:
+        - source: strabo
+          locator: 11.14.15
+          quote: >-
+            But he was overcome by Tigranes , who established himself as lord of all.
+          supports: [people, role, outcome]
+        - source: strabo
+          locator: 11.14.15
+          quote: >-
+            Tigranes was a descendant of Artaxias and held what is properly called
+            Armenia
+          supports: [polity]
+    - polity: sophene
+      role: defender
+      outcome: lost
+      sources:
+        - source: strabo
+          locator: 11.14.15
+          quote: >-
+            the Sophenian Artanes , who held the southern parts … But he was overcome
+            by Tigranes
+          supports: [polity, outcome]
+  prominence: 4
+  sources:
+    - source: magie-1950
+      locator: 'vol. I, p. 338'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Having ascended the throne of Armenia in 95 b.c. at the age of about forty-five,
+        he entered almost at once upon an ambitious career of conquest.
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. II, p. 1099, n. 16'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        original terms, formulated before Tigranes’s invasion in 93 b.c.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Strabo gives no year. The range runs from Tigranes' accession to his invasion of
+    Cappadocia, by which Magie has him hold Sophene.
+
+- id: jannaeus-makes-moab-tributary
+  kind: annexation
+  names:
+    - { text: Jannaeus makes Moab and Gilead pay tribute, lang: en, preferred: true }
+  summary: >-
+    Alexander Jannaeus of Judaea overcame the Arabs of Moab and Gilead and made them
+    pay tribute.
+  from: { earliest: 96 BCE, latest: 90 BCE }
+  parties:
+    - people: [alexander-jannaeus]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.374'
+          quote: >-
+            He also overcame the Arabians , such as the Moabites and Gileadites, and
+            made them bring tribute.
+          supports: [role, outcome]
+        - source: josephus-aj
+          locator: '13.372'
+          quote: >-
+            As to Alexander , his own people were seditious against him
+          supports: [people]
+        - source: schurer-1891
+          locator: p. 301
+          url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+          quote: >-
+            He went forth against the Arab tribes which dwelt east of the Jordan, and
+            of these he made the Moabites and Gileadites tributary.
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: schurer-1891
+      locator: p. 298
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        The conquest of Gaza must have taken place in b.c. 96
+      supports: [from]
+    - source: schurer-1890
+      locator: 'p. 351'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        A couple of years later, about B.C. 90, Alexander Jannaus attacked King Obedas
+        I.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Josephus gives no year. It is told after the fall of Gaza (96) and before the war
+    with Obodas, which Schürer puts about 90.
+
+- id: obodas-ambushes-jannaeus
+  kind: battle
+  names:
+    - { text: Obodas ambushes Jannaeus, lang: en, preferred: true }
+  summary: >-
+    The Nabataean king Obodas ambushed Alexander Jannaeus in rough country, and
+    Jannaeus barely escaped alive to Jerusalem.
+  from: { earliest: 94 BCE, latest: 90 BCE }
+  after: [jannaeus-makes-moab-tributary]
+  parties:
+    - people: [obodas-i]
+      polity: nabataea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.375'
+          quote: >-
+            as he had joined battle with Obedas, king of the Arabians , and fell into
+            an ambush
+          supports: [people, role, outcome]
+        - source: schurer-1890
+          locator: 'p. 351'
+          url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+          quote: >-
+            Alexander Jannaus attacked King Obedas I.
+          supports: [people, polity]
+    - people: [alexander-jannaeus]
+      polity: judaea
+      role: defender
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '13.375'
+          quote: >-
+            he was thrown down into a deep valley … and hardly escaped with his life.
+            From thence he fled to Jerusalem
+          supports: [outcome]
+        - source: schurer-1891
+          locator: p. 301
+          url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+          quote: >-
+            Alexander fell into an ambuscade
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: schurer-1890
+      locator: 'p. 351'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        A couple of years later, about B.C. 90, Alexander Jannaus attacked King Obedas
+        I.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Josephus puts the ambush at Gadara, or "Gadurn, a village of Gilead" in this
+    translation, and in the Jewish War (1.90) near Golan; the site is left out. Schürer
+    says about 90, but six years of rising ending about 88, as he also has it, would
+    begin about 94, so the range covers both.
+
+- id: jewish-war-against-jannaeus
+  kind: revolt
+  names:
+    - { text: Jewish rising against Jannaeus, lang: en, preferred: true }
+  summary: >-
+    Jews rose against Alexander Jannaeus and fought him for six years. They called in
+    a Seleucid king, and Jannaeus took savage revenge.
+  from: { earliest: 94 BCE, latest: 90 BCE }
+  to: { earliest: 88 BCE, latest: 86 BCE }
+  after: [obodas-ambushes-jannaeus]
+  parties:
+    - people: [alexander-jannaeus]
+      polity: judaea
+      role: defender
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.376'
+          quote: >-
+            he fought against them for six years, and slew no fewer than fifty thousand
+            of them
+          supports: [role]
+        - source: josephus-aj
+          locator: '13.372'
+          quote: >-
+            As to Alexander , his own people were seditious against him
+          supports: [people]
+        - source: josephus-aj
+          locator: '13.383'
+          quote: >-
+            who being now freed from any further disturbance from them, reigned the
+            rest of his time in the utmost tranquillity
+          supports: [outcome]
+        - source: schurer-1891
+          locator: p. 301
+          url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+          quote: >-
+            Alexander had for six full years to fight against his own people with
+            mercenary troops.
+          supports: [polity]
+    - people: [demetrius-iii]
+      polity: seleucid
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.378'
+          quote: >-
+            they came to a battle, and Demetrius was the conqueror
+          supports: [role, outcome]
+        - source: schurer-1891
+          locator: p. 302
+          url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+          quote: >-
+            they called to their aid Demetrius III. Eucärus, a son of Antiochus Grypos
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: p. 302
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        somewhere about b.c. 88
+      supports: [from, to]
+    - source: josephus-aj
+      locator: '13.372'
+      quote: >-
+        at this he was in a rage, and slew of them about six thousand
+      supports: []
+    - source: josephus-aj
+      locator: '13.380'
+      quote: >-
+        he ordered about eight hundred of them to be crucified; and while they were
+        living, he ordered the throats of their children and wives to be cut before
+        their eyes
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    Josephus gives no year. The six years end after Demetrius III's invasion, which
+    Schürer dates about 88. It began with a crowd pelting Jannaeus with citrons at a
+    festival, after which he had about six thousand killed. Demetrius beat him at
+    Shechem and then withdrew; the numbers are Josephus'.

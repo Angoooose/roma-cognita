@@ -1,0 +1,1571 @@
+# The Social War in the south, 91-88 BCE, and what was left of it after.
+
+- id: scato-defeats-l-caesar
+  kind: battle
+  names:
+    - { text: Scato's defeat of L. Caesar, lang: en, preferred: true }
+  summary: >-
+    The Italian general Vettius Scato beat the consul L. Caesar's army and marched on
+    the Roman colony of Aesernia.
+  from: 90 BCE
+  partOf: [social-war]
+  where:
+    near: aesernia
+    confidence: uncertain
+    note: >-
+      Orosius has Caesar beaten by Aesernia; Appian says only that Scato marched on the
+      town afterwards.
+  parties:
+    - people: [vettius-scato]
+      polity: italici
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.41'
+          quote: >-
+            Vettius Cato defeated Sextus Julius , killed 2000 of his men, and marched against Aesernia
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+    - people: [l-caesar-cos-90]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '73'
+          quote: >-
+            Lucius Julius Caesar , the consul, lost a battle against the Samnites
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Romans were led by the consuls Sextus Julius Caesar and Publius Rutilius Lupus
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Lucius Julius Caesar , the consul, lost a battle
+      supports: [from]
+    - source: orosius
+      locator: '5.18.14'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        L. uero Iulius Caesar postquam apud Aeserniam uictus aufugerat
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian calls the beaten commander Sextus Julius, who was consul in 91; the consul of
+    90 was Lucius, as Livy's summary has him. That the two texts and Orosius speak of one
+    battle is an inference. The number of dead is Appian's.
+
+- id: siege-of-aesernia
+  kind: siege
+  names:
+    - { text: Siege of Aesernia, lang: en, preferred: true }
+  summary: >-
+    The Italians besieged the Roman colony of Aesernia and starved it into surrender.
+    Marcellus fell into the Samnites' hands with it.
+  from: 90 BCE
+  partOf: [social-war]
+  after: [scato-defeats-l-caesar]
+  where:
+    place: aesernia
+    confidence: certain
+  parties:
+    - people: [vettius-scato]
+      polity: italici
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.41'
+          quote: >-
+            marched against Aesernia , which adhered to Rome . L. Scipio and L. Acilius , who were in command here, escaped in the disguise of slaves. The enemy, after a considerable time, reduced it by famine.
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '72'
+          quote: >-
+            The colonies of Aesernia and Alba were besieged by the Italians
+          supports: [polity]
+    - people: [m-marcellus-legate-90, l-scipio-aesernia, l-acilius-aesernia]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '73'
+          quote: >-
+            the colony at Aeserna, together with Marcus Marcellus , fell in the hands of the Samnites
+          supports: [people, outcome]
+        - source: appian
+          locator: 'BC 1.41'
+          quote: >-
+            Aesernia , which adhered to Rome . L. Scipio and L. Acilius , who were in command here, escaped in the disguise of slaves.
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        When consul Publius Rutilius had fought against the Marsians
+      supports: [from]
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        the colony at Aeserna, together with Marcus Marcellus , fell in the hands of the Samnites
+      supports: [from, where]
+    - source: orosius
+      locator: '5.18.16'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        Sylla cum uiginti et quattuor cohortibus Aeserniam missus, ubi artissima obsidione Romani ciues et milites premebantur, maximo bello et plurima caede hostium urbem sociosque seruauit.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Livy's summary and Appian have the town fall. Orosius says Sulla was sent with 24
+    cohorts and saved it, with its Roman citizens and soldiers; he may mean a relief that
+    did not last. That Marcellus commanded in the town is not said in so many words; Appian
+    names L. Scipio and L. Acilius as its commanders.
+
+- id: capture-of-venafrum
+  kind: siege
+  names:
+    - { text: Capture of Venafrum, lang: en, preferred: true }
+  summary: >-
+    The Italian general Marius Egnatius took Venafrum by treachery and killed two Roman
+    cohorts there.
+  from: 90 BCE
+  partOf: [social-war]
+  where:
+    at: [14.046066, 41.484488]
+    confidence: certain
+    note: The town's site as Pleiades gives it (433185).
+  parties:
+    - people: [marius-egnatius]
+      polity: italici
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.41'
+          quote: >-
+            Marius Egnatius captured Venafrum by treachery and slew two Roman cohorts there.
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+    - polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 1.41'
+          quote: >-
+            captured Venafrum by treachery and slew two Roman cohorts there
+          supports: [polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: 'BC 1.41'
+      quote: >-
+        Marius Egnatius captured Venafrum by treachery … for which reason the consul Rutilius deprived Perpenna of his command
+      supports: [from, where]
+  confidence: probable
+  review: draft
+  note: Appian alone tells it.
+
+- id: lamponius-defeats-crassus
+  kind: battle
+  names:
+    - { text: Lamponius' defeat of Crassus, lang: en, preferred: true }
+  summary: >-
+    The Italian general Lamponius beat the Roman legate Crassus, killed some 800 of his
+    men and drove the rest into the town of Grumentum.
+  from: 90 BCE
+  partOf: [social-war]
+  where:
+    at: [15.906914, 40.285193]
+    confidence: probable
+    note: >-
+      Marked at Grumentum (Pleiades 442603), where the beaten army took refuge; the
+      fight itself is not placed.
+  parties:
+    - people: [m-lamponius]
+      polity: italici
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.41'
+          quote: >-
+            Marcus Lamponius destroyed some 800 of the forces under Licinius Crassus and drove the remainder into the town of Grumentum .
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+    - people: [p-crassus-cos-97]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 1.41'
+          quote: >-
+            Marcus Lamponius destroyed some 800 of the forces under Licinius Crassus and drove the remainder into the town of Grumentum .
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Romans were led by the consuls
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: 'BC 1.41'
+      quote: >-
+        for which reason the consul Rutilius deprived Perpenna of his command … Marcus Lamponius destroyed some 800 of the forces under Licinius Crassus and drove the remainder into the town of Grumentum
+      supports: [from, where]
+    - source: florus
+      locator: '2.6'
+      quote: >-
+        Grumentum , Faesulae , Carseoli , Aesernia , Nuceria and Picentia were utterly laid waste by fire and sword
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian alone tells it, and the number is his. Florus lists Grumentum among the towns
+    laid waste in the war, without saying when or by whom.
+
+- id: capture-of-nola-90
+  kind: siege
+  names:
+    - { text: Capture of Nola, lang: en, preferred: true }
+  summary: >-
+    Nola fell to the Italians by treachery. The praetor L. Postumius was executed, and
+    Roman officers who would not change sides were starved to death.
+  from: 90 BCE
+  partOf: [social-war]
+  where:
+    place: nola
+    confidence: certain
+  parties:
+    - people: [c-papius-mutilus]
+      polity: italici
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.42'
+          quote: >-
+            Gaius Papius captured Nola by treachery
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+    - people: [l-postumius-pr-90]
+      polity: rome
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '73'
+          quote: >-
+            The colonia at Nola fell in the hands of the Samnites , together with praetor Lucius Postumus , who was executed by them.
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 1.42'
+          quote: >-
+            the 2000 Roman soldiers in it
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Lucius Julius Caesar , the consul, lost a battle against the Samnites . The colonia at Nola fell in the hands of the Samnites
+      supports: [from, where]
+    - source: appian
+      locator: 'BC 1.42'
+      quote: >-
+        offered to the 2000 Roman soldiers in it the privilege of serving under him if they would change their allegiance. They did so, but as their officers refused the proposal the latter were taken prisoners and starved to death by Papius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Appian gives the treachery and the fate of the officers, Livy's summary the praetor's.
+    Neither says how Postumius was killed. Nola was still held against Rome after the war.
+
+- id: papius-overruns-southern-campania
+  kind: march
+  names:
+    - { text: Papius Mutilus' campaign in Campania, lang: en, preferred: true }
+  summary: >-
+    From Nola the Samnite general Papius took Stabiae and Salernum, ravaged the land of
+    Nuceria and drew the frightened towns round it to his side.
+  from: 90 BCE
+  partOf: [social-war]
+  after: [capture-of-nola-90]
+  where:
+    near: nuceria
+    confidence: probable
+  parties:
+    - people: [c-papius-mutilus]
+      polity: italici
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.42'
+          quote: >-
+            In conjunction with Stabias he captured Minturnae , and Salernum , which was a Roman colony. The prisoners and the slaves from these places were taken into the military service. Then he plundered the entire country around Nuceria . The towns in the vicinity were struck with terror and submitted to him
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: 'BC 1.42'
+      quote: >-
+        Gaius Papius captured Nola by treachery … Then he plundered the entire country around Nuceria
+      supports: [where]
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Lucius Julius Caesar , the consul, lost a battle against the Samnites . The colonia at Nola fell in the hands of the Samnites
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The English of Appian used here reads "In conjunction with Stabias he captured
+    Minturnae, and Salernum", which appears garbled: Stabiae is a town, and Minturnae lies
+    far to the north, so Minturnae is left out. Appian says the towns that submitted gave
+    Papius about 10,000 foot and 1,000 horse.
+
+- id: vidacilius-wins-over-apulia
+  kind: revolt
+  names:
+    - { text: Vidacilius' campaign in Apulia, lang: en, preferred: true }
+  summary: >-
+    Canusium, Venusia and other Apulian towns joined the Italian general Vidacilius. In
+    towns he had to besiege he put the leading Romans to death.
+  from: 90 BCE
+  partOf: [social-war]
+  where:
+    place: canusium
+    confidence: certain
+    note: One of the towns named; the campaign covered much of Apulia.
+  parties:
+    - people: [c-vidacilius]
+      polity: italici
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.42'
+          quote: >-
+            Canusia and Venusia and many other towns in Apulia sided with Judacilius . Some that did not submit he besieged, and he put to death the principal Roman citizens in them, but the common people and the slaves he enrolled in his army.
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: 'BC 1.42'
+      quote: >-
+        Canusia and Venusia and many other towns in Apulia sided with Judacilius
+      supports: [where]
+    - source: appian
+      locator: 'BC 1.42'
+      quote: >-
+        Sextus Caesar , with 10,000 Gallic foot … advanced toward Acerrae … Canusia and Venusia and many other towns in Apulia sided with Judacilius
+      supports: []
+    - source: velleius
+      locator: '2.15.1'
+      quote: >-
+        in the consulship of Lucius Caesar and Publius Rutilius [90 BCE], all Italy took up arms against the Romans
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian, who calls him Judacilius, tells it among the events of the year of Rutilius'
+    consulship, 90; no text dates the Apulian towns' change of side more closely.
+
+- id: siege-of-acerrae
+  kind: siege
+  names:
+    - { text: Siege of Acerrae, lang: en, preferred: true }
+  summary: >-
+    Papius besieged Acerrae and paraded a son of Jugurtha to draw off Caesar's Numidians.
+    Caesar killed thousands of his men in a sally but drew off.
+  from: 90 BCE
+  partOf: [social-war]
+  after: [papius-overruns-southern-campania]
+  where:
+    at: [14.371233, 40.946092]
+    confidence: certain
+    note: The town's site as Pleiades gives it (432621).
+  parties:
+    - people: [c-papius-mutilus]
+      polity: italici
+      role: attacker
+      outcome: indecisive
+      sources:
+        - source: appian
+          locator: 'BC 1.42'
+          quote: >-
+            With these Papius laid siege to Acerrae
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 1.45'
+          quote: >-
+            when their camps were pitched opposite each other neither of them dared to attack the other
+          supports: [outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+    - people: [l-caesar-cos-90]
+      polity: rome
+      role: commander
+      outcome: indecisive
+      sources:
+        - source: appian
+          locator: 'BC 1.42'
+          quote: >-
+            Caesar debouched with his horse through the other gates and slew about 6000 of his men, after which Caesar withdrew from Acerrae
+          supports: [role]
+        - source: appian
+          locator: 'BC 1.45'
+          quote: >-
+            he marched to the relief of Acerrae , which was still besieged by Papius , but when their camps were pitched opposite each other neither of them dared to attack the other
+          supports: [role, outcome]
+        - source: livy-per
+          locator: '73'
+          quote: >-
+            Lucius Julius Caesar , the consul
+          supports: [people, polity]
+    - people: [oxyntas]
+      polity: italici
+      role: agent
+      sources:
+        - source: appian
+          locator: 'BC 1.42'
+          quote: >-
+            Papius took a son of Jugurtha , formerly king of Numidia , named Oxynta, who was under charge of a Roman guard at Venusia , led him out of that place, clothed him in royal purple, and showed him frequently to the Numidians who were in Caesar 's army. Many of them deserted
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: []
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Lucius Julius Caesar , the consul
+      supports: [from]
+    - source: appian
+      locator: 'BC 1.42'
+      quote: >-
+        With these Papius laid siege to Acerrae
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian calls the Roman commander Sextus Caesar; the consul of 90 was Lucius. After the
+    sally he has the siege still going on, and the two armies facing each other (BC 1.45).
+    How it ended is not told. Oxyntas is put with the Italians as the man Papius used;
+    nothing says what he wished.
+
+- id: egnatius-ambushes-l-caesar
+  kind: battle
+  names:
+    - { text: Egnatius' ambush of L. Caesar, lang: en, preferred: true }
+  summary: >-
+    Marius Egnatius fell on Caesar's army in a rocky pass. Most of it was lost, and the
+    sick consul escaped on a litter to Teanum.
+  from: 90 BCE
+  partOf: [social-war]
+  parties:
+    - people: [marius-egnatius]
+      polity: italici
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.45'
+          quote: >-
+            Marius Egnatius suddenly fell upon him and defeated him in it
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+    - people: [l-caesar-cos-90]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 1.45'
+          quote: >-
+            While Sextus Caesar was passing through a rocky defile with 30,000 foot and 5000 horse Marius Egnatius suddenly fell upon him and defeated him in it. He retreated on a litter, as he was sick
+          supports: [role, outcome]
+        - source: livy-per
+          locator: '73'
+          quote: >-
+            Lucius Julius Caesar , the consul
+          supports: [people, polity]
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Lucius Julius Caesar , the consul
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian alone tells it, calling the consul Sextus; the consul of 90 was Lucius. The
+    pass is not named, so it is not placed. Appian sets it after the death of Caepio.
+
+- id: l-caesar-victory-of-90
+  kind: battle
+  names:
+    - { text: L. Caesar's victory over the Samnites, lang: en, preferred: true }
+  summary: >-
+    The consul L. Caesar beat the Samnites with heavy loss to them, and at Rome people
+    laid aside the war dress they had worn since the rising.
+  from: 90 BCE
+  partOf: [social-war]
+  parties:
+    - people: [l-caesar-cos-90]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '73'
+          quote: >-
+            Consul Lucius Julius Caesar fought successfully against the Samnites
+          supports: [people, role, outcome]
+        - source: orosius
+          locator: '5.18.15'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            Romamque nuntios de uictoria misisset
+          supports: [polity]
+    - polity: italici
+      role: commander
+      outcome: lost
+      sources:
+        - source: orosius
+          locator: '5.18.14'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            aduersum Samnitas et Lucanos dimicans multa hostium milia interfecit
+          supports: [role, outcome]
+        - source: livy-per
+          locator: '72'
+          quote: >-
+            The following Italian nations revolted: the Picentes , Vestini , Marsians , Paelignians , Marrucinians , Samnites , and Lucanians
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Consul Lucius Julius Caesar fought successfully against the Samnites . Because of his victory, at Rome , the battle dress was laid aside.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Livy's summary and Orosius (5.18.14-15) tell of the victory and the war dress;
+    Orosius names Lucanians too, and says the army hailed Caesar as imperator. Neither
+    names the place. It may be the fighting at Acerrae, where Appian (BC 1.42) has Caesar
+    kill about 6,000 of Papius' men, but no text says so.
+
+- id: freedmen-guard-the-coast
+  kind: decree
+  names:
+    - { text: Freedmen enlisted to guard the coast, lang: en, preferred: true }
+  summary: >-
+    Short of soldiers, the senate had the coast from Cumae to Rome garrisoned with freed
+    slaves, enrolled in the army for the first time.
+  from: { earliest: 90 BCE, latest: 89 BCE }
+  partOf: [social-war]
+  parties:
+    - polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: 'BC 1.49'
+          quote: >-
+            The Senate, fearing lest they should be surrounded by enemies for want of guards, garrisoned the sea-coast from Cumae to the city with freedmen
+          supports: [polity, role]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: 'BC 1.49'
+      quote: >-
+        garrisoned the sea-coast from Cumae to the city with freedmen, who were then for the first time enrolled in the army on account of the scarcity of soldiers. The Senate also voted that those Italians who had adhered to their alliance should be admitted to citizenship
+      supports: []
+    - source: velleius
+      locator: '2.15.1'
+      quote: >-
+        in the consulship of Lucius Caesar and Publius Rutilius [90 BCE], all Italy took up arms against the Romans
+      supports: [from]
+    - source: appian
+      locator: 'BC 1.50'
+      quote: >-
+        Gnaeus Pompeius , who was now consul
+      supports: [from]
+    - source: livy-per
+      locator: '74'
+      quote: >-
+        For the first time, freedmen were allowed to serve in the army.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian tells it among the events of 90, beside the grant of citizenship to the loyal
+    allies, and before Pompeius' consulship of 89. Livy's summary has the first freedmen
+    soldiers in book 74, with the events of 89.
+
+- id: sulla-destroys-stabiae
+  kind: siege
+  names:
+    - { text: Destruction of Stabiae, lang: en, preferred: true }
+  summary: >-
+    Sulla, fighting as a legate, destroyed the town of Stabiae on the Bay of Naples.
+  from: { year: 89 BCE, month: 4, day: 29, calendar: roman-republican }
+  partOf: [social-war]
+  where:
+    place: stabiae
+    confidence: certain
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: pliny-nh
+          locator: '3.70'
+          quote: >-
+            it was destroyed in the Social War by L. Sulla the legatus
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: pliny-nh
+      locator: '3.70'
+      quote: >-
+        the town of Stabiae , until the consulship of Cneius Pompeius and L. Cato [88 BCE], when, on the day before the calends of May [30th of April], it was destroyed
+      supports: [from, where]
+  confidence: certain
+  review: draft
+  note: >-
+    Pliny gives the day before the Kalends of May in the consulship of Pompeius and Cato,
+    89. April then had 29 days, so it is 29 April; the translator's "30th of April" and
+    "88 BCE" are wrong.
+
+- id: capture-of-herculaneum
+  kind: siege
+  names:
+    - { text: Capture of Herculaneum, lang: en, preferred: true }
+  summary: >-
+    The Roman legate T. Didius took Herculaneum, helped by Minatius Magius and a legion
+    Magius had raised among the Hirpini.
+  from: 89 BCE
+  partOf: [social-war]
+  where:
+    place: herculaneum
+    confidence: certain
+  parties:
+    - people: [t-didius, minatius-magius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.16.2'
+          quote: >-
+            Such fidelity did Minatius display towards the Romans in this war that, with a legion which he himself had enrolled among the Hirpini , he took Herculaneum in conjunction with Titus Didius
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.16.2'
+      quote: >-
+        he took Herculaneum in conjunction with Titus Didius , was associated with Lucius Sulla in the siege of Pompeii
+      supports: [where]
+    - source: ovid-fasti
+      locator: '6.563–568'
+      url: https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php
+      quote: >-
+        As consul you’ll fall to the Marsian enemy on my day.’ … The following year, Didius , killed on the same
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Velleius gives no date. The year rests on Didius, who was killed in 89 (Ovid puts his
+    death the year after the consul Rutilius'), and on Velleius' joining it with Sulla's
+    siege of Pompeii.
+
+- id: death-of-t-didius
+  kind: death
+  names:
+    - { text: Death of T. Didius, lang: en, preferred: true }
+  summary: >-
+    T. Didius, consul nine years before and now a Roman commander against the Italians,
+    was killed.
+  from: { year: 89 BCE, month: 6, day: 11, calendar: roman-republican }
+  partOf: [social-war]
+  parties:
+    - people: [t-didius]
+      polity: rome
+      role: victim
+      sources:
+        - source: ovid-fasti
+          locator: '6.563–568'
+          url: https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php
+          quote: >-
+            The following year, Didius , killed on the same
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            to Sextus Caesar , Publius Lentulus , a brother of Caesar himself, Titus Didius
+          supports: [people, polity]
+  prominence: 4
+  sources:
+    - source: ovid-fasti
+      locator: '6.563–568'
+      url: https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php
+      quote: >-
+        They say she asked you, Rutilius , ‘Where are you rushing? As consul you’ll fall to the Marsian enemy on my day.’ Her words were fulfilled … The following year, Didius , killed on the same Day, doubled the enemy’s strength.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Ovid puts it on the day of the Matralia, III Id. Iun. or 11 June, the year after the
+    consul Rutilius fell on that day. He does not say where or by whom Didius was killed.
+    That he was consul nine years before follows from the list of consuls (98).
+
+- id: siege-of-pompeii
+  kind: siege
+  names:
+    - { text: Sulla's siege of Pompeii, lang: en, preferred: true }
+  summary: >-
+    A Roman army under Sulla laid siege to Pompeii, which had joined the rising.
+  from: 89 BCE
+  partOf: [social-war]
+  where:
+    place: pompeii
+    confidence: certain
+  parties:
+    - people: [sulla, minatius-magius]
+      polity: rome
+      role: attacker
+      sources:
+        - source: velleius
+          locator: '2.16.2'
+          quote: >-
+            Such fidelity did Minatius display towards the Romans … was associated with Lucius Sulla in the siege of Pompeii
+          supports: [people, polity, role]
+    - polity: italici
+      role: defender
+      sources:
+        - source: appian
+          locator: 'BC 1.39'
+          quote: >-
+            the Hirpini , the Pompeiians, the Venusini , the Apulians , the Lucanians , and the Samnites
+          supports: [polity]
+        - source: orosius
+          locator: '5.18.22'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            cum ad obsidendos Pompeios Romanus isset exercitus
+          supports: [role]
+  prominence: 3
+  sources:
+    - source: orosius
+      locator: '5.18.22'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        Anno ab urbe condita DCLXI cum ad obsidendos Pompeios Romanus isset exercitus
+      supports: [from, where]
+    - source: velleius
+      locator: '2.16.2'
+      quote: >-
+        associated with Lucius Sulla in the siege of Pompeii
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    No text read here says how or when the siege ended. Orosius' year of the city 661 is
+    89 in his count, the year after the consuls' of 90.
+
+- id: death-of-a-postumius-albinus
+  kind: death
+  names:
+    - { text: Killing of A. Postumius Albinus by his soldiers, lang: en, preferred: true }
+  summary: >-
+    Roman soldiers who suspected their commander Albinus of treason stoned him to death.
+    Sulla did not punish them.
+  from: 89 BCE
+  partOf: [social-war]
+  where:
+    near: pompeii
+    confidence: uncertain
+    note: Orosius tells it of the army sent against Pompeii.
+  parties:
+    - people: [a-albinus]
+      polity: rome
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '75'
+          quote: >-
+            The deputy Aulus Postumius Albinus , commander of the navy, was killed by his own army because he was suspected of the infamous crime of high treason.
+          supports: [people, role]
+        - source: valerius-maximus
+          locator: '9.8.3'
+          url: https://www.thelatinlibrary.com/valmax9.html
+          quote: >-
+            A. Albinus, nobilitate, moribus, honorum omnium consummatione ciuis eximius, propter falsas et inanes suspiciones in castris ab exercitu lapidibus obrueretur
+          supports: [people, role]
+        - source: orosius
+          locator: '5.18.22'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            Romanus isset exercitus et Postumius Albinus uir consularis, tunc L. Syllae legatus
+          supports: [polity]
+    - people: [sulla]
+      polity: rome
+      role: commander
+      sources:
+        - source: plutarch
+          locator: 'Sulla 6.9'
+          quote: >-
+            when his soldiers with clubs did to death a legate, a man of praetorian dignity, Albinus by name, he passed over without punishment this flagrant crime
+          supports: [people, role]
+        - source: orosius
+          locator: '5.18.22'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            tunc L. Syllae legatus
+          supports: [role]
+  prominence: 4
+  sources:
+    - source: orosius
+      locator: '5.18.22'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        Anno ab urbe condita DCLXI cum ad obsidendos Pompeios Romanus isset exercitus et Postumius Albinus uir consularis, tunc L. Syllae legatus, intolerabili superbia omnium in se militum odia suscitasset, lapidibus occisus est.
+      supports: [from, where]
+  confidence: probable
+  review: draft
+  note: >-
+    Livy's summary gives suspicion of treason as the cause, Valerius Maximus suspicions
+    he calls false, Orosius the soldiers' hatred of his arrogance. Plutarch says clubs,
+    the others stones or nothing. Orosius calls him a former consul and Sulla's legate,
+    Plutarch a man of praetor's rank; he is taken to be the consul of 99.
+
+- id: battle-of-nola-89
+  kind: battle
+  names:
+    - { text: Sulla's defeat of Cluentius at Nola, lang: en, preferred: true }
+  summary: >-
+    Sulla routed the Italian general Cluentius, chased his army to the walls of Nola and
+    killed him and many thousands there.
+  from: 89 BCE
+  partOf: [social-war]
+  where:
+    near: nola
+    confidence: certain
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: eutropius
+          locator: '5.3'
+          quote: >-
+            The Romans fought against them successfully … particularly under Lucius Cornelius Sulla , who, among other signal exploits, so completely routed Cluentius
+          supports: [people, polity, role, outcome]
+    - people: [l-cluentius]
+      polity: italici
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 1.50'
+          quote: >-
+            about 20,000 more outside the walls and among them Cluentius himself, who fell fighting bravely
+          supports: [people, outcome]
+        - source: eutropius
+          locator: '5.3'
+          quote: >-
+            so completely routed Cluentius , one of the enemy's generals
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: appian
+      locator: 'BC 1.50'
+      quote: >-
+        Gnaeus Pompeius , who was now consul … While Sulla was encamped near the Pompeiian mountains Lucius Cluentius pitched his camp
+      supports: [from]
+    - source: appian
+      locator: 'BC 1.50'
+      quote: >-
+        fled, in disorder to Nola . Sulla followed them and killed 3000 in the pursuit
+      supports: [where]
+    - source: pliny-nh
+      locator: '22.6'
+      quote: >-
+        Sulla the Dictator also has written that he too was presented by his army with this crown before Nola , when he was lieutenant-general in the Marsian war
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    The numbers are Appian's. Pliny reports, on Sulla's own word, that the army gave him
+    the grass crown, its highest honour, before Nola, and doubts it: "If Sulla tells the
+    truth". Orosius (5.18.23) has a battle after Albinus' death in which 18,000 Samnites
+    fell and an Italian leader he calls Iuventius was killed, which may be this one.
+
+- id: sulla-takes-aeclanum
+  kind: siege
+  names:
+    - { text: Sulla's capture of Aeclanum, lang: en, preferred: true }
+  summary: >-
+    Sulla set fire to the wooden walls of Aeclanum, plundered the town when it gave in,
+    and received the surrender of the rest of the Hirpini.
+  from: 89 BCE
+  partOf: [social-war]
+  after: [battle-of-nola-89]
+  where:
+    at: [15.010452, 41.054200]
+    confidence: certain
+    note: The town's site as Pleiades gives it (442451).
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.51'
+          quote: >-
+            Then Sulla moved against the Hirpini and attacked the town of Aeculanum
+          supports: [people, role]
+        - source: appian
+          locator: 'BC 1.51'
+          quote: >-
+            in this way the entire population of the Hirpini was brought under subjection
+          supports: [outcome]
+        - source: livy-per
+          locator: '75'
+          quote: >-
+            Deputy Lucius Cornelius Sulla defeated the Samnites
+          supports: [polity]
+    - polity: italici
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 1.39'
+          quote: >-
+            and after them the Picentines , the Frentani , the Hirpini
+          supports: [polity]
+        - source: appian
+          locator: 'BC 1.51'
+          quote: >-
+            They were terrified and surrendered the town.
+          supports: [role, outcome]
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '75'
+      quote: >-
+        consul Lucius Porcius fell while storming one of their camps … Lucius Sulla subdued the Hirpinians
+      supports: [from]
+    - source: appian
+      locator: 'BC 1.51'
+      quote: >-
+        attacked the town of Aeculanum
+      supports: [where]
+    - source: appian
+      locator: 'BC 1.51'
+      quote: >-
+        meanwhile piled fagots around their walls, which were made of wood, and at the expiration of the hour set them on fire … Sulla plundered it
+      supports: []
+    - source: velleius
+      locator: '2.16.2'
+      quote: >-
+        and occupied Compsa
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian tells how the town was taken. Velleius also has his ancestor Minatius Magius
+    occupy Compsa, among the Hirpini.
+
+- id: sulla-takes-bovianum
+  kind: siege
+  names:
+    - { text: Sulla's capture of Bovianum, lang: en, preferred: true }
+  summary: >-
+    Sulla surprised and scattered the Samnite general Mutilus, then stormed Bovianum,
+    where the rebels' common council met.
+  from: 89 BCE
+  partOf: [social-war]
+  after: [sulla-takes-aeclanum]
+  where:
+    place: bovianum
+    confidence: certain
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.51'
+          quote: >-
+            moved against Bovianum , where the common council of the rebels was held … after a severe fight of three hours, took the city
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '75'
+          quote: >-
+            Deputy Lucius Cornelius Sulla defeated the Samnites
+          supports: [polity]
+    - people: [c-papius-mutilus]
+      polity: italici
+      role: defender
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 1.51'
+          quote: >-
+            Mutilus, the Samnite general … Mutilus was wounded and took refuge with a few followers in Aesernia
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '75'
+      quote: >-
+        consul Lucius Porcius fell while storming one of their camps … defeated the Samnites in several battles
+      supports: [from]
+    - source: appian
+      locator: 'BC 1.51'
+      quote: >-
+        moved against Bovianum
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian alone names the town. Mutilus was beaten before the attack on it, on the way
+    into Samnium; he is not said to have been at Bovianum.
+
+- id: cosconius-in-apulia
+  kind: battle
+  names:
+    - { text: Cosconius' campaign in Apulia, lang: en, preferred: true }
+  summary: >-
+    The Roman praetor Cosconius burned Salapia, took Cannae and, after a setback before
+    Canusium, caught Trebatius crossing a river and routed him.
+  from: 89 BCE
+  partOf: [social-war]
+  where:
+    near: canusium
+    confidence: probable
+    note: >-
+      The river between Cannae and Canusium, where the armies met, is not named by
+      Appian; it is taken to be the Aufidus.
+  parties:
+    - people: [c-cosconius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.52'
+          quote: >-
+            Gaius Cosconius , another Roman praetor, advanced against and burned Salapia . He received the surrender of Cannae and laid siege to Canusium … and got the better of him
+          supports: [people, polity, role, outcome]
+    - people: [trebatius]
+      polity: italici
+      role: commander
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 1.52'
+          quote: >-
+            while Trebatius was crossing attacked him and got the better of him, and, while he was flying toward the stream, killed 15,000 of his men
+          supports: [people, role, outcome]
+        - source: diodorus
+          locator: '37.2.8'
+          quote: >-
+            they still continued the war, but were often worsted by Gaius Cosconius , who was sent as general to Iapygia
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '75'
+      quote: >-
+        consul Lucius Porcius fell while storming one of their camps … Cosconius and Lucanus defeated the Samnites
+      supports: [from]
+    - source: appian
+      locator: 'BC 1.52'
+      quote: >-
+        Cosconius was beaten and retreated to Cannae . A river separated the two armies … The remainder took refuge with Trebatius in Canusium
+      supports: [where]
+    - source: appian
+      locator: 'BC 1.52'
+      quote: >-
+        Cosconius overran the territory of Larinum , Venusia , and Asculum , and invaded that of the Poediculi , and within two days received their surrender.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The numbers are Appian's. He says Cosconius went on to overrun the land of Larinum,
+    Venusia and Asculum and to take the surrender of the Poediculi.
+
+- id: death-of-marius-egnatius
+  kind: battle
+  names:
+    - { text: Defeat and death of Marius Egnatius, lang: en, preferred: true }
+  summary: >-
+    Cosconius and Lucanus beat the Samnites and killed Marius Egnatius, one of the
+    foremost Italian generals.
+  from: 89 BCE
+  partOf: [social-war]
+  parties:
+    - people: [c-cosconius, lucanus-legate-89]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '75'
+          quote: >-
+            Cosconius and Lucanus defeated the Samnites in battle, killing Marius Egnatius
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.52'
+          quote: >-
+            Gaius Cosconius , another Roman praetor
+          supports: [polity]
+    - people: [marius-egnatius]
+      polity: italici
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '75'
+          quote: >-
+            killing Marius Egnatius , the most noble leader of their enemies
+          supports: [people, role, outcome]
+        - source: appian
+          locator: 'BC 1.40'
+          quote: >-
+            The Italians had generals for their united forces
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '75'
+      quote: >-
+        consul Lucius Porcius fell while storming one of their camps … killing Marius Egnatius
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Known from Livy's summary alone, which gives no place. Whether it is one of the fights
+    Appian tells of Cosconius in Apulia is not said.
+
+- id: gabinius-in-lucania
+  kind: march
+  names:
+    - { text: Gabinius' campaign in Lucania, lang: en, preferred: true }
+  summary: >-
+    The Roman legate Gabinius took many towns from the Lucanians and was killed attacking
+    a camp.
+  from: 89 BCE
+  partOf: [social-war]
+  parties:
+    - people: [a-gabinius-legate-89]
+      polity: rome
+      role: attacker
+      sources:
+        - source: livy-per
+          locator: '76'
+          quote: >-
+            Deputy Aulus Gabinius had successfully waged war against the Lucanians and had captured many towns, when he was killed during the siege of a camp.
+          supports: [people, role]
+        - source: orosius
+          locator: '5.18.25'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            C. Gabinius legatus in expugnatione hostilium castrorum interfectus est.
+          supports: [role]
+        - source: florus
+          locator: '2.6'
+          quote: >-
+            Attacking the various peoples separately, Cato scattered the Etruscans , Gabinius the Marsians , Carbo the Lucanians
+          supports: [polity]
+    - polity: italici
+      role: defender
+      sources:
+        - source: livy-per
+          locator: '72'
+          quote: >-
+            The following Italian nations revolted … and Lucanians
+          supports: [polity]
+        - source: livy-per
+          locator: '76'
+          quote: >-
+            waged war against the Lucanians
+          supports: [role]
+  prominence: 4
+  sources:
+    - source: orosius
+      locator: '5.18.18'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        Cn. Pompeio L. Porcio Catone consulibus
+      supports: [from]
+    - source: orosius
+      locator: '5.18.25'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        C. Gabinius legatus in expugnatione hostilium castrorum interfectus est.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Florus has Gabinius fight the Marsians and a Carbo the Lucanians, the reverse of what
+    Livy's summary says of Gabinius. Orosius calls him Gaius and names no people.
+
+- id: metellus-takes-venusia
+  kind: siege
+  names:
+    - { text: Metellus' conquest of Apulia, lang: en, preferred: true }
+  summary: >-
+    Metellus beat the Apulians and took Venusia with over three thousand prisoners.
+  from: { earliest: 89 BCE, latest: 88 BCE }
+  partOf: [social-war]
+  after: [cosconius-in-apulia]
+  where:
+    place: venusia
+    confidence: certain
+  parties:
+    - people: [metellus-pius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: 'BC 1.53'
+          quote: >-
+            Caecilius Metellus , his successor in the praetorship, attacked the Apulians and overcame them in battle.
+          supports: [people, role, outcome]
+        - source: diodorus
+          locator: '37.2.10'
+          quote: >-
+            Coming to battle with the Romans … About the same time Metellus captured the important city of Venusia in Apulia
+          supports: [people, polity, outcome]
+    - polity: italici
+      role: defender
+      outcome: lost
+      sources:
+        - source: diodorus
+          locator: '37.2.10'
+          quote: >-
+            Venusia in Apulia , which had in it a great number of soldiers, and carried away over three thousand prisoners
+          supports: [role, outcome]
+        - source: appian
+          locator: 'BC 1.39'
+          quote: >-
+            the Venusini , the Apulians
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: appian
+      locator: 'BC 1.53'
+      quote: >-
+        Caecilius Metellus , his successor in the praetorship
+      supports: [from]
+    - source: velleius
+      locator: '2.17.1'
+      quote: >-
+        the Italian war was now in large measure ended … This was the year in which Quintus Pompeius and Lucius Cornelius Sulla entered upon the consulship
+      supports: [from]
+    - source: diodorus
+      locator: '37.2.10'
+      quote: >-
+        Metellus captured the important city of Venusia in Apulia
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Appian has Metellus follow Cosconius as praetor, without giving the year, and says
+    Poppaedius died fighting him; others name other victors.
+
+- id: silo-takes-bovianum
+  kind: siege
+  names:
+    - { text: Silo's recapture of Bovianum, lang: en, preferred: true }
+  summary: >-
+    The Italian leader Poppaedius Silo took Bovianum and rode into it as in a triumph.
+  from: 88 BCE
+  partOf: [social-war]
+  after: [sulla-takes-bovianum]
+  where:
+    place: bovianum
+    confidence: certain
+  parties:
+    - people: [q-poppaedius-silo]
+      polity: italici
+      role: attacker
+      outcome: won
+      sources:
+        - source: obsequens
+          locator: '56'
+          url: https://www.thelatinlibrary.com/obsequens.html
+          quote: >-
+            Poppedius Silo in oppido Bovianum, quod ceperat, triumphans invectus
+          supports: [people, role, outcome]
+        - source: diodorus
+          locator: '37.2.9'
+          quote: >-
+            of whom they made Quintus Pompaedius the chief
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: obsequens
+      locator: '56'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        L. Sylla Q. Pompeio coss.
+      supports: [from]
+    - source: obsequens
+      locator: '56'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        in oppido Bovianum, quod ceperat
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Obsequens alone tells it, under the consuls of 88, as a bad omen for Silo. He does not
+    call it a recapture; Sulla had taken the town the year before (Appian, BC 1.51).
+
+- id: death-of-poppaedius-silo
+  kind: battle
+  names:
+    - { text: Defeat and death of Poppaedius Silo, lang: en, preferred: true }
+  summary: >-
+    Poppaedius Silo, the Marsian who led the rising, was beaten and killed in battle.
+    Which Roman commander beat him is disputed.
+  from: { earliest: 89 BCE, latest: 88 BCE }
+  partOf: [social-war]
+  parties:
+    - people: [q-poppaedius-silo]
+      polity: italici
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '76'
+          quote: >-
+            the leader of the Marsians and ringleader of the affair, Poppaedius Silo , fell in battle
+          supports: [people, role, outcome]
+        - source: diodorus
+          locator: '37.2.9'
+          quote: >-
+            of whom they made Quintus Pompaedius the chief
+          supports: [polity]
+    - people: [mam-aemilius-legate-89]
+      polity: rome
+      role: commander
+      outcome: won
+      confidence: uncertain
+      sources:
+        - source: livy-per
+          locator: '76'
+          quote: >-
+            After the Italians had been defeated again by deputy Aemilius Mamercus , the leader of the Marsians and ringleader of the affair, Poppaedius Silo , fell in battle.
+          supports: [people, role, outcome]
+        - source: diodorus
+          locator: '37.2.10'
+          quote: >-
+            Coming to battle with the Romans, whose general was Mamercus , he killed a few of them, but lost upwards of six thousand of his own men.
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: obsequens
+      locator: '56'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Proximo proelio amisso exercitu occisus.
+      supports: [from]
+    - source: appian
+      locator: 'BC 1.53'
+      quote: >-
+        Caecilius Metellus , his successor in the praetorship, attacked the Apulians and overcame them in battle. Pompaedius , one of the rebel generals, here lost his life.
+      supports: [from]
+    - source: orosius
+      locator: '5.18.25'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        Popaedius et Obsidius, Italici imperatores, ab eodem Sulpicio apud flumen Teanum horribili proelio oppressi et occisi sunt.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Livy's summary has him fall after a defeat by the legate Mamercus Aemilius, whom
+    Diodorus also names, without saying Silo died. Appian has him die fighting Metellus
+    among the Apulians. Orosius has him and another leader, Obsidius, killed by Sulpicius,
+    Pompeius' legate, at the river Teanum. Obsequens puts the death in 88, soon after
+    Bovianum; Orosius tells it under 89. It is not placed.
+
+- id: italian-embassy-to-mithridates
+  kind: embassy
+  names:
+    - { text: The Italians' appeal to Mithridates, lang: en, preferred: true }
+  summary: >-
+    The losing Italians asked King Mithridates of Pontus to bring his army to Italy. He
+    answered that he would come once he had conquered Asia.
+  from: { earliest: 89 BCE, latest: 88 BCE }
+  partOf: [social-war]
+  parties:
+    - polity: italici
+      role: envoy
+      sources:
+        - source: diodorus
+          locator: '37.2.11'
+          quote: >-
+            the Italians sent envoys to Mithridates king of Pontus
+          supports: [polity, role]
+    - people: [mithridates-vi]
+      role: recipient
+      sources:
+        - source: diodorus
+          locator: '37.2.11'
+          quote: >-
+            Mithridates answered, that he would march into Italy as soon as he had subdued Asia
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: diodorus
+      locator: '37.2.11'
+      quote: >-
+        as soon as he had subdued Asia , the task in which he was currently engaged
+      supports: [from]
+    - source: velleius
+      locator: '2.18.1'
+      quote: >-
+        It was about this time that Mithridates , king of Pontus , seized Asia
+      supports: [from]
+    - source: diodorus
+      locator: '37.2.11'
+      quote: >-
+        there were but a few of the Samnites remaining, together with the Sabelli at Nola , and also Lamponius and Clepitius, who commanded what were left of the Lucanians
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Diodorus, in excerpt, sets it late in the war, when Mithridates was overrunning Asia,
+    which Velleius puts about the time of Sulla's consulship, 88.
+
+- id: italian-attack-on-rhegium
+  kind: siege
+  names:
+    - { text: The last Italians' attack on Rhegium, lang: en, preferred: true }
+  summary: >-
+    Italian holdouts attacked Rhegium, hoping to cross into Sicily. The governor of
+    Sicily, C. Norbanus, made them give up.
+  from: { earliest: 87 BCE, latest: 83 BCE }
+  after: [italian-embassy-to-mithridates]
+  where:
+    place: rhegium
+    confidence: certain
+  parties:
+    - people: [m-lamponius, tiberius-cleptius, pompeius-italian-general]
+      polity: italici
+      role: attacker
+      outcome: lost
+      sources:
+        - source: diodorus
+          locator: '37.2.13'
+          quote: >-
+            Marcus Lamponius and Tiberius Cleptius , and also Pompeius , the generals of those Italians who were left remaining in Bruttium … fiercely assaulted Rhegium
+          supports: [people, polity, role]
+        - source: diodorus
+          locator: '37.2.14'
+          quote: >-
+            they drew off from the siege
+          supports: [outcome]
+    - people: [c-norbanus]
+      polity: rome
+      role: defender
+      outcome: won
+      sources:
+        - source: diodorus
+          locator: '37.2.14'
+          quote: >-
+            Gaius Norbanus , the governor of Sicily , so overawed the Italians with the greatness of his army and his vast preparations, that they drew off from the siege; and so the Rhegians were freed from danger.
+          supports: [people, polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: diodorus
+      locator: '37.2.13'
+      quote: >-
+        when Sulla was engaged in the war in Asia against Mithridates
+      supports: [from]
+    - source: diodorus
+      locator: '37.2.14'
+      quote: >-
+        And afterwards, when the civil war broke out between Marius and Sulla
+      supports: [from]
+    - source: diodorus
+      locator: '37.2.13'
+      quote: >-
+        fiercely assaulted Rhegium , in the expectation, that if they gained this place, they might with ease transport their army into Sicily
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Diodorus alone tells it, between Sulla's war in Asia and the civil war that followed
+    his return. He says they first besieged a strong town he calls Isiae, which is not
+    identified.
