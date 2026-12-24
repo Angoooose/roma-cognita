@@ -43,7 +43,9 @@ import {
   tower,
   type WallBuild,
 } from './wall.ts'
+import { bath } from './bath.ts'
 import { FINISH, finishOf } from './finish.ts'
+import { type Shrine, shrine } from './shrines.ts'
 
 /** Floats per tree in model.bin: x, y, radius, ground, kind, first and last year (pipeline model.ts). */
 const TREE_STRIDE = 7
@@ -449,6 +451,11 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
           ? shade(C.warehouse, 0.03, own)
           : pickOf(finishOf(tone, h) === FINISH.rubble ? C.rubble : C.stucco, own)
     const tiles = roof === ROOF.flat ? shade(C.terrace, 0.04, own) : weathered(C.roof, own)
+    if (kind === LOT.bath) {
+      q.forEach((p, k) => houses.push([p, q[(k + 1) % 4], [since, until]]))
+      bath(b, q, h, ground, tone, tiles)
+      continue
+    }
     // The lot's kind and its building's seed for its doors and windows, for the shader.
     // A lean-to's front is inside, and has no shops.
     const look = roof === ROOF.lean && kind === LOT.flats ? LOT.back : kind
@@ -513,6 +520,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   }
   b.dates = ALWAYS
   b.look = 0
+  for (const s of (meta.shrines ?? []) as Shrine[]) shrine(b, s)
   // Trees (pipeline fields.ts `TREE`): the olives and fruit trees of the country's
   // groves and orchards, holm oaks and cypresses on its scrub and in the sacred
   // groves, and in the gardens and courtyards a mix of them, with an umbrella pine

@@ -238,7 +238,7 @@ function GeneratedBody({ onClose }: { onClose: () => void }) {
         <p className="text-pretty">
           We don’t know what stood on this spot. What you see here was made up to fit what
           texts and excavations say about Rome in general: how crowded it was, how high it
-          was built, and what its houses were like.
+          was built, and what its houses, shops, small baths and street shrines were like.
         </p>
       </CardContent>
     </>

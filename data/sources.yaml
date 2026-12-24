@@ -1019,9 +1019,12 @@
   url: https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Pliny_the_Elder/home.html
   usedBy: >-
     packages/engine/src/rome/ModelLayer.ts, packages/engine/src/rome/trees.ts,
-    pipeline/src/rome/furniture.ts, pipeline/src/rome/fields.ts
+    pipeline/src/rome/furniture.ts, pipeline/src/rome/fields.ts,
+    pipeline/src/rome/city.ts, pipeline/src/rome/shrines.ts
   note: >-
-    16.36: Rome roofed with shingles until the war with Pyrrhus, so with tiles in
+    3.66: 265 crossroads of the Lares in the Rome of 73 CE. 36.121 (on
+    https://www.attalus.org/pliny/hn36b.html): Agrippa's 170 baths open free of charge in
+    33 BCE, "a number which at Rome has now been infinitely increased". 16.36: Rome roofed with shingles until the war with Pyrrhus, so with tiles in
     the window (the model's tiled roofs). For the gardens (pipeline/src/rome/fields.ts):
     15.30.1, no cherry in Italy before Lucullus "imported them from Pontus"; 16.60.1,
     cypresses used "for a long time past" for "marking the rows in vineyards", and
@@ -1884,7 +1887,10 @@
   note: >-
     Rows of shops on the streets, blocks of flats of small rooms round courtyards,
     atrium houses beside them, built wall to wall (e.g. fragment 10g, the Subura).
-    Imperial, not Republican.
+    Imperial, not Republican. Fragment 10abcde (the Subura): large irregular spaces
+    that "may have been work areas, perhaps open to the sky, with small shops in front",
+    after which the model leaves work yards. Fragments 21 and 377: baths among the
+    houses, the Balneum Surae behind a row of shops.
 
 - id: reynolds-expedition
   kind: modern
@@ -1923,7 +1929,9 @@
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/home.html
   note: >-
     Written in Rome about 7 BCE: the Circus Maximus as Caesar had rebuilt it (3.68),
-    the hut of Romulus (1.79.11), the Pons Sublicius (3.45).
+    the hut of Romulus (1.79.11), the Pons Sublicius (3.45). 4.14.3–4 (on ToposText):
+    the chapels of the crossroads "erected in every street by the inhabitants of the
+    neighbourhood", their festival still kept (pipeline/src/rome/shrines.ts).
 
 - id: livy
   kind: ancient
@@ -2071,8 +2079,12 @@
   usedBy: >-
     pipeline/src/rome/city.ts, packages/engine/src/rome/builder.ts,
     packages/engine/src/rome/finish.ts, packages/engine/src/rome/capitals.ts,
-    packages/engine/src/rome/harbour.ts, pipeline/src/rome/designs/forum.ts
+    packages/engine/src/rome/harbour.ts, packages/engine/src/rome/bath.ts,
+    pipeline/src/rome/designs/forum.ts
   note: >-
+    5.10: the small baths' hot and warm rooms side by side on one furnace, a third as
+    broad as long, their vaults of masonry or hung from the roof, the washbowl under a
+    window, and the round sweating room with a bronze disc in its crown.
     5.1.2–3 (M. H. Morgan's translation, Project Gutenberg #20239): a forum's colonnades
     with bankers' offices in them and balconies over, the upper columns a quarter smaller
     than the lower. 2.8.17: Rome builds upward for want of ground, with "piers of stone,
@@ -3235,3 +3247,52 @@
   note: >-
     Pp. 23–46 and Tafeln III–IX, the Tabularium as measured, with its heights: the model's
     levels, walls, gallery and stair.
+
+- id: seneca-letters
+  kind: ancient
+  citation: Seneca, Epistulae Morales
+  url: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_86
+  usedBy: packages/engine/src/rome/bath.ts
+  note: >-
+    Letter 86, in R. M. Gummere's translation: Scipio's bath at Liternum, "buried in
+    darkness according to the old style" (4), with "tiny chinks – you cannot call them
+    windows" (8), under "a common sort of roof". Written about 64 CE, of a private bath of
+    the 180s BCE, to shame his own time.
+
+- id: kontokosta-2019
+  kind: modern
+  citation: >-
+    A. H. Kontokosta, "Building the Thermae Agrippae: Private Life, Public Space, and the
+    Politics of Bathing in Early Imperial Rome", American Journal of Archaeology 123 (2019) 45–77
+  url: https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf
+  usedBy: pipeline/src/rome/city.ts, packages/engine/src/rome/bath.ts
+  note: >-
+    Pp. 48–50: public baths were ordinary at Rome by Plautus' day, but "we cannot point to the
+    remains or plans of any"; the 170 of 33 BCE were mostly small and dark. She gives
+    Fagan's argument (1993) that they were offers of free bathing, not buildings, and has
+    the vaults hung from timber trusses at Fregellae.
+
+- id: bakker-1994
+  kind: modern
+  citation: >-
+    J. T. Bakker, Living and Working with the Gods: Studies of Evidence for Private Religion
+    and its Material Environment in the City of Ostia (Amsterdam, 1994), ch. 8, The Compita
+  url: https://www.ostia-antica.org/privrel/chapter8.pdf
+  usedBy: pipeline/src/rome/shrines.ts, packages/engine/src/rome/shrines.ts
+  note: >-
+    Pp. 124–130: the shrines of the crossroads at Rome, Ostia and Pompeii: the Compitum
+    Acilium of 5 BCE, its podium 2.80 by 2.38 m and 1.40 m high; the older travertine altar
+    at S. Martino ai Monti; the low wall and column put up at Ostia at the end of the
+    Republic; and at Pompeii mostly a painting and a masonry altar.
+
+- id: stek-2009
+  kind: modern
+  citation: >-
+    T. D. Stek, Cult Places and Cultural Change in Republican Italy (Amsterdam, 2009),
+    ch. 9, The Compitalia
+  url: https://pure.uva.nl/ws/files/4309147/59939_14.pdf
+  usedBy: packages/engine/src/rome/shrines.ts
+  note: >-
+    Read as the thesis chapter in the University of Amsterdam's repository, whose pages these are. Pp. 242–256: the altars painted on
+    Delos' houses before 69 BCE, and at Pompeii shrines that "consist of painted façades
+    and/or masonry altars".

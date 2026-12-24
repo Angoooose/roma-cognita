@@ -22,7 +22,7 @@ export const EVIDENCE: { kind: Evidence; title: string; line: string }[] = [
   {
     kind: 'generated',
     title: 'Generated',
-    line: 'Houses, lanes and fields to fit the period',
+    line: 'Houses, shops, small baths, shrines and fields: typical, not recorded',
   },
 ]
 

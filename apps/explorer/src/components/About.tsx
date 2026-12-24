@@ -73,9 +73,10 @@ export function About({ years }: { years: string }) {
                 <p>
                   Rome is the exception. Its known buildings are placed and built from their
                   sources, and where a building’s form is unknown it’s a typical temple of
-                  the period. Nobody can map the ordinary houses, tombs and farmland in
-                  between, so those are generated to give a sense of the city. Point at a
-                  row of the legend there to see only what’s known, guessed or generated.
+                  the period. Nobody can map the ordinary houses, shops, small baths, street
+                  shrines, tombs and farmland in between, so those are generated to give a
+                  sense of the city. Point at a row of the legend there to see only what’s
+                  known, guessed or generated.
                 </p>
               </div>
             </Section>
@@ -143,14 +144,25 @@ export function About({ years }: { years: string }) {
             </Section>
 
             <p className="border-t border-rule/70 pt-4 text-center text-sm text-balance text-muted-foreground italic">
-              Its code is released under the MIT licence, its own data under CC&nbsp;BY-SA&nbsp;4.0.
+              Its code is released under the MIT licence, its own data under
+              CC&nbsp;BY-SA&nbsp;4.0.
             </p>
           </div>
         </ScrollArea>
         <Tooltip>
           <TooltipTrigger asChild>
-            <Button variant="ghost" size="icon-sm" className="absolute top-3.5 left-3.5" asChild>
-              <a href={REPOSITORY} target="_blank" rel="noopener" aria-label="View on GitHub">
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              className="absolute top-3.5 left-3.5"
+              asChild
+            >
+              <a
+                href={REPOSITORY}
+                target="_blank"
+                rel="noopener"
+                aria-label="View on GitHub"
+              >
                 <GitHubMark />
               </a>
             </Button>

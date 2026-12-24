@@ -44,6 +44,7 @@ import {
 import { excavatedHouses, OUTSIDE, profileAt } from './areas.ts'
 import { cragRings, onPlane, type Patch, sculpt, scrubOn } from './crag.ts'
 import { layFurniture } from './furniture.ts'
+import { layShrines, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
 import { type Course, type CourseGate, STEP_M } from './servian.ts'
@@ -586,6 +587,20 @@ const GROWTH: {
     from: -88,
     kinds: [LOT_KIND.flats, LOT_KIND.house],
   },
+]
+/** How far from a gate's middle no shrine stands, metres: the gate, its court and its traffic. */
+const GATE_CLEAR_M = 30
+/**
+ * Crossings with a shrine older than Augustus' neighbourhoods, lon/lat (Digital
+ * Augustan Rome), which the generated ones are given to first:
+ * - by S. Martino ai Monti, "an older, altar-like structure of travertine" kept when
+ *   the shrine was refurbished in 10 BCE (Compitum: S. Martino ai Monti);
+ * - the Alta Semita and the Vicus Salutis, "restored by Agrippa while aedile in 33"
+ *   (Compitum: Vicus Salutis); what it looked like is not known.
+ */
+const OLD_SHRINES: { at: [number, number]; form: number }[] = [
+  { at: [12.49747, 41.89535], form: SHRINE.altar },
+  { at: [12.4877, 41.89936], form: SHRINE.chapel },
 ]
 /** The atlas's window, astronomical: 133 to 27 BCE. */
 const WINDOW = [-132, -26]
@@ -2754,6 +2769,7 @@ export function bakeModel(m: ModelInput) {
     wet: (x, y) => sample(m.water, x, y, -1) < 6,
     profileAt: (p) => profileAt(p, at(p[0], p[1]), () => toRiver(p)),
     houses: found.map((h) => h.at),
+    extras: mulberry32(1701),
     rand,
   })
   for (const h of found)
@@ -2828,21 +2844,58 @@ export function bakeModel(m: ModelInput) {
         lotsAt.set(`${x},${y}`, [...(lotsAt.get(`${x},${y}`) ?? []), l.pts])
   }
   const inLot = (p: Pt) => (lotsAt.get(cellKey(p[0], p[1])) ?? []).some((q) => inRing(p, q))
-  const furniture = layFurniture(
-    [
-      ...city.mains.map((pts) => ({ pts, half: HALF.main })),
-      ...m.streets
-        .filter((l) => !l.road)
-        .map(({ pts }) => ({ pts: pts as Pt[], half: HALF.street })),
-    ],
-    [...city.locals, ...m.streets.filter((l) => l.road).map((l) => l.pts as Pt[])],
+  const wide = [
+    ...city.mains.map((pts) => ({ pts, half: HALF.main })),
+    ...m.streets
+      .filter((l) => !l.road)
+      .map(({ pts }) => ({ pts: pts as Pt[], half: HALF.street })),
+  ]
+  const lanes = [
+    ...city.locals,
+    ...m.streets.filter((l) => l.road).map((l) => l.pts as Pt[]),
+  ]
+  const openStreet = (p: Pt) =>
+    inCircuit(p[0], p[1]) &&
+    !isOpen(p) &&
+    !inLot(p) &&
+    !monuments.some((mo) => inRing(p, mo.rings[0]))
+  const furniture = layFurniture(wide, lanes, openStreet, inLot, mulberry32(4127))
+  // The crossroads' shrines (shrines.ts), against walls no shop or door opens in.
+  const walls = new Map<string, Wall[]>()
+  for (const l of city.lots) {
+    if (l.kind === LOT_KIND.court || l.kind === LOT_KIND.walk) continue
+    if (until(l.whole ?? l.pts) < WINDOW[1]) continue
+    const shut = frontKind(l) === LOT_KIND.back || l.kind === LOT_KIND.wing
+    for (let i = shut ? 0 : 1; i < 4; i++) {
+      const [a, b] = [l.pts[i], l.pts[(i + 1) % 4]]
+      const k = cellKey((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+      walls.set(k, [...(walls.get(k) ?? []), { a, b, h: l.h }])
+    }
+    // A shop front stops the eye before a wall behind it does.
+    if (!shut) {
+      const [a, b] = l.pts
+      const k = cellKey((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+      walls.set(k, [...(walls.get(k) ?? []), { a, b, h: 0, opens: true }])
+    }
+  }
+  const wallsNear = ([x, y]: Pt) =>
+    [-30, 0, 30].flatMap((dx) =>
+      [-30, 0, 30].flatMap((dy) => walls.get(cellKey(x + dx, y + dy)) ?? []),
+    )
+  const shrines = layShrines(
+    wide,
+    lanes,
+    OLD_SHRINES.map(({ at: q, form }) => ({ at: projection.forward(...q) as Pt, form })),
+    // Out of the gates and their courts.
     (p) =>
-      inCircuit(p[0], p[1]) &&
-      !isOpen(p) &&
-      !inLot(p) &&
-      !monuments.some((mo) => inRing(p, mo.rings[0])),
-    inLot,
-    mulberry32(4127),
+      openStreet(p) &&
+      m.course.gates.every(
+        (g) => Math.hypot(g.at[0] - p[0], g.at[1] - p[1]) > GATE_CLEAR_M,
+      ),
+    wallsNear,
+    (p) => at(p[0], p[1]),
+    furniture.basins.map((b): Pt => [b[0], b[1]]),
+    mulberry32(2657),
   )
 
   // Outside it the suburb (`GROWN`), built on the country's own plots (fields.ts): a
@@ -3915,6 +3968,8 @@ export function bakeModel(m: ModelInput) {
       })),
       // The main streets' raised walks and the basins at their corners (furniture.ts).
       furniture,
+      // The shrines of the crossroads (shrines.ts).
+      shrines,
       // The generated streets: the main ones, for reference, and the local ones, which
       // the engine wears into the ground (engine lanes.ts).
       streets: {
@@ -3924,7 +3979,13 @@ export function bakeModel(m: ModelInput) {
     }),
   )
   console.log(
-    `model: ${monuments.length} buildings known, ${city.mains.length} main streets and ${city.locals.length} local ones generated, ${city.blocks} blocks, ${furniture.basins.length} street basins, ${furniture.walks.length / 5} pieces of walk, ${fab.length / FABRIC_STRIDE} buildings, ${tre.length / TREE_STRIDE} trees, the wall in ${wall.length} runs with ${gates.length} gates and ${towers.length} towers, water at ${waterLevel.toFixed(1)} m`,
+    `model: ${monuments.length} buildings known, ${city.mains.length} main streets and ${city.locals.length} local ones generated, ${city.blocks} blocks, ${furniture.basins.length} street basins, ${city.baths.length} small baths, ${shrines.length} shrines (${Object.entries(
+      SHRINE,
+    )
+      .map(([k, f]) => `${shrines.filter((s) => s[3] === f).length} ${k}`)
+      .join(
+        ', ',
+      )}), ${furniture.walks.length / 5} pieces of walk, ${fab.length / FABRIC_STRIDE} buildings, ${tre.length / TREE_STRIDE} trees, the wall in ${wall.length} runs with ${gates.length} gates and ${towers.length} towers, water at ${waterLevel.toFixed(1)} m`,
   )
   // The footprints drawn for monuments with no surveyed outline, for picking.
   // The wall is picked along its course: a band its width, out one side and back.

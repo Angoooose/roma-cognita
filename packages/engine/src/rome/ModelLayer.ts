@@ -1484,6 +1484,8 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     .mul(band(inStorey, wz0, wz1, px))
     .mul(step(0, sz))
     .mul(step(up, top.sub(0.7)))
+    // A bath's rooms have only the chinks built into them (bath.ts).
+    .mul(float(1).sub(step(3.5, kind).mul(step(kind, 4.5))))
     .mul(float(1).sub(front.mul(country).mul(plain).mul(step(up, 3))))
     .mul(step(keep, hash(id.add(col.mul(13)).add(storey.mul(101)).add(surface.mul(7)))))
     .mul(detail)

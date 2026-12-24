@@ -25,6 +25,7 @@ export const LOT = {
   walk: 8,
   court: 9,
   hut: 10,
+  bath: 11,
 }
 export const ROOF = {
   along: 0,

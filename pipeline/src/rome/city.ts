@@ -76,6 +76,11 @@ export interface CityInput {
   houses?: Pt[]
   /** Lanes laid first, which the others grow from as they do from the streets. */
   lanes?: Pt[][]
+  /**
+   * Chances of their own for the small baths and the work yards, so that the rest of
+   * the city does not hang on them. Without it there are none.
+   */
+  extras?: () => number
   rand: () => number
 }
 
@@ -85,6 +90,7 @@ export interface CityInput {
  * low wall, not a building), or a building behind the street's, with no shops.
  * A great house is several: its street range (`house`), the parts behind it (`wing`),
  * the colonnaded walks of its garden (`walk`) and the garden's floor (`court`).
+ * A small bath (`bath`) is one lot, its whole plot; the engine lays its rooms out on it.
  */
 export const LOT_KIND = {
   flats: 0,
@@ -98,6 +104,7 @@ export const LOT_KIND = {
   walk: 8,
   court: 9,
   hut: 10,
+  bath: 11,
 } as const
 
 /**
@@ -241,6 +248,34 @@ const ROOFLINE_M = {
 const EAVES_VARY_M = 0.8
 /** The least step between the eaves of two buildings that touch, metres. */
 const EAVES_STEP_M = 0.6
+
+/** The wall height of the shops a bath stands behind, metres: one storey. */
+const BATH_FRONT_M = 4.3
+/**
+ * The small public baths, run for profit, that "existed in Rome" before Agrippa's
+ * (Kontokosta 2019, 48–50): fitted into the crowded blocks like any other building,
+ * as the Marble Plan still shows them. Their plots are `width` along the street and
+ * `depth` back from it, metres, on ground that rises no more than `relief`: about the size
+ * of the Republican Baths at Pompeii, 30 by 24 m, or smaller. No two stand closer than
+ * `apart`, and only a `share` of the plots that would do is taken. How many there were
+ * is not known: Agrippa counted 170 in 33 BCE (Pliny, Natural History 36.121), which
+ * may be offers of free bathing and not buildings (Fagan 1993), so there are far fewer.
+ */
+const BATH = {
+  width: [16.5, 27] as [number, number],
+  depth: [17, 25] as [number, number],
+  relief: 1.8,
+  apart: 210,
+  share: 0.3,
+}
+/**
+ * The work yards: the "large, irregular spaces … perhaps open to the sky, with small
+ * shops in front" of the Marble Plan's Subura (Stanford Digital Forma Urbis, fragment
+ * 10abcde). In `share` of the blocks one takes this much of the block (`takes`), at its
+ * middle, the furthest from the streets. The plan is of about 203–211 CE, and both
+ * figures are guesses.
+ */
+const WORK_YARD = { share: 0.3, takes: [0.12, 0.26] as [number, number] }
 
 /** How many lots a building of flats takes along its street, drawn from these. */
 const BUILDING_LOTS = [1, 2, 2, 2, 3, 3, 3, 4, 4, 5]
@@ -464,7 +499,7 @@ export function layCity(c: CityInput) {
    * ground left, square to the building nearest it, lower than the street's, and
    * keeps a light-well beside it, so the open ground ends as many small courts.
    */
-  const infill = (cells: number[], built: Lot[], q: Profile): Lot[] => {
+  const infill = (cells: number[], built: Lot[], q: Profile, yard: number): Lot[] => {
     if (!built.length) return []
     const free = new Set(cells)
     const cover = (pts: Pt[], pad: number) => {
@@ -483,7 +518,26 @@ export function layCity(c: CityInput) {
         }
     }
     for (const l of built) cover(l.pts, 0)
-    const target = cells.length * q.open
+    // The block's work yard, if it has one: the ground nearest its innermost point.
+    if (yard) {
+      let [heart, hd] = [-1, -1]
+      const at = (k: number): Pt => [cx(k % nx), cy(Math.floor(k / nx))]
+      for (const k of free) {
+        const p = at(k)
+        let d = Infinity
+        for (const l of built)
+          for (let i = 0; i < 4 && d > hd; i++)
+            d = Math.min(d, segDist(p, l.pts[i], l.pts[(i + 1) % 4]))
+        if (d > hd) [heart, hd] = [k, d]
+      }
+      if (heart >= 0) {
+        const c0 = at(heart)
+        const far = (k: number) => Math.hypot(at(k)[0] - c0[0], at(k)[1] - c0[1])
+        const nearest = [...free].sort((a, b) => far(a) - far(b))
+        for (const k of nearest.slice(0, Math.round(cells.length * yard))) free.delete(k)
+      }
+    }
+    const target = cells.length * Math.max(0, q.open - yard)
     const out: Lot[] = []
     const all = [...built]
     const has = (p: Pt) => free.has(cellOf(p))
@@ -574,6 +628,8 @@ export function layCity(c: CityInput) {
   // --- 2–4. lots round each block ----------------------------------------------------------
   const lots: Lot[] = []
   const gardens: Pt[] = []
+  /** The middles of the small baths. */
+  const baths: Pt[] = []
   const blockMask = new Int32Array(N).fill(-1)
   blocks.forEach((b, n) => b.cells.forEach((k) => (blockMask[k] = n)))
   // Each excavated house to the block it lies in, or the nearest within reach.
@@ -683,6 +739,30 @@ export function layCity(c: CityInput) {
      * flats is built only 14 m deep, its back a yard. A house is laid out over its
      * plot by `greatHouse`.
      */
+    /** A small bath's plot, from the lots of `strip` from the `i`th on, and how many it takes; or null. */
+    const bathAt = (strip: StripLot[], i: number) => {
+      const lots: StripLot[] = []
+      let w = 0
+      for (let k = i; k < strip.length && w < BATH.width[0]; k++) {
+        const e = strip[k]
+        const prev = lots[lots.length - 1]
+        if (e.kind !== LOT_KIND.flats || e.corner || depthOf(e.quad) < BATH.depth[0])
+          return null
+        const [a, z] = [prev?.quad[1] ?? e.quad[0], e.quad[0]]
+        if (prev && (prev.edge !== e.edge || Math.hypot(a[0] - z[0], a[1] - z[1]) > 0.5))
+          return null
+        lots.push(e)
+        w += widthOf(e.quad)
+      }
+      if (w < BATH.width[0] || w > BATH.width[1]) return null
+      const [first, last] = [lots[0].quad, lots[lots.length - 1].quad]
+      const deep = Math.min(BATH.depth[1], ...lots.map((e) => depthOf(e.quad)))
+      const plot = truncate([first[0], last[1], last[2], first[3]], deep)
+      const p = centroid(plot)
+      if (relief(plot) > BATH.relief) return null
+      if (baths.some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < BATH.apart)) return null
+      return { plot, p, count: lots.length }
+    }
     const build = (strip: StripLot[], yard: boolean) => {
       let run: StripLot[] = []
       let size = 0
@@ -782,7 +862,27 @@ export function layCity(c: CityInput) {
         })
         run = []
       }
-      for (const e of strip) {
+      let skip = 0
+      for (const [i, e] of strip.entries()) {
+        if (skip-- > 0) continue
+        skip = 0
+        const bath = c.extras && !yard && !q.warehouses ? bathAt(strip, i) : null
+        if (bath && c.extras!() < BATH.share) {
+          flush()
+          last = null
+          baths.push(bath.p)
+          const tone = c.extras!()
+          lots.push({
+            pts: bath.plot,
+            h: BATH_FRONT_M,
+            kind: LOT_KIND.bath,
+            roof: ROOF.flat,
+            tone,
+            whole: bath.plot,
+          })
+          skip = bath.count - 1
+          continue
+        }
         if (e.kind !== LOT_KIND.flats) {
           flush()
           if (e.kind === LOT_KIND.house) {
@@ -887,7 +987,12 @@ export function layCity(c: CityInput) {
     build(plots, !!q.gardens)
     // The ground behind the frontages was built over too, but for its courts.
     // On the Palatine's top it stayed the great houses' gardens.
-    if (!q.gardens) lots.push(...infill(b.cells, lots.slice(firstLot), q))
+    if (!q.gardens) {
+      const open = c.extras && c.extras() < WORK_YARD.share
+      const [least, most] = WORK_YARD.takes
+      const yard = open ? least + c.extras!() * (most - least) : 0
+      lots.push(...infill(b.cells, lots.slice(firstLot), q, yard))
+    }
     // What is left open is yard and garden. A tree stands only in open ground big
     // enough to be a yard, more in the gardens of the rich: a light-well is not a
     // garden, and the crowded quarters had little ground to plant.
@@ -985,7 +1090,7 @@ export function layCity(c: CityInput) {
     gardens.push([cx(i), cy(j)])
   }
 
-  return { lots, gardens, mains, locals, blocks: blocks.length, sited }
+  return { lots, gardens, mains, locals, blocks: blocks.length, sited, baths }
 }
 
 // --- main streets ---------------------------------------------------------------------------

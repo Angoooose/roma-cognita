@@ -1090,6 +1090,44 @@ What is known and what is generated are kept apart in the data too:
       differ from the looser ones mostly in height and houses. The
       shares are inferred: Rome was so short of ground that it built upward
       (Vitruvius 2.8.17). The Palatine's top keeps its open ground.
+    - **Work yards** (`WORK_YARD`): in three blocks in ten the middle, an eighth to a
+      quarter of the block, is left open behind the shops. The Marble Plan has such
+      "large, irregular spaces" in the Subura, which "may have been work areas, perhaps
+      open to the sky, with small shops in front" (Stanford Digital Forma Urbis,
+      fragment 10abcde). The plan is Severan, and the shares are guesses.
+    - **Small baths** (`BATH`): 43 stand among the houses, 210 m apart or more, on plots
+      17–27 m by 17–25. The Republic's baths were "small, dark, for-profit establishments"
+      (Kontokosta 2019, 45), known at Rome from Plautus' day, but no remains or plan of
+      one has been found there. How many there were is a guess. Agrippa's 170 in 33 BCE
+      (Pliny, _Natural History_ 36.121) is no count to go by for the years before, since
+      it may be of free admissions and not of buildings (Fagan 1993).
+      The parts of each are sourced and their arrangement (`bath.ts`) is ours: shops on
+      the street, as before the Balneum Surae on the Marble Plan (fragment 21); a warm
+      and a hot room side by side on one furnace, a third as broad as long, with a
+      niche for the washbowl under a window (Vitruvius 5.10.1, 4); vaults, half of them
+      under tiled roofs on timber as at Fregellae and half of masonry left to show (5.10.3);
+      slits for windows, "tiny chinks" as in Scipio's bath, dark "according to the old
+      style" (Seneca, _Letters_ 86.4, 8); a round sweating room with a bronze disc in
+      its open crown (Vitruvius 5.10.5) where the plot allows, as in Pompeii's Republican
+      Baths; and a yard with the furnace, its wood and a well.
+    - **Shrines of the crossroads** (`shrines.ts`): 58, 125 m apart or more, where lanes
+      meet the main streets. Dionysius (4.14.3) has them "erected in every street", and
+      Pliny (3.66) counts 265 crossroads of the Lares in 73 CE, in a larger city and after
+      Augustus' reform; the number before it is a guess. Most are a plastered masonry altar against
+      the side of a corner building, under a painting of two Lares and two snakes or a
+      niche, as at Pompeii, and on Delos before 69 BCE (Stek 2009; Bakker 1994). Some
+      are a square travertine altar with a low wall and a column, after the older
+      altar at S. Martino ai Monti and the wall and column an Ostian inscription
+      records; some a two-columned chapel of the Compitum Acilium's size, in stucco. The
+      two crossings where Digital Augustan Rome has a shrine older than the reform
+      come first.
+      **None blocks a way:** those standing free keep off the main streets' carriageway and
+      the lanes, 2.6 m from any shop front and out of the gates; an altar on a wall leaves 2.4 m of its lane
+      clear.
+    - Left out: the marble altars of the neighbourhoods, which follow Augustus' reform
+      of 7 BCE; small squares, for which there is no evidence to place any; baths on
+      a grand scale, before Agrippa's; and the woollen dolls hung at the shrines, which
+      were for the festival only.
     - A tree stands only in a great house's garden or open ground of 150 m² or
       more: a light-well is not a garden, and the people of Rome grew "images of gardens" in their windows
       (Pliny, _Natural History_ 19.59).
