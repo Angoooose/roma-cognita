@@ -41,6 +41,7 @@ import {
   ROOF,
   storeys,
 } from './city.ts'
+import { excavatedHouses, OUTSIDE, profileAt } from './areas.ts'
 import { cragRings, onPlane, type Patch, sculpt, scrubOn } from './crag.ts'
 import { layFurniture } from './furniture.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
@@ -559,21 +560,6 @@ const FABRIC_STRIDE = 15
 const UPHILL = { shows: 2.2, raise: 3.5 }
 /** The kinds of lot that are open ground, not buildings. */
 const OPEN_GROUND = new Set<number>([LOT_KIND.yard, LOT_KIND.garden, LOT_KIND.court])
-/** The quarters the texts call crowded, wherever their ground lies (city.ts). */
-const CROWDED_QUARTERS = ['subura', 'velabrum']
-/** The quarters where atrium houses gather among the flats (city.ts). */
-const RICH_QUARTERS = [
-  // The Cispius's foot at the head of the Subura: a house of 150–100 BCE with a
-  // floor of coloured stone by S. Pudenziana, peristyle houses and aristocratic
-  // painting of the mid-1st century on the Clivus Suburanus (SITAR, investigations
-  // 2805, 633, 714; part 20790); Caesar's house in the Subura (Suetonius, Iulius 46).
-  'mons-cispius',
-  'mons-palatinus',
-  'velia-roma',
-  'carinae',
-  'collis-quirinalis',
-  'mons-caelius',
-]
 /**
  * Where the city is known to have grown within the window (DESIGN.md §7.7, "The city
  * growing"): in an area (`where`), a `share` of its lots of these `kinds`, chosen by
@@ -2732,7 +2718,9 @@ export function bakeModel(m: ModelInput) {
     )
   }
 
-  // Inside the wall: streets, blocks and lots (city.ts).
+  // Inside the wall: streets, blocks and lots (city.ts), each area by its profile (areas.ts).
+  const toRiver = (p: Pt) => Math.min(...m.riverRings.map((r) => distToRing(p, r)))
+  const found = excavatedHouses()
   const city = layCity({
     circuit: m.circuit,
     gates: m.course.gates,
@@ -2745,18 +2733,13 @@ export function bakeModel(m: ModelInput) {
     at,
     slopeAt,
     wet: (x, y) => sample(m.water, x, y, -1) < 6,
-    toRiver: (x, y) => Math.min(...m.riverRings.map((r) => distToRing([x, y], r))),
-    palatine: ((p) => p && projection.forward(...p.location))(
-      m.places.get('mons-palatinus'),
-    ),
-    crowdedQuarters: CROWDED_QUARTERS.map((id) => m.places.get(id))
-      .filter((p): p is Place => !!p)
-      .map((p) => projection.forward(...p.location)),
-    richQuarters: RICH_QUARTERS.map((id) => m.places.get(id))
-      .filter((p): p is Place => !!p)
-      .map((p) => projection.forward(...p.location)),
+    profileAt: (p) => profileAt(p, at(p[0], p[1]), () => toRiver(p)),
+    houses: found.map((h) => h.at),
     rand,
   })
+  for (const h of found)
+    if (!city.sited.get(h.at))
+      console.warn(`model: no plot for the excavated house ${h.investigation}`)
   // The city is laid out round the Forum proper, then cleared off the Comitium, so
   // the ground kept open there does not reshuffle the streets across the city.
   for (const l of city.lots)
@@ -2935,10 +2918,7 @@ export function bakeModel(m: ModelInput) {
       at,
       slopeAt,
       wet: (x, y) => sample(m.water, x, y, -1) < 6,
-      toRiver: (x, y) => Math.min(...m.riverRings.map((r) => distToRing([x, y], r))),
-      quarter: 'suburb',
-      crowdedQuarters: [],
-      richQuarters: [],
+      profileAt: () => OUTSIDE,
       rand: rnd,
     })
     const away = (p: Pt) => Math.hypot(p[0] - from[0], p[1] - from[1])

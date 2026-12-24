@@ -29,12 +29,16 @@
  * And the consular roads out of the city: the finds and SITAR's reconstructions of
  * their courses that roads.ts cites, by number, wherever they lie, into
  * data/geometry/rome-roads.geojson.
+ *
+ * And the houses inside the wall that areas.ts cites, by the number of the investigation
+ * that found each, into data/geometry/rome-houses.geojson.
  */
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { projection } from '@roma-cognita/world'
 import { userAgent } from '../agent.ts'
 import { DATA_DIR } from '../load.ts'
+import { EXCAVATED_HOUSES } from './areas.ts'
 import { CORRECTIONS } from './ground.ts'
 import { ROADS } from './roads.ts'
 
@@ -114,6 +118,52 @@ writeFileSync(
   ) + '\n',
 )
 console.log(`${features.length} pieces of street → ${out}`)
+
+// --- the excavated houses --------------------------------------------------------------
+
+/** The atlas's window: a house is kept if it may have stood in these years. */
+const HOUSE_WINDOW = [-133, -27]
+const houses = all
+  .filter(({ properties: p }) => EXCAVATED_HOUSES.includes(Number(p.codice_oi)))
+  .filter(({ properties: p }) => p.definizione_specifica1 === 'domus')
+  .filter(
+    ({ properties: p }) =>
+      p.anno_da !== null &&
+      p.anno_da < HOUSE_WINDOW[1] &&
+      (p.anno_a === null || p.anno_a >= HOUSE_WINDOW[0]) &&
+      // Dated only "Roman".
+      !(p.anno_da <= -500 && (p.anno_a ?? 0) >= 400),
+  )
+  .sort((a, b) => Number(a.properties.codice_pa) - Number(b.properties.codice_pa))
+  .map(({ properties: p, geometry }) => ({
+    type: 'Feature',
+    id: Number(p.codice_pa),
+    properties: {
+      investigation: Number(p.codice_oi),
+      what: p.definizione_specifica1,
+      name: p.def_interpretativa,
+      from: p.anno_da,
+      to: p.anno_a,
+      placed: p.metodo_georef,
+      note: p.descrizione?.replace(/\s+/g, ' ').trim() ?? null,
+      fetched,
+    },
+    geometry: { type: geometry.type, coordinates: round(geometry.coordinates) },
+  }))
+const unfound = EXCAVATED_HOUSES.filter(
+  (n) => !houses.some((f) => f.properties.investigation === n),
+)
+if (unfound.length)
+  throw new Error(`SITAR: areas.ts cites ${unfound.join(', ')}, not found`)
+const housesOut = join(DATA_DIR, 'geometry/rome-houses.geojson')
+writeFileSync(
+  housesOut,
+  JSON.stringify({ type: 'FeatureCollection', features: houses }, null, 1).replace(
+    /\[\n\s+(-?[\d.]+),\n\s+(-?[\d.]+)\n\s+\]/g,
+    '[$1, $2]',
+  ) + '\n',
+)
+console.log(`${houses.length} pieces of excavated houses → ${housesOut}`)
 
 // --- the ancient ground ----------------------------------------------------------------
 

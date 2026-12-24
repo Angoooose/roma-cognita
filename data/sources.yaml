@@ -1178,6 +1178,9 @@
     pass through, and its reconstructions of three of their courses (the Via
     Flaminia, 16890; the Appia's first mile, 19681; the Latina, 19682), are copied
     into data/geometry/rome-roads.geojson (pipeline/src/rome/roads.ts).
+    The pieces of the houses found inside the wall that may have stood in the window are
+    copied into data/geometry/rome-houses.geojson: a generated great house stands at
+    each (pipeline/src/rome/areas.ts).
     Its funerary finds give the types, sizes, stones and dates of the tombs generated
     along the roads (pipeline/src/rome/tombs.ts).
 
@@ -2024,12 +2027,31 @@
     Nero's rule that each building have its own walls, implying shared walls
     before.
 
+- id: nepos-att
+  kind: ancient
+  citation: Cornelius Nepos, Atticus
+  url: https://www.thelatinlibrary.com/nepos/nepos.att.shtml
+  usedBy: pipeline/src/rome/areas.ts
+  note: >-
+    13.2: Atticus's house on the Quirinal, "cuius amoenitas non aedificio, sed silva
+    constabat", its charm in its trees and not its building.
+
+- id: cicero-off
+  kind: ancient
+  citation: Cicero, De Officiis
+  url: https://www.gutenberg.org/ebooks/47001
+  usedBy: pipeline/src/rome/areas.ts
+  note: >-
+    3.66 (W. Miller's translation): the augurs ordered Ti. Claudius Centumalus, "who owned
+    a house upon the Caelian Hill, to pull down such parts of the building as obstructed
+    the augurs' view by reason of their height".
+
 - id: varro-ll
   kind: ancient
   citation: Varro, De Lingua Latina
-  usedBy: pipeline/src/rome/city.ts
+  usedBy: pipeline/src/rome/city.ts, pipeline/src/rome/areas.ts
   note: >-
-    5.145–146, the kinds of street, from via and vicus to angiportum and the dead-end
+    5.49, the sacred groves of the Esquiline narrowed by greed. 5.145–146, the kinds of street, from via and vicus to angiportum and the dead-end
     fundula. 5.153–154, the Circus's starting gates, once with battlements and towers like
     a town's wall, and the shrine of Murcia at its inner end.
 

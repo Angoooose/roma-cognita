@@ -1068,8 +1068,8 @@ What is known and what is generated are kept apart in the data too:
       storey higher or lower over part of their length.
     - **Corners** are hipped where a building turns into a side street; its wing, if
       it has one, stands along that street.
-    - **Great houses** (`greatHouse`) stand on the Palatine, among the flats of the
-      rich quarters and now and then on the hills. Their plots are placed first,
+    - **Great houses** (`greatHouse`) stand in every area, as many as its profile
+      gives (below), and one at each excavated site. Their plots are placed first,
       whole rectangles 15–23 m wide and 22–38 m deep wherever one fits behind a
       street, and the other plots take the frontage between them: cut back from a
       ragged block, a plot is seldom deep enough for a house. Each is laid out as
@@ -1084,8 +1084,10 @@ What is known and what is generated are kept apart in the data too:
       from Pompeii and the blocks.
     - **The ground behind the frontages is built over too** (`infill`): back rooms
       and workshops of one to three storeys, each in the largest rectangle that
-      fits and beside a light-well, until only the quarter's share of a block is
-      open (8% in the crowded valleys, 12% on the hills, 20% among the rich). The
+      fits and beside a light-well, until only the area's share of a block is
+      open: 6–12% where it is crowded, 18–25% on the looser hills. The gaps between
+      buildings come to near a fifth of any block, so the crowded areas stay at that and
+      differ from the looser ones mostly in height and houses. The
       shares are inferred: Rome was so short of ground that it built upward
       (Vitruvius 2.8.17). The Palatine's top keeps its open ground.
     - A tree stands only in a great house's garden or open ground of 150 m² or
@@ -1097,7 +1099,7 @@ What is known and what is generated are kept apart in the data too:
     tiles, and a low tiled roof with its ridge along the strip, so a row makes one
     long roof.
     - Heights follow a smooth pattern across the city, some 200 m across, within
-      the quarter's range; buildings on a main or recorded street stand a storey
+      the area's range; buildings on a main or recorded street stand a storey
       higher. Nearly half of all buildings stand a storey above or below that, as
       neighbours built and raised at different times do.
     - Three in ten of the taller blocks of flats hang a timber balcony over the
@@ -1106,15 +1108,49 @@ What is known and what is generated are kept apart in the data too:
       from a plot's street to its back, it is two or three parts, each on its own
       ground.
     - A storey is 3 m over a 3.8 m ground floor of shops.
-  - **Quarters.** The valleys (the Subura, the Velabrum): flats of three to five
-    storeys, a few of six, on lots 6–11 m wide. The Subura is crowded by name, not
-    by height: its ground lies well over the valley floors. Cicero's Rome is
-    "raised up and hanging" on its upper floors (_De lege agraria_ 2.96). The hills: two to four storeys on
-    wider lots. Near the Palatine, the Velia, the Carinae, the Quirinal and the
-    Caelian: atrium houses among flats, as rich and poor stood side by side on the
-    Marble Plan. Low ground near the river: warehouses. The top of the Palatine:
-    great houses and hardly a block of flats, since no Republican source puts
-    flats there (Platner & Ashby, Palatinus, p. 378).
+  - **Areas** (`pipeline/src/rome/areas.ts`). The ground inside the wall is divided
+    between nineteen areas, the hills, the valleys and parts of them, each point to
+    the one whose line runs nearest; no source draws their edges. Each has a profile:
+    storeys, open ground, the share of great houses, and how well its character is
+    known, with its sources beside it. The sources say who lived where, never how
+    many, so every number is inferred.
+
+    | Area                           | Storeys                | Open | Great houses | Known  |
+    | ------------------------------ | ---------------------- | ---- | ------------ | ------ |
+    | Palatine, top                  | 1–2                    | 30%  | 92%          | high   |
+    | Palatine, slopes               | 2–3                    | 15%  | 40%          | medium |
+    | Round the Forum                | 2–4                    | 10%  | 30%          | medium |
+    | Velia                          | 2–3                    | 15%  | 40%          | high   |
+    | Carinae                        | 2–3                    | 18%  | 40%          | high   |
+    | Subura and Argiletum           | 3–5                    | 6%   | 6%, smaller  | medium |
+    | Velabrum                       | 3–5                    | 8%   | 3%           | medium |
+    | Capitoline, slopes             | 2–3                    | 12%  | 5%           | guess  |
+    | Cispian                        | 2–4                    | 10%  | 15%          | medium |
+    | Oppian                         | 2–3                    | 18%  | 12%          | low    |
+    | Esquiline, inside the agger    | 2–3                    | 12%  | 6%           | low    |
+    | Viminal                        | 2–3                    | 18%  | 15%          | medium |
+    | Quirinal, south                | 2–3                    | 25%  | 30%          | medium |
+    | Quirinal, north                | 2–3                    | 20%  | 12%          | low    |
+    | Colosseum valley               | 2–4                    | 12%  | 8%           | low    |
+    | Caelian                        | 2–3, one in 25 of five | 22%  | 12%          | low    |
+    | Aventine                       | 2–4                    | 12%  | 8%           | medium |
+    | Little Aventine                | 1–3                    | 25%  | 3%           | guess  |
+    | Circus valley, Piscina Publica | 2–4                    | 12%  | 2%           | guess  |
+
+    The share of great houses is of the places along the streets where one fits. Flats
+    stand on lots 6–11 m wide in the valleys and 7–13 m on the hills; Cicero's Rome is
+    "raised up and hanging" on its upper floors (_De lege agraria_ 2.96). Low ground
+    near the river has warehouses.
+    - **The Caelian is disputed.** Platner & Ashby have it "thickly populated during
+      the republic" (p. 89); Digital Augustan Rome finds its density can only be
+      guessed at, and moderate. The model follows the second, the later, which gives
+      its reasons.
+    - **Excavated houses.** SITAR records 21 houses inside the wall that may have stood
+      in the window (`data/geometry/rome-houses.geojson`). A great house stands at
+      each, or on the nearest plot within 30 m, but for two with no room: one under the
+      Palatine (8309) and one north of the Forum (12517). That there was a house there is evidence; its plan and size are
+      generated, and it stands through the window whatever year the find is dated to.
+
   - **What stands in the streets** (`pipeline/src/rome/furniture.ts`,
     `packages/engine/src/rome/street.ts`), drawn only close in, from Pompeii's
     streets (Mau 1902) and what the texts say of Rome's. All of it is generated:
@@ -1150,7 +1186,7 @@ What is known and what is generated are kept apart in the data too:
     levels along the slope of the hill" (Musei Capitolini), of which only floors
     survive.
   - About 34,000 lots in all, some 9,200 of them behind the frontages; a lot is one part
-    of a building, a range or a wing, and a great house is seven to a dozen. The
+    of a building, a range or a wing, and a great house is seven to a dozen; some 830 of them have an atrium. The
     regional catalogues of the 4th century CE count some 46,000 blocks of flats and
     1,790 houses in the imperial city.
   - **The suburb on the country's plots.** A thinner suburb lines the roads out
