@@ -731,13 +731,14 @@ What is known and what is generated are kept apart in the data too:
       Quirinal, Tellus, Juno Moneta, Aesculapius, Faunus and Jupiter on the island — it
       is a plain shape (`DEFAULT_TEMPLE`, unknownTemple.ts): a platform, a closed room,
       a porch and a gabled roof, in the houses' own plaster and tiles and no more
-      closely drawn than they are, the same size and shape for each. A seat stands for a
-      kingdom of unknown extent (§1); this stands for a temple. What is told of it is in
-      its note. What is recorded round it is drawn with it: Juno Lucina's grove and
-      wall, the two doors of Honos and Virtus, the width of Pietas from the corner of
-      its podium, the column before Bellona. Fides, Concord, Portunus and Bellona are
-      plain until the rebuildings of which something is known. A temple gets a model of
-      its own once a source says something of the building itself: the plan of its
+      closely drawn than they are, the same size and shape for each. A little ground
+      before the steps, by guess, is kept clear of houses. A seat stands for a kingdom
+      of unknown extent (§1); this stands for a temple. What is told of it is in its
+      note. What is recorded round it is drawn with it: Juno Lucina's grove and wall,
+      the two doors of Honos and Virtus, the width of Pietas from the corner of its
+      podium, the column before Bellona. Fides, Concord, Portunus and Bellona are plain
+      until the rebuildings of which something is known. A temple gets a model of its
+      own once a source says something of the building itself: the plan of its
       foundations, its picture on a coin, a description. Buildings with no remains whose
       form is a published hypothesis (the Curia Hostilia, the Basilica Porcia) are drawn
       to it, and their records say so.

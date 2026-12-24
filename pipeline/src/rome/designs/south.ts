@@ -240,6 +240,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     model: 'unknownTemple',
     size: [12, 20],
     bearing: 200,
+    approach: 10,
     guessed: true,
     why: "North of the Alta Semita (P&A, Quirinus, pp. 438–439), facing the street, a guess. Whether Vitruvius' dipteral octastyle Doric Quirinus (3.2.7) is the restoration of 45 BCE or the Augustan temple of 16 BCE is disputed (DAR), so nothing of its form is sure in the window, and it is the plain shape of DEFAULT_TEMPLE. Damaged in 49 BCE (Dio 41.14.3) and restored by 45 (Dio 43.45.3).",
   },

@@ -1298,8 +1298,16 @@ export function bakeModel(m: ModelInput) {
       size = across ? [box.long, box.short] : [box.short, box.long]
     }
     if (!size) throw new Error(`designs.ts: ${id} has no outline, so needs a size`)
-    // Its depth runs along the bearing, or the box's long axis until the front is known.
-    const axis: Pt = bearing !== null ? [Math.sin(bearing), Math.cos(bearing)] : box!.axis
+    // Its depth runs along the bearing, or towards the downhill front of a temple placed
+    // by its point, or along the box's long axis until the front is known.
+    const facing = pointFacing.get(id)
+    const run = facing && Math.hypot(facing[0] - centre[0], facing[1] - centre[1])
+    const axis: Pt =
+      bearing !== null
+        ? [Math.sin(bearing), Math.cos(bearing)]
+        : facing && run
+          ? [(facing[0] - centre[0]) / run, (facing[1] - centre[1]) / run]
+          : box!.axis
     if (d.atLocal) {
       // `at` is a point of it off its centre: across (to the right of its front) and along.
       const [du, dv] = d.atLocal
@@ -1330,10 +1338,13 @@ export function bakeModel(m: ModelInput) {
       const half = Math.max(-deck.from, deck.from + deck.z.length - 1)
       reach = [size[0] + 2 * MADE_GROUND.shoulder, 2 * half]
     }
-    // With the shops behind its porticoes, which keep the houses off too.
+    // With the shops behind its porticoes and the open ground before it, which keep the
+    // houses off too.
     const ring = footprint(d, centre, reach, axis).ring
     const rings =
-      d.at || d.size || !largest ? [ring] : own.find((mo) => mo.rings[0] === largest)!.rings
+      d.at || d.size || facing || !largest
+        ? [ring]
+        : own.find((mo) => mo.rings[0] === largest)!.rings
     for (const mo of own) monuments.splice(monuments.indexOf(mo), 1)
     // The island's own shore, for its embankment: the hole in the river the island is
     // (OpenStreetMap's outline of it is the modern embankments, wider than its land).

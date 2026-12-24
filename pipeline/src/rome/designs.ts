@@ -249,10 +249,12 @@ export const DESIGNS: Record<string, Design> = {
  * A temple of which no source gives even the outline: a name, a date and a place. It is a
  * plain shape in the houses' plaster and tiles (the engine's unknownTemple.ts), the same
  * size and shape for every such temple, so that it stands for one and does not claim to
- * show it. Its front is downhill where nothing says which way it faced.
+ * show it. Its front is downhill where nothing says which way it faced, and a little ground
+ * before its steps, by guess, is kept clear of houses, so that it can be seen and reached.
  */
 export const DEFAULT_TEMPLE: Design = {
   model: 'unknownTemple',
+  approach: 10,
   guessed: true,
   why: 'Nothing of its form is known: a plain shape, the same for every such temple.',
 }
