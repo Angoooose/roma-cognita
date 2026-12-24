@@ -146,6 +146,8 @@ const MARSH_RIM = 3
 export const LANE_CLAMP_M = 10
 /** Monuments standing in the country keep this much open ground round them, metres. */
 const MONUMENT_CLEAR_M = 14
+/** What open ground leaves of a plot it cuts is open too, if smaller than this: too little to farm, square metres. */
+const SCRAP_M2 = 400
 
 /** A recorded ground: a garden, a grove, a burial ground or a marsh, from its record. */
 export interface RecordedGround {
@@ -289,12 +291,26 @@ export function layFields(f: FieldsInput): Fields {
   const island = new Uint8Array(n)
   if (f.island) rasterise(g, f.island, (i) => (island[i] = 1))
   // The edges of the recorded and open grounds, for the lane field below.
-  const regionEdges: { ring: Pt[]; wobble: number; across?: boolean }[] = [
+  // Where the clearings round monuments overlap, an edge of one inside another is no edge.
+  const clearings = f.monuments.map((ring) => grow(ring, MONUMENT_CLEAR_M))
+  const clearingBoxes = clearings.map(box)
+  const insideAnother = (p: Pt, own: Pt[]) =>
+    clearings.some((ring, k) => {
+      const [bx0, by0, bx1, by1] = clearingBoxes[k]
+      if (ring === own || p[0] < bx0 || p[0] > bx1 || p[1] < by0 || p[1] > by1) return false
+      return inRing(p, ring) && distToRing(p, ring) > 0.5
+    })
+  const regionEdges: {
+    ring: Pt[]
+    wobble: number
+    across?: boolean
+    clearing?: boolean
+  }[] = [
     ...f.grounds
       .filter((gr) => gr.kind === 'garden')
       .map((gr) => ({ ring: gr.ring, wobble: 0 })),
     ...f.open.map(({ ring, wobble, across }) => ({ ring, wobble, across })),
-    ...f.monuments.map((ring) => ({ ring: grow(ring, MONUMENT_CLEAR_M), wobble: 0 })),
+    ...clearings.map((ring) => ({ ring, wobble: 0, clearing: true })),
     ...[...f.built, ...f.markets].map((ring) => ({ ring, wobble: 0 })),
   ]
 
@@ -633,6 +649,13 @@ export function layFields(f: FieldsInput): Fields {
     }
   console.log(`fields: ${plots.size} plots, ${scraps} scraps of them left to the hedges`)
 
+  for (const texels of plots.values()) {
+    const left = texels.filter((i) => use[i] !== LAND.open)
+    if (left.length === texels.length || left.length * g.texel ** 2 >= SCRAP_M2) continue
+    if (left.some((i) => use[i] === LAND.recorded)) continue
+    for (const i of left) ((use[i] = LAND.open), (tone[i] = 0))
+  }
+
   // What the land grows, carried on under the river's edge: the shader looks it up in
   // whole texels a step off, and paints the river over it, so the bank is grown to the
   // water's edge rather than bare in ragged steps. Only as drawn: nothing is planted
@@ -687,7 +710,7 @@ export function layFields(f: FieldsInput): Fields {
   // is drawn along it, but the shader looks up the land's use a step away from it,
   // so it runs smooth across the texels instead of stepping along them. (A garden's
   // walk is measured from it too.)
-  for (const { ring, wobble, across } of regionEdges) {
+  for (const { ring, wobble, across, clearing } of regionEdges) {
     const reach = LANE_CLAMP_M - NOT_A_LANE_M + wobble
     const closed = ring[0] === ring[ring.length - 1] ? ring : [...ring, ring[0]]
     const segs = closed.slice(0, -1).map((q, k) => [q, closed[k + 1]] as [Pt, Pt])
@@ -702,7 +725,9 @@ export function layFields(f: FieldsInput): Fields {
         [x0 - r, y1 + r],
       ]
       rasterise(g, [...near, near[0]], (i) => {
-        const d = nearestSeg([seg], wobbled(at(i), wobble)).d + NOT_A_LANE_M
+        const near = nearestSeg([seg], wobbled(at(i), wobble))
+        const d = near.d + NOT_A_LANE_M
+        if (clearing && d < Math.abs(laneAt[i]) && insideAnother(near.foot, ring)) return
         if (d < Math.abs(laneAt[i])) laneAt[i] = Math.sign(laneAt[i] || 1) * d
         // (The shader steps off the nearest hedge first.)
         if (!across || d - NOT_A_LANE_M > HEDGE_STOPS_M) return

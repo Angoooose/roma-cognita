@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
-import { EDGE_CLAMP_M, type FieldsInput, layFields } from '../src/rome/fields.ts'
+import { EDGE_CLAMP_M, type FieldsInput, LAND, layFields } from '../src/rome/fields.ts'
 
-/** Flat open country, 1.2 km a side, with one road across it and nothing else. */
-function country() {
+/** Flat open country, 1.2 km a side, with one road across it and any monuments given. */
+function country(monuments: FieldsInput['monuments'] = []) {
   const grid = { x0: 0, y1: 1200, width: 300, height: 300, texel: 4 }
   const n = grid.width * grid.height
   const flat = (v: number) => new Float32Array(n).fill(v)
@@ -34,7 +34,7 @@ function country() {
       ],
     ],
     waterLevel: 10,
-    monuments: [],
+    monuments,
     built: [],
     markets: [],
     open: [],
@@ -46,6 +46,7 @@ function country() {
     ...grid,
     plot: (i: number) =>
       plotAt([((i % 300) + 0.5) * 4, 1200 - (Math.floor(i / 300) + 0.5) * 4]).key,
+    open: (i: number) => rgba[i * 4] >> 4 === LAND.open,
     hedge: (i: number) => ((rgba[i * 4 + 2] - 128) / 127) * EDGE_CLAMP_M,
   }
 }
@@ -79,4 +80,26 @@ it('leaves a scrap of a plot too small for the grid to the hedge', () => {
   for (const texels of small) for (const i of texels) expect(hedge(i)).toBe(0)
   for (const texels of plots.values())
     if (texels.length > 20) expect(texels.some((i) => hedge(i) !== 0)).toBe(true)
+})
+
+it('leaves no scrap of a plot beside the open ground that cuts it', () => {
+  // Turned, so its edges cut plots every way.
+  const { open, plot, width, height, texel } = country([
+    [
+      [500, 700],
+      [640, 760],
+      [580, 900],
+      [440, 840],
+      [500, 700],
+    ],
+  ])
+  const plots = new Map<string, { open: number; left: number }>()
+  for (let i = 0; i < width * height; i++) {
+    const p = plots.get(plot(i)) ?? { open: 0, left: 0 }
+    p[open(i) ? 'open' : 'left']++
+    plots.set(plot(i), p)
+  }
+  const cut = [...plots.values()].filter((p) => p.open && p.left)
+  expect(cut.length).toBeGreaterThan(3)
+  for (const { left } of cut) expect(left * texel ** 2).toBeGreaterThanOrEqual(400)
 })
