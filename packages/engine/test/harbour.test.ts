@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { Builder } from '../src/rome/builder.ts'
-import { bargeLines, hullAt } from '../src/rome/harbour.ts'
+import { bargeLines, hullAt, wharf } from '../src/rome/harbour.ts'
 import { LEVEL } from '../src/rome/evidence.ts'
 import { buildDesign, type Design } from '../src/rome/monuments.ts'
 
@@ -70,4 +70,26 @@ it('builds a quay with all that is at it, with no broken corner, and leaves the 
 
 it('builds a plain embankment with nothing at it', () => {
   expect(mesh(design()).m.index.length / 3).toBeLessThan(60)
+})
+
+it('builds a wharf along a bend, its wall down past the water and nothing broken', () => {
+  const b = new Builder(0, 0)
+  b.level = LEVEL.guessed
+  const line = Array.from({ length: 60 }, (_, k) => [
+    k * 6,
+    20 * Math.sin(k / 12),
+    14 - k * 0.03,
+  ])
+  wharf(b, { line, free: [true, false] }, 10.3)
+  const { attributes, index } = b.mesh()
+  for (const a of [attributes.position, attributes.normal])
+    expect(Array.from(a.array).every(Number.isFinite)).toBe(true)
+  expect(index.length / 3).toBeLessThan(90000)
+  const y = (k: number) => attributes.position.array[k * 3 + 1]
+  // Boats lie on the left, over the river; the earth runs back on the right, its foot 14.5 m off.
+  const n = attributes.position.array.length / 3
+  let [least, most] = [0, 0]
+  for (let k = 0; k < n; k++) [least, most] = [Math.min(least, y(k)), Math.max(most, y(k))]
+  expect(most).toBeLessThan(20 + 9)
+  expect(least).toBeGreaterThan(-20 - 15)
 })

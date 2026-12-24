@@ -57,6 +57,9 @@ import { waterLattice, waterShading } from './water.ts'
  * would be claims, and claims need evidence. Colours are the tokens in §8.1.
  */
 
+/** How far under its heights a tile is drawn, as a share of its size, so that a finer one wins (`bind`). */
+export const TILE_DROP = 0.001
+
 /** Shared by every tile, so one write re-lights the whole map. */
 export const terrainUniforms = {
   /** Geometric vertical exaggeration; only visible when the camera tilts. */
@@ -692,7 +695,7 @@ export function createTerrainMaterial(n: number, rome: boolean) {
     // Coarser tiles sit slightly lower, so where a stand-in and the finer tiles over it
     // are both drawn the finer one wins the depth test. Invisible from above: 0.1% of the
     // tile's size, 7 m at level 10, 1.8 km for the whole-map level-2 tiles.
-    standInDrop.value = tile.size * 0.001
+    standInDrop.value = tile.size * TILE_DROP
     origin.value.set(tile.x0 / 1000, tile.y0 / 1000)
     extent.value = tile.size / 1000
     texelM.value = tile.size / (n - 1)

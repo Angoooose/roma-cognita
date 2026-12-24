@@ -60,6 +60,7 @@ import { bankOf, type BridgeSite, deckProfile } from './bridges.ts'
 import { type FarmKind, farmKind, layFarm, rangeCorners } from './farms.ts'
 import { tombOf } from './tombs.ts'
 import { bankPlants } from './riverside.ts'
+import { bandBehind, type Wharf, wharfGround } from './wharf.ts'
 
 type Pt = [number, number]
 
@@ -77,8 +78,10 @@ export interface ModelInput {
   riverCourse: Pt[]
   /** The bridges placed over the river, which is fitted to them (bridges.ts). */
   bridges: BridgeSite[]
-  /** The ways from a bridge's end to the street it met (bridges.ts `landings`). */
+  /** The ways from a bridge's end to the street it met (bridges.ts `landings`), and round the docks (wharf.ts). */
   landings: Pt[][]
+  /** The quays along the river port (wharf.ts). */
+  wharves: Wharf[]
   /** Signed distance to the river, metres, clamped (plate.ts). */
   water: Float32Array
   /** Signed distance to the hull of the plan, metres (plate.ts). */
@@ -1070,6 +1073,9 @@ export const RIVER_LOW_M = 3
  * every texel reads alike, and all of Rome would be taken for bank (`bakeModel` checks).
  */
 const STRAND_M = [5, 14] as const
+/** No quay's ground is laid farther than this from the river, and no house stands so near one's edge, metres. */
+const RIVER_FAR_M = 40
+const WHARF_CLEAR_M = 24
 /**
  * How far the river's bed lies under its surface, metres: at the shore, and beyond that
  * `over` metres out. Only so the surface is drawn clear of it, not a sounding.
@@ -2097,6 +2103,17 @@ export function bakeModel(m: ModelInput) {
       }
   }
 
+  // The ground behind the river port's quays, level with their tops.
+  for (let i = 0; i < ground.length; i++) {
+    if (m.water[i] < -8 || m.water[i] >= RIVER_FAR_M) continue
+    const p: Pt = [
+      g.x0 + ((i % g.width) + 0.5) * g.texel,
+      g.y1 - (Math.floor(i / g.width) + 0.5) * g.texel,
+    ]
+    if (sites.some((s) => s.kind !== 'bridge' && inRing(p, s.rings[0]))) continue
+    ground[i] = wharfGround(m.wharves, p, ground[i], waterLevel) ?? ground[i]
+  }
+
   // Whatever was levelled beside the river, its strand stays at the water and the ground
   // rises from it no steeper than a bank, or the terrain's cells would carry the water's
   // edge up with them: a quay's wall or an abutment's stands in front of what is higher.
@@ -2379,6 +2396,8 @@ export function bakeModel(m: ModelInput) {
     keptBeside.push(...cragRings({ centre, bearing: Math.atan2(axis[0], axis[1]), crag }))
   }
   open.push(...keptBeside)
+  // Nor houses on the river port's quays.
+  open.push(...m.wharves.map((w) => bandBehind(w, -4, WHARF_CLEAR_M).slice(0, -1)))
   // The way into the Circus from the Forum Boarium, down to its starting gates.
   for (const mo of monuments) {
     const a = mo.design?.d.arena
@@ -3528,9 +3547,16 @@ export function bakeModel(m: ModelInput) {
       Math.min(t.years[1], crownUntil([t.x, t.y], t.r, t.ground)),
     ])
   // The banks: no trees on open ground, which is the Campus' meadow and the river port's.
+  const docks = m.wharves.map((w) => bandBehind(w, -4, WHARF_CLEAR_M))
   const bank = bankPlants(g, m.water, (p, isTree) => {
     const i = idx(p[0], p[1])
     return (
+      !docks.some((d) => inRing(p, d)) &&
+      m.wharves.every((w) =>
+        [w.line[0], w.line[w.line.length - 1]].every(
+          (e) => Math.hypot(e[0] - p[0], e[1] - p[1]) > 16,
+        ),
+      ) &&
       m.reach[i] <= MODEL_REACH_M &&
       !inCircuit(p[0], p[1]) &&
       !(isTree && m.fields.use[i] === LAND.open) &&
@@ -3711,6 +3737,14 @@ export function bakeModel(m: ModelInput) {
       // The rock faces, sculpted (crag.ts): each a grid of heights in centimetres over the
       // sea, `across` to a row, on the building's axes.
       crags,
+      // The quays along the river port (wharf.ts): each the top of its wall, x, y and the
+      // height, the river on its left, with its record's years and which ends stand free.
+      wharves: m.wharves.map((w) => ({
+        id: w.id,
+        free: w.free,
+        years: dates(m.places.get(w.id)).years,
+        line: w.line.map((q) => q.map((v) => round(v, 100))),
+      })),
       // The aqueducts, laid out (aqueducts.ts): each channel's years, bottom to top,
       // and the course in runs of arcade, wall and shafts.
       aqueducts: aqueducts.map(({ course, runs }) => ({

@@ -127,6 +127,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   },
   emporium: {
     model: 'quay',
+    // The middle of its mapped outline, for what is laid out round it (wharf.ts).
+    at: [12.4746696, 41.8823497],
     size: [165, 30],
     // Along the river's edge as it is mapped.
     bearing: 317.7,
@@ -135,6 +137,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     level: 13.8,
     ease: 40,
     worn: [-84, 84, -62, 14],
+    // The ground behind it, where goods wait for carts.
+    kept: [-84, 84, -34, -14],
     landing: {
       out: 6.5,
       over: 1.3,
@@ -146,8 +150,9 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
         { berth: 3, kind: 'post' },
       ],
       fence: true,
+      joined: true,
     },
-    why: 'The landing place of 193 BCE, "paved with stone", fenced with posts and given "steps up from the Tiber" by the censors of 174 (Livy 35.10.12, 41.27.8), its tufa embankments along the left bank for 165 m here (OpenStreetMap, relation 5660515), with corbels for mooring (P&A, Emporium, p. 200). Its height over the river, and a landing about 1.3 m over the water at its foot, are measured on Gatti\'s section from the river to the Porticus Aemilia (Bernardo 2014, fig. 8, scale bar 50 m), which gives the embankment itself to the 2nd century CE. The vaulted quay of popular accounts is imperial and is not drawn. How many stairs there were and how they went down, the fence\'s form and line and the mooring stones\' spacing are guessed; so are the boats, which had to be small enough to be "rowed and towed up to Rome" (Dionysius 3.44.3): the barges the size of the wreck Fiumicino 1, 17.18 by 5.6 m, of about 400 CE (Pomey, Kahanov and Rieth 2012, pp. 253–254), one ship from the sea, and skiffs (Propertius 1.14.3). The cranes are of Vitruvius\' two kinds for unloading ships (10.2.10), upright and on a revolving platform; none is recorded here. What lies on the quay is guessed: wine jars of the type Dressel 1, sacks, bales, timber.',
+    why: 'The landing place of 193 BCE, "paved with stone", fenced with posts and given "steps up from the Tiber" by the censors of 174 (Livy 35.10.12, 41.27.8), its tufa embankments along the left bank for 165 m here (OpenStreetMap, relation 5660515), with corbels for mooring (P&A, Emporium, p. 200). The plainer quays that ran on from it either way are laid by wharf.ts. Its height over the river, and a landing about 1.3 m over the water at its foot, are measured on Gatti\'s section from the river to the Porticus Aemilia (Bernardo 2014, fig. 8, scale bar 50 m), which gives the embankment itself to the 2nd century CE. The vaulted quay of popular accounts is imperial and is not drawn. How many stairs there were and how they went down, the fence\'s form and line and the mooring stones\' spacing are guessed; so are the boats, which had to be small enough to be "rowed and towed up to Rome" (Dionysius 3.44.3): the barges the size of the wreck Fiumicino 1, 17.18 by 5.6 m, of about 400 CE (Pomey, Kahanov and Rieth 2012, pp. 253–254), one ship from the sea, and skiffs (Propertius 1.14.3). The cranes are of Vitruvius\' two kinds for unloading ships (10.2.10), upright and on a revolving platform; none is recorded here. What lies on the quay is guessed: wine jars of the type Dressel 1, sacks, bales, timber.',
   },
   'porticus-aemilia': {
     model: 'navalia',
@@ -468,7 +473,10 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     size: [58, 14],
     bearing: 240.7,
     level: 12,
+    ease: 25,
     landing: { out: 3, over: 0.7, stairs: 2, berths: ['jars', 'sacks'], barge: 13 },
+    worn: [-44, 44, -24, 8],
+    kept: [-30, 30, -19, -6],
     guessed: true,
     why: "The city's old river port, \"just N of\" the Pons Aemilius (DAR, Portunus; Tiberis: Grand Embankment), built or rebuilt in 179 BCE by M. Fulvius with the piers of the bridge (Livy 40.51.4). Its form and size are not known, and it may have been a basin cut into the bank: drawn as a quay along it with two flights of steps down to a landing, as the Emporium's had steps, and two barges at it, smaller than the Emporium's.",
   },

@@ -5531,12 +5531,28 @@
     - part: base
       known: >-
         Paved with stone in 174 BCE, fenced with posts and given steps up from the
-        river. Quays of squared tufa probably of that century ran along the bank.
+        river. Quays of squared tufa, probably of that century, ran along the bank from
+        the Porta Trigemina, and with their warehouses reached about a kilometre.
       guessed: >-
         The height of the quay and of the landing at its foot. How many stairs there
         were and how they went down. The kind of fence, and that it ran round the
-        landward sides, leaving the river side open to unload.
+        landward sides, leaving the river side open to unload. The exact line of the
+        quays either side, drawn along the bank, and their worn paving and stairs. The
+        cart tracks behind.
       sources:
+        - source: digital-augustan-rome
+          locator: 'Emporium'
+          url: https://www.digitalaugustanrome.org/records/emporium/
+          quote: >-
+            quays stretched from the *Porta Trigemina to the bend of the Via Ostiensis
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Emporium, p. 200'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Emporium.html'
+          quote: >-
+            that extended along the left bank of the river for a kilometre south from the
+            porta Trigemina
+          supports: [known]
         - source: livy
           locator: '41.27.8'
           url: https://www.thelatinlibrary.com/livy/liv.41.shtml
@@ -5652,15 +5668,21 @@
   note: >-
     The landing place and market for goods shipped up the Tiber from Ostia, below the
     Aventine. The aediles of 193 BCE set it up, and the censors of 174 paved it,
-    fenced it and gave it steps. The map draws the 165 m of quay that has been
-    outlined, but the quays ran further both ways.
+    fenced it and gave it steps. Plainer quays ran on along the bank both ways, about
+    a kilometre in all.
   reasoning: >-
     The landing place and market for goods shipped up the Tiber from Ostia, below the
     Aventine outside the Porta Trigemina. Set up by the aediles of 193 BCE, it was
     paved, fenced and given steps by the censors of 174, and became part of the quays
     and warehouses that lined the river bank. The quay is drawn along the 165 m of its
     embankment OpenStreetMap outlines (relation 5660515), about 3.5 m over the river
-    after Gatti's section; the tufa quays ran further both ways. The vaulted quay with
+    after Gatti's section. The tufa quays ran further both ways, "from the *Porta
+    Trigemina to the bend of the Via Ostiensis" (Digital Augustan Rome) and, with the
+    warehouses, for a kilometre (Platner & Ashby): they are drawn plainer, along the bank
+    as it is mapped, from the embankment of the Forum Boarium for a kilometre. The street
+    before the Porticus Aemilia is recorded, "built on the same level" as a warehouse
+    beside it (Digital Augustan Rome, after Gatti 1934), its age not said; the tracks
+    from the quays to it and to the Porta Trigemina are guesses. The vaulted quay with
     great pierced mooring stones that popular accounts describe is not shown to be older
     than the Empire and is not drawn. The great vaulted hall behind it is its own
     record.
@@ -14597,7 +14619,7 @@
         A harbour just upstream of the Pons Aemilius, contracted for in 179 BCE.
       guessed: >-
         All of its shape. Drawn as a quay with steps down to a landing. It may have
-        been a basin cut into the bank.
+        been a basin cut into the bank. The track from it to the bridge's street.
       sources:
         - source: livy
           locator: '40.51.4'

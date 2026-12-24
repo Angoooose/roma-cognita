@@ -28,6 +28,7 @@ import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type MeshTile, tileIndex } from './tiles.ts'
 import { farmGround, type FarmGround } from './farms.ts'
+import { wharf, type WharfLine } from './harbour.ts'
 import { roadTomb, type RoadTomb } from './tombs.ts'
 import { tileTrees, TREE, treeForm, type Trees } from './trees.ts'
 import { COURSE, type Kept, Works } from './works.ts'
@@ -183,6 +184,16 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     b.dates = [f.from, f.to, 1, 0]
     farmGround(b, f)
   }
+  b.dates = ALWAYS
+
+  // The quays along the river port, either side of the Emporium (pipeline wharf.ts).
+  b.level = LEVEL.guessed
+  b.blocks = BLOCKS.tufa
+  for (const w of (meta.wharves ?? []) as (WharfLine & { years: [number, number] })[]) {
+    b.dates = [w.years[0], w.years[1], 1, 0]
+    wharf(b, w, meta.waterLevel as number)
+  }
+  b.blocks = null
   b.dates = ALWAYS
 
   // The aqueducts (pipeline aqueducts.ts): arcades of tufa and peperino striding

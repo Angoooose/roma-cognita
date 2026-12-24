@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { Frame, PART } from './architecture.ts'
-import { C } from './builder.ts'
+import { type Builder, C, ON_EARTH } from './builder.ts'
 import { LEVEL } from './evidence.ts'
 import { beam, lag } from './works.ts'
 
@@ -861,6 +861,8 @@ export interface Landing {
   cranes?: { berth: number; kind: 'legs' | 'post' }[]
   /** A fence of posts round the quay's landward sides. */
   fence?: boolean
+  /** Whether other quays run on from its ends (`wharf`); otherwise each end is broken down into the bank. */
+  joined?: boolean
 }
 
 /** A barge's lines at `long` metres: the proportions of the Fiumicino 1 wreck, 17.18 by 5.6 m. */
@@ -954,17 +956,27 @@ export const quay = (
       F.box(u - 0.13, u + 0.13, b - 0.2, b, h[0], h[1], C.travertine, C.travertine, true)
       F.box(u - 0.13, u + 0.13, a, a + 0.2, h[0], h[1], C.travertine, C.travertine, true)
     }
-    if (g.fence) fence(F, w, v, top, heads)
+    if (g.fence) fence(F, w, v, top, heads, !!g.joined)
     const known = F.b.level
     F.b.level = LEVEL.guessed
     harbourside(F, g, { w, v, top, z, water, edge, berth, half, back, heads })
+    roundabout(F, w, v, top, heads)
+    if (!g.joined)
+      for (const s of [-1, 1]) tumbled(F.sub((s * w) / 2, v, 0), s, g.out, top, water)
     F.b.level = known
   }
   for (const o of d.outlets ?? []) outlet(F, o, v, top, water)
 }
 
-/** Posts and rails round a quay's back and ends, with an opening behind each flight. */
-const fence = (F: Frame, w: number, v: number, top: number, heads: number[]) => {
+/** Posts and rails round a quay's back and ends, with an opening behind each flight, and along the river if quays run on (`joined`). */
+const fence = (
+  F: Frame,
+  w: number,
+  v: number,
+  top: number,
+  heads: number[],
+  joined: boolean,
+) => {
   const line = (a: number[], b: number[]) => {
     const long = Math.hypot(b[0] - a[0], b[1] - a[1])
     const n = Math.max(1, Math.round(long / 2.2))
@@ -985,7 +997,9 @@ const fence = (F: Frame, w: number, v: number, top: number, heads: number[]) => 
   const y = -v + 0.35
   const ends = [-w / 2 + 0.35, ...heads.flatMap((u) => [u - 3, u + 3]), w / 2 - 0.35]
   for (let k = 0; k < ends.length; k += 2) line([ends[k], y], [ends[k + 1], y])
-  for (const s of [-1, 1]) line([s * (w / 2 - 0.35), y], [s * (w / 2 - 0.35), v - 1])
+  // Open towards the river, for the way along the quays.
+  const to = joined ? v - 8 : v - 1
+  for (const s of [-1, 1]) line([s * (w / 2 - 0.35), y], [s * (w / 2 - 0.35), to])
 }
 
 /** What lies on a quay, each lot about 5 m across: jars of wine most of all. */
@@ -1125,5 +1139,382 @@ const outlet = (F: Frame, o: Outlet, v: number, top: number, water: number) => {
       F.quad(on(r0, k, v), on(r0, k + 1, v), on(r0, k + 1, y), on(r0, k, y), col)
       F.quad(on(r1, k, y), on(r1, k + 1, y), on(r1, k + 1, v), on(r1, k, v), col)
     }
+  }
+}
+
+/**
+ * Earth as the ground beside it is painted (shading.ts), in this light: trodden bare round
+ * the docks, and packed hard and pale along the ways.
+ */
+const EARTH = { trodden: new THREE.Color('#AC9876'), packed: new THREE.Color('#CDBE9C') }
+
+// --- round the docks -----------------------------------------------------------------
+
+/** A slab or block lying about at (u, v), its top `up` over z and a little out of level: `a` by `b` metres. */
+const loose = (
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  a: number,
+  b: number,
+  up: number,
+  seed: number,
+  col: THREE.Color,
+) => {
+  const S = F.sub(u, v, (lag(seed) - 0.5) * 1.4, z)
+  const tip = [lag(seed + 1) - 0.5, lag(seed + 2) - 0.5].map((t) => t * 0.16)
+  const c = [
+    [-a / 2, -b / 2],
+    [a / 2, -b / 2],
+    [a / 2, b / 2],
+    [-a / 2, b / 2],
+  ].map(([x, y]) => [x, y, up + x * tip[0] + y * tip[1]])
+  S.quad(c[0], c[1], c[2], c[3], col)
+  for (let k = 0; k < 4; k++) {
+    const [p, q] = [c[k], c[(k + 1) % 4]]
+    S.quad([p[0], p[1], -0.7], [q[0], q[1], -0.7], q, p, col)
+  }
+}
+
+/**
+ * What a paved quay's back runs out into: earth trodden up to it at each opening, slabs
+ * worn loose along its edge, and goods set down on the bare ground beyond.
+ */
+const roundabout = (F: Frame, w: number, v: number, top: number, heads: number[]) => {
+  for (const u of heads) {
+    const [a, b] = [2.6, 4.4]
+    const c = [
+      [u - a, -v - 0.4, top - 0.02],
+      [u + a, -v - 0.4, top - 0.02],
+      [u + b, -v - 6, -0.45],
+      [u - b, -v - 6, -0.45],
+    ]
+    F.quad(c[3], c[2], c[1], c[0], EARTH.packed)
+    F.tri(c[0], [u - b, -v - 0.4, -0.45], c[3], EARTH.packed)
+    F.tri(c[1], c[2], [u + b, -v - 0.4, -0.45], EARTH.packed)
+    // Its foot runs on under the earth, which lies lower the farther off it is seen from.
+    const f = [[u - b, -v - 0.4, -0.45], c[3], c[2], [u + b, -v - 0.4, -0.45]]
+    const g = [
+      [u - b - 1.2, -v - 0.4, EARTH_FOOT],
+      [u - b - 1.2, -v - 8.5, EARTH_FOOT],
+      [u + b + 1.2, -v - 8.5, EARTH_FOOT],
+      [u + b + 1.2, -v - 0.4, EARTH_FOOT],
+    ]
+    for (let k = 0; k < 3; k++) F.quad(f[k + 1], g[k + 1], g[k], f[k], EARTH.packed)
+  }
+  const look = F.b.look
+  F.b.look = ON_EARTH
+  const n = Math.round(w / 1.7)
+  for (let k = 0; k < n; k++) {
+    const seed = k * 7 + Math.round(w)
+    if (lag(seed) < 0.35) continue
+    const u = -w / 2 + ((k + lag(seed + 1)) * w) / n
+    if (heads.some((h) => Math.abs(h - u) < 4.6)) continue
+    const off = 0.9 + Math.pow(lag(seed + 2), 2) * 4.5
+    const [a, b] = [0.8 + lag(seed + 3) * 0.9, 0.6 + lag(seed + 4) * 0.5]
+    loose(F, u, -v - off, 0, a, b, 0.09 - off * 0.016, seed, pick(PAVED, seed + 5))
+  }
+  const lots = Math.max(2, Math.round(w / 11))
+  for (let k = 0; k < lots; k++) {
+    const seed = k * 31 + Math.round(w) + 400
+    const u = -w / 2 + ((k + 0.5) * w) / lots + (lag(seed) - 0.5) * 3
+    if (lag(seed + 1) < 0.2 || heads.some((h) => Math.abs(h - u) < 6)) continue
+    const P = F.sub(
+      u,
+      -v - (v > 10 ? 9 : 6.2) - lag(seed + 2) * 3,
+      (lag(seed + 3) - 0.5) * 0.7,
+    )
+    pick(SPILT, seed + 4)(P, seed + 5, false)
+  }
+  F.b.look = look
+}
+/** Paving stones, and those that have lain in the earth. */
+const PAVED = [C.stone, C.tufa, EARTH.packed]
+/** How far down made earth goes to meet the ground, which is drawn as much as this under the model from afar. */
+const EARTH_FOOT = -3.5
+/** What is set down off the paving: what takes no harm from the ground, or is on wheels. */
+const SPILT = [
+  GOODS[1],
+  GOODS[2],
+  GOODS[5],
+  GOODS[6],
+  GOODS[6],
+  GOODS[7],
+  GOODS[7],
+  GOODS[0],
+]
+
+/**
+ * Where a quay stops short: the bank heaped against its end (towards `s`), and fallen
+ * blocks of it down to the water. Its frame is at the wall's corner, the ledge before it.
+ */
+const tumbled = (F: Frame, s: number, out: number, top: number, water: number) => {
+  const drop = top - water
+  // The bank: from the top of the end wall down and away, and round to the ledge's front.
+  const ridge = [
+    [0, -6, top - 0.1],
+    [0, -1, top - 0.25],
+    [0, out * 0.5, top - drop * 0.55],
+    [0, out, water + 0.15],
+  ]
+  const foot = [
+    [11, -9, -1.2],
+    [10, -4, water + drop * 0.35],
+    [8, 0, water - 0.7],
+    [4, out * 0.8, water - 0.9],
+  ]
+  for (let k = 0; k + 1 < ridge.length; k++) {
+    const q = [ridge[k], foot[k], foot[k + 1], ridge[k + 1]].map(([u, v, z]) => [
+      u * s,
+      v,
+      z,
+    ])
+    // And straight down from its foot, for where the ground is drawn lower.
+    const down = [q[1], q[2]].map(([u, v]) => [u, v, EARTH_FOOT])
+    F.quad(q[1], down[0], down[1], q[2], EARTH.trodden)
+    if (s > 0) F.quad(q[3], q[2], q[1], q[0], EARTH.trodden)
+    else F.quad(q[0], q[1], q[2], q[3], EARTH.trodden)
+  }
+  for (let k = 0; k < 13; k++) {
+    const seed = k * 17 + (s > 0 ? 3 : 90)
+    const [a, r] = [lag(seed), lag(seed + 1)]
+    const u = 0.4 + a * 6
+    const v = -1 + r * (out + 1.4)
+    const z = top - 0.2 - ((v + 1) / (out + 1.5)) * drop - u * 0.09 * drop
+    loose(
+      F,
+      u * s,
+      v,
+      Math.max(water - 0.2, z),
+      1.1,
+      0.6 + a * 0.3,
+      0.28,
+      seed + 2,
+      PART.tufaGrey,
+    )
+  }
+}
+
+/** A quay along the river, as the pipeline lays it (wharf.ts): the top of its wall, the river on its left. */
+export interface WharfLine {
+  line: number[][]
+  /** Whether each of its ends stands free. */
+  free: [boolean, boolean]
+}
+/** How far the wharf's own top runs back over the bank, and where its paving gives out, metres. */
+const WHARF = { back: 13, paved: [3.2, 7.5], slab: 2 } as const
+
+/**
+ * A plain quay of tufa following the bank: its wall and coping, a paved edge worn away
+ * into trodden earth behind, stones to make fast to, stairs down its face to the water,
+ * and here and there a boat and what came off it. That tufa quays ran along here is known;
+ * their height, their line and all that is on them are guessed (data/places/rome.yaml,
+ * emporium), so the whole of it is shown as a guess.
+ */
+export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number) => {
+  const n = line.length
+  // Each point's way over the river, square to the wall there.
+  const over = line.map((_, k) => {
+    const [p, q] = [line[Math.max(0, k - 1)], line[Math.min(n - 1, k + 1)]]
+    const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
+    return [-(q[1] - p[1]) / L, (q[0] - p[0]) / L]
+  })
+  const along = [0]
+  for (let k = 1; k < n; k++)
+    along.push(
+      along[k - 1] + Math.hypot(line[k][0] - line[k - 1][0], line[k][1] - line[k - 1][1]),
+    )
+  const total = along[n - 1]
+  const G = new Frame(b, line[0][0], line[0][1], 0, waterLevel)
+  /** The frame at `s` metres along it: +v over the river, z = 0 its top. */
+  const at = (s: number) => {
+    let k = 0
+    while (k + 2 < n && along[k + 1] < s) k++
+    const t = (s - along[k]) / (along[k + 1] - along[k])
+    const mix = (p: number[], q: number[], i: number) => p[i] + (q[i] - p[i]) * t
+    const [p, q] = [line[k], line[k + 1]]
+    const way = Math.atan2(mix(over[k], over[k + 1], 0), mix(over[k], over[k + 1], 1))
+    return new Frame(b, mix(p, q, 0), mix(p, q, 1), way, mix(p, q, 2))
+  }
+  /** A point `s` along, `v` over the river and z over its top, in the frame of all of it. */
+  const w = (s: number, v: number, z: number) => {
+    const S = at(s)
+    const [x, y] = S.p(0, v)
+    return [x - G.cx, y - G.cy, S.base - waterLevel + z]
+  }
+  /** Where the earth behind the wall starts to sink under the bank's: nowhere in a straight line. */
+  const ebb = (s: number) => {
+    const from = 9 + 1.6 * Math.sin(s / 9 + 2 * Math.sin(s / 31)) + 0.8 * Math.sin(s / 3.7)
+    const end = Math.min(free[0] ? s : Infinity, free[1] ? total - s : Infinity)
+    return -Math.min(from, 4 + end * 0.4)
+  }
+  const pieces = Math.round(total / WHARF.slab)
+  const step = total / pieces
+  for (let k = 0; k < pieces; k++) {
+    const [a, c] = [k * step, (k + 1) * step]
+    const q = (v0: number, z0: number, v1: number, z1: number, col: THREE.Color) =>
+      G.quad(w(a, v0, z0), w(c, v0, z0), w(c, v1, z1), w(a, v1, z1), col)
+    // The wall, down past the river's bed, and its coping.
+    const foot = (s: number) => {
+      const p = w(s, 0, 0)
+      return [p[0], p[1], -2]
+    }
+    G.quad(foot(c), foot(a), w(a, 0, -0.4), w(c, 0, -0.4), PART.tufaGrey)
+    q(0.14, 0, 0.14, -0.4, C.peperino)
+    q(0.14, -0.4, 0, -0.4, C.peperino)
+    q(-0.75, 0, 0.14, 0, C.peperino)
+    // Earth behind it, sinking under the bank's own.
+    G.quad(
+      w(a, -WHARF.back - 1.5, EARTH_FOOT),
+      w(c, -WHARF.back - 1.5, EARTH_FOOT),
+      w(c, -WHARF.back, -1.1),
+      w(a, -WHARF.back, -1.1),
+      EARTH.trodden,
+    )
+    const [ea, ec] = [ebb(a), ebb(c)]
+    G.quad(
+      w(a, -WHARF.back, -1.1),
+      w(c, -WHARF.back, -1.1),
+      w(c, ec, -0.12),
+      w(a, ea, -0.12),
+      EARTH.trodden,
+    )
+    G.quad(
+      w(a, ea, -0.12),
+      w(c, ec, -0.12),
+      w(c, -0.75, -0.05),
+      w(a, -0.75, -0.05),
+      EARTH.trodden,
+    )
+  }
+  // The paving, in rows along the edge, each of slabs of its own lengths, sinking into the
+  // earth where it is worn: whole at the edge, broken at its back, and gone past `worn`.
+  const worn = (x: number) => {
+    const [near, far] = WHARF.paved
+    const wave = 0.5 + 0.5 * Math.sin(x / 23 + 1.3 * Math.sin(x / 61))
+    return near + (far - near) * wave
+  }
+  const deep = 1.1
+  for (let r = 0; r * deep < WHARF.paved[1] + 1; r++) {
+    const v = -0.75 - r * deep
+    for (let x = 0, k = 0; x < total; k++) {
+      const seed = r * 977 + k * 7
+      const to = Math.min(total, x + 1.1 + lag(seed) * 1.5)
+      const left = worn(x) - r * deep
+      if (left > 0 && (r < 2 || lag(seed + 1) < 0.35 + left * 0.45)) {
+        const col = pick([C.stone, C.stone, C.tufa], seed + 2)
+          .clone()
+          .lerp(EARTH.trodden, Math.min(0.75, Math.max(0.1, 0.8 - left * 0.22)))
+        const [a, c] = [x + 0.03, to - 0.03]
+        const z = -0.02
+        G.quad(
+          w(a, v - deep + 0.05, z),
+          w(c, v - deep + 0.05, z),
+          w(c, v, z),
+          w(a, v, z),
+          col,
+        )
+      }
+      x = to
+    }
+  }
+  // Its ends: a face where the bank or a lower landing shows it.
+  for (const [s, turn] of [
+    [0, 1],
+    [total, -1],
+  ]) {
+    // Under the top as it sinks towards the bank.
+    const top = [w(s, 0.14, 0), w(s, ebb(s), -0.12), w(s, -WHARF.back, -1.1)]
+    for (let k = 0; k < 2; k++) {
+      const [p, q] = [top[k], top[k + 1]]
+      const c = [p, [p[0], p[1], -3], [q[0], q[1], -3], q]
+      if (turn > 0) G.quad(c[0], c[1], c[2], c[3], PART.tufaGrey)
+      else G.quad(c[3], c[2], c[1], c[0], PART.tufaGrey)
+    }
+  }
+  for (const [k, s] of [0, total].entries())
+    if (free[k]) {
+      const E = at(s)
+      tumbled(E, k ? 1 : -1, 1.6, 0, waterLevel - E.base)
+    }
+
+  // Stairs down its face, and a skiff at the foot of most.
+  const flights = Math.max(1, Math.round(total / 95))
+  const stairs = Array.from({ length: flights }, (_, k) => ((k + 0.55) * total) / flights)
+  for (const [k, s] of stairs.entries()) {
+    const E = at(s)
+    const water = waterLevel - E.base
+    const steps = Math.ceil((0.25 - water) / 0.24)
+    const tread = 0.32
+    for (let i = 0; i < steps; i++) {
+      const z = -i * 0.24
+      const u = (i - steps / 2) * tread
+      E.box(
+        u,
+        u + tread + 0.01,
+        0,
+        1.5,
+        water - 1.6,
+        z - 0.02,
+        PART.tufaGrey,
+        C.retainingTop,
+      )
+    }
+    if (lag(k * 7 + 2) < 0.8)
+      skiff(
+        E.sub((steps / 2) * tread + 3.4, 1.5 + lag(k) * 0.6, Math.PI / 2 + 0.06, water),
+        6 + lag(k + 9) * 1.4,
+        k * 41 + 7,
+      )
+  }
+  const clear = (s: number, by: number) => stairs.every((x) => Math.abs(x - s) > by)
+
+  // Stones to make fast to, out of its face.
+  for (let k = 0; k < Math.floor(total / 11); k++) {
+    const s = (k + 0.5) * 11
+    if (!clear(s, 4)) continue
+    const E = at(s)
+    const z = Math.max(waterLevel - E.base + 0.7, -1.5)
+    E.box(-0.34, 0.34, 0, 0.6, z, z + 0.45, C.travertine, C.travertine, true)
+  }
+
+  // Barges alongside, fewer than at the docks, with what came off them on the edge.
+  const berths = Math.max(1, Math.round(total / 150))
+  for (let k = 0; k < berths; k++) {
+    const s = ((k + 0.5 + (lag(k * 5 + berths) - 0.5) * 0.5) * total) / berths
+    const by = stairs.reduce((m, x) => (Math.abs(x - s) < Math.abs(m - s) ? x : m))
+    // Off the stairs, above or below them.
+    const S = Math.abs(by - s) < 17 ? by + (s < by ? -17 : 17) : s
+    if (S < 14 || S > total - 14) continue
+    const E = at(S)
+    const L = bargeLines(12.5 + lag(k + 3) * 4)
+    const water = waterLevel - E.base
+    const side = k % 2 ? -1 : 1
+    const v = FENDER_M + L.beam / 2 + 0.3
+    barge(
+      E.sub(0, v, (side * Math.PI) / 2, water),
+      L,
+      (['timber', 'sacks', 'none', 'jars'] as const)[k % 4],
+      k % 3 !== 1,
+      k * 77 + 19,
+    )
+    for (const e of [-1, 1]) {
+      const post = e * (L.long / 2 + 1.5)
+      E.drum(post, -1.1, 0.17, 0.14, -0.5, 0.75, 7, DYE.spar)
+      rope(E, [post, -1.1, 0.55], [e * L.long * 0.43, v - 0.5, water + L.rail + 0.5], 0.35)
+    }
+    timbers(E.sub(-4.5, -4.6, 1.5), 5, k + 60)
+    pick(SPILT, k * 3 + 1)(E.sub(3.5, -4.4, 0.1), k + 61, false)
+  }
+  // And more of it along the way behind, thinning with distance from the docks.
+  for (let k = 0; k < Math.floor(total / 17); k++) {
+    const s = (k + 0.2 + lag(k + 70) * 0.6) * 17
+    if (lag(k * 3 + 71) < 0.45 || !clear(s, 6) || s > total - 6) continue
+    pick(SPILT, k * 5 + 72)(
+      at(s).sub(0, -5 - lag(k + 73) * 1.5, (lag(k + 74) - 0.5) * 0.9, -0.09),
+      k + 75,
+      false,
+    )
   }
 }

@@ -61,6 +61,12 @@ export const SKIN = {
 }
 
 /**
+ * `Builder.look` for plain things standing on the open earth, clear of anything built: the
+ * terrain is drawn a little under the model (shading.ts `under`), and they go down with it.
+ */
+export const ON_EARTH = 9
+
+/**
  * What is carved on a face of `SKIN.carved`: a shaft's flutes, met at an edge (the Doric's)
  * or with a flat fillet between them, its surface coordinates how many flutes round and
  * metres up, and how long the shaft is; or on an entablature, coordinates along it and up,

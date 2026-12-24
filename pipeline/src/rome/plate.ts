@@ -35,7 +35,14 @@ import sharp from 'sharp'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { servianCourse } from './servian.ts'
-import { type Ground, itinere, overGround, streetLines, TAKEN_UP } from './streets.ts'
+import {
+  type Ground,
+  itinere,
+  overGround,
+  streetLines,
+  TAKEN_UP,
+  trimEnd,
+} from './streets.ts'
 import {
   EDGE_CLAMP_M,
   FIELDS_REACH_M,
@@ -45,6 +52,7 @@ import {
 } from './fields.ts'
 import { ancientGround, capRidges } from './ground.ts'
 import { ISLAND, islandAt, islandRing, shipShore } from './island.ts'
+import { dockWays, layWharves, troddenBehind } from './wharf.ts'
 import { bankOf, endsOf, fitRiver, landings, placeBridges } from './bridges.ts'
 import { COURSES } from './aqueducts.ts'
 import { courseOver } from './riverside.ts'
@@ -167,6 +175,8 @@ const CAMPUS_WORN: [number, number][] = [
 const CAMPUS_AT: [number, number] = [12.4755, 41.9005]
 /** The street field's code for a generated main street (plate-0 alpha). */
 const MAIN_STREET = 223
+/** Half a paved street's width, metres: a way of earth stops as far again from it, so that it gives way at its edge. */
+const STREET_HALF_M = 3.5
 /** The street field's code for a road of trodden earth. */
 const EARTH_ROAD = 31
 /**
@@ -338,6 +348,9 @@ export async function bakePlate(
         `model: ${b.id}: its banks moved ${Math.abs(b.moved).toFixed(1)} m ${b.moved > 0 ? 'back' : 'out'} on each side to meet its ${b.water.toFixed(1)} m of arches and piers`,
       )
   const riverRings = riverPolys.flat()
+  // The quays along the river port, and the ways worn round its docks (wharf.ts).
+  const wharves = layWharves(riverRings)
+  const ways = dockWays(wharves)
   // The wall's course, SITAR's (servian.ts): the walled city is what it encloses.
   const course = servianCourse()
   const circuitRing = course.ring
@@ -490,8 +503,12 @@ export async function bakePlate(
       return d.model === 'square' && d.paving === 'earth'
     })
     .map((d) => d.ring)
-  const worn = designed.flatMap((d) => (d.worn ? [d.worn] : []))
-  // The ways from the bridges' ends to the streets nearest them (bridges.ts `landings`).
+  const worn = [
+    ...designed.flatMap((d) => (d.worn ? [d.worn] : [])),
+    ...wharves.map(troddenBehind),
+  ]
+  // The ways from the bridges' ends, and the docks', to the streets nearest them
+  // (bridges.ts `landings`).
   const isle = places.get(ISLAND)
   const isleShore = isle ? islandRing(riverRings, islandAt(isle.location)) : -1
   // They cross the open squares, and the bridges' own ramps.
@@ -511,19 +528,20 @@ export async function bakePlate(
       onBank(x, y),
   }
   const landed = landings(
-    bridgeEnds,
+    [...bridgeEnds, ...ways.ends.map((end) => ({ end }))],
     streets.map((l) => l.pts),
     (p) => inRiver(...p) || (isleShore >= 0 && inRing(p, riverRings[isleShore])),
     ([x, y]) => landingGround.keepOff(x, y),
     (a, b) => overGround(a, b, landingGround),
-  )
+  ).map((l) => trimEnd(l, 2 * STREET_HALF_M))
   for (const l of landed)
     console.log(
-      `  a way from a bridge to the nearest street, ${l
+      `  a way from a bridge or a dock to the nearest street, ${l
         .slice(1)
         .reduce((m, q, i) => m + Math.hypot(q[0] - l[i][0], q[1] - l[i][1]), 0)
         .toFixed(0)} m`,
     )
+  landed.push(...ways.lines)
   const trodden = signedField(grid, [...squares, ...worn], CITY_CLAMP_M)
   // --- the country ---------------------------------------------------------------------
   // The roads the plots face: the plan's, and the map's own (Itiner-e) across the grid,
@@ -558,7 +576,7 @@ export async function bakePlate(
     waterLevel: riverHigh,
     monuments: [...cleared, ...bridgeEnds.map((e) => e.ramp)],
     built: builtGround(),
-    markets: [...marketGround(places), ...squares],
+    markets: [...marketGround(places), ...squares, ...wharves.map(troddenBehind)],
     open: [
       {
         ring: CAMPUS_OPEN.map(([lon, lat]) => projection.forward(lon, lat)),
@@ -589,6 +607,7 @@ export async function bakePlate(
     ),
     bridges,
     landings: landed,
+    wharves,
     water,
     reach: reachField,
     reachM: PLATE_REACH_M,

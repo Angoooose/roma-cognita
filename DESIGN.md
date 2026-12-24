@@ -830,6 +830,11 @@ What is known and what is generated are kept apart in the data too:
       (model.ts), so its ledge and boats stand in the river. The Porticus Aemilia's vaults are bare
       and step down to the river, as Gatti and Rodriguez Almeida reconstruct them. The
       imperial quay, its ramps and Monte Testaccio are later and are not drawn.
+      Either side of the Emporium plainer quays follow the bank (`wharf.ts`): from the
+      Forum Boarium's embankment for the kilometre Platner & Ashby give them, their line
+      guessed. Earth tracks join both docks to the streets, and the known street before
+      the Porticus Aemilia is laid. The ground behind is trodden bare, and no house, tree
+      or reed stands on it.
       The quays, boats, cranes and goods are built in `harbour.ts`. No Tiber barge of the
       Republic survives, so the barges are the size of a wreck of about 400 CE and dressed
       as a carved relief shows one; the boats and all that lies on the quays count as

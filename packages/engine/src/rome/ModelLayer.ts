@@ -39,7 +39,7 @@ import {
   vec2,
   vec3,
 } from 'three/tsl'
-import { terrainUniforms } from '../terrain/material.ts'
+import { TILE_DROP, terrainUniforms } from '../terrain/material.ts'
 import type { Ground } from './PlanLayer.ts'
 import { LEVEL, paled, plaster } from './evidence.ts'
 import {
@@ -57,7 +57,7 @@ import {
 } from './shading.ts'
 import { REEDS_M_PX, reedMesh, riverMesh, riverSurface } from './river.ts'
 import { SHADE, SHADOW_DEPTH, SHUT_DEPTH, sun } from './sun.ts'
-import { C, LEVELS, STONE } from './builder.ts'
+import { C, LEVELS, ON_EARTH, STONE } from './builder.ts'
 import {
   BOX_STRIDE,
   DOOR_CLEAR_M,
@@ -2243,6 +2243,9 @@ function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F) {
 }
 const rgbOf = (c: THREE.Color) => vec3(c.r, c.g, c.b)
 
+/** The side of the terrain's tiles under Rome close in, its deepest (TerrainTiles), metres. */
+const TILE_M = 3453
+
 function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   // Built by hand, the geometry's winding is not consistent: both faces are drawn,
@@ -2273,6 +2276,15 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
       .sub(sink)
       // Sculpted ground lies with the terrain round it, which is let down a little.
       .sub(select(surface.greaterThan(9.5), planUniforms.under, float(0)))
+      // What stands on the open earth goes down with it as far as it is drawn: its tile
+      // lies lower again by a share of its size (terrain/material.ts).
+      .sub(
+        select(
+          look.greaterThan(ON_EARTH - 0.5).and(look.lessThan(10)),
+          planUniforms.under.mul(float(1).add(float(TILE_M * TILE_DROP).div(vex))),
+          float(0),
+        ),
+      )
       .mul(vex),
   )
   // Heights over the ground as built, before the model rises.

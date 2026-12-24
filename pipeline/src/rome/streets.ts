@@ -454,7 +454,7 @@ const centre = (pts: Pt[]): Pt => [
 const dist = (a: Pt, b: Pt) => Math.hypot(b[0] - a[0], b[1] - a[1])
 const mirror = (p: Pt, about: Pt): Pt => [2 * about[0] - p[0], 2 * about[1] - p[1]]
 
-function trimEnd(line: Pt[], m: number): Pt[] {
+export function trimEnd(line: Pt[], m: number): Pt[] {
   const out = [...line]
   while (out.length > 1 && m > 0) {
     const [a, b] = [out[out.length - 2], out[out.length - 1]]
