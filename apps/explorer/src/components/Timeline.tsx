@@ -21,6 +21,7 @@ export function Timeline() {
   const span = map?.politics.window
   const events = useEvents((s) => s.events)
   const counts = useMemo(() => events?.counts(), [events])
+  const reading = useEvents((s) => s.listOpen || s.event !== null)
 
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
@@ -40,7 +41,13 @@ export function Timeline() {
   return (
     // The compass stands to the year's right, the corner's last word.
     <div data-over-map className="fixed right-4 bottom-4 flex items-center gap-2">
-      <TimelinePanel year={year} span={span} onYear={goToYear} counts={counts} />
+      <TimelinePanel
+        year={year}
+        span={span}
+        onYear={goToYear}
+        counts={counts}
+        showCounts={reading}
+      />
       <Compass map={map} />
     </div>
   )
@@ -63,6 +70,7 @@ export function TimelinePanel({
   span: [first, last],
   onYear,
   counts,
+  showCounts = false,
   className,
 }: {
   year: number
@@ -70,6 +78,8 @@ export function TimelinePanel({
   onYear: (year: number) => void
   /** How many events each year has, for the bars under the rule. */
   counts?: Map<number, number>
+  /** Whether the bars are out: while the reader has the events open. */
+  showCounts?: boolean
   className?: string
 }) {
   const [open, setOpen] = useState(initialOpen)
@@ -97,7 +107,14 @@ export function TimelinePanel({
         aria-hidden={!open}
       >
         {open && (
-          <Scale year={year} first={first} last={last} onYear={onYear} counts={counts} />
+          <Scale
+            year={year}
+            first={first}
+            last={last}
+            onYear={onYear}
+            counts={counts}
+            showCounts={showCounts}
+          />
         )}
       </div>
       <Tooltip>
@@ -143,6 +160,8 @@ const INDEX = 'var(--gold)'
 const RULE_Y = 11
 /** The width of a year's bar of events: a year's pitch, less a gap to the next. */
 const BAR = 2.6
+/** The longest bar, for the year with the most events: it stops short of the numbers. */
+const BAR_MAX = 9.5
 
 function Scale(props: {
   year: number
@@ -150,8 +169,11 @@ function Scale(props: {
   last: number
   onYear: (y: number) => void
   counts?: Map<number, number>
+  showCounts: boolean
 }) {
-  const { year, first, last, onYear, counts } = props
+  const { year, first, last, onYear, counts, showCounts } = props
+  const bars = [...(counts ?? [])].filter(([y]) => first <= y && y <= last)
+  const most = Math.max(1, ...bars.map(([, n]) => n))
   const at = (y: number) => `${((y - first) / (last - first)) * 100}%`
   // A fine tick every year, a longer one every five. The window's ends are numbered,
   // and the fives between them, or only the tens when fives would crowd; a round number
@@ -208,11 +230,16 @@ function Scale(props: {
                   y2={RULE_Y + (t.major || t.label ? 6 : 3.5)}
                   stroke="currentColor"
                   strokeOpacity={t.major ? 0.85 : 0.5}
+                  // The bars stand where the ticks do, and take their place.
+                  className={cn(
+                    'transition-opacity duration-250 ease-out motion-reduce:transition-none',
+                    showCounts && 'opacity-0',
+                  )}
                 />
                 {t.label && (
                   <text
                     x={at(t.year)}
-                    y={RULE_Y + 18}
+                    y={RULE_Y + 20}
                     textAnchor="middle"
                     fill="currentColor"
                     fillOpacity={t.major ? 0.9 : 0.65}
@@ -223,20 +250,28 @@ function Scale(props: {
                 )}
               </g>
             ))}
-            {/* A bar hangs under each year with events, longer where there are more. */}
-            {[...(counts ?? [])]
-              .filter(([y]) => first <= y && y <= last)
-              .map(([y, n]) => (
+            {/* A bar hangs under each year with events, longer where there are more: by the
+                square root, so a quiet year still shows beside the fullest. They grow out
+                of the rule together, and fold back into it. */}
+            <g
+              className="transition-transform duration-250 ease-out motion-reduce:transition-none"
+              style={{
+                transform: `scaleY(${showCounts ? 1 : 0})`,
+                transformOrigin: `0 ${RULE_Y}px`,
+              }}
+            >
+              {bars.map(([y, n]) => (
                 <rect
                   key={y}
                   x={at(y)}
                   y={RULE_Y}
                   width={BAR}
-                  height={Math.min(8.5, 2.5 + n * 0.75)}
+                  height={BAR_MAX * Math.sqrt(n / most)}
                   transform={`translate(${-BAR / 2} 0)`}
                   className="fill-primary"
                 />
               ))}
+            </g>
           </svg>
         </SliderPrimitive.Track>
         <SliderPrimitive.Thumb

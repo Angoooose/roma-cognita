@@ -1748,8 +1748,12 @@ copy. What we take from it:
   - An event's panel gives its date, one sentence, the sides and who won, what came
     before and after, and its evidence, folded. A territory's panel says which event
     began or ended it.
-  - On the timeline's ruler, bars hang under the years that have events, longer for
-    more. They say where there is something to read, not how much happened.
+  - While the list or an event is open, bars hang from the timeline's ruler under the
+    years that have events, longer for more. They grow out of the rule as the events
+    open and fold back as they close, and the ticks give way to them; the rest of
+    the time the ruler is plain. A bar's length goes by the square root of the count, so
+    quiet years still show beside the fullest. They say where there is something to
+    read, not how much happened.
   - The title block's last row is About. It opens the one dialog in the
     interface: what the map is, where it stands, how to use it, how far to
     trust it (§1, with Rome's generated fabric as the exception, §7.7) and whose work it is
