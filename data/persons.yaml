@@ -5196,9 +5196,11 @@
 - id: p-lentulus-spinther
   names:
     - { text: P. Cornelius Lentulus Spinther, preferred: true }
+  dprr: 2290
   sources:
+    - { source: wikidata-dprr, locator: P6863 2290 }
     - source: cicero-pis
-      locator: '34'
+      locator: '35'
       quote: >-
         Publius Lentulus the consul passed a law concerning me in the comitia centuriata
       supports: []
@@ -5224,7 +5226,9 @@
 - id: julia-caesaris
   names:
     - { text: Julia (daughter of Caesar), preferred: true }
+  dprr: 3874
   sources:
+    - { source: wikidata-dprr, locator: P6863 3874 }
     - source: livy-per
       locator: '106'
       quote: >-
