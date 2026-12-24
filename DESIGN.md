@@ -777,6 +777,11 @@ What is known and what is generated are kept apart in the data too:
       is cut more than 1.2 m into rising ground a retaining wall of squared tufa
       holds it back. The terrain over the model's board is drawn on a grid of
       about 5 m (§7.1) so it follows the levelled ground.
+    - **A hill the terrain has lost.** Where a front was cut into a hill that the
+      smoothed terrain shows nearly level, the hill is raised behind it in the same
+      ground (`bank`, model.ts), to the height a source gives and clear of the streets
+      at its foot: the Monte d'Oro over the tomb of the Scipios, 12 m above its floor
+      (D'Andrea 2023, p. 35). The hill's outline is a guess, and the note says so.
     - **The Circus Maximus** lies in its valley as its excavators found it: the
       street outside at about 14 m above the sea and the track about 5 m below it
       (`arena`, model.ts), the valley's floor taken down to that street in

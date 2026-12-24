@@ -271,9 +271,11 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     // The cross road it fronted: no other tomb before it.
     kept: [-13, 13, 7, 24],
     form: 'rock',
-    h: 9,
+    h: 10.3,
+    // At the foot of the Monte d'Oro, whose top was 12 m over the tomb's floor.
+    bank: { h: 12, run: 16, side: 120, back: 210 },
     order: 'ionic',
-    why: 'Cut in the rock early in the 3rd century BCE, its façade rebuilt about 150 BCE (Sovrintendenza): "the natural rock … hewn vertically and coated with plaster for a length of some 25 m" (P&A, Sepulcrum Scipionum, pp. 484–486), a plain podium with three arched openings and above it an engaged colonnade framing three niches (DAR, after Coarelli; other reconstructions exist) with the statues Livy saw (38.56.4), said to be Publius and Lucius Scipio and Ennius. The figures painted on the podium, of which scraps survive (Sovrintendenza), are not drawn; the order of the half-columns and the height are conjectural. Set on the outline of the excavated tomb, its front on the north-west side (OpenStreetMap, way 254710670), it faces north-west onto the road between the Appia and the Latina.',
+    why: 'Cut in the rock early in the 3rd century BCE, its façade rebuilt about 150 BCE (Sovrintendenza): "the natural rock … hewn vertically and coated with plaster for a length of some 25 m" (P&A, Sepulcrum Scipionum, pp. 484–486), a low podium with one plain door and a second, arched, for the gallery added in the 2nd century, and above it one wide recess where half-columns alternate with three statues, those Livy saw (38.56.4), said to be Publius and Lucius Scipio and Ennius: Volpe’s reconstruction (D’Andrea 2023, pp. 17–18, fig. 5), which rejects the three arched doors and three niches of Coarelli’s (DAR). It was cut into the foot of the Monte d’Oro (D’Andrea, p. 16), whose top was 12 m over its floor by the shaft sunk to it in the 1780s (p. 35); the terrain is nearly level there now, so the hill is raised, its outline a guess. The figures painted on the podium, of which scraps survive (Sovrintendenza), are not drawn; the order of the half-columns and the height are conjectural. Set on the outline of the excavated tomb, its front on the north-west side (OpenStreetMap, way 254710670), it faces north-west onto the road between the Appia and the Latina.',
   },
   'sepulcrum-semproniorum': {
     model: 'tomb',

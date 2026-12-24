@@ -75,6 +75,12 @@ interface Placing {
     behind?: [number, number, number, number]
   }
   /**
+   * The hill its front was cut into, where the smoothed terrain has lost it: raised
+   * behind its front to `h` over its level, `run` metres back, and falling to the
+   * terrain over `side` metres past its ends and `back` metres behind (model.ts).
+   */
+  bank?: { h: number; run: number; side: number; back: number }
+  /**
    * A circus's arena, sunk below the street outside (its level): `half` as wide across,
    * and `depth` under it, metres. The ground climbs from it under its stands over
    * `bank`, or as an open bank where it has none, and behind its starting gates as a

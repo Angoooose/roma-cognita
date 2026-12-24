@@ -329,6 +329,13 @@ const SITE = { walk: 3, ease: 10, cut: 1.2, run: 8 }
 const TERRACE = { inside: 6, level: 12, step: 1.5 }
 
 /**
+ * A hill raised behind a front cut into it (a design's `bank`), metres: how far behind
+ * the front it starts to climb, how far its top runs on level, and how near a street
+ * its foot comes and how far from it the hill is whole.
+ */
+const BANK = { foot: 2.5, top: 40, road: 6, clear: 24 }
+
+/**
  * A circus's sunk arena (a design's `arena`), metres: how far its floor runs level beyond
  * its edge, under the stands, and how far the ground lies under its sand. The bank
  * climbs evenly, so it meets the sand in a clean line.
@@ -1865,6 +1872,51 @@ export function bakeModel(m: ModelInput) {
     return out
   })
   retaining.splice(0, retaining.length, ...held)
+
+  // The hills fronts were cut into (a design's `bank`), raised where the terrain,
+  // smoothed, has lost them: from `BANK.foot` metres behind the front, under the
+  // building's own rock, and clear of the streets that ran past the hill's foot.
+  for (const mo of sites) {
+    const bank = mo.design!.d.bank
+    if (!bank) continue
+    const { centre, size, axis } = mo.design!
+    const reach = size[0] / 2 + bank.side + bank.back
+    const [x0, y0, x1, y1] = [
+      centre[0] - reach,
+      centre[1] - reach,
+      centre[0] + reach,
+      centre[1] + reach,
+    ]
+    const near = m.streets.flatMap((l) =>
+      l.pts
+        .slice(1)
+        .map((q, i) => [l.pts[i], q] as [Pt, Pt])
+        .filter(([a, b]) => segDist(centre, a, b) < reach),
+    )
+    for (let y = y0; y <= y1; y += g.texel)
+      for (let x = x0; x <= x1; x += g.texel) {
+        const k = idx(x, y)
+        if (k < 0) continue
+        const p: Pt = [
+          g.x0 + ((k % g.width) + 0.5) * g.texel,
+          g.y1 - (Math.floor(k / g.width) + 0.5) * g.texel,
+        ]
+        const [dx, dy] = [p[0] - centre[0], p[1] - centre[1]]
+        const u = Math.abs(dx * axis[1] - dy * axis[0]) - size[0] / 2
+        const v = size[1] / 2 - (dx * axis[0] + dy * axis[1])
+        if (v < BANK.foot || v > bank.back || u > bank.side) continue
+        // The hill ends at a street: none of it on the far side.
+        if (near.some(([a, b]) => crosses(centre, p, a, b))) continue
+        const road = Math.min(Infinity, ...near.map(([a, b]) => segDist(p, a, b)))
+        const share =
+          smoothstep(BANK.foot, bank.run, v) *
+          (1 - smoothstep(bank.run + BANK.top, bank.back, v)) *
+          (1 - smoothstep(0, bank.side, u)) *
+          smoothstep(BANK.road, BANK.road + BANK.clear, road)
+        const top = mo.base + bank.h
+        if (top > ground[k]) ground[k] += (top - ground[k]) * share
+      }
+  }
 
   // Known buildings standing on one another in the same years are a mistake in their
   // placing: the build says so.
@@ -4051,6 +4103,13 @@ function outsideRing(line: Pt[], ring: Pt[]): Pt[][] {
   }
   flush()
   return out
+}
+
+/** Whether the segments a–b and c–d cross. */
+function crosses(a: Pt, b: Pt, c: Pt, d: Pt) {
+  const side = (p: Pt, q: Pt, r: Pt) =>
+    (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]) > 0
+  return side(a, b, c) !== side(a, b, d) && side(c, d, a) !== side(c, d, b)
 }
 
 /** Whether a segment runs into a ring, looked at every metre. */

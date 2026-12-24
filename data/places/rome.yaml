@@ -5782,10 +5782,11 @@
   form:
     - part: base
       known: >-
-        The front was the rock of the hill, cut straight and plastered for about 25 m,
-        with arched openings. It had paintings of figures, which are not drawn.
+        The front was the rock of the hill, cut straight and plastered for about 25 m. It
+        had paintings of figures, which are not drawn.
       guessed: >-
-        Its height, and three openings.
+        Its height, and its two doors: the old one in the middle, and one for the new
+        gallery nearer the Via Appia. An older reconstruction has three arches.
       sources:
         - source: platner-ashby
           locator: 'Sepulcrum Scipionum, p. 485'
@@ -5801,6 +5802,14 @@
             mentre il podio era decorato da affreschi figurati, di cui si conservano
             alcuni tratti
           supports: [known]
+        - source: dandrea-2023
+          locator: 'pp. 17–18'
+          url: https://www.ledonline.it/ledonline/NS-110/storie-sugli-scipioni.pdf
+          quote: >-
+            all’originario accesso centrale, costruito con il sepolcro, sarebbe stato
+            aggiunto alla metà del II secolo un solo secondo ingresso associato alla
+            nuova galleria
+          supports: [guessed]
         - source: digital-augustan-rome
           locator: 'Sepulcrum: Cornelii Scipiones'
           url: https://www.digitalaugustanrome.org/records/sepulcrum-cornelii-scipiones/
@@ -5823,11 +5832,28 @@
           supports: [known]
     - part: capitals
       guessed: >-
-        Drawn Ionic.
+        Drawn Ionic. They were Ionic or Corinthian.
+      sources:
+        - source: dandrea-2023
+          locator: 'p. 17'
+          url: https://www.ledonline.it/ledonline/NS-110/storie-sugli-scipioni.pdf
+          quote: >-
+            scandito da semicolonne scanalate, ioniche o corinzie, su basi di tipo
+            attico
+          supports: [guessed]
     - part: walls
       guessed: >-
-        Three niches between the half-columns. Others rebuild the front differently.
+        One wide recess, with the half-columns along its back. An older reconstruction has
+        three niches in its place.
       sources:
+        - source: dandrea-2023
+          locator: 'p. 17'
+          url: https://www.ledonline.it/ledonline/NS-110/storie-sugli-scipioni.pdf
+          quote: >-
+            una tripartizione più stretta della facciata monumentale, con un’unica
+            rientranza scandita da semicolonne alternate a tre statue di dimensioni pari
+            al vero
+          supports: [guessed]
         - source: digital-augustan-rome
           locator: 'Sepulcrum: Cornelii Scipiones'
           url: https://www.digitalaugustanrome.org/records/sepulcrum-cornelii-scipiones/
@@ -5840,7 +5866,7 @@
         Livy saw three statues at the tomb, said to be Publius and Lucius Scipio and the
         poet Ennius.
       guessed: >-
-        Where on the front they stood, their pose and their stone.
+        Their places between the half-columns, their pose and their stone.
       sources:
         - source: livy
           locator: '38.56.4'
@@ -5872,12 +5898,28 @@
         the tomb was inherited by the Cornelii Lentuli, who reused it briefly under Claudius
         for the burial of Cornelia Gaetulica
       supports: [to]
+    - source: dandrea-2023
+      locator: 'p. 16'
+      url: https://www.ledonline.it/ledonline/NS-110/storie-sugli-scipioni.pdf
+      quote: >-
+        Il monumento si trovava alle pendici della collina cosiddetta Monte d’Oro, nel
+        punto in cui il tracciato dell’Appia iniziava ad essere in salita
+      supports: [location]
   confidence: certain
   review: draft
   note: >-
-    The family tomb of the Cornelii Scipiones by the Via Appia, cut into the tufa
-    rock, with a painted front about 25 metres long. The first burial was L. Scipio
-    Barbatus, consul in 298 BCE; the poet Ennius was also buried here.
+    The family tomb of the Cornelii Scipiones, cut into the foot of a hill by the Via
+    Appia. Its painted front, about 25 metres long, faced travellers leaving Rome. The
+    first burial was L. Scipio Barbatus, consul in 298 BCE. One of its three statues was
+    said to be the poet Ennius.
+  reasoning: >-
+    Little of the front survives, and it has been rebuilt on paper in two ways. Coarelli
+    gave it three arched doors with a niche over each. Volpe’s later study of the traces
+    left on the rock found one door, a second added with the new gallery in the middle of
+    the 2nd century BCE, and one recess for the statues; the model follows it. Today’s
+    ground there is nearly level, so the hill is raised to 12 metres over the tomb’s
+    floor, the depth of the shaft sunk from its top in the 1780s to reach the tomb; its
+    outline is a guess.
 
 - id: sepulcrum-semproniorum
   kind: tomb
