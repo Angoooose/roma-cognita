@@ -6125,7 +6125,7 @@
   kind: tomb
   within: roma
   pleiades: '323719627'
-  location: [12.48503, 41.89993]
+  location: [12.4854, 41.89973]
   names:
     - { text: Sepulcrum Semproniorum, lang: la, preferred: true }
     - { text: Tomb of the Sempronii, lang: en }
@@ -6135,9 +6135,9 @@
   form:
     - part: base
       known: >-
-        Its doorstep was 2 m above the road.
+        Its doorstep was about 2 m above the road, on a moulded base 4.7 m wide.
       guessed: >-
-        How wide it was, drawn 5 m.
+        The blocks below the top metre, which the drawing leaves out.
       sources:
         - source: platner-ashby
           locator: 'sepulcra, Semproniorum, p. 486'
@@ -6145,12 +6145,24 @@
           quote: >-
             The threshold was 2 metres above the pavement of the road
           supports: [known]
+        - source: lanciani-1876-vermino
+          locator: 'p. 127'
+          url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
+          quote: >-
+            la cui soglia elevasi circa due metri sul piano della strada
+          supports: [known]
+        - source: lanciani-1876-vermino
+          locator: 'pl. XII'
+          url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
+          supports: []
     - part: walls
       known: >-
-        A travertine front with a plain arched door, under a carved frieze and a
-        cornice. The burial room behind is cut into the hill.
+        A travertine front 4 m high over its doorstep, drawn block by block when it was
+        found: an arched door 1.5 m wide, an inscription naming Gnaeus Sempronius, his
+        sister and his mother, and a frieze of palms under a cornice. The burial room
+        behind, 1.6 by 2.7 m, is cut into the hill.
       guessed: >-
-        Its height. The frieze’s pattern, drawn plain.
+        The shape and height of the cliff on either side of it.
       sources:
         - source: platner-ashby
           locator: 'sepulcra, Semproniorum, p. 486'
@@ -6164,6 +6176,22 @@
           quote: >-
             over the doorway was a decorated frieze and cornice
           supports: [known]
+        - source: lanciani-1876-vermino
+          locator: 'p. 127'
+          url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
+          quote: >-
+            nell'ipogeo scavato nella rupe
+          supports: [known]
+        - source: lanciani-1876-vermino
+          locator: 'p. 128'
+          url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
+          quote: >-
+            sorgente a picco sulle valli longitudinali
+          supports: [known]
+        - source: lanciani-1876-vermino
+          locator: 'pl. XII'
+          url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
+          supports: []
   sources:
     - { source: platner-ashby, locator: 'sepulcra#Semproniorum, p. 486' }
     - { source: pleiades, locator: places/323719627 }
@@ -6188,21 +6216,40 @@
       quote: >-
         Much of the tomb’s superstructure is extant, including the façade
       supports: [to]
+    - source: lanciani-1876-vermino
+      locator: 'p. 126'
+      url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
+      quote: >-
+        scoperto fino dall'anno 1863 all'angolo sud-est del cortile detto di s. Felice
+      supports: [location]
+    - source: lanciani-1876-vermino
+      locator: 'p. 127'
+      url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
+      quote: >-
+        parallelo altresì al ciglio della rupe quirinale
+      supports: [location]
   confidence: probable
   review: draft
   note: >-
-    The tomb of the Sempronii, just outside the Porta Sanqualis. It has a travertine
-    front with an arched door into a chamber cut in the rock, and was excavated in
-    1863. Its lettering and decoration date it to the second half of the 1st century
-    BCE, so it may be later than our period.
+    The tomb of Gnaeus Sempronius, his sister Sempronia and their mother Larcia, just
+    outside the city wall. Its travertine front stood against the cliff of the Quirinal,
+    above the road that climbed to the gate. It was found in 1863 and still stands, now
+    in a cellar. It dates from the second half of the 1st century BCE, so it may be later
+    than our period.
   reasoning: >-
-    The tomb of the Sempronii, which Platner & Ashby date only to "the end of the
-    republic" (so it is shown from the middle of 100–27 BCE), just outside the
-    Porta Sanqualis at the top of the present Via della Dataria. It has a travertine front with an arched door into a chamber cut in
-    the rock, and was excavated in 1863.
-    Digital Augustan Rome dates it to the second half of the 1st century BCE from its
-    lettering and decoration, so it may well be later than the window; the map takes
-    the part of that span that falls within it.
+    Platner & Ashby date it only to "the end of the republic", so it is shown from the
+    middle of 100–27 BCE; Digital Augustan Rome dates it to the second half of the 1st
+    century BCE from its lettering and decoration, so it may well be later than the
+    window, and the map takes the part of that span that falls within it. Lanciani and
+    Platner & Ashby call the gate above it the Porta Sanqualis; SITAR puts the Salutaris
+    there, and the map follows it. Lanciani found it at the south-east corner of the
+    courtyard of S. Felice, 18.95 m from the "Portone della Panatteria", a gate of the
+    Quirinal palace across the street; that distance reaches only the courtyard’s north
+    end as it stands now, where it is placed, so its spot is good to some 20 m. Its front ran
+    parallel to the brow of the hill and to the road, so it faces about west. The front
+    is built from the drawing published in 1876 (pl. XII), checked against Nash’s
+    photograph. Lanciani describes the hill there as rock rising sheer over the valleys;
+    the ground today is a slope, so the cliff is sculpted, its outline a guess.
 
 # --- streets and roads -------------------------------------------------------------
 # Paved on the model's board (pipeline/src/rome/streets.ts). Streets in the Forum

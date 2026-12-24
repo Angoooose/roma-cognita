@@ -12,6 +12,8 @@ export interface Patch {
   step: number
   across: number
   heights: (number | null)[]
+  /** The years it stands, where it does not always. */
+  years?: [number, number]
 }
 
 /** Its colour is all its paint's (ModelLayer.ts `cragPaint`). */
@@ -45,12 +47,15 @@ export function crag(b: Builder, p: Patch) {
     const [du, dv] = steep.map((x) => x * (SOFT + (1 - SOFT) * t))
     const l = Math.hypot(du, dv, 1)
     return {
-      at: [p.centre[0] + c * u + s * v, p.centre[1] - s * u + c * v, 0, slope],
+      // Its steepness, and how far along its face it is, whichever way that turns, near enough:
+      // from the patch's own middle, as the plane's metres are too large to paint grit by.
+      at: [p.centre[0] + c * u + s * v, p.centre[1] - s * u + c * v, 0, slope, u + v * 0.6],
       base: z(i, j)! / 100,
       normal: [-(c * du + s * dv) / l, -(-s * du + c * dv) / l, 1 / l],
     }
   }
-  const { look, occludes } = b
+  const { look, occludes, dates } = b
+  if (p.years) b.dates = [...p.years, 1, 0]
   b.look = SKIN.crag * 10
   b.occludes = false
   for (let j = 0; j + 1 < along; j++)
@@ -84,5 +89,6 @@ export function crag(b: Builder, p: Patch) {
         )
     }
   b.look = look
+  b.dates = dates
   b.occludes = occludes
 }

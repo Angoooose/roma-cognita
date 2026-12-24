@@ -1162,6 +1162,30 @@
     embanked in the 1880s, and for the Servian Wall (pp. 60–66). Locators are its pages.
   usedBy: pipeline/src/rome/model.ts, packages/engine/src/rome/builder.ts
 
+- id: lanciani-1876-vermino
+  kind: modern
+  citation: >-
+    R. Lanciani, "Ara di Vermino", Bullettino della Commissione archeologica comunale di
+    Roma 4 (1876), 121–140, pl. XII
+  url: https://archive.org/details/bullettino02unkngoog
+  note: >-
+    Public domain. Read for the tomb of the Sempronii and the cliff of the Quirinal it
+    stood against (pp. 126–128); pl. XII is the measured drawing of its front, with its
+    mouldings and frieze at a larger scale and a plan of its chamber. Quotes are in the
+    Italian of the scan. Locators are its pages.
+  usedBy: pipeline/src/rome/servian.ts, packages/engine/src/rome/sempronii.ts
+
+- id: nash-photo-sempronii
+  kind: modern
+  citation: >-
+    E. Nash, photograph of the tomb of the Sempronii, Fototeca Unione, FU.Roma.SPSE.2
+    (Stanford Digital Repository)
+  url: https://exhibits.stanford.edu/nash/catalog/jq560wn2846
+  note: >-
+    Its entablature, inscription and the head of its arch as they stand, looked at to
+    check the drawing of 1876.
+  usedBy: packages/engine/src/rome/sempronii.ts
+
 - id: camardo-rossetto-ponti
   kind: modern
   citation: >-

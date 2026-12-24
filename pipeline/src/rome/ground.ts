@@ -336,6 +336,31 @@ export const RIDGES: Ridge[] = [
     source:
       'Platner & Ashby, Clivus Argentarius, p. 121: from the Forum by the Carcer to the Porta Fontinalis; Delfino, Forum Iulium (2014), III.3: the upper storey of the forum’s shops opening onto it, their cut face up to about 20 m',
   },
+  {
+    what: "the foot of the Quirinal's west slope, by the streets that climb it from the Campus: the terrain, smoothed between the hill and the plain, stands 26–31 m",
+    line: [
+      [12.482829, 41.901086],
+      [12.483632, 41.900841],
+      [12.483987, 41.900116],
+    ],
+    level: [19, 23],
+    flat: 12,
+    rise: 0.4,
+    source:
+      'The street there stood at 19, 20 and 23 m in 1909 (SITAR, elevation points of the Piano Regolatore Generale), a ceiling for the Republican level',
+  },
+  {
+    what: 'the head of the valley under the Quirinal, north of the last: the terrain, smoothed, stands 26–34 m',
+    line: [
+      [12.484215, 41.902515],
+      [12.484996, 41.901394],
+    ],
+    level: [22, 23],
+    flat: 12,
+    rise: 0.4,
+    source:
+      'The street there stood at 22 and 23 m in 1909 (SITAR, elevation points of the Piano Regolatore Generale), a ceiling for the Republican level',
+  },
 ]
 
 /** How far up a valley's sides a correction reaches, metres above its floor. */

@@ -1,6 +1,14 @@
 import { DESIGNS } from '../src/rome/designs.ts'
 import { expect, it } from 'vitest'
-import { byFoot, cragRings, onPlane, sculpt, scrubOn } from '../src/rome/crag.ts'
+import {
+  byFoot,
+  cragRings,
+  onPlane,
+  type Patch,
+  sculpt,
+  scrubOn,
+  uncut,
+} from '../src/rome/crag.ts'
 
 // A rock 6 m high along a front 10 m wide, on level ground, its hill behind it.
 const site = {
@@ -77,4 +85,32 @@ it('keeps every design’s scrub behind its rock', () => {
     for (const [u, v] of scrubOn({ ...site, id, crag }, height))
       expect(byFoot(crag, [u, v]).d, id).toBeGreaterThan(0)
   }
+})
+
+it('stands whole where a front is still to be built, over all the front leaves open', () => {
+  const own = {
+    ...site,
+    crag: {
+      ...site.crag,
+      foot: [
+        [20, 0, 0],
+        [6, 0, 6],
+        ...site.crag.foot.slice(1, 3),
+        [-6, 0, 6],
+        [-20, 0, 0],
+      ] as [number, number, number][],
+    },
+  }
+  const whole = uncut(own, -37, level, level)
+  expect(whole.years).toEqual([-100000, -38])
+  const at = (p: Patch, u: number, v: number) =>
+    p.heights[
+      Math.round((v - p.from[1]) / p.step) * p.across + Math.round((u - p.from[0]) / p.step)
+    ]
+  const cut = sculpt(own, level, level).patch
+  for (const u of [-3.5, 0, 3.5]) {
+    expect(at(cut, u, -1.2)).toBeNull()
+    expect(at(whole, u, -1.2)).not.toBeNull()
+  }
+  expect(at(whole, 0, -2)!).toBeGreaterThan(2200)
 })

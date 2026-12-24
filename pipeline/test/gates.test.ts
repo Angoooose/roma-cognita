@@ -63,6 +63,17 @@ describe('waysOut', () => {
     expect(cutByWall([{ id: 'way', pts: way.pts }], wall, [gate])).toEqual([])
   })
 
+  it('runs by the way a source gives, and on to the nearest road', () => {
+    const way: Pt[] = [
+      [60, -30],
+      [20, -50],
+    ]
+    const [out] = waysOut([{ ...gate, way }], [road], outside, straight)
+    expect(out.pts[0]).toEqual(gate.at)
+    expect(out.pts).toContainEqual([20, -50])
+    expect(out.pts.at(-1)).toEqual([20, -80])
+  })
+
   it('leaves a gate that has its road alone', () => {
     const own: Pt[] = [gate.at, gate.outer, [100, -80]]
     expect(waysOut([gate], [road, own], outside, straight)).toEqual([])

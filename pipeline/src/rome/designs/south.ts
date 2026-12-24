@@ -317,12 +317,41 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   },
   'sepulcrum-semproniorum': {
     model: 'tomb',
-    size: [5, 4],
-    bearing: 290,
+    at: [12.4854, 41.89973],
+    size: [4.71, 3.5],
+    bearing: 275,
+    // The road it fronted: nothing before it.
+    kept: [-26, 26, 2, 14],
     form: 'facade',
-    h: 5,
+    h: 6,
     sill: 2,
-    why: 'A small travertine front with "a plain arched entrance … 2 metres above the pavement of the road, and over the doorway … a decorated frieze and cornice" (P&A, sepulcra, p. 486), against the tufa hill on the Vicus Salutis. The size of the front and the pattern of its frieze are not known from a text read here: about 5 m each way, the frieze plain.',
+    // The Quirinal's brow behind it, level with the ground at the gate above.
+    bank: { h: 7.5, run: 22, side: 46, back: 130 },
+    // The hill's sheer tufa along the road, south to where the road turns up to the gate.
+    crag: {
+      foot: [
+        [42, -7, 0],
+        [36, -2.5, 1.6],
+        [29, 1.2, 3.6],
+        [21, 2.6, 5.4],
+        [13, 2.9, 6.4],
+        [6.5, 3, 6],
+        [3.2, 2.7, 5],
+        // Along the front, drawn out with the terrain, as high as its cornice.
+        [2.45, 1.75, 4.05],
+        [-2.45, 1.75, 4.05],
+        [-3.2, 2.7, 4.7],
+        [-8, 3.2, 5.6],
+        [-16, 2.9, 6],
+        [-24, 1.4, 5.4],
+        [-31, -2.4, 4.2],
+        [-36, -9, 2.8],
+        [-39, -17, 1.4],
+        [-41, -25, 0],
+      ],
+      front: [-2.4, 2.4, 1.75],
+    },
+    why: 'Drawn block by block from the measured drawing made after it was found in 1863 (Lanciani, Bullettino Comunale 4, 1876, pp. 126–128, pl. XII): a travertine front 4.71 m wide and, over its doorstep, 4 m high, with an arched door 1.5 m wide and 2 m high, a frieze of palms and palmettes under dentils and eggs, and its inscription; behind it a chamber 1.6 by 2.7 m cut in the rock. The doorstep was "circa due metri sul piano della strada" (p. 127); the drawing shows only the upper metre of what was under it, and the courses below are inferred. The front ran parallel "al ciglio della rupe quirinale" (p. 127), the hill there "una rupe tufacea sorgente a picco sulle valli longitudinali" (p. 128); the terrain has smoothed that cliff to a slope, so the rock is sculpted here and the hill raised behind it to the level of the ground at the gate, some 45 m over the sea, where the top of the hill stood at 47–50 m in 1909 (SITAR’s survey points). How high the rock stood beside the front, and its outline, are guesses. It was found 18.95 m from the "Portone della Panatteria" of the Quirinal palace, in the courtyard of S. Felice (p. 126); the drawing does not fix it closer, so its place is good to some 20 m, and its bearing, about west, is that of the brow and the courtyard’s side.',
   },
   'aedes-portuni': {
     model: 'unknownTemple',

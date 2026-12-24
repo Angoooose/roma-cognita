@@ -813,7 +813,10 @@ What is known and what is generated are kept apart in the data too:
       patch and the patch's rim sunk into the terrain, so they meet without a seam.
       The engine paints it as rock where it is steep and as the country's own turf
       where it is not (engine crag.ts, `cragPaint`). A built `front` in the line leaves
-      the rock open for its own wall. Where the rock stood and how high is the design's
+      the rock open for its own wall, and the rock beside it is dressed sheer. The tomb
+      of the Scipios was cut in the rock itself, and is drawn out with it; the front of
+      the Sempronii was built against theirs, the Quirinal's "rupe tufacea sorgente a
+      picco" (Lanciani 1876, p. 128), and stands at its true height. Where the rock stood and how high is the design's
       to source; its ledges and scrub are illustrative.
     - **The Circus Maximus** lies in its valley as its excavators found it: the
       street outside at about 14 m above the sea and the track about 5 m below it

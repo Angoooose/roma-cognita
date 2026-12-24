@@ -38,6 +38,8 @@ export interface Patch {
   step: number
   across: number
   heights: (number | null)[]
+  /** The years it stands, astronomical, where it does not always (`uncut`). */
+  years?: [number, number]
 }
 
 export interface Site {
@@ -190,18 +192,23 @@ export function sculpt(
   /** How much a point is behind the built front: there the rock's edge is the wall's, cut straight. */
   const cutAt = (u: number) =>
     front ? 1 - smooth(-1.5, 0.5, Math.max(front[0] - u, u - front[1])) : 0
+  /** How near a point is to the built front: the rock was dressed back sheer to take it. */
+  const byFront = (u: number) =>
+    front ? 1 - smooth(0.5, 4.5, Math.max(front[0] - u, u - front[1])) : 0
   const height = (u: number, v: number) => {
     const [x, y] = to([u, v])
     const cut = cutAt(u)
+    const dressed = byFront(u)
     // The rock's line wanders, in bays and in blocks.
-    const rough = 1 - cut
+    const rough = (1 - cut) * (1 - dressed * 0.7)
     const du = (noise(u / 6, v / 6, 1) * 1.1 + noise(u / 2.1, v / 2.1, 2) * 0.8) * rough
     const dv = (noise(u / 6, v / 6, 3) * 1.1 + noise(u / 2.1, v / 2.1, 4) * 0.8) * rough
     const { d, h } = byFoot(crag, [u + du, v + dv])
     const plain = hill(x, y)
     const low = lerp(floor(x, y), base, cut)
     // From foot to brow over a few metres, the higher the rock the further.
-    const run = lerp(0.7 + h * 0.3 + noise(u / 5, v / 5, 5) * 0.8, 0.5, cut)
+    const slant = 0.7 + h * 0.3 + noise(u / 5, v / 5, 5) * 0.8
+    const run = lerp(lerp(slant, 0.8, dressed), 0.5, cut)
     const t = clamp(d / run)
     const steps = t * LEDGES + noise(u / 7, v / 7, 6) * 0.35 * rough
     const ledge =
@@ -225,7 +232,9 @@ export function sculpt(
       Math.exp(Math.min(0, d) / 1.1) *
       (0.6 + noise(u / 2.4, v / 2.4, 9) * 0.6)
     const z =
-      d > -OUT ? over(plain + (d <= 0 ? fallen : 0), rock, h > 0.5 ? 1 : 0.01) : plain
+      d > -OUT
+        ? over(plain + (d <= 0 ? fallen : 0), rock, h > 0.5 ? lerp(1, 0.01, cut) : 0.01)
+        : plain
     return { z, d: byFoot(crag, [u, v]).d, h, plain, low }
   }
 
@@ -235,9 +244,16 @@ export function sculpt(
     for (let i = 0; i < across; i++) {
       const [u, v] = [start[0] + i * STEP, start[1] + j * STEP]
       const p = height(u, v)
-      const inFront = front && u > front[0] + 0.5 && u < front[1] - 0.5 && v > front[2] - 1
-      if (p.d > IN || p.d < -OUT || inFront) {
+      // Within a built front: the ground before it runs in under its wall, and the rock
+      // starts again behind it.
+      const within = front && u > front[0] + 0.5 && u < front[1] - 0.5 && v < front[2]
+      const underWall = within && v > front[2] - STEP
+      if (p.d > IN || p.d < -OUT || (within && !underWall && v > front[2] - STEP * 2.5)) {
         heights.push(null)
+        continue
+      }
+      if (underWall) {
+        heights.push(Math.round(Math.min(p.plain, base) * 100))
         continue
       }
       const rim = Math.max(
@@ -276,6 +292,41 @@ export function sculpt(
     /** The patch's own height at a point across and along. */
     height: (u: number, v: number) => height(u, v).z,
     to,
+  }
+}
+
+/**
+ * The rock as it stood where a front was later built against it, until the year before
+ * `from`: over the front's own width, and a little past it into the rock either side.
+ */
+export function uncut(
+  site: Site,
+  from: number,
+  hill: (x: number, y: number) => number,
+  floor: (x: number, y: number) => number,
+): Patch {
+  const [a, b, face] = site.crag.front!
+  const [u0, u1] = [a - STEP * 2, b + STEP * 2]
+  // Its foot run straight across, from the rock on one side to the rock on the other.
+  const foot = site.crag.foot.filter(([u]) => u < a - 0.2 || u > b + 0.2)
+  const { patch } = sculpt({ ...site, crag: { foot } }, hill, floor)
+  const cell = (at: number, k: 0 | 1) => (at - patch.from[k]) / STEP
+  const [i0, i1] = [Math.ceil(cell(u0, 0)), Math.floor(cell(u1, 0))]
+  const [j0, j1] = [
+    Math.ceil(cell(face - STEP * 4, 1)),
+    Math.floor(cell(face + STEP * 3, 1)),
+  ]
+  const across = i1 - i0 + 1
+  const heights = Array.from({ length: across * (j1 - j0 + 1) }, (_, k) => {
+    const [i, j] = [i0 + (k % across), j0 + Math.floor(k / across)]
+    return patch.heights[j * patch.across + i] ?? null
+  })
+  return {
+    ...patch,
+    from: [patch.from[0] + i0 * STEP, patch.from[1] + j0 * STEP],
+    across,
+    heights,
+    years: [-100000, from - 1],
   }
 }
 

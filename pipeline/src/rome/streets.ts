@@ -111,7 +111,8 @@ const nearestAlongRing = (ring: Pt[], p: Pt) => dist(nearestAlong(ring, p).q, p)
 /**
  * The way out of each gate no recorded road leaves by, trodden earth: to the nearest
  * road in sight of it outside the wall, over the easiest ground. Which gate had which road is not
- * recorded for these, only that a gate had a way through it.
+ * recorded for these, only that a gate had a way through it. Where a source says how the
+ * road out of one ran (`way`), it runs so, and on from there to the nearest road.
  */
 export function waysOut(
   gates: CourseGate[],
@@ -129,7 +130,9 @@ export function waysOut(
   return gates
     .filter((g) => !roads.some((l) => nearestAlongRing(l, g.outer) < 5))
     .map((g) => {
-      let best = { q: g.outer, d: Infinity }
+      const led = g.way ?? []
+      const from = led[led.length - 1] ?? g.outer
+      let best = { q: from, d: Infinity }
       for (const l of roads)
         for (let i = 0; i + 1 < l.length; i++) {
           const n = Math.max(1, Math.ceil(dist(l[i], l[i + 1]) / 10))
@@ -138,11 +141,16 @@ export function waysOut(
               l[i][0] + ((l[i + 1][0] - l[i][0]) * k) / n,
               l[i][1] + ((l[i + 1][1] - l[i][1]) * k) / n,
             ]
-            const d = dist(q, g.outer)
-            if (d < best.d && sees(g.outer, q)) best = { q, d }
+            const d = dist(q, from)
+            if (d < best.d && sees(from, q)) best = { q, d }
           }
         }
-      return { gate: g.name, pts: [g.at, ...route(g.outer, best.q)] }
+      const on = route(from, best.q)
+      if (!led.length) return { gate: g.name, pts: [g.at, ...on] }
+      return {
+        gate: g.name,
+        pts: [...smoothLine([g.at, g.outer, ...led], 2), ...on.slice(1)],
+      }
     })
 }
 

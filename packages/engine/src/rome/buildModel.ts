@@ -705,7 +705,9 @@ function guessedIn(d: Design | undefined, year: number) {
 
 /**
  * The types of building whose heights are the ground's: a bridge's from its river to its
- * banks, the island's from the water to its shore. So are a tomb's cut into a `bank`.
+ * banks, the island's from the water to its shore. So are those of a
+ * tomb whose front was the rock itself (`form: 'rock'`); one built against a cliff stands
+ * at its own height, and the design gives the cliff's.
  */
 const SPANS_GROUND = new Set(['bridge', 'island'])
 
@@ -715,7 +717,8 @@ function monument(b: Builder, m: Monument, year: number) {
   if (!m.design) return
   const { phases, ...d } = m.design
   const now = Object.assign({}, d, ...(phases ?? []).filter((ph) => ph.from <= year))
-  b.spansGround = SPANS_GROUND.has(m.design.model) || 'bank' in m.design
+  b.spansGround =
+    SPANS_GROUND.has(m.design.model) || (m.design as { form?: string }).form === 'rock'
   const built = buildDesign(b, now, m.base)
   b.spansGround = false
   return built

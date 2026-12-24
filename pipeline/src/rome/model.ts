@@ -42,7 +42,7 @@ import {
   storeys,
 } from './city.ts'
 import { excavatedHouses, OUTSIDE, profileAt } from './areas.ts'
-import { cragRings, onPlane, type Patch, sculpt, scrubOn } from './crag.ts'
+import { cragRings, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
 import { layFurniture } from './furniture.ts'
 import { layShrines, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
@@ -2052,6 +2052,10 @@ export function bakeModel(m: ModelInput) {
     }
     const { patch, under, height } = sculpt(site, between(hills), between(beforeHills))
     crags.push(patch)
+    // Before a front built inside the window, the rock stood whole.
+    const begun = yearsOf(mo.id)[0]
+    if (crag.front && begun > WINDOW[0])
+      crags.push(uncut(site, begun, between(hills), between(beforeHills)))
     const rings = cragRings(site)
     const [x0, y0, x1, y1] = bounds(rings.flat(), g.texel)
     for (let y = y0; y <= y1; y += g.texel)

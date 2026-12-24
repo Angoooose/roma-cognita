@@ -2500,12 +2500,14 @@ const BARE: [number, number] = [0.85, 1.35]
 /**
  * Sculpted ground (`SKIN.crag`, pipeline crag.ts): turf as the open country's round it
  * (fields.ts), and rock where it is too steep for turf: tufa in uneven level beds, streaked
- * down its face, broken by cracks. `slope` is its steepness, `height` metres over the sea.
+ * down its face, broken by cracks. `slope` is its steepness, `height` metres over the sea,
+ * `along` metres along its face.
  * Each scale of it fades out as it gets too fine to draw.
  */
-function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F) {
+function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F, along: F) {
   const at = positionWorld.xy
-  const px = max(fwidth(at.x), fwidth(at.y)).max(fwidth(height)).max(0.005)
+  // (Not from the plane's metres, which come in steps too coarse for it.)
+  const px = max(fwidth(along), fwidth(height)).max(0.005)
   return Fn(() => {
     const out = vec3(1).toVar()
     If(on, () => {
@@ -2513,8 +2515,6 @@ function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F) {
         seededNoise(p, seed).mul(float(1).sub(smoothstep(scale * 0.3, scale, px)))
       const mottle = (scale: number, seed: number) => faded(at.div(scale), scale, seed)
       const grass = turf(mottle).grass.mul(float(1).add(mottle(3.2, 61).mul(0.1)))
-      // Along the face, whichever way it turns, near enough.
-      const along = at.x.add(at.y.mul(0.6))
       // The beds are uneven, and pinch out.
       const lie = height.add(mottle(7, 97).mul(1.1)).add(mottle(1.8, 98).mul(0.3))
       const beds = faded(vec2(along.div(5), lie.div(0.9)), 0.9, 91)
@@ -2531,11 +2531,44 @@ function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F) {
         mix(
           face,
           rgbOf(ROCK.stain),
-          smoothstep(0.08, 0.5, streaks.add(blotch.mul(0.4))).mul(0.55),
+          smoothstep(0.08, 0.5, streaks.add(blotch.mul(0.4))).mul(0.34),
         ),
       )
       // The shadowed undercut of a bed.
       face.mulAssign(float(1).sub(smoothstep(0.12, 0.4, beds.negate()).mul(0.16)))
+      // Partings between the beds and upright cracks, each opening and closing along its
+      // length: dark where a noise crosses nothing.
+      const line = (n: F, wide: number, scale: number) =>
+        float(1)
+          .sub(smoothstep(0, wide, n.abs()))
+          .mul(float(1).sub(smoothstep(scale * 0.08, scale * 0.3, px)))
+      const opens = (scale: number, seed: number) =>
+        smoothstep(-0.05, 0.3, faded(vec2(along, height).div(scale), scale, seed))
+      const parting = line(
+        seededNoise(vec2(along.div(4.5), lie.div(0.7)), 81),
+        0.05,
+        0.7,
+      ).mul(opens(1.9, 86))
+      const crack = line(
+        seededNoise(
+          vec2(
+            along.add(faded(vec2(along, height).div(0.8), 0.8, 82).mul(0.3)).div(1.6),
+            height.div(3.5),
+          ),
+          83,
+        ),
+        0.035,
+        1.6,
+      ).mul(opens(2.6, 87))
+      face.mulAssign(float(1).sub(max(parting.mul(0.24), crack.mul(0.3))))
+      // The grit of it, and the pits weathered out of the softer bands.
+      const grit = faded(vec2(along.div(0.16), height.div(0.13)), 0.14, 84)
+      const pits = smoothstep(
+        0.2,
+        0.5,
+        faded(vec2(along.div(0.3), height.div(0.17)), 0.17, 85),
+      )
+      face.mulAssign(float(1).add(grit.mul(0.18)).sub(pits.mul(0.12)))
       const bare = smoothstep(
         BARE[0],
         BARE[1],
@@ -2699,7 +2732,7 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
   const stored = attribute('colour', 'vec4')
   const level = floor(stored.w.mul(LEVELS).add(0.5)).toVarying()
   const lit = stored.xyz
-    .mul(select(sculpted, cragPaint(sculpted, skin.y, ground), paint))
+    .mul(select(sculpted, cragPaint(sculpted, skin.y, ground, skin.z), paint))
     .mul(foot)
     .mul(mix(float(1), open, 0.25))
     .mul(wash)

@@ -77,6 +77,8 @@ export const GATES: {
   at?: [number, number]
   openings?: number
   bronze?: boolean
+  /** Where the road out of it ran, lon/lat from the gate on, where a source says. */
+  way?: [number, number][]
   what: string
 }[] = [
   {
@@ -98,7 +100,21 @@ export const GATES: {
   {
     name: 'Porta Salutaris',
     sitar: 16541,
-    what: "SITAR's site, on the Quirinal's west brow by the Via della Dataria",
+    // Past the front of the Sempronii's tomb, 6 m off, and round the foot of the hill.
+    way: [
+      [12.485566, 41.899275],
+      [12.485404, 41.899356],
+      [12.485295, 41.89947],
+      [12.485283, 41.899595],
+      [12.485305, 41.899736],
+      [12.485305, 41.89986],
+      [12.485233, 41.899981],
+      [12.48505, 41.90009],
+      [12.483987, 41.900116],
+      [12.483632, 41.900841],
+      [12.482829, 41.901086],
+    ],
+    what: "SITAR's site, on the Quirinal's west brow by the Via della Dataria. The road up to it from the Campus followed \"più o meno esattamente l'andamento della odierna salita\", ran along the hill's brow in front of the tomb of the Sempronii and turned to cut the wall squarely (Lanciani, Bullettino Comunale 4, 1876, p. 127); at its foot it is led to the Via Lata",
   },
   {
     name: 'Porta Quirinalis',
@@ -181,6 +197,8 @@ export interface CourseGate {
   outer: Pt
   openings: number
   bronze: boolean
+  /** Where the road out of it ran, from the gate on (`GATES`). */
+  way?: Pt[]
   surveyed: boolean
   what: string
 }
@@ -343,6 +361,7 @@ export function servianCourse(): Course {
       outer: along(onAgger ? RUN.aggerOut : RUN.out),
       openings: g.openings ?? 1,
       bronze: g.bronze ?? false,
+      way: g.way?.map((q) => projection.forward(...q)),
       surveyed: certain(g),
       what: g.what,
     }

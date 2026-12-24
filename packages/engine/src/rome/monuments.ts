@@ -33,6 +33,7 @@ import {
   victory,
 } from './statues.ts'
 import { quay } from './harbour.ts'
+import { semproniiTomb } from './sempronii.ts'
 import { galbasTomb } from './tombs.ts'
 import {
   BASILICA_WORKS,
@@ -4760,12 +4761,12 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
   }
 }
 
-/** A known tomb: a plain façade (the Sempronii's), a square block (Galba's), or a front cut into a hillside (`scipiosTomb`). */
+/** A known tomb: a façade against a cliff (`semproniiTomb`), a square block (Galba's), or a front cut into a hillside (`scipiosTomb`). */
 interface Tomb {
   form: 'facade' | 'block' | 'rock'
   h: number
   order?: Order
-  /** A façade's plain arched door, under a frieze and cornice: its sill this high above the road. */
+  /** A façade's doorstep: this high above the road. */
   sill?: number
 }
 
@@ -4887,23 +4888,10 @@ const scipiosTomb = (
   F.quad([-hw, back, top], [-hw, f - 0.3, top], [hw, f - 0.3, top], [hw, back, top], trim)
 }
 
-const tomb: Build<Design & Tomb> = (F, d, w, l, face, shade) => {
+const tomb: Build<Design & Tomb> = (F, d, w, l, face) => {
   if (d.form === 'block') return galbasTomb(F, w, l, d.h)
   if (d.form === 'rock') return scipiosTomb(F, d, w, l, face)
-  const f = l / 2
-  const sill = d.sill ?? 0
-  F.box(-w / 2, w / 2, -f, f - 0.6, -F.deep, d.h, face)
-  F.box(-w / 2, w / 2, f - 0.6, f, -F.deep, 0, face)
-  archedWall(F, [-w / 2, w / 2], f, 0.6, [0, d.h], [0], 0.6, sill, sill + 1.4, face)
-  F.quad(
-    [-0.6, f - 0.55, sill],
-    [0.6, f - 0.55, sill],
-    [0.6, f - 0.55, sill + 2],
-    [-0.6, f - 0.55, sill + 2],
-    PART.door,
-  )
-  F.box(-w / 2, w / 2, -f, f + 0.06, d.h, d.h + 0.4, shade)
-  F.box(-w / 2 - 0.15, w / 2 + 0.15, -f, f + 0.25, d.h + 0.4, d.h + 0.62, face)
+  semproniiTomb(F, w, l / 2, d.sill ?? 0, -l / 2)
 }
 
 /** A plain building: walls `h` high under a hipped or gabled roof, a door on its front. */
