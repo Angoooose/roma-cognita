@@ -194,6 +194,8 @@ export function createTerrainMaterial(n: number, rome: RomeParts | null) {
   const standInDrop = uniform(0)
   const origin = uniform(new THREE.Vector2())
   const extent = uniform(1)
+  /** The tile's corner from the plate of Rome's, metres. */
+  const fromPlate = uniform(new THREE.Vector2())
   const texelM = uniform(1)
   const lattice = waterLattice(uv().mul(extent))
   /** `plan()` on the tiles over the plan of Rome; elsewhere `off`, what it comes to there. */
@@ -259,8 +261,15 @@ export function createTerrainMaterial(n: number, rome: RomeParts | null) {
   const km = origin.add(uv().mul(extent))
   // Kilometres per screen pixel: detail finer than about two pixels is faded out rather
   // than left to shimmer.
-  const pxKm = max(fwidth(km.x), 1e-6)
+  // Taken within the tile: `km` is too big for float32 to hold to a pixel's size close in
+  // (6 cm steps at Rome), and its derivative would flicker between none and a whole step.
+  const pxKm = max(fwidth(uv().x.mul(extent)), 1e-6)
   const pxM = pxKm.mul(1000)
+  // Metres from the plate of Rome's corner, true to a millimetre, for what is drawn finely
+  // there, and how they change over a pixel.
+  const onPlate = fromPlate.add(uv().mul(extent.mul(1000)))
+  const plateDx = dFdx(onPlate)
+  const plateDy = dFdy(onPlate)
   const detail = (wavelengthKm: number) =>
     float(1).sub(smoothstep(wavelengthKm / 6, wavelengthKm / 2, pxKm))
   /**
@@ -464,7 +473,11 @@ export function createTerrainMaterial(n: number, rome: RomeParts | null) {
     )
     // The plan of Rome over them, close in: bridges on the river (rome/shading.ts).
     const withPlan = nearRomeOnly(withRoads, () =>
-      planShading(withRoads, mx, my, pxM, planRoads, !!rome?.evidence),
+      planShading(withRoads, mx, my, pxM, planRoads, !!rome?.evidence, {
+        at: onPlate,
+        dx: plateDx,
+        dy: plateDy,
+      }),
     )
     // The city drawn from overhead over it, until its model rises (rome/portrait.ts).
     const withCity = rome?.portrait ? portraitShading(withPlan, mx, my, pxM, lit) : withPlan
@@ -634,7 +647,10 @@ export function createTerrainMaterial(n: number, rome: RomeParts | null) {
     // pixels that skip it. Three writes a value where it is first read, and leaves out
     // what nothing reads: so the pixel size and the height are read here for a test that
     // is always true, which the map below is drawn under.
-    const drawn = pxKm.greaterThan(0).and(height.greaterThan(-1e6)).toVar()
+    const read = pxKm.greaterThan(0).and(height.greaterThan(-1e6))
+    const drawn = (
+      rome ? read.and(length(plateDx).add(length(plateDy)).greaterThan(-1)) : read
+    ).toVar()
     const kmDx = dFdx(km).toVar()
     const kmDy = dFdy(km).toVar()
     const hw = max(fwidth(height.div(500)), 1e-4).toVar()
@@ -708,6 +724,8 @@ export function createTerrainMaterial(n: number, rome: RomeParts | null) {
     standInDrop.value = tile.size * TILE_DROP
     origin.value.set(tile.x0 / 1000, tile.y0 / 1000)
     extent.value = tile.size / 1000
+    const plate = planUniforms.plateOrigin.value
+    fromPlate.value.set(tile.x0 - plate.x, tile.y0 - plate.y)
     texelM.value = tile.size / (n - 1)
     lattice.set(tile)
   }

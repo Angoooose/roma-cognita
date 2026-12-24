@@ -2134,7 +2134,7 @@ function blocksPaint(surface: F, kind: F, height: F) {
 
 /**
  * A court's paving (`SKIN.paving`): slabs in rows along it, each row's joints staggered
- * and each slab a shade apart, as the Forum's square is drawn (shading.ts `SLAB`); past
+ * and each slab a shade apart, of the size of the Forum's (shading.ts `SLAB`); past
  * where a row is a few pixels wide, one stone. The slabs' size is illustrative.
  */
 function pavingPaint(across: F, along: F) {

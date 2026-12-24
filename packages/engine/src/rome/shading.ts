@@ -49,8 +49,8 @@ import { seededNoise } from '../terrain/noise.ts'
  *   the whole grid (see `riverSwap`).
  * - **Streets and roads** (streets.ts) as paved ways between the houses, paler than
  *   the ground; roads wider.
- * - **The Forum's square**, paved across in tufa and then travertine, its slabs'
- *   joints drawn close in.
+ * - **The Forum's square**, paved across in tufa and then travertine, its worn slabs
+ *   drawn close in (`forumPaving`).
  *
  * - **The walled city's ground** as trodden earth, where it is not paved.
  * - **The model's shadows**, baked, where the ground does not take the real ones
@@ -167,10 +167,22 @@ const TUFTS = new THREE.Color('#8B8E5C')
 /** A road of trodden earth, paler than the worn ground it crosses. */
 const TRACK = new THREE.Color('#CDBE9C')
 /**
- * The Forum's slabs, metres: in rows along its length, each row's joints staggered.
- * Their size is illustrative, not a survey's.
+ * The Forum's slabs, metres, on average: in rows along its length, each row's joints
+ * staggered. Their size is illustrative, not a survey's.
  */
 export const SLAB = { row: 1.5, length: 3 }
+/** The joints between them, metres: worn wide and filled with dirt. */
+const JOINT_M = 0.09
+/**
+ * The square's tufa (Monte Verde's, a warm grey-brown), greyer than the earth round it so
+ * that it reads as stone; where it is stained and trodden dark; and a slab newly laid.
+ */
+const FORUM_TUFA = new THREE.Color('#C6B699')
+const FORUM_TUFA_STAIN = new THREE.Color('#A79474')
+const FORUM_TUFA_FRESH = new THREE.Color('#D8CAAE')
+/** The same of its travertine. */
+const TRAVERTINE_STAIN = new THREE.Color('#BDAF93')
+const TRAVERTINE_FRESH = new THREE.Color('#EEE4CB')
 /**
  * The paved streets and roads: basalt, as the censors of 174 BCE had the city's
  * streets paved (Livy 41.27.5, "vias sternendas silice in urbe"), and the Via Appia
@@ -189,6 +201,16 @@ const INK = new THREE.Color('#2A241E')
 const LIGHT = new THREE.Vector3(-0.5, 0.5, 0.707).normalize()
 
 type F = THREE.Node<'float'>
+/**
+ * A point in metres from the plate's corner, and how it changes over a pixel across and
+ * down the screen, taken outside any branch. Plane metres themselves are too big for
+ * float32 to hold finer than some centimetres, which shows in anything drawn that finely.
+ */
+export interface Here {
+  at: THREE.Node<'vec2'>
+  dx: THREE.Node<'vec2'>
+  dy: THREE.Node<'vec2'>
+}
 /** Two numbers in [0, 1) for a lattice square: a sine hash, for keys under 289. */
 const jitter = (k: THREE.Node<'vec2'>) =>
   fract(sin(vec2(dot(k, vec2(127.1, 311.7)), dot(k, vec2(269.5, 183.3)))).mul(43758.5453))
@@ -353,12 +375,14 @@ function planOver(
   roads: F,
   tiber: F,
   evidence: boolean,
+  here: Here,
 ) {
   const aa = pxM.mul(0.6)
   const px = planUniforms.pixelRatio.mul(pxM)
   const line = (d: F, widthPx: number) =>
     float(1).sub(smoothstep(px.mul(widthPx / 2).sub(aa), px.mul(widthPx / 2).add(aa), d))
-  const uv2 = plateUV(mx, my)
+  const ex = here.at
+  const uv2 = ex.div(planUniforms.plateSize).mul(vec2(1, -1))
   const p0 = texture(planTextures.plate[0], uv2).level(float(0))
   const p1 = texture(planTextures.plate[1], uv2).level(float(0))
   const river = p1.g.mul(255).sub(128).div(127).mul(planUniforms.plateClamps.z)
@@ -377,12 +401,13 @@ function planOver(
   out.assign(
     mix(out, rgb(EARTH).mul(lit), walled.mul(0.8).mul(planUniforms.meshShown).mul(plate)),
   )
-  const ex = vec2(mx.sub(planUniforms.plateOrigin.x), my.sub(planUniforms.plateOrigin.y))
   const near = float(1).sub(smoothstep(1.2, 3, css(pxM)))
   const worn = walled.mul(near).mul(plate).mul(planUniforms.meshShown)
   If(worn.greaterThan(0.01), () => {
     const past = p0.b.mul(planUniforms.streetClamp).sub(3)
-    const at = vec2(mx, my).sub(planUniforms.laneOrigin).div(planUniforms.laneSize)
+    const at = ex
+      .add(planUniforms.plateOrigin.sub(planUniforms.laneOrigin))
+      .div(planUniforms.laneSize)
     // The lanes worn in every year, and the nearest worn in some, if the year shown is one.
     const lanes = texture(planTextures.lanes, at).level(float(0))
     const texels = planUniforms.laneSize.div(LANE_TEXEL_M)
@@ -420,51 +445,28 @@ function planOver(
     out.assign(out.mul(float(1).sub(baked.mul(plotShown(mx, my)))))
   })
 
-  // The Forum's square, paved: tufa, then Caesar's travertine. Close in, the joints
-  // between its slabs, in rows along its length, and each slab a shade apart.
+  // The Forum's square, paved: tufa, then Caesar's travertine. Its edge is worn, not
+  // ruled: it wanders a little, and earth from the ground round it lies over it.
   const toSquare = p0.g.mul(255).sub(128).div(127).mul(planUniforms.squareClamp)
   const hasSquare = select(planUniforms.squareClamp.greaterThan(0), float(1), float(0))
     .mul(planUniforms.meshShown)
     .mul(plate)
-  const onSquare = float(1)
-    .sub(smoothstep(aa.negate(), aa, toSquare))
-    .mul(hasSquare)
-  const sx = ex.x
-  const sy = ex.y
-  If(hasSquare.greaterThan(0).and(toSquare.lessThan(px.mul(0.3).add(aa))), () => {
-    const ax = planUniforms.squareAxis
-    const along = sx.mul(ax.x).add(sy.mul(ax.y))
-    const across = sy.mul(ax.x).sub(sx.mul(ax.y)).div(SLAB.row)
-    const row = floor(across)
-    const stagger = fract(row.mul(0.618)).mul(SLAB.length)
-    const slabU = along.add(stagger).div(SLAB.length)
-    const joint = min(
-      float(0.5)
-        .sub(abs(fract(slabU).sub(0.5)))
-        .mul(SLAB.length),
-      float(0.5)
-        .sub(abs(fract(across).sub(0.5)))
-        .mul(SLAB.row),
+  const onSquare = float(0).toVar()
+  If(hasSquare.greaterThan(0).and(toSquare.lessThan(aa.add(2))), () => {
+    const mpp = css(pxM)
+    const { stone, loose } = forumPaving(here, mpp)
+    const ragged = toSquare.add(loose.mul(1.5)).add(roughness(ex, 1.7, 42, mpp).mul(0.5))
+    const soft = max(aa, 0.12)
+    onSquare.assign(
+      float(1)
+        .sub(smoothstep(soft.negate(), soft, ragged))
+        .mul(hasSquare),
     )
-    // Drawn while a row is several pixels wide; coarser, the square is one stone.
-    const close = float(1).sub(smoothstep(SLAB.row / 8, SLAB.row / 4, css(pxM)))
-    const seam = float(1)
-      .sub(smoothstep(max(px.mul(0.35), 0.04), max(px.mul(0.35), 0.04).add(aa), joint))
-      .mul(close)
-    const shade = seededNoise(vec2(row, floor(slabU)).add(0.5), 7)
-      .mul(0.05)
-      .mul(close)
-    const stone = select(
-      planUniforms.year.greaterThanEqual(planUniforms.travertineFrom),
-      rgb(C.travertine),
-      rgb(C.tufa),
+    const drift = smoothstep(-8, 0.5, toSquare).mul(
+      smoothstep(-0.5, 0.4, roughness(ex, 3.3, 43, mpp).add(smoothstep(-4, 0, toSquare))),
     )
-    const slab = stone
-      .mul(lit)
-      .mul(float(1).add(shade))
-      .mul(float(1).sub(seam.mul(0.14)))
-    out.assign(mix(out, slab, onSquare))
-    out.assign(mix(out, rgb(INK), line(abs(toSquare), 0.6).mul(0.12).mul(hasSquare)))
+    const surface = mix(stone, rgb(EARTH), drift.mul(0.75)).mul(lit)
+    out.assign(mix(out, surface, onSquare))
   })
 
   // Paved streets and roads. What a line is comes from the nearest texel.
@@ -501,7 +503,7 @@ function planOver(
     const blocks = float(1).sub(smoothstep(BLOCK_M / 8, BLOCK_M / 4, css(pxM)))
     const basalt = rgb(BASALT).mul(lit).toVar()
     If(paved.mul(show).mul(blocks).greaterThan(0.001).and(isEarth.not()), () => {
-      const q = vec2(sx, sy).div(BLOCK_M)
+      const q = ex.div(BLOCK_M)
       const base = floor(q)
       const f = q.sub(base)
       const near = float(8).toVar()
@@ -632,6 +634,89 @@ function troddenAt(uv: THREE.Node<'vec2'>) {
   return mix(mix(bare(0, 0), bare(1, 0), f.x), mix(bare(0, 1), bare(1, 1), f.x), f.y)
 }
 
+/** Unevenness `across` metres in size, about -0.6 to 0.6, gone where it is too fine to draw. */
+const roughness = (at: THREE.Node<'vec2'>, across: number, seed: number, mpp: F) =>
+  seededNoise(at.div(across), seed).mul(
+    float(1).sub(smoothstep(across * 0.25, across * 0.7, mpp)),
+  )
+
+/**
+ * The Forum's paving: worn slabs in rows along the square, no two rows or slabs quite of
+ * a size, each its own shade, some patched with newer stone, stained in broad patches
+ * that show from farther off than the slabs do. Its stone and its years are recorded
+ * (pipeline model.ts `FORUM_PAVING`); how the slabs lie and wear is illustrative.
+ *
+ * Each part is averaged over the ground a pixel covers, along and across the rows apart,
+ * and comes to its own mean as it gets too fine to draw, so nothing beats against the
+ * screen's pixels, however the ground is tilted.
+ */
+function forumPaving({ at, dx, dy }: Here, mpp: F) {
+  const ax = planUniforms.squareAxis
+  const side = vec2(ax.y.negate(), ax.x)
+  const covers = (way: THREE.Node<'vec2'>) =>
+    max(abs(dot(dx, way)).add(abs(dot(dy, way))), 0.004)
+  const [pxAlong, pxAcross] = [covers(ax), covers(side)]
+  const key = (x: F, y: F) => {
+    const k = vec2(x, y)
+    return jitter(k.sub(floor(k.div(289)).mul(289)))
+  }
+  /** The cell `v` lies in, their edges set off the whole numbers, and how far off the nearest edge is. */
+  const cellOf = (v: F, edgeAt: (i: F) => F) => {
+    const i = floor(v)
+    const low = i.add(edgeAt(i))
+    const high = i.add(1).add(edgeAt(i.add(1)))
+    const cell = select(
+      v.lessThan(low),
+      i.sub(1),
+      select(v.greaterThanEqual(high), i.add(1), i),
+    )
+    return { cell, off: min(abs(v.sub(low)), abs(v.sub(high))) }
+  }
+  /** How much of a pixel `px` wide is joint, `off` metres from the middle of one, of joints `every` metres. */
+  const joint = (off: F, px: F, every: number) =>
+    mix(
+      clamp(float(JOINT_M).add(px).mul(0.5).sub(off).div(px), 0, 1).mul(
+        min(float(JOINT_M).div(px), 1),
+      ),
+      float(JOINT_M / every),
+      smoothstep(every * 0.3, every * 0.6, px),
+    )
+  const rows = cellOf(dot(at, side).div(SLAB.row), (i) => key(i, float(3)).x.mul(0.35))
+  const row = rows.cell.toVar()
+  const slabs = cellOf(
+    dot(at, ax)
+      .div(SLAB.length)
+      .add(key(row, float(7)).x),
+    (i) => key(i, row).x.mul(0.45),
+  )
+  const seam = max(
+    joint(rows.off.mul(SLAB.row), pxAcross, SLAB.row),
+    joint(slabs.off.mul(SLAB.length), pxAlong, SLAB.length),
+  )
+  const each = key(slabs.cell.add(101), row)
+  const told = float(1)
+    .sub(smoothstep(SLAB.row * 0.35, SLAB.row * 0.9, pxAcross))
+    .mul(float(1).sub(smoothstep(SLAB.length * 0.35, SLAB.length * 0.9, pxAlong)))
+
+  const travertine = planUniforms.year.greaterThanEqual(planUniforms.travertineFrom)
+  const laid = select(travertine, rgb(C.travertine), rgb(FORUM_TUFA))
+  const stained = select(travertine, rgb(TRAVERTINE_STAIN), rgb(FORUM_TUFA_STAIN))
+  const fresh = select(travertine, rgb(TRAVERTINE_FRESH), rgb(FORUM_TUFA_FRESH))
+  const stains = roughness(at, 23, 44, mpp)
+    .mul(0.9)
+    .add(roughness(at, 8, 45, mpp).mul(0.6))
+    .add(roughness(at, 2.6, 46, mpp).mul(0.35))
+  const stone = mix(laid, stained, smoothstep(-0.6, 0.7, stains).mul(0.6)).toVar()
+  stone.assign(mix(stone, fresh, smoothstep(0.91, 0.94, each.y).mul(told).mul(0.45)))
+  const tone = each.x.sub(0.5).mul(0.14).mul(told)
+  const grain = roughness(at, 0.5, 47, mpp).mul(0.07)
+  return {
+    stone: stone.mul(float(1).add(tone).add(grain)).mul(float(1).sub(seam.mul(0.36))),
+    /** How far short of the square's edge this slab stops, or runs over it, -0.5 to 0.5. */
+    loose: fract(each.x.mul(7.3)).sub(0.5).mul(told),
+  }
+}
+
 /**
  * The walled city's trodden earth at `at`, metres from the plate's corner. The lanes
  * (`lane`, metres from the middle of the nearest) are packed hard, pale and even, most
@@ -643,10 +728,7 @@ function troddenAt(uv: THREE.Node<'vec2'>) {
  * `mpp`, metres per CSS pixel.
  */
 function troddenEarth(at: THREE.Node<'vec2'>, past: F, lane: F, mpp: F) {
-  const rough = (across: number, seed: number) =>
-    seededNoise(at.div(across), seed).mul(
-      float(1).sub(smoothstep(across * 0.25, across * 0.7, mpp)),
-    )
+  const rough = (across: number, seed: number) => roughness(at, across, seed, mpp)
   const packed = float(1).sub(smoothstep(1.4, 2.5, lane))
   const lie = rough(9, 31).mul(0.6).add(rough(3.1, 32).mul(0.6)).toVar()
   const unwalked = smoothstep(6, 11, min(lane, past))
@@ -686,7 +768,8 @@ function slopeLight(mx: F, my: F) {
  * is metres per device pixel, taken outside any branch. `roads` is how far the plan's
  * roads run on beyond the board: as far as the country round it (fields.ts
  * `countryMask`), so a road out of a gate does not stop short in the fields. `evidence`
- * is whether one kind of it may be shown alone.
+ * is whether one kind of it may be shown alone. `here` is the same
+ * position, finely.
  */
 export function planShading(
   colour: THREE.Node<'vec3'>,
@@ -695,6 +778,7 @@ export function planShading(
   pxM: F,
   roads: F,
   evidence: boolean,
+  here: Here,
 ) {
   const plate = plateMask(mx, my, pxM)
   const tiber = riverSwap(mx, my, pxM)
@@ -702,7 +786,7 @@ export function planShading(
     const out = vec3(colour).toVar()
     If(max(plate, roads, tiber).greaterThan(0), () => {
       out.assign(
-        planOver(out, mx, my, pxM, slopeLight(mx, my), plate, roads, tiber, evidence),
+        planOver(out, mx, my, pxM, slopeLight(mx, my), plate, roads, tiber, evidence, here),
       )
     })
     return out

@@ -997,9 +997,14 @@ What is known and what is generated are kept apart in the data too:
     BCE. Its paving lies at 13.5 m (SITAR 17854, 17890), but today's smoothed
     ground rises 11 m across it, so the square and the Comitium are cut and filled
     to that level before any site, and the buildings on it stand there. It is
-    painted on the ground (`shading.ts`), not laid as a slab: its outline, the
-    stone of the year, and close in the joints of its slabs in rows along its
-    length, a size that is illustrative, not a survey's.
+    painted on the ground (`shading.ts` `forumPaving`), not laid as a slab: the
+    stone of the year, close in its slabs in uneven rows along its length, and
+    stains broad enough to show from farther off. Its edge breaks off slab by
+    slab under earth drifted from round it, so it belongs to the ground it lies
+    in. The slabs' size, wear and patching are illustrative, not a survey's.
+    Joints are averaged over the ground each pixel covers, and measured from the
+    plate's corner rather than in plane metres, which float32 holds only to 6 cm
+    at Rome: either alone would make them beat against the screen's pixels.
   - **Through the window**, everything dated changes the model in its year. Each
     change is in its record's dates and note and its design's `phases`, with its
     sources: the archaic Castor until L. Metellus's of 117; the Comitium
