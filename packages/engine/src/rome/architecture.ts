@@ -1603,6 +1603,12 @@ export function temple(
   const cellaDone = kept(S.walls) ? S.walls : S.facing
   stage(cellaDone)
   F.box(-cw / 2, cw / 2, cb, cellaFront, P, P + H, shade)
+  // With no columns behind, its back wall runs on to the columns' lines and closes them.
+  if (t.plan === 'sine-postico' && !t.inner && !t.engaged)
+    for (const e of [-1, 1]) {
+      const [a, b] = [(e * cw) / 2, e * (iw / 2 + D * 0.42)]
+      F.box(Math.min(a, b), Math.max(a, b), cb, cb + D * 0.7, P, P + H, shade)
+    }
   if (t.inner) {
     for (const e of [-1, 1]) {
       const [a, b] = [e * (cw / 2 - 0.75), (e * cw) / 2]

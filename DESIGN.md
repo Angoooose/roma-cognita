@@ -1509,6 +1509,16 @@ What is known and what is generated are kept apart in the data too:
     portico's court is the yard. How far each year had got, that the work went round from
     the north, the boards, the cranes, the scaffold and the yard are guesses, and the
     records say so.
+  - **Catulus's temple of Jupiter goes up over the ruin of the old one** (`capitolinus.ts`),
+    a state for each year from 81 to 70 BCE. They show what the finished temple hides: the
+    old platform's honeycomb of tufa walls packed with clay (Musei Capitolini, _Il Muro
+    Romano_), the two patches of concrete in it that are of Sulla's time (Kaderka and Tucci
+    2021, p. 175), the three rooms, the pairs of timbers over columns too far apart for
+    stone (Vitruvius 3.3.5, 4.7.4), and the bronze tiles before Catulus gilded them (Pliny,
+    NH 33.57). It is still open to the sky about 73, since the Syrian princes found it
+    "nondum perfectum" (Cicero, _Verr._ 2.4.64). The order of the work, how far each year
+    had got, the relaid courses, the roof's frame, the cranes, the scaffolds and the yard
+    are guesses, and its record says so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.
@@ -1520,7 +1530,8 @@ What is known and what is generated are kept apart in the data too:
     rises (the Capitol's, burnt in 83 BCE and rebuilt on the old foundations,
     Dionysius of Halicarnassus 4.61.4).
   - **Being finished**: work a source puts on a building after its dedication. A
-    temple stands whole, the scaffold still round its cella; the span runs to the
+    temple stands whole, the scaffold still round its cella (round the Capitol's, along one
+    flank at a time); the span runs to the
     last year a source puts work on it (the Capitol's to 62 BCE: Suetonius,
     _Divus Iulius_ 15). The inspector's Fabric lane hatches it more sparsely than
     building.

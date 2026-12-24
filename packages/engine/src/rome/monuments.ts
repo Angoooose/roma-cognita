@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { theatreFooting } from './marcellus.ts'
+import { capitolinus } from './capitolinus.ts'
 import { pompeyCuria, pompeyPortico, pompeyTheatre } from './pompey.ts'
 import { sosianus } from './sosianus.ts'
 import { mausoleum } from './mausoleum.ts'
@@ -94,6 +95,14 @@ export function buildDesign(b: Builder, d: Design, base: number) {
   const W = b.works
   const own = W && OWN_WORKS[d.ownWorks as string]
   if (W && own) {
+    // What is only being finished stands, and its builder adds the men still at work on it.
+    if (W.finishing) {
+      b.works = null
+      b.rise = null
+      b.dates = [W.first, W.last, 1, 0]
+      build(F, d as never, w, l, b.face, b.shade)
+      b.works = W
+    }
     own(F, d as never, w, l, b.face, b.shade)
     if (W.last <= W.to) return
     // Then the building itself, for the years after its works.
@@ -113,6 +122,7 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'pompey-theatre': pompeyTheatre,
   'pompey-portico': pompeyPortico,
   'pompey-curia': pompeyCuria,
+  'jupiter-capitolinus': capitolinus,
 }
 
 /** The types whose builders stage their own works (works.ts); any other rises whole (`rising`). */

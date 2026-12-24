@@ -1058,7 +1058,8 @@
     packages/engine/src/rome/ModelLayer.ts, packages/engine/src/rome/trees.ts,
     pipeline/src/rome/furniture.ts, pipeline/src/rome/fields.ts,
     pipeline/src/rome/city.ts, pipeline/src/rome/shrines.ts,
-    packages/engine/src/rome/mausoleum.ts
+    packages/engine/src/rome/mausoleum.ts,
+    packages/engine/src/rome/capitolinus.ts
   note: >-
     36.96 (36.21 in J. Bostock and H. T. Riley's translation, Project Gutenberg #62704):
     the architraves of the temple at Ephesus raised up "an inclined plane" of bags of sand.
@@ -2340,7 +2341,8 @@
     packages/engine/src/rome/finish.ts, packages/engine/src/rome/capitals.ts,
     packages/engine/src/rome/harbour.ts, packages/engine/src/rome/bath.ts,
     pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/works.ts,
-    packages/engine/src/rome/mausoleum.ts, packages/engine/src/rome/marcellus.ts
+    packages/engine/src/rome/mausoleum.ts, packages/engine/src/rome/marcellus.ts,
+    packages/engine/src/rome/capitolinus.ts
   note: >-
     3.4.2: soft ground dug out and set with oak piles "driven down by machinery", the
     foundations laid on them. 5.10: the small baths' hot and warm rooms side by side on one furnace, a third as

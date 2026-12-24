@@ -1,13 +1,13 @@
 /**
  * What a great building site is made of, for the buildings whose works are drawn year by
  * year from their own evidence (mausoleum.ts, tabularium.ts, marcellus.ts, sosianus.ts,
- * pompey.ts): surfaces of concrete, earth and stone (`RAW`), shuttering, and the stuffs heaped and stacked about it. Sand, lime and
+ * pompey.ts, capitolinus.ts): surfaces of concrete, earth and stone (`RAW`), shuttering, and the stuffs heaped and stacked about it. Sand, lime and
  * stone lie sorted in heaps as on the site at Pompeii left half done in 79 CE (Vaserman et
  * al., Nature Communications 16, 2025).
  */
 import * as THREE from 'three/webgpu'
 import { Frame, PART } from './architecture.ts'
-import { LIFT, type Pt, RAW, SKIN } from './builder.ts'
+import { ALWAYS, LIFT, type Pt, RAW, SKIN } from './builder.ts'
 import { beam, lag, type Rect, SITE_COLOURS as SITE } from './works.ts'
 
 export const COL = {
@@ -396,4 +396,55 @@ export class Site extends Frame {
   on(u: number, v: number, z: number, turn = 0) {
     return new Site(super.sub(u, v, turn, Math.min(0, z)), Math.max(0, z))
   }
+}
+
+/**
+ * Builds what stands in each of its works' years, within those being built now: `build` is
+ * told which of the `years` it draws, counted back from the last, should the works be longer.
+ */
+export function yearly(F: Frame, years: number, build: (S: Site, i: number) => void) {
+  const b = F.b
+  const W = b.works
+  if (!W) return
+  b.works = null
+  b.rise = null
+  for (let y = W.first; y <= Math.min(W.last, W.to); y++) {
+    b.dates = [y, y, 1, 0]
+    build(new Site(F), Math.max(0, years - 1 - (W.to - y)))
+  }
+  b.works = W
+  b.dates = ALWAYS
+}
+
+/** What nothing else is shaded by: the yard's clutter. */
+export function clutter(F: Frame, build: () => void) {
+  const { occludes } = F.b
+  F.b.occludes = false
+  build()
+  F.b.occludes = occludes
+}
+
+/** Ground worn bare: wholly within `of` (metres outside it: 0 inside), and out over `fade`. */
+export function trodden(
+  F: Frame,
+  [u0, u1, v0, v1]: Rect,
+  step: number,
+  of: (u: number, v: number) => number,
+  fade = 4,
+) {
+  const up = [0, 0, 1]
+  const [n, m] = [Math.ceil((u1 - u0) / step), Math.ceil((v1 - v0) / step)]
+  const p = (i: number, j: number) => {
+    const [u, v] = [u0 + ((u1 - u0) * i) / n, v0 + ((v1 - v0) * j) / m]
+    return [u, v, 0.08, u, v, Math.max(0, 1 - Math.max(0, of(u, v)) / fade)]
+  }
+  as(F, RAW.ground, () => {
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < m; j++) {
+        const q = [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)]
+        if (q.every((e) => e[5] === 0)) continue
+        F.tri(q[0], q[1], q[2], COL.white, [up, up, up])
+        F.tri(q[0], q[2], q[3], COL.white, [up, up, up])
+      }
+  })
 }

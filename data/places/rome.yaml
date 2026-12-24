@@ -4320,10 +4320,12 @@
     - part: base
       known: >-
         A huge tufa platform, about 62 by 53 m. The later temple went up on the same
-        foundations.
+        foundations, mended with concrete in at least two places.
       guessed: >-
         Its height: studies give from 3.6 to 5 m, drawn 4.5. The front steps, of which
-        nothing survives. Some think the temple was smaller than its platform.
+        nothing survives. Some think the temple was smaller than its platform. From 81
+        to 70 BCE, that its upper courses were relaid, how far the work had got each
+        year, and the cranes, scaffolds and yard.
       sources:
         - source: digital-augustan-rome
           locator: 'Iuppiter Optimus Maximus Capitolinus, Aedes'
@@ -4337,6 +4339,20 @@
           quote: >-
             was erected upon the same foundations
           supports: [known]
+        - source: kaderka-tucci-2021
+          locator: '§ 32'
+          url: https://publications.dainst.org/journals/rm/article/download/3668/7359
+          quote: >-
+            two interventions date from the time of Sulla and therefore belong to
+            Catulus’ restoration
+          supports: [known]
+        - source: musei-capitolini
+          locator: 'Il Muro Romano e il podio di fondazione del Tempio di Giove'
+          url: https://www.museicapitolini.org/sites/default/files/f_file/Il%20Muro%20Romano%20e%20il%20podio%20di%20fondazione%20del%20Tempio%20di%20Giove%20MODIFICATO_2021_bis.pdf
+          quote: >-
+            Questo cambiamento fu probabilmente frutto di un rialzamento del podio,
+            avvenuto in epoca Sillana
+          supports: [guessed]
         - source: digital-augustan-rome
           locator: 'Iuppiter Optimus Maximus Capitolinus, Aedes'
           url: https://www.digitalaugustanrome.org/records/iuppiter-optimus-maximus-capitolinus-aedes/
@@ -4374,9 +4390,11 @@
     - part: columns
       known: >-
         Three rows of columns in front and one down each side. On coins they are plain
-        Doric.
+        Doric. Sulla had brought columns for the Capitol from the temple of Zeus at
+        Athens, but these don’t look like them.
       guessed: >-
-        Their height, about 13.5 m, and their stone.
+        Their height, about 13.5 m, and their stone. That the columns from Athens lay
+        unused in the yard.
       from: 81 BCE
       sources:
         - source: dionysius
@@ -4397,6 +4415,18 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             The kind of stone employed is not known
+          supports: [guessed]
+        - source: pliny-nh
+          locator: '36.45'
+          url: https://topostext.org/work/148
+          quote: >-
+            from which Sulla brought columns to be used for temples on the Capitol
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            They do not seem to have been used
           supports: [guessed]
     - part: capitals
       guessed: >-
@@ -4457,7 +4487,8 @@
       known: >-
         Low and wide, on wooden beams, covered with plates of gilded bronze.
       guessed: >-
-        Its slope and height.
+        Its slope and height. Its frame of posts on beams, which some think were
+        trusses, and that the plates were gilded once they were up.
       from: 81 BCE
       sources:
         - source: vitruvius
@@ -4472,6 +4503,12 @@
           quote: >-
             covered with plates of gilt bronze
           supports: [known]
+        - source: kaderka-tucci-2021
+          locator: '§ 21'
+          url: https://publications.dainst.org/journals/rm/article/download/3668/7359
+          quote: >-
+            was framed with a prop-and-lintel roof
+          supports: [guessed]
     - part: sculpture
       known: >-
         Jupiter in a four-horse chariot on the peak, set up in 296 BCE. Gilded shields
@@ -4569,6 +4606,12 @@
       quote: >-
         reprPoint: [12.481667, 41.892222]
       supports: [location]
+    - source: cicero-verr
+      locator: '2.4.64'
+      url: https://www.thelatinlibrary.com/cicero/verres.2.4.shtml
+      quote: >-
+        quod nondum perfectum templum offenderant
+      supports: [condition]
     - { source: musei-capitolini, locator: 'Area of the temple of Jupiter Capitolinus' }
     - { source: kaderka-tucci-2021, locator: '§§1–40' }
     - { source: arata-2010-giove, locator: 'pp. 585–624' }
@@ -4624,7 +4667,15 @@
     rebuilding in hand; Catulus's temple, on the same foundations but higher and roofed
     with gilded bronze tiles, was dedicated in 69. It was rebuilt on the old
     foundations (Dionysius of Halicarnassus 4.61.4; "eodem loco", Tacitus, Histories
-    3.72), so the podium is kept and the temple rises on it. It was not finished at
+    3.72), so the podium is kept and the temple rises on it. Between the fire and the
+    dedication nothing dates a stage of the work. The sons of Antiochus, in Rome a year
+    or two before one of them met Verres in Sicily (73–71 BCE), found it "nondum
+    perfectum", its statue not yet dedicated (Cicero, Verr. 2.4.64). Fenestella, in
+    Lactantius (Inst. 1.6.14), has it "restituto" in the consulship of Curio, 76 BCE,
+    which cannot mean finished. So the order and pace of the works are drawn as a guess,
+    a state for each year, open to the sky until about 73. The concrete over the old
+    tufa, given to Catulus by Arata (2010), is Domitian's by its chemistry, but for two
+    patches under the porch (Kaderka and Tucci 2021, p. 175). It was not finished at
     the dedication: in 62 Caesar, as praetor, called Catulus to account for the
     rebuilding and would have handed the rest of the work to Pompey (Suetonius, Divus
     Iulius 15), saying many parts were "but half finished, or at any rate Caesar

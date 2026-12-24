@@ -133,6 +133,8 @@ interface Placing {
 
 export interface TempleDesign {
   model: 'temple'
+  /** The builder of its works, if they are drawn from its own evidence (the engine's monuments.ts). */
+  ownWorks?: string
   plan: 'peripteral' | 'sine-postico' | 'prostyle' | 'pseudoperipteral' | 'in-antis'
   front: number
   flank?: number

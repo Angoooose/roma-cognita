@@ -373,7 +373,7 @@ function old(F: Site, L: Lines, i: number) {
 }
 
 /** A drum of a column lying on its side, its axis along u. */
-function drumDown(F: Frame, r: number, long: number, col: THREE.Color) {
+export function drumDown(F: Frame, r: number, long: number, col: THREE.Color) {
   const n = 12
   const p = (k: number, u: number) => {
     const a = (k / n) * Math.PI * 2
@@ -667,7 +667,7 @@ function crown(F: Site, L: Lines, i: number) {
 }
 
 /** The roof's two slopes over v0–v1: tiled, or the boards the tiles are laid on. */
-function covering(
+export function covering(
   F: Frame,
   run: number,
   v0: number,

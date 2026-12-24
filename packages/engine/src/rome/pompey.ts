@@ -26,7 +26,7 @@
  */
 import * as THREE from 'three/webgpu'
 import { Frame, PART, porticoWall, quadriporticus, type Storey } from './architecture.ts'
-import { ALWAYS, C, type Pt, RAW } from './builder.ts'
+import { C, type Pt, RAW } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import {
   arcFaces,
@@ -52,8 +52,11 @@ import {
   planks,
   shed,
   Site,
+  clutter,
   stack,
+  trodden,
   upright,
+  yearly,
 } from './worksite.ts'
 
 /** The years drawn, 59 BCE the first, and the last before the dedication. */
@@ -66,55 +69,6 @@ const TUFA = new THREE.Color('#B59C79')
 const DARK = PART.dark
 /** Soil dug for planting: "rich brown dirt" (Gleason 1990). */
 const SOIL = new THREE.Color('#7D6546')
-
-/** Builds what stands in each of its years, within those being built now. */
-function yearly(F: Frame, build: (S: Site, i: number) => void) {
-  const b = F.b
-  const W = b.works
-  if (!W) return
-  b.works = null
-  b.rise = null
-  for (let y = W.first; y <= Math.min(W.last, W.to); y++) {
-    b.dates = [y, y, 1, 0]
-    // Counted back from the last, should the works be given longer.
-    build(new Site(F), Math.max(0, YEARS - 1 - (W.to - y)))
-  }
-  b.works = W
-  b.dates = ALWAYS
-}
-
-/** What nothing else is shaded by: the yard's clutter. */
-function clutter(F: Frame, build: () => void) {
-  const { occludes } = F.b
-  F.b.occludes = false
-  build()
-  F.b.occludes = occludes
-}
-
-/** Ground worn bare: wholly within `of` (metres outside it: 0 inside), and out over `fade`. */
-function trodden(
-  F: Frame,
-  [u0, u1, v0, v1]: Rect,
-  step: number,
-  of: (u: number, v: number) => number,
-  fade = 4,
-) {
-  const up = [0, 0, 1]
-  const [n, m] = [Math.ceil((u1 - u0) / step), Math.ceil((v1 - v0) / step)]
-  const p = (i: number, j: number) => {
-    const [u, v] = [u0 + ((u1 - u0) * i) / n, v0 + ((v1 - v0) * j) / m]
-    return [u, v, 0.08, u, v, Math.max(0, 1 - Math.max(0, of(u, v)) / fade)]
-  }
-  as(F, RAW.ground, () => {
-    for (let i = 0; i < n; i++)
-      for (let j = 0; j < m; j++) {
-        const q = [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)]
-        if (q.every((e) => e[5] === 0)) continue
-        F.tri(q[0], q[1], q[2], COL.white, [up, up, up])
-        F.tri(q[0], q[2], q[3], COL.white, [up, up, up])
-      }
-  })
-}
 
 /**
  * A wall of concrete faced in reticulate, over `rect`, its height at each stretch of about
@@ -239,7 +193,7 @@ const THEATRE = {
 export function pompeyTheatre(F: Frame, d: Theatre, _w: number, l: number) {
   const O = F.sub(0, -l / 2 + d.radius)
   const face = F.b.face
-  yearly(O, (S, i) => {
+  yearly(O, YEARS, (S, i) => {
     footings(S, d, i)
     substructure(S, d, i)
     seating(S, d, i)
@@ -1028,7 +982,7 @@ export function pompeyPortico(F: Frame, d: Porticus, w: number, l: number) {
   const face = F.b.face
   const shade = F.b.shade
   const order = d.order ?? 'ionic'
-  yearly(F, (S, i) => {
+  yearly(F, YEARS, (S, i) => {
     const deep = d.depth
     const wall = porticoWall(d.h, deep)
     trodden(S, [-w / 2 - 12, w / 2 + 6, -l / 2 - 6, l / 2 + 2], 8, (u, v) =>
@@ -1319,7 +1273,7 @@ interface Curia {
 
 export function pompeyCuria(F: Frame, d: Curia, w: number, l: number) {
   const face = F.b.face
-  yearly(F, (S, i) => {
+  yearly(F, YEARS, (S, i) => {
     const P = d.podium
     const front = l / 2 - Frame.flight(P)
     const [u, back] = [w / 2, -l / 2]
