@@ -4420,3 +4420,263 @@
   review: draft
   note: >-
     Fought the Iapydes with Tuditanus.
+
+- id: c-glaucia
+  names:
+    - { text: 'C. Servilius Glaucia', preferred: true }
+  dprr: 1734
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1734 }
+  confidence: certain
+  review: draft
+
+- id: l-equitius
+  names:
+    - { text: 'L. Equitius', preferred: true }
+  dprr: 1803
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1803 }
+  confidence: certain
+  review: draft
+
+- id: p-furius-tr-100
+  names:
+    - { text: 'P. Furius (tribune 100)', preferred: true }
+  dprr: 1804
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1804 }
+  confidence: certain
+  review: draft
+
+- id: q-scaevola-pontifex
+  names:
+    - { text: 'Q. Mucius Scaevola (pontifex, consul 95)', preferred: true }
+  dprr: 1692
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1692 }
+  confidence: certain
+  review: draft
+
+- id: m-livius-drusus-tr-91
+  names:
+    - { text: 'M. Livius Drusus (tribune 91)', preferred: true }
+  dprr: 1756
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1756 }
+  confidence: certain
+  review: draft
+
+- id: sex-caesar-cos-91
+  names:
+    - { text: 'Sex. Iulius Caesar (consul 91)', preferred: true }
+  dprr: 1828
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1828 }
+  confidence: certain
+  review: draft
+
+- id: l-caesar-cos-90
+  names:
+    - { text: 'L. Iulius Caesar (consul 90)', preferred: true }
+  dprr: 1825
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1825 }
+  confidence: certain
+  review: draft
+
+- id: p-rutilius-lupus
+  names:
+    - { text: 'P. Rutilius Lupus (consul 90)', preferred: true }
+  dprr: 1837
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1837 }
+  confidence: certain
+  review: draft
+
+- id: l-porcius-cato-cos-89
+  names:
+    - { text: 'L. Porcius Cato (consul 89)', preferred: true }
+  dprr: 1841
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1841 }
+  confidence: certain
+  review: draft
+
+- id: q-varius
+  names:
+    - { text: 'Q. Varius Severus', preferred: true }
+  dprr: 1877
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1877 }
+  confidence: certain
+  review: draft
+
+- id: ser-galba-pr-91
+  names:
+    - { text: 'Ser. Sulpicius Galba (praetor 91)', preferred: true }
+  dprr: 1850
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1850 }
+  confidence: certain
+  review: draft
+
+- id: m-marcellus-legate-90
+  names:
+    - { text: 'M. Claudius Marcellus (legate 90)', preferred: true }
+  dprr: 1784
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1784 }
+  confidence: certain
+  review: draft
+
+- id: m-plautius-silvanus
+  names:
+    - { text: 'M. Plautius Silvanus', preferred: true }
+  dprr: 1900
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1900 }
+  confidence: certain
+  review: draft
+
+- id: c-cosconius
+  names:
+    - { text: 'C. Cosconius (praetor 89)', preferred: true }
+  dprr: 1919
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1919 }
+  confidence: certain
+  review: draft
+
+- id: a-sempronius-asellio
+  names:
+    - { text: 'A. Sempronius Asellio (praetor 89)', preferred: true }
+  dprr: 1894
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1894 }
+  confidence: certain
+  review: draft
+
+- id: c-valerius-flaccus
+  names:
+    - { text: 'C. Valerius Flaccus (consul 93)', preferred: true }
+  dprr: 1821
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1821 }
+  confidence: certain
+  review: draft
+
+- id: c-coelius-caldus
+  names:
+    - { text: 'C. Coelius Caldus', preferred: true }
+  dprr: 1744
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1744 }
+  confidence: certain
+  review: draft
+
+- id: c-sentius
+  names:
+    - { text: 'C. Sentius', preferred: true }
+  dprr: 1829
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1829 }
+  confidence: certain
+  review: draft
+
+- id: q-poppaedius-silo
+  names:
+    - { text: 'Q. Poppaedius Silo', preferred: true }
+  sources:
+    - source: diodorus
+      locator: '37.2.6'
+      quote: >-
+        Quintus Pompaedius Silo, a Marsian, (a person of the highest repute in his country)
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Marsian, one of the two chief leaders of the Italians.
+
+- id: c-papius-mutilus
+  names:
+    - { text: 'C. Papius Mutilus', preferred: true }
+  sources:
+    - source: diodorus
+      locator: '37.2.6'
+      quote: >-
+        Gaius Aponius Motylus, a Samnite, likewise famous for his noble acts
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Samnite, one of the two chief leaders of the Italians.
+
+- id: marius-egnatius
+  names:
+    - { text: 'Marius Egnatius', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '75'
+      quote: >-
+        killing Marius Egnatius , the most noble leader of their enemies
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Samnite general.
+
+- id: c-vidacilius
+  names:
+    - { text: 'C. Vidacilius', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.40'
+      quote: >-
+        Gaius Judacilius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    General of the Picentes, from Asculum.
+
+- id: t-lafrenius
+  names:
+    - { text: 'T. Lafrenius', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.40'
+      quote: >-
+        Titus Lafrenius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    General of the Picentes.
+
+- id: herius-asinius
+  names:
+    - { text: 'Herius Asinius', preferred: true }
+  sources:
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        Hierius Asinius , the commander of the Marrucinians , was killed
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    General of the Marrucini.
+
+- id: vettius-scato
+  names:
+    - { text: 'P. Vettius Scato', preferred: true }
+  sources:
+    - source: appian
+      locator: 'BC 1.40'
+      quote: >-
+        Vettius Cato
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    General of the Italians; Appian calls him Vettius Cato.
