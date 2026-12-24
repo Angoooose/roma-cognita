@@ -1,0 +1,27 @@
+/* Italic Garamond, as the map's own notes are set, straight on the map: its shadow is all
+   that keeps it legible over the country. */
+.approach {
+  position: fixed;
+  bottom: 76px;
+  left: 50%;
+  margin: 0;
+  font-family: 'EB Garamond Variable', 'Garamond', serif;
+  font-style: italic;
+  font-size: 19px;
+  letter-spacing: 0.02em;
+  color: #f3ebda;
+  text-shadow:
+    0 0 3px rgb(20 24 30 / 0.75),
+    0 1px 12px rgb(20 24 30 / 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 250ms ease;
+  will-change: opacity;
+}
+
+/* Late, so that a wait too short to notice goes unremarked. */
+.approach[data-on] {
+  opacity: 1;
+  transition: opacity 500ms ease 400ms;
+}

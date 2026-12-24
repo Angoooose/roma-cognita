@@ -28,6 +28,8 @@ const MIN_DISTANCE = 4_000
 const MAX_DISTANCE = 7_500_000
 const MAX_PITCH = 55
 const FOV = 30
+/** How far out from `hold` zooming in begins to slow, as a multiple of it. */
+const HOLD_FROM = 1.5
 
 /**
  * The ground target stays over the frame, so the camera can look into the cloud bank at
@@ -45,6 +47,14 @@ export class MapCamera {
    * about three times closer (RomeMap). It should vary smoothly, so a pan never jumps.
    */
   minDistanceAt: (x: number, y: number) => number = () => MIN_DISTANCE
+  /**
+   * How close the camera may come for now, over ground not yet ready to be drawn closer,
+   * and how near it goes on to by itself once it is: 0 where nothing holds it. Zooming in
+   * slows to a stop there, and is taken up again as `hold` is lifted (`release`).
+   */
+  hold: { at: (x: number, y: number) => number; to: number } | null = null
+  /** Where the camera would be but for `hold`: `about` is the ground point zoomed in on. */
+  private held: Held | null = null
   private flight: Flight | null = null
   private turn: Turn | null = null
   private raycaster = new THREE.Raycaster()
@@ -97,7 +107,7 @@ export class MapCamera {
     this.state.y = clamp(this.state.y, BOUNDS.minY, BOUNDS.maxY)
     this.state.distance = clamp(
       this.state.distance,
-      this.minDistanceAt(this.state.x, this.state.y),
+      this.floorAt(this.state.x, this.state.y),
       MAX_DISTANCE,
     )
     this.state.heading = wrap(this.heading)
@@ -119,6 +129,43 @@ export class MapCamera {
     this.onChange?.()
   }
 
+  private floorAt(x: number, y: number) {
+    return Math.max(this.minDistanceAt(x, y), this.hold?.at(x, y) ?? 0)
+  }
+
+  /** Whether the reader is on the way to where `hold` keeps the camera from. */
+  get isHeld() {
+    // Not for the last nudge of a zoom, which is as good as made.
+    return !!this.held && !this.flight && this.held.distance < 0.9 * this.state.distance
+  }
+
+  /** Lifts `hold`, and goes on to where it kept the camera from. */
+  release() {
+    const { held } = this
+    this.hold = this.held = null
+    if (!held) return
+    if (held.about) this.glide(held.about, held.distance)
+    else this.flyTo(held)
+  }
+
+  /** Zooms to `distance`, eased, with the ground point `about` staying where it is in view. */
+  private glide(about: { x: number; y: number }, distance: number) {
+    const from = { ...this.state }
+    const to = Math.min(from.distance, distance)
+    const [l0, l1] = [Math.log(from.distance), Math.log(to)]
+    const ms = clamp(700 + 500 * (l0 - l1), 700, 2200)
+    this.flight = {
+      start: performance.now(),
+      ms,
+      from,
+      to: { ...about, distance: to },
+      l0,
+      l1,
+      rise: 0,
+      about,
+    }
+  }
+
   /** The camera distance at which the target shows `mpp` ground metres per CSS pixel. */
   distanceFor(mpp: number) {
     const h = this.el.clientHeight || 1
@@ -137,8 +184,9 @@ export class MapCamera {
     const target = {
       x: tx,
       y: ty,
-      distance: clamp(to.distance, this.minDistanceAt(tx, ty), MAX_DISTANCE),
+      distance: clamp(to.distance, this.floorAt(tx, ty), MAX_DISTANCE),
     }
+    this.held = to.distance < (this.hold?.at(tx, ty) ?? 0) ? { ...to } : null
     const l0 = Math.log(from.distance)
     const l1 = Math.log(target.distance)
     // Both ends in view means their separation within most of the visible ground height.
@@ -171,9 +219,10 @@ export class MapCamera {
     if (!f) return turning
     const t = Math.min(1, (now - f.start) / f.ms)
     const u = t * t * t * (t * (t * 6 - 15) + 10)
-    this.state.x = f.from.x + (f.to.x - f.from.x) * u
-    this.state.y = f.from.y + (f.to.y - f.from.y) * u
     this.state.distance = Math.exp(f.l0 + (f.l1 - f.l0) * u + f.rise * 4 * u * (1 - u))
+    const across = f.about ? 1 - this.state.distance / f.from.distance : u
+    this.state.x = f.from.x + (f.to.x - f.from.x) * across
+    this.state.y = f.from.y + (f.to.y - f.from.y) * across
     if (t >= 1) this.flight = null
     this.apply()
     return true
@@ -215,6 +264,25 @@ export class MapCamera {
     return this.raycaster.ray.intersectPlane(this.plane, this.hit)?.clone() ?? null
   }
 
+  /**
+   * How much of a zoom by `by` (log distance) is made: less and less of it on the way in to
+   * `hold`, the rest kept for when it is lifted.
+   */
+  private slowing(by: number, about: THREE.Vector3 | null) {
+    const { distance, x, y } = this.state
+    const floor = by < 0 ? (this.hold?.at(x, y) ?? 0) : 0
+    if (!floor || distance > floor * HOLD_FROM) {
+      this.held = null
+      return 1
+    }
+    const wanted = (this.held?.distance ?? distance) * Math.exp(by)
+    this.held = {
+      distance: Math.max(this.hold!.to, wanted),
+      about: about ? { x: about.x, y: about.y } : { x, y },
+    }
+    return Math.max(0, Math.log(distance / floor) / Math.log(HOLD_FROM))
+  }
+
   private bind() {
     const el = this.el
     let anchor: THREE.Vector3 | null = null
@@ -224,7 +292,7 @@ export class MapCamera {
 
     el.addEventListener('contextmenu', (e) => e.preventDefault())
     el.addEventListener('pointerdown', (e) => {
-      this.flight = null
+      this.flight = this.held = null
       this.turn = null
       el.setPointerCapture(e.pointerId)
       turning = e.button === 2 || e.shiftKey
@@ -278,10 +346,11 @@ export class MapCamera {
         this.flight = null
         const before = this.ground(e.clientX, e.clientY)
         // Trackpad pinches arrive as ctrl+wheel with small deltas; mice as large ones.
-        const k = e.ctrlKey ? 0.01 : 0.0015
+        const by = e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)
+        const { distance } = this.state
         this.state.distance = clamp(
-          this.state.distance * Math.exp(e.deltaY * k),
-          this.minDistanceAt(this.state.x, this.state.y),
+          distance * Math.exp(by * this.slowing(by, before)),
+          this.floorAt(this.state.x, this.state.y),
           MAX_DISTANCE,
         )
         this.apply()
@@ -296,6 +365,11 @@ export class MapCamera {
     )
   }
 }
+
+/** A camera distance kept from: over a ground point, or `about` which it was zoomed in. */
+type Held =
+  | { distance: number; about: { x: number; y: number } }
+  | { distance: number; x: number; y: number; about?: undefined }
 
 interface Turn {
   start: number
@@ -313,6 +387,8 @@ interface Flight {
   l0: number
   l1: number
   rise: number
+  /** The ground point that stays where it is in view, if one does. */
+  about?: { x: number; y: number }
 }
 
 /** Degrees into (-180, 180]. */

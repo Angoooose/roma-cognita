@@ -373,6 +373,11 @@ export class ModelLayer {
   // walls light, as a model under a window. Flat ground comes out at its own colour.
   // (The sun itself is sun.ts's: the terrain takes its shadow too.)
   private sky = new THREE.HemisphereLight('#E1EAF4', '#CDBEA6', 2.0)
+  /**
+   * The model's lights, for the scene to have from the start and whether or not the model
+   * shows: three builds every shader again, the terrain's too, when the lights change.
+   */
+  readonly lights = new THREE.Group()
   /** The model's extent, plane metres: x0, y0, x1, y1. */
   private extent: [number, number, number, number] = [0, 0, 0, 0]
   /** Where any of its vertices lie, plane metres: x0, y0, x1, y1. */
@@ -433,6 +438,17 @@ export class ModelLayer {
   /** Whether the model has loaded. */
   get ready() {
     return this.loaded
+  }
+
+  constructor() {
+    // The sun casts; the shadow camera is fitted to the view (`fit`).
+    sun.castShadow = true
+    sun.shadow.mapSize.set(4096, 4096)
+    sun.shadow.bias = -0.0004
+    sun.shadow.normalBias = 0.6
+    sun.shadow.radius = 3
+    sun.shadow.autoUpdate = false
+    this.lights.add(sun, sun.target, this.sky)
   }
 
   async load() {
@@ -517,13 +533,6 @@ export class ModelLayer {
       4000,
     )
 
-    // The sun casts; the shadow camera is fitted to the view (`fit`).
-    sun.castShadow = true
-    sun.shadow.mapSize.set(4096, 4096)
-    sun.shadow.bias = -0.0004
-    sun.shadow.normalBias = 0.6
-    sun.shadow.radius = 3
-    this.group.add(sun, sun.target, this.sky)
     this.group.visible = false
     await shaded
     this.loaded = true
@@ -970,7 +979,8 @@ export class ModelLayer {
     sun.target.position.set(cx, cy, 0)
     sun.position.set(cx + SUN.x * reach, cy + SUN.y * reach, SUN.z * reach)
     sun.target.updateMatrixWorld()
-    this.portraitScene.add(this.group)
+    const lit = this.lights.parent
+    this.portraitScene.add(this.group, this.lights)
     renderer.setRenderTarget(this.portrait)
     renderer.setClearColor(0x000000, 0)
     renderer.clear()
@@ -980,6 +990,7 @@ export class ModelLayer {
     renderer.setRenderTarget(was.target)
     renderer.setClearColor(was.clear, was.alpha)
     parent?.add(this.group)
+    lit?.add(this.lights)
     this.painting = false
     this.paintCity()
     modelUniforms.grow.value = was.grow

@@ -1816,6 +1816,12 @@ copy. What we take from it:
     first and last years, a rule with the seat diamond, a short note that the
     map is read on a computer, and a gilt button to send the link on. None of
     the map is fetched (`src/lib/handheld.ts`).
+  - The way in to Rome is one unbroken zoom: the city from overhead first, laid
+    on the ground as a picture (§7.7), and the model rising out of it. What it
+    takes to draw them is made ready under the loading plate. On a slow computer
+    a reader may get there first: the zoom then slows to a stop just short of the
+    city, with a small line of italic at the foot of the map
+    (`src/components/Approach.tsx`), and goes on by itself. Nothing covers the map.
   - The timeline is a slim strip in the bottom-right corner, 40 px in both
     states, that never moves: it always shows the year and opens its ruler
     beside it. Only its toggle opens or closes it.

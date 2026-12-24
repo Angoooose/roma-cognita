@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { MapCamera, type CameraState } from './camera/MapCamera.ts'
-import { TerrainTiles } from './terrain/TerrainTiles.ts'
+import { PLAN_SHOWS_MPP, TerrainTiles } from './terrain/TerrainTiles.ts'
 import { terrainTextures, terrainUniforms } from './terrain/material.ts'
 import { PaperLayer } from './edge/PaperLayer.ts'
 import { PAPER_HEX } from './edge/paper.ts'
@@ -25,6 +25,17 @@ import { entries, frame, hitFor, type MapRef } from './find.ts'
 const SCREEN_RIGHT = new THREE.Vector3()
 /** How long the map has been still for before `finish` takes the page up, ms. */
 const QUIET_MS = 2000
+/**
+ * Where the zoom in on Rome is held until the city is ready (`holdAtRome`), m per CSS px:
+ * a little before any of it shows, whose first draw would otherwise freeze the page.
+ */
+const HOLD_MPP = PLAN_SHOWS_MPP * 1.08
+/** How near the zoom goes on to by itself: the whole city, standing. */
+const HOLD_TO_MPP = 8
+/** How long a hold lasts at most, ms, should the city never come. */
+const HOLD_MAX_MS = 8000
+/** How long after a hold begins the page may be taken up, ms: what tells of it is set off. */
+const HOLD_SHOWN_MS = 150
 /** Higher than anything in the model of Rome stands over the sea, metres. */
 const MODEL_TOP_M = 140
 /** How finely what is drawn behind a name is looked for, metres (`met`). */
@@ -70,6 +81,8 @@ export class RomeMap {
    * so the legend can key it (DESIGN.md §7.7).
    */
   onModel?: (shown: boolean) => void
+  /** Called when the zoom in on Rome is held until the city is ready, and when it goes on. */
+  onHold?: (held: boolean) => void
   private cameraListeners = new Set<() => void>()
   private modelShown = false
   /** Built in `create`, once the known-world texture it browns from has loaded. */
@@ -104,6 +117,7 @@ export class RomeMap {
     map.view.state.distance = opts.camera.distance
     map.view.apply()
     if (map.plan.frame) map.terrain.setPlan(map.plan.frame)
+    map.holdAtRome()
     // Rome's monuments hang on the model's ground, and on their roofs while it stands.
     const anchorOf = map.places.anchorOf
     map.places.anchorOf = (p) => {
@@ -147,11 +161,9 @@ export class RomeMap {
   }
 
   /**
-   * Builds, in the background, the shaders the map needs once the model of Rome shows:
-   * its own, and every other material's again, since its lights join the scene.
-   * Otherwise the first frame over the city stalls for a tenth of a second or more to
-   * build them. Done once the first view has settled, when the terrain's material
-   * exists.
+   * Builds, in the background, the shaders the map needs over Rome: the ground's, and the
+   * model's own. Otherwise the first frame there stalls for a second or more to build
+   * them. Done once the first view has settled, when the terrain's material exists.
    */
   private prewarmed = false
   private async prewarm() {
@@ -172,14 +184,17 @@ export class RomeMap {
    * page is held up as it is put together, which is not to be in the middle of a zoom.
    */
   private finished = false
+  /** Once that is built too. */
+  private complete = false
   private async finish() {
     this.finished = true
-    await this.compileForModel(this.terrain.samples('left'))
+    await this.compile(this.terrain.samples('left'))
     this.terrain.useStanding()
+    this.complete = true
     this.dirty = true
   }
 
-  /** `compile` as when the model shows, whose lights change every shader. */
+  /** `compile` with the model's own shaders among them. */
   private compileForModel(samples: THREE.Object3D[]) {
     const g = this.model.group
     const shown = g.visible
@@ -209,6 +224,20 @@ export class RomeMap {
     this.dirty = true
   }
 
+  /**
+   * Builds the next of the two shaders of the ground over Rome, if the first view had none
+   * of it. Each takes the page up for a second or so: to be called while nothing on it
+   * moves, as under the frontispiece, or that second is taken from the way in to the city.
+   */
+  async prepare() {
+    if (this.opening !== 'done' || !this.view.hold || this.finished) return
+    if (this.groundBuilt) return this.finish()
+    await this.compile(this.terrain.samples('any'))
+    this.groundBuilt = true
+  }
+  /** Whether what is left for `prewarm` is only the model's own shaders, which are light. */
+  private groundBuilt = false
+
   /** Loads the first view's terrain while there is nothing yet to draw it with. */
   private preloadTerrain() {
     const vpPx = this.container.clientHeight * this.renderer.getPixelRatio()
@@ -227,6 +256,50 @@ export class RomeMap {
   private portraitDue = false
   private portraitShows(mpp: number) {
     return mpp < SHOW_MPP[0] && modelUniforms.grow.value < 1
+  }
+
+  /**
+   * Holds the zoom in on Rome until the city's shaders are built and its portrait drawn,
+   * for a reader who opens the map farther out and goes straight there.
+   */
+  private holdAtRome() {
+    const { frame } = this.plan
+    if (!frame) return
+    const [across, down] = [frame.width * frame.texel, frame.height * frame.texel]
+    const [cx, cy] = [frame.x0 + across / 2, frame.y1 - down / 2]
+    const at = (x: number, y: number) => {
+      const pitch = (this.view.state.pitch * Math.PI) / 180
+      const floor = this.view.distanceFor(HOLD_MPP) / Math.cos(pitch)
+      // As far off as Rome can be in view from there; past that, let down as gently.
+      const off = Math.hypot(x - cx, y - cy) - Math.hypot(across, down) / 2 - floor * 0.6
+      return floor * Math.min(1, Math.max(0, 1 - off / floor))
+    }
+    if (this.view.state.distance > at(this.view.state.x, this.view.state.y))
+      this.view.hold = { at, to: this.view.distanceFor(HOLD_TO_MPP) }
+  }
+
+  /** When the zoom came to be held, or null. */
+  private heldSince: number | null = null
+  /** Lifts the hold once Rome is ready. Whether the page may be taken up for that now. */
+  private holding(now: number) {
+    if (this.view.isHeld !== (this.heldSince !== null)) {
+      this.heldSince = this.view.isHeld ? now : null
+      this.onHold?.(this.view.isHeld)
+    }
+    const held = this.heldSince === null ? Infinity : now - this.heldSince
+    // One who waits already waits for the last shader too: built a little later, it would
+    // hold up the page just as they look round the city.
+    const waiting = this.heldSince !== null && held > HOLD_SHOWN_MS
+    if (waiting && this.warm && !this.finished) this.finish()
+    const ready =
+      this.warm && !this.portraitDue && (this.heldSince === null || this.complete)
+    const over = held > HOLD_MAX_MS && this.heldSince !== null
+    if (this.view.hold && (ready || over)) {
+      this.view.release()
+      if (this.heldSince !== null) this.onHold?.(false)
+      this.heldSince = null
+    }
+    return waiting && this.heldSince !== null
   }
 
   private container: HTMLElement
@@ -261,7 +334,7 @@ export class RomeMap {
     this.scene.add(this.terrain.group)
     this.scene.add(this.labels.group)
     this.scene.add(this.places.group)
-    this.scene.add(this.model.group)
+    this.scene.add(this.model.group, this.model.lights)
     this.miniature = new Miniature(this.renderer, this.scene, this.view.camera)
     this.places.formOf = (id, year) => this.plan.formOf(id, year)
     this.places.seatColour = (polity, year) => this.politics.colourOf(polity, year)
@@ -364,8 +437,13 @@ export class RomeMap {
     if (this.terrain.update(this.view.camera, vpPx)) this.dirty = true
     if (this.opening === 'due') this.open()
     if (this.opening !== 'done') return
-    if (!this.prewarmed && this.idle && this.model.ready) this.prewarm()
-    if (this.portraitDue && (this.portraitShows(mpp) || (this.warm && this.idle))) {
+    // Whoever waits over Rome waits on these: they do not wait for the map to settle.
+    const quiet = this.holding(now) || this.idle
+    if (!this.prewarmed && (quiet || this.groundBuilt) && this.model.ready) this.prewarm()
+    if (
+      this.portraitDue &&
+      (this.portraitShows(mpp) || (this.warm && (quiet || this.groundBuilt)))
+    ) {
       this.portraitDue = false
       this.model.paint(this.renderer)
       // In a frame of its own: three works some of what a shader reads out once a frame,

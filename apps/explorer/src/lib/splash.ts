@@ -24,6 +24,8 @@ const EASE = 3
 const EASE_DONE = 12
 /** How long the index and year are shown on the finished ruler before the map. */
 const HOLD_MS = 650
+/** How long the index and year, or the fade, take to be under way (splash.css), ms. */
+const UNDER_WAY_MS = 50
 
 const splash = document.getElementById('splash')
 const ruler = splash?.querySelector<HTMLElement>('.ruler')
@@ -105,10 +107,20 @@ function arrive() {
   arrived = true
   scale?.style.setProperty('--drawn', '1')
   splash.classList.add('fonts', 'arrived')
-  setTimeout(() => {
-    splash.classList.add('gone')
-    splash.addEventListener('transitionend', () => splash.remove(), { once: true })
-    // Where transitions never run, as in a background tab.
-    setTimeout(() => splash.remove(), 1000)
-  }, HOLD_MS)
+  const until = performance.now() + HOLD_MS
+  // The map takes the page up to get ready for Rome while nothing here moves but what the
+  // browser moves by itself: as the index is set down, and again under the fade.
+  setTimeout(async () => {
+    await map?.prepare()
+    setTimeout(leave, until - performance.now())
+  }, UNDER_WAY_MS)
+}
+
+function leave() {
+  if (!splash) return
+  splash.classList.add('gone')
+  splash.addEventListener('transitionend', () => splash.remove(), { once: true })
+  // Where transitions never run, as in a background tab.
+  setTimeout(() => splash.remove(), 1000)
+  setTimeout(() => map?.prepare(), UNDER_WAY_MS)
 }

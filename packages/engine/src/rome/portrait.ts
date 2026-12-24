@@ -37,6 +37,8 @@ export const portraitUniforms = {
 
 function blank() {
   const t = new THREE.DataTexture(new Uint8Array([0, 0, 0, 0]), 1, 1)
+  // As the render's: a shader built while this stands in is written to read it so.
+  t.minFilter = t.magFilter = THREE.LinearFilter
   t.needsUpdate = true
   return t
 }

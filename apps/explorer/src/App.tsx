@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Approach } from '@/components/Approach.tsx'
 import { DebugOverlay } from '@/components/DebugOverlay.tsx'
 import { EventMarks } from '@/components/EventMarks.tsx'
 import { EventsColumn } from '@/components/EventsColumn.tsx'
@@ -43,6 +44,8 @@ export function App() {
       />
       {ready && !params.bare && (
         <>
+          {/* Over the map, under every panel. */}
+          <Approach />
           <EventMarks keepView={params.cameraSet} />
           {/* The left column: the title block, with the index and the legend, and beneath
               it, apart, whoever has been opened. */}

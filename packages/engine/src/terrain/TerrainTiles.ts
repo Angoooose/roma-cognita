@@ -59,7 +59,7 @@ const STAND_IN_DEPTH = 3
  * comes in last, rome/portrait.ts `SHOW_MPP`), and the most its ground stands over the
  * sea, metres as drawn.
  */
-const PLAN_SHOWS_MPP = 75
+export const PLAN_SHOWS_MPP = 75
 const ROME_TOP_M = 1000
 
 type State = 'idle' | 'loading' | 'ready'
@@ -329,7 +329,7 @@ export class TerrainTiles {
       which === 'view'
         ? [...new Set(this.selected.map((n) => this.materialFor(n)))]
         : which === 'any'
-          ? // The first view's again, if it had none of the model's lights yet.
+          ? // The first view's among them, which cost nothing again.
             [plain, this.standingBuilt ? standing : rome]
           : [this.standingBuilt ? rome : standing]
     if (which === 'view') this.standingBuilt = used.includes(standing)

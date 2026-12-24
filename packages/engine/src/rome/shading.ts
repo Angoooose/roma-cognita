@@ -105,6 +105,8 @@ export const planUniforms = {
 
 function blank(bytes = [255, 0, 255, 255]) {
   const t = new THREE.DataTexture(new Uint8Array(bytes), 1, 1)
+  // As the plan's own: a shader built while this stands in is written to read it so.
+  t.minFilter = t.magFilter = THREE.LinearFilter
   t.needsUpdate = true
   return t
 }

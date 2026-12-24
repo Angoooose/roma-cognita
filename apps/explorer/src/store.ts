@@ -28,6 +28,8 @@ interface ExplorerState {
   year: number
   /** True while the model of Rome stands, zoomed right into the city. */
   modelShown: boolean
+  /** Whether the zoom in on Rome is held until the city is ready (RomeMap `onHold`). */
+  approaching: boolean
   /** What the inspector shows, and what it was opened on. */
   inspected: Inspected | null
   selection: Selection | null
@@ -54,12 +56,22 @@ export const useExplorer = create<ExplorerState>()((set, get) => ({
   map: null,
   year: 0,
   modelShown: false,
+  approaching: false,
   inspected: null,
   selection: null,
 
   attach(map) {
-    set({ map, year: map?.year ?? 0, modelShown: false, inspected: null, selection: null })
-    if (map) map.onModel = (modelShown) => set({ modelShown })
+    set({
+      map,
+      year: map?.year ?? 0,
+      modelShown: false,
+      approaching: false,
+      inspected: null,
+      selection: null,
+    })
+    if (!map) return
+    map.onModel = (modelShown) => set({ modelShown })
+    map.onHold = (approaching) => set({ approaching })
   },
 
   goToYear(year) {
