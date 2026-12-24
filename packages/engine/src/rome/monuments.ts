@@ -4733,8 +4733,6 @@ interface Tomb {
   order?: Order
   /** A façade's plain arched door, under a frieze and cornice: its sill this high above the road. */
   sill?: number
-  /** The hill its front was cut into, this high over the tomb's floor. */
-  bank?: { h: number }
 }
 
 /** A wall from u0 to u1 and z0 to z1, its face at v and `t` thick, with arched openings `half` wide either side of each `at`. */
@@ -4761,44 +4759,6 @@ const archedWall = (
 }
 
 /**
- * The turf of the hill a front was cut into, where the terrain's coarse mesh cannot
- * come up to the wall: `d.h` high along the front, falling over `HILL_FALL` metres to
- * the road past its u0 end as the terrain does (model.ts `BANK`), and sinking under the
- * terrain at its back.
- */
-const HILL_FALL = 24
-const hillTop = (F: Frame, [u0, u1]: Pt, [v0, v1]: Pt, h: number, brow: number) => {
-  const turf = PART.garden.clone().lerp(PART.earth, 0.4)
-  const [across, along] = [14, 4]
-  const from = u0 - 4
-  const high = (u: number, v: number) => {
-    const t = Math.min(1, Math.max(0, (u - from) / HILL_FALL))
-    const sunk = Math.max(0, 1 - (v - v0) / 5) * 2.5
-    return Math.min(brow, h * t * t * (3 - 2 * t)) - sunk - 0.1
-  }
-  const at = (i: number, k: number) => {
-    const u = from + ((u1 - from) * i) / across
-    const v = v0 + ((v1 - v0) * k) / along
-    return [u, v, high(u, v)]
-  }
-  // The slope's own normal at each point, so it shades as one curve.
-  const up = ([u, v]: number[]) => {
-    const [a, b] = [
-      high(u - 0.5, v) - high(u + 0.5, v),
-      high(u, v - 0.5) - high(u, v + 0.5),
-    ]
-    const l = Math.hypot(a, b, 1)
-    return [(F.r[0] * a + F.f[0] * b) / l, (F.r[1] * a + F.f[1] * b) / l, 1 / l]
-  }
-  for (let i = 0; i < across; i++)
-    for (let k = 0; k < along; k++) {
-      const [a, b, c, d] = [at(i, k), at(i + 1, k), at(i + 1, k + 1), at(i, k + 1)]
-      F.tri(a, b, c, turf, [a, b, c].map(up))
-      F.tri(a, c, d, turf, [a, c, d].map(up))
-    }
-}
-
-/**
  * The front of the Scipios' tomb, cut into the hill, as Volpe rebuilds it (Volpe and
  * others 2014, fig. 13): a low podium with a plain door in its middle and an arched one
  * towards the Via Appia; on it a wall opening in one wide, shallow recess, where four
@@ -4809,12 +4769,17 @@ const scipiosTomb = (
   d: Design & Tomb,
   w: number,
   l: number,
-  face: THREE.Color,
+  stone: THREE.Color,
 ) => {
+  // Plastered over the rock, so no blocks show in it (Builder `blocks` goes by the stone).
+  const face = stone.clone()
+  // The front over it in peperino, bare (`BARE_TUFA`), and its order and mouldings.
+  const wall = PART.tufaGrey
+  const trim = PART.tufaGrey.clone().lerp(stone, 0.45)
   const f = l / 2
   const [u0, u1] = [-w / 2, w / 2]
   // The podium, the order on it and its entablature, by the drawing's proportions.
-  const [z, order] = [d.h * 0.225, d.h * 0.55]
+  const [z, order] = [d.h * 0.28, d.h * 0.53]
   const top = z + order
   // The recess: half its width, and its back wall.
   const [hw, back] = [w * 0.258, f - 1.7]
@@ -4822,10 +4787,10 @@ const scipiosTomb = (
   const gallery = -9.5
   const [door, arch, spring] = [0.85, 0.9, 0.78]
 
-  // The hill behind it (a design's `bank`), lower towards the road.
-  hillTop(F, [u0, u1], [-f, back - 0.2], d.bank?.h ?? d.h, d.h - 0.35)
+  // As deep as the rock's own edge behind it is hidden (pipeline crag.ts).
+  const rear = back - 1.6
   // The podium, its doors dark.
-  F.box(u0, u1, back - 0.4, f - 1, -F.deep, z, face)
+  F.box(u0, u1, rear, f - 1, -F.deep, z, face)
   for (const [u, half] of [
     [0, door],
     [gallery, arch],
@@ -4833,7 +4798,7 @@ const scipiosTomb = (
     F.box(u - half - 0.05, u + half + 0.05, f - 1, f - 0.96, 0, z - 0.3, PART.dark, null)
   F.box(u0, u1, f - 1, f, -F.deep, 0, face)
   archedWall(F, [u0, -door], f, 1, [0, z], [gallery], arch, 0, spring, face)
-  F.box(-door, door, f - 1, f, 1.85, z, face, face, true)
+  F.box(-door, door, f - 1, f, 1.75, z, face, face, true)
   F.box(door, u1, f - 1, f, 0, z, face)
   // The voussoirs round the arch.
   const ring = 7
@@ -4845,11 +4810,11 @@ const scipiosTomb = (
     const [m, n] = [k + 0.04, k + 0.96]
     F.quad(at(n, arch), at(m, arch), at(m, arch + 0.3), at(n, arch + 0.3), PART.tufaGrey)
   }
-  F.box(u0 - 0.08, u1 + 0.08, f - 0.6, f + 0.08, z - 0.3, z - 0.14, face, null, true)
-  F.box(u0 - 0.2, u1 + 0.2, f - 0.6, f + 0.2, z - 0.14, z, face, face, true)
+  F.box(u0 - 0.08, u1 + 0.08, f - 0.6, f + 0.08, z - 0.3, z - 0.14, trim, null, true)
+  F.box(u0 - 0.2, u1 + 0.2, f - 0.6, f + 0.2, z - 0.14, z, trim, trim, true)
 
   // The wall over it, and its recess.
-  F.box(u0, u1, back - 0.4, back, z, top, face, null)
+  F.box(u0, u1, rear, back, z, top, wall, null)
   for (const s of [-1, 1])
     F.box(
       Math.min(s * hw, s * u1),
@@ -4858,7 +4823,7 @@ const scipiosTomb = (
       f - 0.3,
       z,
       top,
-      face,
+      wall,
       null,
     )
   const D = order * 0.13
@@ -4871,21 +4836,21 @@ const scipiosTomb = (
       z,
       order,
       d.order ?? 'ionic',
-      face,
+      trim,
       true,
     )
   for (const u of [-step, 0, step]) {
-    F.box(u - 0.45, u + 0.45, f - 1.35, f - 0.45, z, z + 0.5, face)
-    togatus(F, u, f - 0.9, z + 0.5, 1.85, PART.statue)
+    F.box(u - 0.45, u + 0.45, f - 1.35, f - 0.45, z, z + 0.4, trim)
+    togatus(F, u, f - 0.9, z + 0.4, 1.85, PART.statue)
   }
-  F.entablature(u0, u1, back - 0.4, f - 0.3, top, d.h - top, face, 0.45, false, {
+  F.entablature(u0, u1, rear, f - 0.3, top, d.h - top, trim, 0.45, false, {
     order: d.order ?? 'ionic',
     plain: true,
     u: [u0, u1],
     v: [back, f],
   })
   // Its underside over the recess.
-  F.quad([-hw, back, top], [-hw, f - 0.3, top], [hw, f - 0.3, top], [hw, back, top], face)
+  F.quad([-hw, back, top], [-hw, f - 0.3, top], [hw, f - 0.3, top], [hw, back, top], trim)
 }
 
 const tomb: Build<Design & Tomb> = (F, d, w, l, face, shade) => {

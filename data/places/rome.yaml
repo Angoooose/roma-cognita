@@ -5843,8 +5843,8 @@
           supports: [guessed]
     - part: walls
       guessed: >-
-        One wide recess, with the half-columns along its back. An older reconstruction has
-        three niches in its place.
+        Peperino, and one wide recess with the half-columns along its back. An older
+        reconstruction has three niches in its place.
       sources:
         - source: dandrea-2023
           locator: 'p. 17'
@@ -5860,6 +5860,12 @@
           quote: >-
             Coarelli suggests that these were placed into three large niches framed by
             an engaged colonnade
+          supports: [guessed]
+        - source: dandrea-2023
+          locator: 'p. 17'
+          url: https://www.ledonline.it/ledonline/NS-110/storie-sugli-scipioni.pdf
+          quote: >-
+            si sarebbe elevato un prospetto in peperino scandito da semicolonne scanalate
           supports: [guessed]
     - part: sculpture
       known: >-
@@ -5918,8 +5924,9 @@
     left on the rock found one door, a second added with the new gallery in the middle of
     the 2nd century BCE, and one recess for the statues; the model follows it. Today’s
     ground there is nearly level, so the hill is raised to 12 metres over the tomb’s
-    floor, the depth of the shaft sunk from its top in the 1780s to reach the tomb; its
-    outline is a guess.
+    floor, the depth of the shaft sunk from its top in the 1780s to reach the tomb. Its
+    outline is a guess, and so are the lie of the rock either side of the front, its
+    ledges and the scrub on it.
 
 - id: sepulcrum-semproniorum
   kind: tomb

@@ -12,6 +12,7 @@
  * `bearing` for the way its front faces. Numbers are the sources' where they give
  * them; where they do not, the note says what is typical and why.
  */
+import { type Crag, cragRings } from './crag.ts'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { DESIGNS_CAMPUS } from './designs/campus.ts'
@@ -80,6 +81,8 @@ interface Placing {
    * terrain over `side` metres past its ends and `back` metres behind (model.ts).
    */
   bank?: { h: number; run: number; side: number; back: number }
+  /** The rock it stands against or is cut into, sculpted finer than the terrain (crag.ts). */
+  crag?: Crag
   /**
    * A circus's arena, sunk below the street outside (its level): `half` as wide across,
    * and `depth` under it, metres. The ground climbs from it under its stands over
@@ -280,9 +283,13 @@ export function formsOf(d: Design): { from: number; guessed: boolean }[] {
  * places them (model.ts), but without the outline's box, so a design with no `at`
  * is centred on its record's point.
  */
-export function designFootprints(
-  places: Map<string, Place>,
-): { id: string; ring: [number, number][]; worn?: [number, number][] }[] {
+export function designFootprints(places: Map<string, Place>): {
+  id: string
+  ring: [number, number][]
+  worn?: [number, number][]
+  /** The sculpted ground round it (crag.ts). */
+  crag?: [number, number][][]
+}[] {
   return Object.entries(DESIGNS).flatMap(([id, d]) => {
     const p = places.get(id)
     if (!p || !d.size) return []
@@ -308,7 +315,19 @@ export function designFootprints(
           [ox + r[0] * u + f[0] * v, oy + r[1] * u + f[1] * v] as [number, number],
       )
     const ring = box(-w / 2 - ml, w / 2 + mr, -l / 2 - mb, l / 2 + mf)
-    return [{ id, ring, ...(d.worn && { worn: box(...d.worn) }) }]
+    return [
+      {
+        id,
+        ring,
+        ...(d.worn && { worn: box(...d.worn) }),
+        ...(d.crag && {
+          crag: cragRings({ centre: [ox, oy], bearing: b, crag: d.crag }).map((q) => [
+            ...q,
+            q[0],
+          ]),
+        }),
+      },
+    ]
   })
 }
 

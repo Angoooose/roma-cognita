@@ -271,11 +271,33 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     // The cross road it fronted: no other tomb before it.
     kept: [-13, 13, 7, 24],
     form: 'rock',
-    h: 10.3,
+    h: 7.8,
     // At the foot of the Monte d'Oro, whose top was 12 m over the tomb's floor.
     bank: { h: 12, run: 16, side: 120, back: 210 },
+    // The tufa its front was cut in, running on either side of it: into the hill's turf
+    // on the north, and round the corner above the Appia on the south.
+    crag: {
+      foot: [
+        [46, 2, 0],
+        [36, 5.5, 2.2],
+        [26, 8.5, 5],
+        [18, 8.6, 7.4],
+        [12.4, 7.6, 8.8],
+        // Along the front, as high as its cornice: the turf comes down to it.
+        [12.3, 7, 7.75],
+        [-12.3, 7, 7.75],
+        [-12.4, 7.6, 7.9],
+        [-15.2, 6, 7],
+        [-17, 0, 6.4],
+        [-17.5, -10, 5.2],
+        [-18.5, -22, 3.4],
+        [-19, -34, 1.6],
+        [-19, -46, 0],
+      ],
+      front: [-12.5, 12.5, 7],
+    },
     order: 'ionic',
-    why: 'Cut in the rock early in the 3rd century BCE, its façade rebuilt about 150 BCE (Sovrintendenza): "the natural rock … hewn vertically and coated with plaster for a length of some 25 m" (P&A, Sepulcrum Scipionum, pp. 484–486), a low podium with one plain door and a second, arched, for the gallery added in the 2nd century, and above it one wide recess where half-columns alternate with three statues, those Livy saw (38.56.4), said to be Publius and Lucius Scipio and Ennius: Volpe’s reconstruction (D’Andrea 2023, pp. 17–18, fig. 5), which rejects the three arched doors and three niches of Coarelli’s (DAR). It was cut into the foot of the Monte d’Oro (D’Andrea, p. 16), whose top was 12 m over its floor by the shaft sunk to it in the 1780s (p. 35); the terrain is nearly level there now, so the hill is raised, its outline a guess. The figures painted on the podium, of which scraps survive (Sovrintendenza), are not drawn; the order of the half-columns and the height are conjectural. Set on the outline of the excavated tomb, its front on the north-west side (OpenStreetMap, way 254710670), it faces north-west onto the road between the Appia and the Latina.',
+    why: 'Cut in the rock early in the 3rd century BCE, its façade rebuilt about 150 BCE (Sovrintendenza): "the natural rock … hewn vertically and coated with plaster for a length of some 25 m" (P&A, Sepulcrum Scipionum, pp. 484–486), a low podium with one plain door and a second, arched, for the gallery added in the 2nd century, and above it one wide recess where half-columns alternate with three statues, those Livy saw (38.56.4), said to be Publius and Lucius Scipio and Ennius: Volpe’s reconstruction (D’Andrea 2023, pp. 17–18, fig. 5), which rejects the three arched doors and three niches of Coarelli’s (DAR). It was cut into the foot of the Monte d’Oro (D’Andrea, p. 16), whose top was 12 m over its floor by the shaft sunk to it in the 1780s (p. 35); the terrain is nearly level there now, so the hill is raised, its outline a guess, and the rock either side of the front sculpted, by guess. The upper front is peperino in Coarelli’s reconstruction (D’Andrea, p. 17), drawn so here. The figures painted on the podium, of which scraps survive (Sovrintendenza), are not drawn; the order of the half-columns and the height are conjectural. Set on the outline of the excavated tomb, its front on the north-west side (OpenStreetMap, way 254710670), it faces north-west onto the road between the Appia and the Latina.',
   },
   'sepulcrum-semproniorum': {
     model: 'tomb',

@@ -69,7 +69,8 @@ import { COURSE } from './works.ts'
 import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
 import { cutOffIn, type MeshTile, passingIn, runIn, WHOLE_M } from './tiles.ts'
-import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown } from './fields.ts'
+import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown, turf } from './fields.ts'
+import { seededNoise } from '../terrain/noise.ts'
 import { finder } from './footprints.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
 import { Ceiling } from './ceiling.ts'
@@ -2166,6 +2167,65 @@ function treeMaterial(
  * fades out: a GPU can only pass over what is hidden behind a surface before shading it
  * where the shader never leaves a pixel of that surface out.
  */
+/** Weathered tufa, in the lie of its beds, and what stains it. */
+const ROCK = {
+  pale: new THREE.Color('#B9A580'),
+  dark: new THREE.Color('#988464'),
+  stain: new THREE.Color('#77705A'),
+}
+/** How steep the ground is where turf gives way to rock, metres a metre: first here and there, then all. */
+const BARE: [number, number] = [0.85, 1.35]
+/**
+ * Sculpted ground (`SKIN.crag`, pipeline crag.ts): turf as the open country's round it
+ * (fields.ts), and rock where it is too steep for turf: tufa in uneven level beds, streaked
+ * down its face, broken by cracks. `slope` is its steepness, `height` metres over the sea.
+ * Each scale of it fades out as it gets too fine to draw.
+ */
+function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F) {
+  const at = positionWorld.xy
+  const px = max(fwidth(at.x), fwidth(at.y)).max(fwidth(height)).max(0.005)
+  return Fn(() => {
+    const out = vec3(1).toVar()
+    If(on, () => {
+      const faded = (p: THREE.Node<'vec2'>, scale: number, seed: number) =>
+        seededNoise(p, seed).mul(float(1).sub(smoothstep(scale * 0.3, scale, px)))
+      const mottle = (scale: number, seed: number) => faded(at.div(scale), scale, seed)
+      const grass = turf(mottle).grass.mul(float(1).add(mottle(3.2, 61).mul(0.1)))
+      // Along the face, whichever way it turns, near enough.
+      const along = at.x.add(at.y.mul(0.6))
+      // The beds are uneven, and pinch out.
+      const lie = height.add(mottle(7, 97).mul(1.1)).add(mottle(1.8, 98).mul(0.3))
+      const beds = faded(vec2(along.div(5), lie.div(0.9)), 0.9, 91)
+      const thin = faded(vec2(along.div(1.6), lie.div(0.3)), 0.3, 92)
+      const streaks = faded(vec2(along.div(0.9), height.div(3)), 0.9, 93)
+      const blotch = mottle(4, 94)
+      const pale = clamp(
+        float(0.55).add(beds.mul(0.5)).add(thin.mul(0.35)).add(blotch.mul(0.6)),
+        0,
+        1,
+      )
+      const face = mix(rgbOf(ROCK.dark), rgbOf(ROCK.pale), pale).toVar()
+      face.assign(
+        mix(
+          face,
+          rgbOf(ROCK.stain),
+          smoothstep(0.08, 0.5, streaks.add(blotch.mul(0.4))).mul(0.55),
+        ),
+      )
+      // The shadowed undercut of a bed.
+      face.mulAssign(float(1).sub(smoothstep(0.12, 0.4, beds.negate()).mul(0.16)))
+      const bare = smoothstep(
+        BARE[0],
+        BARE[1],
+        slope.add(mottle(2.3, 95).mul(0.45)).add(mottle(0.8, 96).mul(0.25)),
+      )
+      out.assign(mix(grass, face, bare).mul(0.94))
+    })
+    return out
+  })()
+}
+const rgbOf = (c: THREE.Color) => vec3(c.r, c.g, c.b)
+
 function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   // Built by hand, the geometry's winding is not consistent: both faces are drawn,
@@ -2191,7 +2251,12 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   mat.positionNode = vec3(
     positionLocal.x,
     positionLocal.y,
-    ground.add(up.mul(modelUniforms.grow)).sub(sink).mul(vex),
+    ground
+      .add(up.mul(modelUniforms.grow))
+      .sub(sink)
+      // Sculpted ground lies with the terrain round it, which is let down a little.
+      .sub(select(surface.greaterThan(9.5), planUniforms.under, float(0)))
+      .mul(vex),
   )
   // Heights over the ground as built, before the model rises.
   const built = positionGeometry.z
@@ -2228,7 +2293,13 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   // over the ground under it, which is over its own ground but for a building that
   // stands on a terrace and hangs its front over lower ground (the Tabularium).
   const over = built.max(ground.add(built).sub(groundAt(positionWorld.x, positionWorld.y)))
-  const foot = mix(float(0.92), float(1), smoothstep(0, 3, over))
+  // Sculpted ground is the ground itself.
+  const sculpted = surface.greaterThan(9.5)
+  const foot = select(
+    sculpted,
+    float(1),
+    mix(float(0.92), float(1), smoothstep(0, 3, over)),
+  )
   const open = occlusion.at(positionWorld.x, positionWorld.y, over)
   mat.aoNode = open
   // The houses' walls and roofs, painted (`SKIN`).
@@ -2274,7 +2345,7 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
     surface.greaterThan(2.5).and(surface.lessThan(3.5)),
     roofRelief(skin.y),
     select(
-      surface.greaterThan(8.5).and(kind.lessThan(1.5)),
+      surface.greaterThan(8.5).and(surface.lessThan(9.5)).and(kind.lessThan(1.5)),
       fluteRelief(kind, skin.y, skin.z, skin.w),
       normalView,
     ),
@@ -2282,11 +2353,13 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   // The relief under the city, washed over it at half strength, so the hills read
   // from above while the buildings keep their own colour and their real shadows
   // show the slopes.
-  const wash = mix(float(1), reliefWash(positionWorld.x, positionWorld.y), 0.5)
+  const washed = mix(float(1), reliefWash(positionWorld.x, positionWorld.y), 0.5)
+  // Sculpted ground shades by its own slopes: the ground under it is let down.
+  const wash = select(sculpted, float(1), washed)
   const stored = attribute('colour', 'vec4')
   const level = floor(stored.w.mul(LEVELS).add(0.5)).toVarying()
   const lit = stored.xyz
-    .mul(paint)
+    .mul(select(sculpted, cragPaint(sculpted, skin.y, ground), paint))
     .mul(foot)
     .mul(mix(float(1), open, 0.25))
     .mul(wash)

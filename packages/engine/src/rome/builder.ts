@@ -56,6 +56,8 @@ export const SKIN = {
   blocks: 7,
   paving: 8,
   carved: 9,
+  /** Sculpted ground, rock where it is steep and turf where it is not (crag.ts). */
+  crag: 10,
 }
 
 /**

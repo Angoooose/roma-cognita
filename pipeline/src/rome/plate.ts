@@ -391,6 +391,7 @@ export async function bakePlate(
       .filter((o) => o.kind !== 'city-wall')
       .flatMap((o) => o.polys.map((poly) => poly[0])),
     ...designed.map((d) => d.ring),
+    ...designed.flatMap((d) => d.crag ?? []),
   ]
   // The roads out of the city are routed over kilometres, so what they keep off is
   // looked up in bands rather than tested against every ring's every edge.

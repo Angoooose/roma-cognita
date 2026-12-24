@@ -41,6 +41,7 @@ import {
   ROOF,
   storeys,
 } from './city.ts'
+import { cragRings, onPlane, type Patch, sculpt, scrubOn } from './crag.ts'
 import { layFurniture } from './furniture.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
@@ -333,7 +334,7 @@ const TERRACE = { inside: 6, level: 12, step: 1.5 }
  * the front it starts to climb, how far its top runs on level, and how near a street
  * its foot comes and how far from it the hill is whole.
  */
-const BANK = { foot: 2.5, top: 40, road: 6, clear: 24 }
+const BANK = { foot: 2.5, top: 40, road: 6, clear: 16 }
 
 /**
  * A circus's sunk arena (a design's `arena`), metres: how far its floor runs level beyond
@@ -1873,6 +1874,7 @@ export function bakeModel(m: ModelInput) {
   })
   retaining.splice(0, retaining.length, ...held)
 
+  const beforeHills = new Float32Array(ground)
   // The hills fronts were cut into (a design's `bank`), raised where the terrain,
   // smoothed, has lost them: from `BANK.foot` metres behind the front, under the
   // building's own rock, and clear of the streets that ran past the hill's foot.
@@ -1916,6 +1918,52 @@ export function bakeModel(m: ModelInput) {
         const top = mo.base + bank.h
         if (top > ground[k]) ground[k] += (top - ground[k]) * share
       }
+  }
+  // The rock they were cut into (a design's `crag`): each patch shaped on the ground as it
+  // is now, and the ground let down under it.
+  const crags: Patch[] = []
+  const scrub: number[][] = []
+  for (const mo of sites) {
+    const crag = mo.design!.d.crag
+    if (!crag) continue
+    const { centre, axis } = mo.design!
+    const site = {
+      id: mo.id,
+      centre,
+      bearing: Math.atan2(axis[0], axis[1]),
+      base: mo.base,
+      crag,
+    }
+    const hills = new Float32Array(ground)
+    // Between the ground's points, as the terrain's own mesh takes it.
+    const between = (f: Float32Array) => (x: number, y: number) => {
+      const [fx, fy] = [(x - g.x0) / g.texel - 0.5, (g.y1 - y) / g.texel - 0.5]
+      const [i, j] = [Math.floor(fx), Math.floor(fy)]
+      const [u, v] = [fx - i, fy - j]
+      const k = j * g.width + i
+      return (
+        (f[k] * (1 - u) + f[k + 1] * u) * (1 - v) +
+        (f[k + g.width] * (1 - u) + f[k + g.width + 1] * u) * v
+      )
+    }
+    const { patch, under, height } = sculpt(site, between(hills), between(beforeHills))
+    crags.push(patch)
+    const rings = cragRings(site)
+    const [x0, y0, x1, y1] = bounds(rings.flat(), g.texel)
+    for (let y = y0; y <= y1; y += g.texel)
+      for (let x = x0; x <= x1; x += g.texel) {
+        const k = idx(x, y)
+        if (k < 0) continue
+        const z = under(
+          g.x0 + ((k % g.width) + 0.5) * g.texel,
+          g.y1 - (Math.floor(k / g.width) + 0.5) * g.texel,
+        )
+        if (z !== null) ground[k] = z
+      }
+    const to = onPlane(site)
+    for (const [u, v, r] of scrubOn(site, height))
+      // Bushes, not trees: down on the ground, with no trunk to see.
+      scrub.push([...to([u, v]), r, height(u, v) - r * 0.6])
   }
 
   // Known buildings standing on one another in the same years are a mistake in their
@@ -2291,6 +2339,13 @@ export function bakeModel(m: ModelInput) {
       centre[1] - axis[0] * u + axis[1] * v,
     ]
     keptBeside.push([at(k[0], k[2]), at(k[1], k[2]), at(k[1], k[3]), at(k[0], k[3])])
+  }
+  // Nothing stands on sculpted rock but its scrub.
+  for (const mo of monuments) {
+    const crag = mo.design?.d.crag
+    if (!crag) continue
+    const { centre, axis } = mo.design!
+    keptBeside.push(...cragRings({ centre, bearing: Math.atan2(axis[0], axis[1]), crag }))
   }
   open.push(...keptBeside)
   // The way into the Circus from the Forum Boarium, down to its starting gates.
@@ -3412,6 +3467,8 @@ export function bakeModel(m: ModelInput) {
   const trees: number[] = []
   const tree = (x: number, y: number, r: number, kind: number, years = [-100000, 100000]) =>
     trees.push(round(x), round(y), round(r), round(at(x, y)), kind, years[0], years[1])
+  for (const [x, y, r, z] of scrub)
+    trees.push(round(x), round(y), round(r), round(z), TREE.oak, -100000, 100000)
   for (const t of fieldTrees(
     m.fields,
     g,
@@ -3597,6 +3654,9 @@ export function bakeModel(m: ModelInput) {
       // The retaining walls round the levelled sites: each a line along its edge at the
       // site's level, with the wall's height at each point, and its monument's years.
       retaining,
+      // The rock faces, sculpted (crag.ts): each a grid of heights in centimetres over the
+      // sea, `across` to a row, on the building's axes.
+      crags,
       // The aqueducts, laid out (aqueducts.ts): each channel's years, bottom to top,
       // and the course in runs of arcade, wall and shafts.
       aqueducts: aqueducts.map(({ course, runs }) => ({

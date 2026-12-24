@@ -48,6 +48,21 @@ import { css, planTextures, planUniforms, plateUV, reachAt } from './shading.ts'
  * runs into the other, plot by plot (`keepPlot`); and zooming in, they come up out
  * of it all together (`reveal`).
  */
+/**
+ * Rough turf, uneven from a plain's scale to a tussock's: how uneven at a point, and its
+ * colour. `mottle` is noise over so many metres, by a seed.
+ */
+export function turf(mottle: (scale: number, seed: number) => F) {
+  const uneven = mottle(120, 60)
+    .mul(0.55)
+    .add(mottle(34, 54).mul(0.55))
+    .add(mottle(9, 57).mul(0.4))
+  return {
+    uneven,
+    grass: mix(P.meadow, P.open, clamp(float(0.3).add(uneven.mul(0.9)), 0, 1)),
+  }
+}
+
 export const fieldUniforms = {
   /** How far beyond everything on the plan the country is drawn, metres. */
   reach: uniform(1350),
@@ -472,11 +487,7 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
    * it reads as grass and not as a flat patch.
    */
   const campusTurf = () => {
-    const uneven = mottle(120, 60)
-      .mul(0.55)
-      .add(mottle(34, 54).mul(0.55))
-      .add(mottle(9, 57).mul(0.4))
-    const grass = mix(P.meadow, P.open, clamp(float(0.3).add(uneven.mul(0.9)), 0, 1))
+    const { uneven, grass } = turf(mottle)
     // The built-up south is trodden to earth and gravel, with grass left in patches
     // (pipeline plate.ts `CAMPUS_WORN`); a recorded ground there is a marsh, all turf.
     const wear = select(use.equal(LAND.open), tone.div(15), float(0))

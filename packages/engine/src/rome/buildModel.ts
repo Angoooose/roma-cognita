@@ -22,6 +22,7 @@ import { Frame, PART } from './architecture.ts'
 import { LEVEL } from './evidence.ts'
 import { type Footprints, footprints } from './footprints.ts'
 import { mulberry32 } from './random.ts'
+import { crag, type Patch } from './crag.ts'
 import { builtLanes, laneField, type LaneField } from './lanes.ts'
 import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
@@ -310,6 +311,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     }
   }
   b.dates = ALWAYS
+  for (const p of (meta.crags ?? []) as Patch[]) crag(b, p)
   // The Servian Wall (wall.ts): the curtain in its runs between the gates, the
   // agger's towers, and a gatehouse at each gate.
   const W = meta.wallBuild as WallBuild

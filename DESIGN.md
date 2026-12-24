@@ -782,6 +782,16 @@ What is known and what is generated are kept apart in the data too:
       ground (`bank`, model.ts), to the height a source gives and clear of the streets
       at its foot: the Monte d'Oro over the tomb of the Scipios, 12 m above its floor
       (D'Andrea 2023, p. 35). The hill's outline is a guess, and the note says so.
+    - **Rock faces are sculpted.** The terrain's mesh turns no quicker than every 5 m,
+      so a cliff on it is a smooth ramp. A design that stands against rock, or is cut
+      into it, gives the line of the rock's foot and its height along it (`crag`), and
+      the pipeline (crag.ts) shapes a patch of ground there at 0.7 m: a broken face in
+      ledges, turf climbing on from its brow, scrub. The terrain is let down under the
+      patch and the patch's rim sunk into the terrain, so they meet without a seam.
+      The engine paints it as rock where it is steep and as the country's own turf
+      where it is not (engine crag.ts, `cragPaint`). A built `front` in the line leaves
+      the rock open for its own wall. Where the rock stood and how high is the design's
+      to source; its ledges and scrub are illustrative.
     - **The Circus Maximus** lies in its valley as its excavators found it: the
       street outside at about 14 m above the sea and the track about 5 m below it
       (`arena`, model.ts), the valley's floor taken down to that street in
