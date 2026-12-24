@@ -136,10 +136,9 @@ export const C = {
    * buildings, so the eye reads them as the backdrop they are (DESIGN.md §7.7).
    */
   stucco: [
-    // Old lime plaster, and walls whose plaster has gone: mud brick, tufa rubble.
+    // Lime plaster, old and newer.
     new THREE.Color('#CFC2AA'),
-    new THREE.Color('#C2B093'),
-    new THREE.Color('#B9A684'),
+    new THREE.Color('#C9B99D'),
     new THREE.Color('#E3D9C6'),
     new THREE.Color('#DED2BC'),
     new THREE.Color('#E6DFD0'),
@@ -147,6 +146,13 @@ export const C = {
     // Ochre and red washes, a few.
     new THREE.Color('#DBC29C'),
     new THREE.Color('#D6B79A'),
+  ],
+  /** Rubble walls left bare (finish.ts): the tufas of Rome, yellow-grey, brown and reddish. */
+  rubble: [
+    new THREE.Color('#B7A88C'),
+    new THREE.Color('#A8977B'),
+    new THREE.Color('#B09880'),
+    new THREE.Color('#AFA592'),
   ],
   /** A suburban yard's floor, trodden earth, and a garden's, its beds and greens. */
   yard: new THREE.Color('#BCA784'),

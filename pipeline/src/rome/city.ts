@@ -226,6 +226,22 @@ export const storeys = (n: number) => GROUND_FLOOR + (n - 1) * FLOOR
 const MAX_STOREYS = 6
 /** The size of the pattern the city's heights follow, metres. */
 const HEIGHT_PATTERN_M = 200
+/**
+ * How far one building, and so one roof, runs along a street, metres: most, those on a
+ * main street, and the few big blocks (`share` of all). A guess, so that a street reads as many
+ * buildings and not one.
+ */
+const ROOFLINE_M = {
+  most: [12, 24] as [number, number],
+  major: [15, 28] as [number, number],
+  big: [28, 36] as [number, number],
+  share: 0.12,
+}
+/** How much the storeys of one building may be taller than the least, over its whole height, metres. */
+const EAVES_VARY_M = 0.8
+/** The least step between the eaves of two buildings that touch, metres. */
+const EAVES_STEP_M = 0.6
+
 /** How many lots a building of flats takes along its street, drawn from these. */
 const BUILDING_LOTS = [1, 2, 2, 2, 3, 3, 3, 4, 4, 5]
 /** The shallowest building, metres front to back: a room and its walls. */
@@ -660,7 +676,7 @@ export function layCity(c: CityInput) {
     /**
      * The plots of a strip, built. Runs of neighbouring flats along one street become
      * buildings, each of one height (the city's pattern, `storeysAt`), one render and
-     * one roof (`shaped`). A plot reaches to the middle of its block. Some long
+     * one roof (`shaped`), no longer than `ROOFLINE_M` and stepped from its neighbour's. A plot reaches to the middle of its block. Some long
      * buildings on deep plots stand round a closed court, as the blocks of flats round
      * their light-wells on the Marble Plan, and one on ground too steep for ranges is
      * one mass, stepped with it (`stepped`). On the Palatine's top (`yard`) a plot of
@@ -670,6 +686,9 @@ export function layCity(c: CityInput) {
     const build = (strip: StripLot[], yard: boolean) => {
       let run: StripLot[] = []
       let size = 0
+      let limit = 0
+      /** Where the last building ended on the street, and its height there. */
+      let last: { at: Pt; h: number } | null = null
       const flush = () => {
         if (!run.length) return
         const front: Pt = [
@@ -683,7 +702,18 @@ export function layCity(c: CityInput) {
         if (rand() < 0.45) st += rand() < 0.5 ? -1 : 1
         st = Math.max(1, Math.min(Math.min(MAX_STOREYS, hi + 1), st))
         if (q.tall && rand() < q.tall) st = Math.max(st, TALL_STOREYS)
-        const h = GROUND_FLOOR + (st - 1) * FLOOR + rand() * 0.3
+        const bare = GROUND_FLOOR + (st - 1) * FLOOR
+        let h = bare + rand() * EAVES_VARY_M
+        const start = run[0].quad[0]
+        const stop = run[run.length - 1].quad[1]
+        // Two that touch never share an eaves line, which would read as one long roof.
+        if (
+          last &&
+          Math.hypot(last.at[0] - start[0], last.at[1] - start[1]) < 0.5 &&
+          Math.abs(h - last.h) < EAVES_STEP_M
+        )
+          h = last.h - EAVES_STEP_M >= bare ? last.h - EAVES_STEP_M : last.h + EAVES_STEP_M
+        last = { at: stop, h }
         const tone = rand()
         const terrace = !major && run.length === 1 && rand() < 0.15
         // A large building of flats — three plots or more, all deep — may be built
@@ -700,7 +730,11 @@ export function layCity(c: CityInput) {
         const range = pick(RANGE_M)
         const court = pick(COURT_M)
         if (!yard && !courtyard && !terrace && rangeable(run)) {
-          lots.push(...shaped(run, h, LOT_KIND.flats, tone))
+          const built = shaped(run, h, LOT_KIND.flats, tone)
+          lots.push(...built)
+          // Its far end may have been raised or left low.
+          const end = built.find((l) => l.pts[1][0] === stop[0] && l.pts[1][1] === stop[1])
+          if (end) last.h = end.h
           run = []
           return
         }
@@ -773,12 +807,20 @@ export function layCity(c: CityInput) {
         const gap =
           prev &&
           Math.hypot(prev.quad[1][0] - e.quad[0][0], prev.quad[1][1] - e.quad[0][1]) > 0.5
-        if (run.length && (bends || gap || run.length >= size)) flush()
-        // Along a main street the buildings run longer, so its frontage reads as one.
-        if (!run.length)
-          size =
-            BUILDING_LOTS[Math.floor(rand() * BUILDING_LOTS.length)] +
-            (onMajor(e.quad[0]) ? 2 : 0)
+        const long = run.reduce((w, l) => w + widthOf(l.quad), widthOf(e.quad)) > limit
+        if (run.length && (bends || gap || long || run.length >= size)) flush()
+        // Along a main street the buildings run longer.
+        if (!run.length) {
+          const major = onMajor(e.quad[0])
+          size = BUILDING_LOTS[Math.floor(rand() * BUILDING_LOTS.length)] + (major ? 1 : 0)
+          limit = pick(
+            rand() < ROOFLINE_M.share
+              ? ROOFLINE_M.big
+              : major
+                ? ROOFLINE_M.major
+                : ROOFLINE_M.most,
+          )
+        }
         run.push(e)
       }
       flush()

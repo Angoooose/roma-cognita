@@ -2070,12 +2070,16 @@
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/2*.html
   usedBy: >-
     pipeline/src/rome/city.ts, packages/engine/src/rome/builder.ts,
-    packages/engine/src/rome/capitals.ts, packages/engine/src/rome/harbour.ts,
-    pipeline/src/rome/designs/forum.ts
+    packages/engine/src/rome/finish.ts, packages/engine/src/rome/capitals.ts,
+    packages/engine/src/rome/harbour.ts, pipeline/src/rome/designs/forum.ts
   note: >-
     5.1.2–3 (M. H. Morgan's translation, Project Gutenberg #20239): a forum's colonnades
     with bankers' offices in them and balconies over, the upper columns a quarter smaller
-    than the lower. 2.8.17: Rome builds upward for want of ground; 6.3: the atrium house, its
+    than the lower. 2.8.17: Rome builds upward for want of ground, with "piers of stone,
+    walls of burnt brick, and partitions of rubble work"; 2.8.1: walls of "opus incertum",
+    the older way, and net-faced ones, "now used by everybody"; 2.8.17–18: mud brick kept
+    out of the city by its walls' set thickness; 2.8.20: stucco over wattle and daub
+    cracks at the timbers; 6.3: the atrium house, its
     atrium's proportions (6.3.3), the opening in its roof, a quarter to a third of
     the atrium's width (6.3.6), and the garden walk's columns, as high as the walk
     is wide (6.3.7). Rules for what a house should be, not a record of houses.

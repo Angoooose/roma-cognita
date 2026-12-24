@@ -41,6 +41,7 @@ import {
 } from 'three/tsl'
 import { TILE_DROP, terrainUniforms } from '../terrain/material.ts'
 import type { Ground } from './PlanLayer.ts'
+import { FINISH_SALT, FINISH_TO, FRAMED_FROM_M } from './finish.ts'
 import { LEVEL, paled, plaster } from './evidence.ts'
 import {
   BASALT,
@@ -1368,6 +1369,9 @@ const SHOP_M = 2.9
 const WALL_M = 0.4
 const STOCK_M = 2.4
 
+/** The share of the fronts with shops whose piers are of squared stone: a guess. */
+const STONE_PIERS = 0.4
+
 /**
  * The walls of the generated houses, painted on (`SKIN`), after the street fronts of
  * Pompeii and Herculaneum (Wallace-Hadrill 1994; Ellis 2018; DESIGN.md §7.7): on the
@@ -1376,7 +1380,8 @@ const STOCK_M = 2.4
  * small windows on the floors above, few on a house's front, which looked in on its
  * atrium; a darker dado of plaster along the foot of the wall; and the shade of the
  * eaves along the top. Close in, each opening has its depth (`recess`), and the
- * plaster its weather: mottled, streaked under the eaves, splashed at its foot.
+ * wall its finish (finish.ts) and its weather: mottled, streaked under the eaves,
+ * splashed at its foot.
  * Illustrative, not of any known building: where the doors and windows fall is
  * generated. Returns what the wall's colour is multiplied by, and fades to its
  * average as the pattern gets too fine to draw.
@@ -1525,7 +1530,65 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
       return patches.add(grain).sub(run).sub(splash)
     },
   )
-  const plaster = mix(vec3(1), dadoCol, dado.mul(mix(0.5, 1, broad)))
+  // Its finish, the same draw as `finishOf`; a house round a court is always stuccoed.
+  const lots = flats.add(country).add(step(5.5, kind).mul(step(kind, 6.5)))
+  const finish = hash(id.add(FINISH_SALT))
+  const upTo = (to: number) => step(finish, to)
+  const rubble = lots.mul(upTo(FINISH_TO.rubble)).add(store)
+  const worn = lots.mul(upTo(FINISH_TO.worn)).mul(float(1).sub(upTo(FINISH_TO.rubble)))
+  const framed = lots
+    .mul(upTo(FINISH_TO.framed))
+    .mul(float(1).sub(upTo(FINISH_TO.worn)))
+    .mul(step(FRAMED_FROM_M, top))
+  const face = Fn(() => {
+    const v = vec3(1).toVar()
+    const wall = surface.greaterThan(0.5).and(surface.lessThan(2.5))
+    If(wall.and(broad.greaterThan(0.01)), () => {
+      If(rubble.greaterThan(0.5), () => {
+        // Small stones in rough courses, each its own shade.
+        const stones = mx_noise_float(vec2(at.x.mul(3.6), at.y.mul(5.2)))
+        const beds = mx_noise_float(vec2(at.x.mul(0.5), at.y.mul(2.1)))
+        v.assign(vec3(stones.mul(0.15).mul(detail).add(beds.mul(0.08)).add(1)))
+      })
+      If(worn.greaterThan(0.5), () => {
+        // The stucco gone in ragged patches, most of them low down, where the damp rises.
+        const edge = mx_noise_float(at.mul(3.4)).mul(0.22)
+        const low = float(1)
+          .sub(smoothstep(0.3, 4, up))
+          .mul(0.34)
+        const lost = mx_noise_float(at.mul(0.75)).add(edge).add(low)
+        const stones = mx_noise_float(at.mul(4.4)).mul(0.12).mul(detail).add(1)
+        v.assign(mix(v, vec3(0.88, 0.83, 0.76).mul(stones), smoothstep(0.36, 0.5, lost)))
+      })
+      If(framed.greaterThan(0.5), () => {
+        // Hair cracks down the posts of the floors above the masonry one, here and there.
+        // (`up` alone: a value the windows share, first worked out in here, is lost to them.)
+        const wander = mx_noise_float(at.mul(0.9)).mul(0.3)
+        const off = fract(along.div(1.9)).sub(0.5).mul(1.9).add(wander).abs()
+        const post = float(1).sub(smoothstep(0.015, px.mul(0.7).add(0.035), off))
+        const cracked = smoothstep(0.05, 0.3, mx_noise_float(at.mul(0.45)))
+        v.assign(v.mul(float(1).sub(post.mul(cracked).mul(step(3.8, up)).mul(0.18))))
+      })
+      v.assign(mix(vec3(1), v, broad))
+    })
+    return v
+  })() as unknown as V3
+  // The piers between the shops, squared stone on some fronts ("piers of stone",
+  // Vitruvius 2.8.17): a block about half a metre high to each course.
+  const piers = front
+    .mul(flats)
+    .mul(step(SHOP_FRONT_M, len))
+    .mul(step(hash(id.add(FINISH_SALT + 1)), STONE_PIERS))
+    .mul(float(1).sub(band(inBay, s0, s1, px)))
+    .mul(band(up, 0, 2.95, px))
+    .mul(broad)
+  const course = fract(up.div(0.49)).mul(0.49)
+  const bed = float(1)
+    .sub(smoothstep(0.012, float(0.03).add(px), course))
+    .mul(detail)
+  const pier = vec3(0.86, 0.82, 0.74).mul(float(1).sub(bed.mul(0.3)))
+  const coat = mix(vec3(1), dadoCol, dado.mul(mix(0.5, 1, broad)).mul(float(1).sub(rubble)))
+  const plaster = mix(coat.mul(face), pier, piers)
     .mul(weather)
     .mul(mix(float(1), float(0.8), eaves))
     .mul(mix(float(0.95), float(1), broad))

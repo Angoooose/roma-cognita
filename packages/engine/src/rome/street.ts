@@ -1,5 +1,6 @@
 import type * as THREE from 'three/webgpu'
 import { C, LOT, type Pt, ROOF, STONE } from './builder.ts'
+import { hash } from './finish.ts'
 
 /**
  * The detail of the generated streets, drawn only close in (ModelLayer): the beams,
@@ -249,11 +250,4 @@ export function frontBays(kind: number, tone: number, len: number) {
     }
   }
   return { bay, shops, stair }
-}
-
-/** three's TSL `hash`, of a whole number: PCG, to 0–1. */
-function hash(n: number) {
-  const state = (Math.imul(n, 747796405) + 2891336453) >>> 0
-  const word = Math.imul((state >>> ((state >>> 28) + 4)) ^ state, 277803737) >>> 0
-  return (((word >>> 22) ^ word) >>> 0) / 2 ** 32
 }

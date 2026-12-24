@@ -1095,9 +1095,11 @@ What is known and what is generated are kept apart in the data too:
       (Pliny, _Natural History_ 19.59).
   - **Buildings, not lots.** A run of one to five neighbouring lots of flats along
     a street is one building, as the blocks of flats on the Marble Plan take
-    several shops' frontage. A building has one wash and one weathering of its
-    tiles, and a low tiled roof with its ridge along the strip, so a row makes one
-    long roof.
+    several shops' frontage. A building has one finish and one weathering of its
+    tiles, and a low tiled roof with its ridge along the strip. Most run 12–24 m
+    along the street, 15–28 m on a main one, and one in eight 28–36 m
+    (`ROOFLINE_M`), and one is set higher or lower than the one it touches, so a street reads as
+    many buildings put up at different times. The lengths are a guess.
     - Heights follow a smooth pattern across the city, some 200 m across, within
       the area's range; buildings on a main or recorded street stand a storey
       higher. Nearly half of all buildings stand a storey above or below that, as
@@ -1176,8 +1178,18 @@ What is known and what is generated are kept apart in the data too:
     - Left out: arcades along the streets, which came with Nero (Suetonius, _Nero_
       16.1); outside stairs; awnings; and shop shutters, which Mau has at Pompeii but
       Ellis (2018) finds spreading mostly under the empire.
-  - The houses are plain stucco in a narrow range of washes under one terracotta:
-    plainer than the known buildings.
+  - The houses are plainer than the known buildings: walls in a narrow range of muted
+    colours under one terracotta. Their finishes (`packages/engine/src/rome/finish.ts`)
+    are after what Vitruvius says of Rome's own walls, and how common each was is a
+    guess: about half are stucco; one in six is rubble left bare ("opus incertum",
+    2.8.1); one in five has stucco fallen from the rubble in patches; and one in seven
+    has fine cracks down its upper floors, where the stucco covers the posts of wattle
+    and daub (2.8.20). Four in ten rows of shops have piers of squared stone between them
+    ("piers of stone", 2.8.17). Atrium houses are always stuccoed.
+    - Left out: net-faced walls, "used by everybody" in his day (2.8.1) but not through the
+      whole window; burnt brick, which he names in tall buildings (2.8.17), for want of
+      evidence of how early it was common; and mud brick, too thick for the city's
+      walls (2.8.17–18).
   - The monuments, the Forum, and ground too steep or wet are kept clear; so are
     the Capitol's summits and the Asylum, sacred ground where nobody lived (Livy
     6.20.13), and the Forum Boarium, the cattle market.
@@ -1185,8 +1197,8 @@ What is known and what is generated are kept apart in the data too:
     83 BCE, on the site of the Tabularium: older buildings stood there "on multiple
     levels along the slope of the hill" (Musei Capitolini), of which only floors
     survive.
-  - About 34,000 lots in all, some 9,200 of them behind the frontages; a lot is one part
-    of a building, a range or a wing, and a great house is seven to a dozen; some 830 of them have an atrium. The
+  - About 34,000 lots in all, some 13,000 of them behind the frontages; a lot is one part
+    of a building, a range or a wing, and a great house is seven to a dozen; some 800 of them have an atrium. The
     regional catalogues of the 4th century CE count some 46,000 blocks of flats and
     1,790 houses in the imperial city.
   - **The suburb on the country's plots.** A thinner suburb lines the roads out
@@ -1493,7 +1505,7 @@ illustrative. The lanes are trodden earth. The streets are:
 `miniature.ts`):
 
 - matte materials: the known monuments in their stone, the houses plainer
-  stucco under terracotta, the wall tufa, the trees muted green;
+  stucco and bare rubble under terracotta, the wall tufa, the trees muted green;
 - the monuments' walls and podiums in the blocks of their stone (`SKIN.blocks`):
   bare tufa rough, marble closely jointed, and stucco faintly ruled into blocks, as
   some at Pompeii was (Mau 1902). The stone and its years are each building's own

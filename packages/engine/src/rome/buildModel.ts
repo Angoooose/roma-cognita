@@ -43,6 +43,7 @@ import {
   tower,
   type WallBuild,
 } from './wall.ts'
+import { FINISH, finishOf } from './finish.ts'
 
 /** Floats per tree in model.bin: x, y, radius, ground, kind, first and last year (pipeline model.ts). */
 const TREE_STRIDE = 7
@@ -354,8 +355,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   for (const [k, g] of ((meta.gates ?? []) as Gate[]).entries())
     gatehouse(b, g, nearestOn(meta.wall, g.at), W, k * 0.61)
 
-  // The generated city (pipeline city.ts): plain stucco in a narrow range under one
-  // terracotta, varied a little lot by lot. A building on the site of a later
+  // The generated city (pipeline city.ts): stucco in a narrow range, or bare rubble
+  // (finish.ts), under one terracotta, varied a little lot by lot. A building on the site of a later
   // monument goes when it comes; one the city grew into comes in its year (`since`).
   b.occludes = true
   b.level = LEVEL.generated
@@ -410,6 +411,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   const nF = meta.fabricCount
   const street = new StreetBuilder(ox, oy)
   if (meta.furniture) street.furniture(meta.furniture)
+  const pickOf = (from: THREE.Color[], r: () => number) =>
+    from[Math.floor(r() * from.length)]
   const shade = (c: THREE.Color, k: number, r: () => number) =>
     c.clone().multiplyScalar(1 - k + r() * k * 2)
   /** The walls of its buildings, corner to corner, and the years they stand. */
@@ -444,7 +447,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
         ? shade(C.house, 0.03, own)
         : kind === LOT.warehouse
           ? shade(C.warehouse, 0.03, own)
-          : C.stucco[Math.floor(own() * C.stucco.length)]
+          : pickOf(finishOf(tone, h) === FINISH.rubble ? C.rubble : C.stucco, own)
     const tiles = roof === ROOF.flat ? shade(C.terrace, 0.04, own) : weathered(C.roof, own)
     // The lot's kind and its building's seed for its doors and windows, for the shader.
     // A lean-to's front is inside, and has no shops.
