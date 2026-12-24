@@ -7361,18 +7361,23 @@
   kind: people
   names:
     - { text: Allobroges, lang: la, preferred: true }
-  from: before 62 BCE
+  from: before 121 BCE
   to: after 61 BCE
   sources:
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        Consul Quintus Fabius Maximus , grandson of Paulus , successfully fought against the Allobroges and Bituitus , the king of the Arvernians
+      supports: [kind, from]
     - source: cassius-dio
       locator: '37.47.1'
       quote: >-
         The Allobroges were devastating Gallia Narbonensis
-      supports: [kind, from, to]
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
-    A people of Gaul, known here from their war with Rome in Pomptinus' time.
+    A people of Gaul, beaten by Rome in 121 and in revolt again in Pomptinus' time.
 
 - id: lusitani
   kind: people
@@ -7396,3 +7401,157 @@
   note: >-
     The people of western Spain who called Sertorius back and against whom Caesar
     campaigned in 61.
+
+- id: cimbri
+  kind: people
+  names:
+    - { text: Cimbri, lang: la, preferred: true }
+  from: before 113 BCE
+  to: 101 BCE
+  sources:
+    - source: livy-per
+      locator: '63'
+      quote: >-
+        the nomadic tribe of the Cimbrians came to Illyricum . Consul Papirius Carbo and his army were defeated by them
+      supports: [kind, from]
+    - source: velleius
+      locator: '2.12.5'
+      quote: >-
+        In his fifth consulship the consul himself and the proconsul Quintus Lutatius Catulus fought a most successful battle on this side of the Alps
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people on the move, first met by Rome in Carbo's consulship, 113, and broken by Marius and Catulus in 101. They held no fixed ground the map could draw.
+
+- id: teutones
+  kind: people
+  names:
+    - { text: Teutones, lang: la, preferred: true }
+  from: before 105 BCE
+  to: 102 BCE
+  sources:
+    - source: eutropius
+      locator: '5.1'
+      quote: >-
+        were defeated by the Cimbri , Teutones , Tigurini , and Ambrones , nations of Germania and Gaul
+      supports: [kind, from]
+    - source: velleius
+      locator: '2.12.4'
+      quote: >-
+        In his fourth consulship Marius met the Teutons in battle beyond the Alps
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Allies of the Cimbri, broken by Marius at Aquae Sextiae in 102.
+
+- id: ambrones
+  kind: people
+  names:
+    - { text: Ambrones, lang: la, preferred: true }
+  from: before 105 BCE
+  to: 102 BCE
+  sources:
+    - source: eutropius
+      locator: '5.1'
+      quote: >-
+        were defeated by the Cimbri , Teutones , Tigurini , and Ambrones , nations of Germania and Gaul
+      supports: [kind, from]
+    - source: livy-per
+      locator: '68'
+      quote: >-
+        Consul Gaius Marius defended his camp against a violent attack by the Teutons and Ambronians . After this, he defeated these enemies in two battles near Aquae Sextiae
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    They fought beside the Teutones and were broken with them in 102.
+
+- id: tigurini
+  kind: people
+  names:
+    - { text: Tigurini, lang: la, preferred: true }
+  from: before 107 BCE
+  to: after 58 BCE
+  sources:
+    - source: livy-per
+      locator: '65'
+      quote: >-
+        consul Lucius Cassius [Longinus] was massacred with his army by the Gallic Tigurini , a Helvetian tribe that had left its own country
+      supports: [kind, from]
+    - source: caesar-bg
+      locator: '1.12'
+      quote: >-
+        The name of the canton was the Tigurine
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    One of the four cantons of the Helvetii, apart from them while it marched with the Cimbri.
+
+- id: scordisci
+  kind: people
+  names:
+    - { text: Scordisci, lang: la, preferred: true }
+  from: before 133 BCE
+  to: after 112 BCE
+  sources:
+    - source: livy-per
+      locator: '56'
+      quote: >-
+        In Thrace , praetor Marcus Cosconius successfully fought against the Scordiscians
+      supports: [kind, from]
+    - source: livy-per
+      locator: '63'
+      quote: >-
+        the Scordiscians , a nation of Gallic descent
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of the middle Danube who raided Macedonia. Livy's summary puts Cosconius' war before 134.
+
+- id: salluvii
+  kind: people
+  names:
+    - { text: Salluvii, lang: la, preferred: true }
+  from: before 125 BCE
+  to: after 90 BCE
+  sources:
+    - source: livy-per
+      locator: '60'
+      quote: >-
+        Gallic Salluvians living on the Massilian frontier
+      supports: [kind, from]
+    - source: livy-per
+      locator: '73'
+      quote: >-
+        In Transalpine Gaul , Gaius Caelius defeated the rebellious Salluvians
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The neighbours of Massalia whom Rome fought from 125.
+
+- id: arevaci
+  kind: people
+  names:
+    - { text: Arevaci, lang: la, preferred: true }
+  from: before 133 BCE
+  to: 133 BCE
+  sources:
+    - source: strabo
+      locator: '3.4.13'
+      quote: >-
+        They showed their valour in the war of twenty years, waged by the Keltiberians against the Romans … and in the end the Numantians , besieged within their city … were compelled to surrender the place.
+      supports: [kind, from, to]
+    - source: livy-per
+      locator: '59'
+      quote: >-
+        Scipio Africanus [Aemilianus] sacked the captured city
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The people of Numantia, drawn to its fall.

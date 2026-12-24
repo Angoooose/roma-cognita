@@ -3021,3 +3021,724 @@
   review: draft
   note: >-
     Hasmonean king of Judaea.
+
+- id: scipio-aemilianus
+  names:
+    - { text: Scipio Aemilianus, preferred: true }
+  dprr: 1504
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1504 }
+  confidence: certain
+  review: draft
+
+- id: ti-gracchus
+  names:
+    - { text: Ti. Sempronius Gracchus, preferred: true }
+  dprr: 1525
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1525 }
+  confidence: certain
+  review: draft
+
+- id: c-gracchus
+  names:
+    - { text: C. Sempronius Gracchus, preferred: true }
+  dprr: 1598
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1598 }
+  confidence: certain
+  review: draft
+
+- id: m-octavius-tr-133
+  names:
+    - { text: M. Octavius (tribune 133), preferred: true }
+  dprr: 1607
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1607 }
+  confidence: certain
+  review: draft
+
+- id: scipio-nasica-serapio
+  names:
+    - { text: P. Cornelius Scipio Nasica Serapio, preferred: true }
+  dprr: 1513
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1513 }
+  confidence: certain
+  review: draft
+
+- id: appius-claudius-cos-143
+  names:
+    - { text: Ap. Claudius Pulcher (consul 143), preferred: true }
+  dprr: 1452
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1452 }
+  confidence: certain
+  review: draft
+
+- id: p-popillius-laenas-cos-132
+  names:
+    - { text: P. Popillius Laenas (consul 132), preferred: true }
+  dprr: 1590
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1590 }
+  confidence: certain
+  review: draft
+
+- id: p-rupilius
+  names:
+    - { text: P. Rupilius, preferred: true }
+  dprr: 1591
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1591 }
+  confidence: certain
+  review: draft
+
+- id: l-piso-frugi
+  names:
+    - { text: L. Calpurnius Piso Frugi (consul 133), preferred: true }
+  dprr: 1510
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1510 }
+  confidence: certain
+  review: draft
+
+- id: p-crassus-mucianus
+  names:
+    - { text: P. Licinius Crassus Mucianus, preferred: true }
+  dprr: 1500
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1500 }
+  confidence: certain
+  review: draft
+
+- id: m-perperna-cos-130
+  names:
+    - { text: M. Perperna (consul 130), preferred: true }
+  dprr: 1600
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1600 }
+  confidence: certain
+  review: draft
+
+- id: m-aquillius-cos-129
+  names:
+    - { text: M'. Aquillius (consul 129), preferred: true }
+  dprr: 1614
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1614 }
+  confidence: certain
+  review: draft
+
+- id: c-tuditanus
+  names:
+    - { text: C. Sempronius Tuditanus (consul 129), preferred: true }
+  dprr: 1548
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1548 }
+  confidence: certain
+  review: draft
+
+- id: m-fulvius-flaccus
+  names:
+    - { text: M. Fulvius Flaccus (consul 125), preferred: true }
+  dprr: 1624
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1624 }
+  confidence: certain
+  review: draft
+
+- id: c-papirius-carbo-cos-120
+  names:
+    - { text: C. Papirius Carbo (consul 120), preferred: true }
+  dprr: 1623
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1623 }
+  confidence: certain
+  review: draft
+
+- id: l-opimius
+  names:
+    - { text: L. Opimius (consul 121), preferred: true }
+  dprr: 1639
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1639 }
+  confidence: certain
+  review: draft
+
+- id: c-fannius
+  names:
+    - { text: C. Fannius (consul 122), preferred: true }
+  dprr: 1523
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1523 }
+  confidence: certain
+  review: draft
+
+- id: m-livius-drusus-cos-112
+  names:
+    - { text: M. Livius Drusus (consul 112), preferred: true }
+  dprr: 1651
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1651 }
+  confidence: certain
+  review: draft
+
+- id: rubrius-tr-122
+  names:
+    - { text: Rubrius (tribune), preferred: true }
+  dprr: 1653
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1653 }
+  confidence: certain
+  review: draft
+
+- id: c-sextius-calvinus
+  names:
+    - { text: C. Sextius Calvinus, preferred: true }
+  dprr: 1634
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1634 }
+  confidence: certain
+  review: draft
+
+- id: metellus-balearicus
+  names:
+    - { text: Q. Caecilius Metellus Balearicus, preferred: true }
+  dprr: 1635
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1635 }
+  confidence: certain
+  review: draft
+
+- id: cn-domitius-ahenobarbus-cos-122
+  names:
+    - { text: Cn. Domitius Ahenobarbus (consul 122), preferred: true }
+  dprr: 1630
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1630 }
+  confidence: certain
+  review: draft
+
+- id: fabius-allobrogicus
+  names:
+    - { text: Q. Fabius Maximus Allobrogicus, preferred: true }
+  dprr: 1594
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1594 }
+  confidence: certain
+  review: draft
+
+- id: l-orestes-cos-126
+  names:
+    - { text: L. Aurelius Orestes (consul 126), preferred: true }
+  dprr: 1627
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1627 }
+  confidence: certain
+  review: draft
+
+- id: l-licinius-crassus
+  names:
+    - { text: L. Licinius Crassus (consul 95), preferred: true }
+  dprr: 1679
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1679 }
+  confidence: certain
+  review: draft
+
+- id: q-marcius-rex-cos-118
+  names:
+    - { text: Q. Marcius Rex (consul 118), preferred: true }
+  dprr: 1655
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1655 }
+  confidence: certain
+  review: draft
+
+- id: metellus-delmaticus
+  names:
+    - { text: L. Caecilius Metellus Delmaticus, preferred: true }
+  dprr: 1649
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1649 }
+  confidence: certain
+  review: draft
+
+- id: m-scaurus-cos-115
+  names:
+    - { text: M. Aemilius Scaurus (consul 115), preferred: true }
+  dprr: 1645
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1645 }
+  confidence: certain
+  review: draft
+
+- id: c-porcius-cato
+  names:
+    - { text: C. Porcius Cato (consul 114), preferred: true }
+  dprr: 1682
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1682 }
+  confidence: certain
+  review: draft
+
+- id: cn-carbo-cos-113
+  names:
+    - { text: Cn. Papirius Carbo (consul 113), preferred: true }
+  dprr: 1689
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1689 }
+  confidence: certain
+  review: draft
+
+- id: l-bestia
+  names:
+    - { text: L. Calpurnius Bestia (consul 111), preferred: true }
+  dprr: 1663
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1663 }
+  confidence: certain
+  review: draft
+
+- id: c-memmius-tr-111
+  names:
+    - { text: C. Memmius (tribune 111), preferred: true }
+  dprr: 1595
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1595 }
+  confidence: certain
+  review: draft
+
+- id: sp-albinus
+  names:
+    - { text: Sp. Postumius Albinus (consul 110), preferred: true }
+  dprr: 1703
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1703 }
+  confidence: certain
+  review: draft
+
+- id: a-albinus
+  names:
+    - { text: A. Postumius Albinus (consul 99), preferred: true }
+  dprr: 1728
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1728 }
+  confidence: certain
+  review: draft
+
+- id: c-mamilius
+  names:
+    - { text: C. Mamilius Limetanus, preferred: true }
+  dprr: 1733
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1733 }
+  confidence: certain
+  review: draft
+
+- id: metellus-numidicus
+  names:
+    - { text: Q. Caecilius Metellus Numidicus, preferred: true }
+  dprr: 1693
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1693 }
+  confidence: certain
+  review: draft
+
+- id: p-rutilius-rufus
+  names:
+    - { text: P. Rutilius Rufus, preferred: true }
+  dprr: 1596
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1596 }
+  confidence: certain
+  review: draft
+
+- id: t-turpilius
+  names:
+    - { text: T. Turpilius Silanus, preferred: true }
+  dprr: 1735
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1735 }
+  confidence: certain
+  review: draft
+
+- id: m-minucius-rufus
+  names:
+    - { text: M. Minucius Rufus (consul 110), preferred: true }
+  dprr: 1686
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1686 }
+  confidence: certain
+  review: draft
+
+- id: l-cassius-cos-107
+  names:
+    - { text: L. Cassius Longinus (consul 107), preferred: true }
+  dprr: 1715
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1715 }
+  confidence: certain
+  review: draft
+
+- id: l-piso-cos-112
+  names:
+    - { text: L. Calpurnius Piso Caesoninus (consul 112), preferred: true }
+  dprr: 1712
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1712 }
+  confidence: certain
+  review: draft
+
+- id: q-caepio-cos-106
+  names:
+    - { text: Q. Servilius Caepio (consul 106), preferred: true }
+  dprr: 1629
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1629 }
+  confidence: certain
+  review: draft
+
+- id: cn-mallius
+  names:
+    - { text: Cn. Mallius Maximus, preferred: true }
+  dprr: 1739
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1739 }
+  confidence: certain
+  review: draft
+
+- id: m-aurelius-scaurus
+  names:
+    - { text: M. Aurelius Scaurus, preferred: true }
+  dprr: 1683
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1683 }
+  confidence: certain
+  review: draft
+
+- id: p-licinius-nerva
+  names:
+    - { text: P. Licinius Nerva, preferred: true }
+  dprr: 1760
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1760 }
+  confidence: certain
+  review: draft
+
+- id: l-lucullus-pr-104
+  names:
+    - { text: L. Licinius Lucullus (praetor 104), preferred: true }
+  dprr: 1759
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1759 }
+  confidence: certain
+  review: draft
+
+- id: l-saturninus
+  names:
+    - { text: L. Appuleius Saturninus, preferred: true }
+  dprr: 1766
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1766 }
+  confidence: certain
+  review: draft
+
+- id: cn-domitius-cos-96
+  names:
+    - { text: Cn. Domitius Ahenobarbus (consul 96), preferred: true }
+  dprr: 1763
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1763 }
+  confidence: certain
+  review: draft
+
+- id: t-didius
+  names:
+    - { text: T. Didius (consul 98), preferred: true }
+  dprr: 1776
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1776 }
+  confidence: certain
+  review: draft
+
+- id: blossius
+  names:
+    - { text: Blossius of Cumae, preferred: true }
+  sources:
+    - source: plutarch
+      locator: 'Ti. Gracch. 17.4'
+      quote: >-
+        Blossius of Cumae
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Philosopher and friend of Tiberius Gracchus.
+
+- id: eunus
+  names:
+    - { text: Eunus, preferred: true }
+  sources:
+    - source: livy-per
+      locator: '56'
+      quote: >-
+        Eunus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Leader of the first slave rising in Sicily.
+
+- id: attalus-iii
+  names:
+    - { text: Attalus III of Pergamum, preferred: true }
+  sources:
+    - source: strabo
+      locator: '14.1.38'
+      quote: >-
+        Attalus Philometor
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Last king of Pergamum, who left his kingdom to Rome.
+
+- id: aristonicus
+  names:
+    - { text: Aristonicus, preferred: true }
+  sources:
+    - source: livy-per
+      locator: '59'
+      quote: >-
+        Aristonicus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Claimant to the kingdom of Pergamum, as Eumenes III.
+
+- id: micipsa
+  names:
+    - { text: Micipsa, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '5'
+      quote: >-
+        Micipsa
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Numidia, Masinissa's son.
+
+- id: jugurtha
+  names:
+    - { text: Jugurtha, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '5'
+      quote: >-
+        Jugurtha
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Numidia, Micipsa's nephew and adopted son.
+
+- id: adherbal
+  names:
+    - { text: Adherbal, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '5'
+      quote: >-
+        Adherbal
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Micipsa.
+
+- id: hiempsal-i
+  names:
+    - { text: Hiempsal I, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '5'
+      quote: >-
+        Hiempsal
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Micipsa.
+
+- id: gauda
+  names:
+    - { text: Gauda, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '65'
+      quote: >-
+        Gauda
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Grandson of Masinissa, brother of Jugurtha.
+
+- id: bocchus-i
+  names:
+    - { text: Bocchus I, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '19'
+      quote: >-
+        Bocchus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Mauretania.
+
+- id: bomilcar
+  names:
+    - { text: Bomilcar, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '35'
+      quote: >-
+        Bomilcar
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Follower of Jugurtha.
+
+- id: bituitus
+  names:
+    - { text: Bituitus, preferred: true }
+  sources:
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        Bituitus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Arverni.
+
+- id: teutobodus
+  names:
+    - { text: Teutobodus, preferred: true }
+  sources:
+    - source: eutropius
+      locator: '5.1'
+      quote: >-
+        Teutobodus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Teutones.
+
+- id: boiorix
+  names:
+    - { text: Boiorix, preferred: true }
+  sources:
+    - source: plutarch
+      locator: 'Marius 25.2'
+      quote: >-
+        Boeorix
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Cimbri.
+
+- id: diviko
+  names:
+    - { text: Divico, preferred: true }
+  sources:
+    - source: caesar-bg
+      locator: '1.13'
+      quote: >-
+        Divico
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Leader of the Tigurini.
+
+- id: salvius-tryphon
+  names:
+    - { text: Salvius Tryphon, preferred: true }
+  sources:
+    - source: diodorus
+      locator: '36.7'
+      quote: >-
+        Tryphon
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the slaves in the second Sicilian rising.
+
+- id: athenion-sicily
+  names:
+    - { text: Athenion, preferred: true }
+  sources:
+    - source: diodorus
+      locator: '36.5'
+      quote: >-
+        Athenion
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Leader of the slaves in the second Sicilian rising.
+
+- id: hyrcanus-i
+  names:
+    - { text: John Hyrcanus I, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '13.230'
+      quote: >-
+        Hyrcanus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    High priest and ruler of Judaea.
+
+- id: m-silanus-cos-109
+  names:
+    - { text: M. Iunius Silanus (consul 109), preferred: true }
+  sources:
+    - source: livy-per
+      locator: '65'
+      quote: >-
+        Consul Marcus Junius Silanus unsuccessfully fought against the Cimbrians
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Consul 109, beaten by the Cimbri.
+
+- id: c-servilius-pr-102
+  names:
+    - { text: 'C. Servilius (Sicily, 102)', preferred: true }
+  sources:
+    - source: diodorus
+      locator: '36.9'
+      quote: >-
+        Gaius Servilius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander in Sicily after L. Lucullus.
