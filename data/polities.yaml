@@ -7703,9 +7703,9 @@
   to: after 51 BCE
   sources:
     - source: cicero-fam
-      locator: '15.4'
+      locator: '2.10'
       quote: >-
-        we surprised most of the inhabitants, who, being cut off from all retreat, were killed or taken prisoners
+        I harassed the population of Amanus , our immemorial foes
       supports: [kind, from, to]
   confidence: probable
   review: draft
@@ -7729,4 +7729,4 @@
   confidence: probable
   review: draft
   note: >-
-    Cilicians subject to no king, in the hills of eastern Cilicia.
+    Cilicians of the hill country, who had never obeyed even the kings (Cicero, Fam. 15.4).

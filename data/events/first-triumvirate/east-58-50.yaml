@@ -1,14 +1,12 @@
 # The East outside Gaul, 58-50 BCE: Egypt, Judaea, the war with Parthia and Cicero in Cilicia.
 
-# --- Egypt, Judaea and Spain ---------------------------------------------------
-
 - id: ptolemy-xii-driven-from-alexandria
   kind: revolt
   names:
     - { text: Ptolemy XII driven from Egypt, lang: en, preferred: true }
   summary: >-
-    Angry at his exactions and the loss of Cyprus, Alexandria turned on Ptolemy XII,
-    who left for Rome. His daughter Berenice was put on the throne.
+    Angry at his exactions and the loss of Cyprus, Alexandria turned on Ptolemy XII, who
+    left for Rome. His daughter Berenice was put on the throne.
   from: 58 BCE
   after: [annexation-of-cyprus]
   where:
@@ -56,14 +54,14 @@
     - source: plutarch
       locator: Cato Minor 35.2
       quote: >-
-        forsaken the city in wrath
+        quarrelled with the citizens of Alexandria and forsaken the city in wrath
       supports: [where]
   confidence: certain
   review: draft
   note: >-
     Strabo says the Alexandrians deposed him (17.1.11); Plutarch that he left after
-    quarrelling with them; the summary of Livy 104 that he had been ill-treated by
-    his subjects. Bennett puts Berenice's accession about June 58.
+    quarrelling with them; the summary of Livy 104 that he had been ill-treated by his
+    subjects. Bennett has him deposed about June 58 by Berenice and Cleopatra VI.
 
 - id: murder-of-the-alexandrian-envoys
   kind: death
@@ -138,8 +136,8 @@
   review: draft
   note: >-
     Dio tells it in the year of Spinther, 57. Strabo says Pompey, Ptolemy's host,
-    recommended him and contrived the killing of most of the envoys. Dion survived
-    this (Dio 39.14).
+    recommended him and contrived the killing of most of the envoys. Dion survived this
+    (Dio 39.14).
 
 - id: alexander-son-of-aristobulus-rises
   kind: revolt
@@ -152,7 +150,8 @@
   where:
     near: hierosolyma
     confidence: certain
-    note: The battle; he then held out at Alexandrium.
+    note: >-
+      The battle; he then held out at Alexandrium.
   parties:
     - people: [alexander-son-of-aristobulus]
       polity: judaea
@@ -181,13 +180,19 @@
           locator: '1.162'
           quote: >-
             Gabinius sent before him Marcus Antonius , and followed himself with his
-            whole army … he was forced to fight, and lost six thousand men
-          supports: [people, role, outcome]
+            whole army
+          supports: [people, role]
         - source: josephus-bj
           locator: '1.160'
           quote: >-
             Gabinius , who was sent as successor to Scaurus into Syria
           supports: [polity]
+        - source: josephus-bj
+          locator: '1.162'
+          quote: >-
+            when he was come near to Jerusalem , he was forced to fight, and lost six
+            thousand men in the battle
+          supports: [outcome]
     - people: [antony]
       polity: rome
       role: commander
@@ -217,13 +222,29 @@
           quote: >-
             he was forced to fight, and lost six thousand men
           supports: [outcome]
+    - people: [hyrcanus-ii]
+      polity: judaea
+      role: defender
+      sources:
+        - source: josephus-bj
+          locator: '1.160'
+          quote: >-
+            Alexander , that son of Aristobulus who ran away from Pompey , in some time
+            he got a considerable band of men together, and lay heavy upon Hyrcanus
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.89'
+          quote: >-
+            he brought Hyrcanus to Jerusalem , and committed the care of the temple to
+            him
+          supports: [polity]
   prominence: 3
   sources:
     - source: broughton-mrr
       locator: vol. II, 57 B.C., p. 203
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        He first crushed a Jewish revolt under Alexander and
+        He first crushed a Jewish revolt under Alexander and Aristobulus
       supports: [from]
     - source: josephus-bj
       locator: '1.162'
@@ -233,8 +254,7 @@
   confidence: certain
   review: draft
   note: >-
-    Josephus' numbers differ: 3,000 killed and as many taken (AJ 14.85), or 6,000
-    lost, half of them killed (BJ 1.163).
+    Josephus gives 3,000 killed and as many taken (AJ 14.85; BJ 1.163).
 
 - id: gabinius-divides-judaea
   kind: decree
@@ -256,9 +276,9 @@
         - source: josephus-bj
           locator: '1.169'
           quote: >-
-            After this Gabinius brought Hyrcanus to Jerusalem , and committed the care of
-            the temple to him; but ordained the other political government to be by an
-            aristocracy.
+            After this Gabinius brought Hyrcanus to Jerusalem , and committed the care
+            of the temple to him; but ordained the other political government to be by
+            an aristocracy.
           supports: [people, role]
         - source: josephus-bj
           locator: '1.160'
@@ -291,7 +311,7 @@
       locator: vol. II, 57 B.C., p. 203
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        He first crushed a Jewish revolt under Alexander and
+        He first crushed a Jewish revolt under Alexander and Aristobulus
       supports: [from]
     - source: josephus-bj
       locator: '1.169'
@@ -315,7 +335,8 @@
   where:
     at: [35.6241, 31.5674]
     confidence: certain
-    note: Machaerus, where he was taken.
+    note: >-
+      Machaerus, where he was taken.
   parties:
     - people: [aristobulus-ii, antigonus-mattathias]
       polity: judaea
@@ -365,8 +386,8 @@
         - source: plutarch
           locator: Antony 3.1
           quote: >-
-            being appointed commander of the horse , accompanied him on the campaign. And
-            first, having been sent against Aristobulus … Aristobulus himself was
+            being appointed commander of the horse , accompanied him on the campaign.
+            And first, having been sent against Aristobulus … Aristobulus himself was
             captured, together with his son.
           supports: [role, outcome]
         - source: josephus-aj
@@ -374,13 +395,29 @@
           quote: >-
             add for their commanders Sisenna , and Antonius , and Servilius
           supports: [people, polity, role]
+    - people: [pitholaus]
+      polity: judaea
+      role: attacker
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '14.93'
+          quote: >-
+            one Pitholaus , a lieutenant at Jerusalem , who deserted to him with a
+            thousand men
+          supports: [people, polity, role]
+        - source: josephus-bj
+          locator: '1.171'
+          quote: >-
+            then was taken, and brought a prisoner to Gabinius
+          supports: [outcome]
   prominence: 4
   sources:
     - source: broughton-mrr
       locator: vol. II, 57 B.C., p. 203
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        He first crushed a Jewish revolt under Alexander and
+        He first crushed a Jewish revolt under Alexander and Aristobulus
       supports: [from]
     - source: cassius-dio
       locator: 39.55.1
@@ -402,10 +439,10 @@
   confidence: probable
   review: draft
   note: >-
-    No text read gives the year: it falls between Gabinius' settlement of 57 and his
-    march into Egypt in 55. Dio puts it just before that march. Josephus also names
-    Sisenna and Servilius among the commanders, and says Pitholaus deserted to
-    Aristobulus with 1,000 men; 5,000 of the rebels fell.
+    Broughton enters it under 57 with Alexander's rising; Dio puts it just before the
+    march into Egypt in 55. Josephus also names Sisenna and Servilius among the
+    commanders, and says Pitholaus deserted to Aristobulus with 1,000 men; 5,000 of the
+    rebels fell.
 
 - id: gabinius-restores-ptolemy
   kind: march
@@ -419,7 +456,8 @@
   where:
     place: alexandria
     confidence: certain
-    note: The march went by way of Pelusium.
+    note: >-
+      The march went by way of Pelusium.
   parties:
     - people: [a-gabinius]
       polity: rome
@@ -493,9 +531,18 @@
         - source: strabo
           locator: 12.3.34
           quote: >-
-            Now this Archelaus was slain by Gabinius in a pitched battle, when the latter
-            was restoring Ptolemaeus to his kingdom.
+            Now this Archelaus was slain by Gabinius in a pitched battle, when the
+            latter was restoring Ptolemaeus to his kingdom.
           supports: [role, outcome]
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 39.55.3
+          quote: >-
+            when Pompey sent orders to Gabinius , then governor of Syria
+          supports: [people, polity, role]
   prominence: 2
   sources:
     - source: appian
@@ -504,7 +551,7 @@
         Ptolemy XI , king of Egypt , who likewise had lost his throne, prevailed upon
         him by a large sum of money to turn his arms from the Parthians against
         Alexandria .
-      supports: []
+      supports: [where]
     - source: cassius-dio
       locator: 39.60.1
       quote: >-
@@ -522,15 +569,15 @@
         Thus he reached Pelusium without encountering any opposition; and while
         advancing from there with his army in two divisions he encountered and conquered
         the Egyptians on the same day
-      supports: [where]
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    Strabo differs with himself on Archelaus: killed in battle by Gabinius (12.3.34),
-    or put to death with Berenice by Ptolemy (17.1.11). Plutarch has him fall and be
-    buried by Antony. Before Berenice married him she had taken a Seleucid husband and
-    had him killed (Dio 39.57, Strabo 17.1.11). Dio and Appian say it was done against
-    the senate's vote or the Sibylline books.
+    Strabo differs with himself on Archelaus: killed in battle by Gabinius (12.3.34), or
+    put to death with Berenice by Ptolemy (17.1.11). Plutarch has him fall and be buried
+    by Antony. Before Berenice married him she had taken a Seleucid husband and had him
+    killed (Dio 39.57, Strabo 17.1.11). Dio and Appian say it was done against the
+    senate's vote or the Sibylline books.
 
 - id: alexander-beaten-at-mount-tabor
   kind: battle
@@ -544,7 +591,8 @@
   where:
     at: [35.3896, 32.6871]
     confidence: certain
-    note: Mount Tabor.
+    note: >-
+      Mount Tabor.
   parties:
     - people: [a-gabinius]
       polity: rome
@@ -570,9 +618,10 @@
         - source: josephus-aj
           locator: '14.100'
           quote: >-
-            Alexander , the son of Aristobulus , having seized on the government a second
-            time by force, made many of the Jews revolt to him; and so he marched over
-            the country with a great army, and slew all the Romans he could light upon
+            Alexander , the son of Aristobulus , having seized on the government a
+            second time by force, made many of the Jews revolt to him; and so he marched
+            over the country with a great army, and slew all the Romans he could light
+            upon
           supports: [people, polity, role]
         - source: josephus-aj
           locator: '14.102'
@@ -587,12 +636,6 @@
       quote: >-
         In the spring of 55 he restored the
       supports: [from]
-    - source: cassius-dio
-      locator: 39.60.2
-      quote: >-
-        When, however, they had laid down their office, and Lucius Domitius and Appius
-        Claudius became their successors
-      supports: [from]
     - source: josephus-bj
       locator: '1.177'
       quote: >-
@@ -605,6 +648,11 @@
         Mount Tabor is located in the Lower Galilee at the eastern end of the Jezreel
         Valley
       supports: [where]
+    - source: josephus-aj
+      locator: '14.104'
+      quote: >-
+        he returned to Rome , and delivered the government to Crassus
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
@@ -670,16 +718,16 @@
   confidence: certain
   review: draft
   note: >-
-    Bennett puts the death in February or March 51; news reached Caelius at Rome by
-    1 August (Cicero, Fam. 8.4).
+    Bennett puts the death in February or March 51; news reached Caelius at Rome by 1
+    August (Cicero, Fam. 8.4).
 
 - id: metellus-nepos-and-the-vaccaei
   kind: revolt
   names:
     - { text: Rising of the Vaccaei, lang: en, preferred: true }
   summary: >-
-    Spanish peoples led by the Vaccaei rose. Metellus Nepos beat them at first, lost
-    Clunia to them, and could not subdue them.
+    Spanish peoples led by the Vaccaei rose. Metellus Nepos beat them at first, was
+    driven off from Clunia, and could not subdue them.
   from: { earliest: 56 BCE, latest: 55 BCE }
   parties:
     - polity: vaccaei
@@ -706,8 +754,8 @@
         - source: cassius-dio
           locator: 39.54.1
           quote: >-
-            they were conquered by Metellus Nepos , 2 but as he was besieging Clunia they
-            assailed him, proved themselves his superiors, and won back the city
+            they were conquered by Metellus Nepos , 2 but as he was besieging Clunia
+            they assailed him, proved themselves his superiors, and won back the city
           supports: [people, role, outcome]
         - source: cassius-dio
           locator: 39.54.1
@@ -721,7 +769,7 @@
       locator: vol. II, 56 B.C.
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        Proconsul in Nearer Spain (Plut. Caes. 21.2), where he faced a rising
+        Proconsul in Nearer Spain (Plut. Caes. 21.2), where he dealt with a rising
       supports: [from]
     - source: cassius-dio
       locator: 39.55.1
@@ -732,8 +780,6 @@
   review: draft
   note: >-
     Broughton enters the rising under 56 and notes that Dio tells it in 55.
-
-# --- the war with Parthia ------------------------------------------------------
 
 - id: parthian-war-of-crassus
   kind: war
@@ -753,9 +799,10 @@
         - source: cassius-dio
           locator: 40.12.1
           quote: >-
-            But Crassus , desiring for his part to accomplish something that involved glory
-            and at the same time profit … made a campaign against the Parthians . He had no
-            complaint to bring against them nor had the war been assigned to him
+            But Crassus , desiring for his part to accomplish something that involved
+            glory and at the same time profit … made a campaign against the Parthians .
+            He had no complaint to bring against them nor had the war been assigned to
+            him
           supports: [people, role]
         - source: livy-per
           locator: '106'
@@ -770,14 +817,14 @@
         - source: cassius-dio
           locator: 40.16.1
           quote: >-
-            Orodes sent envoys to him in Syria to censure him for the invasion and to ask
-            the causes of the war
+            Orodes sent envoys to him in Syria to censure him for the invasion and to
+            ask the causes of the war
           supports: [people, role]
         - source: velleius
           locator: 2.46.4
           quote: >-
-            He had crossed the Euphrates and was now marching toward Seleucia when he was
-            surrounded by King Orodes
+            He had crossed the Euphrates and was now marching toward Seleucia when he
+            was surrounded by King Orodes
           supports: [polity]
   prominence: 2
   sources:
@@ -853,8 +900,9 @@
           locator: 40.12.2
           quote: >-
             Consequently Silaces, then satrap of that region, was quickly defeated near
-            Ichnae , a fortress so named, after contending with a few horsemen; and being
-            wounded, he retired to report personally to the king the Romans ' invasion.
+            Ichnae , a fortress so named, after contending with a few horsemen; and
+            being wounded, he retired to report personally to the king the Romans '
+            invasion.
           supports: [people, role, outcome]
         - source: cassius-dio
           locator: 40.14.1
@@ -881,19 +929,26 @@
       quote: >-
         he himself withdrew to take up winter quarters in Syria
       supports: []
+    - source: cassius-dio
+      locator: 40.17.1
+      quote: >-
+        when the winter set in, in which Gnaeus Calvinus and Valerius Messalla became
+        consuls
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
-    Obsequens enters the crossing under Domitius and Appius Claudius, 54, and runs the
-    whole expedition into that year. Ichnae's site is not known.
+    Dio tells the campaign before the winter in which the consuls of 53 entered office.
+    Obsequens runs the whole expedition, the crossing of 53 included, into the year of
+    Domitius and Appius Claudius, 54. Ichnae's site is not known.
 
 - id: crassus-takes-the-temple-money
   kind: decree
   names:
     - { text: Crassus takes the treasure of the Temple, lang: en, preferred: true }
   summary: >-
-    On his way to war with Parthia, Crassus carried off the money and gold of the
-    Temple in Jerusalem, breaking an oath to spare the rest.
+    On his way to war with Parthia, Crassus carried off the money and gold of the Temple
+    in Jerusalem, breaking an oath to spare the rest.
   from: { earliest: 54 BCE, latest: 53 BCE }
   partOf: [parthian-war-of-crassus]
   where:
@@ -907,16 +962,16 @@
         - source: josephus-bj
           locator: '1.179'
           quote: >-
-            Crassus came as successor to Gabinius in Syria . He took away all the rest of
-            the gold belonging to the temple of Jerusalem , in order to furnish himself
-            for his expedition against the Parthians .
+            Crassus came as successor to Gabinius in Syria . He took away all the rest
+            of the gold belonging to the temple of Jerusalem , in order to furnish
+            himself for his expedition against the Parthians .
           supports: [people, role]
         - source: josephus-aj
           locator: '14.105'
           quote: >-
-            Now Crassus , as he was going upon his expedition against the Parthians , came
-            into Judea , and carried off the money that was in the temple , which Pompey
-            had left, being two thousand talents
+            Now Crassus , as he was going upon his expedition against the Parthians ,
+            came into Judea , and carried off the money that was in the temple , which
+            Pompey had left, being two thousand talents
           supports: [people, role]
         - source: velleius
           locator: 2.46.2
@@ -929,7 +984,7 @@
       locator: '14.105'
       quote: >-
         and then brake his oath, and carried away all the gold that was in the temple .
-      supports: [where]
+      supports: []
     - source: obsequens
       locator: '64'
       url: https://www.thelatinlibrary.com/obsequens.html
@@ -943,6 +998,11 @@
         when the winter set in, in which Gnaeus Calvinus and Valerius Messalla became
         consuls
       supports: [from]
+    - source: josephus-bj
+      locator: '1.179'
+      quote: >-
+        gold belonging to the temple of Jerusalem
+      supports: [where]
   confidence: certain
   review: draft
   note: >-
@@ -957,14 +1017,14 @@
     Surena's horsemen destroyed Crassus' army near Carrhae. Crassus' son Publius died;
     Abgar of Osroene turned on the Romans in the fight.
   from: { year: 53 BCE, month: 6, day: 9, calendar: roman-republican }
-  partOf: [parthian-war-of-crassus]
   after: [crassus-crosses-the-euphrates]
+  partOf: [parthian-war-of-crassus]
   where:
     at: [39.0307, 36.8636]
     confidence: probable
     note: >-
-      The point is Carrhae (Harran). The fight was some way from the town, near a
-      stream Plutarch calls the Balissus, and the field is not fixed.
+      The point is Carrhae (Harran). The fight was some way from the town, near a stream
+      Plutarch calls the Balissus, and the field is not fixed.
   parties:
     - people: [crassus]
       polity: rome
@@ -985,8 +1045,8 @@
         - source: plutarch
           locator: Crassus 23.4
           quote: >-
-            He gave one of the wings to Cassius , and one to the young Crassus , and took
-            his own position in the centre.
+            He gave one of the wings to Cassius , and one to the young Crassus , and
+            took his own position in the centre.
           supports: [people, role]
         - source: livy-per
           locator: '106'
@@ -1076,20 +1136,21 @@
   note: >-
     The day is from Ovid, who sets the loss of the eagles under 9 June, the Vestalia
     (Fasti 6.465-468); Broughton reads it so. Dio names Abgarus of Osroene as the man
-    who led Crassus astray and attacked him; Plutarch tells the same of an Arab
-    chieftain, Ariamnes (Crassus 21), and Florus of a Syrian, Mazaras. Plutarch gives
-    20,000 killed and 10,000 taken alive in the whole campaign (31.7).
+    who led Crassus astray and attacked him; Plutarch has an Arab chieftain, Ariamnes,
+    mislead Crassus and ride off before the battle (Crassus 21, 22.6); Florus has a
+    Syrian, Mazaras. Plutarch gives 20,000 killed and 10,000 taken alive in the whole
+    campaign (31.7).
 
 - id: death-of-crassus
   kind: death
   names:
     - { text: Death of Crassus, lang: en, preferred: true }
   summary: >-
-    Called to a parley by Surena after the defeat, Crassus was killed in a scuffle.
-    His head was taken to the Parthian king.
+    Called to a parley by Surena after the defeat, Crassus was killed in a scuffle. His
+    head was taken to the Parthian king.
   from: 53 BCE
-  partOf: [parthian-war-of-crassus]
   after: [battle-of-carrhae]
+  partOf: [parthian-war-of-crassus]
   parties:
     - people: [crassus]
       polity: rome
@@ -1137,8 +1198,8 @@
   note: >-
     Who struck the blow is disputed: Plutarch names Pomaxathres but says others name
     another man (31.5-6); Dio has Crassus killed by his own side to prevent capture or
-    by the enemy because badly wounded (40.27.2). Strabo puts the capture at Sinnaca,
-    a place not located.
+    by the enemy because badly wounded (40.27.2). Strabo puts the capture at Sinnaca, a
+    place not located.
 
 - id: orodes-artavasdes-reconciliation
   kind: treaty
@@ -1148,8 +1209,8 @@
     Orodes of Parthia, invading Armenia, came to terms with King Artavasdes, whose
     sister was to marry the Parthian prince Pacorus.
   from: 53 BCE
-  partOf: [parthian-war-of-crassus]
   after: [battle-of-carrhae]
+  partOf: [parthian-war-of-crassus]
   parties:
     - people: [orodes-ii]
       polity: parthia
@@ -1167,11 +1228,10 @@
             Surena now took the head and hand of Crassus and sent them to Hyrodes in
             Armenia
           supports: [people]
-        - source: cassius-dio
-          locator: 40.16.2
+        - source: cicero-fam
+          locator: '15.1'
           quote: >-
-            For he had it in mind to lead an expedition in person against that part of
-            Armenia which had once belonged to Tigranes
+            Orodes , the king of the Parthians
           supports: [polity]
     - people: [artavasdes-ii-armenia]
       polity: armenia
@@ -1216,6 +1276,12 @@
         when the winter set in, in which Gnaeus Calvinus and Valerius Messalla became
         consuls
       supports: [from]
+    - source: plutarch
+      locator: Crassus 33.1
+      quote: >-
+        While this was going on, it happened that Hyrodes was at last reconciled with
+        Artavasdes the Armenian
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -1234,7 +1300,8 @@
   where:
     at: [35.5206, 32.8145]
     confidence: certain
-    note: Tarichaeae (Magdala) on the Sea of Galilee.
+    note: >-
+      Tarichaeae (Magdala) on the Sea of Galilee.
   parties:
     - people: [c-cassius]
       polity: rome
@@ -1263,8 +1330,8 @@
           locator: '14.120'
           quote: >-
             fell upon Taricheae , and presently took it, and carried about thirty
-            thousand Jews captives; and slew Pitholaus , who succeeded Aristobulus in his
-            seditious practices
+            thousand Jews captives; and slew Pitholaus , who succeeded Aristobulus in
+            his seditious practices
           supports: [people, polity, role, outcome]
     - people: [antipater]
       polity: judaea
@@ -1298,7 +1365,8 @@
     - source: cassius-dio
       locator: '40.30'
       quote: >-
-        He had scarcely retired when Bibulus arrived to govern Syria .
+        He had scarcely retired when Bibulus arrived to govern Syria . … while Marcus
+        Marcellus and Sulpicius Rufus were consuls
       supports: [from]
     - source: josephus-aj
       locator: '14.120'
@@ -1314,16 +1382,16 @@
   confidence: certain
   review: draft
   note: >-
-    Josephus puts it after Cassius fell back on Syria from Carrhae and before he met
-    the Parthians coming on again, so between 53 and Bibulus' arrival in 51.
+    Josephus puts it after Cassius fell back on Syria from Carrhae and before he met the
+    Parthians coming on again, so between 53 and Bibulus' arrival in 51.
 
 - id: cassius-repulses-the-parthians
   kind: battle
   names:
     - { text: Parthians repulsed from Antioch, lang: en, preferred: true }
   summary: >-
-    A Parthian army under Pacorus overran Syria. Cassius held Antioch, then beat them
-    as they withdrew; their general Osaces died of a wound.
+    A Parthian army under Pacorus overran Syria. Cassius held Antioch, then beat them as
+    they withdrew; their general Osaces died of a wound.
   from: 51 BCE
   partOf: [parthian-war-of-crassus]
   where:
@@ -1336,7 +1404,7 @@
       outcome: won
       sources:
         - source: cicero-att
-          locator: '5.20.3'
+          locator: 5.20.3
           quote: >-
             as they were retiring from that town, Cassius pursued them and gained a
             handsome victory
@@ -1344,9 +1412,15 @@
         - source: livy-per
           locator: '108'
           quote: >-
-            Gaius Cassius , quaestor of Marcus Crassus , defeated the Parthians , who had
-            invaded Syria .
+            Gaius Cassius , quaestor of Marcus Crassus , defeated the Parthians , who
+            had invaded Syria .
           supports: [people, polity, outcome]
+        - source: cassius-dio
+          locator: 40.29.3
+          quote: >-
+            Cassius set an ambush on the road along which they were to depart … killed a
+            number, including Osaces
+          supports: [role, outcome]
     - people: [pacorus-i]
       polity: parthia
       role: attacker
@@ -1369,11 +1443,22 @@
       outcome: lost
       sources:
         - source: cicero-att
-          locator: '5.20.3'
+          locator: 5.20.3
           quote: >-
             In the course of this retreat the Parthian leader, Osaces, a man in high
             authority, received a wound of which a few days afterwards he died.
           supports: [people, polity, role, outcome]
+        - source: cassius-dio
+          locator: 40.28.3
+          quote: >-
+            nominally under the leadership of Pacorus , the son of Orodes , though
+            actually under that of Osaces
+          supports: [role]
+        - source: cassius-dio
+          locator: 40.29.3
+          quote: >-
+            killed a number, including Osaces
+          supports: [outcome]
   prominence: 3
   sources:
     - source: cicero-fam
@@ -1390,7 +1475,7 @@
         begun, and while Marcus Marcellus and Sulpicius Rufus were consuls.
       supports: [from]
     - source: cicero-att
-      locator: '5.20.3'
+      locator: 5.20.3
       quote: >-
         Cassius , then confined to Antioch
       supports: [where]
@@ -1403,19 +1488,19 @@
   confidence: probable
   review: draft
   note: >-
-    Autumn 51. Cicero tells Atticus that Cassius won a handsome victory (Att. 5.20),
-    and later that the Parthians left Antioch through no success of Roman arms and were
-    wintering in Cyrrhestica (Att. 5.21). Dio says their first raid was small, and that
-    they gave up because they could not take walled towns, with Cassius harassing them
-    (40.28-29).
+    Autumn 51. Cicero tells Atticus that Cassius won a handsome victory (Att. 5.20), and
+    later that the Parthians left Antioch through no success of Roman arms and were
+    wintering in Cyrrhestica (Att. 5.21). Dio (40.28-29) has Pacorus, still a child,
+    lead only in name and Osaces in fact; the Parthians failed at Antioch and Antigonia,
+    and Cassius ambushed them as they left and killed Osaces.
 
 - id: cicero-on-mount-amanus
   kind: battle
   names:
     - { text: Cicero's attack on Mount Amanus, lang: en, preferred: true }
   summary: >-
-    Cicero, governing Cilicia, surprised the hill people of Mount Amanus at dawn,
-    killing or capturing many, and was hailed imperator.
+    By his own account, Cicero, governing Cilicia, surprised the people of Mount Amanus
+    at dawn, killed or captured many and was hailed imperator.
   from: { year: 51 BCE, month: 10, day: 13, calendar: roman-republican }
   after: [cassius-repulses-the-parthians]
   where:
@@ -1431,7 +1516,7 @@
       outcome: won
       sources:
         - source: cicero-att
-          locator: '5.20.3'
+          locator: 5.20.3
           quote: >-
             Here, on the 13th of October, we cut a large number of the enemy to pieces.
             … I was greeted as imperator by the soldiers.
@@ -1485,7 +1570,7 @@
         begun, and while Marcus Marcellus and Sulpicius Rufus were consuls.
       supports: [from]
     - source: cicero-att
-      locator: '5.20.3'
+      locator: 5.20.3
       quote: >-
         Meanwhile Bibulus arrived.
       supports: [from]
@@ -1511,8 +1596,8 @@
   names:
     - { text: Siege of Pindenissus, lang: en, preferred: true }
   summary: >-
-    After 57 days Cicero took Pindenissus, a hill town of the Free Cilicians, which
-    surrendered on 17 December. Its captives were sold.
+    By his own account, Cicero took Pindenissus, a hill town of the Free Cilicians,
+    after 57 days, on 17 December. Its captives were sold.
   from: { year: 51 BCE, calendar: roman-republican }
   to: { year: 51 BCE, month: 12, day: 17, calendar: roman-republican }
   after: [cicero-on-mount-amanus]
@@ -1523,7 +1608,7 @@
       outcome: won
       sources:
         - source: cicero-att
-          locator: '5.20.1'
+          locator: 5.20.1
           quote: >-
             on the morning of the Saturnalia (17th December) the Pindenissetae
             surrendered to me
@@ -1565,7 +1650,7 @@
         begun, and while Marcus Marcellus and Sulpicius Rufus were consuls.
       supports: [from, to]
     - source: cicero-att
-      locator: '5.20.5'
+      locator: 5.20.5
       quote: >-
         the captives were sold on the third day of the Saturnalia
       supports: []
@@ -1583,8 +1668,8 @@
     Bibulus, governing Syria, won over a Parthian satrap and had him raise the prince
     Pacorus against his father, turning the Parthians on each other.
   from: 51 BCE
-  partOf: [parthian-war-of-crassus]
   after: [cassius-repulses-the-parthians]
+  partOf: [parthian-war-of-crassus]
   parties:
     - people: [m-bibulus]
       polity: rome
@@ -1608,8 +1693,8 @@
         - source: cassius-dio
           locator: '40.30'
           quote: >-
-            turned the Parthians against one another. For after winning the friendship of
-            Ornodapates, a satrap, who had a grudge against Orodes , he persuaded him
+            turned the Parthians against one another. For after winning the friendship
+            of Ornodapates, a satrap, who had a grudge against Orodes , he persuaded him
             through messengers to set up Pacorus as king, and with him to conduct a
             campaign against the other.
           supports: [people, polity, role]
