@@ -21,10 +21,23 @@
  */
 import * as THREE from 'three/webgpu'
 import { type Frame, pediment } from './architecture.ts'
-import { ALWAYS, C, LIFT, type Pt, RAW, SKIN } from './builder.ts'
+import { ALWAYS, C, type Pt, RAW, SKIN } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { beam, hoist, lag, rafters, scaffold, SITE_COLOURS as SITE } from './works.ts'
-import { as, block, COL, flat, heap, pit, planks, shed, Site, stack } from './worksite.ts'
+import {
+  as,
+  ashlar,
+  block,
+  COL,
+  flat,
+  heap,
+  pit,
+  planks,
+  rising,
+  shed,
+  Site,
+  stack,
+} from './worksite.ts'
 
 export interface Sosianus {
   podium: number
@@ -86,80 +99,6 @@ const ground = (u: number, v: number) => {
   const north = -0.25 * Math.min(1, Math.max(0, (-20 - v) / 8))
   const east = 0.7 * Math.min(1, Math.max(0, (-13 - u) / 8))
   return u > 11 ? west : u < -13 ? east : north
-}
-
-/** Courses of `c` metres as the shader's measure has them (`RAW.ashlar`): under ground, stretched. */
-const up = (z: number, c: number) => 2.5 + ((z < 0 ? z * 1.5 : z) / c + 60) * LIFT
-const run = (a: number, c: number) => ((a + 60) * LIFT) / c
-
-/** A piece of a wall of squared stone, in courses of `c`. */
-function ashlar(
-  F: Frame,
-  [u0, u1, v0, v1]: Rect,
-  z0: number,
-  z1: number,
-  c: number,
-  col: THREE.Color,
-  top = true,
-) {
-  if (z1 <= z0 + 1e-6) return
-  // The scale changes at the ground.
-  if (z0 < 0 && z1 > 0) {
-    ashlar(F, [u0, u1, v0, v1], z0, 0, c, col, false)
-    ashlar(F, [u0, u1, v0, v1], 0, z1, c, col, top)
-    return
-  }
-  as(F, RAW.ashlar, () => {
-    const face = (p: Pt, q: Pt, a: number, b: number) =>
-      F.skinQuad(
-        [...p, z0, run(a, c), up(z0, c), 0],
-        [...q, z0, run(b, c), up(z0, c), 0],
-        [...q, z1, run(b, c), up(z1, c), 0],
-        [...p, z1, run(a, c), up(z1, c), 0],
-        col,
-      )
-    face([u0, v1], [u1, v1], u0, u1)
-    face([u0, v0], [u1, v0], u0, u1)
-    face([u0, v0], [u0, v1], v0, v1)
-    face([u1, v0], [u1, v1], v0, v1)
-    if (!top) return
-    const long = v1 - v0 > u1 - u0
-    const at = (u: number, v: number) => {
-      const [a, b] = long ? [v, u - u0] : [u, v - v0]
-      return [u, v, z1, run(a, c), 2.5 + (b / 0.62) * LIFT, 0]
-    }
-    F.skinQuad(at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1), col)
-  })
-}
-
-/**
- * A wall going up along v (or u), its courses `n` on average, racked back to its ends as
- * walls are raised; `full` courses at most.
- */
-function rising(
-  F: Frame,
-  [u0, u1, v0, v1]: Rect,
-  z0: number,
-  n: number,
-  full: number,
-  c: number,
-  col: THREE.Color,
-  seed: number,
-  deep = z0,
-) {
-  if (n <= 0) return
-  if (n >= full) return ashlar(F, [u0, u1, v0, v1], deep, z0 + full * c, c, col)
-  const long = v1 - v0 > u1 - u0
-  const [a0, a1] = long ? [v0, v1] : [u0, u1]
-  const k = Math.max(1, Math.round((a1 - a0) / 2.4))
-  for (let i = 0; i < k; i++) {
-    const [a, b] = [a0 + ((a1 - a0) * i) / k, a0 + ((a1 - a0) * (i + 1)) / k]
-    // Highest at its corners, which are laid first and lead the rest.
-    const t = Math.abs((i + 0.5) / k - 0.5) * 2
-    const m = Math.round(n - 1.5 + t * 2.4 + (lag(seed + i) - 0.5) * 1.2)
-    const h = Math.min(full, Math.max(1, m))
-    ashlar(F, long ? [u0, u1, a, b] : [a, b, v0, v1], deep, z0 + h * c, c, col)
-  }
 }
 
 export function sosianus(

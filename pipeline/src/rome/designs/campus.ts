@@ -16,6 +16,7 @@ const HOLITORIUM = 15.2
 export const DESIGNS_CAMPUS: Record<string, Design> = {
   'theatrum-pompei': {
     model: 'theatre',
+    ownWorks: 'pompey-theatre',
     // `at` is the orchestra's centre, the theatre's own centre; its front is the
     // stage, to the east.
     at: [12.4737, 41.8952],
@@ -48,11 +49,12 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     },
     // The Victory fell in a storm in 32 BCE (Dio 50.8.3).
     phases: [{ from: -31, victory: false }],
-    why: 'Across, 157 m: "un théâtre de 532 pieds de diamètre, soit 157,31 m" (Madeleine, in Letellier-Taillefer 2016), between the "150-160 metres" of Platner & Ashby (Theatrum Pompei, pp. 515–517) and Monterroso\'s 164.9. Three arcaded storeys, Doric, Ionic and Corinthian (P&A, p. 517), the cavea facing east to its stage and portico (DAR, Theatrum Pompeium), on the axis through the orchestra and the Curia, about 87°. The stage building "95 metres long and about ten metres deep", the theatre "thirty-five metres in height" (Temelini 2006); that depth is what is left between the orchestra and a portico 200 m long, measured back from the Curia\'s surveyed east wall. Its columned front, back wall and end halls are drawn after other theatres; three doors to the portico, the middle one on its axis (Gleason 1990). The Temple of Venus Victrix stood at the top of the seats on their axis (Tertullian, De spectaculis 10). Whether it stood out behind them is disputed: drawn on the "deux murs parallèles en grand appareil" found against the outside of the curve, 16 m apart, with half-columns on their faces (Letellier-Taillefer 2016), but with no apse, of which "there is no evidence" on the Marble Plan\'s drawings (DAR). Its columns 12 m high from a shaft 1.20 m thick (Monterroso 2022, §36), six across, its size otherwise inferred.',
+    why: 'Across, 157 m: "un théâtre de 532 pieds de diamètre, soit 157,31 m" (Madeleine, in Letellier-Taillefer 2016), between the "150-160 metres" of Platner & Ashby (Theatrum Pompei, pp. 515–517) and Monterroso\'s 164.9. Three arcaded storeys, Doric, Ionic and Corinthian (P&A, p. 517), the cavea facing east to its stage and portico (DAR, Theatrum Pompeium), on the axis through the orchestra and the Curia, about 87°. The stage building "95 metres long and about ten metres deep", the theatre "thirty-five metres in height" (Temelini 2006); that depth is what is left between the orchestra and a portico 200 m long, measured back from the Curia\'s surveyed east wall. Its columned front, back wall and end halls are drawn after other theatres; three doors to the portico, the middle one on its axis (Gleason 1990). The Temple of Venus Victrix stood at the top of the seats on their axis (Tertullian, De spectaculis 10). Whether it stood out behind them is disputed: drawn on the "deux murs parallèles en grand appareil" found against the outside of the curve, 16 m apart, with half-columns on their faces (Letellier-Taillefer 2016), but with no apse, of which "there is no evidence" on the Marble Plan\'s drawings (DAR), though Packer, Burge and Gagliardo (2007) hold that it had one. Its columns 12 m high from a shaft 1.20 m thick (Monterroso 2022, §36), six across, its size otherwise inferred. Its building years are drawn on their own evidence (pompey.ts).',
   },
 
   'porticus-pompei': {
     model: 'porticus',
+    ownWorks: 'pompey-portico',
     // `at` is the Curia Pompeia's, behind the middle of the east side.
     at: [12.47646, 41.8953],
     atLocal: [-3.5, -113.5],
@@ -73,6 +75,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
 
   'curia-pompei': {
     model: 'curia',
+    ownWorks: 'pompey-curia',
     at: [12.47646, 41.8953],
     size: [24, 27],
     bearing: 267,

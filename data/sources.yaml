@@ -1872,6 +1872,7 @@
     the 2nd century AD: the Curia of Pompey the Great", authors' manuscript, Earth-prints
     (INGV)
   url: https://www.earth-prints.org/bitstream/2122/15177/1/Marra%20et%20al._rev_edit.pdf
+  usedBy: packages/engine/src/rome/pompey.ts
   note: The Curia of Pompey as a building of its own behind the portico, and its phases.
 
 - id: monterroso-pompeo-2022
@@ -1882,6 +1883,29 @@
     (Caen, 2022)
   url: https://books.openedition.org/puc/29029
   note: Pompey's theatre, portico and Curia by the surveyor of the Curia's remains.
+
+- id: packer-2007
+  kind: modern
+  citation: >-
+    J. E. Packer, J. Burge and M. C. Gagliardo, "Looking Again at Pompey's Theater: The 2005
+    Excavation Season", American Journal of Archaeology 111.3 (2007), pp. 505–522
+  url: https://ajaonline.org/field-report/194/
+  usedBy: packages/engine/src/rome/pompey.ts
+  note: >-
+    Read in its open abstract only. It finds travertine slabs under the outer edge, arches of
+    uneven width, and holds that the temple of Venus had an apse, which others deny.
+
+- id: varesano-pompeo
+  kind: modern
+  citation: >-
+    S. G. Varesano, "Il teatro romano di Trieste: architettura e caratteristiche
+    tecnico-edilizie", master's thesis, University of Padua (2024)
+  url: https://thesis.unipd.it/retrieve/05e2d99d-c70a-4467-978b-2e49cbd55078/Varesano_Simone%20Gabriele.pdf
+  usedBy: packages/engine/src/rome/pompey.ts
+  note: >-
+    P. 38 says in passing what Pompey's theatre was built of: reticulate of Monteverde tufa,
+    with piers of squared stone. It does not say where that comes from, so it is used only
+    for the colour of the walls and the piers between them.
 
 - id: temelini-2006
   kind: modern
@@ -1918,9 +1942,9 @@
     M. T. Lauritsen (eds.), Materiality in Roman Art and Architecture (Berlin, De Gruyter
     2022)
   url: https://library.oapen.org/bitstream/20.500.12657/52254/1/9783110764734.pdf
-  usedBy: packages/engine/src/rome/sosianus.ts
+  usedBy: packages/engine/src/rome/sosianus.ts, packages/engine/src/rome/pompey.ts
   note: >-
-    Open access. P. 168 says which stone went where in Sosius's temple of Apollo, after A.
+    Open access. P. 167 says what the front of Pompey's theatre was built of. P. 168 says which stone went where in Sosius's temple of Apollo, after A.
     Viscogliosi, Il tempio di Apollo in circo (1996), p. 43, and A. Coletta (2011), neither
     read. The same volume's p. 99, fig. 1, reproduces a section of the temple's inside.
 
@@ -3432,10 +3456,11 @@
   kind: modern
   citation: J. H. Middleton, The Remains of Ancient Rome, vol. 2 (London, 1892)
   url: https://archive.org/details/remainsofancient02midd
-  usedBy: pipeline/src/rome/designs/campus.ts
+  usedBy: pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/pompey.ts
   note: >-
     Fig. 83, p. 199, a restored plan of the three temples of the Forum Holitorium with a
-    scale: their widths, lengths, steps and the gaps between them, to about half a metre.
+    scale: their widths, lengths, steps and the gaps between them, to about half a metre. Pp. 65–66 say what
+    Pompey's theatre was built of, from what could be seen in the cellars over it.
 
 - id: gorski-packer-2015
   kind: modern

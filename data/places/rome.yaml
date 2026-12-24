@@ -5202,10 +5202,12 @@
     - part: base
       known: >-
         Its seats rose round a half-round floor and faced east to the stage. A temple of
-        Venus stood at the top of them.
+        Venus stood at the top of them. The seats were on concrete vaults over walls of tufa
+        and travertine, not on a hill, with travertine slabs under the outer edge.
       guessed: >-
         How wide it was, drawn 157 m; studies give 150 to 165. How far the temple stood
-        out behind.
+        out behind. How much was built in each year before 55 BCE and which end came first,
+        the cranes, the scaffold and the yard.
       sources:
         - source: digital-augustan-rome
           locator: 'Theatrum Pompeium / Pompeianum'
@@ -5242,9 +5244,29 @@
             Il s’agit de deux murs parallèles en grand appareil … Ils sont adossés au
             périmètre extérieur de la cavea et distants de 16 m l’un de l’autre
           supports: [guessed]
+        - source: middleton-1892
+          locator: 'p. 65'
+          url: https://archive.org/download/remainsofancient02midd/remainsofancient02midd_djvu.txt
+          quote: >-
+            the raking vaults supporting the cunei of concrete, and the radiating walls on
+            which the vaults rested were built of travertine and peperino
+          supports: [known]
+        - source: packer-2007
+          locator: 'Abstract'
+          quote: >-
+            revealed a layer of travertine slabs at 10.38 masl, which was probably a section
+            of the foundation
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Theatrum Pompei, p. 517'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            remains in opus reticulatum of the foundations of the cavea
+          supports: [known]
     - part: columns
       known: >-
-        The curved outer wall had rows of arches with columns.
+        The curved outer wall had rows of arches with half-columns of travertine on walls
+        of tufa.
       guessed: >-
         Three storeys of them; some count four. All those on the stage. The temple’s, 12
         m tall from one broken shaft.
@@ -5254,6 +5276,12 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             consisted of three series of arcades, adorned with columns
+          supports: [known]
+        - source: grawehr-2022
+          locator: 'p. 167'
+          quote: >-
+            the engaged columns on the façade were built in travertine, but in combination
+            with tuff walls
           supports: [known]
         - source: monterroso-pompeo-2022
           locator: '§36'
@@ -5270,7 +5298,7 @@
         A stage building stood across the front of the seats, about 95 m long.
       guessed: >-
         Its depth and height, its doors and its back wall. The theatre’s height, about
-        35 m. The halls at either end of the stage.
+        35 m. The halls at either end of the stage. That its outside was plastered.
       sources:
         - source: platner-ashby
           locator: 'Theatrum Pompei, p. 517'
@@ -5288,6 +5316,11 @@
           quote: >-
             The stage building separating the theater and gardens on the west side bore
             three ceremonial portals
+          supports: [guessed]
+        - source: grawehr-2022
+          locator: 'p. 167'
+          quote: >-
+            I therefore suspect that the entire façade was plastered
           supports: [guessed]
     - part: roof
       guessed: >-
@@ -5366,7 +5399,10 @@
     readable text dates the start to 61 BCE, the year of Pompey's triumph, whose
     spoils paid for them. The temple of Venus Victrix at the top of its
     seats was dedicated with it (Pliny, NH 8.20), its inscription only set up in 52
-    (Gellius 10.1.7).
+    (Gellius 10.1.7). What it was built of is known (Middleton 1892; Grawehr 2022; Packer,
+    Burge and Gagliardo 2007). No text says how far it had got in any year, so the states
+    drawn for 59 to 56 BCE are a guess. They begin in 59, the middle of the span above; if
+    the foundations were laid only in 57, the whole went up in two years.
 
 - id: mausoleum-augusti
   kind: tomb
@@ -15152,7 +15188,8 @@
         Drawn Ionic.
     - part: walls
       guessed: >-
-        The back walls, plain, and the shops behind the south side.
+        The back walls, plain, and the shops behind the south side. How much was built in
+        each year before 55 BCE, and that its court was the yard for all the works.
       sources:
         - source: digital-augustan-rome
           locator: 'Porticus Pompeianae'
@@ -15272,9 +15309,10 @@
     - part: base
       known: >-
         A large hall of over 400 square metres, on a platform of tufa blocks at its
-        back.
+        back. Under it a base of concrete held in by three rows of them.
       guessed: >-
         Its size, drawn 24 by 27 m; older studies give 20 by 24. Its floor’s height.
+        How much was built in each year before 55 BCE, the crane and the scaffold.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'La Curia di Pompeo'
@@ -15294,6 +15332,11 @@
           quote: >-
             It was an almost square building (24 x 27 m)
           supports: [guessed]
+        - source: marra-curia
+          locator: 'Introduction'
+          quote: >-
+            a concrete base bounded by three rows of Tufo Lionato blocks
+          supports: [known]
     - part: walls
       known: >-
         The inner walls were of concrete, faced with small tufa stones set in a net.

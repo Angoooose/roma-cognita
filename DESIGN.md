@@ -1499,6 +1499,16 @@ What is known and what is generated are kept apart in the data too:
     Colini), and tufa walls and travertine half-columns under the plaster that made them
     match the marble porch (Grawehr 2022, p. 168). How far each year had got, the cranes,
     the scaffold and the yards are guesses, and its record says so.
+  - **Pompey's theatre, portico and senate house go up together** (`pompey.ts`), a state
+    for each year from 59 to 56 BCE; from their dedication in 55 the finished models stand
+    (a design's `ownWorks` names the builder of its works). They show what the finished
+    theatre hides: that its seats stand on concrete vaults over walls of tufa and
+    travertine rather than on a hill (Middleton 1892, vol. 2, p. 65), on a foundation of
+    travertine slabs at the outer edge (Packer, Burge and Gagliardo 2007), its front of
+    travertine half-columns on tufa until it is plastered (Grawehr 2022, p. 167). The
+    portico's court is the yard. How far each year had got, that the work went round from
+    the north, the boards, the cranes, the scaffold and the yard are guesses, and the
+    records say so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.
@@ -1518,7 +1528,8 @@ What is known and what is generated are kept apart in the data too:
     (`progress`).
   - Works are dated only where the sources date them (the Pons Fabricius in 62
     BCE, CIL VI 1305; Venus Genetrix from its vow at Pharsalus in 48 to its
-    dedication in 46; Pompey's theatre from his triumph of 61 to 55). Where no
+    dedication in 46; Pompey's theatre by 57, the Chronicon Paschale's year for its
+    foundations, to 55). Where no
     source dates them, the building appears in its first year.
 
 **The ground** (`plate.ts`, `rome/shading.ts`) is the map's own terrain, with only

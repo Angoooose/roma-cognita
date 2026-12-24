@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { theatreFooting } from './marcellus.ts'
+import { pompeyCuria, pompeyPortico, pompeyTheatre } from './pompey.ts'
 import { sosianus } from './sosianus.ts'
 import { mausoleum } from './mausoleum.ts'
 import { tabularium } from './tabularium.ts'
@@ -90,8 +91,28 @@ export function buildDesign(b: Builder, d: Design, base: number) {
   const [w, l] = (d.extent as Pt | undefined) ?? d.size
   const build = BUILD[d.model]
   if (!build) throw new Error(`model of Rome: no way to build a ${d.model}`)
+  const W = b.works
+  const own = W && OWN_WORKS[d.ownWorks as string]
+  if (W && own) {
+    own(F, d as never, w, l, b.face, b.shade)
+    if (W.last <= W.to) return
+    // Then the building itself, for the years after its works.
+    b.works = null
+    b.rise = null
+    b.dates = [Math.max(W.first, W.to + 1), W.last, 1, 0]
+    build(F, d as never, w, l, b.face, b.shade)
+    b.works = W
+    return
+  }
   if (b.works && !STAGED_TYPES.has(d.model)) return rising(F, d, w, l, build)
   build(F, d as never, w, l, b.face, b.shade)
+}
+
+/** Buildings whose works are drawn year by year from their own evidence, by their design's `ownWorks`. */
+const OWN_WORKS: Record<string, Build<never>> = {
+  'pompey-theatre': pompeyTheatre,
+  'pompey-portico': pompeyPortico,
+  'pompey-curia': pompeyCuria,
 }
 
 /** The types whose builders stage their own works (works.ts); any other rises whole (`rising`). */
