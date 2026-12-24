@@ -1,3 +1,4 @@
+import { EXAGGERATION } from '@roma-cognita/world'
 import type { Built } from './capitals.ts'
 import * as THREE from 'three/webgpu'
 import { LEVEL } from './evidence.ts'
@@ -337,6 +338,11 @@ export class Builder {
   works: Works | null = null
   /** Whether what is being built now overshadows its neighbours (`Occlusion`). */
   occludes = true
+  /**
+   * Whether what is being built now spans the ground's own rises and falls, and is drawn
+   * out with them whole: a bridge between its banks, a wall against a cut slope.
+   */
+  spansGround = false
   private topsOf = f64(1 << 16)
   /** The trees, each x, y, size, ground, kind and years (trees.ts `treeForm`). */
   trees: number[][] = []
@@ -357,6 +363,15 @@ export class Builder {
   }
 
   /**
+   * The height over its base, metres, a point `z` over it is drawn at. The ground is
+   * drawn `EXAGGERATION` times its height, and what stands on it at its own; but what
+   * runs below its base goes down as far as the ground beside it falls away.
+   */
+  private drawn(z: number) {
+    return z < 0 || this.spansGround ? z * EXAGGERATION : z
+  }
+
+  /**
    * One triangle; points are [x, y, z above base], and the normal is its own. `base`
    * is the ground under all three, or under each (a long wall on sloping ground). A
    * rounded surface gives each point its own normal in `normals` (statues.ts), turned
@@ -370,12 +385,13 @@ export class Builder {
     col: THREE.Color | THREE.Color[],
     normals?: number[][],
   ) {
+    const [az, bz, hz] = [this.drawn(a[2]), this.drawn(b[2]), this.drawn(c[2])]
     const ux = b[0] - a[0]
     const uy = b[1] - a[1]
-    const uz = b[2] - a[2]
+    const uz = bz - az
     const vx = c[0] - a[0]
     const vy = c[1] - a[1]
-    const vz = c[2] - a[2]
+    const vz = hz - az
     const cx = uy * vz - uz * vy
     const cy = uz * vx - ux * vz
     const cz = ux * vy - uy * vx
@@ -399,7 +415,7 @@ export class Builder {
       const P = this.pos.a
       P[pos + k * 3] = p[0] - this.ox
       P[pos + k * 3 + 1] = p[1] - this.oy
-      P[pos + k * 3 + 2] = p[2]
+      P[pos + k * 3 + 2] = k === 0 ? az : k === 1 ? bz : hz
       this.base.a[b1 + k] = typeof base === 'number' ? base : base[k]
       const Y = this.years.a
       Y[years + k * 4] = d[0]
@@ -429,13 +445,13 @@ export class Builder {
       const T = this.topsOf.a
       T[t] = a[0]
       T[t + 1] = a[1]
-      T[t + 2] = a[2]
+      T[t + 2] = az
       T[t + 3] = b[0]
       T[t + 4] = b[1]
-      T[t + 5] = b[2]
+      T[t + 5] = bz
       T[t + 6] = c[0]
       T[t + 7] = c[1]
-      T[t + 8] = c[2]
+      T[t + 8] = hz
       T[t + 9] = d[0]
       T[t + 10] = d[1]
     }
@@ -1320,7 +1336,7 @@ export class Builder {
       at: this.pos.n / 3 - 1,
       x,
       y,
-      top,
+      top: this.drawn(top),
       ground,
       across,
       colour: [col.r, col.g, col.b],

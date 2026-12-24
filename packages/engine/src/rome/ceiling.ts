@@ -60,7 +60,7 @@ export class Ceiling {
   /**
    * How far along a ray the block it is in at `x`, `y` lasts, if at that height, going
    * by `dz` a metre, it stays clear of all in it; 0 where it may not, or off the grid.
-   * `grow` is how far the model has risen, `vex` how much heights are drawn out.
+   * `grow` is how far the model has risen, `vex` how much the ground is drawn out.
    */
   clear(
     x: number,
@@ -76,7 +76,7 @@ export class Ceiling {
     const j = Math.floor((y - this.y0) / BLOCK_M)
     if (i < 0 || j < 0 || i >= this.nx || j >= this.ny) return 0
     const k = j * this.nx + i
-    const top = (this.ground[k] + this.tops[k] * grow) * vex + 0.01
+    const top = this.ground[k] * vex + this.tops[k] * grow + 0.01
     if (z <= top) return 0
     const out = (at: number, d: number, from: number, n: number) =>
       d > 0

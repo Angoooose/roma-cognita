@@ -510,7 +510,7 @@ export function reedMesh(at: Float32Array, [ox, oy]: [number, number]) {
   mat.positionNode = vec3(
     clump.x.add(p.x.mul(c).sub(p.y.mul(s)).mul(clump.w)),
     clump.y.add(p.x.mul(s).add(p.y.mul(c)).mul(clump.w)),
-    clump.z.add(up).mul(terrainUniforms.verticalExaggeration),
+    clump.z.mul(terrainUniforms.verticalExaggeration).add(up),
   )
   const high = clamp(p.z.div(BLADE.tall), 0, 1)
   mat.colorNode = mix(

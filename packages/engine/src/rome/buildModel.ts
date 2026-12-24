@@ -38,6 +38,7 @@ import {
   type Engines,
   type Gate,
   gatehouse,
+  nearestOn,
   type Tower,
   tower,
   type WallBuild,
@@ -210,7 +211,9 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // the underground stretches only the heads of the shafts down to the channel. Each
   // channel stands for its own years, stacked on those below it, so the arcade
   // grows when a new aqueduct is carried on it.
+  // Their channels run level over ground that does not, so they are drawn out with it.
   b.occludes = false
+  b.spansGround = true
   b.level = LEVEL.known
   for (const aq of (meta.aqueducts ?? []) as Aqueduct[]) {
     const [first, ...above] = aq.channels
@@ -334,6 +337,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       )
     }
   }
+  b.spansGround = false
   b.dates = ALWAYS
   for (const p of (meta.crags ?? []) as Patch[]) crag(b, p)
   // The Servian Wall (wall.ts): the curtain in its runs between the gates, the
@@ -343,10 +347,12 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   const engines = meta.engines as Engines
   for (const [k, w] of (meta.wall as { pts: number[][]; agger: boolean }[]).entries())
     curtain(b, w.pts, W, k * 97.3, { agger: w.agger, towers, engines })
-  for (const [k, t] of towers.entries()) tower(b, t, W, k * 0.37)
-  for (const [k, e] of engines.bays.entries()) engineBay(b, e, engines, W, k * 0.23)
+  for (const [k, t] of towers.entries())
+    tower(b, t, nearestOn(meta.wall, t.at), W, k * 0.37)
+  const ons = engines.bays.map((e) => nearestOn(meta.wall, e.at))
+  for (const k of ons.keys()) engineBay(b, engines, k, ons, W, k * 0.23)
   for (const [k, g] of ((meta.gates ?? []) as Gate[]).entries())
-    gatehouse(b, g, W, k * 0.61)
+    gatehouse(b, g, nearestOn(meta.wall, g.at), W, k * 0.61)
 
   // The generated city (pipeline city.ts): plain stucco in a narrow range under one
   // terracotta, varied a little lot by lot. A building on the site of a later
@@ -686,13 +692,22 @@ function guessedIn(d: Design | undefined, year: number) {
   return !!(now ?? d)?.guessed
 }
 
+/**
+ * The types of building whose heights are the ground's: a bridge's from its river to its
+ * banks, the island's from the water to its shore. So are a tomb's cut into a `bank`.
+ */
+const SPANS_GROUND = new Set(['bridge', 'island'])
+
 /** One known building, raised from its design as it stood in `year` (monuments.ts). */
 function monument(b: Builder, m: Monument, year: number) {
   // Every monument the bake writes has a design (pipeline model.ts says if one has not).
   if (!m.design) return
   const { phases, ...d } = m.design
   const now = Object.assign({}, d, ...(phases ?? []).filter((ph) => ph.from <= year))
-  return buildDesign(b, now, m.base)
+  b.spansGround = SPANS_GROUND.has(m.design.model) || 'bank' in m.design
+  const built = buildDesign(b, now, m.base)
+  b.spansGround = false
+  return built
 }
 
 /** A tiled roof, weathered: lighter or darker, and now and then browner or redder. */

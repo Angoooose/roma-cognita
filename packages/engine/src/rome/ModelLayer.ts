@@ -92,9 +92,10 @@ import type { OcclusionJob, OcclusionResult } from './occlusionWorker.ts'
  * little where they meet the ground, as a model's do. The model stands on the map's
  * own terrain, laid on the smoothed relief, which takes its shadows (sun.ts).
  *
- * Heights are ground metres (the base) plus metres above it, and the vertex shader
- * scales both by the terrain's vertical exaggeration — so the city sits on the
- * relief exactly — and the second by `grow`, so the city rises out of the plate as
+ * Heights are ground metres (the base) plus metres above it. The vertex shader scales
+ * the first by the terrain's vertical exaggeration, so the city sits on the relief
+ * exactly, and leaves what stands on it at its true height (builder.ts
+ * `Builder.drawn`); the second it scales by `grow`, so the city rises out of the plate as
  * the zoom comes in and sinks back into it going out.
  *
  * The timeline moves the known buildings: one not yet built, or gone, is sunk out of
@@ -433,11 +434,10 @@ export class ModelLayer {
       cut: material(this.occlusion, this.viewM, false),
       whole: material(this.occlusion, this.viewM, true),
     }
-    const vex = terrainUniforms.verticalExaggeration.value
     for (const t of built.tiles) {
       const box = new THREE.Box3(
-        new THREE.Vector3(t.min[0], t.min[1], t.min[2] * vex),
-        new THREE.Vector3(t.max[0], t.max[1], t.max[2] * vex),
+        new THREE.Vector3(t.min[0], t.min[1], t.min[2]),
+        new THREE.Vector3(t.max[0], t.max[1], t.max[2]),
       )
       const passes = t.passing.some((at) => at > 0)
       for (const run of passes ? [runIn, passingIn] : [runIn]) {
@@ -572,17 +572,17 @@ export class ModelLayer {
             a[i * size + c] = data[(t.start + i) * CAPITAL_STRIDE + from + c]
         copies.push([name, new THREE.InstancedBufferAttribute(a, size)])
       }
+      const vex = terrainUniforms.verticalExaggeration.value
       let [low, high] = [Infinity, -Infinity]
       for (let i = 0; i < t.count; i++) {
         const k = (t.start + i) * CAPITAL_STRIDE
-        const z = data[k + 2] + data[k + 3]
+        const z = data[k + 2] + data[k + 3] * vex
         low = Math.min(low, z)
         high = Math.max(high, z)
       }
-      const vex = terrainUniforms.verticalExaggeration.value
       const round = new THREE.Sphere(
-        new THREE.Vector3(t.x, t.y, ((low + high) / 2) * vex),
-        t.r + ((high - low) / 2) * vex + 3,
+        new THREE.Vector3(t.x, t.y, (low + high) / 2),
+        t.r + (high - low) / 2 + 3,
       )
       for (const fine of [true, false]) {
         const g = new THREE.InstancedBufferGeometry()
@@ -637,7 +637,7 @@ export class ModelLayer {
         const [x, y, z, , R, H, Z] = run.subarray(i, i + 7)
         box.expandByPoint(new THREE.Vector3(x - R * 1.5, y - R * 1.5, (z - 1) * vex))
         box.expandByPoint(
-          new THREE.Vector3(x + R * 1.5, y + R * 1.5, (z + Z + H * 1.4) * vex),
+          new THREE.Vector3(x + R * 1.5, y + R * 1.5, z * vex + Z + H * 1.4),
         )
       }
       const own = names.map((_, k) => {
@@ -993,7 +993,7 @@ export class ModelLayer {
   surfaceAt(x: number, y: number) {
     if (!this.ground || !this.occlusion) return null
     const top = this.occlusion.topNear(x, y, 0) * modelUniforms.grow.value
-    return (this.ground(x, y) + top) * terrainUniforms.verticalExaggeration.value
+    return this.ground(x, y) * terrainUniforms.verticalExaggeration.value + top
   }
 
   /** How far on from `p`, going `d`, nothing of the model or its ground can be met. */
@@ -2012,12 +2012,14 @@ function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
     groundAt(x.add(origin.x), north.add(origin.y)),
     size.w,
   )
-  const rise = up.mul(modelUniforms.grow).mul(modelUniforms.street)
+  // Its foot goes down as far as the ground it is let into, drawn out, falls away.
+  const drawn = max(up, 0).add(min(up, 0).mul(terrainUniforms.verticalExaggeration))
+  const rise = drawn.mul(modelUniforms.grow).mul(modelUniforms.street)
   const sink = select(stands, float(0), float(40))
   mat.positionNode = vec3(
     x,
     north,
-    ground.add(rise).sub(sink).mul(terrainUniforms.verticalExaggeration),
+    ground.sub(sink).mul(terrainUniforms.verticalExaggeration).add(rise),
   )
   const n = attribute('normal', 'vec3')
   mat.normalNode = transformNormalToView(
@@ -2075,7 +2077,7 @@ function capitalMaterial(occlusion: Occlusion, viewM: F) {
   const over = at.z.add(placed.z)
   mat.positionNode = vec3(
     at.xy.add(placed.xy),
-    at.w.add(over.mul(modelUniforms.grow)).mul(terrainUniforms.verticalExaggeration),
+    at.w.mul(terrainUniforms.verticalExaggeration).add(over.mul(modelUniforms.grow)),
   )
   mat.normalNode = transformNormalToView(turned(attribute('normal', 'vec3')))
     .normalize()
@@ -2149,15 +2151,13 @@ function treeMaterial(
   const sink = select(shows, float(0), float(40))
   mat.positionNode = vec3(
     at.xy.add(stood.xy),
-    at.z.add(stood.z.mul(modelUniforms.grow)).sub(sink).mul(vex),
+    at.z.sub(sink).mul(vex).add(stood.z.mul(modelUniforms.grow)),
   )
   // The crown's own roundness lights its leaves, whichever way each faces.
   const n = attribute('normal', 'vec3')
   const round = vec3(
     n.xy.div(wide),
-    select(n.z.lessThan(0), n.z.mul(1.4), n.z)
-      .div(tall.mul(vex))
-      .add(tint.w.mul(0.12).div(wide)),
+    select(n.z.lessThan(0), n.z.mul(1.4), n.z).div(tall).add(tint.w.mul(0.12).div(wide)),
   )
   mat.normalNode = transformNormalToView(turned(select(isWood, n, round)))
     .normalize()
@@ -2303,7 +2303,6 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
     positionLocal.x,
     positionLocal.y,
     ground
-      .add(up.mul(modelUniforms.grow))
       .sub(sink)
       // Sculpted ground lies with the terrain round it, which is let down a little.
       .sub(select(surface.greaterThan(9.5), planUniforms.under, float(0)))
@@ -2316,7 +2315,8 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
           float(0),
         ),
       )
-      .mul(vex),
+      .mul(vex)
+      .add(up.mul(modelUniforms.grow)),
   )
   // Heights over the ground as built, before the model rises.
   const built = positionGeometry.z
@@ -2352,7 +2352,9 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
   // model overshadows itself, less of the sky's light reaches. Both by its height
   // over the ground under it, which is over its own ground but for a building that
   // stands on a terrace and hangs its front over lower ground (the Tabularium).
-  const over = built.max(ground.add(built).sub(groundAt(positionWorld.x, positionWorld.y)))
+  const over = built.max(
+    ground.sub(groundAt(positionWorld.x, positionWorld.y)).mul(vex).add(built),
+  )
   // Sculpted ground is the ground itself.
   const sculpted = surface.greaterThan(9.5)
   const foot = select(
@@ -2381,7 +2383,7 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
           ),
         ),
       ),
-      vec3(coursesPaint(ground.add(built))),
+      vec3(coursesPaint(ground.mul(vex).add(built))),
     ),
     select(
       surface.greaterThan(4.5),

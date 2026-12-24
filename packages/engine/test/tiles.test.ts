@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { DOOR_CLEAR_M, frontBays } from '../src/rome/street.ts'
 import { passingIn, runIn, tileIndex } from '../src/rome/tiles.ts'
+import { EXAGGERATION } from '@roma-cognita/world'
 
 it('sorts triangles into tiles, keeping each one whole and inside its tile’s box', () => {
   const position: number[] = []
@@ -37,7 +38,9 @@ it('sorts triangles into tiles, keeping each one whole and inside its tile’s b
     for (let i = t.start; i < t.start + t.count; i++) {
       if (i % 3 === 0)
         expect([index[i + 1], index[i + 2]]).toEqual([index[i] + 1, index[i] + 2])
-      const at = [0, 1, 2].map((a) => position[index[i] * 3 + a] + (a === 2 ? 20 : 0))
+      const at = [0, 1, 2].map(
+        (a) => position[index[i] * 3 + a] + (a === 2 ? 20 * EXAGGERATION : 0),
+      )
       at.forEach((v, a) => {
         expect(v).toBeGreaterThanOrEqual(t.min[a])
         expect(v).toBeLessThanOrEqual(t.max[a])

@@ -285,8 +285,10 @@ export class PlaceLayer {
 
   /** A place's anchor in the world, as the shader lifts it (`screenAnchored`). */
   private at(it: Item, v: THREE.Vector3) {
-    const z = it.anchor.ground + it.anchor.lift * placeUniforms.lift.value
-    return v.set(it.place.x, it.place.y, z * terrainUniforms.verticalExaggeration.value)
+    const z =
+      it.anchor.ground * terrainUniforms.verticalExaggeration.value +
+      it.anchor.lift * placeUniforms.lift.value
+    return v.set(it.place.x, it.place.y, z)
   }
 
   async load() {
@@ -928,8 +930,8 @@ function glyphs(
  */
 function screenAnchored(mat: THREE.MeshBasicNodeMaterial) {
   const z = positionGeometry.z
-    .add(attribute('lift', 'float').mul(placeUniforms.lift))
     .mul(terrainUniforms.verticalExaggeration)
+    .add(attribute('lift', 'float').mul(placeUniforms.lift))
   const clip = cameraProjectionMatrix
     .mul(cameraViewMatrix)
     .mul(vec4(vec3(positionGeometry.x, positionGeometry.y, z), 1))

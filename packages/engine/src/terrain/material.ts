@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu'
+import { EXAGGERATION } from '@roma-cognita/world'
 import {
   abs,
   clamp,
@@ -63,7 +64,7 @@ export const TILE_DROP = 0.001
 /** Shared by every tile, so one write re-lights the whole map. */
 export const terrainUniforms = {
   /** Geometric vertical exaggeration; only visible when the camera tilts. */
-  verticalExaggeration: uniform(1.5),
+  verticalExaggeration: uniform(EXAGGERATION),
   /**
    * Exaggeration applied to the gradient before lighting. Relief at the overview is
    * sampled from coarse texels whose slopes are nearly flat, so it has to be pushed

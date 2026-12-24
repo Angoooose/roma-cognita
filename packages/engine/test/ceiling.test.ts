@@ -52,7 +52,7 @@ it('meets what a ray stepped along whole would, passing over what it clears', ()
     const under = (t: number) => {
       tested++
       const [x, y] = [ox + dx * t, oy + dy * t]
-      return oz + dz * t <= (ground(x, y) + top(x, y) * grow) * 1.3
+      return oz + dz * t <= ground(x, y) * 1.3 + top(x, y) * grow
     }
     const clear = (t: number) =>
       ceiling.clear(ox + dx * t, oy + dy * t, oz + dz * t, dx, dy, dz, grow, 1.3)

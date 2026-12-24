@@ -29,7 +29,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import polygonClipping from 'polygon-clipping'
 import sharp from 'sharp'
-import { projection } from '@roma-cognita/world'
+import { EXAGGERATION, projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { excavatedPieces, type StreetLine } from './streets.ts'
 import {
@@ -541,9 +541,9 @@ function offAgger({ ring, agger: [a0, a1] }: Course, i: number, d: number): Pt {
 const FABRIC = { spacing: 9.5, gap: 1.4, streetClear: 4, monumentClear: 5, maxSlope: 0.45 }
 /**
  * The sun the model is lit by (ModelLayer: north-west, 45° up), as the offset of a
- * shadow per metre of height, and the terrain's vertical exaggeration it is seen at.
+ * shadow per metre of height.
  */
-const SHADOW = { dx: 0.707, dy: -0.707, vex: 1.5 }
+const SHADOW = { dx: 0.707, dy: -0.707 }
 /**
  * Floats per generated building in model.bin: its lot's four corners (front left,
  * front right, back right, back left), wall height, ground, the last year it
@@ -551,6 +551,12 @@ const SHADOW = { dx: 0.707, dy: -0.707, vex: 1.5 }
  * (city.ts `Lot.tone`), shared by the lots of one building, and the first year it stands.
  */
 const FABRIC_STRIDE = 15
+/**
+ * How much of a house's wall shows at its highest corner, metres, and how far over its
+ * lowest its floor may be raised for it, within its walls' reach below (engine
+ * builder.ts `lot`): the slope it stands on is drawn out and it is not.
+ */
+const UPHILL = { shows: 2.2, raise: 3.5 }
 /** The kinds of lot that are open ground, not buildings. */
 const OPEN_GROUND = new Set<number>([LOT_KIND.yard, LOT_KIND.garden, LOT_KIND.court])
 /** The quarters the texts call crowded, wherever their ground lies (city.ts). */
@@ -2707,10 +2713,17 @@ export function bakeModel(m: ModelInput) {
     const site = whole ?? pts
     const grounds = site.map((c) => at(c[0], c[1]))
     const lowest = Math.min(...grounds)
+    const highest = Math.max(...grounds)
+    const walled = h > UPHILL.shows && kind !== LOT_KIND.yard && kind !== LOT_KIND.garden
+    const clear = walled ? highest - (h - UPHILL.shows) / EXAGGERATION : lowest
     fabric.push(
       ...pts.slice(0, 4).flatMap(([x, y]) => [round(x), round(y)]),
       round(h),
-      round(whole ? Math.min(Math.max(...grounds), lowest + HOUSE_TERRACE_M) : lowest),
+      round(
+        whole
+          ? Math.min(highest, lowest + HOUSE_TERRACE_M)
+          : Math.min(Math.max(lowest, clear), lowest + UPHILL.raise),
+      ),
       Math.min(until(site), to),
       kind,
       roof,
@@ -3682,10 +3695,9 @@ export function bakeModel(m: ModelInput) {
   // with 2×2 samples a texel and softened, so the board carries the model's shadows.
   const shadow = new Float32Array(g.width * g.height)
   const cast = (foot: Pt[], h: number) => {
-    const L = h * SHADOW.vex
     const swept = hull([
       ...foot,
-      ...foot.map(([x, y]) => [x + SHADOW.dx * L, y + SHADOW.dy * L] as Pt),
+      ...foot.map(([x, y]) => [x + SHADOW.dx * h, y + SHADOW.dy * h] as Pt),
     ])
     fill(shadow, g, [...swept, swept[0]])
   }

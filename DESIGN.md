@@ -1486,7 +1486,13 @@ illustrative. The lanes are trodden earth. The streets are:
   close-range photograph of a model is, run only while the model stands and the
   view is tilted. Close in on the streets it is mostly let go, so they are sharp.
 
-Heights scale with the terrain's vertical exaggeration.
+The terrain is drawn 1.5 times its height, so the hills read; **what stands on it is
+drawn at its true height** (`Builder.drawn`), so a street is as deep for its width as it
+was. Foundations run down as far as the ground beside them does. Only what spans the
+ground's own rises and falls is drawn out with them whole: the bridges, the Tiber
+Island, the aqueducts, whose channels run level, the walls against a cut slope, and the
+tomb of the Scipios in its hill. The city wall stands at its true height over the higher
+of the grounds either side of it.
 
 **Zooming in**, the city comes in first and the country round it last, so that
 Rome never looks like a patch of different ground in Italy's:

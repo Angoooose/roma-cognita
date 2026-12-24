@@ -1,3 +1,4 @@
+import { EXAGGERATION } from '@roma-cognita/world'
 import type { Mesh } from './builder.ts'
 
 /**
@@ -80,7 +81,7 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
     tile.starts[slot[t] + 1] += 3
     for (let c = 0; c < 3; c++) {
       const w = index[t * 3 + c]
-      const at = [pos[w * 3], pos[w * 3 + 1], ground[w] + pos[w * 3 + 2]]
+      const at = [pos[w * 3], pos[w * 3 + 1], ground[w] * EXAGGERATION + pos[w * 3 + 2]]
       for (let a = 0; a < 3; a++) {
         tile.min[a] = Math.min(tile.min[a], at[a])
         tile.max[a] = Math.max(tile.max[a], at[a])

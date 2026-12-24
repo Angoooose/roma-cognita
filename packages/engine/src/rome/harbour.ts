@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu'
+import { EXAGGERATION } from '@roma-cognita/world'
 import { Frame, PART } from './architecture.ts'
 import { type Builder, C, ON_EARTH } from './builder.ts'
 import { LEVEL } from './evidence.ts'
@@ -519,7 +520,7 @@ const deck = (
 /** What a boat carries in its open hold. */
 export type Load = 'jars' | 'sacks' | 'timber' | 'none'
 
-/** How a boat lies: which side the quay is on, how far off its ledge is and how high over the water. */
+/** How a boat lies: which side the quay is on, how far off its ledge is and how high over the water it is drawn. */
 interface Moored {
   side: 1 | -1
   gap: number
@@ -1049,7 +1050,7 @@ const harbourside = (F: Frame, g: Landing, q: Side) => {
       (side * Math.PI) / 2 + (lag(seed) - 0.5) * 0.03,
       q.water,
     )
-    const m: Moored = { side, gap: FENDER_M, ledge: g.over }
+    const m: Moored = { side, gap: FENDER_M, ledge: g.over * EXAGGERATION }
     if (kind === 'ship') merchantman(B, L, seed, m)
     else barge(B, L, kind, k % 3 === 1, seed, m)
     // Another made fast outside her, waiting for the berth.
@@ -1326,7 +1327,9 @@ export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number)
       along[k - 1] + Math.hypot(line[k][0] - line[k - 1][0], line[k][1] - line[k - 1][1]),
     )
   const total = along[n - 1]
+  // It runs from the water to the bank's top, so it is drawn out with the ground.
   const G = new Frame(b, line[0][0], line[0][1], 0, waterLevel)
+  b.spansGround = true
   /** The frame at `s` metres along it: +v over the river, z = 0 its top. */
   const at = (s: number) => {
     let k = 0
@@ -1433,6 +1436,7 @@ export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number)
       else G.quad(c[3], c[2], c[1], c[0], PART.tufaGrey)
     }
   }
+  b.spansGround = false
   for (const [k, s] of [0, total].entries())
     if (free[k]) {
       const E = at(s)
@@ -1499,10 +1503,13 @@ export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number)
       k % 3 !== 1,
       k * 77 + 19,
     )
+    // Her rail over the quay's top, as heights here are drawn: out with the ground if under it.
+    const rail = water * EXAGGERATION + L.rail + 0.5
+    const made = rail < 0 ? rail / EXAGGERATION : rail
     for (const e of [-1, 1]) {
       const post = e * (L.long / 2 + 1.5)
       E.drum(post, -1.1, 0.17, 0.14, -0.5, 0.75, 7, DYE.spar)
-      rope(E, [post, -1.1, 0.55], [e * L.long * 0.43, v - 0.5, water + L.rail + 0.5], 0.35)
+      rope(E, [post, -1.1, 0.55], [e * L.long * 0.43, v - 0.5, made], 0.35)
     }
     timbers(E.sub(-4.5, -4.6, 1.5), 5, k + 60)
     pick(SPILT, k * 3 + 1)(E.sub(3.5, -4.4, 0.1), k + 61, false)
