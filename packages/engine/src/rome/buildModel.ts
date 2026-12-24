@@ -692,6 +692,7 @@ const STAGED = new Set([
   'forum',
   'mausoleum',
   'tabularium',
+  'theatre-footing',
 ])
 /**
  * The types whose works are too large or too slight to rise as a building

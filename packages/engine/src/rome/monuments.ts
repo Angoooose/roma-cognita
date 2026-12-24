@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu'
+import { theatreFooting } from './marcellus.ts'
 import { mausoleum } from './mausoleum.ts'
 import { tabularium } from './tabularium.ts'
 import { unknownTemple } from './unknownTemple.ts'
@@ -103,6 +104,7 @@ const STAGED_TYPES = new Set([
   'forum',
   'mausoleum',
   'tabularium',
+  'theatre-footing',
 ])
 
 /**
@@ -5915,6 +5917,7 @@ const BUILD: Record<string, Build<never>> = {
   bridge,
   arch,
   tabularium,
+  'theatre-footing': theatreFooting,
   domus,
   courtHouse,
   rostra,

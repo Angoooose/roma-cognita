@@ -1,12 +1,12 @@
 /**
  * What a great building site is made of, for the buildings whose works are drawn year by
- * year from their own evidence (mausoleum.ts, tabularium.ts): surfaces of concrete, earth
+ * year from their own evidence (mausoleum.ts, tabularium.ts, marcellus.ts): surfaces of concrete, earth
  * and stone (`RAW`), shuttering, and the stuffs heaped and stacked about it. Sand, lime and
  * stone lie sorted in heaps as on the site at Pompeii left half done in 79 CE (Vaserman et
  * al., Nature Communications 16, 2025).
  */
 import * as THREE from 'three/webgpu'
-import { type Frame, PART } from './architecture.ts'
+import { Frame, PART } from './architecture.ts'
 import { type Pt, RAW, SKIN } from './builder.ts'
 import { beam, lag, SITE_COLOURS as SITE } from './works.ts'
 
@@ -299,4 +299,27 @@ export function shed(F: Frame) {
     )
   }
   F.quad([-w, d, 0], [w, d, 0], [w, d, 3], [-w, d, 3], COL.plank[1])
+}
+
+/**
+ * A frame whose ground can be raised on what is built, `up` metres: the frame's own base is
+ * the ground's, drawn with the terrain's exaggeration, which what stands on it is not.
+ */
+export class Site extends Frame {
+  readonly up: number
+  constructor(F: Frame, up = 0) {
+    super(F.b, F.cx, F.cy, F.bearing, F.base)
+    this.deep = F.deep
+    this.up = up
+  }
+  override q(u: number, v: number, z: number, ...s: number[]) {
+    return super.q(u, v, z + this.up, ...s)
+  }
+  override sub(u: number, v: number, turn = 0, dz = 0) {
+    return new Site(super.sub(u, v, turn, dz), this.up)
+  }
+  /** A frame standing at (u, v) at height z of the building, over its level or under it. */
+  on(u: number, v: number, z: number, turn = 0) {
+    return new Site(super.sub(u, v, turn, Math.min(0, z)), Math.max(0, z))
+  }
 }

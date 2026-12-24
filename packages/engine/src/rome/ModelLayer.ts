@@ -2608,7 +2608,10 @@ function rawPaint(on: THREE.Node<'bool'>, kind: F, a: F, b: F, c: F, far: boolea
         const at = positionWorld.xy
         const mottle = (scale: number, seed: number) =>
           seededNoise(at.div(scale), seed).mul(shown(scale))
-        const grass = turf(mottle).grass.mul(float(1).add(mottle(3.2, 61).mul(0.1)))
+        // Cropped and dusty, the dry earth showing through it.
+        const grass = mix(turf(mottle).grass, rgbOf(BARE_EARTH.dry), 0.4).mul(
+          float(1).add(mottle(3.2, 61).mul(0.1)),
+        )
         const wear = faded(p, 9, 71)
           .mul(0.6)
           .add(faded(p, 2.6, 72).mul(0.4))
@@ -2799,8 +2802,18 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
     mat.maskNode = built
       .lessThanEqual(cut)
       .and(stands.or(modelUniforms.overhead.lessThan(0.5)))
-      // A building site's ground stops where it is all turf, and the land's own shows.
-      .and(surface.lessThan(10.5).or(look.greaterThan(110.5)).or(skin.w.greaterThan(0.06)))
+      // A building site's ground stops, raggedly, where it is all turf, and the land's own
+      // shows.
+      .and(
+        surface
+          .lessThan(10.5)
+          .or(look.greaterThan(110.5))
+          .or(
+            skin.w.greaterThan(
+              seededNoise(vec2(skin.y, skin.z).div(1.7), 91).max(0).mul(0.3).add(0.06),
+            ),
+          ),
+      )
   const soot = select(
     unfinished.and(burnt),
     mix(float(0.8), float(0.45), smoothstep(0, part.x.max(1), built)),

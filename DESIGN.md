@@ -1484,6 +1484,14 @@ What is known and what is generated are kept apart in the data too:
     marks (pp. 26–30): courses of 0.60 m, the concrete with the stone or behind boards,
     vaults over boarded centring. How far each year had got, the cranes, the scaffold and
     the yards are guesses, as is everything over the gallery, and its record says so.
+  - **The Theatre of Marcellus is only its foundations** (`marcellus.ts`): Caesar "laid
+    the foundations, but did not finish it" in 44 BCE (Dio 43.49.2), and no more is heard
+    of it until 23. So it is at work in 44, and from 43 left lying, the grass further over
+    it in each of three stages. The rings of concrete and the oak piles are on the section
+    in Passos 2021 (fig. 11, p. 203). Its pit is dug into the terrain by the pipeline (a
+    design's `pit`), shallower than the real one's 7.5 m, as the ground is one for every
+    year, so only the top 2 m of the concrete show. How far Caesar got, and that nobody worked on it afterwards, are
+    guesses, and its record says so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.
@@ -1500,7 +1508,7 @@ What is known and what is generated are kept apart in the data too:
     _Divus Iulius_ 15). The inspector's Fabric lane hatches it more sparsely than
     building.
   - Works still going on when the map ends get as far as their design says
-    (`progress`): the Theatre of Marcellus only its foundations by 27 BCE.
+    (`progress`).
   - Works are dated only where the sources date them (the Pons Fabricius in 62
     BCE, CIL VI 1305; Venus Genetrix from its vow at Pharsalus in 48 to its
     dedication in 46; Pompey's theatre from his triumph of 61 to 55). Where no

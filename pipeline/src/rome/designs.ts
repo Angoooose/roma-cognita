@@ -92,6 +92,12 @@ interface Placing {
    * `ramp` this long, kept open, where the chariots came in (model.ts).
    */
   arena?: { half: number; depth: number; bank: number; ramp: number }
+  /**
+   * A pit dug for its foundations, its floor at its `level` (a height): a half-round of
+   * radius `r` behind the line `v` along it and as wide before that, its sides sloping up
+   * to the ground outside over `bank`, metres (model.ts).
+   */
+  pit?: { r: number; v: number; bank: number }
   /** The monument it stands on, by id: at its level, on no site of its own (an arch over a precinct's road). */
   on?: string
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
@@ -212,6 +218,7 @@ export interface OtherDesign {
     | 'forum'
     | 'porticus'
     | 'theatre'
+    | 'theatre-footing'
     | 'circus'
     | 'mausoleum'
     | 'bridge'

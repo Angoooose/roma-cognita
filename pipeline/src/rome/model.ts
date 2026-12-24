@@ -329,6 +329,9 @@ const ASYLUM_GROVES: [number, number][] = [
   [12.48288, 41.89308],
 ]
 
+/** How far out from a pit's edge the ground's height is told to its building, metres. */
+const RIM = [-2.5, 0, 2.5, 5, 7.5]
+
 /**
  * A levelled site (`bakeModel`): the walk round a building at its level, how far
  * beyond it the ground eases back, how deep a cut, metres, needs a retaining wall, and
@@ -1675,6 +1678,8 @@ export function bakeModel(m: ModelInput) {
     .sort((a, b) => Math.abs(ringArea(b.rings[0])) - Math.abs(ringArea(a.rings[0])))
   for (const mo of sites) {
     const d = mo.design!.d
+    // Dug once the rest are levelled, below.
+    if (d.pit) continue
     const cut = d.cut
     const ease = d.ease ?? SITE.ease
     const walk = d.apron ?? SITE.walk
@@ -1945,6 +1950,63 @@ export function bakeModel(m: ModelInput) {
       }
       flush()
     }
+  }
+  // The pits dug for foundations (a design's `pit`), after every site near them, whose
+  // walks they were cut into: a half-round and what lies before it, at its level, the
+  // ground outside coming down to it over `bank`. The building is told how high that
+  // ground stands round it (`rim`: across, along, out across, out along, and its heights
+  // `RIM` metres out).
+  for (const mo of sites) {
+    const { d, centre, size, axis } = mo.design!
+    const pit = d.pit
+    if (!pit) continue
+    if (typeof d.level !== 'number')
+      throw new Error(`designs.ts: ${mo.id}'s pit needs a level`)
+    const level = d.level
+    const front = size[1] / 2
+    const beyond = (u: number, v: number) =>
+      Math.max((v < pit.v ? Math.hypot(u, v - pit.v) : Math.abs(u)) - pit.r, v - front)
+    const others = sites.filter((o) => o !== mo && yearsOf(o.id)[1] >= yearsOf(mo.id)[0])
+    const before = new Float32Array(ground)
+    const reach = Math.hypot(pit.r, size[1]) + pit.bank
+    for (let y = centre[1] - reach; y <= centre[1] + reach; y += g.texel)
+      for (let x = centre[0] - reach; x <= centre[0] + reach; x += g.texel) {
+        const k = idx(x, y)
+        if (k < 0 || m.water[k] < 4) continue
+        const dx = g.x0 + ((k % g.width) + 0.5) * g.texel - centre[0]
+        const dy = g.y1 - (Math.floor(k / g.width) + 0.5) * g.texel - centre[1]
+        const out = beyond(dx * axis[1] - dy * axis[0], dx * axis[0] + dy * axis[1])
+        // Not from under what stands beside it, or within 1 m of that, but at the very
+        // edge, where the ground's own coarse mesh would bulge into the pit.
+        const p: Pt = [centre[0] + dx, centre[1] + dy]
+        const kept = others.some(
+          (o) =>
+            inRing(p, o.rings[0]) ||
+            o.rings[0].slice(1).some((q, i) => segDist(p, o.rings[0][i], q) < 1),
+        )
+        if (out < pit.bank && !(kept && out > 2.5))
+          ground[k] = level + (before[k] - level) * Math.max(0, out / pit.bank)
+      }
+    const rim: number[][] = []
+    const mark = (u: number, v: number, ou: number, ov: number) => {
+      const h = RIM.map((t) => {
+        const [a, c] = [u + ou * t, v + ov * t]
+        const x = centre[0] + axis[1] * a + axis[0] * c
+        return sample(ground, x, centre[1] - axis[0] * a + axis[1] * c, level) - level
+      })
+      rim.push([u, v, ou, ov, ...h].map((x) => round(x)))
+    }
+    const side = Math.round((front - pit.v) / 2.5)
+    for (let i = side; i > 0; i--) mark(-pit.r, pit.v + ((front - pit.v) * i) / side, -1, 0)
+    const n = Math.round((Math.PI * pit.r) / 2.5)
+    for (let i = 0; i <= n; i++) {
+      const a = Math.PI * (1 + i / n)
+      mark(pit.r * Math.cos(a), pit.v + pit.r * Math.sin(a), Math.cos(a), Math.sin(a))
+    }
+    for (let i = 1; i <= side; i++) mark(pit.r, pit.v + ((front - pit.v) * i) / side, 1, 0)
+    mo.extra = { ...mo.extra, rim }
+    mo.base = level
+    mo.design!.drop = 0
   }
   // What stands on another monument stands at its level, with no site of its own.
   for (const mo of monuments) {

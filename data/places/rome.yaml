@@ -17092,20 +17092,73 @@
   form:
     - part: base
       known: >-
-        Caesar laid its foundations but did not finish it.
+        Caesar laid its foundations and left it there. What lies under the theatre is a
+        thick slab of concrete, set on oak piles beneath its outer edge.
       guessed: >-
-        How far the work had got by 27 BCE. Drawn as foundations, on the plan of the
-        theatre that stands.
+        How much of that was Caesar's and which end was left undone, that no one worked on
+        it from 43 to 27 BCE, and how it looked as it lay. Only the slab's top 2 m are
+        drawn, over a shallower pit, and the piles further apart than they were.
       sources:
         - source: cassius-dio
           locator: '43.49.2'
           quote: >-
             he laid the foundations, but did not finish it
           supports: [known]
+        - source: cassius-dio
+          locator: '53.30.5'
+          url: 'https://topostext.org/work/219'
+          quote: >-
+            finished the theatre whose foundations had already been laid by the former
+            Caesar
+          supports: [known]
+        - source: passos-2021
+          locator: 'p. 203'
+          quote: >-
+            foi necessário a utilização de uma paliçada de carvalho, com postes colocados
+            entre 10 e 20 cm de distância um do outro. Esse processo ocorreu na parte
+            externa da cavea em correspondência ao ambulacro externo
+          supports: [known]
+        - source: passos-2021
+          locator: 'p. 203'
+          quote: >-
+            foi lançado o cimento - constituído por um aglutinante de cal, argamassa e
+            cinzas pozolânicas por todo espaço da cavea e da orchestra
+          supports: [known]
+        - source: passos-2021
+          locator: 'p. 203'
+          quote: >-
+            para a parte da orchestra e cavea foram cavados cerca de 7,5 metros abaixo da
+            superfície
+          supports: [guessed]
+        - source: vitruvius
+          locator: '3.4.2'
+          url: 'https://www.gutenberg.org/cache/epub/20239/pg20239.txt'
+          quote: >-
+            set with piles made of charred alder or olive wood or oak, and these must be
+            driven down by machinery, very closely together like bridge-piles
+          supports: [known]
   sources:
     - { source: cassius-dio, locator: '43.49.2–3' }
-    - { source: suetonius-iul, locator: '44.1' }
-    - { source: res-gestae, locator: '21' }
+    - source: suetonius-iul
+      locator: '44.1'
+      url: 'https://topostext.org/work/202'
+      quote: >-
+        to build a theater of vast size, sloping down from the Tarpeian Rock
+      supports: [location]
+    - source: res-gestae
+      locator: '21'
+      url: 'https://topostext.org/work/614'
+      quote: >-
+        I built the theatre adjacent to the temple of Apollo on ground in large part bought
+        from private owners
+      supports: [location]
+    - source: cassius-dio
+      locator: '43.49.3'
+      url: 'https://topostext.org/work/219'
+      quote: >-
+        Caesar was blamed for tearing down the dwellings and temples on the site, and
+        likewise because he burned up the statues, which were almost all of wood
+      supports: [condition]
     - { source: platner-ashby, locator: 'Theatrum Marcelli, pp. 513–515' }
     - { source: digital-augustan-rome, locator: 'Theatrum Marcelli' }
     - source: cassius-dio
@@ -17145,7 +17198,15 @@
   reasoning: >-
     Caesar cleared the site in 44 BCE, pulling down houses and the temple of Pietas, and
     "laid the foundations, but did not finish it" (Dio 43.49); Augustus bought more
-    ground and dedicated it in 13 or 11 BCE.
+    ground and dedicated it in 13 or 11 BCE. Dio still has only the "foundations" there
+    when Marcellus died in 23 (53.30.5), so nothing is drawn standing on them. The
+    foundations are those of the theatre that stands, from the section in Ciancio Rossetto
+    and Buonfiglio 2010 (Passos 2021, fig. 11). Caesar may have meant a larger theatre
+    (Digital Augustan Rome), and Augustus's builders may have relaid or added to what he
+    left; no source read tells the two apart. In 44 it is drawn at work: Dio's burning of
+    the wooden statues, the houses pulled down, piles going in by Vitruvius's method, and
+    the concrete cast from the north-west round. From 43 it is drawn abandoned and going
+    to grass, since Dio's "did not finish it" is the last heard of it before 23.
 
 # --- aqueducts ------------------------------------------------------------------
 # The aqueducts that ran into Rome in the window. Only the Marcia's arcade stood

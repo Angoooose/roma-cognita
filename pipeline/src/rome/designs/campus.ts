@@ -231,10 +231,11 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     bearing: 180,
     // The Capitol's foot comes down to it as a slope.
     ease: 20,
-    // The ground kept before it for the declaring of war, and its column.
+    // The ground kept before it for the declaring of war, and its column, at the end of its
+    // front that the theatre's foundations leave clear.
     approach: 12,
     worn: [-14, 14, -8, 34],
-    pillar: [5, 17.2, 3],
+    pillar: [-8, 14.2, 3],
     // Until its rebuilding of 33/32 BCE the temple of 296, of unknown form, on part of
     // the later podium.
     extent: [12, 20],
@@ -252,7 +253,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         order: 'corinthian',
         column: 12,
         podium: 4.5,
-        pillar: [5, 6, 3],
+        pillar: [-8, 3, 3],
       },
     ],
     guessed: true,
@@ -537,7 +538,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     why: 'The denarius of P. Fonteius Capito, about 55 BCE (RRC 429/2), shows round arches springing from columns under a plain band of wall, and set back over it a narrower open colonnade with a tiled roof, with the name of T. Didius, who repaired it (Babelon 1885, 1, p. 455); "a walled enclosure, within which was a square building with two stories" (P&A, Villa Publica, p. 581). Not found: placed just east of the Saepta\'s southern half with ground of about 60 by 55 m, as on Coarelli\'s schematic plan (Humm 2019, fig. 5), perhaps 50 m out. Its size, the number of its arches (the coin has four), and the way it faces are guessed.',
   },
   'theatrum-marcelli': {
-    model: 'theatre',
+    model: 'theatre-footing',
     // `at` is the orchestra's centre: that of the circle its outer arcade stands on
     // (radius 59.4 m, fitted to the outline of the way cited below).
     at: [12.47929, 41.89169],
@@ -545,17 +546,9 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     size: [120, 90],
     bearing: 235,
     radius: 60,
-    orchestra: 19,
-    h: 32,
-    storeys: [
-      { h: 11, order: 'doric', open: true },
-      { h: 10, order: 'ionic', open: true },
-      { h: 11, order: 'corinthian', open: false },
-    ],
-    scaena: 20,
-    // Only Caesar's foundations.
-    progress: 0.06,
-    why: 'Caesar "laid the foundations, but did not finish it" (Dio 43.49.2), so within the window it is drawn as foundations only, on the plan of the theatre that stands: its curve of arcades to the north-east (OpenStreetMap, way 86217821), its stage towards the river, about 120 m across.',
+    level: 15.6,
+    pit: { r: 64, v: 15, bank: 5 },
+    why: 'Caesar "laid the foundations, but did not finish it" (Dio 43.49.2), and at Marcellus\'s death in 23 BCE they were still "foundations … already … laid by the former Caesar" (53.30.5), so within the window it is foundations only, on the plan of the theatre that stands: its curve to the north-east (OpenStreetMap, way 86217821), its stage towards the river, about 120 m across. The foundations are those of the section in Ciancio Rossetto and Buonfiglio 2010, p. 56 (reproduced in Passos 2021, fig. 11): a slab of concrete under the seats from the outer arcade in to about 25 m from the middle, a ring of earth left within it, a narrower footing round the orchestra, and oak piles under the outer 14 m or so. The slab is about 6 m thick and the pit was dug some 7.5 m (Passos, p. 203, after Fidenzoni 1970); here only the slab\'s top 2 m are drawn, over a shallower pit, as the ground is one for every year. How much of it was Caesar\'s, and which end was left undone, are guessed.',
   },
   'aedes-castoris-in-circo': {
     model: 'temple',

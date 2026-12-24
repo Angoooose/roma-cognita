@@ -27,6 +27,7 @@ import { ALWAYS, BLOCK, C, LIFT, type Pt, RAW, SKIN } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { beam, hoist, lag, scaffold, SITE_COLOURS as SITE } from './works.ts'
 import {
+  Site,
   as,
   block,
   COL,
@@ -550,29 +551,6 @@ function roofs(F: Frame, L: Lines, d: Tabularium, upper: NonNullable<Tabularium[
 }
 
 // --- going up ---------------------------------------------------------------------------
-
-/**
- * A frame whose ground can be raised on what is built, `up` metres: the frame's own base is
- * the ground's, drawn with the terrain's exaggeration, which what stands on it is not.
- */
-class Site extends Frame {
-  readonly up: number
-  constructor(F: Frame, up = 0) {
-    super(F.b, F.cx, F.cy, F.bearing, F.base)
-    this.deep = F.deep
-    this.up = up
-  }
-  override q(u: number, v: number, z: number, ...s: number[]) {
-    return super.q(u, v, z + this.up, ...s)
-  }
-  override sub(u: number, v: number, turn = 0, dz = 0) {
-    return new Site(super.sub(u, v, turn, dz), this.up)
-  }
-  /** A frame standing at (u, v) at height z of the building, over its level or under it. */
-  on(u: number, v: number, z: number, turn = 0) {
-    return new Site(super.sub(u, v, turn, Math.min(0, z)), Math.max(0, z))
-  }
-}
 
 /** How far each part had got, a stage a line: by guess. */
 interface Stage {

@@ -694,6 +694,7 @@
 - id: cassius-dio
   kind: ancient
   citation: Cassius Dio, Roman History
+  usedBy: pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/marcellus.ts
 
 - id: polybius
   kind: ancient
@@ -1156,6 +1157,20 @@
   usedBy: >-
     pipeline/src/rome/model.ts, pipeline/src/rome/city.ts, pipeline/src/rome/servian.ts,
     packages/engine/src/rome/wall.ts
+
+- id: passos-2021
+  kind: modern
+  citation: >-
+    L. A. P. Passos, "O Teatro de Marcelo: historiografia e percepção do espaço teatral
+    (séc. I a.C.)", Revista do Museu de Arqueologia e Etnologia 36 (2021), pp. 191–211
+  url: https://revistas.usp.br/revmae/en/article/view/163784
+  note: >-
+    Open access. Read for the theatre's foundations (p. 203), which it reports from
+    P. Ciancio Rossetto and G. Buonfiglio, "Teatro di Marcello: analisi e riflessione sugli
+    aspetti progettuali e costruttivi" (2010), p. 56, and P. Fidenzoni, Il teatro di
+    Marcello (1970), neither read; its fig. 11 reproduces the 2010 section, from which the
+    rings of the foundation are scaled.
+  usedBy: pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/marcellus.ts
 
 - id: lanciani-1897-ruins
   kind: modern
@@ -2263,9 +2278,10 @@
     packages/engine/src/rome/finish.ts, packages/engine/src/rome/capitals.ts,
     packages/engine/src/rome/harbour.ts, packages/engine/src/rome/bath.ts,
     pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/works.ts,
-    packages/engine/src/rome/mausoleum.ts
+    packages/engine/src/rome/mausoleum.ts, packages/engine/src/rome/marcellus.ts
   note: >-
-    5.10: the small baths' hot and warm rooms side by side on one furnace, a third as
+    3.4.2: soft ground dug out and set with oak piles "driven down by machinery", the
+    foundations laid on them. 5.10: the small baths' hot and warm rooms side by side on one furnace, a third as
     broad as long, their vaults of masonry or hung from the roof, the washbowl under a
     window, and the round sweating room with a bronze disc in its crown.
     5.1.2–3 (M. H. Morgan's translation, Project Gutenberg #20239): a forum's colonnades
