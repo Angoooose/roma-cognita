@@ -50,7 +50,8 @@ export type Order = 'tuscan' | 'doric' | 'ionic' | 'corinthian'
 /**
  * A storey of an arcade (`Frame.arcade`): its height, the order of its half-columns
  * (none for a plain one), whether its bays are open arches or a blind wall — or, with
- * `lintel`, a colonnade under a flat entablature — and the width of its piers.
+ * `lintel`, a colonnade under a flat entablature — and the width of its piers, and how
+ * deep they are where they stand free before a gallery (as deep as it, without).
  */
 export interface Storey {
   h: number
@@ -58,6 +59,7 @@ export interface Storey {
   open: boolean
   lintel?: boolean
   pier?: number
+  deep?: number
 }
 
 /** A column's height in lower diameters, by order. */
@@ -982,13 +984,25 @@ export class Frame {
       for (let k = 0; k < n; k++) {
         const ua = u0 + k * B
         // The pier between this bay and the last, and at the ends.
-        this.box(ua - pier / 2, ua + pier / 2, v, v + deepAt(ua, pier), z, top - ent, col)
+        const [da, db] = [s.deep ?? deepAt(ua, pier), s.deep ?? deepAt(u1, pier)]
+        this.box(ua - pier / 2, ua + pier / 2, v, v + da, z, top - ent, col)
         if (k === n - 1)
-          this.box(u1 - pier / 2, u1 + pier / 2, v, v + deepAt(u1, pier), z, top - ent, col)
+          this.box(u1 - pier / 2, u1 + pier / 2, v, v + db, z, top - ent, col)
         const sa = ua + pier / 2
         const sb = ua + B - pier / 2
         if (s.open) {
-          this.arch(sa, sb, v, depth, spring, archTop, top - ent, col, inner, !back)
+          this.arch(
+            sa,
+            sb,
+            v,
+            s.deep ?? depth,
+            spring,
+            archTop,
+            top - ent,
+            col,
+            inner,
+            !back || !!s.deep,
+          )
           // Centering under a third of the arches, a different third on each storey:
           // the sets moved along the arcade from bay to bay (works.ts `centering`).
           if (rising && (bay0 + k + i) % 3 === 0) {

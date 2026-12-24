@@ -1477,6 +1477,13 @@ What is known and what is generated are kept apart in the data too:
     planks tied over the top, earth rammed into the hollows as each lift hardened, all
     of it rising together with no scaffold. What stood in each year, the cranes' places,
     the ramp and the yard are guesses, and its record says so.
+  - **The Tabularium goes up on its own plan** (`tabularium.ts`), a state for each year
+    from 78 to 66 BCE, because what is known best of it is what the finished building
+    hides: the shafts, rooms and sealed chambers in its concrete (Delbrück,
+    _Hellenistische Bauten in Latium_ I, 1907, fig. 23). Its method is read off his
+    marks (pp. 26–30): courses of 0.60 m, the concrete with the stone or behind boards,
+    vaults over boarded centring. How far each year had got, the cranes, the scaffold and
+    the yards are guesses, as is everything over the gallery, and its record says so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.

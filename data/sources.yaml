@@ -3430,10 +3430,11 @@
   kind: modern
   citation: R. Delbrueck, Hellenistische Bauten in Latium, vol. 1 (Strasbourg, 1907)
   url: https://archive.org/details/hellenistischeba01delb
-  usedBy: pipeline/src/rome/designs/capitol.ts
+  usedBy: pipeline/src/rome/designs/capitol.ts, packages/engine/src/rome/tabularium.ts
   note: >-
     Pp. 23–46 and Tafeln III–IX, the Tabularium as measured, with its heights: the model's
-    levels, walls, gallery and stair.
+    levels, walls, gallery, windows and stair. Pp. 26–30, the marks of how it was built,
+    and fig. 23, the plan of the rooms and shafts in its concrete: its works.
 
 - id: seneca-letters
   kind: ancient

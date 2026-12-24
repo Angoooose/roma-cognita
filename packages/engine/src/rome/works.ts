@@ -497,7 +497,7 @@ function ruin(F: Frame, r: SitePlan['ruin'], works: Works) {
  * A scaffold: along each face a line of poles standing on z0, a runner at every
  * lift and putlogs from every other pole in to the wall, braced across its end bays.
  */
-function scaffold(F: Frame, faces: ScaffoldFace[], z0: number, top: number) {
+export function scaffold(F: Frame, faces: ScaffoldFace[], z0: number, top: number) {
   for (const f of faces) {
     const len = Math.hypot(f.b[0] - f.a[0], f.b[1] - f.a[1])
     const n = Math.max(2, Math.round(len / 2.4))

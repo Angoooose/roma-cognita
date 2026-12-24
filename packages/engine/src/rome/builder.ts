@@ -60,7 +60,7 @@ export const SKIN = {
   carved: 9,
   /** Sculpted ground, rock where it is steep and turf where it is not (crag.ts). */
   crag: 10,
-  /** What a great building site is made of (`RAW`, mausoleum.ts). */
+  /** What a great building site is made of (`RAW`, worksite.ts). */
   raw: 11,
 }
 

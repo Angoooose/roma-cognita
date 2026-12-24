@@ -4656,9 +4656,11 @@
     - part: base
       known: >-
         A huge wall of squared blocks from the ground above the Forum almost to the
-        level of the hill, with six narrow windows.
+        level of the hill, with six narrow windows. It has 25 courses, grey stone
+        outside and red tufa inside, and concrete packed in behind it.
       guessed: >-
-        The ground level at its north end.
+        The ground level at its north end. How far the work had got in each year, and
+        where the cranes, scaffold and stone yards stood.
       sources:
         - source: platner-ashby
           locator: 'Tabularium, p. 507'
@@ -4672,6 +4674,24 @@
           quote: >-
             It is wholly of opus quadratum, with blocks uniformly two Roman feet in
             height and width
+          supports: [known]
+        - source: delbrueck-1907
+          locator: 'p. 29'
+          url: https://archive.org/details/hellenistischeba01delb
+          quote: >-
+            Der Verband ist normal, 25 Schichten
+          supports: [known]
+        - source: delbrueck-1907
+          locator: 'p. 30'
+          url: https://archive.org/details/hellenistischeba01delb
+          quote: >-
+            Die Hinterfüllung der Stützmauer besteht aus Mörtelwerk, unbekannter Tiefe
+          supports: [known]
+        - source: delbrueck-1907
+          locator: 'p. 27'
+          url: https://archive.org/details/hellenistischeba01delb
+          quote: >-
+            Wände sind in Lagen von etwa 0,60 m Höhe aufgemauert
           supports: [known]
     - part: columns
       known: >-
@@ -4716,11 +4736,13 @@
           supports: [known]
     - part: walls
       known: >-
-        A gallery of eleven arches, 7.5 m high, open to the Forum. A stair of 66 steps
-        ran up from a door at the bottom.
+        A gallery of eleven arches, 7.5 m high, open to the Forum. Five of its bays
+        opened at the back into square rooms. A stair of 66 steps ran up from a door
+        at the bottom, under the ninth arch from the north. Behind were more rooms and
+        four sealed chambers, set in a mass of concrete.
       guessed: >-
-        The rooms behind, and all of the storey on top: a second arcade, with rooms
-        round an open court behind it.
+        All of the storey on top: a second arcade, with rooms round an open court
+        behind it.
       sources:
         - source: platner-ashby
           locator: 'Tabularium, p. 507'
@@ -4733,6 +4755,27 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             a long flight of sixty-six steps
+          supports: [known]
+        - source: delbrueck-1907
+          locator: 'p. 31'
+          url: https://archive.org/details/hellenistischeba01delb
+          quote: >-
+            Haupttreppe beginnt am Fuße der Stützmauer, unter dem neunten Joche der
+            Bogenhalle von Nordosten gezählt
+          supports: [known]
+        - source: delbrueck-1907
+          locator: 'p. 37'
+          url: https://archive.org/details/hellenistischeba01delb
+          quote: >-
+            Hinter dem dritten, vierten, neunten, zehnten, elften Joche der Bogenhalle
+            liegen quadratische Nebenkammern
+          supports: [known]
+        - source: delbrueck-1907
+          locator: 'p. 44'
+          url: https://archive.org/details/hellenistischeba01delb
+          quote: >-
+            sie enthalten außer der besprochenen Haupttreppe noch Hohlräume, die
+            ursprünglich geschlossen waren
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Tabularium'
@@ -4808,7 +4851,13 @@
     Augustan Rome, after Mura Sommella), in part over buildings of the 2nd century BCE
     damaged in the fire of 83. Three of their rooms survive, with floors of mosaic and
     cocciopesto of the late 2nd century BCE (Musei Capitolini). What those buildings
-    were is not known, so the houses on the slope until 84 are generated. What it was
+    were is not known, so the houses on the slope until 84 are generated, and so are
+    their ruins in the first year of the works.
+    How it was built is read from the marks Delbrück found on it: walls laid about 0.60 m
+    at a time, the concrete with the courses of its stone, or behind boards where it has
+    none, and vaults cast over timber centring. No source says what stood in any one year
+    of the works: they are drawn going up evenly over the thirteen years, from the
+    south-west, the side the road up the Capitol comes in on. What it was
     is disputed: a record office, the substructure of a temple (Tucci 2005; Coarelli
     2010), or the Atrium Libertatis (Purcell).
 
