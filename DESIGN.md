@@ -1066,6 +1066,9 @@ What is known and what is generated are kept apart in the data too:
       often with jars set in it and little steps for cups at one end (Mau 1902). Each
       opening is seen into (`shopPaint`): a plastered room with a doorway to one behind,
       and in some of them shelves and standing jars. What a shop holds is illustrative.
+      Only a front on a street, a square or a public building has them: a wing, a range
+      behind a court, the upper steps of a building on a slope and a row under the city
+      wall have windows alone.
     - **Stairs** to the floors above have street doors of their own between the shops
       (Livy 39.14).
     - **Upper floors** stand out over the street on one block of flats in seven, as at

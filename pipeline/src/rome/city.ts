@@ -62,6 +62,8 @@ export interface CityInput {
   pieces: Pt[][]
   /** Footprints of the monuments standing from before the window, which nothing crosses. */
   monuments: Pt[][]
+  /** Of those, the ones no shop looks on: the city wall, the aqueducts. */
+  blank?: Pt[][]
   /** The ground's height and slope, and whether a point is in the river. */
   at: (x: number, y: number) => number
   slopeAt: (x: number, y: number) => number
@@ -130,9 +132,13 @@ export interface Lot {
   tone: number
   /** The whole house this is a part of: it stands and goes with it, on one level. */
   whole?: Pt[]
+  /** A part of a building that fronts its yard or court and not a street: no shops. */
+  inner?: boolean
 }
 
 const CELL = 2
+/** How far before a building's front its street may lie, metres. */
+const FRONT_REACH_M = 9
 /** Too steep to build on: rise over run. */
 const MAX_SLOPE = 0.45
 /** Clearance round the monuments, cells. */
@@ -667,8 +673,8 @@ export function layCity(c: CityInput) {
     const shaped = (run: StripLot[], h: number, kind: number, tone: number) => {
       const out: Lot[] = []
       const n = run.length
-      const add = (pts: [Pt, Pt, Pt, Pt], hh: number, roof: number) =>
-        out.push({ pts, h: hh, kind, roof, tone })
+      const add = (pts: [Pt, Pt, Pt, Pt], hh: number, roof: number, inner = false) =>
+        out.push({ pts, h: hh, kind, roof, tone, inner })
       const end = (i: number) =>
         hipped(run[i].sides[0] && i === 0, run[i].sides[1] && i === n - 1)
       const deepest = Math.max(...run.map((e) => depthOf(e.quad)))
@@ -707,7 +713,7 @@ export function layCity(c: CityInput) {
         const joined = wh === hh && relief(e.quad) < 0.8
         for (const side of [0, 1])
           if (wings[side])
-            add(wingAt(at, w, range, d, side, wide / w, joined), wh, ROOF.across)
+            add(wingAt(at, w, range, d, side, wide / w, joined), wh, ROOF.across, true)
         if (!wings[0] && !wings[1] && rand() < LEAN_TO) {
           const to = Math.min(d, range + pick(LEAN_TO_M))
           const low = Math.max(
@@ -771,8 +777,8 @@ export function layCity(c: CityInput) {
             : run.length === 1 && !e.corner
               ? loneRoof(e.quad)
               : hipped(e.sides[0] && i === 0, e.sides[1] && i === run.length - 1)
-          const flats = (pts: [Pt, Pt, Pt, Pt], hh = h, r = roof) =>
-            lots.push({ pts, h: hh, kind: LOT_KIND.flats, roof: r, tone })
+          const flats = (pts: [Pt, Pt, Pt, Pt], hh = h, r = roof, inner = false) =>
+            lots.push({ pts, h: hh, kind: LOT_KIND.flats, roof: r, tone, inner })
           if (yard) return flats(truncate(e.quad, 14))
           const d = depthOf(e.quad)
           if (courtyard) {
@@ -789,12 +795,14 @@ export function layCity(c: CityInput) {
                 kind: LOT_KIND.flats,
                 roof: ROOF.across,
                 tone,
+                inner: true,
               })
             }
             flats(
               behind(e.quad, range + court),
               Math.max(GROUND_FLOOR, h - FLOOR),
               ROOF.along,
+              true,
             )
             return
           }
@@ -972,6 +980,28 @@ export function layCity(c: CityInput) {
   )
   lots.length = 0
   lots.push(...steppedLots)
+
+  // A block's edge may lie along the wall, a cliff or the open country and not a street:
+  // the buildings there front nothing, and have no shops.
+  const looksOn = new Uint8Array(N)
+  for (const r of c.monuments) fillRing(r, x0, y0, nx, ny, (k) => (looksOn[k] = 1))
+  for (const r of c.blank ?? []) fillRing(r, x0, y0, nx, ny, (k) => (looksOn[k] = 0))
+  for (let k = 0; k < N; k++) if (st[k] === 2 || square[k]) looksOn[k] = 1
+  const frontsStreet = ([a, b]: Pt[]) => {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+    const n: Pt = [(b[1] - a[1]) / L, -(b[0] - a[0]) / L]
+    for (const t of [0.2, 0.5, 0.8])
+      for (let d = 1; d <= FRONT_REACH_M; d += CELL / 2) {
+        const k = cellOf([
+          a[0] + (b[0] - a[0]) * t + n[0] * d,
+          a[1] + (b[1] - a[1]) * t + n[1] * d,
+        ])
+        if (k >= 0 && looksOn[k]) return true
+      }
+    return false
+  }
+  for (const l of lots)
+    if (l.kind === LOT_KIND.flats && !l.inner && !frontsStreet(l.pts)) l.inner = true
 
   // The slopes too steep to build on are left to scrub and trees.
   const taken = new Set<number>()
@@ -1540,8 +1570,8 @@ function greatHouse(quad: [Pt, Pt, Pt, Pt], rand: () => number) {
 /**
  * A building cut into steps up or down its slope (`STEP_M`): at most three, each
  * with the storeys the fall of the ground gives or takes, in whole storeys. A step
- * behind the first has its front on its back edge, so the shops the renderer paints
- * on a lot's front face its yard, not the roof below.
+ * behind the first has its front on its back edge, over its yard and not the roof
+ * below, and so no shops (`inner`).
  */
 function stepped(l: Lot, at: (x: number, y: number) => number): Lot[] {
   const [f0, f1, b1, b0] = l.pts
@@ -1574,7 +1604,7 @@ function stepped(l: Lot, at: (x: number, y: number) => number): Lot[] {
       ),
     )
     const pts: [Pt, Pt, Pt, Pt] = j === 0 ? band : [band[2], band[3], band[0], band[1]]
-    out.push({ ...l, pts, h: GROUND_FLOOR + n * FLOOR + noise })
+    out.push({ ...l, pts, h: GROUND_FLOOR + n * FLOOR + noise, inner: l.inner || j > 0 })
   }
   return out
 }

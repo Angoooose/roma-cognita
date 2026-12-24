@@ -271,8 +271,12 @@ const TABULARIUM_SLOPE = {
     { v: [10.5, 2.5], u: [-34, 33], floors: [2, 3] },
     { v: [0.5, -8], u: [-34, 3], floors: [1, 2] },
   ],
-  /** A house's frontage, and the stair up the slope left after every second or third. */
-  width: [7.5, 12],
+  /**
+   * A house's frontage, and the stair up the slope left after every second or third.
+   * They look on a slope and not a street, so they are houses with a door and no shops:
+   * under the 12 m from which a house's front has them (ModelLayer `wallPaint`).
+   */
+  width: [7.5, 11.5],
   stair: 2.2,
 } as const
 /**
@@ -2272,7 +2276,9 @@ export function bakeModel(m: ModelInput) {
   // house: 20 m out, a little wider than the gate.
   for (const mo of monuments) {
     const d = mo.design
-    const gate = (d?.d as Record<string, unknown> | undefined)?.gate as number | undefined
+    const opening = (d?.d as Record<string, unknown> | undefined)?.gate as
+      number | { w: number } | undefined
+    const gate = typeof opening === 'object' ? opening.w : opening
     if (!d || !gate || !d.bearing) continue
     const sides = ((d.d as Record<string, unknown>).sides as boolean[] | undefined) ?? [
       true,
@@ -2457,6 +2463,7 @@ export function bakeModel(m: ModelInput) {
     forum: forumCore,
     squares: open,
     monuments: [...early.map((mo) => mo.rings[0]), ...aqueductBands, ...wallBands],
+    blank: [...aqueductBands, ...wallBands],
     at,
     slopeAt,
     wet: (x, y) => sample(m.water, x, y, -1) < 6,
@@ -2476,7 +2483,17 @@ export function bakeModel(m: ModelInput) {
   // the ground kept open there does not reshuffle the streets across the city.
   for (const l of city.lots)
     if (!(l.whole ?? l.pts).some((q) => isOpen(q)))
-      lot(l.pts, l.h, l.kind, l.roof, l.tone, undefined, undefined, l.whole)
+      lot(
+        l.pts,
+        l.h,
+        frontKind(l),
+        l.roof,
+        l.tone,
+        // It grew up with the rest of its building.
+        l.inner ? since(l.pts, l.kind) : undefined,
+        undefined,
+        l.whole,
+      )
   // The slope under the Tabularium: its houses until the fire, and no street across it.
   const slopeSite = monuments.find((mo) => mo.id === TABULARIUM_SLOPE.site)
   if (slopeSite?.design) {
@@ -2497,12 +2514,12 @@ export function bakeModel(m: ModelInput) {
           const drawn = between(TABULARIUM_SLOPE.width)
           // What is left over, too narrow for a house, goes to the last one.
           const last = room - drawn < TABULARIUM_SLOPE.width[0]
-          const w = last ? Math.min(room, TABULARIUM_SLOPE.width[1] + 2) : drawn
+          const w = last ? Math.min(room, TABULARIUM_SLOPE.width[1]) : drawn
           const back = v[1] + draw() * 1.2
           lot(
             [on(left, v[0]), on(left - w, v[0]), on(left - w, back), on(left, back)],
             storeys(draw() < 0.5 ? floors[0] : floors[1]) + draw() * 0.4,
-            LOT_KIND.flats,
+            LOT_KIND.house,
             ROOF.along,
             draw(),
             TABULARIUM_SLOPE.from,
@@ -2636,6 +2653,7 @@ export function bakeModel(m: ModelInput) {
       forum: [from],
       squares: [],
       monuments: [...early.map((mo) => mo.rings[0]), ...aqueductBands, ...wallBands],
+      blank: [...aqueductBands, ...wallBands],
       at,
       slopeAt,
       wet: (x, y) => sample(m.water, x, y, -1) < 6,
@@ -2667,7 +2685,8 @@ export function bakeModel(m: ModelInput) {
         Math.min(0.999, (away(c) / reach) * 0.85 + roll * 0.15),
       )
       if (year === null) continue
-      for (const l of parts) put(l.pts, l.h, l.kind, l.roof, year, tone, q.to, l.whole)
+      for (const l of parts)
+        put(l.pts, l.h, frontKind(l), l.roof, year, tone, q.to, l.whole)
       stand++
     }
     console.log(`model: ${q.id}, ${stand} buildings along ${laid.locals.length} lanes`)
@@ -4002,6 +4021,14 @@ class FootprintGrid {
           if (inRing(p, ring) || distToRing(p, ring) < r) return true
     return false
   }
+}
+
+/**
+ * The kind a lot of the generated city is drawn as. The renderer opens shops on the
+ * front of flats: a part that fronts its yard or court is a back building, with none.
+ */
+function frontKind(l: { kind: number; inner?: boolean }) {
+  return l.inner && l.kind === LOT_KIND.flats ? LOT_KIND.back : l.kind
 }
 
 /** The stretches of a line that lie outside a ring, resampled every metre. */
