@@ -464,16 +464,28 @@ from vector lines.
   - row 1: polity, power, evidence, and a sea flag;
   - row 2: border ink, and a client flag.
 
-  A third table holds, per atom, how far it has faded from `from` to `to`.
+  A third table holds, per atom, how far it has faded from `from` to `to`, and how
+  far its claim has thinned for the legend (§8.3).
   `setYear` rewrites only the atoms whose holder changes, and each fades on its
   own clock, so dragging the timeline never restarts a fade already under way.
   A land name that comes or goes fades with it. It never rebuilds a tile.
 
 - **Colour by power.** A polity takes the colour of the
   power it answers to, found by following `province-of`, `client-of` and
-  similar links up to the top. Provinces are small, stable shifts of that
-  colour. Client kingdoms are the colour washed towards parchment. Uncertain
-  claims draw fainter. Colours are style, in `politics/palette.ts`, not data.
+  similar links up to the top. A power's own ground and its provinces are one
+  colour, told apart by borders and names: a shade between them would mean
+  nothing. Client kingdoms are the colour washed towards parchment, each with a
+  small, stable shift. Other powers are blues, violets and teal, never a colour
+  the ground has. Colours are style, in `politics/palette.ts`, not data.
+- **One sign for each thing.** Hue says who holds the ground, paleness that a
+  client does, and a soft edge that the frontier is rough.
+- **Doubt is asked for, not drawn.** An uncertain claim is as solid as any other.
+  Every sign for it on the map itself fails: stripes read as occupied or disputed
+  land, dots and question marks are the first thing seen, a texture fine enough to
+  sit quietly is not noticed, and a fainter colour is only a browner one, because
+  the ground shows through every fill. So the legend shows the uncertain claims
+  alone, at any zoom (§8.3), and a click on a place says how sure its record is.
+  In the panels, on paper, uncertain is fainter.
 - **Borders are drawn in the terrain shader from the field**, not as vector
   segments. The shader:
   - takes labels from the nearest texel, never interpolated;
@@ -497,7 +509,8 @@ from vector lines.
   - There is no dashed line: a dash needs an along-line coordinate the field
     does not have.
 - **Zoom tiers (§7.6).**
-  - The fill runs from 82% at the overview to 10% close in.
+  - The fill runs from 82% at the overview to 10% close in. It holds through the
+    regional scale, where a fill half gone could not be told from its neighbours.
   - The glow stays at 70%, sized in pixels and capped at 15 km. The contrast
     between a strong edge band and a lighter interior is what makes a border
     read.
@@ -1765,18 +1778,18 @@ copy. What we take from it:
 
 ### 8.1 Palette
 
-| Token          | Hex                                                  | Use                                                                  |
-| -------------- | ---------------------------------------------------- | -------------------------------------------------------------------- |
-| `sea-deep`     | `#1E3150`                                            | open sea                                                             |
-| `sea-shallow`  | `#3E8C98`                                            | shallows band                                                        |
-| `parchment`    | `#D8D2C4`                                            | what client kingdoms' colour is washed towards                       |
-| `paper`        | `#D9CFB8`                                            | the sheet beyond the known world, browning towards `#CDBE9E` far out |
-| `ground-arid`  | `#D6A774`                                            | desert, steppe                                                       |
-| `ground-green` | `#7C8848`                                            | fertile lowland                                                      |
-| `rock`         | `#8C8378`                                            | high and steep ground                                                |
-| `ink`          | `#2A241E`                                            | type, borders, roads                                                 |
-| `ink-sea`      | `#B48C48`                                            | sea names                                                            |
-| political      | 12–16 muted pastels, lightness 60–75%, chroma capped | assigned per polity, stable across years                             |
+| Token          | Hex                                               | Use                                                                  |
+| -------------- | ------------------------------------------------- | -------------------------------------------------------------------- |
+| `sea-deep`     | `#1E3150`                                         | open sea                                                             |
+| `sea-shallow`  | `#3E8C98`                                         | shallows band                                                        |
+| `parchment`    | `#D8D2C4`                                         | what client kingdoms' colour is washed towards                       |
+| `paper`        | `#D9CFB8`                                         | the sheet beyond the known world, browning towards `#CDBE9E` far out |
+| `ground-arid`  | `#D6A774`                                         | desert, steppe                                                       |
+| `ground-green` | `#7C8848`                                         | fertile lowland                                                      |
+| `rock`         | `#8C8378`                                         | high and steep ground                                                |
+| `ink`          | `#2A241E`                                         | type, borders, roads                                                 |
+| `ink-sea`      | `#B48C48`                                         | sea names                                                            |
+| political      | Rome `#AE4A42`; others muted blue, violet or teal | assigned per power, stable across years                              |
 
 ### 8.2 Type
 
@@ -1825,12 +1838,22 @@ copy. What we take from it:
   - The timeline is a slim strip in the bottom-right corner, 40 px in both
     states, that never moves: it always shows the year and opens its ruler
     beside it. Only its toggle opens or closes it.
-  - The legend is a row of the title block, under the index. Its key opens
-    beside the title block, over the map, set in short columns (Rome's colours, the kinds of doubt and the events' points, the map's marks) so it
-    is no taller than the block: it never moves and never covers the person
-    panel. It is not a dialog: the map and timeline stay live while it is
-    open, and only its row closes it. It starts closed, and the reader's
-    choice is remembered.
+  - The legend is a row of the title block, under the index. Its key opens beside
+    the title block, over the map, about half its height: it never moves and never
+    covers the person panel. It has short columns, without headings and of three
+    rows at most: who holds the ground, how well that is known, the marks, and, in
+    a year with events, how surely their points are placed. It lists only what the map shows: a kind of doubt in a year that has
+    some, a mark at a zoom that draws it, and a town only where there is room, as
+    a named dot explains itself. Pointing at a row of the first two columns also
+    shows that ground alone: it keeps its colour, held up at zooms where fills
+    fade, and every other claim thins to a trace. The land itself is left as it
+    is. Repainting it to set off a small part fails either way: pale, it reads as
+    the part picked out; dark, it is no longer this map. No claim recorded is only
+    a key, as that land has no colour to show. A click keeps it so. "Show
+    uncertain claims" is a row only for that, as the map has no sign for doubt
+    (§7.3): it has an eye, not a swatch. The legend is not a dialog: the map and
+    timeline stay live while it is open, and only its row closes it. It starts
+    closed, and the reader's choice is remembered.
   - Events have the top-right corner: a bar that gives the year's count and opens to
     its list, and from there to one event. The list is in order of time under the wars
     its events were fought in, each with its years as a run of segments, and then what

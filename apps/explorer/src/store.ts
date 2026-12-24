@@ -1,6 +1,7 @@
 import type {
   MapEntry,
   MapRef,
+  MarksShown,
   PlaceHit,
   PoliticalHit,
   RomeMap,
@@ -30,6 +31,8 @@ interface ExplorerState {
   modelShown: boolean
   /** Whether the zoom in on Rome is held until the city is ready (RomeMap `onHold`). */
   approaching: boolean
+  /** Which marks this zoom draws, for the legend. */
+  marks: MarksShown
   /** What the inspector shows, and what it was opened on. */
   inspected: Inspected | null
   selection: Selection | null
@@ -57,6 +60,7 @@ export const useExplorer = create<ExplorerState>()((set, get) => ({
   year: 0,
   modelShown: false,
   approaching: false,
+  marks: { seats: false, roads: false },
   inspected: null,
   selection: null,
 
@@ -70,8 +74,10 @@ export const useExplorer = create<ExplorerState>()((set, get) => ({
       selection: null,
     })
     if (!map) return
+    set({ marks: map.marks })
     map.onModel = (modelShown) => set({ modelShown })
     map.onHold = (approaching) => set({ approaching })
+    map.onMarks = (marks) => set({ marks })
   },
 
   goToYear(year) {

@@ -129,7 +129,7 @@ const TIER_MPP = [Infinity, 3000, 1500, 800, 400, 1.5]
 /** Inside a city's plan, closer than this, the city's own mark gives way to it. */
 const PLAN_NAMES_MPP = 6
 /** Seats name their kingdom from the regional view in; further out the colours do. */
-const SEAT_MPP = 1700
+export const SEAT_MPP = 1700
 /** How much nearer the eye another building is, metres, to hide the one behind it. */
 const HIDDEN_M = 3
 /** Name size, em in CSS px, by prominence. EB Garamond's x-height is small. */

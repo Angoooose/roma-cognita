@@ -347,13 +347,11 @@ function PlaceChart({ hit }: { hit: PlaceHit }) {
     : fills.client
 
   const statusFill = (v: string) =>
-    v === 'caput mundi'
+    v === 'caput mundi' || v === 'provincial seat'
       ? fills.rome
-      : v === 'provincial seat'
-        ? fills.province
-        : v === 'royal seat'
-          ? seatFill
-          : INK
+      : v === 'royal seat'
+        ? seatFill
+        : INK
   const conditionFill = (v: string) =>
     v === 'under construction' ? HATCH : v === 'being finished' ? FINISHING : INK
   const hatched = (fill: string) => fill === HATCH || fill === FINISHING
@@ -561,7 +559,7 @@ function TerritoryChart({ hit }: { hit: PoliticalHit }) {
   if (!span) return null
   const a = axis(span[0], span[1])
   const fillOf = (relation: string) =>
-    relation === 'province' ? fills.province : relation === 'client' ? fills.client : INK
+    relation === 'province' ? fills.rome : relation === 'client' ? fills.client : INK
   const terms = people
     .fasti(hit.polity!.id, heldYears(claims, span))
     .filter((l) => l.kind === 'term')
@@ -600,7 +598,7 @@ function TerritoryChart({ hit }: { hit: PoliticalHit }) {
         <TermBar
           key={i}
           term={t}
-          fill={fills.province}
+          fill={fills.rome}
           left={a.at(t.from)}
           width={a.width(t.from, t.to)}
           top={stacked ? (track[i] ? '70%' : '30%') : '50%'}
@@ -608,7 +606,7 @@ function TerritoryChart({ hit }: { hit: PoliticalHit }) {
       )),
     },
   ]
-  return <LaneChart axis={a} lanes={lanes} fill={fills.province} />
+  return <LaneChart axis={a} lanes={lanes} fill={fills.rome} />
 }
 
 /** A governor's term in its lane, with a hover card as the person's commands have; a click opens him. */
@@ -682,7 +680,7 @@ function InCommand({ polity, year }: { polity: string; year: number }) {
           command.map((s) => (
             <div key={s.person.id}>
               <IndexRow
-                mark={<Swatch fill={fills.province} uncertain={s.uncertain} />}
+                mark={<Swatch fill={fills.rome} uncertain={s.uncertain} />}
                 from={s.tenure[0]}
                 to={s.tenure[1]}
                 now={said}
@@ -749,7 +747,7 @@ function AllGovernors({ hit }: { hit: PoliticalHit }) {
           l.kind === 'term' ? (
             <IndexRow
               key={i}
-              mark={<Swatch fill={fills.province} uncertain={l.uncertain} />}
+              mark={<Swatch fill={fills.rome} uncertain={l.uncertain} />}
               from={l.from}
               to={l.to}
               now={said}
@@ -784,11 +782,7 @@ function Held({ hit }: { hit: PoliticalHit }) {
   const ownYears = c.from.text === p.from.text && c.to.text === p.to.text
   const fills = useRomeFills()
   const fill =
-    c.relation === 'province'
-      ? fills.province
-      : c.relation === 'client'
-        ? fills.client
-        : INK
+    c.relation === 'province' ? fills.rome : c.relation === 'client' ? fills.client : INK
   return (
     <div className="space-y-3">
       <div className="space-y-1">

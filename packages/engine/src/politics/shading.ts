@@ -63,8 +63,10 @@ type F = THREE.Node<'float'>
 /** No border's line, nor the focus' outline, reaches this far from its boundary. */
 const WIDEST_LINE_PX = 4
 
-/** For use inside a `Fn`, where what it looks up is kept in variables. */
+/** How much of its colour a claim keeps while the legend shows other ground (`showKind`). */
+const THINNED = 0.16
 
+/** For use inside a `Fn`, where what it looks up is kept in variables. */
 export function politicalShading(
   tex: THREE.TextureNode,
   n: number,
@@ -150,6 +152,8 @@ export function politicalShading(
   const ink = vec4(0).toVar()
   const kinds = vec3(0).toVar()
   const focused = vec2(0).toVar()
+  const thin = float(0).toVar()
+  const thinning = politicsUniforms.thinning.greaterThan(0)
   // The year shown, and only while some atom is fading the state it is leaving: at rest
   // the old year's lookups would be multiplied by nothing. Each atom fades on its own
   // clock (PoliticalLayer.show); an area takes its own atom's, and a boundary the less
@@ -173,6 +177,9 @@ export function politicalShading(
       kinds.assign(mix(was.kinds, now.kinds, edge))
       focused.assign(mix(was.focused, now.focused, vec2(kLo, kHi)))
     })
+    If(thinning, () => {
+      thin.assign(mix(row(faded, lo, 0).y, row(faded, hi, 0).y, side))
+    })
   }).Else(() => {
     const own = select(d.greaterThan(0), hi, lo).toVar()
     fill.assign(row(to, own, 0))
@@ -181,6 +188,9 @@ export function politicalShading(
       const k = row(faded, own, 0).x
       fill.assign(mix(row(from, own, 0), fill, k))
       focused.assign(mix(vec2(isFocus(row(from, own, 1))), focused, k))
+    })
+    If(thinning, () => {
+      thin.assign(row(faded, own, 0).y)
     })
   })
   const power = kinds.x
@@ -194,6 +204,9 @@ export function politicalShading(
   const focusAmount = politicsUniforms.focusAmount.mul(on)
   const focusInside = mix(inLo, inHi, side).mul(focusAmount)
   const focusEdge = abs(inLo.sub(inHi)).mul(focusAmount)
+  // A claim the legend is not showing thins out, with its glow: the land under it is left as
+  // it is, so what is shown is the only strong colour on the map.
+  const kept = mix(float(1), THINNED, thin)
 
   const zone = float(1).sub(smoothstep(float(0), zoneKm, abs(d)))
 
@@ -207,8 +220,8 @@ export function politicalShading(
     .sub(smoothstep(0, 4, dPx))
     .mul(0.22)
   const provinceLine = float(1)
-    .sub(smoothstep(0.15, 1.0, dPx))
-    .mul(0.45)
+    .sub(smoothstep(0.35, 1.35, dPx))
+    .mul(0.72)
   const lineAlpha = max(
     mix(powerLine, schematicLine, schematic).mul(power),
     provinceLine.mul(province),
@@ -224,6 +237,7 @@ export function politicalShading(
     .mul(float(1).sub(schematic))
     .mul(fill.w)
     .mul(politicsUniforms.glow)
+    .mul(kept)
     .mul(on)
 
   // The focus: a bright line, hard even on a schematic frontier (the outline marks the
@@ -240,7 +254,7 @@ export function politicalShading(
 
   return {
     fill: fill.xyz,
-    fillAlpha: fill.w.mul(politicsUniforms.fill).mul(feather).mul(on),
+    fillAlpha: fill.w.mul(politicsUniforms.fill).mul(feather).mul(kept).mul(on),
     glow,
     glowAlpha: max(glowAlpha, focusGlowAlpha),
     line: ink.xyz,

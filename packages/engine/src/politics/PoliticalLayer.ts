@@ -47,7 +47,10 @@ export const politicsTables = {
   /** Each table's rows of it, and the first of them. */
   from: { data: rows(0, ROWS), row: 0 },
   to: { data: rows(ROWS, ROWS), row: ROWS },
-  /** One row: per label, how far `from` has faded into `to` (x), eased, 0 to 1. */
+  /**
+   * One row, eased, 0 to 1: per label, how far `from` has faded into `to` (x), and how
+   * far its claim has thinned (y, `showKind`).
+   */
   mix: { data: rows(2 * ROWS, 1), row: 2 * ROWS },
 }
 
@@ -57,6 +60,8 @@ export const FADE_MS = 350
 export const politicsUniforms = {
   /** 1 while any atom is fading, so at rest the shader skips the `from` lookups. */
   fading: uniform(0),
+  /** 1 while any claim is thinned or turning, so otherwise the shader skips the lookup. */
+  thinning: uniform(0),
   /** How strongly fills cover the ground; set from the zoom (§7.6). */
   fill: uniform(0.6),
   /** Border glow strength; rises as fills fade out close in. */
@@ -162,15 +167,16 @@ export interface CitedSource {
   supports?: string[]
 }
 
-/** An uncertain claim's fill strength: the map says less where the sources do. */
-export const UNCERTAIN_ALPHA = 0.72
+/** What the legend can show alone: whose ground it is, or how well that is known. */
+export type ClaimKind = 'rome' | 'client' | 'other' | 'uncertain' | 'schematic'
+/** How long a claim takes to thin or come back, ms. */
+const THIN_MS = 260
 
-/** A power in the legend: its own colour, and a sample of its provinces' and clients'. */
+/** A power in the legend: its colour, and a sample of its clients'. */
 export interface LegendPower {
   id: string
   name: string
   fill: string
-  province?: string
   client?: string
   /** How many atoms it holds, for ordering. */
   atoms: number
@@ -178,7 +184,7 @@ export interface LegendPower {
 
 export interface PoliticsLegend {
   powers: LegendPower[]
-  /** Some claim is uncertain: drawn fainter. */
+  /** Some claim is uncertain: drawn as any other, and shown alone by the legend. */
   uncertain: boolean
   /** Some held frontier is schematic: a soft margin, no line. */
   schematic: boolean
@@ -186,6 +192,7 @@ export interface PoliticsLegend {
   unclaimed: boolean
 }
 
+const ease = (t: number) => t * t * (3 - 2 * t)
 const covers = (r: { from: End; to: End }, year: number) =>
   r.from.year <= year && year <= r.to.year
 const EVIDENCE = { surveyed: 0, derived: 1, schematic: 2 } as const
@@ -206,6 +213,14 @@ export class PoliticalLayer {
   private progress = new Float32Array(TABLE_WIDTH).fill(1)
   private last = 0
   private focusFade: { start: number; ms: number; from: number; to: number } | null = null
+  /** The one kind of ground in its colours, if the legend asks for one. */
+  private kind: ClaimKind | null = null
+  /** Per label: linear progress towards thinned, and where it is going, 0 or 1. */
+  private thin = new Float32Array(TABLE_WIDTH)
+  private thinTo = new Uint8Array(TABLE_WIDTH)
+  /** Linear progress of holding the fills up while one kind is shown. */
+  private held = 0
+  private lastThin: number | null = null
   /** The focused polity, if any. */
   focused: string | null = null
   private index: {
@@ -300,20 +315,81 @@ export class PoliticalLayer {
       p[label] = 0
     }
     this.last = performance.now()
+    this.aimThin(year)
     this.writeMix()
   }
 
-  /** Eases each label's progress into the mix table; true while any is below 1. */
+  /**
+   * Shows one kind of ground alone: it keeps its colours, and every other claim thins to a
+   * trace over the land, which is left as it is. Null shows everything. It holds across year
+   * changes.
+   */
+  showKind(kind: ClaimKind | null) {
+    if (kind === this.kind) return
+    this.kind = kind
+    if (this.data) this.aimThin(this.year)
+  }
+
+  /** How far the fills are to be held up at zooms where they fade, 0 to 1. */
+  get holdFills() {
+    return ease(this.held)
+  }
+
+  /** Sets which claims are to be thin in `year`. */
+  private aimThin(year: number) {
+    this.data!.atoms.forEach((atom, k) => {
+      const claim = this.kind && this.holding(atom.id, year)
+      this.thinTo[k + 1] = claim && !this.isKind(this.kind!, atom, claim, year) ? 1 : 0
+    })
+  }
+
+  private isKind(kind: ClaimKind, atom: AtomRecord, claim: ClaimRecord, year: number) {
+    if (kind === 'uncertain') return claim.confidence === 'uncertain'
+    if (kind === 'schematic') return atom.evidence === 'schematic'
+    const { power, client } = this.resolve(claim.polity, year)
+    if (kind === 'other') return power !== 'rome'
+    return (
+      power === 'rome' && (client || claim.relation === 'client') === (kind === 'client')
+    )
+  }
+
+  /** Carries the thinning on; true while any is under way. */
+  private tickThin(now: number) {
+    const step = this.lastThin === null ? 0 : (now - this.lastThin) / THIN_MS
+    const toward = (v: number, to: number) =>
+      v < to ? Math.min(to, v + step) : Math.max(to, v - step)
+    const heldTo = this.kind ? 1 : 0
+    let moving = this.held !== heldTo
+    this.held = toward(this.held, heldTo)
+    let turned = false
+    for (let label = 0; label < TABLE_WIDTH; label++) {
+      if (this.thin[label] === this.thinTo[label]) continue
+      this.thin[label] = toward(this.thin[label], this.thinTo[label])
+      turned = true
+    }
+    moving ||= turned
+    // At rest the clock stops, so the next change starts from its own first frame.
+    this.lastThin = moving ? now : null
+    if (turned) this.writeMix()
+    return moving
+  }
+
+  /** Eases each label's progress into the mix table; true while any is changing hands. */
   private writeMix() {
     const buf = politicsTables.mix.data
     let any = false
+    let thinning = false
     for (let label = 0; label < TABLE_WIDTH; label++) {
       const t = this.progress[label]
       if (t < 1) any = true
-      buf[label * 4] = toHalf(t * t * (3 - 2 * t))
+      const thin = this.thin[label]
+      if (thin > 0) thinning = true
+      buf[label * 4] = toHalf(ease(t))
+      buf[label * 4 + 1] = toHalf(ease(thin))
     }
     politicsTables.texture.needsUpdate = true
     politicsUniforms.fading.value = any ? 1 : 0
+    politicsUniforms.thinning.value = thinning ? 1 : 0
     return any
   }
 
@@ -338,9 +414,9 @@ export class PoliticalLayer {
     }
   }
 
-  /** Advances a cross-fade or a focus fade; true while one is running. */
+  /** Advances a cross-fade, the thinning or a focus fade; true while one is running. */
   tick(now: number) {
-    let running = false
+    let running = this.tickThin(now)
     if (politicsUniforms.fading.value) {
       const step = (now - this.last) / FADE_MS
       this.last = now
@@ -394,13 +470,13 @@ export class PoliticalLayer {
   colourOf(polity: string, year: number): THREE.Color {
     if (!this.data) return new THREE.Color('#2A241E')
     const { power, client } = this.resolve(polity, year)
-    return polityStyle(polity, power, { client, core: polity === power }).fill
+    return polityStyle(polity, power, { client }).fill
   }
 
   /**
    * What a legend keys for `year`, in the colours the map draws (sRGB hex): every
-   * power holding ground, largest first, with a sample of its provinces' and clients'
-   * shades; and which of the drawn kinds of doubt occur that year.
+   * power holding ground, largest first, with a sample of its clients' shades; and
+   * which of the drawn kinds of doubt occur that year.
    */
   legend(year: number): PoliticsLegend | null {
     const d = this.data
@@ -422,18 +498,14 @@ export class PoliticalLayer {
       let entry = powers.get(power)
       if (!entry) {
         const name = this.named(this.polityById.get(power), year)?.name ?? power
-        const fill = hex(polityStyle(power, power, { client: false, core: true }).fill)
+        const fill = hex(polityStyle(power, power, { client: false }).fill)
         entry = { id: power, name, fill, atoms: 0 }
         powers.set(power, entry)
       }
       entry.atoms++
       // The same styling `write` gives the claim, so the samples are what is drawn.
-      const isClient = client || claim.relation === 'client'
-      const core = claim.polity === power || claim.relation === 'citizen-territory'
-      if (core) continue
-      const shade = hex(polityStyle(claim.polity, power, { client: isClient, core }).fill)
-      if (isClient) entry.client ??= shade
-      else entry.province ??= shade
+      if (client || claim.relation === 'client')
+        entry.client ??= hex(polityStyle(claim.polity, power, { client: true }).fill)
     }
     return {
       powers: [...powers.values()].sort((a, b) => b.atoms - a.atoms),
@@ -497,12 +569,8 @@ export class PoliticalLayer {
       }
       const { power, client } = this.resolve(claim.polity, year)
       const isClient = client || claim.relation === 'client'
-      const style = polityStyle(claim.polity, power, {
-        client: isClient,
-        core: claim.polity === power || claim.relation === 'citizen-territory',
-      })
-      const alpha = claim.confidence === 'uncertain' ? UNCERTAIN_ALPHA : 1
-      set(label, 0, [style.fill.r, style.fill.g, style.fill.b, alpha])
+      const style = polityStyle(claim.polity, power, { client: isClient })
+      set(label, 0, [style.fill.r, style.fill.g, style.fill.b, 1])
       set(label, 1, [
         this.polityIndex.get(claim.polity) ?? 0,
         this.polityIndex.get(power) ?? 0,

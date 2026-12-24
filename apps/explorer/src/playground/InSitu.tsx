@@ -191,12 +191,11 @@ const LEGEND_63_BCE: LegendData = {
         id: 'rome',
         name: 'Roma',
         fill: '#ae4a42',
-        province: '#b85556',
         client: '#c39790',
         atoms: 53,
       },
-      { id: 'parthia', name: 'Parthia', fill: '#5e8c84', client: '#a5b0a9', atoms: 2 },
-      ...['#a0734f', '#7a6a96', '#b98f4a', '#8e9a52', '#5a7398', '#9a6a7e'].map(
+      { id: 'parthia', name: 'Parthia', fill: '#4f8c93', atoms: 2 },
+      ...['#8fa3b5', '#75659a', '#a48cc4', '#8c5c8e', '#5a7398', '#4b568c'].map(
         (fill, k) => ({
           id: `other-${k}`,
           name: '',
@@ -210,6 +209,7 @@ const LEGEND_63_BCE: LegendData = {
     unclaimed: true,
   },
   seat: { fill: '#bb938a' },
+  marks: { seats: true, roads: true },
 }
 
 /** The explorer's timeline, driven locally over the data's window, 68–27 BCE. */

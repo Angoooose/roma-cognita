@@ -30,6 +30,9 @@ import {
  * - Certainty sets the strength: surveyed roads solid, conjectured lighter,
  *   hypothetical faint. Itiner-e surveys only a small share of its segments as certain.
  */
+/** The first roads show closer than this, metres per CSS pixel. */
+export const ROAD_MPP = 950
+
 export const roadUniforms = {
   /** The year shown, astronomical. */
   year: uniform(-62),
@@ -83,7 +86,7 @@ export function roadShading(
   // Zoom: roads belong to the regional view and closer, never the overview — main
   // roads from ~900 m/px, secondary from ~400.
   const cssM = pxM.mul(roadUniforms.pixelRatio)
-  const mainOn = float(1).sub(smoothstep(650, 950, cssM))
+  const mainOn = float(1).sub(smoothstep(650, ROAD_MPP, cssM))
   const secondaryOn = float(1).sub(smoothstep(280, 420, cssM))
   const zoom = mix(mainOn, secondaryOn, secondary)
 

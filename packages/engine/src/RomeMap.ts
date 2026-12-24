@@ -10,8 +10,15 @@ import {
   type PoliticalHit,
 } from './politics/PoliticalLayer.ts'
 import { LabelLayer, labelUniforms, setKnockouts } from './labels/LabelLayer.ts'
-import { type Box, PlaceLayer, placeUniforms, type PlaceHit } from './labels/PlaceLayer.ts'
-import { roadUniforms } from './roads/shading.ts'
+import {
+  type Box,
+  PlaceLayer,
+  placeUniforms,
+  SEAT_MPP,
+  type PlaceHit,
+} from './labels/PlaceLayer.ts'
+import { ROAD_MPP, roadUniforms } from './roads/shading.ts'
+import type { ClaimKind } from './politics/PoliticalLayer.ts'
 import { type Evidence, showEvidence, tickEvidence } from './rome/evidence.ts'
 import { PlanLayer, PLAN_MPP } from './rome/PlanLayer.ts'
 import { firstMet } from './rome/ceiling.ts'
@@ -40,6 +47,14 @@ const HOLD_SHOWN_MS = 150
 const MODEL_TOP_M = 140
 /** How finely what is drawn behind a name is looked for, metres (`met`). */
 const LABEL_STEP_M = 1.5
+/** How strongly fills cover the ground, at least, while the legend shows one kind. */
+const HELD_FILL = 0.72
+/** Which marks are drawn at this zoom, of those that are not drawn at every zoom. */
+export interface MarksShown {
+  /** Kingdoms drawn by their seat. */
+  seats: boolean
+  roads: boolean
+}
 
 export interface RomeMapOptions {
   camera: CameraState
@@ -83,6 +98,9 @@ export class RomeMap {
   onModel?: (shown: boolean) => void
   /** Called when the zoom in on Rome is held until the city is ready, and when it goes on. */
   onHold?: (held: boolean) => void
+  /** Called when the zoom brings in or drops a kind of mark, so the legend can key it. */
+  onMarks?: (marks: MarksShown) => void
+  marks: MarksShown = { seats: false, roads: false }
   private cameraListeners = new Set<() => void>()
   private modelShown = false
   /** Built in `create`, once the known-world texture it browns from has loaded. */
@@ -379,10 +397,23 @@ export class RomeMap {
     // gone, the border's glow carrying it instead.
     // The glow stays strong throughout; the contrast between it and a lighter interior
     // is what makes a border read as a border.
-    const tier = smoothstep(Math.log(120), Math.log(4000), Math.log(mpp))
-    politicsUniforms.fill.value = 0.1 + 0.72 * tier
-    politicsUniforms.glow.value = 0.7
+    // The fill holds through the regional scale, where a colour half gone to the ground
+    // cannot be told from its neighbours', and while the legend shows one kind of ground.
+    const tier = smoothstep(Math.log(100), Math.log(1400), Math.log(mpp))
     if (this.politics.tick(now)) this.dirty = true
+    const fill = 0.1 + 0.72 * tier
+    const hold = Math.max(0, HELD_FILL - fill) * this.politics.holdFills
+    politicsUniforms.fill.value = fill + hold
+    politicsUniforms.glow.value = 0.7
+    const marks: MarksShown = {
+      seats: mpp <= SEAT_MPP,
+      roads: mpp <= ROAD_MPP,
+    }
+    const was = this.marks
+    if (marks.seats !== was.seats || marks.roads !== was.roads) {
+      this.marks = marks
+      this.onMarks?.(marks)
+    }
     if (tickEvidence(now)) {
       this.places.restate()
       this.dirty = true
@@ -543,6 +574,15 @@ export class RomeMap {
    */
   setFocus(polity: string | null) {
     this.politics.setFocus(polity)
+    this.dirty = true
+  }
+
+  /**
+   * Shows one kind of ground alone, by who holds it or how well that is known, every other
+   * claim thinned to a trace; null shows everything in its colours.
+   */
+  showKind(kind: ClaimKind | null) {
+    this.politics.showKind(kind)
     this.dirty = true
   }
 

@@ -1,4 +1,9 @@
-export { RomeMap, type RomeMapOptions, type FrameStats } from './RomeMap.ts'
+export {
+  RomeMap,
+  type RomeMapOptions,
+  type FrameStats,
+  type MarksShown,
+} from './RomeMap.ts'
 export { MapCamera, type CameraState } from './camera/MapCamera.ts'
 export { PROJECTION, FRAME, projection } from '@roma-cognita/world'
 export {
@@ -8,7 +13,7 @@ export {
   type PolityRecord,
   type PoliticsLegend,
   type LegendPower,
-  UNCERTAIN_ALPHA,
+  type ClaimKind,
 } from './politics/PoliticalLayer.ts'
 export {
   type Box,

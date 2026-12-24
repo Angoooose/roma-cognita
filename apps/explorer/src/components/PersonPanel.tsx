@@ -219,7 +219,7 @@ const TRACK = 360 - 32 - 68
  * span, in no year a source fixes, is that span hatched.
  */
 function LifeChart({ career }: { career: Career }) {
-  const fill = useRomeFills().province
+  const fill = useRomeFills().rome
   const charted = career.lines.filter((l) => l.chart)
   const offices = charted.filter((l) => !l.sometime)
   const windows = charted.filter((l) => l.sometime)
@@ -574,7 +574,7 @@ function CareerWords({ line: l }: { line: CareerLine }) {
 }
 
 function Commands({ career }: { career: Career }) {
-  const fill = useRomeFills().province
+  const fill = useRomeFills().rome
   if (!career.commands.length) return null
   return (
     <Section title="Commands">

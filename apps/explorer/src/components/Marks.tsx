@@ -8,7 +8,7 @@ import { useExplorer } from '@/store.ts'
 /**
  * The parts the person and province panels are drawn with, taken from the rest of the
  * map's interface so the panels read as the same hand: the timeline's ruler and gold
- * index, the legend's swatches and its "fainter" for doubt, and search's index lines
+ * index, the legend's swatches, and search's index lines
  * with their dotted leaders.
  */
 
@@ -93,9 +93,9 @@ export function Q() {
 
 /**
  * How sure a record is, in one word that explains itself, as the legend's key does.
- * One language for doubt, for territories, places and people alike: certain and
- * probable are drawn in full; uncertain is drawn fainter, with the query mark after its
- * name. A dashed line is not doubt but absence: no claim recorded, no one attested.
+ * One language for doubt in the panels, for territories, places and people alike:
+ * certain and probable are drawn in full; uncertain is drawn fainter, with the query mark
+ * after its name. A dashed line is not doubt but absence: no claim recorded, no one attested.
  */
 export function Certainty({ level }: { level: string }) {
   const says: Record<string, string> = {
@@ -125,7 +125,10 @@ export function Index() {
 }
 
 export const INK = 'var(--foreground)'
-/** Uncertain is fainter, as the legend keys an uncertain claim. */
+/**
+ * Uncertain is fainter on a chart or in a list, where the panel's paper is behind it. The
+ * map draws it as any other claim, as a faint colour there would be lost in the ground's.
+ */
 export const opacity = (fill: string, uncertain?: boolean) =>
   fill === INK ? (uncertain ? 0.2 : 0.55) : uncertain ? 0.45 : 1
 
@@ -137,7 +140,7 @@ export const hatch = (fill: string) =>
   `repeating-linear-gradient(135deg, ${fill} 0 1.5px, transparent 1.5px 4px)`
 
 /**
- * A legend swatch (Legend.tsx). `open` fades it in, as the legend's schematic frontier;
+ * A swatch the shape of the legend's. `open` fades it in, as a rough frontier is;
  * `sometime` hatches it, for a window.
  */
 export function Swatch(props: {
@@ -161,7 +164,7 @@ export function Swatch(props: {
   )
 }
 
-/** The legend's "No claim recorded" swatch: an empty dashed box, for a year with no one in it. */
+/** The swatch for a year with no one in it: an empty dashed box. */
 export function EmptySwatch() {
   return (
     <span className="block h-3 w-5 rounded-[1px] border border-dashed border-foreground/40" />
@@ -178,7 +181,7 @@ export function Dot({ uncertain }: { uncertain?: boolean }) {
   )
 }
 
-/** Rome's fills as the legend shows them this year: a command is its ground's colour. */
+/** Rome's fills as the map draws them this year: a command is its ground's colour. */
 export function useRomeFills() {
   const map = useExplorer((s) => s.map)
   const year = useExplorer((s) => s.year)
@@ -186,7 +189,6 @@ export function useRomeFills() {
     const rome = map?.politics.legend(year)?.powers.find((p) => p.id === 'rome')
     return {
       rome: rome?.fill ?? '#ae4a42',
-      province: rome?.province ?? '#b85556',
       client: rome?.client ?? '#c39790',
     }
   }, [map, year])

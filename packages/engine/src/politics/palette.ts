@@ -2,10 +2,11 @@ import * as THREE from 'three/webgpu'
 
 /**
  * Political colour, by power (DESIGN.md §8.1): every polity takes the colour of the
- * power it answers to, so the Roman world reads as one thing at a glance. Polities of
- * one power are told apart by small, stable shifts of that colour; client kingdoms are
- * the power's colour washed towards parchment, so they read as Roman-aligned but not
- * Roman-governed.
+ * power it answers to, so the Roman world reads as one thing at a glance. A power's own
+ * ground and its provinces are exactly one colour: a shade between them would mean
+ * nothing, and borders and names tell them apart. Client kingdoms are that colour washed
+ * towards parchment, so they read as Roman-aligned but not Roman-governed, each with a
+ * small, stable shift of its own.
  *
  * Colours are a style decision, not data: they live here, not in data/. A polity's
  * shade is a hash of its id, so it never changes when another polity is added.
@@ -16,15 +17,19 @@ const POWERS: Record<string, string> = {
   rome: '#AE4A42',
 }
 
-/** Muted, mid-light hues for independent powers, chosen to sit apart from Rome's red. */
+/**
+ * Muted, mid-light hues for independent powers: blues, violets and teal, apart from
+ * Rome's red and from everything the ground is. An olive, ochre or brown power would
+ * pass for land no one claims.
+ */
 const FALLBACK = [
-  '#B98F4A',
-  '#5E8C84',
-  '#7A6A96',
-  '#8E9A52',
+  '#A48CC4',
+  '#4F8C93',
+  '#75659A',
+  '#8C5C8E',
   '#5A7398',
-  '#A0734F',
-  '#9A6A7E',
+  '#8FA3B5',
+  '#4B568C',
 ]
 
 const PARCHMENT = new THREE.Color('#D8D2C4')
@@ -48,24 +53,21 @@ export function powerColour(power: string): THREE.Color {
   )
 }
 
-/**
- * The style of `polity` when it answers to `power`. `client` washes the colour out;
- * the power's own core territory (Italia for Rome) is the undiluted colour.
- */
+/** The style of `polity` when it answers to `power`; `client` washes the colour out. */
 export function polityStyle(
   polity: string,
   power: string,
-  opts: { client: boolean; core: boolean },
+  opts: { client: boolean },
 ): PolityStyle {
   const base = powerColour(power)
   const fill = base.clone()
-  if (!opts.core) {
-    // Provinces: a small, stable step in hue and lightness from the power's colour.
+  if (opts.client) {
+    // A small, stable step in hue and lightness, to tell neighbouring clients apart.
     const a = hash(polity) * 2 - 1
     const b = hash(`${polity}/l`) * 2 - 1
     offsetHSL(fill, a * 0.018, -0.04, 0.035 + b * 0.045)
+    offsetHSL(fill.lerp(PARCHMENT, 0.38), 0, -0.02, 0)
   }
-  if (opts.client) offsetHSL(fill.lerp(PARCHMENT, 0.38), 0, -0.02, 0)
   const line = base.clone()
   const hsl = { h: 0, s: 0, l: 0 }
   line.getHSL(hsl, THREE.SRGBColorSpace)

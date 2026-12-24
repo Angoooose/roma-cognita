@@ -66,8 +66,9 @@ export function About({ years }: { years: string }) {
               <div className="space-y-3">
                 <p>
                   The map only shows what the sources support. A frontier the sources leave
-                  vague is shaded without a hard line, and uncertain claims are fainter.
-                  Where nobody knows how far a kingdom reached, only its capital is marked.
+                  vague is shaded without a hard line. The legend picks out the claims that
+                  are uncertain, and clicking a place says how sure its record is. Where
+                  nobody knows how far a kingdom reached, only its capital is marked.
                   Everything has dates, so a road only shows up once it was built.
                 </p>
                 <p>

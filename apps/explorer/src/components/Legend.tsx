@@ -1,10 +1,21 @@
 import {
+  type ClaimKind,
   type Evidence,
+  type MarksShown,
   MODEL_KEY,
   type PoliticsLegend,
-  UNCERTAIN_ALPHA,
 } from '@roma-cognita/engine'
-import { type ReactNode, useEffect, useId, useMemo, useState } from 'react'
+import {
+  type FocusEvent,
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { Eye } from 'lucide-react'
 import { create } from 'zustand'
 import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
 import { LegendIcon } from '@/components/icons/menu.tsx'
@@ -17,7 +28,7 @@ import { useExplorer } from '@/store.ts'
 /**
  * The legend (DESIGN.md §8.3): what each colour and mark on the map means, for the year
  * shown. Its row is in the title block, under the index, and the key opens beside the
- * block, no taller than it: anchored to the block, which never changes width, it
+ * block, about half its height: anchored to the block, which never changes width, it
  * neither moves nor covers the person panel beneath. It is not a dialog: the
  * map and the timeline stay live while it is open, and only its row closes it. Colours
  * are read from the engine, never restated here, so a change to the palette cannot
@@ -29,6 +40,7 @@ export function Legend() {
   const map = useExplorer((s) => s.map)
   const year = useExplorer((s) => s.year)
   const modelShown = useExplorer((s) => s.modelShown)
+  const marks = useExplorer((s) => s.marks)
   const open = useLegend((s) => s.open)
   const events = useEvents((s) => s.events)
   const spots = useMemo(() => {
@@ -52,9 +64,18 @@ export function Legend() {
     <aside
       id="legend-key"
       aria-label="Legend"
-      className="pointer-events-auto absolute inset-y-0 left-full ml-3 flex w-max animate-in rounded-lg rule-double bg-card/95 px-4 py-3 text-card-foreground shadow-plate backdrop-blur-sm duration-150 fade-in-0 slide-in-from-left-1 select-none"
+      className={cn(
+        'pointer-events-auto absolute top-0 left-full ml-3 flex w-max animate-in rounded-lg rule-double bg-card/95 text-card-foreground shadow-plate backdrop-blur-sm duration-150 fade-in-0 slide-in-from-left-1 select-none',
+        // The model's key has pictures, and takes the block's whole height.
+        modelShown ? 'bottom-0 px-4 py-3' : 'py-2.5 pr-3.5 pl-2',
+      )}
     >
-      <LegendKey {...data} spots={spots} model={modelShown ? MODEL_KEY : undefined} />
+      <LegendKey
+        {...data}
+        marks={marks}
+        spots={spots}
+        model={modelShown ? MODEL_KEY : undefined}
+      />
     </aside>
   )
 }
@@ -121,155 +142,277 @@ export interface LegendData {
   politics: PoliticsLegend
   /** A kingdom drawn by its seat this year, in its colour. The map names it. */
   seat?: { fill: string }
-  /** The model of Rome's colours, while it stands: the legend keys it instead. */
-  model?: typeof MODEL_KEY
+  /** Which marks this zoom draws. */
+  marks: MarksShown
   /** How the year's events are placed, where it has any: each kind is keyed that occurs. */
   spots?: Set<Spot>
+  /** The model of Rome's colours, while it stands: the legend keys it instead. */
+  model?: typeof MODEL_KEY
 }
 
 /**
- * The key itself, from data; the playground draws it from a sample. Set in columns, each
- * short enough that it is no taller than the title block: Rome's colours, then
- * the kinds of doubt (only in a year that has some), and
- * under them how surely its events are placed, then the map's marks.
+ * A row of the key's first two columns. One with a kind shows its ground alone on the map;
+ * unclaimed land has none, being what is left when every colour is gone.
+ */
+interface KindRow {
+  kind?: ClaimKind
+  swatch: ReactNode
+  title: string
+}
+
+/**
+ * The key itself, from data; the playground draws it from a sample. Short columns of
+ * three rows at most: who holds the ground, how well that is known (each only in a year
+ * that has some), the marks this zoom draws, and how surely the year's events are placed,
+ * where it has any. Pointing at a row of the first two
+ * shows that ground alone on the map, every other claim thinned; a click keeps it so.
  */
 export function LegendKey({
   politics,
   seat,
-  model,
+  marks,
   spots,
+  model,
   className,
 }: LegendData & { className?: string }) {
   if (model) return <ModelKey model={model} className={className} />
-  const [lead, ...others] = politics.powers
-  const otherFills = [...new Set(others.map((p) => p.fill))]
-  const doubt = lead && (politics.uncertain || politics.schematic || politics.unclaimed)
+  return (
+    <ClaimsKey
+      politics={politics}
+      seat={seat}
+      marks={marks}
+      spots={spots}
+      className={className}
+    />
+  )
+}
+
+function ClaimsKey({
+  politics,
+  seat,
+  marks,
+  spots,
+  className,
+}: Omit<LegendData, 'model'> & { className?: string }) {
+  const map = useExplorer((s) => s.map)
+  const rome = politics.powers.find((p) => p.id === 'rome')
+  const others = [...new Set(politics.powers.filter((p) => p !== rome).map((p) => p.fill))]
+  // Doubt is keyed in Rome's colour, as most of the map is.
+  const fill = rome?.fill ?? others[0]
+
+  const holders: KindRow[] = []
+  if (rome)
+    holders.push({ kind: 'rome', swatch: <Swatch fill={rome.fill} />, title: 'Rome' })
+  if (rome?.client)
+    holders.push({
+      kind: 'client',
+      swatch: <Swatch fill={rome.client} />,
+      title: 'Client kingdom',
+    })
+  if (others.length)
+    holders.push({
+      kind: 'other',
+      swatch: <Strip fills={others.slice(0, 3)} />,
+      title: 'Another power',
+    })
+  const known: KindRow[] = []
+  if (fill && politics.schematic)
+    known.push({
+      kind: 'schematic',
+      swatch: <Rough fill={fill} />,
+      title: 'Frontier rough',
+    })
+  if (politics.unclaimed)
+    known.push({
+      swatch: <Swatch fill={GROUND} />,
+      title: 'No claim recorded',
+    })
+  // The map draws a doubtful claim as any other, so this row keys no colour: it asks.
+  if (politics.uncertain)
+    known.push({
+      kind: 'uncertain',
+      swatch: (
+        <span className="grid w-5 shrink-0 place-items-center">
+          <Eye className="size-3.5" aria-hidden />
+        </span>
+      ),
+      title: 'Show uncertain claims',
+    })
+
+  const keyed = [...holders, ...known].flatMap((r) => r.kind ?? [])
+  const point = usePointing<ClaimKind>((kind) => map?.showKind(kind), keyed)
+  const column = (rows: KindRow[]) => (
+    <div className="flex flex-col">
+      {rows.map(({ kind, swatch, title }) =>
+        !kind ? (
+          <div
+            key={title}
+            className={cn(
+              'flex h-6 items-center gap-2 px-1.5 whitespace-nowrap transition-opacity duration-300 ease-out',
+              point.shown && 'opacity-50',
+            )}
+          >
+            {swatch}
+            {title}
+          </div>
+        ) : (
+          <button
+            key={kind}
+            type="button"
+            {...point.row(kind)}
+            className={cn(
+              'flex h-6 cursor-pointer items-center gap-2 rounded-sm px-1.5 text-left whitespace-nowrap transition-[opacity,background-color] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+              point.shown === kind && 'bg-foreground/[0.07]',
+              point.shown && point.shown !== kind && 'opacity-50',
+            )}
+          >
+            {swatch}
+            <span
+              className={cn(
+                'transition-colors duration-300 ease-out',
+                point.shown === kind && 'text-primary',
+              )}
+            >
+              {title}
+            </span>
+            <Kept on={point.kept === kind} />
+          </button>
+        ),
+      )}
+    </div>
+  )
+
+  const closeMarks = [
+    marks.seats && seat && (
+      <MarkRow key="seat" mark={<Seat fill={seat.fill} />}>
+        Kingdom, extent unknown
+      </MarkRow>
+    ),
+    marks.roads && (
+      <MarkRow key="road" mark={<Road />}>
+        Road, where dated
+      </MarkRow>
+    ),
+  ].filter(Boolean)
 
   return (
-    <div className={cn('flex gap-4 text-sm', className)}>
-      <Column>
-        {lead && (
+    <div className={cn('flex gap-1.5 text-[13px] leading-none', className)}>
+      {/* Left as a whole: the gap between two rows is no leaving. */}
+      <div className="flex gap-1.5" onPointerLeave={point.leave}>
+        {column(holders)}
+        {known.length > 0 && (
           <>
-            <Key swatch={<Swatch fill={lead.fill} />}>{lead.name}</Key>
-            {lead.province && (
-              <Key swatch={<Swatch fill={lead.province} />}>its provinces</Key>
-            )}
-            {lead.client && (
-              <Key swatch={<Swatch fill={lead.client} />}>its client kingdoms</Key>
-            )}
+            <Rule />
+            {column(known)}
           </>
         )}
-        {otherFills.length > 0 && (
-          <Key swatch={<Strip fills={otherFills} />}>
-            Other powers, <span className="italic">named on the map</span>
-          </Key>
-        )}
-      </Column>
-      {(doubt || spots) && (
+      </div>
+      <Rule />
+      <div className="flex flex-col pl-1">
+        <MarkRow mark={<Capital />}>Provincial or royal seat</MarkRow>
+        {/* A named dot says what it is: it gives up its row where others need one. */}
+        {closeMarks.length < 2 && <MarkRow mark={<Town />}>Town</MarkRow>}
+        {closeMarks}
+      </div>
+      {spots && (
         <>
           <Rule />
-          <Column>
-            {politics.uncertain && (
-              <Key
-                swatch={
-                  <Swatch fill={lead.province ?? lead.fill} alpha={UNCERTAIN_ALPHA} />
-                }
-              >
-                Claim uncertain: <span className="italic">fainter</span>
-              </Key>
-            )}
-            {politics.schematic && (
-              <Key
-                swatch={
-                  <span
-                    className="block h-3 w-5"
-                    style={{
-                      background: `linear-gradient(90deg, transparent, ${lead.province ?? lead.fill} 85%)`,
-                    }}
-                  />
-                }
-              >
-                Frontier schematic: <span className="italic">no line</span>
-              </Key>
-            )}
-            {politics.unclaimed && (
-              <Key
-                swatch={
-                  <span className="block h-3 w-5 rounded-[1px] border border-dashed border-foreground/40" />
-                }
-              >
-                No claim recorded
-              </Key>
-            )}
-            {doubt && spots && <span className="h-1" />}
-            {spots?.has('at') && (
-              <Key swatch={<EventChip spot="at" />}>Event, at this spot</Key>
-            )}
-            {spots?.has('near') && (
-              <Key swatch={<EventChip spot="near" />}>Event, somewhere near</Key>
-            )}
-            {spots?.has('doubt') && (
-              <Key swatch={<EventChip spot="doubt" />}>Event, place in doubt</Key>
-            )}
-          </Column>
+          <div className="flex flex-col pl-1">
+            {EVENT_SPOTS.filter(({ spot }) => spots.has(spot)).map(({ spot, title }) => (
+              <div key={spot} className="flex h-6 items-center gap-2 whitespace-nowrap">
+                <EventChip spot={spot} />
+                {title}
+              </div>
+            ))}
+          </div>
         </>
       )}
-      <Rule />
-      <Column>
-        <Key
-          swatch={
-            <Mark>
-              <Caput />
-            </Mark>
-          }
-        >
-          Rome
-        </Key>
-        <Key
-          swatch={
-            <Mark>
-              <Capital />
-            </Mark>
-          }
-        >
-          Provincial or royal seat
-        </Key>
-        <Key
-          swatch={
-            <Mark>
-              <Town />
-            </Mark>
-          }
-        >
-          Town
-        </Key>
-        {seat && (
-          <Key
-            swatch={
-              <Mark>
-                <Seat fill={seat.fill} />
-              </Mark>
-            }
-          >
-            Kingdom, <span className="italic">extent unknown</span>
-          </Key>
-        )}
-        <Key
-          swatch={
-            <Mark>
-              <Road />
-            </Mark>
-          }
-        >
-          Road, where dated
-        </Key>
-      </Column>
     </div>
   )
 }
 
-/** How long the pointer rests on a row before the city shows it, ms. */
+const EVENT_SPOTS: { spot: Spot; title: string }[] = [
+  { spot: 'at', title: 'Event here' },
+  { spot: 'near', title: 'Event near here' },
+  { spot: 'doubt', title: 'Event perhaps here' },
+]
+
+/** An event's mark as the map draws it: light, so it sits on a chip of the sea. */
+function EventChip({ spot }: { spot: Spot }) {
+  return (
+    <svg
+      width="20"
+      height="18"
+      viewBox="-12 -10.8 24 21.6"
+      className="block shrink-0 rounded-[2px] bg-[#35527a]"
+      aria-hidden
+    >
+      <EventPoint spot={spot} />
+    </svg>
+  )
+}
+
+function MarkRow({ mark, children }: { mark: ReactNode; children: ReactNode }) {
+  return (
+    <div className="flex h-6 items-center gap-2 whitespace-nowrap">
+      <Mark>{mark}</Mark>
+      {children}
+    </div>
+  )
+}
+
+/** Kept, a row is marked as the title block's open one is. */
+function Kept({ on }: { on: boolean }) {
+  return (
+    <span
+      className={cn(
+        'mr-1 ml-auto size-1.5 shrink-0 rotate-45 bg-gold transition-opacity',
+        !on && 'opacity-0',
+      )}
+      aria-hidden
+    />
+  )
+}
+
+/**
+ * Rows that show something alone on the map: while the pointer or the keyboard's focus
+ * is on one, and after a click until the next, while the reader moves about. Only what
+ * is in `keyed` shows, so a row that goes with the year lets the map go.
+ */
+function usePointing<K extends string>(
+  show: (kind: K | null) => void,
+  keyed: readonly K[],
+) {
+  const [over, setOver] = useState<K | null>(null)
+  const [kept, setKept] = useState<K | null>(null)
+  const wanted = over ?? kept
+  const shown = wanted && keyed.includes(wanted) ? wanted : null
+  const latest = useRef(show)
+  latest.current = show
+  // Once the pointer has rested on a row, so that running past one does not stir the map.
+  useEffect(() => {
+    const t = setTimeout(() => latest.current(shown), REST_MS)
+    return () => clearTimeout(t)
+  }, [shown])
+  // The key gone, nothing would say why the colours are gone.
+  useEffect(() => () => latest.current(null), [])
+  return {
+    shown,
+    kept,
+    leave: () => setOver(null),
+    row: (kind: K) => ({
+      'aria-pressed': kept === kind,
+      onPointerEnter: (e: PointerEvent) => e.pointerType === 'mouse' && setOver(kind),
+      onFocus: (e: FocusEvent) => e.target.matches(':focus-visible') && setOver(kind),
+      onBlur: () => setOver(null),
+      onClick: () => setKept(kept === kind ? null : kind),
+    }),
+  }
+}
+
+/** How long the pointer rests on a row before the map shows it, ms. */
 const REST_MS = 70
+const EVIDENCE_KINDS = EVIDENCE.map((e) => e.kind)
 
 /**
  * The model of Rome's key: how what stands there is known, then its stones. Pointing at
@@ -278,30 +421,20 @@ const REST_MS = 70
  */
 function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: string }) {
   const map = useExplorer((s) => s.map)
-  const [over, setOver] = useState<Evidence | null>(null)
-  const [kept, setKept] = useState<Evidence | null>(null)
-  const shown = over ?? kept
-  // Once the pointer has rested on a row, so that running past one does not stir the city.
-  useEffect(() => {
-    const t = setTimeout(() => map?.showEvidence(shown), REST_MS)
-    return () => clearTimeout(t)
-  }, [map, shown])
-  // The key gone, nothing would say why the city is plaster.
-  useEffect(() => () => map?.showEvidence(null), [map])
+  const point = usePointing<Evidence>((kind) => map?.showEvidence(kind), EVIDENCE_KINDS)
+  const { shown } = point
   return (
     <div className={cn('flex gap-4 text-sm', className)}>
       {/* Left as a whole: the gap between two rows is no leaving. */}
       <div
         className="-mx-2 flex w-[308px] flex-col justify-between"
-        onPointerLeave={() => setOver(null)}
+        onPointerLeave={point.leave}
       >
         {EVIDENCE.map(({ kind, title, line }) => (
           <button
             key={kind}
             type="button"
-            aria-pressed={kept === kind}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setOver(kind)}
-            onClick={() => setKept(kept === kind ? null : kind)}
+            {...point.row(kind)}
             className={cn(
               'flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-left transition-[opacity,background-color] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
               shown === kind && 'bg-foreground/[0.07]',
@@ -320,14 +453,7 @@ function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: s
               </span>
               <span className="block text-xs text-muted-foreground">{line}</span>
             </span>
-            {/* Kept, a row is marked as the title block's open one is. */}
-            <span
-              className={cn(
-                'mr-1 ml-auto size-1.5 shrink-0 rotate-45 bg-gold transition-opacity',
-                kept !== kind && 'opacity-0',
-              )}
-              aria-hidden
-            />
+            <Kept on={point.kept === kind} />
           </button>
         ))}
       </div>
@@ -340,25 +466,6 @@ function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: s
       </div>
     </div>
   )
-}
-
-/** An event's mark as the map draws it: light, so it sits on a chip of the sea. */
-function EventChip({ spot }: { spot: Spot }) {
-  return (
-    <svg
-      width="20"
-      height="18"
-      viewBox="-12 -10.8 24 21.6"
-      className="block rounded-[2px] bg-[#35527a]"
-      aria-hidden
-    >
-      <EventPoint spot={spot} />
-    </svg>
-  )
-}
-
-function Column({ children }: { children: ReactNode }) {
-  return <div className="flex flex-col gap-1">{children}</div>
 }
 
 /** The hairline between the key's columns. */
@@ -388,29 +495,30 @@ function Key({ swatch, children }: { swatch: ReactNode; children: ReactNode }) {
   )
 }
 
-/**
- * A fill as the map shows it. A faded one is laid over land (DESIGN.md §8.1
- * `ground-green`), not over the panel: on the map it is the terrain that shows through,
- * which is why an uncertain province reads brown, not pale pink.
- */
-export function Swatch({ fill, alpha = 1 }: { fill: string; alpha?: number }) {
+/** A fill as the map shows it. */
+export function Swatch({ fill }: { fill: string }) {
+  return <span className={SWATCH} style={{ background: fill }} />
+}
+
+const SWATCH =
+  'block h-3 w-5 shrink-0 overflow-hidden rounded-[1px] ring-1 ring-foreground/25'
+
+/** Bare ground (DESIGN.md §8.1 `ground-green`): what shows through, and past, a claim. */
+const GROUND = '#7C8848'
+
+/** A schematic frontier: the claim gives out into the ground, with no line. */
+function Rough({ fill }: { fill: string }) {
   return (
     <span
-      className="block h-3 w-5 overflow-hidden rounded-[1px] ring-1 ring-foreground/25"
-      style={{ background: alpha < 1 ? GROUND : fill }}
-    >
-      {alpha < 1 && (
-        <span className="block size-full" style={{ background: fill, opacity: alpha }} />
-      )}
-    </span>
+      className={SWATCH}
+      style={{ background: `linear-gradient(90deg, ${fill} 30%, ${GROUND} 90%)` }}
+    />
   )
 }
 
-const GROUND = '#7C8848'
-
 function Strip({ fills }: { fills: string[] }) {
   return (
-    <span className="flex h-3 w-5 overflow-hidden rounded-[1px] ring-1 ring-foreground/25">
+    <span className={cn(SWATCH, 'flex')}>
       {fills.map((f) => (
         <span key={f} className="flex-1" style={{ background: f }} />
       ))}
