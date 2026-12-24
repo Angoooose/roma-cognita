@@ -6175,6 +6175,9 @@ const jars = (F: Frame, n: number, m: number, seed: number) => {
     }
 }
 
+/** How high a river boat's floor is over the water, metres. */
+const BOAT_FLOOR_M = 0.35
+
 /**
  * A river boat on the water, its bow towards +v: a round-bellied open hull, decked at
  * its ends, with a short mast forward for the rope it was towed by.
@@ -6212,7 +6215,8 @@ const boat = (F: Frame, long: number, beam: number, load: number) => {
       )
     }
     const ends = k < 2 || k >= n - 2
-    const lift = ends ? 0.62 : 0.05
+    // Its floor stands clear of the water's surface (river.ts), which would show in it.
+    const lift = ends ? 0.62 : BOAT_FLOOR_M
     F.quad(
       [-p.a * 0.94, p.v, lift],
       [p.a * 0.94, p.v, lift],
@@ -6241,7 +6245,7 @@ const boat = (F: Frame, long: number, beam: number, load: number) => {
     [beam * 0.52, -long * 0.53, -0.4],
     PART.wood,
   )
-  if (load) jars(F.sub(0, -long * 0.08, 0, 0.05), 6, load, load)
+  if (load) jars(F.sub(0, -long * 0.08, 0, BOAT_FLOOR_M), 6, load, load)
 }
 
 /** A landing place at the foot of a quay, and what is going on at it (the Emporium's). */

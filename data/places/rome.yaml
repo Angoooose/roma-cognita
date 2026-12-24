@@ -7638,6 +7638,46 @@
       quote: >-
         The next termination was carried out by the consuls of 8 B.C.
       supports: [to]
+    - source: horace-carm
+      locator: '2.3.18'
+      url: https://www.gutenberg.org/cache/epub/14020/pg14020.txt
+      quote: >-
+        that villa, which the yellow Tiber washes
+      supports: []
+    - source: vergil-aen
+      locator: '7.30–32'
+      url: https://topostext.org/work/245
+      quote: >-
+        the Tiber's lovely river, with swirling eddies full of golden sand, bursts to
+        the ocean
+      supports: []
+    - source: vergil-aen
+      locator: '8.31–34'
+      url: https://topostext.org/work/245
+      quote: >-
+        rising from his lovely stream, among the poplar leaves (fine linen cloaked him
+        in a blue-grey mantle, and shadowy reeds hid his hair)
+      supports: []
+    - source: ovid-fasti
+      locator: '6.405–406'
+      url: https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php
+      quote: >-
+        Where processions file through the Velabrum to the Circus, There was nothing
+        but willow and hollow reeds
+      supports: []
+    - source: digest
+      locator: '1.8.5pr. (Gaius)'
+      url: https://www.thelatinlibrary.com/justinian/digest1.shtml
+      quote: >-
+        Riparum usus publicus est iure gentium sicut ipsius fluminis. itaque navem ad
+        eas appellere, funes ex arboribus ibi natis religare, retia siccare
+      supports: []
+    - source: digest
+      locator: '43.12.3.2 (Paulus)'
+      url: https://www.thelatinlibrary.com/justinian/digest43.shtml
+      quote: >-
+        cum ripae cedant, ex quo primum a plano vergere incipit usque ad aquam
+      supports: []
     - { source: pleiades, locator: places/423080 }
     - {
         source: osm-rome,
@@ -7648,7 +7688,9 @@
   note: >-
     The river through the city. The map draws it as it is today, between embankments
     built from 1876 to 1926. They made it narrower and straighter: the ancient banks
-    were lower and less regular. Its course through Rome is the same.
+    were lower and less regular. Its course through Rome is the same. The poets call
+    the Tiber yellow, for the silt it carries, and put reeds, willows and poplars by
+    it. Where each stands here, and how strong the water's colour is, are guesses.
   reasoning: >-
     The river through the city, drawn from OpenStreetMap's outline of its water
     between the modern embankments (the Lungotevere walls of 1876–1926), which
@@ -7657,6 +7699,18 @@
     Milvio to the Magliana, the length of the board's grid; the map's line of the
     river beyond is OpenStreetMap's too (tiber, features.yaml). The location is
     the island's.
+
+    How the model draws it (packages/engine/src/rome/river.ts, pipeline/src/rome/
+    riverside.ts) leans on the poets for its colour and what grew by it, which is
+    description, not survey: Horace's "yellow Tiber" (also 1.2.13 and 1.8.8), Vergil's
+    golden sand at its mouth and the reeds and poplars round its god, and the willow
+    and reeds Ovid gives the Velabrum before it was drained. That the city's own banks
+    grew the same is inferred. The jurists are of the 2nd and 3rd centuries CE and
+    speak of rivers in general: a bank runs from where the level ground first slopes
+    down to the water, anyone may moor and dry nets on it, and trees grow on it. So the
+    fields stop at its top. No source gives its width; the strip's is a judgement. The
+    height of the banks south of the city is inferred from excavated ground
+    (pipeline/src/rome/ground.ts).
 
 - id: mons-capitolinus
   kind: hill

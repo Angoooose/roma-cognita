@@ -194,6 +194,9 @@ export const C = {
   olive: new THREE.Color('#7E8E72'),
   /** Fruit trees: a fresher, darker green. */
   fruit: new THREE.Color('#62784A'),
+  /** Willows, silvery under the leaf, and poplars. */
+  willow: new THREE.Color('#8C9A6C'),
+  poplar: new THREE.Color('#6D8049'),
   trunk: new THREE.Color('#7A6450'),
   paving: new THREE.Color('#E9E1D0'),
   /** The basalt of the paved streets (shading.ts), and of a road built up to a gate. */

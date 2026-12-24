@@ -82,10 +82,15 @@ function forms(id: string) {
   return formsOf(DESIGNS[id] ?? DEFAULT_TEMPLE)
 }
 
+const riverLine = data.geometry.features.get('tiber')?.geometry
+if (riverLine?.type !== 'LineString')
+  throw new Error('features.geojson: the Tiber ("tiber") has no line')
+
 mkdirSync(OUT, { recursive: true })
 const { drawn, ...plate } = await bakePlate(
   OUT,
   river,
+  riverLine.coordinates as [number, number][],
   streets,
   places,
   outlines.map((o) => ({ id: o.id, kind: places.get(o.id)!.kind, polys: o.polys })),

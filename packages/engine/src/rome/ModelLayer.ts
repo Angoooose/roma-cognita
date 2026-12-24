@@ -55,6 +55,7 @@ import {
   setShut,
   SLAB,
 } from './shading.ts'
+import { REEDS_M_PX, reedMesh, riverMesh, riverSurface } from './river.ts'
 import { SHADE, SHADOW_DEPTH, SHUT_DEPTH, sun } from './sun.ts'
 import { C, LEVELS, STONE } from './builder.ts'
 import {
@@ -352,6 +353,10 @@ export class ModelLayer {
   private bounds: [number, number, number, number] = [0, 0, 0, 0]
   private origin: [number, number] = [0, 0]
   private waterLevel = 0
+  /** The river's course, and its surface (river.ts), laid once the ground is known. */
+  private course: [number, number][] = []
+  private river?: THREE.Mesh
+  private reeds?: THREE.Mesh
   private occlusion: Occlusion | null = null
   private ground: ((x: number, y: number) => number) | null = null
   private ceiling: Ceiling | null = null
@@ -466,6 +471,9 @@ export class ModelLayer {
     this.bounds = built.bounds
     this.origin = [ox, oy]
     this.waterLevel = built.waterLevel
+    this.course = built.riverCourse
+    this.reeds = reedMesh(built.reeds, this.origin)
+    this.group.add(this.reeds)
     // Its buildings, and its ground (`buildGround`) round its extent.
     const [bx0, by0, bx1, by1] = built.bounds
     const [ex0, ey0, ex1, ey1] = built.extent
@@ -723,6 +731,12 @@ export class ModelLayer {
       )
     }
     this.ground = (x, y) => Math.max(this.waterLevel, heightAt(x, y))
+    this.river = riverMesh(
+      riverSurface(g, this.course, this.waterLevel, this.origin),
+      this.origin,
+    )
+    this.river.frustumCulled = false
+    this.group.add(this.river)
     if (this.occlusion) {
       const ceiling = new Ceiling(this.occlusion.bounds, g, this.waterLevel)
       this.occlusion.onHeights((raw, nx, ny) => ceiling.stand(raw, nx, ny, OCC_CELL_M))
@@ -912,7 +926,8 @@ export class ModelLayer {
     this.painting = true
     this.paintCity()
     sun.shadow.autoUpdate = true
-    for (const c of this.group.children) c.visible = c !== this.street
+    for (const c of this.group.children)
+      c.visible = c !== this.street && c !== this.river && c !== this.reeds
     this.levelTiles(null, 0)
     // `fit` sets the shadow back to the view on the next frame.
     const half = Math.max(cw, ch) * 0.75
@@ -1131,6 +1146,8 @@ export class ModelLayer {
     const scale = (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, heightPx)
     if (!seen) return
     this.levelTiles(camera.position, scale)
+    // From further out the sedge painted on the banks stands for them.
+    if (this.reeds) this.reeds.visible = camera.position.z * scale < REEDS_M_PX
     const eye = camera.position
     for (const { mesh } of this.cityRuns) {
       const { center } = mesh.geometry.boundingSphere!

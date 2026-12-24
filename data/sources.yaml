@@ -1943,10 +1943,35 @@
     and for forming raised foot-ways on the sides" — which may be the sides of the
     roads outside the city only.
 
+- id: vergil-aen
+  kind: ancient
+  citation: Vergil, Aeneid
+  url: https://topostext.org/work/245
+  edition: A. S. Kline's English translation, on ToposText
+  usedBy: packages/engine/src/rome/river.ts, pipeline/src/rome/riverside.ts
+  note: >-
+    Left unfinished in 19 BCE. The Tiber's look, in poetry about a far earlier age: "full
+    of golden sand" at its mouth (7.30–32), its god among poplar leaves and reeds
+    (8.31–34).
+
+- id: digest
+  kind: ancient
+  citation: Digesta Iustiniani
+  url: https://www.thelatinlibrary.com/justinian.html
+  edition: the Latin text, on The Latin Library, one page per book
+  usedBy: pipeline/src/rome/riverside.ts, packages/engine/src/rome/river.ts
+  note: >-
+    Compiled in 533 CE from jurists mostly of the 2nd and 3rd centuries, so later than
+    the window. On river banks: their use is everyone's, to moor, dry nets and tie ropes
+    to the trees that grow there, though the trees are the neighbouring owners' (1.8.5pr.,
+    Gaius); a bank runs from where the ground first slopes from the level down to the
+    water (43.12.3.2, Paulus).
+
 - id: ovid-fasti
   kind: ancient
   citation: Ovid, Fasti
   edition: A. S. Kline's English translation (2004), on Poetry in Translation, one page per book
+  usedBy: pipeline/src/rome/riverside.ts
   note: >-
     Kline's pages are not numbered by line: a citation's url is the book's page,
     its locator the conventional lines.
@@ -2128,7 +2153,7 @@
   edition: >-
     the English prose translation of C. Smart, revised by T. A. Buckley (The Works of
     Horace), on Project Gutenberg (ebook 14020)
-  usedBy: pipeline/src/rome/fields.ts
+  usedBy: pipeline/src/rome/fields.ts, packages/engine/src/rome/river.ts
   note: >-
     Published 23 BCE. 2.15: rich men's gardens taking the farmland: "the barren
     plane-tree will supplant the elms. Then banks of violets, and myrtle groves", and

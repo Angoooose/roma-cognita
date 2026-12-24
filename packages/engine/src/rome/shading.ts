@@ -1,7 +1,6 @@
 import * as THREE from 'three/webgpu'
 import {
   abs,
-  cameraPosition,
   clamp,
   dot,
   float,
@@ -17,8 +16,6 @@ import {
   min,
   mix,
   normalize,
-  positionWorld,
-  pow,
   select,
   smoothstep,
   texture,
@@ -36,6 +33,7 @@ import { LAID_TO_M, OWN_FROM_M } from './lift.ts'
 import { evidenceUniforms, LEVEL, paled, plasterGround } from './evidence.ts'
 import { LANE_CLAMP_M, LANE_TEXEL_M, type LaneField } from './lanes.ts'
 import { OCC_STEP_M } from './occlusionGrid.ts'
+import { BED, riverBank, riverWater, surfaced } from './river.ts'
 import { FIRST } from './tiles.ts'
 import { seededNoise } from '../terrain/noise.ts'
 
@@ -185,14 +183,6 @@ export const BASALT = C.basalt
 const BLOCK_M = 0.7
 /** The river: the map's own river colour (terrain/material.ts). */
 const WATER = new THREE.Color('#3D7A8E')
-/**
- * The Tiber seen close: green over its channel and tawny with silt along its banks.
- * Horace calls it "flavus", the yellow Tiber (Odes 1.2.13, 1.8.8, 2.3.18); how strongly
- * is a judgement.
- */
-const CHANNEL = new THREE.Color('#4B7873')
-const SILT = new THREE.Color('#8E8A63')
-const SKY = new THREE.Color('#B9CBD0')
 const INK = new THREE.Color('#2A241E')
 const LIGHT = new THREE.Vector3(-0.5, 0.5, 0.707).normalize()
 
@@ -404,6 +394,16 @@ function planOver(
     out.assign(mix(out, troddenEarth(ex, past, lane, css(pxM)).mul(lit), worn.mul(0.85)))
   })
 
+  // The river's bank over the edges of the fields, outside the wall.
+  const onBank = smoothstep(-24, 8, city)
+    .mul(float(1).sub(smoothstep(5, 16, css(pxM))))
+    .mul(tiber)
+    .toVar()
+  If(onBank.greaterThan(0).and(river.lessThan(36)), () => {
+    onBank.mulAssign(float(1).sub(troddenAt(uv2)))
+    out.assign(mix(out, riverBank(out, ex, river, lit, css(pxM)), onBank))
+  })
+
   // Baked shadows, as the model rises, where the ground does not take its real ones:
   // out in the country, as its fields come in, since most there are its trees'
   // (fields.ts `plotShown`).
@@ -573,7 +573,8 @@ function planOver(
     out.assign(plasterGround(out, pale.mul(mine)))
   })
 
-  // The Tiber, with a soft darker bank.
+  // The Tiber, with a soft darker bank. Where its own surface lies over it (river.ts), only
+  // its bed, which shows through the water's edge.
   const water = float(1)
     .sub(smoothstep(aa.negate(), aa, river))
     .mul(tiber)
@@ -581,9 +582,11 @@ function planOver(
   const close = float(1).sub(smoothstep(5, 16, css(pxM)))
   If(water.greaterThan(0), () => {
     const seen = rgb(WATER).toVar()
-    If(close.greaterThan(0), () =>
+    const under = smoothstep(0.9, 1, surfaced(mx, my)).toVar()
+    If(close.greaterThan(0).and(under.lessThan(1)), () =>
       seen.assign(mix(seen, riverWater(ex, river, css(pxM)), close)),
     )
+    seen.assign(mix(seen, BED.mul(lit), under))
     out.assign(mix(out, seen, water))
   })
   // The bank only while its line fits well inside the river field's clamp; coarser,
@@ -594,61 +597,35 @@ function planOver(
   out.assign(
     mix(
       out,
-      mix(rgb(WATER).mul(0.75), rgb(SILT).mul(0.7), close),
-      line(abs(river), 1.4).mul(0.6).mul(bank).mul(tiber),
+      mix(rgb(WATER).mul(0.75), BED.mul(0.72), close),
+      line(abs(river), 1.4)
+        .mul(mix(float(0.6), float(0.12), close))
+        .mul(bank)
+        .mul(tiber),
     ),
   )
   return out
 }
 
 /**
- * The Tiber's surface at `at`, metres from the plate's corner, `river` metres from its
- * shore (negative in the water): shallow and silty by the banks, drawn out in streaks
- * along them by the current, its face broken by ripples that catch the light and, seen
- * low, the sky. Each size of ripple goes as it gets too fine to draw at `mpp`, metres
- * per CSS pixel.
+ * How far the open ground at `uv` on the plate is trodden bare (plate-2, pipeline
+ * fields.ts), 0 to 1: a market's or a quay's, where nothing grows on the river's bank.
  */
-function riverWater(at: THREE.Node<'vec2'>, river: F, mpp: F) {
-  const fine = (across: number) =>
-    float(1).sub(smoothstep(across * 0.12, across * 0.4, mpp))
-  const out = river.negate()
-  // Broken a little, so the shallows do not keep one width.
-  const drift = seededNoise(at.div(34), 51).toVar()
-  const shallow = float(1).sub(smoothstep(0, 12, out.add(drift.mul(5))))
-  const streak = seededNoise(vec2(out.div(2.6), at.x.add(at.y).div(38)), 52)
-    .mul(fine(5))
-    .mul(float(1).sub(smoothstep(9, 15, out)))
-  const cloud = drift.mul(0.5).add(seededNoise(at.div(vec2(11, 15)), 53).mul(0.5))
-  const silt = clamp(
-    shallow.mul(0.6).add(cloud.mul(0.16)).add(streak.mul(0.14)).add(0.12),
-    0,
-    0.85,
-  )
-  const colour = mix(rgb(CHANNEL), rgb(SILT), silt).toVar()
-  // The surface's slope, from two sizes of ripple.
-  const ripple = (across: number, seed: number, amp: number) => {
-    const p = at.div(across)
-    const e = 0.35
-    const h = seededNoise(p, seed)
-    return vec2(
-      seededNoise(p.add(vec2(e, 0)), seed).sub(h),
-      seededNoise(p.add(vec2(0, e)), seed).sub(h),
-    )
-      .div(e)
-      .mul(fine(across))
-      .mul(amp)
+function troddenAt(uv: THREE.Node<'vec2'>) {
+  const at = uv.mul(planUniforms.plateTexels).sub(0.5)
+  const base = floor(at).toVar()
+  const f = at.sub(base).toVar()
+  const bare = (dx: number, dy: number) => {
+    const cell = clamp(base.add(vec2(dx, dy)), vec2(0), planUniforms.plateTexels.sub(1))
+    const raw = textureLoad(
+      planTextures.plate[2],
+      ivec2(int(cell.x), int(cell.y)),
+    ) as unknown as THREE.Node<'vec4'>
+    // Open ground is 11 × 16 plus how worn it is, of 15.
+    const worn = raw.r.mul(255).sub(11 * 16)
+    return select(worn.greaterThan(9.5).and(worn.lessThan(15.5)), float(1), float(0))
   }
-  const g = ripple(4.2, 54, 0.12)
-    .add(ripple(1.5, 55, 0.13))
-    .toVar()
-  const n = normalize(vec3(g.x.negate(), g.y.negate(), 1))
-  const V = normalize(cameraPosition.sub(positionWorld))
-  const L = vec3(LIGHT.x, LIGHT.y, LIGHT.z)
-  colour.mulAssign(clamp(dot(n, L).div(LIGHT.z).sub(1).mul(0.9).add(1), 0.88, 1.12))
-  const sky = pow(float(1).sub(clamp(dot(n, V), 0, 1)), 4)
-  colour.assign(mix(colour, rgb(SKY), sky.mul(0.6)))
-  const glint = pow(clamp(dot(n, normalize(L.add(V))), 0, 1), 220)
-  return mix(colour, rgb(SKY), glint.mul(0.45))
+  return mix(mix(bare(0, 0), bare(1, 0), f.x), mix(bare(0, 1), bare(1, 1), f.x), f.y)
 }
 
 /**

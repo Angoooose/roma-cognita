@@ -127,8 +127,19 @@ const FARM_SHARE = 0.45
 const SCRAP_TEXELS = 3
 /** Steeper than this (rise over run) is left to scrub. */
 const SCRUB_SLOPE = 0.2
-/** Within this of the river (its field's clamp, plate.ts), a steep slope is its bank. */
-const RIVER_BANK_M = 15.5
+/**
+ * How far from the water its bank reaches, metres, where nothing is farmed or planted in
+ * rows: the engine paints it over the plots (river.ts `BANK_TOP_M`), and riverside.ts
+ * plants it.
+ */
+export const RIVERSIDE_M = 24
+/**
+ * A plot whose middle is this near the water is meadow however steep it lies there: the
+ * slope is the river's cut bank, not a hillside.
+ */
+const BANK_SLOPE_M = RIVERSIDE_M + 12
+/** How far from a recorded ground the strip between it and the river's bank reaches, in texels. */
+const SLIVER_TEXELS = 9
 /** How worn the ground between a suburb's houses is: 0 turf, 1 bare earth. */
 const SUBURB_WORN = 0.45
 /** How far what the banks grow is carried on under the river, in the grid's texels. */
@@ -507,6 +518,21 @@ export function layFields(f: FieldsInput): Fields {
     for (const i of rim) marshDepth[i] = 0
   }
 
+  // What a suburb's outline leaves between a recorded ground and the river's bank is too
+  // narrow for houses: it is the plots' as the land beside it is, or in the years before
+  // the ground was laid out it would show as a strip of its own.
+  const sliver = (i: number) => {
+    if (f.water[i] >= BANK_SLOPE_M) return false
+    const [c, r] = [i % g.width, Math.floor(i / g.width)]
+    for (let dr = -SLIVER_TEXELS; dr <= SLIVER_TEXELS; dr++)
+      for (let dc = -SLIVER_TEXELS; dc <= SLIVER_TEXELS; dc++) {
+        const [cc, rr] = [c + dc, r + dr]
+        if (cc < 0 || rr < 0 || cc >= g.width || rr >= g.height) continue
+        if (recorded[rr * g.width + cc]) return true
+      }
+    return false
+  }
+
   // --- each texel ----------------------------------------------------------------------
   const use = new Uint8Array(n)
   const tone = new Uint8Array(n)
@@ -573,7 +599,7 @@ export function layFields(f: FieldsInput): Fields {
     if (plots.has(plot)) plots.get(plot)!.push(i)
     else plots.set(plot, [i])
     laneAt[i] = side * Math.min(LANE_CLAMP_M, isLane ? toBlock : toBlock + NOT_A_LANE_M)
-    if ((open[i] || built[i] || island[i]) && !recorded[i]) {
+    if ((open[i] || (built[i] && !sliver(i)) || island[i]) && !recorded[i]) {
       // Open ground, and the ground between a suburb's houses: one tone, and no hedges
       // or lanes drawn (the fields under it are kept, so the lines round it stay
       // continuous).
@@ -599,10 +625,7 @@ export function layFields(f: FieldsInput): Fields {
     const { slope, south } = slopeAt(m)
     const low = f.smooth[m] < f.waterLevel + MEADOW.over && b.fromRiver < MEADOW.within
     let use_: number
-    // The river's banks are steep where the model cuts its bed; they are meadow, to the
-    // water's edge however the plot lies.
-    const bank = slopeAt(i).slope > SCRUB_SLOPE && f.water[i] < RIVER_BANK_M
-    if (bank) use_ = LAND.meadow
+    if (f.water[m] < BANK_SLOPE_M) use_ = LAND.meadow
     else if (slope > SCRUB_SLOPE) use_ = LAND.scrub
     else if (low) use_ = LAND.meadow
     else {
@@ -880,7 +903,17 @@ function longestSide(ring: Pt[]) {
 // --- trees ---------------------------------------------------------------------------------
 
 /** What a tree is (model.bin's fifth value; ModelLayer builds each). */
-export const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 } as const
+export const TREE = {
+  mixed: 0,
+  olive: 1,
+  fruit: 2,
+  oak: 3,
+  cypress: 4,
+  pine: 5,
+  willow: 6,
+  poplar: 7,
+  reeds: 8,
+} as const
 
 /**
  * Trees stand on the rows of olive groves and orchards, the same rows the shader
@@ -1166,7 +1199,7 @@ function pick(weights: number[], r: number) {
 }
 
 /** Smooth value noise in [0, 1], seeded. */
-function noise(x: number, y: number, seed: number) {
+export function noise(x: number, y: number, seed: number) {
   const [i, j] = [Math.floor(x), Math.floor(y)]
   const [u, v] = [x - i, y - j].map((t) => t * t * (3 - 2 * t))
   const a = lerp(hash(i, j, seed), hash(i + 1, j, seed), u)

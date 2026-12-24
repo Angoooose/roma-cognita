@@ -6,8 +6,8 @@ import { mulberry32 } from './random.ts'
 /**
  * The trees of the model of Rome (pipeline fields.ts, model.ts lay them out): copies of
  * one shape, a crown on a trunk, which each tree's own numbers (`TREE_FLOATS`) make a
- * pine, an oak, an olive, a fruit tree or a cypress. The shape is built at three levels
- * of detail (`treeShape`): with foliage close in, a lumpy crown further out, and a few
+ * pine, an oak, an olive, a fruit tree, a cypress, a willow or a
+ * poplar. The shape is built at three levels of detail (`treeShape`): with foliage close in, a lumpy crown further out, and a few
  * faces from afar. Which trees stand where is generated, except in the recorded gardens
  * and groves, whose planting is too.
  *
@@ -15,9 +15,21 @@ import { mulberry32 } from './random.ts'
  * (Pliny, Natural History 16.17), "a very tall trunk, which spread itself out at the
  * top" (Pliny the Younger, Letters 6.16); the cypress of two kinds, one tapering, one
  * spreading its branches (Natural History 16.60); the olive of one stem and many
- * branches (16.53). Their sizes are illustrative.
+ * branches (16.53). The poplar is the broad black or white one of the river's banks, not
+ * the narrow Lombardy poplar, a later garden tree. Their sizes are illustrative.
  */
-export const TREE = { mixed: 0, olive: 1, fruit: 2, oak: 3, cypress: 4, pine: 5 }
+export const TREE = {
+  mixed: 0,
+  olive: 1,
+  fruit: 2,
+  oak: 3,
+  cypress: 4,
+  pine: 5,
+  willow: 6,
+  poplar: 7,
+  /** Not a tree: a clump of reeds, drawn by river.ts (`reedMesh`). */
+  reeds: 8,
+}
 
 /**
  * A tree's numbers: x, y, its ground and its turn; its crown's half-width, half-height
@@ -80,9 +92,13 @@ export function treeForm([
           ? [r * 1.05, r * 0.85, r * 1.35, 0.36, 0.1, 0.35, 0]
           : k === TREE.pine
             ? [r * 1.3, r * 0.5, r * 2.5, 0.38, 0, 0.7, 1]
-            : spreading
-              ? [r * 0.72, r * 1.25, r * 1.4, 0.26, 0.6, 0, 1]
-              : [Math.max(0.9, r * 0.36), r * 1.7, r * 1.78, 0.2, 0.8, 0, 1]
+            : k === TREE.willow
+              ? [r * 1.2, r * 0.85, r * 1.1, 0.3, 0.05, 0.15, 0]
+              : k === TREE.poplar
+                ? [r * 0.85, r * 1.25, r * 1.6, 0.3, 0.3, 0.1, 0]
+                : spreading
+                  ? [r * 0.72, r * 1.25, r * 1.4, 0.26, 0.6, 0, 1]
+                  : [Math.max(0.9, r * 0.36), r * 1.7, r * 1.78, 0.2, 0.8, 0, 1]
   const base =
     k === TREE.olive
       ? C.olive
@@ -90,7 +106,11 @@ export function treeForm([
         ? C.fruit
         : k === TREE.cypress
           ? C.cypress
-          : C.tree[Math.floor(rand() * C.tree.length)]
+          : k === TREE.willow
+            ? C.willow
+            : k === TREE.poplar
+              ? C.poplar
+              : C.tree[Math.floor(rand() * C.tree.length)]
   const light = 0.88 + rand() * 0.24
   const warm = (rand() - 0.5) * 0.1
   return [

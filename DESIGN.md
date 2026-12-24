@@ -838,14 +838,28 @@ What is known and what is generated are kept apart in the data too:
       the bridges, the island and the open squares. The plate is the same in every
       year, so this is done for the buildings that stood throughout; one that came or
       went covers the street itself while it stands.
-  - **The Tiber is one level surface.** It is painted on the ground, so the ground under
-    it is laid flat at the water's height, 3 m under the river the surface model
-    records, and the banks rise from a narrow strand past its edge (`STRAND_M`,
-    model.ts): a bank beginning at the shore would carry the water up its side, since
-    the terrain's cells are about 7 m. Bridges, quays and the island all take their
-    heights from it. Close in it has its own colour (`riverWater`, shading.ts), green
-    over the channel and tawny by the banks, as Horace's "yellow Tiber" was; farther
-    out it is the map's river blue.
+  - **The Tiber is one level surface**, a sheet of its own (engine river.ts) at the
+    water's height, 3 m under the river the surface model records. The ground under it
+    is a bed sunk just clear of it, and the banks rise from a narrow strand past its edge
+    (`STRAND_M`, model.ts): a bank beginning at the shore would carry the water up its
+    side, since the terrain's cells are about 7 m. Bridges, quays and the island all take
+    their heights from it. Past the ground the model stands on, and farther out, the
+    terrain paints the same river itself.
+  - **Its water** is green over the channel and tawny with silt in the shallows, as the
+    "yellow Tiber" of Horace was. The channel keeps to the outside of each bend and the
+    silt to the inside. Streaks and ripples run along its course, which the pipeline bakes
+    into model.json (`riverCourse`), and it mirrors the sky and the far bank. The sheet's
+    own coordinates are small numbers, so the finest ripples hold where the plane's, in
+    hundreds of kilometres, would break them up. It does not move (§7.2).
+  - **Its banks** are no field's. Farmland stops along one line at their top, about 20 m
+    from the water, and below it are rough grass, sedge and mud, with reeds, willows and
+    poplars (riverside.ts), which the poets put by the Tiber. A market's or quay's trodden
+    ground runs to its edge instead, and the Campus keeps its trees off. Where each plant
+    stands is generated.
+  - **South of the city the banks are lowered** to 12–13.8 m (`RIDGES`, ground.ts). The
+    surface model has them at 20–50 m, on modern buildings and Monte Testaccio, and
+    roads and fields there hung down a cliff. Excavated floors on both sides are lower
+    still, 7–9 m, but that is under the level the river is drawn at.
   - **Bridges are built as their sources give them, and the river fitted to
     them** (bridges.ts). The plan's river is OpenStreetMap's, the Tiber inside
     its 1870s–1900s embankment walls, so a bridge scaled to it would be the wrong
@@ -1363,8 +1377,8 @@ what the city adds drawn on it:
 - Close in, the terrain takes the model's shadows itself, on its own mesh.
   Further from the city it carries them baked: each footprint swept away from the
   sun. Only what stands through the whole window casts a baked shadow.
-- The Tiber is drawn in the map's river colour as OpenStreetMap's outline of its
-  water, across the whole plate's grid. The map's line of it is OpenStreetMap's
+- The Tiber is drawn from OpenStreetMap's outline of its water, across the whole
+  plate's grid: in the map's river colour, and close in in its own. The map's line of it is OpenStreetMap's
   centreline (`tiber` in features.yaml, drawn in place of HydroRIVERS'), so the
   water hands over to the line by zoom without a break.
 - The city's streets show only while they can be drawn at their width; the map's

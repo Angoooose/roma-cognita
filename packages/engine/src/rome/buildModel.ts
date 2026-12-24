@@ -29,7 +29,7 @@ import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type MeshTile, tileIndex } from './tiles.ts'
 import { farmGround, type FarmGround } from './farms.ts'
 import { roadTomb, type RoadTomb } from './tombs.ts'
-import { tileTrees, treeForm, type Trees } from './trees.ts'
+import { tileTrees, TREE, treeForm, type Trees } from './trees.ts'
 import { COURSE, type Kept, Works } from './works.ts'
 import { curtain, type Gate, gatehouse, type Tower, tower, type WallBuild } from './wall.ts'
 
@@ -66,6 +66,10 @@ export interface BuiltModel {
   /** Where any of its vertices lie, plane metres: x0, y0, x1, y1. */
   bounds: [number, number, number, number]
   waterLevel: number
+  /** The river's course, downstream, plane metres (pipeline riverside.ts). */
+  riverCourse: [number, number][]
+  /** The clumps of reeds on its banks: x, y round `origin`, the ground, and their size. */
+  reeds: Float32Array
   /** The detail of its streets, drawn close in (street.ts). */
   street: StreetDetail
   /** Its columns' capitals, whose carving is drawn close in (capitals.ts). */
@@ -481,11 +485,16 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // groves and orchards, holm oaks and cypresses on its scrub and in the sacred
   // groves, and in the gardens and courtyards a mix of them, with an umbrella pine
   // here and there. The pine skyline that says "Rome" now is mostly later planting.
+  const reeds: number[] = []
   for (let i = 0; i < meta.treeCount; i++) {
     const [x, y, r, ground, kind, from, to] = f.subarray(
       nF * FABRIC_STRIDE + i * TREE_STRIDE,
       nF * FABRIC_STRIDE + (i + 1) * TREE_STRIDE,
     )
+    if (kind === TREE.reeds) {
+      reeds.push(x - ox, y - oy, ground, r)
+      continue
+    }
     b.dates = [from, to, 1, 0]
     b.tree(kind, x, y, r, ground)
   }
@@ -546,6 +555,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     extent,
     bounds,
     waterLevel: meta.waterLevel,
+    riverCourse: meta.riverCourse ?? [],
+    reeds: new Float32Array(reeds),
     street: street.done(),
     capitals: gather(b.capitals, ox, oy, COURSE),
     trees,

@@ -230,6 +230,88 @@ export const RIDGES: Ridge[] = [
       'SITAR 27552, a Roman building cored at its south-west end: its wall stood from about 8.8 m above the sea, on foundations below that, under some 7 m of later ground. Kept at the 12 m of the Forum Boarium, since the river is drawn at 10.3',
   },
   {
+    what: 'the strip under the Aventine, from the Forum Boarium to the Emporium: the terrain stands 20–30 m, the modern embankment road and the smoothed hill',
+    line: [
+      [12.4803, 41.8886],
+      [12.4801, 41.887],
+      [12.4789, 41.8855],
+      [12.4771, 41.884],
+      [12.4749, 41.8826],
+    ],
+    level: [12, 13.8],
+    flat: 25,
+    rise: 0.6,
+    source:
+      'Inferred from the ground at its two ends, the Forum Boarium (above) and the quay of the Emporium (below): the way out of the Porta Trigemina to the river port ran along it (Livy 35.10.12). Its width is a judgement',
+  },
+  {
+    what: 'the left bank at the Emporium: the terrain stands 28–33 m, the smoothed buildings of the modern Testaccio',
+    line: [
+      [12.4749, 41.8826],
+      [12.4729, 41.881],
+      [12.4713, 41.8795],
+      [12.4707, 41.878],
+      [12.4709, 41.8765],
+      [12.4714, 41.875],
+    ],
+    level: 13.8,
+    flat: 60,
+    rise: 0.2,
+    source:
+      "The quay of the Emporium (designs/south.ts), about 3.5 m over the river on Gatti's section; carried down the bank past it",
+  },
+  {
+    what: 'the plain of Testaccio behind the Emporium: the terrain stands 30–50 m, modern buildings and the hill of broken jars',
+    line: [
+      [12.4752, 41.8805],
+      [12.4746, 41.8785],
+      [12.4748, 41.876],
+      [12.4752, 41.8745],
+    ],
+    level: 13.8,
+    flat: 150,
+    rise: 0.3,
+    source:
+      'SITAR 26702, a surface walked on beside the dump at 13.0 m, laid over jars of the 1st to 3rd centuries CE, so a ceiling for the Republican level; kept level with the quay (above). The hill, Monte Testaccio, is of those centuries',
+  },
+  {
+    what: 'the left bank below Testaccio, towards San Paolo: the terrain stands 20–28 m, modern buildings',
+    line: [
+      [12.4714, 41.875],
+      [12.4723, 41.8735],
+      [12.4731, 41.872],
+      [12.4738, 41.8705],
+      [12.4745, 41.869],
+    ],
+    level: [13.8, 12],
+    flat: 90,
+    rise: 0.2,
+    source:
+      'SITAR 7443, 7448 and 7452, a gravelled way, a mosaic floor and a herringbone one of the 1st century BCE to the 1st CE, 100–200 m from the river at 7.4–7.8 m. Kept at the 12 m of the Forum Boarium, since the river is drawn at 10.3',
+  },
+  {
+    what: 'the right bank below Trastevere, along the Via Campana: the terrain stands 20–46 m, modern buildings',
+    line: [
+      [12.4766, 41.8855],
+      [12.4748, 41.884],
+      [12.4727, 41.8825],
+      [12.4706, 41.881],
+      [12.4693, 41.8795],
+      [12.4687, 41.878],
+      [12.469, 41.8765],
+      [12.4694, 41.875],
+      [12.47, 41.8735],
+      [12.4707, 41.872],
+      [12.4714, 41.8705],
+      [12.4722, 41.869],
+    ],
+    level: 12,
+    flat: 100,
+    rise: 0.2,
+    source:
+      'Between two finds: SITAR 27552 in Trastevere (above), and at its south end SITAR 4505, a farmhouse of about 550–450 BCE whose walls stand to 7.9 m, and 11638 and 11640, a basin and a cistern of the 1st century BCE at 7.5–8.7 m. Kept at 12 m, as the plain of Trastevere is',
+  },
+  {
     what: 'the saddle between the Capitol and the Quirinal, along the Servian Wall by the Porta Fontinalis, before Trajan cut it away: the terrain there stands 33–36 m, the smoothed Vittoriano and the Capitol’s modern north slope',
     line: [
       [12.48415, 41.89412],

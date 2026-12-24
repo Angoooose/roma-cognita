@@ -187,7 +187,7 @@ function hash(x: number, y: number) {
  * `pxM` metres a pixel: the mip level is the texels a pixel covers, worked out here
  * because the read may sit in a branch. Value 0…1, gradient per lattice cell.
  */
-function noise(p: V2, wavelengthKm: number, pxM: F): { value: F; grad: V2 } {
+export function bakedNoise(p: V2, wavelengthKm: number, pxM: F): { value: F; grad: V2 } {
   const lod = pxM
     .mul(TEXELS_PER_CELL / (wavelengthKm * 1000))
     .max(1)
@@ -290,7 +290,7 @@ export function waterShading({
         const warp = vec2(0, 0).toVar()
         OCTAVES.forEach(([w, amp, seed], k) => {
           If(fades[k].greaterThan(0), () => {
-            const g = noise(lattice(w).add(slice(seed)).add(warp), w, px).grad
+            const g = bakedNoise(lattice(w).add(slice(seed)).add(warp), w, px).grad
             warp.assign(g.mul(0.8))
             grad.addAssign(g.mul(amp * 0.5).mul(fades[k]))
           })
@@ -335,14 +335,14 @@ export function waterShading({
           const breakup = smoothstep(
             0.35,
             0.7,
-            noise(lattice(0.09).add(slice(7)), 0.09, px).value,
+            bakedNoise(lattice(0.09).add(slice(7)), 0.09, px).value,
           )
           // The edge line: a few metres wide, never thinner than a pixel and a half.
           const edgeW = max(float(5), px.mul(1.5))
           const edge = float(1)
             .sub(smoothstep(edgeW.mul(0.25), edgeW, offshore))
             .mul(
-              smoothstep(0.2, 0.65, noise(lattice(0.03).add(slice(3)), 0.03, px).value)
+              smoothstep(0.2, 0.65, bakedNoise(lattice(0.03).add(slice(3)), 0.03, px).value)
                 .mul(0.6)
                 .add(0.4),
             )

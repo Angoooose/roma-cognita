@@ -47,6 +47,7 @@ import { ancientGround, capRidges } from './ground.ts'
 import { ISLAND, islandAt, islandRing, shipShore } from './island.ts'
 import { bankOf, endsOf, fitRiver, landings, placeBridges } from './bridges.ts'
 import { COURSES } from './aqueducts.ts'
+import { courseOver } from './riverside.ts'
 import { DESIGNS, designFootprints } from './designs.ts'
 import {
   aggerDitches,
@@ -107,7 +108,13 @@ const CITY_CLAMP_M = 48
 const PLATE_REACH_M = 420
 /** The plate's edge is measured from the circuit, out to this. */
 const REACH_CLAMP_M = 1400
-const RIVER_CLAMP_M = 16
+/**
+ * The river's signed distance is clamped at this: past the top of its bank on land
+ * (fields.ts `RIVERSIDE_M`), and nearly to its middle in the water, for its depth.
+ */
+const RIVER_CLAMP_M = 40
+/** From how far off the river the excavated valleys take their ground whole, metres. */
+const ANCIENT_FROM_RIVER_M = 16
 const STREET_CLAMP_M = 12
 /** The Forum's square's signed distance field is clamped at this. */
 const SQUARE_CLAMP_M = 16
@@ -222,6 +229,8 @@ type Pt = [number, number]
 export async function bakePlate(
   out: string,
   river: Pt[][][],
+  /** The river's course, downstream, lon/lat. */
+  riverLine: Pt[],
   streetGeometry: Map<string, [number, number][][]>,
   places: Map<string, Place>,
   outlines: { id: string; kind: string; polys: Pt[][][] }[],
@@ -353,12 +362,13 @@ export async function bakePlate(
   // The valley floors set to the ground the excavations found walked on in the late
   // Republic (ground.ts); the terrain as it is elsewhere, and in the river, whose
   // level is its own.
-  // Whole on land from RIVER_CLAMP_M off the water (the field stops there), and
+  // Whole on land from ANCIENT_FROM_RIVER_M off the water, and
   // fading to nothing 4 m off it.
   const ancient = ancientGround(grid, smooth)
   for (let i = 0; i < h.length; i++) {
     const k =
-      ancient.change[i] * Math.min(1, Math.max(0, (water[i] - 4) / (RIVER_CLAMP_M - 4)))
+      ancient.change[i] *
+      Math.min(1, Math.max(0, (water[i] - 4) / (ANCIENT_FROM_RIVER_M - 4)))
     h[i] += k
     smooth[i] += k
   }
@@ -573,6 +583,10 @@ export async function bakePlate(
     course,
     streets,
     riverRings,
+    riverCourse: courseOver(
+      riverLine.map((q) => projection.forward(...q)),
+      grid,
+    ),
     bridges,
     landings: landed,
     water,

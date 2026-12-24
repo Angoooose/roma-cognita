@@ -46,12 +46,20 @@ import { layFurniture } from './furniture.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
 import { type Course, STEP_M } from './servian.ts'
-import { type Fields, fieldTrees, type RecordedGround, TREE } from './fields.ts'
+import {
+  type Fields,
+  fieldTrees,
+  LAND,
+  type RecordedGround,
+  RIVERSIDE_M,
+  TREE,
+} from './fields.ts'
 import { FORUM_PAVING_PIECES, levelOf } from './ground.ts'
 import { ISLAND, islandAt, islandRing } from './island.ts'
 import { bankOf, type BridgeSite, deckProfile } from './bridges.ts'
 import { type FarmKind, farmKind, layFarm, rangeCorners } from './farms.ts'
 import { tombOf } from './tombs.ts'
+import { bankPlants } from './riverside.ts'
 
 type Pt = [number, number]
 
@@ -65,6 +73,8 @@ export interface ModelInput {
   course: Course
   streets: StreetLine[]
   riverRings: Pt[][]
+  /** The river's course, downstream, in even steps (riverside.ts). */
+  riverCourse: Pt[]
   /** The bridges placed over the river, which is fitted to them (bridges.ts). */
   bridges: BridgeSite[]
   /** The ways from a bridge's end to the street it met (bridges.ts `landings`). */
@@ -1060,6 +1070,11 @@ export const RIVER_LOW_M = 3
  * every texel reads alike, and all of Rome would be taken for bank (`bakeModel` checks).
  */
 const STRAND_M = [5, 14] as const
+/**
+ * How far the river's bed lies under its surface, metres: at the shore, and beyond that
+ * `over` metres out. Only so the surface is drawn clear of it, not a sounding.
+ */
+const BED = { edge: 0.4, deep: 1.6, over: 12 }
 /** How steeply a bank may rise from it at most, metres a metre. */
 const BANK_STEEP = 0.9
 /**
@@ -1117,8 +1132,7 @@ export function bakeModel(m: ModelInput) {
   }
 
   // --- the ground -------------------------------------------------------------------
-  // The river is painted on the ground, so its ground is laid level at the water's
-  // surface: RIVER_LOW_M under the lowest tenth of what the surface model, which
+  // The ground under the river is laid level at the water's surface: RIVER_LOW_M under the lowest tenth of what the surface model, which
   // records the water itself, gives it within the plan (the river falls on beyond it).
   // The banks rise from a narrow strand (`STRAND_M`), lightly blurred so they are not
   // cliffs.
@@ -2101,9 +2115,18 @@ export function bakeModel(m: ModelInput) {
     )
   }
 
+  // The river's bed, drawn under the water's own surface (engine river.ts), which lies
+  // clear of it out to the end of the level strand. Everything above stands on `ground`,
+  // at the water's level there.
   const png = new Uint8Array(g.width * g.height * 4)
   for (let i = 0; i < ground.length; i++) {
-    const cm = Math.max(0, Math.min(65535, Math.round(ground[i] * 100)))
+    const off = m.water[i]
+    const bed =
+      off < STRAND_M[0] && ground[i] <= waterLevel
+        ? BED.edge * (1 - smoothstep(0, STRAND_M[0], off)) +
+          BED.deep * (1 - smoothstep(-BED.over, 0, off))
+        : 0
+    const cm = Math.max(0, Math.min(65535, Math.round((ground[i] - bed) * 100)))
     png[i * 4] = cm >> 8
     png[i * 4 + 1] = cm & 255
     png[i * 4 + 3] = 255
@@ -3490,7 +3513,7 @@ export function bakeModel(m: ModelInput) {
     m.circuit,
     (p, inCity) =>
       (inCity || !inCircuit(p[0], p[1])) &&
-      sample(m.water, p[0], p[1], -1) >= 10 &&
+      sample(m.water, p[0], p[1], -1) >= RIVERSIDE_M &&
       !placed.near(p, 8) &&
       !lots.near(p, 0) &&
       aqueductGrid.nearest(p).d >= 8 &&
@@ -3504,6 +3527,24 @@ export function bakeModel(m: ModelInput) {
       t.years[0],
       Math.min(t.years[1], crownUntil([t.x, t.y], t.r, t.ground)),
     ])
+  // The banks: no trees on open ground, which is the Campus' meadow and the river port's.
+  const bank = bankPlants(g, m.water, (p, isTree) => {
+    const i = idx(p[0], p[1])
+    return (
+      m.reach[i] <= MODEL_REACH_M &&
+      !inCircuit(p[0], p[1]) &&
+      !(isTree && m.fields.use[i] === LAND.open) &&
+      !placed.near(p, isTree ? 8 : 3) &&
+      !lots.near(p, 0) &&
+      aqueductGrid.nearest(p).d >= 8 &&
+      streetGrid.nearest(p).d >= 7 &&
+      monumentGrid.nearest(p).d >= 12 &&
+      !insideMonument(p) &&
+      !onWall(p)
+    )
+  })
+  for (const t of bank) tree(t.x, t.y, t.r, t.kind)
+  console.log(`model: ${bank.length} trees and clumps of reeds on the river's banks`)
   const TREE_STRIDE = 7
 
   // --- shadows on the board ------------------------------------------------------------------
@@ -3637,6 +3678,7 @@ export function bakeModel(m: ModelInput) {
       fabricCount: fab.length / FABRIC_STRIDE,
       treeCount: tre.length / TREE_STRIDE,
       river: m.riverRings.map((r) => r.map(([x, y]) => [round(x), round(y)])),
+      riverCourse: m.riverCourse.map(([x, y]) => [round(x), round(y)]),
       monuments: monuments.map((mo) => ({
         ...mo,
         rings: mo.rings.map((r) => r.map(([x, y]) => [round(x), round(y)])),
