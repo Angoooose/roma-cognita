@@ -266,8 +266,7 @@
   confidence: uncertain
   review: draft
   note: >-
-    The Messapian and Sallentine allies and Tarentum; no source has them in the
-    revolt, so they are drawn as loyal and enfranchised in 90, uncertain.
+    The Messapian and Sallentine allies and Tarentum; no source clearly has them in the revolt (Diodorus 37.2.8 speaks of Iapygia, which may mean the Apulians), so they are drawn as loyal and enfranchised in 90, uncertain.
 
 - atom: italia-calabria
   polity: italia
@@ -743,12 +742,19 @@
         these were the sparks which at length broke forth into a flame at the
         time when Lucius Marcius Philippus and Sextus Julius were consuls
       supports: [to]
+    - source: beloch-1880
+      locator: 'p. 38'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        die im Bundesgenossenkrieg auf römischer Seite gestanden haben, und also durch die Lex Iulia in den Bürgerverband
+      supports: []
   confidence: probable
   review: draft
   note: >-
     The Nucerine league (Nuceria, Pompeii, Herculaneum, Stabiae, Surrentum)
     and Nola, allied until the rising of 91, in which the Pompeians joined at
     once (App. BC 1.39).
+    Nuceria itself stayed with Rome (Beloch p. 38 lists the Nuceriner so), and Papius plundered its land (App. BC 1.42); it is drawn with its neighbours.
 
 - atom: italia-campania
   polity: italici
@@ -808,6 +814,12 @@
         he took Herculaneum in conjunction with Titus Didius, was associated
         with Lucius Sulla in the siege of Pompeii
       supports: []
+    - source: beloch-1880
+      locator: 'p. 38'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        die im Bundesgenossenkrieg auf römischer Seite gestanden haben, und also durch die Lex Iulia in den Bürgerverband
+      supports: []
   startedBy: [social-war]
   confidence: probable
   review: draft
@@ -818,6 +830,7 @@
     Pompeius and Cato (Pliny 3.70), then took Pompeii (Broughton); Herculaneum fell to
     Didius and Minatius Magius (Vell. 2.16.2). Nola held out until 80 (Livy
     Per. 89), an enclave not drawn.
+    Nuceria itself stayed with Rome (Beloch p. 38 lists the Nuceriner so), and Papius plundered its land (App. BC 1.42); it is drawn with its neighbours.
 
 - atom: italia-campania
   polity: italia
