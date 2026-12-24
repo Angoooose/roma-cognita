@@ -3,6 +3,7 @@ import {
   abs,
   Fn,
   If,
+  Loop,
   attribute,
   cameraPosition,
   clamp,
@@ -42,7 +43,7 @@ import {
 } from 'three/tsl'
 import { TILE_DROP, terrainUniforms } from '../terrain/material.ts'
 import type { Ground } from './PlanLayer.ts'
-import { FINISH_SALT, FINISH_TO, FRAMED_FROM_M } from './finish.ts'
+import { FINISH_SALT, FINISH_TO } from './finish.ts'
 import { LEVEL, paled, plaster } from './evidence.ts'
 import {
   BASALT,
@@ -172,6 +173,27 @@ interface CityRun {
   run: (tile: MeshTile, year: number) => [number, number]
   /** Whether all of it lies where the plan does not fade out. */
   inside: boolean
+  /** Whether a pixel covers over `FAR_PX_M` metres of all of it. */
+  far: boolean
+}
+/**
+ * The metres a pixel covers from which the finest paint of the buildings has all faded
+ * away: the last of it, of the shops and the weather of the walls (`wallPaint`), by 1.2.
+ */
+const FAR_PX_M = 1.25
+
+/** How far off the nearest corner of a tile's box is, along the way the camera looks. */
+function depthOf({ mesh }: CityRun, eye: THREE.Vector3, ahead: THREE.Vector3) {
+  const { min, max } = mesh.geometry.boundingBox!
+  const { x, y, z } = mesh.position
+  return (
+    (ahead.x > 0 ? min.x : max.x) * ahead.x +
+    (ahead.y > 0 ? min.y : max.y) * ahead.y +
+    (ahead.z > 0 ? min.z : max.z) * ahead.z +
+    (x - eye.x) * ahead.x +
+    (y - eye.y) * ahead.y +
+    (z - eye.z) * ahead.z
+  )
 }
 
 /** Towards the sun: north-west, 40° up. */
@@ -390,12 +412,13 @@ export class ModelLayer {
    */
   private city = new THREE.Group()
   private cityRuns: CityRun[] = []
+  private ahead = new THREE.Vector3()
   /** What the city is drawn with, and where none of a tile is cut off or fades out. */
-  private cityMaterials: Record<'cut' | 'whole', THREE.Material> | null = null
+  private cityMaterials: Record<'cut' | 'whole' | 'far', THREE.Material> | null = null
   /** Whether the city is being drawn for its portrait (`paint`). */
   private painting = false
-  /** Whether the `whole` material's shader is built (`wholeSample`): `cut` draws until then. */
-  private wholeBuilt = false
+  /** Whether the others' shaders are built (`citySamples`): `cut` draws until then. */
+  private cityBuilt = false
   /** What the ground's shade is drawn on where there is no terrain: in its portrait (`paint`). */
   private sheets = new THREE.Group()
   /** The streets' detail, a mesh a tile, each drawn only while it is in view. */
@@ -435,8 +458,9 @@ export class ModelLayer {
       )
     geometry.setIndex(new THREE.BufferAttribute(built.mesh.index, 1))
     this.cityMaterials = {
-      cut: material(this.occlusion, this.viewM, false),
-      whole: material(this.occlusion, this.viewM, true),
+      cut: material(this.occlusion, this.viewM),
+      whole: material(this.occlusion, this.viewM, { whole: true }),
+      far: material(this.occlusion, this.viewM, { whole: true, far: true }),
     }
     for (const t of built.tiles) {
       const box = new THREE.Box3(
@@ -457,7 +481,7 @@ export class ModelLayer {
         mesh.castShadow = true
         mesh.receiveShadow = true
         this.city.add(mesh)
-        this.cityRuns.push({ mesh, tile: t, run, inside: false })
+        this.cityRuns.push({ mesh, tile: t, run, inside: false, far: false })
       }
     }
     this.drawYear(modelUniforms.year.value)
@@ -1053,27 +1077,34 @@ export class ModelLayer {
   /** Gives each tile of the city the lighter of its materials that draws all of it right. */
   private paintCity() {
     if (!this.cityMaterials) return
-    const { cut, whole } = this.cityMaterials
+    const { cut, whole, far } = this.cityMaterials
     const year = modelUniforms.year.value
-    for (const { mesh, tile, inside } of this.cityRuns)
-      mesh.material =
-        !this.wholeBuilt || this.painting || !inside || cutOffIn(tile, year) ? cut : whole
+    for (const r of this.cityRuns)
+      r.mesh.material =
+        !this.cityBuilt || this.painting || !r.inside || cutOffIn(r.tile, year)
+          ? cut
+          : r.far
+            ? far
+            : whole
   }
 
-  /** One of the city's tiles in its `whole` material, for that shader to be built. */
-  wholeSample(): THREE.Object3D | null {
+  /** One of the city's tiles in each material but `cut`, for their shaders to be built. */
+  citySamples(): THREE.Object3D[] {
     const run = this.cityRuns[0]
-    if (!run || !this.cityMaterials) return null
-    const mesh = new THREE.Mesh(run.mesh.geometry, this.cityMaterials.whole)
-    mesh.position.copy(run.mesh.position)
-    mesh.castShadow = mesh.receiveShadow = true
-    mesh.frustumCulled = false
-    return mesh
+    if (!run || !this.cityMaterials) return []
+    const { whole, far } = this.cityMaterials
+    return [whole, far].map((m) => {
+      const mesh = new THREE.Mesh(run.mesh.geometry, m)
+      mesh.position.copy(run.mesh.position)
+      mesh.castShadow = mesh.receiveShadow = true
+      mesh.frustumCulled = false
+      return mesh
+    })
   }
 
-  /** From now on what nothing is cut off is drawn as `whole`, its shader being built. */
-  useWhole() {
-    this.wholeBuilt = true
+  /** From now on each tile is drawn in the lightest of them, their shaders being built. */
+  useAll() {
+    this.cityBuilt = true
     this.paintCity()
   }
 
@@ -1171,8 +1202,18 @@ export class ModelLayer {
     // From further out the sedge painted on the banks stands for them.
     if (this.reeds) this.reeds.visible = camera.position.z * scale < REEDS_M_PX
     const eye = camera.position
-    for (const { mesh } of this.cityRuns) {
+    // What is off to the side is seen aslant, where a pixel covers a little less than its
+    // depth says: at most this share of it, in the picture's corners.
+    const halfTan = Math.tan((camera.fov * Math.PI) / 360)
+    const aslant = 1 / Math.hypot(1, halfTan, halfTan * camera.aspect)
+    const pxAt1 = (scale / planUniforms.pixelRatio.value) * aslant
+    const ahead = camera.getWorldDirection(this.ahead)
+    let changed = false
+    for (const r of this.cityRuns) {
+      const { mesh } = r
       const { center } = mesh.geometry.boundingSphere!
+      const far = depthOf(r, eye, ahead) * pxAt1 > FAR_PX_M
+      if (far !== r.far) [r.far, changed] = [far, true]
       const away = Math.hypot(
         center.x + mesh.position.x - eye.x,
         center.y + mesh.position.y - eye.y,
@@ -1180,6 +1221,7 @@ export class ModelLayer {
       )
       mesh.renderOrder = BEFORE_GROUND - 1 / (1 + away / 1000)
     }
+    if (changed) this.paintCity()
   }
 
   /** Called per frame with the scale; true while the city is rising or sinking. */
@@ -1216,6 +1258,18 @@ function band(v: F, a: F | number, b: F | number, px: F) {
   return smoothstep(lo.sub(px), lo.add(px), v).mul(
     float(1).sub(smoothstep(hi.sub(px), hi.add(px), v)),
   )
+}
+
+/**
+ * What `f` works out where `on`, and `off` everywhere else, without working it out there:
+ * for what has faded away to `off`, or is hidden, over much of the picture.
+ */
+function shownWhere(on: THREE.Node<'bool'>, off: V3, f: () => V3): V3 {
+  return Fn(() => {
+    const v = off.toVar()
+    If(on, () => v.assign(f()))
+    return v
+  })() as unknown as V3
 }
 
 /**
@@ -1396,32 +1450,42 @@ const STONE_PIERS = 0.4
 /** The rough coat of lime and sand under stucco, bared where its finish has gone: a share of the wall's colour. */
 const ROUGH_COAT = [0.88, 0.87, 0.86] as const
 
+/** The metres a pixel covers as the stones of a rubble wall fade out. */
+const RUBBLE_FADES: [number, number] = [0.05, 0.16]
+
 /**
  * A wall of small irregular stones set in mortar ("opus incertum", Vitruvius 2.8.1), as a
  * share of its colour: stones a hand or so across, each its own shade and lit on its
  * crown, with the mortar sunk between them. `at` is metres along and up the wall. Fades to
  * its average as the stones get too fine to draw.
  */
-function rubblePaint(at: THREE.Node<'vec2'>, px: F) {
+function rubblePaint(at: THREE.Node<'vec2'>, px: F): V3 {
+  return shownWhere(px.lessThan(RUBBLE_FADES[1]), vec3(1), () => rubbleStones(at, px))
+}
+function rubbleStones(at: THREE.Node<'vec2'>, px: F): V3 {
   const p = vec2(at.x.mul(5.2), at.y.mul(6.6))
-  const cell = floor(p)
-  const f = fract(p)
+  const cell = floor(p).toVar()
+  const f = fract(p).toVar()
   const nearest = float(8).toVar()
   const second = float(8).toVar()
   const which = float(0).toVar()
-  for (let i = -1; i <= 1; i++)
-    for (let j = -1; j <= 1; j++) {
-      const own = cell.x.add(i).mul(57).add(cell.y.add(j).mul(131)).abs()
-      const off = vec2(hash(own), hash(own.add(7919)))
-        .mul(0.76)
-        .add(vec2(i + 0.12, j + 0.12))
-        .sub(f)
-      const d = off.length().toVar()
-      second.assign(second.min(nearest.max(d)))
-      which.assign(select(d.lessThan(nearest), own, which))
-      nearest.assign(nearest.min(d))
-    }
-  const fine = float(1).sub(smoothstep(0.05, 0.16, px))
+  // A loop of the shader's own, not one written out nine times over: the longer a shader
+  // is the slower it draws, even where it skips most of it.
+  Loop(9, ({ i }) => {
+    const n = float(i)
+    const di = floor(n.div(3).add(0.01)).sub(1).toVar()
+    const dj = n.sub(di.add(1).mul(3)).sub(1).toVar()
+    const own = cell.x.add(di).mul(57).add(cell.y.add(dj).mul(131)).abs().toVar()
+    const off = vec2(hash(own), hash(own.add(7919)))
+      .mul(0.76)
+      .add(vec2(di.add(0.12), dj.add(0.12)))
+      .sub(f)
+    const d = off.length().toVar()
+    second.assign(second.min(nearest.max(d)))
+    which.assign(select(d.lessThan(nearest), own, which))
+    nearest.assign(nearest.min(d))
+  })
+  const fine = float(1).sub(smoothstep(...RUBBLE_FADES, px))
   const soft = px.mul(3)
   const joint = float(1).sub(smoothstep(0.03, soft.add(0.15), second.sub(nearest)))
   const shade = hash(which.add(31)).sub(0.5).mul(0.26)
@@ -1430,6 +1494,9 @@ function rubblePaint(at: THREE.Node<'vec2'>, px: F) {
   const stone = vec3(warm, 0, warm.negate()).add(shade.add(crown).add(1.04))
   return mix(vec3(1), mix(stone, vec3(0.76, 0.75, 0.73), joint), fine)
 }
+
+/** No splash of the street reaches higher up a wall than this, metres (`wallPaint`). */
+const SPLASH_TOP_M = 1.2
 
 /**
  * The walls of the generated houses, painted on (`SKIN`), after the street fronts of
@@ -1445,8 +1512,40 @@ function rubblePaint(at: THREE.Node<'vec2'>, px: F) {
  * generated. Returns what the wall's colour is multiplied by, and fades to its
  * average as the pattern gets too fine to draw.
  */
-function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F) {
+function wallPaint(
+  surface: F,
+  kind: F,
+  seed: F,
+  along: F,
+  len: F,
+  top: F,
+  up: F,
+  far: boolean,
+): V3 {
   const px = max(fwidth(along), fwidth(up)).max(0.02)
+  // The whole number the seed was made from (buildModel.ts), rounded, so that a pixel's
+  // error never changes it, and street.ts `frontBays` finds the same shops.
+  const id = floor(seed.mul(900).add(0.5))
+  // The dado, a warmer, darker plaster to about a metre; now and then painted red.
+  const red = step(0.6, hash(id.add(3)))
+  const dadoCol = mix(vec3(0.92, 0.9, 0.87), vec3(0.93, 0.76, 0.68), red)
+  const dado = float(1).sub(smoothstep(float(0.95).sub(px), float(0.95).add(px), up))
+  // The shade under the eaves, only below them (not on a gable).
+  const eaves = smoothstep(top.sub(0.9), top.sub(0.05), up).mul(step(up, top.add(0.05)))
+  const shade = mix(float(1), float(0.8), eaves)
+  const flats = step(kind, 0.5)
+  const store = step(1.5, kind).mul(step(kind, 2.5))
+  const country = step(2.5, kind).mul(step(kind, 3.5))
+  // Its finish, the same draw as `finishOf`; a house round a court is always stuccoed.
+  const lots = flats.add(country).add(step(5.5, kind).mul(step(kind, 6.5)))
+  const finish = hash(id.add(FINISH_SALT))
+  const upTo = (to: number) => step(finish, to)
+  const rubble = lots.mul(upTo(FINISH_TO.rubble)).add(store)
+  // What is left of it all once `broad` and `detail`, below, are nothing.
+  if (far)
+    return mix(vec3(1), dadoCol, dado.mul(0.5).mul(float(1).sub(rubble)))
+      .mul(shade)
+      .mul(0.95)
   // Each drawn while it is a few pixels across: windows close in, shops further out.
   const detail = float(1).sub(smoothstep(0.12, 0.45, px))
   const broad = float(1).sub(smoothstep(0.4, 1.2, px))
@@ -1457,14 +1556,8 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     dot(sight, gradientOf(along)).div(inward),
     dot(sight, gradientOf(up)).div(inward),
   ]
-  // The whole number the seed was made from (buildModel.ts), rounded, so that a pixel's
-  // error never changes it, and street.ts `frontBays` finds the same shops.
-  const id = floor(seed.mul(900).add(0.5))
   const front = step(0.5, surface).mul(step(surface, 1.5))
-  const flats = step(kind, 0.5)
   const house = step(0.5, kind).mul(step(kind, 1.5))
-  const store = step(1.5, kind).mul(step(kind, 2.5))
-  const country = step(2.5, kind).mul(step(kind, 3.5))
   const inside = band(along, 0.5, len.sub(0.5), px)
   // Shops: bays of 3–4 m along the front, most of them open.
   const bayW = len.div(max(float(1), floor(len.div(seed.mul(0.9).add(3.2)))))
@@ -1554,24 +1647,24 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     0.6,
     hash(id.add(col.mul(29)).add(storey.mul(211)).add(surface.mul(17)).add(5)),
   )
-  const reveal = recess(inCol, w0, w1, inStorey, wz0, wz1, REVEAL_M, into)
-  const seenX = inCol.add(into[0].mul(reveal.far).mul(REVEAL_M)).sub(w0)
-  const joint = float(1)
-    .sub(smoothstep(0.012, float(0.02).add(px.mul(0.5)), fract(seenX.div(0.19)).mul(0.19)))
-    .mul(float(1).sub(smoothstep(0.02, 0.08, px)))
-  const boards = vec3(0.5, 0.38, 0.28).mul(mix(float(1), float(0.55), joint))
-  const pane = mix(
-    // The wall's thickness: its sill in the light, its head in the shade.
-    vec3(float(0.72).add(reveal.foot.mul(0.25)).sub(reveal.head.mul(0.27))),
-    mix(vec3(0.14, 0.13, 0.13), boards, closed),
-    reveal.back,
-  )
-  // The dado, a warmer, darker plaster to about a metre; now and then painted red.
-  const red = step(0.6, hash(id.add(3)))
-  const dadoCol = mix(vec3(0.92, 0.9, 0.87), vec3(0.93, 0.76, 0.68), red)
-  const dado = float(1).sub(smoothstep(float(0.95).sub(px), float(0.95).add(px), up))
-  // The shade under the eaves, only below them (not on a gable).
-  const eaves = smoothstep(top.sub(0.9), top.sub(0.05), up).mul(step(up, top.add(0.05)))
+  const isWindow = win.mul(inside).greaterThan(0).toVar()
+  const glazed = () => {
+    const reveal = recess(inCol, w0, w1, inStorey, wz0, wz1, REVEAL_M, into)
+    const seenX = inCol.add(into[0].mul(reveal.far).mul(REVEAL_M)).sub(w0)
+    const joint = float(1)
+      .sub(
+        smoothstep(0.012, float(0.02).add(px.mul(0.5)), fract(seenX.div(0.19)).mul(0.19)),
+      )
+      .mul(float(1).sub(smoothstep(0.02, 0.08, px)))
+    const boards = vec3(0.5, 0.38, 0.28).mul(mix(float(1), float(0.55), joint))
+    return mix(
+      // The wall's thickness: its sill in the light, its head in the shade.
+      vec3(float(0.72).add(reveal.foot.mul(0.25)).sub(reveal.head.mul(0.27))),
+      mix(vec3(0.14, 0.13, 0.13), boards, closed),
+      reveal.back,
+    )
+  }
+  const pane = shownWhere(isWindow, vec3(0), glazed)
   // Its weather: broad patches, fine ones, streaks run down from the eaves, and the
   // splash of the street along its foot.
   const at = vec2(along.add(id.mul(3.7)), up.add(id.mul(1.3)))
@@ -1579,42 +1672,52 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     surface.greaterThan(0.5).and(surface.lessThan(2.5)),
     broad,
     () => {
-      const patches = mx_noise_float(at.mul(0.55)).mul(0.07)
-      const grain = mx_noise_float(at.mul(3.1)).mul(0.045).mul(detail)
-      const run = smoothstep(0.05, 0.6, mx_noise_float(vec2(at.x.mul(2.3), at.y.mul(0.22))))
-        .mul(smoothstep(top.sub(4.5), top.sub(0.4), up))
-        .mul(step(up, top.add(0.05)))
-        .mul(0.13)
-      const splash = float(1)
-        .sub(smoothstep(0.05, mx_noise_float(at.mul(1.4)).mul(0.35).add(0.75), up))
-        .mul(0.1)
-      return patches.add(grain).sub(run).sub(splash)
+      const v = mx_noise_float(at.mul(0.55)).mul(0.07).toVar()
+      // Each only where it is not nothing.
+      If(detail.greaterThan(0), () => {
+        v.addAssign(mx_noise_float(at.mul(3.1)).mul(0.045).mul(detail))
+      })
+      If(up.greaterThan(top.sub(4.5)).and(up.lessThanEqual(top.add(0.05))), () => {
+        v.subAssign(
+          smoothstep(0.05, 0.6, mx_noise_float(vec2(at.x.mul(2.3), at.y.mul(0.22))))
+            .mul(smoothstep(top.sub(4.5), top.sub(0.4), up))
+            .mul(0.13),
+        )
+      })
+      If(up.lessThan(SPLASH_TOP_M), () => {
+        v.subAssign(
+          float(1)
+            .sub(smoothstep(0.05, mx_noise_float(at.mul(1.4)).mul(0.35).add(0.75), up))
+            .mul(0.1),
+        )
+      })
+      return v
     },
   )
-  // Its finish, the same draw as `finishOf`; a house round a court is always stuccoed.
-  const lots = flats.add(country).add(step(5.5, kind).mul(step(kind, 6.5)))
-  const finish = hash(id.add(FINISH_SALT))
-  const upTo = (to: number) => step(finish, to)
-  const rubble = lots.mul(upTo(FINISH_TO.rubble)).add(store)
   const worn = lots.mul(upTo(FINISH_TO.worn)).mul(float(1).sub(upTo(FINISH_TO.rubble)))
-  const framed = lots
-    .mul(upTo(FINISH_TO.framed))
-    .mul(float(1).sub(upTo(FINISH_TO.worn)))
-    .mul(step(FRAMED_FROM_M, top))
   // What shows of it: the wall's paint, and in w how much of it is bare stone, which
   // takes neither the plaster's colour nor its dado.
   const face = Fn(() => {
     const v = vec4(1, 1, 1, 0).toVar()
     const wall = surface.greaterThan(0.5).and(surface.lessThan(2.5))
     If(wall.and(broad.greaterThan(0.01)), () => {
-      If(rubble.greaterThan(0.5), () => {
+      // Its own, ahead of the branches: first worked out in one, it is lost to the others.
+      const at = vec2(along.add(id.mul(3.7)), up.add(id.mul(1.3))).toVar()
+      // Drawn while a patch is many pixels across: smaller, it would be a stain.
+      const near = float(1)
+        .sub(smoothstep(0.08, 0.24, px))
+        .toVar()
+      const isRubble = rubble.greaterThan(0.5).toVar()
+      const isWorn = worn.greaterThan(0.5).and(near.greaterThan(0.01)).toVar()
+      const stones = shownWhere(isRubble.or(isWorn), vec3(1), () =>
+        rubblePaint(at, px),
+      ).toVar()
+      If(isRubble, () => {
         const beds = mx_noise_float(vec2(at.x.mul(0.5), at.y.mul(2.1)))
-        v.assign(vec4(rubblePaint(at, px).mul(beds.mul(0.09).add(1)).mul(broad), 1))
+        v.assign(vec4(stones.mul(beds.mul(0.09).add(1)).mul(broad), 1))
         v.xyz.addAssign(float(1).sub(broad))
       })
-      // Drawn while a patch is many pixels across: smaller, it would be a stain.
-      const near = float(1).sub(smoothstep(0.08, 0.24, px))
-      If(worn.greaterThan(0.5).and(near.greaterThan(0.01)), () => {
+      If(isWorn, () => {
         // How far gone the stucco is: most at the wall's foot, where the damp rises, at its
         // corners and under its eaves; elsewhere seldom, in one broad piece.
         const goneAt = (z: F) => {
@@ -1643,24 +1746,18 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
         const [coat, bare] = [past(gone, 0.52), past(gone, 0.58)]
         const base = attribute('colour', 'vec4').xyz
         const rough = vec3(...ROUGH_COAT)
-        const stone = rgbOf(C.rubble[1]).div(base).mul(rubblePaint(at, px))
+        const stone = rgbOf(C.rubble[1]).div(base).mul(stones)
         // The coats stand out from the stone, and shade it under their upper edge.
-        const lip = bare
-          .mul(float(1).sub(past(goneAt(float(0.07)), 0.58)))
-          .mul(float(1).sub(smoothstep(0.03, 0.09, px)))
+        const lip = float(0).toVar()
+        If(px.lessThan(0.09).and(bare.greaterThan(0)), () => {
+          lip.assign(
+            bare
+              .mul(float(1).sub(past(goneAt(float(0.07)), 0.58)))
+              .mul(float(1).sub(smoothstep(0.03, 0.09, px))),
+          )
+        })
         const under = mix(rough, stone.mul(float(1).sub(lip.mul(0.42))), bare)
         v.assign(vec4(under, coat.mul(near)))
-      })
-      If(framed.greaterThan(0.5), () => {
-        // Hair cracks down the posts of the floors above the masonry one, here and there.
-        // (`up` alone: a value the windows share, first worked out in here, is lost to them.)
-        const wander = mx_noise_float(at.mul(0.9)).mul(0.3)
-        const off = fract(along.div(1.9)).sub(0.5).mul(1.9).add(wander).abs()
-        const post = float(1).sub(smoothstep(0.015, px.mul(0.7).add(0.035), off))
-        const cracked = smoothstep(0.05, 0.3, mx_noise_float(at.mul(0.45)))
-        const crack = post.mul(cracked).mul(step(3.8, up)).mul(0.18).mul(broad)
-        // All of it, dado too, so that it darkens whatever the plaster is there.
-        v.assign(vec4(vec3(float(1).sub(crack)), 0))
       })
     })
     return v
@@ -1680,11 +1777,12 @@ function wallPaint(surface: F, kind: F, seed: F, along: F, len: F, top: F, up: F
     .mul(detail)
   const pier = vec3(0.86, 0.82, 0.74).mul(float(1).sub(bed.mul(0.3)))
   const coat = mix(vec3(1), dadoCol, dado.mul(mix(0.5, 1, broad)).mul(float(1).sub(rubble)))
-  // Stucco keeps its cracks (`face`, w 0); where it is gone the stone shows instead.
+  // A worn wall's stucco is dull as its rough coat where it is whole (`face`, w 0); where
+  // it is gone the stone shows instead.
   const stuccoed = coat.mul(mix(face.xyz, vec3(1), step(1e-4, face.w)))
   const plaster = mix(mix(stuccoed, face.xyz, face.w), pier, piers)
     .mul(weather)
-    .mul(mix(float(1), float(0.8), eaves))
+    .mul(shade)
     .mul(mix(float(0.95), float(1), broad))
   const leaf = vec3(0.3, 0.22, 0.17)
   return mix(
@@ -1769,18 +1867,33 @@ function tiltSum(x: F): F {
     .mul(COVER / 4)
 }
 
-function roofPaint(surface: F, seed: F, across: F, down: F, run: F) {
+function roofPaint(surface: F, seed: F, across: F, down: F, run: F, far: boolean) {
   const px = max(pxOf(across), pxOf(down))
   const wide = rowsWide(across)
+  // The flat tile in the shade of the cover tiles either side.
+  const gutter = rowsMean(gutterSum, across.div(ROW_M), wide)
+  const round = mix(float(1), float(ROUND_LIGHT), smoothstep(0.15, 0.9, wide))
+  const at = vec2(across.add(seed.mul(71)), down.mul(0.6).add(seed.mul(37)))
+  // A great roof, a monument's, in broader stains too, which show from further off.
+  const great = noiseWhere(
+    surface.greaterThan(2.5).and(surface.lessThan(3.5)).and(run.greaterThan(6)),
+    float(1).sub(smoothstep(0.5, 1.8, px)),
+    () => mx_noise_float(at.mul(0.12)).mul(0.13),
+  )
+  // The roof's colour is what it comes to from afar.
+  const plain = float(1)
+    .sub(gutter.mul(GUTTER_SHADE))
+    .mul(round)
+    .div((1 - GUTTER * GUTTER_SHADE) * ROUND_LIGHT)
+    .mul(great)
+  // The rest of it is nothing by then.
+  if (far) return plain
   // A tile's own shade, and the foot of its course, are gone before they are a pixel's.
   const tiles = float(1).sub(smoothstep(0.05, 0.17, px))
   const stains = float(1).sub(smoothstep(0.15, 0.6, px))
   const lines = float(1).sub(smoothstep(0.12, 0.5, px))
   const fine = float(1).sub(smoothstep(0.04, 0.14, px))
   const onCover = step(fract(across.div(ROW_M)), COVER)
-  // The flat tile in the shade of the cover tiles either side.
-  const gutter = rowsMean(gutterSum, across.div(ROW_M), wide)
-  const round = mix(float(1), float(ROUND_LIGHT), smoothstep(0.15, 0.9, wide))
   // The courses, those of the cover tiles half a tile off the flat ones'.
   const course = down.div(0.45).add(onCover.mul(0.5))
   const foot = smoothstep(float(0.86).sub(px), 0.97, fract(course))
@@ -1790,7 +1903,6 @@ function roofPaint(surface: F, seed: F, across: F, down: F, run: F) {
     .add(onCover.mul(53))
     .add(floor(seed.mul(1000)).mul(7919))
   const patch = float(1).add(hash(cell.abs()).sub(0.5).mul(0.2))
-  const at = vec2(across.add(seed.mul(71)), down.mul(0.6).add(seed.mul(37)))
   const stain = noiseWhere(
     surface.greaterThan(2.5).and(surface.lessThan(3.5)),
     stains,
@@ -1799,27 +1911,14 @@ function roofPaint(surface: F, seed: F, across: F, down: F, run: F) {
         .mul(0.1)
         .add(mx_noise_float(at.mul(1.3)).mul(0.07)),
   )
-  // A great roof, a monument's, in broader stains too, which show from further off.
-  const great = noiseWhere(
-    surface.greaterThan(2.5).and(surface.lessThan(3.5)).and(run.greaterThan(6)),
-    float(1).sub(smoothstep(0.5, 1.8, px)),
-    () => mx_noise_float(at.mul(0.12)).mul(0.13),
-  )
   const ridge = float(1).sub(smoothstep(0.2, 0.35, down))
   const eave = smoothstep(run.sub(0.3), run.sub(0.1), down)
-  return (
-    float(1)
-      .sub(gutter.mul(GUTTER_SHADE))
-      .mul(round)
-      // The roof's colour is what it comes to from afar.
-      .div((1 - GUTTER * GUTTER_SHADE) * ROUND_LIGHT)
-      .mul(mix(float(1), patch, tiles))
-      .mul(float(1).sub(foot.mul(0.22).mul(fine)))
-      .mul(stain)
-      .mul(great)
-      .mul(mix(float(1), float(0.82), ridge.mul(lines)))
-      .mul(mix(float(1), float(0.78), eave.mul(lines)))
-  )
+  return plain
+    .mul(mix(float(1), patch, tiles))
+    .mul(float(1).sub(foot.mul(0.22).mul(fine)))
+    .mul(stain)
+    .mul(mix(float(1), float(0.82), ridge.mul(lines)))
+    .mul(mix(float(1), float(0.78), eave.mul(lines)))
 }
 
 /** A roof's normal in the camera's space, turned over each round cover tile. */
@@ -2080,7 +2179,15 @@ function coursesPaint(height: F) {
  * its ground, where the wall gives it (wall.ts `UP`): the foot is darker with damp, and
  * rain has streaked the face below its string-course. Fades to its average as it gets too fine to draw.
  */
-function ashlarPaint(seed: F, along: F, height: F, up: F) {
+function ashlarPaint(seed: F, along: F, height: F, up: F, far: boolean): V3 {
+  // The weather: damp at the foot.
+  const weathered = step(5, up)
+  const over = up.sub(10)
+  const damp = float(1)
+    .sub(smoothstep(0.2, 2.6, over))
+    .mul(0.13)
+  // The rest of it is nothing by then.
+  if (far) return vec3(float(1).sub(damp.mul(weathered)))
   const px = max(fwidth(along), fwidth(height)).max(0.005)
   const joints = float(1).sub(smoothstep(0.06, 0.22, px))
   const blocks = float(1).sub(smoothstep(0.2, 0.8, px))
@@ -2126,12 +2233,7 @@ function ashlarPaint(seed: F, along: F, height: F, up: F) {
         .mul(0.1),
     )
     .mul(joints)
-  // The weather: damp at the foot, and streaks a metre or so apart running down the face.
-  const weathered = step(5, up)
-  const over = up.sub(10)
-  const damp = float(1)
-    .sub(smoothstep(0.2, 2.6, over))
-    .mul(0.13)
+  // Streaks a metre or so apart running down the face.
   const across = along.div(0.9)
   const cell = floor(across)
   const f = fract(across)
@@ -2387,11 +2489,6 @@ function opaque(colour: V3): V3 {
   return Object.defineProperty(colour, 'a', { value: float(1) })
 }
 
-/**
- * What the buildings are drawn with. `whole` is for those that nothing of is cut off or
- * fades out: a GPU can only pass over what is hidden behind a surface before shading it
- * where the shader never leaves a pixel of that surface out.
- */
 /** Weathered tufa, in the lie of its beds, and what stains it. */
 const ROCK = {
   pale: new THREE.Color('#B9A580'),
@@ -2451,7 +2548,14 @@ function cragPaint(on: THREE.Node<'bool'>, slope: F, height: F) {
 }
 const rgbOf = (c: THREE.Color) => vec3(c.r, c.g, c.b)
 
-function material(occlusion: Occlusion, viewM: F, whole: boolean) {
+/**
+ * What the buildings are drawn with. `whole` is for those that nothing of is cut off or
+ * fades out: a GPU can only pass over what is hidden behind a surface before shading it
+ * where the shader never leaves a pixel of that surface out. `far` is for those so far off
+ * that a pixel covers over `FAR_PX_M` metres: without the paint that has faded away by
+ * then, which would slow the shader though none of it shows.
+ */
+function material(occlusion: Occlusion, viewM: F, { whole = false, far = false } = {}) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
   // Built by hand, the geometry's winding is not consistent: both faces are drawn,
   // and three turns each face's normal towards the eye.
@@ -2564,14 +2668,14 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
       bedsPaint(surface, skin.y, skin.z, skin.w),
       select(
         surface.greaterThan(3.5),
-        ashlarPaint(seed, skin.y, skin.z, skin.w),
+        ashlarPaint(seed, skin.y, skin.z, skin.w, far),
         select(
           surface.greaterThan(2.5),
-          vec3(roofPaint(surface, seed, skin.y, skin.z, skin.w)),
+          vec3(roofPaint(surface, seed, skin.y, skin.z, skin.w, far)),
           select(
             surface.greaterThan(0.5),
-            wallPaint(surface, kind, seed, skin.y, skin.z, skin.w, built),
-            vec3(stonePaint(surface)),
+            wallPaint(surface, kind, seed, skin.y, skin.z, skin.w, built, far),
+            far ? vec3(1) : vec3(stonePaint(surface)),
           ),
         ),
       ),
@@ -2602,8 +2706,8 @@ function material(occlusion: Occlusion, viewM: F, whole: boolean) {
     .mul(soot)
   // A little haze with distance, as over a real city: what is far off is paler and
   // flatter, so the near streets stand out from the roofs behind them.
-  const far = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
-  const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), far.mul(0.25))
+  const away = smoothstep(1.2, 3.5, cameraPosition.sub(positionWorld).length().div(viewM))
+  const hazed = mix(lit, vec3(HAZE.r, HAZE.g, HAZE.b), away.mul(0.25))
   mat.colorNode = opaque(
     plaster(hazed, paledNear(level), foot.mul(mix(float(1), open, 0.3))),
   )

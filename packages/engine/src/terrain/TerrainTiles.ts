@@ -7,6 +7,8 @@ import {
   terrainUniforms,
   type TileTextures,
 } from './material.ts'
+import { evidenceUniforms } from '../rome/evidence.ts'
+import { portraitUniforms } from '../rome/portrait.ts'
 import { planUniforms } from '../rome/shading.ts'
 import type { TileJob, TileResult } from './heightWorker.ts'
 import type { MeshJob, MeshResult, PlateFrame } from './meshWorker.ts'
@@ -117,7 +119,7 @@ export class TerrainTiles {
   /** The rectangle, plane metres, where tiles take the fine grid: the model's board. */
   private fineRect: [number, number, number, number] | null = null
   /** Built with the first tile, once the shared textures they read have loaded. */
-  private materials?: Record<'plain' | 'rome', ReturnType<typeof createTerrainMaterial>>
+  private materials?: ReturnType<typeof createMaterials>
   /** Whether the view is close enough for anything of the plan of Rome to show. */
   private planShows = false
   private workers: Worker[] = []
@@ -305,25 +307,42 @@ export class TerrainTiles {
   private materialFor(node: Node) {
     const m = (this.materials ??= createMaterials())
     return this.planShows && node.level >= ROME_FROM_LEVEL && this.overlapsPlan(node)
-      ? m.rome
+      ? m[this.standingBuilt ? romeMaterial() : 'rome']
       : m.plain
   }
 
   /**
-   * A mesh in each material, for their shaders to be built before either is needed: in
-   * all of them, or those the view last given to `update` calls for.
+   * Whether the shader of `standing` is built. Taken to be until the first view's are
+   * (`samples`), which it is among if that calls for it: nothing is drawn before then.
    */
-  samples(which: 'all' | 'view'): THREE.Object3D[] {
-    const materials = (this.materials ??= createMaterials())
+  private standingBuilt = true
+
+  /**
+   * A mesh in each material that a shader is to be built for: those the view last given to
+   * `update` calls for, before anything is drawn; those that any other may, as soon as the
+   * map has settled; and the one over Rome that is left, which only makes the map quicker
+   * or a filter's first use smoother, in its own time. Each takes the page about a second.
+   */
+  samples(which: 'view' | 'any' | 'left'): THREE.Object3D[] {
+    const { plain, standing, rome } = (this.materials ??= createMaterials())
     const used =
-      which === 'all'
-        ? Object.values(materials)
-        : [...new Set(this.selected.map((n) => this.materialFor(n)))]
+      which === 'view'
+        ? [...new Set(this.selected.map((n) => this.materialFor(n)))]
+        : which === 'any'
+          ? // The first view's again, if it had none of the model's lights yet.
+            [plain, this.standingBuilt ? standing : rome]
+          : [this.standingBuilt ? rome : standing]
+    if (which === 'view') this.standingBuilt = used.includes(standing)
     return used.map(({ material }) => {
       const mesh = new THREE.Mesh(this.geometry, material)
       mesh.frustumCulled = false
       return mesh
     })
+  }
+
+  /** From now on Rome is drawn with `standing` where it can be, its shader being built. */
+  useStanding() {
+    this.standingBuilt = true
   }
 
   private isFine(node: Node) {
@@ -524,9 +543,18 @@ export class TerrainTiles {
 }
 
 const createMaterials = () => ({
-  plain: createTerrainMaterial(TEXELS, false),
-  rome: createTerrainMaterial(TEXELS, true),
+  plain: createTerrainMaterial(TEXELS, null),
+  // Over Rome: once its model stands, and whatever is shown.
+  standing: createTerrainMaterial(TEXELS, {}),
+  rome: createTerrainMaterial(TEXELS, { portrait: true, evidence: true }),
 })
+
+/** The lighter of the materials over Rome that has all that shows in this frame's view. */
+function romeMaterial() {
+  const portrait = portraitUniforms.ready.value > 0 && planUniforms.meshShown.value < 1
+  const plaster = evidenceUniforms.paled.some((u) => u.value > 0)
+  return portrait || plaster ? 'rome' : 'standing'
+}
 
 /** The camera's focal length in the viewport's pixels. */
 const focalOf = (camera: THREE.PerspectiveCamera, viewportPx: number) =>

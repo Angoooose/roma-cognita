@@ -159,18 +159,29 @@ export interface TileTextures {
 }
 
 /**
- * The terrain material: one for the tiles over the plan of Rome (`rome`), and one for
+ * What a material for the tiles over Rome has in it besides the plan and its fields: the
+ * city drawn from overhead (rome/portrait.ts), and the ground turned to plaster where one
+ * kind of evidence is shown alone. Most views have neither, and a shader without them
+ * draws those sooner: even paint whose branch is never taken slows the rest.
+ */
+export interface RomeParts {
+  portrait?: boolean
+  evidence?: boolean
+}
+
+/**
+ * The terrain material: those for the tiles over the plan of Rome (`rome`), and one for
  * all the rest. Building a node material's shader is the expensive part — some 30 ms of
  * the main thread for this graph — and three rebuilds it for every material it has not
- * seen, even when the WGSL comes out the same. So there are only the two graphs, and what
+ * seen, even when the WGSL comes out the same. So there are only the few graphs, and what
  * differs per tile (its textures and where it sits) is swapped in by `bind` just before
  * the tile draws: three keeps each object's bindings apart.
  *
- * Two and not one with branches: a GPU sets registers aside for the longest path through
+ * Not one with branches: a GPU sets registers aside for the longest path through
  * a shader whether a pixel takes it or not, so the plan's cost was felt all over the map;
  * and together they read more textures than the sixteen every device allows.
  */
-export function createTerrainMaterial(n: number, rome: boolean) {
+export function createTerrainMaterial(n: number, rome: RomeParts | null) {
   const slots = {
     terrain: texture(blankTile(THREE.RGBAFormat)),
     water: texture(blankTile(THREE.RGBAFormat)),
@@ -449,16 +460,14 @@ export function createTerrainMaterial(n: number, rome: boolean) {
             float(1).sub(max(plateMask(mx, my, pxM), planRoads).mul(streetsShow(pxM))),
           ),
         )
-        .mul(nearRomeOnly(float(1), () => float(1).sub(portraitCover(mx, my, pxM)))),
+        .mul(rome?.portrait ? float(1).sub(portraitCover(mx, my, pxM)) : float(1)),
     )
     // The plan of Rome over them, close in: bridges on the river (rome/shading.ts).
     const withPlan = nearRomeOnly(withRoads, () =>
-      planShading(withRoads, mx, my, pxM, planRoads),
+      planShading(withRoads, mx, my, pxM, planRoads, !!rome?.evidence),
     )
     // The city drawn from overhead over it, until its model rises (rome/portrait.ts).
-    const withCity = nearRomeOnly(withPlan, () =>
-      portraitShading(withPlan, mx, my, pxM, lit),
-    )
+    const withCity = rome?.portrait ? portraitShading(withPlan, mx, my, pxM, lit) : withPlan
     // A focused polity's outline: a bright line in a thin ink casing, over every border.
     const bordered = mix(withCity, pol.line, pol.lineAlpha)
     const cased = mix(bordered, INK, pol.focusCaseAlpha)

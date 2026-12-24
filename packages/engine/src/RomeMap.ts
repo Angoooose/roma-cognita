@@ -23,6 +23,8 @@ import { entries, frame, hitFor, type MapRef } from './find.ts'
 
 /** The screen's right in the world, reused each frame. */
 const SCREEN_RIGHT = new THREE.Vector3()
+/** How long the map has been still for before `finish` takes the page up, ms. */
+const QUIET_MS = 2000
 /** Higher than anything in the model of Rome stands over the sea, metres. */
 const MODEL_TOP_M = 140
 /** How finely what is drawn behind a name is looked for, metres (`met`). */
@@ -155,18 +157,38 @@ export class RomeMap {
   private prewarmed = false
   private async prewarm() {
     this.prewarmed = true
-    const g = this.model.group
-    g.visible = true
-    const whole = this.model.wholeSample()
-    const built = this.compile([...this.terrain.samples('all'), ...(whole ? [whole] : [])])
-    g.visible = false
-    await built
-    this.model.useWhole()
+    await this.compileForModel([
+      ...this.terrain.samples('any'),
+      ...this.model.citySamples(),
+    ])
+    this.model.useAll()
     this.warm = true
     this.dirty = true
   }
   /** Once all of `prewarm`'s shaders are built. */
   private warm = false
+
+  /**
+   * The shader left over (TerrainTiles `samples`), once nothing has moved for a while: the
+   * page is held up as it is put together, which is not to be in the middle of a zoom.
+   */
+  private finished = false
+  private async finish() {
+    this.finished = true
+    await this.compileForModel(this.terrain.samples('left'))
+    this.terrain.useStanding()
+    this.dirty = true
+  }
+
+  /** `compile` as when the model shows, whose lights change every shader. */
+  private compileForModel(samples: THREE.Object3D[]) {
+    const g = this.model.group
+    const shown = g.visible
+    g.visible = true
+    const built = this.compile(samples)
+    g.visible = shown
+    return built
+  }
 
   /** Builds the shaders of all that is visible, and of `samples`, off the main thread. */
   private compile(samples: THREE.Object3D[]) {
@@ -352,7 +374,11 @@ export class RomeMap {
       this.dirty = true
       return
     }
-    if (!this.dirty) return
+    if (!this.dirty) {
+      if (this.warm && !this.finished && this.idle && now - this.lastTime > QUIET_MS)
+        this.finish()
+      return
+    }
 
     const dt = now - this.lastTime
     this.lastTime = now

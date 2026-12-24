@@ -350,6 +350,7 @@ function planOver(
   plate: F,
   roads: F,
   tiber: F,
+  evidence: boolean,
 ) {
   const aa = pxM.mul(0.6)
   const px = planUniforms.pixelRatio.mul(pxM)
@@ -556,22 +557,23 @@ function planOver(
   // turns to plaster: the streets and roads by how sure their line is, the Forum's
   // square as known, the recorded gardens as guessed; what lies between is the generated city's.
   const [, known, guessed, generated] = evidenceUniforms.paled
-  If(known.add(guessed).add(generated).greaterThan(0), () => {
-    const between = mix(
-      paled(float(LEVEL.generated)),
-      paled(float(LEVEL.guessed)),
-      groundStanding(mx, my),
-    )
-    const pale = mix(
-      mix(between, paled(float(LEVEL.known)), onSquare),
-      paled(streetLevel),
-      onStreet,
-    )
-    // It turns with the fields' coming in: farther out the country is the map's own
-    // terrain, which is no part of the model, and the plate's edge would show on it.
-    const mine = max(plate, roads).mul(planUniforms.meshShown).mul(fieldUniforms.reveal)
-    out.assign(plasterGround(out, pale.mul(mine)))
-  })
+  if (evidence)
+    If(known.add(guessed).add(generated).greaterThan(0), () => {
+      const between = mix(
+        paled(float(LEVEL.generated)),
+        paled(float(LEVEL.guessed)),
+        groundStanding(mx, my),
+      )
+      const pale = mix(
+        mix(between, paled(float(LEVEL.known)), onSquare),
+        paled(streetLevel),
+        onStreet,
+      )
+      // It turns with the fields' coming in: farther out the country is the map's own
+      // terrain, which is no part of the model, and the plate's edge would show on it.
+      const mine = max(plate, roads).mul(planUniforms.meshShown).mul(fieldUniforms.reveal)
+      out.assign(plasterGround(out, pale.mul(mine)))
+    })
 
   // The Tiber, with a soft darker bank. Where its own surface lies over it (river.ts), only
   // its bed, which shows through the water's edge.
@@ -681,15 +683,25 @@ function slopeLight(mx: F, my: F) {
  * The plan over the terrain's `colour` at plane position (`mx`, `my`), metres. `pxM`
  * is metres per device pixel, taken outside any branch. `roads` is how far the plan's
  * roads run on beyond the board: as far as the country round it (fields.ts
- * `countryMask`), so a road out of a gate does not stop short in the fields.
+ * `countryMask`), so a road out of a gate does not stop short in the fields. `evidence`
+ * is whether one kind of it may be shown alone.
  */
-export function planShading(colour: THREE.Node<'vec3'>, mx: F, my: F, pxM: F, roads: F) {
+export function planShading(
+  colour: THREE.Node<'vec3'>,
+  mx: F,
+  my: F,
+  pxM: F,
+  roads: F,
+  evidence: boolean,
+) {
   const plate = plateMask(mx, my, pxM)
   const tiber = riverSwap(mx, my, pxM)
   return Fn(() => {
     const out = vec3(colour).toVar()
     If(max(plate, roads, tiber).greaterThan(0), () => {
-      out.assign(planOver(out, mx, my, pxM, slopeLight(mx, my), plate, roads, tiber))
+      out.assign(
+        planOver(out, mx, my, pxM, slopeLight(mx, my), plate, roads, tiber, evidence),
+      )
     })
     return out
   })()

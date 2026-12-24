@@ -1218,14 +1218,13 @@ What is known and what is generated are kept apart in the data too:
   - The houses are plainer than the known buildings: walls in a narrow range of muted
     colours under one terracotta. Their finishes (`packages/engine/src/rome/finish.ts`)
     are after what Vitruvius says of Rome's own walls, and how common each was is a
-    guess: about six in ten are stucco; one in six is rubble left bare, small irregular
-    stones set in mortar ("opus incertum", 2.8.1); one in twelve has stucco fallen from
+    guess: about three in four are stucco; one in six is rubble left bare, small irregular
+    stones set in mortar ("opus incertum", 2.8.1); and one in twelve has stucco fallen from
     the rubble, at the foot, the corners and the eaves more than elsewhere, drawn only
-    close in, as from farther off the patches look like stains; and one in seven
-    has fine cracks down its upper floors, where the stucco covers the posts of wattle
-    and daub (2.8.20). Four in ten rows of shops have piers of squared stone between them
-    ("piers of stone", 2.8.17). Atrium houses are always stuccoed.
-    - Left out: net-faced walls, "used by everybody" in his day (2.8.1) but not through the
+    close in, as from farther off the patches look like stains. Four in ten rows of shops
+    have piers of squared stone between them ("piers of stone", 2.8.17). Atrium houses are always stuccoed.
+    - Left out: the fine cracks in stucco over the posts of wattle and daub (2.8.20);
+      net-faced walls, "used by everybody" in his day (2.8.1) but not through the
       whole window; burnt brick, which he names in tall buildings (2.8.17), for want of
       evidence of how early it was common; and mud brick, too thick for the city's
       walls (2.8.17–18).

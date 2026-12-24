@@ -449,7 +449,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
         ? shade(C.house, 0.03, own)
         : kind === LOT.warehouse
           ? shade(C.warehouse, 0.03, own)
-          : pickOf(finishOf(tone, h) === FINISH.rubble ? C.rubble : C.stucco, own)
+          : pickOf(finishOf(tone) === FINISH.rubble ? C.rubble : C.stucco, own)
     const tiles = roof === ROOF.flat ? shade(C.terrace, 0.04, own) : weathered(C.roof, own)
     if (kind === LOT.bath) {
       q.forEach((p, k) => houses.push([p, q[(k + 1) % 4], [since, until]]))
