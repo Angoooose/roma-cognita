@@ -5534,7 +5534,8 @@
         river. Quays of squared tufa probably of that century ran along the bank.
       guessed: >-
         The height of the quay and of the landing at its foot. How many stairs there
-        were and how they went down. The kind of fence.
+        were and how they went down. The kind of fence, and that it ran round the
+        landward sides, leaving the river side open to unload.
       sources:
         - source: livy
           locator: '41.27.8'
@@ -5558,11 +5559,47 @@
     - part: court
       known: >-
         Smaller ships were rowed and towed up from the sea. Larger ones unloaded into
-        river boats.
+        river boats. The barges that brought supplies up the Tiber were called
+        codicariae, and were hauled on ropes past quicker skiffs.
       guessed: >-
-        The boats, their shape and number, and the wine jars and sacks. The stones for
-        tying up are drawn after some found on this bank, whose date is not known.
+        How many boats there were and where they lay. The barges are drawn after later
+        ones: a wreck of about 400 CE from the harbour at the river's mouth, and a carved
+        relief of one unloading. Cranes unloaded ships in Vitruvius' day, but none is
+        recorded here. The jars, sacks, timber, carts and awnings. The stones for tying up
+        are drawn after some found on this bank, whose date is not known.
       sources:
+        - source: seneca-brev
+          locator: '13.4'
+          url: https://www.thelatinlibrary.com/sen/sen.brevita.shtml
+          quote: >-
+            naues nunc quoque ex antiqua consuetudine quae commeatus per Tiberim subuehunt
+            codicariae uocantur
+          supports: [known]
+        - source: propertius
+          locator: '1.14.3–4'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkOne.php
+          quote: >-
+            now amazed how quickly the boats slip by, now how slowly the barges are towed
+            along
+          supports: [known]
+        - source: pomey-kahanov-rieth-2012
+          locator: 'p. 254'
+          url: https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Pomey2012-ShipHulls.pdf
+          quote: >-
+            situated in the fore part of the hull to support the
+          supports: [guessed]
+        - source: ostia-antica-tiber
+          url: https://www.ostia-antica.org/introduction/rome-transport-tiber.htm
+          quote: >-
+            A relief of a tow boat with a lowered mast, in the Cathedral of Salerno.
+          supports: [guessed]
+        - source: vitruvius
+          locator: '10.2.10'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            but also to the loading and unloading of ships, some kinds being set upright,
+            and others placed horizontally on revolving platforms
+          supports: [guessed]
         - source: dionysius
           locator: '3.44.3'
           url: https://topostext.org/work/139
@@ -5627,6 +5664,16 @@
     great pierced mooring stones that popular accounts describe is not shown to be older
     than the Empire and is not drawn. The great vaulted hall behind it is its own
     record.
+
+    No picture or wreck of a Tiber barge of the Republic is known to us, so the barges
+    take their size from Fiumicino 1, "17.18 m long (overall) and 5.6 m wide", of the end
+    of the 4th or the beginning of the 5th century CE, with its mast in the fore part to
+    be towed by (Pomey, Kahanov and Rieth 2012, pp. 253–254, after Boetto 2008). Their
+    curled sternpost, the panelled screen over the steering oar, the mast with its cleats
+    lowered on a crutch and the plank to the shore are the Salerno relief's, and the
+    capstan is after a mosaic at Ostia, both imperial. Seneca says the name was an old
+    one. The ship from the sea, with a sail, stands for Dionysius' merchantmen; her form
+    is a guess.
 
 - id: sepulcrum-bibuli
   kind: tomb
@@ -14549,7 +14596,7 @@
       known: >-
         A harbour just upstream of the Pons Aemilius, contracted for in 179 BCE.
       guessed: >-
-        All of its shape. Drawn as a quay with stairs down to a landing. It may have
+        All of its shape. Drawn as a quay with steps down to a landing. It may have
         been a basin cut into the bank.
       sources:
         - source: livy
@@ -14574,8 +14621,39 @@
       guessed: >-
         The quay wall, its height and its stone.
     - part: court
+      known: >-
+        Barges called codicariae brought supplies up the Tiber, hauled on ropes past
+        quicker skiffs.
       guessed: >-
-        The boats, their shape and number.
+        How many boats there were and what they carried. The barges are drawn after later
+        ones: a wreck of about 400 CE from the harbour at the river's mouth, and a carved
+        relief of one unloading. The goods on the quay.
+      sources:
+        - source: seneca-brev
+          locator: '13.4'
+          url: https://www.thelatinlibrary.com/sen/sen.brevita.shtml
+          quote: >-
+            naues nunc quoque ex antiqua consuetudine quae commeatus per Tiberim subuehunt
+            codicariae uocantur
+          supports: [known]
+        - source: propertius
+          locator: '1.14.3–4'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkOne.php
+          quote: >-
+            now amazed how quickly the boats slip by, now how slowly the barges are towed
+            along
+          supports: [known]
+        - source: pomey-kahanov-rieth-2012
+          locator: 'p. 254'
+          url: https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Pomey2012-ShipHulls.pdf
+          quote: >-
+            situated in the fore part of the hull to support the
+          supports: [guessed]
+        - source: ostia-antica-tiber
+          url: https://www.ostia-antica.org/introduction/rome-transport-tiber.htm
+          quote: >-
+            A relief of a tow boat with a lowered mast, in the Cathedral of Salerno.
+          supports: [guessed]
   sources:
     - source: livy
       locator: '40.51.4'

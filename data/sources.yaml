@@ -1954,6 +1954,41 @@
     of golden sand" at its mouth (7.30–32), its god among poplar leaves and reeds
     (8.31–34).
 
+- id: seneca-brev
+  kind: ancient
+  citation: Seneca, De brevitate vitae
+  url: https://www.thelatinlibrary.com/sen/sen.brevita.shtml
+  edition: the Latin text, on The Latin Library
+  usedBy: packages/engine/src/rome/harbour.ts
+  note: >-
+    About 49 CE. 13.4: the ships that bring supplies up the Tiber are "even now, by ancient
+    custom," called codicariae, from caudex, planks joined together.
+
+- id: pomey-kahanov-rieth-2012
+  kind: modern
+  citation: >-
+    P. Pomey, Y. Kahanov and E. Rieth, "Transition from Shell to Skeleton in Ancient
+    Mediterranean Ship-Construction: analysis, problems, and future research",
+    International Journal of Nautical Archaeology 41.2 (2012), pp. 235–314
+  url: https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Pomey2012-ShipHulls.pdf
+  usedBy: packages/engine/src/rome/harbour.ts, pipeline/src/rome/designs/south.ts
+  note: >-
+    Pp. 253–254, the wreck Fiumicino 1, a navis caudicaria of the end of the 4th or the
+    beginning of the 5th century CE, after Boetto 2008: 17.18 m long and 5.6 m wide as
+    reconstructed, flat frames with a round turn of the bilge, a wale, a coat of pitch, and
+    a step in its fore part for the towing-post. Far later than the window.
+
+- id: ostia-antica-tiber
+  kind: modern
+  citation: '"Transport on the Tiber", ostia-antica.org'
+  url: https://www.ostia-antica.org/introduction/rome-transport-tiber.htm
+  usedBy: packages/engine/src/rome/harbour.ts
+  note: >-
+    Used for its pictures: the relief of a river barge unloading over a plank, in the
+    cathedral of Salerno (mast lowered, with cleats; curled sternpost; a screen over the
+    steering oar); the mosaic of statio 25 at Ostia, with what may be a capstan; the relief
+    of men hauling a barge from Cabrières-d'Aigues. All imperial.
+
 - id: digest
   kind: ancient
   citation: Digesta Iustiniani
@@ -2010,7 +2045,8 @@
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/2*.html
   usedBy: >-
     pipeline/src/rome/city.ts, packages/engine/src/rome/builder.ts,
-    packages/engine/src/rome/capitals.ts, pipeline/src/rome/designs/forum.ts
+    packages/engine/src/rome/capitals.ts, packages/engine/src/rome/harbour.ts,
+    pipeline/src/rome/designs/forum.ts
   note: >-
     5.1.2–3 (M. H. Morgan's translation, Project Gutenberg #20239): a forum's colonnades
     with bankers' offices in them and balconies over, the upper columns a quarter smaller
@@ -2024,6 +2060,9 @@
     3.5.5–7 the Ionic, its abacus an eighteenth broader than the column; 4.3.4 the Doric and
     4.7.3 the Tuscan, half as high as the column is thick, in three equal parts. Rules
     again: no one temple's capitals are drawn from its own remains.
+    10.2.1–10: hoisting machines, of two timbers bolted at the head and spread at the foot
+    or of one timber held by ropes, which also load and unload ships, "some kinds being set
+    upright, and others placed horizontally on revolving platforms".
 
 # --- the aqueducts of Rome (DESIGN.md §7.7) --------------------------------------
 # For the aqueduct records in places/rome.yaml and their
@@ -2980,9 +3019,10 @@
   kind: ancient
   citation: Propertius, Elegies (A. S. Kline's translation)
   url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
-  usedBy: pipeline/src/rome/designs/capitol.ts
+  usedBy: pipeline/src/rome/designs/capitol.ts, packages/engine/src/rome/harbour.ts
   note: >-
-    2.31, on the opening of the Palatine Apollo's portico: the temple of bright marble and
+    1.14.1–4, of about 30 BCE: from the Tiber's bank, quick boats (lintres) and slow barges
+    (rates) towed on ropes. 2.31, on the opening of the Palatine Apollo's portico: the temple of bright marble and
     the Sun's chariot on its roof.
 
 - id: wulfing-coins
@@ -3054,7 +3094,7 @@
   citation: >-
     G. C. Bernardo, "Porticus Aemilia: Emporium, Navalia e Horrea", Mare Nostrum 5 (2014)
   url: https://revistas.usp.br/marenostrum/article/download/105878/104567
-  usedBy: pipeline/src/rome/designs/south.ts, packages/engine/src/rome/monuments.ts
+  usedBy: pipeline/src/rome/designs/south.ts, packages/engine/src/rome/harbour.ts
   note: >-
     Used for its figures: Gatti's section from the river to the back of the Porticus Aemilia,
     with a scale (fig. 8), and the Marble Plan's pieces of the Horrea Galbana (fig. 2).

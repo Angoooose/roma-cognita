@@ -830,6 +830,10 @@ What is known and what is generated are kept apart in the data too:
       (model.ts), so its ledge and boats stand in the river. The Porticus Aemilia's vaults are bare
       and step down to the river, as Gatti and Rodriguez Almeida reconstruct them. The
       imperial quay, its ramps and Monte Testaccio are later and are not drawn.
+      The quays, boats, cranes and goods are built in `harbour.ts`. No Tiber barge of the
+      Republic survives, so the barges are the size of a wreck of about 400 CE and dressed
+      as a carved relief shows one; the boats and all that lies on the quays count as
+      guessed, and turn to plaster with the rest when the legend shows what is known.
     - **Ground kept beside a building** (`kept`): no generated house stands on it or
       round it, as round Galba's tomb. Ground a port or warehouse wore bare is painted
       as the squares' is (`worn`).
