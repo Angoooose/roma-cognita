@@ -1076,7 +1076,8 @@
         Ornaments stood round its eaves.
       guessed: >-
         Its shape, drawn as a cone; one study says domed. Drawn tiled, though bronze
-        covered it at some date.
+        covered it at some date. The smoke of the hearth must have had a way out,
+        which is not drawn, since the coins show a statue at the peak.
       sources:
         - source: grueber-1910
           locator: 'vol. 1, p. 482, denarii of Q. Cassius, Type II'
@@ -1091,6 +1092,12 @@
           quote: >-
             The roof was dome-shaped, with an opening in the centre for the exit of
             smoke
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Vestatempel'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/vestatempel/vestatempel
+          quote: >-
+            Entsprechend musste im Dach eine Öffnung für den Rauchabzug bestehen
           supports: [guessed]
         - source: pliny-nh
           locator: '34.13'
@@ -1171,7 +1178,10 @@
     it was put up is not known, and the map shows it throughout. The roof was at
     some time covered in Syracusan bronze. Pliny gives no date for it, and it is
     first certain in Ovid's Fasti, early in the 1st century CE, after the fire of 14
-    BCE; the map shows tiles.
+    BCE; the map shows tiles. The hearth burned inside, so there must have been
+    an opening for its smoke, and the later temple is restored with one at the
+    centre of its roof (Platner & Ashby, p. 559). The coins of about 55 BCE show
+    a statue just there, and nothing says where the smoke went instead.
 - id: regia
   kind: temple
   within: roma
@@ -1948,7 +1958,8 @@
         Two rows of marble columns on three sides, those in front 6.5 m high and 2 m
         apart.
       guessed: >-
-        A second storey above, which is not drawn.
+        A second storey above: columns 4.73 m high, perhaps of peperino stone,
+        and a low parapet between them.
       to: 30 BCE
       sources:
         - source: digital-augustan-rome
@@ -1974,14 +1985,16 @@
           locator: 'Forum Caesaris, p. 275'
           url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
           quote: >-
-            the second order, the columns were most probably 4.73 m high
+            the second order, the columns were most probably 4.73 m high and
+            perhaps made of peperino stone
           supports: [guessed]
     - part: columns
       known: >-
         Two rows of marble columns, those in front 6.5 m high and 2 m apart.
         Augustus added a double colonnade as an entrance.
       guessed: >-
-        The year of the addition, and a second storey above, which is not drawn.
+        The year of the addition, and a second storey above: columns 4.73 m
+        high, perhaps of peperino stone, and a low parapet between them.
       from: 29 BCE
       sources:
         - source: zampieri-2017
@@ -2008,13 +2021,16 @@
           locator: 'Forum Caesaris, p. 275'
           url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
           quote: >-
-            the second order, the columns were most probably 4.73 m high
+            the second order, the columns were most probably 4.73 m high and
+            perhaps made of peperino stone
           supports: [guessed]
     - part: capitals
       known: >-
         The columns facing the square were Corinthian.
       guessed: >-
-        Drawn Corinthian throughout; the middle row was perhaps Ionic.
+        The lower ones are drawn Corinthian throughout, though the middle row
+        was perhaps Ionic. The upper ones are drawn plain, since nothing is
+        recorded of them.
       sources:
         - source: zampieri-2017
           locator: 'Forum Caesaris, p. 277'
@@ -2353,8 +2369,22 @@
         A coin that probably shows it has a tall front with a door and three
         windows.
       guessed: >-
-        Its height.
+        Its height, drawn 22 m. The later building on the spot was measured at 23;
+        one study has 30.
       sources:
+        - source: gorski-packer-2015
+          locator: 'p. 394, n. 44'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            25.63 m × 17.75 (= 86.5 × 60 Roman feet) and 23.40 m (nearly 70
+            Roman feet) high
+          supports: [guessed]
+        - source: digitales-forum-romanum
+          locator: 'Curia'
+          url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+          quote: >-
+            eine gleiche Höhe von ca. 30 m angenommen
+          supports: [guessed]
         - source: digitales-forum-romanum
           locator: 'Curia'
           url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
@@ -9455,22 +9485,19 @@
   form:
     - part: base
       guessed: >-
-        Its size, about 10 by 15 m.
+        All of it, and its size, about 12 by 20 m.
+    - part: columns
+      guessed: >-
+        All of them. Drawn as four plain posts.
     - part: walls
       guessed: >-
-        A low wall round a court, with a small shrine in it.
-      sources:
-        - source: platner-ashby
-          locator: 'Semo Sancus, aedes, p. 469'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            the shrine of this deity was open to the sky
-          supports: [guessed]
+        All of them. Drawn as a plain temple.
     - part: roof
       known: >-
         Its roof had an opening, so that the sky could be seen.
       guessed: >-
-        Drawn with the whole court open, which is how some take it.
+        Its shape, and the size and place of the opening. Some think the whole
+        shrine was open to the sky.
       sources:
         - source: varro-ll
           locator: '5.66'
@@ -9478,9 +9505,12 @@
           quote: >-
             eius perforatum tectum, ut ea videatur divum, id est caelum
           supports: [known]
-    - part: court
-      guessed: >-
-        The altar and the paving.
+        - source: platner-ashby
+          locator: 'Semo Sancus, aedes, p. 469'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the shrine of this deity was open to the sky
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Semo Sancus, aedes, p. 469'
@@ -9505,10 +9535,20 @@
   confidence: probable
   review: draft
   note: >-
+    A temple on the Quirinal to the god of oaths, dedicated in 466 BCE. Varro
+    says its roof was pierced so that the sky could be seen. The text of Rome’s
+    treaty with Gabii was kept inside, written on a shield. Nothing of the
+    building has been found, so the map draws a plain temple with a hole in its
+    roof.
+  reasoning: >-
     "Dedicated by Sp. Postumius ... 5th June, 466 B.C.", "a little north of the
-    porta Sanqualis" where a base to the god was found (Platner & Ashby); placed at
-    the Pleiades point: approximate. Dionysius, writing about 7 BCE, saw the shield
-    of the treaty with Gabii in it.
+    porta Sanqualis", where a base to the god was found (Platner & Ashby);
+    placed at the Pleiades point, which is approximate. Livy calls it a
+    sacellum, which has led some to think it wholly open to the sky (Platner &
+    Ashby, p. 469). But it is also called an aedes, and Varro gives it a roof
+    with an opening (On the Latin Language 5.66), so it is drawn with one.
+    Dionysius, writing about 7 BCE, speaks of the shield of the treaty as still
+    in it (4.58.4).
 
 - id: aedes-iunonis-monetae
   kind: temple
@@ -11310,7 +11350,7 @@
       known: >-
         Ships’ beaks captured in 338 BCE, and statues of famous men.
       guessed: >-
-        Which statues, how many and where. Some old ones had gone by Cicero’s day.
+        Which statues, how many and where.
       to: 83 BCE
       sources:
         - source: platner-ashby
@@ -11337,10 +11377,19 @@
         Ships’ beaks captured in 338 BCE, and statues of famous men. Sulla’s gilded
         statue on horseback stood before it.
       guessed: >-
-        Which statues, how many and where. Some old ones had gone by Cicero’s day.
+        Which statues, how many and where. Four very old ones had gone by 43
+        BCE, and are drawn gone from 80. Pompey’s stood here too, from a year no
+        one gives, and is not drawn.
       from: 82 BCE
       to: 49 BCE
       sources:
+        - source: cassius-dio
+          locator: '42.18'
+          url: https://www.gutenberg.org/ebooks/11607
+          quote: >-
+            they took down the images of Pompey and of Sulla that stood upon the
+            rostra
+          supports: [guessed]
         - source: platner-ashby
           locator: 'Rostra, p. 450'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -11370,7 +11419,8 @@
       known: >-
         Ships’ beaks captured in 338 BCE, and statues of famous men.
       guessed: >-
-        Which statues, how many and where. Some old ones had gone by Cicero’s day.
+        Which statues, how many and where. Four very old ones had gone by 43
+        BCE, and are drawn gone from 80.
       from: 48 BCE
       sources:
         - source: platner-ashby
@@ -11452,7 +11502,12 @@
     of the ships of Antium from 338 BCE. Caesar moved the rostra to the west end of
     the Forum in 45/44 BCE, and the old one was given up. From 82/81 BCE Sulla's
     gilded equestrian statue stood before it (Appian, BC 1.97; Velleius 2.61.3),
-    until it was taken down in 48 (Dio 42.18).
+    until it was taken down in 48 with Pompey’s (Dio 42.18). When Pompey’s went
+    up is not recorded. Cicero, who was born in 106, says in 43 that the statues
+    of the four envoys killed at Fidenae stood there "till within my
+    recollection" (Philippics 9.4). They are taken to have gone when Sulla
+    rebuilt the senate house over part of the Comitium in 80, which is a guess.
+    Camillus’s (Pliny, NH 34.23) and Cn. Octavius’s stayed.
 - id: comitium
   kind: comitium
   within: roma
@@ -11610,7 +11665,7 @@
       known: >-
         North of the meeting ground, facing south, reached by a flight of steps.
       guessed: >-
-        Its size and platform height. Never dug.
+        Its size, platform height and exact spot. Never dug.
       to: 81 BCE
       sources:
         - source: platner-ashby
@@ -11640,7 +11695,8 @@
           supports: [guessed]
     - part: walls
       guessed: >-
-        All of them. Drawn a little smaller than the enlarged house.
+        All of them, and their height, about 15 m. Drawn a little smaller than
+        the enlarged house.
       to: 81 BCE
       sources:
         - source: digitales-forum-romanum
@@ -11709,7 +11765,8 @@
           supports: [guessed]
     - part: walls
       guessed: >-
-        All of them, and their height, about 15 m.
+        All of them, and their height, about 18 m. The proportions Vitruvius
+        gives for a senate house would make it 22.
       from: 80 BCE
       sources:
         - source: digitales-forum-romanum
@@ -11717,6 +11774,12 @@
           url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
           quote: >-
             Auch diese Rekonstruktion bleibt freilich hypothetisch
+          supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 394, n. 44'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            should be half the sum of its length and height
           supports: [guessed]
     - part: roof
       guessed: >-
@@ -11788,7 +11851,12 @@
     44 for a temple of Felicitas as Caesar built his own. No readable text dates
     Sulla's works, so the enlarged curia simply replaces the old one in 80 (in the
     design, not the condition). In 100 BCE the crowd stripped its roof of tiles to
-    stone Saturninus and Glaucia, shut inside by Marius (Appian, BC 1.32).
+    stone Saturninus and Glaucia, shut inside by Marius (Appian, BC 1.32). Its
+    position is "deeply controversial" (Zampieri 2017, p. 128): it is drawn
+    under SS. Luca e Martina, the view most widely held, though Amici puts it
+    where the Curia Iulia stands. The heights follow the Digitales Forum
+    Romanum, which gives the old curia about 15 m and enlarges Sulla’s in
+    proportion, and calls both hypothetical.
 - id: basilica-porcia
   kind: basilica
   within: roma
@@ -11806,7 +11874,8 @@
       known: >-
         It stood just west of the Senate house.
       guessed: >-
-        Its size, about 39 by 17 m, and exact spot. Never dug.
+        Its size, about 39 by 17 m, and exact spot. One scholar puts it under
+        the later senate house instead.
       sources:
         - source: platner-ashby
           locator: 'Basilica Porcia, p. 82'
@@ -11814,6 +11883,13 @@
           quote: >-
             west of the curia, IN Lautumiis
           supports: [known]
+        - source: zampieri-2017
+          locator: 'p. 129'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            there is not enough archaeological evidence to back any of the two
+            hypotheses
+          supports: [guessed]
         - source: digitales-forum-romanum
           locator: 'Basilica Porcia'
           url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-porcia/basilica-porcia
@@ -11896,9 +11972,17 @@
   confidence: uncertain
   review: draft
   note: >-
-    Cato's basilica of 184 BCE "in Lautumiis", just west of the curia, the first in
-    Rome; burnt with the curia in 52 BCE and not rebuilt. Unexcavated; its site
-    here, north of the Carcer, is conjectural.
+    Rome’s first basilica, built by the elder Cato in 184 BCE beside the senate
+    house. The tribunes of the people had their seats in it. It burned with the
+    senate house at Clodius’s funeral in 52 and was not rebuilt. Where exactly
+    it stood is disputed, so its place on the map is a guess.
+  reasoning: >-
+    Cato’s basilica stood "in Lautumiis", just west of the curia (Livy 39.44.7;
+    Platner & Ashby, p. 82). It is placed north of the Carcer, where nothing has
+    been dug. Amici instead takes the remains of a Republican building under the
+    Curia Iulia for it. Zampieri finds that not entirely convincing and says the
+    evidence backs neither view (2017, p. 129), but allows that it would suit
+    Plutarch, who puts the basilica "at the foot of the curia" (p. 133).
 - id: domus-publica
   kind: house
   within: roma

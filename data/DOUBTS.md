@@ -427,6 +427,32 @@ want a reader's eye:
 - **The Velia stood higher** than today (cut in 1932) but is not raised:
   SITAR's levels there are measured against a terrain model too uncertain to
   trust.
+- _Where the old senate house and the Basilica Porcia stood._ Both are drawn
+  north of the Comitium, the curia under SS. Luca e Martina as most hold
+  (Coarelli) and the basilica west of it. Amici puts the basilica under the
+  Curia Iulia and the old curia there too; Zampieri (2017, pp. 128–133) finds the
+  evidence backs neither view. The ground under the church is not dug.
+- _How high the senate houses were._ The old curia (15 m) and Sulla's (18 m)
+  follow the Digitales Forum Romanum, which calls them hypothetical; Vitruvius'
+  rule (5.2.1) would make Sulla's 22 m. The Curia Iulia is drawn 22 m: its
+  successor on the spot was measured at 23.40 m (Bartoli), but the Digitales
+  Forum Romanum gives 30.
+- _Whether the Carcer showed above ground._ Digital Augustan Rome has both of
+  its rooms "beneath ground level" and draws a front by "the standard
+  convention". The low block on the map follows that convention.
+- _How the smoke left the temple of Vesta._ The hearth needs an opening in the
+  roof, and the later temple is restored with one at its centre, where the coins
+  of about 55 BCE show a statue. None is drawn.
+- _Which wall the Vestals shared with the chief priest's house._ Van Deman could
+  not settle which of two it was (1909, p. 12); the court is drawn to the
+  easternmost.
+- _Which statues stood on the old Rostra, and when._ The envoys killed at
+  Fidenae were gone by 43 BCE (Cicero, Phil. 9.4); they are drawn gone from
+  Sulla's works of 80. Pompey's, taken down in 48 (Dio 42.18), is not drawn, for
+  want of a year when it went up.
+- _The temple of the Sun in the Circus Maximus is not drawn._ Tacitus calls it
+  old in 65 CE (Ann. 15.74) and Tertullian sets it in the middle of the Circus
+  (Spect. 8). Neither says when it was built, and no text of our period names it.
 
 ## Beyond 133 and 27 BCE
 

@@ -238,7 +238,8 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     level: 14.5,
     cut: { sides: [false, true, true, false], h: 12, behind: [0, 0, 6, 0] },
     depth: 13.5,
-    h: 8,
+    h: 6.5,
+    upper: 4.73,
     order: 'corinthian',
     spacing: 2.74,
     heads: { depth: 10.8, apart: 43.4, niche: 4.7 },
@@ -250,7 +251,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     approach: 7,
     // Octavian's, further out, open to the Argiletum beside the new Curia.
     phases: [{ from: -28, front: { rows: [55.9, 62.6, 69.3] } }],
-    why: 'Laid out on the excavators\' plan of the forum "as it was, when Octavian finished its construction" and of its "original plan" (Jacobsen et al. 2021, fig. 5.6), measured by its scale: 76 m wide and 160 m long with the temple\'s apse, "136,7 x 75,9 m" as Caesar built it (Delfino, Forum Iulium, 2014, III.3.4.2). Double porticoes on three sides, 13.5 m deep, three steps over the square, their front columns about 2.7 m apart and the row inside at twice that; at the head of each side portico a niche behind two pillars; the temple standing half out of the back between them. Caesar\'s front portico stood against a wall; Octavian enlarged the square to the south-east, with a portico open to the street through a row of piers and joined to the Curia. When is not recorded: drawn from 29 BCE, when the Curia was dedicated (Dio 51.22). The square was "pavimentata in lastre di travertino", and the porticoes\' order was of Luna marble (Mercati di Traiano, Sezione del Foro di Cesare). Behind the south-west portico, through "a row of peperino arches", were the shops, in two storeys (Delfino), cut into the Arx, with the enclosure wall "12 metres high" (P&A, Forum Iulium, p. 227); their real depth varied from about 2 to 20 m and is drawn as 10. The square lay at "14.50 m s.l.m." (Delfino, III.3.3–4). Caesar\'s statue on his horse stood here (P&A, p. 226); where in the square is not known. Not known: the height of the columns, the roofs, the gateway in Caesar\'s front wall and the windows over the shops, which are guesses. Not drawn: two small niches beside the temple, and the fountain of the Appiades before it, which only later writers mention.',
+    why: 'Laid out on the excavators\' plan of the forum "as it was, when Octavian finished its construction" and of its "original plan" (Jacobsen et al. 2021, fig. 5.6), measured by its scale: 76 m wide and 160 m long with the temple\'s apse, "136,7 x 75,9 m" as Caesar built it (Delfino, Forum Iulium, 2014, III.3.4.2). Double porticoes on three sides, 13.5 m deep, three steps over the square, their front columns about 2.7 m apart and the row inside at twice that; at the head of each side portico a niche behind two pillars; the temple standing half out of the back between them. Caesar\'s front portico stood against a wall; Octavian enlarged the square to the south-east, with a portico open to the street through a row of piers and joined to the Curia. When is not recorded: drawn from 29 BCE, when the Curia was dedicated (Dio 51.22). The square was "pavimentata in lastre di travertino", and the porticoes\' order was of Luna marble (Mercati di Traiano, Sezione del Foro di Cesare). Behind the south-west portico, through "a row of peperino arches", were the shops, in two storeys (Delfino), cut into the Arx, with the enclosure wall "12 metres high" (P&A, Forum Iulium, p. 227); their real depth varied from about 2 to 20 m and is drawn as 10, and their height as that wall\'s, under a roof of their own, a guess. The square lay at "14.50 m s.l.m." (Delfino, III.3.3–4). Caesar\'s statue on his horse stood here (P&A, p. 226); where in the square is not known. The columns of the first order "were 6.5 m high"; "on the second order, the columns were most probably 4.73 m high and perhaps made of peperino stone. The colonnade sustained a single-pitched roof" (Zampieri 2017, p. 275), though Amici (1991, pp. 37–39) denied the porticoes were double. The upper columns\' order, their parapet and the pitch of the roof are guesses, and so are the gateway in Caesar\'s front wall and the windows over the shops. Not drawn: two small niches beside the temple, and the fountain of the Appiades before it, which only later writers mention.',
   },
   'aedes-veneris-genetricis': {
     model: 'temple',
@@ -280,7 +281,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     porch: { columns: 4, order: 'ionic', depth: 4.5, over: 2 },
     coin: true,
     victory: true,
-    why: 'About 28 by 25 m on its Caesarian-Augustan foundations (DFR, Curia), about 21 m high inside, "about half the sum of length and width" (Parco archeologico del Colosseo); though the excavation of 1986 gave it the dimensions of Diocletian\'s, narrower, that stands there (DAR, Curia Iulia). Its front is that of the denarius of 29–27 BCE taken for it (RIC I² 266; P&A, Curia Julia, p. 144), which others take for the temple of the deified Caesar (Mattingly, BMCRE I, Augustus 631): a tall hall with a low gable; a low, flat-topped colonnade of four columns that runs out past the walls either side; a panelled door; three tall windows close together over it; a heavy architrave, on the coin inscribed IMP CAESAR; an armed figure at each corner of the gable and Victory on a globe at its peak. The small figure within the gable cannot be made out, and is left out. The columns\' order, the heights and the gilding are guessed. Begun by Caesar in 44 and dedicated in 29 BCE (Dio 51.22). Facing about 230°.',
+    why: 'About 28 by 25 m on its Caesarian-Augustan foundations (DFR, Curia), about 21 m high inside, "about half the sum of length and width" (Parco archeologico del Colosseo), as the later building, 23.40 m high, nearly is (Bartoli 1963, in Gorski and Packer 2015, p. 394, n. 44), though DFR has about 30; though the excavation of 1986 gave it the dimensions of Diocletian\'s, narrower, that stands there (DAR, Curia Iulia). Its front is that of the denarius of 29–27 BCE taken for it (RIC I² 266; P&A, Curia Julia, p. 144), which others take for the temple of the deified Caesar (Mattingly, BMCRE I, Augustus 631): a tall hall with a low gable; a low, flat-topped colonnade of four columns that runs out past the walls either side; a panelled door; three tall windows close together over it; a heavy architrave, on the coin inscribed IMP CAESAR; an armed figure at each corner of the gable and Victory on a globe at its peak. The small figure within the gable cannot be made out, and is left out. The columns\' order, the heights and the gilding are guessed. Begun by Caesar in 44 and dedicated in 29 BCE (Dio 51.22). Facing about 230°.',
   },
   'aedes-divi-iulii': {
     model: 'temple',
@@ -392,12 +393,14 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     // Bent round the Comitium's centre.
     arc: 25.4,
     bench: true,
-    statues: 5,
+    statues: 6,
     phases: [
       { from: -81, rider: true },
+      // Those of the envoys gone.
+      { from: -79, statues: 2 },
       { from: -47, rider: false },
     ],
-    why: "The Republican rostra between the Comitium and the Forum. Its front is drawn from the denarius of Lollius Palikanus (45 BCE), 'a platform supported by an arcade; each column being ornamented with a ship's beak' (Grueber, vol. 1, p. 517, pl. L, 18), which shows the front curved and a long bench on it; the coin 'is held to' show this platform and not Caesar's (P&A, Rostra, p. 451). About 9 m from the front to the curved steps behind it, paved with Monteverde tufa, 'along the front of which runs a raised kerb' (P&A, p. 451): on Coarelli's reading the southern segment of the Comitium's ring (P&A, Comitium, p. 136; Humm 2005, p. 610), and so bent round its centre. Its width, its height and the number of its arches are not known: about 20 m, level with the Comitium's top step, and seven. The statues are of the four envoys killed at Fidenae and of Cn. Octavius, killed on an embassy in 162 BCE (Cicero, Phil. 9.4; Pliny, NH 34.23–24); there were others. Before it from 82 BCE stood Sulla's gilded equestrian statue (Appian, BC 1.97), taken down in 48 (Dio 42.18). Where the statues stood on it is a guess. Given up for Caesar's in 44 BCE.",
+    why: "The Republican rostra between the Comitium and the Forum. Its front is drawn from the denarius of Lollius Palikanus (45 BCE), 'a platform supported by an arcade; each column being ornamented with a ship's beak' (Grueber, vol. 1, p. 517, pl. L, 18), which shows the front curved and a long bench on it; the coin 'is held to' show this platform and not Caesar's (P&A, Rostra, p. 451). About 9 m from the front to the curved steps behind it, paved with Monteverde tufa, 'along the front of which runs a raised kerb' (P&A, p. 451): on Coarelli's reading the southern segment of the Comitium's ring (P&A, Comitium, p. 136; Humm 2005, p. 610), and so bent round its centre. Its width, its height and the number of its arches are not known: about 20 m, level with the Comitium's top step, and seven. The statues are of the four envoys killed at Fidenae, of Camillus (Pliny, NH 34.23) and of Cn. Octavius, killed on an embassy in 162 BCE (Cicero, Phil. 9.4; Pliny, NH 34.24); there were others. The envoys' stood 'till within my recollection' (Cicero, Phil. 9.4, in 43 BCE; he was born in 106), so they went at some time in his life: drawn gone from Sulla's works on the Comitium in 80, a guess, which leaves two. Before it from 82 BCE stood Sulla's gilded equestrian statue (Appian, BC 1.97), taken down in 48 with Pompey's (Dio 42.18), which is not drawn, since when it went up is not recorded. Where the statues stood on it is a guess. Given up for Caesar's in 44 BCE.",
   },
   comitium: {
     model: 'comitium',
@@ -446,11 +449,11 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     // Until Sulla the older curia, behind the Comitium's north steps.
     extent: [15, 18],
     offset: [0, -7.5],
-    h: 13,
+    h: 15,
     podium: 1.5,
-    phases: [{ from: -79, extent: [18, 27], offset: [0, 0], h: 15 }],
+    phases: [{ from: -79, extent: [18, 27], offset: [0, 0], h: 18 }],
     guessed: true,
-    why: "Its site is north of the Comitium, facing south (P&A, Curia Hostilia, pp. 142–143), unexcavated under SS. Luca e Martina; the size is DFR's hypothesis for Sulla's enlargement, about 27 by 18 m and 15 m high. Sulla pulled the old curia down and built it larger in 81–80 BCE, forward over the Comitium's north 'horns' where the statues of Pythagoras and Alcibiades had stood (Pliny, NH 34.26; Humm 2005, p. 611); P&A's 'somewhat enlarged'. The older curia's size is not known: drawn a little smaller, about 18 by 15 m and 13 m high, behind the Comitium's steps, as that implies (an inference).",
+    why: "Its site is north of the Comitium, facing south (P&A, Curia Hostilia, pp. 142–143), unexcavated under SS. Luca e Martina; the size is DFR's hypothesis for Sulla's enlargement, about 27 by 18 m. DFR gives the old one about 15 m of height and enlarges Sulla's in proportion, about 18; Vitruvius' rule for a curia, half the sum of its length and width (5.2.1), would give 22. Sulla pulled the old curia down and built it larger in 81–80 BCE, forward over the Comitium's north 'horns' where the statues of Pythagoras and Alcibiades had stood (Pliny, NH 34.26; Humm 2005, p. 611); P&A's 'somewhat enlarged'. The older curia's size is not known: drawn a little smaller, about 18 by 15 m, behind the Comitium's steps, as that implies (an inference).",
   },
   'basilica-porcia': {
     model: 'basilica',

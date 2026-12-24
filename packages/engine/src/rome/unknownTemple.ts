@@ -9,7 +9,8 @@ import { C, SKIN } from './builder.ts'
  * and no more closely drawn than they are. It has no order, capitals, mouldings, stone
  * joints, ornament or paint, and every one is the same: it stands for a temple, and is
  * not a picture of one. What is recorded round it is drawn, though: its grove, its wall,
- * a column before it, and a second door where it was two shrines in one.
+ * a column before it, a second door where it was two shrines in one, and an opening in
+ * its roof.
  */
 export function unknownTemple(F: Frame, d: UnknownTemple, w: number, l: number) {
   const wall = C.stucco[6]
@@ -45,6 +46,7 @@ export function unknownTemple(F: Frame, d: UnknownTemple, w: number, l: number) 
     tiles: C.roof,
     gable: wall,
     acroteria: false,
+    opening: d.opening,
   })
 
   if (d.precinct) precinctWall(F, d.precinct, 6)
@@ -56,6 +58,8 @@ export function unknownTemple(F: Frame, d: UnknownTemple, w: number, l: number) 
 interface UnknownTemple {
   /** Two where it was a double temple. */
   cellae?: number
+  /** An opening in its roof to the sky: half its side, metres. */
+  opening?: number
   /** A wall round it, across and along, metres. */
   precinct?: [number, number]
   /** Its grove, across and along, metres. */

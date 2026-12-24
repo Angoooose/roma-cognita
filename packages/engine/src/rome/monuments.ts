@@ -1018,6 +1018,8 @@ const curia: Build<Design & Curia & Building> = (F, d, w, l, face) => {
 interface Forum {
   /** Column height and order; the porticoes' depth, from their outer wall to their colonnade. */
   h: number
+  /** The height of the columns of a second storey over the first. */
+  upper?: number
   order: Order
   depth: number
   /** Between columns along the colonnades; along the row inside them, twice as far. */
@@ -1039,6 +1041,12 @@ interface Forum {
 /** How steeply its lean-to roofs rise, metres in each metre. */
 const FORUM_PITCH = 0.18
 
+/**
+ * How high the shops behind it stand on the hill's side, metres: about its enclosure
+ * wall's "12 metres" (Platner & Ashby, Forum Iulium, p. 227).
+ */
+const SHOPS_TOP = 12
+
 const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
   const P = PORTICUS_WORKS
   const { W, stage } = staging(F, P)
@@ -1053,7 +1061,11 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
   const open = d.front.gate === undefined
   // Across: the colonnade's line, the outer wall's face; and the eaves over the colonnade.
   const U = w / 2 - d.depth
-  const eave = floor + d.h + E
+  // Its lower storey's top, and its eaves over the second.
+  const storey = floor + d.h + E
+  const Du = d.upper ? Frame.diameter(d.upper, 'tuscan') : 0
+  const Eu = d.upper ? porticoEaves(d.upper) : 0
+  const eave = storey + (d.upper ?? 0) + Eu
   const lip = D * 0.9
   const top = (c: number) => eave + (c + lip) * FORUM_PITCH
   const T = 0.9
@@ -1204,7 +1216,7 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
 
   // The columns: closely along the square, twice as far apart in the row inside, of
   // the front's outer line piers.
-  stage(P.upper, [floor, eave])
+  stage(P.upper, [floor, storey])
   const rowOf = (
     p: Pt,
     q: Pt,
@@ -1251,9 +1263,37 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
   F.entablature(-U - half, U + half, row0 - half, row0 + half, floor + d.h, E, face, 0.2)
   if (open)
     F.entablature(-w / 2, w / 2, row2 - half, row2 + half, floor + d.h, E, face, 0.2)
+  if (d.upper) {
+    // The second storey: its floor, a low parapet, and plain columns of peperino over
+    // those below.
+    stage(P.upper, [storey, eave])
+    const plain = PART.tufaGrey
+    const out = open ? row2 + half : row2
+    for (const s of [-1, 1]) {
+      const [a, b] = [s * (U - half), s * (w / 2 - T)].sort((x, y) => x - y)
+      F.box(a, b, heads - 0.2, out, storey - 0.3, storey, plain, plain, true)
+    }
+    F.box(-U, U, row0 - half, out, storey - 0.3, storey, plain, plain, true)
+    const small = (u: number, v: number) =>
+      F.column(u, v, Du, storey, d.upper!, 'tuscan', plain)
+    const e = Du * 0.55
+    const over = (u0: number, u1: number, v0: number, v1: number) => {
+      F.box(u0 + 0.15, u1 - 0.15, v0, v1, storey, storey + 0.95, plain)
+      F.entablature(u0, u1, v0, v1, eave - Eu, Eu, plain, 0.15)
+    }
+    for (const s of [-1, 1]) {
+      rowOf([s * U, row0], [s * U, heads + D], d.spacing, small)
+      over(s * U - e, s * U + e, heads - 0.2, row0 + e)
+    }
+    rowOf([-U + d.spacing, row0], [U - d.spacing, row0], d.spacing, small)
+    over(-U - e, U + e, row0 - e, row0 + e)
+    if (open) {
+      rowOf([-w / 2 + 1, row2], [w / 2 - 1, row2], d.spacing * 1.13, small)
+      over(-w / 2, w / 2, row2 - e, row2 + e)
+    }
+  }
 
-  // The roofs: down the sides a lean-to from the outer wall, on the shops' side from
-  // the hill's edge over the shops; across the front a lean-to from its wall, or a
+  // The roofs: down the sides a lean-to from the outer wall; across the front a lean-to from its wall, or a
   // roof with a ridge when it stands open.
   const lean = (at: (a: number, c: number) => Pt, a0: number, a1: number, c1: number) => {
     const look = F.b.look
@@ -1267,10 +1307,7 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
   const under = open ? ridge : end
   for (const s of [-1, 1]) {
     const side = (a: number, c: number): Pt => [s * (U + c), a]
-    const deep = s > 0 && shopSide
-    lean(side, back - 0.2, under, d.depth + (deep ? 0 : 0.3))
-    if (deep)
-      lean(side, d.shops.from - 0.2, d.shops.to + 0.2, d.depth + d.shops.depth + 0.3)
+    lean(side, back - 0.2, under, d.depth + 0.3)
     // The end over the block at its head, closed under the roof.
     F.tri(
       [...side(back, -lip), eave],
@@ -1308,22 +1345,30 @@ const forum: Build<Design & Forum & Building> = (F, d, w, l, face) => {
       )
   }
 
-  // The shops behind the right-hand portico, their upper storey's windows over the
-  // street on the hill behind them.
+  // The shops behind the right-hand portico, of two storeys, their upper windows over
+  // the street on the hill behind them, under a roof of their own that falls to it from
+  // the portico's wall.
   if (shopSide) {
+    const [a, b] = [d.shops.from, d.shops.to]
     const x = w / 2 + d.shops.depth
-    const Z = top(d.depth + d.shops.depth)
-    stage(P.walls, [0, Z])
-    F.box(w / 2, x, d.shops.from, d.shops.to, -F.deep, H, wall, null)
-    F.quad(
-      [x, d.shops.from, H],
-      [x, d.shops.to, H],
-      [x, d.shops.to, Z],
-      [x, d.shops.from, Z],
-      wall,
+    const Z = SHOPS_TOP
+    const rise = d.shops.depth * FORUM_PITCH
+    stage(P.walls, [0, Z + rise])
+    F.box(w / 2, x, a, b, -F.deep, Z, wall, null)
+    for (const v of [a, b]) F.tri([w / 2, v, Z], [x, v, Z], [w / 2, v, Z + rise], wall)
+    stage(P.roof, [Z, Z + rise])
+    const look = F.b.look
+    F.b.look = SKIN.roof * 10 + 0.7 * 0.9
+    const [run, over] = [d.shops.depth + 0.4, 0.4]
+    F.skinQuad(
+      [x + over, b + 0.2, Z + 0.12 - over * FORUM_PITCH, 0, run, run],
+      [x + over, a - 0.2, Z + 0.12 - over * FORUM_PITCH, b - a + 0.4, run, run],
+      [w / 2, a - 0.2, Z + rise + 0.12, b - a + 0.4, 0, run],
+      [w / 2, b + 0.2, Z + rise + 0.12, 0, 0, run],
+      C.roofTemple,
     )
-    for (const v of [d.shops.from, d.shops.to])
-      F.tri([w / 2, v, H], [x, v, H], [x, v, Z], wall)
+    F.b.look = look
+    stage(P.walls, [0, Z + rise])
     for (let k = 0; k < shops; k++) {
       const v = d.shops.from + bay * (k + 0.5)
       F.quad(

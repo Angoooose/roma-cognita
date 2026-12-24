@@ -667,6 +667,78 @@ export class Frame {
   }
 
   /**
+   * The two slopes of a gabled roof with a square opening astride its ridge, `o` to each
+   * side of its middle: whole at its ends, cut short beside the opening, whose sides go
+   * down into the dark of the room.
+   */
+  private openRoof(
+    P: (a: number, c: number, z: number, ...s: number[]) => number[],
+    r: {
+      a0: number
+      a1: number
+      am: number
+      c0: number
+      c1: number
+      cm: number
+      z: number
+      rise: number
+      run: number
+      o: number
+    },
+    tiles: THREE.Color,
+  ) {
+    const { am, cm, z, run, o } = r
+    const half = cm - r.c0
+    const lip = z + r.rise * (1 - o / half)
+    const [ridge, floor] = [z + r.rise, z - 0.2]
+    for (const s of [-1, 1]) {
+      const c = cm + s * half
+      for (const [p, q, top, down, at] of [
+        [r.a0, am - o, ridge, 0, cm],
+        [am - o, am + o, lip, (run * o) / half, cm + s * o],
+        [am + o, r.a1, ridge, 0, cm],
+      ]) {
+        const [f, g] = s < 0 ? [p, q] : [q, p]
+        this.skinQuad(
+          P(f, c, z, f - r.a0, run, run),
+          P(g, c, z, g - r.a0, run, run),
+          P(g, at, top, g - r.a0, down, run),
+          P(f, at, top, f - r.a0, down, run),
+          tiles,
+        )
+      }
+    }
+    const look = this.b.look
+    this.b.look = SKIN.none
+    for (const s of [-1, 1]) {
+      this.quad(
+        P(am - o, cm + s * o, floor),
+        P(am + o, cm + s * o, floor),
+        P(am + o, cm + s * o, lip),
+        P(am - o, cm + s * o, lip),
+        PART.dark,
+      )
+      const a = am + s * o
+      this.quad(
+        P(a, cm - o, floor),
+        P(a, cm + o, floor),
+        P(a, cm + o, lip),
+        P(a, cm - o, lip),
+        PART.dark,
+      )
+      this.tri(P(a, cm - o, lip), P(a, cm + o, lip), P(a, cm, ridge), PART.dark)
+    }
+    this.quad(
+      P(am - o, cm - o, floor),
+      P(am + o, cm - o, floor),
+      P(am + o, cm + o, floor),
+      P(am - o, cm + o, floor),
+      PART.dark,
+    )
+    this.b.look = look
+  }
+
+  /**
    * A roof of tiles over u0–u1 × v0–v1 from its eaves at z, its ridge along `along`,
    * rising `pitch` in each metre. With `gable` its ends are pediments, the tympanum in
    * that colour set back behind a raking cornice; without, it is hipped.
@@ -688,6 +760,8 @@ export class Frame {
       seed?: number
       /** Whether blocks for ornaments stand on its gables: a temple's, unless it says not. */
       acroteria?: boolean
+      /** An opening in a gabled roof, square, astride its middle: half its side, metres. */
+      opening?: number
     },
   ) {
     const along = opts.along ?? (v1 - v0 >= u1 - u0 ? 'v' : 'u')
@@ -713,41 +787,52 @@ export class Frame {
     const look = b.look
     b.look = SKIN.roof * 10 + (opts.seed ?? 0.5) * 0.9
     // The two slopes, tiled: along the eave `across`, from the ridge `down`.
-    this.skinQuad(
-      P(a0, c0, z, 0, run, run),
-      P(a1, c0, z, len, run, run),
-      P(a1 - e, cm, z + rise, len, 0, run),
-      P(a0 + e, cm, z + rise, 0, 0, run),
-      tiles,
-    )
-    this.skinQuad(
-      P(a1, c1, z, len, run, run),
-      P(a0, c1, z, 0, run, run),
-      P(a0 + e, cm, z + rise, 0, 0, run),
-      P(a1 - e, cm, z + rise, len, 0, run),
-      tiles,
-    )
+    const o = hip ? 0 : (opts.opening ?? 0)
+    const am = (a0 + a1) / 2
+    if (o) this.openRoof(P, { a0, a1, am, c0, c1, cm, z, rise, run, o }, tiles)
+    else {
+      this.skinQuad(
+        P(a0, c0, z, 0, run, run),
+        P(a1, c0, z, len, run, run),
+        P(a1 - e, cm, z + rise, len, 0, run),
+        P(a0 + e, cm, z + rise, 0, 0, run),
+        tiles,
+      )
+      this.skinQuad(
+        P(a1, c1, z, len, run, run),
+        P(a0, c1, z, 0, run, run),
+        P(a0 + e, cm, z + rise, 0, 0, run),
+        P(a1 - e, cm, z + rise, len, 0, run),
+        tiles,
+      )
+    }
     // The ridge tiles, standing up along the top.
     if (len > 2 * e + 0.5) {
       b.look = SKIN.none
-      const [ra, rb] = [a0 + e, a1 - e]
       const cap = tiles.clone().multiplyScalar(0.94)
       const [lo, hi] = [z + rise - 0.12, z + rise + 0.16]
-      for (const s of [-1, 1])
+      for (const [ra, rb] of o
+        ? [
+            [a0, am - o],
+            [am + o, a1],
+          ]
+        : [[a0 + e, a1 - e]]) {
+        for (const s of [-1, 1])
+          this.quad(
+            P(ra, cm + s * 0.3, lo),
+            P(rb, cm + s * 0.3, lo),
+            P(rb, cm + s * 0.1, hi),
+            P(ra, cm + s * 0.1, hi),
+            cap,
+          )
         this.quad(
-          P(ra, cm + s * 0.3, lo),
-          P(rb, cm + s * 0.3, lo),
-          P(rb, cm + s * 0.1, hi),
-          P(ra, cm + s * 0.1, hi),
+          P(ra, cm - 0.1, hi),
+          P(rb, cm - 0.1, hi),
+          P(rb, cm + 0.1, hi),
+          P(ra, cm + 0.1, hi),
           cap,
         )
-      this.quad(
-        P(ra, cm - 0.1, hi),
-        P(rb, cm - 0.1, hi),
-        P(rb, cm + 0.1, hi),
-        P(ra, cm + 0.1, hi),
-        cap,
-      )
+      }
       b.look = SKIN.roof * 10 + (opts.seed ?? 0.5) * 0.9
     }
     if (hip) {

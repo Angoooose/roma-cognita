@@ -736,7 +736,7 @@ What is known and what is generated are kept apart in the data too:
       of unknown extent (§1); this stands for a temple. What is told of it is in its
       note. What is recorded round it is drawn with it: Juno Lucina's grove and wall,
       the two doors of Honos and Virtus, the width of Pietas from the corner of its
-      podium, the column before Bellona. Fides, Concord, Portunus and Bellona are plain
+      podium, the column before Bellona, the opening in Semo Sancus' roof. Fides, Concord, Portunus and Bellona are plain
       until the rebuildings of which something is known. A temple gets a model of its
       own once a source says something of the building itself: the plan of its
       foundations, its picture on a coin, a description. Buildings with no remains whose
