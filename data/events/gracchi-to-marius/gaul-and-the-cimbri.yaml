@@ -1,0 +1,1713 @@
+# Southern Gaul and the Cimbri and Teutones, 125-101 BCE.
+
+- id: flaccus-salluvian-campaign
+  kind: war
+  names:
+    - { text: Fulvius Flaccus against the Salluvii, lang: en, preferred: true }
+  summary: >-
+    Rome sent the consul Fulvius Flaccus to help Massalia against its Gallic neighbours
+    the Salluvii, and he later triumphed for his victories there.
+  from: 125 BCE
+  to: 123 BCE
+  parties:
+    - people: [m-fulvius-flaccus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '60'
+          quote: >-
+            Marcus Fulvius Flaccus , sent out to help the Massiliots … was the first to
+            subdue Ligurians beyond the Alps
+          supports: [people, polity, role, outcome]
+    - polity: salluvii
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '60'
+          quote: Gallic Salluvians living on the Massilian frontier
+          supports: [polity, role]
+        - source: broughton-mrr
+          locator: vol. I, 123 B.C., p. 514
+          url: >-
+            https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: Proconsul; celebrated a triumph over the Ligures, Vocontii and
+          supports: [outcome]
+    - polity: massalia
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '60'
+          quote: sent out to help the Massiliots
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: obsequens
+      locator: '30'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: M. Plautio M. Fulvio coss.
+      supports: [from]
+    - source: obsequens
+      locator: '30'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: Ligures Sallys trucidati.
+      supports: [from]
+    - source: livy-per
+      locator: '60'
+      quote: >-
+        Marcus Fulvius Flaccus , sent out to help the Massiliots against Gallic Salluvians
+        living on the Massilian frontier, was the first to subdue Ligurians beyond the Alps
+      supports: []
+    - source: broughton-mrr
+      locator: vol. I, 123 B.C., p. 514
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: Proconsul; celebrated a triumph over the Ligures, Vocontii and
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Flaccus was consul in 125 and stayed on as proconsul; the inscribed list of triumphs,
+    as Broughton reports it, gives his triumph to 123, over the Ligurians, Vocontii and
+    Salluvii. Florus (1.37.3) says Rome went to war when Massalia, its friend, complained
+    of the Salluvii.
+
+- id: sextius-salluvian-campaign
+  kind: war
+  names:
+    - { text: Sextius Calvinus defeats the Salluvii, lang: en, preferred: true }
+  summary: >-
+    Gaius Sextius defeated the Salluvii and founded Aquae Sextiae, where he put a Roman
+    garrison, and gave Massalia the coast he cleared.
+  from: 124 BCE
+  to: 122 BCE
+  after: [flaccus-salluvian-campaign]
+  where:
+    place: aquae-sextiae
+    confidence: certain
+  parties:
+    - people: [c-sextius-calvinus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: strabo
+          locator: 4.1.5
+          quote: >-
+            Sextius , who defeated the Salyes , founded, not far from Marseilles , a city
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '61'
+          quote: proconsul Gaius Sextius
+          supports: [people, polity]
+    - polity: salluvii
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: After he had defeated the tribe of the Salluvians
+          supports: [polity, role, outcome]
+    - polity: massalia
+      role: recipient
+      sources:
+        - source: strabo
+          locator: 4.1.5
+          quote: The land which they thus abandoned, he presented to the Massilians
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 124 B.C., p. 511
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Sextius, along with his predecessor Fulvius, made war on the Ligurians, the Salluvii
+        and the Vocontii
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. I, 122 B.C., p. 518
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: 518 122 B.C. … Proconsul in Gaul, where he founded Aquae Sextiae
+      supports: [to]
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        After he had defeated the tribe of the Salluvians , proconsul Gaius Sextius founded
+        the colony of Aquae Sextiae
+      supports: [where]
+    - source: strabo
+      locator: 4.1.5
+      quote: >-
+        Here he established a Roman garrison , and drove from the sea-coast which leads
+        from Marseilles to Italy the barbarians
+      supports: []
+    - source: diodorus
+      locator: 35.23.1
+      quote: >-
+        When Sextius had captured the city of the Gauls , and was selling the inhabitants
+        as slaves
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Consul in 124 and proconsul after; the triumph is dated 122 (Broughton, from the inscribed
+    list). Diodorus (34/35.23) has him selling the people of a captured Gallic town as slaves,
+    sparing one Crato, a friend of Rome, and his family, with power to free 900 more; he
+    does not name the town. Livy's summary calls Aquae Sextiae a colony; Strabo speaks of
+    a garrison.
+
+- id: battle-of-vindalium
+  kind: battle
+  names:
+    - { text: Battle of Vindalium, lang: en, preferred: true }
+  summary: >-
+    Domitius Ahenobarbus defeated the Allobroges, who had sheltered the king of the Salluvii
+    and, Livy says, helped him ravage the land of Rome's ally the Aedui.
+  from: { earliest: 122 BCE, latest: 121 BCE }
+  after: [sextius-salluvian-campaign]
+  where:
+    at:
+      - 4.903091
+      - 43.998253
+    confidence: uncertain
+    note: >-
+      Pleiades marks the site with a question mark (Mourre-de-Sève); the texts say near
+      the town of Vindalium, where the Sulgas meets the Rhône.
+  parties:
+    - people: [cn-domitius-ahenobarbus-cos-122]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: Proconsul Gnaeus Domitius successfully fought against the Allobroges
+          supports: [people, polity, role, outcome]
+    - polity: allobroges
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: Proconsul Gnaeus Domitius successfully fought against the Allobroges
+          supports: [polity, role, outcome]
+    - people: [toutomotulus]
+      polity: salluvii
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: >-
+            the Allobroges had offered refuge to king Toutomotulus of the Salluvians
+          supports: [people, polity, role]
+    - polity: aedui
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: >-
+            the Allobroges had offered refuge to king Toutomotulus of the Salluvians , and
+            had supported him with all possible means when he devastated the land of the
+            Aedui , an ally of the Roman people
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 122 B.C., p. 516
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Domitius succeeded Sextius in Gaul, where he was victorious over the Salluvii, and
+        then engaged in war against the Allobroges and the Arverni
+      supports: [from]
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        Proconsul Gnaeus Domitius successfully fought against the Allobroges near the town
+        of Vindalium
+      supports: [from, where]
+    - source: strabo
+      locator: 4.1.11
+      quote: >-
+        near the city of Vindalum , where Cnaeus Aenobarbus in a decisive engagement routed
+        many myriads of the Kelts
+      supports: [where]
+    - source: pleiades
+      locator: places/148236
+      url: https://pleiades.stoa.org/places/148236/json
+      quote: >-
+        Vindalium? is a site in Gallia Narbonensis where Domitius Ahenobarbus defeated the
+        Allobroges
+      supports: [where]
+    - source: orosius
+      locator: 5.13.2
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: XX milia ibi Allobrogum caesa referuntur, tria milia capta sunt.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Domitius was consul in 122 and proconsul by the battle, so 122 or 121. Orosius gives
+    20,000 Allobroges killed and 3,000 taken, and says elephants panicked them. Appian (Celt.
+    12) says Rome made war when the Allobroges would not give up the chiefs of the Salluvii.
+    Strabo (4.2.3) has the Arvernian king Bituitus fight Domitius too.
+
+- id: battle-of-the-isara
+  kind: battle
+  names:
+    - { text: Battle of the Isara, lang: en, preferred: true }
+  summary: >-
+    The consul Fabius Maximus routed Bituitus, king of the Arverni, and the Allobroges where
+    the Isara joins the Rhône, with very great slaughter.
+  from: { year: 121 BCE, month: 8, day: 8, calendar: roman-republican }
+  after: [battle-of-vindalium]
+  parties:
+    - people: [fabius-allobrogicus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: >-
+            Consul Quintus Fabius Maximus , grandson of Paulus , successfully fought against
+            the Allobroges and Bituitus
+          supports: [people, polity, role, outcome]
+    - people: [bituitus]
+      polity: arverni
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: >-
+            Bituitus , the king of the Arvernians . From the army of Bituitus , 120,000
+            men were killed
+          supports: [people, polity, role, outcome]
+    - polity: allobroges
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: >-
+            successfully fought against the Allobroges and Bituitus … The surrender of the
+            Allobroges was accepted.
+          supports: [polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: pliny-nh
+      locator: '7.166'
+      quote: >-
+        In the battle against the clans of the Allobroges and Arverni on the river Isara
+        , on August 8, [121 BCE] when 130,000 of the foe were killed, the consul Quintus
+        Fabius Maximus got rid of a quartan ague in action.
+      supports: [from]
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        Consul Quintus Fabius Maximus , grandson of Paulus , successfully fought against
+        the Allobroges and Bituitus , the king of the Arvernians
+      supports: [from]
+    - source: strabo
+      locator: 4.1.11
+      quote: >-
+        It was at the point where the river Isara and the Rhone unite near the Cevennes
+        , that Quintus Fabius Maximus Aemilianus , with scarcely 30,000 men, cut to pieces
+        200,000 Kelts
+      supports: []
+    - source: caesar-bg
+      locator: '1.45'
+      quote: >-
+        The Arverni and the Ruteni had been subdued in a campaign by Quintus Fabius Maximus:
+        the Roman people had pardoned them, and had not formed them into a province nor
+        imposed a tribute.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The day is Pliny's, "August 8" in the English translation, in the calendar of the time.
+    The dead are 120,000 in Livy's summary, 130,000 in Pliny; Orosius (5.14) gives 150,000
+    killed or drowned when the bridges broke. No place is given: the confluence of the Isara
+    and the Rhône is not a place on record.
+
+- id: bituitus-taken-to-rome
+  kind: decree
+  names:
+    - { text: Bituitus held at Alba, lang: en, preferred: true }
+  summary: >-
+    Bituitus, king of the Arverni, ended up a captive: sent to Rome, he was kept at Alba,
+    and it was decided to arrest his son and bring him to Rome too.
+  from: 121 BCE
+  after: [battle-of-the-isara]
+  parties:
+    - people: [bituitus]
+      polity: arverni
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: Bituitus , the king of the Arvernians … he was kept in custody at Alba
+          supports: [people, polity, role]
+    - people: [congonnetiacus]
+      polity: arverni
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '61'
+          quote: >-
+            It was also decided to arrest his son Congonnetiacus and send him to Rome
+          supports: [people, role]
+    - people: [cn-domitius-ahenobarbus-cos-122]
+      polity: rome
+      role: agent
+      sources:
+        - source: valerius-maximus
+          locator: 9.6.3
+          url: https://www.thelatinlibrary.com/valmax9.html
+          quote: >-
+            Cn. autem Domitium summi generis et magni animi uirum nimia gloriae cupiditas
+            perfidum existere coegit: iratus namque Bituito regi Aruernorum … per conloquii
+            simulationem arcessitum hospitioque exceptum uinxit ac Romam naue deportandum
+            curauit.
+          supports: [people, polity, role]
+      confidence: uncertain
+      note: Only Valerius Maximus has Domitius seize him.
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        Consul Quintus Fabius Maximus … successfully fought against the Allobroges and Bituitus
+        … after the king himself had gone to Rome to make peace with the Senate, he was
+        kept in custody at Alba
+      supports: [from]
+    - source: valerius-maximus
+      locator: 9.6.3
+      url: https://www.thelatinlibrary.com/valmax9.html
+      quote: >-
+        per conloquii simulationem arcessitum hospitioque exceptum uinxit ac Romam naue
+        deportandum curauit.
+      supports: []
+    - source: florus
+      locator: '1.37'
+      quote: >-
+        The most conspicuous figure in the triumph was King Bituitus himself, in his vari-coloured
+        arms and silver chariot, just as he had appeared in battle.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Accounts differ. Livy's summary says the king went to Rome to make peace with the Senate
+    and was held because his return seemed a danger. Valerius Maximus says Domitius, angry
+    that Bituitus had urged his people and the Allobroges to surrender to Fabius, lured
+    him to a talk, bound him and shipped him to Rome, and the Senate, which could not approve,
+    sent him to Alba. Florus has him shown in the triumph. Broughton dates the two generals'
+    triumphs to 120 from the inscribed list, or later.
+
+- id: transalpine-province-organised
+  kind: annexation
+  names:
+    - { text: Rome takes the far side of the Alps, lang: en, preferred: true }
+  summary: >-
+    After the defeat of the Allobroges and the Arverni, Domitius organised southern Gaul
+    as a Roman province and built the road named after him, the Via Domitia.
+  from: { earliest: 121 BCE, latest: 120 BCE }
+  after: [battle-of-the-isara]
+  parties:
+    - people: [cn-domitius-ahenobarbus-cos-122]
+      polity: rome
+      role: agent
+      sources:
+        - source: broughton-mrr
+          locator: vol. I, 120 B.C., p. 524
+          url: >-
+            https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            Cn. DOMITIUS AHENOBARBUS (20, Supb. 3.349) Cos. 122 … He built the Via Domitia
+            and organized the province
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 120 B.C., p. 524
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Proconsul (Act. Tr.). Completed his campaign in Gaul … He built the Via Domitia
+        and organized the province (see Cic. Font. 18).
+      supports: [from]
+    - source: cicero-font
+      locator: '18'
+      quote: when it concerned the republic that the Domitian road should be made
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    No ancient text read here says a province was set up then: it is the modern reading
+    (Broughton). Cicero (Font. 18) speaks of work on the Domitian road in Fonteius' government,
+    long after. Caesar (BG 1.45) says the Arverni were pardoned and not made a province.
+
+- id: narbo-founded
+  kind: decree
+  names:
+    - { text: Colony of Narbo Martius founded, lang: en, preferred: true }
+  summary: >-
+    Rome founded a colony of its citizens at Narbo in southern Gaul, to watch over the peoples
+    around it.
+  from: 118 BCE
+  after: [transalpine-province-organised]
+  where:
+    place: narbo
+    confidence: certain
+  parties:
+    - people: [l-licinius-crassus]
+      polity: rome
+      role: agent
+      sources:
+        - source: broughton-mrr
+          locator: Supplement, on vol. I, 118 B.C., p. 528
+          url: >-
+            https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: L. Licinius Crassus as a commissioner for the founding of Narbo in 118
+          supports: [people, polity, role]
+      confidence: probable
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: 1.15.5
+      quote: >-
+        A colony was established at Narbo Martius in Gaul about one hundred and forty-six
+        years ago in the consulship of Porcius and Marcius [118 BCE].
+      supports: [from, where]
+    - source: cicero-font
+      locator: '13'
+      quote: >-
+        Narbo Martius , a colony of our citizens, set up as a watch-tower of the Roman people,
+        and opposed as a bulwark to the attacks of those very natives
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The consuls Velleius names are those of 118. Broughton, in his supplement, has Lucius
+    Licinius Crassus and probably Gnaeus Domitius (consul 96) as its founding commissioners,
+    from coins; some date the coins later.
+
+- id: marcius-rex-stoeni
+  kind: war
+  names:
+    - { text: Marcius Rex defeats the Stoeni, lang: en, preferred: true }
+  summary: >-
+    The consul Quintus Marcius Rex conquered the Stoeni, a people of the Alps.
+  from: 118 BCE
+  to: 117 BCE
+  parties:
+    - people: [q-marcius-rex-cos-118]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '62'
+          quote: Consul Quintus Marcius defeated the Stynians
+          supports: [people, polity, role, outcome]
+    - polity: stoeni
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '62'
+          quote: Consul Quintus Marcius defeated the Stynians
+          supports: [polity, outcome]
+  prominence: 4
+  sources:
+    - source: livy-per
+      locator: '62'
+      quote: >-
+        Consul Quintus Marcius defeated the Stynians, a nation living in the Alps
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. I, 117 B.C., p. 529
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: Celebrated as Proconsul a triumph de Liguribus Stoeneis
+      supports: [to]
+    - source: orosius
+      locator: 5.14.5
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        Q. Marcius consul Gallorum gentem sub radice Alpium sitam bello adgressus est. …
+        occisis coniugibus ac liberis
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Orosius calls them a Gallic people at the foot of the Alps without naming them, and
+    says they killed their wives and children and themselves, or died in captivity, so that
+    none lived on as a slave. The triumph is dated 117 from the inscribed list, as Broughton
+    reports it. No place is given.
+
+- id: cimbrian-war
+  kind: war
+  names:
+    - { text: War with the Cimbri and Teutones, lang: en, preferred: true }
+  summary: >-
+    Wandering peoples, the Cimbri, Teutones and their allies, destroyed several Roman armies
+    in Gaul and the Alps until Marius and Catulus crushed them.
+  from: 113 BCE
+  to: 101 BCE
+  parties:
+    - people: [c-marius, q-catulus-cos-102]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.12.5
+          quote: >-
+            In his fifth consulship the consul himself and the proconsul Quintus Lutatius
+            Catulus fought a most successful battle
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.12.2
+          quote: >-
+            the Roman people was of the opinion that no general was better qualified the
+            repel these mighty enemies than Marius
+          supports: [polity]
+    - polity: cimbri
+      role: attacker
+      outcome: lost
+      sources:
+        - source: strabo
+          locator: 7.2.2
+          quote: >-
+            All, however, were subdued by the Romans, both the Cimbri themselves and those
+            who had joined their expeditions
+          supports: [polity, outcome]
+        - source: velleius
+          locator: 2.12.2
+          quote: >-
+            an immense horde of the German races called the Cimbri and the Teutons had defeated
+            and routed the Consuls
+          supports: [polity, role]
+    - polity: teutones
+      role: attacker
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: 2.12.2
+          quote: >-
+            an immense horde of the German races called the Cimbri and the Teutons had defeated
+            and routed the Consuls
+          supports: [polity, role]
+        - source: velleius
+          locator: 2.12.4
+          quote: the race of the Teutons was exterminated
+          supports: [outcome]
+    - polity: ambrones
+      role: attacker
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '5.1'
+          quote: were defeated by the Cimbri , Teutones , Tigurini , and Ambrones
+          supports: [polity, role]
+        - source: livy-per
+          locator: '68'
+          quote: >-
+            After this, he defeated these enemies in two battles near Aquae Sextiae
+          supports: [outcome]
+    - polity: tigurini
+      role: attacker
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '5.1'
+          quote: were defeated by the Cimbri , Teutones , Tigurini , and Ambrones
+          supports: [polity, role]
+        - source: florus
+          locator: '1.38'
+          quote: >-
+            the Tigurini , who had taken up their position as a reserve force among the
+            Norican ranges of the Alps , dispersing in different directions, resorted to
+            ignoble flight
+          supports: [outcome]
+  prominence: 1
+  sources:
+    - source: livy-per
+      locator: '63'
+      quote: >-
+        [113 BCE] In pursuit of plunder, the nomadic tribe of the Cimbrians came to Illyricum
+        . Consul Papirius Carbo and his army were defeated by them.
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. I, 113 B.C., p. 535
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Carbo treacherously forced the Cimbri to battle near Noreia and suffered a disastrous
+        defeat
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. I, 101 B.C., p. 570
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Joining forces, Marius and Catulus together destroyed the Cimbri on July 30 (Roman
+        calendar) near Vercellae
+      supports: [to]
+    - source: diodorus
+      locator: 37.1.5
+      quote: >-
+        destroyed several large Roman armies and attacked Italy with four hundred thousand
+        men
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The writers differ on who the invaders were: Germans (Plutarch, Marius 11), Gauls, or
+    a mix with Scythians. The numbers they give are not checkable. The Ambrones, Tigurini
+    and Toygeni marched with or beside the Cimbri and Teutones.
+
+- id: carbo-defeat-noreia
+  kind: battle
+  names:
+    - { text: Carbo beaten near Noreia, lang: en, preferred: true }
+  summary: >-
+    The consul Carbo attacked the invaders, who had entered Noricum, a friend of Rome, and
+    was badly beaten near Noreia.
+  from: 113 BCE
+  partOf: [cimbrian-war]
+  where:
+    at:
+      - 14.526732
+      - 47.013808
+    confidence: uncertain
+    note: >-
+      Strabo says the defeat was near Noreia; where Noreia stood is disputed, and the point
+      is the one Pleiades gives from the Barrington Atlas.
+  parties:
+    - people: [cn-carbo-cos-113]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '63'
+          quote: Consul Papirius Carbo and his army were defeated by them.
+          supports: [people, polity, role, outcome]
+    - polity: cimbri
+      role: defender
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '63'
+          quote: >-
+            the nomadic tribe of the Cimbrians came to Illyricum . Consul Papirius Carbo
+            and his army were defeated by them.
+          supports: [polity, outcome]
+        - source: strabo
+          locator: 5.1.8
+          quote: Carbo was defeated in his attack upon the Kimbrians
+          supports: [role]
+    - polity: teutones
+      role: defender
+      outcome: won
+      sources:
+        - source: appian
+          locator: Celt. 13
+          quote: >-
+            he suffered severely for his perfidy, and lost a large part of his army
+          supports: [outcome]
+        - source: appian
+          locator: Celt. 13
+          quote: fell unexpectedly upon the Teutones
+          supports: [polity, role]
+      confidence: uncertain
+      note: Appian's account.
+    - polity: noricum
+      role: recipient
+      sources:
+        - source: appian
+          locator: Celt. 13
+          quote: >-
+            complaining that they had invaded the people of Noricum , who were foreign friends
+            of the Romans
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '63'
+      quote: >-
+        [113 BCE] In pursuit of plunder, the nomadic tribe of the Cimbrians came to Illyricum
+        . Consul Papirius Carbo and his army were defeated by them.
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. I, 113 B.C., p. 535
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Carbo treacherously forced the Cimbri to battle near Noreia and suffered a disastrous
+        defeat
+      supports: [from]
+    - source: strabo
+      locator: 5.1.8
+      quote: >-
+        as far as the city of Noreia , near to where Cnaeus Carbo was defeated in his attack
+        upon the Kimbrians
+      supports: [where]
+    - source: pleiades
+      locator: places/197411
+      url: https://pleiades.stoa.org/places/197411/json
+      quote: 'An ancient place, cited: BAtlas 20 B2 Noreia'
+      supports: [where]
+    - source: appian
+      locator: Celt. 13
+      quote: >-
+        He would probably have perished with his whole force had not darkness and a tremendous
+        thunder-storm fallen upon them while the fight was in progress
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian calls the enemy Teutones, Livy and Strabo Cimbri. In Appian they had promised
+    to leave and Carbo fell on them by a trick; they then went on into Gaul.
+
+- id: silanus-defeat
+  kind: battle
+  names:
+    - { text: Silanus beaten by the Cimbri, lang: en, preferred: true }
+  summary: >-
+    The consul Marcus Junius Silanus was defeated by the Cimbri, who had asked Rome for
+    land to settle and been refused.
+  from: 109 BCE
+  partOf: [cimbrian-war]
+  after: [carbo-defeat-noreia]
+  parties:
+    - people: [m-silanus-cos-109]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '65'
+          quote: >-
+            Consul Marcus Junius Silanus unsuccessfully fought against the Cimbrians
+          supports: [people, polity, role, outcome]
+    - polity: cimbri
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '65'
+          quote: >-
+            Consul Marcus Junius Silanus unsuccessfully fought against the Cimbrians
+          supports: [polity, outcome]
+        - source: florus
+          locator: '1.38'
+          quote: Silanus could not withstand the first attack of the barbarians
+          supports: [role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 109 B.C., p. 545
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        suffered in Gaul a serious defeat at the hands of the Cimbri, either in 109 or 108
+      supports: [from]
+    - source: livy-per
+      locator: '65'
+      quote: >-
+        Consul Marcus Junius Silanus unsuccessfully fought against the Cimbrians . The Senate
+        ignored the envoys of the Cimbrians who demanded land and a place to settle.
+      supports: []
+    - source: florus
+      locator: '1.38'
+      quote: Silanus could not withstand the first attack of the barbarians
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    He was consul in 109; Broughton allows 109 or 108 for the battle. No place is given.
+    In Florus the envoys came to Silanus' camp and then the Senate before the fighting;
+    Livy's summary mentions the battle first. He was later tried and acquitted.
+
+- id: cassius-defeat-107
+  kind: battle
+  names:
+    - { text: The Tigurini destroy Cassius' army, lang: en, preferred: true }
+  summary: >-
+    The Tigurini, a Helvetian people, killed the consul Lucius Cassius; survivors gave hostages
+    and half their goods to be let go.
+  from: 107 BCE
+  partOf: [cimbrian-war]
+  parties:
+    - people: [l-cassius-cos-107]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '65'
+          quote: consul Lucius Cassius [Longinus] was massacred with his army
+          supports: [people, role, outcome]
+        - source: caesar-bg
+          locator: '1.12'
+          quote: had slain the consul Lucius Cassius and sent his army under the yoke
+          supports: [polity]
+    - people: [l-piso-cos-112]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: caesar-bg
+          locator: '1.12'
+          quote: >-
+            in the same battle with Cassius the Tigurini had slain Lucius Piso , the general
+          supports: [people, outcome]
+        - source: broughton-mrr
+          locator: vol. I, 107 B.C., p. 552
+          url: >-
+            https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: Killed in battle with the Tigurini while serving under Cassius in Gaul
+          supports: [polity, role]
+    - people: [c-popillius-laenas-107]
+      polity: rome
+      role: signatory
+      sources:
+        - source: broughton-mrr
+          locator: vol. I, 107 B.C., p. 552
+          url: >-
+            https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            Served under Cassius in Gaul, the remnants of whose army he saved by giving
+            hostages and half the baggage to the Tigurini
+          supports: [people, role]
+    - people: [diviko]
+      polity: tigurini
+      role: commander
+      outcome: won
+      sources:
+        - source: caesar-bg
+          locator: '1.13'
+          quote: >-
+            The leader of the deputation was Divico, who had been commander of the Helvetii
+            in the campaign against Cassius .
+          supports: [people, role]
+        - source: livy-per
+          locator: '65'
+          quote: massacred with his army by the Gallic Tigurini
+          supports: [polity, outcome]
+    - polity: tigurini
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '65'
+          quote: >-
+            consul Lucius Cassius [Longinus] was massacred with his army by the Gallic Tigurini
+          supports: [polity, outcome]
+        - source: orosius
+          locator: 5.15.23-24
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: ab isdem insidiis circumuentus
+          supports: [role]
+  prominence: 2
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 107 B.C., p. 550
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Cassius received command in Gaul, where he first won ground about Tolosa against
+        the Volcae, but was disastrously defeated by the Tigurini and killed
+      supports: [from]
+    - source: livy-per
+      locator: '65'
+      quote: >-
+        In the country of the Nitiobriges , consul Lucius Cassius [Longinus] was massacred
+        with his army by the Gallic Tigurini
+      supports: []
+    - source: caesar-bg
+      locator: '1.7'
+      quote: >-
+        the consul Lucius Cassius had been slain, and his army routed and sent under the
+        yoke, by the Helvetii
+      supports: []
+    - source: orosius
+      locator: 5.15.23-24
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        L. Cassius consul in Gallia Tigurinos usque Oceanum persecutus rursusque ab isdem
+        insidiis circumuentus occisus est
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Livy's summary puts it in the land of the Nitiobroges (around Agen); Orosius says he
+    had pursued the Tigurini to the Ocean and was ambushed. No place is on record. Caesar
+    adds that the army went under the yoke. The officer who saved the rest was later prosecuted
+    and went into exile (Orosius).
+
+- id: caepio-takes-tolosa
+  kind: siege
+  names:
+    - { text: Caepio takes Tolosa and its gold, lang: en, preferred: true }
+  summary: >-
+    Tolosa had risen against Rome and chained its garrison. Caepio took it by night with
+    help from inside and stripped the temples of a great treasure.
+  from: 106 BCE
+  partOf: [cimbrian-war]
+  where:
+    place: tolosa
+    confidence: certain
+  parties:
+    - people: [q-caepio-cos-106]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: orosius
+          locator: 5.15.25
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: Caepio proconsule capta urbe Gallorum, cui nomen est Tolosae
+          supports: [people, polity, role, outcome]
+    - polity: tectosages
+      role: defender
+      outcome: lost
+      sources:
+        - source: broughton-mrr
+          locator: vol. I, 106 B.C., p. 553
+          url: >-
+            https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            In Gaul he attacked the Volcae Tectosages and seized the sacred treasure at
+            Tolosa
+          supports: [polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 106 B.C., p. 553
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        In Gaul he attacked the Volcae Tectosages and seized the sacred treasure at Tolosa
+      supports: [from, where]
+    - source: cassius-dio
+      locator: 26.90.1
+      quote: >-
+        Tolosa , which had formerly been in alliance with the Romans , but had revolted,
+        as a result of the hopes placed in the Cimbri , even to the point of keeping the
+        garrison in chains, was suddenly occupied at night by the Romans , after they had
+        been admitted by their friends.
+      supports: [where]
+    - source: strabo
+      locator: 4.1.13
+      quote: >-
+        the treasures found in the city of Tolosa (Tolosse) by the Roman general Caepio
+      supports: []
+    - source: orosius
+      locator: 5.15.25
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: Caepio proconsule capta urbe Gallorum, cui nomen est Tolosae
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Caepio was consul in 106; Orosius calls him proconsul. The gold was said to come from
+    Delphi, which Strabo doubts after Posidonius. Orosius and Dio report that it never reached
+    Rome: Orosius says Caepio was said to have had the escort killed and stolen it, Dio
+    that the soldiers kept most of it. Posidonius (in Strabo) puts the find at 15,000 talents.
+
+- id: scaurus-defeat
+  kind: battle
+  names:
+    - { text: Scaurus captured by the Cimbri, lang: en, preferred: true }
+  summary: >-
+    The Cimbri routed Marcus Aurelius Scaurus, a consul's legate, and killed him after he
+    warned their council not to cross into Italy.
+  from: 105 BCE
+  partOf: [cimbrian-war]
+  parties:
+    - people: [m-aurelius-scaurus]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '67'
+          quote: >-
+            After the defeat of his army, Marcus Aurelius Scaurus , a deputy of the consul,
+            was captured by the Cimbrians
+          supports: [people, role, outcome]
+        - source: broughton-mrr
+          locator: vol. I, 105 B.C., p. 551
+          url: >-
+            https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            Captured and killed by the Cimbri while serving under the Consul Mallius
+          supports: [polity]
+    - polity: cimbri
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '67'
+          quote: >-
+            After the defeat of his army, Marcus Aurelius Scaurus , a deputy of the consul,
+            was captured by the Cimbrians
+          supports: [polity, outcome]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 105 B.C., p. 551
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Captured and killed by the Cimbri while serving under the Consul Mallius
+      supports: [from]
+    - source: livy-per
+      locator: '67'
+      quote: >-
+        After the defeat of his army, Marcus Aurelius Scaurus , a deputy of the consul,
+        was captured by the Cimbrians and called to their council, where he deterred them
+        from crossing the Alps and going to Italy , saying that the Romans were unconquerable.
+        He was killed by a savage young man, Boiorix.
+      supports: []
+    - source: granius-licinianus
+      locator: book 33
+      url: >-
+        https://archive.org/download/granilicinianiqu00liciuoft/granilicinianiqu00liciuoft_djvu.txt
+      quote: Itaque in|ter- fectus est, cum pos|set effugere.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Velleius (2.12.2) calls him an ex-consul; he had been suffect consul in 108. Orosius
+    names him Marcus Aemilius. Licinianus says he refused to lead the Cimbri though he could
+    have escaped. No place is given.
+
+- id: battle-of-arausio
+  kind: battle
+  names:
+    - { text: Battle of Arausio, lang: en, preferred: true }
+  summary: >-
+    The Cimbri destroyed two Roman armies near Arausio, whose commanders Caepio and Mallius
+    were at odds; Valerius Antias counted 80,000 soldiers dead.
+  from: { year: 105 BCE, month: 10, day: 6, calendar: roman-republican }
+  partOf: [cimbrian-war]
+  after: [scaurus-defeat]
+  where:
+    at:
+      - 4.8079175
+      - 44.1367875
+    confidence: probable
+    note: >-
+      Near the town that stood where Orange is now; the field itself is not located.
+  parties:
+    - people: [cn-mallius, q-caepio-cos-106]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '67'
+          quote: >-
+            consul Gnaeus Manlius and proconsul Quintus Servilius Caepio were stripped of
+            both their camps
+          supports: [people, role, outcome]
+        - source: sallust-jug
+          locator: '114'
+          quote: >-
+            our generals Quintus Caepio and Gnaeus Manlius were defeated by the Gauls
+          supports: [people, polity, outcome]
+    - polity: cimbri
+      role: attacker
+      outcome: won
+      sources:
+        - source: florus
+          locator: '1.38'
+          quote: >-
+            Silanus could not withstand the first attack of the barbarians, nor Manilius
+            the second, nor Caepio the third; they were all routed and the camps captured.
+          supports: [role, outcome]
+        - source: plutarch
+          locator: Lucullus 27.6
+          quote: Caepio and his army perished in a battle with the Cimbri
+          supports: [polity]
+    - polity: teutones
+      role: attacker
+      outcome: won
+      sources:
+        - source: eutropius
+          locator: '5.1'
+          quote: >-
+            were defeated by the Cimbri , Teutones , Tigurini , and Ambrones , nations of
+            Germania and Gaul, near the river Rhone
+          supports: [polity, role, outcome]
+      confidence: probable
+  prominence: 1
+  sources:
+    - source: plutarch
+      locator: Lucullus 27.6
+      quote: >-
+        For on that day Caepio and his army perished in a battle with the Cimbri . But Lucullus
+        answered with these memorable words: “Verily, I will make this day, too, a lucky
+        one for the Romans.” Now the day was the sixth of October.
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. I, 105 B.C., p. 551
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: led to & disastrous defeat on Oct. 6 at the hands of
+      supports: [from]
+    - source: granius-licinianus
+      locator: book 33
+      url: >-
+        https://archive.org/download/granilicinianiqu00liciuoft/granilicinianiqu00liciuoft_djvu.txt
+      quote: ridie Nonas Octobres. Militum | calonumque non minus
+      supports: [from]
+    - source: livy-per
+      locator: '67'
+      quote: >-
+        according to Valerius Antias , 80,000 soldiers and 40,000 servants and camp followers
+        were killed near Arausio
+      supports: [where]
+    - source: pleiades
+      locator: places/148054
+      url: https://pleiades.stoa.org/places/148054/json
+      quote: Founded as Colonia Iulia Firma Secundanorum Arausio in 35 B.C.
+      supports: [where]
+    - source: cassius-dio
+      locator: 26.91.1
+      quote: >-
+        took up a position between Mallius and the Cimbri , with the evident intention of
+        being the first to join battle and so of winning all the glory of the war
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The day is the eve of the Nones of October (Licinianus), the sixth (Plutarch). Who fought:
+    Sallust (Jug. 114) says Gauls; Eutropius names Cimbri, Teutones, Tigurini and Ambrones.
+    The figures are Valerius Antias', as Livy's summary and Orosius report them. Caepio
+    was later stripped of his command and convicted; Mallius lost two sons and was also
+    exiled.
+
+- id: marius-made-consul-against-cimbri
+  kind: decree
+  names:
+    - { text: Rome turns to Marius, lang: en, preferred: true }
+  summary: >-
+    After the disaster in Gaul, Marius, still in Africa, was elected consul against the
+    law and given Gaul, while the consul Rutilius drilled the new levies.
+  from: 105 BCE
+  partOf: [cimbrian-war]
+  after: [battle-of-arausio]
+  parties:
+    - people: [c-marius]
+      polity: rome
+      role: recipient
+      sources:
+        - source: sallust-jug
+          locator: '114'
+          quote: >-
+            Marius was made consul in his absence and Gaul was assigned him as his province.
+          supports: [people, role]
+    - people: [p-rutilius-rufus]
+      polity: rome
+      role: agent
+      sources:
+        - source: valerius-maximus
+          locator: 2.3.2
+          url: https://www.thelatinlibrary.com/valmax2.html
+          quote: a P. Rutilio consule Cn. Malli collega militibus est tradita
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: sallust-jug
+      locator: '114'
+      quote: >-
+        But when it was announced that the war in Numidia was ended and that Jugurtha was
+        being brought captive to Rome , Marius was made consul in his absence and Gaul was
+        assigned him as his province.
+      supports: [from]
+    - source: sallust-jug
+      locator: '114'
+      quote: >-
+        At this same time our generals Quintus Caepio and Gnaeus Manlius were defeated by
+        the Gauls and terror at this had made all Italy tremble.
+      supports: [from]
+    - source: plutarch
+      locator: Marius 12.1
+      quote: >-
+        he was appointed consul for the second time, although the law forbade that a man
+        in his absence and before the lapse of a specified time should be elected again
+      supports: []
+    - source: valerius-maximus
+      locator: 2.3.2
+      url: https://www.thelatinlibrary.com/valmax2.html
+      quote: >-
+        Armorum tractandorum meditatio a P. Rutilio consule Cn. Malli collega militibus
+        est tradita
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The election for 104 was held late in 105. Rutilius was the first, says Valerius Maximus,
+    to bring in gladiators' trainers to teach soldiers; Licinianus, as Broughton reports
+    him, has him bind the young men of Italy by oath not to leave.
+
+- id: cimbri-turned-back-from-spain
+  kind: march
+  names:
+    - { text: The Cimbri in Spain, lang: en, preferred: true }
+  summary: >-
+    The Cimbri crossed into Spain and ravaged it until the Celtiberians drove them back
+    into Gaul, where they rejoined the Teutones.
+  from: { earliest: 104 BCE, latest: 103 BCE }
+  partOf: [cimbrian-war]
+  after: [battle-of-arausio]
+  parties:
+    - polity: cimbri
+      role: attacker
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '67'
+          quote: >-
+            the Cimbrians moved through a mountain pass into Hispania , where they were
+            -after having devastated many districts- routed by the Celtiberians
+          supports: [polity, role, outcome]
+    - polity: celtiberi
+      role: defender
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '67'
+          quote: >-
+            were -after having devastated many districts- routed by the Celtiberians
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: obsequens
+      locator: '43'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: C. Mario C. Flavio coss.
+      supports: [from]
+    - source: obsequens
+      locator: '43'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Cimbri Alpes transgressi post Hispaniam vastatam iunxerunt se Teutonis.
+      supports: [from]
+    - source: livy-per
+      locator: '67'
+      quote: >-
+        the Cimbrians moved through a mountain pass into Hispania , where they were -after
+        having devastated many districts- routed by the Celtiberians . They returned to
+        Gaul and joined the Teutons in the land of the Veliocasses .
+      supports: []
+    - source: plutarch
+      locator: Marius 14.1
+      quote: >-
+        the Barbarians had a reflux, as it were, in their course, and streamed first into
+        Spain
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Obsequens puts it under the consuls of 104, Plutarch in the pause before Marius' campaign;
+    their return is not dated more closely. No place is given.
+
+- id: marius-camp-and-canal-on-the-rhone
+  kind: march
+  names:
+    - { text: Marius on the Rhône, lang: en, preferred: true }
+  summary: >-
+    Marius camped by the Rhône and had his soldiers dig a canal past its silted mouth to
+    bring in supplies; he later gave the canal to Massalia.
+  from: { earliest: 104 BCE, latest: 102 BCE }
+  partOf: [cimbrian-war]
+  parties:
+    - people: [c-marius]
+      polity: rome
+      role: commander
+      sources:
+        - source: plutarch
+          locator: Marius 15.1
+          quote: >-
+            Marius rapidly crossed the Alps , and built a fortified camp along the river
+            Rhone
+          supports: [people, role]
+    - polity: massalia
+      role: recipient
+      sources:
+        - source: strabo
+          locator: 4.1.8
+          quote: >-
+            This he gave to the people of Marseilles in recompense for their services
+          supports: [polity, role]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 104 B.C.—103 B.C., p. 562
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        While the Cimbri and the Teutoni moved from Spain to northern Gaul Marius continued
+        his policy of watchful waiting and his military regime of exercise and labor
+      supports: [from]
+    - source: plutarch
+      locator: Marius 15.1
+      quote: >-
+        Learning that the enemy were near, Marius rapidly crossed the Alps , and built a
+        fortified camp along the river Rhone .
+      supports: [from]
+    - source: plutarch
+      locator: Marius 15.3
+      quote: >-
+        ran a great canal. Into this he diverted a great part of the river and brought it
+        round to a suitable place on the coast
+      supports: []
+    - source: strabo
+      locator: 4.1.8
+      quote: >-
+        This he gave to the people of Marseilles in recompense for their services in the
+        war against the Ambrones and Toygeni.
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    Plutarch tells it after Marius' election for 102; the canal may have been dug in any
+    of the campaigning seasons from 104. Its course is not known.
+
+- id: battle-of-aquae-sextiae
+  kind: battle
+  names:
+    - { text: Battles of Aquae Sextiae, lang: en, preferred: true }
+  summary: >-
+    Near Aquae Sextiae Marius beat the Ambrones and then destroyed the Teutones in a second
+    battle.
+  from: 102 BCE
+  partOf: [cimbrian-war]
+  after: [marius-camp-and-canal-on-the-rhone]
+  where:
+    place: aquae-sextiae
+    confidence: certain
+  parties:
+    - people: [c-marius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '68'
+          quote: >-
+            Consul Gaius Marius defended his camp … After this, he defeated these enemies
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.12.4
+          quote: In his fourth consulship Marius met the Teutons in battle
+          supports: [polity]
+    - people: [claudius-marcellus-102]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Marius 20.4
+          quote: >-
+            Marius sent Claudius Marcellus thither with three thousand men-at-arms, under
+            orders to lie concealed in ambush
+          supports: [people, role]
+        - source: plutarch
+          locator: Marius 21.2
+          quote: >-
+            under this double attack they could not hold out long, but broke ranks and fled
+          supports: [outcome]
+        - source: plutarch
+          locator: Marius 21.1
+          quote: Marcellus had watched his opportunity
+          supports: [polity]
+    - people: [teutobodus]
+      polity: teutones
+      role: commander
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '5.1'
+          quote: took eighty thousand prisoners, with their general Teutobodus
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '68'
+          quote: violent attack by the Teutons and Ambronians
+          supports: [polity]
+    - polity: ambrones
+      role: attacker
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '68'
+          quote: >-
+            violent attack by the Teutons and Ambronians . After this, he defeated these
+            enemies in two battles near Aquae Sextiae
+          supports: [polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '68'
+      quote: >-
+        [102 BCE] Consul Gaius Marius defended his camp against a violent attack by the
+        Teutons and Ambronians . After this, he defeated these enemies in two battles near
+        Aquae Sextiae
+      supports: [from, where]
+    - source: velleius
+      locator: 2.12.4
+      quote: >-
+        In his fourth consulship Marius met the Teutons in battle beyond the Alps in the
+        vicinity of Aquae Sextiae .
+      supports: [from, where]
+    - source: plutarch
+      locator: Marius 20.1
+      quote: >-
+        After destroying many of the Ambrones the Romans withdrew and night came on
+      supports: []
+    - source: plutarch
+      locator: Marius 21.2
+      quote: >-
+        The Romans pursued them and either slew or took alive over a hundred thousand of
+        them
+      supports: []
+    - source: florus
+      locator: '1.38'
+      quote: >-
+        Teutobodus himself, who had been accustomed to vault over four or even six horses
+        , could scarcely find one to mount when he fled, and having been captured in a neighbouring
+        forest
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Fought in two actions, the first against the Ambrones by the river, the second against
+    the Teutones (Plutarch, Marius 19-21). The figures differ widely: 200,000 killed and
+    90,000 taken (Livy's summary, "they say"), over 100,000 killed or taken (Plutarch).
+    Plutarch says the Sequani caught the kings of the Teutones in the Alps (Marius 24);
+    Florus that Teutobodus was taken in a forest; Orosius that he was killed. No day is
+    given.
+
+- id: catulus-retreat-from-the-athesis
+  kind: march
+  names:
+    - { text: Catulus falls back from the Athesis, lang: en, preferred: true }
+  summary: >-
+    The Cimbri came down from the Alps and forced the river Athesis; Catulus' army broke
+    and fell back, leaving northern Italy open to them.
+  from: { earliest: 102 BCE, latest: 101 BCE }
+  partOf: [cimbrian-war]
+  after: [battle-of-aquae-sextiae]
+  parties:
+    - people: [q-catulus-cos-102]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '68'
+          quote: driven back and put to flight proconsul Quintus Catulus
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.12.5
+          quote: the proconsul Quintus Lutatius Catulus
+          supports: [polity]
+    - polity: cimbri
+      role: attacker
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '68'
+          quote: >-
+            The Cimbrians , who had driven back and put to flight proconsul Quintus Catulus
+            … invaded Italy
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 102 B.C., p. 567
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        either because of defeat in & preliminary skirmish or the fears of his soldiers
+        was forced to retreat beyond the Po
+      supports: [from]
+    - source: plutarch
+      locator: Marius 23.1
+      quote: within a few days brought to Marius tidings of his colleague Catulus
+      supports: [from]
+    - source: livy-per
+      locator: '68'
+      quote: >-
+        The Cimbrians , who had driven back and put to flight proconsul Quintus Catulus
+        , who had wanted to block the passes in the Alps
+      supports: []
+    - source: plutarch
+      locator: Marius 23.5
+      quote: >-
+        put himself at their head, wishing that the disgrace should attach to himself and
+        not to his country
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Livy's summary says the Cimbri drove Catulus back and put him to flight, telling it
+    under 101; Plutarch has the news reach Marius days after Aquae Sextiae and Catulus'
+    soldiers abandon camp in terror; Florus says the descent was in winter. A cohort cut
+    off in a mountain fort broke out (Livy) or was let go by the Cimbri on oath (Plutarch).
+
+- id: battle-of-vercellae
+  kind: battle
+  names:
+    - { text: Battle of Vercellae, lang: en, preferred: true }
+  summary: >-
+    On the Raudian Plain Marius and Catulus destroyed the Cimbri; afterwards each side claimed
+    the victory for its own general.
+  from: { year: 101 BCE, month: 7, day: 30, calendar: roman-republican }
+  partOf: [cimbrian-war]
+  after: [catulus-retreat-from-the-athesis]
+  where:
+    at:
+      - 8.426374
+      - 45.321094
+    confidence: probable
+    note: >-
+      Plutarch's plain of Vercellae; Velleius and Florus call it the Raudian Plain without
+      saying where it lay. The point is the town.
+  parties:
+    - people: [c-marius, q-catulus-cos-102]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: 2.12.5
+          quote: >-
+            the consul himself and the proconsul Quintus Lutatius Catulus fought a most
+            successful battle
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '68'
+          quote: >-
+            were defeated in battle by the united forces of this Catulus and Gaius Marius
+          supports: [people, outcome]
+        - source: eutropius
+          locator: '5.2'
+          quote: Of the Roman soldiers in the two armies three hundred fell.
+          supports: [polity]
+    - people: [boiorix]
+      polity: cimbri
+      role: commander
+      outcome: lost
+      sources:
+        - source: florus
+          locator: '1.38'
+          quote: >-
+            Their king Boiorix fell fighting energetically in the forefront of the battle
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '68'
+          quote: The Cimbrians … were defeated in battle
+          supports: [polity]
+  prominence: 1
+  sources:
+    - source: plutarch
+      locator: Marius 26.4
+      quote: >-
+        For the battle was fought after the summer solstice, which falls, by Roman reckoning,
+        three days before the new moon of the month now called August, but then Sextilis
+        .
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. I, 101 B.C., p. 570
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Joining forces, Marius and Catulus together destroyed the Cimbri on July 30 (Roman
+        calendar) near Vercellae
+      supports: [from, where]
+    - source: plutarch
+      locator: Marius 25.3
+      quote: >-
+        they decided that the day should be the third following, and the place the plain
+        of Vercellae
+      supports: [where]
+    - source: velleius
+      locator: 2.12.5
+      quote: >-
+        fought a most successful battle on this side of the Alps on the plain called the
+        Raudian Plain
+      supports: [where]
+    - source: pleiades
+      locator: places/383815
+      url: https://pleiades.stoa.org/places/383815/json
+      quote: >-
+        Originally a captial of the Libici, a tribe of Ligurians, Vercellae became an important
+        Roman municipium.
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The day is Plutarch's, three days before the Kalends of August: the English quoted garbles
+    the sentence. Plutarch draws on the memoirs of Sulla, who was in Catulus' wing, and
+    of Catulus: both say Marius arranged the line to take the glory, that he lost his way
+    in the dust and Catulus' men bore the fight (Marius 25-26). Marius got the popular credit;
+    Eutropius says Catulus' army took 31 of 33 standards. The dead are 65,000 (Florus),
+    100,000 and more (Velleius), 140,000 (Eutropius) to 160,000 (Livy's summary), with 60,000
+    taken.
+
+- id: triumph-over-cimbri-and-teutones
+  kind: triumph
+  names:
+    - { text: Triumph of Marius and Catulus, lang: en, preferred: true }
+  summary: >-
+    Though the people wanted Marius alone to triumph, for both victories, he shared one
+    triumph with Catulus.
+  from: 101 BCE
+  partOf: [cimbrian-war]
+  after: [battle-of-vercellae]
+  parties:
+    - people: [c-marius, q-catulus-cos-102]
+      polity: rome
+      role: agent
+      sources:
+        - source: plutarch
+          locator: Marius 27.6
+          quote: celebrated his triumph with Catulus
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. I, 101 B.C., p. 570
+      url: >-
+        https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: celebrated his triumph with him
+      supports: [from]
+    - source: plutarch
+      locator: Marius 27.6
+      quote: >-
+        Marius , however, would not do this, but celebrated his triumph with Catulus
+      supports: []
+    - source: livy-per
+      locator: '68'
+      quote: >-
+        Although Marius , welcomed by the applause of the entire state, had been offered
+        two triumphs, he was content with one.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Plutarch adds that Marius may have feared Catulus' soldiers would otherwise stop his
+    own. No day is given. Cicero and others are cited by Broughton.

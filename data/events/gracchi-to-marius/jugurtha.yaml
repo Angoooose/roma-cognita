@@ -1,0 +1,1935 @@
+# Numidia and the war with Jugurtha, 118-104 BCE.
+
+- id: death-of-micipsa
+  kind: death
+  names:
+    - { text: Death of Micipsa, lang: en, preferred: true }
+  summary: >-
+    Micipsa, king of Numidia, died and left the kingdom to his sons Adherbal and
+    Hiempsal and his adopted nephew Jugurtha.
+  from: 118 BCE
+  parties:
+    - people: [micipsa]
+      polity: numidia
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '62'
+          quote: >-
+            When he died, king Micipsa of Numidia left his kingdom to his three sons Adherbal, Hiempsal, and Jugurtha (the adopted son of his brother).
+          supports: [people, polity, role]
+    - people: [adherbal, hiempsal-i, jugurtha]
+      polity: numidia
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '62'
+          quote: >-
+            When he died, king Micipsa of Numidia left his kingdom to his three sons Adherbal, Hiempsal, and Jugurtha (the adopted son of his brother).
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '62'
+      quote: >-
+        Consul Quintus Marcius defeated the Stynians, a nation living in the Alps. When he died, king Micipsa of Numidia left his kingdom
+      supports: [from]
+    - source: bridoux-2020
+      locator: '¶73'
+      url: https://books.openedition.org/efr/31990
+      quote: >-
+        roi numide Micipsa (148-118 av. J.-C.)
+      supports: [from]
+    - source: sallust-jug
+      locator: '9.3–4'
+      quote: >-
+        He adopted him at once and in his will named joint heir with his sons.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Q. Marcius Rex, in whose consulship Livy's summary sets it, was consul in 118. The
+    summary calls all three "sons"; Sallust (Jug. 9.3, 11.6) has Jugurtha a nephew whom
+    Micipsa adopted and made joint heir.
+
+- id: murder-of-hiempsal
+  kind: death
+  names:
+    - { text: Murder of Hiempsal, lang: en, preferred: true }
+  summary: >-
+    Jugurtha's soldiers broke by night into the house at Thirmida where Hiempsal, one
+    of Micipsa's heirs, was lodging, and killed him.
+  from: { earliest: 118 BCE, latest: 117 BCE }
+  after: [death-of-micipsa]
+  parties:
+    - people: [jugurtha]
+      polity: numidia
+      role: agent
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '12.4–5'
+          quote: >-
+            let in Jugurtha's soldiers by night. They rushed into the house … The Numidians did as they were ordered, and brought his head to Jugurtha.
+          supports: [people, polity, role, outcome]
+    - people: [hiempsal-i]
+      polity: numidia
+      role: victim
+      sources:
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            he had murdered Adherbal and Hiempsal, the sons of Micipsa, his cousins, princes, and allies of the Roman people
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '12.3'
+          quote: >-
+            Hiempsal was occupying a house in the town of Thirmida
+          supports: [people]
+  prominence: 4
+  sources:
+    - source: sallust-jug
+      locator: '11.2'
+      quote: >-
+        A few days later Micipsa died.
+      supports: []
+    - source: livy-per
+      locator: '62'
+      quote: >-
+        Jugurtha launched an armed attack on his brother Hiempsal, who was defeated and killed.
+      supports: []
+    - source: bridoux-2020
+      locator: '¶73'
+      url: https://books.openedition.org/efr/31990
+      quote: >-
+        roi numide Micipsa (148-118 av. J.-C.)
+      supports: [from]
+    - source: broughton-mrr
+      locator: 'vol. I, 116 B.C., pp. 530–531'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Gsell (Hist. anc. Afr, Nord 7.147) is inclined to date this commission in 117. This year is the latest possible date.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    After Micipsa's death in 118 and before the senate's commission, dated 117 or 116.
+    Thirmida has not been located. Livy's summary says Hiempsal was "defeated" in an
+    armed attack; Sallust tells of a killing in a house by night.
+
+- id: adherbal-driven-out
+  kind: battle
+  names:
+    - { text: Adherbal's defeat and flight to Rome, lang: en, preferred: true }
+  summary: >-
+    Jugurtha beat Adherbal, who fled to the Roman province and then to Rome to ask the
+    senate for help.
+  from: { earliest: 118 BCE, latest: 117 BCE }
+  after: [murder-of-hiempsal]
+  parties:
+    - people: [jugurtha]
+      polity: numidia
+      role: commander
+      outcome: won
+      sources:
+        - source: orosius
+          locator: '5.15.3'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            Iugurtha, Micipsae Numidarum regis adoptiuus heresque inter naturales eius filios factus, primum coheredes suos, id est Hiempsalem occidit, Adherbalem bello uictum Africa expulit.
+          supports: [people, polity, role, outcome]
+    - people: [adherbal]
+      polity: numidia
+      role: commander
+      outcome: lost
+      sources:
+        - source: orosius
+          locator: '5.15.3'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            Adherbalem bello uictum Africa expulit.
+          supports: [people, outcome]
+        - source: sallust-jug
+          locator: '13.3–4'
+          quote: >-
+            Although Adherbal had at once dispatched envoys to Rome … he prepared to take the field … But he was defeated in the very first engagement
+          supports: [people, role, outcome]
+  prominence: 4
+  sources:
+    - source: sallust-jug
+      locator: '13.4'
+      quote: >-
+        fled to our province, and thence made his way to Rome.
+      supports: []
+    - source: bridoux-2020
+      locator: '¶73'
+      url: https://books.openedition.org/efr/31990
+      quote: >-
+        roi numide Micipsa (148-118 av. J.-C.)
+      supports: [from]
+    - source: broughton-mrr
+      locator: 'vol. I, 116 B.C., pp. 530–531'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Gsell (Hist. anc. Afr, Nord 7.147) is inclined to date this commission in 117. This year is the latest possible date.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The place of the battle is not given. Livy's summary (Per. 62) has Adherbal expelled
+    and then restored by the senate.
+
+- id: division-of-numidia
+  kind: decree
+  names:
+    - { text: Division of Numidia, lang: en, preferred: true }
+  summary: >-
+    A senate commission of ten under Lucius Opimius split Numidia between Jugurtha, who
+    got the western part, and Adherbal, who got the eastern.
+  from: { earliest: 117 BCE, latest: 116 BCE }
+  after: [adherbal-driven-out]
+  parties:
+    - people: [l-opimius]
+      polity: rome
+      role: agent
+      sources:
+        - source: sallust-jug
+          locator: '16.2'
+          quote: >-
+            It was voted that ten commissioners should divide Micipsa's former kingdom between Jugurtha and Adherbal. The head of this commission was Lucius Opimius
+          supports: [people, polity, role]
+    - people: [jugurtha, adherbal]
+      polity: numidia
+      role: recipient
+      sources:
+        - source: sallust-jug
+          locator: '16.2'
+          quote: >-
+            It was voted that ten commissioners should divide Micipsa's former kingdom between Jugurtha and Adherbal.
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '16.5'
+          quote: >-
+            the part of Numidia adjoining Mauretania, which was the more fertile and thickly populated, was assigned to Jugurtha; the other part … fell to Adherbal.
+          supports: [people, polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 116 B.C., pp. 530–531'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        116 B.C. A.U.C. 638 Consuls … Legates, Ambassadors … Sent as head of a commission of ten Legates to divide the kingdom of Numidia between Jugurtha and Adherbal … Gsell (Hist. anc. Afr, Nord 7.147) is inclined to date this commission in 117. This year is the latest possible date.
+      supports: [from]
+    - source: plutarch
+      locator: 'C. Gracch. 18.1'
+      quote: >-
+        when he was sent as ambassador to Jugurtha the Numidian was bribed by him
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Broughton enters the commission under 116 and reports Gsell's 117. Sallust (Jug.
+    15-16) says Jugurtha's bribes won the senate and most of the commissioners; M.
+    Scaurus was among those who had wanted Hiempsal's death punished.
+
+- id: siege-of-cirta
+  kind: siege
+  names:
+    - { text: Siege of Cirta, lang: en, preferred: true }
+  summary: >-
+    Jugurtha besieged Adherbal in Cirta. When the town gave up he killed him, and with
+    him the Italians who had defended it.
+  from: { earliest: 113 BCE, latest: 112 BCE }
+  to: 112 BCE
+  after: [division-of-numidia]
+  where:
+    place: cirta
+    confidence: certain
+    note: >-
+      Strabo (17.3.12) has Adherbal besieged at Utica instead.
+  parties:
+    - people: [jugurtha]
+      polity: numidia-jugurtha
+      role: attacker
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '21.3'
+          quote: >-
+            Jugurtha thereupon invested the town and attempted to carry it by mantlets, towers and engines of all kinds
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '26.3'
+          quote: >-
+            Thereupon Jugurtha first tortured Adherbal to death
+          supports: [people, outcome]
+        - source: sallust-jug
+          locator: '16.5'
+          quote: >-
+            the part of Numidia adjoining Mauretania, which was the more fertile and thickly populated, was assigned to Jugurtha
+          supports: [polity]
+    - people: [adherbal]
+      polity: numidia
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '64'
+          quote: >-
+            Adherbal, attacked by Jugurtha and besieged in the town of Cirtha was killed in violation of a senatorial decree.
+          supports: [people, role, outcome]
+        - source: sallust-jug
+          locator: '24.7'
+          quote: >-
+            it is I, whom you made ruler of Numidia, that he is besieging
+          supports: [polity]
+    - polity: rome
+      role: victim
+      sources:
+        - source: diodorus
+          locator: '35.31'
+          quote: >-
+            He also tortured and killed all the Italians who had fought alongside his brother.
+          supports: [role]
+        - source: sallust-jug
+          locator: '21.2'
+          quote: >-
+            the throng of Roman civilians, who held off the pursuing Numidians from the walls
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: bridoux-2020
+      locator: '¶140'
+      url: https://books.openedition.org/efr/31990
+      quote: >-
+        En 113 av. J.-C., quatre années après le partage, Jugurtha envahit le royaume de son frère. Un an plus tard, contre l’avis des commissaires romains, il s’empare de Cirta et fait massacrer Adherbal.
+      supports: [from, to]
+    - source: sallust-jug
+      locator: '27.3'
+      quote: >-
+        Numidia and Italy, as the Sempronian law required, were assigned to the consuls who should next be elected. The consuls in question were Publius Scipio Nasica and Lucius Calpurnius Bestia
+      supports: [to]
+    - source: sallust-jug
+      locator: '21.2'
+      quote: >-
+        At first the two armies encamped not far from the sea near the town of Cirta … Adherbal with a few horsemen fled to Cirta
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Before the siege Jugurtha routed Adherbal's army in a night attack near Cirta (Jug.
+    21.2). Sallust (26.3) says Adherbal was tortured to death and that all adult
+    Numidians and traders found under arms were massacred; Diodorus (35.31) has
+    Adherbal killed as he came out and the Italians tortured and killed.
+
+- id: jugurthine-war
+  kind: war
+  names:
+    - { text: Jugurthine War, lang: en, preferred: true }
+  summary: >-
+    Rome declared war on Jugurtha of Numidia after the fall of Cirta. It ended when
+    Bocchus of Mauretania handed him over.
+  from: 111 BCE
+  to: 105 BCE
+  parties:
+    - people: [l-bestia, sp-albinus, metellus-numidicus, c-marius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '64'
+          quote: >-
+            war was declared upon Jugurtha, and consul Calpurnius Bestia, who was sent out to conduct this war
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '35.2–4'
+          quote: >-
+            Spurius Albinus, who was holding the consulship … the consul was eager to make war … He had drawn Numidia as his province
+          supports: [people, role]
+        - source: eutropius
+          locator: '4.27'
+          quote: >-
+            the consul Quintus Caecilius Metellus being sent out against him
+          supports: [people, polity, role]
+        - source: eutropius
+          locator: '4.27'
+          quote: >-
+            Marius overthrew both Jugurtha and Bocchus, the king of Mauritania … and put an end to the war
+          supports: [people, outcome]
+    - people: [jugurtha]
+      polity: numidia
+      role: commander
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            war was made upon Jugurtha, king of Numidia
+          supports: [people, polity, role]
+        - source: livy-per
+          locator: '66'
+          quote: >-
+            He threw Jugurtha in chains and handed him over to Marius
+          supports: [people, outcome]
+    - people: [bocchus-i]
+      polity: mauretania
+      role: commander
+      sources:
+        - source: eutropius
+          locator: '4.27'
+          quote: >-
+            Bocchus, the king of Mauritania, who had undertaken to afford assistance to Jugurtha
+          supports: [people, polity, role]
+  prominence: 2
+  sources:
+    - source: eutropius
+      locator: '4.26'
+      quote: >-
+        In the consulship of Publius Scipio Nasica and Lucius Calpurnius Bestia, war was made upon Jugurtha, king of Numidia
+      supports: [from]
+    - source: sallust-jug
+      locator: '114.1–3'
+      quote: >-
+        At this same time our generals Quintus Caepio and Gnaeus Manlius were defeated by the Gauls … But when it was announced that the war in Numidia was ended
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Nasica and Bestia were consuls in 111; Caepio and Mallius (Sallust's Manlius) were
+    beaten by the Gauls in 105. Bocchus joined Jugurtha late and changed sides at the
+    end, so he has no outcome.
+
+- id: peace-of-bestia
+  kind: treaty
+  names:
+    - { text: Peace of Bestia, lang: en, preferred: true }
+  summary: >-
+    The consul Bestia, said to be bribed, took Jugurtha's surrender on easy terms:
+    elephants, cattle, horses and a little silver.
+  from: 111 BCE
+  partOf: [jugurthine-war]
+  after: [siege-of-cirta]
+  parties:
+    - people: [l-bestia, m-scaurus-cos-115]
+      polity: rome
+      role: signatory
+      sources:
+        - source: sallust-jug
+          locator: '29.5'
+          quote: >-
+            he arranged the rest privately with Bestia and Scaurus. Then on the next day an irregular vote was taken and the surrender accepted.
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '27.3–4'
+          quote: >-
+            Publius Scipio Nasica and Lucius Calpurnius Bestia; Numidia fell to Bestia
+          supports: [people]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            a most ignominious treaty of peace with him, which was afterwards repudiated by the senate
+          supports: []
+    - people: [jugurtha]
+      polity: numidia
+      role: signatory
+      sources:
+        - source: florus
+          locator: '1.36.7'
+          quote: >-
+            The consul Calpurnius Bestia was the first general to be sent against Numidia; but the king … purchased peace from him.
+          supports: [polity, role]
+        - source: livy-per
+          locator: '64'
+          quote: >-
+            concluded a treaty with Jugurtha, without being ordered to do so by the people or the Senate
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: eutropius
+      locator: '4.26'
+      quote: >-
+        In the consulship of Publius Scipio Nasica and Lucius Calpurnius Bestia, war was made upon Jugurtha … The consul Calpurnius Bestia being sent against him
+      supports: [from]
+    - source: sallust-jug
+      locator: '29.6'
+      quote: >-
+        thirty elephants, many cattle and horses, with a small amount of silver were handed over to the quaestor
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The charge of bribery is Sallust's (Jug. 29) and repeated by the later writers. Before
+    it Bestia had attacked vigorously and stormed several towns (Jug. 28.7).
+
+- id: jugurtha-summoned-to-rome
+  kind: embassy
+  names:
+    - { text: Jugurtha at Rome, lang: en, preferred: true }
+  summary: >-
+    On Memmius' bill Jugurtha came to Rome under safe conduct to name whom he had
+    bribed. A bribed tribune told him not to answer.
+  from: { earliest: 111 BCE, latest: 110 BCE }
+  partOf: [jugurthine-war]
+  after: [peace-of-bestia]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [c-memmius-tr-111]
+      polity: rome
+      role: proposer
+      sources:
+        - source: sallust-jug
+          locator: '32.5'
+          quote: >-
+            the bill of Gaius Memmius was passed
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '27.2'
+          quote: >-
+            Gaius Memmius, tribune of the commons elect
+          supports: [people, polity]
+    - people: [l-cassius-cos-107]
+      polity: rome
+      role: envoy
+      sources:
+        - source: sallust-jug
+          locator: '32.5'
+          quote: >-
+            the praetor Cassius went to Jugurtha and … persuaded him
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '32.1'
+          quote: >-
+            Lucius Cassius, who was praetor at the time, to Jugurtha
+          supports: [people, polity]
+    - people: [jugurtha]
+      polity: numidia
+      role: recipient
+      sources:
+        - source: sallust-jug
+          locator: '33.1'
+          quote: >-
+            Accordingly Jugurtha, exchanging the pomp of a king for a garb especially designed to excite pity, came to Rome with Cassius
+          supports: [people, role]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+    - people: [c-baebius-tr-111]
+      polity: rome
+      role: agent
+      sources:
+        - source: sallust-jug
+          locator: '34.1'
+          quote: >-
+            Gaius Baebius, the tribune of the commons who, as I just said, had been bribed, thereupon bade the king hold his peace.
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: sallust-jug
+      locator: '27.3'
+      quote: >-
+        The consuls in question were Publius Scipio Nasica and Lucius Calpurnius Bestia
+      supports: [from]
+    - source: sallust-jug
+      locator: '35.2'
+      quote: >-
+        Spurius Albinus, who was holding the consulship with Quintus Minucius Rufus the year after Bestia
+      supports: [from]
+    - source: sallust-jug
+      locator: '33.1'
+      quote: >-
+        came to Rome with Cassius
+      supports: [where]
+    - source: livy-per
+      locator: '64'
+      quote: >-
+        Jugurtha was invited to Rome so that he might indicate the instigators of his plots (he was said to have corrupted many senators with bribes)
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    After Bestia's return and before Massiva's murder in Albinus' consulship, so late 111
+    or 110. Livy's summary (Per. 64) puts the visit and the murder before its 110.
+
+- id: murder-of-massiva
+  kind: death
+  names:
+    - { text: Murder of Massiva, lang: en, preferred: true }
+  summary: >-
+    Massiva, a rival for the Numidian throne, was murdered in Rome on Jugurtha's orders.
+    Jugurtha was then ordered out of Italy.
+  from: 110 BCE
+  partOf: [jugurthine-war]
+  after: [jugurtha-summoned-to-rome]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [jugurtha, bomilcar]
+      polity: numidia
+      role: agent
+      sources:
+        - source: sallust-jug
+          locator: '35.4'
+          quote: >-
+            Jugurtha … therefore directed Bomilcar, his nearest and most trusted attendant, to bring about Massiva's assassination
+          supports: [people, role]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+    - people: [massiva]
+      role: victim
+      sources:
+        - source: sallust-jug
+          locator: '35.6'
+          quote: >-
+            one of those who had been hired to do the murder attacked Massiva somewhat incautiously; he slew his victim
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: sallust-jug
+      locator: '35.2'
+      quote: >-
+        Spurius Albinus, who was holding the consulship with Quintus Minucius Rufus the year after Bestia
+      supports: [from]
+    - source: sallust-jug
+      locator: '35.1'
+      quote: >-
+        There was in Rome at that time a Numidian named Massiva
+      supports: [where]
+    - source: livy-per
+      locator: '64'
+      quote: >-
+        Because he killed some sort of king who was called Massiva
+      supports: []
+    - source: sallust-jug
+      locator: '35.9'
+      quote: >-
+        being ordered by the senate to leave Italy
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The consul Sp. Albinus had persuaded Massiva to ask the senate for the kingdom (Jug.
+    35.2).
+
+- id: surrender-of-aulus
+  kind: battle
+  names:
+    - { text: Surrender of Aulus Albinus, lang: en, preferred: true }
+  summary: >-
+    Jugurtha surprised Aulus Albinus' army by night and made it pass under the yoke and
+    quit Numidia. The senate refused the treaty.
+  from: { earliest: 110 BCE, latest: 109 BCE }
+  partOf: [jugurthine-war]
+  after: [murder-of-massiva]
+  parties:
+    - people: [a-albinus]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '64'
+          quote: >-
+            Deputy Aulus Postumius was defeated in battle by Jugurtha and added to this an dishonorable peace treaty
+          supports: [people, role, outcome]
+        - source: sallust-jug
+          locator: '38.9'
+          quote: >-
+            if Aulus would make a treaty with him, he would let them all go free after passing under •the yoke, provided Aulus would leave Numidia within ten days
+          supports: [people]
+    - people: [jugurtha]
+      polity: numidia
+      role: commander
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '38.4'
+          quote: >-
+            in the dead of night he suddenly surrounded the camp of Aulus with a throng of Numidians
+          supports: [polity]
+        - source: livy-per
+          locator: '64'
+          quote: >-
+            Aulus Postumius was defeated in battle by Jugurtha
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: eutropius
+      locator: '4.26'
+      quote: >-
+        Spurius Albinus Postumius proceeded against him in the following year: he also, through the agency of his brother, fought against the Numidians to his disgrace.
+      supports: [from]
+    - source: sallust-jug
+      locator: '37.3'
+      quote: >-
+        in the month of January from their winter quarters for active duty in the field … reached the town of Suthul, where the king's treasure was kept
+      supports: [from]
+    - source: sallust-jug
+      locator: '39.3'
+      quote: >-
+        The senate decided that no treaty could be binding without its order and that of the people
+      supports: []
+    - source: orosius
+      locator: '5.15.6'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        apud Calamam urbem thesauris regiis conditis inhiantem bello oppressit
+      supports: []
+    - source: sallust-jug
+      locator: '38.10'
+      quote: >-
+        peace was accepted on the king's terms
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Eutropius gives the year after Bestia, 110. Sallust has Aulus march in January, which
+    would fall in 109, yet still calls Albinus consul when the news reached Rome. Aulus
+    first tried the treasure town of Suthul (Calama in Orosius) and was drawn away into
+    remote country, where the surrender took place at a spot not named.
+
+- id: mamilian-commission
+  kind: law
+  names:
+    - { text: Mamilian commission, lang: en, preferred: true }
+  summary: >-
+    A law of the tribune Mamilius set up a court against those bribed by Jugurtha.
+    Several leading men, Opimius and Bestia among them, were condemned.
+  from: { earliest: 110 BCE, latest: 109 BCE }
+  partOf: [jugurthine-war]
+  after: [surrender-of-aulus]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [c-mamilius]
+      polity: rome
+      role: proposer
+      sources:
+        - source: sallust-jug
+          locator: '40.1'
+          quote: >-
+            at Rome, Gaius Mamilius Limetanus, tribune of the commons, proposed to the people a bill
+          supports: [people, polity, role]
+    - people: [m-scaurus-cos-115]
+      polity: rome
+      role: agent
+      sources:
+        - source: sallust-jug
+          locator: '40.4'
+          quote: >-
+            Marcus Scaurus … took advantage of the political confusion to have himself named one of the three commissioners authorized by the bill of Mamilius
+          supports: [people, role]
+    - people: [l-opimius, l-bestia, sp-albinus, c-porcius-cato, c-sulpicius-galba-priest]
+      polity: rome
+      role: recipient
+      sources:
+        - source: broughton-mrr
+          locator: 'vol. I, 110 B.C., p. 544'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            C. Poncivs Cato (*15) Cos. 114 … L. Ormus (4) Cos. 121, Pr. 125 … C. SULPICIUS GALBA Pat. (51) … These three, along with Bestia (Cos. 111) and Albinus (Cos. 110) were convicted or forced into exile by the Mamilian commission
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 109 B.C., p. 546'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Galba, the priest, and four consulars were convicted and went into exile
+      supports: []
+    - source: sallust-jug
+      locator: '35.2'
+      quote: >-
+        Spurius Albinus, who was holding the consulship with Quintus Minucius Rufus the year after Bestia
+      supports: [from]
+    - source: sallust-jug
+      locator: '43.1'
+      quote: >-
+        After the foul pact of Aulus and the foul flight of our army the consuls elect, Metellus and Silanus, had shared the provinces between them
+      supports: [from]
+    - source: sallust-jug
+      locator: '40.1'
+      quote: >-
+        at Rome, Gaius Mamilius Limetanus
+      supports: [where]
+    - source: cicero-sest
+      locator: '140'
+      quote: >-
+        it was a storm coming from another quarter — from an iniquitous judicial derision which crushed that illustrious citizen
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The names of the condemned are Broughton's, from Cicero (Brutus 127-128); he marks
+    Cato, Opimius and Galba as possible legates in Africa. Cicero calls Opimius' verdict
+    unjust; Plutarch (C. Gracchus 18) says he was convicted most shamefully of corruption.
+
+- id: battle-of-the-muthul
+  kind: battle
+  names:
+    - { text: Battle of the Muthul, lang: en, preferred: true }
+  summary: >-
+    Jugurtha ambushed Metellus' army on the march near the river Muthul. After a long
+    day's fighting the Numidians gave way and fled.
+  from: 109 BCE
+  partOf: [jugurthine-war]
+  after: [mamilian-commission]
+  where:
+    at: [8.199, 35.987]
+    confidence: uncertain
+    note: >-
+      Pleiades identifies the Muthul with the Oued Mellegue. Sallust says only that it
+      flowed from the south in the part of Numidia that had been Adherbal's.
+  parties:
+    - people: [metellus-numidicus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '50.1'
+          quote: >-
+            When Metellus saw that the Numidian remained quiet and did not come down from the hill
+          supports: [people]
+        - source: livy-per
+          locator: '65'
+          quote: >-
+            Consul Quintus Caecilius Metellus defeated Jugurtha in two battles
+          supports: [people, polity, role, outcome]
+    - people: [p-rutilius-rufus, c-marius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '50.1–2'
+          quote: >-
+            He therefore sent his lieutenant Rutilius with the light-armed cohorts and a part of the cavalry towards the river … keeping Marius behind what had been the front line
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '52.4'
+          quote: >-
+            Losing that position, the Numidians gave way and fled.
+          supports: [outcome]
+    - people: [jugurtha, bomilcar]
+      polity: numidia
+      role: commander
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '49.1'
+          quote: >-
+            Jugurtha took his position with his line greatly extended. He gave the command of the elephants and a part of the infantry to Bomilcar
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '52.4'
+          quote: >-
+            Losing that position, the Numidians gave way and fled.
+          supports: [polity, outcome]
+  prominence: 3
+  sources:
+    - source: sallust-jug
+      locator: '43.1'
+      quote: >-
+        the consuls elect, Metellus and Silanus, had shared the provinces between them; Numidia had fallen to Metellus
+      supports: [from]
+    - source: sallust-jug
+      locator: '48.3'
+      quote: >-
+        In that part of Numidia which the partition had given to Adherbal there was a river flowing from the south called the Muthul
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: siege-of-zama
+  kind: siege
+  names:
+    - { text: Siege of Zama, lang: en, preferred: true }
+  summary: >-
+    Metellus besieged the town of Zama while Jugurtha raided his camp. He failed to take
+    it and gave up as summer ended.
+  from: 109 BCE
+  partOf: [jugurthine-war]
+  after: [battle-of-the-muthul]
+  where:
+    place: zama
+    confidence: probable
+    note: >-
+      Sallust's Zama is taken to be Zama Regia; more than one town bore the name.
+  parties:
+    - people: [metellus-numidicus, c-marius]
+      polity: rome
+      role: attacker
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '57.1–2'
+          quote: >-
+            Marius went on to Zama … Metellus, making his preparations to suit the circumstances and the locality, completely invested the walls with his army
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '61.1'
+          quote: >-
+            After Metellus saw that his attempt was vain … he left Zama
+          supports: [people, outcome]
+        - source: sallust-jug
+          locator: '43.1'
+          quote: >-
+            Numidia had fallen to Metellus
+          supports: [polity]
+    - people: [jugurtha]
+      polity: numidia
+      role: defender
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '56.2'
+          quote: >-
+            Jugurtha … encouraged the townspeople to defend their walls
+          supports: [people, role]
+        - source: florus
+          locator: '1.36.11'
+          quote: >-
+            He was unsuccessful indeed in his assault upon Zama
+          supports: [outcome]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '65'
+      quote: >-
+        Consul Quintus Caecilius Metellus defeated Jugurtha in two battles and devastated all Numidia.
+      supports: []
+    - source: sallust-jug
+      locator: '43.1'
+      quote: >-
+        the consuls elect, Metellus and Silanus, had shared the provinces between them; Numidia had fallen to Metellus
+      supports: [from]
+    - source: sallust-jug
+      locator: '56.1'
+      quote: >-
+        he decided to lay siege to a large city called Zama
+      supports: [where]
+    - source: sallust-jug
+      locator: '58.1'
+      quote: >-
+        Jugurtha unexpectedly fell upon the Roman camp with a large force
+      supports: []
+    - source: sallust-jug
+      locator: '61.1'
+      quote: >-
+        and that the summer was now at an end, he left Zama
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year is Metellus' consulship, the campaigning season that ended at Zama (Jug.
+    61.1); Sallust's chronology from here on is loose.
+
+- id: revolt-of-vaga
+  kind: revolt
+  names:
+    - { text: Revolt and sack of Vaga, lang: en, preferred: true }
+  summary: >-
+    The people of Vaga massacred the Roman garrison. Two days later Metellus sacked the
+    town, and had its commander Turpilius put to death.
+  from: { earliest: 109 BCE, latest: 108 BCE }
+  partOf: [jugurthine-war]
+  after: [siege-of-zama]
+  where:
+    at: [9.184, 36.727]
+    confidence: certain
+    note: >-
+      Vaga is Béja in Tunisia (Pleiades).
+  parties:
+    - polity: numidia
+      role: attacker
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '66.2–3'
+          quote: >-
+            the Vagenses … yielded to the entreaties of the king … All except Turpilius were slain
+          supports: [role]
+        - source: sallust-jug
+          locator: '69.4'
+          quote: >-
+            their rich and populous city in its entirety fell a victim to vengeance and plunder
+          supports: [outcome]
+        - source: sallust-jug
+          locator: '47.1'
+          quote: >-
+            a town of the Numidians called Vaga
+          supports: [polity]
+    - people: [metellus-numidicus]
+      polity: rome
+      role: agent
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '68.1–2'
+          quote: >-
+            When Metellus learned what had happened at Vaga … he led out the legion with which he was wintering
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '43.1'
+          quote: >-
+            Numidia had fallen to Metellus
+          supports: [polity]
+        - source: sallust-jug
+          locator: '69.4'
+          quote: >-
+            their rich and populous city in its entirety fell a victim to vengeance and plunder. Turpilius … was summoned by Metellus
+          supports: [outcome]
+    - people: [t-turpilius]
+      polity: rome
+      role: recipient
+      sources:
+        - source: sallust-jug
+          locator: '69.4'
+          quote: >-
+            Turpilius, the commandant of the town … was summoned by Metellus before a court martial, and being unable to justify himself was condemned to be scourged and put to death
+          supports: [people, role]
+        - source: plutarch
+          locator: 'Marius 8.1'
+          quote: >-
+            This Turpillius was an hereditary guest-friend of Metellus, and at this time was serving in the army
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: sallust-jug
+      locator: '43.1'
+      quote: >-
+        the consuls elect, Metellus and Silanus, had shared the provinces between them; Numidia had fallen to Metellus
+      supports: [from]
+    - source: sallust-jug
+      locator: '68.2'
+      quote: >-
+        he led out the legion with which he was wintering
+      supports: []
+    - source: sallust-jug
+      locator: '82.2'
+      quote: >-
+        he had already heard of his election to the consulship
+      supports: [from]
+    - source: sallust-jug
+      locator: '47.1'
+      quote: >-
+        a town of the Numidians called Vaga, the most frequented emporium of the entire kingdom
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    In the winter after the siege of Zama. Sallust has Turpilius a Latin citizen who could
+    not justify himself; Plutarch (Marius 8) says Jugurtha's men spared him, that Marius
+    drove the council to condemn him and that the charge was later found false.
+
+- id: plot-of-bomilcar
+  kind: death
+  names:
+    - { text: Plot of Bomilcar, lang: en, preferred: true }
+  summary: >-
+    Bomilcar, won over by Metellus, plotted against Jugurtha. The plot was found out and
+    Jugurtha put him and many others to death.
+  from: { earliest: 109 BCE, latest: 108 BCE }
+  partOf: [jugurthine-war]
+  after: [revolt-of-vaga]
+  parties:
+    - people: [jugurtha]
+      polity: numidia
+      role: agent
+      sources:
+        - source: sallust-jug
+          locator: '72.1–2'
+          quote: >-
+            After putting to death Bomilcar and many others … Jugurtha never passed a quiet day or night
+          supports: [people, role]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+    - people: [bomilcar]
+      polity: numidia
+      role: victim
+      sources:
+        - source: sallust-jug
+          locator: '72.2'
+          quote: >-
+            After putting to death Bomilcar
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '35.4'
+          quote: >-
+            Bomilcar, his nearest and most trusted attendant
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: sallust-jug
+      locator: '43.1'
+      quote: >-
+        the consuls elect, Metellus and Silanus, had shared the provinces between them; Numidia had fallen to Metellus
+      supports: [from]
+    - source: sallust-jug
+      locator: '82.2'
+      quote: >-
+        he had already heard of his election to the consulship
+      supports: [from]
+    - source: sallust-jug
+      locator: '61.5'
+      quote: >-
+        if Bomilcar would deliver Jugurtha into his hands alive or dead, the senate would grant him impunity
+      supports: []
+    - source: cassius-dio
+      locator: '26.89.1'
+      quote: >-
+        in this way got from him hostages, arms, the elephants, the captives, and the deserters. All of these last he killed; but he did not conclude peace
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    After Metellus' first winter Jugurtha, on Bomilcar's advice, began to surrender,
+    handing over silver, elephants, arms and deserters, then took up arms again (Jug.
+    62). Cassius Dio says Metellus killed the deserters.
+
+- id: siege-of-thala
+  kind: siege
+  names:
+    - { text: Capture of Thala, lang: en, preferred: true }
+  summary: >-
+    Metellus crossed dry country to reach Jugurtha's treasure town of Thala and took it
+    after forty days. The king had slipped away by night.
+  from: { earliest: 108 BCE, latest: 107 BCE }
+  partOf: [jugurthine-war]
+  after: [plot-of-bomilcar]
+  parties:
+    - people: [metellus-numidicus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '76.2'
+          quote: >-
+            when Metellus saw that the inhabitants were eager for battle … he encompassed the walls with a stockade and a moat
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '76.5'
+          quote: >-
+            the Romans, forty days after their arrival, got possession of the town only
+          supports: [polity, outcome]
+    - people: [jugurtha]
+      polity: numidia
+      role: defender
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '75.1'
+          quote: >-
+            Jugurtha took refuge with the fugitives … and then made his way to Thala
+          supports: [people]
+        - source: sallust-jug
+          locator: '80.1'
+          quote: >-
+            Since Jugurtha after the loss of Thala was convinced that nothing could resist Metellus
+          supports: [people, role, outcome]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: sallust-jug
+      locator: '82.2'
+      quote: >-
+        he had already heard of his election to the consulship
+      supports: [from]
+    - source: sallust-jug
+      locator: '62.10'
+      quote: >-
+        the senate had assigned Numidia to Metellus
+      supports: [from]
+    - source: strabo
+      locator: '17.3.12'
+      quote: >-
+        Vaga, Thala, Capsa (the treasure-hold of Jugurtha), Zama
+      supports: []
+    - source: sallust-jug
+      locator: '75.1–2'
+      quote: >-
+        a large and wealthy town in which the greater part of his treasure was kept … between Thala and the nearest river lay fifty miles of dry and desolate country
+      supports: []
+    - source: sallust-jug
+      locator: '76.1'
+      quote: >-
+        He therefore fled from the town by night with his children and the greater part of his treasure.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    After Metellus' command was prolonged and before he heard of Marius' election, so
+    most likely 108. The site of Sallust's Thala is not settled and is not marked. Sallust
+    says the town's deserters destroyed the treasure and killed themselves. Before this
+    Metellus had routed Jugurtha in a further battle (Jug. 74).
+
+- id: bocchus-joins-jugurtha
+  kind: treaty
+  names:
+    - { text: Alliance of Bocchus and Jugurtha, lang: en, preferred: true }
+  summary: >-
+    Jugurtha persuaded Bocchus, king of Mauretania and tied to him by marriage, to join
+    the war, and the two kings marched towards Cirta.
+  from: { earliest: 108 BCE, latest: 107 BCE }
+  partOf: [jugurthine-war]
+  after: [siege-of-thala]
+  parties:
+    - people: [jugurtha]
+      polity: numidia
+      role: signatory
+      sources:
+        - source: sallust-jug
+          locator: '81.1–2'
+          quote: >-
+            after an exchange of pledges, Jugurtha strove to inflame the heart of Bocchus … the kings directed their march towards the town of Cirta
+          supports: [people, role]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+    - people: [bocchus-i]
+      polity: mauretania
+      role: signatory
+      sources:
+        - source: orosius
+          locator: '5.15.9'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            Iugurtha societatem cum Boccho Maurorum rege fecit
+          supports: [people, polity, role]
+  prominence: 4
+  sources:
+    - source: sallust-jug
+      locator: '82.2'
+      quote: >-
+        he had already heard of his election to the consulship
+      supports: [from]
+    - source: sallust-jug
+      locator: '62.10'
+      quote: >-
+        the senate had assigned Numidia to Metellus
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Sallust puts it after the loss of Thala and as Metellus learned of Marius' election;
+    Orosius places the alliance after Marius had taken Capsa. Sallust (80.6) and
+    Plutarch (Marius 10.2) make Bocchus Jugurtha's son-in-law; Florus (1.36.17) and
+    Plutarch (Sulla 3.2) make him the father-in-law.
+
+- id: marius-given-numidia
+  kind: law
+  names:
+    - { text: Marius takes over the war, lang: en, preferred: true }
+  summary: >-
+    Marius won the consulship as a new man, and the people voted him the war against
+    Jugurtha although the senate had left it with Metellus.
+  from: { earliest: 108 BCE, latest: 107 BCE }
+  to: 107 BCE
+  partOf: [jugurthine-war]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [t-manlius-mancinus]
+      polity: rome
+      role: proposer
+      sources:
+        - source: sallust-jug
+          locator: '73.7'
+          quote: >-
+            when the tribune Titus Manlius Mancinus asked the people whom they wished to have as leader of the war with Jugurtha, they chose Marius
+          supports: [people, polity, role]
+    - people: [c-marius]
+      polity: rome
+      role: recipient
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '73.7'
+          quote: >-
+            they chose Marius by a large majority
+          supports: [people, role, outcome]
+        - source: sallust-jug
+          locator: '84.1'
+          quote: >-
+            Marius, as we have already said, was chosen consul with the ardent support of the commons
+          supports: [people, polity]
+    - people: [metellus-numidicus]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '73.7'
+          quote: >-
+            It is true that the senate had shortly before this voted Numidia to Metellus, but their action was to no purpose.
+          supports: [people, polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 107 B.C., p. 550'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        107 B.C. A.U.C. 647 Consuls … C. Marius C. f. C. n!
+      supports: [from, to]
+    - source: plutarch
+      locator: 'Marius 8.4'
+      quote: >-
+        when only twelve days remained before the election of consuls, Metellus dismissed him
+      supports: []
+    - source: sallust-jug
+      locator: '73.3'
+      quote: >-
+        At Rome, too, the commons
+      supports: [where]
+    - source: sallust-jug
+      locator: '73.7'
+      quote: >-
+        the consulship was given to a “new man.”
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Marius was consul in 107, elected the year before. Velleius (2.11.2) says he
+    criticised Metellus' delays when the war was in its third year.
+
+- id: marius-enlists-the-poor
+  kind: decree
+  names:
+    - { text: Marius enlists men without property, lang: en, preferred: true }
+  summary: >-
+    Raising troops for Africa, Marius took volunteers regardless of the property
+    classes, most of them from the poorest citizens.
+  from: 107 BCE
+  partOf: [jugurthine-war]
+  after: [marius-given-numidia]
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [c-marius]
+      polity: rome
+      role: agent
+      sources:
+        - source: plutarch
+          locator: 'Marius 9.1'
+          quote: >-
+            He was triumphantly elected, and at once began to levy troops. Contrary to law and custom he enlisted many a poor and insignificant man
+          supports: [role]
+        - source: sallust-jug
+          locator: '86.1–2'
+          quote: >-
+            After Marius had made a speech in these terms … He himself in the meantime enrolled soldiers, not according to the classes in the manner of our forefathers
+          supports: [people, polity, role]
+  prominence: 2
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 107 B.C., p. 550'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        107 B.C. A.U.C. 647 Consuls … C. Marius C. f. C. n!
+      supports: [from]
+    - source: sallust-jug
+      locator: '86.2'
+      quote: >-
+        allowing anyone to volunteer, for the most part the proletariat
+      supports: []
+    - source: sallust-jug
+      locator: '84.5'
+      quote: >-
+        he called an assembly of the people
+      supports: [where]
+    - source: florus
+      locator: '1.36.13'
+      quote: >-
+        he had forced the lowest class of citizens to enlist
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Sallust says they volunteered; Florus says Marius forced them to enlist.
+
+- id: sack-of-capsa
+  kind: siege
+  names:
+    - { text: Destruction of Capsa, lang: en, preferred: true }
+  summary: >-
+    Marius surprised the desert town of Capsa. It surrendered, yet he burned it, killed
+    the adult men and sold everyone else.
+  from: 107 BCE
+  partOf: [jugurthine-war]
+  after: [marius-enlists-the-poor]
+  where:
+    at: [8.786, 34.42]
+    confidence: certain
+    note: >-
+      Capsa is Gafsa in Tunisia (Pleiades).
+  parties:
+    - people: [c-marius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: orosius
+          locator: '5.15.8'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            C. Marii consulis … Marius urbem Capsam … dolo circumuenit et cepit.
+          supports: [people, role, outcome]
+        - source: sallust-jug
+          locator: '89.6'
+          quote: >-
+            Marius was inspired with a great desire of taking this town
+          supports: [people]
+        - source: florus
+          locator: '1.36.14'
+          quote: >-
+            Marius not only captured, by a wonderful stroke of good fortune, the city of Capsa
+          supports: [people, outcome]
+    - polity: numidia
+      role: victim
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '91.5–6'
+          quote: >-
+            compelled them to surrender. But nevertheless the town was burned and the adult Numidians put to the sword; all the rest were sold
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: orosius
+      locator: '5.15.8'
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        C. Marii consulis
+      supports: [from]
+    - source: sallust-jug
+      locator: '90.1'
+      quote: >-
+        for it was the end of summer
+      supports: []
+    - source: broughton-mrr
+      locator: 'vol. I, 107 B.C., p. 550'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        107 B.C. A.U.C. 647 Consuls … C. Marius C. f. C. n!
+      supports: [from]
+    - source: sallust-jug
+      locator: '89.4'
+      quote: >-
+        There was in the midst of a great desert a large and strong town called Capsa
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    At the end of summer, in what Sallust tells as Marius' first campaign, so 107.
+    Sallust calls it a violation of the laws of war and gives the place's strength as the
+    reason.
+
+- id: capture-of-muluccha-fort
+  kind: siege
+  names:
+    - { text: Capture of the fort by the Muluccha, lang: en, preferred: true }
+  summary: >-
+    Near the Mauretanian border Marius took a rock fortress holding royal treasure,
+    after a Ligurian soldier found a way up.
+  from: { earliest: 107 BCE, latest: 106 BCE }
+  partOf: [jugurthine-war]
+  after: [sack-of-capsa]
+  parties:
+    - people: [c-marius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '92.6'
+          quote: >-
+            This place Marius aimed to take by a supreme effort, because it held the king's treasures
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '94.6'
+          quote: >-
+            the Romans pressed on with greater vigour, routing the enemy … Thus Marius's rashness was made good by fortune
+          supports: [polity, outcome]
+    - polity: numidia
+      role: defender
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '94.4'
+          quote: >-
+            But the Numidians, since they had often before overturned the mantlets of the enemy
+          supports: [polity, role]
+        - source: sallust-jug
+          locator: '94.6'
+          quote: >-
+            routing the enemy, but for the most part only wounding them
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 107 B.C., p. 550'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        107 B.C. A.U.C. 647 Consuls … C. Marius C. f. C. n!
+      supports: [from]
+    - source: livy-per
+      locator: '66'
+      quote: >-
+        Jugurtha, expelled from Numidia by Gaius Marius
+      supports: []
+    - source: sallust-jug
+      locator: '114.3'
+      quote: >-
+        Jugurtha was being brought captive to Rome
+      supports: [from]
+    - source: sallust-jug
+      locator: '92.5'
+      quote: >-
+        Not far from the river Muluccha, which separated the realms of Jugurtha and Bocchus, there was in the midst of a plain a rocky hill
+      supports: []
+    - source: sallust-jug
+      locator: '93.2'
+      quote: >-
+        it chanced that a Ligurian, a common soldier of the auxiliary cohorts
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year is inferred: after Capsa (107) and before the battles that precede
+    Jugurtha's capture. The fort has not been located. Sulla reached the army with
+    cavalry during this siege (Jug. 95.1).
+
+- id: battles-near-cirta
+  kind: battle
+  names:
+    - { text: Marius' battles against Jugurtha and Bocchus, lang: en, preferred: true }
+  summary: >-
+    Jugurtha and Bocchus twice attacked Marius on his way to winter quarters, the second
+    time near Cirta, and were routed both times.
+  from: { earliest: 107 BCE, latest: 106 BCE }
+  partOf: [jugurthine-war]
+  after: [capture-of-muluccha-fort, bocchus-joins-jugurtha]
+  where:
+    near: cirta
+    confidence: probable
+    note: >-
+      The second battle. Where the first was fought is not said.
+  parties:
+    - people: [c-marius, sulla]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: sallust-jug
+          locator: '101.8–10'
+          quote: >-
+            Sulla, who had routed his opponents, returned and fell upon the flank of the Moors … Marius in the meantime, after putting the cavalry to flight
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '102.1'
+          quote: >-
+            After this the consul, now beyond all question victor, came to the town of Cirta
+          supports: [outcome]
+        - source: livy-per
+          locator: '66'
+          quote: >-
+            Bocchus' troops were slaughtered in battle
+          supports: [outcome]
+    - people: [jugurtha]
+      polity: numidia
+      role: commander
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '101.9'
+          quote: >-
+            Jugurtha, while he was trying to hold his men and grasp the victory which he had all but won, he was surrounded by the cavalry
+          supports: [people, role]
+        - source: florus
+          locator: '1.36.15'
+          quote: >-
+            he defeated not only Jugurtha himself but also Bocchus, king of Mauretania … near the city of Cirta
+          supports: [people, outcome]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+    - people: [bocchus-i, volux]
+      polity: mauretania
+      role: commander
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '101.5'
+          quote: >-
+            Bocchus with the infantry brought by his son Volux … charged the Roman rear
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '101.8'
+          quote: >-
+            Bocchus at once gave way.
+          supports: [people, outcome]
+        - source: florus
+          locator: '1.36.15'
+          quote: >-
+            Bocchus, king of Mauretania
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 107 B.C., p. 550'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        107 B.C. A.U.C. 647 Consuls … C. Marius C. f. C. n!
+      supports: [from]
+    - source: sallust-jug
+      locator: '114.3'
+      quote: >-
+        Jugurtha was being brought captive to Rome
+      supports: [from]
+    - source: sallust-jug
+      locator: '101.1'
+      quote: >-
+        Finally on the fourth day, when they were not far from the town of Cirta
+      supports: [where]
+    - source: sallust-jug
+      locator: '97.3'
+      quote: >-
+        attacked Marius just as he was going into winter quarters
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Autumn of 107 or of 106: Sallust gives no year. Orosius (5.15.10-18) tells a single
+    fight of three days near Cirta.
+
+- id: capture-of-jugurtha
+  kind: treaty
+  names:
+    - { text: Bocchus hands over Jugurtha, lang: en, preferred: true }
+  summary: >-
+    Won over by Sulla, Bocchus of Mauretania lured Jugurtha to a parley, seized him and
+    handed him over in chains, ending the war.
+  from: 105 BCE
+  partOf: [jugurthine-war]
+  after: [battles-near-cirta]
+  parties:
+    - people: [sulla]
+      polity: rome
+      role: envoy
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '66'
+          quote: >-
+            in this affair, the main actor was Lucius Cornelius Sulla, the quaestor of Gaius Marius
+          supports: [people, role, outcome]
+        - source: sallust-jug
+          locator: '105.1–2'
+          quote: >-
+            Bocchus wrote to Marius to send Sulla to him with power to adjust their common interests
+          supports: [people, polity, role]
+    - people: [a-manlius-legate-107]
+      polity: rome
+      role: envoy
+      sources:
+        - source: sallust-jug
+          locator: '102.3'
+          quote: >-
+            Marius immediately selected Lucius Sulla and Aulus Manlius
+          supports: [people, polity, role]
+    - people: [bocchus-i]
+      polity: mauretania
+      role: agent
+      sources:
+        - source: orosius
+          locator: '5.15.18'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            Bocchus … Iugurtham dolo captum catenisque obrutum per Syllam legatum misit ad Marium.
+          supports: [people, role]
+        - source: florus
+          locator: '1.36.15'
+          quote: >-
+            Bocchus, king of Mauretania
+          supports: [polity]
+    - people: [jugurtha]
+      polity: numidia
+      role: victim
+      outcome: lost
+      sources:
+        - source: sallust-jug
+          locator: '113.6'
+          quote: >-
+            Jugurtha came to the same place unarmed … the king himself was bound and delivered to Sulla, who took him to Marius.
+          supports: [people, role, outcome]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: sallust-jug
+      locator: '114.1–3'
+      quote: >-
+        At this same time our generals Quintus Caepio and Gnaeus Manlius were defeated by the Gauls … But when it was announced that the war in Numidia was ended and that Jugurtha was being brought captive to Rome
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: settlement-of-numidia
+  kind: decree
+  names:
+    - { text: Settlement of Numidia, lang: en, preferred: true }
+  summary: >-
+    Bocchus got part of Jugurtha's kingdom for his help, and the rest passed to Gauda,
+    a grandson of Masinissa.
+  from: 105 BCE
+  partOf: [jugurthine-war]
+  after: [capture-of-jugurtha]
+  parties:
+    - people: [bocchus-i]
+      polity: mauretania
+      role: recipient
+      sources:
+        - source: bridoux-2020
+          locator: '¶74'
+          url: https://books.openedition.org/efr/31990
+          quote: >-
+            En 105 av. J.-C., Bocchus I reçoit une partie de l’ancien territoire de Jugurtha, qui pourrait correspondre au tiers de la Numidie.
+          supports: [people, role]
+        - source: florus
+          locator: '1.36.15'
+          quote: >-
+            Bocchus, king of Mauretania
+          supports: [polity]
+    - people: [gauda]
+      polity: numidia
+      role: recipient
+      sources:
+        - source: bridoux-2020
+          locator: '¶144'
+          url: https://books.openedition.org/efr/31990
+          quote: >-
+            Marius promet à Gauda le commandement de la Numidie si Jugurtha est capturé ou tué et les droits du prince, de par le testament de Micipsa, sont visiblement confirmés dès après la victoire romaine en 105 av. J.-C.
+          supports: [people, polity, role]
+  prominence: 4
+  sources:
+    - source: bridoux-2020
+      locator: '¶74'
+      url: https://books.openedition.org/efr/31990
+      quote: >-
+        En 105 av. J.-C., Bocchus I reçoit une partie de l’ancien territoire de Jugurtha
+      supports: [from]
+    - source: sallust-jug
+      locator: '111.1'
+      quote: >-
+        Then friendship, alliance, and the part of Numidia which he now desired would freely be given him.
+      supports: []
+    - source: sallust-jug
+      locator: '65.1'
+      quote: >-
+        a Numidian named Gauda, a son of Mastanabal and grandson of Masinissa
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    No ancient text read states the settlement itself: Sallust has the promises to Bocchus
+    (97.2, 111.1) and to Gauda (65.3), and Bridoux infers that they were kept.
+
+- id: triumph-of-metellus
+  kind: triumph
+  names:
+    - { text: Triumph of Metellus Numidicus, lang: en, preferred: true }
+  summary: >-
+    Back in Rome, Metellus celebrated a triumph over the Numidians and Jugurtha and took
+    the name Numidicus.
+  from: 106 BCE
+  partOf: [jugurthine-war]
+  after: [marius-given-numidia]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [metellus-numidicus]
+      polity: rome
+      role: agent
+      sources:
+        - source: eutropius
+          locator: '4.27'
+          quote: >-
+            two triumphs were celebrated on account of Jugurtha; the first by Metellus, the second by Marius
+          supports: [people, role]
+        - source: broughton-mrr
+          locator: 'vol. I, 106 B.C., p. 554'
+          url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+          quote: >-
+            Q. CaECILIUS METELLUS Numipicus (97) Cos. 109 Celebrated a triumph over the Numidians and King Jugurtha
+          supports: [people, polity, role]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 106 B.C., p. 554'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        106 B.C. … Q. CaECILIUS METELLUS Numipicus (97) Cos. 109 Celebrated a triumph over the Numidians and King Jugurtha
+      supports: [from]
+    - source: velleius
+      locator: '2.11.2'
+      quote: >-
+        The triumph of Metellus was none the less brilliant, and the cognomen of Numidicus earned by his valour was bestowed upon him.
+      supports: []
+    - source: sallust-jug
+      locator: '88.1'
+      quote: >-
+        Metellus meanwhile returned to Rome
+      supports: [where]
+  confidence: probable
+  review: draft
+
+- id: triumph-of-marius-over-jugurtha
+  kind: triumph
+  names:
+    - { text: Marius' triumph over Jugurtha, lang: en, preferred: true }
+  summary: >-
+    On the day he began his second consulship Marius celebrated a triumph with Jugurtha
+    led in chains before the people.
+  from: { year: 104 BCE, month: 1, day: 1, calendar: roman-republican }
+  after: [capture-of-jugurtha]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [c-marius]
+      polity: rome
+      role: agent
+      sources:
+        - source: plutarch
+          locator: 'Marius 12.2'
+          quote: >-
+            Marius came across the sea from Africa with his army, and on the very Calends of January … assumed the consulship and celebrated his triumph
+          supports: [people, role]
+        - source: sallust-jug
+          locator: '114.3'
+          quote: >-
+            Marius was made consul in his absence
+          supports: [people, polity]
+    - people: [jugurtha]
+      polity: numidia
+      role: victim
+      sources:
+        - source: velleius
+          locator: '2.12.1'
+          quote: >-
+            on the kalends of January, at the inauguration of his second consulship, he led Jugurtha in triumph
+          supports: [people, role]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.12.1'
+      quote: >-
+        He returned to the city as consul designate for the second time, and on the kalends of January, at the inauguration of his second consulship, he led Jugurtha in triumph.
+      supports: [from, where]
+    - source: sallust-jug
+      locator: '114.3'
+      quote: >-
+        On the Kalends of January he entered upon his office and celebrated a triumph of great magnificence.
+      supports: [from]
+    - source: plutarch
+      locator: 'Marius 12.2'
+      quote: >-
+        exhibiting to the Romans Jugurtha in chains
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The Kalends of January, 1 January; Marius' second consulship was 104.
+
+- id: death-of-jugurtha
+  kind: death
+  names:
+    - { text: Death of Jugurtha, lang: en, preferred: true }
+  summary: >-
+    After being led in Marius' triumph, Jugurtha was taken to prison in Rome and died
+    there. Accounts differ on how.
+  from: 104 BCE
+  after: [triumph-of-marius-over-jugurtha]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [jugurtha]
+      polity: numidia
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '67'
+          quote: >-
+            During the triumph of Gaius Marius, Jugurtha walked in front of the chariot with his two sons, and was killed in the jail.
+          supports: [people, role]
+        - source: eutropius
+          locator: '4.26'
+          quote: >-
+            Jugurtha, king of Numidia
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '67'
+      quote: >-
+        During the triumph of Gaius Marius, Jugurtha walked in front of the chariot with his two sons, and was killed in the jail.
+      supports: [from]
+    - source: eutropius
+      locator: '4.27'
+      quote: >-
+        he was soon after, by order of the consul, strangled in prison
+      supports: []
+    - source: plutarch
+      locator: 'Marius 12.4'
+      quote: >-
+        after struggling with hunger for six days
+      supports: []
+    - source: velleius
+      locator: '2.12.1'
+      quote: >-
+        on the kalends of January, at the inauguration of his second consulship, he led Jugurtha in triumph
+      supports: [from, where]
+  confidence: certain
+  review: draft
+  note: >-
+    Livy's summary has him killed in the jail and Eutropius and Orosius put to death
+    there on the consul's order; Plutarch has him die after six days without food.

@@ -1299,6 +1299,23 @@
 # 133–68 BCE. Where a work was read only through another that summarises it, its
 # note says which.
 
+- id: fasti-triumphales
+  kind: ancient
+  citation: >-
+    Fasti Triumphales, the list of triumphs set up at Rome about 12 BCE (A. Degrassi, Fasti
+    Capitolini, 1954)
+  url: https://www.attalus.org/translate/fasti.html
+  edition: The English translation on attalus.org
+  note: >-
+    Cited by the general and the year. The stone counts years from the founding of Rome; the
+    translation turns them into years BCE. Words in square brackets are restored.
+
+- id: cicero-brutus
+  kind: ancient
+  citation: Cicero, Brutus
+  url: https://www.attalus.org/cicero/brutus2.html
+  edition: E. Jones' translation (1776), on attalus.org
+
 - id: obsequens
   kind: ancient
   citation: Julius Obsequens, Liber prodigiorum

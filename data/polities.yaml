@@ -7555,3 +7555,102 @@
   review: draft
   note: >-
     The people of Numantia, drawn to its fall.
+
+- id: sardi
+  kind: people
+  names:
+    - { text: Sardi, lang: la, preferred: true }
+  from: before 126 BCE
+  to: after 122 BCE
+  sources:
+    - source: livy-per
+      locator: '60'
+      quote: >-
+        Consul Lucius Aurelius subdued rebellious Sardinians
+      supports: [kind, from]
+    - source: broughton-mrr
+      locator: 'vol. I, 122 B.C., p. 518'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Proconsul in Sardinia, whence he returned to celebrate a triumph
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The people of Sardinia, named as rebels against Rome.
+
+- id: celtiberi
+  kind: people
+  names:
+    - { text: Celtiberi, lang: la, preferred: true }
+  from: before 104 BCE
+  to: after 103 BCE
+  sources:
+    - source: livy-per
+      locator: '67'
+      quote: >-
+        were -after having devastated many districts- routed by the
+        Celtiberians
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A people of inner Spain who drove back the Cimbri.
+
+- id: stoeni
+  kind: people
+  names:
+    - { text: Stoeni, lang: la, preferred: true }
+  from: before 118 BCE
+  to: after 118 BCE
+  sources:
+    - source: livy-per
+      locator: '62'
+      quote: >-
+        Consul Quintus Marcius defeated the Stynians, a nation living in the Alps
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    An Alpine people, the Stynians of Livy's summary.
+
+- id: carni
+  kind: people
+  names:
+    - { text: Carni, lang: la, preferred: true }
+  from: before 115 BCE
+  to: after 115 BCE
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 115 B.C., p. 531'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        celebrated a triumph de Galleis Karneis
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The Carnian Gauls of Scaurus' triumph, at the head of the Adriatic.
+
+- id: segestani
+  kind: people
+  names:
+    - { text: Segestani, lang: la, preferred: true }
+  from: before 119 BCE
+  to: after 119 BCE
+  sources:
+    - source: appian
+      locator: 'Ill. 10'
+      quote: >-
+        Lucius Cotta and Metellus seem … to have subjugated the Segestani
+      supports: [kind]
+    - source: broughton-mrr
+      locator: 'vol. I, 119 B.C., p. 525'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        campaigned against the Illyrian Segestani
+      supports: [from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The people of Segesta, later Siscia, on the Save.

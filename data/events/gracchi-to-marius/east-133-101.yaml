@@ -1,0 +1,2289 @@
+# The East, 133-96 BCE: Pergamum, Pontus and its neighbours, Syria, Judaea, Egypt and Cyrene.
+
+- id: attalus-iii-bequest
+  kind: death
+  names:
+    - text: Attalus III leaves his kingdom to Rome
+      lang: en
+      preferred: true
+  summary: >-
+    Attalus III, the last king of Pergamum, died and left his kingdom to the Roman people.
+  from: 133 BCE
+  parties:
+    - people: [attalus-iii]
+      role: agent
+      sources:
+        - source: strabo
+          locator: 13.4.2
+          quote: >-
+            Attalus surnamed Philometor, reigned five years, died of disease, and left the
+            Romans his heirs.
+          supports: [people, role]
+    - polity: rome
+      role: recipient
+      sources:
+        - source: eutropius
+          locator: '4.18'
+          quote: >-
+            Attalus, king of Asia, the brother of Eumenes, died, and left the Roman people
+            his heir.
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: plutarch
+      locator: Ti. Gracch. 14.1
+      quote: >-
+        And now Attalus Philometor died, and Eudemus of Pergamum brought to Rome the king's
+        last will and testament, by which the Roman people was made his heir.
+      supports: [from]
+    - source: velleius
+      locator: 2.4.1
+      quote: >-
+        While these events were taking place in Italy King Attalus had died, bequeathing Asia
+        in his will to the Roman people
+      supports: [from]
+    - source: velleius
+      locator: 2.2.2
+      quote: In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
+      supports: [from]
+    - source: justin
+      locator: '36.4'
+      quote: >-
+        he contracted a disorder from the heat of the sun, and died on the seventh day afterwards.
+        By his will the Roman people was appointed his heir.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The writers agree on the will. Justin (36.4) has Attalus die of a sickness caught from
+    the sun, Strabo of disease. Tiberius Gracchus proposed giving the king's money to the
+    citizens who received land.
+
+- id: war-of-aristonicus
+  kind: war
+  names:
+    - text: War of Aristonicus
+      lang: en
+      preferred: true
+  summary: >-
+    Aristonicus, claiming to be of the royal house, seized the kingdom Attalus had left to
+    Rome. Roman armies and allied kings put him down.
+  from: 133 BCE
+  to: 129 BCE
+  parties:
+    - people: [aristonicus]
+      polity: aristonicus
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '59'
+          quote: >-
+            Aristonicus, the son of king Eumenes [in fact Attalus II Philadelphus], occupied
+            Asia, which had been bequested to the Roman people
+          supports: [people, role]
+        - source: livy-per
+          locator: '59'
+          quote: >-
+            Consul Marcus Perperna, however, accepted the surrender of the defeated Aristonicus.
+          supports: [outcome]
+    - people: [p-crassus-mucianus, m-perperna-cos-130, m-aquillius-cos-129]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: strabo
+          locator: 14.1.38
+          quote: >-
+            an army under Publius Crassus the consul, and after that Marcus Perpernas, who
+            brought the war to an end
+          supports: [people, role, outcome]
+        - source: strabo
+          locator: 14.1.38
+          quote: >-
+            And Manius Aquillius came over as consul with ten lieutenants and organized the
+            province
+          supports: [people]
+        - source: florus
+          locator: '1.35'
+          quote: Aquilius finally brought the Asiatic war to a close
+          supports: [people, role]
+    - people: [nicomedes-ii]
+      polity: bithynia-regnum
+      role: commander
+      sources:
+        - source: strabo
+          locator: 14.1.38
+          quote: >-
+            they were assisted by Nicomedes the Bithynian and by the kings of the Cappadocians
+          supports: [people, role]
+      confidence: probable
+    - people: [mithridates-v]
+      polity: pontus-regnum
+      role: commander
+      sources:
+        - source: eutropius
+          locator: '4.20'
+          quote: >-
+            not only Nicomedes, the king of Bithynia, supported the Romans, but also Mithridates
+            king of Pontus
+          supports: [people, role]
+    - people: [ariarathes-v]
+      polity: cappadocia
+      role: commander
+      sources:
+        - source: justin
+          locator: '37.1'
+          quote: Ariarathes, king of Cappadocia, who had fallen in that war
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: 2.4.1
+      quote: >-
+        King Attalus had died, bequeathing Asia in his will to the Roman people, as Bithynia
+        was later bequeathed to them by Nicomedes, and Aristonicus, falsely claiming to be
+        a scion of the royal house, had forcibly seized the province.
+      supports: [from]
+    - source: velleius
+      locator: 2.2.2
+      quote: In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 153
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The last stages of the revolt were crushed, probably, before the end of 129
+      supports: [to]
+    - source: strabo
+      locator: 14.1.38
+      quote: >-
+        he went up into the interior and quickly assembled a large number of resourceless
+        people, and also of slaves, invited with a promise of freedom, whom he called Heliopolitae.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Aristonicus gathered the poor and slaves under a promise of freedom; the Ephesians beat
+    his fleet off Cyme early on (Strabo 14.1.38). The start follows Attalus' death in 133;
+    the end is Aquillius' campaign, which Magie (p. 153) thinks was over before the end of
+    129.
+
+- id: death-of-crassus-mucianus
+  kind: battle
+  names:
+    - text: Defeat and death of Crassus near Leucae
+      lang: en
+      preferred: true
+  summary: >-
+    The consul Crassus Mucianus, sent against Aristonicus, was beaten near Leucae, taken and
+    killed.
+  from:
+    earliest: 131 BCE
+    latest: 130 BCE
+  partOf: [war-of-aristonicus]
+  where:
+    at: [26.856796, 38.546745]
+    confidence: probable
+    note: >-
+      Leucae, on the Gulf of Smyrna (Pleiades 550697). Strabo puts the death in its neighbourhood.
+  parties:
+    - people: [p-crassus-mucianus]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '4.20'
+          quote: Crassus notwithstanding was defeated, and killed in battle
+          supports: [people, role, outcome]
+    - people: [aristonicus]
+      polity: aristonicus
+      role: commander
+      outcome: won
+      sources:
+        - source: eutropius
+          locator: '4.20'
+          quote: his head was carried to Aristonicus
+          supports: [people]
+        - source: florus
+          locator: '1.35'
+          quote: >-
+            He also defeated the army of the praetor Crassus and captured its commander.
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: justin
+      locator: '36.4'
+      quote: >-
+        fighting a battle, at the end of the year, with his army in disorder, was defeated
+      supports: [from]
+    - source: obsequens
+      locator: '28'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Ap. Claudio M. Perperna coss. … Publius Crassus adversus Aristonicum dimicans occisus.
+      supports: [from]
+    - source: livy-per
+      locator: '59'
+      quote: >-
+        Consul Publius Licinius Crassus, who was at the same time pontifex maximus (something
+        that had never happened before), set out against him from Italy, but was defeated
+        and killed in battle.
+      supports: []
+    - source: strabo
+      locator: 14.1.38
+      quote: >-
+        and Crassus, attacked by certain people in the neighborhood of Leucae, fell in battle.
+      supports: [where]
+    - source: velleius
+      locator: 2.4.1
+      quote: Crassus Mucianus, proconsul of Asia, as he was leaving his province.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Crassus was consul in 131. Justin has the battle at the end of the year, and Julius Obsequens
+    enters the death under the consuls of 130. Strabo has him fall in battle; Florus has the
+    army defeated and Crassus captured before he died. Velleius says he was leaving the province.
+
+- id: surrender-of-aristonicus
+  kind: siege
+  names:
+    - text: Aristonicus taken at Stratonicea
+      lang: en
+      preferred: true
+  summary: >-
+    The consul Perperna beat Aristonicus and starved him into surrender at Stratonicea. He
+    was sent to Rome and strangled in prison.
+  from: 130 BCE
+  partOf: [war-of-aristonicus]
+  after: [death-of-crassus-mucianus]
+  where:
+    place: stratonicea-caici
+    confidence: certain
+    note: >-
+      Stratonicea on the Caicus, as Magie (p. 152) places it; the texts name only Stratonicea.
+  parties:
+    - people: [m-perperna-cos-130]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: orosius
+          locator: '5.10'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: >-
+            cumque Stratonicen urbem, ad quam ille confugerat, obsidione cinxisset, trucidatum
+            fame ad deditionem coegit.
+          supports: [role, outcome]
+        - source: orosius
+          locator: '5.10'
+          url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+          quote: Perpenna consul, qui Crasso successerat
+          supports: [people]
+    - people: [aristonicus]
+      polity: aristonicus
+      role: defender
+      outcome: lost
+      sources:
+        - source: eutropius
+          locator: '4.20'
+          quote: reduced him by famine to surrender
+          supports: [outcome]
+        - source: eutropius
+          locator: '4.20'
+          quote: >-
+            defeating Aristonicus in battle, near the city Stratonice to which he had fled
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: livy-per
+      locator: '59'
+      quote: >-
+        Consul Marcus Perperna, however, accepted the surrender of the defeated Aristonicus.
+      supports: [from]
+    - source: obsequens
+      locator: '28'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: Ap. Claudio M. Perperna coss.
+      supports: []
+    - source: eutropius
+      locator: '4.20'
+      quote: >-
+        defeating Aristonicus in battle, near the city Stratonice to which he had fled, reduced
+        him by famine to surrender. Aristonicus, by command of the senate, was strangled in
+        prison at Rome
+      supports: [where]
+    - source: velleius
+      locator: 2.4.1
+      quote: >-
+        Aristonicus was subdued by Marcus Perpenna and was later led in triumph, but by Manius
+        Aquilius.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Perperna died at Pergamum before he could go home. Velleius has Aristonicus led in Aquillius'
+    triumph; Eutropius says the senate had him strangled, and that there was no triumph because
+    Perperna had died. Strabo says only that he ended his life in prison.
+
+- id: aquillius-settles-asia
+  kind: decree
+  names:
+    - text: Settlement of Asia and rewards to the kings
+      lang: en
+      preferred: true
+  summary: >-
+    Aquillius and ten commissioners made Asia a province. Greater Phrygia went to the king
+    of Pontus, Lycaonia to the heirs of Cappadocia's king.
+  from: 129 BCE
+  to: 126 BCE
+  after: [surrender-of-aristonicus]
+  parties:
+    - people: [m-aquillius-cos-129]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: Mithr. 57
+          quote: Manius gave Phrygia to you for a bribe
+          supports: [people]
+        - source: strabo
+          locator: 14.1.38
+          quote: >-
+            Manius Aquillius came over as consul with ten lieutenants and organized the province
+          supports: [people, role]
+    - people: [mithridates-v]
+      polity: pontus-regnum
+      role: recipient
+      sources:
+        - source: justin
+          locator: '37.1'
+          quote: to Mithridates of Pontus was allotted Greater Phrygia
+          supports: [role]
+        - source: mcging-1980
+          locator: p. 39
+          url: >-
+            https://grbs.library.duke.edu/index.php/grbs/article/download/6961/5007/14873
+          quote: the recipient as Mithridates V Euergetes
+          supports: [people]
+    - polity: cappadocia
+      role: recipient
+      sources:
+        - source: justin
+          locator: '37.1'
+          quote: >-
+            to the sons of Ariarathes, king of Cappadocia, who had fallen in that war, were
+            assigned Lycaonia
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: strabo
+      locator: 14.1.38
+      quote: >-
+        And Manius Aquillius came over as consul with ten lieutenants and organized the province
+        into the form of government that still now endures.
+      supports: [from]
+    - source: justin
+      locator: '37.1'
+      quote: >-
+        to Mithridates of Pontus was allotted Greater Phrygia; to the sons of Ariarathes,
+        king of Cappadocia, who had fallen in that war, were assigned Lycaonia
+      supports: [from]
+    - source: mcging-1980
+      locator: p. 39
+      url: >-
+        https://grbs.library.duke.edu/index.php/grbs/article/download/6961/5007/14873
+      quote: Manius Aquillius, consul 129, proconsul in Asia 128-126
+      supports: [from, to]
+    - source: florus
+      locator: '1.35'
+      quote: >-
+        by the wicked expedient of poisoning the springs in order to procure the surrender
+        of certain cities.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Aquillius, consul in 129, stayed on to organise the province, to 126 in McGing's account.
+    Florus says he ended the war by poisoning the water of some cities. Justin's text couples
+    Lycia or Cilicia with Lycaonia; neither reading is secure. Appian has Mithridates VI say
+    his father paid Aquillius for Phrygia (Mithr. 12). Velleius (2.38.5) credits Perperna
+    with making Asia tributary.
+
+- id: death-of-mithridates-v
+  kind: death
+  names:
+    - text: Murder of Mithridates V; Mithridates VI succeeds
+      lang: en
+      preferred: true
+  summary: >-
+    Mithridates V of Pontus was murdered at Sinope by men close to him. His young son Mithridates
+    VI, Rome's later great enemy, succeeded him.
+  from: 120 BCE
+  where:
+    place: sinope
+    confidence: certain
+  parties:
+    - people: [mithridates-v]
+      polity: pontus-regnum
+      role: victim
+      sources:
+        - source: strabo
+          locator: 10.4.10
+          quote: >-
+            Euergetes, as the result of a plot, had been treacherously slain in Sinope
+          supports: [role]
+        - source: magie-1950
+          locator: vol. I, p. 194
+          url: >-
+            https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: Mithradates Euergetes was assassinated in Sinope
+          supports: [people]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: recipient
+      sources:
+        - source: strabo
+          locator: 10.4.10
+          quote: >-
+            Now Euergetes had two sons, one of whom, Mithridates surnamed Eupator, succeeded
+            to the rule when he was eleven years old.
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: strabo
+      locator: 10.4.10
+      quote: >-
+        Euergetes, as the result of a plot, had been treacherously slain in Sinope by his
+        closest associates, and heard that the succession had passed to his wife and young
+        children
+      supports: [where]
+    - source: appian
+      locator: Mithr. 112
+      quote: >-
+        of these he reigned fifty-seven, for the kingdom came to him when he was an orphan.
+      supports: [from]
+    - source: cassius-dio
+      locator: 37.10.4
+      quote: >-
+        when Marcus Cicero had become consul with Gaius Antonius, and Mithridates no longer
+        caused any injury to the Romans
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 194
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Mithradates Euergetes was assassinated in Sinope by a group of courtiers
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    No ancient text read dates the murder. 120 follows from Mithridates VI's reign of 57 years
+    (Appian) ending in Cicero's consulship, 63 (Dio), and Magie gives about 120. The son was
+    eleven (Strabo), or thirteen (Memnon 22). Justin (37.1) says only that the father died
+    suddenly.
+
+- id: phrygia-taken-from-pontus
+  kind: decree
+  names:
+    - text: Rome takes Phrygia back from Pontus
+      lang: en
+      preferred: true
+  summary: >-
+    After Mithridates V died, Rome took Greater Phrygia away from his young son.
+  from:
+    earliest: 119 BCE
+    latest: 116 BCE
+  after: [death-of-mithridates-v]
+  parties:
+    - polity: rome
+      role: agent
+      sources:
+        - source: magie-1950
+          locator: vol. I, p. 169
+          url: >-
+            https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: the Senate declared that Phrygia was now part of the province of Asia
+          supports: [polity, role]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: recipient
+      sources:
+        - source: justin
+          locator: '38.5'
+          quote: when they took from him, in his minority, the Greater Phrygia
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: justin
+      locator: '38.5'
+      quote: when they took from him, in his minority, the Greater Phrygia
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 169
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: In an extant fragment of a senatorial decree dated in 116
+      supports: [from]
+    - source: mcging-1980
+      locator: p. 35
+      url: >-
+        https://grbs.library.duke.edu/index.php/grbs/article/download/6961/5007/14873
+      quote: dates the senatus consultum and thus Rome's annexation to 119
+      supports: [from]
+    - source: appian
+      locator: Mithr. 57
+      quote: >-
+        they decided, not that Phrygia, which had been given to you wrongfully, should be
+        made tributary to Rome, but should be free.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    A decree of the senate on the dead king's grants is usually dated 116, when C. Licinius
+    Geta was consul; Drew-Bear dates it to 119, as McGing reports. Appian has Sulla say the
+    senate made Phrygia free, not tributary (Mithr. 57); Magie reads the decree as annexation
+    to Asia, Kallet-Marx doubts it.
+
+- id: diophantus-war-on-the-scythians
+  kind: war
+  names:
+    - text: Diophantus' war against the Scythians
+      lang: en
+      preferred: true
+  summary: >-
+    Mithridates' general Diophantus saved Chersonesus from the Scythians of the Crimea, and
+    the king of the Bosporus gave up his rule to Mithridates.
+  from:
+    earliest: 111 BCE
+    latest: 110 BCE
+  where:
+    place: chersonesus
+    confidence: certain
+    note: The war's base; its battles ran across the Crimea.
+  parties:
+    - people: [diophantus]
+      polity: pontus-regnum
+      role: commander
+      outcome: won
+      sources:
+        - source: diophantus-decree
+          url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+          quote: >-
+            when Palakos, king of the Scythians, suddenly attacked him with a great throng,
+            he (Diophantos), drawing his army up in the moment of need and routing the Scythians
+          supports: [people, role, outcome]
+        - source: strabo
+          locator: 7.4.7
+          quote: Diophantus when he was leading the army for Mithridates
+          supports: [polity]
+    - people: [palacus]
+      polity: scythia-minor
+      role: commander
+      outcome: lost
+      sources:
+        - source: diophantus-decree
+          url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+          quote: >-
+            Palakos, king of the Scythians, suddenly attacked him with a great throng, he
+            (Diophantos), drawing his army up in the moment of need and routing the Scythians
+          supports: [people, polity, role, outcome]
+    - people: [paerisades-v]
+      polity: bosporus
+      role: agent
+      sources:
+        - source: strabo
+          locator: 7.4.4
+          quote: >-
+            The last of these monarchs also bore the name Parisades, but he was unable to
+            hold out against the barbarians, who kept exacting greater tribute than before,
+            and he therefore gave over the sovereignty to Mithridates Eupator.
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: minns-1913
+      locator: p. 519
+      url: >-
+        https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: Diophantus then crossed the Euxine with a fleet in the summer of i 10.
+      supports: [from]
+    - source: diophantus-decree
+      url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+      quote: >-
+        having been summoned by him and taking on the war against the Scythians, and arriving
+        in our city
+      supports: [where]
+    - source: strabo
+      locator: 7.4.3
+      quote: >-
+        when it was sacked by the barbarians it was forced to choose Mithridates Eupator as
+        protector.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The decree of Chersonesus is dated only by a local magistrate. Minns puts the crossing
+    in summer 110; Reinach's 110 and Niese's 114/3 are the dates proposed (Magie II 1092 n.
+    53). Diophantus beat Palacus, then took the royal forts Chabaioi and Neapolis; the Scythians
+    revolted and were beaten again. Paerisades' gift of the Bosporus is Strabo's; Minns has
+    the king keep some show of authority until 107.
+
+- id: revolt-of-saumacus
+  kind: revolt
+  names:
+    - text: Rising of Saumacus in the Bosporus
+      lang: en
+      preferred: true
+  summary: >-
+    Scythians under Saumacus rose and killed Paerisades, king of the Bosporus. Diophantus
+    returned in spring, took the towns and sent Saumacus to Pontus.
+  from: 107 BCE
+  to: 106 BCE
+  after: [diophantus-war-on-the-scythians]
+  where:
+    place: panticapaeum
+    confidence: certain
+  parties:
+    - people: [saumacus]
+      role: attacker
+      outcome: lost
+      sources:
+        - source: diophantus-decree
+          url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+          quote: >-
+            When headed by Saumakos Scythians rebelled and killed the king of the Bosporus
+          supports: [people, role]
+        - source: diophantus-decree
+          url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+          quote: >-
+            capturing Saumakos, who was the murderer of the king Pairisadas, he sent him under
+            arrest into the kingdom
+          supports: [outcome]
+    - people: [paerisades-v]
+      polity: bosporus
+      role: victim
+      sources:
+        - source: diophantus-decree
+          url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+          quote: killed the king of the Bosporus, Pairisadas
+          supports: [people, role]
+    - people: [diophantus]
+      polity: pontus-regnum
+      role: commander
+      outcome: won
+      sources:
+        - source: diophantus-decree
+          url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+          quote: and (thus) he regained the power of the king Mithridates Eupator.
+          supports: [outcome, polity]
+        - source: strabo
+          locator: 7.4.7
+          quote: Diophantus when he was leading the army for Mithridates
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: diophantus-decree
+      url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+      quote: >-
+        When headed by Saumakos Scythians rebelled and killed the king of the Bosporus, Pairisadas
+      supports: []
+    - source: minns-1913
+      locator: p. 582
+      url: >-
+        https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        in the autumn of 107, when Diophantus was actually at Bosporus seeing after the interests
+        of Mithridates, the Scythians under Saumacus
+      supports: [from]
+    - source: minns-1913
+      locator: p. 582
+      url: >-
+        https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: in the following spring crushed the revolt and took Saumacus prisoner.
+      supports: [to]
+    - source: diophantus-decree
+      url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+      quote: >-
+        he set out from our city and took Theodosia and Pantikapaion; and punishing those
+        who were responsible for the revolt and capturing Saumakos
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    The decree gives the story; the year is Minns' (autumn 107, put down the following spring).
+    Who Saumacus was is disputed: the translation here has him lead Scythians.
+
+- id: partition-of-paphlagonia
+  kind: march
+  names:
+    - text: Mithridates and Nicomedes divide Paphlagonia
+      lang: en
+      preferred: true
+  summary: >-
+    Mithridates VI and Nicomedes III of Bithynia invaded Paphlagonia and split it between
+    them, and ignored the Roman envoys sent to object.
+  from:
+    earliest: 108 BCE
+    latest: 104 BCE
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      sources:
+        - source: justin
+          locator: '37.4'
+          quote: >-
+            Entering then into an alliance with Nicomedes, he invaded Paphlagonia, and divided
+            it, after it was conquered, among his allies.
+          supports: [role]
+        - source: magie-1950
+          locator: vol. I, p. 198
+          url: >-
+            https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: >-
+            Mithra- dates asserted that his father had received Paphlagonia by inheritance.
+          supports: [people]
+    - people: [nicomedes-iii]
+      polity: bithynia-regnum
+      role: attacker
+      sources:
+        - source: justin
+          locator: '37.4'
+          quote: >-
+            altering his son's name to Pylaemenes, the common name of the Paphlagonian kings,
+            he assigned it to him
+          supports: []
+        - source: justin
+          locator: '37.4'
+          quote: Entering then into an alliance with Nicomedes, he invaded Paphlagonia
+          supports: [role]
+    - polity: rome
+      role: envoy
+      sources:
+        - source: justin
+          locator: '37.4'
+          quote: >-
+            they sent ambassadors to both, desiring that 'the country should be restored to
+            its former condition.'
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 198
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        between 109 and 105 inflicted no less than four defeats on their armies. Consequently,
+        there were no available forces to deal with such a fait accompli.
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 368
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        which Mithradates had seized at the time of the partition of the district in 104
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Justin tells it without a date. Magie puts it while Rome was losing battles to the Germans,
+    109 to 105, and elsewhere in 104. Nicomedes renamed a son Pylaemenes and set him on the
+    throne. Mithridates claimed the country as his father's by a will.
+
+- id: mithridates-takes-cappadocia
+  kind: war
+  names:
+    - text: Mithridates takes Cappadocia
+      lang: en
+      preferred: true
+  summary: >-
+    Mithridates killed his nephew Ariarathes VII, king of Cappadocia, at a parley between
+    their armies, and put his own young son on the throne.
+  from:
+    earliest: 102 BCE
+    latest: 98 BCE
+  after: [partition-of-paphlagonia]
+  parties:
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: attacker
+      outcome: won
+      sources:
+        - source: justin
+          locator: '38.1'
+          quote: >-
+            he killed his nephew, (after drawing him aside from his friends as if to confer
+            with him secretly), in the sight of both armies, and bestowed the kingdom of Cappadocia
+            on his own son
+          supports: [role, outcome]
+        - source: justin
+          locator: '38.1'
+          quote: Mithridates, after bringing into the field eighty thousand foot
+          supports: [people]
+    - people: [gordius]
+      role: agent
+      sources:
+        - source: justin
+          locator: '38.1'
+          quote: >-
+            bestowed the kingdom of Cappadocia on his own son, a child eight years old, giving
+            him the name of Ariarathes, and appointing Gordius his guardian.
+          supports: [people, role]
+    - people: [ariarathes-vii]
+      polity: cappadocia
+      role: victim
+      sources:
+        - source: memnon
+          locator: '22.1'
+          quote: >-
+            captured his nephew Arathes after breaking his oath concerning a truce, and then
+            killed him with own hands. This Arathes was the son of Ariarathes and of the sister
+            of Mithridates.
+          supports: [people, role]
+    - people: [nicomedes-iii]
+      polity: bithynia-regnum
+      role: attacker
+      outcome: lost
+      sources:
+        - source: justin
+          locator: '38.1'
+          quote: Nicomedes, king of Bithynia, proceeded to occupy Cappadocia
+          supports: [people, polity, role]
+        - source: justin
+          locator: '38.1'
+          quote: expelled the garrisons of Nicomedes from Cappadocia
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: magie-1950
+      locator: vol. I, pp. 202–203
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Laodice, evidently preferring the invader to her brother, married Nicomedes. … About
+        102 B.c.; see Reinach
+      supports: [from]
+    - source: kallet-marx-1995
+      locator: pp. 245–246
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        After his victory over the Germans, Marius in 99 or 98 duly traveled to Cappadocia
+        and Galatia … Mithridates, of course, was now in control of Cappadocia
+      supports: [from]
+    - source: memnon
+      locator: '22.1'
+      quote: >-
+        Mithridates gained control of Cappadocia when he captured his nephew Arathes after
+        breaking his oath concerning a truce
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Before this Nicomedes of Bithynia had occupied Cappadocia and married the widowed queen
+    Laodice, and Mithridates had driven him out and restored her son (Justin 38.1). Magie
+    dates the marriage about 102; Kallet-Marx has Mithridates in control when Marius visited
+    in 99 or 98. The Cappadocians later rose for a second Ariarathes, whom Mithridates drove
+    out (Justin 38.2).
+
+- id: senate-takes-cappadocia
+  kind: decree
+  names:
+    - text: The senate orders the kings out of Cappadocia and Paphlagonia
+      lang: en
+      preferred: true
+  summary: >-
+    The senate told Mithridates to give up Cappadocia and Nicomedes Paphlagonia. The Cappadocians
+    asked for a king, and Ariobarzanes was chosen.
+  from:
+    earliest: 97 BCE
+    latest: 95 BCE
+  after: [mithridates-takes-cappadocia]
+  parties:
+    - polity: rome
+      role: agent
+      sources:
+        - source: justin
+          locator: '38.2'
+          quote: the senate, perceiving the ambitious designs of the two kings
+          supports: [polity, role]
+    - people: [mithridates-vi]
+      polity: pontus-regnum
+      role: recipient
+      outcome: lost
+      sources:
+        - source: justin
+          locator: '38.2'
+          quote: took away Cappadocia from Mithridates
+          supports: [people, role, outcome]
+    - people: [nicomedes-iii]
+      polity: bithynia-regnum
+      role: recipient
+      outcome: lost
+      sources:
+        - source: justin
+          locator: '38.2'
+          quote: and, to console him, Paphlagonia from Nicomedes
+          supports: [role, outcome]
+        - source: justin
+          locator: '38.2'
+          quote: >-
+            Nicomedes, fearing lest Mithridates, from having added Cappadocia to his dominions,
+            should also seize upon Bithynia
+          supports: [people]
+    - people: [ariobarzanes-i]
+      polity: cappadocia
+      role: recipient
+      outcome: won
+      sources:
+        - source: strabo
+          locator: 12.2.11
+          quote: And they chose Ariobarzanes
+          supports: [people]
+        - source: justin
+          locator: '38.2'
+          quote: Ariobarzanes was in consequence appointed their king by the senate.
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 205
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: not long after the Senate’s decision against him in 95
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 203
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        At the end of 96 b.c. Mithradates seemed to have gained complete control of Cappadocia.
+      supports: [from]
+    - source: livy-per
+      locator: '70'
+      quote: >-
+        Ariobarzanes was brought back to the kingdom of Cappadocia by Lucius Cornelius Sulla.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Both kings had sent claimants' stories to Rome. Justin has the senate appoint Ariobarzanes;
+    Strabo has the Cappadocians choose him by vote. Magie dates the decision 95; Livy's summary
+    (70) tells of Sulla bringing Ariobarzanes back after Apion's death in 96. The year is
+    not stated by an ancient text.
+
+- id: antonius-against-the-pirates
+  kind: war
+  names:
+    - text: Marcus Antonius' campaign against the pirates
+      lang: en
+      preferred: true
+  summary: >-
+    The praetor Marcus Antonius, the orator, was sent with an army and fleet against the pirates
+    of Cilicia.
+  from: 102 BCE
+  to: 100 BCE
+  parties:
+    - people: [m-antonius-orator]
+      polity: rome
+      role: commander
+      sources:
+        - source: cicero-de-oratore
+          locator: '1.82'
+          url: https://www.thelatinlibrary.com/cicero/oratore1.shtml
+          quote: cum pro consule in Ciliciam proficiscens venissem Athenas
+          supports: [role]
+        - source: livy-per
+          locator: '68'
+          quote: Praetor Marcus Antonius pursued the pirates to Cilicia.
+          supports: [people, polity]
+  prominence: 3
+  sources:
+    - source: obsequens
+      locator: '44'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: C. Mario Q. Lutatio coss. … Piratae in Cilicia a Romanis deleti.
+      supports: [from]
+    - source: sumner-1978
+      locator: p. 214
+      url: >-
+        https://grbs.library.duke.edu/index.php/grbs/article/download/7401/4923/14785
+      quote: Antonius against the pirates, 102-100.
+      supports: [from, to]
+    - source: livy-per
+      locator: '68'
+      quote: Praetor Marcus Antonius pursued the pirates to Cilicia.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Julius Obsequens says the pirates in Cilicia were destroyed by the Romans in 102, which
+    overstates it: they were fought again for a generation. Sumner gives the command as 102
+    to 100.
+
+- id: law-on-the-praetorian-provinces
+  kind: law
+  names:
+    - text: Roman law on the eastern provinces and the pirates
+      lang: en
+      preferred: true
+  summary: >-
+    A Roman law made Cilicia a province for a praetor, so that the seas should be safe, and
+    called on the kings of the East to shut their ports to pirates.
+  from:
+    earliest: 101 BCE
+    latest: 99 BCE
+  after: [antonius-against-the-pirates]
+  parties:
+    - polity: rome
+      role: agent
+      sources:
+        - source: magie-1950
+          locator: vol. I, p. 283
+          url: >-
+            https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: >-
+            A law, duly passed by the people, ordered the Consul to send letters to the free
+            com- munities in alliance with Rome
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: sumner-1978
+      locator: p. 213
+      url: >-
+        https://grbs.library.duke.edu/index.php/grbs/article/download/7401/4923/14785
+      quote: >-
+        and that Cilicia has for this reason been made a praetorian province in accordance
+        with this law
+      supports: []
+    - source: sumner-1978
+      locator: p. 214
+      url: >-
+        https://grbs.library.duke.edu/index.php/grbs/article/download/7401/4923/14785
+      quote: >-
+        The first praetor of Cilida under the terms of our law would most likely be a praetor
+        of 100
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 283
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        to the end that Roman citizens and their Latin allies from Italy might transact their
+        business without danger and sail the seas in safety.
+      supports: []
+    - source: magie-1950
+      locator: vol. I, p. 283
+      url: >-
+        https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: requesting them to refuse the pirates admission to their dominions.
+      supports: []
+    - source: sherwin-white-1976
+      locator: n. 24
+      quote: >-
+        III. 22–25: ὁ〈ς〉 τὴν Ἀσίαν ἐπαρχείαν διακατέχων … Λυκαονίαν διακατέχηι … τούτου ἠ
+        ἐπαρχεία Λυκαονία καθὼς … ὕπηρχεν
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Known from Greek copies at Cnidus and Delphi. It is often dated 101/100; Sumner argues
+    for late 100 or early 99. Its proposer is not known from the copies. It also leaves Lycaonia
+    with the governor of Asia. Magie (p. 283) says it asks the kings of Cyprus, Egypt, Cyrene
+    and Syria to refuse the pirates entry.
+
+- id: antiochus-vii-besieges-jerusalem
+  kind: siege
+  names:
+    - text: Antiochus VII besieges Jerusalem
+      lang: en
+      preferred: true
+  summary: >-
+    The Seleucid king Antiochus VII shut John Hyrcanus up in Jerusalem, and lifted the siege
+    when the Jews gave up their arms and agreed to pay tribute.
+  from:
+    earliest: 135 BCE
+    latest: 130 BCE
+  where:
+    place: hierosolyma
+    confidence: certain
+  parties:
+    - people: [antiochus-vii]
+      polity: seleucid
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.236'
+          quote: >-
+            But Antiochus, being very uneasy at the miseries that Simon had brought upon him,
+            he invaded Judea
+          supports: [role]
+        - source: josephus-bj
+          locator: '1.61'
+          quote: >-
+            induced Antiochus, by the promise of three thousand talents, to raise the siege.
+          supports: [people]
+        - source: justin
+          locator: '36.1'
+          quote: He also reduced the Jews
+          supports: [outcome]
+    - people: [hyrcanus-i]
+      polity: judaea
+      role: defender
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '13.236'
+          quote: he shut up Hyrcanus in the city
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: josephus-aj
+      locator: '13.236'
+      quote: >-
+        he invaded Judea in the fourth years' of his reign, and the first year of the principality
+        of Hyrcanus, in the hundred and sixty-second Olympiad.
+      supports: [from]
+    - source: schurer-1891
+      locator: p. 275
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: In the first year of John Hyrcanus, B.c. 135—134, he invaded Judea
+      supports: [from]
+    - source: schurer-1891
+      locator: p. 275, n. 1
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: in Olympiad 162, 3, or B.c. 130-129, Porphyry puts the attack
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.61'
+      quote: sat down before Jerusalem and besieged Hyrcanus
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    The year is disputed. Josephus gives Hyrcanus' first year (135/4) and also the 162nd Olympiad
+    (132 to 128); Porphyry puts it in 130 to 129, as Schürer reports.
+
+- id: antiochus-vii-parthian-campaign
+  kind: war
+  names:
+    - text: Antiochus VII's war with Parthia
+      lang: en
+      preferred: true
+  summary: >-
+    Antiochus VII won back Babylon from the Parthians, but in the winter they and the towns
+    where he had quartered his army destroyed it, and he died.
+  from:
+    earliest: 130 BCE
+    latest: 128 BCE
+  to:
+    earliest: 129 BCE
+    latest: 128 BCE
+  parties:
+    - people: [antiochus-vii]
+      polity: seleucid
+      role: attacker
+      outcome: lost
+      sources:
+        - source: justin
+          locator: '38.10'
+          quote: >-
+            Antiochus, being victorious in three battles, and having got possession of Babylon,
+            began to be thought a great man.
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '13.253'
+          quote: >-
+            when Antiochus joined battle with Arsaces, the king of Parthia, he lost a great
+            part of his army, and was himself slain
+          supports: [outcome]
+    - people: [phraates-ii]
+      polity: parthia
+      role: defender
+      outcome: won
+      sources:
+        - source: justin
+          locator: '38.10'
+          quote: On his way he was met by the king of the Parthians
+          supports: [role]
+        - source: diodorus
+          locator: 35.15.1
+          quote: Arsaces marched against Antiochus.
+          supports: []
+        - source: appian
+          locator: Syr. 68
+          quote: Antiochus nevertheless fought with the Parthians, was beaten
+          supports: [outcome]
+        - source: justin
+          locator: '38.10'
+          quote: Phraates had funeral rites performed for him as a king
+          supports: [people, polity]
+    - people: [hyrcanus-i]
+      polity: judaea
+      role: commander
+      sources:
+        - source: josephus-aj
+          locator: '13.250'
+          quote: >-
+            marched along with him when he made an expedition against the Parthians
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: debevoise-1938
+      locator: p. 31
+      url: >-
+        https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: He set out in 130 B.C. with a large force
+      supports: [from]
+    - source: schurer-1891
+      locator: p. 177
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        In B.c. 129 he undertook a campaign against the Parthians, and in it he met his death
+        in b.c. 128.
+      supports: [to]
+    - source: schurer-1891
+      locator: p. 178
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Gutschmid, Geschichte Iran's, Tub. 1888, pp. 75-77, who places the death of Antiochus
+        in B.c. 129.
+      supports: [to]
+    - source: justin
+      locator: '38.10'
+      quote: >-
+        the cities, finding themselves harassed by having to furnish supplies, and by the
+        depredations of the soldiers, revolted to the Parthians
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    He set out in 130 (Debevoise). His death is put in 129 or 128: Porphyry 129/128, Justin
+    in winter, Diodorus in spring, as Schürer sets them out. The accounts of his death differ;
+    Josephus has him slain in battle. John Hyrcanus marched with him. Phraates released the
+    captive Demetrius to draw him home.
+
+- id: death-of-demetrius-ii
+  kind: battle
+  names:
+    - text: Fall and death of Demetrius II
+      lang: en
+      preferred: true
+  summary: >-
+    Alexander Zabinas, backed by Egypt, beat Demetrius II, back from Parthia on the Syrian
+    throne. Demetrius fled and was killed at Tyre.
+  from:
+    earliest: 126 BCE
+    latest: 124 BCE
+  where:
+    place: tyrus
+    confidence: certain
+    note: Where Demetrius died.
+  parties:
+    - people: [alexander-zabinas]
+      polity: seleucid
+      role: attacker
+      outcome: won
+      sources:
+        - source: justin
+          locator: '39.1'
+          quote: Demetrius, being defeated by Alexander
+          supports: [people, role, outcome]
+    - people: [demetrius-ii]
+      polity: seleucid
+      role: defender
+      outcome: lost
+      sources:
+        - source: justin
+          locator: '39.1'
+          quote: >-
+            Demetrius, being defeated by Alexander, and overwhelmed by misfortunes surrounding
+            him on every side
+          supports: [people, outcome, role]
+        - source: justin
+          locator: '39.1'
+          quote: restored to his throne
+          supports: [polity]
+    - people: [ptolemy-viii]
+      polity: aegyptus
+      role: agent
+      sources:
+        - source: josephus-aj
+          locator: '13.268'
+          quote: >-
+            they had sent ambassadors to Ptolemy, who was called Physcon, that he would send
+            them one of the family at Seleucus, in order to take the kingdom, and he had sent
+            them Alexander, who was called Zebina, with an army
+          supports: [people, role]
+    - people: [cleopatra-thea]
+      polity: seleucid
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '60'
+          quote: Cleopatra [Thea] first killed her husband Demetrius [II Nicator]
+          supports: [people, role]
+      confidence: uncertain
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: p. 178
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: Demetkius II. NiCATOR, a second time, b.c. 128-125 or 124(?).
+      supports: [to, from]
+    - source: schurer-1891
+      locator: p. 179
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        there exists coins of Autiochus VIII. Grypos, and of Cleopatra, ]>rufessing to belong
+        to the Seleucid year 187, or B.c. 126-125.
+      supports: [from]
+    - source: josephus-aj
+      locator: '13.268'
+      quote: >-
+        Demetrius was beaten in the fight, and fled to Cleopatra his wife, to Ptolemais; but
+        his wife would not receive him. He went thence to Tyre, and was there caught
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Josephus says Cleopatra Thea shut him out of Ptolemais and that he was killed at Tyre;
+    Justin, that the governor of Tyre had him killed; Appian and Livy's summary lay the death
+    on Cleopatra. Schürer gives 125 or 124, with coins that would allow 126. Zabinas fell
+    to Antiochus VIII about 123 or 122 (Justin 39.2).
+
+- id: war-of-grypus-and-cyzicenus
+  kind: war
+  names:
+    - text: War of the brothers Antiochus VIII and IX
+      lang: en
+      preferred: true
+  summary: >-
+    Antiochus IX Cyzicenus rose against his half-brother Antiochus VIII Grypus. They fought
+    for years and split Syria between them.
+  from: 113 BCE
+  to: 96 BCE
+  parties:
+    - people: [antiochus-viii]
+      polity: seleucid
+      role: commander
+      outcome: indecisive
+      sources:
+        - source: appian
+          locator: Syr. 69
+          quote: >-
+            He laid a plot against Cyzicenus, his half-brother, but the latter found it out,
+            made war on him
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '13.273'
+          quote: >-
+            Antiochus Cyzicenus coming into Syria, continued many years at war with his brother.
+          supports: [outcome]
+    - people: [antiochus-ix]
+      polity: seleucid
+      role: commander
+      outcome: indecisive
+      sources:
+        - source: appian
+          locator: Syr. 69
+          quote: made war on him, drove him out of the kingdom
+          supports: [role]
+        - source: josephus-aj
+          locator: '13.273'
+          quote: >-
+            Antiochus Cyzicenus coming into Syria, continued many years at war with his brother.
+          supports: [people, outcome]
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: p. 180
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        After a reign of eleven years, in b.c. 113, Antiochus VIII. Grypos was driven from
+        the throne by Antiochus IX.
+      supports: [from]
+    - source: schurer-1891
+      locator: p. 181
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: Antiochus Grypos died fifteen years after his return, in B.c. 96
+      supports: [to]
+    - source: josephus-aj
+      locator: '13.365'
+      quote: About this very time Antiochus, who was called Grypus, died
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The dates are those Schürer takes from Porphyry: Cyzicenus drove Grypus out in 113, Grypus
+    came back in 111 and died in 96. Both queens, Cleopatra's daughters of Egypt, took part
+    and were killed (Justin 39.3).
+
+- id: tyre-becomes-free
+  kind: revolt
+  names:
+    - text: Tyre becomes a free city
+      lang: en
+      preferred: true
+  summary: >-
+    Tyre broke free of the Seleucid kings and began counting its years afresh.
+  from: 126 BCE
+  where:
+    place: tyrus
+    confidence: certain
+  parties:
+    - polity: tyre
+      role: agent
+      sources:
+        - source: schurer-1910
+          locator: p. 60
+          url: >-
+            https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+          quote: declared themselves independent
+          supports: [role]
+        - source: schurer-1910
+          locator: p. 60
+          url: >-
+            https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+          quote: Thus Tyre had an era
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: schurer-1910
+      locator: p. 60
+      url: >-
+        https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+      quote: Thus Tyre had an era dating from the year 126 B.C.
+      supports: [from]
+    - source: strabo
+      locator: 16.2.23
+      quote: >-
+        Their independence was secured to them at a small expense to themselves, not only
+        by the kings of Syria, but also by the Romans
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    The date is that of the city's own era, on its coins. Strabo says the kings of Syria granted
+    the freedom for a small price and the Romans confirmed it, without a date.
+
+- id: sidon-becomes-free
+  kind: revolt
+  names:
+    - text: Sidon becomes a free city
+      lang: en
+      preferred: true
+  summary: >-
+    Sidon broke free of the Seleucid kings and began counting its years afresh.
+  from: 111 BCE
+  where:
+    place: sidon
+    confidence: certain
+    note: The city whose era it is.
+  parties:
+    - polity: sidon
+      role: agent
+      sources:
+        - source: schurer-1910
+          locator: p. 60
+          url: >-
+            https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+          quote: declared themselves independent
+          supports: [role]
+        - source: schurer-1910
+          locator: p. 60
+          url: >-
+            https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+          quote: Sidon a similar one
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: schurer-1910
+      locator: p. 60
+      url: >-
+        https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+      quote: Sidon a similar one from the year 111
+      supports: [from, where]
+    - source: schurer-1891
+      locator: p. 258
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: Sidon one beginning b.c. Ill
+      supports: [from]
+    - source: josephus-aj
+      locator: '15.95'
+      quote: >-
+        excepting Tyre and Sidon, which he knew to have been free cities from their ancestors
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Known from the city's own era. No text read says how the freedom was won. Josephus (AJ
+    15.95) calls Tyre and Sidon free from their ancestors.
+
+- id: hyrcanus-takes-shechem-and-idumaea
+  kind: war
+  names:
+    - text: John Hyrcanus takes Shechem and Idumaea
+      lang: en
+      preferred: true
+  summary: >-
+    After Antiochus VII's death John Hyrcanus took Medaba, Shechem and Mount Gerizim, and
+    made the Idumaeans accept circumcision and Jewish law.
+  from:
+    earliest: 129 BCE
+    latest: 128 BCE
+  after: [antiochus-vii-parthian-campaign]
+  parties:
+    - people: [hyrcanus-i]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.257'
+          quote: >-
+            Hyrcanus took also Dora and Marissa, cities of Idumea, and subdued all the Idumeans;
+            and permitted them to stay in that country, if they would circumcise
+          supports: [people, role, outcome]
+        - source: josephus-bj
+          locator: '1.62'
+          quote: he immediately made an attack upon the cities of Syria
+          supports: [role]
+  prominence: 3
+  sources:
+    - source: josephus-aj
+      locator: '13.254'
+      quote: >-
+        BUT when Hyrcanus heard of the death of Antiochus, he presently made an expedition
+        against the cities of Syria
+      supports: [from]
+    - source: schurer-1891
+      locator: p. 178
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Gutschmid, Geschichte Iran's, Tub. 1888, pp. 75-77, who places the death of Antiochus
+        in B.c. 129.
+      supports: [from]
+    - source: josephus-aj
+      locator: '13.255'
+      quote: >-
+        Shechem and Garizin, and the nation of the Cutheans, who dwelt at the temple
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Josephus gives the order, not the years, after Antiochus VII's death (AJ) or while he
+    was away against the Medes (BJ). The temple on Gerizim he calls deserted. The campaigns
+    may have run over many years; a later date for Gerizim and Marisa is often argued from
+    excavation and coins, in work not read.
+
+- id: siege-of-samaria
+  kind: siege
+  names:
+    - text: Siege and destruction of Samaria
+      lang: en
+      preferred: true
+  summary: >-
+    John Hyrcanus' sons besieged Samaria for a year, beating off help from Antiochus IX. The
+    city was taken and demolished.
+  from:
+    earliest: 111 BCE
+    latest: 108 BCE
+  to:
+    earliest: 110 BCE
+    latest: 107 BCE
+  where:
+    at: [35.190081, 32.276445]
+    confidence: certain
+    note: Samaria, later Sebaste (Pleiades 678370).
+  parties:
+    - people: [hyrcanus-i, aristobulus-i, antigonus-son-of-hyrcanus]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.276'
+          quote: he set his sons Antigonus and Aristobulus over the siege
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '13.281'
+          quote: >-
+            when Hyrcanus had taken that city, which was not done till after a year's siege,
+            he was not contented with doing that only, but he demolished it entirely
+          supports: [people, outcome]
+    - people: [antiochus-ix]
+      polity: seleucid
+      role: defender
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '13.277'
+          quote: >-
+            to call for Antiochus Cyzicenus to help them, who came readily to their assistance,
+            but was beaten by Aristobulus
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: pp. 283–284, n.
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: The conquest of Samaria therefore falls between B.c. Ill and B.c. 107
+      supports: [from, to]
+    - source: josephus-aj
+      locator: '13.275'
+      quote: So he made an expedition against Samaria which was a very strong city
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Josephus' Antiquities says the city was demolished and flooded; his War says it was demolished
+    and its people enslaved (1.64-65). Schürer puts the fall between 111 and 107, probably
+    not long before 107. Ptolemy IX sent Cyzicenus troops against his mother's will.
+
+- id: aristobulus-takes-ituraea
+  kind: war
+  names:
+    - text: Aristobulus conquers part of Ituraea
+      lang: en
+      preferred: true
+  summary: >-
+    Aristobulus, the first Hasmonean to wear a diadem, made war on the Ituraeans, annexed
+    much of their land and made them accept circumcision.
+  from:
+    earliest: 105 BCE
+    latest: 104 BCE
+  parties:
+    - people: [aristobulus-i]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.318'
+          quote: >-
+            made war against Iturea, and added a great part of it to Judea, and compelled
+            the inhabitants, if they would continue in that country, to be circumcised
+          supports: [role, outcome]
+        - source: josephus-aj
+          locator: '13.318'
+          quote: But Aristobulus repented immediately
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: p. 273
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: John Hyrcanus, B.c. 135-105. Aristobulus, „ 105-104.
+      supports: [from]
+    - source: josephus-aj
+      locator: '13.318'
+      quote: having reigned a year
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Aristobulus reigned a year, which Schürer puts in 105 to 104. The land is usually taken
+    to be Galilee, which is modern inference; Josephus says Ituraea. No record of an Ituraean
+    polity reaches back to this year, so only the attacker is listed. He also starved his
+    mother in prison and had his brother Antigonus killed (AJ 13.301-318).
+
+- id: war-over-ptolemais
+  kind: war
+  names:
+    - text: 'War over Ptolemais: Jannaeus, Ptolemy IX and Cleopatra III'
+      lang: en
+      preferred: true
+  summary: >-
+    Alexander Jannaeus besieged Ptolemais. Ptolemy IX came from Cyprus and routed him, and
+    Cleopatra III brought an Egyptian army against her son.
+  from:
+    earliest: 103 BCE
+    latest: 101 BCE
+  to: 101 BCE
+  after: [aristobulus-takes-ituraea]
+  where:
+    place: ptolemais-phoenicia
+    confidence: certain
+  parties:
+    - people: [alexander-jannaeus]
+      polity: judaea
+      role: attacker
+      sources:
+        - source: josephus-aj
+          locator: '13.324'
+          quote: >-
+            When Alexander Janneus had settled the government in the manner that he judged
+            best, he made an expedition against Ptolemais
+          supports: [people, role]
+    - people: [ptolemy-ix]
+      polity: cyprus-ptolemaic-early
+      role: commander
+      sources:
+        - source: josephus-aj
+          locator: '13.328'
+          quote: >-
+            So the people of Ptolemais sent to this Ptolemy Lathyrus, and desired him to come
+            as a confederate
+          supports: [people, role]
+    - people: [cleopatra-iii]
+      polity: aegyptus
+      role: commander
+      sources:
+        - source: josephus-aj
+          locator: '13.356'
+          quote: >-
+            when Alexander saw that Ptolemy was retired from Gaza to Cyprus, and his mother
+            Cleopatra was returned to Egypt
+          supports: []
+        - source: josephus-aj
+          locator: '13.348'
+          quote: >-
+            she immediately marched against him, with a fleet at sea and an army of foot on
+            land
+          supports: [people, role]
+    - people: [zoilus-of-stratos-tower]
+      role: commander
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '13.335'
+          quote: subdued Zoilus
+          supports: [people, outcome]
+        - source: josephus-aj
+          locator: '13.324'
+          quote: came and brought some small assistance to the people of Ptolemais
+          supports: [role]
+  prominence: 3
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy IX
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+      quote: The Judean-Syrian-Egyptian Confict of 103-101 B.C.
+      supports: [from, to]
+    - source: josephus-aj
+      locator: '13.324'
+      quote: >-
+        he made an expedition against Ptolemais; and having overcome the men in battle, he
+        shut them up in the city
+      supports: [where]
+    - source: josephus-aj
+      locator: '13.344'
+      quote: >-
+        they followed the Jews, and killed them, till at length those that slew them pursued
+        after them when they had made them all run away
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The years are Van 't Dack's title as Bennett cites it. Jannaeus paid for Ptolemy's help
+    against Zoilus of Strato's Tower while secretly inviting Cleopatra. Josephus gives 30,000
+    Jewish dead in Ptolemy's victory (AJ 13.344). Both Egyptians then went home (13.356).
+
+- id: jannaeus-takes-gadara
+  kind: siege
+  names:
+    - text: Jannaeus takes Gadara and Amathus
+      lang: en
+      preferred: true
+  summary: >-
+    Alexander Jannaeus took Gadara after a siege of ten months, and Amathus, a stronghold
+    beyond the Jordan.
+  from:
+    earliest: 101 BCE
+    latest: 97 BCE
+  after: [war-over-ptolemais]
+  where:
+    at: [35.677264, 32.65608]
+    confidence: certain
+    note: Gadara (Pleiades 678142).
+  parties:
+    - people: [alexander-jannaeus]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.356'
+          quote: when Alexander was delivered from the fear he was in of Ptolemy
+          supports: [people]
+        - source: josephus-aj
+          locator: '13.356'
+          quote: He also took Gadara, after a siege of ten months.
+          supports: [role, outcome]
+    - people: [theodorus-son-of-zeno]
+      role: defender
+      sources:
+        - source: josephus-aj
+          locator: '13.356'
+          quote: >-
+            a very strong fortress belonging to the inhabitants above Jordan, where Theodorus,
+            the son of Zeno, had his chief treasure
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: josephus-aj
+      locator: '13.356'
+      quote: >-
+        So when Alexander was delivered from the fear he was in of Ptolemy, he presently made
+        an expedition against Coele Syria. He also took Gadara, after a siege of ten months.
+      supports: [from]
+    - source: bennett-ptolemies
+      locator: Ptolemy IX
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+      quote: The Judean-Syrian-Egyptian Confict of 103-101 B.C.
+      supports: [from]
+    - source: schurer-1891
+      locator: p. 298
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: The conquest of Gaza must have taken place in b.c. 96
+      supports: [from]
+    - source: josephus-aj
+      locator: '13.356'
+      quote: He also took Gadara
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Josephus puts it after Ptolemy IX left and before the fall of Gaza. The translation writes
+    Areathus for Amathus. Theodorus then surprised Jannaeus and killed ten thousand, by Josephus'
+    count.
+
+- id: fall-of-gaza
+  kind: siege
+  names:
+    - text: Jannaeus destroys Gaza
+      lang: en
+      preferred: true
+  summary: >-
+    Alexander Jannaeus besieged Gaza for a year. It was betrayed to him; he let his army kill
+    its people and destroyed the city.
+  from: 96 BCE
+  after: [jannaeus-takes-gadara]
+  where:
+    place: gaza
+    confidence: certain
+  parties:
+    - people: [alexander-jannaeus]
+      polity: judaea
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '13.364'
+          quote: >-
+            delivered up the city to Alexander, who, when he came in at first, lay quiet,
+            but afterward set his army upon the inhabitants of Gaza, and gave them leave to
+            punish them
+          supports: [people, role, outcome]
+    - people: [apollodotus-of-gaza]
+      role: defender
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '13.358'
+          quote: Apollodotus, the general of the army of Gaza
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: p. 298
+      url: >-
+        https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: The conquest of Gaza must have taken place in b.c. 96
+      supports: [from]
+    - source: josephus-aj
+      locator: '13.358'
+      quote: besieged their city, and ravaged their country
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    96 is Schürer's reckoning. The city was given up by Lysimachus, who had killed his brother
+    the commander. Josephus says many Gazans died fighting, and that the five hundred councillors
+    were killed.
+
+- id: war-of-ptolemy-viii-and-cleopatra-ii
+  kind: war
+  names:
+    - text: War of Ptolemy VIII and Cleopatra II
+      lang: en
+      preferred: true
+  summary: >-
+    Egypt rose for Cleopatra II against her brother Ptolemy VIII, who fled to Cyprus and fought
+    his way back. The two were reconciled years later.
+  from:
+    earliest: 132 BCE
+    latest: 130 BCE
+  to: 124 BCE
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [ptolemy-viii]
+      polity: aegyptus
+      role: commander
+      outcome: won
+      sources:
+        - source: justin
+          locator: '38.8'
+          quote: >-
+            having collected an army of mercenaries, made war at once upon his sister and
+            his country.
+          supports: [role]
+        - source: bennett-ptolemies
+          locator: Ptolemy VIII
+          url: >-
+            https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
+          quote: >-
+            returned to Egypt shortly thereafter and ruled in civil war against Cleopatra
+            II till she fled to Syria c.127
+          supports: [people, outcome]
+    - people: [cleopatra-ii]
+      polity: aegyptus
+      role: commander
+      sources:
+        - source: livy-per
+          locator: '59'
+          quote: the kingdom was given by the people to his sister Cleopatra
+          supports: [role]
+        - source: bennett-ptolemies
+          locator: Ptolemy VIII
+          url: >-
+            https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
+          quote: civil war against Cleopatra II till she fled to Syria
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: bennett-ptolemies
+      locator: Cleopatra II
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/cleopatra_ii.htm
+      quote: fixes the revolt to 131/0 or earlier
+      supports: [from]
+    - source: bennett-ptolemies
+      locator: Ptolemy VIII
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
+      quote: >-
+        expelled from Alexandria with Cleopatra III by the rebellion of Cleopatra II in 130
+      supports: [from, where]
+    - source: bennett-ptolemies
+      locator: Ptolemy VIII
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
+      quote: restored Cleopatra II as joint ruler c. 124
+      supports: [to]
+    - source: justin
+      locator: '39.2'
+      quote: Ptolemy, in consequence, effecting a reconciliation with his sister
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Bennett dates the rising 132/1 or 131/0 (the entry for Ptolemy VIII says 130), Cleopatra's
+    flight to Syria c. 127 and the reconciliation c. 124. Livy's summary (59) and Justin (38.8)
+    say Ptolemy killed their son and sent her the dismembered body.
+
+- id: death-of-ptolemy-viii
+  kind: death
+  names:
+    - text: Death of Ptolemy VIII
+      lang: en
+      preferred: true
+  summary: >-
+    Ptolemy VIII died. His widow Cleopatra III ruled with their elder son Ptolemy IX, and
+    Cyrene was left by his will to his son Apion.
+  from: 116 BCE
+  after: [war-of-ptolemy-viii-and-cleopatra-ii]
+  parties:
+    - people: [ptolemy-viii]
+      polity: aegyptus
+      role: victim
+      sources:
+        - source: justin
+          locator: '39.3'
+          quote: >-
+            Ptolemy, king of Egypt, died, leaving the kingdom of Egypt to his wife, and one
+            of her two sons
+          supports: [role]
+        - source: bennett-ptolemies
+          locator: Ptolemy VIII
+          url: >-
+            https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
+          quote: died 11 Payni year 54
+          supports: [people]
+    - people: [cleopatra-iii, ptolemy-ix]
+      polity: aegyptus
+      role: recipient
+      sources:
+        - source: justin
+          locator: '39.3'
+          quote: >-
+            Though she was more inclined to fix on the younger of her sons, the people obliged
+            her to nominate the elder
+          supports: [role]
+        - source: bennett-ptolemies
+          locator: Ptolemy VIII
+          url: >-
+            https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
+          quote: >-
+            succeeded by Cleopatra II ruling jointly with Cleopatra III and Ptolemy IX
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy VIII
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
+      quote: died 11 Payni year 54 = 28 June 116
+      supports: [from]
+    - source: justin
+      locator: '39.5'
+      quote: >-
+        his natural brother, to whom his father had left the kingdom of Cyrene by will
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The year is Bennett's, from Egyptian documents. Justin says the father left Cyrene to
+    Apion by will (39.5), but Cyrene documents of 108 show Ptolemy IX ruling there, as Bennett
+    sets out. Pausanias (1.9.1) says Cleopatra had Ptolemy IX sent to Cyprus.
+
+- id: ptolemy-x-king-of-cyprus
+  kind: decree
+  names:
+    - text: Ptolemy X becomes king in Cyprus
+      lang: en
+      preferred: true
+  summary: >-
+    Ptolemy X Alexander, sent to Cyprus by his mother, was proclaimed king there.
+  from:
+    earliest: 114 BCE
+    latest: 113 BCE
+  after: [death-of-ptolemy-viii]
+  parties:
+    - people: [ptolemy-x]
+      polity: cyprus-ptolemaic-early
+      role: recipient
+      sources:
+        - source: bennett-ptolemies
+          locator: Ptolemy X
+          url: >-
+            https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_x.htm
+          quote: proclaimed king in Cyprus in 114/3
+          supports: [role]
+        - source: pausanias
+          locator: 1.9.2
+          quote: she dispatched Alexander for the second time to Cyprus
+          supports: [people]
+  prominence: 4
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy X
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_x.htm
+      quote: proclaimed king in Cyprus in 114/3
+      supports: [from]
+    - source: pausanias
+      locator: 1.9.2
+      quote: >-
+        she dispatched Alexander for the second time to Cyprus, ostensibly as general
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Bennett dates the proclamation 114/3. Pausanias says his mother sent him 'ostensibly as
+    general'.
+
+- id: ptolemy-ix-driven-from-egypt
+  kind: revolt
+  names:
+    - text: Cleopatra III drives Ptolemy IX out
+      lang: en
+      preferred: true
+  summary: >-
+    Cleopatra III stirred up Alexandria against Ptolemy IX, who fled to Cyprus and was driven
+    on from there. Ptolemy X took his place as king.
+  from: 107 BCE
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [cleopatra-iii]
+      polity: aegyptus
+      role: agent
+      outcome: won
+      sources:
+        - source: justin
+          locator: '39.4'
+          quote: >-
+            Cleopatra, being dissatisfied at having her son Ptolemy to share her throne, excited
+            the people against him
+          supports: [people, role, outcome]
+    - people: [ptolemy-ix]
+      polity: aegyptus
+      role: recipient
+      outcome: lost
+      sources:
+        - source: justin
+          locator: '39.4'
+          quote: obliged him to go into exile
+          supports: [role, outcome]
+        - source: justin
+          locator: '39.4'
+          quote: >-
+            Cleopatra, being dissatisfied at having her son Ptolemy to share her throne
+          supports: [people]
+    - people: [ptolemy-x]
+      polity: aegyptus
+      role: recipient
+      outcome: won
+      sources:
+        - source: pausanias
+          locator: 1.9.2
+          quote: made Alexander, who returned from Cyprus, their king.
+          supports: [role, outcome]
+        - source: justin
+          locator: '39.4'
+          quote: >-
+            sending, at the same time, for her younger son Alexander, and making him king
+            in his brother's room
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy IX
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+      quote: >-
+        expelled by Cleopatra III and replaced by Ptolemy X in September/October 107
+      supports: [from]
+    - source: pausanias
+      locator: 1.9.2
+      quote: >-
+        The people of Alexandria rushed to kill Ptolemy, and when he escaped on board a ship
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Cleopatra took his wife Selene from him and pursued him with her arms to Cyprus; he left
+    the island rather than fight his mother (Justin 39.4). Pausanias says she wounded her
+    own eunuchs to make the people think he had plotted against her.
+
+- id: ptolemy-ix-takes-cyprus
+  kind: march
+  names:
+    - text: Ptolemy IX takes Cyprus
+      lang: en
+      preferred: true
+  summary: >-
+    Ptolemy IX, driven from Egypt, came back and made himself master of Cyprus.
+  from: 105 BCE
+  after: [ptolemy-ix-driven-from-egypt]
+  parties:
+    - people: [ptolemy-ix]
+      polity: cyprus-ptolemaic-early
+      role: attacker
+      outcome: won
+      sources:
+        - source: bennett-ptolemies
+          locator: Ptolemy IX
+          url: >-
+            https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+          quote: his invasion of Cyprus took place late in the summer of 105
+          supports: [role]
+        - source: josephus-aj
+          locator: '13.328'
+          quote: from Ptolemy Lathyrus, who now held Cyprus
+          supports: [people, polity, outcome]
+  prominence: 4
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy IX
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+      quote: took control of Cyprus in 105
+      supports: [from]
+    - source: josephus-aj
+      locator: '13.328'
+      quote: from Ptolemy Lathyrus, who now held Cyprus
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The date and the invasion rest on inscriptions and coins as Bennett reads them, late in
+    the summer of 105. No ancient narrative tells of it.
+
+- id: apion-leaves-cyrene-to-rome
+  kind: death
+  names:
+    - text: Ptolemy Apion leaves Cyrene to Rome
+      lang: en
+      preferred: true
+  summary: >-
+    Ptolemy Apion, king of Cyrene, died and left his kingdom to the Roman people. The senate
+    declared its cities free.
+  from: 96 BCE
+  where:
+    place: cyrene
+    confidence: certain
+  parties:
+    - people: [ptolemy-apion]
+      polity: cyrenaica-apion
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '70'
+          quote: >-
+            king Ptolemy of Cyrene, surnamed Apion, made the Roman people his inheritor
+          supports: [people, role]
+    - polity: rome
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '70'
+          quote: >-
+            made the Roman people his inheritor and the Senate decreed that all the towns
+            in his kingdom were to be free.
+          supports: [polity, role]
+  prominence: 2
+  sources:
+    - source: obsequens
+      locator: '49'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Cn. Domitio C. Cassio coss. … Ptolemaeus, rex Aegypti, Cyrenis mortuus S.P.Q. Romanum
+        heredem reliquit.
+      supports: [from]
+    - source: livy-per
+      locator: '70'
+      quote: >-
+        After his death, king Ptolemy of Cyrene, surnamed Apion, made the Roman people his
+        inheritor
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Julius Obsequens enters the death under the consuls of 96; Appian (BC 1.111) sets the
+    bequest beside that of Bithynia, about 74, and Eutropius (6.11) at the time of the Cretan
+    war.

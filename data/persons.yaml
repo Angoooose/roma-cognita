@@ -3742,3 +3742,681 @@
   review: draft
   note: >-
     Commander in Sicily after L. Lucullus.
+
+- id: massiva
+  names:
+    - { text: Massiva, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '35'
+      quote: >-
+        Massiva
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Gulussa and grandson of Masinissa.
+
+- id: volux
+  names:
+    - { text: Volux, preferred: true }
+  sources:
+    - source: sallust-jug
+      locator: '105'
+      quote: >-
+        Volux
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Bocchus I.
+
+- id: c-baebius-tr-111
+  names:
+    - { text: C. Baebius (tribune 111), preferred: true }
+  dprr: 1719
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1719 }
+  confidence: certain
+  review: draft
+
+- id: t-manlius-mancinus
+  names:
+    - { text: T. Manlius Mancinus, preferred: true }
+  dprr: 1745
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1745 }
+  confidence: certain
+  review: draft
+
+- id: a-manlius-legate-107
+  names:
+    - { text: A. Manlius (legate 107), preferred: true }
+  dprr: 1747
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1747 }
+  confidence: certain
+  review: draft
+
+- id: c-sulpicius-galba-priest
+  names:
+    - { text: 'C. Sulpicius Galba (priest, condemned 109)', preferred: true }
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 109 B.C., p. 546'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Galba, the priest, and four consulars were convicted and went into
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Priest condemned by the Mamilian commission.
+
+- id: c-fulvius-flaccus-cos-134
+  names:
+    - { text: C. Fulvius Flaccus (consul 134), preferred: true }
+  dprr: 1581
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1581 }
+  confidence: certain
+  review: draft
+
+- id: p-mucius-scaevola-cos-133
+  names:
+    - { text: P. Mucius Scaevola (consul 133), preferred: true }
+  dprr: 1567
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1567 }
+  confidence: certain
+  review: draft
+
+- id: cleon-sicily
+  names:
+    - { text: Cleon the Cilician, preferred: true }
+  sources:
+    - source: diodorus
+      locator: '34/35.2.17'
+      quote: >-
+        a Cilician called Cleon
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Eunus' general in the first Sicilian slave war.
+
+- id: m-iunius-pennus
+  names:
+    - { text: M. Iunius Pennus, preferred: true }
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 126 B.C., p. 508'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        He carried a law to prevent non-citizens from settling in Roman
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Tribune of 126.
+
+- id: toutomotulus
+  names:
+    - { text: Toutomotulus, preferred: true }
+  sources:
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        king Toutomotulus of the Salluvians
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Salluvii, sheltered by the Allobroges.
+
+- id: congonnetiacus
+  names:
+    - { text: Congonnetiacus, preferred: true }
+  sources:
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        his son Congonnetiacus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Son of Bituitus, king of the Arverni.
+
+- id: claudius-marcellus-102
+  names:
+    - { text: Claudius Marcellus (officer of 102), preferred: true }
+  sources:
+    - source: plutarch
+      locator: 'Marius 20.4'
+      quote: >-
+        Marius sent Claudius Marcellus thither with three thousand men-at-arms
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Led the ambush against the Teutones near Aquae Sextiae.
+
+- id: c-popillius-laenas-107
+  names:
+    - { text: C. Popillius Laenas (officer of 107), preferred: true }
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 107 B.C., p. 552'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Served under Cassius in Gaul, the remnants of whose army he saved
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Cassius' officer who made terms with the Tigurini. Orosius (5.15.24) calls him
+    C. Publius.
+
+- id: d-brutus-callaicus
+  names:
+    - { text: D. Iunius Brutus Callaicus (consul 138), preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.5.1'
+      quote: >-
+        Decimus Brutus had conducted a brilliant campaign
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Consul 138, who campaigned in Spain.
+
+- id: sex-pompeius-pr-119
+  names:
+    - { text: Sex. Pompeius (praetor in Macedonia), preferred: true }
+  dprr: 1675
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1675 }
+  confidence: certain
+  review: draft
+
+- id: m-annius
+  names:
+    - { text: M. Annius (quaestor 119), preferred: true }
+  sources:
+    - source: kallet-marx-1995
+      locator: 'ch. 1, pp. 38–39'
+      quote: >-
+        M. Annius brought up reinforcements
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Quaestor in Macedonia, honoured by Lete.
+
+- id: q-decius
+  names:
+    - { text: Q. Decius (tribune 120), preferred: true }
+  sources:
+    - source: livy-per
+      locator: '61'
+      quote: >-
+        Quintus Decius , tribune of the plebs
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The tribune who prosecuted Opimius.
+
+- id: l-cotta-cos-119
+  names:
+    - { text: L. Aurelius Cotta (consul 119), preferred: true }
+  dprr: 1648
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1648 }
+  confidence: certain
+  review: draft
+
+- id: l-cassius-ravilla
+  names:
+    - { text: L. Cassius Longinus Ravilla, preferred: true }
+  dprr: 1583
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1583 }
+  confidence: certain
+  review: draft
+
+- id: vestal-aemilia
+  names:
+    - { text: Aemilia (Vestal), preferred: true }
+  dprr: 1698
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1698 }
+  confidence: certain
+  review: draft
+
+- id: vestal-licinia
+  names:
+    - { text: Licinia (Vestal), preferred: true }
+  sources:
+    - source: livy-per
+      locator: '63'
+      quote: >-
+        The Vestal virgins Aemilia , Licinia , and Marcia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    One of the three Vestals tried in 114 and 113.
+
+- id: vestal-marcia
+  names:
+    - { text: Marcia (Vestal), preferred: true }
+  sources:
+    - source: livy-per
+      locator: '63'
+      quote: >-
+        The Vestal virgins Aemilia , Licinia , and Marcia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    One of the three Vestals tried in 114 and 113.
+
+- id: t-vettius
+  names:
+    - { text: T. Vettius, preferred: true }
+  sources:
+    - source: diodorus
+      locator: '36.2.6'
+      quote: >-
+        Vettius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    A Roman knight who raised his slaves near Capua.
+
+- id: satyrus-sicily
+  names:
+    - { text: Satyrus, preferred: true }
+  sources:
+    - source: diodorus
+      locator: '36.10.2'
+      quote: >-
+        Satyrus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Leader of the last rebels of the second Sicilian rising.
+
+- id: q-caepio-quaestor-100
+  names:
+    - { text: Q. Servilius Caepio (quaestor), preferred: true }
+  sources:
+    - source: broughton-mrr
+      locator: 'vol. I, 100 B.C., p. 576'
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Caepio protested the burden of
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The quaestor who opposed Saturninus' grain law.
+
+- id: nicomedes-ii
+  names:
+    - text: Nicomedes II of Bithynia
+      preferred: true
+  sources:
+    - source: strabo
+      locator: 14.1.38
+      quote: Nicomedes the Bithynian
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of Bithynia in the war of Aristonicus.
+
+- id: nicomedes-iii
+  names:
+    - text: Nicomedes III of Bithynia
+      preferred: true
+  sources:
+    - source: justin
+      locator: '38.1'
+      quote: Nicomedes, king of Bithynia
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of Bithynia, who shared Paphlagonia with Mithridates VI.
+
+- id: mithridates-v
+  names:
+    - text: Mithridates V Euergetes
+      preferred: true
+  sources:
+    - source: strabo
+      locator: 10.4.10
+      quote: Mithridates Euergetes
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of Pontus, father of Mithridates VI.
+
+- id: ariarathes-v
+  names:
+    - text: Ariarathes V of Cappadocia
+      preferred: true
+  sources:
+    - source: justin
+      locator: '37.1'
+      quote: Ariarathes, king of Cappadocia
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of Cappadocia, killed in the war of Aristonicus.
+
+- id: ariarathes-vii
+  names:
+    - text: Ariarathes VII of Cappadocia
+      preferred: true
+  sources:
+    - source: justin
+      locator: '38.1'
+      quote: the young Ariarthes
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of Cappadocia, nephew of Mithridates VI.
+
+- id: gordius
+  names:
+    - text: Gordius
+      preferred: true
+  sources:
+    - source: justin
+      locator: '38.1'
+      quote: Gordius
+      supports: []
+  confidence: certain
+  review: draft
+  note: Cappadocian noble, agent of Mithridates VI.
+
+- id: diophantus
+  names:
+    - text: Diophantus of Sinope
+      preferred: true
+  sources:
+    - source: diophantus-decree
+      url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+      quote: Diophantos, son of Asklapiodoros, of Sinope
+      supports: []
+  confidence: certain
+  review: draft
+  note: General of Mithridates VI.
+
+- id: palacus
+  names:
+    - text: Palacus
+      preferred: true
+  sources:
+    - source: diophantus-decree
+      url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+      quote: Palakos, king of the Scythians
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of the Scythians of the Crimea, son of Scilurus.
+
+- id: saumacus
+  names:
+    - text: Saumacus
+      preferred: true
+  sources:
+    - source: diophantus-decree
+      url: http://www.chersonesos.org/?p=museum_coll_ep1&l=eng
+      quote: Saumakos
+      supports: []
+  confidence: certain
+  review: draft
+  note: Leader of the rising in the Bosporus.
+
+- id: paerisades-v
+  names:
+    - text: Paerisades V
+      preferred: true
+  sources:
+    - source: strabo
+      locator: 7.4.4
+      quote: The last of these monarchs also bore the name Parisades
+      supports: []
+  confidence: certain
+  review: draft
+  note: Last Spartocid king of the Bosporus.
+
+- id: antiochus-vii
+  names:
+    - text: Antiochus VII Sidetes
+      preferred: true
+  sources:
+    - source: justin
+      locator: '38.10'
+      quote: Antiochus
+      supports: []
+  confidence: certain
+  review: draft
+  note: Seleucid king of Syria.
+
+- id: demetrius-ii
+  names:
+    - text: Demetrius II Nicator
+      preferred: true
+  sources:
+    - source: appian
+      locator: Syr. 68
+      quote: Demetrius
+      supports: []
+  confidence: certain
+  review: draft
+  note: Seleucid king of Syria.
+
+- id: alexander-zabinas
+  names:
+    - text: Alexander Zabinas
+      preferred: true
+  sources:
+    - source: diodorus
+      locator: 35.22.1
+      quote: Alexander surnamed Zabinas
+      supports: []
+  confidence: certain
+  review: draft
+  note: Claimant to the Seleucid throne.
+
+- id: cleopatra-thea
+  names:
+    - text: Cleopatra Thea
+      preferred: true
+  sources:
+    - source: livy-per
+      locator: '60'
+      quote: Cleopatra [Thea]
+      supports: []
+  confidence: certain
+  review: draft
+  note: Queen of Syria, wife of Demetrius II and Antiochus VII.
+
+- id: antiochus-viii
+  names:
+    - text: Antiochus VIII Grypus
+      preferred: true
+  sources:
+    - source: appian
+      locator: Syr. 69
+      quote: Grypus became king
+      supports: []
+  confidence: certain
+  review: draft
+  note: Seleucid king of Syria.
+
+- id: antiochus-ix
+  names:
+    - text: Antiochus IX Cyzicenus
+      preferred: true
+  sources:
+    - source: josephus-aj
+      locator: '13.273'
+      quote: Antiochus Cyzicenus
+      supports: []
+  confidence: certain
+  review: draft
+  note: Seleucid king of Syria, half-brother of Antiochus VIII.
+
+- id: phraates-ii
+  names:
+    - text: Phraates II of Parthia
+      preferred: true
+  sources:
+    - source: justin
+      locator: '38.10'
+      quote: Phraates
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of Parthia.
+
+- id: aristobulus-i
+  names:
+    - text: Aristobulus I
+      preferred: true
+  sources:
+    - source: josephus-aj
+      locator: '13.301'
+      quote: the eldest son Aristobulus
+      supports: []
+  confidence: certain
+  review: draft
+  note: High priest and king of Judaea, son of Hyrcanus I.
+
+- id: antigonus-son-of-hyrcanus
+  names:
+    - text: Antigonus, son of Hyrcanus
+      preferred: true
+  sources:
+    - source: josephus-aj
+      locator: '13.276'
+      quote: Antigonus
+      supports: []
+  confidence: certain
+  review: draft
+  note: Brother of Aristobulus I.
+
+- id: zoilus-of-stratos-tower
+  names:
+    - text: Zoilus of Strato's Tower
+      preferred: true
+  sources:
+    - source: josephus-aj
+      locator: '13.324'
+      quote: Zoilus
+      supports: []
+  confidence: certain
+  review: draft
+  note: Ruler of Strato's Tower and Dora.
+
+- id: theodorus-son-of-zeno
+  names:
+    - text: Theodorus, son of Zeno
+      preferred: true
+  sources:
+    - source: josephus-aj
+      locator: '13.356'
+      quote: Theodorus, the son of Zeno
+      supports: []
+  confidence: certain
+  review: draft
+  note: Ruler of Amathus beyond the Jordan.
+
+- id: apollodotus-of-gaza
+  names:
+    - text: Apollodotus of Gaza
+      preferred: true
+  sources:
+    - source: josephus-aj
+      locator: '13.358'
+      quote: Apollodotus, the general of the army of Gaza
+      supports: []
+  confidence: certain
+  review: draft
+  note: Commander of Gaza.
+
+- id: ptolemy-viii
+  names:
+    - text: Ptolemy VIII Euergetes II
+      preferred: true
+  sources:
+    - source: strabo
+      locator: 17.1.11
+      quote: the second Euergetes, who was also called Physcon
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of Egypt.
+
+- id: cleopatra-ii
+  names:
+    - text: Cleopatra II
+      preferred: true
+  sources:
+    - source: livy-per
+      locator: '59'
+      quote: his sister Cleopatra
+      supports: []
+  confidence: certain
+  review: draft
+  note: Queen of Egypt, sister of Ptolemy VIII.
+
+- id: cleopatra-iii
+  names:
+    - text: Cleopatra III
+      preferred: true
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy VIII
+      url: >-
+        https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
+      quote: Cleopatra III
+      supports: []
+  confidence: certain
+  review: draft
+  note: Queen of Egypt, mother of Ptolemy IX and X.
+
+- id: ptolemy-apion
+  names:
+    - text: Ptolemy Apion
+      preferred: true
+  sources:
+    - source: livy-per
+      locator: '70'
+      quote: king Ptolemy of Cyrene, surnamed Apion
+      supports: []
+  confidence: certain
+  review: draft
+  note: King of Cyrene, son of Ptolemy VIII.
+
+- id: ti-pandusa
+  names:
+    - { text: Ti. Pandusa, preferred: true }
+  sources:
+    - source: appian
+      locator: 'Ill. 10'
+      quote: >-
+        Tiberius Pandusa
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Fought the Iapydes with Tuditanus.
