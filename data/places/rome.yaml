@@ -4644,6 +4644,13 @@
       supports: [to]
     - { source: osm-rome, locator: node/1447566609 }
     - { source: musei-capitolini, locator: 'Tabularium' }
+    - source: musei-capitolini
+      locator: 'Foundation area'
+      url: https://www.museicapitolini.org/en/percorso/vano-di-fondazione
+      quote: >-
+        preceded by older buildings, constructed on multiple levels along the slope of
+        the hill and probably destroyed by fire in 83 B.C.
+      supports: [from]
     - source: digital-augustan-rome
       locator: 'Tabularium'
       url: https://www.digitalaugustanrome.org/records/tabularium/
@@ -4664,9 +4671,10 @@
   review: draft
   note: >-
     The great arcaded building on the slope of the Capitol above the Forum, built by
-    Q. Lutatius Catulus from 78 BCE and probably finished by 65. It’s usually called
-    the state record office, but that’s disputed: it may have been the base of a
-    temple, or the Atrium Libertatis. It survives under Rome’s city hall, the Palazzo
+    Q. Lutatius Catulus from 78 BCE and probably finished by 65. Older buildings
+    stood on the slope until the fire of 83 BCE. It’s usually called the state
+    record office, but that’s disputed: it may have been the base of a temple, or
+    the Atrium Libertatis. It survives under Rome’s city hall, the Palazzo
     Senatorio.
   reasoning: >-
     The record office built by Q. Lutatius Catulus in 78 BCE on the slope of the Capitol
@@ -4674,9 +4682,11 @@
     it as a point only, so it is drawn as one.
     Built from 78 BCE, probably to 65, the year of Catulus's censorship (Digital
     Augustan Rome, after Mura Sommella), in part over buildings of the 2nd century BCE
-    damaged in the fire of 83. What it was is disputed: a record office, the
-    substructure of a temple (Tucci 2005; Coarelli 2010), or the Atrium Libertatis
-    (Purcell).
+    damaged in the fire of 83. Three of their rooms survive, with floors of mosaic and
+    cocciopesto of the late 2nd century BCE (Musei Capitolini). What those buildings
+    were is not known, so the houses on the slope until 84 are generated. What it was
+    is disputed: a record office, the substructure of a temple (Tucci 2005; Coarelli
+    2010), or the Atrium Libertatis (Purcell).
 
 # --- the Circus and the Campus Martius ------------------------------------------
 

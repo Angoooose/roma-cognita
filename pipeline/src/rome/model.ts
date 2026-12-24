@@ -32,7 +32,15 @@ import sharp from 'sharp'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { excavatedPieces, type StreetLine } from './streets.ts'
-import { HALF, HOUSE_TERRACE_M, layCity, LOT_KIND, overlaps, ROOF } from './city.ts'
+import {
+  HALF,
+  HOUSE_TERRACE_M,
+  layCity,
+  LOT_KIND,
+  overlaps,
+  ROOF,
+  storeys,
+} from './city.ts'
 import { layFurniture } from './furniture.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
@@ -246,6 +254,27 @@ const CAPITOL_OPEN: [[number, number], number][] = [
  * and Saturn close round.
  */
 const FORUM_HEAD = ['tabularium', 'aedes-concordiae', 'aedes-saturni']
+/**
+ * The slope the Tabularium was cut into, before it: "older buildings, constructed on
+ * multiple levels along the slope of the hill and probably destroyed by fire in 83 B.C."
+ * (Musei Capitolini, Foundation area). Floors of three rooms are all that is known of
+ * them, so they are generated houses, in rows across the slope down from the saddle, in
+ * the Tabularium's own frame: `v` a row's front and back edge, metres before its middle,
+ * `u` its ends, `floors` its storeys. The top row stops short of Veiovis's temple.
+ */
+const TABULARIUM_SLOPE = {
+  site: 'tabularium',
+  from: -100000,
+  to: -83,
+  rows: [
+    { v: [20.5, 12.5], u: [-34, 34], floors: [2, 3] },
+    { v: [10.5, 2.5], u: [-34, 33], floors: [2, 3] },
+    { v: [0.5, -8], u: [-34, 3], floors: [1, 2] },
+  ],
+  /** A house's frontage, and the stair up the slope left after every second or third. */
+  width: [7.5, 12],
+  stair: 2.2,
+} as const
 /**
  * The buildings of the Vestals' precinct, the ground among them kept open, and the pool
  * of Juturna, whose own precinct bounded it on the west (Van Deman 1909, p. 12).
@@ -2448,6 +2477,44 @@ export function bakeModel(m: ModelInput) {
   for (const l of city.lots)
     if (!(l.whole ?? l.pts).some((q) => isOpen(q)))
       lot(l.pts, l.h, l.kind, l.roof, l.tone, undefined, undefined, l.whole)
+  // The slope under the Tabularium: its houses until the fire, and no street across it.
+  const slopeSite = monuments.find((mo) => mo.id === TABULARIUM_SLOPE.site)
+  if (slopeSite?.design) {
+    const { centre, axis } = slopeSite.design
+    const on = (u: number, v: number): Pt => [
+      centre[0] + axis[1] * u + axis[0] * v,
+      centre[1] - axis[0] * u + axis[1] * v,
+    ]
+    const draw = mulberry32(8378)
+    const between = ([a, b]: readonly [number, number]) => a + (b - a) * draw()
+    for (const { v, u, floors } of TABULARIUM_SLOPE.rows) {
+      let left = u[1]
+      while (left - u[0] >= TABULARIUM_SLOPE.width[0]) {
+        const houses = draw() < 0.5 ? 2 : 3
+        for (let k = 0; k < houses; k++) {
+          const room = left - u[0]
+          if (room < TABULARIUM_SLOPE.width[0]) break
+          const drawn = between(TABULARIUM_SLOPE.width)
+          // What is left over, too narrow for a house, goes to the last one.
+          const last = room - drawn < TABULARIUM_SLOPE.width[0]
+          const w = last ? Math.min(room, TABULARIUM_SLOPE.width[1] + 2) : drawn
+          const back = v[1] + draw() * 1.2
+          lot(
+            [on(left, v[0]), on(left - w, v[0]), on(left - w, back), on(left, back)],
+            storeys(draw() < 0.5 ? floors[0] : floors[1]) + draw() * 0.4,
+            LOT_KIND.flats,
+            ROOF.along,
+            draw(),
+            TABULARIUM_SLOPE.from,
+            TABULARIUM_SLOPE.to,
+          )
+          left -= w
+        }
+        left -= TABULARIUM_SLOPE.stair
+      }
+    }
+    city.mains = city.mains.flatMap((l) => outsideRing(l, slopeSite.rings[0]))
+  }
   // A garden's tree stands as long as its house: a monument that takes the house's
   // site takes its garden too.
   for (const q of city.gardens)
@@ -3935,6 +4002,37 @@ class FootprintGrid {
           if (inRing(p, ring) || distToRing(p, ring) < r) return true
     return false
   }
+}
+
+/** The stretches of a line that lie outside a ring, resampled every metre. */
+function outsideRing(line: Pt[], ring: Pt[]): Pt[][] {
+  if (!line.some((p, i) => i > 0 && crossesRing(line[i - 1], p, ring))) return [line]
+  const out: Pt[][] = []
+  let run: Pt[] = []
+  const flush = () => {
+    if (run.length > 1) out.push(run)
+    run = []
+  }
+  for (let i = 0; i < line.length; i++) {
+    const [a, b] = [line[i], line[i + 1] ?? line[i]]
+    const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1])))
+    for (let k = 0; k < n; k++) {
+      const p: Pt = [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]
+      if (inRing(p, ring)) flush()
+      else run.push(p)
+    }
+  }
+  flush()
+  return out
+}
+
+/** Whether a segment runs into a ring, looked at every metre. */
+function crossesRing(a: Pt, b: Pt, ring: Pt[]) {
+  const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1])))
+  for (let k = 0; k <= n; k++)
+    if (inRing([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n], ring))
+      return true
+  return false
 }
 
 function mulberry32(seed: number) {

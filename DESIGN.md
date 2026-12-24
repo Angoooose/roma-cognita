@@ -1085,6 +1085,10 @@ What is known and what is generated are kept apart in the data too:
   - The monuments, the Forum, and ground too steep or wet are kept clear; so are
     the Capitol's summits and the Asylum, sacred ground where nobody lived (Livy
     6.20.13), and the Forum Boarium, the cattle market.
+  - Rows of houses step down the slope from the Asylum to the Forum until the fire of
+    83 BCE, on the site of the Tabularium: older buildings stood there "on multiple
+    levels along the slope of the hill" (Musei Capitolini), of which only floors
+    survive.
   - About 34,000 lots in all, some 9,200 of them behind the frontages; a lot is one part
     of a building, a range or a wing, and a great house is seven to a dozen. The
     regional catalogues of the 4th century CE count some 46,000 blocks of flats and

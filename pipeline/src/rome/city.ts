@@ -221,6 +221,8 @@ const PART_RAISED = 0.35
 /** A corner takes a plot of its own when it turns between 55° and 125°. */
 const CORNER_COS = Math.cos((55 * Math.PI) / 180)
 const FLOOR = 3.0
+/** The wall height of a building of `n` storeys, metres. */
+export const storeys = (n: number) => GROUND_FLOOR + (n - 1) * FLOOR
 /** The tallest a block of flats stands: six storeys are under the 70 feet Augustus allowed (Strabo 5.3.7). */
 const MAX_STOREYS = 6
 /** The size of the pattern the city's heights follow, metres. */
