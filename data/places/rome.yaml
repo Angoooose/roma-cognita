@@ -5622,12 +5622,32 @@
       to: 35 BCE
     - part: base
       known: >-
-        A high platform, reached by two small flights of steps at either side. Its
-        north-west corner cut into the outer wall of the Portico of Metellus.
+        A high platform of squared tufa filled with concrete, with the old temple’s remains
+        shut inside it. A pier of cut stone stood under each front column. Two small
+        flights of steps led up at the sides. Its north-west corner cut into the outer wall
+        of the Portico of Metellus.
       guessed: >-
-        How far the works had got; the temple was probably finished after 29 BCE.
+        How far the works had got in each year; the temple was probably finished after 29
+        BCE. The cranes, the scaffold and the yard.
       from: 34 BCE
       sources:
+        - source: grawehr-2022
+          locator: p. 168
+          quote: >-
+            Tuff was employed for the podium’s outer face and the cella walls.
+          supports: [known]
+        - source: soprintendenza-apollo
+          locator: p. 1
+          quote: >-
+            a vari livelli di profondità sono inglobati gli avanzi delle fasi precedenti
+          supports: [known]
+        - source: zink-2012
+          locator: p. 389, n. 1
+          quote: >-
+            the foundations of the columnar front were carried out as individual spot
+            foundations in ashlar masonry while the spaces in between were filled with
+            concrete
+          supports: [known]
         - source: bianchini-2010
           locator: '§ 14'
           quote: >-
@@ -5650,9 +5670,10 @@
           supports: [guessed]
     - part: columns
       known: >-
-        Six across a deep porch, and half-columns along the walls.
+        Six of marble across a deep porch, and half-columns of travertine along the walls,
+        plastered to match. They were about 1.5 m thick.
       guessed: >-
-        Their height.
+        Their height, how many stood along the sides, and how many were up in each year.
       from: 34 BCE
       sources:
         - source: digital-augustan-rome
@@ -5662,17 +5683,59 @@
             The Augustan temple was a pseudo-peripteral temple with a deep hexastyle
             pronaos
           supports: [known]
+        - source: grawehr-2022
+          locator: p. 168
+          quote: >-
+            marble was used only in the pronaos for bases, shafts and capitals
+          supports: [known]
+        - source: soprintendenza-apollo
+          locator: p. 1
+          quote: >-
+            I rocchi della colonna angolare nord‑orientale della cella, in travertino con
+            rivestimento in stucco
+          supports: [known]
+        - source: zink-2012
+          locator: p. 402, n. 35
+          quote: >-
+            the two temples show identical lower column diameters and capital heights
+          supports: [known]
     - part: capitals
+      known: >-
+        Corinthian, their leaves cut in marble in the porch and in travertine along the
+        walls.
       guessed: >-
-        Drawn Corinthian, and how many were up.
+        How many were up in each year.
       from: 34 BCE
+      sources:
+        - source: grawehr-2022
+          locator: p. 168
+          quote: >-
+            Travertine was only used in structurally important positions and to produce the
+            Corinthian order engaged to the cella wall. Fluting and the acanthus leaves were
+            carved in full detail in travertine.
+          supports: [known]
     - part: walls
+      known: >-
+        Tufa, plastered at the end like the half-columns.
       guessed: >-
-        How far they had risen.
+        How far they had risen, and that the plaster was begun by 27.
       from: 34 BCE
+      sources:
+        - source: grawehr-2022
+          locator: p. 168
+          quote: >-
+            Tuff was employed for the podium’s outer face and the cella walls.
+          supports: [known]
+        - source: grawehr-2022
+          locator: p. 168
+          quote: >-
+            a homogenous plaster coating of the non-marble sections gave the temple a
+            uniform appearance
+          supports: [known]
     - part: roof
       guessed: >-
-        Whether it was on yet.
+        Its timbers in 28 and part of its tiles in 27, and the sculpture of its gable
+        already in place.
       from: 34 BCE
   sources:
     - { source: platner-ashby, locator: 'Aedes Apollinis in Campo Martio, pp. 15–16' }
@@ -5733,8 +5796,9 @@
   note: >-
     Rome’s first temple of Apollo, vowed in 433 BCE after a plague and dedicated two
     years later. It stood just outside the sacred boundary of the city, and the senate
-    often met here. C. Sosius rebuilt it in marble, probably after his triumph of 34,
-    so the map shows the old temple until 35 and the new one rising from 34. It was
+    often met here. C. Sosius rebuilt it, probably after his triumph of 34,
+    so the map shows the old temple until 35 and the new one rising from 34. Only the porch
+    was marble; the rest was tufa and travertine, plastered to look like it. It was
     finished after our period. The sculpture of its gable was Greek work already
     centuries old, and pieces of it survive in the Centrale Montemartini.
   reasoning: >-
@@ -5742,12 +5806,17 @@
     after a plague and dedicated in 431, just outside the Porta Carmentalis and
     north of where the Theatre of Marcellus was later built. The senate often met
     here, outside the sacred boundary. C. Sosius (consul 32 BCE) rebuilt it from
-    the ground, probably after his triumph of 34 BCE, in marble: a podium of 40 by
+    the ground, probably after his triumph of 34 BCE: a podium of 40 by
     21.3 m and 5.5 m high, six Corinthian columns across a deep porch and half-
     columns down the cella, reached by stairs at the sides; it was finished under
     Augustus, after the window (Digital Augustan Rome). So until 35 BCE the model
     shows the Republican temple, of four columns, on a podium 21.45 m wide, 25.05 m
-    long and 7.10 m high (Vitti 2010), and from 34 the new one rising. It faced south.
+    long and 7.10 m high (Vitti 2010), and from 34 the new one rising, a state for each year. What it was built of and how
+    its footings were laid is known (Grawehr 2022; Zink 2012); how far it had got in any
+    year is not. The years given to each part are a guess, by a finish about 25 BCE
+    (Grawehr's "c. 25 B.C."). Sosius was on Antony's side at Actium in 31 and was
+    pardoned; whether his works stopped meanwhile is not recorded, and they are not drawn
+    stopping. It faced south.
     The marbles of its gable, Greek work of the 5th century BCE brought to Rome, survive
     in pieces in the Centrale Montemartini: Greeks and Amazons fighting before Minerva.
     They are drawn in the order Eugenio La Rocca gave them; German Hafner doubted it (Di

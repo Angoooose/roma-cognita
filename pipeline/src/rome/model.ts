@@ -215,7 +215,7 @@ const STONE_OF: Record<
     {
       from: -33,
       stone: 'marble',
-      why: "Sosius's rebuilding from about 34 BCE: a superstructure of Luna marble, coloured marbles within (DAR, Apollo Medicus Sosianus)",
+      why: "Sosius's rebuilding from about 34 BCE: its porch of Luna marble, the rest plastered to match (DAR, Apollo Medicus Sosianus; Grawehr 2022, p. 168)",
     },
   ],
   'aedes-herculis-olivarii': [

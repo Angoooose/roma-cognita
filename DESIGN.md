@@ -1492,6 +1492,13 @@ What is known and what is generated are kept apart in the data too:
     design's `pit`), shallower than the real one's 7.5 m, as the ground is one for every
     year, so only the top 2 m of the concrete show. How far Caesar got, and that nobody worked on it afterwards, are
     guesses, and its record says so.
+  - **Sosius's temple of Apollo is only ever going up** (`sosianus.ts`), a state for each
+    year from 34 to 27 BCE, so what the finished temple hid can be seen: the old temple's
+    core shut inside the new podium (Soprintendenza Speciale di Roma, project 34), a pier
+    of squared stone under each column with concrete between (Zink 2012, n. 1, after
+    Colini), and tufa walls and travertine half-columns under the plaster that made them
+    match the marble porch (Grawehr 2022, p. 168). How far each year had got, the cranes,
+    the scaffold and the yards are guesses, and its record says so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.

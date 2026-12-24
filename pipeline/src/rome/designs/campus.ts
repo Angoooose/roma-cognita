@@ -207,22 +207,16 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     stairs: 'front',
     phases: [
       {
+        // Sosius's temple, going up in all the years after: drawn year by year (sosianus.ts).
         from: -33,
+        model: 'sosianus',
         extent: [21.3, 40],
-        plan: 'pseudoperipteral',
-        front: 6,
-        porch: 3,
-        order: 'corinthian',
-        column: 14,
         podium: 5.5,
-        stairs: 'lateral',
+        column: 14,
         platform: 3,
-        // The theatre's foundations are laid 3 m before its front.
-        works: { yard: false },
-        sculpture: 'amazons',
       },
     ],
-    why: 'Sosius\'s temple: a podium of 40 by 21.32 m and about 5.5 m high, columns of about 14 m, six across a deep porch and half-columns down the cella, pycnostyle Corinthian in Luna marble, reached by "two small flights of stairs, one on each side of the podium" since the Theatre of Marcellus left no room for a flight in front; facing south (DAR, Apollo Medicus Sosianus; Viscogliosi 1996). The Republican temple, on the same axis with a frontal flight, stood on a podium "largo 21,45 m (72 piedi) e lungo 25,05 m (85 piedi)" and "alto 7,10 m (24 piedi)", of cappellaccio faced in Monteverde tufa (Vitti, MEFRA 122, 2010, §8, read at second hand), tetrastyle and diastyle (Vitruvius 3.3.4; Viscogliosi 1996, in DAR); its columns, three diameters apart across that width, about 10.5 m (Tuscan proportions, an inference). In Sosius\'s gable the Greek marbles of the battle with the Amazons (Centrale Montemartini), in La Rocca\'s order, which Hafner disputed (Di Mauro 2002); the poses are simplified, and the wall behind them is darkened so that they can be made out.',
+    why: 'Sosius\'s temple: a podium of 40 by 21.32 m and about 5.5 m high, columns of about 14 m, six across a deep porch and half-columns down the cella, pycnostyle Corinthian, of marble in the porch and of travertine along the cella, reached by "two small flights of stairs, one on each side of the podium" since the Theatre of Marcellus left no room for a flight in front; facing south (DAR, Apollo Medicus Sosianus; Viscogliosi 1996). The Republican temple, on the same axis with a frontal flight, stood on a podium "largo 21,45 m (72 piedi) e lungo 25,05 m (85 piedi)" and "alto 7,10 m (24 piedi)", of cappellaccio faced in Monteverde tufa (Vitti, MEFRA 122, 2010, §8, read at second hand), tetrastyle and diastyle (Vitruvius 3.3.4; Viscogliosi 1996, in DAR); its columns, three diameters apart across that width, about 10.5 m (Tuscan proportions, an inference). In Sosius\'s gable the Greek marbles of the battle with the Amazons (Centrale Montemartini), in La Rocca\'s order, which Hafner disputed (Di Mauro 2002); the poses are simplified, and the wall behind them is darkened so that they can be made out. It is drawn only as it goes up (engine sosianus.ts): its columns 1.52 m thick, as the Palatine temple’s (Zink 2012, pp. 393, 402), seven down each side behind the porch’s, at its own spacing, a guess, and what stood in each year guessed too.',
   },
   'aedes-bellonae': {
     model: 'unknownTemple',

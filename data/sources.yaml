@@ -1899,6 +1899,44 @@
   url: https://publications.dainst.org/journals/efb/article/download/2253/6691
   note: The late Republican Temple A, a cella with half-columns inside a ring of columns, planned.
 
+- id: zink-2012
+  kind: modern
+  citation: >-
+    S. Zink, "Old and new archaeological evidence for the plan of the Palatine temple of
+    Apollo", Journal of Roman Archaeology 25 (2012), pp. 388–402
+  url: https://doi.org/10.3929/ethz-b-000422855
+  usedBy: packages/engine/src/rome/sosianus.ts
+  note: >-
+    Read in ETH Zurich's open copy. Its n. 1 reports the footings of Sosius's temple of
+    Apollo from A. M. Colini, "Il Tempio di Apollo", Bullettino Comunale 68 (1941), p. 13,
+    figs. 3–4, not read; it compares the two temples' columns.
+
+- id: grawehr-2022
+  kind: modern
+  citation: >-
+    M. Grawehr, "Travertine in Rome: Its Style and Meaning", in A. Haug, A. Hielscher and
+    M. T. Lauritsen (eds.), Materiality in Roman Art and Architecture (Berlin, De Gruyter
+    2022)
+  url: https://library.oapen.org/bitstream/20.500.12657/52254/1/9783110764734.pdf
+  usedBy: packages/engine/src/rome/sosianus.ts
+  note: >-
+    Open access. P. 168 says which stone went where in Sosius's temple of Apollo, after A.
+    Viscogliosi, Il tempio di Apollo in circo (1996), p. 43, and A. Coletta (2011), neither
+    read. The same volume's p. 99, fig. 1, reproduces a section of the temple's inside.
+
+- id: soprintendenza-apollo
+  kind: modern
+  citation: >-
+    Soprintendenza Speciale Archeologia Belle Arti e Paesaggio di Roma, "Tempio di Apollo
+    Sosiano: ricostruzione in anastilosi e sistemazione area dell'archeologica con recupero
+    dei percorsi pedonali di accesso", project 34 (2026)
+  url: https://soprintendenzaspecialeroma.it/wp-content/uploads/2026/03/ID-34-Tempio-di-Apollo-Sosiano_ricostruzione-in-anastilosi-e-sistemazione-area-dellarcheologica-con-recupero-dei-percorsi-pedonali-di-accesso.pdf
+  usedBy: packages/engine/src/rome/sosianus.ts
+  note: >-
+    The office that looks after the remains, on what of them survives: the rubble bed of
+    the cella's floor, the earlier temples' remains inside the podium, and the drums of the
+    cella's north-east corner column, of travertine under stucco.
+
 - id: zink-2021
   kind: modern
   citation: >-

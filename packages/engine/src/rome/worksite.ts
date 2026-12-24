@@ -1,6 +1,6 @@
 /**
  * What a great building site is made of, for the buildings whose works are drawn year by
- * year from their own evidence (mausoleum.ts, tabularium.ts, marcellus.ts): surfaces of concrete, earth
+ * year from their own evidence (mausoleum.ts, tabularium.ts, marcellus.ts, sosianus.ts): surfaces of concrete, earth
  * and stone (`RAW`), shuttering, and the stuffs heaped and stacked about it. Sand, lime and
  * stone lie sorted in heaps as on the site at Pompeii left half done in 79 CE (Vaserman et
  * al., Nature Communications 16, 2025).

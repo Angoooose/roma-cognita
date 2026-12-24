@@ -533,9 +533,16 @@ export type Crane = NonNullable<SitePlan['crane']>
  * foot, leaning in over the wall; ropes from the head to stakes behind it; the
  * hoisting tackle hanging from the head with a block in its grips; at its foot the
  * great wheel, trodden by men, on the axle the rope winds on. It stands on `z0`, and its
- * block hangs `hang` under its head.
+ * block hangs `hang` under its head. Its stays run back from its foot to `stay` of its height.
  */
-export function hoist(F: Frame, c: Crane, stone: THREE.Color, z0 = 0, hang = 3.4) {
+export function hoist(
+  F: Frame,
+  c: Crane,
+  stone: THREE.Color,
+  z0 = 0,
+  hang = 3.4,
+  stay = 0.55,
+) {
   const head = c.head
   const hc = head[2] - z0
   const [su, sv] = c.spread
@@ -578,7 +585,7 @@ export function hoist(F: Frame, c: Crane, stone: THREE.Color, z0 = 0, hang = 3.4
   for (let k = 0; k < 10; k++)
     beam(F, rim(k + 0.5, -0.65), rim(k + 0.5, 0.65), 0.1, SITE.timber)
   // Ropes: two stays back to stakes, the fall to the tackle, the drive to the axle.
-  const out = [c.foot[0] + ou * hc * 0.55, c.foot[1] + ov * hc * 0.55]
+  const out = [c.foot[0] + ou * hc * stay, c.foot[1] + ov * hc * stay]
   for (const d of [-hc * 0.3, hc * 0.3]) {
     const [u, v] = [out[0] + su * d, out[1] + sv * d]
     beam(F, head, [u, v, z0 + 0.6], 0.06, SITE.rope)

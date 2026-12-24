@@ -219,6 +219,7 @@ export interface OtherDesign {
     | 'porticus'
     | 'theatre'
     | 'theatre-footing'
+    | 'sosianus'
     | 'circus'
     | 'mausoleum'
     | 'bridge'

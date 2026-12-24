@@ -1812,7 +1812,7 @@ export function grove(F: Frame, [gw, gl]: [number, number], w: number, back: num
 }
 
 /** A temple's sculpture (`Temple.sculpture`), its front gable from `z` to `apex`, `eu` half across. */
-function pediment(
+export function pediment(
   F: Frame,
   kind: Sculpture,
   at: {
