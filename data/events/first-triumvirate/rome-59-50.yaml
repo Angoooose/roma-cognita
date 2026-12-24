@@ -1,0 +1,1342 @@
+# Rome and Italy under the pact of Pompey, Crassus and Caesar, 58-50 BCE.
+
+- id: clodius-grain-and-associations-laws
+  kind: law
+  names:
+    - { text: "Clodius' laws on grain, clubs and censors", lang: en, preferred: true }
+  summary: >-
+    The tribune Clodius gave the needy free grain, revived banned associations called collegia, and curbed the censors' power to expel or censure.
+  from: 58 BCE
+  parties:
+    - people: [p-clodius]
+      polity: rome
+      role: proposer
+      sources:
+        - source: cassius-dio
+          locator: '38.13.1'
+          quote: >-
+            So he straightway went to distributing free corn … he had introduced his motion that it should be doled out to the needy
+          supports: [people, role]
+        - source: velleius
+          locator: '2.45.1'
+          quote: >-
+            as tribune, proposed a law
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '38.13.1'
+      quote: >-
+        when Gabinius and Piso had now become consuls, he had introduced his motion
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 58 B.C., p. 196
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        58 B.C. A.U.C. 696 Consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '38.13.2'
+      quote: >-
+        he revived the associations called collegia in the native language, which had existed of old but had been abolished for some time. He also forbade the censors to remove anybody from any order or to censure any one, except as he should be tried and convicted before them both.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dio (38.13) gives these together. Plutarch (Cicero 30.1) says only that Clodius won the
+    people by benevolent laws and brought many of the poorer class into organised activity.
+
+- id: exile-of-cicero
+  kind: law
+  names:
+    - { text: 'Exile of Cicero', lang: en, preferred: true }
+  summary: >-
+    A law of the tribune Clodius against putting citizens to death without trial drove Cicero into exile, and his house was destroyed.
+  from: 58 BCE
+  after: [clodius-grain-and-associations-laws]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [p-clodius]
+      polity: rome
+      role: proposer
+      sources:
+        - source: livy-per
+          locator: '103'
+          quote: >-
+            Marcus Cicero was exiled by a law of the tribune of the plebs Publius Clodius
+          supports: [people, role, polity]
+    - people: [cicero]
+      polity: rome
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '103'
+          quote: >-
+            Marcus Cicero was exiled by a law of the tribune of the plebs Publius Clodius , because he had ordered the executions of Roman citizens without trial.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.45.2'
+          quote: >-
+            earned by his great services the gratitude of his country, gained exile as his reward for saving the state
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '38.13.1'
+      quote: >-
+        when Gabinius and Piso had now become consuls
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 58 B.C., p. 196
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        58 B.C. A.U.C. 696 Consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '38.17.5'
+      quote: >-
+        before leaving he ascended the Capitol
+      supports: [where]
+    - source: cassius-dio
+      locator: '38.17.6'
+      quote: >-
+        On his departure the law took effect … His property was confiscated, his house was razed to the ground
+      supports: []
+    - source: velleius
+      locator: '2.45.1'
+      quote: >-
+        proposed a law that whoever put to death a Roman citizen without trial should be condemned to exile. Although Cicero was not expressly named in the wording of the bill, it was aimed at him alone.
+      supports: []
+    - source: cicero-att
+      locator: '3.4'
+      quote: >-
+        A copy of the bill for my ruin was brought to me … I might legally remain anywhere beyond 400 miles.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero had put Catiline's associates to death in 63. He left before the bill against him
+    was carried (Att. 3.4; Dio 38.17). Appian (BC 2.15) calls the exile voluntary. Velleius
+    (2.45.2) says Caesar and Pompey were suspected of a share in it, and Dio (38.30) makes
+    Pompey chiefly responsible.
+
+- id: recall-of-cicero
+  kind: law
+  names:
+    - { text: 'Recall of Cicero from exile', lang: en, preferred: true }
+  summary: >-
+    The people voted Cicero home from exile on a law of the consul Lentulus Spinther, backed by Pompey and the tribune Milo.
+  from: { year: 57 BCE, month: 8, day: 4, calendar: roman-republican }
+  after: [exile-of-cicero]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [p-lentulus-spinther]
+      polity: rome
+      role: proposer
+      sources:
+        - source: cicero-pis
+          locator: '35'
+          quote: >-
+            Publius Lentulus the consul passed a law concerning me in the comitia centuriata, acting with the consent of his colleague, Quintus Metellus
+          supports: [people, role]
+        - source: cicero-pis
+          locator: '35'
+          quote: >-
+            Publius Lentulus the consul
+          supports: [polity]
+    - people: [q-metellus-nepos-cos-57]
+      polity: rome
+      role: agent
+      sources:
+        - source: cicero-pis
+          locator: '35'
+          quote: >-
+            acting with the consent of his colleague, Quintus Metellus
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '39.8.2'
+          quote: >-
+            the populace, on the motion of both consuls, passed the measure
+          supports: [polity]
+    - people: [pompey, t-annius-milo]
+      polity: rome
+      role: agent
+      sources:
+        - source: velleius
+          locator: '2.45.3'
+          quote: >-
+            thanks to the interest of Gnaeus Pompeius … and the zealous activity of Annius Milo , tribune of the people
+          supports: [people, role, polity]
+    - people: [cicero]
+      polity: rome
+      role: recipient
+      sources:
+        - source: cicero-att
+          locator: '4.1'
+          quote: >-
+            the very day on which the law about me was carried
+          supports: [role]
+        - source: velleius
+          locator: '2.45.3'
+          quote: >-
+            Cicero was restored to his country
+          supports: [people]
+        - source: velleius
+          locator: '2.45.2'
+          quote: >-
+            earned by his great services the gratitude of his country
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: cicero-att
+      locator: '4.1'
+      url: https://www.thelatinlibrary.com/cicero/att4.shtml
+      quote: >-
+        Pr. Nonas Sextilis Dyrrachio sum profectus ipso illo die quo lex est lata de nobis.
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 57 B.C., p. 199
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        57 B.C. A.U.C. 697 Consuls
+      supports: [from]
+    - source: cicero-att
+      locator: '4.1'
+      url: https://www.thelatinlibrary.com/cicero/att4.shtml
+      quote: >-
+        postridie in senatu qui fuit dies Nonarum Septembr. senatui gratias egimus.
+      supports: []
+    - source: cicero-pis
+      locator: '34'
+      quote: >-
+        the whole of Italy assembled at Rome at one time
+      supports: [where]
+    - source: livy-per
+      locator: '104'
+      quote: >-
+        Marcus Cicero , backed by Pompey , tribune Titus Annius Milo and others, returned from exile
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero says the law was carried on the day he left Dyrrachium, the day before the Nones
+    of August (4 August). He thanked the senate on the Nones of September, the day after he
+    reached Rome, so he entered the city on 4 September (Att. 4.1, Latin). Appian (BC
+    2.16) puts the recall about sixteen months after the banishment.
+
+- id: pompey-given-the-grain-supply
+  kind: law
+  names:
+    - { text: 'Pompey given charge of the grain supply', lang: en, preferred: true }
+  summary: >-
+    With grain dear and crowds gathering in anger, Pompey was given control of the supply throughout the world for five years, on a motion Cicero backed.
+  from: 57 BCE
+  after: [recall-of-cicero]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: recipient
+      sources:
+        - source: cicero-att
+          locator: '4.1'
+          quote: >-
+            complete control over the corn-supply for five years throughout the whole world was given to Pompey
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+    - people: [cicero]
+      polity: rome
+      role: agent
+      sources:
+        - source: cicero-att
+          locator: '4.1'
+          quote: >-
+            a decree of the senate was passed in the sense of my motion, namely, that Pompey should be appealed to to undertake the business
+          supports: [role]
+        - source: cicero-att
+          locator: '4.1'
+          quote: >-
+            when the people at large called upon me by name to support a decree to that effect, I did so
+          supports: [people]
+        - source: velleius
+          locator: '2.45.2'
+          quote: >-
+            earned by his great services the gratitude of his country
+          supports: [polity]
+    - people: [p-lentulus-spinther, q-metellus-nepos-cos-57]
+      polity: rome
+      role: proposer
+      sources:
+        - source: cicero-att
+          locator: '4.1'
+          quote: >-
+            The consuls drew up a law
+          supports: [role]
+        - source: cicero-pis
+          locator: '35'
+          quote: >-
+            Publius Lentulus the consul passed a law concerning me in the comitia centuriata, acting with the consent of his colleague, Quintus Metellus
+          supports: [people, polity]
+  prominence: 3
+  sources:
+    - source: cicero-att
+      locator: '4.1'
+      quote: >-
+        On the 4th of August I started from Dyrrachium , the very day on which the law about me was carried … Pompey being called upon to undertake the management of its supply
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 57 B.C., p. 199
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        57 B.C. A.U.C. 697 Consuls
+      supports: [from]
+    - source: cicero-att
+      locator: '4.1'
+      quote: >-
+        there having been a very heavy rise in the price of corn, and great crowds having flocked first to the theatre and then to the senate-house
+      supports: []
+    - source: cicero-att
+      locator: '4.1'
+      quote: >-
+        meetings of the senate being held on those days to discuss the corn question
+      supports: [where]
+    - source: cassius-dio
+      locator: '39.9.3'
+      quote: >-
+        Cicero now persuaded them to elect Pompey as commissioner of the grain supply
+      supports: []
+    - source: livy-per
+      locator: '104'
+      quote: >-
+        The food supply was assigned to Gnaeus Pompey for a period of five years.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero, writing just after, gives the senate's decree and the consuls' draft of the law.
+    A rival draft by Messius would have added money, a fleet, an army and power over
+    governors. Plutarch (Pompey 50) has Pompey sail to Sicily, Sardinia and Africa for
+    grain.
+
+- id: conference-of-luca
+  kind: treaty
+  names:
+    - { text: 'Conference of Luca', lang: en, preferred: true }
+  summary: >-
+    Pompey and Crassus met Caesar at Luca and renewed their pact: the two would be consuls again and Caesar's command would be extended.
+  from: 56 BCE
+  where:
+    place: luca
+    confidence: certain
+  parties:
+    - people: [caesar, pompey, crassus]
+      polity: rome
+      role: signatory
+      sources:
+        - source: appian
+          locator: 'BC 2.17'
+          quote: >-
+            Pompey and Crassus , his partners in the triumvirate, came also. In their conference it was decided that Pompey and Crassus should be elected consuls again and that Caesar 's governorship over his provinces should be extended for five years more.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+        - source: velleius
+          locator: '2.46.1'
+          quote: >-
+            Gnaeus Pompeius and Marcus Crassus , who had once been consuls together
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cicero-fam
+      locator: '1.9.9'
+      quote: >-
+        in the consulship of Marcellinus and Philippus
+      supports: [from]
+    - source: cicero-fam
+      locator: '1.9.9'
+      quote: >-
+        Pompey , without showing the least sign of being offended with me, started for Sardinia and Africa, and in the course of that journey visited Caesar at Luca
+      supports: [from, where]
+    - source: plutarch
+      locator: 'Crassus 14.5'
+      quote: >-
+        when Caesar came down to the city of Luca from Gaul, many Romans came thither to meet him, and among them Pompey and Crassus
+      supports: [where]
+    - source: cicero-fam
+      locator: '1.9.9'
+      quote: >-
+        he had already seen Crassus at Ravenna also
+      supports: []
+    - source: suetonius-iul
+      locator: '24'
+      quote: >-
+        Caesar compelled Pompeius and Crassus to come to Luca
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero (Fam. 1.9.9), the nearest witness, has Caesar see Crassus at Ravenna and then
+    Pompey at Luca, on Pompey's way to Sardinia. Suetonius (Iul. 24), Plutarch (Crassus
+    14.5) and Appian (BC 2.17) have all three at Luca.
+
+- id: second-consulship-of-pompey-and-crassus
+  kind: decree
+  names:
+    - { text: 'Second consulship of Pompey and Crassus', lang: en, preferred: true }
+  summary: >-
+    After an interregnum and violence against their rival Domitius Ahenobarbus, Pompey and Crassus became consuls a second time.
+  from: 55 BCE
+  after: [conference-of-luca]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [pompey, crassus]
+      polity: rome
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '39.31'
+          quote: >-
+            Later Crassus and Pompey were appointed consuls after an interregnum
+          supports: [people, role]
+        - source: velleius
+          locator: '2.46.1'
+          quote: >-
+            Gnaeus Pompeius and Marcus Crassus , who had once been consuls together
+          supports: [polity]
+    - people: [l-domitius-ahenobarbus]
+      polity: rome
+      role: victim
+      outcome: lost
+      sources:
+        - source: appian
+          locator: 'BC 2.17'
+          quote: >-
+            somebody assaulted the torchbearer of Domitius with a sword. There was a scattering straightway, and Domitius escaped with difficulty to his own house.
+          supports: [role]
+        - source: appian
+          locator: 'BC 2.17'
+          quote: >-
+            Domitius Ahenobarbus offered himself as a candidate for the consulship against Pompey
+          supports: [people]
+        - source: cassius-dio
+          locator: '39.31'
+          quote: >-
+            Lucius Domitius , who canvassed for the office up to the very last day of the year
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 55 B.C., p. 214
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        55 B.C. A.U.C. 699 Consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '39.31'
+      quote: >-
+        Later Crassus and Pompey were appointed consuls after an interregnum
+      supports: [from]
+    - source: appian
+      locator: 'BC 2.17'
+      quote: >-
+        both went down to the Campus Martius before daylight to attend the comitia
+      supports: [where]
+    - source: velleius
+      locator: '2.46.1'
+      quote: >-
+        entered upon their second consulship, which office they not only won by unfair means, but also administered without popular approval.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The election fell early in 55, after an interregnum. Appian's fighting is at the Campus
+    Martius; Plutarch (Pompey 52) has Cato wounded defending Domitius, and Dio (39.31) says
+    Publius Crassus brought soldiers of Caesar's to Rome to see them elected.
+
+- id: lex-trebonia
+  kind: law
+  names:
+    - { text: 'Trebonian law giving Syria and Spain', lang: en, preferred: true }
+  summary: >-
+    A law of the tribune Trebonius gave five-year commands to the consuls: Syria to Crassus and the two Spains to Pompey, with power to make war and peace.
+  from: 55 BCE
+  after: [second-consulship-of-pompey-and-crassus]
+  parties:
+    - people: [c-trebonius]
+      polity: rome
+      role: proposer
+      sources:
+        - source: cassius-dio
+          locator: '39.33.2'
+          quote: >-
+            Gaius Trebonius , however, a tribune, presented a measure
+          supports: [people, role]
+        - source: livy-per
+          locator: '105'
+          quote: >-
+            tribune Gaius Trebonius , who had proposed the law
+          supports: [polity]
+    - people: [pompey, crassus]
+      polity: rome
+      role: recipient
+      sources:
+        - source: livy-per
+          locator: '105'
+          quote: >-
+            provinces were allotted to the consuls for five years ( Hispania to Pompey , Syria and the Parthian war to Crassus )
+          supports: [people, role]
+        - source: velleius
+          locator: '2.46.1'
+          quote: >-
+            Gnaeus Pompeius and Marcus Crassus , who had once been consuls together
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 55 B.C., p. 217
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        55 B.C. A.U.C. 699 Consuls
+      supports: [from]
+    - source: velleius
+      locator: '2.46.1'
+      quote: >-
+        now entered upon their second consulship
+      supports: [from]
+    - source: cassius-dio
+      locator: '39.33.2'
+      quote: >-
+        to the one Syria and the neighbouring lands should be given as a province for five years, and to the other the two Spains … they should employ as many soldiers as they wished
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dio (39.34-36) tells of the opposition of Cato and Favonius and of violence at the vote;
+    Livy's summary (105) has Trebonius put Cato in irons.
+
+- id: lex-pompeia-licinia
+  kind: law
+  names:
+    - { text: "Extension of Caesar's command", lang: en, preferred: true }
+  summary: >-
+    A law of the consuls Pompey and Crassus extended Caesar's command in Gaul.
+  from: 55 BCE
+  after: [lex-trebonia]
+  parties:
+    - people: [pompey, crassus]
+      polity: rome
+      role: proposer
+      sources:
+        - source: caesar-bg
+          locator: '8.53'
+          quote: >-
+            in violation of a law of Pompeius and Crassus
+          supports: [people]
+        - source: cassius-dio
+          locator: '39.33.3'
+          quote: >-
+            won over their opponents on the condition of extending Caesar 's command also for three years more
+          supports: [role]
+        - source: velleius
+          locator: '2.46.1'
+          quote: >-
+            Gnaeus Pompeius and Marcus Crassus , who had once been consuls together
+          supports: [polity]
+    - people: [caesar]
+      polity: rome
+      role: recipient
+      sources:
+        - source: velleius
+          locator: '2.46.2'
+          quote: >-
+            Caesar 's tenure of office in his provinces was continued for another five years
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 55 B.C., p. 215
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        55 B.C. A.U.C. 699 Consuls
+      supports: [from]
+    - source: velleius
+      locator: '2.46.1'
+      quote: >-
+        now entered upon their second consulship
+      supports: [from]
+    - source: cassius-dio
+      locator: '39.33.3'
+      quote: >-
+        extending Caesar 's command also for three years more — to state the actual fact
+      supports: []
+    - source: appian
+      locator: 'BC 2.18'
+      quote: >-
+        Caesar 's governorship was extended for five years according to the agreement
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Velleius (2.46.2), Appian (BC 2.18), Suetonius (Iul. 24) and Plutarch (Caesar 21.6) give
+    five more years; Dio (39.33.3) says the truth was three. Velleius has Pompey propose
+    it; Hirtius (BG 8.53) calls it the law of Pompey and Crassus.
+
+- id: death-of-julia
+  kind: death
+  names:
+    - { text: 'Death of Julia', lang: en, preferred: true }
+  summary: >-
+    Julia, Caesar's daughter and Pompey's wife, died in childbirth, and with her went the marriage tie between the two men.
+  from: 54 BCE
+  parties:
+    - people: [julia-caesaris]
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '106'
+          quote: >-
+            Julia , Caesar 's daughter and Pompey 's wife [text], died
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '40.1.1'
+      quote: >-
+        In Gaul during the year of these same consuls, Lucius Domitius and Appius Claudius
+      supports: [from]
+    - source: cassius-dio
+      locator: '40.1.2'
+      quote: >-
+        he crossed over again to Britain
+      supports: [from]
+    - source: plutarch
+      locator: 'Caesar 23.5'
+      quote: >-
+        In Gaul he found letters which were about to be sent across to him. They were from his friends in Rome , and advised him of his daughter's death; she died in child-birth at Pompey 's house.
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 54 B.C., p. 221
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        54 B.C. A. U.C. 700 Consuls
+      supports: [from]
+    - source: plutarch
+      locator: 'Caesar 23.6'
+      quote: >-
+        the relationship which alone kept the distempered state in harmony and concord was now dissolved. For the babe also died presently
+      supports: []
+    - source: cassius-dio
+      locator: '39.64'
+      quote: >-
+        the wife of Pompey died, after giving birth to a baby girl
+      supports: []
+    - source: velleius
+      locator: '2.47.2'
+      quote: >-
+        Pompey 's little son by Julia also died a short time afterwards
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    She was buried in the Campus Martius at the people's wish (Livy, Per. 106; Plutarch,
+    Pompey 53). The writers differ on the child: a girl who lived a few days in Plutarch
+    (Pompey 53.4), a girl in Dio (39.64), a son in Velleius (2.47.2). The year rests on
+    Plutarch (Caesar 23.5), who has Caesar learn of it on his return from the second
+    crossing to Britain.
+
+- id: killing-of-clodius
+  kind: death
+  names:
+    - { text: 'Killing of Clodius on the Appian Way', lang: en, preferred: true }
+  summary: >-
+    Milo's men killed Clodius near Bovillae. His supporters burned his body in the senate house, which caught fire.
+  from: { year: 52 BCE, month: 1, day: 18, calendar: roman-republican }
+  where:
+    place: bovillae
+    confidence: certain
+  parties:
+    - people: [t-annius-milo]
+      polity: rome
+      role: agent
+      sources:
+        - source: livy-per
+          locator: '107'
+          quote: >-
+            Publius Clodius was killed on the Via Appia , near Bovillae , by Titus Annius Milo
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '40.48.2'
+          quote: >-
+            Milo , for instance, who was seeking the consulship
+          supports: [polity]
+    - people: [p-clodius]
+      polity: rome
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '107'
+          quote: >-
+            Publius Clodius was killed on the Via Appia
+          supports: [people, role]
+        - source: velleius
+          locator: '2.45.1'
+          quote: >-
+            Publius Clodius , a man of noble birth
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: asconius
+      locator: '31'
+      url: https://www.attalus.org/latin/asconius2.html
+      quote: >-
+        a. d. XIII Kal. Febr. - Acta etenim magis sequenda
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 52 B.C., p. 234
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        52 B.C. A.U.C. 702 Consuls
+      supports: [from]
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        Publius Clodius was killed on the Via Appia , near Bovillae , by Titus Annius Milo
+      supports: [where]
+    - source: asconius
+      locator: '32'
+      url: https://www.attalus.org/latin/asconius2.html
+      quote: >-
+        Milo ut cognovit vulneratum Clodium
+      supports: []
+    - source: asconius
+      locator: '33'
+      url: https://www.attalus.org/latin/asconius2.html
+      quote: >-
+        Populus duce Sex.Clodio scriba corpus P. Clodi in curiam intulit cremavitque subselliis et tribunalibus et mensis et codicibus librariorum; quo igne et ipsa quoque curia flagravit
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Asconius dates it by the official record to the thirteenth day before the Kalends of
+    February (18 January); Fenestella gave the day before. He has the fight begin between
+    the two trains, and Milo then order the wounded Clodius dragged from an inn and killed,
+    Marcus Saufeius leading the slaves. Appian (BC 2.21) has one of Milo's servants strike
+    first, and Dio (40.48) Milo himself wound and then kill him. The tribunes Munatius
+    Plancus and Pompeius Rufus roused the crowd, and Sextus Clodius led it to the senate
+    house.
+
+- id: pompey-made-sole-consul
+  kind: decree
+  names:
+    - { text: 'Pompey made consul without a colleague', lang: en, preferred: true }
+  summary: >-
+    With Rome in disorder after Clodius' death and no consuls elected, the senate had Pompey made consul for the third time, alone.
+  from: 52 BCE
+  after: [killing-of-clodius]
+  where:
+    place: roma
+    confidence: probable
+    note: >-
+      Dio has the senate meet near Pompey's theatre, outside the city boundary.
+  parties:
+    - people: [pompey]
+      polity: rome
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '40.50.4'
+          quote: >-
+            forestalled the enthusiasm of the populace by giving the consulship to Pompey , so as to prevent his being named dictator, and to him alone
+          supports: [people, role]
+        - source: velleius
+          locator: '2.47.3'
+          quote: >-
+            Pompey was made consul for the third time, now without a colleague
+          supports: [polity]
+    - people: [m-bibulus]
+      polity: rome
+      role: agent
+      sources:
+        - source: asconius
+          locator: '36'
+          url: https://www.attalus.org/latin/asconius2.html
+          quote: >-
+            facto in M. Bibuli sententiam S.C.
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '40.50.4'
+          quote: >-
+            the rest of the senate and Bibulus , who was first to be asked and to declare his opinion
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 52 B.C., p. 234
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        52 B.C. A.U.C. 702 Consuls
+      supports: [from]
+    - source: asconius
+      locator: '36'
+      url: https://www.attalus.org/latin/asconius2.html
+      quote: >-
+        Pompeius ab interrege Servio Sulpicio V Kal. Mart. mense intercalario consul creatus est
+      supports: [from]
+    - source: cassius-dio
+      locator: '40.50.2'
+      quote: >-
+        Upon his arrival not long afterward they assembled under guard near his theatre outside the pomerium
+      supports: [where]
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        elected consul for the third time, without colleague. This had never happened before.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Asconius dates the appointment, by the interrex Servius Sulpicius, to the fifth day
+    before the Kalends of March in the intercalary month. Appian (BC 2.23) says it was at
+    Cato's suggestion; Asconius and Dio name Bibulus' motion. Pompey later took Metellus
+    Scipio as colleague (Plutarch, Pompey 55).
+
+- id: law-allowing-caesar-to-stand-in-absence
+  kind: law
+  names:
+    - { text: 'Law letting Caesar stand for consul in absence', lang: en, preferred: true }
+  summary: >-
+    A law brought by the tribunes, with Pompey's consent, let Caesar stand for a second consulship without coming to Rome.
+  from: 52 BCE
+  after: [pompey-made-sole-consul]
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: recipient
+      sources:
+        - source: suetonius-iul
+          locator: '26'
+          quote: >-
+            Caesar urged them rather to propose to the people that he be permitted to stand for a second consulship without coming to Rome
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '40.51.2'
+          quote: >-
+            he arranged through the tribunes that Caesar should be permitted even in his absence to be a candidate for the office
+          supports: [people, role]
+        - source: velleius
+          locator: '2.47.3'
+          quote: >-
+            Pompey was made consul for the third time
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 52 B.C., p. 234
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        52 B.C. A.U.C. 702 Consuls
+      supports: [from]
+    - source: appian
+      locator: 'BC 2.25'
+      quote: >-
+        He also induced the tribunes to bring in a law to enable himself to stand for the consulship a second time while absent, and this was enacted while Pompey was still consul and without opposition from him.
+      supports: [from]
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        A law was introduced that Caesar could be candidate for the consulship while he was absent; this was not to Marcus [Porcius] Cato 's liking, and he spoke against it.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dio (40.56) says Pompey then revived the rule that candidates appear in person, took
+    Spain for five years more, and granted Caesar the exception; Suetonius (Iul. 28) says
+    the exception was added after the law was already in the treasury. Caesar's wish and
+    Pompey's part are told differently: Suetonius and Appian have Caesar prompt the
+    tribunes, Dio has Pompey arrange it.
+
+- id: trial-of-milo
+  kind: decree
+  names:
+    - { text: 'Trial and exile of Milo', lang: en, preferred: true }
+  summary: >-
+    Tried for killing Clodius in a court ringed by Pompey's soldiers, Milo was condemned despite Cicero's defence and went into exile at Massilia.
+  from: { year: 52 BCE, month: 4, day: 7, calendar: roman-republican }
+  after: [pompey-made-sole-consul]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [t-annius-milo]
+      polity: rome
+      role: recipient
+      outcome: lost
+      sources:
+        - source: asconius
+          locator: '54'
+          url: https://www.attalus.org/latin/asconius2.html
+          quote: >-
+            Milo in exilium Massiliam intra paucissimos dies profectus est.
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: '40.48.2'
+          quote: >-
+            Milo , for instance, who was seeking the consulship
+          supports: [polity]
+    - people: [cicero]
+      polity: rome
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '40.54.1'
+          quote: >-
+            Milo for the murder of Clodius , though he had Cicero to defend him
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: '2.45.2'
+          quote: >-
+            earned by his great services the gratitude of his country
+          supports: [polity]
+    - people: [pompey]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '40.53.3'
+          quote: >-
+            For Pompey kept the rest of the city well under guard and entered the court himself with armed soldiers.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.47.3'
+          quote: >-
+            Pompey was made consul for the third time
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: asconius
+      locator: '40'
+      url: https://www.attalus.org/latin/asconius2.html
+      quote: >-
+        Postero die, qui fuit iudicii summus a. d. VII [41] Idus Aprilis
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 52 B.C., p. 234
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        52 B.C. A.U.C. 702 Consuls
+      supports: [from]
+    - source: asconius
+      locator: '41'
+      url: https://www.attalus.org/latin/asconius2.html
+      quote: >-
+        praesidia in foro et circa omnis fori aditus Pompeius disposuit
+      supports: [where]
+    - source: asconius
+      locator: '53'
+      url: https://www.attalus.org/latin/asconius2.html
+      quote: >-
+        Senatores condemnaverunt XII, absolverunt VI; equites condemnaverunt XIII, absolverunt IIII; tribuni aerarii condemnaverunt XIII, absolverunt III.
+      supports: []
+    - source: livy-per
+      locator: '107'
+      quote: >-
+        Milo was condemned by the court and sent into exile.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The last day of the trial was the seventh day before the Ides of April (7 April;
+    Asconius). Of the jurors, thirty-eight voted to condemn and thirteen to acquit. Dio
+    (40.54) says the speech for Milo that survives was written later. Saufeius, who led the
+    slaves, was acquitted by one vote, and Sextus Clodius condemned (Asconius).
+
+- id: marcellus-moves-to-replace-caesar
+  kind: decree
+  names:
+    - { text: 'Marcellus moves to replace Caesar', lang: en, preferred: true }
+  summary: >-
+    The consul Marcus Marcellus moved to replace Caesar before his time and failed; he also had a man of Caesar's colony of Novum Comum flogged.
+  from: 51 BCE
+  where:
+    place: roma
+    confidence: probable
+    note: >-
+      Plutarch puts the flogging of a visitor to Rome; the motion was in the senate.
+  parties:
+    - people: [m-marcellus-cos-51]
+      polity: rome
+      role: proposer
+      sources:
+        - source: cassius-dio
+          locator: '40.59.1'
+          quote: >-
+            Marcellus at once directed all his efforts towards compassing the downfall of Caesar … one to the effect that a successor to him should be sent out even before the appointed time.
+          supports: [role]
+        - source: caesar-bg
+          locator: '8.53'
+          quote: >-
+            Marcellus had brought before the Senate prematurely, and in violation of a law of Pompeius and Crassus , a motion touching the provinces of Caesar
+          supports: [people]
+        - source: plutarch
+          locator: 'Caesar 29.2'
+          quote: >-
+            Marcellus , while he was consul
+          supports: [polity]
+    - people: [ser-sulpicius-rufus-cos-51]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '40.59.1'
+          quote: >-
+            He was resisted by Sulpicius and some of the tribunes
+          supports: [people, role]
+    - people: [caesar]
+      polity: rome
+      role: recipient
+      sources:
+        - source: caesar-bg
+          locator: '8.53'
+          quote: >-
+            a motion touching the provinces of Caesar
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 51 B.C., p. 240
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        51 B.C. A.U.C. 703 Consuls
+      supports: [from]
+    - source: plutarch
+      locator: 'Caesar 29.2'
+      quote: >-
+        Marcellus , while he was consul, beat with rods a senator of Novum Comum who had come to Rome
+      supports: [from, where]
+    - source: cicero-att
+      locator: '5.11'
+      quote: >-
+        Marcellus 's action in the case of the man of Comum was disgraceful.
+      supports: []
+    - source: caesar-bg
+      locator: '8.53'
+      quote: >-
+        when Marcellus , who coveted for himself any position to be secured from the feeling against Caesar , tried to divide the House, a crowded Senate passed over in support of the general negative.
+      supports: []
+    - source: appian
+      locator: 'BC 2.26'
+      quote: >-
+        One of these men, who had held this office and was consequently considered a Roman citizen, was beaten with rods for some reason by order of Marcellus in defiance of Caesar
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero deplores the flogging in a letter of July 51 (Att. 5.11). The man was a senator of
+    the colony in Plutarch, a former magistrate and so a citizen in Appian. Appian (BC 2.26)
+    has Pompey block the motion, Dio (40.59) Sulpicius and tribunes. Caelius' letters (Fam.
+    8) follow the dispute over the provinces through the year.
+
+- id: legions-taken-from-pompey-and-caesar
+  kind: decree
+  names:
+    - { text: The two legions for the Parthian war, lang: en, preferred: true }
+  summary: >-
+    The senate ordered Pompey and Caesar each to give up a legion for war with Parthia.
+    Both came from Caesar's army, and they were kept in Italy under Pompey.
+  from: 50 BCE
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: recipient
+      sources:
+        - source: caesar-bg
+          locator: '8.54'
+          quote: >-
+            a decree of the Senate was made that for the Parthian campaign one legion should be sent by Gnaeus
+            Pompeius , a second by Gaius Caesar , and it was clear enough that the two legions were to be
+            withdrawn from one man.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+    - people: [pompey]
+      polity: rome
+      role: recipient
+      sources:
+        - source: caesar-bg
+          locator: '8.54'
+          quote: >-
+            For the First Legion, which he had sent to Caesar , as it had been raised from a levy in Caesar 's
+            province, Pompeius gave as one of his own.
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+    - people: [c-marcellus-cos-50]
+      polity: rome
+      role: agent
+      sources:
+        - source: caesar-bg
+          locator: '8.55'
+          quote: >-
+            through the action of the consul Gaius Marcellus the two legions sent back by himself, which in
+            accordance with the Senate's decree ought to have been marched off for the Parthian campaign, had
+            been handed over to Gnaeus Pompeius and kept in Italy
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '8.48'
+      quote: >-
+        when Lucius Paulus and Gaius Marcellus were consuls
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 50 B.C., p. 247
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        50 B.C. A.U.C. 704 Consuls
+      supports: [from]
+    - source: appian
+      locator: 'BC 2.29'
+      quote: >-
+        Caesar and Pompey should each send one legion of soldiers to Syria to defend the province on account of
+        the disaster to Crassus . Pompey artfully recalled. the legion that he had lately lent to Caesar
+      supports: []
+    - source: cassius-dio
+      locator: '40.65.3'
+      quote: >-
+        So nominally both of them contributed, but in reality Caesar alone sent the two.
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Hirtius, Caesar's officer, dates it in the consulship of Paulus and Marcellus (BG
+    8.48, 8.54-55), as Appian (BC 2.29) and Dio (40.65) tell it too. Appian and Dio
+    name Syria and Bibulus' war there; Plutarch (Pompey 56.3) has Pompey ask back the
+    troops he had lent, with the Parthian war as his pretext. Appian has the legions
+    wintered at Capua. Dio (40.66) has Marcellus keep them in Italy near the close of
+    the year, with no vote of senate or people.
+
+- id: senate-votes-that-both-disarm
+  kind: decree
+  names:
+    - { text: Senate's vote that Pompey and Caesar both disarm, lang: en, preferred: true }
+  summary: >-
+    On the tribune Curio's motion, the senate voted 370 to 22 that Pompey and Caesar
+    should both lay down their commands. The consul Marcellus would not accept it.
+  from: 50 BCE
+  where:
+    place: roma
+    confidence: probable
+    note: >-
+      Plutarch (Pompey 58.5) has Curio go from the senate to the people, and says Pompey
+      stayed away because a commander of an army could not enter the city.
+  parties:
+    - people: [c-scribonius-curio]
+      polity: rome
+      role: proposer
+      sources:
+        - source: appian
+          locator: 'BC 2.30'
+          quote: >-
+            Then Curio put the question whether both should lay down their commands
+          supports: [people, role]
+        - source: velleius
+          locator: '2.48.3'
+          quote: >-
+            It was Gaius Curio , however, a tribune of the people
+          supports: [polity]
+    - people: [c-marcellus-cos-50]
+      polity: rome
+      role: agent
+      sources:
+        - source: appian
+          locator: 'BC 2.30'
+          quote: >-
+            Then Claudius dismissed the Senate, exclaiming, “Enjoy your victory and have Caesar for a master.”
+          supports: [people, role]
+        - source: caesar-bg
+          locator: '8.55'
+          quote: >-
+            the consul Gaius Marcellus
+          supports: [people, polity]
+    - people: [pompey, caesar]
+      polity: rome
+      role: recipient
+      sources:
+        - source: velleius
+          locator: '2.48.1'
+          quote: >-
+            All fair-minded men desired that both Caesar and Pompey should disband their armies.
+          supports: [people]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+        - source: plutarch
+          locator: 'Pompey 58.5'
+          quote: >-
+            he moved again that all those should withdraw who wished both to lay down their arms and neither to
+            remain in command
+          supports: [role]
+  prominence: 3
+  sources:
+    - source: caesar-bg
+      locator: '8.48'
+      quote: >-
+        when Lucius Paulus and Gaius Marcellus were consuls
+      supports: [from]
+    - source: appian
+      locator: 'BC 2.30'
+      quote: >-
+        22 senators voted in the negative while 370 went back to the opinion of Curio in order to avoid civil
+        discord
+      supports: []
+    - source: plutarch
+      locator: 'Pompey 58.5'
+      quote: >-
+        only twenty-two favoured Pompey , while all the rest sided with Curio . Curio , therefore, felt that he
+        had won the day, and with a joyful countenance rushed before the people
+      supports: [where]
+    - source: plutarch
+      locator: 'Pompey 58.5'
+      quote: >-
+        Pompey was not present in the senate, since commanders of armies cannot enter the city
+      supports: [where]
+    - source: caesar-bg
+      locator: '8.52'
+      quote: >-
+        he even tried to secure a decree by a division; however, the consuls and the friends of Pompeius
+        interposed to prevent it
+      supports: []
+    - source: cassius-dio
+      locator: '40.62.3'
+      quote: >-
+        all persons in arms must lay down and disband their legions, or else they should not strip Caesar of his
+        weapons
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Appian and Plutarch give the vote; Plutarch has Antony and Piso help Curio. Hirtius
+    (BG 8.52) says the consuls and Pompey's friends stopped Curio's attempt at a
+    division by delay, and Dio (40.62) tells of the proposal but of no vote. Plutarch
+    (Antony 5) has Antony put the same question, to general assent, and the consuls
+    refuse a vote.
+
+- id: marcellus-calls-on-pompey-to-defend-the-state
+  kind: decree
+  names:
+    - { text: The consul Marcellus calls Pompey to arms, lang: en, preferred: true }
+  summary: >-
+    Without a vote of the senate, the consul Marcellus called on Pompey to defend the
+    state and gave him the troops in Italy to act against Caesar.
+  from: 50 BCE
+  after: [senate-votes-that-both-disarm, legions-taken-from-pompey-and-caesar]
+  where:
+    near: roma
+    confidence: probable
+    note: >-
+      Appian and Dio put Pompey outside the city; Plutarch (Pompey 59.1) has Marcellus
+      march through the Forum to meet him.
+  parties:
+    - people: [c-marcellus-cos-50]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '40.64.4'
+          quote: >-
+            on his own responsibility, without the formality of a vote, entrusted him with the protection of the
+            city and likewise with two legions of citizens.
+          supports: [role]
+        - source: caesar-bg
+          locator: '8.55'
+          quote: >-
+            the consul Gaius Marcellus
+          supports: [people, polity]
+    - people: [pompey]
+      polity: rome
+      role: recipient
+      sources:
+        - source: plutarch
+          locator: 'Pompey 59.1'
+          quote: >-
+            “I bid thee, Pompey , to defend thy country, to employ the forces now in readiness, and to levy
+            others.”
+          supports: [people, role]
+        - source: velleius
+          locator: '2.49.1'
+          quote: >-
+            Pompey was armed with the authority of the senate, Caesar with the devotion of the soldiers
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: caesar-bg
+      locator: '8.48'
+      quote: >-
+        when Lucius Paulus and Gaius Marcellus were consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '40.66.2'
+      quote: >-
+        These proceedings took place near the close of the year
+      supports: []
+    - source: appian
+      locator: 'BC 2.31'
+      quote: >-
+        he darted out of the Senate and proceeded to the suburbs with his colleague, where he presented a sword
+        to Pompey , and said, “I and my colleague command you to march against Caesar in behalf of your country
+      supports: [where]
+    - source: cassius-dio
+      locator: '40.64.4'
+      quote: >-
+        rushing out of the senate, he came to Pompey , who was in the suburbs
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Only Appian (BC 2.31) tells of the sword. He has Marcellus go with his colleague
+    after a false report that Caesar had crossed the Alps; Plutarch (Pompey 59.1) names
+    Lentulus, consul elect, as joining him, and Dio (40.64) has Marcellus act alone
+    after failing to get Curio condemned. Appian has Pompey promise to obey "unless we
+    can do better".

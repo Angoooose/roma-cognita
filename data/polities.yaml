@@ -7694,3 +7694,39 @@
   review: draft
   note: >-
     A Thracian people bordering Macedonia, known here from their raid of 92.
+
+- id: amanienses
+  kind: people
+  names:
+    - { text: People of Mount Amanus, lang: en, preferred: true }
+  from: before 51 BCE
+  to: after 51 BCE
+  sources:
+    - source: cicero-fam
+      locator: '15.4'
+      quote: >-
+        we surprised most of the inhabitants, who, being cut off from all retreat, were killed or taken prisoners
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The hill people of the Amanus range, between Cilicia and Syria, known here from
+    Cicero's attack of 51.
+
+- id: eleutherocilices
+  kind: people
+  names:
+    - { text: Free Cilicians, lang: en, preferred: true }
+    - { text: Eleutherocilices, lang: la }
+  from: before 51 BCE
+  to: after 51 BCE
+  sources:
+    - source: cicero-fam
+      locator: '15.4'
+      quote: >-
+        Pindenissus, a town of the Eleutherocilices
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    Cilicians subject to no king, in the hills of eastern Cilicia.

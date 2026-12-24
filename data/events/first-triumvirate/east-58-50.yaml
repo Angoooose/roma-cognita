@@ -1,0 +1,1628 @@
+# The East outside Gaul, 58-50 BCE: Egypt, Judaea, the war with Parthia and Cicero in Cilicia.
+
+# --- Egypt, Judaea and Spain ---------------------------------------------------
+
+- id: ptolemy-xii-driven-from-alexandria
+  kind: revolt
+  names:
+    - { text: Ptolemy XII driven from Egypt, lang: en, preferred: true }
+  summary: >-
+    Angry at his exactions and the loss of Cyprus, Alexandria turned on Ptolemy XII,
+    who left for Rome. His daughter Berenice was put on the throne.
+  from: 58 BCE
+  after: [annexation-of-cyprus]
+  where:
+    place: alexandria
+    confidence: certain
+  parties:
+    - people: [ptolemy-xii]
+      polity: aegyptus
+      role: recipient
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Cato Minor 35.2
+          quote: >-
+            Ptolemy the king of Egypt , who had quarrelled with the citizens of
+            Alexandria and forsaken the city in wrath, and was now on his way to Rome
+          supports: [people, polity, role, outcome]
+    - people: [berenice-iv]
+      polity: aegyptus
+      role: recipient
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 39.13.1
+          quote: >-
+            the people of Alexandria , who for a while did not know that he had departed
+            for Italy , or supposed he was dead, placed Berenice , his daughter, on the
+            throne in his place.
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy XII
+      url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_xii.htm
+      quote: >-
+        deposed by … in c. June 58
+      supports: [from]
+    - source: cassius-dio
+      locator: 39.12.1
+      quote: >-
+        he was now collecting this sum forcibly from the Egyptians . 2 They were
+        accordingly very angry at him both on this account and also because when they
+        had bidden him demand back Cyprus from the Romans
+      supports: []
+    - source: plutarch
+      locator: Cato Minor 35.2
+      quote: >-
+        forsaken the city in wrath
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Strabo says the Alexandrians deposed him (17.1.11); Plutarch that he left after
+    quarrelling with them; the summary of Livy 104 that he had been ill-treated by
+    his subjects. Bennett puts Berenice's accession about June 58.
+
+- id: murder-of-the-alexandrian-envoys
+  kind: death
+  names:
+    - { text: Killing of the envoys from Alexandria, lang: en, preferred: true }
+  summary: >-
+    Alexandria sent a hundred envoys to Rome against Ptolemy XII. He had most of them
+    killed on the way or in the city; the senate learned of it.
+  from: 57 BCE
+  after: [ptolemy-xii-driven-from-alexandria]
+  parties:
+    - people: [ptolemy-xii]
+      polity: aegyptus
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 39.13.2
+          quote: >-
+            Thus he caused the majority of them to perish by the way, while of the
+            survivors he had some slain in the city itself
+          supports: [role]
+        - source: cassius-dio
+          locator: 39.12.1
+          quote: >-
+            on account of King Ptolemy
+          supports: [people]
+        - source: plutarch
+          locator: Cato Minor 35.2
+          quote: >-
+            Ptolemy the king of Egypt
+          supports: [polity]
+    - people: [dion-of-alexandria]
+      polity: aegyptus
+      role: envoy
+      sources:
+        - source: cassius-dio
+          locator: 39.14.2
+          quote: >-
+            So they summoned Dio , the leader of the envoys, who survived
+          supports: [people, role]
+        - source: cassius-dio
+          locator: 39.13.1
+          quote: >-
+            the people of Alexandria … sent a hundred men to Rome to defend them against
+            his charges
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: strabo
+      locator: 17.1.11
+      quote: >-
+        contrived the execution of most of the deputies, in number a hundred, who had
+        undertaken to appear against him
+      supports: []
+    - source: cassius-dio
+      locator: 39.14.1
+      quote: >-
+        even the senate was mightily displeased
+      supports: []
+    - source: cassius-dio
+      locator: 39.6.2
+      quote: >-
+        Spinther , the consul, aided Cicero 's cause
+      supports: [from]
+    - source: cassius-dio
+      locator: 39.15.1
+      quote: >-
+        While mortals were acting thus under the influence of money, Heaven at the very
+        beginning of the next year
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells it in the year of Spinther, 57. Strabo says Pompey, Ptolemy's host,
+    recommended him and contrived the killing of most of the envoys. Dion survived
+    this (Dio 39.14).
+
+- id: alexander-son-of-aristobulus-rises
+  kind: revolt
+  names:
+    - { text: First rising of Alexander son of Aristobulus, lang: en, preferred: true }
+  summary: >-
+    Alexander, son of the deposed Aristobulus, armed an army against Hyrcanus. Gabinius
+    beat him near Jerusalem and took his surrender.
+  from: 57 BCE
+  where:
+    near: hierosolyma
+    confidence: certain
+    note: The battle; he then held out at Alexandrium.
+  parties:
+    - people: [alexander-son-of-aristobulus]
+      polity: judaea
+      role: attacker
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '14.89'
+          quote: >-
+            Alexander sent an embassy to him, desiring that he would pardon his former
+            offenses; he also delivered up the fortresses
+          supports: [outcome]
+        - source: josephus-bj
+          locator: '1.160'
+          quote: >-
+            Alexander , that son of Aristobulus who ran away from Pompey , in some time
+            he got a considerable band of men together, and lay heavy upon Hyrcanus ,
+            and overran Judea
+          supports: [people, polity, role]
+    - people: [a-gabinius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: josephus-bj
+          locator: '1.162'
+          quote: >-
+            Gabinius sent before him Marcus Antonius , and followed himself with his
+            whole army … he was forced to fight, and lost six thousand men
+          supports: [people, role, outcome]
+        - source: josephus-bj
+          locator: '1.160'
+          quote: >-
+            Gabinius , who was sent as successor to Scaurus into Syria
+          supports: [polity]
+    - people: [antony]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '14.84'
+          quote: >-
+            Gabinius therefore came upon him, having sent Marcus Antonius , with other
+            commanders, before. … the Romans slew of their enemies about three thousand,
+            and took a like number alive.
+          supports: [people, polity, role, outcome]
+    - people: [antipater, pitholaus]
+      polity: judaea
+      role: commander
+      outcome: won
+      sources:
+        - source: josephus-bj
+          locator: '1.162'
+          quote: >-
+            for the select body of soldiers that were about Antipater , and another body
+            of Jews under the command of Malichus and Pitholaus , these joined
+            themselves to those captains that were about Marcus Antonius
+          supports: [people, polity, role]
+        - source: josephus-bj
+          locator: '1.162'
+          quote: >-
+            he was forced to fight, and lost six thousand men
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 57 B.C., p. 203
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        He first crushed a Jewish revolt under Alexander and
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.162'
+      quote: >-
+        when he was come near to Jerusalem , he was forced to fight
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Josephus' numbers differ: 3,000 killed and as many taken (AJ 14.85), or 6,000
+    lost, half of them killed (BJ 1.163).
+
+- id: gabinius-divides-judaea
+  kind: decree
+  names:
+    - { text: Gabinius divides Judaea into five councils, lang: en, preferred: true }
+  summary: >-
+    Gabinius left Hyrcanus the care of the Temple but took the government from him,
+    splitting the Jewish nation under five councils of leading men.
+  from: 57 BCE
+  after: [alexander-son-of-aristobulus-rises]
+  where:
+    place: hierosolyma
+    confidence: certain
+  parties:
+    - people: [a-gabinius]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-bj
+          locator: '1.169'
+          quote: >-
+            After this Gabinius brought Hyrcanus to Jerusalem , and committed the care of
+            the temple to him; but ordained the other political government to be by an
+            aristocracy.
+          supports: [people, role]
+        - source: josephus-bj
+          locator: '1.160'
+          quote: >-
+            Gabinius , who was sent as successor to Scaurus into Syria
+          supports: [polity]
+    - people: [hyrcanus-ii]
+      polity: judaea
+      role: recipient
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '14.89'
+          quote: >-
+            he brought Hyrcanus to Jerusalem , and committed the care of the temple to
+            him. And when he had ordained five councils, he distributed the nation into
+            the same number of parts. … So the Jews were now freed from monarchic
+            authority, and were governed by an aristocracy.
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: josephus-bj
+      locator: '1.170'
+      quote: >-
+        He also parted the whole nation into five conventions, assigning one portion to
+        Jerusalem , another to Gadara , that another should belong to Amathus , a fourth
+        to Jericho , and to the fifth division was allotted Sepphoris
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 57 B.C., p. 203
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        He first crushed a Jewish revolt under Alexander and
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.169'
+      quote: >-
+        Gabinius brought Hyrcanus to Jerusalem
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The seats were Jerusalem, Gadara, Amathus, Jericho and Sepphoris.
+
+- id: aristobulus-escapes-and-is-retaken
+  kind: revolt
+  names:
+    - { text: Rising of Aristobulus II, lang: en, preferred: true }
+  summary: >-
+    Aristobulus escaped from Rome and raised Judaea again. Gabinius' officers beat him,
+    took him at Machaerus and he was sent back to Rome.
+  from: { earliest: 57 BCE, latest: 55 BCE }
+  after: [gabinius-divides-judaea]
+  where:
+    at: [35.6241, 31.5674]
+    confidence: certain
+    note: Machaerus, where he was taken.
+  parties:
+    - people: [aristobulus-ii, antigonus-mattathias]
+      polity: judaea
+      role: attacker
+      outcome: lost
+      sources:
+        - source: josephus-bj
+          locator: '1.171'
+          quote: >-
+            He fled away from Rome , and got together again many of the Jews that were
+            desirous of a change … then was taken, and brought a prisoner to Gabinius ,
+            with Antigonus his son
+          supports: [role, outcome]
+        - source: josephus-aj
+          locator: '14.92'
+          quote: >-
+            NOW Aristobulus ran away from Rome to Judea … he was brought as a captive to
+            Gabinius , with his son Antigonus
+          supports: [people, polity]
+    - people: [a-gabinius]
+      polity: rome
+      role: defender
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 39.56.6
+          quote: >-
+            arrested Aristobulus , who had escaped from Rome and was causing some
+            disturbance, sent him to Pompey
+          supports: [role, outcome]
+        - source: josephus-bj
+          locator: '1.171'
+          quote: >-
+            as soon as Gabinius had sent an army against him under Sisenna, and Antonius
+            , and Servilius
+          supports: [people, role]
+        - source: josephus-bj
+          locator: '1.160'
+          quote: >-
+            Gabinius , who was sent as successor to Scaurus into Syria
+          supports: [polity]
+    - people: [antony]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Antony 3.1
+          quote: >-
+            being appointed commander of the horse , accompanied him on the campaign. And
+            first, having been sent against Aristobulus … Aristobulus himself was
+            captured, together with his son.
+          supports: [role, outcome]
+        - source: josephus-aj
+          locator: '14.92'
+          quote: >-
+            add for their commanders Sisenna , and Antonius , and Servilius
+          supports: [people, polity, role]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 57 B.C., p. 203
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        He first crushed a Jewish revolt under Alexander and
+      supports: [from]
+    - source: cassius-dio
+      locator: 39.55.1
+      quote: >-
+        About this time Ptolemy … was nevertheless restored and got back his kingdom.
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.171'
+      quote: >-
+        marched together to Macherus
+      supports: [where]
+    - source: pleiades
+      locator: places/697700
+      url: https://pleiades.stoa.org/places/697700/json
+      quote: >-
+        A fortified hilltop palace in Jordan located southeast of the mouth of the
+        Jordan river on the eastern side of the Dead Sea.
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    No text read gives the year: it falls between Gabinius' settlement of 57 and his
+    march into Egypt in 55. Dio puts it just before that march. Josephus also names
+    Sisenna and Servilius among the commanders, and says Pitholaus deserted to
+    Aristobulus with 1,000 men; 5,000 of the rebels fell.
+
+- id: gabinius-restores-ptolemy
+  kind: march
+  names:
+    - { text: Gabinius restores Ptolemy XII, lang: en, preferred: true }
+  summary: >-
+    Gabinius, governor of Syria, invaded Egypt for money without authority, killed
+    Archelaus, Berenice's husband, and put Ptolemy XII back.
+  from: 55 BCE
+  after: [ptolemy-xii-driven-from-alexandria]
+  where:
+    place: alexandria
+    confidence: certain
+    note: The march went by way of Pelusium.
+  parties:
+    - people: [a-gabinius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: appian
+          locator: Syr. 51
+          quote: >-
+            Gabinius overcame the Alexandrians and restored Ptolemy to power, but was
+            himself banished by the Senate for invading Egypt without their authority
+          supports: [people, role, outcome]
+        - source: appian
+          locator: Syr. 51
+          quote: >-
+            The first of these sent out with an army was Gabinius … it was forbidden by
+            the Sibylline books
+          supports: [polity]
+    - people: [antony]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Antony 3.1
+          quote: >-
+            Antony was therefore sent with the cavalry, and he not only occupied the
+            narrow pass, but actually took Pelusium
+          supports: [people, role, outcome]
+        - source: plutarch
+          locator: Antony 3.1
+          quote: >-
+            thought by the Romans on the expedition
+          supports: [polity]
+    - people: [antipater]
+      polity: judaea
+      role: agent
+      sources:
+        - source: josephus-bj
+          locator: '1.175'
+          quote: >-
+            Antipater furnished him with money, and weapons, and corn, and auxiliaries;
+            he also prevailed with the Jews that were there
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.127'
+          quote: >-
+            Antipater , who managed the Jewish affairs
+          supports: [polity]
+    - people: [ptolemy-xii]
+      polity: aegyptus
+      role: recipient
+      outcome: won
+      sources:
+        - source: livy-per
+          locator: '105'
+          quote: >-
+            Proconsul Aulus Gabinius brought Ptolemy back to the kingdom of Egypt
+          supports: [people, polity, role, outcome]
+    - people: [archelaus-of-comana, berenice-iv]
+      polity: aegyptus
+      role: defender
+      outcome: lost
+      sources:
+        - source: strabo
+          locator: 17.1.11
+          quote: >-
+            She afterwards married Archelaus … Ptolemy ( Auletes ) on being restored by
+            Gabinius , put to death both Archelaus and his daughter
+          supports: [people, polity, outcome]
+        - source: strabo
+          locator: 12.3.34
+          quote: >-
+            Now this Archelaus was slain by Gabinius in a pitched battle, when the latter
+            was restoring Ptolemaeus to his kingdom.
+          supports: [role, outcome]
+  prominence: 2
+  sources:
+    - source: appian
+      locator: Syr. 51
+      quote: >-
+        Ptolemy XI , king of Egypt , who likewise had lost his throne, prevailed upon
+        him by a large sum of money to turn his arms from the Parthians against
+        Alexandria .
+      supports: []
+    - source: cassius-dio
+      locator: 39.60.1
+      quote: >-
+        Pompey and Crassus , now, were still consuls
+      supports: [from]
+    - source: broughton-mrr
+      locator: vol. II, 55 B.C.
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        In the spring of 55 he restored the
+      supports: [from]
+    - source: cassius-dio
+      locator: 39.58.1
+      quote: >-
+        Thus he reached Pelusium without encountering any opposition; and while
+        advancing from there with his army in two divisions he encountered and conquered
+        the Egyptians on the same day
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Strabo differs with himself on Archelaus: killed in battle by Gabinius (12.3.34),
+    or put to death with Berenice by Ptolemy (17.1.11). Plutarch has him fall and be
+    buried by Antony. Before Berenice married him she had taken a Seleucid husband and
+    had him killed (Dio 39.57, Strabo 17.1.11). Dio and Appian say it was done against
+    the senate's vote or the Sibylline books.
+
+- id: alexander-beaten-at-mount-tabor
+  kind: battle
+  names:
+    - { text: Battle of Mount Tabor, lang: en, preferred: true }
+  summary: >-
+    While Gabinius was in Egypt, Alexander raised Judaea again and killed Romans.
+    Gabinius beat him near Mount Tabor; 10,000 of the rebels died.
+  from: { earliest: 55 BCE, latest: 54 BCE }
+  after: [gabinius-restores-ptolemy]
+  where:
+    at: [35.3896, 32.6871]
+    confidence: certain
+    note: Mount Tabor.
+  parties:
+    - people: [a-gabinius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: josephus-bj
+          locator: '1.177'
+          quote: >-
+            Gabinius went out to fight, when the Jews met him; and as the battle was
+            fought near Mount Tabor , ten thousand of them were slain
+          supports: [people, role, outcome]
+        - source: josephus-bj
+          locator: '1.160'
+          quote: >-
+            Gabinius , who was sent as successor to Scaurus into Syria
+          supports: [polity]
+    - people: [alexander-son-of-aristobulus]
+      polity: judaea
+      role: attacker
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '14.100'
+          quote: >-
+            Alexander , the son of Aristobulus , having seized on the government a second
+            time by force, made many of the Jews revolt to him; and so he marched over
+            the country with a great army, and slew all the Romans he could light upon
+          supports: [people, polity, role]
+        - source: josephus-aj
+          locator: '14.102'
+          quote: >-
+            was beaten, and lost ten thousand of his men about Mount Tabor
+          supports: [outcome]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 55 B.C.
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        In the spring of 55 he restored the
+      supports: [from]
+    - source: cassius-dio
+      locator: 39.60.2
+      quote: >-
+        When, however, they had laid down their office, and Lucius Domitius and Appius
+        Claudius became their successors
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.177'
+      quote: >-
+        the battle was fought near Mount Tabor
+      supports: [where]
+    - source: pleiades
+      locator: places/678419
+      url: https://pleiades.stoa.org/places/678419/json
+      quote: >-
+        Mount Tabor is located in the Lower Galilee at the eastern end of the Jezreel
+        Valley
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    After Gabinius' return from Egypt in 55 and before Crassus relieved him in 54.
+    Gabinius then settled Jerusalem as Antipater wished and beat the Nabataeans
+    (Josephus, BJ 1.178).
+
+- id: death-of-ptolemy-xii
+  kind: death
+  names:
+    - { text: Death of Ptolemy XII and accession of Cleopatra, lang: en, preferred: true }
+  summary: >-
+    Ptolemy XII died, leaving the throne to his elder daughter, Cleopatra VII, and his
+    elder son, Ptolemy XIII, together.
+  from: 51 BCE
+  after: [gabinius-restores-ptolemy]
+  parties:
+    - people: [ptolemy-xii]
+      polity: aegyptus
+      role: victim
+      sources:
+        - source: strabo
+          locator: 17.1.11
+          quote: >-
+            Ptolemy ( Auletes ) on being restored by Gabinius … not long after he was
+            reinstated in his kingdom, he died a natural death
+          supports: [people, role]
+        - source: cicero-fam
+          locator: '8.4'
+          quote: >-
+            it is now regarded as certain, that the king of Egypt is dead
+          supports: [polity]
+    - people: [cleopatra-vii, ptolemy-xiii]
+      polity: aegyptus
+      role: recipient
+      sources:
+        - source: strabo
+          locator: 17.1.11
+          quote: >-
+            leaving two sons and two daughters, the eldest of whom was Cleopatra . The
+            Alexandrines declared as sovereigns the eldest son and Cleopatra .
+          supports: [people, polity, role]
+        - source: caesar-bc
+          locator: '3.108'
+          quote: >-
+            Ptolemy, the father, by his will had appointed the eldest of the two sons,
+            and his elder daughter, joint heirs of the kingdom.
+          supports: [people, role]
+        - source: bennett-ptolemies
+          locator: Ptolemy XII
+          url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_xii.htm
+          quote: >-
+            succeeded by Ptolemy XIII and Cleopatra VII
+          supports: [people]
+  prominence: 2
+  sources:
+    - source: bennett-ptolemies
+      locator: Ptolemy XII
+      url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_xii.htm
+      quote: >-
+        died of disease February/March 51
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Bennett puts the death in February or March 51; news reached Caelius at Rome by
+    1 August (Cicero, Fam. 8.4).
+
+- id: metellus-nepos-and-the-vaccaei
+  kind: revolt
+  names:
+    - { text: Rising of the Vaccaei, lang: en, preferred: true }
+  summary: >-
+    Spanish peoples led by the Vaccaei rose. Metellus Nepos beat them at first, lost
+    Clunia to them, and could not subdue them.
+  from: { earliest: 56 BCE, latest: 55 BCE }
+  parties:
+    - polity: vaccaei
+      role: attacker
+      outcome: indecisive
+      sources:
+        - source: cassius-dio
+          locator: 39.54.1
+          quote: >-
+            Some tribes had revolted and put themselves under the leadership of the
+            Vaccaei .
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: 39.54.2
+          quote: >-
+            elsewhere they were defeated, though not sufficiently to cause their early
+            enslavement
+          supports: [outcome]
+    - people: [q-metellus-nepos-cos-57]
+      polity: rome
+      role: commander
+      outcome: indecisive
+      sources:
+        - source: cassius-dio
+          locator: 39.54.1
+          quote: >-
+            they were conquered by Metellus Nepos , 2 but as he was besieging Clunia they
+            assailed him, proved themselves his superiors, and won back the city
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 39.54.1
+          quote: >-
+            there was an uprising in Spain, which was consequently assigned to Pompey 's
+            care
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 56 B.C.
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        Proconsul in Nearer Spain (Plut. Caes. 21.2), where he faced a rising
+      supports: [from]
+    - source: cassius-dio
+      locator: 39.55.1
+      quote: >-
+        About this time Ptolemy … was nevertheless restored and got back his kingdom.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Broughton enters the rising under 56 and notes that Dio tells it in 55.
+
+# --- the war with Parthia ------------------------------------------------------
+
+- id: parthian-war-of-crassus
+  kind: war
+  names:
+    - { text: Parthian War of Crassus, lang: en, preferred: true }
+  summary: >-
+    Crassus attacked Parthia unprovoked and lost his army and his life. Parthian raids
+    into Syria followed until they withdrew.
+  from: 54 BCE
+  to: { earliest: 51 BCE, latest: 50 BCE }
+  parties:
+    - people: [crassus]
+      polity: rome
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 40.12.1
+          quote: >-
+            But Crassus , desiring for his part to accomplish something that involved glory
+            and at the same time profit … made a campaign against the Parthians . He had no
+            complaint to bring against them nor had the war been assigned to him
+          supports: [people, role]
+        - source: livy-per
+          locator: '106'
+          quote: >-
+            Marcus Crassus crossed the river Euphrates , carried the war to the Parthian
+            empire, and was defeated in a battle
+          supports: [people, polity, outcome]
+    - people: [orodes-ii]
+      polity: parthia
+      role: defender
+      sources:
+        - source: cassius-dio
+          locator: 40.16.1
+          quote: >-
+            Orodes sent envoys to him in Syria to censure him for the invasion and to ask
+            the causes of the war
+          supports: [people, role]
+        - source: velleius
+          locator: 2.46.4
+          quote: >-
+            He had crossed the Euphrates and was now marching toward Seleucia when he was
+            surrounded by King Orodes
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: 40.14.1
+      quote: >-
+        This was the beginning of the war of the Romans against the Parthians .
+      supports: []
+    - source: cassius-dio
+      locator: '40.30'
+      quote: >-
+        So this war between the Romans and Parthians came to an end in the fourth year
+        after it had begun, and while Marcus Marcellus and Sulpicius Rufus were consuls.
+      supports: [from, to]
+    - source: cicero-fam
+      locator: '2.17'
+      quote: >-
+        There is no reason for my not leaving the province to the day, especially as all
+        fear from the Parthians is removed.
+      supports: [to]
+    - source: cicero-att
+      locator: '7.2'
+      quote: >-
+        the Parthians prevent my being much afraid, who suddenly retreated, leaving
+        Bibulus half dead with fright
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio ends the war in the consulship of Marcellus and Sulpicius, 51, counting it the
+    fourth year, which puts its start in 54. Cicero, in Cilicia, was still expecting
+    them in early 50 (Att. 6.1) and writes in July 50 that the fear of them was gone.
+
+- id: crassus-crosses-the-euphrates
+  kind: march
+  names:
+    - { text: Crassus' first campaign across the Euphrates, lang: en, preferred: true }
+  summary: >-
+    Crassus bridged the Euphrates, took cities in Mesopotamia, sold the people of
+    Zenodotium into slavery and went back to winter in Syria.
+  from: 54 BCE
+  partOf: [parthian-war-of-crassus]
+  parties:
+    - people: [crassus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: plutarch
+          locator: Crassus 17.2
+          quote: >-
+            he easily bridged the Euphrates and led his army across in safety, and took
+            possession of many cities in Mesopotamia which came over to him of their own
+            accord
+          supports: [role, outcome]
+        - source: plutarch
+          locator: Crassus 17.1
+          quote: >-
+            But Crassus came to Brundisium .
+          supports: [people]
+        - source: livy-per
+          locator: '106'
+          quote: >-
+            Marcus Crassus crossed the river Euphrates , carried the war to the Parthian
+            empire
+          supports: [polity]
+    - people: [silaces]
+      polity: parthia
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: 40.12.2
+          quote: >-
+            Consequently Silaces, then satrap of that region, was quickly defeated near
+            Ichnae , a fortress so named, after contending with a few horsemen; and being
+            wounded, he retired to report personally to the king the Romans ' invasion.
+          supports: [people, role, outcome]
+        - source: cassius-dio
+          locator: 40.14.1
+          quote: >-
+            This was the beginning of the war of the Romans against the Parthians .
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: obsequens
+      locator: '64'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        L. Domitio Appio Claudio coss. … M. Crassus ad Parthos profectus cum Eufratem
+        traniret
+      supports: [from]
+    - source: plutarch
+      locator: Crassus 17.3
+      quote: >-
+        he led up his forces against it, mastered it, plundered its property, and sold
+        its inhabitants into slavery. The city was called Zenodotia by the Greeks.
+      supports: []
+    - source: plutarch
+      locator: Crassus 17.4
+      quote: >-
+        he himself withdrew to take up winter quarters in Syria
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Obsequens enters the crossing under Domitius and Appius Claudius, 54, and runs the
+    whole expedition into that year. Ichnae's site is not known.
+
+- id: crassus-takes-the-temple-money
+  kind: decree
+  names:
+    - { text: Crassus takes the treasure of the Temple, lang: en, preferred: true }
+  summary: >-
+    On his way to war with Parthia, Crassus carried off the money and gold of the
+    Temple in Jerusalem, breaking an oath to spare the rest.
+  from: { earliest: 54 BCE, latest: 53 BCE }
+  partOf: [parthian-war-of-crassus]
+  where:
+    place: hierosolyma
+    confidence: certain
+  parties:
+    - people: [crassus]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-bj
+          locator: '1.179'
+          quote: >-
+            Crassus came as successor to Gabinius in Syria . He took away all the rest of
+            the gold belonging to the temple of Jerusalem , in order to furnish himself
+            for his expedition against the Parthians .
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.105'
+          quote: >-
+            Now Crassus , as he was going upon his expedition against the Parthians , came
+            into Judea , and carried off the money that was in the temple , which Pompey
+            had left, being two thousand talents
+          supports: [people, role]
+        - source: velleius
+          locator: 2.46.2
+          quote: >-
+            Gnaeus Pompeius and Marcus Crassus , who had once been consuls together
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: josephus-aj
+      locator: '14.105'
+      quote: >-
+        and then brake his oath, and carried away all the gold that was in the temple .
+      supports: [where]
+    - source: obsequens
+      locator: '64'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        L. Domitio Appio Claudio coss. … M. Crassus ad Parthos profectus cum Eufratem
+        traniret
+      supports: [from]
+    - source: cassius-dio
+      locator: 40.17.1
+      quote: >-
+        when the winter set in, in which Gnaeus Calvinus and Valerius Messalla became
+        consuls
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    No text dates the visit more closely than the expedition: between Crassus' arrival
+    in 54 and his campaign of 53.
+
+- id: battle-of-carrhae
+  kind: battle
+  names:
+    - { text: Battle of Carrhae, lang: en, preferred: true }
+  summary: >-
+    Surena's horsemen destroyed Crassus' army near Carrhae. Crassus' son Publius died;
+    Abgar of Osroene turned on the Romans in the fight.
+  from: { year: 53 BCE, month: 6, day: 9, calendar: roman-republican }
+  partOf: [parthian-war-of-crassus]
+  after: [crassus-crosses-the-euphrates]
+  where:
+    at: [39.0307, 36.8636]
+    confidence: probable
+    note: >-
+      The point is Carrhae (Harran). The fight was some way from the town, near a
+      stream Plutarch calls the Balissus, and the field is not fixed.
+  parties:
+    - people: [crassus]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '106'
+          quote: >-
+            Marcus Crassus crossed the river Euphrates , carried the war to the Parthian
+            empire, and was defeated in a battle
+          supports: [people, polity, role, outcome]
+    - people: [p-crassus]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Crassus 23.4
+          quote: >-
+            He gave one of the wings to Cassius , and one to the young Crassus , and took
+            his own position in the centre.
+          supports: [people, role]
+        - source: livy-per
+          locator: '106'
+          quote: >-
+            was defeated in a battle [near Carrhae ] in which his son also fell
+          supports: [polity, outcome]
+    - people: [c-cassius]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: plutarch
+          locator: Crassus 23.4
+          quote: >-
+            He gave one of the wings to Cassius , and one to the young Crassus
+          supports: [people, role]
+        - source: velleius
+          locator: 2.46.4
+          quote: >-
+            perished together with the greater part of his army. Remnants of the legions
+            were saved by Gaius Cassius
+          supports: [polity, outcome]
+    - people: [surena, silaces]
+      polity: parthia
+      role: commander
+      outcome: won
+      sources:
+        - source: florus
+          locator: '1.46'
+          quote: >-
+            he had scarcely reached Carrhae , when the king's generals, Silaces and
+            Surenas , displayed all around him their standards … Thus the army was
+            destroyed in lamentable slaughter.
+          supports: [people, polity, role, outcome]
+    - people: [abgar-of-osroene]
+      polity: osroene
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 40.23.1
+          quote: >-
+            when he, too, attacked, thereupon the Osroeni themselves assailed the Romans
+            on their exposed rear
+          supports: [people, polity, role, outcome]
+        - source: cassius-dio
+          locator: 40.20.1
+          quote: >-
+            Abgarus of Osroene . For he had pledged himself to peace with the Romans in
+            the time of Pompey , but now chose the side of the barbarians.
+          supports: [people, polity]
+  prominence: 1
+  sources:
+    - source: ovid-fasti
+      locator: 6.465-466
+      url: https://www.thelatinlibrary.com/ovid/ovid.fasti6.shtml
+      quote: >-
+        Crassus ad Euphraten aquilas natumque suosque 465 perdidit, et leto est ultimus
+        ipse datus.
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 53 B.C., p. 230
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        His invasion of Parthia ended in disaster at Carrhae on June 9,
+      supports: [from]
+    - source: cassius-dio
+      locator: 40.17.1
+      quote: >-
+        when the winter set in, in which Gnaeus Calvinus and Valerius Messalla became
+        consuls
+      supports: [from]
+    - source: pleiades
+      locator: places/658427
+      url: https://pleiades.stoa.org/places/658427/json
+      quote: >-
+        the location of the Battle of Carrhae between the Roman Republic and Parthian
+        Empire in 53 B.C.
+      supports: [where]
+    - source: florus
+      locator: '1.46'
+      quote: >-
+        he had scarcely reached Carrhae
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    The day is from Ovid, who sets the loss of the eagles under 9 June, the Vestalia
+    (Fasti 6.465-468); Broughton reads it so. Dio names Abgarus of Osroene as the man
+    who led Crassus astray and attacked him; Plutarch tells the same of an Arab
+    chieftain, Ariamnes (Crassus 21), and Florus of a Syrian, Mazaras. Plutarch gives
+    20,000 killed and 10,000 taken alive in the whole campaign (31.7).
+
+- id: death-of-crassus
+  kind: death
+  names:
+    - { text: Death of Crassus, lang: en, preferred: true }
+  summary: >-
+    Called to a parley by Surena after the defeat, Crassus was killed in a scuffle.
+    His head was taken to the Parthian king.
+  from: 53 BCE
+  partOf: [parthian-war-of-crassus]
+  after: [battle-of-carrhae]
+  parties:
+    - people: [crassus]
+      polity: rome
+      role: victim
+      sources:
+        - source: livy-per
+          locator: '106'
+          quote: >-
+            Marcus Crassus crossed the river Euphrates … was summoned to a conference by
+            the enemy leader, Surena , as if to speak about a truce. However, he was
+            captured and killed in a struggle
+          supports: [people, role]
+        - source: eutropius
+          locator: '6.18'
+          quote: >-
+            Marcus Licinius Crassus , the colleague of Cnaeus Pompey the Great in his
+            second consulship, was sent against the Parthians
+          supports: [polity]
+    - people: [surena]
+      polity: parthia
+      role: agent
+      sources:
+        - source: strabo
+          locator: 16.1.23
+          quote: >-
+            Sinnaca , where Crassus was taken prisoner by stratagem, and put to death by
+            Surena , the Parthian general.
+          supports: [people, polity, role]
+  prominence: 2
+  sources:
+    - source: broughton-mrr
+      locator: vol. II, 53 B.C., p. 230
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        His invasion of Parthia ended in disaster at Carrhae on June 9, with the loss of
+        nearly all his army and his own life
+      supports: [from]
+    - source: plutarch
+      locator: Crassus 32.1
+      quote: >-
+        Surena now took the head and hand of Crassus and sent them to Hyrodes in Armenia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Who struck the blow is disputed: Plutarch names Pomaxathres but says others name
+    another man (31.5-6); Dio has Crassus killed by his own side to prevent capture or
+    by the enemy because badly wounded (40.27.2). Strabo puts the capture at Sinnaca,
+    a place not located.
+
+- id: orodes-artavasdes-reconciliation
+  kind: treaty
+  names:
+    - { text: Peace of Orodes and Artavasdes, lang: en, preferred: true }
+  summary: >-
+    Orodes of Parthia, invading Armenia, came to terms with King Artavasdes, whose
+    sister was to marry the Parthian prince Pacorus.
+  from: 53 BCE
+  partOf: [parthian-war-of-crassus]
+  after: [battle-of-carrhae]
+  parties:
+    - people: [orodes-ii]
+      polity: parthia
+      role: signatory
+      sources:
+        - source: plutarch
+          locator: Crassus 33.1
+          quote: >-
+            Hyrodes was at last reconciled with Artavasdes the Armenian , and agreed to
+            receive the latter's sister as wife for his son Pacorus
+          supports: [people, role]
+        - source: plutarch
+          locator: Crassus 32.1
+          quote: >-
+            Surena now took the head and hand of Crassus and sent them to Hyrodes in
+            Armenia
+          supports: [people]
+        - source: cassius-dio
+          locator: 40.16.2
+          quote: >-
+            For he had it in mind to lead an expedition in person against that part of
+            Armenia which had once belonged to Tigranes
+          supports: [polity]
+    - people: [artavasdes-ii-armenia]
+      polity: armenia
+      role: signatory
+      sources:
+        - source: plutarch
+          locator: Crassus 33.1
+          quote: >-
+            Hyrodes was at last reconciled with Artavasdes the Armenian
+          supports: [people, polity, role]
+    - people: [pacorus-i]
+      polity: parthia
+      role: recipient
+      sources:
+        - source: plutarch
+          locator: Crassus 33.1
+          quote: >-
+            agreed to receive the latter's sister as wife for his son Pacorus
+          supports: [people, role]
+        - source: cicero-fam
+          locator: '15.1'
+          quote: >-
+            Pacorus , son of Orodes , the king of the Parthians
+          supports: [polity]
+  prominence: 3
+  sources:
+    - source: plutarch
+      locator: Crassus 22.2
+      quote: >-
+        messengers came from Artavasdes the Armenian declaring that he was involved in a
+        great war with Hyrodes , who had attacked him
+      supports: []
+    - source: broughton-mrr
+      locator: vol. II, 53 B.C., p. 230
+      url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
+      quote: >-
+        His invasion of Parthia ended in disaster at Carrhae on June 9,
+      supports: [from]
+    - source: cassius-dio
+      locator: 40.17.1
+      quote: >-
+        when the winter set in, in which Gnaeus Calvinus and Valerius Messalla became
+        consuls
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Plutarch alone. Artavasdes had joined Crassus with 6,000 horsemen and promised far
+    more (Plutarch, Crassus 19.1).
+
+- id: cassius-takes-tarichaeae
+  kind: siege
+  names:
+    - { text: Cassius takes Tarichaeae, lang: en, preferred: true }
+  summary: >-
+    Cassius stormed Tarichaeae in Galilee, carried about 30,000 Jews into slavery and
+    killed Pitholaus, who led the rising.
+  from: { earliest: 53 BCE, latest: 51 BCE }
+  after: [battle-of-carrhae]
+  where:
+    at: [35.5206, 32.8145]
+    confidence: certain
+    note: Tarichaeae (Magdala) on the Sea of Galilee.
+  parties:
+    - people: [c-cassius]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-bj
+          locator: '1.180'
+          quote: >-
+            Cassius had fled into that province, and when he had taken possession of the
+            same, he made a hasty march into Judea ; and, upon his taking Taricheae , he
+            carried thirty thousand Jews into slavery.
+          supports: [people, role, outcome]
+        - source: velleius
+          locator: 2.46.4
+          quote: >-
+            Remnants of the legions were saved by Gaius Cassius … who not only retained
+            Syria in its allegiance to the Roman people
+          supports: [polity]
+    - people: [pitholaus]
+      polity: judaea
+      role: defender
+      outcome: lost
+      sources:
+        - source: josephus-aj
+          locator: '14.120'
+          quote: >-
+            fell upon Taricheae , and presently took it, and carried about thirty
+            thousand Jews captives; and slew Pitholaus , who succeeded Aristobulus in his
+            seditious practices
+          supports: [people, polity, role, outcome]
+    - people: [antipater]
+      polity: judaea
+      role: agent
+      sources:
+        - source: josephus-bj
+          locator: '1.180'
+          quote: >-
+            He also slew Pitholaus , who had supported the seditious followers of
+            Aristobulus ; and it was Antipater who advised him so to do.
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '14.127'
+          quote: >-
+            Antipater , who managed the Jewish affairs
+          supports: [polity]
+  prominence: 4
+  sources:
+    - source: josephus-aj
+      locator: '14.119'
+      quote: >-
+        But Cassius , as he fled from Rome to Syria , took possession of it, and was an
+        impediment to the Parthians
+      supports: []
+    - source: cassius-dio
+      locator: 40.17.1
+      quote: >-
+        when the winter set in, in which Gnaeus Calvinus and Valerius Messalla became
+        consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '40.30'
+      quote: >-
+        He had scarcely retired when Bibulus arrived to govern Syria .
+      supports: [from]
+    - source: josephus-aj
+      locator: '14.120'
+      quote: >-
+        fell upon Taricheae
+      supports: [where]
+    - source: pleiades
+      locator: places/678272
+      url: https://pleiades.stoa.org/places/678272/json
+      quote: >-
+        Magdala/Taricheai
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Josephus puts it after Cassius fell back on Syria from Carrhae and before he met
+    the Parthians coming on again, so between 53 and Bibulus' arrival in 51.
+
+- id: cassius-repulses-the-parthians
+  kind: battle
+  names:
+    - { text: Parthians repulsed from Antioch, lang: en, preferred: true }
+  summary: >-
+    A Parthian army under Pacorus overran Syria. Cassius held Antioch, then beat them
+    as they withdrew; their general Osaces died of a wound.
+  from: 51 BCE
+  partOf: [parthian-war-of-crassus]
+  where:
+    near: antiochia
+    confidence: certain
+  parties:
+    - people: [c-cassius]
+      polity: rome
+      role: defender
+      outcome: won
+      sources:
+        - source: cicero-att
+          locator: '5.20.3'
+          quote: >-
+            as they were retiring from that town, Cassius pursued them and gained a
+            handsome victory
+          supports: [people, role, outcome]
+        - source: livy-per
+          locator: '108'
+          quote: >-
+            Gaius Cassius , quaestor of Marcus Crassus , defeated the Parthians , who had
+            invaded Syria .
+          supports: [people, polity, outcome]
+    - people: [pacorus-i]
+      polity: parthia
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cicero-att
+          locator: '5.18'
+          quote: >-
+            the Parthians have crossed the Euphrates under Pacorus , son of the Parthian
+            king Orodes , with nearly all his forces
+          supports: [people, polity, role]
+        - source: cassius-dio
+          locator: 40.29.1
+          quote: >-
+            when they failed to take Antioch , since Cassius effectively repulsed them
+          supports: [outcome]
+    - people: [osaces]
+      polity: parthia
+      role: commander
+      outcome: lost
+      sources:
+        - source: cicero-att
+          locator: '5.20.3'
+          quote: >-
+            In the course of this retreat the Parthian leader, Osaces, a man in high
+            authority, received a wound of which a few days afterwards he died.
+          supports: [people, polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: cicero-fam
+      locator: '2.10'
+      quote: >-
+        our friend Cassius , to my great joy, had repulsed the enemy from Antioch :
+        Bibulus had taken over his province
+      supports: []
+    - source: cassius-dio
+      locator: '40.30'
+      quote: >-
+        He had scarcely retired when Bibulus arrived to govern Syria . … So this war
+        between the Romans and Parthians came to an end in the fourth year after it had
+        begun, and while Marcus Marcellus and Sulpicius Rufus were consuls.
+      supports: [from]
+    - source: cicero-att
+      locator: '5.20.3'
+      quote: >-
+        Cassius , then confined to Antioch
+      supports: [where]
+    - source: cicero-att
+      locator: 5.21.2
+      quote: >-
+        It is true that the Parthians had retired from Antioch before the arrival of
+        Bibulus , but it was from no success of our arms.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Autumn 51. Cicero tells Atticus that Cassius won a handsome victory (Att. 5.20),
+    and later that the Parthians left Antioch through no success of Roman arms and were
+    wintering in Cyrrhestica (Att. 5.21). Dio says their first raid was small, and that
+    they gave up because they could not take walled towns, with Cassius harassing them
+    (40.28-29).
+
+- id: cicero-on-mount-amanus
+  kind: battle
+  names:
+    - { text: Cicero's attack on Mount Amanus, lang: en, preferred: true }
+  summary: >-
+    Cicero, governing Cilicia, surprised the hill people of Mount Amanus at dawn,
+    killing or capturing many, and was hailed imperator.
+  from: { year: 51 BCE, month: 10, day: 13, calendar: roman-republican }
+  after: [cassius-repulses-the-parthians]
+  where:
+    at: [36.3333, 36.75]
+    confidence: uncertain
+    note: >-
+      The point is Pleiades' for Erana, the chief place of Amanus, whose site is not
+      known.
+  parties:
+    - people: [cicero]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cicero-att
+          locator: '5.20.3'
+          quote: >-
+            Here, on the 13th of October, we cut a large number of the enemy to pieces.
+            … I was greeted as imperator by the soldiers.
+          supports: [role, outcome]
+        - source: cicero-fam
+          locator: '15.4'
+          quote: >-
+            TO M. PORCIUS CATO … I led my army to Amanus
+          supports: [polity]
+        - source: cicero-fam
+          locator: '2.10'
+          quote: >-
+            M. CICERO, imperator, greets M. Caelius
+          supports: [people]
+    - people: [q-cicero, c-pomptinus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cicero-fam
+          locator: '15.4'
+          quote: >-
+            I and my legate Quintus (my brother) commanding one, my legate C. Pomptinus
+            another, and my legates M. Anneius and L. Tullius the rest — we surprised
+            most of the inhabitants, who, being cut off from all retreat, were killed or
+            taken prisoners.
+          supports: [people, polity, role, outcome]
+    - polity: amanienses
+      role: defender
+      outcome: lost
+      sources:
+        - source: cicero-fam
+          locator: '2.10'
+          quote: >-
+            with my full forces I harassed the population of Amanus , our immemorial
+            foes. Many were killed and taken prisoners, the rest were scattered
+          supports: [polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: cicero-fam
+      locator: '15.4'
+      url: https://www.thelatinlibrary.com/cicero/fam15.shtml
+      quote: >-
+        a. d. III Id. Oct., cum lucisceret, in Amanum ascenderem
+      supports: [from]
+    - source: cassius-dio
+      locator: '40.30'
+      quote: >-
+        He had scarcely retired when Bibulus arrived to govern Syria . … So this war
+        between the Romans and Parthians came to an end in the fourth year after it had
+        begun, and while Marcus Marcellus and Sulpicius Rufus were consuls.
+      supports: [from]
+    - source: cicero-att
+      locator: '5.20.3'
+      quote: >-
+        Meanwhile Bibulus arrived.
+      supports: [from]
+    - source: cicero-fam
+      locator: '15.4'
+      quote: >-
+        Erana , which was more like a town than a village, and was the capital of Amanus
+      supports: [where]
+    - source: pleiades
+      locator: places/662159
+      url: https://pleiades.stoa.org/places/662159/json
+      quote: >-
+        The city's precise location is not known
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    a.d. III Id. Oct. is 13 October. Cicero's own account. Bibulus then tried the same
+    on his side of the mountain and lost his first cohort (Att. 5.20).
+
+- id: siege-of-pindenissus
+  kind: siege
+  names:
+    - { text: Siege of Pindenissus, lang: en, preferred: true }
+  summary: >-
+    After 57 days Cicero took Pindenissus, a hill town of the Free Cilicians, which
+    surrendered on 17 December. Its captives were sold.
+  from: { year: 51 BCE, calendar: roman-republican }
+  to: { year: 51 BCE, month: 12, day: 17, calendar: roman-republican }
+  after: [cicero-on-mount-amanus]
+  parties:
+    - people: [cicero]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cicero-att
+          locator: '5.20.1'
+          quote: >-
+            on the morning of the Saturnalia (17th December) the Pindenissetae
+            surrendered to me
+          supports: [role, outcome]
+        - source: cicero-fam
+          locator: '15.4'
+          quote: >-
+            TO M. PORCIUS CATO … I led the army away to Pindenissus
+          supports: [polity]
+        - source: cicero-fam
+          locator: '2.10'
+          quote: >-
+            M. CICERO, imperator, greets M. Caelius
+          supports: [people]
+    - polity: eleutherocilices
+      role: defender
+      outcome: lost
+      sources:
+        - source: cicero-fam
+          locator: '15.4'
+          quote: >-
+            Pindenissus, a town of the Eleutherocilices … they surrendered to me on the
+            fifty-seventh day
+          supports: [polity, role, outcome]
+  prominence: 4
+  sources:
+    - source: cicero-att
+      locator: '5.20'
+      url: https://www.thelatinlibrary.com/cicero/att5.shtml
+      quote: >-
+        Saturnalibus mane se mihi Pindenissitae dediderunt septimo et quinquagesimo die
+        postquam oppugnare eos coepimus.
+      supports: [to]
+    - source: cassius-dio
+      locator: '40.30'
+      quote: >-
+        He had scarcely retired when Bibulus arrived to govern Syria . … So this war
+        between the Romans and Parthians came to an end in the fourth year after it had
+        begun, and while Marcus Marcellus and Sulpicius Rufus were consuls.
+      supports: [from, to]
+    - source: cicero-att
+      locator: '5.20.5'
+      quote: >-
+        the captives were sold on the third day of the Saturnalia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cicero's own account. The Saturnalia began on 17 December; the siege began 57 days
+    before. The site is not known.
+
+- id: pacorus-set-against-orodes
+  kind: revolt
+  names:
+    - { text: Pacorus set up against Orodes, lang: en, preferred: true }
+  summary: >-
+    Bibulus, governing Syria, won over a Parthian satrap and had him raise the prince
+    Pacorus against his father, turning the Parthians on each other.
+  from: 51 BCE
+  partOf: [parthian-war-of-crassus]
+  after: [cassius-repulses-the-parthians]
+  parties:
+    - people: [m-bibulus]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '40.30'
+          quote: >-
+            Bibulus arrived to govern Syria . … He administered the subject territory in
+            peace, and turned the Parthians against one another.
+          supports: [people, role]
+        - source: livy-per
+          locator: '108'
+          quote: >-
+            the war conducted by Marcus Bibulus in Syria
+          supports: [polity]
+    - people: [ornodapates, pacorus-i]
+      polity: parthia
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '40.30'
+          quote: >-
+            turned the Parthians against one another. For after winning the friendship of
+            Ornodapates, a satrap, who had a grudge against Orodes , he persuaded him
+            through messengers to set up Pacorus as king, and with him to conduct a
+            campaign against the other.
+          supports: [people, polity, role]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '40.30'
+      quote: >-
+        So this war between the Romans and Parthians came to an end in the fourth year
+        after it had begun, and while Marcus Marcellus and Sulpicius Rufus were consuls.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio alone. Pacorus was still in Syria with the army in the winter of 51-50 (Cicero,
+    Att. 5.21), so the intrigue may belong to 50.

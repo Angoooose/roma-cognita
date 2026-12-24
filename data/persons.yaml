@@ -5094,3 +5094,189 @@
     - { source: wikidata-dprr, locator: P6863 1866 }
   confidence: certain
   review: draft
+
+- id: c-marcellus-cos-50
+  names:
+    - { text: 'C. Claudius Marcellus (consul 50)', preferred: true }
+  dprr: 2396
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2396 }
+  confidence: certain
+  review: draft
+
+- id: surena
+  names:
+    - { text: Surena, preferred: true }
+  sources:
+    - source: plutarch
+      locator: Crassus 21.6
+      quote: >-
+        Nor was Surena an ordinary man at all
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The Parthian commander at Carrhae. Plutarch and Strabo use the word as his name.
+
+- id: silaces
+  names:
+    - { text: Silaces, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: 40.12.2
+      quote: >-
+        Silaces, then satrap of that region
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: osaces
+  names:
+    - { text: Osaces, preferred: true }
+  sources:
+    - source: cicero-att
+      locator: '5.20.3'
+      quote: >-
+        the Parthian leader, Osaces, a man in high authority
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: abgar-of-osroene
+  names:
+    - { text: Abgar of Osroene, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: 40.20.1
+      quote: >-
+        Abgarus of Osroene
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: pitholaus
+  names:
+    - { text: Pitholaus, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '14.120'
+      quote: >-
+        Pitholaus , who succeeded Aristobulus in his seditious practices
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: m-marcellus-cos-51
+  names:
+    - { text: 'M. Claudius Marcellus (consul 51)', preferred: true }
+  dprr: 2398
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2398 }
+  confidence: certain
+  review: draft
+
+- id: ser-sulpicius-rufus-cos-51
+  names:
+    - { text: 'Ser. Sulpicius Rufus (consul 51)', preferred: true }
+  dprr: 2088
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2088 }
+  confidence: certain
+  review: draft
+
+- id: q-metellus-nepos-cos-57
+  names:
+    - { text: 'Q. Caecilius Metellus Nepos (consul 57)', preferred: true }
+  dprr: 2247
+  sources:
+    - { source: wikidata-dprr, locator: P6863 2247 }
+  confidence: certain
+  review: draft
+
+- id: p-lentulus-spinther
+  names:
+    - { text: P. Cornelius Lentulus Spinther, preferred: true }
+  sources:
+    - source: cicero-pis
+      locator: '34'
+      quote: >-
+        Publius Lentulus the consul passed a law concerning me in the comitia centuriata
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Consul of 57.
+
+- id: t-annius-milo
+  names:
+    - { text: T. Annius Milo, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.45.3'
+      quote: >-
+        the zealous activity of Annius Milo , tribune of the people
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Tribune in 57 and a candidate for the consulship of 52.
+
+- id: julia-caesaris
+  names:
+    - { text: Julia (daughter of Caesar), preferred: true }
+  sources:
+    - source: livy-per
+      locator: '106'
+      quote: >-
+        Julia , Caesar 's daughter and Pompey 's wife
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: ornodapates
+  names:
+    - { text: Ornodapates, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '40.30'
+      quote: >-
+        Ornodapates, a satrap, who had a grudge against Orodes
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: berenice-iv
+  names:
+    - { text: Berenice IV, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '39.13.1'
+      quote: >-
+        placed Berenice , his daughter, on the throne in his place
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: dion-of-alexandria
+  names:
+    - { text: Dion of Alexandria, preferred: true }
+  sources:
+    - source: strabo
+      locator: '17.1.11'
+      quote: >-
+        at their head was Dion the academic philosopher
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: alexander-son-of-aristobulus
+  names:
+    - { text: Alexander son of Aristobulus, preferred: true }
+  sources:
+    - source: josephus-bj
+      locator: '1.160'
+      quote: >-
+        Alexander , that son of Aristobulus
+      supports: []
+  confidence: certain
+  review: draft
