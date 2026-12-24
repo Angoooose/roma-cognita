@@ -18,18 +18,18 @@ const POWERS: Record<string, string> = {
 }
 
 /**
- * Muted, mid-light hues for independent powers: blues, violets and teal, apart from
- * Rome's red and from everything the ground is. An olive, ochre or brown power would
- * pass for land no one claims.
+ * Muted blues and sea-greens for independent powers, apart from Rome's red and from
+ * everything the ground is. An olive, ochre or brown power would pass for land no one
+ * claims, and a violet belongs to nothing else on the map, so it looks laid over it.
  */
 const FALLBACK = [
-  '#A48CC4',
-  '#4F8C93',
-  '#75659A',
-  '#8C5C8E',
-  '#5A7398',
-  '#8FA3B5',
-  '#4B568C',
+  '#5F8FA6',
+  '#3F7F7F',
+  '#3E6C8C',
+  '#66849A',
+  '#416C8F',
+  '#93AEBB',
+  '#33566F',
 ]
 
 const PARCHMENT = new THREE.Color('#D8D2C4')

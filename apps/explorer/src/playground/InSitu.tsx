@@ -195,7 +195,7 @@ const LEGEND_63_BCE: LegendData = {
         atoms: 53,
       },
       { id: 'parthia', name: 'Parthia', fill: '#4f8c93', atoms: 2 },
-      ...['#8fa3b5', '#75659a', '#a48cc4', '#8c5c8e', '#5a7398', '#4b568c'].map(
+      ...['#93aebb', '#3e6c8c', '#5f8fa6', '#66849a', '#416c8f', '#33566f'].map(
         (fill, k) => ({
           id: `other-${k}`,
           name: '',

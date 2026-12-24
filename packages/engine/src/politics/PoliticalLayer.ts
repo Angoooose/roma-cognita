@@ -62,6 +62,8 @@ export const politicsUniforms = {
   fading: uniform(0),
   /** 1 while any claim is thinned or turning, so otherwise the shader skips the lookup. */
   thinning: uniform(0),
+  /** How far the legend is showing one kind of claim, 0 to 1: its colours grow richer. */
+  showing: uniform(0),
   /** How strongly fills cover the ground; set from the zoom (§7.6). */
   fill: uniform(0.6),
   /** Border glow strength; rises as fills fade out close in. */
@@ -320,8 +322,8 @@ export class PoliticalLayer {
   }
 
   /**
-   * Shows one kind of ground alone: it keeps its colours, and every other claim thins to a
-   * trace over the land, which is left as it is. Null shows everything. It holds across year
+   * Shows one kind of ground alone: its colours grow a little richer, and every other claim thins
+   * to a trace over the land, which is left as it is. Null shows everything. It holds across year
    * changes.
    */
   showKind(kind: ClaimKind | null) {
@@ -361,6 +363,7 @@ export class PoliticalLayer {
     const heldTo = this.kind ? 1 : 0
     let moving = this.held !== heldTo
     this.held = toward(this.held, heldTo)
+    politicsUniforms.showing.value = this.holdFills
     let turned = false
     for (let label = 0; label < TABLE_WIDTH; label++) {
       if (this.thin[label] === this.thinTo[label]) continue

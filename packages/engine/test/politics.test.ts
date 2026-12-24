@@ -97,11 +97,13 @@ it.each<[ClaimKind, string[]]>([
   settle()
   expect(thinned()).toEqual(others)
   expect(politicsUniforms.thinning.value).toBe(1)
+  expect(politicsUniforms.showing.value).toBe(1)
   expect(layer.holdFills).toBe(1)
   layer.showKind(null)
   settle()
   expect(thinned()).toEqual([])
   expect(politicsUniforms.thinning.value).toBe(0)
+  expect(politicsUniforms.showing.value).toBe(0)
   expect(layer.holdFills).toBe(0)
 })
 
@@ -113,10 +115,10 @@ it('keeps showing a kind when ground changes hands', () => {
   expect(thinned()).toEqual(['galatia'])
 })
 
-it('gives no other power a colour of the ground', () => {
+it('gives every other power a blue or a sea-green', () => {
   for (const id of ['dacia', 'thracia', 'rhodus', 'olba', 'lycia', 'noricum', 'parthia']) {
     const { h } = powerColour(id).getHSL({ h: 0, s: 0, l: 0 })
     expect(h * 360).toBeGreaterThan(170)
-    expect(h * 360).toBeLessThan(320)
+    expect(h * 360).toBeLessThan(230)
   }
 })

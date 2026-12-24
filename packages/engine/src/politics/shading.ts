@@ -66,6 +66,14 @@ const WIDEST_LINE_PX = 4
 /** How much of its colour a claim keeps while the legend shows other ground (`showKind`). */
 const THINNED = 0.16
 
+/**
+ * How much of the white in a claim's colour is taken out while the legend shows it. A pale
+ * client grows richer, and a full colour, with little white in it, hardly changes: so the
+ * pale ones stand out without passing for their power's own ground. It stays as light as it
+ * was, as a darker pink is brown and no longer the legend's.
+ */
+const ENRICHED = 0.4
+
 /** For use inside a `Fn`, where what it looks up is kept in variables. */
 export function politicalShading(
   tex: THREE.TextureNode,
@@ -207,6 +215,17 @@ export function politicalShading(
   // A claim the legend is not showing thins out, with its glow: the land under it is left as
   // it is, so what is shown is the only strong colour on the map.
   const kept = mix(float(1), THINNED, thin)
+  // What it does show grows richer: less white in its colour, at the same lightness.
+  const LUMA = vec3(0.2126, 0.7152, 0.0722)
+  const luma = dot(fill.xyz, LUMA)
+  const white = min(min(fill.x, fill.y), fill.z)
+    .mul(politicsUniforms.showing)
+    .mul(float(1).sub(thin))
+    .mul(ENRICHED)
+  const colour = fill.xyz
+    .sub(white)
+    .mul(luma.div(max(luma.sub(white), 1e-4)))
+    .toVar()
 
   const zone = float(1).sub(smoothstep(float(0), zoneKm, abs(d)))
 
@@ -230,8 +249,7 @@ export function politicalShading(
 
   // Glow: a band of the realm's own colour, richer than its fill, along a power border
   // and on the claimed side only.
-  const luma = dot(fill.xyz, vec3(0.2126, 0.7152, 0.0722))
-  const glow = clamp(mix(vec3(luma), fill.xyz, 1.15).mul(0.94), 0, 1)
+  const glow = clamp(mix(vec3(luma), colour, 1.15).mul(0.94), 0, 1)
   const glowAlpha = zone
     .mul(power)
     .mul(float(1).sub(schematic))
@@ -253,7 +271,7 @@ export function politicalShading(
   const focusGlowAlpha = zone.mul(focusEdge).mul(focusInside).mul(0.85)
 
   return {
-    fill: fill.xyz,
+    fill: colour,
     fillAlpha: fill.w.mul(politicsUniforms.fill).mul(feather).mul(kept).mul(on),
     glow,
     glowAlpha: max(glowAlpha, focusGlowAlpha),

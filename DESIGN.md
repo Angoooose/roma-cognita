@@ -475,8 +475,9 @@ from vector lines.
   similar links up to the top. A power's own ground and its provinces are one
   colour, told apart by borders and names: a shade between them would mean
   nothing. Client kingdoms are the colour washed towards parchment, each with a
-  small, stable shift. Other powers are blues, violets and teal, never a colour
-  the ground has. Colours are style, in `politics/palette.ts`, not data.
+  small, stable shift. Other powers are muted blues and sea-greens: never a
+  colour the ground has, nor a violet, which nothing else on the map does. Colours
+  are style, in `politics/palette.ts`, not data.
 - **One sign for each thing.** Hue says who holds the ground, paleness that a
   client does, and a soft edge that the frontier is rough.
 - **Doubt is asked for, not drawn.** An uncertain claim is as solid as any other.
@@ -1778,18 +1779,18 @@ copy. What we take from it:
 
 ### 8.1 Palette
 
-| Token          | Hex                                               | Use                                                                  |
-| -------------- | ------------------------------------------------- | -------------------------------------------------------------------- |
-| `sea-deep`     | `#1E3150`                                         | open sea                                                             |
-| `sea-shallow`  | `#3E8C98`                                         | shallows band                                                        |
-| `parchment`    | `#D8D2C4`                                         | what client kingdoms' colour is washed towards                       |
-| `paper`        | `#D9CFB8`                                         | the sheet beyond the known world, browning towards `#CDBE9E` far out |
-| `ground-arid`  | `#D6A774`                                         | desert, steppe                                                       |
-| `ground-green` | `#7C8848`                                         | fertile lowland                                                      |
-| `rock`         | `#8C8378`                                         | high and steep ground                                                |
-| `ink`          | `#2A241E`                                         | type, borders, roads                                                 |
-| `ink-sea`      | `#B48C48`                                         | sea names                                                            |
-| political      | Rome `#AE4A42`; others muted blue, violet or teal | assigned per power, stable across years                              |
+| Token          | Hex                                            | Use                                                                  |
+| -------------- | ---------------------------------------------- | -------------------------------------------------------------------- |
+| `sea-deep`     | `#1E3150`                                      | open sea                                                             |
+| `sea-shallow`  | `#3E8C98`                                      | shallows band                                                        |
+| `parchment`    | `#D8D2C4`                                      | what client kingdoms' colour is washed towards                       |
+| `paper`        | `#D9CFB8`                                      | the sheet beyond the known world, browning towards `#CDBE9E` far out |
+| `ground-arid`  | `#D6A774`                                      | desert, steppe                                                       |
+| `ground-green` | `#7C8848`                                      | fertile lowland                                                      |
+| `rock`         | `#8C8378`                                      | high and steep ground                                                |
+| `ink`          | `#2A241E`                                      | type, borders, roads                                                 |
+| `ink-sea`      | `#B48C48`                                      | sea names                                                            |
+| political      | Rome `#AE4A42`; others muted blue or sea-green | assigned per power, stable across years                              |
 
 ### 8.2 Type
 
@@ -1845,15 +1846,17 @@ copy. What we take from it:
     a year with events, how surely their points are placed. It lists only what the map shows: a kind of doubt in a year that has
     some, a mark at a zoom that draws it, and a town only where there is room, as
     a named dot explains itself. Pointing at a row of the first two columns also
-    shows that ground alone: it keeps its colour, held up at zooms where fills
-    fade, and every other claim thins to a trace. The land itself is left as it
-    is. Repainting it to set off a small part fails either way: pale, it reads as
-    the part picked out; dark, it is no longer this map. No claim recorded is only
-    a key, as that land has no colour to show. A click keeps it so. "Show
-    uncertain claims" is a row only for that, as the map has no sign for doubt
-    (§7.3): it has an eye, not a swatch. The legend is not a dialog: the map and
-    timeline stay live while it is open, and only its row closes it. It starts
-    closed, and the reader's choice is remembered.
+    shows that ground alone: its colour is held up at zooms where fills fade and
+    loses some of its white, so a pale client stands out and a full colour hardly
+    changes, and every other claim thins to a trace. It gets no outline: one breaks
+    off at every coast, buries a small kingdom, and reads as a stronger border. The
+    land itself is left as it is. Repainting it to set off a small part fails
+    either way: pale, it reads as the part picked out; dark, it is no longer this
+    map. No claim recorded is only a key, as that land has no colour to show. A
+    click keeps it so. "Show uncertain claims" is a row only for that, as the map
+    has no sign for doubt (§7.3): it has an eye, not a swatch. The legend is not a
+    dialog: the map and timeline stay live while it is open, and only its row
+    closes it. It starts closed, and the reader's choice is remembered.
   - Events have the top-right corner: a bar that gives the year's count and opens to
     its list, and from there to one event. The list is in order of time under the wars
     its events were fought in, each with its years as a run of segments, and then what
