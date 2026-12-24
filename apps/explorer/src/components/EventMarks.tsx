@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { EventPoint, REACH } from '@/components/EventPoint.tsx'
 import { COLUMN } from '@/components/Panel.tsx'
 import { useEvents } from '@/eventsStore.ts'
-import { type Events, onPlate, spotOf } from '@/lib/events.ts'
+import { type Events, spotOf, whenIn } from '@/lib/events.ts'
 import {
   type Box,
   gather,
@@ -67,7 +67,7 @@ export function EventMarks({ keepView }: { keepView: boolean }) {
       map={map}
       events={shown}
       selected={selected}
-      date={(e) => (war ? formatYear(e.from.year) : onPlate(e, year))}
+      date={(e) => (war ? formatYear(e.from.year) : whenIn(e, year, true))}
     />
   )
 }
@@ -321,7 +321,7 @@ function Marks(props: {
                     onClick={() => setSpread(m.id)}
                     className={cn(
                       PLATE_LOOK,
-                      'figures pointer-events-auto h-7 px-1.5 text-[13px] text-[#6b5d4b] shadow-[0_3px_8px_-3px_rgb(27_22_18/0.6)] hover:bg-[#e3d7bc] dark:text-[#cbbd9f] dark:hover:bg-[#3d3428]',
+                      'figures pointer-events-auto h-7 px-1.5 text-[13px] text-[#6b5d4b] decoration-dotted underline-offset-[3px] shadow-[0_3px_8px_-3px_rgb(27_22_18/0.6)] hover:text-[#9a3e35] hover:underline dark:text-[#cbbd9f] dark:hover:text-[#d4ae66]',
                     )}
                   >
                     +{m.more.length}
@@ -361,12 +361,18 @@ function Plate(props: {
         PLATE_LOOK,
         'pointer-events-auto flex h-7 w-full items-baseline gap-2 px-[9px] pt-[3px] leading-[19px] whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring',
         props.joined && '-mt-px',
-        lit && !selected && 'bg-[#e3d7bc] dark:bg-[#3d3428]',
         selected &&
           'border-[rgb(248_241_226/0.55)] bg-[#9a3e35] text-[#f8f1e2] dark:border-[rgb(248_241_226/0.55)] dark:bg-[#9a3e35] dark:text-[#f8f1e2]',
       )}
     >
-      <span className="font-medium" style={{ fontSize: NAME_EM[e.prominence] }}>
+      <span
+        className={cn(
+          'font-medium decoration-dotted underline-offset-[3px]',
+          lit && 'underline',
+          lit && !selected && 'text-[#9a3e35] dark:text-[#d4ae66]',
+        )}
+        style={{ fontSize: NAME_EM[e.prominence] }}
+      >
         {plateName(e)}
       </span>
       {props.date && (

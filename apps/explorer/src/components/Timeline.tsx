@@ -1,9 +1,18 @@
 import { ChevronLeft, ChevronRight, MoveHorizontal, X } from 'lucide-react'
 import { Slider as SliderPrimitive } from 'radix-ui'
-import { type KeyboardEvent, type ReactNode, useEffect, useMemo, useState } from 'react'
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
+import { createPortal } from 'react-dom'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { Compass } from '@/components/Compass.tsx'
 import { cn } from '@/lib/utils'
+import { count } from '@/lib/events.ts'
 import { formatYear } from '@/lib/year.ts'
 import { useEvents } from '@/eventsStore.ts'
 import { useExplorer } from '@/store.ts'
@@ -76,7 +85,7 @@ export function TimelinePanel({
   year: number
   span: [number, number]
   onYear: (year: number) => void
-  /** How many events each year has, for the bars under the rule. */
+  /** How many events each year has, for the bars on the rule. */
   counts?: Map<number, number>
   /** Whether the bars are out: while the reader has the events open. */
   showCounts?: boolean
@@ -157,11 +166,11 @@ const LABEL_GAP = 22
 /** The index is the sea names' gold (labels/LabelLayer.ts), apart from the cream rule. */
 const INDEX = 'var(--gold)'
 /** Where the rule runs, from the top of the scale. */
-const RULE_Y = 11
+const RULE_Y = 17
 /** The width of a year's bar of events: a year's pitch, less a gap to the next. */
 const BAR = 2.6
-/** The longest bar, for the year with the most events: it stops short of the numbers. */
-const BAR_MAX = 9.5
+/** The tallest bar, for the year with the most events: it stops short of the strip's edge. */
+const BAR_MAX = 14
 
 function Scale(props: {
   year: number
@@ -188,6 +197,18 @@ function Scale(props: {
     const clear = Math.min(y - first, last - y) * perYear >= LABEL_GAP
     ticks.push({ year: y, bce, major, label: end || (bce % every === 0 && clear) })
   }
+  const [pointed, setPointed] = useState<{ year: number; x: number; top: number } | null>(
+    null,
+  )
+  /** The year under the pointer, and the middle of its bar in the window. */
+  const onPoint = (e: PointerEvent<HTMLElement>) => {
+    const box = e.currentTarget.getBoundingClientRect()
+    const [left, width] = [box.left + 6, box.width - 12]
+    const share = Math.min(1, Math.max(0, (e.clientX - left) / width))
+    const y = first + Math.round(share * (last - first))
+    const x = left + ((y - first) / (last - first)) * width
+    setPointed((p) => (p?.year === y ? p : { year: y, x, top: box.top }))
+  }
   // ← → belong to the page-wide handler, which knows shift means five years; stop the
   // slider stepping too when it has focus.
   const onSliderKey = (e: KeyboardEvent) => {
@@ -209,6 +230,8 @@ function Scale(props: {
         value={[year]}
         onValueChange={([y]) => onYear(y)}
         onKeyDown={onSliderKey}
+        onPointerMove={showCounts ? onPoint : undefined}
+        onPointerLeave={() => setPointed(null)}
       >
         <SliderPrimitive.Track className="relative h-full grow">
           {/* Inset by half the thumb, where Radix keeps its centre. */}
@@ -227,7 +250,7 @@ function Scale(props: {
                   x1={at(t.year)}
                   x2={at(t.year)}
                   y1={RULE_Y}
-                  y2={RULE_Y + (t.major || t.label ? 6 : 3.5)}
+                  y2={RULE_Y - (t.major || t.label ? 6 : 3.5)}
                   stroke="currentColor"
                   strokeOpacity={t.major ? 0.85 : 0.5}
                   // The bars stand where the ticks do, and take their place.
@@ -239,7 +262,7 @@ function Scale(props: {
                 {t.label && (
                   <text
                     x={at(t.year)}
-                    y={RULE_Y + 20}
+                    y={RULE_Y + 19}
                     textAnchor="middle"
                     fill="currentColor"
                     fillOpacity={t.major ? 0.9 : 0.65}
@@ -250,9 +273,10 @@ function Scale(props: {
                 )}
               </g>
             ))}
-            {/* A bar hangs under each year with events, longer where there are more: by the
+            {/* A bar stands on each year with events, taller where there are more: by the
                 square root, so a quiet year still shows beside the fullest. They grow out
-                of the rule together, and fold back into it. */}
+                of the rule together, and fold back into it. The year shown and the one
+                pointed at are picked out from the rest. */}
             <g
               className="transition-transform duration-250 ease-out motion-reduce:transition-none"
               style={{
@@ -264,11 +288,15 @@ function Scale(props: {
                 <rect
                   key={y}
                   x={at(y)}
-                  y={RULE_Y}
+                  y={RULE_Y - BAR_MAX * Math.sqrt(n / most)}
                   width={BAR}
                   height={BAR_MAX * Math.sqrt(n / most)}
                   transform={`translate(${-BAR / 2} 0)`}
-                  className="fill-primary"
+                  className={
+                    y === year || y === pointed?.year
+                      ? 'fill-primary'
+                      : 'fill-muted-foreground/60'
+                  }
                 />
               ))}
             </g>
@@ -277,18 +305,33 @@ function Scale(props: {
         <SliderPrimitive.Thumb
           aria-valuetext={formatYear(year)}
           className="group/thumb relative block w-3 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          style={{ height: RULE_Y }}
+          style={{ height: RULE_Y + 10 }}
         >
-          {/* The index: a small pointer whose tip meets the rule. */}
+          {/* The index: a small pointer under the rule, whose tip meets it. */}
           <svg
             viewBox="0 0 12 9"
-            className="absolute inset-x-0 bottom-0 h-2 w-[11px] overflow-visible transition-transform group-hover/thumb:scale-110"
+            className="absolute inset-x-0 bottom-0.5 h-2 w-[11px] overflow-visible transition-transform group-hover/thumb:scale-110"
           >
-            <polygon points="0,0 12,0 6,9" fill={INDEX} />
+            <polygon points="0,9 12,9 6,0" fill={INDEX} />
           </svg>
         </SliderPrimitive.Thumb>
       </SliderPrimitive.Root>
+      {showCounts && pointed && <Count {...pointed} n={counts?.get(pointed.year) ?? 0} />}
     </div>
+  )
+}
+
+/** How many events the year pointed at has, over its bar; outside the strip, which clips. */
+function Count({ year, x, top, n }: { year: number; x: number; top: number; n: number }) {
+  return createPortal(
+    <div
+      className="figures pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-md bg-foreground px-2.5 py-1 text-xs font-medium whitespace-nowrap text-background"
+      style={{ left: x, top: top - 8 }}
+      aria-hidden
+    >
+      {formatYear(year)} · {n ? count(n, 'event') : 'none recorded'}
+    </div>,
+    document.body,
   )
 }
 

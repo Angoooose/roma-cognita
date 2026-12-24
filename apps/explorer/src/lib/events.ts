@@ -38,6 +38,40 @@ export class Events {
     return { events: on.filter((e) => !background(e)), background: on.filter(background) }
   }
 
+  /**
+   * A year's list under the wars its events were fought in: each war with what of it fell
+   * in the year, those that merely ran on after them, then what was part of no war.
+   */
+  yearByWar(year: number): WarGroup[] {
+    const { events, background: wars } = this.inYear(year)
+    const groups = new Map<string, WarGroup>()
+    const loose: EventEntry[] = []
+    for (const e of events) {
+      const war = this.root(e)
+      if (war === e) loose.push(e)
+      else {
+        const g = groups.get(war.id) ?? { war, events: [] }
+        groups.set(war.id, g)
+        g.events.push(e)
+      }
+    }
+    for (const war of wars)
+      if (this.root(war) === war && !groups.has(war.id))
+        groups.set(war.id, { war, events: [] })
+    // A war with a place of its own heads its events rather than standing among the others.
+    const others = loose.filter((e) => !groups.has(e.id))
+    const out = [...groups.values()].sort(
+      (a, b) => Number(!a.events.length) - Number(!b.events.length),
+    )
+    return others.length ? [...out, { events: others }] : out
+  }
+
+  /** The outermost war an event was part of, or the event itself. */
+  private root(e: EventEntry): EventEntry {
+    const parent = e.partOf.map((id) => this.get(id)).find(Boolean)
+    return parent ? this.root(parent) : e
+  }
+
   /** How many events each year has, for the timeline. */
   counts(): Map<number, number> {
     const out = new Map<number, number>()
@@ -74,6 +108,12 @@ export class Events {
   }
 }
 
+export interface WarGroup {
+  /** None for what was part of no war. */
+  war?: EventEntry
+  events: EventEntry[]
+}
+
 export const covers = (e: EventEntry, year: number) =>
   e.from.year <= year && year <= e.to.year
 
@@ -97,34 +137,56 @@ const MONTHS = [
   'December',
 ]
 
-const day = (d: EventDate) =>
-  d.month ? `${d.day ? `${d.day} ` : ''}${MONTHS[d.month - 1]}` : ''
+const day = (d: EventDate, short = false) => {
+  if (!d.month) return ''
+  const month = MONTHS[d.month - 1]
+  return `${d.day ? `${d.day} ` : ''}${short ? month.slice(0, 3) : month}`
+}
 
 /** `4–5 January`, `9 March – 2 April`; within one year, so without it. */
-function days(e: EventEntry) {
-  const [a, b] = [day(e.from), day(e.to)]
+function days(e: EventEntry, short = false) {
+  const [a, b] = [day(e.from, short), day(e.to, short)]
   if (!a || a === b) return b
   if (!b) return a
   if (e.from.month === e.to.month) return e.from.day ? `${e.from.day}–${b}` : `to ${b}`
   return `${a} – ${b}`
 }
 
-/** When it was, beside its name in a year's list, where the year is already said. */
-export function whenIn(e: EventEntry, year: number) {
+/**
+ * When it was, beside its name in a year's list, where the year is already said; nothing
+ * where no day is known, which is most of them. `short` cuts the months to three letters.
+ */
+export function whenIn(e: EventEntry, year: number, short = false) {
   if (background(e)) return formatSpan([e.from.year, e.to.year])
   if (e.from.year !== e.to.year) {
-    const short = 1 - e.to.year
-    if (year === e.to.year)
-      return day(e.to) ? `until ${day(e.to)}` : `from ${1 - e.from.year}`
-    return `to ${day(e.to) ? `${day(e.to)} ` : ''}${short}`
+    const last = day(e.to, short)
+    if (year === e.to.year) return last ? `until ${last}` : `from ${1 - e.from.year}`
+    return `to ${last ? `${last} ` : ''}${1 - e.to.year}`
   }
-  return days(e) || 'no day known'
+  return days(e, short)
 }
 
-/** The day on a mark's plate; nothing where none is known. */
-export function onPlate(e: EventEntry, year: number) {
-  const when = whenIn(e, year)
-  return when === 'no day known' ? '' : when
+/**
+ * The line under a name in a year's list: the day, and the place unless the name already
+ * says it. Empty where neither is known.
+ */
+export function whenWhere(e: EventEntry, year: number) {
+  const place = e.where?.name && e.name.includes(e.where.name) ? '' : whereIs(e)
+  return cap([whenIn(e, year), place].filter(Boolean).join(' · '))
+}
+
+/** `near Utica`, `Roma`, `perhaps near Aesernia`; `place in doubt` for a doubtful point. */
+export function whereIs(e: EventEntry) {
+  const spot = spotOf(e)
+  if (!e.where?.name) return spot === 'doubt' ? 'place in doubt' : ''
+  return `${WHERE[spot!]}${e.where.name}`
+}
+
+/** What goes before a place's name, by how surely the event was there. */
+export const WHERE: Record<Spot, string> = {
+  at: '',
+  near: 'near ',
+  doubt: 'perhaps near ',
 }
 
 /** When it was, in full: `9 August 48 BCE`, `48 BCE to 27 March 47 BCE`. */
@@ -157,8 +219,14 @@ export interface Participant {
   note?: string
 }
 
+type Outcome = NonNullable<EventEntry['parties'][number]['outcome']>
+
 export interface Side {
-  title: string
+  /** What they are called together: a side in a Roman quarrel, or what each did. */
+  name?: string
+  /** The one state all of them acted for, said once rather than under each. */
+  polity?: { id: string; name: string }
+  outcome?: Outcome
   who: Participant[]
 }
 
@@ -166,7 +234,7 @@ const FOUGHT = new Set<EventEntry['kind']>(['war', 'revolt', 'battle', 'siege', 
 
 /**
  * Who took part, in the groups the panel heads. Where it was fought, by side and how it
- * went for them (`Caesarians · won`); otherwise by what each did (`Died`).
+ * went for them, the winners first; otherwise by what each did (`Died`).
  */
 export function sides(e: EventEntry): Side[] {
   const fought = FOUGHT.has(e.kind)
@@ -176,38 +244,44 @@ export function sides(e: EventEntry): Side[] {
   const fates = new Map(
     e.parties.flatMap((p) => (p.outcome && sideOf(p) ? [[sideOf(p), p.outcome]] : [])),
   )
-  const out = new Map<string, Participant[]>()
+  const out = new Map<string, Side>()
   for (const p of e.parties) {
-    const title = fought ? sideTitle(p, p.outcome ?? fates.get(sideOf(p))) : did(e.kind, p)
-    const who = out.get(title) ?? []
-    out.set(title, who)
+    const outcome = fought ? (p.outcome ?? fates.get(sideOf(p))) : undefined
+    const name = fought ? (p.faction ?? (outcome ? undefined : part(p))) : did(e.kind, p)
+    const key = `${name}|${outcome}`
+    const side = out.get(key) ?? { name, outcome, who: [] }
+    out.set(key, side)
     const shared = {
       polity: p.polity,
       uncertain: p.confidence === 'uncertain',
       note: p.note,
     }
-    if (p.people.length) who.push(...p.people.map((x) => ({ ...x, ...shared })))
-    else if (p.polity) who.push({ ...shared, name: p.polity.name })
-    else if (p.faction) who.push({ ...shared, polity: undefined, name: p.faction })
+    if (p.people.length) side.who.push(...p.people.map((x) => ({ ...x, ...shared })))
+    else if (p.polity) side.who.push({ ...shared, name: p.polity.name })
+    // A side nobody is named for is said by its heading.
+    else if (p.faction && p.note) side.who.push({ ...shared, name: p.faction })
   }
-  return [...out]
-    .map(([title, who]) => ({ title, who }))
-    .map((s, _, all) => {
-      // Allies of no Roman side, beside one that met the same end.
-      const beside = all.some((o) => o.title.endsWith(` · ${s.title.toLowerCase()}`))
-      return beside ? { ...s, title: `Also ${s.title.toLowerCase()}` } : s
-    })
+  const rank = (s: Side) => (s.outcome === 'won' ? 0 : s.outcome === 'lost' ? 1 : 2)
+  return [...out.values()].map(underOneState).sort((a, b) => rank(a) - rank(b))
 }
 
-function sideTitle(
-  { faction, role }: Pick<EventEntry['parties'][number], 'faction' | 'role'>,
-  outcome?: string,
-) {
-  if (faction) return outcome ? `${faction} · ${outcome}` : faction
-  if (outcome) return cap(outcome)
-  if (role === 'victim') return 'Suffered'
-  return role === 'envoy' ? 'Envoy' : 'Took part'
+/**
+ * Where all of a side acted for one state, it is the side's rather than each one's. A side
+ * with no name is headed by it, so the state does not stand among its own people as well.
+ */
+function underOneState(s: Side): Side {
+  const polity = s.who[0]?.polity
+  const shared = polity && s.who.every((w) => w.polity?.id === polity.id && !w.uncertain)
+  if (!shared || (s.name && s.who.some((w) => w.name === polity.name))) return s
+  const who = s.who
+    .filter((w) => w.name !== polity.name)
+    .map((w) => ({ ...w, polity: undefined }))
+  return { ...s, polity, who }
 }
+
+/** The part played by one of no side, in a thing that was fought. */
+const part = ({ role }: Pick<EventEntry['parties'][number], 'role'>) =>
+  role === 'victim' ? 'Suffered' : role === 'envoy' ? 'Envoy' : 'Took part'
 
 function did(
   kind: EventEntry['kind'],
@@ -219,22 +293,64 @@ function did(
   return 'Acting'
 }
 
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
+export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-/** What a passage was cited for, as the panel says under it: `for the date and the place`. */
-export function backing(s: EventSource) {
-  if (!s.backs.length) return ''
-  const [last, ...rest] = [...s.backs].reverse()
-  return rest.length ? `for ${rest.reverse().join(', ')} and ${last}` : `for ${last}`
+// --- how we know -----------------------------------------------------------------------
+
+/** The passages for one thing said of an event, with what our notes add to them. */
+export interface Evidence {
+  title: string
+  notes: string[]
+  sources: EventSource[]
 }
 
-/** What it was and where, under its name: `Battle near`, then the place. */
-export function whatWhere(e: EventEntry): { what: string; name?: string; place?: string } {
-  const kind = cap(e.kind)
-  if (!e.where?.name) return { what: kind }
-  return {
-    what: `${kind} ${e.where.near ? 'near' : 'at'}`,
-    name: e.where.name,
-    place: e.where.place,
-  }
+const DATE = 'the date'
+const PLACE = 'the place'
+
+/**
+ * An event's passages by what each was read for: what happened, the date, the place and
+ * who took part. One that backs several is under each.
+ */
+export function evidence(e: EventEntry): Evidence[] {
+  const of = (test: (s: EventSource) => boolean) => e.sources.filter(test)
+  const notes = (...n: (string | undefined)[]) => n.filter((x): x is string => !!x)
+  const calendar = 'The day is by the Roman calendar of the time.'
+  return [
+    {
+      title: 'What happened',
+      notes: notes(e.note),
+      sources: of((s) => !s.backs.length),
+    },
+    {
+      title: 'The date',
+      notes: notes(e.romanCalendar && calendar),
+      sources: of((s) => s.backs.includes(DATE)),
+    },
+    {
+      title: 'The place',
+      notes: notes(e.where?.note),
+      sources: of((s) => s.backs.includes(PLACE)),
+    },
+    {
+      title: 'Who took part',
+      notes: notes(...e.parties.map((p) => p.note)),
+      sources: of((s) => s.backs.some((b) => b !== DATE && b !== PLACE)),
+    },
+  ].filter((x) => x.notes.length || x.sources.length)
 }
+
+/** Whom a passage names, as the panel says under it: `for Caesar and Mark Antony`. */
+export function naming(s: EventSource) {
+  const who = s.backs.filter((b) => b !== DATE && b !== PLACE)
+  if (!who.length) return ''
+  const last = who.at(-1)
+  return who.length > 1 ? `for ${who.slice(0, -1).join(', ')} and ${last}` : `for ${last}`
+}
+
+/** `Certain · 20 passages from 7 works`. */
+export function restsOn(e: EventEntry) {
+  const works = new Set(e.sources.map((s) => s.id)).size
+  return `${cap(e.confidence)} · ${count(e.sources.length, 'passage')} from ${count(works, 'work')}`
+}
+
+export const count = (n: number, thing: string) => `${n} ${thing}${n === 1 ? '' : 's'}`

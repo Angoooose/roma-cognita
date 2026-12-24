@@ -1741,17 +1741,26 @@ copy. What we take from it:
     open, and only its row closes it. It starts closed, and the reader's
     choice is remembered.
   - Events have the top-right corner: a bar that gives the year's count and opens to
-    its list, and from there to one event. The list is in order of time, wars that ran
-    the whole year last. The right-hand column shows one thing at a time: inspecting
+    its list, and from there to one event. The list is in order of time under the wars
+    its events were fought in, each with its years as a run of segments, and then what
+    was part of no war. Under a name stand the day and the place, where they are
+    known: a day nobody records is left out, not apologised for. A year of more than a
+    dozen events gives each one line, the larger in bold. The right-hand column shows one thing at a time: inspecting
     a place or territory folds the events to their bar above it, and opening an event
-    closes the inspector. A year without events says which years have them.
-  - An event's panel gives its date, one sentence, the sides and who won, what came
-    before and after, and its evidence, folded. A territory's panel says which event
-    began or ended it.
-  - While the list or an event is open, bars hang from the timeline's ruler under the
-    years that have events, longer for more. They grow out of the rule as the events
+    closes the inspector. A year without events offers the nearest years that have them.
+  - An event's panel gives the war it was part of, as a link over its name, then its
+    date and place, one sentence, the sides facing each other with the winners on the
+    left, and what came before and after. A war's lists all of its events by year. How
+    we know it is a page of its own behind the panel: the passages, by what each was
+    read for. A territory's panel tells how the ground changed hands, down one line
+    from holder to event to holder.
+  - What opens something is marked by its text, never by a ground behind it: a dotted
+    underline and the accent colour on hover. Names within running text, people's
+    among them, carry a faint dotted underline at rest.
+  - While the list or an event is open, bars stand on the timeline's ruler at the
+    years that have events, taller for more; pointing at one gives its count. They grow out of the rule as the events
     open and fold back as they close, and the ticks give way to them; the rest of
-    the time the ruler is plain. A bar's length goes by the square root of the count, so
+    the time the ruler is plain. A bar's height goes by the square root of the count, so
     quiet years still show beside the fullest. They say where there is something to
     read, not how much happened.
   - The title block's last row is About. It opens the one dialog in the
@@ -1782,8 +1791,8 @@ Roma`); what is not on the map in the year shown is greyed with its years,
       in one light, so that they stand as a set. The guessed temple is the known one,
       faint, on a podium as solid; its broken line is the map's for doubt. To change
       one, change the script and run `npm run icons`. They need 40 px or more.
-  - Italic is kept to short phrases. An event's panel has one, the line under its
-    title, as a place's has; its dates, names and lists are upright. Tooltips and notes are upright: Garamond
+  - Italic is kept to short phrases. An event's panel has
+    none: its dates, names and lists are upright. Tooltips and notes are upright: Garamond
     italic thins out over a sentence, and light-on-dark type at 13 px breaks
     up as Garamond Regular does on the map (§7.4).
   - `/playground.html` shows the interface over screenshots of the three

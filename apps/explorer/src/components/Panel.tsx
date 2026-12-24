@@ -26,6 +26,10 @@ export function Header(props: {
   )
 }
 
+/** A name that opens a place or a state, in the run of the text: as a person's does. */
+export const NAME =
+  'cursor-pointer text-left underline decoration-foreground/25 decoration-dotted underline-offset-[3px] transition-colors hover:text-primary hover:decoration-primary/60'
+
 interface Cited {
   id?: string
   citation: string

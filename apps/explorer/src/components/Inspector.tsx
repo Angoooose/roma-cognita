@@ -35,7 +35,7 @@ import {
   useRomeFills,
 } from '@/components/Marks.tsx'
 import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
-import { HowItMoved } from '@/components/EventsColumn.tsx'
+import { HowItMoved } from '@/components/HowItMoved.tsx'
 import { Cite, Header } from '@/components/Panel.tsx'
 import { PersonLink } from '@/components/PersonLink.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
@@ -440,8 +440,8 @@ function PlaceChart({ hit }: { hit: PlaceHit }) {
 /**
  * A territory is two records, and the panel keeps them apart: the polity (what it was,
  * its years, its rulers) and its claim on the ground clicked, "Held here" (on what
- * footing, in which years, how sure the holding is), with the events that began and
- * ended it where they are recorded. A province joined to DPRR's draws
+ * footing, in which years, how sure the holding is), with how it changed hands where the
+ * events that began or ended it are recorded. A province joined to DPRR's draws
  * its years in lanes, who is in command in the year shown and the whole list of
  * governors, with "Held here" folded. The polity's own note and its sources come last,
  * folded.
@@ -488,7 +488,7 @@ function TerritoryBody({ hit, year, onClose }: BodyProps<PoliticalHit>) {
             </p>
           )}
         </div>
-        <HowItMoved claim={c} year={year} />
+        <HowItMoved claim={c} />
         {joined ? (
           <>
             <TerritoryChart hit={hit} />
