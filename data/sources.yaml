@@ -1334,6 +1334,11 @@
   url: https://www.thelatinlibrary.com/cicero/haruspicum.shtml
   edition: The Latin text on The Latin Library
 
+- id: berlin-kosmin-2021
+  kind: modern
+  citation: Andrea M. Berlin and Paul J. Kosmin (eds.), The Middle Maccabees (SBL Press, 2021)
+  url: https://www.sbl-site.org/wp-content/uploads/2024/12/9780884145035.pdf
+
 - id: cicero-rab-perd
   kind: ancient
   citation: Cicero, Pro Rabirio perduellionis reo
