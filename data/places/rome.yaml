@@ -150,6 +150,12 @@
   confidence: certain
   review: draft
   note: >-
+    The island in the Tiber, home of the healing god Aesculapius since his sacred
+    snake was said to have come here in 292 BCE. In the first century BCE it was faced
+    in travertine to look like a ship. No source gives the exact year: the map shows
+    the ship from 62, when the Pons Fabricius was built. The outline is today’s
+    island, which follows the ancient shore closely.
+  reasoning: >-
     Its temple of Aesculapius dates from the arrival of the god's serpent in 292 BCE.
     The outline is the island inside its modern embankments, which follow the
     ancient shore closely; the travertine facing that gave it the shape of a ship
@@ -350,6 +356,11 @@
   confidence: certain
   review: draft
   note: >-
+    Built in 62 BCE by L. Fabricius, the official in charge of the roads, and still in
+    use today. His name is carved on both arches, and the inscription says he both
+    ordered the work and approved it, so the map shows it being built in that one
+    year.
+  reasoning: >-
     Built by L. Fabricius, curator of roads in 62 BCE, whose name is inscribed on
     both arches, and still in use: the outline is the bridge itself. The
     inscription says he both let the work and approved it ("faciundum coeravit
@@ -424,6 +435,11 @@
   confidence: probable
   review: draft
   note: >-
+    The bridge from the island to the right bank, probably built by one of the Cestii
+    between 49 and 43 BCE. The exact year isn’t known, so the map shows it from the
+    middle of that span. It was rebuilt in the 4th century CE and again in 1892 on the
+    same line, so its outline is of the later bridge.
+  reasoning: >-
     Probably built by one of the Cestii while curator of roads, some time between
     62 and 27 BCE; nothing dates it closer, so the map shows it from the middle of
     that span. Rebuilt in the 4th century CE and again in 1892 on the same line,
@@ -482,6 +498,12 @@
   confidence: certain
   review: draft
   note: >-
+    Rome’s old city wall, about 10 km of squared tufa, ordered after the Gauls sacked
+    the city. It ran along the brows of the hills, with a ditch and an earth bank
+    across the flat ground of the Esquiline. By our period the city had long outgrown
+    it, but it was repaired and manned in the civil war of 87 BCE and manned again in
+    82. The walls most maps of Rome show, the Aurelian Walls, are from 271 CE.
+  reasoning: >-
     The circuit of squared tufa the censors contracted for after the Gallic sack
     (Livy 6.32.1, under 377 BCE), some 10 km round, on SITAR's reconstruction of
     its course: along the brows of the hills, and across the Esquiline plateau as
@@ -707,6 +729,12 @@
   confidence: certain
   review: draft
   note: >-
+    One of the oldest temples of the Forum, and the state treasury. L. Munatius
+    Plancus began rebuilding it in 42 BCE. He was away in the East for much of the
+    next ten years and nobody recorded when it was finished, so the map shows the work
+    until 30. The podium standing today is his, but the eight columns are from a much
+    later restoration.
+  reasoning: >-
     One of the oldest temples of the Forum, and the state treasury (aerarium).
     Rebuilt from 42 BCE by L. Munatius Plancus on the old temple's site: the
     podium standing now is his, of travertine and peperino walls filled with
@@ -956,6 +984,12 @@
   confidence: certain
   review: draft
   note: >-
+    The temple of Castor and Pollux, vowed in 499 BCE after the battle of Lake
+    Regillus and dedicated in 484. L. Caecilius Metellus rebuilt it in 117, and his
+    temple stood through the rest of our period. The ruins seen today, and the outline
+    on the map, are of a larger one by Tiberius, dedicated in 6 CE. Metellus’s is
+    drawn from a tentative modern plan.
+  reasoning: >-
     Vowed in 499 BCE after Lake Regillus and dedicated in 484; restored in 117 BCE
     by L. Caecilius Metellus. The remains, and so the outline, are of Tiberius'
     rebuilding (dedicated 6 CE) on the same site. The outline is the Augustan podium
@@ -1127,6 +1161,11 @@
   confidence: certain
   review: draft
   note: >-
+    The round shrine that held the city’s sacred fire, burned and rebuilt many times
+    on the same plan. The remains seen today are of a rebuilding under Septimius
+    Severus. At some time its roof was covered in bronze, but nothing shows this had
+    happened by our period, so the map gives it tiles.
+  reasoning: >-
     The round shrine of the city's hearth, burned and rebuilt many times on the same
     plan; the surviving remains are of the rebuilding under Septimius Severus. When
     it was put up is not known, and the map shows it throughout. The roof was at
@@ -1704,6 +1743,13 @@
   confidence: certain
   review: draft
   note: >-
+    A great public hall built by the censors of 179 BCE behind a row of bankers’
+    shops. M. Aemilius Lepidus restored it in 78 and hung it with shields bearing his
+    ancestors’ portraits. The map takes its second storey to be his work, but that’s
+    an inference from a coin. L. Aemilius Paullus began rebuilding it in 55, and his
+    son dedicated it in 34. The outline is of a later rebuilding, which seems to have
+    changed the plan very little.
+  reasoning: >-
     Built by the censors of 179 BCE behind the New Shops, the Tabernae Novae,
     bankers' shops leased by the state; "in the early years of the 1st century B.C."
     it was made two-storeyed (Freyberger and Ertel). The consul M. Aemilius Lepidus
@@ -2101,6 +2147,12 @@
   confidence: probable
   review: draft
   note: >-
+    Caesar’s new forum. His friends were buying up the land by 54 BCE, for sixty
+    million sesterces, and he dedicated it in 46 on the last day of his triumph. The
+    building work began some time between 54 and 51, and the map shows it from 54.
+    Octavian finished it after Caesar’s death. Most of what remains is from Trajan’s
+    time or later.
+  reasoning: >-
     Planned by 54 BCE, when Cicero and Oppius were buying up the land for Caesar for
     sixty million sesterces (Cicero, Letters to Atticus 4.16.8), and dedicated with its
     temple on 26 September 46 BCE, the last day of his triumph. The houses excavated
@@ -2214,6 +2266,12 @@
   confidence: certain
   review: draft
   note: >-
+    The temple of Venus, whom Caesar’s family claimed as their ancestor, at the head
+    of his forum. He vowed it at the battle of Pharsalus in 48 BCE and dedicated it in
+    46, in such haste that the statue of the goddess wasn’t finished. Augustus
+    completed the forum, but when isn’t recorded. The three columns standing today are
+    from Trajan’s rebuilding.
+  reasoning: >-
     The temple of Venus the ancestress of the Julii at the head of Caesar's forum,
     vowed by Caesar at Pharsalus in 48 BCE (Appian, Civil Wars 2.68) and dedicated
     with the forum on 26 September 46 (Dio 43.22), so it is shown being built in
@@ -2779,6 +2837,17 @@
     and an old meeting place of the senate. No source says when it was finished: the
     map shows the work in 121 and the new temple from 120. The outline of the ruins
     there today is from a later rebuilding, by Tiberius.
+  reasoning: >-
+    Nobody knows what the older temple looked like, so until 121 BCE it’s drawn as a
+    plain shape. The temple of Concord at the north-west corner of the forum, below
+    the Capitol, said to have been vowed by Camillus in 367 BCE. The senate had it
+    restored by L. Opimius in 121 BCE, after the death of C. Gracchus, and it was then
+    often used for meetings of the senate. The outline is of Tiberius's rebuilding
+    (dedicated 10 CE). Opimius's enlarged temple did away with Cn. Flavius's bronze
+    shrine of Concord on the Graecostasis (304 BCE) and the old Senaculum (Platner &
+    Ashby, pp. 138, 470). No source gives the year it was finished: the map shows 121,
+    the year of the senate's order (Appian, BC 1.26), as building, and the temple as
+    standing from 120.
 
 - id: atrium-vestae
   kind: house
@@ -2900,6 +2969,11 @@
   confidence: certain
   review: draft
   note: >-
+    The house of the Vestal Virgins, beside the temple of Vesta at the foot of the
+    Palatine. Remains of the house of our period lie just south of the temple. The
+    ruins seen today are of Nero’s and later rebuildings, which were far larger and
+    faced a different way.
+  reasoning: >-
     The house of the Vestal Virgins, beside the temple of Vesta at the foot of the
     Palatine. Remains of the republican house lie just south of the temple, with
     almost nothing earlier than the second century BCE. Its point is the middle of
@@ -3276,6 +3350,12 @@
   confidence: probable
   review: draft
   note: >-
+    The new speakers’ platform at the north-west end of the Forum, which replaced the
+    old one by the Comitium. Caesar moved it, and it was in use before his death in 44
+    BCE, but it seems not to have been dedicated until after 42. Augustus completed
+    and enlarged it. The outline is of his platform, so it’s bigger than the one that
+    stood in our period.
+  reasoning: >-
     The new speakers' platform at the north-west end of the forum, which
     replaced the old one on the edge of the Comitium. Caesar planned the move
     and built its concrete core, but the dedication seems not to have happened
@@ -3423,6 +3503,12 @@
   confidence: probable
   review: draft
   note: >-
+    The temple of Cybele, the Great Mother, on the Palatine. It was begun after her
+    sacred stone was brought from Pessinus in 204 BCE and dedicated in 191. It burned
+    in 111 and was rebuilt by a Metellus, probably the consul of 109. How long the
+    work took isn’t recorded, so the map shows it standing again from 110. The podium
+    seen today was restored by Augustus.
+  reasoning: >-
     The temple of Cybele on the south-west corner of the Palatine, begun after the
     goddess's stone was brought from Pessinus in 204 BCE and dedicated in 191, on a
     podium of tufa blocks. It burned with "a very great part of the city" in 111 BCE
@@ -3566,6 +3652,11 @@
   confidence: probable
   review: draft
   note: >-
+    The paved ground in front of the temples of the Great Mother and Victory. Plays
+    were given here at her games, on a wooden stage, with the crowd sitting on her
+    temple’s steps. Some time after the fire of 111 BCE it was carried out over the
+    street below on vaults. The map shows that from 109, but the year is a guess.
+  reasoning: >-
     The paved ground before the temples of the Magna Mater and Victory, where the plays
     of her games were given on a wooden stage, the crowd sitting on her steps. It ended
     at the street below, the Clivus Victoriae, until vaults carried it over some time
@@ -3651,6 +3742,10 @@
   confidence: certain
   review: draft
   note: >-
+    A sacred spot in the middle of the Forum, explained by three different legends
+    about a man called Curtius. By Augustus’s time it was dry ground, and Romans threw
+    coins into it. The outline is of its paving, about 10 by 9 metres.
+  reasoning: >-
     A sacred enclosure in the middle of the forum, explained by three legends of a
     Curtius, one of them a consul of 445 BCE. By Augustus's time it was dry ground into
     which Romans threw coins. The outline is of the paved field of about 10 by 9 metres:
@@ -4033,6 +4128,12 @@
   confidence: uncertain
   review: draft
   note: >-
+    A house on the Palatine with fine wall paintings, known today as the House of
+    Livia. It may be the house where Augustus lived, which had belonged to Hortensius.
+    Part of that house was struck by lightning and given up for the temple of Apollo.
+    Whether this is the same house is uncertain, because it depends on which ruins
+    next to it are the temple’s.
+  reasoning: >-
     The house on the Palatine known as the House of Livia, with fine
     second-style wall paintings. Platner & Ashby take it to be the house of
     Hortensius where Augustus lived; part of that house was struck by lightning
@@ -4354,6 +4455,13 @@
   confidence: certain
   review: draft
   note: >-
+    The great temple of Jupiter, Juno and Minerva, on the Capitol. The ancient temple,
+    with its timber beams and terracotta roof, burned to the ground on 6 July 83 BCE.
+    Sulla took the rebuilding in hand, and Catulus dedicated the new temple in 69 on
+    the same foundations, higher and roofed in gilded bronze. Caesar claimed in 62
+    that it still wasn’t finished, so the map shows work on it until then. How much of
+    its huge platform the temple filled is disputed.
+  reasoning: >-
     The temple of Jupiter, Juno and Minerva on the Capitol. Until 83 BCE the archaic
     temple: tufa under white stucco, a timber entablature and a terracotta roof, gilt
     shields on its pediment (193 BCE) and a chariot group on its apex; a mosaic floor
@@ -4525,6 +4633,12 @@
   confidence: probable
   review: draft
   note: >-
+    The great arcaded building on the slope of the Capitol above the Forum, built by
+    Q. Lutatius Catulus from 78 BCE and probably finished by 65. It’s usually called
+    the state record office, but that’s disputed: it may have been the base of a
+    temple, or the Atrium Libertatis. It survives under Rome’s city hall, the Palazzo
+    Senatorio.
+  reasoning: >-
     The record office built by Q. Lutatius Catulus in 78 BCE on the slope of the Capitol
     above the Forum; its arcade is the base of the Palazzo Senatorio. OpenStreetMap has
     it as a point only, so it is drawn as one.
@@ -4831,6 +4945,13 @@
   confidence: probable
   review: draft
   note: >-
+    Rome’s chariot-racing track, in use since the time of the kings. Until Caesar, it
+    had timber stands along only parts of its long sides. In 46 BCE he lengthened it,
+    dug a moat round the arena and built stands of stone below and timber above.
+    Agrippa added seven dolphins to count the laps in 33. A fire destroyed much of it
+    in 31, but which part isn’t recorded. The outline is of the later, larger circus,
+    and how far Caesar’s reached isn’t known.
+  reasoning: >-
     In use from the kings; the censors of 174 BCE rebuilt its starting gates. Caesar
     lengthened it and dug a moat between the arena and the seats in 46 BCE, and a fire
     destroyed much of it in 31. The track lay about 5 m below the street outside, as the
@@ -5016,6 +5137,11 @@
   confidence: certain
   review: draft
   note: >-
+    Rome’s first permanent theatre, built in stone by Pompey and dedicated in 55 BCE,
+    with a temple of Venus at the top of its seats. He had the theatre at Mytilene
+    drawn as a model on his way home in 62. The work began some time between then and
+    57. Its curve can still be seen in the streets east of the Campo de’ Fiori.
+  reasoning: >-
     Rome's first permanent theatre, built in stone by Pompey in his second
     consulship and dedicated in 55 BCE. Its curve survives in the street plan
     east of the Campo de' Fiori, but no surveyed outline is open, so the record
@@ -5138,6 +5264,11 @@
   confidence: probable
   review: draft
   note: >-
+    The tomb Augustus built for himself and his family in the northern Campus Martius.
+    The style of its stonework suggests it was begun before 31 BCE. Suetonius dates it
+    to 28, but it was still being built in 23, so the map shows it under construction
+    to the end of our period.
+  reasoning: >-
     Built by Augustus for himself and his family in the northern Campus Martius.
     Von Hesberg, from the style of its Doric entablature, argues the works began
     before 31 BCE (Digital Augustan Rome), so it is shown being built from then.
@@ -5323,6 +5454,13 @@
   confidence: probable
   review: draft
   note: >-
+    Rome’s first temple of Apollo, vowed in 433 BCE after a plague and dedicated two
+    years later. It stood just outside the sacred boundary of the city, and the senate
+    often met here. C. Sosius rebuilt it in marble, probably after his triumph of 34,
+    so the map shows the old temple until 35 and the new one rising from 34. It was
+    finished after our period. The sculpture of its gable was Greek work already
+    centuries old, and pieces of it survive in the Centrale Montemartini.
+  reasoning: >-
     Rome's first temple of Apollo, also called Apollo Medicus, vowed in 433 BCE
     after a plague and dedicated in 431, just outside the Porta Carmentalis and
     north of where the Theatre of Marcellus was later built. The senate often met
@@ -5435,6 +5573,11 @@
   confidence: probable
   review: draft
   note: >-
+    The landing place and market for goods shipped up the Tiber from Ostia, below the
+    Aventine. The aediles of 193 BCE set it up, and the censors of 174 paved it,
+    fenced it and gave it steps. The map draws the 165 m of quay that has been
+    outlined, but the quays ran further both ways.
+  reasoning: >-
     The landing place and market for goods shipped up the Tiber from Ostia, below the
     Aventine outside the Porta Trigemina. Set up by the aediles of 193 BCE, it was
     paved, fenced and given steps by the censors of 174, and became part of the quays
@@ -5567,6 +5710,12 @@
   confidence: uncertain
   review: draft
   note: >-
+    The tomb of C. Publicius Bibulus, a plebeian aedile, at the foot of the Capitol
+    beside the road out of the city. One long wall still stands, with four flat
+    columns. Its date is disputed: its restorers put it in the 2nd century BCE and
+    others in the 1st, perhaps as a rebuilding of an earlier tomb. How wide it was
+    isn’t known.
+  reasoning: >-
     The tomb of C. Publicius Bibulus, a plebeian aedile, at the foot of the Capitol
     beside the road out of the Porta Fontinalis. The restorers of 2024 make it a small
     temple-tomb of the 2nd century BCE, distyle in antis on a high podium faced in
@@ -5760,6 +5909,11 @@
   confidence: probable
   review: draft
   note: >-
+    The tomb of the Sempronii, just outside the Porta Sanqualis. It has a travertine
+    front with an arched door into a chamber cut in the rock, and was excavated in
+    1863. Its lettering and decoration date it to the second half of the 1st century
+    BCE, so it may be later than our period.
+  reasoning: >-
     The tomb of the Sempronii, which Platner & Ashby date only to "the end of the
     republic" (so it is shown from the middle of 100–27 BCE), just outside the
     Porta Sanqualis at the top of the present Via della Dataria. It has a travertine front with an arched door into a chamber cut in
@@ -5830,6 +5984,11 @@
   confidence: probable
   review: draft
   note: >-
+    The oldest street of the Forum, and the route of the triumph. It ran from the
+    Regia past the temple of Vesta and up to the Velia. The map follows the excavated
+    paving. East of the Velia that paving is Nero’s, and the older street didn’t curve
+    north there as his does.
+  reasoning: >-
     The oldest street of the Forum, running from the Regia past the temple of Vesta
     and up to the Velia, the route of the triumph. The paths OpenStreetMap maps
     follow the excavated paving; east of the Velia that paving is of the street as
@@ -6035,6 +6194,10 @@
   confidence: certain
   review: draft
   note: >-
+    The street from the Forum up to the Subura, between the senate house and the
+    Basilica Aemilia. Its lower part was lined with houses. Only the first stretch has
+    been surveyed, so the rest is drawn along the easiest ground, and lighter.
+  reasoning: >-
     The street from the Forum, between the Curia and the Basilica Aemilia, up to
     the Subura, its lower part lined with houses (Cicero, Att. 1.14.7, 12.32.2).
     Only its first stretch is surveyed; the rest is drawn over the easiest ground
@@ -6129,6 +6292,10 @@
   confidence: probable
   review: draft
   note: >-
+    The road up the Palatine from the Sacra Via. Its ancient name isn’t known: this
+    one is modern. A piece of its paving from Sulla’s time was found, and nothing
+    dates it earlier, so it’s drawn from before 78 BCE, the year he died.
+  reasoning: >-
     The road up the Palatine from the Sacra Via by the Arch of Titus. The name is
     modern (it "has no ancient warranty", Platner & Ashby); a piece of its paving
     of Sulla's time was found. That paving is the earliest the texts date it, so it is
@@ -6191,6 +6358,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The way up the west side of the Palatine from the Velabrum, named after the temple
+    of Victory. Ancient paving has been found all along it. It may have been repaved
+    in Sulla’s time, and nothing dates it earlier, so it’s drawn from before 78 BCE,
+    the year he died.
+  reasoning: >-
     The ascent to the Palatine from the Velabrum on its west side, named from the
     temple of Victory. "Ancient pavement exists all along this path" (Platner &
     Ashby). The earliest the texts may date it is a repaving "alluded to in an
@@ -6357,6 +6529,11 @@
   confidence: probable
   review: draft
   note: >-
+    The street that carried on from the Subura, up between two spurs of the Esquiline
+    to the Porta Esquilina. Remains of its paving show that three modern streets
+    roughly follow it, and it’s traced along them. No text names it until Martial, but
+    the gate it led to was already old.
+  reasoning: >-
     The continuation of the Subura up between the Oppius and the Cispius to the
     Porta Esquilina. "The remains of ancient pavement show that it followed in
     general the line of the Vie di S. Lucia in Selci, di S. Martino, and di S.
@@ -6408,6 +6585,11 @@
   confidence: probable
   review: draft
   note: >-
+    The street running north across the slope of the Carinae to the Subura. Legend
+    said that Tullia drove her carriage over her father’s body here. It seems to have
+    followed two modern streets, the Via del Colosseo and the Via del Cardello, so
+    it’s traced along them and drawn lighter.
+  reasoning: >-
     The street from the Tigillum Sororium north across the slope of the Carinae to
     the Subura, where Tullia drove over her father's body (Livy 1.48; Varro, LL
     5.159). It "seems to have coincided with the Vie del Colosseo and del Cardello"
@@ -6460,6 +6642,11 @@
   confidence: probable
   review: draft
   note: >-
+    The only direct way from the Forum to the Campus Martius in our period, along the
+    slope of the Capitol between the senate house and the prison. This name is
+    medieval: in the Republic it seems to have been called Lautumiae. It’s traced
+    along the ancient paving found there.
+  reasoning: >-
     The only direct way from the Forum to the Campus Martius before the imperial
     fora, leaving between the Curia and the Carcer along the slope of the Capitol,
     "corresponding closely with the modern Via di Marforio" (Platner & Ashby). The
@@ -6510,6 +6697,11 @@
   confidence: probable
   review: draft
   note: >-
+    The street up the valley between the Quirinal and the Viminal, where a shrine of
+    Plebeian Chastity was dedicated in 296 BCE. Its paving has been found at points
+    along a kilometre. Its lower end, down into the Subura, isn’t recorded, so that
+    part is drawn along the easiest ground.
+  reasoning: >-
     The street up the valley between the Quirinal and the Viminal, from the Subura
     to the Alta Semita inside the Porta Collina, where the shrine of Pudicitia
     Plebeia was dedicated in 296 BCE (Livy 10.23). Its paving "has been found on a
@@ -6556,6 +6748,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The street up the Aventine, built and paved about 238 BCE by two aediles named
+    Publicius. In 203 a fire burned it to the ground. None of its paving has been
+    found, so it’s drawn up the easiest ground from near the Circus to the temple of
+    Diana, and lighter.
+  reasoning: >-
     The street up the Aventine that the aediles Lucius and Marcus Publicius
     Malleolus built and paved about 238 BCE (Varro, LL 5.158; Festus). It "began in
     the forum Boarium, near the west end of the circus Maximus and the porta
@@ -6604,6 +6801,11 @@
   confidence: probable
   review: draft
   note: >-
+    The street from the Porta Capena, where the Via Appia left the city, up the valley
+    between the Palatine and the Caelian to the Sacra Via. Its ancient name isn’t
+    known. An excavation found it paved and nearly 6 m wide, with footways. The ground
+    between the known stretches is a likely line.
+  reasoning: >-
     The street from the Porta Capena, where the Via Appia left the city, north up
     the valley between the Palatine and the Caelian to the Sacra Via. Its ancient
     name is not known. Under the Via di S. Gregorio an excavation found it paved,
@@ -6654,6 +6856,10 @@
   confidence: certain
   review: draft
   note: >-
+    The great road north, built in 220 BCE by the censor C. Flaminius. It crossed the
+    Campus Martius in a dead straight line to the Milvian Bridge. The Via del Corso
+    follows that line exactly, so the map traces it along the Corso.
+  reasoning: >-
     Built in 220 BCE by the censor C. Flaminius, it ran north from the Porta
     Fontinalis across the Campus Martius, where its city stretch was called the Via
     Lata, "in an absolutely straight line to the pons Mulvius". "The modern Corso
@@ -6702,6 +6908,12 @@
   confidence: certain
   review: draft
   note: >-
+    The road to the south, built in 312 BCE by the censor Appius Claudius Caecus. Its
+    first stretch, from the Porta Capena to the temple of Mars, was paved in 296, and
+    the road on to Bovillae in 293. It’s drawn through the paving that has been found
+    and along its reconstructed line beyond. Exactly where the Via Latina split from
+    it is disputed.
+  reasoning: >-
     Built in 312 BCE by the censor Appius Claudius Caecus, leaving the city by the
     Porta Capena. Its first stretch was paved in squared stone from the gate to the
     temple of Mars in 296 BCE (Livy 10.23.12), and on to Bovillae in 293 (10.47.4).
@@ -6750,6 +6962,11 @@
   confidence: certain
   review: draft
   note: >-
+    One of the oldest roads out of Rome, in use by 334 BCE at the latest. It left the
+    city with the Via Appia and then branched off to the left, and the ground between
+    the two roads was full of tombs. It’s drawn through the paving that has been
+    found, then along the modern Via Latina.
+  reasoning: >-
     "Probably constructed after the pass of Algidus had been secured in 389 B.C.", it
     "must have run at least as early as 334 B.C." (Platner & Ashby). It "branched off
     to the left from the via Appia 830 metres from the porta Capena, and after 500
@@ -6827,6 +7044,11 @@
   confidence: probable
   review: draft
   note: >-
+    The road to Ostia, Rome’s port. It left by the Porta Trigemina and ran round the
+    foot of the Aventine, joined by branches from two other gates. One of those isn’t
+    drawn, because nobody knows where its gate stood. A very old milestone shows the
+    road was there before our period, and the modern road follows it closely.
+  reasoning: >-
     The road to Ostia. "The road from the porta Trigemina of the Servian wall, which
     is probably the original via Ostiensis, kept under the north-west and south-west
     sides of the Aventine", and was "joined by a branch from the porta Lavernalis and
@@ -6890,6 +7112,11 @@
   confidence: certain
   review: draft
   note: >-
+    The road to Praeneste, first called the Via Gabina after the nearer town of Gabii.
+    It left by the Porta Esquilina together with the Via Labicana, and the two parted
+    at the tomb of Eurysaces the baker. It’s drawn along the paving found outside the
+    gate, then along its reconstructed line.
+  reasoning: >-
     "Originally it was called Via Gabina" (Platner & Ashby), the road to Gabii of the
     first years of the Republic (Livy 2.11.7), with a milestone of the second century
     BCE (CIL I² 833). It "began at the porta Esquilina of the Servian wall", and the
@@ -6952,6 +7179,10 @@
   confidence: certain
   review: draft
   note: >-
+    The road to Labici, which Livy mentions in 423 BCE. It left the city by the Porta
+    Esquilina together with the Via Praenestina and split off to the right at the tomb
+    of Eurysaces the baker. From there it’s drawn along the modern Via Casilina.
+  reasoning: >-
     It left the city by the Porta Esquilina with the Praenestina (Strabo 5.3.9) and
     "diverged to the right from the via Praenestina just inside the porta Praenestina
     of the Aurelian wall" (Platner & Ashby), at the tomb of Eurysaces (Ashby 1927).
@@ -7002,6 +7233,11 @@
   confidence: probable
   review: draft
   note: >-
+    The road to Tibur, today’s Tivoli. It probably left by the Porta Esquilina, though
+    it may have started from the Porta Viminalis, so it’s drawn lighter. No ancient
+    text says when it was built, but it was probably one of the old roads named after
+    nearby Latin towns.
+  reasoning: >-
     The road to Tibur, which "probably left the city by the porta Esquilina"
     (Platner & Ashby), following Hülsen; Ashby thought it "the most probable" start
     but conceded the road from the Porta Viminalis lines up straight with the later
@@ -7061,6 +7297,10 @@
   confidence: certain
   review: draft
   note: >-
+    The salt road to the Sabine country, older than Rome’s built roads. The Gauls
+    camped beside it at the river Anio in 361 BCE. It left by the Porta Collina and
+    ran straight, much as the modern road does.
+  reasoning: >-
     The salt road of the Sabines, older than Rome's built roads; the Gauls camped by
     it at the Anio in 361 BCE (Livy 7.9.6). It passed through the Porta Collina and
     "after less than a quarter of a mile, reached its gate in the Aurelian wall, the
@@ -7115,6 +7355,10 @@
   confidence: probable
   review: draft
   note: >-
+    The road to Nomentum, first called the Ficulan road. It left the Via Salaria just
+    outside the Porta Collina and ran close to the modern Via Nomentana, though it
+    wound more. Those bends aren’t drawn, so its line is lighter.
+  reasoning: >-
     "The Nomentan — or, as it was then called, the Ficulan — road" (Livy 3.52.3). It
     left the Salaria "immediately outside the Porta Collina" (Platner & Ashby) and ran
     "to the S.E. of the present Via Venti Settembre" to the Porta Nomentana, 75 m
@@ -7173,6 +7417,12 @@
   confidence: probable
   review: draft
   note: >-
+    The road west along the coast, which Catiline took when he left Rome in 63 BCE. It
+    crossed the Pons Aemilius and climbed the Janiculum, and beyond that the modern
+    Via Aurelia Antica follows it. When it was built isn’t certain, though it was
+    before our period. Its line up the hill isn’t known, so that part is drawn over
+    the easiest ground, and lighter.
+  reasoning: >-
     The road west along the coast, which Catiline took out of Rome in 63 BCE
     (Cicero, In Catilinam 2.6). Ashby attributes its construction to about 175 BCE,
     Mommsen (in Ashby) to about 177; the censorship of C. Aurelius Cotta in 241 BCE
@@ -7249,6 +7499,11 @@
   confidence: probable
   review: draft
   note: >-
+    The road along the right bank of the Tiber to the salt beds at its mouth, probably
+    very old. Its first part was later shared by the road to Claudius’s harbour. It’s
+    drawn through the stretches that have been found, and lighter through Trastevere,
+    where it hasn’t been surveyed.
+  reasoning: >-
     The road along the right bank of the Tiber to the salt beds at its mouth,
     "probably of very early origin"; "the first part of its course was identical with
     that of the Via Portuensis" (Platner & Ashby), which was built later, for
@@ -7302,6 +7557,10 @@
   confidence: probable
   review: draft
   note: >-
+    The river through the city. The map draws it as it is today, between embankments
+    built from 1876 to 1926. They made it narrower and straighter: the ancient banks
+    were lower and less regular. Its course through Rome is the same.
+  reasoning: >-
     The river through the city, drawn from OpenStreetMap's outline of its water
     between the modern embankments (the Lungotevere walls of 1876–1926), which
     narrowed and straightened it; the ancient banks were lower and less regular,
@@ -7926,6 +8185,12 @@
   confidence: certain
   review: draft
   note: >-
+    The level ground between the hills and the bend of the Tiber, used for horses and
+    for drilling soldiers. The map draws the north as open turf, with a marsh in the
+    middle. The south, round the Circus Flaminius, had filled with grand buildings by
+    the 2nd century BCE and is drawn as worn earth. Where the grass stopped is our
+    inference, and so is that it had no trees.
+  reasoning: >-
     The level ground between the Capitoline, the Quirinal, the Pincian and the
     Tiber (Platner & Ashby). Pleiades' point is approximate; the name is set in the
     middle of the plain, in the bend of the river. The model draws it as open turf:
@@ -7977,6 +8242,12 @@
   confidence: probable
   review: draft
   note: >-
+    The quarter at the foot of the Capitol where Sextus Roscius was murdered in 81
+    BCE, near its baths, on his way home from dinner. Floors of buildings of about
+    this time, perhaps houses, lie under the later Theatre of Balbus. The baths and
+    streets haven’t been found, so they aren’t drawn. The map’s houses here start in
+    88, and their number and layout are made up.
+  reasoning: >-
     The quarter between the foot of the Capitol and the later Theatre of Balbus. Sextus
     Roscius was murdered by its baths in 81 BCE, on his way home from dinner. Floors of
     late Republican buildings, "perhaps houses", lie under the Theatre of Balbus'
@@ -8030,6 +8301,12 @@
   confidence: uncertain
   review: draft
   note: >-
+    A portico built by M. Minucius Rufus, who triumphed over the Scordisci. Where it
+    stood is disputed: either round the four temples of the Largo Argentina, or just
+    east of them round the temple under Via delle Botteghe Oscure. The point on the
+    map is set between the two and stands for neither. The great colonnade shown on
+    Rome’s ancient marble plan is from after our period, so it isn’t drawn.
+  reasoning: >-
     The portico of M. Minucius Rufus, who triumphed over the Scordisci. Where it stood
     is disputed. Coarelli and others put it round the four temples of the Largo
     Argentina, whose tufa paving is of its date; Zevi, Claridge and Digital Augustan
@@ -8120,6 +8397,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    A temple of Neptune by the Circus Flaminius, probably on a tufa podium found at
+    Piazza Costaguti. The god had an altar nearby by 206 BCE. When the temple was
+    built is disputed: most likely after a naval victory of 128, but perhaps a century
+    or more earlier. The map follows the later date.
+  reasoning: >-
     Neptune had an altar by the Circus Flaminius in 206 BCE (Livy). The temple is
     identified with a tufa podium at Piazza Costaguti. Its date is disputed: after Cn.
     Domitius Ahenobarbus' naval victory of 128 (Coarelli), which Digital Augustan Rome
@@ -8154,6 +8436,12 @@
   confidence: certain
   review: draft
   note: >-
+    The tomb of the consul Hirtius, killed at Mutina in 43 BCE and buried in the
+    Campus at public expense. Brick walls 2.65 m high, with his name on stones at
+    three corners, stand under the Palazzo della Cancelleria. Its size isn’t published
+    in anything we’ve read, so it’s a point. The tomb of his colleague Pansa, also in
+    the Campus, hasn’t been found.
+  reasoning: >-
     A public burial in the Campus for the consul killed at Mutina. Brick walls of its
     precinct, 2.65 m high, stand under the Palazzo della Cancelleria, with his name on
     stones at three corners. Its plan's size is not published in what we have read, so
@@ -8198,6 +8486,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The way out of the city by the Porta Carmentalis, past the temple of Apollo and
+    the porticoes of the Circus Flaminius towards the river’s bend. No surface of it
+    has been dated: its line is worked out from the buildings beside it. It’s drawn
+    only as far as the end of the Circus, and as trodden earth, which is a guess.
+  reasoning: >-
     The way out of the Porta Carmentalis, past the temple of Apollo and along the
     porticoes of the Circus Flaminius, to the Tarentum by the river's bend. Its course
     is argued from the buildings that line it, not from a dated surface: Vitti himself
@@ -8243,6 +8536,11 @@
   review: draft
   note: >-
     A road north from the Circus Flaminius, between the temples of the Largo Argentina
+    and the ground Pompey later built on. One scholar argues that it’s older than his
+    portico of 55 BCE, from ancient paving found at two places. Nothing confirms the
+    line between them, so it’s drawn only as far as the temples, as trodden earth.
+  reasoning: >-
+    A road north from the Circus Flaminius, between the temples of the Largo Argentina
     and the ground Pompey built on, older than his portico of 55 BCE (de Caprariis, who
     thinks it mid-Republican). It rests on his argument and on ancient paving, itself
     undated, at the Via dei Falegnami and near the Arco della Ciambella. Between the two
@@ -8283,6 +8581,11 @@
   confidence: probable
   review: draft
   note: >-
+    The marsh in the middle of the Campus Martius where Romulus was said to have
+    vanished. After our period Agrippa turned it into a basin, whose bounds are fairly
+    well known, and the marsh is drawn round those. How far the wet ground really
+    reached isn’t recorded.
+  reasoning: >-
     The marsh in the middle of the Campus Martius where Romulus was said to have
     vanished (Ovid; Livy 1.16). Agrippa later made a basin of it, about 240 by 190 m,
     whose bounds are fairly well known; the marsh is drawn round it. How far the wet
@@ -8395,6 +8698,12 @@
   confidence: uncertain
   review: draft
   note: >-
+    The public hall of the Campus Martius, where the census was taken, soldiers were
+    enrolled and enemy envoys lodged. T. Didius, consul in 98 BCE, repaired it, and a
+    coin of about 55 shows it. The building hasn’t been found, so its place is
+    approximate. When it disappeared isn’t known: the map shows it until it’s last
+    heard of.
+  reasoning: >-
     The public hall of the Campus Martius, where the census was taken, levies were held
     and enemy embassies lodged; Varro sets a conversation in it on an election day. T.
     Didius, consul in 98 BCE, repaired it, and P. Fonteius Capito put it on a coin about
@@ -8472,6 +8781,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The voting enclosure of the Republic, called the sheepfold because it looked like
+    one. It was already used in 211 BCE. Nothing of it has been found, but the later
+    Saepta stood in the same place, so it’s drawn there. Its fences were put up for
+    the vote and taken down afterwards. The map shows them as on a voting day.
+  reasoning: >-
     The voting enclosure of the Republic, named for its likeness to a sheepfold; already
     used in 211 BCE (Livy). Castagnoli showed that the Saepta stood exactly where it had
     been (Humm 2019, § 8), so it is drawn there and ends when that begins. Nothing of it
@@ -8553,6 +8867,9 @@
   confidence: probable
   review: draft
   note: >-
+    A quarter at the western end of the Oppian hill, between S. Pietro in Vincoli and
+    the Via del Colosseo. Pompey had his house here.
+  reasoning: >-
     The western end of the Oppius, between S. Pietro in Vincoli and the Via del
     Colosseo (Platner & Ashby), where Pompey had his house; lettered there.
 
@@ -8770,6 +9087,11 @@
   confidence: probable
   review: draft
   note: >-
+    The temple of Ceres, Liber and Libera, the plebeians’ own temple, dedicated in 493
+    BCE. It burned down in 31, and Tiberius dedicated its rebuilding in 17 CE. Its
+    place is approximate. Vitruvius mentions the statues on its gable, of terracotta
+    or gilt bronze, but not whom they showed, so the three on the map are a guess.
+  reasoning: >-
     The plebeians' temple, "dedicated in 493 B.C. by the consul Sp. Cassius"
     (Beloch, in Platner & Ashby, put it in the 4th century BCE); "burned down in 31
     B.C., restored by Augustus, and dedicated by Tiberius in 17 A.D." Placed
@@ -9359,6 +9681,20 @@
     peoples were fixed to its walls. The senate met here on the day Tiberius Gracchus
     was killed. It stood on the edge of the Capitol, above the Tarpeian cliff, and
     pieces thought to be from it were found at the foot of the hill.
+  reasoning: >-
+    Nobody knows what the first temple looked like, so until 115 BCE it’s drawn as a
+    plain shape. It was dedicated by A. Atilius Calatinus "in 254 or 250 B.C., and
+    restored and re-dedicated by M. Aemilius Scaurus in 115 B.C." (Platner & Ashby);
+    built "between 258 and 247 B.C." and rebuilt "between 115 and 109 B.C." (Digital
+    Augustan Rome, after Reusser), which the map shows as building. The founding is
+    the range both sources fit; the rebuilding follows Digital Augustan Rome, but
+    Platner & Ashby put the re-dedication in 115, so the record is uncertain. The
+    senate met in it on the day Ti. Gracchus was killed. It stood on the south-west
+    side of the Area Capitolina near its southern corner, over the Tarpeian cliff,
+    where the base of its statue and the treaty tablets once fixed to its walls fell
+    into the Piazza della Consolazione, its back against the precinct wall, facing
+    into the precinct (Digital Augustan Rome, after Reusser). Platner & Ashby call the
+    same corner "south-east" in one article and "south-west" in another.
 
 - id: aedes-veiovis
   kind: temple
@@ -9612,6 +9948,12 @@
   confidence: probable
   review: draft
   note: >-
+    The temple of Victory, dedicated in 294 BCE by the consul L. Postumius Megellus.
+    It held the Great Mother’s sacred stone from 204 until her own temple was ready in
+    191. Its foundations are on the Palatine, beside hers. It was restored with
+    Corinthian columns some time in the third quarter of the 1st century BCE. The map
+    shows the change at about 40, and the style of the older columns is a guess.
+  reasoning: >-
     Dedicated by L. Postumius Megellus "when consul in 294 B.C."; it held the Magna
     Mater's stone from 204 to 191. Platner & Ashby did not know its site and guessed at
     the Clivus Victoriae near S. Teodoro; Pensabene identified it on the south-west
@@ -9704,6 +10046,11 @@
   confidence: probable
   review: draft
   note: >-
+    A small shrine of the Maiden Victory, vowed by Cato in Spain and dedicated in 193
+    BCE near the temple of Victory. It’s probably the small building whose foundations
+    lie between that temple and the Great Mother’s. What’s left is of a later
+    rebuilding, so only its place is fairly sure.
+  reasoning: >-
     Cato vowed this shrine in Spain and dedicated it in 193 BCE near the temple of
     Victory (Livy 35.9.6). It is probably the small building whose foundations lie
     between that temple and the Magna Mater's (Coarelli; Rose, JRA 2025), once called
@@ -10048,6 +10395,12 @@
   confidence: probable
   review: draft
   note: >-
+    The temple of Janus, built by C. Duilius about 260 BCE after his naval victory at
+    Mylae. It’s probably the northern of the three temples under the church of S.
+    Nicola in Carcere. The remains, with six Ionic columns across the front, are
+    usually dated to a rebuilding early in the 1st century BCE. What stood before
+    isn’t known, so the map shows the rebuilt temple throughout.
+  reasoning: >-
     Built by C. Duilius after Mylae, "soon after 260 B.C." (Digital Augustan Rome), so
     about 260 (no text states the year exactly);
     "extra portam Carmentalem"; Platner & Ashby take it
@@ -10188,6 +10541,12 @@
   confidence: probable
   review: draft
   note: >-
+    The temple of Hope, built by A. Atilius Calatinus during the First Punic War. It’s
+    probably the southern and smallest of the three temples under the church of S.
+    Nicola in Carcere. The remains are of a rebuilding early in the 1st century BCE.
+    It burned in 31. When it was repaired isn’t recorded, so the map shows it standing
+    again from the next year.
+  reasoning: >-
     Built by A. Atilius Calatinus in the First Punic War; "burned again in 31", and
     probably repaired by Augustus (when is not recorded, so the map shows it standing
     again from the next year). The southern and smallest, Doric, of the three temples
@@ -10339,6 +10698,12 @@
   confidence: probable
   review: draft
   note: >-
+    The temple of Juno the Saviour, dedicated in 194 BCE by C. Cornelius Cethegus.
+    It’s probably the central and largest of the three temples under the church of S.
+    Nicola in Carcere. The remains are of a rebuilding early in the 1st century BCE.
+    In 90 a consul restored a temple of hers because of a dream, but that may have
+    been the one at Lanuvium.
+  reasoning: >-
     Vowed by C. Cornelius Cethegus and dedicated in 194 (Livy; Platner & Ashby misprint
     "104"). The central and largest of the three temples under S. Nicola in Carcere, as
     Coarelli, Crozzoli Aite and the Sovrintendenza identify them (Platner & Ashby took
@@ -10616,6 +10981,10 @@
   confidence: probable
   review: draft
   note: >-
+    The temple of Juno the Queen inside Metellus’s portico. It’s now usually taken to
+    be the one M. Aemilius Lepidus dedicated in 179 BCE, but an older view has
+    Metellus build it after his triumph of 146, so its start is given as a range.
+  reasoning: >-
     It is now taken to be M. Aemilius Lepidus's temple dedicated in 179 BCE (Livy
     40.52.1), which Metellus's porticus later enclosed (Digital Augustan Rome, Porticus
     Octaviae); Platner & Ashby's own article on Juno Regina put that one elsewhere, and
@@ -10744,6 +11113,12 @@
   confidence: probable
   review: draft
   note: >-
+    The temple of Hercules of the Muses, built by M. Fulvius Nobilior, probably after
+    his triumph in 187 BCE. L. Marcius Philippus restored it and put a portico round
+    it, in 29 by one account. When that work began isn’t recorded, so the map shows
+    the temple standing throughout. Its place and shape come from Rome’s ancient
+    marble plan.
+  reasoning: >-
     Built by M. Fulvius Nobilior after taking Ambracia, "probably after his triumph in
     187"; "in 29 B.C. L. Marcius Philippus restored this temple" and put a portico round
     it (Suetonius, Augustus 29.5; the monument of Philippus in Ovid, Fasti 6.801–812).
@@ -11068,6 +11443,11 @@
   confidence: probable
   review: draft
   note: >-
+    The old speakers’ platform between the Comitium and the Forum, hung with the
+    bronze beaks of ships captured from Antium in 338 BCE. Sulla’s gilded statue on
+    horseback stood in front of it until 48. It was given up when Caesar moved the
+    platform to the west end of the Forum in 45 or 44.
+  reasoning: >-
     The speakers' platform between the Comitium and the Forum, hung with the beaks
     of the ships of Antium from 338 BCE. Caesar moved the rostra to the west end of
     the Forum in 45/44 BCE, and the old one was given up. From 82/81 BCE Sulla's
@@ -11193,6 +11573,13 @@
   confidence: uncertain
   review: draft
   note: >-
+    The sacred meeting place in front of the senate house, where the people’s
+    assemblies were held. Most archaeologists think it was a ring of stepped stone
+    about 46 m across, but one argues it was only an irregular open space. In 145 BCE
+    the assemblies began to move to the Forum. Sulla’s larger senate house cut into
+    the ring in 80, and Caesar’s building work ended it from 44. Its place is known to
+    about 10 m.
+  reasoning: >-
     The inaugurated assembly place in front of the senate house, with the Rostra on
     its south side facing the Forum. From the late 4th or early 3rd century it was,
     on the reading most archaeologists follow (Coarelli, Humm), a ring of stepped
@@ -11390,6 +11777,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The old senate house, on the north side of the Comitium. In 100 BCE a crowd tore
+    the tiles off its roof to stone Saturninus and Glaucia, who were shut inside.
+    Sulla enlarged it in 80. It burned at Clodius’s funeral in 52, was rebuilt by
+    Sulla’s son, and was pulled down in 44 as Caesar built a new one.
+  reasoning: >-
     The old senate house on the north side of the Comitium, facing south, enlarged
     by Sulla in 80 BCE. Burnt at Clodius's funeral in January 52 BCE and rebuilt by
     Faustus Sulla (Cicero, De finibus 5.2, "hanc novam", in 45), then pulled down in
@@ -11648,6 +12040,11 @@
   confidence: probable
   review: draft
   note: >-
+    The official house of the chief priest, beside the Vestals’. Caesar lived here
+    from 63 BCE until his death, and Augustus gave it to the Vestals in 12. How far
+    east it reached is disputed, because the rooms further along the street may belong
+    to another house.
+  reasoning: >-
     The house of the pontifex maximus beside the Vestals', between the Sacra Via and
     the Nova Via; Caesar lived here from 63 BCE until his death. Augustus gave it to
     the Vestals in 12 BCE. How far east it ran is disputed: the rooms further along
@@ -11740,6 +12137,11 @@
   confidence: probable
   review: draft
   note: >-
+    The arch of Q. Fabius Allobrogicus over the Sacra Via, at the east entrance of the
+    Forum. He built it in 121 BCE, and his grandson restored it in about 57. Its tufa
+    foundations have been found. How much of the first arch the grandson kept isn’t
+    known.
+  reasoning: >-
     Q. Fabius Allobrogicus's arch of 121 BCE over the Sacra Via at the east entrance
     of the Forum, north of the Regia, restored by his grandson in 57/56 BCE. The
     restoration is his grandson's as curule aedile ("restituit", CIL VI 1303), which
@@ -11804,6 +12206,11 @@
   confidence: probable
   review: draft
   note: >-
+    The arch Scipio Africanus put up on the Capitol in 190 BCE, facing the road up,
+    with seven gilded statues, two horses and two marble basins. Nothing of it has
+    been found, so its place at the head of the road is a likely one. No source says
+    when it came down, so the map leaves it standing.
+  reasoning: >-
     The arch Scipio Africanus put up in 190 BCE on the Capitol, facing the road up,
     with seven gilded statues, two horses and two marble basins. Nothing of it has been
     found. It is placed at the head of the road, before the precinct's gate, which is
@@ -12043,6 +12450,12 @@
   confidence: probable
   review: draft
   note: >-
+    The walled platform round the temple of Jupiter on the Capitol, more than a
+    hectare across. It had porticoes from 159 BCE and was crowded with statues,
+    trophies and bronze tablets. The map shows only the statues that ancient writers
+    name, in the years they give. Where each one stood isn’t recorded, and only the
+    Apollo’s height is, so the rest is a guess.
+  reasoning: >-
     The walled platform round the temple of Jupiter on the Capitol's south summit,
     "something more than one hectare", with porticoes along the inside of its wall
     from 159 BCE, its main gate in the middle of the south-east side where the
@@ -12185,6 +12598,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    A large house on the Palatine that Octavian was making out of houses he had bought
+    up. In 36 BCE lightning struck it, and the unfinished house was filled in to make
+    the terrace of Apollo’s temple. When he began it isn’t known. One reading of the
+    remains has it built after 36 instead. Where he lived afterwards is disputed.
+  reasoning: >-
     The house with two peristyles on the lower terrace south-west of Apollo's
     temple, which Octavian was building out of houses he had bought up through
     agents (Velleius 2.81.3). Still unfinished, it was filled in after the lightning
@@ -12298,6 +12716,11 @@
   confidence: probable
   review: draft
   note: >-
+    A thatched hut kept up as the home of Romulus and rebuilt in the same style
+    whenever it was damaged. It burned in 38 BCE during a ritual the priests were
+    performing in it. It’s drawn like the Iron Age huts found nearby, about 5 by 4 m.
+    Its exact spot isn’t known.
+  reasoning: >-
     The thatched hut at the top of the Scalae Caci, kept up as Romulus's and rebuilt in
     the same style whenever it was damaged; it burnt in 38 BCE "as a result of some
     ritual which the pontifices were performing in it" (Dio). Drawn as the Iron Age huts
@@ -12591,6 +13014,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    Rome’s oldest bridge, built of timber with no metal at all, for religious reasons.
+    A storm destroyed it in 32 BCE and it was rebuilt, so the map shows only its piles
+    that year. It stood just downstream of the Pons Aemilius. Its exact line is a
+    scholarly guess, and what it looked like isn’t known.
+  reasoning: >-
     Rome's oldest bridge, of timber "without metal of any sort", kept so by religious
     scruple, "just below the later pons Aemilius". A storm in 32 BCE "utterly
     demolished" it (Dio 50.8.3), and it was rebuilt; the map shows its piles
@@ -12717,6 +13145,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    A huge hall of fifty vaulted bays by the river, 487 by 60 m, stepping down towards
+    the water. What it was is disputed: a portico of 193 BCE, ship sheds built soon
+    after 150, or a warehouse of Sulla’s time. The map follows the first two, which
+    have it standing throughout our period. By the third it would rise only about 80.
+  reasoning: >-
     The hall of fifty barrel-vaulted naves by the Emporium, 487 by 60 m, stepping down
     in four levels to the river, of concrete faced in tufa opus incertum. Gatti (1934)
     read it as the Porticus Aemilia of 193 BCE, repaired in 174, and Arata and Felici
@@ -12823,6 +13256,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The warehouses of the Sulpicii Galbae, set round three courts on the family’s land
+    near the river. They were most probably built by Ser. Sulpicius Galba, consul in
+    108 BCE, though the walls excavated in 1955 were dated to the middle of the next
+    century. The map shows them from about 100.
+  reasoning: >-
     The warehouses of the Sulpicii Galbae south of the Porticus Aemilia, on the family's
     estate: "a rectangle … about 200 metres long and 155 wide … divided symmetrically
     into sections separated by courts … three in number", on either side of the Via
@@ -12899,6 +13337,11 @@
   confidence: probable
   review: draft
   note: >-
+    The tomb of Ser. Sulpicius Galba, most probably the consul of 108 BCE, beside his
+    family’s warehouses. It was a small square monument of tufa, with his name and the
+    rods of his office on a travertine panel. It was found in 1885 and rebuilt on the
+    Caelian, but it’s drawn where it was found. Its height isn’t published.
+  reasoning: >-
     The tomb of Ser. Sulpicius Galba, most probably the consul of 108 BCE, whose
     family's estate and warehouses surrounded it: a small square monument of Monte Verde
     tufa with a peperino cornice and an inscribed travertine panel with the consul's
@@ -13085,6 +13528,18 @@
     Some scholars date it about a century earlier, and others to the middle of the
     first century BCE. It used to be taken for a temple of Fortuna Virilis, or of
     Mater Matuta.
+  reasoning: >-
+    The temple of the god of the harbour by the Pons Aemilius, standing today: Ionic,
+    four columns across its front and half-columns down the cella, of Anio tufa and
+    travertine under stucco. Platner & Ashby called it Mater Matuta's; it is now
+    "widely agreed to be that of Portunus". It faces north-north-west, towards the
+    river. It was built about 80/70 BCE (Ruggiero; Coarelli argued for the early 2nd
+    century) on the podium of a temple of the late 4th or early 3rd century, a podium
+    of Grotta Oscura tufa 6 m high with an arched passage in its front. The building
+    years are not recorded: the map shows it rising from 80 and standing from 75.
+    Platner & Ashby date the rebuilding "about the middle of the first century B.C.",
+    so the record is uncertain. What the old temple over its podium looked like is not
+    known, so until 80 it is a plain shape.
 
 - id: aedes-herculis-olivarii
   kind: temple
@@ -13254,6 +13709,13 @@
   confidence: uncertain
   review: draft
   note: >-
+    The round marble temple by the Tiber, still standing, with twenty Corinthian
+    columns. It was a temple of Hercules, but which one is disputed. So is its date.
+    Most of the scholars we could read put it in the first half of the 1st century
+    BCE, and the map shows it from the middle of that span. Others have it before 133,
+    about 120, or under the emperors. What stood there before isn’t known, so the map
+    leaves the ground open.
+  reasoning: >-
     The round marble temple by the Tiber, standing today: twenty Corinthian columns
     10.66 m high round a cella 10 m across, of Pentelic marble on a tufa podium 2 m
     high. Whose it was is disputed: Hercules Olivarius (Coarelli) or Hercules Victor
@@ -13545,6 +14007,12 @@
   confidence: probable
   review: draft
   note: >-
+    The Great Altar of Hercules, so old that nobody knew when it was set up. It’s
+    probably the huge tufa podium under the east end of S. Maria in Cosmedin. What
+    stood on top isn’t known: the altar, the low wall and the bronze Hercules on the
+    map are a likely arrangement. The statue may have stood in the round temple next
+    to it instead.
+  reasoning: >-
     Hercules's altar of immemorial age "behind the gates of the Circus Maximus",
     identified by Coarelli with "a large, solidly built podium, exceeding 20 x 30 m,
     of Anio tufa blocks with travertine facing" under the east end of S. Maria in
@@ -13643,6 +14111,12 @@
   confidence: probable
   review: draft
   note: >-
+    The other round temple of Hercules in the cattle market, not the one still
+    standing by the Tiber. Livy mentions it when telling of 296 BCE. It was pulled
+    down in the 15th century, and Renaissance drawings are what’s left of it. We
+    haven’t found its measurements in anything we could read, so its size and number
+    of columns are guessed.
+  reasoning: >-
     The other round temple of the cattle market, not the one that stands by the
     Tiber: Livy names it beside the shrine of Patrician Chastity in telling of 296
     BCE. It was pulled down in the 15th century, and Renaissance drawings,
@@ -13851,6 +14325,12 @@
   confidence: probable
   review: draft
   note: >-
+    The wall that held the river bank along the cattle market, 200 m long, of tufa
+    blocks round a concrete core. It was still 6 m high when it was recorded, before
+    the modern embankment destroyed it. The great drain, the Cloaca Maxima, emptied
+    through it. The drain’s triple arch is from about 100 BCE, but the map shows it
+    from the start.
+  reasoning: >-
     The wall that held the river bank along the cattle market, of tufa blocks
     round a core of concrete, 200 m long, 2–3 m thick and still 6 m high when
     Lanciani recorded it before the modern embankment destroyed it. The Cloaca
@@ -13916,6 +14396,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The city’s old harbour, just upstream of the Pons Aemilius. The censor of 179 BCE
+    ordered work on a harbour and on the piers of the bridge together. Whether it was
+    a quay along the bank or a basin cut into it isn’t known, nor is its size. The map
+    draws a quay with two flights of steps.
+  reasoning: >-
     The city's old harbour on the Tiber, just upstream of the Pons Aemilius. Livy
     has the censor of 179 BCE, M. Fulvius, contracting for a harbour and the piers
     of the bridge together. Whether it was a quay along the bank or a basin cut
@@ -13950,6 +14435,11 @@
   confidence: probable
   review: draft
   note: >-
+    The street from the Pons Aemilius into the city, through the Porta Flumentana and
+    across the cattle market. The bridge end and the gate are recorded, but its line
+    across the market isn’t, so that’s drawn over the easiest ground, and lighter. It
+    reached the bridge on a viaduct, whose height isn’t published.
+  reasoning: >-
     The street from the Pons Aemilius into the city, through the Porta Flumentana
     and across the cattle market to the Velabrum. Its bridgehead and the gate over
     it are attested; its line across the market is drawn over the easiest ground,
@@ -14102,6 +14592,11 @@
   confidence: probable
   review: draft
   note: >-
+    The garden court behind the stage of Pompey’s theatre, built with it and dedicated
+    in 55 BCE. Nothing of it can be seen today, but its outline is known from Rome’s
+    ancient marble plan and the modern streets. The work began some time between 62
+    and 57.
+  reasoning: >-
     Built with the theatre in 55 BCE behind its stage. Its outline is known from the Marble Plan and
     the modern streets; "no remains of this building are visible". Its works are
     shown with the theatre's: begun between 62, when Pompey had the plans of the
@@ -14242,6 +14737,11 @@
   confidence: certain
   review: draft
   note: >-
+    The hall at the east end of Pompey’s portico where the senate met on 15 March 44
+    BCE and Caesar was killed. The crowd burned it days later, and it was never
+    rebuilt. In 42 it was walled up, and it stood as a burnt shell under Augustus. The
+    foot of its east end can still be seen behind Temple B of the Largo Argentina.
+  reasoning: >-
     The hall at the east end of Pompey's portico where the senate met on 15 March
     44 BCE and Caesar was killed. At his funeral days later the crowd "burned the
     senate-chamber where Caesar was slain" (Appian, BC 2.147), and it was never
@@ -14450,6 +14950,12 @@
   confidence: certain
   review: draft
   note: >-
+    The northernmost of the four temples of the Largo Argentina. Which god it belonged
+    to isn’t known, though Juturna and Feronia have both been suggested. It was built
+    about 250 to 225 BCE as a small temple and later enclosed in a larger one. Its
+    excavators date that to the end of the 2nd century, so the map shows it from 100,
+    but others put it after 50.
+  reasoning: >-
     The northernmost of the four Republican temples of the Largo Argentina, all facing
     east. Built c. 250–225 BCE as a small temple, and later enclosed in a larger one:
     "am Ende des 2. Jahrhunderts v. Chr." for its excavators (Zink, D'Angelo and Ceci
@@ -14587,6 +15093,11 @@
   confidence: certain
   review: draft
   note: >-
+    The round temple of the Fortune of This Day, vowed by Q. Lutatius Catulus at the
+    battle of Vercellae in 101 BCE. Walls were later built between its columns. That
+    was either early or in the middle of the 1st century BCE, and the map shows it
+    from 68. A statue of the goddess 8 m high stood inside.
+  reasoning: >-
     Q. Lutatius Catulus's round temple, vowed at Vercellae in 101 BCE: Varro's "aedes
     Catuli … tholos columnatus". Later walls were built between the columns: early in the 1st century BCE (Sovrintendenza) or in its
     middle (Digital Augustan Rome), so the model shows it open until 68 BCE and walled
@@ -14947,6 +15458,11 @@
   confidence: probable
   review: draft
   note: >-
+    The paved square in front of the four temples of the Largo Argentina. The temples
+    stood on separate ground until, probably after the great fire of 111 BCE, it was
+    raised about 1.4 m and paved in tufa, with porticoes on the north and east. Some
+    scholars think this was the Porticus Minucia, and others put that further east.
+  reasoning: >-
     The temples of the Largo Argentina stood separately on the old ground until,
     "probably after the devastating fire of 111 BCE" (Sovrintendenza; Obsequens 39),
     the ground before them was raised about 1.40 m and paved in slabs of tufa, and
@@ -15070,6 +15586,12 @@
   confidence: probable
   review: draft
   note: >-
+    The largest temple of the Republic known in the Campus Martius, facing the Largo
+    Argentina. Its base is from the 2nd century BCE, and its columns were redecorated
+    in the middle of the 1st. Whose it was is disputed: the Nymphs’, whose temple
+    Clodius burned in 57, or the Lares Permarini’s, from 179. Its place is known to
+    about 10 m.
+  reasoning: >-
     The largest Republican temple known in the Campus Martius, facing west towards the
     Largo Argentina. Its podium core is of the 2nd century BCE, its columns redecorated
     in the mid-1st; its brick cella is Domitianic. Whose it was is disputed: the Nymphs'
@@ -15214,6 +15736,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The temple of Mars that D. Iunius Brutus Callaicus built from his war spoils, with
+    a Greek architect, Hermodorus of Salamis. Verses by the poet Accius stood at its
+    entrance. Its remains are under S. Salvatore in Campo. It was built some time
+    between 138 and 130 BCE, and the map shows it from the middle of that span.
+  reasoning: >-
     Built from his spoils for D. Iunius Brutus Callaicus after his triumph over the
     Callaeci (about 133 BCE) by the Greek architect Hermodorus of Salamis, with verses
     of Accius at its entrance. Its remains are under S. Salvatore in Campo; Tortorici
@@ -15352,6 +15879,15 @@
     Another Appius Claudius probably rebuilt it in 33 or 32, so the new temple is
     shown from 32, but its carving may be from after our period. Its remains were
     found in 1932–33 beside the temple of Apollo.
+  reasoning: >-
+    Nobody knows what the first temple looked like, so until 32 BCE it’s drawn as a
+    plain shape. It was vowed by Ap. Claudius Caecus in 296 BCE, where the senate met
+    to grant triumphs. Found in 1932–33 beside Apollo's temple and identified by
+    Coarelli from the Marble Plan (Platner & Ashby, before that, put it north-east of
+    the Circus Flaminius). Rebuilt, probably by Ap. Claudius Pulcher in 33 or 32 BCE,
+    so the new temple is shown from 32; its carving has also been dated to the first
+    two decades CE (De Nuccio, in Bianchini 2010, n. 31), which would make it later
+    than the map.
 
 - id: porticus-metelli
   kind: portico
@@ -15537,6 +16073,11 @@
   confidence: probable
   review: draft
   note: >-
+    The portico of Q. Caecilius Metellus Macedonicus, looking onto the Circus
+    Flaminius. He built it in 147 or 146 BCE. Just after our period Augustus pulled it
+    down and rebuilt it as the Porticus Octaviae, a little larger. The entrance whose
+    ruin stands today belongs to the later building.
+  reasoning: >-
     Q. Caecilius Metellus Macedonicus's portico, looking onto the Circus Flaminius:
     built in 147 BCE (Platner & Ashby) or 146, after his triumph (Digital Augustan
     Rome), so it spans both. Augustus pulled it down to the top of its base and rebuilt
@@ -15639,6 +16180,11 @@
   confidence: probable
   review: draft
   note: >-
+    The portico round the temple of Hercules of the Muses, built from the spoils of
+    Spain by L. Marcius Philippus, stepbrother of Augustus. It’s usually dated to
+    about 29 BCE, but could be as early as 33. Its plan is on Rome’s ancient marble
+    plan, and pieces of its south end have been found.
+  reasoning: >-
     Built round the temple of Hercules of the Muses by L. Marcius Philippus, Augustus's
     stepbrother, from the spoils of Spain, for which he triumphed in 34 or 33 BCE; it is
     usually put about 29, so it is dated between the two. Pieces of its south end were
@@ -15812,6 +16358,12 @@
   confidence: probable
   review: draft
   note: >-
+    A temple of Castor and Pollux near the Circus Flaminius, known from calendars,
+    from Vitruvius, who mentions its unusual plan, and from a piece of an ancient
+    marble plan. It was probably built by Q. Caecilius Metellus Pius after 71 BCE, and
+    it stood before 46. Where it stood is disputed between three places close
+    together, and the map picks one.
+  reasoning: >-
     Known from the calendars, from Vitruvius, who names it for its unusual plan, and
     from a piece of an ancient marble plan of the city found in Via Anicia, which has
     its name on it with warehouses behind. Q. Caecilius Metellus Pius probably built it
@@ -15932,6 +16484,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    The marble voting enclosure Caesar planned in 54 BCE to replace the old one.
+    Lepidus built it, before his fall in 36, and Agrippa dedicated it in 26. It was a
+    court of about 305 by 122 m, east of where the Pantheon stands. Its plan is known
+    only from the later building, so the map assumes that Lepidus’s was the same.
+  reasoning: >-
     The voting enclosure of the Campus Martius rebuilt: Caesar planned it in 54 BCE
     "marmorea … excelsa porticu", Lepidus built it with porticoes (Dio), so before his
     fall in 36, and Agrippa dedicated it with its marble and paintings in 26 BCE. A
@@ -16001,6 +16558,10 @@
   confidence: certain
   review: draft
   note: >-
+    Caesar cleared the site in 44 BCE, pulling down houses and the temple of Pietas,
+    but got no further than the foundations. Augustus finished it and dedicated it in
+    13 or 11, after our period.
+  reasoning: >-
     Caesar cleared the site in 44 BCE, pulling down houses and the temple of Pietas, and
     "laid the foundations, but did not finish it" (Dio 43.49); Augustus bought more
     ground and dedicated it in 13 or 11 BCE.
@@ -16065,6 +16626,10 @@
   confidence: certain
   review: draft
   note: >-
+    The great aqueduct begun by the praetor Q. Marcius Rex in 144 BCE, which reached
+    the Capitol in 140. It was 91 km long, and near Rome it ran on arches for about
+    9.6 km. Agrippa repaired it in 33.
+  reasoning: >-
     Built by the praetor Q. Marcius Rex from 144 BCE, his praetorship "extended for
     a second year" (Frontinus 1.7), and brought to the Capitol in 140. Of its 91 km,
     about 9.6 km near Rome ran on arches (6,472 paces), which the model draws from
@@ -16109,6 +16674,10 @@
   confidence: certain
   review: draft
   note: >-
+    An aqueduct brought to the Capitol by the censors of 125 BCE. Nothing of its first
+    channel has ever been found, so its course isn’t known. From 33 Agrippa carried it
+    on the arches of the Aqua Marcia, and that’s where the map draws it.
+  reasoning: >-
     Brought to Rome and the Capitol by the censors Cn. Servilius Caepio and L.
     Cassius Longinus in 125 BCE (Frontinus 1.8). Where its first channel ran is not
     known: "no remains of its original channel have ever been found" (Platner &
@@ -16167,6 +16736,10 @@
   confidence: uncertain
   review: draft
   note: >-
+    The aqueduct Agrippa built in 33 BCE, carried on top of the Aqua Marcia’s arches.
+    That’s the date Frontinus gives, who wrote the book on Rome’s aqueducts. Cassius
+    Dio puts it in 40 instead, so the date is uncertain.
+  reasoning: >-
     Built by Agrippa as aedile in 33 BCE (Frontinus 1.9, in Augustus' second
     consulship) and carried topmost on the Marcia's arches (Frontinus 1.19). Dio
     (48.32.3) puts its bringing into Rome in 40, the year of Balbus' consulship;
@@ -16234,6 +16807,12 @@
   review: draft
   note: >-
     The first of the great pleasure gardens on the Pincian, laid out by L. Licinius
+    Lucullus after his triumph in 63 BCE and unfinished when he died. They ran down
+    the hillside towards the Campus Martius, and some of their terrace walls survive
+    under the Palazzo Zuccari. The outline is approximate, and the north edge is a
+    guess.
+  reasoning: >-
+    The first of the great pleasure gardens on the Pincian, laid out by L. Licinius
     Lucullus after his triumph in 63 BCE ("about 60 B.C.", Platner & Ashby) and
     unfinished at his death in 57/56. They ran from the top of the hill down its
     slope towards the Campus Martius; terraced walls with a row of niches survive
@@ -16286,6 +16865,11 @@
   confidence: uncertain
   review: draft
   note: >-
+    Pompey’s gardens. In 61 BCE people came here to collect his bribes for the
+    election of Afranius, and in 52 he shut himself in under guard. After his death
+    Caesar gave them to Antony. Where they lay is disputed, so they’re a point beside
+    his theatre with no outline.
+  reasoning: >-
     Pompey's gardens in the Campus Martius, where the people went to collect his
     bribes for Afranius in 61 BCE, and where in 52 BCE he shut himself in the
     "upper gardens" under guard. After his death Caesar gave them to Antony. Where
@@ -16344,6 +16928,11 @@
   confidence: probable
   review: draft
   note: >-
+    Caesar’s gardens across the Tiber, where he lodged Cleopatra from 46 to 44 BCE. He
+    left them to the people of Rome in his will. They ran south between the road and
+    the river, but their real limits aren’t known. They may be older than the map
+    shows.
+  reasoning: >-
     Caesar's gardens on the right bank of the Tiber, where he lodged Cleopatra in
     46–44 BCE, and which his will left to the people of Rome in 44 (Suetonius 83).
     They ran south from near the gate of the Via Portuensis between the road and the
@@ -16414,6 +17003,11 @@
   confidence: probable
   review: draft
   note: >-
+    The gardens of the historian Sallust, in the valley between the Pincian and the
+    Quirinal. He bought them with the fortune he made governing Numidia, so some time
+    between 46 BCE and his death about 35. The outline is of the gardens the emperors
+    later owned, and how large they were in his day isn’t known.
+  reasoning: >-
     The historian Sallust's gardens in the valley between the Pincian and the
     Quirinal, bought with the fortune he made governing Numidia, where Caesar left
     him after Thapsus in 46 BCE (Bellum Africum 97; Dio 43.9.2), before his death "in
@@ -16508,6 +17102,12 @@
   confidence: probable
   review: draft
   note: >-
+    The old burial ground outside the Porta Esquilina. Men honoured by the senate were
+    buried here, and slaves and the poor were thrown into common pits. Horace says it
+    had been cleared and made healthy by about 35 BCE. The bones, weeds, wild figs and
+    cypresses on the map come from his poems. Where they lie, and the outline, are
+    approximate.
+  reasoning: >-
     The old burial ground on the Esquiline plateau outside the Porta Esquilina,
     north of the road to Labici. Men honoured by the senate were buried there
     (Cicero proposed a tomb there in 43 BCE), and slaves and the poor were thrown
@@ -16572,6 +17172,12 @@
   confidence: probable
   review: draft
   note: >-
+    The gardens of Maecenas on the Esquiline, laid out over the old city wall’s earth
+    bank and the burial ground beside it. They were made some time between 43 BCE and
+    about 35, when Horace describes the ground as newly made healthy and open for
+    walking. Scholars disagree on which side of the gate they lay, and the west and
+    south edges are a guess.
+  reasoning: >-
     Maecenas' gardens on the Esquiline, laid out over the old wall's earth rampart
     and the burial ground beside it, which Horace, about 35 BCE, describes as newly
     made healthy and open for walking. The outline is Richardson's: south of the
@@ -16631,6 +17237,11 @@
   confidence: probable
   review: draft
   note: >-
+    The grove of the old goddess Furrina on the slope of the Janiculum. Gaius Gracchus
+    fled here in 121 BCE, and his slave killed him at his own wish. By then, Varro
+    says, her festival was barely known. Inscriptions show roughly where it was, but
+    its size isn’t known and the outline is a guess.
+  reasoning: >-
     The grove of the old goddess Furrina on the slope of the Janiculum, where Gaius
     Gracchus, fleeing across the wooden bridge in 121 BCE, was killed by his slave
     at his own wish (Plutarch calls it a grove of the Furies). Varro says her
@@ -16690,6 +17301,11 @@
   confidence: probable
   review: draft
   note: >-
+    The grove round the spring of the Camenae, water goddesses later taken for the
+    Muses, just outside the Porta Capena. King Numa was said to have met the nymph
+    Egeria here, and the Vestals fetched their water from the spring. Scholars
+    disagree by about 300 m on where it was, and its size isn’t known.
+  reasoning: >-
     The grove round the spring of the Camenae, water goddesses later taken for the
     Muses, just outside the Porta Capena beside the Via Appia, where Numa was said to
     have met the nymph Egeria; the Vestals fetched their water from it. Platner &

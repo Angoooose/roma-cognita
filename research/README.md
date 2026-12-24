@@ -141,7 +141,7 @@ changed; the project's owner reviews the branch before it is merged.
 
 **When readable sources disagree with each other, don't pick one.** Quote both,
 make the field cover both (a range of years) or lower its `confidence`, and say
-in `note` who says what.
+in `note` who says what (for a place, in `reasoning`, with the doubt itself in `note`).
 
 ## Reading a text
 

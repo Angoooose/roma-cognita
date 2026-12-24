@@ -114,7 +114,7 @@ interface BodyProps<H> {
 /**
  * A place, drawn as a territory is: what it was in the year shown and where, with how
  * sure the record is; its note as the opening; its years in lanes, its status and a
- * monument's building works; then its sources, folded.
+ * monument's building works; then its sources and how it was worked out, folded.
  */
 function PlaceBody({ hit, year, onClose }: BodyProps<PlaceHit>) {
   const p = hit.place
@@ -150,6 +150,11 @@ function PlaceBody({ hit, year, onClose }: BodyProps<PlaceHit>) {
         <Fold name="place-sources" title={`Sources · ${sources.length}`}>
           <SourceRows sources={sources} />
         </Fold>
+        {p.reasoning && (
+          <Fold name="place-reasoning" title="Our reasoning">
+            <p className="text-pretty text-foreground/80">{p.reasoning}</p>
+          </Fold>
+        )}
       </CardContent>
     </>
   )

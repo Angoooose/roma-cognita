@@ -7,8 +7,8 @@ independent, so:
 - **Start fresh.** A new session, not the one that did the research, and if you
   can, a different agent or model.
 - **Read only the claim and the passage.** For each record, read its fields
-  (polity, relation, from, to, …) and its citations. Don't read `note`: it is the
-  researcher's argument, and the point is to see whether the passage makes the
+  (polity, relation, from, to, …) and its citations. Don't read `note` or
+  `reasoning`: they are the researcher's argument, and the point is to see whether the passage makes the
   case without it.
 - **Fetch the passage yourself.** Download it as the method describes. Don't
   trust the quote as written.
@@ -46,7 +46,7 @@ independent, so:
 
 ## What to do with what fails
 
-Once you have judged a record, you may read its note, and fix what failed, one
+Once you have judged a record, you may read them, and fix what failed, one
 fix per commit as the method's [Disagreements](README.md#disagreements) says:
 
 - a quote not found: correct it from the text, or remove the citation;

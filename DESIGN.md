@@ -698,6 +698,10 @@ columns, capitals, walls, roof, decoration and court, each line opening the word
 on, and then what is guessed or disputed. It takes the place of the one line for the
 building where the record has it.
 
+The panel opens with the record's `note`: the building's story, and any doubt a reader
+should know, in a few plain sentences. Why a year or a line was chosen, and which scholars
+hold what, is its `reasoning`, folded at the foot.
+
 What is known and what is generated are kept apart in the data too:
 
 - **Known**, from the records (every one dated and sourced, like any place):
@@ -1621,9 +1625,3 @@ explorer app.
 - **Curation effort dominates engineering.** The data work is the main job,
   not a side task. What looks wrong or rests on weak ground is listed in
   data/DOUBTS.md.
-- **The inspector's opening notes are too long.** Many mix a building's story with
-  our own working: why a year was picked from a range, where an outline came from,
-  which scholars back a choice. The note would keep the story and any doubt a reader
-  should know, in two or three sentences. The working would move to a field of its own
-  in the record, shown in a closed section at the foot of the panel. The 25 buildings
-  with a `form` come first. No date, source or doubt is to be lost.

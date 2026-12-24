@@ -419,6 +419,11 @@ export const PlaceSchema = z
       .optional(),
     /** For a building of the model of Rome, how each part of it is known. */
     form: z.array(FormSchema).min(1).optional(),
+    /**
+     * How the record was worked out, where that is more than its note tells: why a year
+     * or a line was chosen, who holds what, and where each was read.
+     */
+    reasoning: z.string().optional(),
     labelSide: z.enum(['n', 's', 'e', 'w']).optional(),
     ...historical,
   })

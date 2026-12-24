@@ -81,6 +81,8 @@ export interface PlaceRecord {
     passage?: string
   }[]
   note?: string
+  /** How the record was worked out: its choices, and who holds what. */
+  reasoning?: string
   /** For a building of Rome, how each part of it is known, from the ground up. */
   form?: FormPartRecord[]
 }

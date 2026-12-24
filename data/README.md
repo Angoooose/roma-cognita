@@ -57,9 +57,12 @@ uncertain` is how firmly the sources support the record. `review: verified | dra
 project yet, so nothing is `verified`.
 
 **Every historical record cites at least one source**, by id, with a locator where
-there is one. Reasoning that should survive goes in `note`. What the record said
-before research changed it goes in the commit message, not in `note`: the note is
-about the past, and git keeps the history of our work on it.
+there is one. Reasoning that should survive goes in `note`, or, for a place, in
+`reasoning`: its `note` opens the panel, so it tells the place's story and any doubt
+a reader should know in a few plain sentences, and `reasoning` says why a year or a
+line was chosen, who holds what and where it was read. What the record said before
+research changed it goes in the commit message, not in either: they are about the
+past, and git keeps the history of our work on it.
 
 **A building of Rome says how each part of it is known** (`form`, DESIGN §7.7): its
 base, columns, capitals, walls, roof, sculpture and court, each with what is `known` of it

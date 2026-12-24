@@ -280,6 +280,7 @@ const places = data.places.map((p) => {
     sources: p.sources.map(cite(sourceById)),
     form: formParts(p, sourceById),
     note: p.note,
+    reasoning: p.reasoning,
   }
 })
 // The ground under each place, metres, from Mapterhorn at z10 (~100 m texels): the
