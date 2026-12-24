@@ -104,6 +104,7 @@
         of Italians and Romans
       supports: [polity, relation, to]
     - { source: cicero-arch, locator: '7' }
+  startedBy: [lex-julia-on-citizenship]
   confidence: certain
   review: draft
   note: >-
@@ -211,6 +212,7 @@
         All Latium and Picenum, all Etruria and Campania, and finally all Italy
         rose against their mother and parent city.
       supports: []
+  startedBy: [lex-julia-on-citizenship]
   confidence: probable
   review: draft
   note: >-
@@ -301,6 +303,7 @@
         citizenship … they comprised the whole under the general denomination
         of Italians and Romans
       supports: [polity, relation, to]
+  startedBy: [lex-julia-on-citizenship]
   confidence: probable
   review: draft
   note: >-
@@ -379,6 +382,7 @@
         citizenship … they comprised the whole under the general denomination
         of Italians and Romans
       supports: [polity, relation, to]
+  startedBy: [lex-julia-on-citizenship]
   confidence: probable
   review: draft
   note: >-
@@ -483,6 +487,7 @@
       quote: >-
         Pompeius then advanced and laid siege to Asculum.
       supports: []
+  startedBy: [rising-at-asculum]
   confidence: probable
   review: draft
   note: >-
@@ -529,6 +534,7 @@
       supports: [polity, relation, to]
     - { source: livy-per, locator: '76' }
     - { source: appian, locator: 'BC 1.47–48' }
+  startedBy: [siege-of-asculum]
   confidence: probable
   review: draft
   note: >-
@@ -649,6 +655,7 @@
         Paelignians. The Marsians, broken in several battles by the deputies
         Lucius Cinna and Caecilius Pius, started to beg for peace.
       supports: []
+  startedBy: [rising-at-asculum]
   confidence: probable
   review: draft
   note: >-
@@ -701,6 +708,7 @@
         of Italians and Romans
       supports: [polity, relation, to]
     - { source: livy-per, locator: '75–76' }
+  startedBy: [submission-of-the-marsi]
   confidence: probable
   review: draft
   note: >-
@@ -800,6 +808,7 @@
         he took Herculaneum in conjunction with Titus Didius, was associated
         with Lucius Sulla in the siege of Pompeii
       supports: []
+  startedBy: [social-war]
   confidence: probable
   review: draft
   note: >-
@@ -844,6 +853,7 @@
         themselves have become Romans
       supports: [polity, relation, to]
     - { source: velleius, locator: '2.16.2' }
+  startedBy: [sulla-destroys-stabiae]
   confidence: probable
   review: draft
   note: >-
@@ -927,6 +937,7 @@
       quote: >-
         He then carried the war to the Hirpini and elsewhere in Samnium
       supports: [to]
+  startedBy: [social-war]
   confidence: probable
   review: draft
   note: >-
@@ -982,6 +993,7 @@
         the second region of Italy , which embraces the Hirpini , Calabria ,
         Apulia , and the Salentini
       supports: [to]
+  startedBy: [sulla-takes-aeclanum]
   confidence: probable
   review: draft
   note: >-
@@ -1091,6 +1103,7 @@
         Metellus captured the important city of Venusia in Apulia , which had in
         it a great number of soldiers
       supports: []
+  startedBy: [social-war]
   confidence: uncertain
   review: draft
   note: >-
@@ -1129,6 +1142,7 @@
         the second region of Italy , which embraces the Hirpini , Calabria ,
         Apulia , and the Salentini
       supports: [to]
+  startedBy: [metellus-takes-venusia]
   confidence: probable
   review: draft
 
@@ -1233,6 +1247,7 @@
         Marius heard of this he made an engagement with them to grant all that
         they asked from Metellus
       supports: []
+  startedBy: [social-war]
   confidence: probable
   review: draft
   note: >-
@@ -1370,6 +1385,7 @@
         Citizenship was given to the Italian nations by the Senate … Consul
         Gnaeus Octavius was killed
       supports: [to]
+  startedBy: [social-war]
   confidence: uncertain
   review: draft
   note: >-
@@ -1534,6 +1550,7 @@
         deduxerit. Pompeius enim non novis colonis eas constituit sed veteribus
         incolis manentibus ius dedit Latii
       supports: []
+  startedBy: [lex-julia-on-citizenship]
   confidence: probable
   review: draft
   note: >-
@@ -20902,6 +20919,7 @@
         Grypos … somewhere about b.c. 88
       supports: [to]
     - { source: josephus-bj, locator: '1.89' }
+  startedBy: [jannaeus-makes-moab-tributary]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -21215,6 +21233,7 @@
       supports: [to]
     - { source: plutarch, locator: 'Pompey 33' }
     - { source: sherwin-white-1984 }
+  startedBy: [tigranes-made-king]
   confidence: probable
   review: draft
   note: >-
@@ -21322,6 +21341,7 @@
         Lucius Torquatus
       supports: [to]
     - { source: sullivan-1990 }
+  startedBy: [tigranes-takes-sophene]
   confidence: uncertain
   review: needs-check
   note: >-

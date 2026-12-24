@@ -3789,15 +3789,6 @@
   confidence: certain
   review: draft
 
-- id: a-manlius-legate-107
-  names:
-    - { text: A. Manlius (legate 107), preferred: true }
-  dprr: 1747
-  sources:
-    - { source: wikidata-dprr, locator: P6863 1747 }
-  confidence: certain
-  review: draft
-
 - id: c-sulpicius-galba-priest
   names:
     - { text: 'C. Sulpicius Galba (priest, condemned 109)', preferred: true }
@@ -4511,15 +4502,6 @@
   confidence: certain
   review: draft
 
-- id: ser-galba-pr-91
-  names:
-    - { text: 'Ser. Sulpicius Galba (praetor 91)', preferred: true }
-  dprr: 1850
-  sources:
-    - { source: wikidata-dprr, locator: P6863 1850 }
-  confidence: certain
-  review: draft
-
 - id: m-marcellus-legate-90
   names:
     - { text: 'M. Claudius Marcellus (legate 90)', preferred: true }
@@ -4562,15 +4544,6 @@
   dprr: 1821
   sources:
     - { source: wikidata-dprr, locator: P6863 1821 }
-  confidence: certain
-  review: draft
-
-- id: c-coelius-caldus
-  names:
-    - { text: 'C. Coelius Caldus', preferred: true }
-  dprr: 1744
-  sources:
-    - { source: wikidata-dprr, locator: P6863 1744 }
   confidence: certain
   review: draft
 
