@@ -7654,3 +7654,25 @@
   review: draft
   note: >-
     The people of Segesta, later Siscia, on the Save.
+
+- id: fregellae
+  kind: city-state
+  names:
+    - { text: Fregellae, lang: la, preferred: true }
+  from: before 125 BCE
+  to: 125 BCE
+  sources:
+    - source: strabo
+      locator: '5.3.10'
+      quote: >-
+        Fregellae , though now a village, was formerly a considerable city … Its defection from the Romans was the cause of its ruin.
+      supports: [kind]
+    - source: livy-per
+      locator: '60'
+      quote: >-
+        Praetor Lucius Opimius accepted the surrender of the rebellious Fregellans and sacked Fregellae
+      supports: [from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    One of Rome's allied towns in Latium, named apart from the rest of the allies only for its rising alone.

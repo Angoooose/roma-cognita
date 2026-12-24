@@ -4680,3 +4680,12 @@
   review: draft
   note: >-
     General of the Italians; Appian calls him Vettius Cato.
+
+- id: c-laelius
+  names:
+    - { text: C. Laelius (consul 140), preferred: true }
+  dprr: 1524
+  sources:
+    - { source: wikidata-dprr, locator: P6863 1524 }
+  confidence: certain
+  review: draft

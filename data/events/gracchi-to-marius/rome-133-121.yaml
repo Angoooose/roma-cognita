@@ -5,9 +5,9 @@
   names:
     - { text: First Sicilian slave war, lang: en, preferred: true }
   summary: >-
-    Slaves in Sicily rose under Eunus, who was made king, and beat Roman forces
-    until the consul Rupilius took their last strongholds.
-  from: before 134 BCE
+    Slaves in Sicily rose under Eunus, who was made king, and beat Roman forces until
+    the consul Rupilius took their last strongholds.
+  from: 135 BCE
   to: 132 BCE
   parties:
     - polity: sicily-eunus
@@ -21,7 +21,7 @@
             This war was started by a Syrian slave named Eunus
           supports: [people, polity, role]
         - source: diodorus
-          locator: '34/35.2.17'
+          locator: 34/35.2.17
           quote: >-
             Cleon followed the commands of Eunus in every respect, and served his prince
             as general
@@ -37,7 +37,7 @@
       outcome: won
       sources:
         - source: orosius
-          locator: '5.9.6'
+          locator: 5.9.6
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
             in Sicilia enim post Fuluium consulem Piso consul Mamertium oppidum
@@ -55,48 +55,56 @@
       quote: >-
         When the Servile War in Sicily could not be suppressed by the praetors, consul
         Gaius Fulvius was sent.
-      supports: [from]
+      supports: []
     - source: livy-per
       locator: '59'
       quote: >-
         Consul Publius Rupilius defeated the Sicilian runaway slaves.
       supports: [to]
     - source: diodorus
-      locator: '34/35.2.18'
+      locator: 34/35.2.18
       quote: >-
         presently the slaves fought a battle with Lucius Hypsaeus , who had come from
         Rome and commanded eight thousand Sicilians. In this fight the rebels won the
         day
       supports: []
     - source: orosius
-      locator: '5.9.6'
+      locator: 5.9.6
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
-        Piso consul Mamertium oppidum expugnauit, ubi octo milia fugitiuorum
-        interfecit, quos autem capere potuit, patibulo suffixit
+        Piso consul Mamertium oppidum expugnauit, ubi octo milia fugitiuorum interfecit,
+        quos autem capere potuit, patibulo suffixit
       supports: []
-  confidence: certain
+    - source: orosius
+      locator: 5.6.1
+      url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
+      quote: >-
+        Seruio Fuluio Flacco Q. Calpurnio Pisone consulibus
+      supports: [from]
+  confidence: probable
   review: draft
   note: >-
-    Already past the praetors when the consul C. Fulvius was sent in 134; no
-    source read gives its first year. Piso, consul in 133, stormed the town
-    Mamertium, killing 8,000 runaways and crucifying those he could take
-    (Orosius 5.9.6, a late writer; the figure is his). Florus (2.7.8) has
-    Perperna end the war at Enna, against Livy's summary, Diodorus and Orosius,
-    who name Rupilius.
+    Orosius (5.6) sets the rising under the consuls of 135. The praetors had already
+    failed when the consul C. Fulvius was sent in 134, and Diodorus (34/35.2.1) implies
+    an earlier start, sixty years after Carthage's overthrow. Piso, consul in 133,
+    stormed the town Mamertium, killing 8,000 runaways and crucifying those he could
+    take (Orosius 5.9.6, a late writer; the figure is his). Florus (2.7.8) has Perperna
+    end the war at Enna, against Livy's summary, Diodorus and Orosius, who name
+    Rupilius.
 
 - id: fall-of-numantia
   kind: siege
   names:
     - { text: Fall of Numantia, lang: en, preferred: true }
   summary: >-
-    Scipio Aemilianus starved Numantia in Spain into surrender. Many Numantines
-    killed themselves; he sold the rest and razed the city.
+    Scipio Aemilianus starved Numantia in Spain into surrender. Many Numantines killed
+    themselves; he sold the rest and razed the city.
   from: 133 BCE
   where:
     at: [-2.4443, 41.8094]
     confidence: certain
-    note: The point is Pleiades 246523, Numantia.
+    note: >-
+      The point is Pleiades 246523, Numantia.
   parties:
     - polity: rome
       people: [scipio-aemilianus]
@@ -115,12 +123,12 @@
       outcome: lost
       sources:
         - source: strabo
-          locator: '3.4.13'
+          locator: 3.4.13
           quote: >-
-            the most powerful are the Aruaci … Their most renowned city is Numantia.
-            … in the end the Numantians , besieged within their city, endured the
-            famine with constancy, till, reduced to a very small number, they were
-            compelled to surrender the place
+            the most powerful are the Aruaci … Their most renowned city is Numantia. …
+            in the end the Numantians , besieged within their city, endured the famine
+            with constancy, till, reduced to a very small number, they were compelled to
+            surrender the place
           supports: [polity, role, outcome]
     - polity: numidia
       people: [jugurtha]
@@ -130,18 +138,23 @@
         - source: appian
           locator: Hisp. 89
           quote: >-
-            Here Jugurtha , the grandson of Masinissa , joined him with twelve
-            elephants and the body of archers and slingers
+            Here Jugurtha , the grandson of Masinissa , joined him with twelve elephants
+            and the body of archers and slingers
           supports: [people, polity, role]
         - source: appian
           locator: Hisp. 98
           quote: >-
             Scipio sold the rest and razed the city to the ground
           supports: [outcome]
+        - source: sallust-jug
+          locator: '7.2'
+          quote: >-
+            he gave Jugurtha command of the Numidians whom he sent to Spain
+          supports: [people, polity, role]
   prominence: 2
   sources:
     - source: velleius
-      locator: '2.4.2'
+      locator: 2.4.2
       quote: >-
         Publius Scipio Africanus Aemilianus , the destroyer of Carthage , was a second
         time elected consul and then dispatched to Spain … Within a year and three
@@ -149,7 +162,7 @@
         destroyed the city and levelled it to the ground.
       supports: [from]
     - source: strabo
-      locator: '3.4.13'
+      locator: 3.4.13
       quote: >-
         Their most renowned city is Numantia.
       supports: [where]
@@ -161,9 +174,9 @@
   confidence: certain
   review: draft
   note: >-
-    Scipio's second consulship was 134, and the city fell within a year and three
-    months of his arrival (Velleius 2.4.2). Florus (1.34) says no Numantine was
-    left to be led in triumph; Appian says Scipio kept fifty for his.
+    Scipio's second consulship was 134, and the city fell within a year and three months
+    of his arrival (Velleius 2.4.2). Florus (1.34) says no Numantine was left to be led
+    in triumph; Appian says Scipio kept fifty for his.
 
 - id: lex-sempronia-agraria
   kind: law
@@ -180,7 +193,7 @@
       role: proposer
       sources:
         - source: velleius
-          locator: '2.2.3'
+          locator: 2.2.3
           quote: >-
             by proposing agrarian laws which all immediately desired to see in operation
           supports: [people, role]
@@ -200,18 +213,19 @@
       role: agent
       sources:
         - source: plutarch
-          locator: 'Ti. Gracch. 9.1'
+          locator: Ti. Gracch. 9.1
           quote: >-
             He did not, however, draw up his law by himself, but took counsel with the
             citizens who were foremost in virtue and reputation, among whom were Crassus
             the pontifex maximus , Mucius Scaevola the jurist, who was then consul, and
             Appius Claudius
           supports: [people, role]
-      note: Advisers in drafting the law.
+      note: >-
+        Advisers in drafting the law.
   prominence: 2
   sources:
     - source: velleius
-      locator: '2.2.2'
+      locator: 2.2.2
       quote: >-
         In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
       supports: [from]
@@ -220,20 +234,27 @@
       quote: >-
         nobody should hold more than 500 jugera of the public domain. But he added a
         provision to the former law, that the sons of the present occupiers might each
-        hold one-half of that amount, and that the remainder should be divided among
-        the poor by triumvirs
-      supports: [from]
+        hold one-half of that amount, and that the remainder should be divided among the
+        poor by triumvirs
+      supports: []
     - source: livy-per
       locator: '58'
       quote: >-
         no one was to own more than one thousand iugera of public land
       supports: []
+    - source: appian
+      locator: BC 1.13
+      quote: >-
+        the agrarian law was enacted
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    Appian and Plutarch give the limit as 500 iugera (with half as much again for
-    each son, in Appian); Livy's summary says 1,000. Plutarch names P. Crassus,
-    the consul Scaevola and Appius Claudius as his advisers.
+    Appian gives the limit as 500 iugera, with half as much again for each son; Livy's
+    summary says 1,000. Appian has the new holders barred from selling (1.10) and speaks
+    of the Italians in need, Plutarch (9.2) of poor citizens. Livy's summary adds a
+    second law letting the commissioners judge what was public land. Plutarch names P.
+    Crassus, the consul Scaevola and Appius Claudius as his advisers.
 
 - id: deposition-of-octavius
   kind: law
@@ -249,7 +270,7 @@
       role: proposer
       sources:
         - source: plutarch
-          locator: 'Ti. Gracch. 12.1'
+          locator: Ti. Gracch. 12.1
           quote: >-
             Tiberius introduced a law depriving him of his tribuneship
           supports: [people, role]
@@ -265,35 +286,40 @@
   prominence: 3
   sources:
     - source: velleius
-      locator: '2.2.2'
+      locator: 2.2.2
       quote: >-
         In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
       supports: [from]
     - source: velleius
-      locator: '2.2.3'
+      locator: 2.2.3
       quote: >-
-        He abrogated the power of his colleague Octavius , who defended the interests
-        of the state
-      supports: [from]
+        He abrogated the power of his colleague Octavius , who defended the interests of
+        the state
+      supports: []
     - source: plutarch
-      locator: 'Ti. Gracch. 11.2'
+      locator: Ti. Gracch. 11.2
       quote: >-
         Tiberius resorted to a measure which was illegal and unseemly, the ejection of
         Octavius from his office
       supports: []
+    - source: appian
+      locator: BC 1.12
+      quote: >-
+        when Octavius again vetoed he stopped
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    Florus (2.2.5) calls the tribune Gaius Octavius and has Tiberius drive him
-    from the Rostra with threats; Appian and Plutarch describe a vote of the tribes.
+    Florus (2.2.5) calls the tribune Gaius Octavius and has Tiberius drive him from the
+    Rostra with threats; Appian and Plutarch describe a vote of the tribes.
 
 - id: attalus-money-bill
   kind: law
   names:
     - { text: Gracchus' bill on the money of Attalus, lang: en, preferred: true }
   summary: >-
-    King Attalus of Pergamum left his kingdom to Rome; Tiberius Gracchus moved to
-    give the money to those who received land.
+    King Attalus of Pergamum left his kingdom to Rome; Tiberius Gracchus moved to give
+    the money to those who received land.
   from: 133 BCE
   after: [lex-sempronia-agraria]
   parties:
@@ -302,7 +328,7 @@
       role: proposer
       sources:
         - source: plutarch
-          locator: 'Ti. Gracch. 14.1'
+          locator: Ti. Gracch. 14.1
           quote: >-
             Tiberius courted popular favour by bringing in a bill which provided that
             the money of King Attalus , when brought to Rome , should be given to the
@@ -311,12 +337,12 @@
   prominence: 4
   sources:
     - source: velleius
-      locator: '2.2.2'
+      locator: 2.2.2
       quote: >-
         In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
       supports: [from]
     - source: plutarch
-      locator: 'Ti. Gracch. 14.1'
+      locator: Ti. Gracch. 14.1
       quote: >-
         now Attalus Philometor died, and Eudemus of Pergamum brought to Rome the king's
         last will and testament, by which the Roman people was made his heir
@@ -327,33 +353,39 @@
         announced that he would promote a law to divide the money
       supports: []
     - source: orosius
-      locator: '5.8.4'
+      locator: 5.8.4
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         Gracchus gratiam populi pretio adpetens legem tulit, uti pecunia, quae fuisset
         Attali, populo distribueretur.
       supports: []
+    - source: velleius
+      locator: 2.2.2
+      quote: >-
+        In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
-    Plutarch has him bring in a bill and Livy's summary announce one; Orosius
-    says he carried it. Florus (2.3.2) has Gaius Gracchus promise the same
-    inheritance. Plutarch adds that Tiberius also claimed for the people, not the
-    senate, the decision on the kingdom's cities.
+    Plutarch has him bring in a bill and Livy's summary announce one; Orosius says he
+    carried it. Florus (2.3.2) has Gaius Gracchus promise the same inheritance. Plutarch
+    adds that Tiberius also claimed for the people, not the senate, the decision on the
+    kingdom's cities.
 
 - id: death-of-ti-gracchus
   kind: death
   names:
     - { text: Killing of Tiberius Gracchus, lang: en, preferred: true }
   summary: >-
-    As Tiberius Gracchus sought a second tribunate, senators led by Scipio Nasica
-    killed him and many of his followers on the Capitol.
+    As Tiberius Gracchus sought a second tribunate, senators led by Scipio Nasica killed
+    him and many of his followers on the Capitol.
   from: 133 BCE
   after: [deposition-of-octavius]
   where:
     place: roma
     confidence: certain
-    note: On the Capitol.
+    note: >-
+      On the Capitol.
   parties:
     - polity: rome
       people: [scipio-nasica-serapio]
@@ -379,7 +411,7 @@
   prominence: 2
   sources:
     - source: velleius
-      locator: '2.2.2'
+      locator: 2.2.2
       quote: >-
         In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
       supports: [from]
@@ -394,13 +426,13 @@
         All the bodies were thrown by night into the Tiber .
       supports: []
     - source: plutarch
-      locator: 'Ti. Gracch. 19.6'
+      locator: Ti. Gracch. 19.6
       quote: >-
         And of the rest more than three hundred were slain by blows from sticks and
         stones, but not one by the sword.
       supports: []
     - source: orosius
-      locator: '5.9.3'
+      locator: 5.9.3
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         ducenti praeterea in ea seditione interfecti eorumque corpora in Tiberim
@@ -412,28 +444,39 @@
         first Tiberius, then a few years later Gaius, who had followed in his brother's
         footsteps, were slain with the sword
       supports: []
+    - source: plutarch
+      locator: Ti. Gracch. 19.3
+      quote: >-
+        he would resort to no violence and would put no citizen to death without a trial
+      supports: []
+    - source: livy-per
+      locator: '58'
+      quote: >-
+        When Gracchus wanted to be reelected as tribune
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    Plutarch counts over 300 other dead, none by the sword; Orosius 200; Sallust
-    says Tiberius was slain with the sword. Velleius and Cicero make Nasica a
-    private citizen acting for the state, Appian the pontifex maximus at the head
-    of the senate. Plutarch says the consul Mucius Scaevola refused to act, and
-    that Satyreius, a fellow tribune, struck the first blow.
+    Plutarch counts over 300 other dead, none by the sword; Orosius 200; Sallust says
+    Tiberius was slain with the sword. Velleius and Cicero make Nasica a private citizen
+    acting for the state, Appian the pontifex maximus at the head of the senate.
+    Plutarch says the consul Mucius Scaevola refused to act, and that Satyreius, a
+    fellow tribune, struck the first blow.
 
 - id: siege-of-tauromenium
   kind: siege
   names:
     - { text: Siege of Tauromenium, lang: en, preferred: true }
   summary: >-
-    Rupilius starved the rebel slaves in Tauromenium until the citadel was
-    betrayed to him, then had those he took scourged and thrown from a cliff.
+    Rupilius starved the rebel slaves in Tauromenium until the citadel was betrayed to
+    him, then had those he took scourged and thrown from a cliff.
   from: 132 BCE
   partOf: [first-sicilian-slave-war]
   where:
     at: [15.2921, 37.8524]
     confidence: certain
-    note: The point is Pleiades 462506, Tauromenium.
+    note: >-
+      The point is Pleiades 462506, Tauromenium.
   parties:
     - polity: rome
       people: [p-rupilius]
@@ -441,12 +484,12 @@
       outcome: won
       sources:
         - source: diodorus
-          locator: '34/35.2.20'
+          locator: 34/35.2.20
           quote: >-
             until such time as Rupilius the Roman general recovered Tauromenium
           supports: [people, role, outcome]
         - source: orosius
-          locator: '5.9.7'
+          locator: 5.9.7
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
             idem quoque Tauromenium et Hennam, firmissima fugitiuorum refugia, bello
@@ -457,7 +500,7 @@
       outcome: lost
       sources:
         - source: diodorus
-          locator: '34/35.2.21'
+          locator: 34/35.2.21
           quote: >-
             Sarapion , a Syrian, betrayed the citadel, and all the fugitives fell into
             his hands
@@ -470,28 +513,28 @@
         Consul Publius Rupilius defeated the Sicilian runaway slaves.
       supports: [from]
     - source: diodorus
-      locator: '34/35.2.20'
+      locator: 34/35.2.20
       quote: >-
         Rupilius the Roman general recovered Tauromenium
       supports: [where]
     - source: diodorus
-      locator: '34/35.2.21'
+      locator: 34/35.2.21
       quote: >-
         Rupilius had them scourged and thrown over a cliff.
       supports: []
   confidence: certain
   review: draft
   note: >-
-    Rupilius was consul in 132. Diodorus tells of the besieged reduced to
-    cannibalism and of Comanus, Cleon's brother, taken as he tried to escape.
+    Rupilius was consul in 132. Diodorus tells of the besieged reduced to cannibalism
+    and of Comanus, Cleon's brother, taken as he tried to escape.
 
 - id: siege-of-enna
   kind: siege
   names:
     - { text: Siege of Enna, lang: en, preferred: true }
   summary: >-
-    Rupilius besieged Enna, the slaves' stronghold. Cleon fell in a sally and the
-    city was betrayed; Eunus was taken and died in prison.
+    Rupilius besieged Enna, the slaves' stronghold. Cleon fell in a sally and the city
+    was betrayed; Eunus was taken and died in prison.
   from: 132 BCE
   after: [siege-of-tauromenium]
   partOf: [first-sicilian-slave-war]
@@ -505,13 +548,13 @@
       outcome: won
       sources:
         - source: diodorus
-          locator: '34/35.2.21'
+          locator: 34/35.2.21
           quote: >-
             He marched from there to Enna , and by a long siege reduced it to such
             straits
           supports: [people, role]
         - source: orosius
-          locator: '5.9.7'
+          locator: 5.9.7
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
             idem quoque Tauromenium et Hennam, firmissima fugitiuorum refugia, bello
@@ -523,14 +566,14 @@
       outcome: lost
       sources:
         - source: diodorus
-          locator: '34/35.2.21'
+          locator: 34/35.2.21
           quote: >-
             After slaying Cleon their general, who had made a sally from the city and
             fought like a hero … soon afterwards the city likewise was betrayed into his
             hands
           supports: [people, polity, role, outcome]
         - source: diodorus
-          locator: '34/35.2.22'
+          locator: 34/35.2.22
           quote: >-
             Finally he was thrown into prison, and there consumed by lice, and so ended
             his days at Morgantina
@@ -543,12 +586,12 @@
         Consul Publius Rupilius defeated the Sicilian runaway slaves.
       supports: [from]
     - source: diodorus
-      locator: '34/35.2.21'
+      locator: 34/35.2.21
       quote: >-
         He marched from there to Enna
       supports: [where]
     - source: orosius
-      locator: '5.9.7'
+      locator: 5.9.7
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         amplius quam XX milia tunc seruorum trucidata referuntur
@@ -556,9 +599,9 @@
   confidence: certain
   review: draft
   note: >-
-    Orosius says over 20,000 slaves are reported killed at the two towns. Eunus
-    fled with 600 guards, was dragged from a cave and died at Morgantina
-    (Diodorus 34/35.2.22).
+    Orosius says over 20,000 slaves are reported killed at the two towns. Eunus fled
+    with 600 guards, was dragged from a cave and died at Morgantina (Diodorus
+    34/35.2.22).
 
 - id: inquiry-against-the-gracchans
   kind: decree
@@ -569,8 +612,8 @@
         preferred: true,
       }
   summary: >-
-    On the senate's order the consuls of 132 tried the followers of Tiberius
-    Gracchus; some were put to death and others driven into exile.
+    On the senate's order the consuls of 132 tried the followers of Tiberius Gracchus;
+    some were put to death and others driven into exile.
   from: 132 BCE
   after: [death-of-ti-gracchus]
   parties:
@@ -579,53 +622,72 @@
       role: agent
       sources:
         - source: valerius-maximus
-          locator: '4.7.1'
+          locator: 4.7.1
           url: https://www.thelatinlibrary.com/valmax4.html
           quote: >-
             cum senatus Rupilio et Laenati consulibus mandasset ut in eos, qui cum
             Graccho consenserant, <more> maiorum animaduerte<re>nt
           supports: [people, role]
+    - people: [c-laelius]
+      polity: rome
+      role: agent
+      sources:
+        - source: cicero-amic
+          locator: '37'
+          url: https://www.thelatinlibrary.com/cicero/amic.shtml
+          quote: >-
+            quod aderam Laenati et Rupilio consulibus in consilio
+          supports: [people, role, polity]
+      note: >-
+        On the consuls' council.
     - polity: rome
       people: [blossius]
       role: recipient
       sources:
         - source: plutarch
-          locator: 'Ti. Gracch. 20.3'
+          locator: Ti. Gracch. 20.3
           quote: >-
             Blossius of Cumae was brought before the consuls
           supports: [people, role]
   prominence: 4
   sources:
     - source: valerius-maximus
-      locator: '4.7.1'
+      locator: 4.7.1
       url: https://www.thelatinlibrary.com/valmax4.html
       quote: >-
         cum senatus Rupilio et Laenati consulibus mandasset
       supports: [from]
     - source: velleius
-      locator: '2.7.4'
+      locator: 2.7.4
       quote: >-
         Rupilius and Popilius , who, as consuls, had prosecuted the friends of Tiberius
         Gracchus with the utmost severity
       supports: [from]
     - source: plutarch
-      locator: 'Ti. Gracch. 20.3'
+      locator: Ti. Gracch. 20.3
       quote: >-
         they banished some of his friends without a trial and others they arrested and
         put to death. Among these Diophanes the rhetorician also perished.
       supports: []
     - source: plutarch
-      locator: 'C. Gracch. 4.2'
+      locator: C. Gracch. 4.2
       quote: >-
         Popillius , indeed, without standing his trial, fled out of Italy
+      supports: []
+    - source: cicero-amic
+      locator: '37'
+      url: https://www.thelatinlibrary.com/cicero/amic.shtml
+      quote: >-
+        quaestione nova perterritus in Asiam profugit
       supports: []
   confidence: certain
   review: draft
   note: >-
     Plutarch (C. Gracch. 4.1-2) says Popillius, as "praetor", banished Tiberius'
     friends, and that he fled Italy when Gaius Gracchus later moved a law against
-    magistrates who had banished a citizen without trial. Blossius was let go and
-    went to Aristonicus.
+    magistrates who had banished a citizen without trial. Plutarch has Blossius
+    acquitted, then leave for Aristonicus; Cicero has Laelius say he fled to Asia in
+    fear of the inquiry (De amicitia 37).
 
 - id: rupilian-law
   kind: decree
@@ -633,8 +695,8 @@
     - { text: Rupilius' law for Sicily, lang: en, preferred: true }
     - { text: Lex Rupilia, lang: la }
   summary: >-
-    After the slave war Rupilius, with ten commissioners, laid down rules for
-    Sicily, among them how lawsuits between Sicilians were to be judged.
+    After the slave war Rupilius, with ten commissioners, laid down rules for Sicily,
+    among them how lawsuits between Sicilians were to be judged.
   from: 132 BCE
   after: [siege-of-enna]
   parties:
@@ -643,7 +705,7 @@
       role: agent
       sources:
         - source: cicero-verr
-          locator: '2.2.39'
+          locator: 2.2.39
           quote: >-
             the Rupilian law, which Publius Rupilius , the consul, had enacted, with the
             advice of ten chosen commissioners
@@ -651,30 +713,30 @@
   prominence: 4
   sources:
     - source: cicero-verr
-      locator: '2.2.39'
+      locator: 2.2.39
       quote: >-
         the Rupilian law, which Publius Rupilius , the consul, had enacted
       supports: [from]
     - source: cicero-verr
-      locator: '2.2.32'
+      locator: 2.2.32
       quote: >-
         if a Sicilian has a dispute with a Sicilian of a different city, in that case
-        the praetor is to assign judges of that dispute, according to the law of
-        Publius Rupilius
+        the praetor is to assign judges of that dispute, according to the law of Publius
+        Rupilius
       supports: []
   confidence: probable
   review: draft
   note: >-
-    Cicero calls Rupilius consul when he enacted it, which was 132; he may have
-    finished the work as proconsul.
+    Cicero calls Rupilius consul when he enacted it, which was 132; he may have finished
+    the work as proconsul.
 
 - id: land-judgements-taken-from-commissioners
   kind: decree
   names:
     - { text: Land cases taken from the commissioners, lang: en, preferred: true }
   summary: >-
-    On Scipio Aemilianus' urging, judging disputes over public land passed from
-    the Gracchan commissioners to the consul Tuditanus, who soon left for war.
+    On Scipio Aemilianus' urging, judging disputes over public land passed from the
+    Gracchan commissioners to the consul Tuditanus, who soon left for war.
   from: 129 BCE
   parties:
     - polity: rome
@@ -717,16 +779,11 @@
         - source: appian
           locator: BC 1.19
           quote: >-
-            since nobody brought cases for trial before the triumvirs they relapsed
-            into idleness
+            since nobody brought cases for trial before the triumvirs they relapsed into
+            idleness
           supports: [role]
   prominence: 4
   sources:
-    - source: velleius
-      locator: '2.4.5'
-      quote: >-
-        in the consulship of Manius Aquilius and Gaius Sempronius
-      supports: []
     - source: appian
       locator: BC 1.19
       quote: >-
@@ -737,16 +794,16 @@
   confidence: certain
   review: draft
   note: >-
-    Appian has the Italian allies, troubled by the commissioners' lawsuits, ask
-    Scipio to act for them. Tuditanus was consul in 129.
+    Appian has the Italian allies, troubled by the commissioners' lawsuits, ask Scipio
+    to act for them. Tuditanus was consul in 129.
 
 - id: death-of-scipio-aemilianus
   kind: death
   names:
     - { text: Death of Scipio Aemilianus, lang: en, preferred: true }
   summary: >-
-    Scipio Aemilianus, who had opposed the Gracchans, was found dead in his bed.
-    Murder was rumoured, but no inquiry was held.
+    Scipio Aemilianus, who had opposed the Gracchans, was found dead in his bed. Murder
+    was rumoured, but no inquiry was held.
   from: 129 BCE
   after: [land-judgements-taken-from-commissioners]
   parties:
@@ -763,14 +820,14 @@
   prominence: 2
   sources:
     - source: velleius
-      locator: '2.4.5'
+      locator: 2.4.5
       quote: >-
         in the consulship of Manius Aquilius and Gaius Sempronius — one hundred sixty
         years ago — this man … was found in the morning dead in his bed with marks as
         though of strangulation upon his throat.
       supports: [from]
     - source: velleius
-      locator: '2.4.6'
+      locator: 2.4.6
       quote: >-
         Whether his death was due to natural causes as most people think, or was the
         result of a plot, as some historians state
@@ -786,27 +843,28 @@
         His wife was suspected of poisoning him
       supports: []
     - source: plutarch
-      locator: 'C. Gracch. 10.4'
+      locator: C. Gracch. 10.4
       quote: >-
-        most of the consequent calumny fell upon Fulvius , who was Scipio 's enemy …
-        but suspicion also attached itself to Caius
+        most of the consequent calumny fell upon Fulvius , who was Scipio 's enemy … but
+        suspicion also attached itself to Caius
       supports: []
   confidence: certain
   review: draft
   note: >-
-    The accusations are rumour. Named as suspects are his wife Sempronia, sister
-    of the Gracchi (Livy's summary; Appian, with her mother Cornelia), Fulvius
-    Flaccus and Gaius Gracchus (Plutarch). Appian also reports the view that he
-    killed himself. Velleius says most think the death natural, and speaks of
-    marks on the throat; Appian says there was no wound.
+    The accusations are rumour. Named as suspects are his wife Sempronia, sister of the
+    Gracchi (Livy's summary; Appian, with her mother Cornelia), Fulvius Flaccus and
+    Gaius Gracchus (Plutarch). Appian also reports the view that he killed himself.
+    Velleius says most think the death natural, and speaks of marks on the throat;
+    Appian says there was no wound. Plutarch (C. Gracch. 10.4) says there were marks of
+    violence all over the body.
 
 - id: lex-iunia-on-non-citizens
   kind: law
   names:
     - { text: Pennus' law expelling non-citizens, lang: en, preferred: true }
   summary: >-
-    The tribune Iunius Pennus carried a law to keep non-citizens from settling in
-    Roman towns and to remove those who had. Gaius Gracchus opposed it.
+    The tribune Iunius Pennus carried a law to keep non-citizens from settling in Roman
+    towns and to remove those who had. Gaius Gracchus opposed it.
   from: 126 BCE
   parties:
     - polity: rome
@@ -814,7 +872,7 @@
       role: proposer
       sources:
         - source: broughton-mrr
-          locator: 'vol. I, 126 B.C., p. 508'
+          locator: vol. I, 126 B.C., p. 508
           url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
           quote: >-
             He carried a law to prevent non-citizens from settling in Roman
@@ -822,15 +880,14 @@
   prominence: 4
   sources:
     - source: broughton-mrr
-      locator: 'vol. I, 126 B.C., p. 508'
+      locator: vol. I, 126 B.C., p. 508
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        He carried a law to prevent non-citizens from settling in Roman
-        towns and to remove those who had done so. This was opposed by
-        C. Gracchus
+        He carried a law to prevent non-citizens from settling in Roman towns and to
+        remove those who had done so. This was opposed by C. Gracchus
       supports: [from]
     - source: broughton-mrr
-      locator: 'vol. I, 126 B.C., p. 509'
+      locator: vol. I, 126 B.C., p. 509
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
         127, Pennus on December 10
@@ -838,16 +895,16 @@
   confidence: probable
   review: draft
   note: >-
-    Cited from Broughton, who rests it on Cicero (Brutus 109; De officiis 3.47)
-    and Festus. He took office as tribune in December 127.
+    Cited from Broughton, who rests it on Cicero (Brutus 109; De officiis 3.47) and
+    Festus. He took office as tribune in December 127.
 
 - id: flaccus-citizenship-bill
   kind: law
   names:
     - { text: Fulvius Flaccus' citizenship bill, lang: en, preferred: true }
   summary: >-
-    The consul Fulvius Flaccus proposed citizenship for the Italian allies. The
-    senate resisted, he was sent off to war, and the bill was dropped.
+    The consul Fulvius Flaccus proposed citizenship for the Italian allies. The senate
+    resisted, he was sent off to war, and the bill was dropped.
   from: 125 BCE
   parties:
     - polity: rome
@@ -855,7 +912,7 @@
       role: proposer
       sources:
         - source: valerius-maximus
-          locator: '9.5.1'
+          locator: 9.5.1
           url: https://www.thelatinlibrary.com/valmax9.html
           quote: >-
             M. Fuluius Flaccus consul M. Plautii Hypsaei collega, cum perniciosissimas
@@ -864,7 +921,7 @@
   prominence: 4
   sources:
     - source: valerius-maximus
-      locator: '9.5.1'
+      locator: 9.5.1
       url: https://www.thelatinlibrary.com/valmax9.html
       quote: >-
         M. Fuluius Flaccus consul M. Plautii Hypsaei collega
@@ -873,8 +930,8 @@
       locator: BC 1.21
       quote: >-
         Fulvius Flaccus , who was then both consul and triumvir, exerted himself to the
-        utmost to bring it about, but the Senate was angry at the proposal to make
-        their subjects equal citizens with themselves. For this reason the attempt was
+        utmost to bring it about, but the Senate was angry at the proposal to make their
+        subjects equal citizens with themselves. For this reason the attempt was
         abandoned
       supports: [from]
     - source: appian
@@ -885,16 +942,16 @@
   confidence: certain
   review: draft
   note: >-
-    Appian and Valerius Maximus. Valerius adds a right of appeal for those who
-    did not wish to change citizenship.
+    Valerius Maximus adds a right of appeal for those who did not wish to change
+    citizenship.
 
 - id: revolt-of-fregellae
   kind: revolt
   names:
     - { text: Revolt and destruction of Fregellae, lang: en, preferred: true }
   summary: >-
-    Fregellae, a Latin town, rebelled against Rome. The praetor Lucius Opimius
-    took its surrender and destroyed it.
+    Fregellae, one of the allied towns of Latium, rebelled against Rome. The praetor
+    Lucius Opimius took its surrender and destroyed it.
   from: 125 BCE
   where:
     place: fregellae
@@ -911,6 +968,15 @@
             Praetor Lucius Opimius accepted the surrender of the rebellious Fregellans
             and sacked Fregellae
           supports: [people, polity, role, outcome]
+    - polity: fregellae
+      role: defender
+      outcome: lost
+      sources:
+        - source: livy-per
+          locator: '60'
+          quote: >-
+            accepted the surrender of the rebellious Fregellans and sacked Fregellae
+          supports: [polity, role, outcome]
   prominence: 3
   sources:
     - source: obsequens
@@ -931,31 +997,38 @@
         sacked Fregellae
       supports: [where]
     - source: strabo
-      locator: '5.3.10'
+      locator: 5.3.10
       quote: >-
         Fregellae , though now a village, was formerly a considerable city … Its
         defection from the Romans was the cause of its ruin.
       supports: [where]
     - source: velleius
-      locator: '1.15.4'
+      locator: 1.15.4
       quote: >-
         In the consulship of Cassius Longinus and Sextius Calvinus … Fabrateria was
         founded
       supports: []
+    - source: cicero-fin
+      locator: '5.62'
+      url: https://www.thelatinlibrary.com/cicero/fin5.shtml
+      quote: >-
+        Numitorium Fregellanum, proditorem
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    A Roman colony, Fabrateria, was founded the next year, 124 (Velleius 1.15.4);
-    that it replaced Fregellae is scholars' inference. Plutarch (C. Gracch. 3.1)
-    says Gaius Gracchus was accused of being privy to the plot.
+    A Roman colony, Fabrateria, was founded the next year, 124 (Velleius 1.15.4); that
+    it replaced Fregellae is scholars' inference. Plutarch (C. Gracch. 3.1) says Gaius
+    Gracchus was accused of being privy to the plot. Cicero calls Q. Numitorius Pullus
+    of Fregellae its betrayer.
 
 - id: sardinian-revolt
   kind: war
   names:
     - { text: Orestes' war in Sardinia, lang: en, preferred: true }
   summary: >-
-    The consul Lucius Aurelius Orestes put down a rising in Sardinia, and stayed
-    there as proconsul. Gaius Gracchus served under him.
+    The consul Lucius Aurelius Orestes put down a rising in Sardinia, and stayed there
+    as proconsul. Gaius Gracchus served under him.
   from: 126 BCE
   to: 122 BCE
   parties:
@@ -981,22 +1054,27 @@
   prominence: 4
   sources:
     - source: broughton-mrr
-      locator: 'vol. I, 126 B.C., p. 508'
+      locator: vol. I, 126 B.C., p. 508
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
         Orestes received command against rebels in Sardinia
       supports: [from]
     - source: broughton-mrr
-      locator: 'vol. I, 122 B.C., p. 518'
+      locator: vol. I, 122 B.C., p. 518
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
         Proconsul in Sardinia, whence he returned to celebrate a triumph
       supports: [to]
     - source: plutarch
-      locator: 'C. Gracch. 1.4'
+      locator: C. Gracch. 1.4
       quote: >-
         go to Sardinia as quaestor for Orestes the consul
       supports: []
+    - source: livy-per
+      locator: '60'
+      quote: >-
+        Consul Lucius Aurelius subdued rebellious Sardinians
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -1018,13 +1096,13 @@
       outcome: won
       sources:
         - source: strabo
-          locator: '3.5.1'
+          locator: 3.5.1
           quote: >-
             Metellus , surnamed Balearicus , marched against them. He it was who built
             the cities.
           supports: [people, role]
         - source: orosius
-          locator: '5.13.1'
+          locator: 5.13.1
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
             Metellus Baleares insulas bello peruagatus edomuit et piraticam
@@ -1036,54 +1114,59 @@
       outcome: lost
       sources:
         - source: florus
-          locator: '1.43.5'
+          locator: 1.43.5
           quote: >-
             they raised a bellowing like cattle and fled to the shore, and scattering
             among the neighbouring hills had to be hunted down before they could be
             conquered
           supports: [role, outcome]
         - source: florus
-          locator: '1.43.2'
+          locator: 1.43.2
           quote: >-
             The Balearic islanders at this period had ravaged the seas
           supports: [polity]
   prominence: 3
   sources:
     - source: broughton-mrr
-      locator: 'vol. I, 123 B.C., p. 513'
+      locator: vol. I, 123 B.C., p. 513
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        Metellus received command against the piratical inhabitants of the
-        Balearic islands
+        Metellus received command against the piratical inhabitants of the Balearic
+        islands
       supports: [from]
     - source: broughton-mrr
-      locator: 'vol. I, 122 B.C., p. 518'
+      locator: vol. I, 122 B.C., p. 518
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
       quote: >-
-        Continued his reduction and settlement
-        of the Balearic islands
+        Continued his reduction and settlement of the Balearic islands
       supports: [to]
     - source: strabo
-      locator: '3.5.1'
+      locator: 3.5.1
       quote: >-
         two cities, Palma , and Polentia … He introduced into the country 3000 Roman
         colonists from Spain.
       supports: []
+    - source: fasti-triumphales
+      locator: Q. Caecilius Metellus Balearicus, 121
+      url: https://www.attalus.org/translate/fasti.html
+      quote: >-
+        Q. Caecilius Q.f. Q.n. Metellus Balearicus, proconsul, over the Baleares
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    The dates are Broughton's, from the consulship of 123 and the triumph lists.
-    Strabo says only a few islanders had joined pirates. No passage says where
-    the fighting was; Palma and Pollentia are the towns Metellus is said to have
-    built.
+    The dates are Broughton's, from the consulship of 123 and the triumph lists. Strabo
+    says only a few islanders had joined pirates. No passage says where the fighting
+    was; Palma and Pollentia are the towns Metellus is said to have built. The triumph
+    was in 121.
 
 - id: gracchan-grain-law
   kind: law
   names:
     - { text: Gaius Gracchus' grain law, lang: en, preferred: true }
   summary: >-
-    The tribune Gaius Gracchus had grain sold to citizens each month at a low,
-    fixed price, one of many laws on land, colonies, roads and the army.
+    The tribune Gaius Gracchus had grain sold to citizens each month at a low, fixed
+    price, one of many laws on land, colonies, roads and the army.
   from: 123 BCE
   parties:
     - polity: rome
@@ -1099,7 +1182,7 @@
   prominence: 3
   sources:
     - source: velleius
-      locator: '2.6.1'
+      locator: 2.6.1
       quote: >-
         After an interval of ten years the same madness which had possessed Tiberius
         Gracchus now seized upon his brother Gaius
@@ -1117,23 +1200,93 @@
         the public expense
       supports: []
     - source: plutarch
-      locator: 'C. Gracch. 5.1'
+      locator: C. Gracch. 5.1
       quote: >-
         another was military, and ordained that clothing should be furnished to the
         soldiers at the public cost
       supports: []
     - source: cicero-verr
-      locator: '2.3.12'
+      locator: 2.3.12
       quote: >-
         a contract exists between the state and the farmers, settled by the censor, as
         is the case in Asia , by the Sempronian law
       supports: []
+    - source: velleius
+      locator: 2.2.2
+      quote: >-
+        In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
+      supports: [from]
+    - source: plutarch
+      locator: C. Gracch. 6.3
+      quote: >-
+        introduced bills for sending out colonies, for constructing roads
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    Ten years after 133. The order of his laws over his two tribunates (123 and
-    122) is uncertain. Others gave a land law, military service, roads,
-    granaries, colonies and the farming of Asia's taxes through the censors.
+    Ten years after 133. The order of his laws over his two tribunates (123 and 122) is
+    uncertain. His other laws dealt with land, military service, roads, granaries,
+    colonies and the farming of Asia's taxes through the censors.
+
+- id: gracchan-law-on-trials
+  kind: law
+  names:
+    - { text: Gaius Gracchus' law on capital trials, lang: en, preferred: true }
+  summary: >-
+    Gaius Gracchus barred trials for a citizen's life without the people's order.
+    Popillius, who had tried his brother's followers, went into exile.
+  from: 123 BCE
+  after: [inquiry-against-the-gracchans]
+  parties:
+    - people: [c-gracchus]
+      polity: rome
+      role: proposer
+      sources:
+        - source: cicero-rab-perd
+          locator: '12'
+          url: https://www.thelatinlibrary.com/cicero/rabirio.shtml
+          quote: >-
+            C. Gracchus legem tulit ne de capite civium Romanorum iniussu vestro
+            iudicaretur
+          supports: [people, polity, role]
+    - people: [p-popillius-laenas-cos-132]
+      polity: rome
+      role: recipient
+      sources:
+        - source: plutarch
+          locator: C. Gracch. 4.2
+          quote: >-
+            Popillius , indeed, without standing his trial, fled out of Italy
+          supports: [people, role]
+        - source: velleius
+          locator: 2.7.4
+          quote: >-
+            Rupilius and Popilius , who, as consuls
+          supports: [people, polity]
+  prominence: 4
+  sources:
+    - source: velleius
+      locator: 2.2.2
+      quote: >-
+        In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
+      supports: [from]
+    - source: velleius
+      locator: 2.6.1
+      quote: >-
+        After an interval of ten years
+      supports: [from]
+    - source: plutarch
+      locator: C. Gracch. 4.1
+      quote: >-
+        providing that if any magistrate had banished a citizen without trial, such
+        magistrate should be liable to public prosecution
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    Plutarch tells of a law against a magistrate who had banished a citizen without
+    trial, and puts it first among Gaius' measures as tribune; Cicero gives its rule in
+    general terms.
 
 - id: gracchan-jury-law
   kind: law
@@ -1151,13 +1304,13 @@
         - source: appian
           locator: BC 1.22
           quote: >-
-            He transferred the courts of justice, which had become discredited by
-            reason of bribery, from the senators to the knights
+            He transferred the courts of justice, which had become discredited by reason
+            of bribery, from the senators to the knights
           supports: [people, role]
   prominence: 3
   sources:
     - source: velleius
-      locator: '2.6.1'
+      locator: 2.6.1
       quote: >-
         After an interval of ten years the same madness which had possessed Tiberius
         Gracchus now seized upon his brother Gaius
@@ -1175,44 +1328,49 @@
         Senate
       supports: [from]
     - source: velleius
-      locator: '2.6.3'
+      locator: 2.6.3
       quote: >-
         transferring the judicial powers from the senate to the equites
       supports: []
     - source: plutarch
-      locator: 'C. Gracch. 5.2'
+      locator: C. Gracch. 5.2
       quote: >-
         added to the membership of the senate, which was three hundred, three hundred
         men from the equestrian order, and made service as judges a prerogative of the
         whole six hundred
       supports: []
+    - source: velleius
+      locator: 2.2.2
+      quote: >-
+        In the consulship of Publius Mucius Scaevola and Lucius Calpurnius
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
-    Appian and Velleius have the courts pass from senators to equestrians;
-    Plutarch has 300 equestrians added to the senate to share them, Livy's
-    summary 600. Appian puts it in the second tribunate, Livy's summary among the
-    laws of the first.
+    Appian and Velleius have the courts pass from senators to equestrians; Plutarch has
+    300 equestrians added to the senate to share them, Livy's summary 600. Appian puts
+    it in the second tribunate, Livy's summary among the laws of the first.
 
 - id: colony-of-junonia
   kind: law
   names:
     - { text: Gracchan colony at Carthage (Junonia), lang: en, preferred: true }
   summary: >-
-    A law of the tribune Rubrius founded a colony, Junonia, on the site of
-    Carthage. Gaius Gracchus laid it out; the colony law was later attacked.
+    A law of the tribune Rubrius founded a colony, Junonia, on the site of Carthage.
+    Gaius Gracchus laid it out; the colony law was later attacked.
   from: { earliest: 123 BCE, latest: 122 BCE }
   where:
     at: [10.3231, 36.8531]
     confidence: certain
-    note: The site of Carthage, Pleiades 314921.
+    note: >-
+      The site of Carthage, Pleiades 314921.
   parties:
     - polity: rome
       people: [rubrius-tr-122]
       role: proposer
       sources:
         - source: plutarch
-          locator: 'C. Gracch. 10.2'
+          locator: C. Gracch. 10.2
           quote: >-
             Rubrius , one of his colleagues in the tribuneship, brought in a bill for
             the founding of a colony on the site of Carthage
@@ -1230,21 +1388,20 @@
   prominence: 3
   sources:
     - source: velleius
-      locator: '1.15.4'
+      locator: 1.15.4
       quote: >-
         in the next year Scolacium Minervium, Tarentum Neptunia, and Carthage in Africa
       supports: [from]
     - source: velleius
-      locator: '1.15.4'
+      locator: 1.15.4
       quote: >-
         In the consulship of Cassius Longinus and Sextius Calvinus
       supports: [from]
     - source: orosius
-      locator: '5.12.1'
+      locator: 5.12.1
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
-        L. Caecilio Metello et Q. Titio Flaminino coss. Carthago in Africa restitui
-        iussa
+        L. Caecilio Metello et Q. Titio Flaminino coss. Carthago in Africa restitui iussa
       supports: [from]
     - source: livy-per
       locator: '60'
@@ -1254,7 +1411,7 @@
         Carthage
       supports: [from]
     - source: plutarch
-      locator: 'C. Gracch. 11.1'
+      locator: C. Gracch. 11.1
       quote: >-
         the planting of a colony on the site of Carthage , to which colony Caius gave
         the name Junonia
@@ -1265,19 +1422,26 @@
         the Senate summoned the comitia, in which it was proposed to repeal the law
         concerning this colony
       supports: []
+    - source: appian
+      locator: Pun. 136
+      quote: >-
+        Then the Senate put a stop to the settlement.
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Velleius, Eutropius (4.21) and Orosius put it in 123; Livy's summary and
-    Appian in the second tribunate, 122. It did not change who held Africa.
+    Velleius, Eutropius (4.21) and Orosius put it in 123; Livy's summary and Appian in
+    the second tribunate, 122. It did not change who held Africa. Appian has 6,000
+    colonists, more than the law allowed, and the senate stop the settlement (BC 1.24;
+    Pun. 136).
 
 - id: gracchan-franchise-bill
   kind: law
   names:
     - { text: Gracchus' allies bill and Drusus' counter-offers, lang: en, preferred: true }
   summary: >-
-    Gaius Gracchus proposed wider rights for Latins and Italians. Backed by the
-    senate, the tribune Livius Drusus outbid him, and non-citizens were expelled.
+    Gaius Gracchus proposed wider rights for Latins and Italians. Backed by the senate,
+    the tribune Livius Drusus outbid him, and non-citizens were expelled.
   from: 122 BCE
   parties:
     - polity: rome
@@ -1295,7 +1459,7 @@
       role: agent
       sources:
         - source: plutarch
-          locator: 'C. Gracch. 9.1'
+          locator: C. Gracch. 9.1
           quote: >-
             Livius , accordingly, put his influence as tribune at the service of the
             senate
@@ -1305,7 +1469,7 @@
       role: agent
       sources:
         - source: plutarch
-          locator: 'C. Gracch. 12.1'
+          locator: C. Gracch. 12.1
           quote: >-
             the senate prevailed upon the consul Fannius to drive out of the city all
             who were not Romans
@@ -1313,35 +1477,39 @@
   prominence: 4
   sources:
     - source: plutarch
-      locator: 'C. Gracch. 8.2'
+      locator: C. Gracch. 8.2
       quote: >-
         So Fannius was elected consul, and Caius tribune for the second time
       supports: [from]
     - source: plutarch
-      locator: 'C. Gracch. 9.2'
+      locator: C. Gracch. 9.2
       quote: >-
-        when Caius proposed to found two colonies … they accused him of truckling to
-        the people; but when Livius proposed to found twelve
+        when Caius proposed to found two colonies … they accused him of truckling to the
+        people; but when Livius proposed to found twelve
       supports: []
   confidence: certain
   review: draft
   note: >-
-    Fannius was consul in 122. Appian says the Senate had the consuls bar those
-    without a vote from the city and had Drusus veto Gracchus' laws.
+    Fannius was consul in 122. Appian says the Senate had the consuls bar those without
+    a vote from the city and had Drusus veto Gracchus' laws. Writers differ on the
+    terms: Appian (1.23) has full citizenship for the Latins and a vote for the other
+    allies, Plutarch (C. Gracch. 5.1) equal votes for the Italians, Velleius (2.6.2)
+    citizenship for all Italians almost to the Alps.
 
 - id: death-of-c-gracchus
   kind: death
   names:
     - { text: Killing of Gaius Gracchus and Fulvius Flaccus, lang: en, preferred: true }
   summary: >-
-    Under the senate's last decree the consul Opimius stormed the Aventine.
-    Gaius Gracchus and Fulvius Flaccus died, and many of their followers.
+    Backed by an emergency decree of the senate, the consul Opimius stormed the
+    Aventine. Gaius Gracchus and Fulvius Flaccus died, and many of their followers.
   from: 121 BCE
   after: [colony-of-junonia, gracchan-franchise-bill]
   where:
     place: roma
     confidence: certain
-    note: Fighting on the Aventine; Gaius died across the Tiber.
+    note: >-
+      Fighting on the Aventine; Gaius died across the Tiber.
   parties:
     - polity: rome
       people: [l-opimius]
@@ -1349,7 +1517,7 @@
       outcome: won
       sources:
         - source: velleius
-          locator: '2.6.4'
+          locator: 2.6.4
           quote: >-
             The consul, Lucius Opimius , who, as praetor, had destroyed Fregellae ,
             hunted down Gracchus with armed men and put him to death, slaying with him
@@ -1362,14 +1530,13 @@
       confidence: probable
       sources:
         - source: orosius
-          locator: '5.12.7'
+          locator: 5.12.7
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
-            contra D. Brutus uir consularis a cliuo Publicio cum ingenti certamine
-            inruit
+            contra D. Brutus uir consularis a cliuo Publicio cum ingenti certamine inruit
           supports: [people, role]
         - source: orosius
-          locator: '5.12.7'
+          locator: 5.12.7
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
             tandem sagittarii ab Opimio missi consertam multitudinem disturbauerunt
@@ -1380,31 +1547,31 @@
       outcome: lost
       sources:
         - source: orosius
-          locator: '5.12.7'
+          locator: 5.12.7
           url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
           quote: >-
             ibi Flaccus diu obstinatissime dimicauit
           supports: [people, role]
         - source: plutarch
-          locator: 'C. Gracch. 16.4'
+          locator: C. Gracch. 16.4
           quote: >-
-            Fulvius fled refuge into an unused bath, where he was shortly discovered
-            and slain, together with his elder son
+            Fulvius fled refuge into an unused bath, where he was shortly discovered and
+            slain, together with his elder son
           supports: [people, polity, outcome]
     - polity: rome
       people: [c-gracchus]
       role: victim
       sources:
         - source: plutarch
-          locator: 'C. Gracch. 17.2'
+          locator: C. Gracch. 17.2
           quote: >-
             He barely succeeded in escaping into a sacred grove of the Furies , and
-            there fell by the hand of Philocrates
+            there fell
           supports: [people, polity, role]
   prominence: 2
   sources:
     - source: velleius
-      locator: '2.6.4'
+      locator: 2.6.4
       quote: >-
         The consul, Lucius Opimius
       supports: [from]
@@ -1415,7 +1582,7 @@
         care that the republic suffered no injury.
       supports: []
     - source: plutarch
-      locator: 'C. Gracch. 18.1'
+      locator: C. Gracch. 18.1
       quote: >-
         Opimius , who was the first consul to exercise the power of a dictator, and put
         to death without trial, besides three thousand other citizens
@@ -1431,7 +1598,7 @@
         he was routed and killed by consul Lucius Opimius
       supports: []
     - source: plutarch
-      locator: 'C. Gracch. 17.5'
+      locator: C. Gracch. 17.5
       quote: >-
         after the battle he was slain
       supports: []
@@ -1441,20 +1608,35 @@
         the Senate ordered the building of a temple to Concord in the forum
       supports: []
     - source: orosius
-      locator: '5.12.10'
+      locator: 5.12.10
       url: https://www.thelatinlibrary.com/orosius/orosius5.shtml
       quote: >-
         nam amplius tria milia hominum suppliciis necauit
       supports: []
+    - source: appian
+      locator: BC 1.26
+      quote: >-
+        they ran out armed toward the Aventine hill
+      supports: [where]
+    - source: appian
+      locator: BC 1.26
+      quote: >-
+        Gracchus fled across the river by the Sublician bridge
+      supports: []
+    - source: plutarch
+      locator: C. Gracch. 16.3
+      quote: >-
+        advanced on the party of Fulvius with numerous men-at-arms and Cretan archers
+      supports: []
   confidence: certain
   review: draft
   note: >-
-    Velleius, Appian, Plutarch and Orosius say Gaius died by a slave's hand at his
-    own wish; Plutarch reports others' account that both were taken alive, and
-    Livy's summary, Cicero and Florus say simply that he was killed. The younger
-    son of Flaccus, sent to treat, was held and put to death. Plutarch counts
-    3,000 dead, their property sold; Orosius 250 killed on the Aventine and over
-    3,000 executed after. Opimius built a temple of Concord. Cicero quotes the
-    decree; Plutarch makes it the first such use of power by a consul. Opimius
-    was tried in 120 and acquitted. The D. Brutus who Orosius says led the
-    attack is taken to be the consul of 138.
+    Velleius, Appian, Plutarch and Orosius say Gaius chose death rather than capture;
+    Plutarch reports others' account that he and his slave were taken alive, and Livy's
+    summary, Cicero and Florus say simply that he was killed. Flaccus' elder son was
+    killed with him; the younger, sent to treat, was held and put to death. Plutarch
+    counts 3,000 dead, their property sold; Orosius 250 killed on the Aventine and over
+    3,000 executed after. Opimius built a temple of Concord. Cicero quotes the decree;
+    Plutarch makes it the first such use of power by a consul. Opimius was tried in 120
+    and acquitted. The D. Brutus who Orosius says led the attack is taken to be the
+    consul of 138.

@@ -1316,6 +1316,24 @@
   url: https://www.attalus.org/cicero/brutus2.html
   edition: E. Jones' translation (1776), on attalus.org
 
+- id: cicero-amic
+  kind: ancient
+  citation: Cicero, De amicitia
+  url: https://www.thelatinlibrary.com/cicero/amic.shtml
+  edition: The Latin text on The Latin Library
+
+- id: cicero-rab-perd
+  kind: ancient
+  citation: Cicero, Pro Rabirio perduellionis reo
+  url: https://www.thelatinlibrary.com/cicero/rabirio.shtml
+  edition: The Latin text on The Latin Library
+
+- id: cicero-fin
+  kind: ancient
+  citation: Cicero, De finibus bonorum et malorum
+  url: https://www.thelatinlibrary.com/cicero/fin5.shtml
+  edition: The Latin text on The Latin Library
+
 - id: obsequens
   kind: ancient
   citation: Julius Obsequens, Liber prodigiorum
