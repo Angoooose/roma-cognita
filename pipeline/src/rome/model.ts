@@ -603,6 +603,14 @@ const SUBURB = {
   roadClear: 8,
   /** The most the ground may fall across a house and its yard, metres: they stand on one level. */
   fall: 2.6,
+  /** How far from a gate the road is lined with rows of shops, metres. */
+  shops: 320,
+  /** The deepest row of plots from a road that is built on, from 0. */
+  rows: 3,
+  /** How far a building or its yard keeps from the middle of a lane between the fields, metres. */
+  lane: 3,
+  /** How far houses off the roads keep from a garden, clear of the trees along its edge, metres. */
+  garden: 12,
 }
 /**
  * The Emporium's grid: a cell `cell` along the Porticus Aemilia and `deep` across it,
@@ -639,7 +647,11 @@ const GROWN: {
     ring: [number, number][]
     curve: Curve
     kind: 'house' | 'town' | 'warehouse'
+    /** Built on every row of plots, not only the first few from a road: no known road runs through it. */
+    deep?: boolean
   }[]
+  /** Roads whose rows of shops run on past the gates' (`SUBURB.shops`), to this far from a gate, metres. */
+  shops: Record<string, number>
   /** Ground kept open, lon/lat. */
   open: [number, number][][]
   /** Against the wall's outer face, within `near` metres of a gate. */
@@ -659,17 +671,17 @@ const GROWN: {
         600,
         [
           [-132, 0.35],
-          [-79, 0.45],
-          [-53, 0.55],
+          [-79, 0.5],
+          [-53, 0.65],
         ],
       ],
       [
         1500,
         [
           [-132, 0.15],
-          [-79, 0.25],
-          [-53, 0.35],
-          [-26, 0.4],
+          [-79, 0.3],
+          [-53, 0.45],
+          [-26, 0.5],
         ],
       ],
     ],
@@ -679,8 +691,8 @@ const GROWN: {
         600,
         [
           [-132, 0.35],
-          [-79, 0.45],
-          [-53, 0.55],
+          [-79, 0.5],
+          [-53, 0.65],
         ],
       ],
     ],
@@ -780,10 +792,12 @@ const GROWN: {
       ],
     },
     // The valley between the Quirinal and the Pincian: a house of the late 2nd century
-    // with fine floors (SITAR 2091, 2040).
+    // with fine floors (SITAR 2091, 2040), about 250 m from the wall and from any road
+    // that is known.
     {
       id: 'quirinal-pincian',
       kind: 'house',
+      deep: true,
       ring: [
         [12.483, 41.901],
         [12.488, 41.901],
@@ -809,14 +823,19 @@ const GROWN: {
         [12.4725, 41.8862],
         [12.47, 41.8895],
       ],
-      // A modest quarter in the Republic, thinner than the Emporium's.
+      // A modest quarter in the Republic, thinner than the Emporium's; building picks up
+      // across Trastevere in the late Republic, though it stays a suburb (De Cristofaro,
+      // Di Mento and Rossi 2017, pp. 4–5).
       curve: [
         [-132, 0.18],
-        [-59, 0.28],
-        [-26, 0.38],
+        [-59, 0.36],
+        [-26, 0.42],
       ],
     },
   ],
+  // The shops the flood of 54 swept away stood along the Appia "as far as the temple of
+  // Mars" (Cicero, Letters to Quintus 3.7.1), over a kilometre out.
+  shops: { 'via-appia': 700 },
   open: [
     // Monte Testaccio: the dumping of oil jars began under Augustus (DAR).
     [
@@ -2872,6 +2891,21 @@ export function bakeModel(m: ModelInput) {
       }
       return true
     })
+  /** Clear of the lanes between the fields, all along its outline. */
+  const clearOfLanes = (ring: Pt[]) =>
+    ring.every((a, k) => {
+      const c = ring[(k + 1) % ring.length]
+      const n = Math.max(1, Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]) / 2))
+      return Array.from({ length: n }, (_, i): Pt => [
+        a[0] + ((c[0] - a[0]) * i) / n,
+        a[1] + ((c[1] - a[1]) * i) / n,
+      ]).every((q) => m.fields.toLane(q) >= SUBURB.lane)
+    })
+  /** Outside every garden and grove, whenever it was laid out, and off its edge. */
+  const clearOfGardens = (ring: Pt[]) =>
+    !m.grounds.some((gr) =>
+      ring.some((c) => inRing(c, gr.ring) || distToRing(c, gr.ring) < SUBURB.garden),
+    )
   const fits = (ring: Pt[]) =>
     ring.every((c) => allowed(c, true)) &&
     clearOfRoads(ring) &&
@@ -2958,9 +2992,16 @@ export function bakeModel(m: ModelInput) {
     if (bare.some((b) => Math.hypot(b.at[0] - p[0], b.at[1] - p[1]) < b.r)) return null
     const area = areas.find((a) => inRing(p, a.pts))
     if (area) {
-      if (area.kind === 'warehouse' || iv > 3) return null
+      if (area.kind === 'warehouse' || (iv > SUBURB.rows && !area.deep)) return null
       const edge = Math.min(1, distToRing(p, area.pts) / GROWN_EDGE)
-      return { curve: area.curve, edge, kind: area.kind, fromWall: wallDistAt(p) }
+      return {
+        curve: area.curve,
+        edge,
+        kind: area.kind,
+        deep: area.deep,
+        fromWall: wallDistAt(p),
+        shops: SUBURB.shops,
+      }
     }
     if (iv > 0) return null
     let best: { id: string; d: number } | null = null
@@ -2974,10 +3015,20 @@ export function bakeModel(m: ModelInput) {
         [SUBURB.reach, [[-132, SUBURB.density[0]]]],
       ]
       const st = stretches.find(([out]) => fromWall < out)
-      return st ? { curve: st[1], edge: 1, kind: 'road' as const, fromWall } : null
+      const shops = GROWN.shops[best.id] ?? SUBURB.shops
+      return st
+        ? { curve: st[1], edge: 1, kind: 'road' as const, deep: false, fromWall, shops }
+        : null
     }
     if (fromWall < SUBURB.wall && toGate(p) < GROWN.wall.near)
-      return { curve: GROWN.wall.curve, edge: 1, kind: 'wall' as const, fromWall }
+      return {
+        curve: GROWN.wall.curve,
+        edge: 1,
+        kind: 'wall' as const,
+        deep: false,
+        fromWall,
+        shops: SUBURB.shops,
+      }
     return null
   }
 
@@ -2997,7 +3048,7 @@ export function bakeModel(m: ModelInput) {
     for (let x = ux0; x < ux1; x += 6) {
       if (inCircuit(x, y)) continue
       const P = m.fields.plotAt([x, y])
-      if (P.iv > 3 || seenPlot.has(P.key)) continue
+      if (seenPlot.has(P.key)) continue
       seenPlot.add(P.key)
       // The plot's frame: `a` along the road from its left edge, `b` back from the road.
       const U0 = P.iu * P.w - P.off
@@ -3015,10 +3066,11 @@ export function bakeModel(m: ModelInput) {
       if (!zone || zone.edge <= 0) continue
       const draw = hash2(P.foot[0] + P.iu * 7.3 + P.iv * 1.9, P.foot[1] + P.iu * 3.1)
       // The shares are of tries about 10 m apart along the road; a plot's frontage is
-      // about two of them, so it is built if either would be.
-      const plotCurve = zone.curve.map(
-        ([yr, sh]) => [yr, 1 - (1 - sh) ** 2] as [number, number],
-      )
+      // about two of them, so it is built if either would be. Off the roads there is no
+      // frontage to fill, and the share is of the plots.
+      const plotCurve = zone.deep
+        ? zone.curve
+        : zone.curve.map(([yr, sh]) => [yr, 1 - (1 - sh) ** 2] as [number, number])
       const from = builtFrom(plotCurve, draw / zone.edge)
       if (from === null) continue
       const pick = hash2(x * 0.37 + 11, y * 0.53 - 7)
@@ -3028,7 +3080,7 @@ export function bakeModel(m: ModelInput) {
       const b0 =
         P.iv === 0 ? SUBURB.roadClear + (zone.kind === 'road' ? 0.5 : r() * 3) : front0 + 2
       const bMax = front0 + P.d - 1
-      const nearGate = toGate(toWorld(P.w / 2, b0)) < 320
+      const nearGate = toGate(toWorld(P.w / 2, b0)) < zone.shops
       const type =
         zone.kind === 'town'
           ? pick < 0.55
@@ -3148,8 +3200,12 @@ export function bakeModel(m: ModelInput) {
       }
       // The buildings first: if they cannot stand, nothing does; a yard that cannot, goes.
       const buildings = parts.filter((q) => q[2] < LOT_KIND.yard)
-      // The plots do not overlap, so only the plot, the ground and the roads decide.
-      const ok = (ring: Pt[]) => inPlot(ring) && fits(ring)
+      // The plots do not overlap, so only the plot, the ground, the roads and the lanes decide.
+      const ok = (ring: Pt[]) =>
+        inPlot(ring) &&
+        fits(ring) &&
+        clearOfLanes(ring) &&
+        (!zone.deep || clearOfGardens(ring))
       if (!buildings.length || !buildings.every(([ring]) => ok(ring))) continue
       // Nor does a house stand round ground that is kept, its wings either side of it.
       const outline = hull(buildings.flatMap(([ring]) => ring))

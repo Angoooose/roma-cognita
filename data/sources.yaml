@@ -2398,6 +2398,17 @@
   usedBy: pipeline/src/rome/model.ts
   note: The tombs along the roads out of Rome, and the suburb they stood in.
 
+- id: de-cristofaro-2017-porta-portese
+  kind: modern
+  citation: >-
+    A. De Cristofaro, M. Di Mento and D. Rossi, "Coraria Septimiana e Campus Iudeorum:
+    novità dai recenti scavi fuori Porta Portese", Thiasos 6 (2017), 3–39
+  url: http://www.thiasos.eu/wp-content/uploads/2017/04/01-2017-De-Cristofaro.pdf
+  usedBy: pipeline/src/rome/model.ts
+  note: >-
+    Building picks up across Trastevere in the late Republic, though the area stays a
+    suburb (pp. 4–5).
+
 - id: gerding-2002-metella
   kind: modern
   citation: >-

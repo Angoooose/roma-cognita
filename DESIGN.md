@@ -1193,13 +1193,15 @@ What is known and what is generated are kept apart in the data too:
     of the gates. A suburban building takes a plot of the fields (fields.ts
     `plotAt`): its front at the plot's road end, the rest left to its crop, so
     the buildings keep the plots' lines and face the roads. Within ~320 m of a
-    gate they are rows of shops; then houses and workshops with walled yards;
+    gate (700 m along the Appia, for the shops Cicero's flood swept away, Letters to
+    Quintus 3.7.1) they are rows of shops; then houses and workshops with walled yards;
     beyond ~650 m farms with their yard to the road. A house and its yard stand on one
     level, so no slope comes up through its garden. In the Emporium
     (model.ts) a grid of blocks square to the Porticus Aemilia holds the kinds a
     river port's warehouse quarter had on the Marble Plan and at Ostia:
     storerooms round courts, long ranges, timber and stone yards ("inter
-    lignarios", Livy 35.41.10). No building comes within 8 m of a road's line,
+    lignarios", Livy 35.41.10). No building comes within 8 m of a road's line or
+    3 m of the middle of a field lane,
     and tombs stand 7.5 m back. Which plots are built, and as what, is generated:
     illustrative, not of any building.
   - **The city growing** (`GROWTH` and `GROWN` in model.ts), read from the texts,
@@ -1225,7 +1227,11 @@ What is known and what is generated are kept apart in the data too:
       Emporium filling with warehouses, a fifth of its ground in 133 to
       seven-tenths from 50; outside the Porta Esquilina and along the Labicana and
       Praenestina; houses by the Porta Collina, but tombs only along the Salaria,
-      Nomentana and Tiburtina; the Trastevere bridgehead; houses against the
+      Nomentana and Tiburtina; the Trastevere bridgehead, filling a little by
+      50 (De Cristofaro, Di Mento and Rossi 2017); the valley between the Quirinal and
+      the Pincian, where fine floors were found some 250 m from the wall and from any
+      known road (SITAR 2091, 2040), so its houses stand loose among the plots, on up to
+      two in five, clear of the gardens; houses against the
       wall's outer face by the gates, late. The Campus west of the Flaminia is
       left open to the road's edge (Caesar's plan to build over it came to nothing: Cicero, Letters
       to Atticus 13.33a.1), and so is the Caelian beyond the wall.
