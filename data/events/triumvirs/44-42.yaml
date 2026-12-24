@@ -1,5 +1,61 @@
 # From Caesar's murder to Philippi, 44-42 BCE.
 
+- id: caesar-dictator-for-life
+  kind: decree
+  names:
+    - { text: Caesar made dictator for life, lang: en, preferred: true }
+  summary: >-
+    With the civil wars over, the senate voted Caesar honours without precedent, among
+    them the dictatorship for life. Resentment of them fed the plot against him.
+  from: { earliest: 45 BCE, latest: 44 BCE }
+  after: [battle-of-munda]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [caesar]
+      polity: rome
+      role: recipient
+      sources:
+        - source: plutarch
+          locator: 'Caesar 57.1'
+          quote: >-
+            the Romans gave way before the good fortune of the man … they appointed him dictator for life
+          supports: [polity, role]
+        - source: appian
+          locator: 'BC 2.106'
+          quote: >-
+            Having ended the civil wars Caesar hastened to Rome … He was proclaimed the Father of his Country and chosen dictator for life
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: livy-per
+      locator: '116'
+      quote: >-
+        Caesar celebrated a fifth triumph, for his Spanish victory
+      supports: [from]
+    - source: cicero-phil
+      locator: '2.87'
+      quote: >-
+        Marcus Antonius , the consul, by command of the people, had offered the kingdom to Caius Caesar , perpetual dictator
+      supports: [from]
+    - source: appian
+      locator: 'BC 2.106'
+      quote: >-
+        Having ended the civil wars Caesar hastened to Rome , honored and feared as no one had ever been before
+      supports: [where]
+    - source: livy-per
+      locator: '116'
+      quote: >-
+        After the Senate decreed many of the highest honors … eternal inviolability and dictatorship … several grudges rose against him
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    No passage read gives the day. It came after the Spanish triumph of 45, and Caesar
+    already had the title at the Lupercalia of 44, in February, when Antony as consul
+    offered him the crown (Cicero, Philippics 2.87).
+
 - id: war-of-mutina
   kind: war
   names:
