@@ -11206,8 +11206,15 @@
           locator: 'Tempio di Veiove'
           url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/tempio_di_veiove
           quote: >-
-            del tempio ha un nucleo interno in calcestruzzo rivestito esternamente di
-            travertino
+            L'alto podio del tempio ha un nucleo interno in calcestruzzo rivestito
+            esternamente di travertino
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Tempio di Veiove'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/tempio_di_veiove
+          quote: >-
+            presenta un pronao a quattro colonne nella parte centrale, preceduto da una
+            scalinata
           supports: [known]
         - source: sovrintendenza-capitolina
           locator: 'Tempio di Veiove'
