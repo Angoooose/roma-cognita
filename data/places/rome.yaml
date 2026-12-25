@@ -4502,10 +4502,11 @@
   form:
     - part: base
       known: >-
-        A high podium of concrete between walls of cut stone, its steps facing the
-        Circus.
+        A high podium of concrete between walls of cut stone, reached by a long flight of
+        steps.
       guessed: >-
-        Its size to the metre, its marble facing, and how many steps there were. While it is being built: how
+        That it faced the Circus, as most think; one study has it face the other way. Its
+        size to the metre, its marble facing, and how many steps there were. While it is being built: how
         much stood in each year.
       sources:
         - source: digital-augustan-rome
@@ -4520,13 +4521,20 @@
           url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
           quote: >-
             massive ashlar walls supported all load-bearing parts (columns and walls), while the spaces in between were filled with opus caementicium
-          supports: [known, guessed]
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Apollo, Templum (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/apollo-templum-palatium/
+          quote: >-
+            most accept that the temple faced the *Circus Maximus, Claridge argues that
+            its monumental façade was oriented to the NE
+          supports: [guessed]
         - source: zink-2012
           locator: 'p. 389'
           url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
           quote: >-
             the SW orientation of the Palatine temple of Apollo was never questioned over the last 150 years
-          supports: [known]
+          supports: [guessed]
     - part: columns
       known: >-
         Six across the front and ten along each side, almost 15 m high. Along the room
