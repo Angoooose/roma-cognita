@@ -2751,8 +2751,8 @@
           locator: 'Forum Caesaris, p. 275'
           url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
           quote: >-
-            to the front of the podium, leading to a landing, and by another
-            central staircase
+            two lateral staircases going from the rear to the front of the podium,
+            leading to a landing, and by another central staircase
           supports: [known]
     - part: columns
       known: >-
@@ -2832,12 +2832,18 @@
       quote: >-
         he vowed that he would build a temple in Rome as a thank-offering to her as
         the Bringer of Victory if everything went well
-      supports: [from, condition]
+      supports: [from]
     - source: cassius-dio
       locator: '43.22.2–3'
       quote: >-
         So after completing this new forum and the temple to Venus, as the founder of
         his family, … he dedicated them at this very time
+      supports: [condition]
+    - source: cassius-dio
+      locator: '45.6.4'
+      quote: >-
+        After this came the festival appointed in honour of the completion of the temple
+        of Venus
       supports: [condition]
     - source: zampieri-2017
       locator: 'p. 139'
@@ -2851,7 +2857,7 @@
       quote: >-
         it having been erected before completion, in the great haste that there
         was to consecrate it
-      supports: [condition]
+      supports: []
     - source: pleiades
       locator: places/898745908
       url: https://pleiades.stoa.org/places/898745908/json
@@ -2869,16 +2875,17 @@
     years before he made the vow. The three columns standing today are from Trajan’s
     rebuilding.
   reasoning: >-
-    The temple of Venus the ancestress of the Julii at the head of Caesar's forum,
-    vowed by Caesar at Pharsalus in 48 BCE (Appian, Civil Wars 2.68) and dedicated
-    with the forum on 26 September 46 (Dio 43.22), so it is shown being built in
-    48–47. The core of its podium is hill left uncut when the forum was levelled from 54
-    (Zampieri 2017, p. 275), which is shown in the forum until then. It was dedicated "not yet
-    completed" (Zampieri p. 139), its cult statue set up "before completion, in the great
-    haste that there was to consecrate it" (Pliny, NH 35.156). When it was finished is not
-    recorded: the last touches are drawn until 44, Caesar's death, which is a guess, as is
-    how far it had got in 48 and 47. The three columns standing are of Trajan's
-    rebuilding.
+    The temple of Venus the ancestress of the Julii at the head of Caesar's forum, vowed
+    by Caesar at Pharsalus in 48 BCE (Appian, Civil Wars 2.68) and dedicated with the
+    forum on 26 September 46 (Dio 43.22), so it is shown being built in 48–47. The core
+    of its podium is hill left uncut when the forum was levelled from 54 (Zampieri 2017,
+    p. 275), which is shown in the forum until then. It was dedicated "not yet
+    completed" (Zampieri p. 139), its cult statue set up "before completion, in the
+    great haste that there was to consecrate it" (Pliny, NH 35.156). When it was
+    finished is not recorded. Dio has a festival "in honour of the completion of the
+    temple" in 44, after Caesar's death (45.6.4), so the last touches are drawn until
+    then, which is a guess, as is how far it had got in 48 and 47. The three columns
+    standing are of Trajan's rebuilding.
 
 - id: curia-iulia
   kind: curia
