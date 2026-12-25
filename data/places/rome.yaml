@@ -2623,7 +2623,7 @@
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Julium.html
       quote: >-
         Work was probably begun in 51, during Caesar's absence in Gaul
-      supports: [from, condition]
+      supports: []
     - source: platner-ashby
       locator: 'Forum Julium, p. 226'
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Julium.html
@@ -2701,17 +2701,19 @@
     sixty million sesterces (Cicero, Letters to Atticus 4.16.8), and dedicated with its
     temple on 26 September 46 BCE, the last day of his triumph. Its excavators have the
     building begin in 54 with the levelling of the slope (Jacobsen et al. 2021, p. 71),
-    and the houses under it end in 55 (SITAR); Platner & Ashby put the start "probably" in
-    51, during Caesar's absence in Gaul. The works are drawn from 54. The shops were not
-    done at the dedication (Zampieri 2017, p. 275), early in 44 Caesar was still letting
-    contracts for the forum (Nicolaus of Damascus, Life of Augustus 78), and Augustus says
-    that he completed what his father had begun and almost finished (Res Gestae 20.3). The
-    second phase, with the square enlarged to the south-east, is dated between 42 and 29
-    (Zampieri p. 138, after Delfino 2014), so the forum is being finished until 30 and
-    stands whole from 29. What stood in each year between is a guess: that the walls came
-    first, then each storey, the side towards the Argiletum leading; that the shops were
-    finished by 43; and that Octavian began by pulling Caesar's front down. Most of the
-    remains are of Trajan's rebuilding and later.
+    and the houses under it end in 55 (SITAR); Platner & Ashby put the start "probably"
+    in 51, during Caesar's absence in Gaul. Digital Augustan Rome has the forum
+    "completed and rededicated by Octavian in 44", from Dio 45.6.4, which speaks only of
+    the festival for the temple of Venus. The works are drawn from 54. The shops were
+    not done at the dedication (Zampieri 2017, p. 275), early in 44 Caesar was still
+    letting contracts for the forum (Nicolaus of Damascus, Life of Augustus 78), and
+    Augustus says that he completed what his father had begun and almost finished (Res
+    Gestae 20.3). The second phase, with the square enlarged to the south-east, is dated
+    between 42 and 29 (Zampieri p. 138, after Delfino 2014), so the forum is being
+    finished until 30 and stands whole from 29. What stood in each year between is a
+    guess: that the walls came first, then each storey, the side towards the Argiletum
+    leading; that the shops were finished by 43; and that Octavian began by pulling
+    Caesar's front down. Most of the remains are of Trajan's rebuilding and later.
 
 - id: aedes-veneris-genetricis
   kind: temple
