@@ -17631,17 +17631,24 @@
       from: 32 BCE
     - part: court
       known: >-
-        A small column stood before the temple, where war was declared. A round footing
-        found there is thought to be its base.
+        A column stood before the temple, where war was declared.
       guessed: >-
-        Its look and its height.
+        Where it stood, its look, its size and its height. A round mark in the paving by
+        the theatre was taken for its base, but cleaning has ruled that out.
       sources:
         - source: digital-augustan-rome
           locator: 'Bellona, Aedes'
           url: https://www.digitalaugustanrome.org/records/bellona-aedes/
           quote: >-
-            the footprint of a “roughly circular” monument was traced by La Rocca
-          supports: [known]
+            the footprint of a “roughly circular” monument was traced by La Rocca … who
+            identifies this spot with the
+          supports: [guessed]
+        - source: vitti-2010
+          locator: '§ 44'
+          quote: >-
+            Le operazioni di pulizia della pavimentazione della piazza … ne hanno
+            escluso l’ubicazione in questo punto
+          supports: [guessed]
         - source: digital-augustan-rome
           locator: 'Bellona, Aedes'
           url: https://www.digitalaugustanrome.org/records/bellona-aedes/
