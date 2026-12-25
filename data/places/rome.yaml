@@ -7287,6 +7287,19 @@
           quote: >-
             over the doorway was a decorated frieze and cornice
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Sempronii'
+          url: https://www.digitalaugustanrome.org/records/sepulcrum-sempronii/
+          quote: >-
+            the tomb has a travertine façade with an arched entranceway leading to a
+            vaulted tomb chamber carved into the tufa hillside
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Sempronii'
+          url: https://www.digitalaugustanrome.org/records/sepulcrum-sempronii/
+          quote: >-
+            belonging to a C. Sempronius, his sister, and his mother Larcia
+          supports: [known]
         - source: lanciani-1876-vermino
           locator: 'p. 127'
           url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
@@ -7298,7 +7311,7 @@
           url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
           quote: >-
             sorgente a picco sulle valli longitudinali
-          supports: [known]
+          supports: [guessed]
         - source: lanciani-1876-vermino
           locator: 'pl. XII'
           url: https://archive.org/download/bullettino02unkngoog/bullettino02unkngoog_djvu.txt
@@ -7356,11 +7369,14 @@
     there, and the map follows it. Lanciani found it at the south-east corner of the
     courtyard of S. Felice, 18.95 m from the "Portone della Panatteria", a gate of the
     Quirinal palace across the street; that distance reaches only the courtyard’s north
-    end as it stands now, where it is placed, so its spot is good to some 20 m. Its front ran
-    parallel to the brow of the hill and to the road, so it faces about west. The front
-    is built from the drawing published in 1876 (pl. XII), checked against Nash’s
-    photograph. Lanciani describes the hill there as rock rising sheer over the valleys;
-    the ground today is a slope, so the cliff is sculpted, its outline a guess.
+    end as it stands now, where it is placed, so its spot is good to some 20 m. Its
+    front ran parallel to the brow of the hill and to the road, so it faces about west.
+    The front, its sizes and its palms are from the drawing published in 1876 (pl. XII),
+    checked against Nash’s photograph. The drawing gives the man’s name as CN, Gnaeus,
+    and Lanciani remarks how rare that is in his family; Digital Augustan Rome’s "C.
+    Sempronius" is Gaius. Lanciani describes the hill there as rock rising sheer over
+    the valleys; the ground today is a slope, so the cliff is sculpted, its outline a
+    guess.
 
 # --- streets and roads -------------------------------------------------------------
 # Paved on the model's board (pipeline/src/rome/streets.ts). Streets in the Forum
