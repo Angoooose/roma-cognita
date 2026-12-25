@@ -6745,7 +6745,8 @@
           locator: 'Emporium'
           url: https://www.digitalaugustanrome.org/records/emporium/
           quote: >-
-            quays stretched from the *Porta Trigemina to the bend of the Via Ostiensis
+            These tufa … opus quadratum … quays stretched from the *Porta Trigemina to
+            the bend of the Via Ostiensis
           supports: [known]
         - source: platner-ashby
           locator: 'Emporium, p. 200'
@@ -6803,7 +6804,7 @@
           locator: 'p. 254'
           url: https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Pomey2012-ShipHulls.pdf
           quote: >-
-            situated in the fore part of the hull to support the
+            situated in the fore part of the hull to support the towing-post
           supports: [guessed]
         - source: ostia-antica-tiber
           url: https://www.ostia-antica.org/introduction/rome-transport-tiber.htm
@@ -6821,7 +6822,8 @@
           locator: '3.44.3'
           url: https://topostext.org/work/139
           quote: >-
-            are rowed and towed up to Rome
+            are rowed and towed up to Rome, while those of a larger size ride at anchor
+            off the mouth, where they are unloaded and loaded again by river boats
           supports: [known]
         - source: platner-ashby
           locator: 'Emporium, p. 200'
