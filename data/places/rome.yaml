@@ -12388,6 +12388,12 @@
           quote: >-
             This same Metellus was the first of all to build a temple of marble
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus Octaviae'
+          url: https://www.digitalaugustanrome.org/records/porticus-octaviae/
+          quote: >-
+            Rome’s first marble temple, it was planned by Hermodorus of Salamis
+          supports: [known]
     - part: roof
       guessed: >-
         Its shape and its tiles.
