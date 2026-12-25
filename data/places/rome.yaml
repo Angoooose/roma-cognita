@@ -18034,6 +18034,12 @@
           locator: 'Circus Flaminius'
           url: https://www.digitalaugustanrome.org/records/circus-flaminius/
           quote: >-
+            its large open area was used only on specific occasions
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Flaminius'
+          url: https://www.digitalaugustanrome.org/records/circus-flaminius/
+          quote: >-
             In the Augustan period the Circus Flaminius was paved
           supports: [guessed]
     - part: court
@@ -18059,6 +18065,12 @@
       quote: >-
         The Circus Flaminius occupied the … property donated to the people of Rome in 221 B.C. by C. Flaminius
       supports: [from]
+    - source: albers-2015
+      locator: 'p. 40'
+      quote: >-
+        der 220/219 v. Chr. durch den zweifachen Konsul C. Flaminius … im südlichen
+        Marsfeld geschaffen worden war
+      supports: []
     - source: digital-augustan-rome
       locator: 'Circus Flaminius'
       url: 'https://www.digitalaugustanrome.org/records/circus-flaminius/'
@@ -18076,10 +18088,11 @@
   confidence: probable
   review: draft
   note: >-
-    Laid out by C. Flaminius in 221 BCE. Assemblies met here, triumphs formed up and
-    horses ran round turning posts at the Taurian games (Varro, De Lingua Latina 5.154).
-    Gatti (1960) placed it south of the Porticus Octaviae, between the Theatre of
-    Marcellus and the Tiber; Platner & Ashby's site is the Theatre of Balbus.
+    C. Flaminius gave the land for it in 221 BCE; one study has him make the place
+    itself a year or two later. Assemblies met here, triumphs formed up and horses ran
+    round turning posts at the Taurian games (Varro, De Lingua Latina 5.154). Gatti
+    (1960) placed it south of the Porticus Octaviae, between the Theatre of Marcellus
+    and the Tiber; Platner & Ashby's site is the Theatre of Balbus.
 
 - id: aedes-castoris-in-circo
   kind: temple
