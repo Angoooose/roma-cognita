@@ -3139,7 +3139,8 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             In the middle of the front of the platform is a semi-circular niche 8.3
-            metres in diameter
+            metres in diameter … and in this niche is a portion of the concrete core of
+            a round altar
           supports: [known]
         - source: digitales-forum-romanum
           locator: 'Caesartempel'
@@ -3165,6 +3166,13 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             The temple was Ionic, hexastyle, probably with antae, and pycnostyle
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iulius, Divus, Aedes, p. 288'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            The space between the two middle columns of the pronaos was wider than that
+            between the others
           supports: [known]
         - source: digitales-forum-romanum
           locator: 'Caesartempel'
@@ -3222,10 +3230,11 @@
         Its shape and its tiles.
     - part: sculpture
       known: >-
-        A star in the gable, as coins of 36 BCE show it, and the bronze beaks of ships
-        taken at Actium on the platform’s front.
+        A star in the gable, as coins of 36 BCE show it, and the beaks of ships taken at
+        Actium on the platform’s front.
       guessed: >-
-        The star’s size and gilding, and the number of beaks. The coins are no exact portrait: they show four columns, not six.
+        The star’s size and gilding, and the number of beaks and their bronze. The coins
+        are no exact portrait: they show four columns, not six.
       sources:
         - source: wulfing-coins
           locator: 'no. 744 (RRC 540/2)'
@@ -3233,12 +3242,25 @@
           quote: >-
             on architrave, DIVO·IVL; within pediment, star
           supports: [known]
+        - source: anu-classics-museum
+          locator: 'Denarius of Octavian'
+          url: https://slll.cass.anu.edu.au/classics-museum/catalogue/objects/denarius-octavian-198510
+          quote: >-
+            helps date the coin to no later than 36 BC
+          supports: [known]
         - source: cassius-dio
           locator: '51.19.2'
           url: https://topostext.org/work/219
           quote: >-
             they decreed that the foundation of the shrine of Julius should be
             adorned with the beaks of the captured ships
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iulius, Divus, Aedes, p. 287'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the wall on both sides of the niche was decorated with the beaks of the
+            ships captured at Actium
           supports: [known]
         - source: richter-1889
           locator: 'p. 145'
