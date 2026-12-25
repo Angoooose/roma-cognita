@@ -6,6 +6,10 @@ import { cestius, corbels, fabricius, sublicius } from './bridgeworks.ts'
 import { theatreFooting } from './marcellus.ts'
 import { capitolinus } from './capitolinus.ts'
 import { forum } from './forum.ts'
+import { iulia } from './iulia.ts'
+import { curiaIulia, type CuriaIulia } from './curiaiulia.ts'
+import { divus, divusWorks } from './divus.ts'
+import { saturni } from './saturni.ts'
 import { genetrix, iulium } from './iulium.ts'
 import { palatinus } from './palatinus.ts'
 import { pompeyCuria, pompeyPortico, pompeyTheatre } from './pompey.ts'
@@ -129,6 +133,11 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'pompey-curia': pompeyCuria,
   'jupiter-capitolinus': capitolinus,
   'basilica-aemilia': aemilia,
+  'basilica-iulia': iulia,
+  'aedes-saturni': saturni,
+  'divus-iulius': divusWorks,
+  'curia-iulia': (F, d: Design & Curia & CuriaIulia & Building, w, l, face, shade) =>
+    curiaIulia(F, d, w, l, face, (S) => curia(S, d, w, l, face, shade)),
   'forum-iulium': iulium,
   'venus-genetrix': genetrix,
   'apollo-palatinus': palatinus,
@@ -4709,6 +4718,7 @@ const BUILD: Record<string, Build<never>> = {
   temple: (F, d, w, l, face, shade) => temple(F, d as Temple, w, l, face, shade),
   tholos: (F, d, w, _l, face, shade) => tholos(F, d as Tholos, w / 2, face, shade),
   unknownTemple,
+  'divus-iulius': divus,
   basilica,
   curia,
   forum,

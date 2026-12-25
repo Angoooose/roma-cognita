@@ -220,6 +220,7 @@ export interface TholosDesign {
 export interface OtherDesign {
   model:
     | 'unknownTemple'
+    | 'divus-iulius'
     | 'basilica'
     | 'curia'
     | 'forum'

@@ -1587,6 +1587,24 @@ What is known and what is generated are kept apart in the data too:
     proscription in 43 (_BC_ 4.12) until his son takes it up. Only the four dates are known:
     the order, the pause's length and how far each other year had got are guesses, and its
     record says so.
+  - **Caesar's basilica rises where the old one is pulled down** (`iulia.ts`), a state for
+    each year from 54 to 47 BCE, the Old Shops trading on while the hall behind them is gutted. Its footings are
+    drawn as its excavators found one: a strip of concrete 1.85 m wide, its stones set by hand,
+    beside a drain of tufa slabs, over the foundations of the Basilica Sempronia (Galli and
+    Ismaelli 2022, pp. 260–262). Of what stood on them they have "non ci sono elementi utili ad
+    una concreta proposta" (p. 268), so the piers, arches and roof lead to the finished
+    model, which is the later building's. The order, each year's state and the yard are
+    guesses, and its record says so.
+  - **Saturn, the deified Julius and the Curia Julia go up round the Forum in the same
+    years** (`saturni.ts`, `divus.ts`, `curiaiulia.ts`). Plancus's temple of Saturn rises round
+    what is left of the old one's platform, walls of travertine filled with concrete over
+    vaults, and stands idle from 39 to 33, as its builder was with Antony (Digitales Forum
+    Romanum). The deified Julius's is on Richter's plan of the ruin (_JdI_ 4, 1889,
+    pp. 138–147), a hollow core of concrete between walls of travertine, the temple narrower than
+    its platform; the beaks of Actium are hung on it last (Dio 51.19.2). The Curia is
+    trenches when Caesar dies, idle in 43, and taken up in 42 (Dio 47.19.1). The two temples
+    share the pieces a temple of squared stone goes up in (`raising.ts`). Each year's state and
+    the yards are guesses, and the records say so.
   - **Caesar's forum begins as a street of houses on a slope** (`iulium.ts`, `forum.ts`), a
     state for each year from 54 BCE. The hill is dug away but for the piece kept as the core
     of the temple's podium (Zampieri 2017, p. 275); walls, floors, storeys and roofs follow.

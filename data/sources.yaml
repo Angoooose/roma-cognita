@@ -698,7 +698,8 @@
   citation: Cassius Dio, Roman History
   usedBy: >-
     pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/marcellus.ts,
-    packages/engine/src/rome/bridgeworks.ts
+    packages/engine/src/rome/bridgeworks.ts, packages/engine/src/rome/curiaiulia.ts,
+    packages/engine/src/rome/divus.ts
 
 - id: polybius
   kind: ancient
@@ -812,7 +813,8 @@
 - id: res-gestae
   kind: ancient
   citation: Augustus, Res Gestae Divi Augusti
-  usedBy: packages/engine/src/rome/iulium.ts
+  usedBy: >-
+    packages/engine/src/rome/iulium.ts, packages/engine/src/rome/iulia.ts
 
 - id: suetonius-aug
   kind: ancient
@@ -1171,7 +1173,7 @@
     yet drawn.
   usedBy: >-
     pipeline/src/rome/model.ts, pipeline/src/rome/city.ts, pipeline/src/rome/servian.ts,
-    packages/engine/src/rome/wall.ts
+    packages/engine/src/rome/wall.ts, packages/engine/src/rome/saturni.ts
 
 - id: passos-2021
   kind: modern
@@ -1335,6 +1337,8 @@
     its reconstructions of buildings with no remains (the Curia Hostilia, the
     Basilicae Porcia and Opimia) are hypotheses and are drawn as such. Locators are
     its building pages. Nothing is copied.
+  usedBy: >-
+    packages/engine/src/rome/saturni.ts, packages/engine/src/rome/curiaiulia.ts
 
 - id: cordingley-richmond-1927
   kind: modern
@@ -3503,7 +3507,8 @@
     G. J. Gorski and J. E. Packer, The Roman Forum: A Reconstruction and Architectural
     Guide (Cambridge, 2015)
   url: https://archive.org/details/gorski-packer-roman-forum-2015
-  usedBy: pipeline/src/rome/designs/forum.ts
+  usedBy: >-
+    pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/saturni.ts
   note: >-
     The Republican temples of Castor (fig. 18.4, tentative plans with a scale), Concord and
     Saturn, under the imperial ones it reconstructs.
@@ -3598,3 +3603,31 @@
     Read as the thesis chapter in the University of Amsterdam's repository, whose pages these are. Pp. 242–256: the altars painted on
     Delos' houses before 69 BCE, and at Pompeii shrines that "consist of painted façades
     and/or masonry altars".
+
+- id: galli-ismaelli-2022
+  kind: modern
+  citation: >-
+    M. Galli and T. Ismaelli, eds, Basilica Iulia I: Gli scavi di Laura Fabbrini
+    (1960–1964). Strutture, stratigrafie e materiali dalla prima età repubblicana alla
+    costruzione augustea (Istanbul, 2022)
+  url: https://zenodo.org/records/14543361
+  usedBy: packages/engine/src/rome/iulia.ts
+  note: >-
+    Open access (CC BY 4.0). Pages are the PDF's. Pp. 260–268: what is left of Caesar's basilica
+    under Augustus's: a strip of concrete footing 1.85 m wide, its stones set by hand against the
+    trench; a pier cast against the Basilica Sempronia's foundation, its foot in a box of
+    boards; and a drain of cappellaccio slabs laid beside them and buried again. The editors
+    keep Caesar's building behind the Old Shops, whose balconies Cicero mentions in 45 BCE.
+
+- id: richter-1889
+  kind: modern
+  citation: >-
+    O. Richter, Die Augustusbauten auf dem Forum Romanum, Jahrbuch des Kaiserlich Deutschen
+    Archäologischen Instituts 4 (1889), pp. 137–162
+  url: https://archive.org/details/jahrbuchdeskaise04kaisrich
+  usedBy: >-
+    pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/divus.ts
+  note: >-
+    Pp. 138–150: the temple of the deified Julius measured on its ruin, with a restored plan
+    (p. 140) and a table of its sizes in Roman feet (p. 147). He restores the columns Ionic or
+    Composite, where later studies have them Corinthian.

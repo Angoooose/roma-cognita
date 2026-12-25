@@ -913,6 +913,12 @@
             covered with marble facing. It is 22.50 metres wide, about 40 long, and
             its front and east side rise very high above the forum
           supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 232'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            massive, irregularly sized travertine blocks
+          supports: [known]
         - source: digital-augustan-rome
           locator: 'Saturnus, Aedes'
           url: https://www.digitalaugustanrome.org/records/saturnus-aedes/
@@ -1026,6 +1032,19 @@
       url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
       quote: >-
         nach 42 v.Chr. bis kurz nach 31 v.Chr. Errichtung eines Neubaus
+      supports: [condition]
+    - source: digitales-forum-romanum
+      locator: 'Saturntempel'
+      url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+      quote: >-
+        ist davon auszugehen, dass die Bauarbeiten zunächst für längere Zeit
+        liegen blieben
+      supports: [condition]
+    - source: digitales-forum-romanum
+      locator: 'Saturntempel'
+      url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/saturntempel/saturntempel
+      quote: >-
+        Erst nach seinem Überlaufen zu Octavian 32 v.Chr.
       supports: [condition]
     - source: macrobius-sat
       locator: '1.8.4'
@@ -2163,16 +2182,36 @@
   to: after 27 BCE
   condition:
     - { value: under construction, from: c. 54 BCE, to: 47 BCE }
-    - { value: standing, from: 46 BCE, to: after 27 BCE }
+    - { value: being finished, from: 46 BCE, to: 30 BCE }
+    - { value: standing, from: 29 BCE, to: after 27 BCE }
   prominence: 5
   form:
     - part: base
       known: >-
-        On the Forum’s south side, between two streets. Traces of its marble floor
-        survive.
+        On the Forum’s south side, between two streets. A strip of its concrete
+        foundation, 1.85 m wide, and traces of a floor, survive.
       guessed: >-
-        Smaller than the later building, whose outline and steps are drawn.
+        Its outline and steps are the later building’s. It was smaller, and may
+        have stopped short of the Forum, behind the old shops.
       sources:
+        - source: galli-ismaelli-2022
+          locator: 'p. 260'
+          url: https://zenodo.org/records/14543361/files/Basilica_Iulia_2022.pdf
+          quote: >-
+            si individua una fondazione continua 60-34
+          supports: [known]
+        - source: galli-ismaelli-2022
+          locator: 'p. 260'
+          url: https://zenodo.org/records/14543361/files/Basilica_Iulia_2022.pdf
+          quote: >-
+            larga 1,85 m e conservata per un’altezza massima di 2,03 m
+          supports: [known]
+        - source: galli-ismaelli-2022
+          locator: 'p. 268'
+          url: https://zenodo.org/records/14543361/files/Basilica_Iulia_2022.pdf
+          quote: >-
+            A nord la Basilica Iulia di Cesare non si estendeva fino al Foro
+          supports: [guessed]
         - source: platner-ashby
           locator: 'Basilica Iulia, p. 78'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -2236,6 +2275,13 @@
       guessed: >-
         The raised middle and its windows, after the later building. Drawn plastered: the later one was marble, and none of Caesar’s walls survive.
       sources:
+        - source: galli-ismaelli-2022
+          locator: 'p. 268'
+          url: https://zenodo.org/records/14543361/files/Basilica_Iulia_2022.pdf
+          quote: >-
+            Quanto alla struttura degli alzati, non ci sono elementi utili ad una
+            concreta proposta
+          supports: [guessed]
         - source: digitales-forum-romanum
           locator: 'Basilica Sempronia, Basilica Iulia'
           url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/basilica-iulia/basilica-sempronia-basilica-iulia
@@ -2280,6 +2326,12 @@
       quote: >-
         was dedicated unfinished in 46 B.C.
       supports: [condition]
+    - source: res-gestae
+      locator: '20.3'
+      url: https://www.thelatinlibrary.com/resgestae.html
+      quote: >-
+        coepta profligataque opera a patre meo, perfeci
+      supports: [condition]
     - source: pleiades
       locator: places/173078007
       url: https://pleiades.stoa.org/places/173078007/json
@@ -2291,9 +2343,15 @@
   review: draft
   note: >-
     Caesar's basilica on the south side of the Forum. Perhaps begun in 54 BCE and
-    dedicated unfinished in 46. The outline is of Augustus' enlarged rebuilding
-    after a fire (dedicated 12 CE), so Caesar's building was somewhat smaller than
-    drawn.
+    dedicated unfinished in 46; Augustus says he completed what his father had begun
+    and almost finished. No source says when, so it is shown being finished to 30 BCE,
+    with Caesar's forum, which he names beside it: a guess. The outline is of Augustus'
+    enlarged rebuilding after a fire (dedicated 12 CE), so Caesar's building was smaller
+    than drawn. How far it reached is disputed: its excavators think that it stood
+    behind the old shops, still there in 45, and never came to the Forum; the Digitales
+    Forum Romanum has the shops pulled down for it. While it is being built, the footings
+    are drawn as the excavators found one, concrete with its stones set by hand, over the
+    old basilica's; what stood in each year, and the yard and cranes, are guesses.
 
 - id: forum-iulium
   kind: forum
@@ -2951,6 +3009,20 @@
         Caesar dedicated the temple of Minerva, called also the Chalcidicum, and the
         Curia Iulia, which had been built in honour of his father
       supports: [condition]
+    - source: cassius-dio
+      locator: '47.19.1'
+      url: https://topostext.org/work/219
+      quote: >-
+        They also built the Curia Julia, named after him, beside the place called
+        the Comitium, as had been voted
+      supports: [condition]
+    - source: digitales-forum-romanum
+      locator: 'Curia'
+      url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-i/curia/curia
+      quote: >-
+        Da bei der Ermordung Caesars 44 v.Chr. die Bauarbeiten an der neuen Curia
+        noch nicht weit fortgeschritten waren
+      supports: [from, condition]
     - source: pleiades
       locator: places/837078212
       url: https://pleiades.stoa.org/places/837078212/json
@@ -2965,6 +3037,9 @@
     continued by the triumvirs and dedicated by Augustus in 29. It replaced the
     Curia Hostilia, burned at Clodius' funeral in 52 BCE, whose outline is not
     known. The building standing now is Diocletian's rebuilding on the same site.
+    The work was not far on when Caesar died, and the triumvirs took it up in 42, so it
+    is drawn at a stand in 43. What stood in each later year, the walls of squared tufa
+    under the plaster, the cranes and the yard are guesses.
 
 - id: aedes-divi-iulii
   kind: temple
@@ -2984,10 +3059,30 @@
     - part: base
       known: >-
         A platform 3.5 m high and 26 m wide, a half-round niche for the altar in its
-        front, and the temple raised above it.
+        front, and the temple raised above it on a hollow, vaulted core of concrete. The
+        temple was narrower than the platform, about 17 m.
       guessed: >-
-        Where its stairs ran.
+        Where its stairs ran, the altar’s shape, and the balustrade, from coins of
+        Hadrian’s time.
       sources:
+        - source: richter-1889
+          locator: 'p. 139'
+          url: https://archive.org/download/jahrbuchdeskaise04kaisrich/jahrbuchdeskaise04kaisrich_djvu.txt
+          quote: >-
+            auf dem hohlen, überwölbten Gufskern
+          supports: [known]
+        - source: richter-1889
+          locator: 'p. 147'
+          url: https://archive.org/download/jahrbuchdeskaise04kaisrich/jahrbuchdeskaise04kaisrich_djvu.txt
+          quote: >-
+            Front des Tempels 58
+          supports: [known]
+        - source: richter-1889
+          locator: 'p. 144'
+          url: https://archive.org/download/jahrbuchdeskaise04kaisrich/jahrbuchdeskaise04kaisrich_djvu.txt
+          quote: >-
+            die Balustrade ist durch die hadrianischen Münzdarstellungen
+          supports: [guessed]
         - source: platner-ashby
           locator: 'Iulius, Divus, Aedes, p. 287'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -3011,10 +3106,16 @@
           supports: [guessed]
     - part: columns
       known: >-
-        Six across the front, set close together.
+        Six across the front, set close together, the middle pair a little wider apart.
       guessed: >-
         Their height, worked out from their thickness.
       sources:
+        - source: richter-1889
+          locator: 'p. 139'
+          url: https://archive.org/download/jahrbuchdeskaise04kaisrich/jahrbuchdeskaise04kaisrich_djvu.txt
+          quote: >-
+            sechs Säulen in der Front mit 3,39 m. mittlerer Axe
+          supports: [known]
         - source: platner-ashby
           locator: 'Iulius, Divus, Aedes, p. 288'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -3077,9 +3178,10 @@
         Its shape and its tiles.
     - part: sculpture
       known: >-
-        A star in the gable, as coins of 36 BCE show it.
+        A star in the gable, as coins of 36 BCE show it, and the bronze beaks of ships
+        taken at Actium on the platform’s front.
       guessed: >-
-        The star’s size and gilding. The coins are no exact portrait: they show four columns, not six.
+        The star’s size and gilding, and the number of beaks. The coins are no exact portrait: they show four columns, not six.
       sources:
         - source: wulfing-coins
           locator: 'no. 744 (RRC 540/2)'
@@ -3087,6 +3189,20 @@
           quote: >-
             on architrave, DIVO·IVL; within pediment, star
           supports: [known]
+        - source: cassius-dio
+          locator: '51.19.2'
+          url: https://topostext.org/work/219
+          quote: >-
+            they decreed that the foundation of the shrine of Julius should be
+            adorned with the beaks of the captured ships
+          supports: [known]
+        - source: richter-1889
+          locator: 'p. 145'
+          url: https://archive.org/download/jahrbuchdeskaise04kaisrich/jahrbuchdeskaise04kaisrich_djvu.txt
+          quote: >-
+            an jeder Seite der Nische sieben, im ganzen also vierzehn
+            Schiffsschnäbel
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Aedes Divi Juli, p. 286'
@@ -3130,7 +3246,11 @@
   review: draft
   note: >-
     Authorised by the triumvirs in 42 BCE on the spot where Caesar's body was
-    burned, and dedicated on 18 August 29 BCE. The outline is its surviving core.
+    burned, and dedicated on 18 August 29 BCE. The outline is its surviving core. Its plan
+    is Otto Richter's, from the ruin. He has the temple itself finished by 34 BCE, on the
+    strength of the coins; as they show a front it never had, they may show only what was
+    promised, and it is drawn going up evenly to the dedication. What stood in each year,
+    the vaults' places, the cranes and the yard are guesses.
 
 # --- the Forum and the Palatine, further ---------------------------------------
 

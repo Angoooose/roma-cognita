@@ -496,3 +496,23 @@ export function trodden(
       }
   })
 }
+
+/** A yard's bare earth on ground that is paved round it: a rectangle, its edge ragged. */
+export function dirt(F: Frame, [u0, u1, v0, v1]: Rect, seed: number) {
+  const line = (a: Pt, b: Pt, k: number): Pt[] => {
+    const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.2))
+    return Array.from({ length: n }, (_, j) => {
+      const t = j / n
+      const [e, g] = [lag(seed + k * 31 + j * 3) - 0.5, lag(seed + k * 17 + j * 5) - 0.5]
+      return [a[0] + (b[0] - a[0]) * t + e * 0.9, a[1] + (b[1] - a[1]) * t + g * 0.9]
+    })
+  }
+  const c: Pt[] = [
+    [u0, v0],
+    [u1, v0],
+    [u1, v1],
+    [u0, v1],
+  ]
+  const ring = c.flatMap((p, k) => line(p, c[(k + 1) % 4], k))
+  flat(F, ring, 0.05, RAW.earth, COL.earth)
+}

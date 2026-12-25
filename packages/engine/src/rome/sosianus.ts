@@ -386,10 +386,10 @@ export function drumDown(F: Frame, r: number, long: number, col: THREE.Color) {
   }
 }
 
-/** How thick a shaft is at t of its height. */
-const taper = (t: number) => (D / 2) * (1 - 0.16 * t)
+/** How thick a shaft `d` across at its foot is at t of its height. */
+const taper = (t: number, d: number) => (d / 2) * (1 - 0.16 * t)
 
-/** A shaft standing `n` courses high, in drums as rough from the quarry; `half` on a wall. */
+/** A shaft standing `n` courses high, in drums as rough from the quarry; `engaged` on a wall. */
 export function shaft(
   F: Frame,
   u: number,
@@ -399,12 +399,13 @@ export function shaft(
   n: number,
   col: THREE.Color,
   engaged: boolean,
+  d = D,
 ) {
   const c = H / HIGH
   const [a0, a1, sides] = engaged
     ? [Math.PI - 0.25, Math.PI * 2 + 0.25, 7]
     : [0, Math.PI * 2, 12]
-  const r = D / 2
+  const r = d / 2
   F.box(u - r * 1.3, u + r * 1.3, v - r * 1.3, v + r * 1.3, P, P + r * 0.4, col)
   if (n <= 0) return
   const each = engaged ? 2 : 3
@@ -412,7 +413,7 @@ export function shaft(
   for (let k = 0; k < n; k += each) {
     const [z0, z1] = [k * c, Math.min(n, k + each) * c]
     // Each drum a finger narrower at its bed than its face, which is left to be worked.
-    const [g, h] = [taper(z0 / H), taper(z1 / H)]
+    const [g, h] = [taper(z0 / H, d), taper(z1 / H, d)]
     const lo = P + Math.max(z0, r * 0.9)
     F.drum(u, v, g * 1.03, h * 1.03, lo, P + z1 - 0.05, sides, col, null, a0, a1, true)
     F.drum(

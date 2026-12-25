@@ -246,7 +246,9 @@ export function checkDataset(ds: Dataset): Issue[] {
       const d = DESIGNS[p.id]
       const phase = d?.phases?.filter((ph) => ph.from <= y && 'model' in ph).pop()
       const model = phase?.model ?? d?.model ?? p.kind
-      const drawn = model === 'temple' || model === 'tholos' ? TEMPLE_PARTS : []
+      const drawn = ['temple', 'tholos', 'divus-iulius'].includes(String(model))
+        ? TEMPLE_PARTS
+        : []
       for (const part of drawn)
         if (!now.some((f) => f.part === part))
           error('form-part-missing', p, `${part}: drawn, but not said how it is known`)

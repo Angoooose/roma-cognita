@@ -1297,6 +1297,8 @@ export interface Temple {
    * stand behind it.
    */
   inner?: number
+  /** How far a prostyle temple's side walls run on past its door towards the porch, metres. */
+  antae?: number
   /** How far its front flight runs out, metres, where that is known. */
   flight?: number
   /** A block standing in the middle of its flight, across, and how high. */
@@ -1586,6 +1588,7 @@ export function temple(
     if (t.engaged) cellaFront = colFront - sl * rows + D * 0.5
   } else {
     cellaFront = t.porchGap ? colFront - gap * rows : colFront - s * (rows - 1) - D * 0.9
+    cellaFront -= t.antae ?? 0
     colBack = back
   }
   F.b.fluted = t.fluted ?? true
@@ -1645,13 +1648,14 @@ export function temple(
       const [a, b] = [(e * cw) / 2, e * (iw / 2 + D * 0.42)]
       F.box(Math.min(a, b), Math.max(a, b), cb, cb + D * 0.7, P, P + H, shade)
     }
-  if (t.inner) {
+  /** Its side walls run on from its front to v = `end`, each closed by a pillar with a foot and a cap. */
+  const wings = (end: number) => {
     for (const e of [-1, 1]) {
       const [a, b] = [e * (cw / 2 - 0.75), (e * cw) / 2]
-      F.box(Math.min(a, b), Math.max(a, b), cellaFront, antae, P, P + H, shade)
+      F.box(Math.min(a, b), Math.max(a, b), cellaFront, end, P, P + H, shade)
       // The anta, a pillar at its end with a foot and a cap.
       const [m, half] = [e * (cw / 2 - 0.375), D * 0.46]
-      F.box(m - half, m + half, antae - half, antae + half, P, P + H, face)
+      F.box(m - half, m + half, end - half, end + half, P, P + H, face)
       for (const [z0, z1] of [
         [P, P + D * 0.4],
         [P + H - D * 0.35, P + H],
@@ -1659,13 +1663,17 @@ export function temple(
         F.box(
           m - half - 0.1,
           m + half + 0.1,
-          antae - half - 0.1,
-          antae + half + 0.1,
+          end - half - 0.1,
+          end + half + 0.1,
           z0,
           z1,
           face,
         )
     }
+  }
+  if (t.antae) wings(cellaFront + t.antae)
+  if (t.inner) {
+    wings(antae)
     if (!peri) {
       F.box(-iw / 2 - D / 2, iw / 2 + D / 2, cb, cb + 0.8, P, P + H, shade)
       for (const u of [us[0], us[nF - 1]])
