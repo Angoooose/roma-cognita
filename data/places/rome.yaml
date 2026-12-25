@@ -583,9 +583,10 @@
           supports: [guessed]
     - part: walls
       guessed: >-
-        One wide arch between two small ones, 48 m long in all, as in the later bridge.
-        The two probably looked alike, so it is faced in travertine too, with stones
-        sticking out of its piers that carried the timber frame of its arch.
+        One wide arch between two small ones, 48 m long in all, as in the later bridge;
+        Digital Augustan Rome gives the ancient one a single arch. The two probably
+        looked alike, so it is faced in travertine too, with stones sticking out of its
+        piers that carried the timber frame of its arch.
       sources:
         - source: platner-ashby
           locator: 'Pons Cestius, p. 400'
@@ -593,6 +594,13 @@
           quote: >-
             was 48 metres long and 8.20 wide, with one central arch, 23.65 metres in
             span
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Pons Cestius'
+          url: https://www.digitalaugustanrome.org/records/pons-cestius/
+          quote: >-
+            The ancient bridge was much shorter than the modern one … and rested on a
+            single arch
           supports: [guessed]
         - source: platner-ashby
           locator: 'Pons Cestius, p. 400'
