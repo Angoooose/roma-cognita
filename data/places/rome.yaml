@@ -5982,12 +5982,14 @@
     - part: base
       known: >-
         Its seats rose round a half-round floor and faced east to the stage. A temple of
-        Venus stood at the top of them. The seats were on concrete vaults over walls of tufa
-        and travertine, not on a hill, with travertine slabs under the outer edge.
+        Venus stood at the top of them. The seats were on concrete vaults over stone
+        walls.
       guessed: >-
-        How wide it was, drawn 157 m; studies give 150 to 165. How far the temple stood
-        out behind. How much was built in each year before 55 BCE and which end came first,
-        the cranes, the scaffold and the yard.
+        The stone of those walls, drawn as tufa and travertine: Middleton has travertine
+        and peperino. The travertine slabs under the outer edge, after a layer that was
+        probably part of the foundation. How wide it was, drawn 157 m; studies give 150
+        to 165. How far the temple stood out behind. How much was built in each year
+        before 55 BCE and which end came first, the cranes, the scaffold and the yard.
       sources:
         - source: digital-augustan-rome
           locator: 'Theatrum Pompeium / Pompeianum'
@@ -6030,13 +6032,13 @@
           quote: >-
             the raking vaults supporting the cunei of concrete, and the radiating walls on
             which the vaults rested were built of travertine and peperino
-          supports: [known]
+          supports: [known, guessed]
         - source: packer-2007
           locator: 'Abstract'
           quote: >-
             revealed a layer of travertine slabs at 10.38 masl, which was probably a section
             of the foundation
-          supports: [known]
+          supports: [guessed]
         - source: platner-ashby
           locator: 'Theatrum Pompei, p. 517'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -6048,8 +6050,9 @@
         The curved outer wall had rows of arches with half-columns of travertine on walls
         of tufa.
       guessed: >-
-        Three storeys of them; some count four. All those on the stage. The temple’s, 12
-        m tall from one broken shaft.
+        Three storeys of them; some count four. Platner and Ashby have the lowest arches
+        of peperino, with columns of red granite in front, which are not drawn. All
+        those on the stage. The temple’s, 12 m tall from one broken shaft.
       sources:
         - source: platner-ashby
           locator: 'Theatrum Pompei, p. 517'
@@ -6057,6 +6060,13 @@
           quote: >-
             consisted of three series of arcades, adorned with columns
           supports: [known]
+        - source: platner-ashby
+          locator: 'Theatrum Pompei, p. 517'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Theatrum_Pompei.html
+          quote: >-
+            traces of twenty-four arches of peperino have been found, in front of which
+            were columns of red granite
+          supports: [guessed]
         - source: grawehr-2022
           locator: 'p. 167'
           quote: >-
@@ -6116,7 +6126,8 @@
         - source: cassius-dio
           locator: '50.8.3'
           quote: >-
-            a statue of Victory fell from the back wall of the theatre
+            Much damage was also caused by storm; thus, a trophy which stood upon the
+            Aventine fell, a statue of Victory fell from the back wall of the theatre
           supports: [known]
   sources:
     - source: platner-ashby
@@ -6168,21 +6179,21 @@
     drawn as a model on his way home in 62. The work began some time between then and
     57. Its curve can still be seen in the streets east of the Campo de’ Fiori.
   reasoning: >-
-    Rome's first permanent theatre, built in stone by Pompey in his second
-    consulship and dedicated in 55 BCE. Its curve survives in the street plan
-    east of the Campo de' Fiori, but no surveyed outline is open, so the record
-    is a point.
-    The works began after the plans of the theatre at Mytilene that Pompey had
-    drawn on his way home in 62 (Plutarch, Pompey 42.4), and by 57, the year (a.u.c.
-    697) under which the Chronicon Paschale puts the laying of the foundations
-    (Platner & Ashby, p. 515); they ran to the dedication of 55 (Dio 39.38.1). No
-    readable text dates the start to 61 BCE, the year of Pompey's triumph, whose
-    spoils paid for them. The temple of Venus Victrix at the top of its
-    seats was dedicated with it (Pliny, NH 8.20), its inscription only set up in 52
-    (Gellius 10.1.7). What it was built of is known (Middleton 1892; Grawehr 2022; Packer,
-    Burge and Gagliardo 2007). No text says how far it had got in any year, so the states
-    drawn for 59 to 56 BCE are a guess. They begin in 59, the middle of the span above; if
-    the foundations were laid only in 57, the whole went up in two years.
+    Rome's first permanent theatre, built in stone by Pompey in his second consulship
+    and dedicated in 55 BCE. Its curve survives in the street plan east of the Campo de'
+    Fiori, but no surveyed outline is open, so the record is a point. The works began
+    after the plans of the theatre at Mytilene that Pompey had drawn on his way home in
+    62 (Plutarch, Pompey 42.4), and by 57, the year (a.u.c. 697) under which the
+    Chronicon Paschale puts the laying of the foundations (Platner & Ashby, p. 515);
+    they ran to the dedication of 55 (Dio 39.38.1). A study of the Curia's mortars gives
+    its first phase as 61–55 BCE (Marra et al.); 61 is the year of Pompey's triumph,
+    whose spoils paid for the works. The temple of Venus Victrix at the top of its seats
+    was dedicated with it (Pliny, NH 8.20), its inscription only set up in 52 (Gellius
+    10.1.7); Middleton has the theatre itself "not … completed till 52 B.C." What it was
+    built of is known (Middleton 1892; Grawehr 2022; Packer, Burge and Gagliardo 2007).
+    No text says how far it had got in any year, so the states drawn for 59 to 56 BCE
+    are a guess. They begin in 59, the middle of the span above; if the foundations were
+    laid only in 57, the whole went up in two years.
 
 - id: mausoleum-augusti
   kind: tomb
