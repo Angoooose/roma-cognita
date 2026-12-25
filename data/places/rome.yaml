@@ -9800,7 +9800,8 @@
           locator: 'Neptunus, Aedes'
           url: https://www.digitalaugustanrome.org/records/neptunus-aedes/
           quote: >-
-            podium, of which only the W flank is preserved
+            remains of a tufa … opus quadratum … podium, of which only the W flank is
+            preserved
           supports: [known]
     - part: columns
       guessed: >-
@@ -9835,7 +9836,13 @@
       quote: >-
         Tetrastyle temple dedicated to Neptune, located in the area of the *Circus
         Flaminius … and recently identified with the remains of a tufa
-      supports: [location, to]
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Neptunus, Aedes'
+      url: https://www.digitalaugustanrome.org/records/neptunus-aedes/
+      quote: >-
+        commemorated on a coin … issued in 42/40 B.C. by Cn. Domitius Ahenobarbus
+      supports: [to]
     - source: digital-augustan-rome
       locator: 'Neptunus, Aedes'
       url: 'https://www.digitalaugustanrome.org/records/neptunus-aedes/'
