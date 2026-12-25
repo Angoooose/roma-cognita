@@ -4171,7 +4171,8 @@
         The stairs of Cacus came up beside it, a gentle slope with a step every 2 m.
       guessed: >-
         How high it stood over the slope, its walls and where its sides ran. Its
-        southern edge has not been found. How far down the stairs went.
+        southern edge has not been found. When the stairs were made, and how far down they
+        went.
       to: 110 BCE
       sources:
         - source: digital-augustan-rome
@@ -4186,7 +4187,8 @@
           locator: 'Scalae Caci'
           url: https://www.digitalaugustanrome.org/records/scalae-caci/
           quote: >-
-            extent to which the
+            The extent to which the … continued beyond this point to descend the hill is
+            unknown
           supports: [guessed]
         - source: digital-augustan-rome
           locator: 'Magna Mater, Aedes'
@@ -4200,7 +4202,8 @@
         stairs of Cacus came up beside it, a gentle slope with a step every 2 m.
       guessed: >-
         The year the vaults were built, after the fire of 111 BCE. Their height and how
-        many shops. The southern edge, and how far down the stairs went.
+        many shops. The southern edge, when the stairs were made and how far down they
+        went.
       from: 109 BCE
       sources:
         - source: digital-augustan-rome
@@ -4215,7 +4218,8 @@
           locator: 'Scalae Caci'
           url: https://www.digitalaugustanrome.org/records/scalae-caci/
           quote: >-
-            extent to which the
+            The extent to which the … continued beyond this point to descend the hill is
+            unknown
           supports: [guessed]
         - source: digital-augustan-rome
           locator: 'Magna Mater, Aedes'
@@ -4240,15 +4244,16 @@
     - part: court
       known: >-
         A paved open space where plays were staged for the goddess, with a small basin
-        of tufa sunk in it.
+        of tufa in front of the temple.
       guessed: >-
-        The kind of paving, and where the basin was in front of the temple.
+        The kind of paving, just where the basin was, and when it went out of use.
       sources:
         - source: digital-augustan-rome
           locator: 'Magna Mater, Aedes'
           url: https://www.digitalaugustanrome.org/records/magna-mater-aedes/
           quote: >-
-            a broad staircase, which led down to a large, paved platform
+            a broad staircase, which led down to a large, paved platform where the …
+            dramatic performances and games in honor of Cybele, were held
           supports: [known]
         - source: cicero-har
           locator: '24'
@@ -4263,6 +4268,13 @@
           quote: >-
             a modest tufa basin (3 x 3.6 m, 1.7 m deep) located in front of the temple
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Magna Mater, Aedes'
+          url: https://www.digitalaugustanrome.org/records/magna-mater-aedes/
+          quote: >-
+            the use of this basin was discontinued in the late-Republican or
+            early-Augustan period
+          supports: [guessed]
   sources:
     - source: cicero-har
       locator: '24'
@@ -4277,13 +4289,20 @@
       quote: >-
         a broad staircase, which led down to a large, paved platform where the …
         dramatic performances and games in honor of Cybele, were held
-      supports: [from, location]
+      supports: [location]
+    - source: platner-ashby
+      locator: 'Aedes Matris Deum#3, p. 324'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Matris_Deum.html
+      quote: >-
+        It was dedicated on 11th April, 191 B.C. … on which occasion the ludi Megalenses
+        were instituted … and celebrated in front of the temple
+      supports: [from]
     - source: digital-augustan-rome
       locator: 'Magna Mater, Aedes'
       url: https://www.digitalaugustanrome.org/records/magna-mater-aedes/
       quote: >-
-        Augustus’ interventions may involve both the physical fabric of the temple and
-        the cult practices in honor of the Great Mother
+        Enclosing the precinct on the W was a portico; its … walls suggest an Augustan
+        date
       supports: [to]
   confidence: probable
   review: draft
