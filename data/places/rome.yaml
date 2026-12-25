@@ -11803,15 +11803,19 @@
           supports: [guessed]
     - part: columns
       known: >-
-        Six across the front in three rows, the inner ones in pairs, and a row down each side. Six still stand, 0.7 m thick, their shafts smooth. They were ten and a half times as high as thick.
+        Six across the front, three rows deep, and a row down each side. Six still
+        stand, 0.7 m thick, their shafts smooth. They were ten and a half times as high
+        as thick.
       guessed: >-
-        How many stood down each side. Some date the carving to Augustus.
+        How many stood down each side, and that the inner rows were in pairs. Some date
+        the carving to Augustus.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
           url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
           quote: >-
-            con triplice fila di colonne sulla fronte, un colonnato nei lati lunghi
+            Era esatilo, periptero, sine postico; con triplice fila di colonne sulla
+            fronte, un colonnato nei lati lunghi
           supports: [known]
         - source: platner-ashby
           locator: 'Ianus, aedes, p. 277'
@@ -11836,7 +11840,9 @@
           locator: 'p. 13'
           url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
           quote: >-
-            Ueber der Basis beginnt der glatte Schaft
+            Ueber der Basis beginnt der glatte Schaft … Ueber den folgenden fünf
+            Pfeilern liegt je eine Säulen basis mit Schaftanfang … analog der Ante
+            geformt
           supports: [known]
     - part: capitals
       known: >-
