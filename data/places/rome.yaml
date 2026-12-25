@@ -7172,8 +7172,8 @@
           supports: [guessed]
     - part: sculpture
       known: >-
-        Livy saw three statues at the tomb, said to be Publius and Lucius Scipio and the
-        poet Ennius.
+        Livy says three statues stood at the tomb, said to be Publius and Lucius Scipio
+        and the poet Ennius.
       guessed: >-
         Their places between the half-columns, their pose and their stone.
       sources:
@@ -7181,7 +7181,8 @@
           locator: '38.56.4'
           url: https://www.thelatinlibrary.com/livy/liv.38.shtml
           quote: >-
-            in Scipionum monumento tres statuae sunt
+            in Scipionum monumento tres statuae sunt, quarum duae P. Et L. Scipionum
+            dicuntur esse, tertia poetae Q. Ennii
           supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Sepulcrum Scipionum, pp. 484–486' }
