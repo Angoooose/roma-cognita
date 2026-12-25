@@ -3274,8 +3274,10 @@
 
 - id: hansman-1967
   kind: modern
-  citation: J. Hansman, "Charax and the Karkheh" (1967; venue and pages to confirm)
-  url: https://archive.org/stream/HansmanCharaxAndTheKarkheh/Hansman-Charax%20and%20the%20Karkheh_djvu.txt
+  citation: J. Hansman, "Charax and the Karkheh", Iranica Antiqua 7 (1967), pp. 21–58
+  note: >-
+    Read on the scan at archive.org/details/HansmanCharaxAndTheKarkheh, which has no
+    text to look a quote up in.
 
 - id: heyvaert-baeteman-2007
   kind: modern

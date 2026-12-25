@@ -6195,7 +6195,7 @@
       sources:
         - source: cordingley-richmond-1927
           locator: 'p. 34'
-          url: https://archive.org/details/papers-of-the-british-school-at-rome_1927_10
+          url: https://archive.org/download/papers-of-the-british-school-at-rome_1927_10/papers-of-the-british-school-at-rome_1927_10_djvu.txt
           quote: >-
             So we can imagine the building being constructed, rising layer by layer
             evenly over its whole area, and the ramming of earth into the
@@ -6204,16 +6204,15 @@
           supports: [known]
         - source: cordingley-richmond-1927
           locator: 'p. 34'
-          url: https://archive.org/details/papers-of-the-british-school-at-rome_1927_10
+          url: https://archive.org/download/papers-of-the-british-school-at-rome_1927_10/papers-of-the-british-school-at-rome_1927_10_djvu.txt
           quote: >-
             As the stones were laid, course by course, the concrete followed
           supports: [known]
         - source: cordingley-richmond-1927
           locator: 'p. 28'
-          url: https://archive.org/details/papers-of-the-british-school-at-rome_1927_10
+          url: https://archive.org/download/papers-of-the-british-school-at-rome_1927_10/papers-of-the-british-school-at-rome_1927_10_djvu.txt
           quote: >-
-            nor are the walls provided with off-sets, corbels or putlog holes to carry
-            centring
+            nor are the walls provided with off-sets, corbels or putlog
           supports: [known]
         - source: ozdengiz-mausoleum
           locator: 'p. 35'
@@ -9975,6 +9974,7 @@
           supports: [known, guessed]
         - source: babelon-1885
           locator: 'vol. 1, p. 455'
+          url: https://archive.org/download/descriptionhisto01babe/descriptionhisto01babe_djvu.txt
           quote: >-
             soutenu par des arcades et des colonnes
           supports: [known]
