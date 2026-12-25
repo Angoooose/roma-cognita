@@ -18327,7 +18327,7 @@
         Planned by Julius Caesar in 54 B.C. … the Saepta was continued by M. Aemilius
         Lepidus … after Caesar’s death and dedicated as the … in 26 B.C. by M.
         Agrippa
-      supports: [from, to]
+      supports: [from, to, condition]
     - source: cassius-dio
       locator: '53.23.1–2'
       quote: >-
@@ -18340,7 +18340,7 @@
       quote: >-
         As a result Lepidus was shorn of all authority and could not even live in
         Italy without a guard
-      supports: [from]
+      supports: []
     - source: cicero-att
       locator: '4.16.8'
       url: https://www.thelatinlibrary.com/cicero/att4.shtml
