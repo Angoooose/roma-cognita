@@ -5384,8 +5384,8 @@
   form:
     - part: base
       known: >-
-        A huge wall of squared blocks from the ground above the Forum almost to the
-        level of the hill, with six narrow windows. It has 25 courses, grey stone
+        A huge wall of squared blocks, rising almost to the level of the saddle between
+        the hill’s two tops, with six narrow windows. It has 25 courses, grey stone
         outside and red tufa inside, and concrete packed in behind it.
       guessed: >-
         The ground level at its north end. How far the work had got in each year, and
@@ -5408,7 +5408,9 @@
           locator: 'p. 29'
           url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
-            Der Verband ist normal, 25 Schichten
+            der Bodenschwelle des Sattels … beinahe bis zu dessen Höhe … Der Verband ist
+            normal, 25 Schichten … Als Material dient außen Sperone, roter Tuff hinter
+            dem Südwestbau und in den inneren Reihen
           supports: [known]
         - source: delbrueck-1907
           locator: 'p. 30'
@@ -5434,7 +5436,8 @@
           locator: 'Tabularium, p. 507'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            Its front was an arcade of the Doric order, with engaged columns of peperino
+            Its front was an arcade of the Doric order, with engaged columns of
+            peperino. There were eleven arches
           supports: [known]
         - source: platner-ashby
           locator: 'Tabularium, p. 507'
@@ -5463,12 +5466,18 @@
             bases and capitals of the half-columns and the imposts of the arches of
             travertine
           supports: [known]
+        - source: platner-ashby
+          locator: 'Tabularium, p. 507'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Its front was an arcade of the Doric order
+          supports: [known]
     - part: walls
       known: >-
         A gallery of eleven arches, 7.5 m high, open to the Forum. Five of its bays
-        opened at the back into square rooms. A stair of 66 steps ran up from a door
-        at the bottom, under the ninth arch from the north. Behind were more rooms and
-        four sealed chambers, set in a mass of concrete.
+        opened at the back into square rooms. A stair of 66 steps ran up from the foot
+        of the wall below, under the ninth arch from the north. Behind were more rooms
+        and four sealed chambers, set in a mass of concrete.
       guessed: >-
         All of the storey on top: a second arcade, with rooms round an open court
         behind it.
@@ -5477,7 +5486,8 @@
           locator: 'Tabularium, p. 507'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            There were eleven arches, 7.50 metres in height and 3.54-3.60 in width
+            There were eleven arches, 7.50 metres in height and 3.54-3.60 in width, all
+            but one of which have been walled up
           supports: [known]
         - source: platner-ashby
           locator: 'Tabularium, p. 507'
@@ -5503,8 +5513,9 @@
           locator: 'p. 44'
           url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
-            sie enthalten außer der besprochenen Haupttreppe noch Hohlräume, die
-            ursprünglich geschlossen waren
+            Gewaltige Unterbauten aus Mörtelwerk … sie enthalten außer der besprochenen
+            Haupttreppe noch Hohlräume, die ursprünglich geschlossen waren … finden sich
+            zwei Räume … liegen zwei weitere Räume
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Tabularium'
