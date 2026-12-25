@@ -15985,7 +15985,7 @@
           locator: 'Tiberis: Grand Embankment'
           url: https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/
           quote: >-
-            the artificial harbor of the
+            the artificial harbor of the *Portus Tiberinus just N of that bridge
           supports: [known]
         - source: platner-ashby
           locator: 'Portunium, p. 430'
@@ -16023,7 +16023,7 @@
           locator: 'p. 254'
           url: https://www.ancientportsantiques.com/wp-content/uploads/Documents/ETUDESarchivees/Navires/Documents/Pomey2012-ShipHulls.pdf
           quote: >-
-            situated in the fore part of the hull to support the
+            situated in the fore part of the hull to support the towing-post
           supports: [guessed]
         - source: ostia-antica-tiber
           url: https://www.ostia-antica.org/introduction/rome-transport-tiber.htm
@@ -16042,7 +16042,8 @@
       locator: 'Tiberis: Grand Embankment'
       url: 'https://www.digitalaugustanrome.org/records/tiberis-grand-embankment/'
       quote: >-
-        the artificial harbor of the *Portus Tiberinus just N of that bridge
+        the artificial harbor of the *Portus Tiberinus just N of that bridge … these
+        works must still have determined the Augustan appearance of Rome
       supports: [location, to]
   confidence: uncertain
   review: draft
