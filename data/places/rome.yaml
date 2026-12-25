@@ -18119,7 +18119,7 @@
           supports: [guessed]
     - part: columns
       known: >-
-        Columns in front, and more on the right and left of the porch.
+        What other temples have in front, this one had moved to its sides.
       guessed: >-
         Four across the front, after the plan. Their height.
       sources:
@@ -18127,13 +18127,8 @@
           locator: '4.8.4'
           url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=4:chapter=8:section=4
           quote: >-
-            the temple of Castor in the district of the Circus Flaminius
-          supports: [known]
-        - source: vitruvius
-          locator: '4.8.4'
-          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=4:chapter=8:section=4
-          quote: >-
-            with columns added on the right and left at the flanks of the pronaos
+            Temples of this kind, like that of Castor in the Circus … all that we
+            regularly find in the fronts of others is in these transferred to the sides
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Castor et Pollux, Aedes (Circus Flaminius)'
@@ -18163,8 +18158,9 @@
       locator: 'Castor et Pollux, Aedes (Circus Flaminius)'
       url: https://www.digitalaugustanrome.org/records/castor-et-pollux-aedes-circus-flaminius/
       quote: >-
-        Since the name of this temple is present in the … written before the Caesarian change of the calendar in 46 B.C. … Q. Caecilius
-        Metellus Pius who triumphed in Spain in 71 B.C.
+        Since the name of this temple is present in the … written before the Caesarian
+        change of the calendar in 46 B.C. … Q. Caecilius Metellus Pius who triumphed in
+        Spain in 71 B.C. and built the temple using war booty
       supports: [from]
     - source: digital-augustan-rome
       locator: 'Castor et Pollux, Aedes (Circus Flaminius)'
