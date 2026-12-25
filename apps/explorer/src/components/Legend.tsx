@@ -66,8 +66,9 @@ export function Legend() {
       aria-label="Legend"
       className={cn(
         'pointer-events-auto absolute top-0 left-full ml-3 flex w-max animate-in rounded-lg rule-double bg-card/95 text-card-foreground shadow-plate backdrop-blur-sm duration-150 fade-in-0 slide-in-from-left-1 select-none',
-        // The model's key has pictures, and takes the block's whole height.
-        modelShown ? 'bottom-0 px-4 py-3' : 'py-2.5 pr-3.5 pl-2',
+        // The model's key has pictures: it takes the block's whole height, or more if its
+        // text needs it.
+        modelShown ? 'min-h-full px-4 py-3' : 'py-2.5 pr-3.5 pl-2',
       )}
     >
       <LegendKey
