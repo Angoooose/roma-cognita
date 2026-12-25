@@ -6506,6 +6506,12 @@
           quote: >-
             Tuff was employed for the podium’s outer face and the cella walls.
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Apollo Medicus Sosianus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/apollo-medicus-sosianus-aedes/
+          quote: >-
+            built on top of a high … opus quadratum … tufa masonry podium
+          supports: [known]
         - source: soprintendenza-apollo
           locator: p. 1
           quote: >-
@@ -6541,8 +6547,9 @@
           supports: [guessed]
     - part: columns
       known: >-
-        Six of marble across a deep porch, and half-columns of travertine along the walls,
-        plastered to match. They were about 1.5 m thick.
+        Six of marble across a deep porch, and half-columns of travertine along the
+        walls, plastered to match. They were about 1.5 m thick, as those of Apollo on
+        the Palatine were.
       guessed: >-
         Their height, how many stood along the sides, and how many were up in each year.
       from: 34 BCE
@@ -6571,6 +6578,12 @@
           quote: >-
             the two temples show identical lower column diameters and capital heights
           supports: [known]
+        - source: zink-2012
+          locator: '(the Palatine temple)'
+          url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
+          quote: >-
+            a lower columnar diameter of 152 ± 2 cm
+          supports: [known]
     - part: capitals
       known: >-
         Corinthian, their leaves cut in marble in the porch and in travertine along the
@@ -6585,6 +6598,11 @@
             Travertine was only used in structurally important positions and to produce the
             Corinthian order engaged to the cella wall. Fluting and the acanthus leaves were
             carved in full detail in travertine.
+          supports: [known]
+        - source: grawehr-2022
+          locator: 'p. 168'
+          quote: >-
+            marble was used only in the pronaos for bases, shafts and capitals
           supports: [known]
     - part: walls
       known: >-
@@ -6642,6 +6660,11 @@
       quote: >-
         Augustus may have been responsible for the completion of the project, presumably after
         his triumphs in 29 B.C.
+      supports: [condition, to]
+    - source: grawehr-2022
+      locator: 'p. 168'
+      quote: >-
+        For the Temple of Apollo Sosianus (34 B.C. – c. 25 B.C.)
       supports: [condition, to]
     - source: platner-ashby
       locator: 'Apollo, aedes, p. 16'
