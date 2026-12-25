@@ -11703,6 +11703,13 @@
           locator: "Honos et Virtus, Aedes ('ad portam Capenam')"
           url: https://www.digitalaugustanrome.org/records/honos-et-virtus-aedes-ad-portam-capenam/
           quote: >-
+            the traditional, as well as the most recent, siting just outside the Porta
+            Capena at the foot of the *Caelian
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: "Honos et Virtus, Aedes ('ad portam Capenam')"
+          url: https://www.digitalaugustanrome.org/records/honos-et-virtus-aedes-ad-portam-capenam/
+          quote: >-
             without archaeological remains
           supports: [guessed]
     - part: walls
