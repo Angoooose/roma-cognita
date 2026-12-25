@@ -17890,7 +17890,8 @@
   form:
     - part: base
       known: >-
-        A platform 2.6 to 3 m high under a travertine floor.
+        A platform 2.6 to 3 m high under a travertine floor. On the side of the court, a
+        wall of carefully cut tufa blocks carried the columns.
       guessed: >-
         Its size, about 91 by 61 m on a map of the city carved over 200 years later. How
         it stood over the ground outside, drawn about 2 m on the side of the Circus.
@@ -17900,6 +17901,19 @@
           quote: >-
             lässt sich ein ca. 2,60–3,00 m hohes Podium unter dem Laufniveau der Hallen
             rekonstruieren
+          supports: [known]
+        - source: albers-2015
+          locator: 'p. 47'
+          quote: >-
+            Peperinosäulen, Tuffmauern, Marmorbasen sowie Resten eines
+            Travertinpflasters auf ungefähr 11,00 m Länge im Süden der Portikus
+          supports: [known]
+        - source: albers-2015
+          locator: 'p. 47'
+          quote: >-
+            von der Innenseite der Portikus … eine 5,80 m lange Mauer aus sorgfältig …
+            Tuffblöcken … jeweils unter den Säulen springen die dort platzierten Blöcke
+            leicht gegenüber der restlichen Mauer vor
           supports: [known]
         - source: albers-2015
           locator: 'p. 45'
@@ -17927,16 +17941,16 @@
       guessed: >-
         Drawn plain.
     - part: walls
-      known: >-
-        A back wall of carefully cut tufa blocks.
       guessed: >-
-        Its height, its plaster and the way in.
+        A back wall all round, after the later map. Its stone, its height, its plaster
+        and the way in.
       sources:
-        - source: albers-2015
-          locator: 'p. 47'
+        - source: digital-augustan-rome
+          locator: 'Porticus Phillippi'
+          url: https://www.digitalaugustanrome.org/records/porticus-phillippi/
           quote: >-
-            eine 5,80 m lange Mauer aus sorgfältig … Tuffblöcken
-          supports: [known]
+            may have consisted of a wall with only one row of columns
+          supports: [guessed]
     - part: roof
       guessed: >-
         A single slope of tiles.
@@ -17948,7 +17962,14 @@
       locator: 'Hercules Musarum, aedes, p. 255'
       url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
       quote: >-
-        Marcius Philippus restored this temple and built a porticus
+        In 29 B.c. L. Marcius Philippus restored this temple and built a porticus
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Porticus Phillippi'
+      url: https://www.digitalaugustanrome.org/records/porticus-phillippi/
+      quote: >-
+        L. Marcius Philippus, who triumphed in 34 or 33 B.C., restored the Temple of
+        Hercules Musarum and built the portico around it
       supports: [from]
     - source: albers-2015
       locator: 'p. 43'
@@ -17960,7 +17981,8 @@
       locator: 'Porticus Phillippi'
       url: https://www.digitalaugustanrome.org/records/porticus-phillippi/
       quote: >-
-        Inside the portico a S-facing podium
+        located along the NE side of the *Circus Flaminius between the *Porticus
+        Octaviae and the *Petronia Amnis
       supports: [location]
     - source: digital-augustan-rome
       locator: 'Porticus Phillippi'
