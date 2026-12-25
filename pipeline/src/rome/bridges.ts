@@ -321,12 +321,12 @@ const LANDING = { from: 12, to: 180 }
  * a street cannot be joined, a building standing over it.
  */
 export function landings(
-  bridges: { end: Pt }[],
+  bridges: { id: string; end: Pt }[],
   roads: Pt[][],
   shut: (p: Pt) => boolean,
   covered: (p: Pt) => boolean,
   route: (a: Pt, b: Pt) => Pt[],
-): Pt[][] {
+): { id: string; pts: Pt[] }[] {
   // A street over the river is no way on from this bank.
   const across = (a: Pt, b: Pt) => {
     const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 4)
@@ -334,7 +334,7 @@ export function landings(
       shut([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]),
     )
   }
-  return bridges.flatMap(({ end }) => {
+  return bridges.flatMap(({ id, end }) => {
     if (shut(end)) return []
     let best: { p: Pt; d: number } | undefined
     for (const l of roads)
@@ -353,7 +353,9 @@ export function landings(
           best = { p, d }
         }
       }
-    return best && best.d > LANDING.from && best.d < LANDING.to ? [route(end, best.p)] : []
+    return best && best.d > LANDING.from && best.d < LANDING.to
+      ? [{ id, pts: route(end, best.p) }]
+      : []
   })
 }
 

@@ -42,7 +42,7 @@ import {
   storeys,
 } from './city.ts'
 import { excavatedHouses, OUTSIDE, profileAt } from './areas.ts'
-import { cragRings, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
+import { cragRings, noise, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
 import { layFurniture } from './furniture.ts'
 import { layShrines, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
@@ -350,9 +350,11 @@ const TERRACE = { inside: 6, level: 12, step: 1.5 }
 /**
  * A hill raised behind a front cut into it (a design's `bank`), metres: how far behind
  * the front it starts to climb, how far its top runs on level, and how near a street
- * its foot comes and how far from it the hill is whole.
+ * its foot comes and how far from it the hill is whole; how far round the front it is
+ * left as the rock needs it, and beyond that how much of its height it varies by, and
+ * how far its slopes are worn into each other.
  */
-const BANK = { foot: 2.5, top: 40, road: 6, clear: 16 }
+const BANK = { foot: 2.5, top: 40, road: 6, clear: 16, brow: 12, uneven: 0.3, round: 14 }
 
 /**
  * A circus's sunk arena (a design's `arena`), metres: how far its floor runs level beyond
@@ -606,7 +608,7 @@ const OLD_SHRINES: { at: [number, number]; form: number }[] = [
   { at: [12.4877, 41.89936], form: SHRINE.chapel },
 ]
 /** The atlas's window, astronomical: 133 to 27 BCE. */
-const WINDOW = [-132, -26]
+export const WINDOW = [-132, -26]
 /**
  * The suburb beyond the wall: houses along the roads out of the gates, as far as
  * `reach` metres from the wall and within `road` of the road, and a few against the
@@ -2068,6 +2070,8 @@ export function bakeModel(m: ModelInput) {
         .map((q, i) => [l.pts[i], q] as [Pt, Pt])
         .filter(([a, b]) => segDist(centre, a, b) < reach),
     )
+    const raised = new Float32Array(ground.length)
+    const spots: { k: number; off: number; road: number }[] = []
     for (let y = y0; y <= y1; y += g.texel)
       for (let x = x0; x <= x1; x += g.texel) {
         const k = idx(x, y)
@@ -2077,20 +2081,31 @@ export function bakeModel(m: ModelInput) {
           g.y1 - (Math.floor(k / g.width) + 0.5) * g.texel,
         ]
         const [dx, dy] = [p[0] - centre[0], p[1] - centre[1]]
+        const road = Math.min(Infinity, ...near.map(([a, b]) => segDist(p, a, b)))
+        spots.push({ k, off: Math.hypot(dx, dy) - Math.hypot(...size) / 2, road })
         const u = Math.abs(dx * axis[1] - dy * axis[0]) - size[0] / 2
         const v = size[1] / 2 - (dx * axis[0] + dy * axis[1])
         if (v < BANK.foot || v > bank.back || u > bank.side) continue
         // The hill ends at a street: none of it on the far side.
         if (near.some(([a, b]) => crosses(centre, p, a, b))) continue
-        const road = Math.min(Infinity, ...near.map(([a, b]) => segDist(p, a, b)))
         const share =
           smoothstep(BANK.foot, bank.run, v) *
           (1 - smoothstep(bank.run + BANK.top, bank.back, v)) *
           (1 - smoothstep(0, bank.side, u)) *
           smoothstep(BANK.road, BANK.road + BANK.clear, road)
         const top = mo.base + bank.h
-        if (top > ground[k]) ground[k] += (top - ground[k]) * share
+        // Its top is uneven, as earth lies, but for the brow over the front.
+        const rough = smoothstep(BANK.brow, BANK.brow * 3, Math.hypot(dx, dy))
+        const lie = 1 - rough * BANK.uneven * noise(p[0] / 45, p[1] / 45, 71)
+        if (top > ground[k]) raised[k] = (top - ground[k]) * share * lie
       }
+    // Away from the front its slopes are worn round, where two would meet in a crease.
+    const worn = blur(raised, g.width, g.height, BANK.round / g.texel)
+    for (const { k, off, road } of spots) {
+      const t = smoothstep(BANK.brow, BANK.brow * 3, off)
+      const clear = smoothstep(BANK.road, BANK.road + BANK.clear, road)
+      ground[k] += raised[k] + (worn[k] * clear - raised[k]) * t
+    }
   }
   // The rock they were cut into (a design's `crag`): each patch shaped on the ground as it
   // is now, and the ground let down under it.

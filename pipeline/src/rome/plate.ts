@@ -18,8 +18,8 @@
  * plate-0: R the model's shadow on the board (model.ts), G signed distance to the
  * Forum's square (negative inside), B distance to the nearest
  * street or road, A what it is: 255 a street, 223 a generated main street, 191 a
- * street of less certain line, 127 a road, 63 a road of less certain line, 31 a road
- * of earth.
+ * street of less certain line, 159 a road, 143 a road of less certain line, under 128 a
+ * way of earth and how far off the nearest paving is (`EARTH`).
  * plate-1: R signed distance to the circuit or, outside it, to an open square of trodden
  * earth (the Circus Flaminius), whichever is nearer, G signed distance to the river,
  * B the distance to the hull of the circuit and everything on the plan, out to
@@ -68,6 +68,7 @@ import {
   marketGround,
   RIVER_LOW_M,
   writeGround,
+  WINDOW,
 } from './model.ts'
 import { CACHE_DIR } from '../load.ts'
 
@@ -202,8 +203,25 @@ const CAMPUS_AT: [number, number] = [12.4755, 41.9005]
 const MAIN_STREET = 223
 /** Half a paved street's width, metres: a way of earth stops as far again from it, so that it gives way at its edge. */
 const STREET_HALF_M = 3.5
-/** The street field's code for a road of trodden earth. */
-const EARTH_ROAD = 31
+/** A road's code, its line known; and a street's or a road's taken off it where the line is a guess. */
+const ROAD = 159
+const STREET = 255
+const GUESSED_ROAD = 16
+const GUESSED_STREET = 64
+/**
+ * The street field's codes for a way of trodden earth, under 128 (rome/shading.ts reads
+ * them): in 32 steps up to 8 m how far off the nearest paving is, the last for farther;
+ * 32 more where that paving is a road's, which is wider; and 64 more for a way to a
+ * bridge built within the years shown, which is not there before it. The two fields meet
+ * wherever a way joins a street, and a texel is too coarse to draw their edge by.
+ */
+const EARTH = { steps: 32, reach: 8, road: 32, later: 64 }
+const earthCode = (toPaving: number, road: boolean, later: boolean) =>
+  Math.round(Math.min(1, toPaving / EARTH.reach) * (EARTH.steps - 1)) +
+  (road ? EARTH.road : 0) +
+  (later ? EARTH.later : 0)
+/** Half a road's width as it is drawn, or a way's of earth, metres (rome/shading.ts). */
+const ROAD_HALF_M = 5
 /**
  * How far out an open square's worn ground is drawn, metres: the shading fades it over
  * its last 24 (shading.ts `walled`), so it is whole to near the square's edge.
@@ -444,7 +462,6 @@ export async function bakePlate(
       .filter((o) => o.kind !== 'city-wall')
       .flatMap((o) => o.polys.map((poly) => poly[0])),
     ...designed.map((d) => d.ring),
-    ...designed.flatMap((d) => d.crag ?? []),
   ]
   // The roads out of the city are routed over kilometres, so what they keep off is
   // looked up in bands rather than tested against every ring's every edge.
@@ -568,21 +585,31 @@ export async function bakePlate(
       atWall(x, y) ||
       onBank(x, y),
   }
-  const landed = landings(
-    [...bridgeEnds, ...ways.ends.map((end) => ({ end }))],
+  const firstYear = (id: string) => places.get(id)?.from.year ?? -Infinity
+  const ends = landings(
+    [...bridgeEnds, ...ways.ends.map((end) => ({ end, id: 'a dock' }))],
     streets.map((l) => l.pts),
     (p) => inRiver(...p) || (isleShore >= 0 && inRing(p, riverRings[isleShore])),
     ([x, y]) => landingGround.keepOff(x, y),
     (a, b) => overGround(a, b, landingGround),
-  ).map((l) => trimEnd(l, 2 * STREET_HALF_M))
-  for (const l of landed)
+  ).map(({ id, pts }) => ({ id, pts: trimEnd(pts, 2 * STREET_HALF_M) }))
+  // The ways to a bridge built within the years shown are worn from its first year on.
+  const laterWays = ends.filter(({ id }) => firstYear(id) > WINDOW[0])
+  const laterFrom = [...new Set(laterWays.map(({ id }) => firstYear(id)))]
+  if (laterFrom.length > 1)
+    throw new Error('plate: ways to bridges of two years; the shading takes one')
+  const later = new Set(laterWays.map(({ pts }) => pts))
+  const landed = ends.map(({ pts }) => pts)
+  for (const { id, pts: l } of ends)
     console.log(
-      `  a way from a bridge or a dock to the nearest street, ${l
+      `  a way from ${id} to the nearest street, ${l
         .slice(1)
         .reduce((m, q, i) => m + Math.hypot(q[0] - l[i][0], q[1] - l[i][1]), 0)
         .toFixed(0)} m`,
     )
-  landed.push(...ways.lines)
+  // The docks' own, but where a road or a street already runs: goods went by it.
+  const pavedLines = streets.filter((l) => !l.earth).map((l) => l.pts)
+  landed.push(...ways.lines.flatMap((l) => clearOfRoads(l, pavedLines)))
   // The road along the outer brink of the agger's ditch, and a way out of each gate
   // that no recorded road leaves by.
   const outside = (p: Pt) => !inRing(p, circuitRing)
@@ -646,6 +673,7 @@ export async function bakePlate(
       // The agger's ditch, turf down its sides.
       ...aggerDitches(course).map((d) => ({ ...d, wobble: 0, across: true })),
     ],
+    rock: designed.flatMap((d) => d.crag ?? []),
     foot: footOf(circuit),
     island: isleShore >= 0 ? riverRings[isleShore] : undefined,
     worn: [CAMPUS_WORN.map(([lon, lat]) => projection.forward(lon, lat))],
@@ -682,26 +710,55 @@ export async function bakePlate(
   // The paved ways: the recorded streets and roads, and the generated main streets,
   // which were paved in basalt as the city's streets were from 174 BCE (Livy 41.27);
   // the lanes between are trodden earth.
-  const streetSegs = [
-    ...streets.flatMap((l) =>
-      l.pts.slice(1).map((q, i) => ({
-        seg: [l.pts[i], q] as [Pt, Pt],
-        code: l.earth ? EARTH_ROAD : (l.road ? 127 : 255) - (l.known ? 0 : 64),
+  const fieldOf = (lines: { pts: Pt[]; code: number }[]) => {
+    const segs = lines.flatMap(({ pts, code }) =>
+      pts.slice(1).map((q, i) => ({ seg: [pts[i], q] as [Pt, Pt], code })),
+    )
+    return unsignedField(
+      grid,
+      segs.map((x) => x.seg),
+      STREET_CLAMP_M,
+      segs.map((x) => x.code),
+    )
+  }
+  const pavedField = fieldOf([
+    ...streets
+      .filter((l) => !l.earth)
+      .map((l) => ({
+        pts: l.pts,
+        code: l.road
+          ? ROAD - (l.known ? 0 : GUESSED_ROAD)
+          : STREET - (l.known ? 0 : GUESSED_STREET),
       })),
-    ),
-    ...landed.flatMap((l) =>
-      l.slice(1).map((q, i) => ({ seg: [l[i], q] as [Pt, Pt], code: EARTH_ROAD })),
-    ),
-    ...model.mains.flatMap((l) =>
-      l.slice(1).map((q, i) => ({ seg: [l[i], q] as [Pt, Pt], code: MAIN_STREET })),
-    ),
-  ]
-  const streetField = unsignedField(
-    grid,
-    streetSegs.map((x) => x.seg),
-    STREET_CLAMP_M,
-    streetSegs.map((x) => x.code),
-  )
+    ...model.mains.map((pts) => ({ pts, code: MAIN_STREET })),
+  ])
+  const earthField = fieldOf([
+    ...streets.filter((l) => l.earth).map((l) => ({ pts: l.pts, code: 0 })),
+    ...landed.map((pts) => ({ pts, code: later.has(pts) ? 1 : 0 })),
+  ])
+
+  // Where the evidence for a road of earth gives out in the open, it is lost in the
+  // grass by degrees: a square end would say it stopped there.
+  const others = (own: Pt[]) =>
+    [...streets.map((l) => l.pts), ...landed].filter((l) => l !== own)
+  for (const { pts } of streets.filter((l) => l.earth))
+    for (const end of [pts[0], pts[pts.length - 1]]) {
+      const joined = others(pts).some((l) =>
+        l.slice(1).some((q, i) => segDist(end, l[i], q) < 2 * ROAD_HALF_M),
+      )
+      if (joined || inRing(end, circuitRing)) continue
+      const n = Math.ceil(LOST_M / TEXEL_M)
+      const [c, r] = [(end[0] - x0) / TEXEL_M, (y1 - end[1]) / TEXEL_M].map(Math.floor)
+      for (let j = Math.max(0, r - n); j <= Math.min(height - 1, r + n); j++)
+        for (let i = Math.max(0, c - n); i <= Math.min(width - 1, c + n); i++) {
+          const away = Math.hypot(i - c, j - r) * TEXEL_M
+          const k = j * width + i
+          earthField.d[k] = Math.min(
+            STREET_CLAMP_M,
+            earthField.d[k] + Math.max(0, 1 - away / LOST_M) * 2 * ROAD_HALF_M,
+          )
+        }
+    }
 
   const img0 = new Uint8Array(width * height * 4)
   const img1 = new Uint8Array(width * height * 4)
@@ -710,6 +767,9 @@ export async function bakePlate(
     Math.round(128 + Math.max(-1, Math.min(1, d / clamp)) * 127)
   // No street is painted under a building: where a recorded street's line or a main
   // street's runs across a monument's footprint, it stops at its edge (DESIGN.md §7.7).
+  const offStreet = (i: number) => {
+    pavedField.d[i] = earthField.d[i] = STREET_CLAMP_M
+  }
   for (const ring of model.covered) {
     const xs = ring.map((q) => q[0])
     const ys = ring.map((q) => q[1])
@@ -720,7 +780,7 @@ export async function bakePlate(
     for (let r = r0; r <= r1; r++)
       for (let c = c0; c <= c1; c++) {
         const p: Pt = [x0 + (c + 0.5) * TEXEL_M, y1 - (r + 0.5) * TEXEL_M]
-        if (inRing(p, ring)) streetField.d[r * width + c] = STREET_CLAMP_M
+        if (inRing(p, ring)) offStreet(r * width + c)
       }
   }
   // The Forum's square is paved across (model.ts), so the streets that cross it run
@@ -728,13 +788,18 @@ export async function bakePlate(
   const square = model.square
     ? signedField(grid, [model.square.ring], SQUARE_CLAMP_M)
     : new Float32Array(width * height).fill(SQUARE_CLAMP_M)
-  for (let i = 0; i < width * height; i++)
-    if (square[i] < 0) streetField.d[i] = STREET_CLAMP_M
+  for (let i = 0; i < width * height; i++) if (square[i] < 0) offStreet(i)
   for (let i = 0; i < width * height; i++) {
     img0[i * 4] = Math.round(shadowAt(i) * 255)
     img0[i * 4 + 1] = signed(square[i], SQUARE_CLAMP_M)
-    img0[i * 4 + 2] = unsigned(streetField.d[i], STREET_CLAMP_M)
-    img0[i * 4 + 3] = streetField.flag[i]
+    const [toPaving, toEarth] = [pavedField.d[i], earthField.d[i]]
+    const paving = pavedField.flag[i]
+    // Earth where it is the nearer, or shows beside the paving's edge.
+    const earth = toEarth < toPaving || toEarth < ROAD_HALF_M || !paving
+    img0[i * 4 + 2] = unsigned(Math.min(toPaving, toEarth), STREET_CLAMP_M)
+    img0[i * 4 + 3] = earth
+      ? earthCode(toPaving, paving > 0 && paving <= ROAD, earthField.flag[i] > 0)
+      : paving
     img1[i * 4] = signed(Math.min(city[i], trodden[i] - SQUARE_WORN_M), CITY_CLAMP_M)
     img1[i * 4 + 1] = signed(water[i], RIVER_CLAMP_M)
     img1[i * 4 + 2] = signed(reachField[i], REACH_CLAMP_M)
@@ -863,6 +928,7 @@ export async function bakePlate(
     width,
     height,
     streetClamp: STREET_CLAMP_M,
+    laterWaysFrom: laterFrom[0],
     square: model.square && {
       clamp: SQUARE_CLAMP_M,
       axis: model.square.axis.map((v) => Math.round(v * 1e4) / 1e4),
@@ -936,6 +1002,32 @@ function unsignedField(
       }
   })
   return { d, flag }
+}
+
+/** Over how far a road of earth is lost in the grass where its evidence ends, metres. */
+const LOST_M = 60
+
+/** The least of a way worth drawing between one road and the next, metres. */
+const WAY_LEAST_M = 15
+/** `line` in the parts of it that no road runs along, each up to the road's edge. */
+function clearOfRoads(line: Pt[], roads: Pt[][]): Pt[][] {
+  const near = (p: Pt) =>
+    roads.some((l) =>
+      l.slice(1).some((q, i) => segDist(p, l[i], q) < ROAD_HALF_M + STREET_HALF_M),
+    )
+  const parts: Pt[][] = [[]]
+  line.forEach((a, i) => {
+    const b = line[i + 1] ?? a
+    const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2))
+    for (let k = 0; k < n; k++) {
+      const p: Pt = [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]
+      if (near(p)) parts.push([])
+      else parts[parts.length - 1].push(p)
+    }
+  })
+  const length = (l: Pt[]) =>
+    l.slice(1).reduce((m, q, i) => m + Math.hypot(q[0] - l[i][0], q[1] - l[i][1]), 0)
+  return parts.filter((l) => l.length > 1 && length(l) >= WAY_LEAST_M)
 }
 
 /** How far from the water's edge a street or road keeps, off its sloping bank, metres. */

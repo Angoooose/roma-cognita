@@ -41,6 +41,7 @@ function country(monuments: FieldsInput['monuments'] = []) {
     foot: [],
     worn: [],
     grounds: [],
+    rock: [],
   }
   const { rgba, plotAt } = layFields(input)
   return {

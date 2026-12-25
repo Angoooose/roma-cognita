@@ -81,6 +81,7 @@ export class PlanLayer {
     planUniforms.plateSize.value.set(pl.width * pl.texel, pl.height * pl.texel)
     planUniforms.plateTexels.value.set(pl.width, pl.height)
     planUniforms.streetClamp.value = pl.streetClamp
+    if (pl.laterWaysFrom !== undefined) planUniforms.laterWaysFrom.value = pl.laterWaysFrom
     if (pl.square) {
       planUniforms.squareClamp.value = pl.square.clamp
       planUniforms.squareAxis.value.set(pl.square.axis[0], pl.square.axis[1])

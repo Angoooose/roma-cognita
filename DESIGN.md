@@ -849,7 +849,10 @@ What is known and what is generated are kept apart in the data too:
       smoothed terrain shows nearly level, the hill is raised behind it in the same
       ground (`bank`, model.ts), to the height a source gives and clear of the streets
       at its foot: the Monte d'Oro over the tomb of the Scipios, 12 m above its floor
-      (D'Andrea 2023, p. 35). The hill's outline is a guess, and the note says so.
+      (D'Andrea 2023, p. 35). The hill's outline is a guess, and the note says so. Away from the front its
+      top is uneven and its slopes worn round, and it runs out before a street. The plots
+      rock breaks into are left to grass whole (`rock`, fields.ts), so the turf ends at
+      the hedges.
     - **Rock faces are sculpted.** The terrain's mesh turns no quicker than every 5 m,
       so a cliff on it is a smooth ramp. A design that stands against rock, or is cut
       into it, gives the line of the rock's foot and its height along it (`crag`), and
@@ -967,7 +970,9 @@ What is known and what is generated are kept apart in the data too:
     The streets and roads the record leads to a bridge begin at its end as built.
     Where none reaches one, a track of trodden earth runs to the nearest, by the
     easiest ground and round the buildings: that one led there is certain, its line
-    is not.
+    is not. A track to a bridge built within the years shown (the Cestius) is worn from
+    the bridge's first year. Where a road of earth's evidence gives out in open ground,
+    it is lost in the grass over 60 m (`LOST_M`, plate.ts) rather than ending square.
     The banks at the bridges are drawn at their ancient height (`RIDGES`, ground.ts):
     today's stand 5–10 m higher, on the embankments and the city's fill. No level is
     published for them, so theirs is inferred from the ground found nearest.

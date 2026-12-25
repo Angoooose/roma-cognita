@@ -74,8 +74,8 @@ describe('the way from a bridge’s end', () => {
       [-50, -90],
       [50, -90],
     ]
-    expect(landings([{ end }], [far, near], never, never, straight)).toEqual([
-      [end, [0, 40]],
+    expect(landings([{ id: 'pons', end }], [far, near], never, never, straight)).toEqual([
+      { id: 'pons', pts: [end, [0, 40]] },
     ])
   })
 
@@ -89,7 +89,9 @@ describe('the way from a bridge’s end', () => {
       [50, -90],
     ]
     const river = ([, y]: Pt) => y > 10 && y < 30
-    expect(landings([{ end }], [over, back], river, never, straight)[0][1][1]).toBe(-90)
+    expect(
+      landings([{ id: 'pons', end }], [over, back], river, never, straight)[0].pts[1][1],
+    ).toBe(-90)
   })
 
   it('joins a street where nothing stands on it, a point of no length in its line', () => {
@@ -99,9 +101,9 @@ describe('the way from a bridge’s end', () => {
       [50, 40],
     ]
     const built = ([x]: Pt) => Math.abs(x) < 20
-    const [way] = landings([{ end }], [street], never, built, straight)
-    expect(Math.abs(way[1][0])).toBeGreaterThanOrEqual(20)
-    expect(way[1][1]).toBe(40)
+    const [way] = landings([{ id: 'pons', end }], [street], never, built, straight)
+    expect(Math.abs(way.pts[1][0])).toBeGreaterThanOrEqual(20)
+    expect(way.pts[1][1]).toBe(40)
   })
 
   it('is not drawn where a street comes to the end itself', () => {
@@ -109,6 +111,6 @@ describe('the way from a bridge’s end', () => {
       [0, 5],
       [0, 90],
     ]
-    expect(landings([{ end }], [street], never, never, straight)).toEqual([])
+    expect(landings([{ id: 'pons', end }], [street], never, never, straight)).toEqual([])
   })
 })

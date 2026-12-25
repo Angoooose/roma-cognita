@@ -79,6 +79,8 @@ export const planUniforms = {
   squareAxis: uniform(new THREE.Vector2(1, 0)),
   /** The year its travertine was laid (pipeline model.ts `FORUM_PAVING`); tufa before. */
   travertineFrom: uniform(-43),
+  /** The first year of the ways to a bridge built within the years shown (pipeline plate.ts). */
+  laterWaysFrom: uniform(-45),
   /** How much the terrain is laid on the smoothed ground: set per frame from the scale. */
   flatten: uniform(0),
   /** 0 until the plate has loaded. */
@@ -195,6 +197,15 @@ export const BASALT = C.basalt
  * illustrative, not a survey's.
  */
 const BLOCK_M = 0.7
+/**
+ * The street field's codes (pipeline plate.ts): a way of earth's lie below `EARTH_BELOW`,
+ * in four kinds of `EARTH_STEPS`, the steps how far off the nearest paving is, up to
+ * `EARTH_PAVING_M`; a road's from there to `ROAD_BELOW`; a street's over that.
+ */
+const EARTH_BELOW = 128
+const EARTH_STEPS = 32
+const EARTH_PAVING_M = 8
+const ROAD_BELOW = 175
 /** The river: the map's own river colour (terrain/material.ts). */
 const WATER = new THREE.Color('#3D7A8E')
 const INK = new THREE.Color('#2A241E')
@@ -469,7 +480,7 @@ function planOver(
     out.assign(mix(out, surface, onSquare))
   })
 
-  // Paved streets and roads. What a line is comes from the nearest texel.
+  // Paved streets and roads, and ways of trodden earth.
   const toStreet = p0.b.mul(planUniforms.streetClamp)
   /** How much of a pixel is street, and how sure its line is (`LEVEL`). */
   const onStreet = float(0).toVar()
@@ -477,32 +488,74 @@ function planOver(
   // As far from one as the widest is drawn, with its edge.
   const widest = max(px.mul(2), 5).add(max(aa, 1.8)).add(px.mul(0.3))
   If(toStreet.lessThan(widest).and(max(plate, roads).greaterThan(0)), () => {
-    const cell = min(
-      floor(uv2.mul(planUniforms.plateTexels)),
-      planUniforms.plateTexels.sub(1),
-    )
-    const code = floor(
-      (
-        textureLoad(
-          planTextures.plate[0],
-          ivec2(int(cell.x), int(cell.y)),
-        ) as unknown as THREE.Node<'vec4'>
-      ).a
-        .mul(255)
-        .add(0.5),
-    )
-    const isRoad = code.lessThan(160)
-    /** Trodden earth, not paved (pipeline plate.ts `EARTH_ROAD`): no blocks, no kerb, a soft edge. */
-    const isEarth = code.lessThan(47)
-    const half = select(isRoad, max(px.mul(2), 5), max(px.mul(1.4), 3))
-    const soft = select(isEarth, max(aa, 1.8), aa)
-    const paved = float(1).sub(smoothstep(half.sub(soft), half.add(soft), toStreet))
-    const show = streetsShow(pxM).mul(select(isRoad, max(plate, roads), plate))
+    // What a line is differs from texel to texel, so how far past the paving's edge a
+    // point is, and past the earth's, are worked out at the four texels round it and
+    // drawn between them: where the two meet, each keeps a straight edge.
+    const texel = uv2.mul(planUniforms.plateTexels).sub(0.5)
+    const corner = floor(texel)
+    const part = texel.sub(corner)
+    const roadHalf = max(px.mul(2), 5).toVar()
+    const streetHalf = max(px.mul(1.4), 3).toVar()
+    const pastPaving = float(0).toVar()
+    const pastEarth = float(0).toVar()
+    const most = float(0).toVar()
+    const pavedCode = float(0).toVar()
+    const later = planUniforms.year.lessThan(planUniforms.laterWaysFrom)
+    for (const [i, j] of [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+    ]) {
+      const cell = clamp(corner.add(vec2(i, j)), vec2(0), planUniforms.plateTexels.sub(1))
+      const read = textureLoad(
+        planTextures.plate[0],
+        ivec2(int(cell.x), int(cell.y)),
+      ) as unknown as THREE.Node<'vec4'>
+      const stored = read.toVar()
+      const share = (i ? part.x : float(1).sub(part.x)).mul(
+        j ? part.y : float(1).sub(part.y),
+      )
+      const code = floor(stored.a.mul(255).add(0.5)).toVar()
+      const far = stored.b.mul(planUniforms.streetClamp)
+      // A way of earth's code (pipeline plate.ts `earthCode`): how far the nearest
+      // paving is, whether that is a road's, and whether the way is a later bridge's.
+      const isEarth = code.lessThan(EARTH_BELOW)
+      const kind = floor(code.div(EARTH_STEPS))
+      const step = code.sub(kind.mul(EARTH_STEPS))
+      const toPaving = select(
+        step.greaterThan(EARTH_STEPS - 1.5),
+        planUniforms.streetClamp,
+        step.mul(EARTH_PAVING_M / (EARTH_STEPS - 1)),
+      )
+      const byRoad = fract(kind.div(2)).greaterThan(0.25)
+      const notYet = kind.greaterThan(1.5).and(later)
+      const isRoad = select(isEarth, byRoad, code.lessThan(ROAD_BELOW))
+      pastPaving.addAssign(
+        select(isEarth, toPaving, far)
+          .sub(select(isRoad, roadHalf, streetHalf))
+          .mul(share),
+      )
+      pastEarth.addAssign(
+        select(isEarth.and(notYet.not()), far, planUniforms.streetClamp)
+          .sub(roadHalf)
+          .mul(share),
+      )
+      If(isEarth.not().and(share.greaterThan(most)), () => {
+        most.assign(share)
+        pavedCode.assign(code)
+      })
+    }
+    const soft = max(aa, 1.8)
+    const paved = float(1).sub(smoothstep(aa.negate(), aa, pastPaving))
+    const trodden = float(1).sub(smoothstep(soft.negate(), soft, pastEarth))
+    const show = streetsShow(pxM).mul(max(plate, roads))
+    out.assign(mix(out, rgb(TRACK).mul(lit), trodden.mul(0.75).mul(show)))
     // Close in, the joints between the basalt's polygonal blocks: the edges of cells
     // round a jittered point in each square of a lattice, each block a shade apart.
     const blocks = float(1).sub(smoothstep(BLOCK_M / 8, BLOCK_M / 4, css(pxM)))
     const basalt = rgb(BASALT).mul(lit).toVar()
-    If(paved.mul(show).mul(blocks).greaterThan(0.001).and(isEarth.not()), () => {
+    If(paved.mul(show).mul(blocks).greaterThan(0.001), () => {
       const q = ex.div(BLOCK_M)
       const base = floor(q)
       const f = q.sub(base)
@@ -534,23 +587,18 @@ function planOver(
           .mul(float(1).sub(seam.mul(0.18))),
       )
     })
-    const surface = select(isEarth, rgb(TRACK).mul(lit), basalt)
-    out.assign(mix(out, surface, paved.mul(select(isEarth, 0.75, 0.9)).mul(show)))
-    out.assign(
-      mix(
-        out,
-        rgb(INK),
-        line(abs(toStreet.sub(half)), 0.6)
-          .mul(select(isEarth, 0, 0.12))
-          .mul(show),
-      ),
-    )
-    onStreet.assign(paved.mul(show))
+    out.assign(mix(out, basalt, paved.mul(0.9).mul(show)))
+    out.assign(mix(out, rgb(INK), line(abs(pastPaving), 0.6).mul(0.12).mul(show)))
+    onStreet.assign(max(paved, trodden).mul(show))
+    const code = pavedCode
     const isGenerated = code.greaterThan(207).and(code.lessThan(239))
-    const isSure = code.greaterThan(239).or(code.greaterThan(95).and(code.lessThan(160)))
+    const isSure = code
+      .greaterThan(239)
+      .or(code.greaterThan(151).and(code.lessThan(ROAD_BELOW)))
+      .and(paved.greaterThan(0))
     streetLevel.assign(
       select(
-        isGenerated,
+        isGenerated.and(paved.greaterThan(0)),
         float(LEVEL.generated),
         select(isSure, float(LEVEL.known), float(LEVEL.guessed)),
       ),

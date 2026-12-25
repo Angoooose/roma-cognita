@@ -155,6 +155,8 @@ const MARSH_DEPTH_M = 60
 /** Texels of open ground round a marsh that hold a depth of 0. */
 const MARSH_RIM = 3
 export const LANE_CLAMP_M = 10
+/** How near a rock face no plot is worked, metres. */
+const ROCK_CLEAR_M = 6
 /** Monuments standing in the country keep this much open ground round them, metres. */
 const MONUMENT_CLEAR_M = 14
 /** What open ground leaves of a plot it cuts is open too, if smaller than this: too little to farm, square metres. */
@@ -197,6 +199,8 @@ export interface FieldsInput {
   waterLevel: number
   /** Monuments' footprints, left open. */
   monuments: Pt[][]
+  /** The ground of the sculpted rock faces (crag.ts). */
+  rock: Pt[][]
   /** Ground outside the wall built up as a town, where no farmland is drawn (model.ts `builtGround`). */
   built: Pt[][]
   /** Markets outside the wall: trodden ground (model.ts `marketGround`). */
@@ -677,6 +681,15 @@ export function layFields(f: FieldsInput): Fields {
       for (const i of texels) hedgeAt[i] = 0
     }
   console.log(`fields: ${plots.size} plots, ${scraps} scraps of them left to the hedges`)
+
+  // A plot that rock breaks into is left to grass whole, so the turf ends at the hedges.
+  const rock = new Uint8Array(n)
+  for (const ring of f.rock) rasterise(g, grow(ring, ROCK_CLEAR_M), (i) => (rock[i] = 1))
+  for (const texels of plots.values())
+    if (texels.some((i) => rock[i]))
+      for (const i of texels)
+        if (use[i] !== LAND.recorded && use[i] !== LAND.open)
+          ((use[i] = LAND.open), (tone[i] = 0))
 
   for (const texels of plots.values()) {
     const left = texels.filter((i) => use[i] !== LAND.open)

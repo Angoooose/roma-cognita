@@ -224,6 +224,24 @@ export interface Ground {
   onBoard: (p: Pt) => boolean
 }
 
+/** The longest break in a surveyed line taken for a break in the survey, metres. */
+const BREAK_M = 20
+/**
+ * The breaks in a street's line, where the surveyed stretches of the one street stop a
+ * few metres short of each other: from each loose end to the loose end nearest it.
+ */
+function breaks(lines: Pt[][]): Pt[][] {
+  const ends = lines.flatMap((l, k) => [l[0], l[l.length - 1]].map((p) => ({ p, k })))
+  const loose = ends.filter((e) => ends.every((o) => o.k === e.k || dist(o.p, e.p) > 0.5))
+  return loose.flatMap((e, i) => {
+    const [next] = loose
+      .map((o, j) => ({ ...o, j, d: dist(o.p, e.p) }))
+      .filter((o) => o.k !== e.k && o.d < BREAK_M)
+      .sort((a, b) => a.d - b.d)
+    return next && next.j > i ? [[e.p, next.p]] : []
+  })
+}
+
 /** What a street drawn from the evidence runs through, besides the ground. */
 interface Context {
   drawn: StreetLine[]
@@ -245,8 +263,8 @@ export function streetLines(
   const out: StreetLine[] = []
   for (const [id, lines] of geometry) {
     const road = places.get(id)?.kind === 'road'
-    for (const l of lines) {
-      const pts = l.map(([lon, lat]) => projection.forward(lon, lat))
+    const planned = lines.map((l) => l.map(([lon, lat]) => projection.forward(lon, lat)))
+    for (const pts of [...planned, ...breaks(planned)]) {
       const parts = TRACED.has(id)
         ? clipInside(pts, circuit).map((p) => toGates(p, circuit, [...gates.values()]))
         : [pts]
