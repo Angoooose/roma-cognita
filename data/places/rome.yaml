@@ -16044,6 +16044,12 @@
           quote: >-
             rectangular court, about 180 metres long and 135 wide
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus Pompeianae'
+          url: https://www.digitalaugustanrome.org/records/porticus-pompeianae/
+          quote: >-
+            were directly behind the stage building of the *Theatrum Pompeium
+          supports: [known]
         - source: monterroso-pompeo-2022
           locator: '§74'
           quote: >-
