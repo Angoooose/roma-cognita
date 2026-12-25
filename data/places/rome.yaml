@@ -10085,11 +10085,11 @@
           supports: [guessed]
     - part: columns
       known: >-
-        Arches on columns below, and an open storey with columns set back above, as on a
-        coin of about 55 BCE.
+        Arches on columns, with more above, as on a coin of about 55 BCE.
       guessed: >-
-        How many arches, drawn as seven. The coin has room for only four. Their height
-        and stone.
+        What stood above, drawn as one open storey with columns set back. One account of
+        the coin sees two storeys, another three. How many arches, drawn as seven. The
+        coin has room for only four. Their height and stone.
       sources:
         - source: platner-ashby
           locator: 'Villa Publica, p. 581'
@@ -10102,7 +10102,13 @@
           locator: 'vol. 1, p. 455'
           url: https://archive.org/download/descriptionhisto01babe/descriptionhisto01babe_djvu.txt
           quote: >-
-            soutenu par des arcades et des colonnes
+            à trois étages soutenu par des arcades et des colonnes
+          supports: [known, guessed]
+        - source: digital-augustan-rome
+          locator: 'Villa Publica'
+          url: https://www.digitalaugustanrome.org/records/villa-publica/
+          quote: >-
+            after 55 B.C., when it was depicted on a … by P. Fonteius Capito
           supports: [known]
     - part: capitals
       guessed: >-
