@@ -11572,9 +11572,10 @@
           supports: [known]
     - part: court
       known: >-
-        It stood in a small grove. In 41 BCE a wall was built or repaired round it.
+        It stood in a small grove. In 41 BCE a wall was built or repaired here.
       guessed: >-
-        How far it reached, drawn 40 by 60 m, and how high the wall was.
+        That the wall went round both temple and grove, as it seems to have. How far it
+        reached, drawn 40 by 60 m, and how high the wall was.
       from: 41 BCE
       sources:
         - source: digital-augustan-rome
@@ -11587,7 +11588,8 @@
           locator: 'Iuno Lucina, aedes, p. 289'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            a quaestor, Q. Pedius, either built or restored a wall
+            a quaestor, Q. Pedius, either built or restored a wall … which seems to have
+            surrounded both
           supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Iuno Lucina, aedes, pp. 288–289' }
@@ -11613,11 +11615,11 @@
   confidence: probable
   review: draft
   note: >-
-    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
-    same for every temple like it. Its grove was real, and so was the wall round it: a
-    quaestor, Q. Pedius, built or repaired that in 41 BCE. The temple was built in 375
-    BCE for Juno as the goddess of childbirth. It stood on the Cispius, probably not
-    far west of S. Prassede: approximate.
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the same
+    for every temple like it. Its grove was real, and so was a wall that a quaestor, Q.
+    Pedius, built or repaired in 41 BCE, which seems to have gone round both. The temple
+    was built in 375 BCE for Juno as the goddess of childbirth. It stood on the Cispius,
+    probably not far west of S. Prassede: approximate.
 
 - id: aedes-telluris
   kind: temple
