@@ -17337,14 +17337,15 @@
       known: >-
         Corinthian, cut in travertine.
       guessed: >-
-        How they were carved.
+        How they were carved. They are dated to the end of the 2nd century BCE, and
+        drawn from the start.
       sources:
         - source: facchin-2011
           locator: 'p. 30'
           quote: >-
             I capitelli in travertino, infine, sono corinzi: rimandano alla fine del II
             sec. a.C.
-          supports: [known]
+          supports: [known, guessed]
     - part: walls
       guessed: >-
         The inner room. The brick one that survives is over a century later.
