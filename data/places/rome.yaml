@@ -4966,8 +4966,8 @@
   form:
     - part: base
       known: >-
-        A huge tufa platform, about 62 by 53 m. The later temple went up on the same
-        foundations, mended with concrete in at least two places.
+        A huge platform, about 62 by 53 m, on walls of tufa. The later temple went up on
+        the same foundations, mended with concrete in at least two places.
       guessed: >-
         Its height: studies give from 3.6 to 5 m, drawn 4.5. The front steps, of which
         nothing survives. Some think the temple was smaller than its platform. From 81
@@ -4978,7 +4978,14 @@
           locator: 'Iuppiter Optimus Maximus Capitolinus, Aedes'
           url: https://www.digitalaugustanrome.org/records/iuppiter-optimus-maximus-capitolinus-aedes/
           quote: >-
-            Excavations undertaken since 1865
+            Excavations undertaken since 1865 … have revealed enough to reconstruct a
+            rectangular podium … 62 x 53 m in area
+          supports: [known]
+        - source: kaderka-tucci-2021
+          locator: '§ 1'
+          url: https://publications.dainst.org/journals/rm/article/download/3668/7359
+          quote: >-
+            the surviving walls made of cappellaccio blocks
           supports: [known]
         - source: dionysius
           locator: '4.61.4'
@@ -4990,8 +4997,9 @@
           locator: '§ 32'
           url: https://publications.dainst.org/journals/rm/article/download/3668/7359
           quote: >-
-            two interventions date from the time of Sulla and therefore belong to
-            Catulus’ restoration
+            The chemical analysis of the opus caementicium revealed that two
+            interventions date from the time of Sulla and therefore belong to Catulus’
+            restoration
           supports: [known]
         - source: musei-capitolini
           locator: 'Il Muro Romano e il podio di fondazione del Tempio di Giove'
@@ -5055,7 +5063,8 @@
           locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            represent those standing as Doric
+            the white marble Corinthian columns of the Olympieion in Athens … for coins
+            of 43 … represent those standing as Doric
           supports: [known]
         - source: platner-ashby
           locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
@@ -5090,14 +5099,14 @@
           locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            represent those standing as Doric
+            for coins of 43 … represent those standing as Doric
           supports: [known]
     - part: walls
       known: >-
-        Three rooms side by side, for Jupiter, Juno and Minerva, with a wall closing the
-        back.
+        Three rooms side by side, for Jupiter, Juno and Minerva, with no columns behind
+        them.
       guessed: >-
-        Their height, and the doors.
+        Their height, the doors, and that one wall closed the back from side to side.
       sources:
         - source: dionysius
           locator: '4.61.4'
@@ -5110,6 +5119,12 @@
           url: https://www.digitalaugustanrome.org/records/iuppiter-optimus-maximus-capitolinus-aedes/
           quote: >-
             three narrow … set behind a deep porch
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Iuppiter Optimus Maximus Capitolinus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/iuppiter-optimus-maximus-capitolinus-aedes/
+          quote: >-
+            three rows of 6 columns in a … peripteros sine postico
           supports: [known]
     - part: roof
       known: >-
@@ -5142,7 +5157,8 @@
           locator: '3.3.5'
           url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
           quote: >-
-            in appearance these temples are clumsy-roofed, low, broad
+            must have a series of wooden beams laid upon the columns. And moreover, in
+            appearance these temples are clumsy-roofed, low, broad
           supports: [known]
         - source: platner-ashby
           locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
@@ -5191,7 +5207,8 @@
         columns.
       guessed: >-
         The three figures in the gable, which the coins show too small to be sure of.
-        Their size and gilding.
+        Their size and gilding. The coin catalogue sees a half-horseman on the peak, not
+        a chariot.
       from: 81 BCE
       sources:
         - source: grueber-1910
@@ -5205,6 +5222,19 @@
           url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
           quote: >-
             demi-horses at the sides, and a demi - horseman at the apex
+          supports: [known, guessed]
+        - source: grueber-1910
+          locator: 'vol. 1, p. 572, no. 4220'
+          url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
+          quote: >-
+            the pediment of the temple is ornamented with armed figures
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Iuppiter Optimus Maximus Capitolinus, aedes, p. 299'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            for coins of 43 … represent those standing as Doric … on the apex a statue
+            of Jupiter in a quadriga
           supports: [known]
         - source: grueber-1910
           locator: 'vol. 1, p. 571, no. 4217'
@@ -5236,10 +5266,11 @@
       locator: 'Aedes Jovis Capitolini, p. 299'
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Jovis_Capitolini.html
       quote: >-
-        The first temple was burned to the ground on 6th July, 83 B.C. … The
-        rebuilding was taken in hand by Sulla … and the new structure was dedicated by
-        him in 69 … This temple was built on the original foundations (Tac. loc. cit.
-        ) and plan, except that it was higher
+        The first temple was burned to the ground on 6th July, 83 B.C. … The rebuilding
+        was taken in hand by Sulla … Most of the rebuilding fell to the lot of Q.
+        Lutatius Catulus … and the new structure was dedicated by him in 69 … This
+        temple was built on the original foundations (Tac. loc. cit. ) and plan, except
+        that it was higher
       supports: [condition]
     - source: platner-ashby
       locator: 'Aedes Jovis Capitolini, p. 300'
