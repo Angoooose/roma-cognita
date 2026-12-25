@@ -2230,6 +2230,12 @@
           locator: 'p. 260'
           url: https://zenodo.org/records/14543361/files/Basilica_Iulia_2022.pdf
           quote: >-
+            Costruzione delle fondazioni in cementizio grigio
+          supports: [known]
+        - source: galli-ismaelli-2022
+          locator: 'p. 260'
+          url: https://zenodo.org/records/14543361/files/Basilica_Iulia_2022.pdf
+          quote: >-
             larga 1,85 m e conservata per un’altezza massima di 2,03 m
           supports: [known]
         - source: galli-ismaelli-2022
@@ -2350,8 +2356,20 @@
       locator: 'Basilica Iulia'
       url: https://www.digitalaugustanrome.org/records/basilica-iulia/
       quote: >-
+        This basilica burned (12 B.C.?) and was rebuilt by Augustus
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Basilica Iulia'
+      url: https://www.digitalaugustanrome.org/records/basilica-iulia/
+      quote: >-
         was dedicated unfinished in 46 B.C.
       supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Basilica Iulia'
+      url: https://www.digitalaugustanrome.org/records/basilica-iulia/
+      quote: >-
+        begun by Caesar … 54 B.C.
+      supports: [from, condition]
     - source: res-gestae
       locator: '20.3'
       url: https://www.thelatinlibrary.com/resgestae.html
