@@ -60,7 +60,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     herms: true,
     pilasters: true,
     text: true,
-    why: '"62 metres long", its two arches "24.25 and 24.50 metres wide" (P&A, Pons Fabricius, p. 400), 5.5 m wide (DAR), slightly flattened, a small flood arch through the central pier, of concrete and squared Gabine stone and tufa faced with travertine (Sovrintendenza). Built by L. Fabricius in 62 BCE and standing as built through the window; restored in 21 BCE.',
+    ownWorks: 'pons-fabricius',
+    why: '"62 metres long", its two arches "24.25 and 24.50 metres wide" (P&A, Pons Fabricius, p. 400), 5.5 m wide (DAR), slightly flattened, a small flood arch through the central pier, of concrete and squared Gabine stone and tufa faced with travertine (Sovrintendenza). Built by L. Fabricius in 62 BCE and standing as built through the window; restored in 21 BCE. The stones its timber centering stood on still project from the pier (Camardo and Rossetto). Its works are bridgeworks.ts.',
   },
   'pons-cestius': {
     model: 'bridge',
@@ -73,7 +74,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     rise: 0.3,
     dressed: true,
     guessed: true,
-    why: 'Its Republican form is not known; the late bridge on its line was "48 metres long and 8.20 wide, with one central arch, 23.65 metres in span, and a small arch on each side, 5.80 metres wide", and "the general appearance and form of the two bridges were doubtless about the same" (P&A, Pons Cestius, p. 400).',
+    ownWorks: 'pons-cestius',
+    why: 'Its Republican form is not known; the late bridge on its line was "48 metres long and 8.20 wide, with one central arch, 23.65 metres in span, and a small arch on each side, 5.80 metres wide", and "the general appearance and form of the two bridges were doubtless about the same" (P&A, Pons Cestius, p. 400). Its works, in a guessed year, are bridgeworks.ts.',
   },
   'pons-sublicius': {
     model: 'bridge',
@@ -84,7 +86,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     piers: [],
     timber: true,
     guessed: true,
-    why: 'Rome\'s oldest bridge, of timber "without metal of any sort" (Dionysius 3.45; P&A, Pons Sublicius, pp. 401–402), "just below the later pons Aemilius", its left-bank head between the Round Temple and the Cloaca (DAR, after Le Gall and Coarelli). Its form is not known: a deck on bents of piles. "Utterly demolished" by a storm in 32 BCE (Dio 50.8.3), and rebuilt.',
+    ownWorks: 'pons-sublicius',
+    why: 'Rome\'s oldest bridge, of timber "without metal of any sort" (Dionysius 3.45; P&A, Pons Sublicius, pp. 401–402), "just below the later pons Aemilius", its left-bank head between the Round Temple and the Cloaca (DAR, after Le Gall and Coarelli). Its form is not known: a deck on bents of piles. Destroyed by storm in 60 BCE (Dio 37.58.3) and "utterly demolished" in 32 (50.8.3), and rebuilt (bridgeworks.ts).',
   },
   'circus-maximus': {
     model: 'circus',

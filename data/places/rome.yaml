@@ -267,6 +267,9 @@
     - part: base
       known: >-
         One pier in mid-river. The bridge still stands and is in use.
+      guessed: >-
+        How the pier was founded. In 62 BCE it stands in a drained dam of stakes and clay,
+        as Vitruvius says to build under water, with a screw to keep it dry.
       sources:
         - source: digital-augustan-rome
           locator: 'Pons Fabricius'
@@ -275,21 +278,43 @@
             The ancient bridge, with its two arches resting on a single pier, is still
             in use
           supports: [known]
+        - source: vitruvius
+          locator: '5.12.5'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            A cofferdam with double sides, composed of charred stakes fastened together with
+            ties
+          supports: [guessed]
+        - source: vitruvius
+          locator: '5.12.5'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            set up your water-screws, wheels, and drums, and let the space now bounded by
+            the enclosure be emptied and dried
+          supports: [guessed]
     - part: walls
       known: >-
         Two arches, 24.25 and 24.5 m wide, with a small one between them for floods. It
         is 62 m long and 5.5 wide, of tufa and grey volcanic stone faced with
         travertine, with grey stone under the arches and pilasters either side of the
-        small one. Its builder’s name was cut over the arches.
+        small one. Its builder’s name was cut over the arches. The stones that carried the
+        timber frames the arches were built on still stick out of the pier.
       guessed: >-
         The parapet’s details. It had bronze rails between posts with four-faced heads:
         how far apart the posts stood and the rails’ pattern are not known. Its long
-        ramps stood on small arches, now buried, which are not drawn.
+        ramps stood on small arches, now buried, which are not drawn. In 62 BCE: how far it
+        had got, the shape of the timber frames, the cranes, the boats and the yards.
       sources:
         - source: camardo-rossetto-ponti
           locator: 'Ponte Fabricio'
           quote: >-
             i piloni ed i sottarchi sono costruiti in grandi blocchi di pietra gabina
+          supports: [known]
+        - source: camardo-rossetto-ponti
+          locator: 'Ponte Cestio'
+          quote: >-
+            sulla base del pilone, sporgono i blocchi di imposta della struttura lignea della
+            centina, presenti anche nel ponte più antico
           supports: [known]
         - source: camardo-rossetto-ponti
           locator: 'Ponte Fabricio'
@@ -359,13 +384,16 @@
     Built in 62 BCE by L. Fabricius, the official in charge of the roads, and still in
     use today. His name is carved on both arches, and the inscription says he both
     ordered the work and approved it, so the map shows it being built in that one
-    year.
+    year: one arch closed, the other half laid on its timber frame. A wooden bridge
+    stood here before it, which the map does not show.
   reasoning: >-
     Built by L. Fabricius, curator of roads in 62 BCE, whose name is inscribed on
     both arches, and still in use: the outline is the bridge itself. The
     inscription says he both let the work and approved it ("faciundum coeravit
     idemque probavit", CIL VI 1305), so it was built within his year; Dio puts
     it among the events of 62 (37.45.3), and the map shows it being built then.
+    It replaced a timber bridge (Camardo and Rossetto, after Livy, who has two bridges
+    swept away in 192 BCE, 35.21.5), of which neither the place nor the form is known.
 
 - id: pons-cestius
   kind: bridge
@@ -376,11 +404,17 @@
     - { text: Pons Cestius, lang: la, preferred: true }
   from: { earliest: 49 BCE, latest: 43 BCE }
   to: after 27 BCE
+  condition:
+    - { value: under construction, from: 46 BCE, to: 46 BCE }
+    - { value: standing, from: 45 BCE, to: after 27 BCE }
   prominence: 5
   form:
     - part: base
       guessed: >-
-        Two piers, after the bridge that replaced it about 400 years later.
+        Two piers, after the bridge that replaced it about 400 years later. In 46 BCE
+        they are being founded in dams of stakes and clay, as Vitruvius says to build under
+        water: one drained with its pier rising in it, the other’s stakes still going in.
+        How far they had got, the raft, the crane and the yards are guesses too.
       sources:
         - source: platner-ashby
           locator: 'Pons Cestius, p. 400'
@@ -389,10 +423,31 @@
             very little of the earlier pons Cestius could have survived in the later
             structure
           supports: [guessed]
+        - source: vitruvius
+          locator: '5.12.5'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            A cofferdam with double sides, composed of charred stakes fastened together with
+            ties
+          supports: [guessed]
+        - source: vitruvius
+          locator: '5.12.5'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            set up your water-screws, wheels, and drums, and let the space now bounded by
+            the enclosure be emptied and dried
+          supports: [guessed]
+        - source: vitruvius
+          locator: '5.12.6'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
+          quote: >-
+            the bottom must be staked with piles made of charred alder or olive wood
+          supports: [guessed]
     - part: walls
       guessed: >-
         One wide arch between two small ones, 48 m long in all, as in the later bridge.
-        The two probably looked alike, so it is faced in travertine too.
+        The two probably looked alike, so it is faced in travertine too, with stones
+        sticking out of its piers that carried the timber frame of its arch.
       sources:
         - source: platner-ashby
           locator: 'Pons Cestius, p. 400'
@@ -408,7 +463,18 @@
             the general appearance and form of the two bridges were doubtless about the
             same
           supports: [guessed]
+        - source: camardo-rossetto-ponti
+          locator: 'Ponte Cestio'
+          quote: >-
+            sulla base del pilone, sporgono i blocchi di imposta della struttura lignea della
+            centina, presenti anche nel ponte più antico
+          supports: [guessed]
   sources:
+    - source: camardo-rossetto-ponti
+      locator: 'Ponte Cestio'
+      quote: >-
+        comunemente viene attribuita a L.Cestio che nel 46 a.C. assunse il governo di Roma
+      supports: [from, condition]
     - source: platner-ashby
       locator: 'Pons Cestius, p. 399'
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pons_Cestius.html
@@ -436,16 +502,18 @@
   review: draft
   note: >-
     The bridge from the island to the right bank, probably built by one of the Cestii
-    between 49 and 43 BCE. The exact year isn’t known, so the map shows it from the
-    middle of that span. It was rebuilt in the 4th century CE and again in 1892 on the
+    between 49 and 43 BCE. The year isn’t known. The map shows it being built in 46, the
+    year Lucius Cestius helped govern Rome for Caesar, as a guess. It was rebuilt in the 4th century CE and again in 1892 on the
     same line, so its outline is of the later bridge.
   reasoning: >-
     Probably built by one of the Cestii while curator of roads, some time between
-    62 and 27 BCE; nothing dates it closer, so the map shows it from the middle of
-    that span. Rebuilt in the 4th century CE and again in 1892 on the same line,
+    62 and 27 BCE; nothing dates the work itself. Rebuilt in the 4th century CE and again in 1892 on the same line,
     which is the outline.
     Digital Augustan Rome, after Degrassi, narrows it to C. Cestius (praetor 44) or
     L. Cestius (praetor 43), so "between 49 and 43 B.C.", which the map follows.
+    It is commonly given to the L. Cestius who was one of those left to govern Rome in 46
+    (Camardo and Rossetto; Lanciani 1897, p. 18), so it is drawn being built in that year,
+    in one year as the Fabrician was. Both the year and its length are guesses.
 
 # --- the walls ----------------------------------------------------------------
 
@@ -13842,7 +13910,9 @@
   from: before 133 BCE
   to: after 27 BCE
   condition:
-    - { value: standing, from: before 133 BCE, to: 33 BCE }
+    - { value: standing, from: before 133 BCE, to: 61 BCE }
+    - { value: under construction, from: 60 BCE, to: 60 BCE }
+    - { value: standing, from: 59 BCE, to: 33 BCE }
     - { value: under construction, from: 32 BCE, to: 32 BCE }
     - { value: standing, from: 31 BCE, to: after 27 BCE }
   prominence: 5
@@ -13853,7 +13923,8 @@
       guessed: >-
         Where it crossed, how many supports it had, and how they were built. They are
         drawn on low stone footings, as Lanciani and the Digital Augustan Rome
-        have it, with paired sloping piles like those of Caesar’s bridge over the Rhine.
+        have it, with paired sloping piles like those of Caesar’s bridge over the Rhine. In 60 and 32
+        BCE: how much the storm left, how far the rebuilding had got, and the raft.
       sources:
         - source: lanciani-1897-ruins
           locator: 'p. 16'
@@ -13922,6 +13993,13 @@
         locating its left-bank head immediately S of the *Round Temple by the Tiber
       supports: [location]
     - source: cassius-dio
+      locator: '37.58.3'
+      url: https://lexundria.com/dio/37.58/cy
+      quote: >-
+        the boats moored in the Tiber both near the city and at its mouth were sunk, and
+        the wooden bridge destroyed
+      supports: [condition]
+    - source: cassius-dio
       locator: '50.2.1'
       quote: >-
         Sosius, however, had had no experience with misfortunes, and so on the very
@@ -13938,14 +14016,15 @@
   review: draft
   note: >-
     Rome’s oldest bridge, built of timber with no metal at all, for religious reasons.
-    A storm destroyed it in 32 BCE and it was rebuilt, so the map shows only its piles
-    that year. It stood just downstream of the Pons Aemilius. Its exact line is a
+    Storms destroyed it in 60 and again in 32 BCE, and each time it was rebuilt, so in
+    those years the map shows it broken and going up again. It stood just downstream of the Pons Aemilius. Its exact line is a
     scholarly guess, and what it looked like isn’t known.
   reasoning: >-
     Rome's oldest bridge, of timber "without metal of any sort", kept so by religious
-    scruple, "just below the later pons Aemilius". A storm in 32 BCE "utterly
-    demolished" it (Dio 50.8.3), and it was rebuilt; the map shows its piles
-    standing in that year. Its line here, from the Round Temple on the left bank, is
+    scruple, "just below the later pons Aemilius". A storm in 60 BCE left it
+    "destroyed" (Dio 37.58.3, at the end of that year's events), and one in 32 "utterly
+    demolished" it (50.8.3). Nothing says how soon it was rebuilt; the map gives each
+    rebuilding the year of its storm. Its line here, from the Round Temple on the left bank, is
     Le Gall's and Coarelli's; its form is not known.
 
 - id: porticus-aemilia

@@ -733,6 +733,21 @@ const barge = (
   }
 }
 
+/** A lighter, `long` metres: an open hull of a barge's lines with no mast, half-decked at either end. */
+export const lighter = (F: Frame, long: number) => {
+  const L = { ...bargeLines(long), bow: 1.5, stern: 1.5 }
+  hull(F, L, 0.56)
+  steering(F, L)
+  const level = (t: number) => Math.max(L.rail - 0.35, hullAt(L, t, 1)[2] - 0.6)
+  deck(F, L, -0.97, -0.66, level, DYE.deck)
+  deck(F, L, 0.7, 0.97, level, DYE.deck)
+  deck(F, L, -0.66, 0.7, () => FLOOR_M, DYE.inside)
+  for (const t of [-0.66, 0.7]) {
+    const [u, v, z] = hullAt(L, t, 0.95)
+    beam(F, [-u, v, z], [u, v, z], 0.17, DYE.spar)
+  }
+}
+
 /** A small trading ship come up from the sea (Dionysius 3.44.3): her mast amidships, the sail furled on its yard. */
 const merchantman = (F: Frame, L: Lines, seed: number, m?: Moored) => {
   hull(F, L, 0.5)

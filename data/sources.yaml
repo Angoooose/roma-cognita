@@ -696,7 +696,9 @@
 - id: cassius-dio
   kind: ancient
   citation: Cassius Dio, Roman History
-  usedBy: pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/marcellus.ts
+  usedBy: >-
+    pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/marcellus.ts,
+    packages/engine/src/rome/bridgeworks.ts
 
 - id: polybius
   kind: ancient
@@ -1194,7 +1196,9 @@
   note: >-
     Public domain. Read for the bridges (pp. 16–20), which he saw as the river was
     embanked in the 1880s, and for the Servian Wall (pp. 60–66). Locators are its pages.
-  usedBy: pipeline/src/rome/model.ts, packages/engine/src/rome/builder.ts
+  usedBy: >-
+    pipeline/src/rome/model.ts, packages/engine/src/rome/builder.ts,
+    packages/engine/src/rome/bridgeworks.ts
 
 - id: lanciani-1876-vermino
   kind: modern
@@ -1229,6 +1233,7 @@
   note: >-
     Written after the restoration of the Pons Fabricius for the Jubilee of 2000,
     which showed how it is built. Locators are its headings.
+  usedBy: packages/engine/src/rome/bridgeworks.ts
 
 - id: lanciani-pcr
   kind: modern
@@ -2357,7 +2362,7 @@
     packages/engine/src/rome/harbour.ts, packages/engine/src/rome/bath.ts,
     pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/works.ts,
     packages/engine/src/rome/mausoleum.ts, packages/engine/src/rome/marcellus.ts,
-    packages/engine/src/rome/capitolinus.ts
+    packages/engine/src/rome/capitolinus.ts, packages/engine/src/rome/bridgeworks.ts
   note: >-
     3.4.2: soft ground dug out and set with oak piles "driven down by machinery", the
     foundations laid on them. 5.10: the small baths' hot and warm rooms side by side on one furnace, a third as

@@ -1539,6 +1539,14 @@ What is known and what is generated are kept apart in the data too:
     three vaulted tunnels (Zink 2012, pp. 389–397); then marble walls and columns, and the
     yellow portico beside them. The order, each year's state, the house's rooms and the yard
     are guesses, and the record says so.
+  - **Three bridges are building sites** (`bridgeworks.ts`), each drawn at one moment of
+    its year: the Fabrician in 62 BCE with one arch closed and the other half laid; the
+    Cestian in 46, a guessed year, with its piers being founded; the old bridge of piles in
+    60 and 32, broken by storm (Dio 37.58.3, 50.8.3) and going up again. The dams of stakes
+    and clay, and the screw and wheel that empty them, are Vitruvius's (5.12.5–6). The
+    stones that carried the Fabrician bridge's timber frames still stand out from its pier
+    (Camardo and Rossetto). The frames themselves, how far each had got, the boats, rafts,
+    cranes and yards are guesses, and the records say so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.

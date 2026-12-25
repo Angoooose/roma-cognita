@@ -1,7 +1,7 @@
 /**
  * What a great building site is made of, for the buildings whose works are drawn year by
  * year from their own evidence (mausoleum.ts, tabularium.ts, marcellus.ts, sosianus.ts,
- * pompey.ts, capitolinus.ts, aemilia.ts, iulium.ts, palatinus.ts): surfaces of concrete,
+ * pompey.ts, capitolinus.ts, aemilia.ts, iulium.ts, palatinus.ts, bridgeworks.ts): surfaces of concrete,
  * earth and stone (`RAW`), shuttering, and the stuffs heaped and stacked about it. Sand, lime
  * and stone lie sorted in heaps as on the site at Pompeii left half done in 79 CE (Vaserman et
  * al., Nature Communications 16, 2025).
@@ -130,6 +130,28 @@ export function ashlar(
       return [u, v, z1, run(a, c), 2.5 + (b / 0.62) * LIFT, 0]
     }
     F.skinQuad(at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1), col)
+  })
+}
+
+/** Upright faces of squared stone along a line of points, in courses of `c`, their foot and head level or [at its start, at its end]. */
+export function coursed(
+  F: Frame,
+  line: Pt[],
+  z0: number | Pt,
+  z1: number | Pt,
+  c: number,
+  col: THREE.Color,
+) {
+  const [lo, hi] = [z0, z1].map((z) => (typeof z === 'number' ? [z, z] : z))
+  as(F, RAW.ashlar, () => {
+    let s = 0
+    for (let i = 0; i + 1 < line.length; i++) {
+      const [p, q] = [line[i], line[i + 1]]
+      const e = s + Math.hypot(q[0] - p[0], q[1] - p[1])
+      const at = (r: Pt, z: number, d: number) => [...r, z, run(d, c), up(z, c), 0]
+      F.skinQuad(at(p, lo[0], s), at(q, lo[1], e), at(q, hi[1], e), at(p, hi[0], s), col)
+      s = e
+    }
   })
 }
 
