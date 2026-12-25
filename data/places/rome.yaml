@@ -16562,7 +16562,8 @@
       known: >-
         Four across the front, of grey volcanic stone.
       guessed: >-
-        Two more down each side. Drawn 5.9 m tall and fluted under white plaster.
+        Two more down each side. Digital Augustan Rome has it given six across the front
+        in the 2nd century BCE. Drawn 5.9 m tall and fluted under white plaster.
       to: 101 BCE
       sources:
         - source: sovrintendenza-capitolina
@@ -16577,6 +16578,13 @@
             Ionic order architectural members in Lapis Albanus (‘peperino’) tuff to the
             earliest … phases of the so-called Temples A and C
           supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple A'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-a/
+          quote: >-
+            the temple was expanded and elaborated in the 2nd c. B.C. … expanded to a
+            hexastyle prostyle temple
+          supports: [guessed]
     - part: capitals
       known: >-
         Ionic, of the Italian kind.
@@ -16620,10 +16628,10 @@
           supports: [guessed]
     - part: columns
       known: >-
-        A ring of tufa columns coated in white plaster.
+        A ring of thirty tufa columns coated in white plaster.
       guessed: >-
-        Six across and nine down each side; an older study makes it eleven. Their
-        height, drawn 9 m.
+        How they were shared out: drawn six across and nine down each side, which makes
+        twenty-six. Six and eleven would make thirty. Their height, drawn 9 m.
       from: 100 BCE
       sources:
         - source: digital-augustan-rome
@@ -16636,7 +16644,7 @@
           locator: '"Area Sacra": Temple A'
           url: https://www.digitalaugustanrome.org/records/area-sacra-temple-a/
           quote: >-
-            Anio tufa columns with Attic bases and Corinthian capitals
+            a ring of 30 Anio tufa columns with Attic bases and Corinthian capitals
           supports: [known]
         - source: sovrintendenza-capitolina
           locator: 'I templi repubblicani'
