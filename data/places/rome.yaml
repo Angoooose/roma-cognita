@@ -10446,6 +10446,13 @@
             a temple on the slope of the Aventine hill, near the west end of the circus
             Maximus
           supports: [known]
+        - source: dionysius
+          locator: '6.94'
+          url: https://topostext.org/work/139
+          quote: >-
+            consecrated the temple of Ceres … which stands at the end of the Circus
+            Maximus , being erected directly above the starting-places
+          supports: [known]
     - part: columns
       known: >-
         Plain Tuscan ones, set wide apart.
