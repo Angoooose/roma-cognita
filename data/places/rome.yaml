@@ -3988,6 +3988,12 @@
             Eine rechteckige Plattform wurde ihr auf ihrer Vorderseite vorgelagert,
             so dass die Rostra nun mit einem geraden Abschluss endeten.
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Rostra: Augustus'
+          url: https://www.digitalaugustanrome.org/records/rostra-augustus/
+          quote: >-
+            widening the entire structure to form a frontal façade … 24 m in width
+          supports: [known]
         - source: digitales-forum-romanum
           locator: 'Rostra Augusti'
           url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/rostra-augusti/rostra-augusti
