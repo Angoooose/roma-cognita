@@ -4748,22 +4748,23 @@
           supports: [known]
     - part: court
       known: >-
-        Two courts: the lower one to the west, and a smaller one to the east with a pool
-        for rain.
+        Two courts: one to the west, and one on higher ground to the east with a pool for
+        rain.
       guessed: >-
-        The way in from the street.
+        The way in from the street. That the eastern court was the smaller.
       sources:
         - source: digital-augustan-rome
           locator: 'Domus: Livia'
           url: https://www.digitalaugustanrome.org/records/domus-livia/
           quote: >-
-            organized in two sections, each centered on a courtyard
+            organized in two sections, each centered on a courtyard … the E half of the
+            residence, which was located on a higher level
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Domus: Livia'
           url: https://www.digitalaugustanrome.org/records/domus-livia/
           quote: >-
-            and was surrounded by small service rooms
+            The E courtyard (no. 8) had an … impluvium
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Domus: Livia'
@@ -4783,6 +4784,13 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             three vaulted rooms, facing N.W.
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Domus: Livia'
+          url: https://www.digitalaugustanrome.org/records/domus-livia/
+          quote: >-
+            the subterranean W atrium (no. 2); opening onto this space were three large
+            rooms: a central … flanked by two
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Domus: Livia'
