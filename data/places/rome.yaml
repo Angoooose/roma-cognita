@@ -15608,8 +15608,9 @@
           locator: '34.33'
           url: https://la.wikisource.org/wiki/Naturalis_Historia/Liber_XXXIV
           quote: >-
-            in foro boario, qui triumphalis vocatur atque per triumphos vestitur habitu
-            triumphali
+            Fuisse autem statuariam artem familiarem Italiae quoque et vetustam,
+            indicant Hercules ab Euandro sacratus, ut produnt, in foro boario, qui
+            triumphalis vocatur atque per triumphos vestitur habitu triumphali
           supports: [known]
         - source: platner-ashby
           locator: 'Hercules Invictus, Ara Maxima, p. 254'
