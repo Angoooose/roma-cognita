@@ -409,8 +409,8 @@
         - source: camardo-rossetto-ponti
           locator: 'Ponte Fabricio'
           quote: >-
-            molto lunghe erano le rampe che raccordavano la struttura a terra, sorretta
-            da archi più piccoli
+            erano le rampe che raccordavano la struttura a terra, sorretta da archi più
+            piccoli
           supports: [guessed]
         - source: inglese-maiorino-2020
           locator: 'p. 149'
@@ -428,7 +428,8 @@
           locator: 'p. 148'
           url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
           quote: >-
-            il ponte ha una larghezza massima di circa 6,30 m (misurata all’esterno dei parapetti)
+            il ponte ha una larghezza massima di circa 6,30 m … all’esterno dei
+            parapetti
           supports: [known]
         - source: inglese-maiorino-2020
           locator: 'p. 151'
@@ -12587,6 +12588,7 @@
       supports: []
     - source: platner-ashby
       locator: 'Tabernae circa Forum, p. 505'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Tabernae_circa_Forum.html'
       quote: >-
         the veteres on the south side between the vicus Tuscus and the temple of Saturn
       supports: []
@@ -12703,7 +12705,7 @@
       sources:
         - source: cassius-dio
           locator: '42.18'
-          url: https://www.gutenberg.org/ebooks/11607
+          url: https://www.gutenberg.org/cache/epub/11607/pg11607.txt
           quote: >-
             they took down the images of Pompey and of Sulla that stood upon the
             rostra
@@ -12766,12 +12768,11 @@
     - { source: cassius-dio, locator: '43.49.1' }
     - source: cassius-dio
       locator: '42.18'
-      url: https://www.gutenberg.org/ebooks/11607
+      url: https://www.gutenberg.org/cache/epub/11607/pg11607.txt
       quote: >-
         they took down the images of Pompey and of Sulla that stood upon the rostra
     - source: appian
       locator: 'BC 1.97'
-      url: https://archive.org/details/appiansromanhist03appi
       quote: >-
         his gilded equestrian statue was erected in front of the rostra
     - { source: velleius, locator: '2.61.3' }
@@ -15936,9 +15937,8 @@
       locator: 'Porta Flumentana'
       url: 'https://www.digitalaugustanrome.org/records/porta-flumentana/'
       quote: >-
-        Unlocated ‘River Gate’ (Festus 79: Flumentana porta) in the Republican
-        defenses along the *Tiber, widely agreed to have spanned the street leading
-        to the *Pons Aemilius
+        Unlocated ‘River Gate’ … in the Republican defenses along the *Tiber, widely
+        agreed to have spanned the street leading to the *Pons Aemilius
       supports: [location, from]
     - source: digital-augustan-rome
       locator: 'Pons Aemilius'
