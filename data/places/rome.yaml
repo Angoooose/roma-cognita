@@ -5636,6 +5636,13 @@
             most spectators sat in wooden stands erected along portions of the long
             sides of the Circus; limited stone seating was reserved for the élite
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            a hairpin-track designed for chariot racing, situated in the valley between
+            the *Palatine and *Aventine
+          supports: [known]
     - part: base
       known: >-
         Caesar’s stands ran round both long sides and the curved end, in three tiers.
@@ -5656,7 +5663,15 @@
           locator: '3.68.2'
           url: https://topostext.org/work/139
           quote: >-
-            a canal has been dug, ten feet in depth and width, to receive water
+            Round about it on the two longer sides and one of the shorter sides a canal
+            has been dug, ten feet in depth and width, to receive water
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            In 46 B.C., Caesar enlarged the Circus … he extended the stands flanking the
+            long sides and added seating around the SE semicircular end
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Circus Maximus'
@@ -5684,7 +5699,13 @@
           locator: 'Circus Maximus'
           url: https://www.digitalaugustanrome.org/records/circus-maximus/
           quote: >-
-            12 starting gates
+            Each gate had a pair of wooden doors, which were simultaneously opened
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            12 starting gates … stood at the Forum Bovarium end
           supports: [known]
         - source: platner-ashby
           locator: 'Circus Maximus, p. 118'
@@ -5708,12 +5729,25 @@
           quote: >-
             wooden stalls with an arcaded, tufa façade facing the track
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            Each gate had a pair of wooden doors, which were simultaneously opened
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Circus Maximus'
+          url: https://www.digitalaugustanrome.org/records/circus-maximus/
+          quote: >-
+            12 starting gates … stood at the Forum Bovarium end
+          supports: [known]
         - source: dionysius
           locator: '3.68.4'
           url: https://topostext.org/work/139
           quote: >-
             there is another portico of one story which has shops in it and habitations
-            over them
+            over them. In this portico there are entrances and ascents for the
+            spectators at every shop
           supports: [known]
     - part: sculpture
       known: >-
@@ -5728,7 +5762,8 @@
           locator: 'Circus Maximus'
           url: https://www.digitalaugustanrome.org/records/circus-maximus/
           quote: >-
-            their axis was adorned with statues set on columns
+            two turning posts … were fixed within the track and their axis was adorned
+            with statues set on columns
           supports: [known]
         - source: platner-ashby
           locator: 'Circus Maximus, p. 115'
@@ -5760,14 +5795,16 @@
           locator: 'Circus Maximus'
           url: https://www.digitalaugustanrome.org/records/circus-maximus/
           quote: >-
-            their axis was adorned with statues set on columns
+            two turning posts … were fixed within the track and their axis was adorned
+            with statues set on columns
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Circus Maximus'
           url: https://www.digitalaugustanrome.org/records/circus-maximus/
           quote: >-
             In 33 B.C. Agrippa erected the famous set of 7 dolphins and a second set of
-            … both along the axis
+            … ova … both along the axis … these were used, like the original set of …
+            ova … to count laps
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Circus Maximus'
@@ -5792,7 +5829,9 @@
           locator: 'Circus Maximus'
           url: https://www.digitalaugustanrome.org/records/circus-maximus/
           quote: >-
-            was an underground altar belonging to the archaic deity Consus
+            Near the first turning post … at the SE end of the track … was an
+            underground altar belonging to the archaic deity Consus … The shrine of
+            *Murcia … stood within the track near the
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Pulvinar ad Circum Maximum'
@@ -5909,21 +5948,21 @@
     In use from the kings; the censors of 174 BCE rebuilt its starting gates. Caesar
     lengthened it and dug a moat between the arena and the seats in 46 BCE, and a fire
     destroyed much of it in 31. The track lay about 5 m below the street outside, as the
-    excavators found of the imperial circus on the same ground. The outline is the valley it filled at its imperial
-    extent; the republican circus lay in the same place but did not reach as far. Caesar
-    rebuilt it in 46 BCE, three stadia long, with a moat round the arena and stands of
-    stone below and timber above behind a one-storey arcade of shops (Pliny, NH 36.102;
-    Dionysius 3.68); Agrippa set up the seven dolphins to count the laps in 33 BCE (Dio
-    49.43.2); in 31 BCE "fire also consumed a considerable portion of the Circus itself"
-    (Dio 50.10.3), and the map shows part of its timber seats burnt that year; which
-    part is not recorded.
-    Before Caesar it had timber stands along parts of its long sides only and no seats
-    round its curved end, and no shops outside; its twelve starting gates were the
-    censors' of 174 BCE, and statues on columns stood down its axis. The turning
-    posts were of wood and the gates of tufa until Claudius. Where along the axis the
-    statues, altars and lap counters stood, and where the gods' box was in the seats, is
-    not known. How far Caesar
-    lengthened it is not recorded, so the model keeps the arena's length.
+    excavators found of the imperial circus on the same ground. The outline is the
+    valley it filled at its imperial extent; the republican circus lay in the same place
+    but did not reach as far. Caesar rebuilt it in 46 BCE, three stadia long, with a
+    moat round the arena and stands of stone below and timber above behind a one-storey
+    arcade of shops (Pliny, NH 36.102; Dionysius 3.68); Agrippa set up the seven
+    dolphins to count the laps in 33 BCE (Dio 49.43.2); in 31 BCE "fire also consumed a
+    considerable portion of the Circus itself" (Dio 50.10.3), and the map shows part of
+    its timber seats burnt that year; which part is not recorded, nor how long the
+    repair took: that it was whole again in 30 is a guess. Before Caesar it had timber
+    stands along parts of its long sides only and no seats round its curved end, and no
+    shops outside; its twelve starting gates were the censors' of 174 BCE, and statues
+    on columns stood down its axis. The turning posts were of wood and the gates of tufa
+    until Claudius. Where along the axis the statues, altars and lap counters stood, and
+    where the gods' box was in the seats, is not known. How far Caesar lengthened it is
+    not recorded, so the model keeps the arena's length.
 
 - id: theatrum-pompei
   kind: theatre
