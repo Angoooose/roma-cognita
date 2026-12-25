@@ -59,7 +59,6 @@ import {
   type Site,
   stack,
   trodden,
-  upright,
   yearly,
 } from './worksite.ts'
 
@@ -92,13 +91,6 @@ const TRAVERTINE = C.travertine
 const YELLOW = new THREE.Color('#CDB37E')
 /** The sides of the ground filled in for the square, the colour of the bare ground round it. */
 const FILL = new THREE.Color('#B59C72')
-/** The painted plaster of the house's rooms: red, ochre and white. */
-const PLASTER = [
-  new THREE.Color('#9A6450'),
-  new THREE.Color('#BC9F6E'),
-  new THREE.Color('#E6DCC8'),
-]
-
 /** What stands in each year, 35 BCE the first: courses, or shares of a length. */
 const YEAR = {
   /** Courses of the podium's walls, and the height of the concrete between them. */
@@ -716,51 +708,18 @@ function square(F: Site, f: Palatinus['forecourt'], i: number) {
 /** How deep the portico is. */
 const f5 = 5
 
-/** The rooms of Octavian's house, cut down and filled with earth for the new square. */
+/** The unfinished rooms of the new wing of Octavian's house (octavian.ts), cut down and filled with earth for the new square. */
 function house(F: Site, l: number, i: number) {
   const [v0, v1] = [-l / 2 + 4.5, l / 2 - 2]
   const wall = (r: Rect, h: number, seed: number) => {
     const long = r[1] - r[0] > r[3] - r[2]
     const [a, b] = long ? [r[0], r[1]] : [r[2], r[3]]
     const n = Math.max(1, Math.round((b - a) / 1.7))
-    const paint = PLASTER[Math.floor(lag(seed * 3) * 3)]
     for (let k = 0; k < n; k++) {
       const [p, q] = [a + ((b - a) * k) / n, a + ((b - a) * (k + 1)) / n]
       const z = i ? 0.12 + lag(seed + k) * 0.22 : h * (0.55 + lag(seed * 5 + k) * 0.6)
       const s: Rect = long ? [p, q, r[2], r[3]] : [r[0], r[1], p, q]
       ashlar(F, s, 0, z, 0.3, SITE.core)
-      if (i || z < 0.7) continue
-      // Its plaster, painted, still on it within.
-      const [e, g] = [0.02, z - 0.08]
-      if (long) {
-        upright(
-          F,
-          [
-            [s[0], s[3] + e],
-            [s[1], s[3] + e],
-          ],
-          0,
-          g * 0.3,
-          RAW.concrete,
-          PLASTER[2],
-        )
-        F.quad(
-          [s[0], s[3] + e, g * 0.3],
-          [s[1], s[3] + e, g * 0.3],
-          [s[1], s[3] + e, g],
-          [s[0], s[3] + e, g],
-          paint,
-        )
-        F.quad(
-          [s[0], s[2] - e, 0],
-          [s[1], s[2] - e, 0],
-          [s[1], s[2] - e, g],
-          [s[0], s[2] - e, g],
-          paint,
-        )
-      } else
-        for (const u of [s[0] - e, s[1] + e])
-          F.quad([u, s[2], 0], [u, s[3], 0], [u, s[3], g], [u, s[2], g], paint)
     }
   }
   const T = 0.5

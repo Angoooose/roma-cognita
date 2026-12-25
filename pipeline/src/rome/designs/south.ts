@@ -386,6 +386,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
       {
         from: -79,
         model: 'temple',
+        ownWorks: 'aedes-portuni',
         guessed: false,
         front: 4,
         podium: 2.5,
@@ -393,11 +394,11 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
         plan: 'pseudoperipteral',
         porch: 3,
         order: 'ionic',
-        column: 8.5,
+        column: 8.24,
       },
     ],
     guessed: true,
-    why: 'The older temple, of the late 4th or early 3rd century, stood on a podium of Grotta Oscura tufa "6-m-tall", with "a tall, arched passageway (H. 6 m)" in its north front, much of it buried by the raising of the ground round it in the early 2nd century; its superstructure is not known, so it is the plain shape of DEFAULT_TEMPLE on the same footprint, the passage not drawn. The present temple was "built on the same podium around 80/70 B.C." (DAR, Portunus, after Ruggiero 265–282 and Colini and Buzzetti 16–20; Coarelli argued for the early 2nd century), "essentially built of Anio tufa, with special elements articulated in travertine" (DAR, after Adam and Ruggiero), rising from 80 BCE: "20 metres long and 12 wide", on a podium "2.50 metres in height and originally 26 metres long" (P&A, Mater Matuta, pp. 330–331), Ionic, four columns across and two more down each side of the porch, half-columns engaged in the cella\'s walls; of tufa and travertine under white stucco; facing north-north-west to the river and the Pons Aemilius (OpenStreetMap, way 251331418). Its precinct lay "at a notably lower elevation than the Forum" (DAR, Tiberis: Grand Embankment), how much is not given: taken as 11 m above the sea, a metre below it. Its column height is not published: about 8.5 m.',
+    why: 'The older temple, of the late 4th or early 3rd century, stood on a podium of Grotta Oscura tufa "6-m-tall", with "a tall, arched passageway (H. 6 m)" in its north front, much of it buried by the raising of the ground round it in the early 2nd century; its superstructure is not known, so it is the plain shape of DEFAULT_TEMPLE on the same footprint, the passage not drawn. The present temple was "built on the same podium around 80/70 B.C." (DAR, Portunus, after Ruggiero 265–282 and Colini and Buzzetti 16–20; Coarelli argued for the early 2nd century), "essentially built of Anio tufa, with special elements articulated in travertine" (DAR, after Adam and Ruggiero), rising from 80 BCE: "20 metres long and 12 wide", on a podium "2.50 metres in height and originally 26 metres long" (P&A, Mater Matuta, pp. 330–331), Ionic, four columns across and two more down each side of the porch, half-columns engaged in the cella\'s walls; of tufa and travertine under white stucco; facing north-north-west to the river and the Pons Aemilius (OpenStreetMap, way 251331418). Its precinct lay "at a notably lower elevation than the Forum" (DAR, Tiberis: Grand Embankment), how much is not given: taken as 11 m above the sea, a metre below it. Its columns are 8.24 m high (Adam 1994, p. 10). Its works are drawn year by year by the engine\'s portuni.ts, where their sources are.',
   },
   'aedes-herculis-olivarii': {
     model: 'tholos',

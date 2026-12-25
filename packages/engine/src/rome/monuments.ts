@@ -8,6 +8,10 @@ import { capitolinus } from './capitolinus.ts'
 import { forum } from './forum.ts'
 import { iulia } from './iulia.ts'
 import { curiaIulia, type CuriaIulia } from './curiaiulia.ts'
+import { hostilia, hostiliaBurnt } from './hostilia.ts'
+import { octavian, type Octavian } from './octavian.ts'
+import { portuni, type Portuni } from './portuni.ts'
+import { saepta, type Saepta } from './saepta.ts'
 import { divus, divusWorks } from './divus.ts'
 import { saturni } from './saturni.ts'
 import { genetrix, iulium } from './iulium.ts'
@@ -126,6 +130,18 @@ export function buildDesign(b: Builder, d: Design, base: number) {
   build(F, d as never, w, l, b.face, b.shade)
 }
 
+/** Draws a building's ruin after a fire, where its design has one of its own; false where it has none. */
+export function ownRuin(b: Builder, d: Design, base: number) {
+  const ruin = OWN_RUINS[d.ownWorks as string]
+  if (!ruin) return false
+  const F = new Frame(b, d.centre[0], d.centre[1], d.bearing, base)
+  const [w, l] = (d.extent as Pt | undefined) ?? d.size
+  ruin(F, d as never, w, l, b.face, b.shade)
+  return true
+}
+
+const OWN_RUINS: Record<string, Build<never>> = { 'curia-hostilia': hostiliaBurnt }
+
 /** Buildings whose works are drawn year by year from their own evidence, by their design's `ownWorks`. */
 const OWN_WORKS: Record<string, Build<never>> = {
   'pompey-theatre': pompeyTheatre,
@@ -136,6 +152,13 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'basilica-iulia': iulia,
   'aedes-saturni': saturni,
   'divus-iulius': divusWorks,
+  'saepta-iulia': (F, d: Design & Saepta & { voting: Voting }, w, l, face, shade) =>
+    saepta(F, d, w, l, face, shade, (S) => voting(S, d.voting)),
+  'curia-hostilia': hostilia,
+  'domus-augusti': (F, d: Design & Domus & Octavian, w, l, face, shade) =>
+    octavian(F, d, w, l, face, (S) => domus(S, d, w, l, face, shade)),
+  'aedes-portuni': (F, d: Portuni & Design, w, l, face, shade) =>
+    portuni(F, d, w, l, face, (S) => BUILD.temple(S, d as never, w, l, face, shade)),
   'curia-iulia': (F, d: Design & Curia & CuriaIulia & Building, w, l, face, shade) =>
     curiaIulia(F, d, w, l, face, (S) => curia(S, d, w, l, face, shade)),
   'forum-iulium': iulium,
@@ -2626,6 +2649,8 @@ interface Domus {
   row?: ShopRow
   /** Great rooms side by side open on the back of its first court, their mouths this wide. */
   halls?: { n: number; w: number }
+  /** How deep the walk behind a colonnade is, metres, if not `WALK`. */
+  walk?: number
   /** A warehouse's rooms opening on its courts, not a house's front door. */
   store?: boolean
 }
@@ -2653,7 +2678,8 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
     })
   // The courts: their walls down to the ground, a pool, a garden or a paved yard.
   courts.forEach(([cw, cl, cu, cv, garden], k) => {
-    const walk = d.colonnade === 'all' ? WALK + 0.8 : d.colonnade === k ? WALK : 0
+    const walk =
+      d.colonnade === 'all' ? WALK + 0.8 : d.colonnade === k ? (d.walk ?? WALK) : 0
     const [u0, u1] = [cu - cw / 2, cu + cw / 2]
     const [v0, v1] = [cv - cl / 2, cv + cl / 2]
     F.box(
@@ -2720,7 +2746,7 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
   })
   if (d.halls) {
     const [cw, cl, cu, cv] = courts[0]
-    const v = cv - cl / 2 + 0.03
+    const v = cv - cl / 2 - (d.colonnade === 0 ? (d.walk ?? WALK) : 0) + 0.03
     const { n, w: hw } = d.halls
     for (let k = 0; k < n; k++) {
       const u = cu - cw / 2 + ((k + 0.5) * cw) / n

@@ -2524,9 +2524,27 @@ export function bakeModel(m: ModelInput) {
   // A garden laid out within the window (Lucullus', Maecenas') takes the houses on
   // its ground when it comes, as a monument does.
   const laidOut = m.grounds.filter((gr) => gr.years[0] > WINDOW[0] && gr.of === undefined)
+  // And a building that spreads takes the ground beside it (`taken`).
+  const spread = monuments.flatMap((mo) => {
+    const t = mo.design?.d.taken
+    if (!t) return []
+    const { centre, axis } = mo.design!
+    const [u0, u1, v0, v1] = t.ground
+    const ring = [
+      [u0, v0],
+      [u1, v0],
+      [u1, v1],
+      [u0, v1],
+    ].map(([u, v]): Pt => [
+      centre[0] + axis[1] * u + axis[0] * v,
+      centre[1] - axis[0] * u + axis[1] * v,
+    ])
+    return [{ ring, from: t.from }]
+  })
   const until = (pts: Pt[], own?: RecordedGround) =>
     Math.min(
       100000,
+      ...spread.filter((s) => pts.some((q) => inRing(q, s.ring))).map((s) => s.from - 1),
       ...late
         .filter((mo) => pts.some((q) => inside(q, mo)))
         .map((mo) => yearsOf(mo.id)[0] - 1),

@@ -17,7 +17,7 @@ import {
   BLOCKS,
   type Stone,
 } from './builder.ts'
-import { buildDesign, type Design } from './monuments.ts'
+import { buildDesign, type Design, ownRuin } from './monuments.ts'
 import { Frame, PART } from './architecture.ts'
 import { LEVEL } from './evidence.ts'
 import { type Footprints, footprints } from './footprints.ts'
@@ -680,6 +680,10 @@ function raise(
     return
   }
   const burnt = sp.kind === 'burnt'
+  if (burnt && m.design) {
+    b.dates = [a, z, 1, 0]
+    if (ownRuin(b, inPhase(m.design, phase), m.base)) return
+  }
   b.dates = [a, z, w0, w1]
   const start = b.mark()
   monument(b, m, phase)
@@ -740,12 +744,15 @@ const spansGround = ({ design }: Monument) =>
 function monument(b: Builder, m: Monument, year: number) {
   // Every monument the bake writes has a design (pipeline model.ts says if one has not).
   if (!m.design) return
-  const { phases, ...d } = m.design
-  const now = Object.assign({}, d, ...(phases ?? []).filter((ph) => ph.from <= year))
   b.spansGround = spansGround(m)
-  const built = buildDesign(b, now, m.base)
+  const built = buildDesign(b, inPhase(m.design, year), m.base)
   b.spansGround = false
   return built
+}
+
+/** A design as it is in `year`, its phases until then laid over it. */
+function inPhase({ phases, ...d }: Design, year: number): Design {
+  return Object.assign({}, d, ...(phases ?? []).filter((ph) => ph.from <= year))
 }
 
 /** A tiled roof, weathered: lighter or darker, and now and then browner or redder. */

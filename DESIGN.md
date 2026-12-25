@@ -1515,9 +1515,10 @@ What is known and what is generated are kept apart in the data too:
   - Round it, for the years each is needed: a free-standing scaffold of poles
     round the cella's flanks and back (a marble face takes no putlog holes; J.-P.
     Adam, _Roman Building_, 1994, pp. 145–156); a crane of two legs worked by a
-    treadwheel (Vitruvius 10.2.1–3; the Haterii relief); and the yard before its
-    front, with tufa seasoning in stacks (Vitruvius 2.7.5), drums, a roughed
-    capital, heaps of lime and sand, roof timbers and tiles. Left out, as not
+    treadwheel (Vitruvius 10.2.1–3; the Haterii relief), standing outside the
+    eaves; and the yard before its front, trodden earth with tufa seasoning in
+    stacks (Vitruvius 2.7.5), drums, a roughed capital, a pit of slaking lime,
+    heaps of sand and pozzolana, roof timbers and tiles. Left out, as not
     attested: wheelbarrows, decked planking, turning jibs, cranes worked by
     cranks.
   - **Every type works in the same seven stages** (ground, base, walls, upper,
@@ -1617,6 +1618,26 @@ What is known and what is generated are kept apart in the data too:
     three vaulted tunnels (Zink 2012, pp. 389–397); then marble walls and columns, and the
     yellow portico beside them. The order, each year's state, the house's rooms and the yard
     are guesses, and the record says so.
+  - **Octavian's own house is built, lived in and begun again** (`octavian.ts`). Its first
+    court goes up from 42 to 40 BCE. In 36 he starts a second to the east, and lightning
+    stops it: "la plupart des pièces … ne furent pas achevées" (Gros 2009, § 6), some still
+    full of the hill's own earth (Pensabene). So 36 shows the house standing beside a wing
+    of half-built rooms, the old court's columns being changed for travertine. The years,
+    how far the wing had got and the yards are guesses, and the record says so.
+  - **The senate house burns, and is rebuilt** (`hostilia.ts`). For 52 BCE a design may have
+    a ruin of its own (`OWN_RUINS`) in place of the cut-down shell: walls broken and blackened,
+    the roof's charred timbers inside. Faustus Sulla then builds on what is sound, idle in 48 while
+    he is with the Pompeians, finished by 46, when Cicero speaks of its walls (_Marc._ 10).
+    How much stood, what was kept and each year's state are guesses, and the record says so.
+  - **The Saepta rises from its south end** (`saepta.ts`), a state for each year from 43 to
+    40 BCE, on footings dug round the old voting lanes. Its long walks go up side by side
+    (`walk.ts`), without the marble that Agrippa added (Dio 53.23.2). No source dates any
+    step, so the years are guesses too, and the record says so.
+  - **Portunus's temple goes up on an older one** (`portuni.ts`), a state for each year from
+    80 to 76 BCE: the old platform cut down, travertine slabs clamped round tufa and rammed
+    earth, tufa walls between travertine columns, white stucco last (Adam 1994, pp. 6, 45–49,
+    102; Fiechter 1906, p. 245). It is dated only to within a few decades, so the years, the order
+    and the yard are guesses, and the record says so.
   - **Three bridges are building sites** (`bridgeworks.ts`), each drawn at one moment of
     its year: the Fabrician in 62 BCE with one arch closed and the other half laid; the
     Cestian in 46, a guessed year, with its piers being founded; the old bridge of piles in

@@ -503,6 +503,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'saepta-iulia': {
     model: 'porticus',
+    ownWorks: 'saepta-iulia',
     at: [12.47801, 41.89762],
     size: [121.5, 305],
     bearing: 356.5,
@@ -517,7 +518,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     closed: true,
     gate: { w: 9, fall: 0.35 },
     voting: { lanes: 35, w: 88, from: -78, long: 60 },
-    why: 'Lepidus\'s building, "with porticos all around it for the meetings of the comitia tributa" (Dio 53.23.2); what he built it of is not said, and the marble facing was Agrippa\'s, in 26 BCE. Drawn on Gatti\'s plan of its successor (Humm 2019, fig. 4, scale bar 150 m, laid on OpenStreetMap to about 3 m): 121.5 by 305 m over the walls, 3.5° west of north, walks about 14 m deep down both long sides and a hall across the north, where "the main entrance … was probably"; "the short S end had no corresponding colonnade" (DAR, Saepta Iulia). A plain wall is drawn there, a guess, as are the columns, the roofs, the earth floor and the lanes and gangways of a voting day (see the Ovile\'s).',
+    why: 'Lepidus\'s building, "with porticos all around it for the meetings of the comitia tributa" (Dio 53.23.2); what he built it of is not said, and the marble facing was Agrippa\'s, in 26 BCE. Drawn on Gatti\'s plan of its successor (Humm 2019, fig. 4, scale bar 150 m, laid on OpenStreetMap to about 3 m): 121.5 by 305 m over the walls, 3.5° west of north, walks about 14 m deep down both long sides and a hall across the north, where "the main entrance … was probably"; "the short S end had no corresponding colonnade" (DAR, Saepta Iulia). A plain wall is drawn there, a guess, as are the columns, the roofs, the earth floor and the lanes and gangways of a voting day (see the Ovile\'s). Its works are drawn year by year by the engine\'s saepta.ts, where their sources are.',
   },
   'villa-publica': {
     model: 'villa',

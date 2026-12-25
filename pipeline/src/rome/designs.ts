@@ -108,6 +108,11 @@ interface Placing {
    */
   kept?: [number, number, number, number]
   /**
+   * Ground beside it built on from a later year than its own, across from and to and along
+   * from and to: the houses there stand until then.
+   */
+  taken?: { from: number; ground: [number, number, number, number] }
+  /**
    * Ground round it trodden bare, across from and to and along from and to (plate.ts
    * `trodden`): a port's or a warehouse's, outside the walled city.
    */

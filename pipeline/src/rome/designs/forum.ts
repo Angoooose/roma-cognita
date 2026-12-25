@@ -464,6 +464,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
   },
   'curia-hostilia': {
     model: 'curia',
+    ownWorks: 'curia-hostilia',
     at: [12.4849, 41.8931],
     size: [18, 27],
     bearing: 180,
@@ -474,7 +475,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     podium: 1.5,
     phases: [{ from: -79, extent: [18, 27], offset: [0, 0], h: 18 }],
     guessed: true,
-    why: "Its site is north of the Comitium, facing south (P&A, Curia Hostilia, pp. 142–143), unexcavated under SS. Luca e Martina; the size is DFR's hypothesis for Sulla's enlargement, about 27 by 18 m. DFR gives the old one about 15 m of height and enlarges Sulla's in proportion, about 18; Vitruvius' rule for a curia, half the sum of its length and width (5.2.1), would give 22. Sulla pulled the old curia down and built it larger in 81–80 BCE, forward over the Comitium's north 'horns' where the statues of Pythagoras and Alcibiades had stood (Pliny, NH 34.26; Humm 2005, p. 611); P&A's 'somewhat enlarged'. The older curia's size is not known: drawn a little smaller, about 18 by 15 m, behind the Comitium's steps, as that implies (an inference).",
+    why: "Its site is north of the Comitium, facing south (P&A, Curia Hostilia, pp. 142–143), unexcavated under SS. Luca e Martina; the size is DFR's hypothesis for Sulla's enlargement, about 27 by 18 m. DFR gives the old one about 15 m of height and enlarges Sulla's in proportion, about 18; Vitruvius' rule for a curia, half the sum of its length and width (5.2.1), would give 22. Sulla pulled the old curia down and built it larger in 81–80 BCE, forward over the Comitium's north 'horns' where the statues of Pythagoras and Alcibiades had stood (Pliny, NH 34.26; Humm 2005, p. 611); P&A's 'somewhat enlarged'. The older curia's size is not known: drawn a little smaller, about 18 by 15 m, behind the Comitium's steps, as that implies (an inference). Its burnt shell and its rebuilding are drawn by the engine's hostilia.ts, where their sources are.",
   },
   'basilica-porcia': {
     model: 'basilica',

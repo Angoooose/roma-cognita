@@ -699,7 +699,8 @@
   usedBy: >-
     pipeline/src/rome/designs/campus.ts, packages/engine/src/rome/marcellus.ts,
     packages/engine/src/rome/bridgeworks.ts, packages/engine/src/rome/curiaiulia.ts,
-    packages/engine/src/rome/divus.ts
+    packages/engine/src/rome/divus.ts, packages/engine/src/rome/hostilia.ts,
+    packages/engine/src/rome/saepta.ts
 
 - id: polybius
   kind: ancient
@@ -719,7 +720,8 @@
   kind: ancient
   citation: Cicero, Epistulae ad Atticum
   usedBy: >-
-    packages/engine/src/rome/aemilia.ts, packages/engine/src/rome/iulium.ts
+    packages/engine/src/rome/aemilia.ts, packages/engine/src/rome/iulium.ts,
+    packages/engine/src/rome/saepta.ts
 
 - id: cicero-pis
   kind: ancient
@@ -798,6 +800,7 @@
 - id: bellum-africum
   kind: ancient
   citation: '[Caesar], Bellum Africum'
+  usedBy: packages/engine/src/rome/hostilia.ts
 
 - id: bellum-hispaniense
   kind: ancient
@@ -1319,6 +1322,7 @@
     Archaeological Mapping Lab), the successor to L. Haselberger, D. G. Romano and
     E. A. Dumser (eds.), Mapping Augustan Rome, JRA Supplement 50 (2002)
   url: https://www.digitalaugustanrome.org/
+  usedBy: packages/engine/src/rome/octavian.ts
   note: >-
     A plan of the city in 14 CE, its streets "attested / hypothetical", with an
     entry for each. Read as a scholarly source for which streets there were and
@@ -1774,11 +1778,15 @@
 - id: colini-buzzetti-1986
   kind: modern
   citation: A. M. Colini and C. Buzzetti, "Aedes Portuni in Portu Tiberino", BullCom 91 (1986), 7–30
-  note: Cited through Digital Augustan Rome.
+  note: >-
+    The building measured and read stone by stone. Open page by page in Persée's reader;
+    each citation links to its page there.
 
 - id: adam-1994
   kind: modern
   citation: J.-P. Adam, Le temple de Portunus au Forum Boarium (Rome, 1994)
+  url: https://www.persee.fr/doc/efr_0000-0000_1994_mon_199_1
+  usedBy: packages/engine/src/rome/portuni.ts
   note: Cited through Digital Augustan Rome.
 
 - id: cozza-tucci-2006
@@ -2582,6 +2590,7 @@
   kind: ancient
   citation: Asconius, Commentary on Cicero's Pro Milone
   url: https://www.attalus.org/latin/asconius2.html
+  usedBy: packages/engine/src/rome/hostilia.ts
   note: Cited by the pages of A. C. Clark's edition (Oxford, 1907).
 
 - id: cicero-nd
@@ -3415,7 +3424,9 @@
     P. Pensabene and E. Gallocchio, "Problemi ricostruttivi negli ambienti della Casa di
     Augusto sul Palatino", in Topographie et urbanisme de la Rome antique (Caen, 2022)
   url: https://books.openedition.org/puc/29079
-  usedBy: pipeline/src/rome/designs/capitol.ts
+  usedBy: >-
+    pipeline/src/rome/designs/capitol.ts, packages/engine/src/rome/octavian.ts,
+    packages/engine/src/rome/palatinus.ts
   note: >-
     Plans of the lower house's western court (fig. 6) and of the House of Livia (fig. 11).
     Cited by the paragraph numbers of the open page.
@@ -3426,6 +3437,7 @@
     P. Gros, "Les limites d'un compromis historique : de la domus vitruvienne à la maison
     augustéenne du Palatin", in Le principat d'Auguste (Rennes, 2009)
   url: https://books.openedition.org/pur/125841
+  usedBy: packages/engine/src/rome/octavian.ts
   note: The two courts of Octavian's unfinished house. Cited by the paragraph numbers of the open page.
 
 - id: cicero-har
@@ -3631,3 +3643,29 @@
     Pp. 138–150: the temple of the deified Julius measured on its ruin, with a restored plan
     (p. 140) and a table of its sizes in Roman feet (p. 147). He restores the columns Ionic or
     Composite, where later studies have them Corinthian.
+
+- id: cicero-marcell
+  kind: ancient
+  citation: Cicero, Pro Marcello
+  url: https://www.thelatinlibrary.com/cicero/marc.shtml
+  usedBy: packages/engine/src/rome/hostilia.ts
+
+- id: fiechter-1906
+  kind: modern
+  citation: >-
+    E. Fiechter, "Der ionische Tempel am Ponte Rotto in Rom", Mitteilungen des Kaiserlich
+    Deutschen Archäologischen Instituts, Römische Abteilung 21 (1906), pp. 220–279
+  url: https://archive.org/details/mitteilungendesd21deut
+  usedBy: packages/engine/src/rome/portuni.ts
+  note: The temple of Portunus drawn and measured, with which stone is used where (p. 245).
+
+- id: pensabene-interview
+  kind: modern
+  citation: >-
+    P. Pensabene, interview on P. Pensabene (ed.), Il complesso di Augusto sul Palatino
+    (Rome, L'Erma di Bretschneider), Letture.org
+  url: https://www.letture.org/il-complesso-di-augusto-sul-palatino-patrizio-pensabene
+  usedBy: packages/engine/src/rome/octavian.ts
+  note: >-
+    The excavator's own summary of the house's two phases and their dates; the book itself was
+    not open to read.

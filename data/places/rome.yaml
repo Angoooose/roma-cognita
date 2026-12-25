@@ -9891,7 +9891,7 @@
     - { text: Ovile, lang: la, preferred: true }
     - { text: The Sheepfold, lang: en }
   from: before 133 BCE
-  to: { earliest: 44 BCE, latest: 36 BCE }
+  to: c. 44 BCE
   prominence: 5
   form:
     - part: base
@@ -9952,16 +9952,20 @@
   confidence: uncertain
   review: draft
   note: >-
-    The voting enclosure of the Republic, called the sheepfold because it looked like
-    one. It was already used in 211 BCE. Nothing of it has been found, but the later
-    Saepta stood in the same place, so it’s drawn there. Its fences were put up for
-    the vote and taken down afterwards. The map shows them as on a voting day.
+    The voting enclosure of the Republic, called the sheepfold because it looked
+    like one. It was already used in 211 BCE. Nothing of it has been found, but the
+    later Saepta stood in the same place, so it’s drawn there. Its fences were put
+    up for the vote and taken down afterwards. The map shows them as on a voting
+    day. It’s drawn until 44 BCE, though nobody knows which year the building of the
+    Saepta began.
   reasoning: >-
-    The voting enclosure of the Republic, named for its likeness to a sheepfold; already
-    used in 211 BCE (Livy). Castagnoli showed that the Saepta stood exactly where it had
-    been (Humm 2019, § 8), so it is drawn there and ends when that begins. Nothing of it
-    is known on the ground. The fences were movable, put up for the assembly and taken
-    down after it; they are drawn as on a voting day.
+    The voting enclosure of the Republic, named for its likeness to a sheepfold;
+    already used in 211 BCE (Livy). Castagnoli showed that the Saepta stood exactly
+    where it had been (Humm 2019, § 8), so it is drawn there and ends when that
+    begins. Nothing of it is known on the ground. The fences were movable, put up
+    for the assembly and taken down after it; they are drawn as on a voting day.
+    When that was is not recorded: 43, the first year Lepidus could have taken it up
+    after Caesar's death, is a guess.
 
 - id: subura
   kind: district
@@ -12798,8 +12802,8 @@
   condition:
     - { value: standing, from: before 133 BCE, to: 53 BCE }
     - { value: burnt, from: 52 BCE, to: 52 BCE }
-    - { value: under construction, from: 51 BCE, to: 46 BCE }
-    - { value: standing, from: 45 BCE, to: 45 BCE }
+    - { value: under construction, from: 51 BCE, to: 47 BCE }
+    - { value: standing, from: 46 BCE, to: 45 BCE }
   prominence: 5
   form:
     - part: base
@@ -12972,6 +12976,19 @@
       quote: >-
         In 44 B.C. it was decided to build a new curia
       supports: [to]
+    - source: asconius
+      locator: '33 C'
+      quote: >-
+        cremavitque subselliis et tribunalibus et mensis et codicibus librariorum; quo
+        igne et ipsa quoque curia flagravit
+      supports: [condition]
+    - source: cicero-marcell
+      locator: '10'
+      url: https://www.thelatinlibrary.com/cicero/marc.shtml
+      quote: >-
+        Parietes (me dius fidius) ut mihi videtur huius curiae tibi gratias agere
+        gestiunt
+      supports: [condition]
     - source: cassius-dio
       locator: '44.5.1'
       quote: >-
@@ -12983,21 +13000,29 @@
   note: >-
     The old senate house, on the north side of the Comitium. In 100 BCE a crowd tore
     the tiles off its roof to stone Saturninus and Glaucia, who were shut inside.
-    Sulla enlarged it in 80. It burned at Clodius’s funeral in 52, was rebuilt by
-    Sulla’s son, and was pulled down in 44 as Caesar built a new one.
+    Sulla enlarged it in 80. In January 52 a mob burned Clodius’s body in it on a
+    pyre of benches and record books, and the building burned too. Sulla’s son
+    rebuilt it. When he finished isn’t recorded: the map has the work done by 46,
+    when Cicero seems to speak in it. It was pulled down in 44 as Caesar built a new
+    one.
   reasoning: >-
     The old senate house on the north side of the Comitium, facing south, enlarged
-    by Sulla in 80 BCE. Burnt at Clodius's funeral in January 52 BCE and rebuilt by
-    Faustus Sulla (Cicero, De finibus 5.2, "hanc novam", in 45), then pulled down in
-    44 for a temple of Felicitas as Caesar built his own. No readable text dates
-    Sulla's works, so the enlarged curia simply replaces the old one in 80 (in the
-    design, not the condition). In 100 BCE the crowd stripped its roof of tiles to
-    stone Saturninus and Glaucia, shut inside by Marius (Appian, BC 1.32). Its
-    position is "deeply controversial" (Zampieri 2017, p. 128): it is drawn
-    under SS. Luca e Martina, the view most widely held, though Amici puts it
-    where the Curia Iulia stands. The heights follow the Digitales Forum
-    Romanum, which gives the old curia about 15 m and enlarges Sulla’s in
-    proportion, and calls both hypothetical.
+    by Sulla in 80 BCE. Burnt at Clodius's funeral in January 52 BCE (Asconius 33 C)
+    and rebuilt by Faustus Sulla (Cicero, De finibus 5.2, "hanc novam", in 45). No
+    source dates the end of his works. Cicero, thanking Caesar in the Senate in 46,
+    has "the walls of this curia" thank him too (Pro Marcello 10), taken as this
+    hall, so it stands again from that year; Faustus was abroad with the Pompeians
+    from 49 and killed in 46, so the works are drawn idle in 48, a guess. It was
+    pulled down in 44 for a temple of Felicitas as Caesar built his own. No readable
+    text dates Sulla's works, so the enlarged curia simply replaces the old one in
+    80 (in the design, not the condition). In 100 BCE the crowd stripped its roof of
+    tiles to stone Saturninus and Glaucia, shut inside by Marius (Appian, BC 1.32).
+    Its position is "deeply controversial" (Zampieri 2017, p. 128): it is drawn
+    under SS. Luca e Martina, the view most widely held, though Amici puts it where
+    the Curia Iulia stands. The heights follow the Digitales Forum Romanum, which
+    gives the old curia about 15 m and enlarges Sulla’s in proportion, and calls
+    both hypothetical.
+
 - id: basilica-porcia
   kind: basilica
   within: roma
@@ -13692,20 +13717,23 @@
 - id: domus-augusti
   kind: house
   within: roma
-  location: [12.48535, 41.88857]
+  location: [12.485188, 41.888867]
   names:
     - { text: Domus Augusti, lang: la, preferred: true }
     - { text: House of Octavian, lang: en }
-  from: before 36 BCE
+  from: c. 42 BCE
   to: 36 BCE
-  condition: under construction
+  condition:
+    - { value: under construction, from: c. 42 BCE, to: c. 40 BCE }
+    - { value: standing, from: c. 39 BCE, to: 37 BCE }
+    - { value: under construction, from: 36 BCE, to: 36 BCE }
   prominence: 5
   form:
     - part: base
       known: >-
         It stood on terraces cut in the slope.
       guessed: >-
-        Its outline towards the Circus.
+        Its outline towards the Circus. Small rooms to the west are not drawn.
       sources:
         - source: digital-augustan-rome
           locator: 'Domus: Augustus'
@@ -13715,10 +13743,11 @@
           supports: [known]
     - part: court
       known: >-
-        A court with a colonnade round it. A second to the east was begun, and is not
-        drawn.
+        A court with a colonnade round it. A second to the east was begun after the first,
+        and never finished.
       guessed: >-
-        Its size, about 22 m square, measured on a published plan.
+        Its size, about 22 m square, measured on a published plan. How far the second had
+        got.
       sources:
         - source: gros-2009
           locator: '§ 6'
@@ -13783,6 +13812,23 @@
     - { source: cassius-dio, locator: '49.15.5' }
     - { source: suetonius-aug, locator: '72' }
     - { source: osm-rome, locator: way/132581385 }
+    - source: gros-2009
+      locator: '§ 2'
+      url: https://books.openedition.org/pur/125841
+      quote: >-
+        a été confisquée en 42
+      supports: [from]
+    - source: pensabene-interview
+      locator: 'on the complex and its parts'
+      quote: >-
+        la casa di Ottaviano (42-36 a.C.) e la cosiddetta casa interrotta (36-35 a.C.)
+      supports: [from, condition]
+    - source: pensabene-interview
+      locator: 'on the doubling of the house'
+      quote: >-
+        non si realizzarono i pavimenti e alcuni ambienti non furono svuotati del terreno
+        del pendio entro cui furono costruiti
+      supports: [condition]
     - source: velleius
       locator: '2.81.3'
       quote: >-
@@ -13823,25 +13869,33 @@
   confidence: uncertain
   review: draft
   note: >-
-    A large house on the Palatine that Octavian was making out of houses he had bought
-    up. In 36 BCE lightning struck it, and the unfinished house was filled in to make
-    the terrace of Apollo’s temple. When he began it isn’t known. One reading of the
-    remains has it built after 36 instead. Where he lived afterwards is disputed.
+    Octavian’s house on the Palatine, beside the stairs of Cacus. Its excavators
+    date it from 42 BCE, when the house of Hortensius was taken from his son, to 36.
+    After his victory that year he began to double it with a second court to the
+    east. Then lightning struck, he gave the ground to Apollo, and the unfinished
+    wing was buried under the terrace of the god’s temple. Its building years are
+    guesses. One reading of the remains has the whole house built after 36 instead.
   reasoning: >-
-    The house with two peristyles on the lower terrace south-west of Apollo's
-    temple, which Octavian was building out of houses he had bought up through
-    agents (Velleius 2.81.3). Still unfinished, it was filled in after the lightning
-    of 36 BCE to make the temple's terrace (Iacopi and Tedone, RömMitt 2005/6), and
-    the people voted him a house at public expense (Dio 49.15.5). Where he lived
-    after is disputed; the House of Livia next door is drawn as his. No readable text
-    says when the buying or building began, only that the houses had been bought
-    before his return in 36 (Velleius), so the start is an open end. Digital Augustan Rome reads it otherwise, as his house
-    built after 36 and dated "between 36 and 28 B.C." by its remains.
+    The house with two peristyles on the terrace below the House of Livia. On
+    Pensabene and Gallocchio's plan (2022, fig. 11) its rooms lie west of Apollo's
+    temple, by the Scalae Caci, with the western court before them; the outline
+    OpenStreetMap calls the Domus Augusti (way 132581385) lies before the temple,
+    where the second court was begun. The house of Hortensius was confiscated in 42
+    (Gros 2009, § 2); Pensabene dates the first house 42–36 and its doubling, the
+    "casa interrotta", 36–35. How long the first took is not known: three years are
+    drawn, a guess. He was still buying houses about it on his return in 36
+    (Velleius 2.81.3); after the lightning the ground was made over to Apollo (Dio
+    49.15.5) and filled in for the temple's terrace. When the fill was laid is
+    disputed: the excavators have it "peu après Actium" (Gros 2009, § 8). What of
+    the new wing the terrace covers is drawn with the temple's works. Digital
+    Augustan Rome reads the house otherwise, as built after 36 and dated "between 36
+    and 28 B.C." by its remains. Where he lived after is disputed; the House of
+    Livia next door is drawn as his.
 
 - id: casa-romuli
   kind: house
   within: roma
-  location: [12.485043, 41.888982]
+  location: [12.484938, 41.889074]
   names:
     - { text: Casa Romuli, lang: la, preferred: true }
     - { text: Hut of Romulus, lang: en }
@@ -14648,9 +14702,9 @@
     - part: columns
       known: >-
         Four Ionic columns in front and two more down each side of the porch.
-        Half-columns run round the walls of the room.
+        Half-columns run round the walls of the room. They stand 8.24 m high.
       guessed: >-
-        Their height, drawn 8.5 m.
+        How thick they are.
       from: 80 BCE
       sources:
         - source: digital-augustan-rome
@@ -14664,6 +14718,12 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             with five engaged columns in the side walls of the cella and a pronaos
+          supports: [known]
+        - source: adam-1994
+          locator: 'p. 10'
+          url: https://www.persee.fr/doc/page/efr_0000-0000_1994_mon_199_1_5953/efr_0000-0000_1994_mon_199_1_T1_0010_0000
+          quote: >-
+            hauteur totale est de 8,24 m
           supports: [known]
     - part: capitals
       known: >-
@@ -14684,10 +14744,8 @@
           supports: [known]
     - part: walls
       known: >-
-        One room, of tufa. The ox-skulls and garlands along the frieze, now mostly gone,
-        are not drawn.
-      guessed: >-
-        The white stucco over the stone.
+        One room, of tufa, under white stucco. The ox-skulls and garlands along the
+        frieze, now mostly gone, are not drawn.
       from: 80 BCE
       sources:
         - source: platner-ashby
@@ -14703,6 +14761,12 @@
             The frieze was decorated with ox-skulls and garlands, but most of this
             decoration has disappeared
           supports: [known]
+        - source: adam-1994
+          locator: 'p. 6'
+          url: https://www.persee.fr/doc/page/efr_0000-0000_1994_mon_199_1_5953/efr_0000-0000_1994_mon_199_1_T1_0006_0000
+          quote: >-
+            Un stuc blanc qui enduisait la totalité du monument à partir du stylobate
+          supports: [known]
     - part: roof
       guessed: >-
         Its shape and its tiles.
@@ -14713,7 +14777,19 @@
     - { source: osm-rome, locator: way/251331418 }
     - { source: ruggiero-1991, locator: 'pp. 265–282' }
     - { source: colini-buzzetti-1986, locator: 'pp. 8–20' }
-    - { source: adam-1994 }
+    - source: adam-1994
+      locator: 'p. 102'
+      url: https://www.persee.fr/doc/page/efr_0000-0000_1994_mon_199_1_5953/efr_0000-0000_1994_mon_199_1_T1_0102_0000
+      quote: >-
+        araser la partie visible du podium pour y appuyer le soubassement de la nouvelle
+        construction
+      supports: [condition]
+    - source: fiechter-1906
+      locator: 'p. 245'
+      url: https://archive.org/download/mitteilungendesd21deut/mitteilungendesd21deut_djvu.txt
+      quote: >-
+        ist verwendet für alle Bauteile, welche statisch wichtig sind
+      supports: []
     - source: digital-augustan-rome
       locator: 'Portunus, Aedes'
       url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
@@ -14758,24 +14834,24 @@
   review: draft
   note: >-
     The temple of Portunus, god of the harbour, still stands by the river. It was
-    built about 80 to 70 BCE on the base of an older temple. Nobody knows what stood
-    on that base before, so until 80 it’s drawn as a plain shape. The building years
-    aren’t recorded: the map shows the work from 80 and the temple finished from 75.
-    Some scholars date it about a century earlier, and others to the middle of the
-    first century BCE. It used to be taken for a temple of Fortuna Virilis, or of
-    Mater Matuta.
+    built about 80 to 70 BCE on the base of an older temple, which the builders cut
+    down to stand the new one on. Nobody knows what stood on that base before, so
+    until 80 it’s drawn as a plain shape. The building years aren’t recorded: the
+    map shows the work from 80 and the temple finished from 75. Some scholars date
+    it about a century earlier, and others to the middle of the first century BCE.
+    It used to be taken for a temple of Fortuna Virilis, or of Mater Matuta.
   reasoning: >-
-    The temple of the god of the harbour by the Pons Aemilius, standing today: Ionic,
-    four columns across its front and half-columns down the cella, of Anio tufa and
-    travertine under stucco. Platner & Ashby called it Mater Matuta's; it is now
-    "widely agreed to be that of Portunus". It faces north-north-west, towards the
-    river. It was built about 80/70 BCE (Ruggiero; Coarelli argued for the early 2nd
-    century) on the podium of a temple of the late 4th or early 3rd century, a podium
-    of Grotta Oscura tufa 6 m high with an arched passage in its front. The building
-    years are not recorded: the map shows it rising from 80 and standing from 75.
-    Platner & Ashby date the rebuilding "about the middle of the first century B.C.",
-    so the record is uncertain. What the old temple over its podium looked like is not
-    known, so until 80 it is a plain shape.
+    The temple of the god of the harbour by the Pons Aemilius, standing today:
+    Ionic, four columns across its front and half-columns down the cella, of Anio
+    tufa and travertine under stucco. Platner & Ashby called it Mater Matuta's; it
+    is now "widely agreed to be that of Portunus". It faces north-north-west,
+    towards the river. It was built about 80/70 BCE (Ruggiero; Coarelli argued for
+    the early 2nd century) on the podium of a temple of the late 4th or early 3rd
+    century, a podium of Grotta Oscura tufa 6 m high with an arched passage in its
+    front. The building years are not recorded: the map shows it rising from 80 and
+    standing from 75. Platner & Ashby date the rebuilding "about the middle of the
+    first century B.C.", so the record is uncertain. What the old temple over its
+    podium looked like is not known, so until 80 it is a plain shape.
 
 - id: aedes-herculis-olivarii
   kind: temple
@@ -17653,8 +17729,11 @@
   names:
     - { text: Saepta Iulia, lang: la, preferred: true }
     - { text: Saepta Julia, lang: en }
-  from: { earliest: 44 BCE, latest: 36 BCE }
+  from: c. 43 BCE
   to: after 27 BCE
+  condition:
+    - { value: under construction, from: c. 43 BCE, to: c. 40 BCE }
+    - { value: standing, from: c. 39 BCE, to: after 27 BCE }
   prominence: 5
   form:
     - part: base
@@ -17748,6 +17827,12 @@
         As a result Lepidus was shorn of all authority and could not even live in
         Italy without a guard
       supports: [from]
+    - source: cicero-att
+      locator: '4.16.8'
+      url: https://www.thelatinlibrary.com/cicero/att4.shtml
+      quote: >-
+        tributis comitiis marmorea sumus et tecta facturi eaque cingemus excelsa porticu
+      supports: []
     - source: digital-augustan-rome
       locator: 'Saepta Iulia'
       url: 'https://www.digitalaugustanrome.org/records/saepta-iulia/'
@@ -17758,18 +17843,24 @@
   confidence: uncertain
   review: draft
   note: >-
-    The marble voting enclosure Caesar planned in 54 BCE to replace the old one.
-    Lepidus built it, before his fall in 36, and Agrippa dedicated it in 26. It was a
-    court of about 305 by 122 m, east of where the Pantheon stands. Its plan is known
-    only from the later building, so the map assumes that Lepidus’s was the same.
+    The voting enclosure Caesar planned in 54 BCE to replace the old one, to be of
+    marble with a high portico round it. Lepidus built it, before his fall in 36,
+    and Agrippa dedicated it in 26. Which years he built it in isn’t known: the map
+    shows the work from 43 to 40, while Lepidus was in Rome or near it. It was a
+    court of about 305 by 122 m, east of where the Pantheon stands. Its plan is
+    known only from the later building, so the map assumes that Lepidus’s was the
+    same.
   reasoning: >-
     The voting enclosure of the Campus Martius rebuilt: Caesar planned it in 54 BCE
-    "marmorea … excelsa porticu", Lepidus built it with porticoes (Dio), so before his
-    fall in 36, and Agrippa dedicated it with its marble and paintings in 26 BCE. A
-    court of about 305 by 122 m east of the later Pantheon, 3.5° west of north, measured
-    on Gatti's plan from the Marble Plan; that plan is the imperial building's, taken as
-    Lepidus's. The hall for counting the votes to its south, the Diribitorium, was
-    finished only in 7 BCE.
+    "marmorea … excelsa porticu", Lepidus built it with porticoes (Dio), so before
+    his fall in 36, and Agrippa dedicated it with its marble and paintings in 26
+    BCE. A court of about 305 by 122 m east of the later Pantheon, 3.5° west of
+    north, measured on Gatti's plan from the Marble Plan; that plan is the imperial
+    building's, taken as Lepidus's. The hall for counting the votes to its south,
+    the Diribitorium, was finished only in 7 BCE. The building years are a guess:
+    Digital Augustan Rome has Lepidus continue it "after Caesar's death", and he
+    left for his province of Africa in 40 (Dio 48.20.4), so the works are drawn from
+    43 to 40. Its marble was Agrippa's (Dio 53.23.2), so none is drawn on the site.
 
 - id: theatrum-marcelli
   kind: theatre
