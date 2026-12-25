@@ -1088,8 +1088,8 @@
   to: after 27 BCE
   condition:
     - { value: standing, from: before 133 BCE, to: 118 BCE }
-    - { value: under construction, from: 117 BCE, to: 117 BCE }
-    - { value: standing, from: 116 BCE, to: after 27 BCE }
+    - { value: under construction, from: 117 BCE, to: 115 BCE }
+    - { value: standing, from: 114 BCE, to: after 27 BCE }
   prominence: 5
   form:
     - part: base
@@ -1148,7 +1148,7 @@
       to: 118 BCE
     - part: roof
       known: >-
-        Of wood, with painted terracotta along its edges and terracotta statues.
+        Of wood, with terracotta facings and statues.
       guessed: >-
         Its shape. The terracottas are not drawn.
       to: 118 BCE
@@ -1163,7 +1163,9 @@
       known: >-
         A much higher platform, with a speakers’ platform in front, two narrow side stairs, and steps up to the porch.
       guessed: >-
-        Its height and size, drawn 27 by 40 m after a tentative plan. In 58 BCE Clodius tore out its steps; when they were put back is not known.
+        Its height and size, drawn 27 by 40 m after a tentative plan. One study gives
+        the speakers’ platform a long front stair as well. In 58 BCE Clodius tore out
+        its steps; when they were put back is not known.
       from: 117 BCE
       sources:
         - source: digitales-forum-romanum
@@ -1189,6 +1191,12 @@
             of Metellus. Leading from this platform to the ground were two narrow
             staircases, at the ends and not in front.
           supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 293'
+          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+          quote: >-
+            A long front stair and two small lateral stairways accessed the tribunal
+          supports: [known, guessed]
         - source: cicero-sest
           locator: '34'
           url: https://www.thelatinlibrary.com/cicero/sestio.shtml
@@ -1303,30 +1311,38 @@
       quote: >-
         The temple was rebuilt by L. Caecilius Metellus Delmaticus in 117 B.C.
       supports: [condition]
+    - source: gorski-packer-2015
+      locator: 'p. 293'
+      url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+      quote: >-
+        in 117 BCE by Metellus Delmaticus … resulted, over several years, in a
+        completely new structure
+      supports: [condition]
     - { source: digitales-forum-romanum, locator: 'Dioskurentempel' }
     - { source: parco-colosseo-castori, locator: 'pp. 2–3' }
     - { source: cicero-scaur, locator: '46' }
   confidence: certain
   review: draft
   note: >-
-    The temple of Castor and Pollux, vowed in 499 BCE after the battle of Lake
-    Regillus and dedicated in 484. L. Caecilius Metellus rebuilt it in 117, and his
-    temple stood through the rest of our period. The ruins seen today, and the outline
-    on the map, are of a larger one by Tiberius, dedicated in 6 CE. Metellus’s is
-    drawn from a tentative modern plan.
+    The temple of Castor and Pollux, vowed in 499 BCE after the battle of Lake Regillus
+    and dedicated in 484. L. Caecilius Metellus began rebuilding it in 117. The work
+    took several years; how many isn’t recorded, and the map shows three. His temple
+    stood through the rest of our period. The ruins seen today, and the outline on the
+    map, are of a larger one by Tiberius, dedicated in 6 CE. Metellus’s is drawn from a
+    tentative modern plan.
   reasoning: >-
-    Vowed in 499 BCE after Lake Regillus and dedicated in 484; restored in 117 BCE
-    by L. Caecilius Metellus. The remains, and so the outline, are of Tiberius'
-    rebuilding (dedicated 6 CE) on the same site. The outline is the Augustan podium
-    of 6 CE; the Metellan temple of 117 BCE that stood through the window was
-    smaller (six-sevenths its scale, by Nielsen and Poulsen), and is drawn on Gorski's
-    tentative plan of it (Gorski & Packer 2015, fig. 18.4). Until 117 the archaic temple of
-    484 stood, 27.5 by 37–40 m on a podium of cappellaccio 3–5 m high, three cellae
-    behind a deep porch of three rows of four tufa columns (Nielsen and Poulsen, as
-    the Parco archeologico del Colosseo summarises them).
-    By our years its front had been rebuilt with six columns in one row (Digitales Forum
-    Romanum). Metellus's rebuilding is
-    dated only to 117: the map shows that one year as building.
+    Vowed in 499 BCE after Lake Regillus and dedicated in 484; restored in 117 BCE by L.
+    Caecilius Metellus. The remains, and so the outline, are of Tiberius' rebuilding
+    (dedicated 6 CE) on the same site. The outline is the Augustan podium of 6 CE; the
+    Metellan temple of 117 BCE that stood through the window was smaller (six-sevenths
+    its scale, by Nielsen and Poulsen), and is drawn on Gorski's tentative plan of it
+    (Gorski & Packer 2015, fig. 18.4). Until 117 the archaic temple of 484 stood, 27.5
+    by 37–40 m on a podium of cappellaccio 3–5 m high, three cellae behind a deep porch
+    of three rows of four tufa columns (Nielsen and Poulsen, as the Parco archeologico
+    del Colosseo summarises them). By our years its front had been rebuilt with six
+    columns in one row (Digitales Forum Romanum). Metellus's rebuilding is dated to 117
+    and took "several years" (Gorski & Packer 2015, p. 293): the map shows three, a
+    guess, with the temple standing again from 114.
 - id: aedes-vestae
   kind: temple
   within: roma
