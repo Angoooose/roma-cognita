@@ -10879,7 +10879,7 @@
       locator: 'Salus, aedes, p. 462'
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Salutis.html
       quote: >-
-        near the west end of the present royal palace
+        probably on or near the … that is, near the west end of the present royal palace
       supports: [location]
     - source: platner-ashby
       locator: 'Salus, aedes, p. 462'
@@ -10909,12 +10909,12 @@
   confidence: probable
   review: draft
   note: >-
-    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
-    same for every temple like it. C. Junius Bubulcus dedicated it in 303 BCE. Fabius
-    Pictor painted it, and his family took its name, “the painter”, from the art. The
-    paintings lasted until the temple burned under Claudius, but nobody says what they
-    showed. It stood on the Quirinal, near the west end of today’s palace. Its place
-    is approximate.
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the same
+    for every temple like it. C. Junius Bubulcus dedicated it in 303 BCE. Fabius Pictor
+    painted it, and his family took its name, “the painter”, from the art. The paintings
+    lasted until the temple burned under Claudius, but nobody says what they showed. It
+    stood on the Quirinal, probably near the west end of today’s palace. Its place is
+    approximate.
 - id: aedes-semonis-sanci
   kind: temple
   within: roma
