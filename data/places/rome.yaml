@@ -12609,7 +12609,7 @@
           supports: [guessed]
     - part: sculpture
       known: >-
-        Statues of the Muses, brought here from Ambracia.
+        Statues of the Muses, which its builder brought to Rome from Ambracia.
       guessed: >-
         What they looked like and where they stood. Drawn in a row behind, where the
         later map has nine bases.
@@ -12619,6 +12619,11 @@
           quote: >-
             when Fulvius Nobilior removed the statues of the Muses from that place to
             Rome
+          supports: [known]
+        - source: albers-2015
+          locator: 'p. 43'
+          quote: >-
+            sowie zur statuarischen Ausstattung mit der Musengruppe aus Ambrakia
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Porticus Phillippi'
