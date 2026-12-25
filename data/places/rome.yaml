@@ -16226,16 +16226,17 @@
           supports: [known]
     - part: walls
       known: >-
-        The inner walls were of concrete, faced with small tufa stones set in a net.
+        The inner walls were of concrete, faced with small stones set in a net.
       guessed: >-
-        Their height, how they were finished outside, the door and the windows.
+        That the small stones were tufa, as those inside the concrete were. Their
+        height, how they were finished outside, the door and the windows.
       sources:
         - source: marra-curia
           locator: 'Introduction'
           quote: >-
             the internal walls in … reticulated work of pozzolanic mortar and Tufo
             Lionato caementa
-          supports: [known]
+          supports: [known, guessed]
     - part: roof
       guessed: >-
         Its gable and its tiles.
@@ -16270,6 +16271,11 @@
         *Theatrum Pompeium in 55 B.C. stood as an … at the E end of the *Porticus
         Pompei
       supports: [condition, location]
+    - source: marra-curia
+      locator: 'Abstract'
+      quote: >-
+        The construction phases I (61-55 BC)
+      supports: [from, condition]
     - source: digital-augustan-rome
       locator: 'Curia Pompei (Pompeiana)'
       url: 'https://www.digitalaugustanrome.org/records/curia-pompei-pompeiana/'
