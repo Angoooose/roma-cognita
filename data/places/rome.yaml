@@ -11997,6 +11997,12 @@
             anscheinend einer Platte; glatten Fries
           supports: [known]
         - source: delbrueck-1903
+          locator: 'p. 22'
+          quote: >-
+            Die Capitelle bestehn aus Abacus, straffem schulterlosen Echinus ohne
+            Riemchen
+          supports: [known]
+        - source: delbrueck-1903
           locator: 'p. 7'
           url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
           quote: >-
