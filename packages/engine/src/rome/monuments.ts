@@ -5,6 +5,7 @@ import { theatreFooting } from './marcellus.ts'
 import { capitolinus } from './capitolinus.ts'
 import { forum } from './forum.ts'
 import { genetrix, iulium } from './iulium.ts'
+import { palatinus } from './palatinus.ts'
 import { pompeyCuria, pompeyPortico, pompeyTheatre } from './pompey.ts'
 import { sosianus } from './sosianus.ts'
 import { mausoleum } from './mausoleum.ts'
@@ -128,6 +129,7 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'basilica-aemilia': aemilia,
   'forum-iulium': iulium,
   'venus-genetrix': genetrix,
+  'apollo-palatinus': palatinus,
 }
 
 /** The types whose builders stage their own works (works.ts); any other rises whole (`rising`). */

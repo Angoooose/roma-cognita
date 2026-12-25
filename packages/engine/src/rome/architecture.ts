@@ -1265,6 +1265,11 @@ export interface Temple {
    * that is known; otherwise as far as its front columns.
    */
   porchGap?: number
+  /** How far in from its podium's edge its columns' lines stand, and the front line from its steps, where known. */
+  margin?: number
+  brow?: number
+  /** How wide the front's middle bay is, centre to centre, where it is wider than the rest. */
+  middle?: number
   /** Whether the porch's inner rows are full rows (an Italic temple's deep porch), not only at the sides. */
   fullPorch?: boolean
   order: Order
@@ -1360,6 +1365,10 @@ export interface Temple {
     colour?: string
     /** How wide a gateway opens through the middle of its front, metres. */
     gate?: number
+    /** Whether it is built out on a slope, on retaining walls (`quadriporticus`). */
+    raised?: boolean
+    /** The colour of its back wall, where that is not the temple's stone. */
+    wall?: string
   }
   /**
    * While it is being built (works.ts): which flank its crane stands on (default the
@@ -1414,7 +1423,7 @@ export function temple(
   const P = t.podium
   const H = t.column
   const D = Math.min(t.diameter ?? Frame.diameter(H, t.order), w / (t.front * 1.9))
-  const margin = D * 0.85
+  const margin = t.margin ?? D * 0.85
   const back = -l / 2
   // The stairs take the front of the footprint, cut into the podium between its cheeks.
   const plat = t.platform ?? 0
@@ -1532,11 +1541,19 @@ export function temple(
     F.steps(-w / 2 - Frame.flight(P), -w / 2, v1 - wide, v1, 0, P, '-u', face)
   }
   // The columns.
-  const colFront = front - stairD - plat - margin
+  const colFront = front - stairD - plat - (t.brow ?? margin)
   const iw = (t.porchWidth ?? w) - 2 * margin
   const nF = t.front
   const s = iw / (nF - 1)
-  const us = Array.from({ length: nF }, (_, i) => -iw / 2 + s * i)
+  // Its bays, the middle one as wide as is known and the rest sharing what is left.
+  const bay = t.middle ? (iw - t.middle) / (nF - 2) : s
+  const us = Array.from({ length: nF }, (_, i) =>
+    t.middle
+      ? i < nF / 2
+        ? -iw / 2 + bay * i
+        : iw / 2 - bay * (nF - 1 - i)
+      : -iw / 2 + s * i,
+  )
   const cols: Pt[] = us.map((u) => [u, colFront])
   const peripteral = t.plan === 'peripteral' || t.plan === 'sine-postico'
   const rows = t.porch ?? (peripteral ? 1 : 2)
@@ -1592,6 +1609,8 @@ export function temple(
   // On its columns' lines, its door one bay behind its antae.
   const antae = t.inner ? colFront - s * (t.inner + 1) : 0
   if (t.inner) cellaFront = antae - s
+  // Its walls on the very lines of its columns, half of each standing out of them.
+  const onLines = t.plan === 'pseudoperipteral' && t.margin !== undefined
   const cw =
     t.cellaWidth ??
     (t.engaged || t.inner
@@ -1600,9 +1619,17 @@ export function temple(
         ? iw - s * 1.1
         : t.plan === 'sine-postico'
           ? iw - s * 0.9
-          : iw + D)
+          : onLines
+            ? iw
+            : iw + D)
   const cb =
-    t.engaged || (t.inner && peri) ? colBack + s : peri ? colBack + s * 0.55 : back + 0.3
+    t.engaged || (t.inner && peri)
+      ? colBack + s
+      : peri
+        ? colBack + s * 0.55
+        : onLines
+          ? back + margin
+          : back + 0.3
   const cellae = t.cellae ?? 1
   const doors = Array.from({ length: cellae }, (_, k) => {
     const du = cw / cellae
@@ -1648,8 +1675,8 @@ export function temple(
   if (t.plan === 'pseudoperipteral') {
     stage(S.walls, [P, P + H])
     // Half-columns engaged in the cella's walls.
-    const nL = Math.max(3, Math.round((cellaFront - cb) / s) + 1)
-    for (let j = 1; j < nL; j++) {
+    const nL = Math.max(3, Math.round((cellaFront - cb) / gap) + 1)
+    for (let j = onLines ? 0 : 1; j < nL; j++) {
       const vv = cellaFront - ((cellaFront - cb) * j) / (nL - 1)
       F.column(-cw / 2, vv, D, P, H, t.order, face)
       F.column(cw / 2, vv, D, P, H, t.order, face)
@@ -1678,7 +1705,7 @@ export function temple(
   // Entablature round the columns, and the roof.
   const ext = D * 0.65
   const [eu, ef] = [Math.max(iw / 2 + ext, cw / 2 + 0.3), colFront + ext]
-  const eb = peri ? colBack - ext : cb
+  const eb = peri ? colBack - ext : onLines ? cb - ext : cb
   const E = t.entablature ?? Math.max(1, H * ENTABLATURE)
   if (W && !kept(S.upper)) {
     // Set block by block, open over the cella until the roof closes it.
@@ -1758,10 +1785,11 @@ export function temple(
       h: fc.h,
       order: fc.order,
       face: colour,
-      shade,
+      shade: fc.wall ? new THREE.Color(fc.wall) : shade,
       court: C.travertine,
       sides: [true, true, false, true],
       gate: fc.gate,
+      raised: fc.raised,
       seed: 0.52,
     })
   }

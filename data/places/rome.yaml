@@ -4166,19 +4166,20 @@
   names:
     - { text: Aedes Apollinis Palatini, lang: la, preferred: true }
     - { text: Temple of Palatine Apollo, lang: en }
-  from: { earliest: 36 BCE, latest: 29 BCE }
+  from: { earliest: 36 BCE, latest: 35 BCE }
   to: after 27 BCE
   condition:
-    - { value: under construction, from: { earliest: 36 BCE, latest: 29 BCE }, to: 29 BCE }
+    - { value: under construction, from: { earliest: 36 BCE, latest: 35 BCE }, to: 29 BCE }
     - { value: standing, from: 28 BCE, to: after 27 BCE }
   prominence: 5
   form:
     - part: base
       known: >-
-        A high podium of concrete and cut stone, with a long flight of steps.
+        A high podium of concrete between walls of cut stone, its steps facing the
+        Circus.
       guessed: >-
-        Which way it faced: most say the Circus, as drawn, but one scholar says the
-        opposite.
+        Its size to the metre, its marble facing, and how many steps there were. While it is being built: how
+        much stood in each year.
       sources:
         - source: digital-augustan-rome
           locator: 'Apollo, Templum (Palatium)'
@@ -4187,24 +4188,42 @@
             Elevated on a high podium of … tufa and travertine, the temple was
             reached by a lengthy staircase
           supports: [known]
-        - source: digital-augustan-rome
-          locator: 'Apollo, Templum (Palatium)'
-          url: https://www.digitalaugustanrome.org/records/apollo-templum-palatium/
+        - source: zink-2012
+          locator: 'p. 389'
+          url: https://doi.org/10.3929/ethz-b-000422855
           quote: >-
-            Though most accept that the temple faced the *Circus Maximus, Claridge
-            argues that its monumental façade was oriented to the NE
-          supports: [guessed]
+            massive ashlar walls supported all load-bearing parts (columns and walls), while the spaces in between were filled with opus caementicium
+          supports: [known, guessed]
+        - source: zink-2012
+          locator: 'p. 389'
+          url: https://doi.org/10.3929/ethz-b-000422855
+          quote: >-
+            the SW orientation of the Palatine temple of Apollo was never questioned over the last 150 years
+          supports: [known]
     - part: columns
       known: >-
-        Six across the front, and half-columns along the walls.
+        Six across the front and ten along each side, almost 15 m high. Along the room
+        they are half-columns on its walls.
       guessed: >-
-        Their height.
+        While it is being built: which went up first.
       sources:
         - source: digital-augustan-rome
           locator: 'Apollo, Templum (Palatium)'
           url: https://www.digitalaugustanrome.org/records/apollo-templum-palatium/
           quote: >-
             The temple is hexastyle, pseudo-peripteral
+          supports: [known]
+        - source: zink-2012
+          locator: 'p. 389'
+          url: https://doi.org/10.3929/ethz-b-000422855
+          quote: >-
+            the temple’s front colonnade, which featured 6 columns of almost 15 m height
+          supports: [known]
+        - source: zink-2012
+          locator: 'p. 393'
+          url: https://doi.org/10.3929/ethz-b-000422855
+          quote: >-
+            With 10 columns on the side (the only possible number given the distances between the fixed columns)
           supports: [known]
     - part: capitals
       known: >-
@@ -4228,9 +4247,9 @@
           supports: [guessed]
     - part: walls
       known: >-
-        White marble from Luna.
+        White marble from Luna, in solid blocks.
       guessed: >-
-        How high they stood.
+        While it is being built: how high they stood in each year.
       sources:
         - source: digital-augustan-rome
           locator: 'Apollo, Templum (Palatium)'
@@ -4276,7 +4295,9 @@
       known: >-
         A colonnade with columns of yellow marble.
       guessed: >-
-        Its shape and size, and whether it went all the way round.
+        Its shape and size, whether it had two storeys, and whether it went round the
+        temple too. While it is being built: that it went up beside the temple, from one
+        corner round.
       sources:
         - source: platner-ashby
           locator: 'Apollo Palatinus, Aedes, p. 17'
@@ -4289,6 +4310,12 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             The temple was connected with, and perhaps surrounded by, a porticus
+          supports: [guessed]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 18'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            risulta inglobare il tempio di Apollo
           supports: [guessed]
   sources:
     - source: platner-ashby
@@ -4336,13 +4363,29 @@
       quote: >-
         Right on the top were two chariots of the Sun
       supports: []
+    - source: pensabene-gallocchio-2022
+      locator: '§ 17'
+      url: https://books.openedition.org/puc/29079
+      quote: >-
+        la sua costruzione determinò l’innalzamento delle corti occidentale e orientale
+        e il parziale interro e abbandono della casa di Ottaviano
+      supports: []
   confidence: probable
   review: draft
   note: >-
-    Augustus's temple of Apollo on the Palatine, vowed in 36 BCE on ground struck by
-    lightning and dedicated on 9 October 28 BCE. The outline is of the Augustan
-    concrete podium facing south-west, which Platner & Ashby, weighing three
-    proposed sites, think on the whole the most satisfactory identification.
+    Octavian’s temple to Apollo, on the part of his own house that lightning had struck.
+    He had just beaten Sextus Pompey at sea. Part of the house was buried to make its
+    square. The temple was dedicated on 9 October 28 BCE. Its concrete core still stands
+    on the Palatine, without its marble.
+  reasoning: >-
+    Vowed, or its ground made sacred, in 36 BCE (Dio 49.15.5) after the victory at
+    Naulochus that September, so the works are drawn from 35 and the year 36 is left to
+    the house they buried. Dedicated on 9 October 28 (Dio 53.1.3; Platner and Ashby).
+    The plan is Zink's from the ruin (JRA 25, 2012). It faces south-west: he rejects the
+    view of Claridge and Wiseman that it faced north-east, since the great holes of the
+    front columns' footings are on the south-west. Paint was found on fragments of its
+    marble (Zink and Piening, JRA 22, 2009, pp. 109–122, not read), so the plain white
+    of the model is a simplification.
 
 - id: domus-liviae
   kind: house

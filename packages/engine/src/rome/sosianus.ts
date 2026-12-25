@@ -390,7 +390,7 @@ export function drumDown(F: Frame, r: number, long: number, col: THREE.Color) {
 const taper = (t: number) => (D / 2) * (1 - 0.16 * t)
 
 /** A shaft standing `n` courses high, in drums as rough from the quarry; `half` on a wall. */
-function shaft(
+export function shaft(
   F: Frame,
   u: number,
   v: number,

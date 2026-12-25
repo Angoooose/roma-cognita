@@ -1945,7 +1945,7 @@
     S. Zink, "Old and new archaeological evidence for the plan of the Palatine temple of
     Apollo", Journal of Roman Archaeology 25 (2012), pp. 388–402
   url: https://doi.org/10.3929/ethz-b-000422855
-  usedBy: packages/engine/src/rome/sosianus.ts
+  usedBy: packages/engine/src/rome/sosianus.ts, packages/engine/src/rome/palatinus.ts
   note: >-
     Read in ETH Zurich's open copy. Its n. 1 reports the footings of Sosius's temple of
     Apollo from A. M. Colini, "Il Tempio di Apollo", Bullettino Comunale 68 (1941), p. 13,

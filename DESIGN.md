@@ -1533,6 +1533,12 @@ What is known and what is generated are kept apart in the data too:
     The square is dedicated in 46 with its shops not done, and from 42 Octavian's wider front
     replaces Caesar's (p. 138). The order, each year's state and the yard are guesses, and
     the records say so.
+  - **Apollo's temple on the Palatine rises over Octavian's buried house** (`palatinus.ts`), a
+    state for each year from 35 BCE. The house is cut down and filled in behind retaining
+    walls; the podium's walls of cut stone go up and concrete is cast between them, over
+    three vaulted tunnels (Zink 2012, pp. 389–397); then marble walls and columns, and the
+    yellow portico beside them. The order, each year's state, the house's rooms and the yard
+    are guesses, and the record says so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.

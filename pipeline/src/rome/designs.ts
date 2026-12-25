@@ -140,6 +140,9 @@ export interface TempleDesign {
   flank?: number
   porch?: number
   porchGap?: number
+  margin?: number
+  brow?: number
+  middle?: number
   fullPorch?: boolean
   order: Order
   /** Column height, metres. */
@@ -182,6 +185,8 @@ export interface TempleDesign {
     order: Order
     colour?: string
     gate?: number
+    raised?: boolean
+    wall?: string
   }
   altar?: number
   /** An altar known by its size, how much of the podium later ground covered, half-columns on an inner cella (the engine's `Temple`). */
