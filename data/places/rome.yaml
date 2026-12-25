@@ -10698,8 +10698,8 @@
       locator: 'Luna, aedes, p. 320'
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Lunae.html
       quote: >-
-        the temple stood at the extreme northern point of the Aventine, just above
-        the porta Trigemina
+        makes it probable that the temple stood at the extreme northern point of the
+        Aventine, just above the porta Trigemina
       supports: [location]
     - source: platner-ashby
       locator: 'Luna, aedes, p. 320'
@@ -10734,11 +10734,11 @@
   confidence: probable
   review: draft
   note: >-
-    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
-    same for every temple like it. It was said to go back to King Servius Tullius. In
-    182 BCE a storm tore off its door and threw it against the back of the temple of
-    Ceres, below the hill. After sacking Corinth in 146 BCE, Mummius gave some of the
-    spoils to it. It stood at the northern tip of the Aventine, above the Porta
+    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the same
+    for every temple like it. It was said to go back to King Servius Tullius. In 182 BCE
+    a storm tore off its door and threw it against the back of the temple of Ceres,
+    below the hill. After sacking Corinth in 146 BCE, Mummius gave some of the spoils to
+    it. It probably stood at the northern tip of the Aventine, above the Porta
     Trigemina. Its place is approximate.
 - id: aedes-mercurii
   kind: temple
