@@ -15696,6 +15696,13 @@
           locator: 'Round Temple: Forum Bovarium'
           url: https://www.digitalaugustanrome.org/records/round-temple-forum-bovarium/
           quote: >-
+            Torn down in the 15th c., it is known in some detail through reconstruction
+            drawings of the Renaissance
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Forum Bovarium'
+          url: https://www.digitalaugustanrome.org/records/round-temple-forum-bovarium/
+          quote: >-
             This temple may have been larger than the well-preserved
           supports: [guessed]
     - part: columns
