@@ -4413,10 +4413,11 @@
   form:
     - part: base
       known: >-
-        A tufa-paved spot in the open forum.
+        A small paved spot in the open forum. Its paving was of tufa, with travertine
+        laid over it in the 1st century BCE.
       guessed: >-
-        Its outline, about 10 by 9 m, stone top, kerb, well-head and railing.
-        Accounts date these differently.
+        Its outline, about 10 by 9 m, stone top, kerb, well-head and railing. Accounts
+        date these differently. The year the travertine was laid.
       sources:
         - source: digital-augustan-rome
           locator: 'Lacus Curtius'
@@ -4451,6 +4452,12 @@
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Lacus_Curtius.html
       quote: >-
         enclosed by a stone curb, or puteal, by C. Curtius, consul in 445 B.C.
+      supports: [from]
+    - source: digitales-forum-romanum
+      locator: 'Lacus Curtius'
+      url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/lacus-curtius/lacus-curtius
+      quote: >-
+        erste datierbare Anlage um 184 v. Chr.
       supports: [from]
     - source: platner-ashby
       locator: 'Lacus Curtius, p. 310'
