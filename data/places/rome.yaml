@@ -1847,10 +1847,10 @@
       to: 56 BCE
     - part: sculpture
       known: >-
-        Portrait shields of Lepidus’s family hung on it. Marius’s painted shield
-        also hung here.
+        Portrait shields of Lepidus’s family hung on it.
       guessed: >-
-        Their metal, size and exact places.
+        Their metal, size and exact places. That Marius’s painted shield still hung
+        here.
       from: 78 BCE
       to: 56 BCE
       sources:
@@ -1872,7 +1872,7 @@
           url: https://www.thelatinlibrary.com/cicero/oratore2.shtml
           quote: >-
             demonstravi digito pictum Gallum in Marian scuto Cimbrico sub Novis
-          supports: [known]
+          supports: [guessed]
     - part: base
       known: >-
         Rebuilt as deep as before, but shorter from end to end. New footings of
@@ -1899,11 +1899,11 @@
           supports: [known]
     - part: columns
       known: >-
-        Big piers with half-columns, joined by arches, carried the front. Inside,
-        the old building’s columns were used again.
+        Big piers with half-columns, joined by arches, carried the front. The old
+        building’s columns were used again.
       guessed: >-
-        Fifteen arches, as counted in the later building. The piers’ depth. That the
-        front went up last.
+        Fifteen arches, as counted in the later building. The piers’ depth. That the old
+        columns stood inside. That the front went up last.
       from: 55 BCE
       sources:
         - source: cicero-att
@@ -1953,10 +1953,11 @@
           supports: [guessed]
     - part: walls
       known: >-
-        Shops before the hall, rebuilt in red tufa about this time.
+        A row of shops before the hall.
       guessed: >-
-        Twelve rooms, three doors and the windows, after the later building. That
-        the old shops stayed open until the hall was done.
+        Whether the shops were rebuilt in red tufa about this time or kept from before:
+        two studies differ. Twelve rooms, three doors and the windows, after the later
+        building. That the old shops stayed open until the hall was done.
       from: 55 BCE
       sources:
         - source: digitales-forum-romanum
@@ -1965,7 +1966,7 @@
           quote: >-
             Die Läden an der Südseite blieben jedoch erhalten, da sie strukturell
             nicht zum eigentlichen Basilica-Bau gehörten
-          supports: [guessed]
+          supports: [known, guessed]
         - source: zampieri-2017
           locator: 'Basilica Fulvia – Aemilia (Paulli), p. 260'
           url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
@@ -1973,7 +1974,7 @@
             Rebuilding of the southern portico and the tabernae, repeating the plan
             of the previous phase (during this phase or just before), utilising red
             Anio tufa
-          supports: [known]
+          supports: [guessed]
         - source: platner-ashby
           locator: 'Basilica Aemilia, p. 74'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -1995,6 +1996,12 @@
           url: https://www.thelatinlibrary.com/cicero/att4.shtml
           quote: >-
             Paulus in medio foro basilicam iam paene texerat isdem antiquis columnis
+          supports: [known]
+        - source: galli-ismaelli-2022
+          locator: 'p. 264'
+          url: https://zenodo.org/records/14543361/files/Basilica_Iulia_2022.pdf
+          quote: >-
+            ben noto passo di Cicerone (F 1), riferibile all’estate del 54 a.C.
           supports: [known]
         - source: appian
           locator: 'Civil Wars 4.12'
