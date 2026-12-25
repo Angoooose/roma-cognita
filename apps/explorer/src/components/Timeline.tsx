@@ -166,11 +166,11 @@ const LABEL_GAP = 22
 /** The index is the sea names' gold (labels/LabelLayer.ts), apart from the cream rule. */
 const INDEX = 'var(--gold)'
 /** Where the rule runs, from the top of the scale. */
-const RULE_Y = 17
+const RULE_Y = 14
 /** The width of a year's bar of events: a year's pitch, less a gap to the next. */
 const BAR = 2.6
 /** The tallest bar, for the year with the most events: it stops short of the strip's edge. */
-const BAR_MAX = 14
+const BAR_MAX = 11
 
 function Scale(props: {
   year: number
@@ -262,7 +262,7 @@ function Scale(props: {
                 {t.label && (
                   <text
                     x={at(t.year)}
-                    y={RULE_Y + 19}
+                    y={RULE_Y + 18}
                     textAnchor="middle"
                     fill="currentColor"
                     fillOpacity={t.major ? 0.9 : 0.65}
