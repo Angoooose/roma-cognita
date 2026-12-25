@@ -50,8 +50,18 @@ const BRIDGES = {
   },
 }
 
+const FOOTBRIDGE = {
+  ...at,
+  size: [3, 60],
+  spans: Array(7).fill(8.1),
+  piers: [],
+  timber: true,
+  footings: false,
+  deck: deck(47, 6.9, 6.9),
+}
+
 /** Every corner a bridge draws: in its frame's year of works, or whole. */
-function drawn(name: keyof typeof BRIDGES, works: boolean) {
+function drawn(design: object, works: boolean) {
   const out: number[][] = []
   const b = new Builder(0, 0)
   b.face = new THREE.Color('white')
@@ -73,18 +83,27 @@ function drawn(name: keyof typeof BRIDGES, works: boolean) {
       )
     tri(...t)
   }
-  buildDesign(b, BRIDGES[name] as unknown as Design, 0)
+  buildDesign(b, design as unknown as Design, 0)
   return out
 }
 
 describe('the bridges being built', () => {
   it('each is drawn, soundly and in no more than a building site takes', () => {
-    for (const name of Object.keys(BRIDGES) as (keyof typeof BRIDGES)[]) {
-      const pts = drawn(name, true)
+    for (const design of Object.values(BRIDGES)) {
+      const pts = drawn(design, true)
       expect(pts.every((p) => p.every(Number.isFinite))).toBe(true)
       expect(pts.length / 3).toBeGreaterThan(1500)
       expect(pts.length / 3).toBeLessThan(30000)
     }
+  })
+
+  it('a footbridge runs on over its banks on its own piles', () => {
+    const pts = drawn(FOOTBRIDGE, false)
+    expect(pts.length / 3).toBeLessThan(3000)
+    // Piles, down under the water's level, past both ends of its water.
+    for (const s of [-1, 1])
+      expect(pts.some((p) => s * p[1] > 8.1 * 3.5 + 6 && p[2] < WATER)).toBe(true)
+    expect(Math.max(...pts.map((p) => Math.abs(p[0])))).toBeLessThan(2.6)
   })
 
   it('a dam goes round a pier at an even distance', () => {

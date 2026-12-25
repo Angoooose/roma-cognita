@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import { type BridgeSite, deckProfile, endsOf, landings } from '../src/rome/bridges.ts'
+import type { Place } from '@roma-cognita/schema'
+import { projection } from '@roma-cognita/world'
+import {
+  type BridgeSite,
+  deckProfile,
+  endsOf,
+  landings,
+  placeBridges,
+} from '../src/rome/bridges.ts'
 import { DESIGNS } from '../src/rome/designs.ts'
 
 type Pt = [number, number]
@@ -31,6 +39,27 @@ describe('a bridge’s approaches', () => {
     expect(a.end[0]).toBeGreaterThan(100 + 135 / 2)
     expect(b.end[0]).toBeLessThan(100 - 135 / 2)
     expect(a.end[1]).toBeCloseTo(200)
+  })
+})
+
+describe('a bridge that took an older one’s place', () => {
+  it('knows it, and stands on its line over the same water', () => {
+    const at = DESIGNS['pons-ligneus-insulae'].at as Pt
+    const place = (year: number) => ({ location: at, from: { year } }) as unknown as Place
+    const places = new Map([
+      ['pons-fabricius', place(-61)],
+      ['pons-ligneus-insulae', place(-132)],
+    ])
+    const c = projection.forward(...at)
+    const wet = (p: Pt) => Math.hypot(p[0] - c[0], p[1] - c[1]) < 25
+    const sites = new Map(placeBridges(places, [], wet).map((s) => [s.id, s]))
+    const [old, stone] = ['pons-ligneus-insulae', 'pons-fabricius'].map((id) =>
+      sites.get(id)!,
+    )
+    expect(old.after).toBeUndefined()
+    expect(stone.after).toBe('pons-ligneus-insulae')
+    expect(old.water).toBeCloseTo(stone.water)
+    expect(old.axis[0]).toBeCloseTo(stone.axis[0])
   })
 })
 

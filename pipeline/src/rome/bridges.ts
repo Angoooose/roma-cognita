@@ -41,6 +41,8 @@ export interface BridgeSite {
   water: number
   /** How far each bank was moved to meet it, metres: out (+, the river made wider) or in. */
   moved: number
+  /** The older bridge whose place it took, whose approaches and ways it keeps. */
+  after?: string
 }
 
 /**
@@ -57,6 +59,8 @@ const PAST_STRAND_M = 18
 const FOOT_M = 8
 /** A timber bridge's deck over the water, metres. */
 const TIMBER_DECK_M = 4.5
+/** Two bridges nearer than this stood one after the other in one place, metres. */
+const SAME_PLACE_M = 10
 /** How far either side of a bridge the river's banks are moved to meet it, and how gently they ease back, metres. */
 const FIT = { beside: 8, taper: 40 }
 
@@ -120,6 +124,14 @@ export function placeBridges(
       moved: (water - (run[1] - run[0])) / 2,
     })
   }
+  // The ground and the ways to it are the same in every year, so they are the first's.
+  const from = (s: BridgeSite) => places.get(s.id)!.from.year
+  for (const s of sites)
+    s.after = sites.find(
+      (o) =>
+        from(o) < from(s) &&
+        Math.hypot(o.centre[0] - s.centre[0], o.centre[1] - s.centre[1]) < SAME_PLACE_M,
+    )?.id
   return sites
 }
 

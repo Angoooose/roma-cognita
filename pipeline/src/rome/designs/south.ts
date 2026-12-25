@@ -16,7 +16,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     phases: [{ from: -61, ship: true }],
     // Before the court of Aesculapius' temple, between the two bridges' heads.
     crossing: { at: [12.47761, 41.89057], r: 9 },
-    why: 'Walled as a ship: "a stone platform was built round it, and upon this a wall … which in shape reproduced exactly the sides of a Roman ship", the travertine of its end still to be seen (P&A, Insula Tiberina, pp. 281–282), of the time of the Pons Fabricius, 62 BCE, or the mid-1st century BCE (DAR, after Degrassi); its prow at the downstream, east-south-east end, with a relief of Aesculapius\' staff and serpent. Drawn from 62 BCE; before, a natural bank, without the wooden bridges P&A think there "doubtless" were, since where they crossed is not known. The ground worn bare between the bridges is a guess, from where they land: no street is recorded. The rest is grass, its state unrecorded: "the island was consecrated as its temenos" (P&A), so no houses are drawn. The obelisk thought to have stood for the mast is left out, its date unknown.',
+    why: 'Walled as a ship: "a stone platform was built round it, and upon this a wall … which in shape reproduced exactly the sides of a Roman ship", the travertine of its end still to be seen (P&A, Insula Tiberina, pp. 281–282), of the time of the Pons Fabricius, 62 BCE, or the mid-1st century BCE (DAR, after Degrassi); its prow at the downstream, east-south-east end, with a relief of Aesculapius\' staff and serpent. Drawn from 62 BCE; before, a natural bank. The ground worn bare between the bridges is a guess, from where they land: no street is recorded. The rest is grass, its state unrecorded: "the island was consecrated as its temenos" (P&A), so no houses are drawn. The obelisk thought to have stood for the mast is left out, its date unknown.',
   },
   'aedes-aesculapii': {
     model: 'unknownTemple',
@@ -47,6 +47,18 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     piers: [5, 5, 5, 5, 5],
     rise: 0.5,
     why: 'Six stone arches on five piers, 135 m long (Roma Capitale; DAR), vaulted by the censors of 142 BCE on the piers of 179 (Livy 40.51.4; P&A, Pons Aemilius, pp. 397–398), crossing at about 76°. Its width is not known: about 8 m.',
+  },
+  'pons-ligneus-insulae': {
+    model: 'bridge',
+    at: [12.4781888, 41.8910274],
+    size: [3, 60],
+    bearing: 43,
+    spans: [8.1, 8.1, 8.1, 8.15, 8.1, 8.1, 8.1],
+    piers: [],
+    timber: true,
+    footings: false,
+    guessed: true,
+    why: 'The timber bridge the Fabrician replaced in 62 BCE (P&A, Insula Tiberina, p. 282; Inglese and Maiorino 2020, p. 137). Nothing of it is known but its material: a plain footbridge ("simili a semplici passerelle di collegamento"), its place the stone bridge\'s, its piles driven straight into the river\'s bed.',
   },
   'pons-fabricius': {
     model: 'bridge',

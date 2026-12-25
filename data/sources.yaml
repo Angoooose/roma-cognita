@@ -1235,6 +1235,18 @@
     which showed how it is built. Locators are its headings.
   usedBy: packages/engine/src/rome/bridgeworks.ts
 
+- id: inglese-maiorino-2020
+  kind: modern
+  citation: >-
+    C. Inglese and D. Maiorino, "Ponte Fabricio a Roma", in C. Inglese and L. Paris (eds.),
+    Arte e tecnica dei ponti romani in pietra (Rome: Sapienza Università Editrice, 2020),
+    pp. 137–153
+  url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
+  usedBy: pipeline/src/rome/designs/south.ts
+  note: >-
+    Open access (Creative Commons). The bridge's history, with the wooden one before it
+    (p. 137), and its measures from a laser scan (pp. 150–151).
+
 - id: lanciani-pcr
   kind: modern
   citation: R. Lanciani, Pagan and Christian Rome (Boston and New York, 1892)

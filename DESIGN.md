@@ -908,6 +908,8 @@ What is known and what is generated are kept apart in the data too:
     houses off, runs the length of its approaches. The Cestius' arch rises 0.3 of
     its span, like the bridge's surviving form: its rise is not recorded, so this
     is a judgement.
+    The timber bridge the Fabrician replaced is known only to have been there, so it is a
+    plain footbridge on driven piles, on the stone bridge's line and marked guessed.
     The Pons Fabricius has what its remains and P&A give it: travertine facing with
     grey stone under the arches, pilasters by the flood arch, the builder's name over
     the arches, and a parapet of bronze rails between posts with four-faced heads. The

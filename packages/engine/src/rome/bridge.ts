@@ -26,6 +26,8 @@ export interface Bridge {
   flood?: number
   /** A timber bridge on trestles of piles (`timberBridge`). */
   timber?: boolean
+  /** Whether a timber bridge stands on footings of masonry; without, it is a plain footbridge on driven piles. */
+  footings?: boolean
   /** Faced in travertine, its piers and the undersides of its arches in grey peperino. */
   dressed?: boolean
   /** Its parapet of bronze rails between posts with four-faced heads, not a wall. */
@@ -94,6 +96,18 @@ export function toe(S: Frame, u: number, s: number, h: number, z: number, c: THR
   S.quad([u, -h, z], [q, -h, y], [q, h, y], [u, h, z], c)
 }
 
+/** A plain footbridge's: one pile either side of each trestle, driven into the bed, and lighter timbers. Guesses. */
+const FOOTBRIDGE: typeof TIMBER = {
+  ...TIMBER,
+  pile: 0.34,
+  pair: 0,
+  splay: 0.7,
+  beam: 0.34,
+  string: 0.28,
+  plank: 0.1,
+  rail: 0.95,
+}
+
 /** How much of a timber bridge stands while it is mended: its trestles and the bays between, by number. */
 export interface Mending {
   bay: (j: number) => 'whole' | 'strung' | 'none'
@@ -101,10 +115,11 @@ export interface Mending {
 }
 
 /**
- * The timber bridge: trestles on low footings of masonry in the stream, each two pairs
- * of piles leaning in to a cross-beam, a tie and braces between them; long beams from
+ * A timber bridge: trestles on low footings of masonry in the stream, or in its bed
+ * (`footings`), each two pairs of piles or two piles leaning in to a cross-beam, a tie and braces between them; long beams from
  * trestle to trestle, propped near their ends; a deck of planks; and a post and rail
- * either side. On its banks its planks give onto a ramp of earth held by masonry.
+ * either side. On its banks its planks give onto a ramp of earth held by masonry; a
+ * footbridge's run on over them on trestles to where the ground meets it.
  */
 export function timberBridge(
   S: Frame,
@@ -116,18 +131,20 @@ export function timberBridge(
   [uA, uB]: Pt,
   mending?: Mending,
 ) {
+  const light = d.footings === false
   // Timber newly cut is paler.
   const wood = mending ? PART.timber.clone().lerp(PART.wood, 0.6) : PART.timber
   const pale = mending ? PART.wood.clone().lerp(C.travertine, 0.25) : PART.wood
   const stone = C.tufa
   const bay = mending?.bay ?? (() => 'whole' as const)
-  const K = TIMBER
+  const K = light ? FOOTBRIDGE : TIMBER
   const n = d.spans.length
   const h = w / 2
   // The planks across it, a pace of them in one tone and the next in another, so they
   // read; and its edges.
   const worn = [pale.clone().lerp(C.paving, 0.18), pale.clone().lerp(wood, 0.25)]
-  const [pA, pB] = [-T / 2 - K.landing, T / 2 + K.landing]
+  // A footbridge's run on over its banks, to the ends of its deck.
+  const [pA, pB] = light ? [uA, uB] : [-T / 2 - K.landing, T / 2 + K.landing]
   const count = Math.round(pB - pA)
   const bayOf = (u: number) =>
     bay(Math.min(n - 1, Math.max(0, Math.floor(((u + T / 2) / T) * n))))
@@ -148,10 +165,12 @@ export function timberBridge(
   }
   // The ramps past its ends: earth between walls that run down into the banks and stand
   // a kerb's height over it.
-  for (const [a, b] of [
-    [uA, -T / 2],
-    [T / 2, uB],
-  ]) {
+  for (const [a, b] of light
+    ? []
+    : [
+        [uA, -T / 2],
+        [T / 2, uB],
+      ]) {
     const m = Math.max(1, Math.ceil((b - a) / 2))
     for (let k = 0; k < m; k++) {
       const [p, q] = [a + ((b - a) * k) / m, a + ((b - a) * (k + 1)) / m]
@@ -185,27 +204,32 @@ export function timberBridge(
   // Under the planks the long beams, under those the cross-beam.
   const strung = (u: number) => deck(u) - K.plank - K.string / 2
   const capped = (u: number) => strung(u) - K.string / 2 - K.beam / 2
-  for (let j = 0; j <= n; j++) {
+  // Its trestles: a footbridge's go on over its banks at the same stride.
+  const past = (e: number) => (light ? Math.floor((Math.abs(e) - T / 2 - 1) / (T / n)) : 0)
+  const [j0, j1] = [-past(uA), n + past(uB)]
+  for (let j = j0; j <= j1; j++) {
     const u = at(j)
     const top = capped(u)
-    const bank = j === 0 || j === n
-    const foot = wl + 0.8
+    const bank = !light && (j === 0 || j === n)
+    const foot = light ? wl - 2.5 : wl + 0.8
     if (!bank) {
-      const [a, o] = [K.footing.wide / 2, h + K.splay + K.footing.over]
-      S.prism(
-        [
-          [u - a, -o],
-          [u, -o - K.footing.point],
-          [u + a, -o],
-          [u + a, o],
-          [u, o + K.footing.point],
-          [u - a, o],
-        ],
-        wl - 3,
-        foot,
-        stone,
-        stone.clone().lerp(C.paving, 0.4),
-      )
+      if (!light) {
+        const [a, o] = [K.footing.wide / 2, h + K.splay + K.footing.over]
+        S.prism(
+          [
+            [u - a, -o],
+            [u, -o - K.footing.point],
+            [u + a, -o],
+            [u + a, o],
+            [u, o + K.footing.point],
+            [u - a, o],
+          ],
+          wl - 3,
+          foot,
+          stone,
+          stone.clone().lerp(C.paving, 0.4),
+        )
+      }
       const lean = (z: number) => h - 0.35 + K.splay * ((top - z) / (top - foot))
       if (mending?.trestle(j) === 'broken') {
         // Its piles snapped off at any height, and here and there a tie still hanging.
@@ -236,7 +260,7 @@ export function timberBridge(
         continue
       }
       for (const s of [-1, 1])
-        for (const e of [-1, 1])
+        for (const e of K.pair ? [-1, 1] : [0])
           beam(
             S,
             [u + (e * K.pair) / 2, s * lean(foot), foot],
@@ -244,30 +268,39 @@ export function timberBridge(
             K.pile,
             wood,
           )
-      const [low, high] = [foot + (top - foot) * 0.12, top - 0.35]
-      const tie = foot + (top - foot) * 0.5
-      beam(S, [u, -lean(tie) - 0.5, tie], [u, lean(tie) + 0.5, tie], 0.32, wood)
+      const [low, high] = [light ? wl + 0.35 : foot + (top - foot) * 0.12, top - 0.35]
+      const tie = light ? low : foot + (top - foot) * 0.5
+      const over = light ? 0.3 : 0.5
+      beam(
+        S,
+        [u, -lean(tie) - over, tie],
+        [u, lean(tie) + over, tie],
+        light ? 0.22 : 0.32,
+        wood,
+      )
       for (const s of [-1, 1])
         beam(
           S,
           [u + s * 0.12, -s * lean(low), low],
           [u + s * 0.12, s * lean(high), high],
-          0.24,
+          light ? 0.18 : 0.24,
           pale,
         )
     }
-    beam(S, [u, -h - 0.6, top], [u, h + 0.6, top], K.beam, wood)
-    if (j === n || bay(j) === 'none') continue
-    // The long beams of this bay, and the props under the outer two.
+    const out = light ? 0.3 : 0.6
+    beam(S, [u, -h - out, top], [u, h + out, top], K.beam, wood)
+    if (j === j1 || bay(j) === 'none') continue
+    // The long beams of this bay, and the props under the outer two of a great one.
     const q = at(j + 1)
     const m = (u + q) / 2
-    for (const v of [-h + 0.35, -h / 3, h / 3, h - 0.35])
+    const lines = light ? [-h + 0.35, 0, h - 0.35] : [-h + 0.35, -h / 3, h / 3, h - 0.35]
+    for (const v of lines)
       for (const [a, b] of [
         [u, m],
         [m, q],
       ])
         beam(S, [a, v, strung(a)], [b, v, strung(b)], K.string, wood)
-    for (const v of [-h + 0.35, h - 0.35])
+    for (const v of light ? [] : [-h + 0.35, h - 0.35])
       for (const [a, s] of [
         [u, 1],
         [q, -1],
@@ -291,7 +324,7 @@ export function timberBridge(
       if (k === posts) continue
       const q = rA + ((rB - rA) * (k + 1)) / posts
       if (bayOf(q) !== 'whole') continue
-      for (const z of [K.rail * 0.5, K.rail])
+      for (const z of light ? [K.rail] : [K.rail * 0.5, K.rail])
         beam(S, [u, v, deck(u) + z], [q, v, deck(q) + z], 0.11, pale)
     }
 }

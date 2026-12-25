@@ -517,14 +517,16 @@ export async function bakePlate(
     ...h.filter((_, i) => water[i] < -4 && reachField[i] < PLATE_REACH_M),
   ].sort((a, b) => a - b)
   const riverHigh = onRiver[Math.floor(onRiver.length * 0.1)] ?? 8
-  const bridgeEnds = bridges.flatMap((b) =>
-    endsOf(b, DESIGNS[b.id], (s) =>
-      Math.max(
-        1,
-        bankOf(b, s, ([x, y]) => streetGround.height(x, y)) - (riverHigh - RIVER_LOW_M),
-      ),
-    ).map((e) => ({ id: b.id, ...e })),
-  )
+  const bridgeEnds = bridges
+    .filter((b) => !b.after)
+    .flatMap((b) =>
+      endsOf(b, DESIGNS[b.id], (s) =>
+        Math.max(
+          1,
+          bankOf(b, s, ([x, y]) => streetGround.height(x, y)) - (riverHigh - RIVER_LOW_M),
+        ),
+      ).map((e) => ({ id: b.id, ...e })),
+    )
   const streets = streetLines(
     streetGeometry,
     places,

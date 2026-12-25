@@ -250,6 +250,83 @@
     wooden deck; the censors of 142 BCE vaulted it in stone. One arch stands, the
     Ponte Rotto; the outline is what is left of it.
 
+- id: pons-ligneus-insulae
+  kind: bridge
+  within: roma
+  location: [12.4781888, 41.8910274]
+  names:
+    - { text: Wooden bridge to the Tiber Island, lang: en, preferred: true }
+  from: before 133 BCE
+  to: 63 BCE
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A wooden bridge.
+      guessed: >-
+        Everything else. It is drawn as a plain footbridge, on pairs of piles driven into
+        the river bed, because the first bridges here are thought to have been simple
+        crossings.
+      sources:
+        - source: platner-ashby
+          locator: 'Insula Tiberina, p. 282'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            the island was doubtless connected with the left bank by a wooden structure
+          supports: [known]
+        - source: inglese-maiorino-2020
+          locator: 'p. 137'
+          url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
+          quote: >-
+            i primi ponti lignei sul Tevere (simili a semplici passerelle di
+            collegamento) vennero realizzati in prossimità di questa zona
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        The roadway of planks and its rail, 3 m wide.
+  sources:
+    - source: platner-ashby
+      locator: 'Insula Tiberina, p. 282'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        the island was doubtless connected with the left bank by a wooden structure at
+        least as early as the time when the cult of Aesculapius was established
+      supports: [from]
+    - source: inglese-maiorino-2020
+      locator: 'p. 137'
+      url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
+      quote: >-
+        Il Fabricio in legno continuò comunque a offrire la funzione di collegamento con
+        l’Isola Tiberina fino al 62 a.C.
+      supports: [from, to, location]
+    - source: camardo-rossetto-ponti
+      locator: 'Ponte Fabricio'
+      quote: >-
+        in sostituzione di una più antica struttura lignea già esistente
+      supports: [to]
+    - source: livy
+      locator: '35.21.5'
+      url: https://www.gutenberg.org/cache/epub/12582/pg12582.txt
+      quote: >-
+        The Tiber, pouring into the city with more destructive violence than last year,
+        swept away two bridges
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The island’s temple of Aesculapius was reached by a wooden bridge until the stone
+    Pons Fabricius took its place in 62 BCE. What it looked like isn’t known, so it is
+    drawn as a plain footbridge where the stone one stands. There may once have been
+    another to the right bank, but the evidence is thin, so it is not shown.
+  reasoning: >-
+    No ancient writer describes it. Livy has two bridges swept away about 192 BCE
+    (35.21.5) without naming them, which Platner and Ashby, Lanciani and the
+    Sovrintendenza take to include this one; the temple, founded about 291, needed a
+    crossing. That it stood on the line of the Pons Fabricius is inferred from its being
+    replaced by it. Of a second wooden bridge, to the right bank, Lanciani says only that
+    it "is supposed" (1897, p. 17), and Inglese and Maiorino that it was pulled down a few
+    years after it was built, so none is drawn before the Pons Cestius.
+
 - id: pons-fabricius
   kind: bridge
   within: roma
@@ -384,16 +461,15 @@
     Built in 62 BCE by L. Fabricius, the official in charge of the roads, and still in
     use today. His name is carved on both arches, and the inscription says he both
     ordered the work and approved it, so the map shows it being built in that one
-    year: one arch closed, the other half laid on its timber frame. A wooden bridge
-    stood here before it, which the map does not show.
+    year: one arch closed, the other half laid on its timber frame. It took the place
+    of a wooden bridge.
   reasoning: >-
     Built by L. Fabricius, curator of roads in 62 BCE, whose name is inscribed on
     both arches, and still in use: the outline is the bridge itself. The
     inscription says he both let the work and approved it ("faciundum coeravit
     idemque probavit", CIL VI 1305), so it was built within his year; Dio puts
     it among the events of 62 (37.45.3), and the map shows it being built then.
-    It replaced a timber bridge (Camardo and Rossetto, after Livy, who has two bridges
-    swept away in 192 BCE, 35.21.5), of which neither the place nor the form is known.
+    It replaced a timber bridge (Camardo and Rossetto; pons-ligneus-insulae).
 
 - id: pons-cestius
   kind: bridge
@@ -2449,7 +2525,7 @@
         Capitoline Hill
       supports: [from, condition]
     - source: zampieri-2017
-      locator: 'p. 138'
+      locator: 'p. 137'
       url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
       quote: >-
         the first one between 54 and 46 BC, and the second one between 42 and 29

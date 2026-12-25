@@ -1482,7 +1482,13 @@ export function bakeModel(m: ModelInput) {
         const bank = walled[i] ? isleTop : bankOf(site, -s, (p) => at(p[0], p[1]))
         return Math.max(bank - waterLevel, 1)
       }) as [number, number]
-      deck = deckProfile(d, banks, walled)
+      // The island was walled only from its ship; before that its shore sloped, and a
+      // bridge ran on over it.
+      const ship = (
+        DESIGNS['insula-tiberina'] as { phases: { from: number; ship?: boolean }[] }
+      ).phases.find((ph) => ph.ship)!.from
+      const sheer = dates(p).years[1] >= ship
+      deck = deckProfile(d, banks, [walled[0] && sheer, walled[1] && sheer])
       const half = Math.max(-deck.from, deck.from + deck.z.length - 1)
       reach = [size[0] + 2 * MADE_GROUND.shoulder, 2 * half]
     }
@@ -2212,7 +2218,7 @@ export function bakeModel(m: ModelInput) {
   // the Tiber Island, whose embankment lays its own top.
   for (const mo of monuments) {
     const deck = mo.extra?.deck as { from: number; z: number[] } | undefined
-    if (!deck || !mo.design) continue
+    if (!deck || !mo.design || m.bridges.find((b) => b.id === mo.id)?.after) continue
     const { centre, size, axis } = mo.design
     const side: Pt = [axis[1], -axis[0]]
     const zAt = (u: number) => {
@@ -3925,9 +3931,9 @@ export function bakeModel(m: ModelInput) {
   const tre = new Float32Array(trees)
   // Where the bridges land on the Tiber Island, so its embankment opens for them: each
   // bridge end on its shore, the way onto the island, and half the deck's width, from
-  // the bridge's first year. A phase of the island's design for each, carrying the
-  // landings standing by then.
-  const landings: { from: number; at: Pt; onto: Pt; half: number }[] = []
+  // the bridge's first year to its last. A phase of the island's design for each, carrying
+  // the landings standing by then.
+  const landings: { from: number; to: number; at: Pt; onto: Pt; half: number }[] = []
   if (shoreAt >= 0) {
     const shore = m.riverRings[shoreAt]
     for (const mo of monuments) {
@@ -3941,15 +3947,24 @@ export function bakeModel(m: ModelInput) {
         if (distToRing(at, shore) > 6) continue
         const onto: Pt = [axis[0] * s, axis[1] * s]
         if (!inRing([at[0] + onto[0] * 8, at[1] + onto[1] * 8], shore)) continue
-        const from = dates(m.places.get(mo.id)).years[0]
-        landings.push({ from, at: [round(at[0]), round(at[1])], onto, half: size[0] / 2 })
+        const [from, to] = dates(m.places.get(mo.id)).years
+        landings.push({
+          from,
+          to,
+          at: [round(at[0]), round(at[1])],
+          onto,
+          half: size[0] / 2,
+        })
       }
     }
   }
   const landingPhases = (phases: ({ from: number } & Record<string, unknown>)[]) => {
-    const standing = (y: number) => landings.filter((l) => l.from <= y)
+    const standing = (y: number) => landings.filter((l) => l.from <= y && y <= l.to)
     const froms = [
-      ...new Set([...phases.map((ph) => ph.from), ...landings.map((l) => l.from)]),
+      ...new Set([
+        ...phases.map((ph) => ph.from),
+        ...landings.flatMap((l) => [l.from, ...(l.to < WINDOW[1] ? [l.to + 1] : [])]),
+      ]),
     ]
     return {
       phases: froms
