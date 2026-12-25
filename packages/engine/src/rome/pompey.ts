@@ -45,6 +45,7 @@ import {
   ashlar,
   at,
   COL,
+  cords,
   cubes,
   flat,
   heap,
@@ -1126,21 +1127,6 @@ export function pompeyPortico(F: Frame, d: Porticus, w: number, l: number) {
     }
     clutter(S, () => yard(S, d, w, l, i))
   })
-}
-
-/** A line set out for a wall: pegs, and the cord between them. */
-function cords(F: Frame, a: Pt, c: Pt) {
-  const L = Math.hypot(c[0] - a[0], c[1] - a[1])
-  const n = Math.max(1, Math.round(L / 14))
-  const p = (k: number, z: number) => [
-    a[0] + ((c[0] - a[0]) * k) / n,
-    a[1] + ((c[1] - a[1]) * k) / n,
-    z,
-  ]
-  for (let k = 0; k <= n; k++) {
-    beam(F, p(k, 0), p(k, 1), 0.14, SITE.pole)
-    if (k < n) beam(F, p(k, 0.8), p(k + 1, 0.8), 0.07, SITE.rope)
-  }
 }
 
 /** The yard in the court; and in the last year the beds, dug and planted from the east. */

@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import type { Frame } from './architecture.ts'
-import { type Builder, C } from './builder.ts'
+import { type Builder, C, RAW } from './builder.ts'
+import { block, COL, dirt, heap, pit, stack } from './stuffs.ts'
 
 /**
  * A building going up (DESIGN.md §7.7, "Building sites"). The records give when works
@@ -430,7 +431,9 @@ export function site(F: Frame, s: SitePlan, works: Works) {
   at(S.ground, null, S.facing[0])
   const [g0, g1, g2, g3] = s.ground
   const under = s.overWater ? -0.3 : -F.deep
-  F.box(g0, g1, g2, g3, under, 0.04, SITE.earth)
+  // Trodden bare, its edge ragged; a stage of boards and earth where it is over water.
+  if (s.overWater) F.box(g0, g1, g2, g3, under, 0.04, SITE.earth)
+  else dirt(F, [g0, g1, g2, g3], 7)
   if (s.groundArc) {
     const [u, v, r, a0, a1] = s.groundArc
     F.ring(u, v, 0.01, r, under, 0.04, 32, SITE.earth, SITE.earth, a0, a1)
@@ -445,7 +448,7 @@ export function site(F: Frame, s: SitePlan, works: Works) {
     for (const [u, v, r0, r1, a0, a1] of s.footingRings ?? [])
       F.ring(u, v, r0, r1, -0.3, 0.35, 32, SITE.footing, SITE.footing, a0, a1)
     at(S.ground, null, S.base[1])
-    F.drum(s.spoil[0], s.spoil[1], 3.2, 0.6, 0.05, 1.6, 7, SITE.earth)
+    heap(F.sub(s.spoil[0], s.spoil[1]), 3, 1.5, COL.earth, 4)
   }
   for (const sc of s.scaffolds) {
     at(sc.share, [sc.z0, sc.top], sc.end)
@@ -471,9 +474,10 @@ function ruin(F: Frame, r: SitePlan['ruin'], works: Works) {
   for (let i = 0; i < 5; i++) {
     const [du, dv] = [(lag(i + 3) - 0.5) * hw * 1.2, (lag(i + 9) - 0.5) * hl * 1.2]
     const rr = 2 + lag(i + 5) * 2
-    F.drum(cu + du, cv + dv, rr, rr * 0.25, z, z + 0.8 + lag(i + 7), 7, rubble)
+    heap(F.sub(cu + du, cv + dv), rr, 0.8 + lag(i + 7), rubble, i, z, RAW.concrete)
   }
-  for (const [u, v] of r.flanks) F.drum(u, v, 2.6, 0.5, 0.04, 1.4, 7, rubble)
+  for (const [k, [u, v]] of r.flanks.entries())
+    heap(F.sub(u, v), 2.5, 1.3, rubble, k + 9, 0, RAW.concrete)
   if (!works.afterFire) return
   for (let i = 0; i < 6; i++) {
     const a = lag(i + 21) * Math.PI
@@ -635,49 +639,55 @@ function yardStock(
   at: (s: Share, r?: Share | null, e?: number) => void,
 ) {
   const [u0, u1, v0, v1] = y.at
-  const w = u1 - u0
-  const um = (u0 + u1) / 2
+  const [w, l] = [u1 - u0, v1 - v0]
   const stone = y.stone
-  // Tufa, stacked in courses: two feet by two by four.
+  // Places in it by share of its width, in a row by the building and one before it.
+  const put = (t: number, row: 0 | 1, turn = 0) =>
+    F.sub(u0 + w * t, v0 + (row ? Math.min(l * 0.72, 6) : Math.min(l * 0.24, 1.9)), turn)
+  const wide = w > 17
+  // Tufa for its base and walls, stacked on bearers.
   at([S.ground[0], S.walls[0]], null, S.walls[1])
-  const tu = u0 + 1
-  for (let z = 0; z < 3; z++)
-    for (let i = 0; i < 3 - (z === 2 ? 1 : 0); i++)
-      for (let j = 0; j < 3; j++) {
-        const u = tu + i * 1.24
-        const v = v0 + 0.5 + j * 0.64
-        F.box(u, u + 1.18, v, v + 0.59, z * 0.59, z * 0.59 + 0.59, SITE.tufa)
-      }
-  // Lime and sand for the mortar.
+  stack(put(0.14, 0, 0.06), SITE.tufa, 3, 2, 3)
+  if (wide) stack(put(0.17, 1, -0.1), SITE.tufa, 2, 2, 8)
+  // Lime slaking in its pit, and pozzolana for the mortar.
   at([S.ground[0], S.base[1]], null, S.roof[1])
-  F.drum(tu + 6.2, v0 + 1.8, 1.7, 0.25, 0, 1.1, 8, SITE.lime)
-  F.drum(tu + 9.4, v0 + 2.2, 2.1, 0.3, 0, 1.3, 8, SITE.sand)
+  pit(put(0.42, 1))
+  heap(put(0.62, 1), 1.8, 1.1, COL.pozzolana, 5)
+  if (wide) heap(put(0.33, 0), 1.4, 0.7, COL.chips, 11)
   // The columns' drums, standing, and one on its side.
   if (y.drums) {
     at([S.base[0], S.walls[0]], null, S.walls[1])
     const r = y.drums / 2
-    const du = um + w * 0.08
-    for (let i = 0; i < 4; i++)
-      F.drum(du + i * (r * 2 + 0.4), v0 + 1 + (i % 2) * 0.5, r, r, 0, 1.2, 10, stone)
-    lyingDrum(F, du + 1.5, v0 + 4.2, r, 1.2, stone)
+    for (let i = 0; i < (wide ? 3 : 2); i++) {
+      const G = put(0.5, 0)
+      G.drum(i * (r * 2 + 0.4), (i % 2) * 0.5 - 0.3, r, r, 0, 1.2, 12, stone)
+    }
+    lyingDrum(F, u0 + w * 0.82, v0 + Math.min(l * 0.72, 6), r, 1.2, stone)
   }
   // Blocks for the architrave and frieze, and a capital roughed out.
   at([S.walls[0], S.walls[1]], null, S.upper[1])
-  const eu = u1 - 4.5
-  F.box(eu, eu + 3.2, v0 + 0.5, v0 + 1.4, 0, 0.85, stone)
-  F.box(eu, eu + 3.2, v0 + 1.6, v0 + 2.5, 0, 0.85, stone)
-  F.box(eu + 0.3, eu + 3.5, v0 + 0.9, v0 + 1.8, 0.85, 1.7, stone)
-  F.box(eu - 2.4, eu - 0.9, v0 + 3, v0 + 4.5, 0, 0.7, stone)
-  // The roof's timbers and its tiles, stacked.
+  const B = put(0.84, 0, -0.07)
+  for (const [a, c, z] of [
+    [-1.6, -0.95, 0],
+    [-1.4, 0.15, 0],
+    [-1.3, -0.45, 0.85],
+  ])
+    block(B, stone, a, a + 3, c, c + 0.9, z + 0.14, z + 0.97)
+  for (const u of [-1, 0.9]) B.box(u - 0.08, u + 0.08, -1.1, 1.2, 0, 0.14, SITE.timber)
+  // The roof's timbers on trestles, and its tiles on edge in rows.
   at([S.upper[0], S.roof[0]], null, S.roof[1])
-  for (let i = 0; i < 4; i++) {
-    const z = i < 3 ? 0.15 : 0.45
-    const v = v1 - 2.6 + (i < 3 ? i * 0.34 : 0.34)
-    beam(F, [um - w * 0.3, v, z], [um + w * 0.2, v, z], 0.3, SITE.timber)
+  const far = v0 + l * 0.94
+  for (let i = 0; i < 6; i++) {
+    const long = Math.min(w * 0.42, 7.5) - lag(i + 2) * 0.8
+    const z = 0.24 + (i > 3 ? 0.3 : 0)
+    const v = far - (i > 3 ? (i - 3.5) * 0.4 : i * 0.4)
+    const u = u0 + w * 0.3 + lag(i) * 0.5
+    beam(F, [u, v, z], [u + long, v, z], 0.28, SITE.timber)
   }
-  for (let i = 0; i < 3; i++) {
-    const u = um + w * 0.26 + i * 1.3
-    F.box(u, u + 1.1, v1 - 3, v1 - 1.9, 0, 0.8, SITE.tiles)
+  for (let i = 0; i < 9; i++) {
+    const u = u0 + w * 0.8 + (i % 3) * 0.82
+    const v = far - Math.floor(i / 3) * 0.62
+    F.box(u, u + 0.74, v - 0.26, v + 0.26, 0, 0.6 - lag(i) * 0.12, SITE.tiles)
   }
 }
 
@@ -703,7 +713,7 @@ export interface TempleSite {
 
 /**
  * The site round a temple: the scaffold round the cella's flanks and back, the crane
- * on one flank leaning over the cella's wall, the yard before its front.
+ * beside one flank, the yard before its front.
  */
 export function templeSite(F: Frame, s: TempleSite, works: Works) {
   const S = works.plan
@@ -739,10 +749,11 @@ export function templeSite(F: Frame, s: TempleSite, works: Works) {
         },
       ],
       crane: {
-        // Its foot clear of the scaffold, with room for the wheel.
-        foot: [side * (w / 2 + 4.6), vm],
+        // Its foot clear of the scaffold, with room for the wheel, and its head outside
+        // the eaves: it stands through the roofing, and may not run through the roof.
+        foot: [side * (w / 2 + 5.8), vm],
         spread: [0, 1],
-        head: [(side > 0 ? cu1 : cu0) - side * 0.4, vm, s.top + 3],
+        head: [side * (w / 2 + 2.2), vm, s.top + 3],
       },
       yard: {
         at: [-w / 2, w / 2, front + 1.2, front + 9],
@@ -786,7 +797,7 @@ export interface RoundSite {
 
 /**
  * The site round a round temple: a ring of scaffold round its colonnade, the crane
- * on one flank leaning over the cella's wall, the yard before its front, round
+ * beside one flank, the yard before its front, round
  * footings under the podium's edge and the cella's wall.
  */
 export function templeSiteRound(F: Frame, s: RoundSite, works: Works) {
@@ -815,9 +826,10 @@ export function templeSiteRound(F: Frame, s: RoundSite, works: Works) {
         },
       ],
       crane: {
-        foot: [cu + s.side * (R + off + 3.6), cv],
+        // Its head outside the eaves, as `templeSite`'s is.
+        foot: [cu + s.side * (R + off + 4.6), cv],
         spread: [0, 1],
-        head: [cu + s.side * (s.cella - 0.4), cv, s.top + 3],
+        head: [cu + s.side * (R + off + 1), cv, s.top + 3],
       },
       yard: {
         at: [-Math.max(R, 7), Math.max(R, 7), s.yard, s.yard + 8],
