@@ -14963,8 +14963,8 @@
   form:
     - part: base
       known: >-
-        A podium of yellow tufa 6 m high, with a tall arched passage in its front. Much
-        of it was buried when the ground was raised.
+        A podium of tufa 6 m high, with a tall arched passage in its front. Much of it
+        was buried when the ground was raised.
       guessed: >-
         How much of it still showed.
       to: 81 BCE
@@ -14976,6 +14976,12 @@
             had a 6-m-tall podium of Grotta Oscura blocks, and was fronted by a tall,
             arched passageway
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: https://www.digitalaugustanrome.org/records/portunus-aedes/
+          quote: >-
+            the new building was surrounded by much higher terrain
+          supports: [known]
     - part: walls
       guessed: >-
         All that stood on the podium: drawn as a plain shape, the same for every
@@ -14983,15 +14989,22 @@
       to: 81 BCE
     - part: base
       known: >-
-        A podium 26 m long, 12 wide and 2.5 high, on top of the old one. It still
-        stands.
+        A podium 26 m long and 2.5 high, faced in travertine, on top of the old one. The
+        temple on it is 12 m wide. It still stands.
       from: 80 BCE
       sources:
         - source: platner-ashby
           locator: 'Mater Matuta, aedes, p. 330'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            stands on a podium 2.50 metres in height and originally 26 metres long
+            20 metres long and 12 wide … stands on a podium 2.50 metres in height and
+            originally 26 metres long
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Mater Matuta, aedes, p. 331'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Matris_Matutae.html
+          quote: >-
+            the architrave and cornice, and the … of the podium, of travertine
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Portunus, Aedes'
@@ -15046,7 +15059,7 @@
           locator: 'Mater Matuta, aedes, p. 331'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            the capitals of all the columns
+            the capitals of all the columns, the architrave and cornice … of travertine
           supports: [known]
     - part: walls
       known: >-
