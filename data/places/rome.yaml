@@ -17161,10 +17161,10 @@
   form:
     - part: court
       known: >-
-        The ground was raised and paved with tufa slabs, probably after the fire of 111
-        BCE.
+        The ground was raised and paved with tufa slabs.
       guessed: >-
-        How far the paving reached, above all to the south.
+        Why and when: probably after the fire of 111 BCE, or after a great flood. How
+        far the paving reached, above all to the south.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Area Sacra di Largo Argentina'
@@ -17172,7 +17172,14 @@
           quote: >-
             viene messo in opera il primo pavimento, in lastre di tufo, probabilmente
             dopo il devastante incendio del 111 a.C.
-          supports: [known]
+          supports: [known, guessed]
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0
+          quote: >-
+            Probabilmente dopo una catastrofica alluvione, nel II secolo a.C. il piano
+            di calpestio dell’intera area si innalzò
+          supports: [known, guessed]
         - source: digital-augustan-rome
           locator: '"Area Sacra": Largo Argentina'
           url: https://www.digitalaugustanrome.org/records/area-sacra-largo-argentina/
@@ -17253,9 +17260,10 @@
   review: draft
   note: >-
     The paved square in front of the four temples of the Largo Argentina. The temples
-    stood on separate ground until, probably after the great fire of 111 BCE, it was
-    raised about 1.4 m and paved in tufa, with porticoes on the north and east. Some
-    scholars think this was the Porticus Minucia, and others put that further east.
+    stood on separate ground until it was raised about 1.4 m and paved in tufa, with
+    porticoes on the north and east. That was probably after the great fire of 111 BCE,
+    though it has also been put down to a flood. Some scholars think this was the
+    Porticus Minucia, and others put that further east.
   reasoning: >-
     The temples of the Largo Argentina stood separately on the old ground until,
     "probably after the devastating fire of 111 BCE" (Sovrintendenza; Obsequens 39),
