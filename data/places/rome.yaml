@@ -16935,6 +16935,12 @@
           quote: >-
             aveva 4 colonne sulla fronte e 5 sui lati
           supports: [known]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple C'
+          url: https://www.digitalaugustanrome.org/records/area-sacra-temple-c/
+          quote: >-
+            The temple was prostyle, tetrastyle … sine postico
+          supports: [known]
         - source: zink-largo-2024
           locator: 'Abstract'
           quote: >-
@@ -16984,7 +16990,7 @@
       known: >-
         New paving covered the old altar, and another took its place.
       guessed: >-
-        The new altar’s form. One study thinks the old one was left showing.
+        The new altar’s form. One study thinks the old one was left showing until 80 CE.
       from: 110 BCE
       sources:
         - source: sovrintendenza-capitolina
@@ -16997,7 +17003,8 @@
           locator: '"Area Sacra": Temple C'
           url: https://www.digitalaugustanrome.org/records/area-sacra-temple-c/
           quote: >-
-            care was taken to leave the altar exposed
+            care was taken to leave the altar exposed; it was finally buried by a second
+            pavement dating to A.D. 80
           supports: [guessed]
   sources:
     - { source: digital-augustan-rome, locator: 'Area Sacra, Temple C' }
