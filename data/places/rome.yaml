@@ -3410,9 +3410,10 @@
           supports: [known]
     - part: walls
       known: >-
-        A long room, twice as deep as the porch, of brown tufa blocks. Its back wall runs out to meet the side columns.
+        A long room, twice as deep as the porch. Its back wall, of brown tufa blocks,
+        runs out to meet the side columns.
       guessed: >-
-        Their height and their plaster.
+        That the other walls were of the same tufa. Their height and their plaster.
       from: 121 BCE
       sources:
         - source: digitales-forum-romanum
@@ -3440,8 +3441,9 @@
           locator: 'p. 171'
           url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
           quote: >-
-            constructed of rectangular blocks of Gabine stone (brownish tufa)
-          supports: [known]
+            that wall … the others – was constructed of rectangular blocks of Gabine
+            stone (brownish tufa)
+          supports: [known, guessed]
     - part: roof
       guessed: >-
         Its shape and its tiles.
