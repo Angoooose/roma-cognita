@@ -14501,6 +14501,12 @@
           quote: >-
             it was constructed of wood without metal of any sort whatsoever
           supports: [known]
+        - source: platner-ashby
+          locator: 'Pons Sublicius, p. 401'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pons_Sublicius.html
+          quote: >-
+            Its name was derived from sublica, a pile
+          supports: [known]
         - source: digital-augustan-rome
           locator: 'Pons Sublicius'
           url: https://www.digitalaugustanrome.org/records/pons-sublicius/
