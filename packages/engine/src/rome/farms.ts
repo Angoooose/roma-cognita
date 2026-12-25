@@ -48,24 +48,38 @@ const STACK_SIDES = 12
 const DEEP = 3
 
 export function farmGround(b: Builder, f: FarmGround) {
+  // Draped: each corner stands over its own ground.
+  type Corner = { at: number[]; ground: number }
+  const tri = (p: Corner, q: Corner, r: Corner, colour: THREE.Color) =>
+    b.tri(p.at, q.at, r.at, [p.ground, q.ground, r.ground], colour)
+  const quad = (p: Corner, q: Corner, r: Corner, s: Corner, colour: THREE.Color) => {
+    tri(p, q, r, colour)
+    tri(p, r, s, colour)
+  }
   for (const [x, y, z, ...ring] of f.earth ?? []) {
     // Two rings of points, the outer one sunk a little, so its edge wears out into the
     // grass and does not stand over it.
     const n = ring.length / 6
-    const at = (i: number, k: number) => {
+    const at = (i: number, k: number): Corner => {
       const o = (i * n + (k % n)) * 3
-      return [x + ring[o], y + ring[o + 1], z + ring[o + 2] + (i ? -0.12 : OVER)]
+      return {
+        at: [x + ring[o], y + ring[o + 1], i ? -0.12 : OVER],
+        ground: z + ring[o + 2],
+      }
     }
-    const mid = [x, y, z + OVER]
+    const mid: Corner = { at: [x, y, OVER], ground: z }
     for (let k = 0; k < n; k++) {
-      b.tri(mid, at(0, k), at(0, k + 1), 0, EARTH)
-      b.quad(at(0, k), at(1, k), at(1, k + 1), at(0, k + 1), 0, EARTH)
+      tri(mid, at(0, k), at(0, k + 1), EARTH)
+      quad(at(0, k), at(1, k), at(1, k + 1), at(0, k + 1), EARTH)
     }
   }
   const t = f.track ?? []
   for (let i = 0; i + 11 < t.length; i += 6) {
-    const at = (k: number) => [t[i + k], t[i + k + 1], t[i + k + 2] + OVER - 0.03]
-    b.quad(at(0), at(3), at(9), at(6), 0, TRACK)
+    const at = (k: number): Corner => ({
+      at: [t[i + k], t[i + k + 1], OVER - 0.03],
+      ground: t[i + k + 2],
+    })
+    quad(at(0), at(3), at(9), at(6), TRACK)
   }
   for (const [p, q, r, s] of f.floors) {
     const at = ([x, y]: Pt) => [x, y, 0.1]
