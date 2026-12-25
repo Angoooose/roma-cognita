@@ -15235,6 +15235,12 @@
             the presence of Greek masons can be plausibly deduced from the workmanship
             of the original capitals
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Round Temple: Tiberis'
+          url: https://www.digitalaugustanrome.org/records/round-temple-tiberis/
+          quote: >-
+            with its ring of 20 Corinthian columns
+          supports: [known]
     - part: walls
       known: >-
         A round room of solid marble blocks, 10 m across.
