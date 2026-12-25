@@ -1730,10 +1730,15 @@ illustrative. The lanes are trodden earth. The streets are:
   some at Pompeii was (Mau 1902). The stone and its years are each building's own
   (`STONE_OF`); the ruling of the stucco, the blocks' sizes and the weathering are
   illustrative;
-- a low sun from the north-west, the terrain's light direction, casting real
-  shadows across roofs and streets, the shadow map fitted to the view each frame
-  so its texels stay near a metre; a bright sky and bounce light keep the shaded
-  walls light;
+- a low, warm sun from the north-west, the terrain's light direction, 36° up,
+  casting real shadows across roofs and streets, the shadow map fitted to the view
+  each frame so its texels stay near a metre, and the shadows' edges softened over
+  about half a metre close in;
+- a paler, cooler sky, brightest overhead and towards the sun, and a warm bounce
+  off the ground, which keep the shaded walls light and in the colour of their stone
+  and a column in the shade round. The two are balanced so that level ground comes out
+  at its own colour, as bright as the unlit terrain beside it and as the legend's
+  stones, and in shadow as dark as the terrain in shadow;
 - a light wash of relief over the whole model, as an illustrated map shades its
   hills, so the seven hills read from straight above, where the roofs cover most
   of the ground. It is light because the valley floors at their ancient depth

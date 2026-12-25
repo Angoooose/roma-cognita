@@ -208,8 +208,11 @@ function depthOf({ mesh }: CityRun, eye: THREE.Vector3, ahead: THREE.Vector3) {
   )
 }
 
-/** Towards the sun: north-west, 40° up. */
-const SUN = new THREE.Vector3(-0.54, 0.54, 0.64).normalize()
+/** Towards the sun: north-west, 36° up. */
+const SUN = new THREE.Vector3(-0.572, 0.572, 0.588).normalize()
+/** How soft a shadow's edge is: metres across the ground, and texels of its map at the least. */
+const SOFT_M = 0.5
+const SOFT_TEXELS = 3
 /** The portrait's ground mesh: its grid, metres, and how far past the model it reaches. */
 const GROUND_STEP_M = 10
 const GROUND_PAD_M = 700
@@ -380,10 +383,12 @@ class Occlusion {
 export class ModelLayer {
   readonly group = new THREE.Group()
   private loaded = false
-  // A bright room: the sun sets the shadows, the sky and its bounce keep the shaded
-  // walls light, as a model under a window. Flat ground comes out at its own colour.
+  // A bright room: a warm sun sets the shadows, a paler sky and its bounce keep the
+  // shaded walls light, as a model under a window. Level ground takes a little over half
+  // its light from the sun, and comes out at its own colour: the terrain beside it is
+  // drawn unlit, and the legend shows the stones so. Change one light with the other.
   // (The sun itself is sun.ts's: the terrain takes its shadow too.)
-  private sky = new THREE.HemisphereLight('#E1EAF4', '#CDBEA6', 2.0)
+  private sky = new THREE.HemisphereLight('#E2E8EE', '#D6C09C', 1.52)
   /**
    * The model's lights, for the scene to have from the start and whether or not the model
    * shows: three builds every shader again, the terrain's too, when the lights change.
@@ -463,8 +468,11 @@ export class ModelLayer {
     sun.shadow.mapSize.set(4096, 4096)
     sun.shadow.bias = -0.0004
     sun.shadow.normalBias = 0.6
-    sun.shadow.radius = 3
+    sun.shadow.radius = SOFT_TEXELS
     sun.shadow.autoUpdate = false
+    // The sky is brightest overhead and towards the sun, so what faces away from it is
+    // lit by the ground's warm bounce, and a column in the shade is still round.
+    this.sky.position.set(-0.4, 0.4, 1)
     this.lights.add(sun, sun.target, this.sky)
   }
 
@@ -1081,6 +1089,7 @@ export class ModelLayer {
         c !== this.street && c !== this.river && c !== this.reeds && c !== this.litGroup
     this.levelTiles(null, 0)
     // `fit` sets the shadow back to the view on the next frame.
+    sun.shadow.radius = SOFT_TEXELS
     const half = Math.max(cw, ch) * 0.75
     const reach = half * 1.5 + 1000
     const shadow = sun.shadow.camera
@@ -1294,6 +1303,7 @@ export class ModelLayer {
     // Moved by whole texels only, across the sun's rays: by less, every shadow's edge
     // would crawl as the map is dragged.
     const texel = (2 * half) / sun.shadow.mapSize.x
+    sun.shadow.radius = Math.max(SOFT_TEXELS, SOFT_M / texel)
     const across = this.sunAcross.crossVectors(cam.up, SUN).normalize()
     const along = this.sunAlong.crossVectors(SUN, across)
     const at = sun.target.position.set(target.x, target.y, 0)

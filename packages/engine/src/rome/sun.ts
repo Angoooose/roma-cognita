@@ -11,15 +11,18 @@ import {
 type F = THREE.Node<'float'>
 
 /** The model's sun (ModelLayer), and its shadow: one map, read by the model and by the ground. */
-export const sun = new THREE.DirectionalLight('#FFF2DF', 2.6)
+export const sun = new THREE.DirectionalLight('#FFEDD4', 3.24)
 const sunShadow = shadow(sun)
 ;(sun.shadow as THREE.DirectionalLightShadow & { shadowNode?: unknown }).shadowNode =
   sunShadow
 
 /** What the ground's shade is mixed towards. */
-export const SHADE = new THREE.Color('#2E2618')
-/** How dark the ground is in full shadow, and where the houses round it shut out the sky. */
-export const SHADOW_DEPTH = 0.5
+export const SHADE = new THREE.Color('#221F1C')
+/**
+ * How dark the ground is in full shadow, as dark as the model's own level stone is with
+ * the sky's light alone (ModelLayer `sky`), and where the houses round it shut out the sky.
+ */
+export const SHADOW_DEPTH = 0.58
 export const SHUT_DEPTH = 0.7
 
 /**
