@@ -22,7 +22,7 @@
 import * as THREE from 'three/webgpu'
 import { type Frame, PART } from './architecture.ts'
 import { C, type Pt, RAW } from './builder.ts'
-import { type Bridge, deckOf, timberBridge } from './bridge.ts'
+import { type Bridge, deckOf, floodOf, risen, timberBridge } from './bridge.ts'
 import { cart, lighter, timbers } from './harbour.ts'
 import type { Design } from './monuments.ts'
 import { beam, hoist, lag, SITE_COLOURS as SITE } from './works.ts'
@@ -210,14 +210,14 @@ export function corbels(
   }
 }
 
-/** An arch's curve from sa to sb: the point at `t`, 0–1, `grow` metres out from its underside. */
+/** An arch's curve from sa to sb: the point at `t`, 0–1, `grow` metres out from its underside, `up` of it at its crown. */
 const curveOf =
   (sa: number, sb: number, spring: number, rise: number) =>
-  (t: number, grow = 0): Pt => {
+  (t: number, grow = 0, up = grow): Pt => {
     const a = Math.PI * (1 - t)
     return [
       (sa + sb) / 2 + Math.cos(a) * ((sb - sa) / 2 + grow),
-      spring + Math.sin(a) * (rise * (sb - sa) + grow),
+      spring + Math.sin(a) * (rise * (sb - sa) + up),
     ]
   }
 type Curve = ReturnType<typeof curveOf>
@@ -279,14 +279,21 @@ function frame(S: Frame, curve: Curve, w: number, wl: number, boarded = 1) {
 /** Timber cut for the work, not yet weathered. */
 const FRESH = PART.wood.clone().lerp(C.travertine, 0.12)
 
-/** How thick an arch's ring of stones is, metres. */
+/** How deep an arch's ring of stones is where it is not known, metres. */
 const RING = 0.95
 
 /**
  * An arch's stones laid on its frame, up from both ends to `far` of the way, 1 its crown: grey
  * within, travertine at either face; those laid last are a row at a time.
  */
-function voussoirs(S: Frame, curve: Curve, w: number, far: number, seed: number) {
+function voussoirs(
+  S: Frame,
+  curve: Curve,
+  ring: number,
+  w: number,
+  far: number,
+  seed: number,
+) {
   const N = 41
   const half = (N + 1) / 2
   const across = Math.max(4, Math.round(w / 1.3))
@@ -301,7 +308,7 @@ function voussoirs(S: Frame, curve: Curve, w: number, far: number, seed: number)
         const last = j + 1 >= row
         const [v0, v1] = [-w / 2 + (w * c) / across, -w / 2 + (w * (c + 1)) / across]
         const [p, q] = [curve(m / N), curve((m + 1) / N)]
-        const [op, oq] = [curve(m / N, RING), curve((m + 1) / N, RING)]
+        const [op, oq] = [m, m + 1].map((k) => curve(k / N, ring, risen(ring)))
         const outer = c === 0 || c === across - 1
         const tone = 0.91 + lag(seed + m * 5 + c * 17) * 0.13
         const col = (outer ? STONE.face : STONE.grey).clone().multiplyScalar(tone)
@@ -598,6 +605,7 @@ export function fabricius(F: Frame, d: Span, w: number, l: number) {
     const { deck, ends } = deckOf(d, l, wl)
     const { T, arches, piers } = setting(d)
     const rise = d.rise ?? 0.5
+    const ring = d.ring ?? RING
     const curves = arches.map(([a, b], i) =>
       curveOf(a, b, d.springs?.[i] ?? wl + 0.3, rise),
     )
@@ -649,14 +657,14 @@ export function fabricius(F: Frame, d: Span, w: number, l: number) {
       corbels(S, b, -1, w, wl, STONE.grey)
       frame(S, curves[i], w, wl)
     }
-    voussoirs(S, curves[0], w, DONE, 7)
-    voussoirs(S, curves[1], w, 0.62, 19)
+    voussoirs(S, curves[0], ring, w, DONE, 7)
+    voussoirs(S, curves[1], ring, w, 0.62, 19)
     // Over the arches: level courses, rising from the banks, and the pier between.
     const over = (i: number) => (u: number) => {
       const [a, b] = arches[i]
       const t = Math.min(1, Math.max(0, (u - a) / (b - a)))
       const x = Math.min(1, Math.max(-1, t * 2 - 1))
-      const [r, h] = [(b - a) / 2 + RING, rise * (b - a) + RING]
+      const [r, h] = [(b - a) / 2 + ring, rise * (b - a) + risen(ring)]
       return (
         (d.springs?.[i] ?? wl + 0.3) +
         h * Math.sqrt(Math.max(0, 1 - ((x * (b - a)) / 2 / r) ** 2))
@@ -671,7 +679,7 @@ export function fabricius(F: Frame, d: Span, w: number, l: number) {
     filling(S, a1, a1 + 5.2, w, over(1), (u) => 7.6 - (u - a1) * 0.5)
     filling(S, b1 - 5.6, b1, w, over(1), (u) => Math.min(band(u), 8.6 - (b1 - u) * 0.55))
     // The pier's own middle, either side of the flood arch that goes through it.
-    const [m, f] = [(pa + pb) / 2, Math.min(d.flood ?? 0, (pb - pa) * 0.6) / 2]
+    const [m, f] = [(pa + pb) / 2, floodOf(d, pb - pa) / 2]
     filling(
       S,
       pa,
@@ -708,7 +716,7 @@ export function fabricius(F: Frame, d: Span, w: number, l: number) {
         ),
       )
     reach(T / 2 + 5.5, deck(T / 2 + 5.5) - 0.35, 9.5, 12, -1, 1)
-    reach(a0 + 8, 10.2, 8, 10, 1, 4)
+    reach(a0 + 8, Math.max(10.2, over(0)(a0 + 8)), 8, 10, 1, 4)
     // Boats with stone, moored to the dam.
     for (const [u, s, turn, seed] of [
       [(pa + pb) / 2 + 8.5, 1, 0.1, 3],

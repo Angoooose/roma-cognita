@@ -911,8 +911,11 @@ What is known and what is generated are kept apart in the data too:
     The timber bridge the Fabrician replaced is known only to have been there, so it is a
     plain footbridge on driven piles, on the stone bridge's line and marked guessed.
     The Pons Fabricius has what its remains and P&A give it: travertine facing with
-    grey stone under the arches, pilasters by the flood arch, the builder's name over
-    the arches, and a parapet of bronze rails between posts with four-faced heads. The
+    grey stone under the arches, pilasters by the flood arch, the builder's name on
+    the rings of the arches, and a parapet of bronze rails between posts with four-faced
+    heads. The arches, their rings and the pier are as a laser scan measured them (Inglese
+    and Maiorino 2020), who doubt that the heads stood there before the 1400s; P&A have
+    them as original, and the record says both. The
     Cestius is faced the same but has a plain parapet. The Sublicius is carpentry
     (`timberBridge`): paired, sloping piles as in Caesar's Rhine bridge, the one timber
     bridge its builder describes, on low stone footings.

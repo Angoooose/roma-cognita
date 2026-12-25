@@ -2,6 +2,7 @@
  * What the bridges are drawn from, whole (monuments.ts `bridge`) or being built
  * (bridgeworks.ts): their measures, their decks and approaches, and the timber bridge.
  */
+import { EXAGGERATION } from '@roma-cognita/world'
 import * as THREE from 'three/webgpu'
 import { type Frame, PART } from './architecture.ts'
 import { C, type Pt } from './builder.ts'
@@ -22,8 +23,11 @@ export interface Bridge {
   piers: number[]
   /** How high each arch rises for its span: a half for a semicircle, less for a flattened one. */
   rise?: number
-  /** A flood arch through each pier, of this span. */
+  /** How deep each wide arch's ring of stones is, metres, where it is known. */
+  ring?: number
+  /** A flood arch through each pier, of this span; and how deep its ring is. */
   flood?: number
+  floodRing?: number
   /** A timber bridge on trestles of piles (`timberBridge`). */
   timber?: boolean
   /** Whether a timber bridge stands on footings of masonry; without, it is a plain footbridge on driven piles. */
@@ -34,7 +38,7 @@ export interface Bridge {
   herms?: boolean
   /** Pilasters framing its flood arch. */
   pilasters?: boolean
-  /** Its builder's name cut over its arches, on both faces. */
+  /** Its builder's name cut on the rings of its arches, on both faces. */
   text?: boolean
   /** The water's surface over its ground, metres (from the model). */
   water?: number
@@ -45,6 +49,15 @@ export interface Bridge {
   deck?: { from: number; z: number[]; ramps: [number, number] }
   springs?: number[]
 }
+
+/** A flood arch's span through a pier `p` wide, whose sides must hold it. */
+export const floodOf = (d: Bridge, p: number) => Math.min(d.flood ?? 0, p * 0.65)
+
+/**
+ * An arch's ring `x` metres deep at its crown, in a bridge's frame, whose heights are drawn
+ * out with the ground's: so it reads as deep there as at its springing.
+ */
+export const risen = (x: number) => x / EXAGGERATION
 
 /** A bridge's deck over its frame along it (`Bridge.deck`), or level where the model set none; its ends and its ramps' feet. */
 export function deckOf(d: Bridge, l: number, wl: number) {

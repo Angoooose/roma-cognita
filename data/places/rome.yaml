@@ -371,14 +371,17 @@
           supports: [guessed]
     - part: walls
       known: >-
-        Two arches, 24.25 and 24.5 m wide, with a small one between them for floods. It
-        is 62 m long and 5.5 wide, of tufa and grey volcanic stone faced with
+        Two arches, 25.93 and 24.97 m wide, with one of 5.92 m between them for floods. The
+        rings of stone round them are about 1.5 and 0.9 m deep. It is 62 m long and 6.3
+        wide, of tufa and grey volcanic stone faced with
         travertine, with grey stone under the arches and pilasters either side of the
-        small one. Its builder’s name was cut over the arches. The stones that carried the
+        small one. Its builder’s name was cut on the rings of the arches. The stones that carried the
         timber frames the arches were built on still stick out of the pier.
       guessed: >-
-        The parapet’s details. It had bronze rails between posts with four-faced heads:
-        how far apart the posts stood and the rails’ pattern are not known. Its long
+        The parapet, and above all its four-faced heads. Platner and Ashby say it had
+        bronze rails between posts with such heads. A 2020 study thinks the heads were
+        only put there in the late 1400s. How far apart the posts stood and the
+        rails’ pattern are not known. How high the arches are drawn is a judgement. Its long
         ramps stood on small arches, now buried, which are not drawn. In 62 BCE: how far it
         had got, the shape of the timber frames, the cranes, the boats and the yards.
       sources:
@@ -408,6 +411,36 @@
           quote: >-
             molto lunghe erano le rampe che raccordavano la struttura a terra, sorretta
             da archi più piccoli
+          supports: [guessed]
+        - source: inglese-maiorino-2020
+          locator: 'p. 149'
+          url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
+          quote: >-
+            con luce di 25,93 m, lato lungotevere de’ Cenci, e 24,97 m lato Isola Tiberina
+          supports: [known]
+        - source: inglese-maiorino-2020
+          locator: 'p. 149'
+          url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
+          quote: >-
+            Il fornice centrale presenta una larghezza di 5,92 m
+          supports: [known]
+        - source: inglese-maiorino-2020
+          locator: 'p. 148'
+          url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
+          quote: >-
+            il ponte ha una larghezza massima di circa 6,30 m (misurata all’esterno dei parapetti)
+          supports: [known]
+        - source: inglese-maiorino-2020
+          locator: 'p. 151'
+          url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
+          quote: >-
+            la ghiera delle arcate è pari a 5 piedi (quindi i conci delle arcate sono di 1,48 m)
+          supports: [known]
+        - source: inglese-maiorino-2020
+          locator: 'p. 140'
+          url: https://iris.uniroma1.it/retrieve/e3835327-1b6c-15e8-e053-a505fe0a3de9/Inglese_Ponte-Fabricio_2020.pdf
+          quote: >-
+            le quattro erme quadrifronti scolpite in marmo bianco di età romana non fossero collocate sul ponte fin dall’epoca antica ma che furono inserite nel tardo Quattrocento
           supports: [guessed]
         - source: platner-ashby
           locator: 'Pons Fabricius, p. 400'
@@ -470,6 +503,11 @@
     idemque probavit", CIL VI 1305), so it was built within his year; Dio puts
     it among the events of 62 (37.45.3), and the map shows it being built then.
     It replaced a timber bridge (Camardo and Rossetto; pons-ligneus-insulae).
+    Its measures are Inglese and Maiorino’s, from a laser scan (2020, pp. 148–151);
+    Platner and Ashby give the arches as 24.25 and 24.50 m, and Digital Augustan Rome
+    the width as 5.5 m. The heads are drawn after Platner and Ashby. Inglese and
+    Maiorino think the four, though Roman work, were set on the bridge in the late 1400s
+    and soon taken off again, since the views of 1593 and 1667 leave them out.
 
 - id: pons-cestius
   kind: bridge

@@ -51,9 +51,10 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   'pons-ligneus-insulae': {
     model: 'bridge',
     at: [12.4781888, 41.8910274],
-    size: [3, 60],
+    size: [3, 62],
     bearing: 43,
-    spans: [8.1, 8.1, 8.1, 8.15, 8.1, 8.1, 8.1],
+    // The stone bridge's water, in even bays.
+    spans: [8.6, 8.6, 8.6, 8.5, 8.6, 8.6, 8.6],
     piers: [],
     timber: true,
     footings: false,
@@ -62,18 +63,22 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   },
   'pons-fabricius': {
     model: 'bridge',
-    size: [5.5, 62],
+    size: [6.3, 62],
     bearing: 43,
-    spans: [24.25, 24.5],
-    piers: [8],
+    // From the city's bank to the island's; its pier is what the arches leave of the 117
+    // Roman feet between their centres.
+    spans: [25.93, 24.97],
+    piers: [9.2],
     rise: 0.36,
-    flood: 5,
+    ring: 1.48,
+    flood: 5.92,
+    floodRing: 0.89,
     dressed: true,
     herms: true,
     pilasters: true,
     text: true,
     ownWorks: 'pons-fabricius',
-    why: '"62 metres long", its two arches "24.25 and 24.50 metres wide" (P&A, Pons Fabricius, p. 400), 5.5 m wide (DAR), slightly flattened, a small flood arch through the central pier, of concrete and squared Gabine stone and tufa faced with travertine (Sovrintendenza). Built by L. Fabricius in 62 BCE and standing as built through the window; restored in 21 BCE. The stones its timber centering stood on still project from the pier (Camardo and Rossetto). Its works are bridgeworks.ts.',
+    why: "\"62 metres long\" (P&A, Pons Fabricius, p. 400). Its other measures are a laser scan's (Inglese and Maiorino 2020, pp. 148–151): 6.3 m wide outside its parapets; arches of 25.93 m on the city's side and 24.97 m on the island's, slightly flattened, their centres 117 Roman feet apart, their rings 5 feet deep; the flood arch through the pier 5.92 m wide, its ring 3 feet. P&A give the arches as 24.25 and 24.50 m, DAR the width as 5.5 m. Its body is concrete and squared Gabine stone and tufa faced with travertine (Sovrintendenza). Built by L. Fabricius in 62 BCE and standing as built through the window; restored in 21 BCE. The stones its timber centering stood on still project from the pier (Camardo and Rossetto). Its works are bridgeworks.ts.",
   },
   'pons-cestius': {
     model: 'bridge',
@@ -84,6 +89,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     // Its arch's rise is not recorded: a judgement, a shallow segment like the
     // bridge's surviving form, not a sourced figure.
     rise: 0.3,
+    // As deep as the Fabrician's.
+    ring: 1.48,
     dressed: true,
     guessed: true,
     ownWorks: 'pons-cestius',

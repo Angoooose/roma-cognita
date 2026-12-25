@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu'
 import { base, basilica, type Building, frame, staging } from './basilica.ts'
 import { aemilia } from './aemilia.ts'
-import { type Bridge, deckOf, timberBridge, toe } from './bridge.ts'
+import { type Bridge, deckOf, floodOf, risen, timberBridge, toe } from './bridge.ts'
 import { cestius, corbels, fabricius, sublicius } from './bridgeworks.ts'
 import { theatreFooting } from './marcellus.ts'
 import { capitolinus } from './capitolinus.ts'
@@ -2160,7 +2160,7 @@ const PARAPET_FOOT = { h: 0.5, over: 3 }
  * A bridge's parts, metres: the band of its faces between the arches' crowns and the
  * deck; its parapet's height and thickness; the string course along its faces at the
  * deck, how deep and how far it stands out; the ring of voussoirs round each arch, how
- * deep and how far it stands out; how high the hood over each cutwater rises to the
+ * deep where its design does not say and how far it stands out; how high the hood over each cutwater rises to the
  * pier's face; how far under its deck its walls run down into the made ground, and how
  * far from the river they run down to the water instead, its strand being level with it.
  */
@@ -2189,6 +2189,8 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
   // Its copings, string courses and arch rings: the face's stone, a shade lighter.
   const trim = face.clone().lerp(C.paving, 0.45)
   const deckCol = C.paving
+  const carved = face.clone().lerp(PART.dark, 0.35)
+  const joint = trim.clone().multiplyScalar(0.74)
   // The undersides of its arches: grey where it was faced, its own stone where not.
   const soffit = d.dressed ? C.peperino : face.clone().lerp(PART.dark, 0.3)
   // Its arches and piers at their sourced size, centred, its abutments out to its
@@ -2218,7 +2220,8 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
   // A stone face laid in courses (`SKIN.ashlar`), as the island's embankment is, or
   // the blocks of its facing (`Builder.blocks`).
   const coursed = (on: boolean) => {
-    if (!d.dressed) S.b.look = on ? SKIN.ashlar * 10 + 0.61 * 0.9 : 0
+    const facing = S.b.blocks === null ? 0 : SKIN.blocks * 10 + S.b.blocks
+    S.b.look = !on ? 0 : d.dressed ? facing : SKIN.ashlar * 10 + 0.61 * 0.9
   }
   // A quad of a face along the bridge (points u, v, z), with its place in the courses.
   const faceQuad = (
@@ -2329,33 +2332,6 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
       }
     }
   }
-  if (d.text) {
-    // A line of letters under the cornice over each arch, broken into words.
-    let u = -T / 2
-    d.spans.forEach((span, i) => {
-      const m = u + span / 2
-      u += span + (d.piers[i] ?? 0)
-      for (const s of [-1, 1]) {
-        const v = s * (w / 2 + 0.02)
-        for (const [a, b] of [
-          [-5.2, -4.4],
-          [-4, -1.4],
-          [-1, -0.5],
-          [-0.1, 0.3],
-          [0.7, 1.6],
-          [2, 3],
-          [3.4, 5.2],
-        ])
-          S.quad(
-            [m + a, v, deck(m + a) - 0.86],
-            [m + b, v, deck(m + b) - 0.86],
-            [m + b, v, deck(m + b) - 0.52],
-            [m + a, v, deck(m + a) - 0.52],
-            face.clone().lerp(PART.dark, 0.35),
-          )
-      }
-    })
-  }
   // Solid masonry up to the deck, from under the ground or the river: at each end,
   // onto the land, and the piers.
   const solid = (u0: number, u1: number, bottom: (u: number) => number) => {
@@ -2381,23 +2357,22 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
   solid(uA, -T / 2, abut)
   solid(T / 2, uB, abut)
   // An arch from sa to sb springing at `spring`, rising `r0` of its span: its ring of
-  // voussoirs, its spandrels up to the deck on both faces, its soffit dark.
-  const arch = (sa: number, sb: number, spring: number, r0: number) => {
+  // voussoirs `ring` deep, each stone's tone a little its own, its spandrels up to the deck on both faces, its soffit dark.
+  const arch = (sa: number, sb: number, spring: number, r0: number, ring: number) => {
     // Edges of about a metre, fine enough to read as a curve.
-    const N = Math.max(12, Math.round((sb - sa) * 1.3))
+    const N = Math.max(12, Math.round((sb - sa) * (d.dressed ? 1.9 : 1.3)))
     const r = (sb - sa) / 2
     const um = (sa + sb) / 2
     const crown = spring + (sb - sa) * r0
     // The intrados, and the ring's outer edge round it.
+    const at = (a: number, grow: number): Pt => [
+      um + Math.cos(a) * (r + grow),
+      spring + Math.sin(a) * (crown - spring + risen(grow)),
+    ]
     const curve = (grow: number) =>
-      Array.from({ length: N + 1 }, (_, j) => {
-        const a = Math.PI * (1 - j / N)
-        return [
-          um + Math.cos(a) * (r + grow),
-          spring + Math.sin(a) * (crown - spring + grow),
-        ] as Pt
-      })
-    const [pts, outer] = [curve(0), curve(Math.min(P.ring, r * 0.3))]
+      Array.from({ length: N + 1 }, (_, j) => at(Math.PI * (1 - j / N), grow))
+    const deep = Math.min(ring, r * 0.31)
+    const [pts, outer] = [curve(0), curve(deep)]
     for (const s of [-1, 1]) {
       const v = (s * w) / 2
       const rv = v + s * P.ringOut
@@ -2420,8 +2395,18 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
           [q[0], rv, q[1]],
           [oq[0], rv, oq[1]],
           [op[0], rv, op[1]],
-          trim,
+          d.dressed ? trim.clone().multiplyScalar(0.94 + lag(sa + j * 5) * 0.1) : trim,
         )
+        if (d.dressed && j) {
+          // The joint between it and the stone before.
+          const [e, f] = [0.05 / Math.hypot(q[0] - p[0], q[1] - p[1]), rv + s * 0.01]
+          const on = (m: Pt, n: Pt) => [
+            m[0] + (n[0] - m[0]) * e,
+            f,
+            m[1] + (n[1] - m[1]) * e,
+          ]
+          S.quad([p[0], f, p[1]], on(p, q), on(op, oq), [op[0], f, op[1]], joint)
+        }
         S.quad(
           [op[0], v, op[1]],
           [oq[0], v, oq[1]],
@@ -2429,6 +2414,24 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
           [op[0], rv, op[1]],
           trim,
         )
+      }
+      if (!d.text || r < 5) continue
+      // A line of letters along the ring over its crown, broken into words.
+      for (const [a, b] of [
+        [-5.2, -4.4],
+        [-4, -2.7],
+        [-2.7, -1.4],
+        [-1, -0.5],
+        [-0.1, 0.3],
+        [0.7, 1.6],
+        [2, 3],
+        [3.4, 5.2],
+      ]) {
+        const on = (x: number, f: number) => {
+          const [u, z] = at(Math.acos(x / (r + deep / 2)), deep * f)
+          return [u, rv + s * 0.02, z]
+        }
+        S.quad(on(a, 0.34), on(b, 0.34), on(b, 0.66), on(a, 0.66), carved)
       }
     }
     for (let j = 0; j < N; j++) {
@@ -2445,7 +2448,7 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
   }
   let u = -T / 2
   d.spans.forEach((span, i) => {
-    arch(u, u + span, d.springs?.[i] ?? wl + 0.3, rise)
+    arch(u, u + span, d.springs?.[i] ?? wl + 0.3, rise, d.ring ?? P.ring)
     if (d.dressed && span > 10) {
       corbels(S, u, 1, w, wl, soffit)
       corbels(S, u + span, -1, w, wl, soffit)
@@ -2455,14 +2458,24 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
     if (p === undefined) return
     const [pa, pb] = [u, u + p]
     const m = (pa + pb) / 2
-    // The pier up to the deck, a flood arch through it where it had one (its crown a
-    // little under the arches' ring course), and pointed cutwaters on both faces to
+    // The pier up to the deck, a flood arch through it where it had one (a half circle as
+    // drawn, its ring under the string course and its sill at the hoods' top), and pointed cutwaters on both faces to
     // above the floods.
     if (d.flood) {
-      const fs = Math.min(d.flood, p * 0.6)
+      const fs = floodOf(d, p)
+      const ring = d.floodRing ?? P.ring
       solid(pa, m - fs / 2, () => wl - 4)
       solid(m + fs / 2, pb, () => wl - 4)
-      arch(m - fs / 2, m + fs / 2, deck(m) - P.fascia - 1 - fs / 2, 0.5)
+      const crown = deck(m) - P.string * 1.7 - risen(ring) - 0.1
+      arch(m - fs / 2, m + fs / 2, crown - risen(fs / 2), risen(0.5), ring)
+      const sill = wl + 3 + P.hood
+      S.quad(
+        [m - fs / 2, -w / 2, sill],
+        [m + fs / 2, -w / 2, sill],
+        [m + fs / 2, w / 2, sill],
+        [m - fs / 2, w / 2, sill],
+        soffit,
+      )
     } else solid(pa, pb, () => wl - 4)
     for (const s of [-1, 1]) {
       const v0 = (s * w) / 2
@@ -2483,9 +2496,9 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
       S.tri([pa, v0, zt], [m, tip, zt], [pa, v0, zh], trim)
       S.tri([pb, v0, zt], [m, tip, zt], [pb, v0, zh], trim)
       if (d.pilasters && d.flood) {
-        // Either side of the flood arch, from the hood up to the cornice.
-        const [f, e] = [Math.min(d.flood, p * 0.6) / 2, v0 + s * 0.16]
-        for (const c of [m - f - 0.75, m + f + 0.75]) {
+        // Either side of the flood arch, at the pier's edges, from the hood up to the cornice.
+        const e = v0 + s * 0.16
+        for (const c of [pa + 0.4, pb - 0.4]) {
           const [z0, z1] = [zh - 0.9, deck(c) - P.string]
           const [lo, hi] = [Math.min(v0, e), Math.max(v0, e)]
           S.box(c - 0.38, c + 0.38, lo, hi, z0, z1, trim)
