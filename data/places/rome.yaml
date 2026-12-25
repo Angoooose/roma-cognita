@@ -2125,7 +2125,8 @@
   to: after 27 BCE
   condition:
     - { value: under construction, from: 54 BCE, to: 47 BCE }
-    - { value: standing, from: 46 BCE, to: after 27 BCE }
+    - { value: being finished, from: 46 BCE, to: 30 BCE }
+    - { value: standing, from: 29 BCE, to: after 27 BCE }
   prominence: 5
   form:
     - part: court
@@ -2155,7 +2156,8 @@
         apart.
       guessed: >-
         A second storey above: columns 4.73 m high, perhaps of peperino stone,
-        and a low parapet between them.
+        and a low parapet between them. How much stood in each year from 54 BCE, and
+        the cranes and scaffolds.
       to: 30 BCE
       sources:
         - source: digital-augustan-rome
@@ -2189,7 +2191,7 @@
         Two rows of marble columns, those in front 6.5 m high and 2 m apart.
         Augustus added a double colonnade as an entrance.
       guessed: >-
-        The year of the addition, and a second storey above: columns 4.73 m
+        The year it was finished, and a second storey above: columns 4.73 m
         high, perhaps of peperino stone, and a low parapet between them.
       from: 29 BCE
       sources:
@@ -2222,11 +2224,10 @@
           supports: [guessed]
     - part: capitals
       known: >-
-        The columns facing the square were Corinthian.
+        The columns facing the square were Corinthian, those of the middle row
+        Ionic.
       guessed: >-
-        The lower ones are drawn Corinthian throughout, though the middle row
-        was perhaps Ionic. The upper ones are drawn plain, since nothing is
-        recorded of them.
+        The upper ones are drawn plain, since nothing is recorded of them.
       sources:
         - source: zampieri-2017
           locator: 'Forum Caesaris, p. 277'
@@ -2240,13 +2241,14 @@
           url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
           quote: >-
             the median columns were fluted and had Ionic capitals
-          supports: [guessed]
+          supports: [known]
     - part: walls
       known: >-
-        Stone walls behind the colonnades; on the south-west, shops cut into the
-        hill.
+        Stone walls behind the colonnades: travertine, but peperino in front of the
+        19 shops cut into the hill on the south-west. Two entrances, one at each end
+        of the front. The shops weren't finished when the forum was dedicated.
       guessed: >-
-        Wall heights, the front gateway and the upper windows.
+        Wall heights, the upper windows, and that the shops were done by 43 BCE.
       sources:
         - source: zampieri-2017
           locator: 'Forum Caesaris, p. 275'
@@ -2268,6 +2270,26 @@
           quote: >-
             part of the enclosure wall of peperino on the south-west side
           supports: [guessed]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            Their front wall was made of peperino blocks; every room has an
+            access towards the portico
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            a recess on its centre, and two entrances at its far ends
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            At the moment of the dedication in 46 BC, the tabernae were not
+            yet completed.
+          supports: [known]
     - part: roof
       guessed: >-
         A single sloping roof over each colonnade, as excavators reconstruct it.
@@ -2350,8 +2372,33 @@
         the forum complex was not completed until after his death in 44 bc. Its
         construction was finalized by Octavian
       supports: [condition]
+    - source: jacobsen-2021
+      locator: 'p. 71'
+      url: https://doi.org/10.1484/J.JUA.5.123676
+      quote: >-
+        the construction of Caesar’s Forum began in 54 bc with a grand-scale
+        levelling of the area, which was otherwise sloping up towards the
+        Capitoline Hill
+      supports: [from, condition]
+    - source: zampieri-2017
+      locator: 'p. 138'
+      url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+      quote: >-
+        the first one between 54 and 46 BC, and the second one between 42 and 29
+        BC
+      supports: [condition]
+    - source: nicolaus-damascus
+      locator: 'Life of Augustus 78'
+      url: https://www.attalus.org/translate/nicolaus1.html
+      quote: >-
+        Caesar was having a large handsome forum laid out in Rome, and he had
+        called together the artisans and was letting the contracts for its
+        construction.
+      supports: [condition]
     - { source: osm-rome, locator: relation/1841081 }
     - { source: cicero-att, locator: '4.16.8' }
+    - { source: res-gestae, locator: '20.3' }
+    - { source: suetonius-iul, locator: '26.2' }
     - {
         source: sitar,
         locator: '16664, 16675, 16688, 16703 (the houses under it, to 55 BCE)',
@@ -2359,22 +2406,28 @@
   confidence: probable
   review: draft
   note: >-
-    Caesar’s new forum. His friends were buying up the land by 54 BCE, for sixty
-    million sesterces, and he dedicated it in 46 on the last day of his triumph. The
-    building work began some time between 54 and 51, and the map shows it from 54.
-    Octavian finished it after Caesar’s death. Most of what remains is from Trajan’s
-    time or later.
+    Caesar’s new forum. By 54 BCE his friends were buying up houses to clear for it, for
+    sixty million sesterces, and a slope of the Capitol was dug away to make it level. He
+    dedicated it in 46, on the last day of his triumph, with the shops along one side
+    still unfinished, and work was going on when he was killed. Octavian rebuilt the
+    front further out and finished it. Most of what remains is from Trajan’s time or
+    later.
   reasoning: >-
     Planned by 54 BCE, when Cicero and Oppius were buying up the land for Caesar for
     sixty million sesterces (Cicero, Letters to Atticus 4.16.8), and dedicated with its
-    temple on 26 September 46 BCE, the last day of his triumph. The houses excavated
-    under it end in 55 BCE (SITAR), but Platner & Ashby put the start of the work
-    "probably" in 51, during Caesar's absence in Gaul: the works began some time
-    between 54 and 51. They are drawn from 54, the earliest, since a range would be
-    drawn at its midpoint and leave the site empty after the houses end; the forum
-    stands from its dedication, though Octavian finished it after Caesar's death and
-    enlarged the square to the south-east (Jacobsen et al. 2021). Most of the remains
-    are of Trajan's rebuilding and later.
+    temple on 26 September 46 BCE, the last day of his triumph. Its excavators have the
+    building begin in 54 with the levelling of the slope (Jacobsen et al. 2021, p. 71),
+    and the houses under it end in 55 (SITAR); Platner & Ashby put the start "probably" in
+    51, during Caesar's absence in Gaul. The works are drawn from 54. The shops were not
+    done at the dedication (Zampieri 2017, p. 275), early in 44 Caesar was still letting
+    contracts for the forum (Nicolaus of Damascus, Life of Augustus 78), and Augustus says
+    that he completed what his father had begun and almost finished (Res Gestae 20.3). The
+    second phase, with the square enlarged to the south-east, is dated between 42 and 29
+    (Zampieri p. 138, after Delfino 2014), so the forum is being finished until 30 and
+    stands whole from 29. What stood in each year between is a guess: that the walls came
+    first, then each storey, the side towards the Argiletum leading; that the shops were
+    finished by 43; and that Octavian began by pulling Caesar's front down. Most of the
+    remains are of Trajan's rebuilding and later.
 
 - id: aedes-veneris-genetricis
   kind: temple
@@ -2388,18 +2441,38 @@
   to: after 27 BCE
   condition:
     - { value: under construction, from: 48 BCE, to: 47 BCE }
-    - { value: standing, from: 46 BCE, to: after 27 BCE }
+    - { value: being finished, from: 46 BCE, to: 44 BCE }
+    - { value: standing, from: 43 BCE, to: after 27 BCE }
   prominence: 5
   form:
     - part: base
+      known: >-
+        A platform 5 m high. Its core is a piece of the hill left standing when the
+        slope was dug away, cased in concrete, with stairs at both sides of the front and
+        more in the middle.
       guessed: >-
-        All of it: a high platform, about 5 m, with stairs at its sides.
+        How far it had got in each year of the work.
+      sources:
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            The podium was 5 m high and its core is constituted by a spared
+            part of the hill slope cut to obtain the space for the forum,
+            covered then by concrete.
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            to the front of the podium, leading to a landing, and by another
+            central staircase
+          supports: [known]
     - part: columns
       known: >-
-        Set very close together.
+        Eight across the front, set very close together, and none behind.
       guessed: >-
-        Eight across, eight down each side and none behind, and their height. An old
-        drawing shows columns all round.
+        Eight down each side, and their height. An old drawing shows columns all round.
       sources:
         - source: vitruvius
           locator: '3.3.2'
@@ -2408,6 +2481,12 @@
             The pycnostyle is a temple in an intercolumniation of which the
             thickness of a column and a half can be inserted: for example, the
             temple of the Divine Caesar, that of Venus in Caesar's forum
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            It was an octastyle, pycnostyle temple … peripteros sine postico
           supports: [known]
         - source: platner-ashby
           locator: 'Forum Iulium, p. 226'
@@ -2421,15 +2500,21 @@
         Drawn Corinthian.
     - part: walls
       known: >-
-        The temple was built of solid marble.
+        The temple was built of solid marble, with a curved recess at the back.
       guessed: >-
-        Their plan, and the curved recess for the statue.
+        Their thickness and height.
       sources:
         - source: platner-ashby
           locator: 'Forum Iulium, p. 226'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             built of solid marble (Ov. A.A. i. 81)
+          supports: [known]
+        - source: zampieri-2017
+          locator: 'Forum Caesaris, p. 275'
+          url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+          quote: >-
+            The rear side of the temple presents an apse
           supports: [known]
     - part: roof
       guessed: >-
@@ -2468,6 +2553,19 @@
         So after completing this new forum and the temple to Venus, as the founder of
         his family, … he dedicated them at this very time
       supports: [condition]
+    - source: zampieri-2017
+      locator: 'p. 139'
+      url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
+      quote: >-
+        The dedication of the temple (which was not yet completed) in 46 BC
+      supports: [condition]
+    - source: pliny-nh
+      locator: '35.156 (35.45)'
+      url: https://www.gutenberg.org/cache/epub/62704/pg62704.txt
+      quote: >-
+        it having been erected before completion, in the great haste that there
+        was to consecrate it
+      supports: [condition]
     - source: pleiades
       locator: places/898745908
       url: https://pleiades.stoa.org/places/898745908/json
@@ -2480,17 +2578,21 @@
   note: >-
     The temple of Venus, whom Caesar’s family claimed as their ancestor, at the head
     of his forum. He vowed it at the battle of Pharsalus in 48 BCE and dedicated it in
-    46, in such haste that the statue of the goddess wasn’t finished. Augustus
-    completed the forum, but when isn’t recorded. The three columns standing today are
-    from Trajan’s rebuilding.
+    46, in such haste that neither the temple nor the statue of the goddess was
+    finished. A piece of the hill had been left standing for something to be built on,
+    years before he made the vow. The three columns standing today are from Trajan’s
+    rebuilding.
   reasoning: >-
     The temple of Venus the ancestress of the Julii at the head of Caesar's forum,
     vowed by Caesar at Pharsalus in 48 BCE (Appian, Civil Wars 2.68) and dedicated
     with the forum on 26 September 46 (Dio 43.22), so it is shown being built in
-    48–47. It was dedicated unfinished: its cult statue was set up "before it was
-    finished, in the haste to dedicate" (Pliny, NH 35.156), and Augustus says he
-    completed the forum (RG 20.3); when is not recorded. The three columns
-    standing are of Trajan's rebuilding.
+    48–47. The core of its podium is hill left uncut when the forum was levelled from 54
+    (Zampieri 2017, p. 275), which is shown in the forum until then. It was dedicated "not yet
+    completed" (Zampieri p. 139), its cult statue set up "before completion, in the great
+    haste that there was to consecrate it" (Pliny, NH 35.156). When it was finished is not
+    recorded: the last touches are drawn until 44, Caesar's death, which is a guess, as is
+    how far it had got in 48 and 47. The three columns standing are of Trajan's
+    rebuilding.
 
 - id: curia-iulia
   kind: curia

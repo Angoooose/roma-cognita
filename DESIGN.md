@@ -1527,6 +1527,12 @@ What is known and what is generated are kept apart in the data too:
     proscription in 43 (_BC_ 4.12) until his son takes it up. Only the four dates are known:
     the order, the pause's length and how far each other year had got are guesses, and its
     record says so.
+  - **Caesar's forum begins as a street of houses on a slope** (`iulium.ts`, `forum.ts`), a
+    state for each year from 54 BCE. The hill is dug away but for the piece kept as the core
+    of the temple's podium (Zampieri 2017, p. 275); walls, floors, storeys and roofs follow.
+    The square is dedicated in 46 with its shops not done, and from 42 Octavian's wider front
+    replaces Caesar's (p. 138). The order, each year's state and the yard are guesses, and
+    the records say so.
   - **Timber centering** stands under a third of a storey's arches at a time,
     moved along as the work goes (J.-P. Adam, _Roman Building_, pp. 357–358). No
     Roman picture of it survives, so its sizes are a guess.

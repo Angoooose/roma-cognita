@@ -1,5 +1,9 @@
 import type { Design } from '../designs.ts'
 
+/** Caesar's shops behind his forum's south-west portico; and the lines of Octavian's front. */
+const SHOPS = { depth: 10, sides: [false, true, false, false], from: -60.7, to: 45.5 }
+const OCTAVIAN = [55.9, 62.6, 69.3]
+
 /**
  * The Forum Romanum and Caesar's forum (designs.ts). Numbers are Platner & Ashby's
  * (P&A) where they speak; the Digitales Forum Romanum of the Humboldt-Universität
@@ -242,20 +246,30 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     h: 6.5,
     upper: 4.73,
     order: 'corinthian',
+    inner: 'ionic',
     spacing: 2.74,
     heads: { depth: 10.8, apart: 43.4, niche: 4.7 },
-    // Caesar's front portico, against the precinct's wall.
-    front: { rows: [33.6, 40.2, 47.3], gate: 5 },
-    shops: { depth: 10, sides: [false, true, false, false], from: -60.7, to: 45.5 },
+    // Caesar's front portico, against the precinct's wall, with a doorway near each end.
+    front: { rows: [33.6, 40.2, 47.3], doors: 3 },
+    // Not finished when he dedicated it; by 43, for the drawing.
+    shops: { ...SHOPS, unfinished: true },
     statue: -10,
     // The Argiletum before its entrance.
     approach: 7,
     // Octavian's, further out, open to the Argiletum beside the new Curia.
-    phases: [{ from: -28, front: { rows: [55.9, 62.6, 69.3] } }],
-    why: 'Laid out on the excavators\' plan of the forum "as it was, when Octavian finished its construction" and of its "original plan" (Jacobsen et al. 2021, fig. 5.6), measured by its scale: 76 m wide and 160 m long with the temple\'s apse, "136,7 x 75,9 m" as Caesar built it (Delfino, Forum Iulium, 2014, III.3.4.2). Double porticoes on three sides, 13.5 m deep, three steps over the square, their front columns about 2.7 m apart and the row inside at twice that; at the head of each side portico a niche behind two pillars; the temple standing half out of the back between them. Caesar\'s front portico stood against a wall; Octavian enlarged the square to the south-east, with a portico open to the street through a row of piers and joined to the Curia. When is not recorded: drawn from 29 BCE, when the Curia was dedicated (Dio 51.22). The square was "pavimentata in lastre di travertino", and the porticoes\' order was of Luna marble (Mercati di Traiano, Sezione del Foro di Cesare). Behind the south-west portico, through "a row of peperino arches", were the shops, in two storeys (Delfino), cut into the Arx, with the enclosure wall "12 metres high" (P&A, Forum Iulium, p. 227); their real depth varied from about 2 to 20 m and is drawn as 10, and their height as that wall\'s, under a roof of their own, a guess. The square lay at "14.50 m s.l.m." (Delfino, III.3.3–4). Caesar\'s statue on his horse stood here (P&A, p. 226); where in the square is not known. The columns of the first order "were 6.5 m high"; "on the second order, the columns were most probably 4.73 m high and perhaps made of peperino stone. The colonnade sustained a single-pitched roof" (Zampieri 2017, p. 275), though Amici (1991, pp. 37–39) denied the porticoes were double. The upper columns\' order, their parapet and the pitch of the roof are guesses, and so are the gateway in Caesar\'s front wall and the windows over the shops. Not drawn: two small niches beside the temple, and the fountain of the Appiades before it, which only later writers mention.',
+    phases: [
+      { from: -42, shops: SHOPS },
+      { from: -41, front: { rows: [33.6, 40.2, 47.3], doors: 3, next: OCTAVIAN } },
+      { from: -28, front: { rows: OCTAVIAN } },
+    ],
+    // Its works are drawn year by year (packages/engine/src/rome/iulium.ts).
+    ownWorks: 'forum-iulium',
+    why: 'Laid out on the excavators\' plan of the forum "as it was, when Octavian finished its construction" and of its "original plan" (Jacobsen et al. 2021, fig. 5.6), measured by its scale: 76 m wide and 160 m long with the temple\'s apse, "136,7 x 75,9 m" as Caesar built it (Delfino, Forum Iulium, 2014, III.3.4.2). Double porticoes on three sides, 13.5 m deep, three steps over the square, their front columns about 2.7 m apart and the row inside at twice that; at the head of each side portico a niche behind two pillars; the temple standing half out of the back between them. Caesar\'s front portico stood against a wall; Octavian enlarged the square to the south-east, with a portico open to the street through a row of piers and joined to the Curia. That second phase is dated between 42 and 29 BCE (Zampieri 2017, p. 138, after Delfino): drawn finished from 29, when the Curia was dedicated too (Dio 51.22). The square was "pavimentata in lastre di travertino", and the porticoes\' order was of Luna marble (Mercati di Traiano, Sezione del Foro di Cesare). Behind the south-west portico, through "a row of peperino arches", were the shops, in two storeys (Delfino), cut into the Arx, with the enclosure wall "12 metres high" (P&A, Forum Iulium, p. 227); their real depth varied from about 2 to 20 m and is drawn as 10, and their height as that wall\'s, under a roof of their own, a guess. The square lay at "14.50 m s.l.m." (Delfino, III.3.3–4). Caesar\'s statue on his horse stood here (P&A, p. 226); where in the square is not known. The columns of the first order "were 6.5 m high"; "on the second order, the columns were most probably 4.73 m high and perhaps made of peperino stone. The colonnade sustained a single-pitched roof" (Zampieri 2017, p. 275), though Amici (1991, pp. 37–39) denied the porticoes were double. The middle row was Ionic (p. 277). The walls behind the porticoes were of travertine, but of peperino before the shops, and the front one "presented a recess on its centre, and two entrances at its far ends" (p. 275), drawn as plain doorways. The shops were not finished at the dedication of 46 (p. 275); that they were by 43 is a guess. The upper columns\' order, their parapet and the pitch of the roof are guesses, and so are the windows over the shops. Not drawn: two small niches beside the temple, and the fountain of the Appiades before it, which only later writers mention.',
   },
   'aedes-veneris-genetricis': {
     model: 'temple',
+    // Its works are drawn year by year (packages/engine/src/rome/iulium.ts).
+    ownWorks: 'venus-genetrix',
     size: [30, 36.5],
     bearing: 140,
     // Its back half stood in a cut in the saddle, on the forum's level.
@@ -271,7 +285,7 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     platform: 6,
     platformH: 3.5,
     apse: true,
-    why: 'Eight close-set Corinthian columns across, eight down the flanks and none behind, pycnostyle (Vitruvius 3.3.2; P&A, Forum Iulium, p. 226); "built of solid marble"; an apse for the cult statue; no flight in front, but "narrow stairs on either side, to a landing in front of the temple, from which several more steps extending the width of the facade conducted to the cella" (Ulrich, AJA 1993). About 30 by 36.5 m (OpenStreetMap); the podium\'s height, about 5 m, is not published.',
+    why: 'Eight close-set Corinthian columns across, eight down the flanks and none behind, pycnostyle (Vitruvius 3.3.2; P&A, Forum Iulium, p. 226); "built of solid marble"; an apse for the cult statue; no flight in front, but "narrow stairs on either side, to a landing in front of the temple, from which several more steps extending the width of the facade conducted to the cella" (Ulrich, AJA 1993). About 30 by 36.5 m (OpenStreetMap); "The podium was 5 m high", round "a spared part of the hill slope" (Zampieri 2017, p. 275).',
   },
   'curia-iulia': {
     model: 'curia',

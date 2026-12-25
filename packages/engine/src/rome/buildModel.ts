@@ -689,7 +689,6 @@ const STAGED = new Set([
   'curia',
   'theatre',
   'porticus',
-  'forum',
   'mausoleum',
   'tabularium',
   'theatre-footing',

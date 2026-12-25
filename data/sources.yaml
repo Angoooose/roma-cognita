@@ -686,7 +686,8 @@
 - id: appian
   kind: ancient
   citation: Appian, Roman History
-  usedBy: packages/engine/src/rome/aemilia.ts
+  usedBy: >-
+    packages/engine/src/rome/aemilia.ts, packages/engine/src/rome/iulium.ts
 
 - id: plutarch
   kind: ancient
@@ -714,7 +715,8 @@
 - id: cicero-att
   kind: ancient
   citation: Cicero, Epistulae ad Atticum
-  usedBy: packages/engine/src/rome/aemilia.ts
+  usedBy: >-
+    packages/engine/src/rome/aemilia.ts, packages/engine/src/rome/iulium.ts
 
 - id: cicero-pis
   kind: ancient
@@ -798,9 +800,17 @@
   kind: ancient
   citation: '[Caesar], Bellum Hispaniense'
 
+- id: nicolaus-damascus
+  kind: ancient
+  citation: Nicolaus of Damascus, Life of Augustus
+  url: https://www.attalus.org/translate/nicolaus1.html
+  edition: C. M. Hall's translation (1923), on attalus.org
+  usedBy: packages/engine/src/rome/iulium.ts
+
 - id: res-gestae
   kind: ancient
   citation: Augustus, Res Gestae Divi Augusti
+  usedBy: packages/engine/src/rome/iulium.ts
 
 - id: suetonius-aug
   kind: ancient
@@ -1060,8 +1070,8 @@
     packages/engine/src/rome/ModelLayer.ts, packages/engine/src/rome/trees.ts,
     pipeline/src/rome/furniture.ts, pipeline/src/rome/fields.ts,
     pipeline/src/rome/city.ts, pipeline/src/rome/shrines.ts,
-    packages/engine/src/rome/mausoleum.ts,
-    packages/engine/src/rome/capitolinus.ts
+    packages/engine/src/rome/mausoleum.ts, packages/engine/src/rome/capitolinus.ts,
+    packages/engine/src/rome/iulium.ts
   note: >-
     36.96 (36.21 in J. Bostock and H. T. Riley's translation, Project Gutenberg #62704):
     the architraves of the temple at Ephesus raised up "an inclined plane" of bags of sand.
@@ -1520,7 +1530,9 @@
     E. Zampieri, Rebuilding the Republic: The Propaganda in Architecture of Caesar and
     Pompey in Rome (PhD thesis, University of Leicester, 2017)
   url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
-  usedBy: pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/aemilia.ts
+  usedBy: >-
+    pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/aemilia.ts,
+    packages/engine/src/rome/iulium.ts
   note: >-
     Gazetteer, pp. 258–262: the Basilica Fulvia and Aemilia phase by phase, following
     Bauer's excavations (Bauer 1993, 1999, not read directly): the row of twenty shops
@@ -1535,7 +1547,8 @@
     "High-Definition Urban Narratives from Central Rome: Virtual Reconstructions of the
     Past and the New Caesar's Forum Excavations", Journal of Urban Archaeology 3 (2021)
   url: https://doi.org/10.1484/J.JUA.5.123676
-  usedBy: pipeline/src/rome/designs/forum.ts
+  usedBy: >-
+    pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/iulium.ts
   note: >-
     Open access. Fig. 5.6 (p. 71) is a plan of the Forum of Caesar to scale: in black as
     it was when Octavian finished it, in red the front portico of the original plan.
