@@ -11,7 +11,6 @@ import {
   mix,
   positionGeometry,
   select,
-  smoothstep,
   uniform,
   uv,
   vec3,
@@ -42,6 +41,10 @@ import { terrainUniforms } from '../terrain/material.ts'
  * - **Seats.** A kingdom whose extent is unknown (seats.yaml) is marked at its capital
  *   in its power's colour, with its name above: the map says where power sat and
  *   nothing about where it ended.
+ * - **Rome's monuments** are mostly left to be asked about, so the city is seen and not its
+ *   labels: a few landmarks in view are named, and the rest have a faint dot, which tells
+ *   a building on record from a generated one. The one under the cursor and the one open
+ *   in the inspector (`ask`) have a paper tag, held over the building by a leader.
  */
 
 export interface PlaceRecord {
@@ -60,7 +63,7 @@ export interface PlaceRecord {
   condition?: { value: string; years: [number, number] }[]
   /** For a monument, the settlement it stands in. */
   within?: string
-  /** Drawn as an outline on the city plan (build/rome): named, with no marker. */
+  /** Drawn as an outline on the city plan (build/rome). */
   outlined?: boolean
   /** The ground its outline covers, m². */
   footprint?: number
@@ -134,6 +137,70 @@ export const SEAT_MPP = 1700
 const HIDDEN_M = 3
 /** Name size, em in CSS px, by prominence. EB Garamond's x-height is small. */
 const TIER_EM = [0, 18, 16.5, 16, 15, 14]
+/** The monuments the city is read by, the best known first. */
+const LANDMARKS = [
+  'aedes-iovis-capitolini',
+  'circus-maximus',
+  'theatrum-pompei',
+  'basilica-iulia',
+  'basilica-aemilia',
+  'forum-iulium',
+  'theatrum-marcelli',
+  'tabularium',
+  'curia-iulia',
+  'curia-hostilia',
+  'aedes-castoris',
+  'aedes-saturni',
+  'mausoleum-augusti',
+  'circus-flaminius',
+  'saepta-iulia',
+  'pons-aemilius',
+  'insula-tiberina',
+  'porticus-metelli',
+  'aedes-magnae-matris',
+  'aedes-vestae',
+  'aedes-concordiae',
+  'ara-maxima-herculis',
+  'villa-publica',
+  'ovile',
+  'aedes-dianae-aventinensis',
+  'emporium',
+]
+const landmark = new Map(LANDMARKS.map((id, i) => [id, i]))
+/**
+ * How many monuments a view names: `most` of its landmarks, and where it has fewer than
+ * `least`, others to make that up. No two are nearer than `apart`, nor nearer the view's
+ * edge than `edge`, px. One already named gives way only to a landmark `hold` places
+ * better known, so names do not change with every small move.
+ */
+const NAMED = { most: 5, least: 3, apart: 130, edge: 40, hold: 4, em: 15.5, lift: 7 }
+/** Monuments are dotted, and any but the landmarks named, from here in, m per CSS px. */
+const DOTS_MPP = 0.9
+/**
+ * A monument's dot: its radius, px, how strong it is, and how near a click finds it, px.
+ * One whose building is `under` px across or more has none: it is its own mark.
+ */
+const DOT = { r: 1.75, strength: 0.6, reach: 8, under: 90 }
+/** How far a pan goes before the names in view are chosen again, of the view's width. */
+const PANNED = 0.12
+/**
+ * A monument's tag, px: its type, its padding, how high its leader may hold it, tried in
+ * turn (below the building only at the top of the view), how near its end the leader may
+ * meet it, the clear edge it keeps to the view, how far from the cursor it may hang,
+ * and how far under its middle its letters stand, em.
+ */
+const TAG = {
+  em: 15.5,
+  padX: 7,
+  padY: 3.5,
+  lifts: [16, 40, -39],
+  end: 12,
+  edge: 4,
+  near: 160,
+  baseline: 0.28,
+}
+/** The mark at a leader's foot, its radius, px. */
+const FOOT = 2
 /** Capitals are set in Cinzel, whose lowercase are small capitals, lightly tracked. */
 const CAPITAL_TRACKING = 0.06
 /** Rank of civic status when names compete; lower wins. */
@@ -151,22 +218,18 @@ const STATUS_RANK: Record<string, number> = {
 }
 /** Kinds the plan of Rome letters as engraved names, not as places with marks. */
 const LETTERED_ON_PLAN = new Set(['hill', 'district', 'river', 'street', 'road'])
-/** `none`: a monument whose outline the plan draws; its name is its only mark here. */
+/** `none`: a monument, whose dot is drawn with the tags. */
 const MARKER = { dot: 0, capital: 1, seat: 2, caput: 3, none: 4 } as const
 const FADE_MS = 220
 /** How much of its strength a name loses while its building is shown as plaster. */
 const PALED_NAME = 0.75
-/**
- * The shade behind a monument's name: how dark, and how far past the letters it fades
- * out, px. A name lies on pale paving and dark roofs alike, and at its size the font's
- * field holds no halo wide enough to set it off.
- */
-const SHADE = { dark: 0.36, fade: 13 }
 /** Gap between a marker and its name, px. */
 const GAP = 4
 
 const INK = new THREE.Color('#2A241E')
 const PAPER = new THREE.Color('#EDE6D6')
+/** The tags' paper: the event plates' (EventMarks.tsx). */
+const TAG_PAPER = new THREE.Color('#F4EFE3')
 /**
  * Settlement names are light type with a dark halo, everywhere:
  * territories are dark capitals printed on the land, settlements float above it, seas
@@ -188,6 +251,8 @@ export const placeUniforms = {
  * are lifted when the model stands (the top of the building at it), metres.
  */
 export interface Anchor {
+  /** Where on the plane, if not at its recorded point: a colonnade's, off the temple inside it. */
+  on?: [number, number]
   ground: number
   lift: number
 }
@@ -205,12 +270,20 @@ interface Item {
   /** The kingdom's name, set beside a seat. */
   title?: string
   /** Which face the place's own name is set in: Garamond, or Cinzel for a capital. */
-  nameFace: 'text' | 'title' | 'plan'
+  nameFace: 'text' | 'title' | 'quiet' | 'tag'
+  /** How a monument is shown. */
+  as?: 'name' | 'dot' | 'tag'
+  /** Fading out where it was: it has no place in the view last set. */
+  gone?: boolean
   alpha: number
   target: number
   /** Where the name went: offset of its box's lower-left from the anchor, px. */
   nameAt?: [number, number]
   titleAt?: [number, number]
+  /** A monument's tag: its box, px from the anchor. */
+  tag?: Box
+  /** Hung where the cursor came onto the building, not at its own anchor. */
+  hung?: boolean
   anchor: Anchor
 }
 
@@ -222,20 +295,28 @@ export class PlaceLayer {
   private text: { font: FontData; atlas: THREE.Texture } | null = null
   private title: { font: FontData; atlas: THREE.Texture } | null = null
   private items = new Map<string, Item>()
-  private last = { mpp: 0, pitch: -1, heading: NaN, w: 0, h: 0, year: NaN }
+  private last = { mpp: 0, pitch: -1, heading: NaN, w: 0, h: 0, year: NaN, x: 0, y: 0 }
+  /** The monuments with a tag: the one under the cursor and the one inspected. */
+  private asked: { hover: string | null; selected: string | null } = {
+    hover: null,
+    selected: null,
+  }
+  private askedAnew = false
   private meshes: {
-    shade?: THREE.Mesh
+    tags?: THREE.Mesh
     markers?: THREE.Mesh
     text?: THREE.Mesh
     title?: THREE.Mesh
-    plan?: THREE.Mesh
+    quiet?: THREE.Mesh
+    tagText?: THREE.Mesh
   } = {}
   private materials: {
-    shade?: THREE.Material
+    tags?: THREE.Material
     markers?: THREE.Material
     text?: THREE.Material
     title?: THREE.Material
-    plan?: THREE.Material
+    quiet?: THREE.Material
+    tagText?: THREE.Material
   } = {}
   /** Settlements with monuments of their own: on their plan, the plan names them. */
   private planned = new Set<string>()
@@ -254,6 +335,9 @@ export class PlaceLayer {
    */
   seenAt: (x: number, y: number) => { id: string | null; away: number } | null = () => null
 
+  /** The breadth of the building a monument is drawn as, metres; null for none. */
+  breadthOf: (id: string) => number | null = () => null
+
   /** How a place's form is known in a year, where Rome's plan says (evidence.ts). */
   formOf: (id: string, year: number) => Evidence | undefined = () => undefined
 
@@ -264,9 +348,22 @@ export class PlaceLayer {
 
   /** How strongly an item is drawn: faint where its building has turned to plaster. */
   private strength(it: Item) {
-    if (!it.place.within) return it.alpha
+    if (!it.place.within || it.as === 'tag') return it.alpha
     const form = this.formOf(it.place.id, this.last.year)
     return it.alpha * (1 - PALED_NAME * paledNow(form ? LEVEL[form] : 0))
+  }
+
+  /**
+   * Where the cursor came onto a monument: the point of it, and of the view, CSS px, y up.
+   * The tag of one whose own anchor is far from there, or out of view, hangs there.
+   */
+  pointedAt: { id: string; on: THREE.Vector3; x: number; y: number } | null = null
+
+  /** Tags a monument, or none, as the one under the cursor or the one inspected. */
+  ask(by: 'hover' | 'selected', id: string | null) {
+    if (this.asked[by] === id) return
+    this.asked[by] = id
+    this.askedAnew = true
   }
 
   /** Places everything again: its anchors have changed (a year's buildings are shaded). */
@@ -288,7 +385,8 @@ export class PlaceLayer {
     const z =
       it.anchor.ground * terrainUniforms.verticalExaggeration.value +
       it.anchor.lift * placeUniforms.lift.value
-    return v.set(it.place.x, it.place.y, z)
+    const [x, y] = it.anchor.on ?? [it.place.x, it.place.y]
+    return v.set(x, y, z)
   }
 
   async load() {
@@ -308,18 +406,28 @@ export class PlaceLayer {
     )
     this.text = text
     this.title = title
-    this.materials.shade = shadeMaterial()
+    this.materials.tags = tagMaterial()
     this.materials.markers = markerMaterial()
     this.materials.text = textMaterial(text.font, text.atlas, 0.05, 0.62)
     // Cinzel's hairlines are finer than Garamond's: more gain, and a stronger glow so a
     // capital lifts off the territory lettering it often sits on.
     this.materials.title = textMaterial(title.font, title.atlas, 0.25, 0.66)
-    // A monument's name is set as a town's is: light type with a dark halo.
-    this.materials.plan = textMaterial(text.font, text.atlas, 0.05, 0.62)
+    // Heavier than a town's, with a close dark edge: roofs are nearer to it in tone.
+    this.materials.quiet = textMaterial(
+      text.font,
+      text.atlas,
+      0.35,
+      1,
+      NAME_INK,
+      NAME_HALO,
+      3.4,
+    )
+    this.materials.tagText = textMaterial(text.font, text.atlas, 0.2, 0, INK, TAG_PAPER)
   }
 
   /**
-   * Per frame. Re-runs placement when the view's scale changes or the year does, and
+   * Per frame. Re-runs placement when the view's scale changes or the year does, or in
+   * Rome when a pan has brought other monuments into view, and
    * advances the fades; returns true while anything is still fading.
    */
   update(
@@ -335,7 +443,11 @@ export class PlaceLayer {
     if (!this.text) return false
     placeUniforms.viewport.value.set(w, h)
     const l = this.last
+    const eye = camera.position
+    const panned =
+      mpp <= TIER_MPP[5] && Math.hypot(eye.x - l.x, eye.y - l.y) > PANNED * w * mpp
     if (
+      panned ||
       year !== l.year ||
       Math.abs(mpp / l.mpp - 1) > 0.04 ||
       pitch !== l.pitch ||
@@ -344,9 +456,13 @@ export class PlaceLayer {
       h !== l.h
     ) {
       if (year !== l.year) this.anchors.clear()
-      Object.assign(l, { mpp, pitch, heading, w, h, year })
+      Object.assign(l, { mpp, pitch, heading, w, h, year, x: eye.x, y: eye.y })
       this.place(camera, w, h, mpp, year, obstacles())
+    } else if (this.askedAnew) {
+      this.tag(this.items, camera, w, h, year)
+      this.rebuild()
     }
+    this.askedAnew = false
     const now = performance.now()
     const step = (now - this.lastTick) / FADE_MS
     this.lastTick = now
@@ -404,18 +520,20 @@ export class PlaceLayer {
       out.push([sx - m, sy - m, sx + m, sy + m])
       const line = ([ox, oy]: [number, number], width: number, height: number) =>
         out.push([sx + ox, sy + oy, sx + ox + width, sy + oy + height])
-      if (it.nameAt) line(it.nameAt, this.nameWidth(it), it.em * 0.72)
+      if (it.tag) line([it.tag[0], it.tag[1]], it.tag[2] - it.tag[0], it.tag[3] - it.tag[1])
+      else if (it.nameAt) line(it.nameAt, this.nameWidth(it), it.em * 0.72)
       if (it.titleAt) line(it.titleAt, this.titleWidth(it), it.em * 0.6)
     }
     return out
   }
 
-  /** The place under a client position, if a visible marker or name is there. */
+  /** The place whose name, or failing that whose marker, is under a client position. */
   pick(
     camera: THREE.PerspectiveCamera,
     el: HTMLElement,
     clientX: number,
     clientY: number,
+    what: 'names' | 'markers',
   ): PlaceHit | null {
     const r = el.getBoundingClientRect()
     const x = clientX - r.left
@@ -424,12 +542,22 @@ export class PlaceLayer {
     let bestD = 10
     const v = new THREE.Vector3()
     for (const it of this.items.values()) {
-      if (it.target < 1) continue
+      if (it.gone) continue
+      // A name or dot under its own tag still answers, or pointing at it would take it
+      // away; the tag of what is only pointed at does not, since it covers others.
+      if (it.as === 'tag' ? it.place.id !== this.asked.selected : it.target < 1 && !it.as)
+        continue
       this.at(it, v).project(camera)
       const sx = ((v.x + 1) / 2) * r.width
       const sy = ((v.y + 1) / 2) * r.height
-      let d = Math.hypot(sx - x, sy - y)
-      if (it.nameAt) {
+      let d = what === 'markers' ? Math.hypot(sx - x, sy - y) : Infinity
+      if (it.place.within && d > DOT.reach) d = Infinity
+      if (what === 'markers') {
+        // Its marker alone.
+      } else if (it.tag) {
+        const [x0, y0, x1, y1] = it.tag
+        if (x >= sx + x0 && x <= sx + x1 && y >= sy + y0 && y <= sy + y1) d = 0
+      } else if (it.nameAt) {
         const [ox, oy] = it.nameAt
         const wpx = this.nameWidth(it)
         if (x >= sx + ox && x <= sx + ox + wpx && y >= sy + oy && y <= sy + oy + it.em)
@@ -516,6 +644,9 @@ export class PlaceLayer {
       const status = at(p.status, year)
       const seat = mpp <= SEAT_MPP ? seatAt.get(p.id) : undefined
       if (mpp > TIER_MPP[tier] && !seat && status !== 'caput mundi') continue
+      const known = landmark.get(p.id)
+      if (p.within && known === undefined && mpp > DOTS_MPP) continue
+      const held = this.items.get(p.id)?.as === 'name' ? NAMED.hold : 0
       const capital =
         status === 'caput mundi' || status === 'provincial seat' || status === 'royal seat'
       out.push({
@@ -526,11 +657,14 @@ export class PlaceLayer {
         tier,
         // Seats rank with the provincial capitals: they are the only mark those
         // kingdoms have on the map.
-        rank: (seat ? 1 : (STATUS_RANK[status ?? ''] ?? 6)) + tier * 10,
+        rank:
+          (seat ? 1 : (STATUS_RANK[status ?? ''] ?? 6)) +
+          tier * 10 +
+          (p.within ? (known ?? LANDMARKS.length + NAMED.hold) - held : 0),
         status,
         marker: seat
           ? MARKER.seat
-          : p.outlined
+          : p.within
             ? MARKER.none
             : status === 'caput mundi'
               ? MARKER.caput
@@ -539,7 +673,7 @@ export class PlaceLayer {
                 : MARKER.dot,
         markerPx: seat
           ? 10
-          : p.outlined
+          : p.within
             ? 0
             : status === 'caput mundi'
               ? 10
@@ -552,10 +686,12 @@ export class PlaceLayer {
           ? Math.max(TIER_EM[tier], 16)
           : status === 'caput mundi'
             ? 19
-            : TIER_EM[tier],
+            : p.within
+              ? NAMED.em
+              : TIER_EM[tier],
         title: seat ? seat.name.toUpperCase() : undefined,
         // A seat's city is set in Garamond, so it does not read as a second kingdom.
-        nameFace: tier === 5 ? 'plan' : capital && !seat ? 'title' : 'text',
+        nameFace: p.within ? 'quiet' : capital && !seat ? 'title' : 'text',
         alpha: 0,
         target: 1,
       })
@@ -611,15 +747,7 @@ export class PlaceLayer {
       [...order].sort((a, b) => Number(landOf(it, a) < 0.5) - Number(landOf(it, b) < 0.5))
     /** What is drawn at a screen point, CSS px, y up. */
     const seen = (x: number, y: number) => this.seenAt((x / w) * 2 - 1, (y / h) * 2 - 1)
-    /** How much of a monument's name would lie on the picture of another. */
-    const onOthers = (b: Box, it: Item) =>
-      it.place.within
-        ? [0.15, 0.5, 0.85].filter((t) => {
-            const s = seen(b[0] + (b[2] - b[0]) * t, (b[1] + b[3]) / 2)
-            return s?.id && s.id !== it.place.id
-          }).length
-        : 0
-    /** The first side, in order, clearest of other monuments, where a w×h box beside the marker is free; its lower-left offset. */
+    /** The first side, in order, where a w×h box beside the marker is free; its lower-left offset. */
     const beside = (
       it: Item,
       sx: number,
@@ -630,27 +758,23 @@ export class PlaceLayer {
     ) => {
       const off = it.markerPx / 2 + GAP
       const sides: Record<string, [number, number]> = {
-        // On its own outline, as a plan letters a building.
-        c: [-w / 2, -h / 2],
         e: [off, -h / 2],
         w: [-off - w, -h / 2],
         n: [-w / 2, off],
         s: [-w / 2, -off - h],
       }
-      let best: { box: Box; at: [number, number]; side: string } | null = null
-      let least = Infinity
       for (const side of order) {
         const [ox, oy] = sides[side]
         const box: Box = [sx + ox - 1, sy + oy - 2, sx + ox + w + 1, sy + oy + h + 2]
         if (!free(box, it)) continue
-        const n = onOthers(box, it)
-        if (n >= least) continue
-        ;[least, best] = [n, { box, at: [ox, oy], side }]
-        if (!n) break
+        placed.push(box)
+        return { at: [ox, oy] as [number, number], side }
       }
-      if (best) placed.push(best.box)
-      return best
+      return null
     }
+    /** Where the monuments named so far stand on screen, and those left for dots. */
+    const named: [number, number][] = []
+    const unnamed: { it: Item; dot: Box }[] = []
     const v = new THREE.Vector3()
     const next = new Map<string, Item>()
     for (const it of this.candidates(year, mpp)) {
@@ -659,21 +783,46 @@ export class PlaceLayer {
       if (v.z > 1) continue
       const sx = ((v.x + 1) / 2) * w
       const sy = ((v.y + 1) / 2) * h
-      // Hidden behind another building, its name would seem to be that one's.
-      const front = it.place.within ? seen(sx, sy) : null
-      if (front && front.id !== it.place.id && front.away < away - HIDDEN_M) continue
+      if (it.place.within) {
+        // Hidden behind another building, its name would seem to be that one's.
+        const front = seen(sx, sy)
+        if (front && front.id !== it.place.id && front.away < away - HIDDEN_M) continue
+        const nw = this.nameWidth(it)
+        const box: Box = [
+          sx - nw / 2 - 6,
+          sy + NAMED.lift - 4,
+          sx + nw / 2 + 6,
+          sy + NAMED.lift + it.em * 0.72 + 4,
+        ]
+        const quota = landmark.has(it.place.id) ? NAMED.most : NAMED.least
+        const inView =
+          box[0] > NAMED.edge &&
+          box[2] < w - NAMED.edge &&
+          sy > NAMED.edge &&
+          box[3] < h - NAMED.edge
+        const apart = named.every(([x, y]) => Math.hypot(x - sx, y - sy) > NAMED.apart)
+        if (named.length < quota && inView && apart && free(box, it)) {
+          named.push([sx, sy])
+          placed.push(box)
+          const alpha = this.items.get(it.key)?.alpha ?? 0
+          const nameAt: [number, number] = [-nw / 2, NAMED.lift]
+          next.set(it.key, { ...it, as: 'name', alpha, target: 1, nameAt })
+        } else if (
+          mpp <= DOTS_MPP &&
+          (this.breadthOf(it.place.id) ?? 0) < DOT.under * mpp
+        ) {
+          const R = DOT.r + 1
+          unnamed.push({ it, dot: [sx - R, sy - R, sx + R, sy + R] })
+        }
+        continue
+      }
       const m = it.markerPx / 2 + 1
       const marker: Box = [sx - m, sy - m, sx + m, sy + m]
       if (!free(marker, it)) continue
       placed.push(marker)
-      const order = [
-        it.place.outlined ? 'c' : undefined,
-        it.place.labelSide,
-        'e',
-        'w',
-        'n',
-        's',
-      ].filter((s, i, a) => s && a.indexOf(s) === i) as string[]
+      const order = [it.place.labelSide, 'e', 'w', 'n', 's'].filter(
+        (s, i, a) => s && a.indexOf(s) === i,
+      ) as string[]
       // A seat is lettered first with its kingdom's name, in the territory face; the
       // city's own name follows once the zoom would show that city anyway.
       let titleAt: [number, number] | undefined
@@ -700,19 +849,121 @@ export class PlaceLayer {
         nameAt = n?.at
       }
       // A town with no room for its name is left off entirely; a capital keeps its mark.
-      if (!nameAt && !titleAt && (it.marker === MARKER.dot || it.marker === MARKER.none)) {
+      if (!nameAt && !titleAt && it.marker === MARKER.dot) {
         placed.pop()
         continue
       }
       const prev = this.items.get(it.key)
       next.set(it.key, { ...it, alpha: prev?.alpha ?? 0, target: 1, nameAt, titleAt })
     }
+    // Dotted once the names are down, and not under them.
+    for (const { it, dot } of unnamed)
+      if (!hit(dot, placed)) {
+        const alpha = this.items.get(it.key)?.alpha ?? 0
+        next.set(it.key, { ...it, as: 'dot', alpha, target: 1 })
+      }
+    this.tag(next, camera, w, h, year)
     // What no longer fits fades out where it was.
     for (const [key, it] of this.items) {
-      if (!next.has(key) && it.alpha > 0) next.set(key, { ...it, target: 0 })
+      if (!next.has(key) && it.alpha > 0) next.set(key, { ...it, target: 0, gone: true })
     }
     this.items = next
     this.rebuild()
+  }
+
+  /**
+   * Tags the monuments asked about, over whatever else is drawn: their own name or dot
+   * gives way to the tag, and a tag no longer asked for fades out. Where its name is shown
+   * the paper comes in behind it, the letters staying where they are; and a tag already up
+   * keeps its place, whether its building is pointed at or opened.
+   */
+  private tag(
+    items: Map<string, Item>,
+    camera: THREE.PerspectiveCamera,
+    w: number,
+    h: number,
+    year: number,
+  ) {
+    const { hover, selected } = this.asked
+    const asked = new Set([selected, hover].filter((id) => id !== null))
+    for (const it of items.values())
+      if (it.as && !it.gone) it.target = it.as !== 'tag' && !asked.has(it.key) ? 1 : 0
+    const taken: Box[] = []
+    const v = new THREE.Vector3()
+    for (const id of asked) {
+      const p = this.places.find((q) => q.id === id)
+      if (!p?.within || LETTERED_ON_PLAN.has(p.kind)) continue
+      if (p.years[0] > year || p.years[1] < year) continue
+      const key = `tag:${id}`
+      const was = items.get(key) ?? this.items.get(key)
+      const up = was && was.alpha > 0 ? was : undefined
+      const own = items.get(id)
+      const named = !up && own?.as === 'name' && !own.gone
+      const it: Item = {
+        key,
+        place: p,
+        anchor: up?.hung ? up.anchor : this.anchored(p),
+        hung: up?.hung,
+        tier: 5,
+        rank: 0,
+        marker: MARKER.none,
+        markerPx: 0,
+        em: TAG.em,
+        nameFace: 'tag',
+        as: 'tag',
+        alpha: was?.alpha ?? 0,
+        target: 1,
+      }
+      this.at(it, v).project(camera)
+      let sx = ((v.x + 1) / 2) * w
+      let sy = ((v.y + 1) / 2) * h
+      const there = this.pointedAt
+      if (
+        id === hover &&
+        !up &&
+        !named &&
+        there?.id === id &&
+        (v.z > 1 || sy > h - TAG.edge || Math.hypot(sx - there.x, sy - there.y) > TAG.near)
+      ) {
+        // Its height over the ground is the point's own, the model being risen.
+        const vex = terrainUniforms.verticalExaggeration.value
+        it.hung = true
+        it.anchor = { on: [there.on.x, there.on.y], ground: there.on.z / vex, lift: 0 }
+        this.at(it, v).project(camera)
+        sx = ((v.x + 1) / 2) * w
+        sy = ((v.y + 1) / 2) * h
+      }
+      if (v.z > 1) continue
+      const tw = this.nameWidth(it) + TAG.padX * 2
+      const th = it.em + TAG.padY * 2
+      const aside = tw / 2 - TAG.end
+      const lifted = TAG.lifts.flatMap((lift) =>
+        [0, aside, -aside].map((dx): Box => [dx - tw / 2, lift, dx + tw / 2, lift + th]),
+      )
+      // About the name, as `nameAt` below sets the letters in it.
+      const low = NAMED.lift + it.em * TAG.baseline - th / 2
+      const about: Box = [-tw / 2, low, tw / 2, low + th]
+      const tries = [...(up?.tag ? [up.tag] : []), ...(named ? [about] : []), ...lifted]
+      const onScreen = (t: Box): Box => [sx + t[0], sy + t[1], sx + t[2], sy + t[3]]
+      const tag =
+        tries.find((t) => {
+          const [x0, y0, x1, y1] = onScreen(t)
+          return (
+            x0 >= TAG.edge &&
+            y0 >= TAG.edge &&
+            x1 <= w - TAG.edge &&
+            y1 <= h - TAG.edge &&
+            !taken.some((o) => x0 < o[2] && x1 > o[0] && y0 < o[3] && y1 > o[1])
+          )
+        }) ?? lifted[0]
+      taken.push(onScreen(tag))
+      it.tag = tag
+      // The small letters and capitals together sit in the middle of the tag.
+      it.nameAt = [tag[0] + TAG.padX, (tag[1] + tag[3]) / 2 - it.em * TAG.baseline]
+      // Laid last, so it is drawn over the dots and any other tag.
+      items.delete(key)
+      items.set(key, it)
+    }
   }
 
   // --- geometry ---------------------------------------------------------------------
@@ -721,46 +972,65 @@ export class PlaceLayer {
   private ranges = new Map<
     string,
     {
-      shade: [number, number]
+      tags: [number, number]
       markers: [number, number]
       text: [number, number]
       title: [number, number]
-      plan: [number, number]
+      quiet: [number, number]
+      tagText: [number, number]
     }
   >()
 
   private rebuild() {
-    const shade = new Quads()
+    const tags = new Quads()
     const markers = new Quads()
     const text = new Quads()
     const title = new Quads()
-    const plan = new Quads()
+    const quiet = new Quads()
+    const tagText = new Quads()
     this.ranges.clear()
     for (const it of this.items.values()) {
-      const { x, y } = it.place
-      for (const q of [shade, markers, text, title, plan]) q.at = it.anchor
+      const [x, y] = it.anchor.on ?? [it.place.x, it.place.y]
+      for (const q of [tags, markers, text, title, quiet, tagText]) q.at = it.anchor
       const r = {
-        shade: [0, 0] as [number, number],
+        tags: [0, 0] as [number, number],
         markers: [0, 0] as [number, number],
         text: [0, 0] as [number, number],
         title: [0, 0] as [number, number],
-        plan: [0, 0] as [number, number],
+        quiet: [0, 0] as [number, number],
+        tagText: [0, 0] as [number, number],
       }
-      r.shade[0] = shade.count
-      if (it.nameAt && it.nameFace === 'plan') {
-        const [ox, oy] = it.nameAt
-        // The quad reaches a fade past the name's box; its uv are pixels from its middle.
-        const [hw, hh] = [this.nameWidth(it) / 2 + SHADE.fade, it.em * 0.36 + SHADE.fade]
-        const [mx, my] = [ox + this.nameWidth(it) / 2, oy + it.em * 0.36]
-        shade.quad(
+      r.tags[0] = tags.count
+      // Each part's quad reaches a little past it for its paper edge and antialiasing;
+      // its uv are pixels from its middle.
+      const part = (
+        [mx, my]: number[],
+        [w, h]: number[],
+        half: [number, number],
+        shape: number,
+        strength = 1,
+      ) =>
+        tags.quad(
           x,
           y,
-          [mx - hw, my - hh, mx + hw, my + hh],
-          [-hw, -hh, hw, hh],
-          [hw, hh, 0, 0],
+          [mx - w, my - h, mx + w, my + h],
+          [-w, -h, w, h],
+          [half[0], half[1], shape, strength],
         )
+      if (it.as === 'dot')
+        part([0, 0], [DOT.r + 3, DOT.r + 3], [DOT.r, DOT.r], TAG_PART.foot, DOT.strength)
+      if (it.tag) {
+        const [x0, y0, x1, y1] = it.tag
+        const [hw, hh] = [(x1 - x0) / 2, (y1 - y0) / 2]
+        // One about a name lies at its anchor already, and is held by nothing.
+        if (y0 > NAMED.lift || y1 < 0) {
+          const end = y0 > 0 ? y0 : y1
+          part([0, end / 2], [3, Math.abs(end) / 2], [0.5, 0], TAG_PART.leader)
+          part([0, 0], [FOOT + 3, FOOT + 3], [FOOT, FOOT], TAG_PART.foot)
+        }
+        part([(x0 + x1) / 2, (y0 + y1) / 2], [hw + 1, hh + 1], [hw, hh], TAG_PART.plate)
       }
-      r.shade[1] = shade.count
+      r.tags[1] = tags.count
       r.markers[0] = markers.count
       // The quad covers the mark and its outer ring; the shader draws in pixels from
       // the offset, and reads the mark's radius from uv.x.
@@ -795,13 +1065,16 @@ export class PlaceLayer {
       if (it.title && it.titleAt)
         glyphs(title, this.title!.font, it.title, x, y, it.titleAt, it.em * 0.85, 0.12)
       r.title[1] = title.count
-      r.plan[0] = plan.count
-      if (it.nameAt && it.nameFace === 'plan')
-        glyphs(plan, this.text!.font, it.place.name, x, y, it.nameAt, it.em, 0)
-      r.plan[1] = plan.count
+      r.quiet[0] = quiet.count
+      if (it.nameAt && it.nameFace === 'quiet')
+        glyphs(quiet, this.text!.font, it.place.name, x, y, it.nameAt, it.em, 0)
+      r.quiet[1] = quiet.count
+      r.tagText[0] = tagText.count
+      if (it.nameAt && it.nameFace === 'tag')
+        glyphs(tagText, this.text!.font, it.place.name, x, y, it.nameAt, it.em, 0)
+      r.tagText[1] = tagText.count
       this.ranges.set(it.key, r)
     }
-    this.meshes.shade = shade.into(this.meshes.shade, this.materials.shade!, this.group, 11)
     this.meshes.markers = markers.into(
       this.meshes.markers,
       this.materials.markers!,
@@ -810,12 +1083,19 @@ export class PlaceLayer {
     )
     this.meshes.text = text.into(this.meshes.text, this.materials.text!, this.group, 13)
     this.meshes.title = title.into(this.meshes.title, this.materials.title!, this.group, 13)
-    this.meshes.plan = plan.into(this.meshes.plan, this.materials.plan!, this.group, 13)
+    this.meshes.quiet = quiet.into(this.meshes.quiet, this.materials.quiet!, this.group, 13)
+    this.meshes.tags = tags.into(this.meshes.tags, this.materials.tags!, this.group, 14)
+    this.meshes.tagText = tagText.into(
+      this.meshes.tagText,
+      this.materials.tagText!,
+      this.group,
+      15,
+    )
     this.writeAlpha()
   }
 
   private writeAlpha() {
-    for (const k of ['shade', 'markers', 'text', 'title', 'plan'] as const) {
+    for (const k of ['markers', 'text', 'title', 'quiet', 'tags', 'tagText'] as const) {
       const mesh = this.meshes[k]
       if (!mesh) continue
       const attr = mesh.geometry.getAttribute('alpha') as THREE.BufferAttribute
@@ -968,15 +1248,34 @@ function screenAnchored(mat: THREE.MeshBasicNodeMaterial) {
   mat.forceSinglePass = true
 }
 
-/** The soft shade behind a monument's name (`SHADE`). */
-function shadeMaterial() {
+/** The parts of a tag, as its shader tells them apart. */
+const TAG_PART = { plate: 0, leader: 1, foot: 2 } as const
+
+/**
+ * A monument's tag: a sheet of paper with a fine ink edge, the leader down to its
+ * building and the leader's foot, both ink edged with paper so they show on any ground.
+ * A monument's dot is such a foot alone, fainter (`data.w`).
+ */
+function tagMaterial() {
   const mat = new THREE.MeshBasicNodeMaterial()
   screenAnchored(mat)
-  const out = max(abs(uv()).sub(attribute('data', 'vec4').xy.sub(SHADE.fade)), 0)
-  mat.colorNode = vec3(NAME_HALO.r, NAME_HALO.g, NAME_HALO.b)
-  mat.opacityNode = float(1)
-    .sub(smoothstep(0, SHADE.fade, length(out)))
-    .mul(SHADE.dark)
+  const d = attribute('data', 'vec4')
+  const p = uv()
+  const cover = (sd: THREE.Node<'float'>) => clamp(float(0.5).sub(sd), 0, 1)
+  const plate = max(abs(p.x).sub(d.x), abs(p.y).sub(d.y))
+  const line = abs(p.x).sub(d.x)
+  const foot = length(p).sub(d.x)
+  const isPlate = d.z.lessThan(0.5)
+  const sd = select(isPlate, plate, select(d.z.lessThan(1.5), line, foot))
+  const ink = select(isPlate, cover(abs(sd.add(0.5)).sub(0.5)).mul(0.42), cover(sd))
+  const paper = select(isPlate, cover(sd).mul(0.97), cover(sd.sub(1)).mul(0.7))
+  mat.colorNode = mix(
+    vec3(TAG_PAPER.r, TAG_PAPER.g, TAG_PAPER.b),
+    vec3(INK.r, INK.g, INK.b),
+    ink,
+  )
+  mat.opacityNode = max(ink, paper)
+    .mul(d.w)
     .mul(attribute('alpha', 'float'))
     .mul(placeUniforms.enabled)
   return mat
@@ -1046,13 +1345,14 @@ function textMaterial(
   haloAlpha: number,
   inkColour = NAME_INK,
   haloColour = NAME_HALO,
+  haloPx = 2.4,
 ) {
   const mat = new THREE.MeshBasicNodeMaterial()
   screenAnchored(mat)
   // One style everywhere, land or sea. (Choosing light or dark per name, by the ground
   // under it, reads as random: neighbours differ and names flip with the zoom.) The halo is wider than the land lettering's, and soft, so the
   // name holds on pale desert as well as on dark relief.
-  const { ink, halo } = msdfInk(f, atlas, uv(), gain, haloAlpha, 2.4)
+  const { ink, halo } = msdfInk(f, atlas, uv(), gain, haloAlpha, haloPx)
   mat.colorNode = mix(
     vec3(haloColour.r, haloColour.g, haloColour.b),
     vec3(inkColour.r, inkColour.g, inkColour.b),

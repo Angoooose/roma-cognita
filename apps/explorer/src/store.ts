@@ -186,7 +186,10 @@ function show(hit: Awaited<ReturnType<RomeMap['pick']>>, selection: Selection) {
 useExplorer.subscribe((s, prev) => {
   if (!s.map) return
   if (s.year !== prev.year) writeParams({ year: s.year })
-  if (s.inspected !== prev.inspected) writeParams({ show: refOf(s.inspected) })
+  if (s.inspected !== prev.inspected) {
+    writeParams({ show: refOf(s.inspected) })
+    s.map.select(s.inspected?.kind === 'place' ? s.inspected.hit.place.id : null)
+  }
 })
 
 function refOf(inspected: Inspected | null): MapRef | null {

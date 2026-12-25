@@ -19,10 +19,15 @@ const basilica = [
   ...roof(X, X + 90, Y - 14, Y + 30, -55, 100000),
 ]
 const shrine = roof(X + 10, X + 14, Y + 4, Y + 8, -100000, 100000)
-const { at: find, covers } = finder(
+const {
+  at: find,
+  covers,
+  baseAt,
+  eachBase,
+} = finder(
   footprints(
     [
-      { id: 'basilica', start: 0, end: basilica.length },
+      { id: 'basilica', start: 0, end: basilica.length, base: 30 },
       { id: 'shrine', start: basilica.length, end: basilica.length + shrine.length },
     ],
     [...basilica, ...shrine],
@@ -49,4 +54,24 @@ it('knows a building where another stands on it too', () => {
   expect(covers('basilica', X + 12, Y + 6, -100)).toBe(true)
   expect(covers('basilica', X + 45, Y - 8, -100)).toBe(false)
   expect(covers('curia', X, Y, -100)).toBeUndefined()
+})
+
+it('knows the level a building is raised from, in its years', () => {
+  expect(baseAt(X + 45, Y + 10, -100)).toBe(30)
+  expect(baseAt(X + 45, Y + 10, -200)).toBeNull()
+  // One whose heights are the ground's has none of its own.
+  expect(baseAt(X + 12, Y + 6, -200)).toBeNull()
+})
+
+it('gives back each square where it lies', () => {
+  let n = 0
+  eachBase((x, y, base) => {
+    n++
+    expect(base).toBe(30)
+    expect(x).toBeGreaterThan(X - 2)
+    expect(x).toBeLessThan(X + 92)
+    expect(y).toBeGreaterThan(Y - 16)
+    expect(y).toBeLessThan(Y + 32)
+  })
+  expect(n).toBeGreaterThan(0)
 })

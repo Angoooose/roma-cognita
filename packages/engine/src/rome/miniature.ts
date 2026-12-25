@@ -1,6 +1,13 @@
 import * as THREE from 'three/webgpu'
 import {
   abs,
+  clamp,
+  Fn,
+  If,
+  max,
+  min,
+  vec2,
+  vec4,
   dot,
   float,
   mix,
@@ -11,6 +18,31 @@ import {
   vec3,
 } from 'three/tsl'
 import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js'
+
+/**
+ * What the alpha of a frame says while a building is lit (ModelLayer `light`): the one
+ * pointed at, the one open in the app, everything else, and, towards 1, the names drawn
+ * over them all, which no outline crosses.
+ */
+export const FRAME = { hovered: 0, open: 0.25, unlit: 0.5 }
+
+/**
+ * A lit building's outline: its gold line, and the dark one round that, without which it
+ * is lost on pale stone. How far out each reaches, CSS px, and how strong it is.
+ */
+const OUTLINE = {
+  line: { colour: new THREE.Color('#FFC637'), reach: 2, strength: 1 },
+  edge: { colour: new THREE.Color('#3A2408'), reach: 3.25, strength: 0.5 },
+}
+/** How many ways round a pixel a lit building is looked for. */
+const WAYS = 12
+/**
+ * How far off, CSS px, it is looked for on both sides at once: what is between them, the
+ * carving of a capital or the gap between two columns, is within the building.
+ */
+const CHINK_PX = 5
+
+type F = THREE.Node<'float'>
 
 /**
  * Draws each frame of the map: the scene into a multisampled target, and that to the
@@ -24,6 +56,10 @@ import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js'
 export class Miniature {
   /** 0 off … 1 full. Set per frame by RomeMap from the model's rise and the tilt. */
   readonly amount = uniform(0)
+  /** 1 while a building is lit, and so outlined. */
+  readonly lit = uniform(0)
+  /** A CSS pixel, of the frame's width and height. */
+  private px = uniform(new THREE.Vector2())
   private pipeline: THREE.RenderPipeline
   private plain: THREE.RenderPipeline
   private target: THREE.RenderTarget
@@ -50,7 +86,47 @@ export class Miniature {
       storeMultisampledStencilBuffer: false,
     })
     const colour = texture(this.target.texture)
-    this.plain = new THREE.RenderPipeline(renderer, colour)
+    // How far a pixel is lit, by its alpha, and how far it is lettered over.
+    const litBy = (alpha: F) => clamp(alpha.mul(-2).add(1), 0, 1)
+    const letteredBy = (alpha: F) => clamp(alpha.mul(2).sub(1), 0, 1)
+    /** The alpha `reach` px off, the `i`th way round. */
+    const beside = (i: number, reach: number) => {
+      const a = (i / WAYS) * Math.PI * 2
+      const way = vec2(Math.cos(a) * reach, Math.sin(a) * reach).mul(this.px)
+      return colour.sample(screenUV.add(way)).a
+    }
+    const outlined = Fn(([c]: [THREE.Node<'vec3'>]) => {
+      const out = c.toVar()
+      If(this.lit.greaterThan(0.5), () => {
+        const own = colour.sample(screenUV).a.toVar()
+        const lettered = letteredBy(own).toVar()
+        // Between two sides of the building: a chink in it, not its edge.
+        const chink = float(0).toVar()
+        for (let i = 0; i < WAYS / 2; i++)
+          chink.assign(
+            max(
+              chink,
+              min(litBy(beside(i, CHINK_PX)), litBy(beside(i + WAYS / 2, CHINK_PX))),
+            ),
+          )
+        const lines = [OUTLINE.edge, OUTLINE.line].map(
+          ({ colour: ink, reach, strength }) => {
+            const near = float(0).toVar()
+            for (let i = 0; i < WAYS; i++) {
+              const alpha = beside(i, reach).toVar()
+              near.assign(max(near, litBy(alpha)))
+              lettered.assign(max(lettered, letteredBy(alpha)))
+            }
+            return { ink, line: clamp(near.sub(litBy(own)), 0, 1).mul(strength) }
+          },
+        )
+        const clear = float(1).sub(lettered).mul(float(1).sub(chink))
+        for (const { ink, line } of lines)
+          out.assign(mix(out, vec3(ink.r, ink.g, ink.b), line.mul(clear)))
+      })
+      return out
+    })
+    this.plain = new THREE.RenderPipeline(renderer, vec4(outlined(colour.rgb), 1))
     this.pipeline = new THREE.RenderPipeline(renderer)
     const blurred = gaussianBlur(colour, float(0.9), 4, { resolutionScale: 0.5 })
     // In focus across a band a little below the middle, where the eye rests on a
@@ -64,13 +140,14 @@ export class Miniature {
       .sub(0.5)
       .mul(float(1).add(this.amount.mul(0.06)))
       .add(0.5)
-    this.pipeline.outputNode = graded
+    this.pipeline.outputNode = vec4(outlined(graded), 1)
   }
 
   render() {
     const { renderer } = this
     renderer.getDrawingBufferSize(this.size)
     this.target.setSize(this.size.x, this.size.y)
+    this.px.value.set(1, 1).divide(this.size).multiplyScalar(renderer.getPixelRatio())
     // Drawn on its own, and not as a `pass` of the pipeline's: three draws one from inside
     // the pipeline's own draw, and builds apart the shaders of a draw within another, so
     // none could be built ahead of it (`compile`).

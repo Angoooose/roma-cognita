@@ -47,6 +47,18 @@ const HOLD_SHOWN_MS = 150
 const MODEL_TOP_M = 140
 /** How finely what is drawn behind a name is looked for, metres (`met`). */
 const LABEL_STEP_M = 1.5
+/** How long between looks at what is under the cursor, ms. */
+const HOVER_MS = 50
+/** How far beside the cursor a building is still found, px, and which ways it is looked for. */
+const BESIDE_PX = 6
+const BESIDE = [
+  [0, -1],
+  [0, 1],
+  [-1, 0],
+  [1, 0],
+]
+/** How much nearer the eye a generated building is, metres, to be what is pointed at. */
+const IN_FRONT_M = 4
 /** How strongly fills cover the ground, at least, while the legend shows one kind. */
 const HELD_FILL = 0.72
 /** Which marks are drawn at this zoom, of those that are not drawn at every zoom. */
@@ -147,8 +159,11 @@ export class RomeMap {
           : map.plan.covers(p.id, p.x, p.y) === undefined
             ? undefined
             : (x: number, y: number) => !!map.plan.covers(p.id, x, y)
-      return map.model.anchor(p.x, p.y, own) || anchorOf(p)
+      const on = map.model.seatOf(p.id, p.x, p.y)
+      const anchor = map.model.anchor(...on, own)
+      return anchor ? { ...anchor, on } : anchorOf(p)
     }
+    map.places.breadthOf = (id) => map.model.breadthOf(id)
     map.places.seenAt = (x, y) => {
       if (!map.modelShown) return null
       const at = map.met(map.view.rayThrough(x, y), LABEL_STEP_M)
@@ -345,8 +360,10 @@ export class RomeMap {
     this.view = new MapCamera(this.renderer.domElement, opts.camera)
     this.view.onChange = () => {
       this.dirty = true
+      this.hoverDue = true
       for (const listen of this.cameraListeners) listen()
     }
+    this.bindHover(this.renderer.domElement)
     const normal = this.view.minDistanceAt(0, 0)
     this.view.minDistanceAt = (x, y) => this.plan.minDistanceAt(x, y, normal)
     this.scene.add(this.terrain.group)
@@ -446,6 +463,7 @@ export class RomeMap {
         mpp * Math.max(this.container.clientWidth, this.container.clientHeight),
       )
     }
+    this.hover(now)
     const w = this.container.clientWidth
     const h = this.container.clientHeight
     const cam = this.view.camera
@@ -503,6 +521,7 @@ export class RomeMap {
         (1 - 0.8 * modelUniforms.street.value)
       : 0
     this.miniature.amount.value = tilt
+    this.miniature.lit.value = this.model.lighting ? 1 : 0
     this.miniature.render()
     const renderMs = performance.now() - t0
 
@@ -606,23 +625,8 @@ export class RomeMap {
   ): Promise<
     { place: PlaceHit } | { territory: PoliticalHit } | { generated: true } | null
   > {
-    const place = this.places.pick(
-      this.view.camera,
-      this.renderer.domElement,
-      clientX,
-      clientY,
-    )
-    if (place) return { place }
     const p = this.view.ground(clientX, clientY)
-    // Close in, a click on a monument on the plan of Rome opens it: the first thing
-    // the eye's ray meets, so a tall temple is found before the building behind it.
-    const at =
-      this.view.metresPerPixel < PLAN_MPP ? (this.struck(clientX, clientY) ?? p) : null
-    // What is drawn there, and otherwise whose surveyed ground it is.
-    const drawn =
-      at && this.modelShown ? this.model.buildingAt(at.x, at.y, this.year) : null
-    const monument = drawn ?? (at ? this.plan.pick(at.x, at.y, this.year) : null)
-    const hit = monument ? this.places.hitFor(monument, this.year) : null
+    const { hit, at } = this.placeAt(clientX, clientY, p)
     if (hit) return { place: hit }
     // In the model of Rome the ground is the city's, not a territory to be opened, and
     // what stands on it but is on no record is generated.
@@ -630,6 +634,112 @@ export class RomeMap {
       return at && this.model.standsAt(at.x, at.y) ? { generated: true } : null
     const territory = p ? await this.politics.pick(p.x, p.y) : null
     return territory ? { territory } : null
+  }
+
+  /**
+   * The place at a client position: whose name is there, or whose marker is near, or whose
+   * building in the model or on the plan of Rome; and, close in on Rome, the point of the
+   * city that is there. A marker comes before a building, since only what is too small to
+   * be pointed at itself has one.
+   */
+  private placeAt(
+    clientX: number,
+    clientY: number,
+    ground = this.view.ground(clientX, clientY),
+  ): { hit: PlaceHit | null; at: { x: number; y: number } | null } {
+    const labelled = (what: 'names' | 'markers') =>
+      this.places.pick(this.view.camera, this.renderer.domElement, clientX, clientY, what)
+    // The first thing the eye's ray meets, so a tall temple is found before the building
+    // behind it.
+    const at =
+      this.view.metresPerPixel < PLAN_MPP ? (this.struck(clientX, clientY) ?? ground) : null
+    const marked = labelled('names') ?? labelled('markers')
+    if (marked) return { hit: marked, at }
+    // What is drawn there, and otherwise whose surveyed ground it is.
+    const drawn = at && this.modelShown ? this.buildingAt(clientX, clientY, at) : null
+    const monument = drawn ?? (at ? this.plan.pick(at.x, at.y, this.year) : null)
+    return { hit: monument ? this.places.hitFor(monument, this.year) : null, at }
+  }
+
+  /**
+   * The known building drawn at a client position, or just beside it, so a column or a
+   * statue need not be hit exactly. `met` is where the eye's ray meets the model by its
+   * heights alone, which tells of a generated building in front.
+   */
+  private buildingAt(clientX: number, clientY: number, met: { x: number; y: number }) {
+    const known = (dx: number, dy: number) =>
+      this.model.struckBy(this.view.rayAt(clientX + dx, clientY + dy))
+    const generated =
+      this.model.standsAt(met.x, met.y) &&
+      !this.model.buildingAt(met.x, met.y, this.year) &&
+      met instanceof THREE.Vector3
+        ? met.distanceTo(this.view.camera.position) + IN_FRONT_M
+        : Infinity
+    const hit = known(0, 0)
+    if (hit) return hit.away < generated ? hit.id : null
+    if (generated < Infinity) return null
+    for (const [dx, dy] of BESIDE) {
+      const near = known(dx * BESIDE_PX, dy * BESIDE_PX)
+      if (near) return near.id
+    }
+    return null
+  }
+
+  /** Where a mouse rests over the map, client px; null off it, in a drag, or for touch. */
+  private pointer: { x: number; y: number } | null = null
+  /** Whether the pointer, or the map under it, has moved since `hover` last looked. */
+  private hoverDue = false
+  private hoveredAt = 0
+  /** The monuments lit: the one under the cursor, and the one open in the app. */
+  private hovered: string | null = null
+  private selected: string | null = null
+
+  private bindHover(el: HTMLElement) {
+    const rest = (at: { x: number; y: number } | null) => {
+      this.pointer = at
+      this.hoverDue = true
+    }
+    el.addEventListener('pointermove', (e) =>
+      rest(e.pointerType === 'touch' || e.buttons ? null : { x: e.clientX, y: e.clientY }),
+    )
+    el.addEventListener('pointerleave', () => rest(null))
+  }
+
+  /** Per frame: tags and lights the monument of Rome under the cursor, looking `HOVER_MS` apart. */
+  private hover(now: number) {
+    if (!this.hoverDue || now - this.hoveredAt < HOVER_MS) return
+    this.hoverDue = false
+    this.hoveredAt = now
+    const at = this.pointer
+    const place =
+      at && this.view.metresPerPixel < PLAN_MPP ? this.placeAt(at.x, at.y).hit?.place : null
+    const id = place?.within ? place.id : null
+    if (id !== this.hovered) this.places.pointedAt = at && this.pointed(at)
+    this.places.ask('hover', id)
+    if (id !== this.hovered) {
+      this.hovered = id
+      this.model.light(id, this.selected)
+      this.dirty = true
+    }
+    this.renderer.domElement.style.cursor = id ? 'pointer' : ''
+  }
+
+  /** Where the cursor meets a known building, and its place in the view, CSS px, y up. */
+  private pointed({ x, y }: { x: number; y: number }) {
+    const ray = this.view.rayAt(x, y)
+    const hit = this.modelShown ? this.model.struckBy(ray) : null
+    if (!hit) return null
+    const r = this.renderer.domElement.getBoundingClientRect()
+    const on = ray.at(hit.away, new THREE.Vector3())
+    return { id: hit.id, on, x: x - r.left, y: r.bottom - y }
+  }
+
+  /** Keeps a monument of Rome tagged and lit while it is open in the app; null for none. */
+  select(id: string | null) {
+    this.places.ask('selected', id)
+    this.selected = id
+    this.model.light(this.hovered, id)
+    this.dirty = true
   }
 
   /**

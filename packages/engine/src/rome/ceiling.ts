@@ -43,6 +43,15 @@ export class Ceiling {
       }
   }
 
+  /** Takes in a building raised from a level that may be over the ground at a point of it. */
+  raise(x: number, y: number, base: number) {
+    const i = Math.floor((x - this.x0) / BLOCK_M)
+    const j = Math.floor((y - this.y0) / BLOCK_M)
+    if (i < 0 || j < 0 || i >= this.nx || j >= this.ny) return
+    const k = j * this.nx + i
+    this.ground[k] = Math.max(this.ground[k], base)
+  }
+
   /** Takes the heights standing in a year: a grid of `cell` metres from the same corner. */
   stand(raw: ArrayLike<number>, nx: number, ny: number, cell: number) {
     this.tops.fill(0)

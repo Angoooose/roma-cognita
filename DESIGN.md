@@ -574,7 +574,7 @@ Mapterhorn at z10, baked into places.json, times the terrain's vertical
 exaggeration — so a tilted view does not slide a hill town's marker off its hill.
 Rome's monuments stand on the model's ground and, while the model stands, rise with
 it to the top of their building (or, where it is not drawn, of the roofs round it),
-so each marker sits on its temple's roof.
+so each dot, and the foot of each tag's leader, sits on its temple's roof.
 
 - **Markers** are drawn in pixels, like engraved symbols: fixed stroke widths, one
   pixel of antialiasing, no halo discs, which read as a generic web map.
@@ -621,6 +621,37 @@ so each marker sits on its temple's roof.
   - It re-runs when the scale changes by more than 4%, or the tilt, the size or
     the year changes. A pan never triggers it.
   - Names fade in and out over 220 ms.
+- **Rome's monuments** are mostly left to be asked about, so the reader sees the city and
+  not its labels.
+  - **Names:** a view names up to five landmarks (`LANDMARKS`, the best known first), from
+    1.5 m/px, in light type with a close dark edge. Where it has fewer than three, other
+    monuments make up three from 0.9 m/px. Names keep 130 px apart, and one already shown
+    gives way only to a much better known one, so they hold still as the view moves. They
+    are chosen again when a pan has gone an eighth of the view.
+    A name hangs on its own building's roof: where another stands within 8 m of its
+    recorded point, as Juno's temple does inside the Porticus Metelli, it moves to the
+    nearest broad part of its own.
+  - **Dots:** from 0.9 m/px every other monument less than 90 px across has a faint dot
+    on its roof, which tells a building on record from a generated one. A larger one is
+    its own mark: dots on every roof of a precinct say nothing of which is whose.
+  - **Pointing:** the monument under the cursor is outlined whole in gold, with the
+    faintest glow inside, so that where temples stand close in a court it is plain which
+    is meant and where it ends. A dark hairline round the gold keeps it from being lost
+    on pale stone. The building keeps its own colours: a wash strong enough to be seen
+    hides its stone and tiles, and is heavy on anything as large as a colonnade. The
+    line follows what is seen of the building, stops at names and tags, and is not drawn
+    round its gaps. The one open in the inspector has a fainter line and no glow.
+    A monument is found by its own triangles (`rome/shapes.ts`), or within 6 px beside
+    them, and never through a generated building in front.
+  - **Tags:** the monument under the cursor, and the one open in the inspector, has its
+    name on a paper tag: ink on the event plates' paper, held over the building by a
+    leader whose foot marks the roof, or the spot where the cursor came onto it if the
+    roof's middle is over 160 px off. Where the name is already shown, the paper comes in
+    behind it and its letters turn to ink without moving; a tag that is up keeps its
+    place when its building is clicked. The tag of what is only pointed at lets the cursor
+    through to what it covers. On a touch screen a tap opens the building and so tags it.
+  - A tag on every building is legible but covers the city, and a shade behind bare type
+    reads as a smudge.
 - **Picking:** a click within 10 px of a visible marker, or on its name, opens
   the place, ahead of the territory under it.
 - **Events** are marked only while the reader has them open; otherwise the map carries
@@ -1736,9 +1767,11 @@ picture (§8.3), the same in the legend and the inspector.
 
 **Names** are few: the hills in widely spaced capitals bowed over each hill's
 long axis, as the engraved plans set them; the quarters and the Tiber in italic;
-the monuments from 1.5 m/px, set as the towns are, in light type with a dark halo,
-which reads over the model's roofs where dark ink sinks into them. The hills and
-quarters are fainter, so they stay behind the monuments' names. They come in
+a few of the monuments from 1.5 m/px, the rest dotted and named when pointed at (§7.4).
+All are light type with a dark halo, which reads over the model's roofs where dark ink
+sinks into them. The hills are laid on the ground; the quarters stand level on the screen at a
+fixed size, since on the ground they run over the roofs and a low view crushes them.
+They come in
 turns as the zoom comes in, so that no view carries every layer at once: the hills
 alone to about 2.5 m/px, then the quarters as the hills recede, then the
 monuments. Streets are not lettered. A click inside a monument's outline opens

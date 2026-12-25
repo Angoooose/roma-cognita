@@ -24,6 +24,7 @@ import { type Footprints, footprints } from './footprints.ts'
 import { mulberry32 } from './random.ts'
 import { crag, type Patch } from './crag.ts'
 import { builtLanes, laneField, type LaneField } from './lanes.ts'
+import { type Shapes, shapesOf } from './shapes.ts'
 import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type MeshTile, tileIndex } from './tiles.ts'
@@ -73,6 +74,8 @@ export interface BuiltModel {
   tops: Float64Array
   /** The ground its known buildings stand on (footprints.ts). */
   footprints: Footprints
+  /** The triangles of each of its known buildings (shapes.ts). */
+  shapes: Shapes
   /** Where the mesh's local coordinates are centred, plane metres. */
   origin: [number, number]
   /** The model's extent, plane metres: x0, y0, x1, y1. */
@@ -135,7 +138,14 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // A building refaced or rebuilt within its years is built once for each stone and
   // each form of its design, each standing for its own years; each span of works or
   // fire within them as itself (`raise`).
-  const known: { id: string; start: number; end: number }[] = []
+  const known: {
+    id: string
+    start: number
+    end: number
+    from: number
+    to: number
+    base?: number
+  }[] = []
   for (const m of meta.monuments as Monument[]) {
     const stones = stonesOf(m.stone)
     const cuts = [
@@ -170,7 +180,14 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       })
     })
     b.mergeForms(start)
-    known.push({ id: m.id, start: top, end: b.topped })
+    known.push({
+      id: m.id,
+      start: top,
+      end: b.topped,
+      from: start,
+      to: b.mark(),
+      base: spansGround(m) ? undefined : m.base,
+    })
   }
   b.dates = ALWAYS
   b.blocks = null
@@ -561,6 +578,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     Math.max(...ys),
   ]
   const mesh = b.mesh()
+  const shapes = shapesOf(known, mesh)
   const tiles = tileIndex(mesh)
   const bounds: [number, number, number, number] = [
     Infinity,
@@ -591,6 +609,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     tiles,
     tops,
     footprints: footprints(known, tops),
+    shapes,
     origin: [ox, oy],
     extent,
     bounds,
@@ -712,6 +731,9 @@ function guessedIn(d: Design | undefined, year: number) {
  * at its own height, and the design gives the cliff's.
  */
 const SPANS_GROUND = new Set(['bridge', 'island'])
+const spansGround = ({ design }: Monument) =>
+  !!design &&
+  (SPANS_GROUND.has(design.model) || (design as { form?: string }).form === 'rock')
 
 /** One known building, raised from its design as it stood in `year` (monuments.ts). */
 function monument(b: Builder, m: Monument, year: number) {
@@ -719,8 +741,7 @@ function monument(b: Builder, m: Monument, year: number) {
   if (!m.design) return
   const { phases, ...d } = m.design
   const now = Object.assign({}, d, ...(phases ?? []).filter((ph) => ph.from <= year))
-  b.spansGround =
-    SPANS_GROUND.has(m.design.model) || (m.design as { form?: string }).form === 'rock'
+  b.spansGround = spansGround(m)
   const built = buildDesign(b, now, m.base)
   b.spansGround = false
   return built

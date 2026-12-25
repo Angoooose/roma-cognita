@@ -1,18 +1,24 @@
 import * as THREE from 'three/webgpu'
 import {
   attribute,
+  cameraProjectionMatrix,
+  cameraViewMatrix,
   float,
   max,
+  min,
   mix,
+  positionGeometry,
   screenUV,
   smoothstep,
   step,
   uniform,
   uv,
   vec3,
+  vec4,
 } from 'three/tsl'
 import { FADE_MS } from '../politics/PoliticalLayer.ts'
 import { loadFont, msdfInk, type FontData } from './msdf.ts'
+import { placeUniforms } from './PlaceLayer.ts'
 
 /**
  * Map lettering (DESIGN.md §7.5, §8.2), placed offline (pipeline/src/labels) and drawn
@@ -57,6 +63,11 @@ interface FaceStyle {
   /** Cap heights, in screen pixels, over which names fade in and out. */
   /** Whether names set over this lettering cut it back (land names, not the seas). */
   knockout?: boolean
+  /**
+   * Set level on the screen about the middle of its path, not laid on the ground, with
+   * capitals no higher than this, px.
+   */
+  uprightPx?: number
   fadeIn: [number, number]
   fadeOut: [number, number]
 }
@@ -73,9 +84,9 @@ const STYLES: Record<string, FaceStyle> = {
     fadeOut: [80, 130],
   },
   // The plan of Rome's lettering: the hills in spaced capitals, the quarters in
-  // italic, set as the monuments' names are, light type with a soft dark halo, since
-  // dark ink sinks into the model's roofs. Fainter than the monuments' names, so they
-  // stay behind them. The plan is read in turns as the zoom comes in: the hills alone
+  // italic, light type with a soft dark halo, since dark ink sinks into the model's
+  // roofs. The monuments' names are stronger, so these stay behind
+  // them. The plan is read in turns as the zoom comes in: the hills alone
   // (to about 2.5 m/px), then the quarters as the hills recede, then the monuments
   // (from 1.5 m/px, PlaceLayer's TIER_MPP) once the hills have gone.
   'plan-hill': {
@@ -88,17 +99,19 @@ const STYLES: Record<string, FaceStyle> = {
     fadeIn: [4, 7],
     fadeOut: [18, 30],
   },
-  // A quarter's name goes once the view is inside the quarter, before it is set
-  // across its buildings and stands in the way of their names.
+  // A quarter's name stands upright: laid on the ground it runs over the roofs, and a low
+  // or turned view crushes it past reading. It goes as the view enters the quarter, when
+  // the monuments' own names (PlaceLayer) take over.
   'plan-district': {
     ink: new THREE.Color('#F3EBDA'),
-    inkAlpha: 0.88,
+    inkAlpha: 0.95,
     halo: new THREE.Color('#1B1612'),
-    haloAlpha: 0.4,
+    haloAlpha: 0.6,
     haloPx: 2.2,
-    gain: 0.2,
+    gain: 0.3,
+    uprightPx: 11,
     fadeIn: [8, 11],
-    fadeOut: [34, 52],
+    fadeOut: [30, 44],
   },
   'plan-street': {
     ink: new THREE.Color('#2A241E'),
@@ -188,8 +201,13 @@ export class LabelLayer {
   private fades = new Map<Placement, { at: number; to: 0 | 1 }>()
   private last = 0
   /** Glyph corners of the names on the map, plane metres, for other layers to avoid. */
-  private glyphBoxes: { corners: [number, number][]; capHeight: number; style: string }[] =
-    []
+  private glyphBoxes: {
+    corners: [number, number][]
+    capHeight: number
+    style: string
+    /** The point an upright name is set about: its corners are metres from there. */
+    about?: [number, number]
+  }[] = []
 
   async load() {
     const read = (url: string) =>
@@ -272,6 +290,8 @@ export class LabelLayer {
       const uvs: number[] = []
       const caps: number[] = []
       const reads: number[] = []
+      const offsets: number[] = []
+      const upright = STYLES[name].uprightPx !== undefined
       const index: number[] = []
       face.runs = []
       for (const [p, f] of this.fades) {
@@ -282,20 +302,27 @@ export class LabelLayer {
         const [a, b] = [p.path[0], p.path[p.path.length - 1]]
         const along = Math.sign(b[0] - a[0]) || 1
         const dir = [(b[0] - a[0]) * along, (b[1] - a[1]) * along]
-        for (const back of [false, true]) {
-          for (const q of layout(face.font, p, back)) {
+        const about: [number, number] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
+        for (const back of upright ? [false] : [false, true]) {
+          for (const laid of layout(face.font, p, back)) {
+            const q = upright
+              ? laid.map(([x, y, u, v]) => [x - about[0], y - about[1], u, v])
+              : laid
             if (f.to === 1 && !back)
               this.glyphBoxes.push({
                 corners: q.map(([x, y]) => [x, y]),
                 capHeight: p.capHeight,
                 style: styleOf(p),
+                about: upright ? about : undefined,
               })
             const base = positions.length / 3
             for (const [x, y, u, v] of q) {
-              positions.push(x, y, 0)
+              if (upright) positions.push(about[0], about[1], 0)
+              else positions.push(x, y, 0)
+              offsets.push(x, y)
               uvs.push(u, v)
               caps.push(p.capHeight)
-              reads.push(back ? -dir[0] : dir[0], back ? -dir[1] : dir[1])
+              reads.push(...(upright ? [0, 0] : back ? [-dir[0], -dir[1]] : dir))
             }
             index.push(base, base + 1, base + 2, base, base + 2, base + 3)
           }
@@ -305,6 +332,7 @@ export class LabelLayer {
       const g = new THREE.BufferGeometry()
       g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
       g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
+      if (upright) g.setAttribute('offset', new THREE.Float32BufferAttribute(offsets, 2))
       g.setAttribute('capHeight', new THREE.Float32BufferAttribute(caps, 1))
       g.setAttribute('reads', new THREE.Float32BufferAttribute(reads, 2))
       g.setAttribute(
@@ -360,10 +388,11 @@ export class LabelLayer {
       let y0 = Infinity
       let x1 = -Infinity
       let y1 = -Infinity
+      const scale = Math.min(1 / mpp, (style.uprightPx ?? Infinity) / g.capHeight)
       for (const [x, y] of g.corners) {
-        v.set(x, y, 0).project(camera)
-        const sx = ((v.x + 1) / 2) * w
-        const sy = ((v.y + 1) / 2) * h
+        v.set(...(g.about ?? [x, y]), 0).project(camera)
+        const sx = ((v.x + 1) / 2) * w + (g.about ? x * scale : 0)
+        const sy = ((v.y + 1) / 2) * h + (g.about ? y * scale : 0)
         x0 = Math.min(x0, sx)
         y0 = Math.min(y0, sy)
         x1 = Math.max(x1, sx)
@@ -467,6 +496,15 @@ function createMaterial(f: FontData, atlas: THREE.Texture, style: FaceStyle) {
   mat.side = THREE.DoubleSide
   // Its two faces are never both seen: one draw, and one shader, for the pair.
   mat.forceSinglePass = true
+  if (style.uprightPx !== undefined) {
+    const scale = min(
+      float(1).div(labelUniforms.metresPerPixel),
+      float(style.uprightPx).div(attribute('capHeight', 'float')),
+    )
+    const clip = cameraProjectionMatrix.mul(cameraViewMatrix).mul(vec4(positionGeometry, 1))
+    const px = attribute('offset', 'vec2').mul(scale).mul(2).div(placeUniforms.viewport)
+    mat.vertexNode = vec4(clip.xy.add(px.mul(clip.w)), clip.z, clip.w)
+  }
 
   const { ink, halo } = msdfInk(f, atlas, uv(), style.gain, style.haloAlpha, style.haloPx)
 

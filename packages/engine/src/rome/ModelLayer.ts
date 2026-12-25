@@ -77,6 +77,8 @@ import { cutOffIn, type MeshTile, passingIn, runIn, WHOLE_M } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown, turf } from './fields.ts'
 import { seededNoise } from '../terrain/noise.ts'
 import { finder } from './footprints.ts'
+import { FRAME } from './miniature.ts'
+import { breadth, type Shapes, striker } from './shapes.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
 import { Ceiling } from './ceiling.ts'
 import { OCC_BLUR, OCC_CELL_M } from './occlusionGrid.ts'
@@ -120,6 +122,15 @@ export const modelUniforms = {
   /** 0 no detail in the streets … 1 all of it, standing (street.ts). Set from the scale. */
   street: uniform(0),
 }
+
+/** How far a building reaches each way from where its name hangs, metres, where it can. */
+const SEAT_M = 3
+
+/** How near another building may stand to where a name hangs, metres, before it moves. */
+const SEAT_CLEAR_M = 8
+
+/** Lit buildings are marked once the city and its lettering are drawn, and before its names. */
+const LIT_ORDER = 10.5
 
 /** What the distance fades the model towards: the warm, pale air of a summer day. */
 const HAZE = new THREE.Color('#DCCFB8')
@@ -418,6 +429,12 @@ export class ModelLayer {
    */
   private city = new THREE.Group()
   private cityRuns: CityRun[] = []
+  /** The triangles of the known buildings (shapes.ts), and what finds one by a ray. */
+  private shapes: Shapes | null = null
+  private strike: ReturnType<typeof striker> | null = null
+  /** The light on the building pointed at, and on the one open in the app. */
+  private lit: THREE.Mesh[] = []
+  private litGroup = new THREE.Group()
   private ahead = new THREE.Vector3()
   /** What the city is drawn with, and where none of a tile is cut off or fades out. */
   private cityMaterials: Record<'cut' | 'whole' | 'far', THREE.Material> | null = null
@@ -509,6 +526,9 @@ export class ModelLayer {
     this.buildTrees(built.trees, this.occlusion, [ox, oy])
     setLanes(built.lanes)
     this.known = finder(built.footprints)
+    this.shapes = built.shapes
+    this.strike = striker(built.shapes, built.mesh.attributes)
+    this.buildLit(geometry, built.shapes.index, [ox, oy])
     const shut = this.occlusion
     setShut(shut.tex, shut.origin.value, shut.size.value)
 
@@ -536,6 +556,97 @@ export class ModelLayer {
     this.group.visible = false
     await shaded
     this.loaded = true
+  }
+
+  /** What lights a known building: its own triangles again, each mesh a run of `shapes`. */
+  private buildLit(city: THREE.BufferGeometry, index: Uint32Array, [ox, oy]: number[]) {
+    const own = new THREE.BufferAttribute(index, 1)
+    // What contains any of them: they are never left out for being out of view.
+    const all = new THREE.Sphere(new THREE.Vector3(), 1e5)
+    this.lit = (['hovered', 'open'] as const).map((which) => {
+      const g = new THREE.BufferGeometry()
+      for (const name of ['position', 'ground', 'years', 'skin', 'part'])
+        g.setAttribute(name, city.getAttribute(name))
+      g.setIndex(own)
+      g.setDrawRange(0, 0)
+      g.boundingSphere = all
+      const mesh = new THREE.Mesh(g, litMaterial(which))
+      mesh.position.set(ox, oy, 0)
+      mesh.frustumCulled = false
+      mesh.visible = false
+      mesh.renderOrder = LIT_ORDER + 0.1
+      this.litGroup.add(mesh)
+      return mesh
+    })
+    const sheet = unlitSheet()
+    sheet.renderOrder = LIT_ORDER
+    this.litGroup.add(sheet)
+    this.litGroup.visible = false
+    this.group.add(this.litGroup)
+  }
+
+  /** Whether a building is drawn lit. */
+  get lighting() {
+    return this.group.visible && this.litGroup.visible
+  }
+
+  /** Lights the known building pointed at and, more faintly, the one open in the app. */
+  light(...ids: [hovered: string | null, open: string | null]) {
+    this.lit.forEach((mesh, i) => {
+      // One both pointed at and open is lit once.
+      const id = ids.indexOf(ids[i]) === i ? ids[i] : null
+      const k = id ? this.shapes!.ids.indexOf(id) : -1
+      mesh.visible = k >= 0
+      if (k < 0) return
+      const { starts } = this.shapes!
+      mesh.geometry.setDrawRange(starts[k], starts[k + 1] - starts[k])
+    })
+    this.litGroup.visible = this.lit.some((mesh) => mesh.visible)
+  }
+
+  /** The known building a ray from the eye meets first, and how far off, metres. */
+  struckBy({ origin: o, direction: d }: THREE.Ray) {
+    const [ox, oy] = this.origin
+    return (
+      this.strike?.([o.x - ox, o.y - oy, o.z], [d.x, d.y, d.z], {
+        year: modelUniforms.year.value,
+        grow: modelUniforms.grow.value,
+        vex: terrainUniforms.verticalExaggeration.value,
+      }) ?? null
+    )
+  }
+
+  /** The longer side of the ground a known building takes up, metres; null if it is not drawn. */
+  breadthOf(id: string) {
+    return this.shapes && breadth(this.shapes, id)
+  }
+
+  /**
+   * Where on a known building its name hangs: its recorded point, or, where another
+   * building stands there or close by (a temple within its colonnade), the part of its own roofs
+   * nearest its middle, and broad enough to be seen as its own.
+   */
+  seatOf(id: string, x: number, y: number): [number, number] {
+    const year = modelUniforms.year.value
+    const known = this.known
+    if (!known) return [x, y]
+    /** Which buildings are at a point and `r` metres off it each way. */
+    const round = (px: number, py: number, r: number) =>
+      [-r, 0, r].flatMap((dx) => [-r, 0, r].map((dy) => known.at(px + dx, py + dy, year)))
+    if (round(x, y, SEAT_CLEAR_M).every((at) => at === id || at === null)) return [x, y]
+    const own = known.squaresOf(id, year)
+    if (!own.length) return [x, y]
+    const tops = own.map(([px, py]) => this.occlusion!.topNear(px, py, 0))
+    const least = tops.reduce((a, b) => Math.max(a, b), 0) / 2
+    const high = own.filter((_, i) => tops[i] >= least)
+    const broad = high.filter(([px, py]) => round(px, py, SEAT_M).every((at) => at === id))
+    const roofs = broad.length ? broad : high
+    const [xs, ys] = [own.map((p) => p[0]), own.map((p) => p[1])]
+    const middle = (v: number[]) =>
+      (v.reduce((a, b) => Math.min(a, b)) + v.reduce((a, b) => Math.max(a, b))) / 2
+    const [mx, my] = [middle(xs), middle(ys)]
+    const off = ([px, py]: [number, number]) => Math.hypot(px - mx, py - my)
+    return roofs.reduce((a, b) => (off(b) < off(a) ? b : a))
   }
 
   /** The streets' detail (street.ts): copies of one box, in tiles. */
@@ -777,6 +888,7 @@ export class ModelLayer {
     this.group.add(this.river)
     if (this.occlusion) {
       const ceiling = new Ceiling(this.occlusion.bounds, g, this.waterLevel)
+      this.known?.eachBase((x, y, base) => ceiling.raise(x, y, base))
       this.occlusion.onHeights((raw, nx, ny) => ceiling.stand(raw, nx, ny, OCC_CELL_M))
       this.ceiling = ceiling
     }
@@ -965,7 +1077,8 @@ export class ModelLayer {
     this.paintCity()
     sun.shadow.autoUpdate = true
     for (const c of this.group.children)
-      c.visible = c !== this.street && c !== this.river && c !== this.reeds
+      c.visible =
+        c !== this.street && c !== this.river && c !== this.reeds && c !== this.litGroup
     this.levelTiles(null, 0)
     // `fit` sets the shadow back to the view on the next frame.
     const half = Math.max(cw, ch) * 0.75
@@ -1020,9 +1133,17 @@ export class ModelLayer {
   anchor(x: number, y: number, own?: (x: number, y: number) => boolean) {
     if (!this.ground || !this.occlusion) return null
     return {
-      ground: this.ground(x, y),
+      ground: this.levelAt(x, y),
       lift: this.occlusion.topNear(x, y, ANCHOR_REACH_M, own) + ANCHOR_CLEAR_M,
     }
+  }
+
+  /**
+   * The level what stands at a plane point is raised from this year, metres: a known
+   * building's own, which on a slope is over the ground at its foot, or the ground's.
+   */
+  private levelAt(x: number, y: number) {
+    return this.known?.baseAt(x, y, modelUniforms.year.value) ?? this.ground!(x, y)
   }
 
   /**
@@ -1033,7 +1154,7 @@ export class ModelLayer {
   surfaceAt(x: number, y: number) {
     if (!this.ground || !this.occlusion) return null
     const top = this.occlusion.topNear(x, y, 0) * modelUniforms.grow.value
-    return this.ground(x, y) * terrainUniforms.verticalExaggeration.value + top
+    return this.levelAt(x, y) * terrainUniforms.verticalExaggeration.value + top
   }
 
   /** How far on from `p`, going `d`, nothing of the model or its ground can be met. */
@@ -1100,12 +1221,12 @@ export class ModelLayer {
             : whole
   }
 
-  /** One of the city's tiles in each material but `cut`, for their shaders to be built. */
+  /** One of the city's tiles in each material but `cut`, and lit, for their shaders to be built. */
   citySamples(): THREE.Object3D[] {
     const run = this.cityRuns[0]
     if (!run || !this.cityMaterials) return []
     const { whole, far } = this.cityMaterials
-    return [whole, far].map((m) => {
+    return [whole, far, ...this.lit.map((l) => l.material as THREE.Material)].map((m) => {
       const mesh = new THREE.Mesh(run.mesh.geometry, m)
       mesh.position.copy(run.mesh.position)
       mesh.castShadow = mesh.receiveShadow = true
@@ -2734,18 +2855,8 @@ function rawPaint(on: THREE.Node<'bool'>, kind: F, a: F, b: F, c: F, far: boolea
   })()
 }
 
-/**
- * What the buildings are drawn with. `whole` is for those that nothing of is cut off or
- * fades out: a GPU can only pass over what is hidden behind a surface before shading it
- * where the shader never leaves a pixel of that surface out. `far` is for those so far off
- * that a pixel covers over `FAR_PX_M` metres: without the paint that has faded away by
- * then, which would slow the shader though none of it shows.
- */
-function material(occlusion: Occlusion, viewM: F, { whole = false, far = false } = {}) {
-  const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
-  // Built by hand, the geometry's winding is not consistent: both faces are drawn,
-  // and three turns each face's normal towards the eye.
-  mat.side = THREE.DoubleSide
+/** Where a vertex of the buildings is this year, and the height its building is cut off at. */
+function raised() {
   const vex = terrainUniforms.verticalExaggeration
   const ground = attribute('ground', 'float')
   const up = positionLocal.z
@@ -2763,7 +2874,7 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
   const surface = floor(look.div(10))
   // Not standing this year: sunk well under the ground, where the terrain hides it.
   const sink = select(stands, float(0), float(40))
-  mat.positionNode = vec3(
+  const position = vec3(
     positionLocal.x,
     positionLocal.y,
     ground
@@ -2808,6 +2919,100 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
     select(burnt, part.x, reached).add(0.02),
     float(1e5),
   )
+  return {
+    position,
+    built,
+    cut,
+    part,
+    burnt,
+    unfinished,
+    stands,
+    ground,
+    vex,
+    skin,
+    look,
+    surface,
+  }
+}
+
+/** The light over the building pointed at: faint, its outline (miniature.ts) marking it. */
+const GLOW = { colour: new THREE.Color('#FFDFA0'), strength: 0.08 }
+
+/**
+ * Marks a lit building's surfaces, just where the city shows them, in the alpha of the
+ * frame (`FRAME`) for its outline; the one pointed at has its glow too.
+ */
+function litMaterial(which: 'hovered' | 'open') {
+  const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })
+  mat.side = THREE.DoubleSide
+  // A hair nearer the eye than the same faces in the city's own shader.
+  mat.polygonOffset = true
+  mat.polygonOffsetFactor = -1
+  mat.polygonOffsetUnits = -4
+  const { position, built, cut, stands } = raised()
+  mat.positionNode = position
+  mat.maskNode = built.lessThanEqual(cut).and(stands)
+  if (which === 'open') {
+    alphaOnly(mat, FRAME.open)
+    return mat
+  }
+  mat.colorNode = vec4(GLOW.colour.r, GLOW.colour.g, GLOW.colour.b, GLOW.strength)
+  mat.blending = THREE.CustomBlending
+  mat.blendSrc = THREE.SrcAlphaFactor
+  mat.blendDst = THREE.OneMinusSrcAlphaFactor
+  // Its alpha, `FRAME.hovered`, is nothing.
+  mat.blendSrcAlpha = mat.blendDstAlpha = THREE.ZeroFactor
+  return mat
+}
+
+/** Has a material set the alpha of the frame, and leave its colour. */
+function alphaOnly(mat: THREE.MeshBasicNodeMaterial, alpha: number) {
+  mat.colorNode = vec4(0, 0, 0, alpha)
+  mat.blending = THREE.CustomBlending
+  mat.blendSrc = THREE.ZeroFactor
+  mat.blendDst = THREE.OneFactor
+  mat.blendSrcAlpha = THREE.OneFactor
+  mat.blendDstAlpha = THREE.ZeroFactor
+}
+
+/** The whole frame marked as neither lit nor lettered, before what is lit is marked. */
+function unlitSheet() {
+  const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })
+  mat.depthTest = false
+  mat.vertexNode = vec4(positionGeometry.xy, 0, 1)
+  alphaOnly(mat, FRAME.unlit)
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat)
+  sheet.frustumCulled = false
+  return sheet
+}
+
+/**
+ * What the buildings are drawn with. `whole` is for those that nothing of is cut off or
+ * fades out: a GPU can only pass over what is hidden behind a surface before shading it
+ * where the shader never leaves a pixel of that surface out. `far` is for those so far off
+ * that a pixel covers over `FAR_PX_M` metres: without the paint that has faded away by
+ * then, which would slow the shader though none of it shows.
+ */
+function material(occlusion: Occlusion, viewM: F, { whole = false, far = false } = {}) {
+  const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
+  // Built by hand, the geometry's winding is not consistent: both faces are drawn,
+  // and three turns each face's normal towards the eye.
+  mat.side = THREE.DoubleSide
+  const {
+    position,
+    built,
+    cut,
+    part,
+    burnt,
+    unfinished,
+    stands,
+    ground,
+    vex,
+    skin,
+    look,
+    surface,
+  } = raised()
+  mat.positionNode = position
   // Overhead there is no terrain to hide what is sunk.
   if (!whole)
     mat.maskNode = built
