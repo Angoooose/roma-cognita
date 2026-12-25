@@ -15381,17 +15381,20 @@
     - part: base
       known: >-
         One big platform, about 47 m square, held this temple and the temple of Mater
-        Matuta. The foundations of its room were found, about 9 m wide, and in front
-        of it two rows of foundations for the columns.
+        Matuta. The foundations of its room were found, about 9 m wide on the
+        excavators’ plan, and in front of it two rows of foundations for the columns.
       guessed: >-
-        Any platform of its own, and its steps. Which of the two temples is which.
+        Any platform of its own, and its steps. Which of the two temples is which: this
+        is drawn as the western one, while Digital Augustan Rome puts Fortuna’s to the
+        south.
       sources:
         - source: terrenato-2012
           locator: 'The excavations at S. Omobono up to the 1940s'
           url: https://intarch.ac.uk/journal/issue31/1/33excavations1940s.htm
           quote: >-
-            supporting the cellae of two twin temples orientated approximately on a
-            N-S axis
+            a large platform (approximately 47m each side) containing a substantial
+            levelling dump and supporting the cellae of two twin temples orientated
+            approximately on a N-S axis
           supports: [known]
         - source: terrenato-2012
           locator: 'Major interpretative debates'
