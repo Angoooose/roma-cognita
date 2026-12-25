@@ -10212,19 +10212,19 @@
           supports: [guessed]
     - part: court
       known: >-
-        Voters waited in lanes between wooden fences, then crossed narrow raised
-        gangways to vote. A coin of about 113 BCE shows a gangway, with a rail and a
-        tall jar for the tablets.
+        Voters waited in lanes between wooden fences, then crossed narrow gangways to
+        vote. A coin of about 113 BCE shows one, and the jar for the tablets.
       guessed: >-
-        The fences were put up and taken down. Drawn as on a voting day, with 35 lanes,
+        That the fences were put up for the vote and taken down, as in the Forum. How
+        high the gangways were, and their rail. Drawn as on a voting day, with 35 lanes,
         one for each tribe. Their length, and the platform and its bench.
       sources:
         - source: humm-2019
           locator: 'n. 61'
           url: https://books.openedition.org/momeditions/6468
           quote: >-
-            qui constituaient des sortes de « couloirs » dans lesquels les citoyens
-            romains se tenaient
+            fermés par des palissades en bois … qui constituaient des sortes de «
+            couloirs » dans lesquels les citoyens romains se tenaient
           supports: [known]
         - source: cicero-leg
           locator: '3.38'
@@ -10236,9 +10236,17 @@
           locator: '§ 6'
           url: https://books.openedition.org/momeditions/6468
           quote: >-
-            ces aménagements faits de cordes ou de palissades en bois étaient
-            provisoires et pouvaient être enlevés dès que les comices étaient terminés
-          supports: [known, guessed]
+            Probablement inspirés de ceux du Champ de Mars, ces aménagements faits de
+            cordes ou de palissades en bois étaient provisoires et pouvaient être
+            enlevés dès que les comices étaient terminés
+          supports: [guessed]
+        - source: humm-2019
+          locator: 'fig. 6'
+          url: https://books.openedition.org/momeditions/6468
+          quote: >-
+            113 ou 112 av. J.-C. … Électeurs franchissant une passerelle de vote ( pons
+            ) aux Saepta pour déposer leur bulletin de vote ( tabella ) dans l’urne
+          supports: [known]
   sources:
     - source: livy
       locator: '26.22.11'
@@ -10257,20 +10265,19 @@
   confidence: uncertain
   review: draft
   note: >-
-    The voting enclosure of the Republic, called the sheepfold because it looked
-    like one. It was already used in 211 BCE. Nothing of it has been found, but the
-    later Saepta stood in the same place, so it’s drawn there. Its fences were put
-    up for the vote and taken down afterwards. The map shows them as on a voting
-    day. It’s drawn until 44 BCE, though nobody knows which year the building of the
-    Saepta began.
+    The voting enclosure of the Republic, called the sheepfold because it looked like
+    one. It was already used in 211 BCE. Nothing of it has been found, but the later
+    Saepta stood in the same place, so it’s drawn there. Its fences were probably put up
+    for the vote and taken down afterwards. The map shows them as on a voting day. It’s
+    drawn until 44 BCE, though nobody knows which year the building of the Saepta began.
   reasoning: >-
-    The voting enclosure of the Republic, named for its likeness to a sheepfold;
-    already used in 211 BCE (Livy). Castagnoli showed that the Saepta stood exactly
-    where it had been (Humm 2019, § 8), so it is drawn there and ends when that
-    begins. Nothing of it is known on the ground. The fences were movable, put up
-    for the assembly and taken down after it; they are drawn as on a voting day.
-    When that was is not recorded: 43, the first year Lepidus could have taken it up
-    after Caesar's death, is a guess.
+    The voting enclosure of the Republic, named for its likeness to a sheepfold; already
+    used in 211 BCE (Livy). Castagnoli showed that the Saepta stood exactly where it had
+    been (Humm 2019, § 8), so it is drawn there and ends when that begins. Nothing of it
+    is known on the ground. The fences were probably movable, put up for the assembly
+    and taken down after it, as those in the Forum were (Humm 2019, § 6); they are drawn
+    as on a voting day. When that was is not recorded: 43, the first year Lepidus could
+    have taken it up after Caesar's death, is a guess.
 
 - id: subura
   kind: district
