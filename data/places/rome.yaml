@@ -9943,13 +9943,14 @@
       quote: >-
         Burial monument in the W *Campus Martius, built for A. Hirtius, consul in 43
         B.C. and killed during the battle of Mutina the same year
-      supports: [location, from, to]
+      supports: [location, from]
     - source: digital-augustan-rome
       locator: 'Sepulcrum: A. Hirtius'
       url: 'https://www.digitalaugustanrome.org/records/sepulcrum-a-hirtius/'
       quote: >-
+        Remains of the tomb precinct have been identified with brick walls (H. 2.65 m) …
         standing beneath Palazzo della Cancelleria
-      supports: [location]
+      supports: [location, to]
   confidence: certain
   review: draft
   note: >-
