@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { expect, it } from 'vitest'
-import { Builder } from '../src/rome/builder.ts'
+import { Builder, FOOTING } from '../src/rome/builder.ts'
 import { wharf } from '../src/rome/harbour.ts'
 import { curtain, engineBay, nearestOn } from '../src/rome/wall.ts'
 import { EXAGGERATION } from '@roma-cognita/world'
@@ -23,7 +23,7 @@ it('draws a house at its true height, its walls down into the drawn-out ground',
   b.lot(lot, 12.8, 20, grey, grey)
   const z = drawn(b)
   const floor = 20 * EXAGGERATION
-  expect(Math.min(...z)).toBeCloseTo(floor - 4 * EXAGGERATION, 4)
+  expect(Math.min(...z)).toBeCloseTo(floor - FOOTING * EXAGGERATION, 4)
   expect(z.some((v) => Math.abs(v - (floor + 12.8)) < 1e-4)).toBe(true)
   expect(Math.max(...z)).toBeLessThan(floor + 12.8 + 3)
 })

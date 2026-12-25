@@ -332,31 +332,16 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // Retaining walls where a levelled site is cut into rising ground (pipeline
   // model.ts): squared tufa from the site's level to a little over the ground
   // behind, standing while its monument does.
+  b.blocks = BLOCKS.tufa
   for (const r of (meta.retaining ?? []) as {
     base: number
     pts: number[][]
     years: [number, number]
   }[]) {
     b.dates = [r.years[0], r.years[1], 1, 0]
-    for (let i = 0; i + 1 < r.pts.length; i++) {
-      const [a, c] = [r.pts[i], r.pts[i + 1]]
-      const len = Math.hypot(c[0] - a[0], c[1] - a[1])
-      if (len < 0.1) continue
-      b.block(
-        (a[0] + c[0]) / 2,
-        (a[1] + c[1]) / 2,
-        Math.atan2(c[1] - a[1], c[0] - a[0]) - Math.PI / 2,
-        1.4,
-        len + 0.4,
-        -1,
-        Math.max(a[2], c[2]),
-        'flat',
-        r.base,
-        C.retaining,
-        C.retainingTop,
-      )
-    }
+    b.retainer(r.pts, 1.4, r.base, C.retaining, C.retainingTop)
   }
+  b.blocks = null
   b.spansGround = false
   b.dates = ALWAYS
   for (const p of (meta.crags ?? []) as Patch[]) crag(b, p)

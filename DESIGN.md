@@ -842,9 +842,21 @@ What is known and what is generated are kept apart in the data too:
       it at its level; beyond, the ground eases back over 10 m (over 70 round the
       Saepta, since the ground is the same in every year and its outline would show
       in the Campus' grass before it was built), and where the site
-      is cut more than 1.2 m into rising ground a retaining wall of squared tufa
-      holds it back. The terrain over the model's board is drawn on a grid of
+      is cut deep into rising ground a retaining wall of squared tufa
+      holds it back (`chain`, relief.ts): one line round the corners under an even
+      coping, no higher than the ground behind needs, and none for a short stretch or a
+      low bank. On its sides and back a building's own foundations go down to lower
+      ground; before its front earth is banked up to its steps. The terrain over the model's board is drawn on a grid of
       about 5 m (§7.1) so it follows the levelled ground.
+    - **The ground between the buildings** is worked as earth is (relief.ts), over the
+      whole city. A bank lies no steeper than about 27° (37° as drawn), so what
+      levelling left steeper slides, but not through a wall, from under a building or
+      into the river (`slide`). A street is cut level across the slope it climbs, on a
+      shelf that eases into the hill either side, and its rise is evened along it
+      (`bench`). A lane ends at the last house it serves (`trim`). Where these rules
+      give something no builder would have made, the place is set by hand, with its
+      reason, in one table (`MENDS`, mends.ts); a level a source gives goes in
+      ground.ts instead. All of it is generated ground, and claims nothing.
     - **A hill the terrain has lost.** Where a front was cut into a hill that the
       smoothed terrain shows nearly level, the hill is raised behind it in the same
       ground (`bank`, model.ts), to the height a source gives and clear of the streets
@@ -1232,7 +1244,11 @@ What is known and what is generated are kept apart in the data too:
       street; which ones is generated.
     - A building on a slope steps with it: where the ground rises more than 2.2 m
       from a plot's street to its back, it is two or three parts, each on its own
-      ground.
+      ground. A part's floor is at the middle of its front; up the hill its walls are let
+      into the slope, and it gains a storey or two where the ground would reach its
+      eaves; down the hill they stand on foundations. Where its street climbs more than
+      a metre from the middle of its front it has no shops. A great house keeps one level, its
+      street's.
     - A storey is 3 m over a 3.8 m ground floor of shops.
   - **Areas** (`pipeline/src/rome/areas.ts`). The ground inside the wall is divided
     between nineteen areas, the hills, the valleys and parts of them, each point to

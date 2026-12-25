@@ -64,6 +64,12 @@ export const SKIN = {
   raw: 11,
 }
 
+/**
+ * How far a house's walls go down below its floor, metres of ground, which is drawn out:
+ * to the low side of a slope, whose depth the pipeline keeps within it (model.ts `UPHILL`).
+ */
+export const FOOTING = 6
+
 /** A lift of the works of a great building site, metres, and a stretcher's length on it (mausoleum.ts). */
 export const LIFT = 0.7
 export const BLOCK = 1.4
@@ -306,7 +312,7 @@ const f32 = (n: number) => new Floats(new Float32Array(n), (k) => new Float32Arr
 const f64 = (n: number) => new Floats(new Float64Array(n), (k) => new Float64Array(k))
 
 /** Colours of tufa left bare, whose walls show their blocks whatever a building's own stone. */
-export const BARE_TUFA = new Set<THREE.Color>([C.tufa])
+export const BARE_TUFA = new Set<THREE.Color>([C.tufa, C.retaining])
 
 /** The least a face is across and high, metres, to be a wall and show its blocks: a column's is less. */
 const WALL_FACE_M: [number, number] = [1.2, 1.4]
@@ -975,6 +981,81 @@ export class Builder {
   }
 
   /**
+   * A retaining wall along `pts` (x, y and the height of its top), its middle on the line
+   * and its corners mitred: from a metre under `base` to a coping that runs unbroken.
+   */
+  retainer(
+    pts: number[][],
+    thick: number,
+    base: number,
+    wall: THREE.Color,
+    top: THREE.Color,
+  ) {
+    const dir = (i: number) => {
+      const [a, c] = [pts[i], pts[i + 1]]
+      const L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1
+      return [(c[0] - a[0]) / L, (c[1] - a[1]) / L]
+    }
+    // Each point's two edges, on the line that halves the stretches either side of it.
+    const edge = (half: number) =>
+      pts.map((p, i) => {
+        const [a, c] = [dir(Math.max(0, i - 1)), dir(Math.min(pts.length - 2, i))]
+        const m = [a[0] + c[0], a[1] + c[1]]
+        const L = Math.hypot(m[0], m[1]) || 1
+        const k = half / Math.max(0.5, L / 2)
+        return [p[0] - (m[1] / L) * k, p[1] + (m[0] / L) * k]
+      })
+    const cap = 0.35
+    const [l, r, cl, cr] = [thick / 2, -thick / 2, thick / 2 + 0.12, -thick / 2 - 0.12].map(
+      edge,
+    )
+    const at = (p: number[], z: number) => [p[0], p[1], z]
+    const end = (i: number, flip: boolean) => {
+      const [p, q] = flip ? [r[i], l[i]] : [l[i], r[i]]
+      const z = pts[i][2]
+      this.quad(at(p, -1), at(q, -1), at(q, z), at(p, z), base, wall)
+    }
+    end(0, false)
+    end(pts.length - 1, true)
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const [z, y] = [pts[i][2], pts[i + 1][2]]
+      this.quad(
+        at(r[i], -1),
+        at(r[i + 1], -1),
+        at(r[i + 1], y - cap),
+        at(r[i], z - cap),
+        base,
+        wall,
+      )
+      this.quad(
+        at(l[i + 1], -1),
+        at(l[i], -1),
+        at(l[i], z - cap),
+        at(l[i + 1], y - cap),
+        base,
+        wall,
+      )
+      this.quad(
+        at(cr[i], z - cap),
+        at(cr[i + 1], y - cap),
+        at(cr[i + 1], y),
+        at(cr[i], z),
+        base,
+        top,
+      )
+      this.quad(
+        at(cl[i + 1], y - cap),
+        at(cl[i], z - cap),
+        at(cl[i], z),
+        at(cl[i + 1], y),
+        base,
+        top,
+      )
+      this.quad(at(cr[i], z), at(cr[i + 1], y), at(cl[i + 1], y), at(cl[i], z), base, top)
+    }
+  }
+
+  /**
    * A building on its lot (pipeline city.ts), corners front left, front right, back
    * right, back left. Walls round it, and a low tiled roof whose ridge runs along
    * the middle of the lot parallel to the street, at the same height for the same
@@ -1004,8 +1085,8 @@ export class Builder {
       const len = Math.hypot(c[0] - a[0], c[1] - a[1])
       as(surface)
       this.quad(
-        [a[0], a[1], -4, 0, len, h],
-        [c[0], c[1], -4, len, len, h],
+        [a[0], a[1], -FOOTING, 0, len, h],
+        [c[0], c[1], -FOOTING, len, len, h],
         [c[0], c[1], h, len, len, h],
         [a[0], a[1], h, 0, len, h],
         base,
@@ -1207,12 +1288,12 @@ export class Builder {
     const top = h + 0.3 * deep
     const at = (p: Pt, z: number) => [p[0], p[1], z]
     this.look = 0
-    this.quad(at(f0, -4), at(f1, -4), at(f1, top), at(f0, top), base, wall)
+    this.quad(at(f0, -FOOTING), at(f1, -FOOTING), at(f1, top), at(f0, top), base, wall)
     this.quad(at(f1, 0), at(f0, 0), at(f0, top), at(f1, top), base, wall)
     // Its floor's edges, where the terrace stands over lower ground.
-    this.quad(at(f1, -4), at(b1, -4), at(b1, 0.15), at(f1, 0.15), base, wall)
-    this.quad(at(b0, -4), at(f0, -4), at(f0, 0.15), at(b0, 0.15), base, wall)
-    this.quad(at(b1, -4), at(b0, -4), at(b0, 0.15), at(b1, 0.15), base, wall)
+    this.quad(at(f1, -FOOTING), at(b1, -FOOTING), at(b1, 0.15), at(f1, 0.15), base, wall)
+    this.quad(at(b0, -FOOTING), at(f0, -FOOTING), at(f0, 0.15), at(b0, 0.15), base, wall)
+    this.quad(at(b1, -FOOTING), at(b0, -FOOTING), at(b0, 0.15), at(b1, 0.15), base, wall)
     this.quad(at(f0, 0.15), at(f1, 0.15), at(b1, 0.15), at(b0, 0.15), base, C.terrace)
     // The architrave the columns carry, seen from the garden.
     this.quad(at(b1, h - 0.35), at(b0, h - 0.35), at(b0, h), at(b1, h), base, wall)

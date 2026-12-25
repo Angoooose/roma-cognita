@@ -63,6 +63,8 @@ import { type FarmKind, farmKind, layFarm, rangeCorners } from './farms.ts'
 import { tombOf } from './tombs.ts'
 import { bankPlants } from './riverside.ts'
 import { bandBehind, type Wharf, wharfGround } from './wharf.ts'
+import { MENDS } from './mends.ts'
+import { bench, chain, type Held, HOLD, slide, trim } from './relief.ts'
 
 type Pt = [number, number]
 
@@ -333,11 +335,14 @@ const ASYLUM_GROVES: [number, number][] = [
 const RIM = [-2.5, 0, 2.5, 5, 7.5]
 
 /**
- * A levelled site (`bakeModel`): the walk round a building at its level, how far
- * beyond it the ground eases back, how deep a cut, metres, needs a retaining wall, and
- * how long a run of it must be to be drawn: shorter, a stub of a wall holding nothing.
+ * A levelled site (`bakeModel`), metres: the walk round a building at its level, and how
+ * far beyond it the ground eases back.
  */
-const SITE = { walk: 3, ease: 10, cut: 1.2, run: 8 }
+const SITE = { walk: 3, ease: 10 }
+/** How near a house stands to a lane that serves it, metres. */
+const LANE_SERVES_M = 7
+/** The designs that are open ground, with no walls of their own to go down to lower ground. */
+const UNBUILT = new Set<string>(['square', 'quay'])
 /**
  * A site built up as a terrace over falling ground (a design's `level: 'top'`): the
  * terrain's mesh cannot turn as sharply as its wall, so its edge would show outside as a
@@ -559,11 +564,12 @@ const SHADOW = { dx: 0.707, dy: -0.707 }
  */
 const FABRIC_STRIDE = 15
 /**
- * How much of a house's wall shows at its highest corner, metres, and how far over its
- * lowest its floor may be raised for it, within its walls' reach below (engine
- * builder.ts `lot`): the slope it stands on is drawn out and it is not.
+ * A house on a slope, metres as drawn: how much of its wall shows at its highest corner;
+ * how high a storey is, and how many it may gain for that; the most its street may climb
+ * from the middle of its front to a corner for it to have shops; and how far its walls reach
+ * down below its floor (engine builder.ts `lot`).
  */
-const UPHILL = { shows: 2.2, raise: 3.5 }
+const UPHILL = { shows: 2.2, storey: 2.9, storeys: 2, shop: 1, reach: 8.5 }
 /** The kinds of lot that are open ground, not buildings. */
 const OPEN_GROUND = new Set<number>([LOT_KIND.yard, LOT_KIND.garden, LOT_KIND.court])
 /**
@@ -1678,7 +1684,7 @@ export function bakeModel(m: ModelInput) {
   // rising ground a retaining wall of tufa holds it back, and where it is built out
   // over falling ground its own walls and podium stand on foundations to the ground.
   const yearsOf = (id: string) => dates(m.places.get(id)).years
-  const retaining: { id: string; base: number; pts: number[][]; years: number[] }[] = []
+  const cuts: { id: string; base: number; years: number[]; line: Held[] }[] = []
   const sites = monuments
     .filter(
       (mo) => mo.design && !mo.design.d.on && mo.clear !== false && mo.kind !== 'bridge',
@@ -1768,7 +1774,12 @@ export function bakeModel(m: ModelInput) {
       return edge + (slope - edge) * smoothstep(0, CUT.inside, -beyond[near])
     }
     const before = new Float32Array(ground)
-    const terrace = (d.level === 'top' || d.ledge) && !cut
+    // On its sides and back a building's own foundations go down to lower ground; before its
+    // front the earth is banked up to its steps, unless it was built out as a terrace.
+    const built = d.level === 'top' || d.ledge
+    const plain =
+      !cut && !d.ease && !d.arena && !onForum.has(mo.id) && !UNBUILT.has(d.model ?? '')
+    const falls = (p: Pt) => (built && !cut) || (plain && sideOf(p) !== 0)
     let lowOutside = Infinity
     // Of a terrace, the ground just outside the wall nearest a point under it, if lower.
     const belowWall = (p: Pt) => {
@@ -1796,13 +1807,13 @@ export function bakeModel(m: ModelInput) {
         // Beside its other sides the ground is only ever lowered, to its level or to the
         // ground at its foot (`cut.foot`): where it stands over lower ground its own
         // walls go down to meet it.
-        const edge = terrace && dist === 0 ? belowWall(p) : null
+        const edge = dist === 0 && falls(p) ? belowWall(p) : null
         if (edge) {
           ground[k] =
             edge.out +
             (level - edge.out) * smoothstep(TERRACE.inside, TERRACE.level, edge.L)
           lowOutside = Math.min(lowOutside, edge.out)
-        } else if (terrace && dist > 0 && level - before[k] > TERRACE.step) continue
+        } else if (dist > 0 && level - before[k] > TERRACE.step && falls(p)) continue
         else if (dist === 0 && cut && foot < level) ground[k] = underBuilt(p)
         else if (cut?.street?.[side] && dist > 0 && alongside(p, side)) {
           // A street along it at its level, where today's ground is lower: raised to
@@ -1895,7 +1906,7 @@ export function bakeModel(m: ModelInput) {
       level - Math.min(lowUnder, foot, lowOutside),
     )
     // Retaining walls: along each edge, where the ground just beyond the walk stands
-    // more than `SITE.cut` over the level.
+    // more than `WALL.least` (relief.ts) over the level.
     // Each edge's right-hand normal, which points out of a ring wound anticlockwise.
     const outward = ringArea(ring) > 0 ? 1 : -1
     // Where another building stands on the ground behind, its own walls hold that
@@ -1917,46 +1928,70 @@ export function bakeModel(m: ModelInput) {
           yearsOf(o.id)[0] <= own[1] &&
           inRing(p, o.rings[0]),
       )
-    let run: number[][] = []
-    let cover: (typeof sites)[number] | undefined
-    const flush = () => {
-      const years = [own[0], cover ? Math.min(own[1], yearsOf(cover.id)[0] - 1) : own[1]]
-      const long = run
-        .slice(1)
-        .reduce((a, q, i) => a + Math.hypot(q[0] - run[i][0], q[1] - run[i][1]), 0)
-      if (long >= SITE.run && years[0] <= years[1])
-        retaining.push({ id: mo.id, base: round(level), pts: run, years })
-      run = []
-    }
-    for (let i = 0; i + 1 < ring.length; i++) {
-      const [a, b] = [ring[i], ring[i + 1]]
-      const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      if (L < 0.5) continue
-      const n: Pt = [((b[1] - a[1]) / L) * outward, (-(b[0] - a[0]) / L) * outward]
-      const steps = Math.max(1, Math.round(L / 3))
-      const side = sideOf([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])
-      const walled = cut ? cut.sides[side] : !(landing && side === 0)
-      for (let k = 0; k <= steps; k++) {
-        const t = k / steps
-        const q: Pt = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
-        // Its middle: at the walk's edge, or on a cut side against the building's back.
-        const face = cut ? CUT.wall / 2 : SITE.walk - 0.6
-        const w: Pt = [q[0] + n[0] * face, q[1] + n[1] * face]
-        const behind = (cut ? CUT.wall : SITE.walk) + 3
-        const back: Pt = [q[0] + n[0] * behind, q[1] + n[1] * behind]
-        // The ground as it is left there, eased or not: a wall holds no more than that.
-        const beyond = sample(ground, back[0], back[1], level)
-        const covered = coverOf(back)
-        if (covered !== cover) {
-          flush()
-          cover = covered
-        }
-        const high = cut ? Math.min(beyond - level, cut.h) : beyond - level
-        if (high > SITE.cut && walled)
-          run.push([round(w[0]), round(w[1]), round(high + 0.7), back[0], back[1]])
-        else flush()
+    // Points along its outline in order, every 3 m and at the corners, where two edges'
+    // walls meet: each where the wall's middle runs, at the walk's edge, or on a cut side
+    // against the building's back.
+    const face = cut ? CUT.wall / 2 : SITE.walk - 0.6
+    const behind = (cut ? CUT.wall : SITE.walk) + 3
+    const edges = ring
+      .slice(1)
+      .map((b, i) => {
+        const a = ring[i]
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+        const n: Pt = [((b[1] - a[1]) / L) * outward, (-(b[0] - a[0]) / L) * outward]
+        const side = sideOf([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])
+        return { a, b, L, n, walled: cut ? cut.sides[side] : !(landing && side === 0) }
+      })
+      .filter((e) => e.L >= 0.5)
+    const banked = MENDS.filter((s) => s.site === mo.id).map(({ near }) =>
+      near ? { at: projection.forward(...near.at) as Pt, within: near.within } : null,
+    )
+    const open = (q: Pt) =>
+      banked.some((s) => !s || Math.hypot(q[0] - s.at[0], q[1] - s.at[1]) < s.within)
+    const line: (Held & { walled: boolean })[] = []
+    for (const [i, e] of edges.entries()) {
+      const prev = edges[(i + edges.length - 1) % edges.length]
+      const put = (q: Pt, n: Pt, stretch: number, walled: boolean) =>
+        line.push({
+          at: [round(q[0] + n[0] * face * stretch), round(q[1] + n[1] * face * stretch)],
+          back: [q[0] + n[0] * behind * stretch, q[1] + n[1] * behind * stretch],
+          high: cut?.h ?? Infinity,
+          walled: walled && !open(q),
+        })
+      // Its first corner, on the line that halves the two edges'.
+      const half = 1 + prev.n[0] * e.n[0] + prev.n[1] * e.n[1]
+      const m2: Pt = [prev.n[0] + e.n[0], prev.n[1] + e.n[1]]
+      const size = Math.hypot(...m2) || 1
+      put(
+        e.a,
+        half > 0.1 ? [m2[0] / size, m2[1] / size] : e.n,
+        half > 0.1 ? Math.min(2, size / half) : 1,
+        e.walled || prev.walled,
+      )
+      const steps = Math.max(1, Math.round(e.L / 3))
+      for (let k = 1; k < steps; k++) {
+        const s = k / steps
+        put(
+          [e.a[0] + (e.b[0] - e.a[0]) * s, e.a[1] + (e.b[1] - e.a[1]) * s],
+          e.n,
+          1,
+          e.walled,
+        )
       }
-      flush()
+    }
+    const covers = line.map((h) => coverOf(h.back))
+    for (const cover of new Set(covers)) {
+      const years = [own[0], cover ? Math.min(own[1], yearsOf(cover.id)[0] - 1) : own[1]]
+      if (years[0] > years[1]) continue
+      cuts.push({
+        id: mo.id,
+        base: level,
+        years,
+        line: line.map((h, i) => ({
+          ...h,
+          high: h.walled && covers[i] === cover ? h.high : 0,
+        })),
+      })
     }
   }
   // The pits dug for foundations (a design's `pit`), after every site near them, whose
@@ -2026,28 +2061,24 @@ export function bakeModel(m: ModelInput) {
     mo.base = under.base
     mo.design!.drop = 0
   }
-  // A smaller site levelled after a wall was raised can take down the ground behind
-  // it, leaving it standing free: each wall is kept only where the finished ground
-  // behind it still stands over its site, and no higher than that ground.
-  const held = retaining.flatMap((r) => {
-    const out: (typeof retaining)[number][] = []
-    let pts: number[][] = []
-    const end = () => {
-      const long = pts
-        .slice(1)
-        .reduce((a, q, i) => a + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0)
-      if (long >= SITE.run) out.push({ ...r, pts })
-      pts = []
-    }
-    for (const [x, y, h, bx, by] of r.pts) {
-      const high = sample(ground, bx, by, r.base) - r.base
-      if (high > SITE.cut) pts.push([x, y, round(Math.min(h, high + 0.7))])
-      else end()
-    }
-    end()
-    return out
-  })
-  retaining.splice(0, retaining.length, ...held)
+  // The walls that hold the ground back (relief.ts `chain`), once every site is levelled,
+  // since a smaller one can take down the ground a larger one's would hold: each no higher
+  // than the ground behind it.
+  const retained = () =>
+    cuts.flatMap(({ id, base, years, line }) =>
+      chain(
+        line.map((h) => ({
+          ...h,
+          high: Math.min(h.high, sample(ground, h.back[0], h.back[1], base) - base),
+        })),
+      ).map((pts) => ({
+        id,
+        base: round(base),
+        pts: pts.map((q) => q.map((v) => round(v))),
+        years,
+      })),
+    )
+  let retaining = retained()
 
   const beforeHills = new Float32Array(ground)
   // The hills fronts were cut into (a design's `bank`), raised where the terrain,
@@ -2300,22 +2331,64 @@ export function bakeModel(m: ModelInput) {
     )
   }
 
-  // The river's bed, drawn under the water's own surface (engine river.ts), which lies
-  // clear of it out to the end of the level strand. Everything above stands on `ground`,
-  // at the water's level there.
-  const png = new Uint8Array(g.width * g.height * 4)
-  for (let i = 0; i < ground.length; i++) {
-    const off = m.water[i]
-    const bed =
-      off < STRAND_M[0] && ground[i] <= waterLevel
-        ? BED.edge * (1 - smoothstep(0, STRAND_M[0], off)) +
-          BED.deep * (1 - smoothstep(-BED.over, 0, off))
-        : 0
-    const cm = Math.max(0, Math.min(65535, Math.round((ground[i] - bed) * 100)))
-    png[i * 4] = cm >> 8
-    png[i * 4 + 1] = cm & 255
-    png[i * 4 + 3] = 255
+  // --- the earth between ---------------------------------------------------------------
+  // Everything levelled, the ground between lies as earth does (relief.ts): what is cut
+  // steeper slides, but not from under a building, through a wall, or into the river.
+  const hold = new Uint8Array(ground.length)
+  const [hx0, hy0, hx1, hy1] = bounds(m.circuit, 300)
+  {
+    const held = (ring: Pt[], out: number, kind: number, only?: (k: number) => boolean) => {
+      const [x0, y0, x1, y1] = bounds(ring, out + g.texel)
+      for (let y = y0; y <= y1; y += g.texel)
+        for (let x = x0; x <= x1; x += g.texel) {
+          const k = idx(x, y)
+          if (k < 0 || hold[k] === HOLD.built || (only && !only(k))) continue
+          const p: Pt = [
+            g.x0 + ((k % g.width) + 0.5) * g.texel,
+            g.y1 - (Math.floor(k / g.width) + 0.5) * g.texel,
+          ]
+          if (inRing(p, ring) || (out > 0 && distToRing(p, ring) < out)) hold[k] = kind
+        }
+    }
+    for (let k = 0; k < ground.length; k++)
+      if (m.water[k] < STRAND_M[1]) hold[k] = HOLD.built
+    for (const w of m.wharves) held(bandBehind(w, -4, WHARF_CLEAR_M), 0, HOLD.built)
+    if (forumHull.length > 2) held([...forumHull, forumHull[0]], 0, HOLD.built)
+    if (shoreAt >= 0) held(m.riverRings[shoreAt], 0, HOLD.built)
+    for (const mo of monuments) {
+      if (mo.clear === false) continue
+      const d = mo.design?.d
+      const ring = mo.rings[0]
+      if (mo.kind === 'bridge') {
+        held(ring, MADE_GROUND.shoulder + MADE_GROUND.ease, HOLD.built)
+        continue
+      }
+      held(ring, d?.pit ? d.pit.bank + g.texel : 0, HOLD.built)
+      if (d?.crag && mo.design) {
+        const { centre, axis } = mo.design
+        const site = { centre, bearing: Math.atan2(axis[0], axis[1]), crag: d.crag }
+        for (const r of cragRings(site)) held([...r, r[0]], 2 * g.texel, HOLD.built)
+      }
+      // The walk round it, where it is level with it: earth is banked against that.
+      held(ring, SITE.walk, HOLD.soil, (k) => Math.abs(ground[k] - mo.base) < 0.3)
+    }
+    // The agger's bank and ditch.
+    for (let i = a0; i < a1; i++)
+      held(
+        [ring[i], ring[i + 1], ring[i]],
+        Math.max(AGGER.top + AGGER.run, AGGER.berm + AGGER.ditch) + WALL.thick,
+        HOLD.built,
+      )
   }
+  const settled = () =>
+    slide(
+      ground,
+      g,
+      hold,
+      retaining.map((r) => r.pts.map(([x, y]) => [x, y] as Pt)),
+      [hx0, hy0, hx1, hy1],
+    )
+  settled()
 
   // --- the wall ------------------------------------------------------------------------
   // Along its course, every `STEP_M`: the ground just outside and just inside its
@@ -2834,22 +2907,33 @@ export function bakeModel(m: ModelInput) {
     whole?: Pt[],
   ) => {
     if (kind !== LOT_KIND.yard && kind !== LOT_KIND.garden) lots.add(pts.slice(0, 4))
-    // A great house's parts stand on one terrace, level with its highest corner, and
-    // come and go together; the terrace's walls run `HOUSE_TERRACE_M` down.
+    // Its floor is at its street, at the middle of its front: up the hill behind it its
+    // walls are let into the slope, a storey higher where the ground would reach its eaves,
+    // and down it they stand on foundations. A great house's parts share one level, and
+    // open ground lies at its lowest.
     const site = whole ?? pts
     const grounds = site.map((c) => at(c[0], c[1]))
     const lowest = Math.min(...grounds)
-    const highest = Math.max(...grounds)
     const walled = h > UPHILL.shows && kind !== LOT_KIND.yard && kind !== LOT_KIND.garden
-    const clear = walled ? highest - (h - UPHILL.shows) / EXAGGERATION : lowest
+    let floor = lowest
+    if (whole)
+      floor = plots.get(whole) ?? Math.min(Math.max(...grounds), lowest + HOUSE_TERRACE_M)
+    else if (walled) {
+      floor = Math.min(
+        at((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2),
+        lowest + UPHILL.reach / EXAGGERATION,
+      )
+      const eaves = (Math.max(...grounds) - floor) * EXAGGERATION + UPHILL.shows
+      if (h < eaves) {
+        const more = Math.min(UPHILL.storeys, Math.ceil((eaves - h) / UPHILL.storey))
+        h += more * UPHILL.storey
+        floor += Math.max(0, eaves - h) / EXAGGERATION
+      }
+    }
     fabric.push(
       ...pts.slice(0, 4).flatMap(([x, y]) => [round(x), round(y)]),
       round(h),
-      round(
-        whole
-          ? Math.min(highest, lowest + HOUSE_TERRACE_M)
-          : Math.min(Math.max(lowest, clear), lowest + UPHILL.raise),
-      ),
+      round(floor),
       Math.min(until(site), to),
       kind,
       roof,
@@ -2878,6 +2962,100 @@ export function bakeModel(m: ModelInput) {
     extras: mulberry32(1701),
     rand,
   })
+  // A lane goes as far as what it serves (relief.ts `trim`).
+  {
+    const edges = (l: Pt[]) => l.slice(1).map((q, i) => [l[i], q] as [Pt, Pt])
+    const houses = new SegmentGrid(
+      city.lots.flatMap((l) => edges([...l.pts, l.pts[0]])),
+      20,
+    )
+    const others = [...city.mains, ...m.streets.map((s) => s.pts as Pt[]), ...m.landings]
+    const known = new SegmentGrid(others.flatMap(edges), 20)
+    const lanes = new Map<string, Set<number>>()
+    const cell = (v: number) => Math.floor(v / 8)
+    for (const [i, l] of city.locals.entries())
+      for (const [a, b] of edges(l)) {
+        const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2)
+        for (let k = 0; k <= n; k++) {
+          const t = n ? k / n : 0
+          const key = `${cell(a[0] + (b[0] - a[0]) * t)},${cell(a[1] + (b[1] - a[1]) * t)}`
+          lanes.set(key, (lanes.get(key) ?? new Set()).add(i))
+        }
+      }
+    const meets = (p: Pt, i: number) => {
+      for (const u of [-1, 0, 1])
+        for (const v of [-1, 0, 1])
+          for (const j of lanes.get(`${cell(p[0]) + u},${cell(p[1]) + v}`) ?? [])
+            if (j !== i && edges(city.locals[j]).some(([a, b]) => segDist(p, a, b) < 6))
+              return true
+      return known.nearest(p).d < 6
+    }
+    const cutBack = city.locals.map((l, i) =>
+      trim(l, (p) => houses.nearest(p).d < LANE_SERVES_M || meets(p, i)),
+    )
+    city.locals.splice(0, Infinity, ...cutBack.filter((l) => l.length > 1))
+  }
+  // Its streets cut level across the slope (relief.ts `bench`), and the houses on them
+  // stand on the ground so made; near the wall and its gates, and against a retaining
+  // wall, the ground stays as they were built to it.
+  {
+    const kept = new Uint8Array(hold)
+    const lines = [
+      ...retaining.map((r) => r.pts.map(([x, y]) => [x, y] as Pt)),
+      ring.slice(0, N + 1),
+    ]
+    for (const l of lines)
+      for (let i = 0; i + 1 < l.length; i++) {
+        const [a, b] = [l[i], l[i + 1]]
+        const [x0, y0, x1, y1] = bounds([a, b], 8)
+        for (let y = y0; y <= y1; y += g.texel)
+          for (let x = x0; x <= x1; x += g.texel) {
+            const k = idx(x, y)
+            if (k >= 0 && segDist([x, y], a, b) < 7) kept[k] = HOLD.built
+          }
+      }
+    bench(ground, g, kept, [
+      ...city.mains.map((pts) => ({ pts, half: HALF.main })),
+      ...city.locals.map((pts) => ({ pts, half: HALF.local[1] })),
+      ...m.streets
+        .filter((l) => l.pts.some((p) => inCircuit(p[0], p[1])))
+        .map((l) => ({ pts: l.pts as Pt[], half: l.road ? HALF.road : HALF.street })),
+    ])
+    settled()
+    // What the walls hold now the earth lies; and where that needs none, it lies free.
+    retaining = retained()
+    settled()
+  }
+  // Where the street climbs along a front, its shops' counters would be under it.
+  for (const l of city.lots) {
+    const [a, b] = l.pts
+    const mid = at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    const climb = (Math.max(at(a[0], a[1]), at(b[0], b[1])) - mid) * EXAGGERATION
+    if (l.kind === LOT_KIND.flats && climb > UPHILL.shop) l.inner = true
+  }
+  // A great house stands on one level, its street's, its plot cut into the hill behind and
+  // built out over it below.
+  const plots = new Map<Pt[], number>()
+  for (const l of city.lots) {
+    if (!l.whole || plots.has(l.whole)) continue
+    const [a, b] = l.whole
+    const level = Math.min(
+      at((a[0] + b[0]) / 2, (a[1] + b[1]) / 2),
+      Math.min(...l.whole.map((q) => at(q[0], q[1]))) + UPHILL.reach / EXAGGERATION,
+    )
+    plots.set(l.whole, level)
+    const [x0, y0, x1, y1] = bounds(l.whole, 0)
+    const ring = [...l.whole, l.whole[0]]
+    for (let y = y0; y <= y1; y += g.texel)
+      for (let x = x0; x <= x1; x += g.texel) {
+        const k = idx(x, y)
+        const p: Pt = [
+          g.x0 + ((k % g.width) + 0.5) * g.texel,
+          g.y1 - (Math.floor(k / g.width) + 0.5) * g.texel,
+        ]
+        if (k >= 0 && !hold[k] && inRing(p, ring)) ground[k] = Math.min(ground[k], level)
+      }
+  }
   for (const h of found)
     if (!city.sited.get(h.at))
       console.warn(`model: no plot for the excavated house ${h.investigation}`)
@@ -4156,6 +4334,23 @@ export function bakeModel(m: ModelInput) {
     paving: FORUM_PAVING,
     axis: [Math.cos(length), Math.sin(length)] as Pt,
   }
+  // The river's bed, drawn under the water's own surface (engine river.ts), which lies
+  // clear of it out to the end of the level strand. Everything above stands on `ground`,
+  // at the water's level there.
+  const png = new Uint8Array(g.width * g.height * 4)
+  for (let i = 0; i < ground.length; i++) {
+    const off = m.water[i]
+    const bed =
+      off < STRAND_M[0] && ground[i] <= waterLevel
+        ? BED.edge * (1 - smoothstep(0, STRAND_M[0], off)) +
+          BED.deep * (1 - smoothstep(-BED.over, 0, off))
+        : 0
+    const cm = Math.max(0, Math.min(65535, Math.round((ground[i] - bed) * 100)))
+    png[i * 4] = cm >> 8
+    png[i * 4 + 1] = cm & 255
+    png[i * 4 + 3] = 255
+  }
+
   return { png, waterLevel, shadow: soft, drawn, mains: city.mains, covered, square }
 }
 
