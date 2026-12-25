@@ -73,8 +73,8 @@
   form:
     - part: base
       guessed: >-
-        A natural bank, on the island’s outline today. The older wooden bridges are not
-        drawn, since where they crossed is not known.
+        A natural bank, on the island’s outline today. The wooden bridge that came
+        before the stone one is shown separately.
       to: 63 BCE
       sources:
         - source: platner-ashby
@@ -100,6 +100,13 @@
             ship
           supports: [known]
         - source: platner-ashby
+          locator: 'Insula Tiberina, p. 282'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Insula_Tiberina.html
+          quote: >-
+            A considerable part of the travertine stern can still be seen at the east
+            end of the island
+          supports: [known]
+        - source: platner-ashby
           locator: 'Insula Tiberina, p. 281'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
@@ -116,7 +123,8 @@
           locator: 'Aesculapius, Aedes'
           url: https://www.digitalaugustanrome.org/records/aesculapius-aedes/
           quote: >-
-            head of Aesculapius and a staff entwined with a serpent
+            revetment at the S tip of the island imitating a trireme prow and its
+            reliefs (head of Aesculapius and a staff entwined with a serpent
           supports: [known]
     - part: court
       known: >-
