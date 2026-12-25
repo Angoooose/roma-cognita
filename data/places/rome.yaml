@@ -12274,6 +12274,13 @@
           quote: >-
             due blocchi modanati della zoccolatura in tufo di Monteverde
           supports: [known]
+        - source: vitti-2010
+          locator: '§ 7'
+          url: https://journals.openedition.org/mefra/315
+          quote: >-
+            Il podio poggia su di un’ampia platea realizzata in blocchi di tufo di
+            Grotta Oscura
+          supports: [known]
     - part: walls
       guessed: >-
         All of the building: drawn as a plain shape, the same for every
