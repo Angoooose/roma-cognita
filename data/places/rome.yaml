@@ -1048,7 +1048,7 @@
       supports: [condition]
     - source: macrobius-sat
       locator: '1.8.4'
-      url: https://archive.org/details/macrobivs00macrgoog
+      url: 'https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Macrobius/Saturnalia/1*.html'
       quote: >-
         Tritonas cum bucinis fastigio Saturni aedis superpositos
   confidence: certain
@@ -1468,7 +1468,7 @@
     - { source: osm-rome, locator: relation/1842062 }
     - source: grueber-1910
       locator: 'vol. 1, p. 482, denarii of Q. Cassius, Type II'
-      url: https://archive.org/details/cu31924080136231/page/482
+      url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
       quote: >-
         The temple of Vesta, circular, surmounted by figure holding sceptre and
         patera, and flanked by ante-fixes
@@ -1753,7 +1753,7 @@
       sources:
         - source: platner-ashby
           locator: 'Tabernae circa Forum, p. 505'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Tabernae_circa_Forum.html'
           quote: >-
             Over these tabernae were galleries from which the people witnessed the
             games in the forum
@@ -2070,6 +2070,7 @@
       supports: []
     - source: grueber-1910
       locator: 'vol. 1, p. 450, nos. 3650–3651'
+      url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
       quote: >-
         Lateral view of the Basilica Aemilia with circular shields attached to the
         columns.
@@ -2077,25 +2078,27 @@
     - { source: babelon-1885, locator: 'vol. 1, p. 129, no. 25 (engraving)' }
     - source: livy
       locator: '40.51.5'
-      url: https://www.gutenberg.org/ebooks/44318
+      url: https://www.gutenberg.org/cache/epub/44318/pg44318.txt
       quote: >-
         a court of justice behind the new bankers’ houses
       supports: []
     - source: platner-ashby
       locator: 'Tabernae circa Forum, p. 505'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Tabernae_circa_Forum.html'
       quote: >-
         Over these tabernae were galleries from which the people witnessed the games in
         the forum, called Maeniana from C. Maenius
       supports: []
     - source: vitruvius
       locator: '5.1.2'
-      url: https://www.gutenberg.org/ebooks/20239
+      url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
       quote: >-
         round about in the colonnades put the bankers' offices; and have balconies on
         the upper floor properly arranged
       supports: []
     - source: smith-antiquities
       locator: 'Maenianum'
+      url: https://archive.org/download/adictionarygree05smitgoog/adictionarygree05smitgoog_djvu.txt
       quote: >-
         in order to give more accommodation to the spectators of the gladiatorial
         combats
@@ -2607,14 +2610,14 @@
       supports: [location]
     - source: jacobsen-2021
       locator: 'pp. 71–72, fig. 5.6'
-      url: https://doi.org/10.1484/J.JUA.5.123676
+      url: https://pure.au.dk/ws/files/283891015/j.jua.5.123676.pdf
       quote: >-
         the forum complex was not completed until after his death in 44 bc. Its
         construction was finalized by Octavian
       supports: [condition]
     - source: jacobsen-2021
       locator: 'p. 71'
-      url: https://doi.org/10.1484/J.JUA.5.123676
+      url: https://pure.au.dk/ws/files/283891015/j.jua.5.123676.pdf
       quote: >-
         the construction of Caesar’s Forum began in 54 bc with a grand-scale
         levelling of the area, which was otherwise sloping up towards the
@@ -4492,13 +4495,13 @@
           supports: [known]
         - source: zink-2012
           locator: 'p. 389'
-          url: https://doi.org/10.3929/ethz-b-000422855
+          url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
           quote: >-
             massive ashlar walls supported all load-bearing parts (columns and walls), while the spaces in between were filled with opus caementicium
           supports: [known, guessed]
         - source: zink-2012
           locator: 'p. 389'
-          url: https://doi.org/10.3929/ethz-b-000422855
+          url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
           quote: >-
             the SW orientation of the Palatine temple of Apollo was never questioned over the last 150 years
           supports: [known]
@@ -4517,13 +4520,13 @@
           supports: [known]
         - source: zink-2012
           locator: 'p. 389'
-          url: https://doi.org/10.3929/ethz-b-000422855
+          url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
           quote: >-
             the temple’s front colonnade, which featured 6 columns of almost 15 m height
           supports: [known]
         - source: zink-2012
           locator: 'p. 393'
-          url: https://doi.org/10.3929/ethz-b-000422855
+          url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
           quote: >-
             With 10 columns on the side (the only possible number given the distances between the fixed columns)
           supports: [known]
@@ -5155,14 +5158,14 @@
       supports: [condition]
     - source: grueber-1910
       locator: 'vol. 1, p. 571, no. 4217'
-      url: https://archive.org/details/cu31924080136231
+      url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
       quote: >-
         the pediment is decorated with demi-horses at the sides, and a demi-horseman
         at the apex
       supports: []
     - source: grueber-1910
       locator: 'vol. 1, p. 572, no. 4220'
-      url: https://archive.org/details/cu31924080136231
+      url: https://archive.org/download/cu31924080136231/cu31924080136231_djvu.txt
       quote: >-
         in the tympanum is a seated figure of Jupiter between two other figures, re-
         clining (?)
@@ -5247,19 +5250,19 @@
           supports: [known]
         - source: delbrueck-1907
           locator: 'p. 29'
-          url: https://archive.org/details/hellenistischeba01delb
+          url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
             Der Verband ist normal, 25 Schichten
           supports: [known]
         - source: delbrueck-1907
           locator: 'p. 30'
-          url: https://archive.org/details/hellenistischeba01delb
+          url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
             Die Hinterfüllung der Stützmauer besteht aus Mörtelwerk, unbekannter Tiefe
           supports: [known]
         - source: delbrueck-1907
           locator: 'p. 27'
-          url: https://archive.org/details/hellenistischeba01delb
+          url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
             Wände sind in Lagen von etwa 0,60 m Höhe aufgemauert
           supports: [known]
@@ -5328,21 +5331,21 @@
           supports: [known]
         - source: delbrueck-1907
           locator: 'p. 31'
-          url: https://archive.org/details/hellenistischeba01delb
+          url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
             Haupttreppe beginnt am Fuße der Stützmauer, unter dem neunten Joche der
             Bogenhalle von Nordosten gezählt
           supports: [known]
         - source: delbrueck-1907
           locator: 'p. 37'
-          url: https://archive.org/details/hellenistischeba01delb
+          url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
             Hinter dem dritten, vierten, neunten, zehnten, elften Joche der Bogenhalle
             liegen quadratische Nebenkammern
           supports: [known]
         - source: delbrueck-1907
           locator: 'p. 44'
-          url: https://archive.org/details/hellenistischeba01delb
+          url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
             sie enthalten außer der besprochenen Haupttreppe noch Hohlräume, die
             ursprünglich geschlossen waren
@@ -6249,6 +6252,7 @@
           supports: [known]
         - source: zink-2012
           locator: p. 389, n. 1
+          url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
           quote: >-
             the foundations of the columnar front were carried out as individual spot
             foundations in ashlar masonry while the spaces in between were filled with
@@ -6302,6 +6306,7 @@
           supports: [known]
         - source: zink-2012
           locator: p. 402, n. 35
+          url: https://www.research-collection.ethz.ch/server/api/core/bitstreams/2e9bb7ad-5669-4396-af55-14c96586c13b/content
           quote: >-
             the two temples show identical lower column diameters and capital heights
           supports: [known]
@@ -12009,6 +12014,7 @@
           supports: [known]
         - source: pliny-nh
           locator: '36.42'
+          url: https://topostext.org/work/148
           quote: >-
             on the moulded bases of the columns there are still in existence carvings of
             a lizard and a frog
@@ -12400,7 +12406,7 @@
   sources:
     - source: livy
       locator: '44.16.10–11'
-      url: https://www.gutenberg.org/ebooks/44318
+      url: https://www.gutenberg.org/cache/epub/44318/pg44318.txt
       quote: >-
         purchased for the public the house of Publius Africanus, behind the old house,
         near the statue of Vertumnus, with the butchers’ stalls and shops adjoining;
@@ -15473,7 +15479,7 @@
     - source: tacitus-ann
       locator: '12.24'
       quote: >-
-        a foro boario, ubi aereum tauri simulacrum aspicimus
+        the Forum Boarium … where the likeness of a bronze bull can be seen
       supports: [to, location]
     - source: platner-ashby
       locator: 'Forum Boarium, p. 224'
@@ -15892,6 +15898,7 @@
       sources:
         - source: pliny-nh
           locator: '36.41'
+          url: https://topostext.org/work/148
           quote: >-
             it was Coponius who was responsible for the fourteen figures of Nations that
             stand around the Pompeium
