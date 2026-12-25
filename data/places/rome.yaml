@@ -4018,16 +4018,11 @@
   form:
     - part: base
       known: >-
-        A platform of tufa blocks, with a broad flight of steps across the front.
+        A platform, with a broad flight of steps across the front.
       guessed: >-
-        Its height. Its size, drawn as the later one of 33 by 17 m.
+        That it was of tufa blocks. Its height. Its size, drawn as the later one of 33 by 17 m.
       to: 111 BCE
       sources:
-        - source: nash-1961
-          locator: 'Magna Mater'
-          quote: >-
-            massive tufa blocks
-          supports: [known]
         - source: digital-augustan-rome
           locator: 'Magna Mater, Aedes'
           url: https://www.digitalaugustanrome.org/records/magna-mater-aedes/
@@ -4045,7 +4040,8 @@
         A concrete platform about 33 by 17 m, with a broad flight of steps across the
         front.
       guessed: >-
-        Its height, drawn 5.5 m.
+        Its height, drawn 5.5 m. An older study has the concrete laid only when Augustus
+        rebuilt the temple.
       from: 110 BCE
       sources:
         - source: digital-augustan-rome
@@ -4061,6 +4057,12 @@
           quote: >-
             Extending across the façade of the temple was a broad staircase
           supports: [known]
+        - source: platner-ashby
+          locator: 'Aedes Matris Deum#3, p. 325'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Matris_Deum.html
+          quote: >-
+            The concrete of the podium belongs to the time of Augustus
+          supports: [guessed]
     - part: columns
       known: >-
         Of peperino, a grey volcanic stone, used again when Augustus rebuilt the temple.
@@ -4140,7 +4142,7 @@
     sacred stone was brought from Pessinus in 204 BCE and dedicated in 191. It burned
     in 111 and was rebuilt by a Metellus, probably the consul of 109. How long the
     work took isn’t recorded, so the map shows it standing again from 110. The podium
-    seen today was restored by Augustus.
+    seen today carried the temple Augustus rebuilt.
   reasoning: >-
     The temple of Cybele on the south-west corner of the Palatine, begun after the
     goddess's stone was brought from Pessinus in 204 BCE and dedicated in 191, on a
@@ -4149,9 +4151,10 @@
     probably Q. Metellus Numidicus, consul in 109 (Platner & Ashby's "consul of 110" is
     a slip: no Metellus held it). When the works began and how long they took is not
     recorded, so the map shows the fire of 111 and the temple standing again from 110.
-    The outline is of the podium, whose
-    concrete is of the Augustan restoration, carried out with the material of the
-    original building; Platner & Ashby call the identification extremely probable.
+    The outline is of the podium. Its
+    concrete is Republican and was used again by Augustus (Digital Augustan Rome, after
+    Pensabene's excavations); Platner & Ashby (p. 325) thought it Augustan. That the first
+    podium was of tufa blocks is Nash's, read only in a quotation. Platner & Ashby call the identification extremely probable.
 
 - id: area-magnae-matris
   kind: sanctuary
