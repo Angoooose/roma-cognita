@@ -196,6 +196,13 @@
             on foundations laid out by M. Aemilius Lepidus and M. Fulvius Nobilior in
             179 B.C.
           supports: [known]
+        - source: platner-ashby
+          locator: 'Pons Aemilius, p. 397'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pons_Aemilius.html
+          quote: >-
+            when censor in 179 B.C. contracted (undoubtedly with his colleague M.
+            Aemilius Lepidus) for the … pilas pontis in Tiberi
+          supports: [known]
         - source: digital-augustan-rome
           locator: 'Pons Aemilius'
           url: https://www.digitalaugustanrome.org/records/pons-aemilius/
@@ -204,10 +211,11 @@
           supports: [guessed]
     - part: walls
       known: >-
-        Rome’s first stone bridge, its arches finished in 142 BCE.
+        Rome’s first stone bridge, given its arches by the censors of 142 BCE.
       guessed: >-
-        Six arches, their shape, and its width, drawn 8 m. The arch that stands belongs
-        to a later rebuilding on a slightly different line.
+        That the arches of 142 were stone: on one view they were of wood, and the stone
+        ones came later. Six arches, their shape, and its width, drawn 8 m. The arch
+        that stands belongs to a later rebuilding on a slightly different line.
       sources:
         - source: digital-augustan-rome
           locator: 'Pons Aemilius'
@@ -215,6 +223,13 @@
           quote: >-
             The first stone bridge of Republican Rome
           supports: [known]
+        - source: platner-ashby
+          locator: 'Pons Aemilius, pp. 397–398'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pons_Aemilius.html
+          quote: >-
+            the censors of 142 B.C., built arches (fornices) on these piers … on the
+            hypothesis that the fornices of 142 were of wood
+          supports: [known, guessed]
         - source: digital-augustan-rome
           locator: 'Pons Aemilius'
           url: https://www.digitalaugustanrome.org/records/pons-aemilius/
