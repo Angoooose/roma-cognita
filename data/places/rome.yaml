@@ -14646,18 +14646,18 @@
           supports: [guessed]
     - part: walls
       known: >-
-        A hall 487 by 60 m, of concrete faced with small blocks of tufa. Inside, 294
-        piers carried arches.
+        A hall 487 by 60 m, of concrete faced with small blocks of tufa. Inside stood
+        294 piers.
       guessed: >-
-        The river side, drawn open in arches. The four openings in each bay of the back
-        wall, and all heights.
+        The arches from pier to pier. The river side, drawn open in arches. The four
+        openings in each bay of the back wall, and all heights.
       sources:
         - source: digital-augustan-rome
           locator: 'Porticus Aemilia (Emporium)'
           url: https://www.digitalaugustanrome.org/records/porticus-aemilia-emporium/
           quote: >-
             It was entirely built of concrete, faced with small, irregular blocks of
-            tufa
+            tufa … and measures some 487 x 60 m
           supports: [known]
         - source: turismo-roma
           locator: 'Porticus Aemilia'
