@@ -12,8 +12,8 @@
  * A correction follows its valley rather than spreading round its point: from the
  * point it runs out over the ground no more than RELIEF_M above the valley floor
  * (a geodesic, round the hills), up to REACH_M along it, and lowers ground on the
- * floor by the whole change and ground up the valley's sides less, to nothing
- * RELIEF_M up. So the valley deepens and the hills beside it stand higher. Where no
+ * floor by the whole change, though never past the level found, and ground up the
+ * valley's sides less, to nothing RELIEF_M up. So the valley deepens and the hills beside it stand higher. Where no
  * valley floor was excavated — the Subura, the valleys of the north — the terrain is
  * left as it is. Hillsides and the Velia are left out: there the terrain model is
  * itself too uncertain to measure a change against.
@@ -79,7 +79,8 @@ export const CORRECTIONS: Correction[] = [
  * rather than in SITAR: the ground along the line, and `flat` metres either side,
  * capped at `level` (or at levels from its first end to its last, straight between
  * them along it), beyond that rising no more steeply than `rise` (a share of the distance) to
- * meet the terrain. Only ever lowered.
+ * meet the terrain. On a plain whose edge no level gives, it first climbs gently for
+ * `apron` metres, so the change does not end in a bank across open ground. Only ever lowered.
  */
 export interface Ridge {
   what: string
@@ -88,6 +89,7 @@ export interface Ridge {
   level: number | [number, number]
   flat: number
   rise: number
+  apron?: { over: number; rise: number }
   source: string
 }
 
@@ -191,6 +193,18 @@ export const RIDGES: Ridge[] = [
     source: 'Inferred, as above',
   },
   {
+    what: 'the bank between the strip by the Tiber and the head of the Pons Fabricius: the terrain stands 16–18 m, the modern embankment road',
+    line: [
+      [12.4797, 41.8903],
+      [12.4792, 41.8911],
+    ],
+    level: [12, 15.3],
+    flat: 40,
+    rise: 0.3,
+    source:
+      'Inferred from the ground at its two ends, the strip (above) and the bridgehead (below)',
+  },
+  {
     what: 'the left bank at the head of the Pons Fabricius, from the Forum Holitorium: the terrain stands 20–24 m, the modern embankment road',
     line: [
       [12.4792, 41.8911],
@@ -214,6 +228,7 @@ export const RIDGES: Ridge[] = [
     level: 12,
     flat: 110,
     rise: 0.2,
+    apron: { over: 200, rise: 0.03 },
     source:
       'Inferred between the Forum Boarium across the river (above) and the plain behind (below)',
   },
@@ -226,6 +241,7 @@ export const RIDGES: Ridge[] = [
     level: 12,
     flat: 140,
     rise: 0.2,
+    apron: { over: 200, rise: 0.03 },
     source:
       'SITAR 27552, a Roman building cored at its south-west end: its wall stood from about 8.8 m above the sea, on foundations below that, under some 7 m of later ground. Kept at the 12 m of the Forum Boarium, since the river is drawn at 10.3',
   },
@@ -446,7 +462,10 @@ export function ancientGround(grid: Grid, terrain: Float32Array) {
       const up = Math.min(1, Math.max(0, (terrain[i] - floor) / RELIEF_M))
       const along = 1 - smoothstep(REACH_M * 0.4, REACH_M, dist[i])
       const w = (1 - up) * along
-      sum[i] += w * change
+      // Down the valley the terrain may lie lower than at the find: nowhere is it
+      // lowered past the level found.
+      sum[i] +=
+        w * (change < 0 ? Math.min(0, Math.max(change, level - terrain[i])) : change)
       weight[i] += w
     }
   }
@@ -476,7 +495,8 @@ export function capRidges(grid: Grid, terrain: Float32Array, water: Float32Array
     const levelOf = (t: number) =>
       typeof k.level === 'number' ? k.level : k.level[0] + (k.level[1] - k.level[0]) * t
     // Out to where the cap stands 60 m over its level, above any terrain near it.
-    const reach = k.flat + 60 / k.rise
+    const apron = k.apron ?? { over: 0, rise: 0 }
+    const reach = k.flat + apron.over + 60 / k.rise
     const xs = pts.map((q) => q[0])
     const ys = pts.map((q) => q[1])
     const [c0, c1] = [Math.min(...xs) - reach, Math.max(...xs) + reach].map((x) =>
@@ -513,7 +533,9 @@ export function capRidges(grid: Grid, terrain: Float32Array, water: Float32Array
           ]
         }
         if (d < k.flat) floor = Math.max(floor, terrain[i])
-        const cap = levelOf(along / length) + Math.max(0, d - k.flat) * k.rise
+        const out = Math.max(0, d - k.flat)
+        const gentle = Math.min(out, apron.over)
+        const cap = levelOf(along / length) + gentle * apron.rise + (out - gentle) * k.rise
         if (terrain[i] + change[i] > cap && !across(p, foot)) change[i] = cap - terrain[i]
         deepest = Math.min(deepest, change[i])
       }
