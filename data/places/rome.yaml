@@ -12082,7 +12082,8 @@
   form:
     - part: base
       known: >-
-        A concrete platform, about 30 by 15 m and 2.5 m high. A great block parted its thirteen steps into two flights.
+        A concrete platform, about 30 by 15 m and 2.5 m high. A great block parted the
+        first ten of its thirteen steps into two flights.
       guessed: >-
         What stood on the block: perhaps a rider, perhaps an altar. The remains are from a rebuilding soon after 100 BCE, and that form is drawn throughout.
       sources:
@@ -12096,7 +12097,7 @@
           locator: 'Spes, aedes, p. 493'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            twelve or thirteen in number, led up to the pronaos
+            A lofty flight of steps, twelve or thirteen in number, led up to the pronaos
           supports: [known]
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
@@ -12114,14 +12115,22 @@
           locator: 'p. 9'
           url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
           quote: >-
-            allora pure si scopri fra i gradini un gran masso di … per una statua equestre
+            allora pure si scopri fra i gradini un gran masso di … per una statua
+            equestre … i primi dieci gradini in due
           supports: [known, guessed]
+        - source: delbrueck-1903
+          locator: 'p. 9'
+          quote: >-
+            dreizehn Stufen hätten von der … Area des Forums zur Peristasis
+            hinaufgeführt
+          supports: [known]
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
           url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/templi_repubblicani_di_san_nicola_in_carcere
           quote: >-
-            preceduto da scalinata con altare inserito al centro
-          supports: [guessed]
+            Era su podio in calcestruzzo, preceduto da scalinata con altare inserito al
+            centro
+          supports: [known, guessed]
     - part: columns
       known: >-
         8.7 m high, with twenty flutes. Six across the front and eleven down each side; inside the porch, two pairs on each side leave the way to the door open.
@@ -12132,7 +12141,8 @@
           locator: 'Spes, aedes, p. 493'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            metres in height and 0.90 in diameter, are built into the facade
+            Three of the fluted columns of travertine, 8.70 metres in height and 0.90 in
+            diameter, are built into the facade
           supports: [known]
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
@@ -12145,6 +12155,12 @@
           url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
           quote: >-
             Der Tempel hatte also 6:11 Säulen
+          supports: [known]
+        - source: delbrueck-1903
+          locator: 'p. 21'
+          quote: >-
+            in der Vorhalle zwei Querreihen von je vier Säulen, jede Reihe mit einem
+            drei Intercolumnien breiten freien Raum in der Mitte
           supports: [known]
         - source: delbrueck-1903
           locator: 'p. 20'
