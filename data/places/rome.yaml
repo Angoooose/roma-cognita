@@ -17756,6 +17756,13 @@
           quote: >-
             built the portico about the two temples without inscriptions
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus Octaviae'
+          url: https://www.digitalaugustanrome.org/records/porticus-octaviae/
+          quote: >-
+            The quadriportico followed the NE-SW orientation of the circus and enclosed
+            the Temples of Iuno Regina and Iuppiter Stator
+          supports: [known]
     - part: sculpture
       known: >-
         Bronze horsemen by Lysippus, Alexander among his fallen companions, stood facing
@@ -17773,13 +17780,16 @@
         - source: velleius
           locator: '1.11.4'
           quote: >-
-            the horsemen in his own squadron who had fallen at the river Granicus
+            Alexander the Great prevailed upon Lysippus … to make portrait-statues of
+            the horsemen in his own squadron who had fallen at the river Granicus, and
+            to place his own statue among them
           supports: [known]
         - source: ciancio-rossetto-2022
           locator: '§ 3'
           quote: >-
-            Alessandro Magno e 25 etairoi
-          supports: [guessed]
+            il complesso bronzeo, opera di Lisippo, in cui era raffigurato Alessandro
+            Magno e 25 etairoi
+          supports: [known, guessed]
     - part: sculpture
       known: >-
         Bronze horsemen by Lysippus stood facing the temples. In the portico was a
@@ -17798,8 +17808,9 @@
         - source: ciancio-rossetto-2022
           locator: '§ 3'
           quote: >-
-            Alessandro Magno e 25 etairoi
-          supports: [guessed]
+            il complesso bronzeo, opera di Lisippo, in cui era raffigurato Alessandro
+            Magno e 25 etairoi
+          supports: [known, guessed]
         - source: pliny-nh
           locator: '34.31'
           quote: >-
@@ -17825,6 +17836,11 @@
         Metellus Macedonicus in 146 B.C. around the temples of Iuno Regina and
         Iuppiter Stator.
       supports: [from]
+    - source: ciancio-rossetto-2022
+      locator: '§ 2'
+      quote: >-
+        L’edificio fu eretto negli anni immediatamente successivi al 146 a.C.
+      supports: []
     - source: digital-augustan-rome
       locator: 'Porticus Octaviae'
       url: 'https://www.digitalaugustanrome.org/records/porticus-octaviae/'
@@ -17855,11 +17871,11 @@
   reasoning: >-
     Q. Caecilius Metellus Macedonicus's portico, looking onto the Circus Flaminius:
     built in 147 BCE (Platner & Ashby) or 146, after his triumph (Digital Augustan
-    Rome), so it spans both. Augustus pulled it down to the top of its base and rebuilt
-    it as the Porticus Octaviae "between 27 and 23 B.C.", at the same level but reaching
-    further back and nearer the Circus (Ciancio Rossetto 2022); the entrance building
-    whose ruin stands is his and Severus's. Its front is drawn 3 m behind that later
-    one.
+    Rome), so it spans both; Ciancio Rossetto has it built in the years just after 146.
+    Augustus pulled it down to the top of its base and rebuilt it as the Porticus
+    Octaviae "between 27 and 23 B.C.", at the same level but reaching further back and
+    nearer the Circus (Ciancio Rossetto 2022); the entrance building whose ruin stands
+    is his and Severus's. Its front is drawn 3 m behind that later one.
 
 - id: porticus-philippi
   kind: portico
