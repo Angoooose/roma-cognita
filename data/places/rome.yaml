@@ -6254,17 +6254,22 @@
   form:
     - part: base
       known: >-
-        A round building 87 to 89 m across on a thick bed of concrete, with its door
-        on the south.
+        A round building 87 to 89 m across, with its door on the south.
       guessed: >-
-        How far the work had got in each year. The yard round it, with its heaps and
-        stacks.
+        The thick bed of concrete under it, measured on a published section. How far the
+        work had got in each year. The yard round it, with its heaps and stacks.
       sources:
         - source: digital-augustan-rome
           locator: 'Mausoleum: Augustus'
           url: https://www.digitalaugustanrome.org/records/mausoleum-augustus/
           quote: >-
             A lofty travertine socle (diam. 89 m) formed a monumental base
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Mausoleo di Augusto'
+          url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_augusto
+          quote: >-
+            il suo diametro di 300 piedi romani (circa m 87)
           supports: [known]
         - source: sovrintendenza-capitolina
           locator: 'Mausoleo di Augusto'
@@ -6281,11 +6286,13 @@
           supports: [guessed]
     - part: walls
       known: >-
-        Its outer ring was of travertine blocks and rose about 12 m. Inside it were
-        four more rings round a core, with earth packed between walls of concrete. It was all
-        raised together, a layer at a time, on the packed earth instead of scaffolding.
+        Its outer ring was of travertine blocks and rose about 12 m. Inside it were four
+        more rings round a core, with earth packed between walls of concrete. It was all
+        raised together, a layer at a time, and the packed earth gave the builders their
+        way up.
       guessed: >-
-        How much of it was up in each year, and the cranes and the ramp of earth.
+        That the vaults of the chambers were cast over packed earth. How much of it was
+        up in each year, and the cranes and the ramp of earth.
       sources:
         - source: cordingley-richmond-1927
           locator: 'p. 34'
@@ -6306,8 +6313,10 @@
           locator: 'p. 28'
           url: https://archive.org/download/papers-of-the-british-school-at-rome_1927_10/papers-of-the-british-school-at-rome_1927_10_djvu.txt
           quote: >-
-            nor are the walls provided with off-sets, corbels or putlog
-          supports: [known]
+            Evidently these chambers were centred upon rammed earth, for neither do the
+            vaults show plank-impressions, nor are the walls provided with off-sets,
+            corbels or putlog
+          supports: [guessed]
         - source: ozdengiz-mausoleum
           locator: 'p. 35'
           url: https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf
@@ -6399,15 +6408,16 @@
     to the end of our period. How it was built can still be read in its concrete; how
     far it had got in each year is our guess.
   reasoning: >-
-    Built by Augustus for himself and his family in the northern Campus Martius.
-    Von Hesberg, from the style of its Doric entablature, argues the works began
-    before 31 BCE (Digital Augustan Rome), so it is shown being built from then.
-    Suetonius says Augustus had built it in his sixth consulship, 28 BCE (Aug.
-    100.4), but in 23 Augustus buried Marcellus "in the tomb he was building" (Dio
-    53.30.5), and Digital Augustan Rome reads Suetonius as "perhaps only to a
-    certain extent": it is shown under construction through 27. Platner & Ashby's
-    "as early as 28" is Suetonius's date for a building already put up, not for its
-    start.
+    Built by Augustus for himself and his family in the northern Campus Martius. Von
+    Hesberg, from the style of its Doric entablature, argues the works began before 31
+    BCE (Digital Augustan Rome), so it is shown being built from then. Suetonius says
+    Augustus had built it in his sixth consulship, 28 BCE (Aug. 100.4), but in 23
+    Augustus buried Marcellus "in the tomb he was building" (Dio 53.30.5), and Digital
+    Augustan Rome reads Suetonius as "perhaps only to a certain extent": it is shown
+    under construction through 27. Platner & Ashby's "as early as 28" is Suetonius's
+    date for a building already put up, not for its start. Others do start it later: the
+    Sovrintendenza in 28, and Brangers and Donderer after Augustus came back from Egypt
+    in 29 (Özdengiz 2020).
 
     Its rings, their thicknesses and the bed under them are drawn from von Hesberg's
     plan and section, and the niches, chambers and passage from Cordingley and
