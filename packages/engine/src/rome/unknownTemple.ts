@@ -4,8 +4,9 @@ import { C, SKIN } from './builder.ts'
 
 /**
  * A temple nobody can describe (pipeline designs.ts `DEFAULT_TEMPLE`): only what makes a
- * building read as a temple — a platform with steps up its front, a closed room, a porch
- * of four plain posts, a gabled roof — in the plaster and tiles of the houses round it,
+ * building read as a temple — a platform with steps up its front, a closed room with a
+ * wooden door, a porch of four plain posts, a gabled roof — in the plaster and tiles of
+ * the houses round it,
  * and no more closely drawn than they are. It has no order, capitals, mouldings, stone
  * joints, ornament or paint, and every one is the same: it stands for a temple, and is
  * not a picture of one. What is recorded round it is drawn, though: its grove, its wall,
@@ -14,40 +15,85 @@ import { C, SKIN } from './builder.ts'
  */
 export function unknownTemple(F: Frame, d: UnknownTemple, w: number, l: number) {
   const wall = C.stucco[6]
-  // The platform, its steps the width of the porch.
-  const [P, H] = [1.8, 5.2]
+  // A course at the foot of the platform and one at its head stand a hand out from it.
+  const [P, H, OUT] = [1.8, 5.2, 0.1]
   const [back, front] = [-l / 2, l / 2 - 2.2]
-  plaster(F, [-w / 2, w / 2, back, front], -F.deep, P, wall)
-  F.quad([-w / 2, back, P], [w / 2, back, P], [w / 2, front, P], [-w / 2, front, P], wall)
-  F.steps(-w / 2 + 1, w / 2 - 1, front, l / 2, 0, P, '+v', wall)
+  // Plain, without the band the houses have painted along the foot of their walls.
+  F.box(-w / 2, w / 2, back, front, -F.deep, P, wall)
+  F.box(-w / 2 - OUT, w / 2 + OUT, back - OUT, front + OUT, -F.deep, 0.3, wall)
+  F.box(-w / 2 - OUT, w / 2 + OUT, back - OUT, front + OUT, P - 0.24, P, wall, wall, true)
+  // The steps, between two plain blocks.
+  const cheek = 1.1
+  F.steps(-w / 2 + cheek, w / 2 - cheek, front, l / 2, 0, P, '+v', wall)
+  for (const e of [-1, 1]) {
+    const [a, b] = [e * (w / 2 - cheek), (e * w) / 2]
+    F.box(Math.min(a, b), Math.max(a, b), front, l / 2 - 0.1, -F.deep, P - 0.24, wall)
+  }
 
-  // The room behind, and the posts of the porch.
-  const [u, wallV] = [w / 2 - 0.7, back + (front - back) * 0.66]
+  // The room behind, its shut door, and the posts of the porch on their square pads.
+  const [u, wallV] = [w / 2 - 0.7, back + (front - back) * 0.58]
   const top = P + H
   plaster(F, [-u, u, back + 0.5, wallV], P, top, wall)
-  for (const c of d.cellae === 2 ? [-u / 2, u / 2] : [0])
-    F.quad(
-      [c - 0.9, wallV + 0.03, P],
-      [c + 0.9, wallV + 0.03, P],
-      [c + 0.9, wallV + 0.03, P + 3.4],
-      [c - 0.9, wallV + 0.03, P + 3.4],
-      DOOR,
+  for (const c of d.cellae === 2 ? [-u / 2, u / 2] : [0]) door(F, c, wallV, P)
+  const [r, postV] = [0.36, front - 0.75]
+  const pad = r * 1.3
+  for (let k = 0; k < 4; k++) {
+    const c = -u + pad + (k * 2 * (u - pad)) / 3
+    const square = (z0: number, z1: number, under: boolean) =>
+      F.box(c - pad, c + pad, postV - pad, postV + pad, z0, z1, wall, wall, under)
+    square(P, P + 0.16, false)
+    F.drum(
+      c,
+      postV,
+      r,
+      r * 0.84,
+      P + 0.16,
+      top - 0.18,
+      12,
+      wall,
+      null,
+      0,
+      Math.PI * 2,
+      true,
     )
-  const [r, postV] = [0.36, front - 0.8]
-  for (let k = 0; k < 4; k++)
-    F.drum(-u + r + (k * 2 * (u - r)) / 3, postV, r, r * 0.88, P, top, 10, wall, null)
+    square(top - 0.18, top, true)
+  }
 
-  // The beam over them, and the roof.
-  F.box(-u, u, wallV - 0.1, postV + r, top, top + 0.7, wall, null, true)
-  F.box(-u, u, back + 0.5, wallV - 0.1, top, top + 0.7, wall, null)
-  F.roof(-u - 0.5, u + 0.5, back, postV + r + 0.5, top + 0.7, {
+  // The beam over them with the plate the rafters lie on, the porch's ceiling, and the roof.
+  const [beam, eaves] = [top + 0.62, top + 0.78]
+  const fore = postV + pad
+  F.box(-u, u, wallV - 0.1, fore, top, beam, wall, null, true)
+  F.box(-u, u, back + 0.5, wallV - 0.1, top, beam, wall, null)
+  F.box(-u - 0.12, u + 0.12, back + 0.38, fore + 0.12, beam, eaves, C.timber, null, true)
+  const [over, pitch] = [0.85, 0.36]
+  const [v0, v1] = [back - 0.1, fore + 0.7]
+  F.roof(-u - over, u + over, v0, v1, eaves, {
     along: 'v',
-    pitch: 0.36,
+    pitch,
     tiles: C.roof,
     gable: wall,
     acroteria: false,
     opening: d.opening,
   })
+  // The rafters' ends under the eaves.
+  const n = Math.round((v1 - v0) / 0.95)
+  for (let k = 0; k <= n; k++) {
+    const v = v0 + 0.2 + ((v1 - v0 - 0.4) * k) / n
+    for (const e of [-1, 1]) {
+      const [a, b] = [e * (u + 0.1), e * (u + over - 0.06)]
+      F.box(
+        Math.min(a, b),
+        Math.max(a, b),
+        v - 0.07,
+        v + 0.07,
+        eaves - 0.15,
+        eaves - 0.01,
+        C.timber,
+        C.timber,
+        true,
+      )
+    }
+  }
 
   if (d.precinct) precinctWall(F, d.precinct, 6)
   if (d.grove) grove(F, d.grove, w, back)
@@ -68,8 +114,30 @@ interface UnknownTemple {
   pillar?: [number, number, number]
 }
 
+/** Two plain leaves of wood in a plain frame, on a sill, in the wall whose face is v. */
+function door(F: Frame, u: number, v: number, z: number) {
+  const [half, h, jamb] = [0.95, 3.5, 0.2]
+  const face = (
+    a: number,
+    b: number,
+    z0: number,
+    z1: number,
+    o: number,
+    col: THREE.Color,
+  ) => F.quad([a, v + o, z0], [b, v + o, z0], [b, v + o, z1], [a, v + o, z1], col)
+  face(u - half, u + half, z, z + h, 0.03, DOOR)
+  face(u - 0.03, u + 0.03, z, z + h, 0.04, SEAM)
+  for (const e of [-1, 1]) {
+    const [a, b] = [u + e * half, u + e * (half + jamb)]
+    F.box(Math.min(a, b), Math.max(a, b), v, v + 0.1, z, z + h, C.timber)
+  }
+  F.box(u - half - jamb, u + half + jamb, v, v + 0.1, z + h, z + h + jamb, C.timber)
+  F.box(u - half - jamb, u + half + jamb, v, v + 0.25, z, z + 0.12, C.stucco[6])
+}
+
 /** A house's shut door, as the plaster round it darkens to it (ModelLayer.ts `wallPaint`). */
 const DOOR = C.timber.clone().multiplyScalar(0.55)
+const SEAM = C.timber.clone().multiplyScalar(0.3)
 
 /**
  * Four walls round u0–u1 × v0–v1 in the houses' weathered plaster (`SKIN.wall`), with no
