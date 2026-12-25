@@ -343,6 +343,10 @@ export class RomeMap {
       antialias: true,
       forceWebGL: opts.forceWebGL,
     })
+    // Rome lies six hundred kilometres from the plane's origin, where the GPU's numbers go
+    // by steps of 6 cm, near half a pixel close in: were the shader to put the view and
+    // each mesh's place together, the city would tremble as the camera glides.
+    this.renderer.highPrecision = true
     this.renderer.setPixelRatio(window.devicePixelRatio)
     // Only the model of Rome casts and takes shadows (rome/ModelLayer.ts).
     this.renderer.shadowMap.enabled = true
