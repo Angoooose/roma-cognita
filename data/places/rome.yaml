@@ -6934,6 +6934,13 @@
           quote: >-
             Its stereobate is 4.76 metres high and 6.50 wide
           supports: [known]
+        - source: platner-ashby
+          locator: 'Sepulcrum Bibuli, p. 477'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            It was a rectangular structure of travertine, and tufa where the stone was
+            not visible
+          supports: [known]
         - source: digital-augustan-rome
           locator: 'Sepulcrum: C. Publicius Bibulus'
           url: https://www.digitalaugustanrome.org/records/sepulcrum-c-publicius-bibulus/
@@ -6969,10 +6976,11 @@
           supports: [guessed]
     - part: walls
       known: >-
-        The long side still stands, with four flat Tuscan pilasters and a carved band of
+        One side still stands, with four flat Tuscan pilasters and a carved band of
         garlands, rosettes and ox skulls.
       guessed: >-
-        Its height, and the other three sides.
+        Its height, and the other three sides. That the side left is a long one, as its
+        restorers say; others call it the front.
       sources:
         - source: platner-ashby
           locator: 'Sepulcrum Bibuli, p. 477'
@@ -6980,6 +6988,19 @@
           quote: >-
             four Tuscan pilasters with a fragment of the entablature
           supports: [known]
+        - source: archeometra-bibulus
+          locator: 'Ricostruzioni'
+          url: https://bibulus.archeometra.it/en/ricostruzioni/
+          quote: >-
+            The west side and the south-west corner are still intact
+          supports: [known, guessed]
+        - source: platner-ashby
+          locator: 'Sepulcrum Bibuli, p. 477'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            (the south-west side), together with the beginning of the south-east side,
+            is still preserved
+          supports: [guessed]
         - source: platner-ashby
           locator: 'Sepulcrum Bibuli, p. 477'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
@@ -7033,10 +7054,10 @@
   review: draft
   note: >-
     The tomb of C. Publicius Bibulus, a plebeian aedile, at the foot of the Capitol
-    beside the road out of the city. One long wall still stands, with four flat
-    columns. Its date is disputed: its restorers put it in the 2nd century BCE and
-    others in the 1st, perhaps as a rebuilding of an earlier tomb. How wide it was
-    isn’t known.
+    beside the road out of the city. One wall still stands, with four flat columns. Its
+    restorers take it for a long side, and others for the front. Its date is disputed:
+    its restorers put it in the 2nd century BCE and others in the 1st, perhaps as a
+    rebuilding of an earlier tomb. How wide it was isn’t known.
   reasoning: >-
     The tomb of C. Publicius Bibulus, a plebeian aedile, at the foot of the Capitol
     beside the road out of the Porta Fontinalis. The restorers of 2024 make it a small
