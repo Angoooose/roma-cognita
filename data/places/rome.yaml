@@ -703,10 +703,11 @@
           supports: [known]
     - part: walls
       known: >-
-        Blocks of yellowish grey tufa two Roman feet high, laid without mortar, one
-        course lengthwise and the next crosswise. The stretch by Termini station still
-        stands more than 10 metres high. Towers stood along the bank. On the Aventine the
-        top of the wall had a row of arches of hard red tufa.
+        Blocks of yellowish grey tufa two Roman feet high, one course lengthwise and the
+        next crosswise. Along the bank they were laid without mortar; on the Aventine
+        there is a thin layer of lime in the joints. The stretch by Termini station
+        still stands more than 10 metres high. Towers stood along the bank. On the
+        Aventine the top of the wall had a row of arches of hard red tufa.
       guessed: >-
         The walk along the top, its battlements and the stairs up to it, and the
         number, size and spacing of the towers. The arches may have been for catapults.
@@ -741,7 +742,16 @@
           locator: 'p. 140'
           url: https://archive.org/download/remainsofancient01midd/remainsofancient01midd_djvu.txt
           quote: >-
-            In the upper part of the wall there were semicircular open arches 11 feet 6 inches wide, of which one is perfect and the start of the next exists … The arches are built of a hard red tufa
+            On the southern slopes of the Aventine … In the upper part of the wall there
+            were semicircular open arches 11 feet 6 inches wide, of which one is perfect
+            and the start of the next exists … The arches are built of a hard red tufa
+          supports: [known]
+        - source: middleton-1892-1
+          locator: 'p. 141'
+          quote: >-
+            The workmanship is much more careful … than in the agger wall, the jointing
+            is very neat and accurate, and a thin stratum of pure lime mortar is laid on
+            the joints and beds
           supports: [known]
         - source: middleton-1892-1
           locator: 'p. 141'
@@ -764,7 +774,8 @@
       known: >-
         The Porta Carmentalis appears to have had two openings. The Porta Trigemina
         probably had three, going by its name, and the Porta Raudusculana was probably
-        strengthened with bronze. An early arch found near the Trigemina is 3.3 metres wide.
+        strengthened with bronze. An early arch found 40 metres south of S. Maria in
+        Cosmedin is 3.3 metres wide; it may belong to this wall.
       guessed: >-
         The pair of towers at each gate and the court behind it, after the plans
         found at three of the gates; the height of both, the wooden doors, and one
@@ -792,7 +803,9 @@
           locator: 'Murus Servii Tullii, p. 352'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            an arch with a span of 12 Roman feet (3.30 metres)
+            It is possible that we should attribute to the enceinte of this period an
+            arch with a span of 12 Roman feet (3.30 metres), found in 1885 forty metres
+            south of
           supports: [known]
         - { source: sitar, locator: '19701 (the plan of the Porta Collina)' }
   sources:
