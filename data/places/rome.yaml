@@ -14762,16 +14762,23 @@
   form:
     - part: walls
       known: >-
-        A rectangle about 200 by 155 m, mostly of concrete faced with small tufa blocks
-        set like a net.
+        A rectangle about 200 by 155 m, mostly of concrete faced with small stones set
+        like a net.
       guessed: >-
-        How high it was, and that it had only one storey. Drawn with squared blocks.
+        That the stones were tufa. How high it was, and that it had only one storey.
+        Drawn with squared blocks.
       sources:
         - source: platner-ashby
           locator: 'Horrea Galbae, p. 262'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             The construction was mostly in opus reticulatum.
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Horrea Galbae, p. 261'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Horrea_Galbae.html
+          quote: >-
+            about 200 metres long and 155 wide, enclosed by a wall
           supports: [known]
     - part: court
       known: >-
