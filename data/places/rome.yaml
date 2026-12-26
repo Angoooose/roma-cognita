@@ -9253,12 +9253,27 @@
   to: after 27 BCE
   prominence: 5
   sources:
+    - source: platner-ashby
+      locator: 'Aventinus Mons, pp. 65–67'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        the southernmost of the hills of Rome
+      supports: [location]
+    - source: platner-ashby
+      locator: 'Aventinus Mons, p. 67'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        the Aventine was public domain until 456 B.c. when, by the lex Icilia, a portion of
+        it was handed over to the plebs for settlement
+      supports: [from]
+    - source: res-gestae
+      locator: '19.2'
+      quote: >-
+        the temples of Minerva and Queen Juno and Jupiter Libertas on the Aventine
+      supports: [to]
     - { source: pleiades, locator: places/865014139 }
   confidence: certain
   review: draft
-  note: >-
-    Platner & Ashby's article (Aventinus Mons) is not online: LacusCurtius links
-    to a page that is missing.
 
 - id: mons-caelius
   kind: hill
