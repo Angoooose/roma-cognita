@@ -2573,6 +2573,48 @@ export const porticoEaves = (h: number) => Math.max(0.8, h * 0.18)
 export const porticoWall = (h: number, depth: number) =>
   h + 0.4 + porticoEaves(h) + (depth + 1.4) * 0.18
 
+/** A way through a wall: where its middle is along it, how wide, how high. */
+export type Way = [at: number, w: number, h: number]
+
+/**
+ * A wall from `u0` to `u1` and `top` high as the pieces its ways leave: along it from and
+ * to, and up it from, over 0 where the piece lies over a way.
+ */
+export function wallPieces(u0: number, u1: number, top: number, ways: Way[]) {
+  const pieces: [number, number, number][] = []
+  let u = u0
+  for (const [at, w, h] of [...ways].sort((p, q) => p[0] - q[0])) {
+    const [a, b] = [Math.max(u0, at - w / 2), Math.min(u1, at + w / 2)]
+    if (b <= a) continue
+    if (a > u) pieces.push([u, a, 0])
+    if (h < top) pieces.push([a, b, h])
+    u = b
+  }
+  if (u1 > u) pieces.push([u, u1, 0])
+  return pieces
+}
+
+/**
+ * The dressed stone round a wall's ways, a little proud of both its faces, `v0` to `v1`,
+ * and their sills where the floor inside is raised, `sill` high.
+ */
+export function surrounds(
+  F: Frame,
+  ways: Way[],
+  [v0, v1]: [number, number],
+  col: THREE.Color,
+  sill = 0,
+) {
+  for (const [at, w, h] of ways) {
+    const t = 0.18 + w * 0.05
+    const [a, b, c, e] = [at - w / 2, at + w / 2, v0 - 0.1, v1 + 0.1]
+    F.box(a - t, a, c, e, -F.deep, h, col)
+    F.box(b, b + t, c, e, -F.deep, h, col)
+    F.box(a - t, b + t, c, e, h, h + t * 1.2, col, col, true)
+    if (sill) F.box(a, b, c, v1, -F.deep, sill, col)
+  }
+}
+
 /**
  * A court surrounded by porticoes: `w` × `l`, its colonnades `depth` deep and `h`
  * high facing in, a back wall round the outside; `sides` says which sides have one

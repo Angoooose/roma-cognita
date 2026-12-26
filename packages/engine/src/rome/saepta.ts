@@ -16,7 +16,14 @@
  * scaffolds.
  */
 import type * as THREE from 'three/webgpu'
-import { Frame, type Order, porticoWall } from './architecture.ts'
+import {
+  Frame,
+  type Order,
+  wallPieces,
+  porticoWall,
+  surrounds,
+  type Way,
+} from './architecture.ts'
 import { C, type Pt, RAW } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { drumDown } from './sosianus.ts'
@@ -43,6 +50,7 @@ export interface Saepta {
   h: number
   order: Order
   gate?: { w: number; fall: number }
+  ways?: Way[]
 }
 
 const YEARS = 4
@@ -100,7 +108,7 @@ export function saepta(
       lanes(S)
     } else {
       for (const [k, q] of sides(S, w, l).entries()) side(q, d, face, shade, i, k)
-      south(S, d, w, l, shade, i)
+      south(S, d, w, l, face, shade, i)
     }
     clutter(S, () => yard(S, d, w, l, face, i))
   })
@@ -151,18 +159,33 @@ function span({ len, from }: Side, s: number, t: number): Pt {
   return [Math.min(p, q), Math.max(p, q)]
 }
 
-/** The plain wall across its south, built with the corners it joins. */
-function south(S: Site, d: Saepta, w: number, l: number, shade: THREE.Color, i: number) {
+/** The plain wall across its south, built with the corners it joins, its ways left open. */
+function south(
+  S: Site,
+  d: Saepta,
+  w: number,
+  l: number,
+  face: THREE.Color,
+  shade: THREE.Color,
+  i: number,
+) {
   const high = porticoWall(d.h, d.depth) - 0.14
   const n = [0, 9, 18, 18][i]
   const [a, b] = [-l / 2 - 0.9, -l / 2]
+  const ways = d.ways ?? []
   // In lengths, one gang behind another.
   for (let k = 0; k < 4; k++) {
     const [u0, u1] = [k, k + 1].map((x) => -w / 2 - 0.9 + ((w + 1.8) * x) / 4)
     const m = n < 18 ? Math.max(2, n - Math.round(lag(k + i) * 4)) : 18
-    ashlar(S, [u0, u1, a, b], 0, (high * m) / 18, high / 18, TUFA)
+    const up = (high * m) / 18
+    for (const [p, q, z] of wallPieces(u0, u1, up, ways))
+      ashlar(S, [p, q, a, b], z, up, high / 18, TUFA)
   }
-  if (i === 3) S.box(-w / 2 - 0.94, w / 2 + 0.94, a - 0.03, b + 0.03, 0, high, shade)
+  // Their dressed stone, once the wall is over them.
+  if (n === 18) surrounds(S, ways, [a, b], face)
+  if (i === 3)
+    for (const [p, q, z] of wallPieces(-w / 2 - 0.94, w / 2 + 0.94, high, ways))
+      S.box(p, q, a - 0.03, b + 0.03, z, high, shade, shade, z > 0)
 }
 
 /** Its lines dug and pegged out, the footings cast from the city's end as far as they have got. */

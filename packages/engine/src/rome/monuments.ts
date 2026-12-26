@@ -35,7 +35,10 @@ import {
   type Temple,
   temple,
   type Tholos,
+  surrounds,
   tholos,
+  type Way,
+  wallPieces,
 } from './architecture.ts'
 import { BLOCKS, type Builder, C, type Pt, SKIN, STONE } from './builder.ts'
 import {
@@ -511,6 +514,8 @@ interface Porticus {
   propylon?: { w: number; columns: number; gate?: number }
   /** A plain way through the middle of its front, `w` wide, with steps up to it from ground `fall` lower. */
   gate?: { w: number; fall: number }
+  /** Ways through the plain wall that closes its back (`closed`), along it from its middle. */
+  ways?: Way[]
   /** Where along its right side a building stands against the wall, with no portico. */
   gap?: [number, number]
   /** Whether it stands on a terrace, over a retaining wall of squared tufa. */
@@ -1057,15 +1062,11 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
   }
   // Where no portico stands along its back, the court's wall alone.
   if ((o || d.closed) && d.sides?.[2] === false) {
-    F.box(
-      -w / 2 - 0.9,
-      w / 2 + 0.9,
-      -l / 2 - 0.9,
-      -l / 2,
-      -F.deep,
-      porticoWall(d.h, d.depth) - 0.14,
-      shade,
-    )
+    const ways = d.ways ?? []
+    const top = porticoWall(d.h, d.depth) - 0.14
+    for (const [a, b, z] of wallPieces(-w / 2 - 0.9, w / 2 + 0.9, top, ways))
+      F.box(a, b, -l / 2 - 0.9, -l / 2, z || -F.deep, top, shade, shade, z > 0)
+    surrounds(F, ways, [-l / 2 - 0.9, -l / 2], face, d.flush ? 0.1 : 0.25)
     F.box(
       -w / 2 - 1,
       w / 2 + 1,

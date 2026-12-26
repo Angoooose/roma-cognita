@@ -535,8 +535,15 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     sides: [true, true, false, true],
     closed: true,
     gate: { w: 9, fall: 0.35 },
+    // Through its south wall: along it from its middle, wide, high. A gateway where the way
+    // from the city comes up (rome/campus.ts), and a small door either side.
+    ways: [
+      [-14, 2, 3.2],
+      [0, 6, 6],
+      [14, 2, 3.2],
+    ],
     voting: { lanes: 35, w: 88, from: -78, long: 60 },
-    why: 'Lepidus\'s building, "with porticos all around it for the meetings of the comitia tributa" (Dio 53.23.2); what he built it of is not said, and the marble facing was Agrippa\'s, in 26 BCE. Drawn on Gatti\'s plan of its successor (Humm 2019, fig. 4, scale bar 150 m, laid on OpenStreetMap to about 3 m): 121.5 by 305 m over the walls, 3.5° west of north, walks about 14 m deep down both long sides and a hall across the north, where "the main entrance … was probably"; "the short S end had no corresponding colonnade" (DAR, Saepta Iulia). A plain wall is drawn there, a guess, as are the columns, the roofs, the earth floor and the lanes and gangways of a voting day (see the Ovile\'s). Its works are drawn year by year by the engine\'s saepta.ts, where their sources are.',
+    why: 'Lepidus\'s building, "with porticos all around it for the meetings of the comitia tributa" (Dio 53.23.2); what he built it of is not said, and the marble facing was Agrippa\'s, in 26 BCE. Drawn on Gatti\'s plan of its successor (Humm 2019, fig. 4, scale bar 150 m, laid on OpenStreetMap to about 3 m): 121.5 by 305 m over the walls, 3.5° west of north, walks about 14 m deep down both long sides and a hall across the north, where "the main entrance … was probably"; "the short S end had no corresponding colonnade" (DAR, Saepta Iulia). A plain wall is drawn there, a guess. It "communicated with the Diribitorium on the S", in a way that "remains unknown" (DAR), and the voters move from north to south (Humm, § 8), so the wall is given a gateway in its middle, where the way from the city meets it, and a small door either side: that there was a way through is argued from the later building, and their number, places and sizes are guesses, as are the columns, the roofs, the earth floor and the lanes and gangways of a voting day (see the Ovile\'s). Its works are drawn year by year by the engine\'s saepta.ts, where their sources are.',
   },
   'villa-publica': {
     model: 'villa',

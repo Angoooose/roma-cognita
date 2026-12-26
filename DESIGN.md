@@ -1690,8 +1690,10 @@ What is known and what is generated are kept apart in the data too:
     says so.
   - **The Saepta rises from its south end** (`saepta.ts`), a state for each year from 43 to
     40 BCE, on footings dug round the old voting lanes. Its long walks go up side by side
-    (`walk.ts`), without the marble that Agrippa added (Dio 53.23.2). No source dates any
-    step, so the years are guesses too, and the record says so.
+    (`walk.ts`), without the marble that Agrippa added (Dio 53.23.2). Its south wall is left
+    open for a gateway and two small doors: the later building opened on that side, in a way
+    not known (Digital Augustan Rome). No source dates any step, so the years are guesses
+    too, and the record says so.
   - **Portunus's temple goes up on an older one** (`portuni.ts`), a state for each year from
     80 to 76 BCE: the old platform cut down, travertine slabs clamped round tufa and rammed
     earth, tufa walls between travertine columns, white stucco last (Adam 1994, pp. 6, 45–49,

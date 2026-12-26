@@ -18955,13 +18955,21 @@
     - part: walls
       guessed: >-
         The outer walls, the plain one across the south and the way in from the north.
-        What they were built of, before Agrippa added marble in 26 BCE.
+        The gateway and two small doors in the south wall: the later building opened on
+        that side, but how is not known. What the walls were built of, before Agrippa
+        added marble in 26 BCE.
       sources:
         - source: digital-augustan-rome
           locator: 'Saepta Iulia'
           url: https://www.digitalaugustanrome.org/records/saepta-iulia/
           quote: >-
             The main entrance of the Saepta was probably along its N façade
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Saepta Iulia'
+          url: https://www.digitalaugustanrome.org/records/saepta-iulia/
+          quote: >-
+            The Saepta communicated with the Diribitorium on the S
           supports: [guessed]
         - source: cassius-dio
           locator: '53.23.2'

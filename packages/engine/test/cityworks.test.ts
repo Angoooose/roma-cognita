@@ -19,6 +19,11 @@ const SAEPTA = {
   sides: [true, true, false, true],
   closed: true,
   gate: { w: 9, fall: 0.35 },
+  ways: [
+    [-14, 2, 3.2],
+    [0, 6, 6],
+    [14, 2, 3.2],
+  ],
   voting: { lanes: 35, w: 88, from: -78, long: 60 },
   size: [121.5, 305],
 } as unknown as Design
@@ -181,4 +186,29 @@ describe('a building with a ruin of its own', () => {
         (y >= w0 && y <= w1 ? ruin : whole).length,
       )
   })
+})
+
+it('leaves the ways through the Saepta’s south wall open, going up and finished', () => {
+  const years = drawn(new Works(-42, -39, -42, -39), [-42, -39], (b) =>
+    buildDesign(b, SAEPTA, 0),
+  )
+  years.set(-30, drawn(null, [-30, -30], (b) => buildDesign(b, SAEPTA, 0)).get(-30)!)
+  for (const y of [-41, -40, -39, -30]) {
+    const tris = years.get(y)!
+    /** Whether the wall stands across the line of sight through it at `x`, `z`. */
+    const shut = (x: number, z: number) => {
+      for (let i = 0; i < tris.length; i += 3) {
+        const t = tris.slice(i, i + 3)
+        if (t.some((p) => p[1] > -152 || p[1] < -154)) continue
+        const side = t.map((p, k) => {
+          const q = t[(k + 1) % 3]
+          return (q[0] - p[0]) * (z - p[2]) - (q[2] - p[2]) * (x - p[0])
+        })
+        if (side.every((s) => s > 1e-6) || side.every((s) => s < -1e-6)) return true
+      }
+      return false
+    }
+    for (const x of [-14, 0.3, 14]) expect(shut(x, 1.7), `${y}: ${x}`).toBe(false)
+    for (const x of [-7.3, 7.3, 30.2]) expect(shut(x, 1.7), `${y}: ${x}`).toBe(true)
+  }
 })
