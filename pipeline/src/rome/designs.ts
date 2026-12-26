@@ -331,9 +331,11 @@ export function designFootprints(places: Map<string, Place>): {
     const [du, dv] = d.atLocal ?? [0, 0]
     const [ox, oy] = [cx - r[0] * du - f[0] * dv, cy - r[1] * du - f[1] * dv]
     const [w, l] = d.size
-    // With the shops behind its porticoes (front, right, back, left).
+    // With the shops behind its porticoes (front, right, back, left), or the covered
+    // way before its front.
     const shops = (d as { shops?: { depth: number; sides: boolean[] } }).shops
     const [mf, mr, mb, ml] = [0, 1, 2, 3].map((i) => (shops?.sides[i] ? shops.depth : 0))
+    const way = (d as { gallery?: { depth?: number } }).gallery?.depth ?? 0
     const box = (u0: number, u1: number, v0: number, v1: number) =>
       [
         [u0, v0],
@@ -345,7 +347,7 @@ export function designFootprints(places: Map<string, Place>): {
         ([u, v]) =>
           [ox + r[0] * u + f[0] * v, oy + r[1] * u + f[1] * v] as [number, number],
       )
-    const ring = box(-w / 2 - ml, w / 2 + mr, -l / 2 - mb, l / 2 + mf)
+    const ring = box(-w / 2 - ml, w / 2 + mr, -l / 2 - mb, l / 2 + mf + way)
     return [
       {
         id,

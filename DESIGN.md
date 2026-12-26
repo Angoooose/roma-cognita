@@ -1475,8 +1475,10 @@ What is known and what is generated are kept apart in the data too:
       with grass in patches: beaten earth and gravel lay at the Largo Argentina
       (Sovrintendenza Capitolina) and is argued for the Circus (Montalbano). Between
       them, and where it gives way to turf, about the Corso Vittorio Emanuele, it is our
-      inference. Two roads cross it as trodden earth, argued from the buildings beside
-      them (Vitti 2010; de Caprariis 1992). Houses stand only where they are attested:
+      inference. Three roads cross it as trodden earth, argued from the buildings beside
+      them (Vitti 2010; de Caprariis 1992; De Stefano 2017). Behind the temples of the
+      Largo Argentina their paving breaks up into bare earth as far as Pompey's portico
+      (`paving.ts`), since no edge of it is known; the two are not joined. Houses stand only where they are attested:
       the Pallacinae (Cicero, Pro Roscio 18), the site of Caesar's theatre until he
       cleared it in 44 (Cassius Dio 43.49.3), and by the Porta Flumentana (Livy 35.21).
       The Pallacinae's begin in 88 BCE, since no source shows the quarter before
@@ -1688,6 +1690,11 @@ What is known and what is generated are kept apart in the data too:
     whole, snapped or fallen, and the wooden roof, its tiles and a clay figure from its gable where
     they came down. No source describes the ruin, so all of its state is a guess, and the record
     says so.
+  - **Pompey's senate house is left a burnt shell** (`pompeiana.ts`), from Caesar's funeral in 44
+    BCE to the end of the map: its concrete walls broken under their stone skin, the roof's timbers
+    and tiles on the floor, its doorway walled up from 42 (Suetonius, _Iul._ 88). Pompey's statue
+    still stands in it, since Augustus moved it from there (_Aug._ 31). How much stood, and the
+    statue's place and look, are guesses, and the record says so.
   - **The Saepta rises from its south end** (`saepta.ts`), a state for each year from 43 to
     40 BCE, on footings dug round the old voting lanes. Its long walks go up side by side
     (`walk.ts`), without the marble that Agrippa added (Dio 53.23.2). Its south wall is left

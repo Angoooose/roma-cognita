@@ -9972,7 +9972,7 @@
 - id: porticus-minucia
   kind: portico
   within: roma
-  location: [12.4779, 41.8953]
+  location: [12.47734, 41.89531]
   names:
     - { text: Porticus Minucia, lang: la, preferred: true }
   from: { earliest: 110 BCE, latest: 101 BCE }
@@ -10009,21 +10009,26 @@
       quote: >-
         By the mid-1st c. A.D., a second Minucian portico had been constructed
       supports: [to]
+    - { source: de-stefano-largo-argentina, locator: 'p. 544' }
   confidence: uncertain
   review: draft
   note: >-
     A portico built by M. Minucius Rufus, who triumphed over the Scordisci. Where it
-    stood is disputed: either round the four temples of the Largo Argentina, or just
-    east of them round the temple under Via delle Botteghe Oscure. The point on the
-    map is set between the two and stands for neither. The great colonnade shown on
-    Rome’s ancient marble plan is from after our period, so it isn’t drawn.
+    stood is disputed: either beside the four temples of the Largo Argentina, or just
+    east of them round the temple under Via delle Botteghe Oscure. The covered way
+    between the two is probably part of it, and is where the name is set. How much
+    further it reached isn’t known. The great colonnade shown on Rome’s ancient marble
+    plan is from after our period, so it isn’t drawn.
   reasoning: >-
     The portico of M. Minucius Rufus, who triumphed over the Scordisci. Where it stood
     is disputed. Coarelli and others put it round the four temples of the Largo
     Argentina, whose tufa paving is of its date; Zevi, Claridge and Digital Augustan
     Rome put it to the east, round the temple under Via delle Botteghe Oscure, where
-    the Marble Plan has the name MINI[CIA]. The point is set between the two, and
-    stands for neither. The great colonnade on the Marble Plan is not drawn: its walls
+    the Marble Plan has the name MINI[CIA]. The point is set on the portico
+    between the two, drawn with the Area Sacra: its first piers are of the end of the 2nd
+    century BCE to the age of Sulla (Guaglianone, VI.8.3), De Stefano takes it for the whole
+    of the Minucia, a single covered way, and Zevi for the west side of the eastern
+    court, though that court had a west wall of its own by Domitian's time. The great colonnade on the Marble Plan is not drawn: its walls
     are dated to the last twenty years of the 1st century CE (Guaglianone), who infers from
     the older paving that, at least where it was seen on that side, no portico of the
     Republic stood.
@@ -10274,6 +10279,33 @@
     undated, at the Via dei Falegnami and near the Arco della Ciambella. Between the two
     finds nothing confirms it, so it is drawn as far as the temples only, as trodden
     earth. That it was still used in 27 is inferred.
+
+- id: road-area-sacra-east
+  kind: road
+  within: roma
+  location: [12.47747, 41.8953]
+  names:
+    - { text: Road east of the Largo Argentina temples, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - { source: de-stefano-largo-argentina, locator: 'pp. 544–545, n. 35' }
+  confidence: uncertain
+  review: draft
+  note: >-
+    A road ran along the eastern edge of the sacred area, a little higher than the
+    ground of the temples, and the portico there was lined up with it. Where it came
+    from and where it led aren’t known, so it fades out at both ends. Its width, its
+    surface of trodden earth and how early it existed are guesses.
+  reasoning: >-
+    De Stefano (p. 544) has the edges of the eastern portico of the Largo Argentina
+    line up with the edge of the road along the eastern side of the sacred area, and
+    (n. 35) puts structures in its north-east corner, of the raising of the ground
+    after 111 BCE, near the edge of that road, to make up the difference in height
+    between the two. So the road was there by then; that it was there in 133, and still
+    in 27, is inferred. No surface of it is described, so it is drawn as trodden earth,
+    and only along the portico.
 
 - id: palus-caprae
   kind: marsh
@@ -17107,7 +17139,9 @@
       known: >-
         The hall was burnt at Caesar’s funeral.
       guessed: >-
-        How much of it fell. Drawn roofless, its doorway walled up from 42 BCE.
+        How much of it fell, and that the wreck was left inside. Drawn roofless, its
+        walls broken and its burnt roof on the floor, its doorway walled up with rough
+        blocks from 42 BCE.
       from: 44 BCE
       sources:
         - source: appian
@@ -17120,6 +17154,26 @@
           quote: >-
             It was voted that the curia in which he was slain be walled up
           supports: [guessed]
+    - part: sculpture
+      known: >-
+        Pompey’s statue stood in the hall, and outlived the fire: Augustus moved it to a
+        marble arch by the theatre.
+      guessed: >-
+        When it was moved. It is drawn in the ruin to the end of the map. Its place in
+        the hall, its size, its dress and its stone.
+      from: 44 BCE
+      sources:
+        - source: plutarch
+          locator: 'Caesar 66.1'
+          quote: >-
+            it contained a statue of Pompey
+          supports: [known]
+        - source: suetonius-aug
+          locator: '31'
+          quote: >-
+            He also moved the statue of Pompeius from the hall in which Gaius Caesar had
+            been slain and placed it on a marble arch
+          supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Curia Pompeia, p. 146' }
     - { source: digital-augustan-rome, locator: 'Curia Pompei (Pompeiana)' }
@@ -17187,7 +17241,8 @@
   note: >-
     The hall at the east end of Pompey’s portico where the senate met on 15 March 44
     BCE and Caesar was killed. The crowd burned it days later, and it was never
-    rebuilt. In 42 it was walled up, and it stood as a burnt shell under Augustus. The
+    rebuilt. In 42 it was walled up, and it stood as a burnt shell under Augustus, who
+    at some time moved Pompey’s statue out of it. The
     foot of its east end can still be seen behind Temple B of the Largo Argentina.
   reasoning: >-
     The hall at the east end of Pompey's portico where the senate met on 15 March
@@ -17835,11 +17890,23 @@
   form:
     - part: court
       known: >-
-        The ground was raised and paved with tufa slabs.
+        The ground was raised and paved with tufa slabs. Later, two basins of concrete
+        lined with waterproof plaster, each with a small round apse on its north side,
+        lay between the round temple and the Curia of Pompey.
       guessed: >-
         Why and when: probably after the fire of 111 BCE, or after a great flood. How
-        far the paving reached, above all to the south.
+        far the paving reached, above all to the south, and the broken edge where it
+        gives way to bare earth behind the temples. The basins’ sizes, their exact
+        places, the water in them and the year they appear.
       sources:
+        - source: marra-curia
+          locator: 'the mixtilinear basins'
+          quote: >-
+            there are 2 basins of different sizes … coarse aggregate and have inner
+            coating of signino … opens with a small semicircular apse
+          supports: [known, guessed]
+        - source: de-stefano-largo-argentina
+          locator: 'p. 545, nn. 36, 74 and 77'
         - source: sovrintendenza-capitolina
           locator: 'Area Sacra di Largo Argentina'
           url: https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/aree_archeologiche/area_sacra_di_largo_argentina
@@ -17862,11 +17929,13 @@
           supports: [guessed]
     - part: columns
       known: >-
-        One colonnade ran just north of the first temple, another ran north to south
-        east of them all.
+        One portico ran just north of the first temple, another ran north to south
+        east of them all. The eastern one stood on piers of squared tufa, with low tufa
+        sills between them and a stone gutter along the temples’ side.
       guessed: >-
-        The eastern one’s length, its arches and a row of columns inside it; its piers
-        with half-columns are partly found. The northern one’s style.
+        The eastern one’s length and height, its arches, how thick its piers were and
+        its second row of piers, on the far side. The width and spacing of the piers are
+        measured on later ones built on top of them. The northern one’s style.
       sources:
         - source: digital-augustan-rome
           locator: '"Area Sacra": Largo Argentina'
@@ -17881,11 +17950,20 @@
             The other portico, built E of the temples and running N–S
           supports: [known]
         - source: guaglianone-minuciae
-          locator: 'VI.8.3, Fase 1: fine II secolo a.C. – età sillana'
+          locator: 'p. 220, n. 335'
           quote: >-
             m. 1,65 di larghezza, con un’ampiezza di apertura tra l’uno e l’altro di m.
             3,50
           supports: [guessed]
+        - source: guaglianone-minuciae
+          locator: 'p. 382'
+          quote: >-
+            la canaletta di scolo, ricavata da una lastra in travertino … è visibile il
+            primo blocco di tufo della fase repubblicana … spunta al di sopra della
+            pavimentazione per circa 15 cm
+          supports: [known]
+        - source: de-stefano-largo-argentina
+          locator: 'pp. 544–545, nn. 62–64'
     - part: capitals
       guessed: >-
         Drawn Tuscan.
@@ -17897,6 +17975,7 @@
         Tiled roofs over both.
   sources:
     - { source: sovrintendenza-capitolina, locator: 'Area Sacra di Largo Argentina' }
+    - { source: de-stefano-largo-argentina, locator: 'pp. 543–545' }
     - { source: caprioli-2010, locator: 'p. 49' }
     - { source: digital-augustan-rome, locator: '"Area Sacra": Largo Argentina' }
     - { source: obsequens, locator: '39' }
@@ -17945,8 +18024,15 @@
     porticoes were built along its north and east sides. Coarelli takes the
     paved and porticoed area for the Porticus Minucia Vetus of M. Minucius Rufus (after
     his triumph of 106 BCE); Digital Augustan Rome, Zevi and Claridge put the Minucia
-    east of it, round the temple of Via delle Botteghe Oscure, the eastern portico's
-    half-columns facing it. The model draws them under neither name.
+    east of it, round the temple of Via delle Botteghe Oscure. The half-columns on the
+    eastern portico's outer face, which look towards that temple, are no evidence for
+    our period: they belong to Domitian's rebuilding, and digging under one of them
+    Marchetti Longhi found only the plain tufa courses of the older portico running on
+    (Guaglianone, p. 241). The gutter on the temples' side shows that its roof sloped
+    that way, so the walk lay east of the piers that are found; De Stefano restores a
+    second row of piers beyond it, nearly 10 m across in all, and twenty-three arches
+    long. He doubts a portico on the north side before Domitian, and puts a row of rooms
+    there; Digital Augustan Rome has one, which is drawn.
 
 - id: aedes-via-delle-botteghe-oscure
   kind: temple

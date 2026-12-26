@@ -58,6 +58,8 @@ import {
   victory,
 } from './statues.ts'
 import { quay } from './harbour.ts'
+import { type Basin, type Frays, frayedPaving, mixtilinearBasin } from './paving.ts'
+import { pompeianaBurnt } from './pompeiana.ts'
 import { semproniiTomb } from './sempronii.ts'
 import { galbasTomb } from './tombs.ts'
 import {
@@ -150,6 +152,7 @@ export function ownRuin(b: Builder, d: Design, base: number) {
 const OWN_RUINS: Record<string, Build<never>> = {
   'curia-hostilia': hostiliaBurnt,
   'aedes-cereris': ceresBurnt,
+  'pompey-curia': pompeianaBurnt,
 }
 
 /** Buildings whose works are drawn year by year from their own evidence, by their design's `ownWorks`. */
@@ -539,9 +542,13 @@ interface Porticus {
   door?: number
   /** Whether its paving lies almost level with the ground, on a side with no portico. */
   flush?: boolean
+  /** Where its paving's back and right edges are not known, how it gives out into the earth. */
+  frays?: Frays
+  /** Basins of water in the ground of its court. */
+  basins?: Basin[]
   /**
-   * Along its front, a covered way of arches on piers, half-columns on their outer
-   * faces: how deep, how far apart the piers stand and how wide each is.
+   * Before its front, a covered way between two rows of plain piers, open on both sides:
+   * how deep, how far apart the piers stand and how wide each is.
    */
   gallery?: { depth: number; bay: number; pier: number }
   /** Its front a colonnade facing out, not in (`outwardFront`). */
@@ -671,57 +678,60 @@ const planted = (
   }
 }
 
-/** The covered way along a court's front (`Porticus.gallery`), from `u0` to `u1`. */
+/** How thick the piers of a covered way are, front to back, metres (`Porticus.gallery`). */
+const GALLERY_PIER = 0.8
+
+/**
+ * The covered way before a court's front (`Porticus.gallery`), from `u0` to `u1`: its
+ * inner row of piers along the court's edge at `v`, its outer row `depth` beyond, a sill
+ * under each, a tiled roof with two slopes over both, and along the court a gutter for
+ * what falls from its eaves.
+ */
 const galleryOf = (
   F: Frame,
   g: NonNullable<Porticus['gallery']>,
   h: number,
-  order: Order,
   at: { u0: number; u1: number; v: number },
-  face: THREE.Color,
+  stone: THREE.Color,
   seed: number,
 ) => {
-  const S = F.sub(0, at.v, Math.PI)
-  const [a, b] = [-at.u1, -at.u0]
-  const top = h + 0.4 + porticoEaves(h)
-  S.box(a, b, 0, g.depth, -F.deep, 0.4, face)
-  S.arcade(
-    a + g.pier / 2,
-    b - g.pier / 2,
-    0,
-    1.1,
-    0.4,
-    [{ h: top - 0.4, order, open: true, pier: g.pier }],
-    g.bay,
-    face,
-    PART.dark,
-    undefined,
-    0,
-    face,
-    false,
-  )
-  // Its inner side, a row of columns towards the court.
-  const D = Frame.diameter(h, order)
-  const n = Math.round((b - a) / 3.4)
-  for (let k = 0; k <= n; k++)
-    S.column(a + D + ((b - a - 2 * D) * k) / n, g.depth - D, D, 0.4, h, order, face)
-  S.entablature(
-    a,
-    b,
-    g.depth - D * 1.6,
-    g.depth - D * 0.4,
-    h + 0.4,
-    porticoEaves(h),
-    face,
-    0.2,
-  )
-  S.roof(a - 0.3, b + 0.3, -0.5, g.depth + 0.3, top, {
+  const { u0, u1, v } = at
+  // The sills stand 15 cm above the court's paving, which is flush at 0.1.
+  const sill = 0.25
+  const top = sill + h + 0.4
+  F.box(u0, u1, v, v + g.depth, -F.deep, sill, stone)
+  // Each row faces outwards: the court's side, then the road's.
+  const rows: [Frame, number, number][] = [
+    [F.sub(0, v), u0, u1],
+    [F.sub(0, v + g.depth, Math.PI), -u1, -u0],
+  ]
+  for (const [S, a, b] of rows)
+    S.arcade(
+      a + g.pier / 2,
+      b - g.pier / 2,
+      0,
+      GALLERY_PIER,
+      sill,
+      [{ h: top - sill, order: null, open: true, pier: g.pier }],
+      g.bay,
+      stone,
+      PART.dark,
+      undefined,
+      0,
+      stone,
+      false,
+    )
+  F.roof(u0 - 0.3, u1 + 0.3, v - 0.75, v + g.depth + 0.75, top, {
     along: 'u',
     tiles: C.roofTemple,
-    gable: face,
+    gable: stone,
+    acroteria: false,
     pitch: 0.24,
     seed,
   })
+  // The gutter: slabs of travertine in the paving, a channel cut along them.
+  F.box(u0, u1, v - 1.05, v - 0.45, 0, 0.13, C.travertine)
+  F.box(u0, u1, v - 0.84, v - 0.66, 0.1, 0.135, PART.dark)
 }
 
 /**
@@ -977,7 +987,7 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
     order: d.order,
     face,
     shade,
-    court,
+    court: d.frays ? null : court,
     sides: o
       ? [false, d.sides?.[1] ?? true, d.sides?.[2] ?? true, d.sides?.[3] ?? true]
       : d.sides,
@@ -1002,6 +1012,14 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
                   : stage(P.roof, [z0, z1])
       : undefined,
   })
+  if (d.frays) {
+    stage(P.facing)
+    frayedPaving(F, w, l, d.frays, d.flush ? 0.1 : 0.25, court)
+  }
+  for (const b of d.basins ?? []) {
+    stage(P.facing)
+    mixtilinearBasin(F, b)
+  }
   if (d.shops) {
     const s = d.shops.depth
     const H = d.shops.h ?? porticoWall(d.h, d.depth)
@@ -1083,16 +1101,7 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
   for (const s of d.statues ?? []) standing(F, s, 0.25, face)
   if (d.gallery) {
     stage(P.upper)
-    galleryOf(
-      F,
-      d.gallery,
-      d.h,
-      d.order,
-      // Clear of a portico along its left side.
-      { u0: -w / 2 + (d.sides?.[3] ? d.depth + 0.6 : 0), u1: w / 2, v: l / 2 },
-      face,
-      0.62,
-    )
+    galleryOf(F, d.gallery, d.h, { u0: -w / 2, u1: w / 2, v: l / 2 }, C.tufa, 0.62)
   }
   if (d.beds) {
     stage(P.facing)

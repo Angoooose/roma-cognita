@@ -267,7 +267,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'area-sacra-largo-argentina': {
     model: 'porticus',
-    // From the Curia's back wall to the eastern piers, and from the north portico to
+    // From the Curia's back wall to the eastern portico's inner piers, and from the north portico to
     // Temple D's far side; its true south edge is not known.
     at: [12.47696, 41.895285],
     size: [113, 54],
@@ -279,8 +279,22 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     flush: true,
     // Front (east), right (south), back (west), left (north).
     sides: [false, false, false, true],
-    gallery: { depth: 5.5, bay: 5.15, pier: 1.65 },
-    why: 'The ground before the temples raised about 1.40 m and paved in Anio tufa "subito dopo l\'incendio del 111 a.C." (Caprioli 2010, p. 49; Sovrintendenza, Area Sacra di Largo Argentina), and "soon after" two porticoes, one "E–W just N of Temple A", the other "built E of the temples and running N–S" (DAR, "Area Sacra": Largo Argentina). Of the eastern one the Republican piers survive, of squared tufa with half-columns on their outer, eastern faces, 1.65 m wide and 3.50 m apart (Marchetti Longhi, in Guaglianone), about 36 m east of Temple B on the Sovrintendenza\'s survey plan, where they run at least from Temple C to Temple A; drawn the length of the court, with arches between the piers and a row of columns inside, which are guesses. The north portico\'s Republican form is not known, only its place, by the Domitianic one\'s columns 10.7 m north of Temple A\'s axis (Zink and Pflug 2019, fig. 4). The paving runs south over Temple D, whose enlargement "is dated by remains of the tufa pavement" (DAR, Temple D); its true south edge is not known.',
+    gallery: { depth: 9.8, bay: 5.15, pier: 1.65 },
+    // Whole before the temples, and broken up between and behind them.
+    frays: { back: 17, right: 5 },
+    // Back to the wall of Pompey's portico, and out to the street on the east.
+    worn: [-62, 66, -56, 40],
+    // Put in between 101 and 55 BCE; which year is a guess.
+    phases: [
+      {
+        from: -77,
+        basins: [
+          { at: [1.5, -21.8], size: [5.2, 2.4], turn: -40 },
+          { at: [-20, -22.2], size: [3.4, 1.8], turn: -40 },
+        ],
+      },
+    ],
+    why: 'The ground before the temples raised about 1.40 m and paved in Anio tufa "subito dopo l\'incendio del 111 a.C." (Caprioli 2010, p. 49; Sovrintendenza, Area Sacra di Largo Argentina), and "soon after" two porticoes, one "E–W just N of Temple A", the other "built E of the temples and running N–S" (DAR, "Area Sacra": Largo Argentina). Of the eastern one the footings of the Republican piers survive, of squared tufa, under those of Domitian\'s rebuilding, with tufa sills about 15 cm above the paving between them and a travertine gutter along the temples\' side (Guaglianone VI.8). The later piers are 1.65 m wide and 3.50 m apart (Marchetti Longhi, in Guaglianone), about 36 m east of Temple B on the Sovrintendenza\'s survey plan. The half-columns on their eastern faces are the rebuilding\'s: digging under one, Marchetti Longhi found only the plain tufa courses running on. The gutter shows the roof sloped to the temples, so the walk lay east of these piers; De Stefano (Atlas of Ancient Rome, pp. 544–545, n. 64) restores a second row of piers beyond, nearly 10 m across in all, under a roof with two slopes, twenty-three arches long. Drawn so, the length of the court, which gives twenty-two. The second row, the arches, the height and the roof are guesses, and so is how thick the piers are: the blocks of their lowest courses are 0.6 to 0.82 m. The north portico\'s Republican form is not known, only its place, by the Domitianic one\'s columns 10.7 m north of Temple A\'s axis (Zink and Pflug 2019, fig. 4). The paving runs south over Temple D, whose enlargement "is dated by remains of the tufa pavement" (DAR, Temple D); its true south edge is not known. The slabs are recorded before Temple C and in the north-east corner (De Stefano, n. 36), so the paving is drawn whole before the temples and breaking up into trodden earth between and behind them: where it stopped is a guess, and so is the bare earth back to Pompey\'s portico. The two basins between Temple B and the Curia of Pompey are of concrete lined in waterproof plaster, their walls about 60 cm thick, lying north-west to south-east, each a rectangle with a small round apse on its long north side (Marra et al., "2 basins of different sizes"). De Stefano puts them between 101 and 55 BCE. Their sizes, their exact places, how far they stood out of the ground and the year they appear are guesses.',
   },
 
   'aedes-via-delle-botteghe-oscure': {

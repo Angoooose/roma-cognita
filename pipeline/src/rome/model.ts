@@ -4632,13 +4632,14 @@ export function firstBeyond(d: Design): { box: Pt[]; to: number } | undefined {
 /**
  * A design's footprint: its box, `size` across and along round `centre`, with the
  * shops behind its porticoes on the sides it has them (front, right, back, left), and
- * the open ground before its front (`approach`).
+ * the open ground (`approach`) or the covered way (`gallery`) before its front.
  */
 function footprint(d: Design, centre: Pt, size: Pt, axis: Pt) {
   const right: Pt = [axis[1], -axis[0]]
   const shops = (d as { shops?: Shops }).shops
   const margin = [0, 1, 2, 3].map((i) => (shops?.sides[i] ? shops.depth : 0))
   margin[0] += d.approach ?? 0
+  margin[0] += (d as { gallery?: { depth?: number } }).gallery?.depth ?? 0
   const [du, dv] = [(margin[1] - margin[3]) / 2, (margin[0] - margin[2]) / 2]
   const [w, l] = [size[0] + margin[1] + margin[3], size[1] + margin[0] + margin[2]]
   const mid: Pt = [

@@ -17,7 +17,7 @@
  * data/geometry/rome-roads.geojson, fetched by sitar.ts); the modern roads that keep to
  * the ancient lines are OpenStreetMap's, read for where they run, not copied.
  *
- * After them, two roads of the southern Campus Martius, drawn as trodden earth: their
+ * After them, three roads of the southern Campus Martius, drawn as trodden earth: their
  * courses are argued from the buildings beside them, and no surface of the period is known.
  *
  * Left out, and why: the Via Ardeatina, not attested in the window and its start
@@ -453,6 +453,34 @@ export const ROADS: Road[] = [
         {
           at: [12.47648, 41.8947],
           what: 'the south end of the strip between the Largo Argentina temples and the ground of Pompey\'s portico, whose front gives "il terminus ante quem del 55" (de Caprariis)',
+        },
+      ],
+    ],
+  },
+  {
+    id: 'road-area-sacra-east',
+    known: false,
+    earth: true,
+    lines: [
+      [
+        {
+          at: [12.47738, 41.89604],
+          next: 'straight',
+          what: 'short of the stream, a guess: where the road led to the north is not known, so it is lost in the grass',
+        },
+        {
+          at: [12.47741, 41.89582],
+          next: 'straight',
+          what: 'the north end of the eastern portico, whose edges "lined up with the edge of the road that ran along the eastern edge of the sacred area" (De Stefano, p. 544)',
+        },
+        {
+          at: [12.47753, 41.89481],
+          next: 'straight',
+          what: 'the south end of the portico as it is drawn',
+        },
+        {
+          at: [12.47757, 41.8944],
+          what: 'a guess: where the road led to the south is not known either',
         },
       ],
     ],

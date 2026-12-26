@@ -75,7 +75,7 @@ const SOIL = new THREE.Color('#7D6546')
  * A wall of concrete faced in reticulate, over `rect`, its height at each stretch of about
  * 4 m along it `top(t)`, 0 to 1 from its first end; open where that is not over `z0`.
  */
-function walled(
+export function walled(
   F: Frame,
   [u0, u1, v0, v1]: Rect,
   z0: number,

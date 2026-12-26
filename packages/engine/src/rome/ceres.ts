@@ -356,7 +356,13 @@ function fallen(F: Frame, L: Lines) {
 }
 
 /** Broken roof tiles strewn over `at`, each a slab tipped a little. */
-function shards(F: Frame, [u0, u1, v0, v1]: Rect, z: number, n: number, seed: number) {
+export function shards(
+  F: Frame,
+  [u0, u1, v0, v1]: Rect,
+  z: number,
+  n: number,
+  seed: number,
+) {
   for (let k = 0; k < n; k++) {
     const S = F.sub(
       u0 + lag(seed + k * 3) * (u1 - u0),

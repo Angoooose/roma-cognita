@@ -37,6 +37,16 @@ const HOSTILIA = {
   size: [18, 27],
 } as unknown as Design
 
+const POMPEIANA = {
+  ...PLACED,
+  model: 'curia',
+  ownWorks: 'pompey-curia',
+  h: 14,
+  podium: 1.2,
+  ashlar: true,
+  size: [24, 27],
+} as unknown as Design
+
 const CERES = {
   ...PLACED,
   model: 'temple',
@@ -168,10 +178,36 @@ describe('the burnt temple of Ceres', () => {
   })
 })
 
+describe('Pompey’s burnt senate house', () => {
+  const ruin = (d: Design) =>
+    drawn(null, [-43, -43], (b) => expect(ownRuin(b, d, 0)).toBe(true)).get(-43)!
+  const at = ruin(POMPEIANA)
+
+  it('stands to its cornice at one corner, and is open to the sky', () => {
+    expect(at.every((p) => p.slice(0, 3).every(Number.isFinite))).toBe(true)
+    expect(Math.max(...at.map((p) => p[2]))).toBeCloseTo(15.2, 1)
+    const inside = at.filter(([x, y]) => Math.abs(x) < 8 && Math.abs(y) < 9)
+    expect(Math.max(...inside.map((p) => p[2]))).toBeLessThan(10)
+  })
+
+  it('keeps to its own ground, clear of the temples beside it', () => {
+    for (const [x, y] of at) {
+      expect(Math.abs(x)).toBeLessThan(15)
+      expect(Math.abs(y)).toBeLessThan(14.2)
+    }
+  })
+
+  it('has its doorway filled once it is walled up', () => {
+    const shut = ruin({ ...POMPEIANA, sealed: true } as Design)
+    expect(shut.length).toBeGreaterThan(at.length)
+  })
+})
+
 describe('a building with a ruin of its own', () => {
   it.each([
     { name: 'Ceres’s temple', design: CERES, from: -132, fire: [-30, -26], to: -26 },
     { name: 'the senate house', design: HOSTILIA, from: -79, fire: [-51, -51], to: -51 },
+    { name: 'Pompey’s', design: POMPEIANA, from: -54, fire: [-43, -26], to: -26 },
     { name: 'one mended after it', design: CERES, from: -60, fire: [-50, -49], to: -40 },
   ])('$name stands whole but for its burnt years', ({ design, from, fire, to }) => {
     const [w0, w1] = fire

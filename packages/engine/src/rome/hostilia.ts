@@ -63,7 +63,7 @@ const T = 1.4
 const TUFA = SITE.tufa
 /** Its stone where the fire has been at it, less and more, and its plaster smoked. */
 const SCORCHED = new THREE.Color('#8E7F66')
-const SOOT = new THREE.Color('#5B5146')
+export const SOOT = new THREE.Color('#5B5146')
 export const SMOKED = new THREE.Color('#A99D8A')
 /** Reused for each piece's own stain. */
 const shade = new THREE.Color()
