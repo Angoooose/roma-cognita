@@ -183,6 +183,22 @@ export const ROUTES: Route[] = [
     ],
   },
   {
+    id: 'clivus-victoriae',
+    lines: [
+      [
+        {
+          at: [12.484969, 41.889037],
+          next: 'straight',
+          what: 'the stairs of Cacus: it "descended the hill at the Scalae Caci, before turning at a right angle to run below the platform of the Temple of Magna Mater" (Digital Augustan Rome, Clivus Victoriae)',
+        },
+        {
+          at: [12.484529, 41.889332],
+          what: 'the north-west end of the terrace, where the vaults over it open again (capitol.ts, area-magnae-matris): "after the street reached the edge of the hill, its course is open to debate" (Digital Augustan Rome, Clivus Victoriae)',
+        },
+      ],
+    ],
+  },
+  {
     id: 'street-from-porta-capena',
     lines: [
       [

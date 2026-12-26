@@ -7794,23 +7794,31 @@
 - id: clivus-victoriae
   kind: street
   within: roma
-  location: [12.48628, 41.89091]
+  location: [12.48474, 41.8892]
   names:
     - { text: Clivus Victoriae, lang: la, preferred: true }
-  from: before 78 BCE
+  from: before 109 BCE
   to: after 27 BCE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'cliva#Victoriae, pp. 122–126' }
-    - source: osm-rome
-      locator: >-
-        way/132682585, way/998809867, way/998809868, way/998809876, way/998809877,
-        way/998809955, way/1001084344, way/1001084345, way/1005260377
     - source: platner-ashby
       locator: 'cliva, Victoriae, p. 126'
       url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/cliva.html'
       quote: >-
         the ascent to the Palatine from the Velabrum on the west side
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Clivus Victoriae'
+      url: https://www.digitalaugustanrome.org/records/clivus-victoriae/
+      quote: >-
+        the Clivus Victoriae was identified with the prominent street which descended the hill at the Scalae Caci, before turning at a right angle to run below the platform of the Temple of *Magna Mater as a covered street
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Clivus Victoriae'
+      url: https://www.digitalaugustanrome.org/records/clivus-victoriae/
+      quote: >-
+        After the street reached the edge of the hill, its course is open to debate
       supports: [location]
     - source: digital-augustan-rome
       locator: 'Clivus Victoriae'
@@ -7834,12 +7842,6 @@
         a street, here identified as the *Clivus Victoriae, that had previously limited
         the platform on the SW
       supports: [from]
-    - source: appian
-      locator: 'BC 1.105'
-      quote: >-
-        Quintus Catulus and Aemilius Lepidus were chosen consuls … After sealing it he was
-        taken with a fever towards evening and died the same night
-      supports: [from]
     - source: platner-ashby
       locator: 'cliva, Victoriae, p. 126'
       url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/cliva.html'
@@ -7852,33 +7854,18 @@
       quote: >-
         dedicated by him on 1st August … when consul in 294 B.C.
       supports: [from]
-    - source: platner-ashby
-      locator: 'cliva, Victoriae, p. 126'
-      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/cliva.html'
+    - source: digital-augustan-rome
+      locator: 'Scalae Caci'
+      url: https://www.digitalaugustanrome.org/records/scalae-caci/
       quote: >-
-        Ancient pavement exists all along this path, and there is no reason for doubting that
-        this is the line of the clivus as it existed after the erection of this part of the
-        palace
+        In the early-Imperial period, a travertine gate was erected at the upper end of the staircase … The steps intersect the *Clivus Victoriae as it emerged from below the platform of the Temple of Magna Mater
       supports: [to]
   confidence: uncertain
   review: draft
   note: >-
-    The way up the west side of the Palatine from the Velabrum, named after the temple
-    of Victory. The map follows paving round the hill's north-west corner that was long
-    taken for it, but that paving is of the emperors' time, so it's drawn lighter. Newer
-    studies put the street further south, below the terrace of the Great Mother's
-    temple. It may have been repaved in Sulla’s time, and nothing dates it earlier, so
-    it’s drawn from before 78 BCE, the year he died.
+    A street up the south-west side of the Palatine, named after the temple of Victory. It came down by the stairs of Cacus, then turned to run below the terrace of the Great Mother's temple. After the fire of 111 BCE vaults were built over it, with shops opening on it. Past the edge of the hill nobody knows which way it went, so only this stretch is drawn, and lighter. An older view put it round the hill's north-west corner, but the paving there is of the emperors' time.
   reasoning: >-
-    The ascent to the Palatine from the Velabrum on its west side, named from the temple
-    of Victory. "Ancient pavement exists all along this path" (Platner & Ashby). The
-    earliest the texts may date it is a repaving "alluded to in an inscription of the
-    Sullan period" (Platner & Ashby; Digital Augustan Rome: "may also appear"), so it is
-    drawn from before 78, the year Sulla died, and uncertain; no text dates it earlier.
-    The line drawn is Platner & Ashby's, along paving "of Imperial date" (Digital
-    Augustan Rome). Coarelli, Wiseman and Pensabene take the name for the street that
-    came down by the Scalae Caci and turned to run below the terrace of the Magna Mater;
-    past the edge of the hill its course "is open to debate", so it is not drawn there.
+    The ascent named from the temple of Victory. Coarelli, Wiseman and Pensabene take the name for the street that came down by the Scalae Caci and "turn[ed] at a right angle to run below the platform of the Temple of Magna Mater" (Digital Augustan Rome); past the edge of the hill its course "is open to debate", so it is drawn only from the stairs to the terrace's north-west end. Platner & Ashby's line, from the Velabrum round the north-west corner, follows paving "of Imperial date" (Digital Augustan Rome) and is not drawn. The street bounded the platform on that side before vaults carried the platform over it, some time after the fire of 111 BCE; the map builds those in 109, a guess, so the street is there before that. The repaving that "may be alluded to in an inscription of the Sullan period" (Platner & Ashby) is later. The gate set at the top of the stairs in the early empire shows the way still in use.
 
 - id: alta-semita
   kind: street

@@ -1733,8 +1733,9 @@ illustrative. The lanes are trodden earth. The streets are:
   Cuprius and the Clivus Argentarius;
 - streets drawn from the evidence (`routes.ts`) where no one modern street
   carries them: the Vicus Tuscus, the Vicus Iugarius and the Argiletum beyond
-  their surveyed stretches, the Vicus Longus, the Clivus Publicius, and the
-  street up the valley from the Porta Capena. Each is a line through the pieces
+  their surveyed stretches, the Vicus Longus, the Clivus Publicius, the Clivus
+  Victoriae below the Great Mother's terrace, and the street up the valley from the
+  Porta Capena. Each is a line through the pieces
   of its paving that excavations found (SITAR, cited by number; `sitar.ts`), the
   points the sources fix (gates, street corners, the temples they passed), and
   between them the cheapest path over the ground, off the monuments and the
