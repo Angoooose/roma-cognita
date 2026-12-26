@@ -921,6 +921,8 @@ What is known and what is generated are kept apart in the data too:
       guessed. Earth tracks join both docks to the streets, and the known street before
       the Porticus Aemilia is laid. The ground behind is trodden bare, and no house, tree
       or reed stands on it.
+      The earth behind them slopes from the paving to the open ground, and that edge is let
+      down with the terrain, which is drawn lower the farther off it is seen from.
       The quays, boats, cranes and goods are built in `harbour.ts`. No Tiber barge of the
       Republic survives, so the barges are the size of a wreck of about 400 CE and dressed
       as a carved relief shows one; the boats and all that lies on the quays count as

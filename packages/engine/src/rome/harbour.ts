@@ -1162,7 +1162,12 @@ const outlet = (F: Frame, o: Outlet, v: number, top: number, water: number) => {
  * Earth as the ground beside it is painted (shading.ts), in this light: trodden bare round
  * the docks, and packed hard and pale along the ways.
  */
-const EARTH = { trodden: new THREE.Color('#AC9876'), packed: new THREE.Color('#CDBE9C') }
+const EARTH = {
+  trodden: new THREE.Color('#AC9876'),
+  packed: new THREE.Color('#CDBE9C'),
+  /** A way worn on the terrain (shading.ts `TRACK`), as it comes out in the ground's own light. */
+  way: new THREE.Color('#B5AB92'),
+}
 
 // --- round the docks -----------------------------------------------------------------
 
@@ -1318,8 +1323,11 @@ export interface WharfLine {
   /** Whether each of its ends stands free. */
   free: [boolean, boolean]
 }
-/** How far the wharf's own top runs back over the bank, and where its paving gives out, metres. */
-const WHARF = { back: 13, paved: [3.2, 7.5], slab: 2 } as const
+/**
+ * How far the wharf's own top runs back over the bank, where it lies `under` its edge on the
+ * bank's own ground (pipeline wharf.ts `LEVELLED`), and where its paving gives out, metres.
+ */
+const WHARF = { back: 14, under: 0.33, paved: [3.2, 7.5], slab: 2 } as const
 
 /**
  * A plain quay of tufa following the bank: its wall and coping, a paved edge worn away
@@ -1361,7 +1369,28 @@ export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number)
     const [x, y] = S.p(0, v)
     return [x - G.cx, y - G.cy, S.base - waterLevel + z]
   }
-  /** Where the earth behind the wall starts to sink under the bank's: nowhere in a straight line. */
+  /**
+   * Earth from what stands on the wall (`a`, `e`) back to the open ground (`c`, `d`), which
+   * is drawn lower the farther off it is seen from: that edge goes down with it, so that the
+   * two meet at every scale. Lit as the level ground it is, however far down it is let.
+   */
+  const eased = (
+    [a, e, c, d]: number[][],
+    [near, far]: THREE.Color[],
+    looks = [0, ON_EARTH],
+  ) => {
+    const p = ([x, y, z]: number[]) => [G.cx + x, G.cy + y, z]
+    const up = [0, 0, 1]
+    const [n, f] = looks
+    b.tri(p(a), p(e), p(c), waterLevel, [near, near, far], [up, up, up], [n, n, f])
+    b.tri(p(a), p(c), p(d), waterLevel, [near, far, far], [up, up, up], [n, f, f])
+  }
+  /** The earth at the back: as pale as the way worn behind it, where one is: not by a quay that stands free. */
+  const worn = (s: number) =>
+    free[0] || free[1]
+      ? EARTH.trodden
+      : EARTH.trodden.clone().lerp(EARTH.way, Math.min(1, Math.max(0, s / 12 - 1)))
+  /** Where the earth behind the wall starts to sink to the bank's: nowhere in a straight line. */
   const ebb = (s: number) => {
     const from = 9 + 1.6 * Math.sin(s / 9 + 2 * Math.sin(s / 31)) + 0.8 * Math.sin(s / 3.7)
     const end = Math.min(free[0] ? s : Infinity, free[1] ? total - s : Infinity)
@@ -1382,21 +1411,15 @@ export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number)
     q(0.14, 0, 0.14, -0.4, C.peperino)
     q(0.14, -0.4, 0, -0.4, C.peperino)
     q(-0.75, 0, 0.14, 0, C.peperino)
-    // Earth behind it, sinking under the bank's own.
-    G.quad(
-      w(a, -WHARF.back - 1.5, EARTH_FOOT),
-      w(c, -WHARF.back - 1.5, EARTH_FOOT),
-      w(c, -WHARF.back, -1.1),
-      w(a, -WHARF.back, -1.1),
-      EARTH.trodden,
-    )
+    // Earth behind it, sinking to the bank's own and in under it.
     const [ea, ec] = [ebb(a), ebb(c)]
-    G.quad(
-      w(a, -WHARF.back, -1.1),
-      w(c, -WHARF.back, -1.1),
-      w(c, ec, -0.12),
-      w(a, ea, -0.12),
-      EARTH.trodden,
+    const back = [w(a, -WHARF.back, -WHARF.under), w(c, -WHARF.back, -WHARF.under)]
+    const far = worn((a + c) / 2)
+    eased([w(c, ec, -0.12), w(a, ea, -0.12), ...back], [EARTH.trodden, far])
+    eased(
+      [back[1], back[0], w(a, -WHARF.back - 3, -0.9), w(c, -WHARF.back - 3, -0.9)],
+      [far, far],
+      [ON_EARTH, ON_EARTH],
     )
     G.quad(
       w(a, ea, -0.12),
@@ -1407,8 +1430,8 @@ export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number)
     )
   }
   // The paving, in rows along the edge, each of slabs of its own lengths, sinking into the
-  // earth where it is worn: whole at the edge, broken at its back, and gone past `worn`.
-  const worn = (x: number) => {
+  // earth where it is worn: whole at the edge, broken at its back, and gone past `paved`.
+  const paved = (x: number) => {
     const [near, far] = WHARF.paved
     const wave = 0.5 + 0.5 * Math.sin(x / 23 + 1.3 * Math.sin(x / 61))
     return near + (far - near) * wave
@@ -1419,7 +1442,7 @@ export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number)
     for (let x = 0, k = 0; x < total; k++) {
       const seed = r * 977 + k * 7
       const to = Math.min(total, x + 1.1 + lag(seed) * 1.5)
-      const left = worn(x) - r * deep
+      const left = paved(x) - r * deep
       if (left > 0 && (r < 2 || lag(seed + 1) < 0.35 + left * 0.45)) {
         const col = pick([C.stone, C.stone, C.tufa], seed + 2)
           .clone()
@@ -1442,14 +1465,13 @@ export const wharf = (b: Builder, { line, free }: WharfLine, waterLevel: number)
     [0, 1],
     [total, -1],
   ]) {
-    // Under the top as it sinks towards the bank.
-    const top = [w(s, 0.14, 0), w(s, ebb(s), -0.12), w(s, -WHARF.back, -1.1)]
-    for (let k = 0; k < 2; k++) {
-      const [p, q] = [top[k], top[k + 1]]
-      const c = [p, [p[0], p[1], -3], [q[0], q[1], -3], q]
-      if (turn > 0) G.quad(c[0], c[1], c[2], c[3], PART.tufaGrey)
-      else G.quad(c[3], c[2], c[1], c[0], PART.tufaGrey)
-    }
+    const [p, q] = [w(s, 0.14, 0), w(s, ebb(s), -0.12)]
+    const c = [p, [p[0], p[1], -3], [q[0], q[1], -3], q]
+    if (turn > 0) G.quad(c[0], c[1], c[2], c[3], PART.tufaGrey)
+    else G.quad(c[3], c[2], c[1], c[0], PART.tufaGrey)
+    // Under the top as it sinks to the bank.
+    const r = w(s, -WHARF.back, -WHARF.under)
+    eased([q, [q[0], q[1], -3], [r[0], r[1], -3], r], [PART.tufaGrey, PART.tufaGrey])
   }
   b.spansGround = false
   for (const [k, s] of [0, total].entries())

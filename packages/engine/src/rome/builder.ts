@@ -400,7 +400,8 @@ export class Builder {
    * One triangle; points are [x, y, z above base], and the normal is its own. `base`
    * is the ground under all three, or under each (a long wall on sloping ground). A
    * rounded surface gives each point its own normal in `normals` (statues.ts), turned
-   * the way the triangle winds.
+   * the way the triangle winds. `looks` gives each point its own `look`: earth laid from
+   * something built (0) out to the open ground (`ON_EARTH`), whose edge goes down with it.
    */
   tri(
     a: number[],
@@ -409,6 +410,7 @@ export class Builder {
     base: number | number[],
     col: THREE.Color | THREE.Color[],
     normals?: number[][],
+    looks?: number[],
   ) {
     const [az, bz, hz] = [this.drawn(a[2]), this.drawn(b[2]), this.drawn(c[2])]
     const ux = b[0] - a[0]
@@ -458,7 +460,7 @@ export class Builder {
       C3[col3 + k * 3 + 1] = c3.g
       C3[col3 + k * 3 + 2] = c3.b
       const S = this.skin.a
-      S[skin + k * 4] = look
+      S[skin + k * 4] = looks ? looks[k] : look
       S[skin + k * 4 + 1] = p[3] ?? 0
       S[skin + k * 4 + 2] = p[4] ?? 0
       S[skin + k * 4 + 3] = p[5] ?? 0

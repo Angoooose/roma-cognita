@@ -86,10 +86,10 @@ it('builds a wharf along a bend, its wall down past the water and nothing broken
     expect(Array.from(a.array).every(Number.isFinite)).toBe(true)
   expect(index.length / 3).toBeLessThan(90000)
   const y = (k: number) => attributes.position.array[k * 3 + 1]
-  // Boats lie on the left, over the river; the earth runs back on the right, its foot 14.5 m off.
+  // Boats lie on the left, over the river; the earth runs back on the right, its foot 17 m off.
   const n = attributes.position.array.length / 3
   let [least, most] = [0, 0]
   for (let k = 0; k < n; k++) [least, most] = [Math.min(least, y(k)), Math.max(most, y(k))]
   expect(most).toBeLessThan(20 + 9)
-  expect(least).toBeGreaterThan(-20 - 15)
+  expect(least).toBeGreaterThan(-20 - 17.5)
 })
