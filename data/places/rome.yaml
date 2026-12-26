@@ -16492,6 +16492,13 @@
         agreed to have spanned the street leading to the *Pons Aemilius
       supports: [location, from]
     - source: digital-augustan-rome
+      locator: 'Porta Flumentana'
+      url: https://www.digitalaugustanrome.org/records/porta-flumentana/
+      quote: >-
+        Mentioned for events of the year 384 B.C. and the Tiber floods of 193 and 192
+        B.C., when the quarters around the Porta Flumentana were hit especially hard
+      supports: [from]
+    - source: digital-augustan-rome
       locator: 'Pons Aemilius'
       url: 'https://www.digitalaugustanrome.org/records/pons-aemilius/'
       quote: >-
