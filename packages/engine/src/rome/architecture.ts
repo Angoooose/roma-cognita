@@ -575,6 +575,70 @@ export class Frame {
   }
 
   /**
+   * The entablature over a ring of columns, from radius r0 out to the architrave's face
+   * at r1: its courses are those of a straight one of the Ionic or Corinthian, three
+   * bands, a row of dentils and the cornice, which stands out `over` beyond them; plain
+   * for the Tuscan.
+   */
+  roundEntablature(
+    r0: number,
+    r1: number,
+    z: number,
+    h: number,
+    over: number,
+    sides: number,
+    order: Order,
+    col: THREE.Color,
+  ) {
+    const point = (k: number, r: number) => {
+      const a = (k / sides) * Math.PI * 2
+      return [Math.cos(a) * r, Math.sin(a) * r]
+    }
+    const face = (r: number, from: number, to: number, kind: number | null) => {
+      const look = this.b.look
+      if (kind !== null) this.b.look = SKIN.carved * 10 + kind
+      const [side, H] = [2 * r * Math.sin(Math.PI / sides), to - from]
+      for (let k = 0; k < sides; k++) {
+        const [p, q] = [point(k, r), point(k + 1, r)]
+        const [a, b] = [k * side, (k + 1) * side]
+        if (kind === null)
+          this.quad([...p, from], [...q, from], [...q, to], [...p, to], col)
+        else
+          this.skinQuad(
+            [...p, from, a, 0, H],
+            [...q, from, b, 0, H],
+            [...q, to, b, H, H],
+            [...p, to, a, H, H],
+            col,
+          )
+      }
+      this.b.look = look
+    }
+    /** What is seen from below between two radii. */
+    const under = (a: number, b: number, at: number) => {
+      for (let k = 0; k < sides; k++)
+        this.quad(
+          [...point(k + 1, a), at],
+          [...point(k + 1, b), at],
+          [...point(k, b), at],
+          [...point(k, a), at],
+          col,
+        )
+    }
+    const carved = order === 'ionic' || order === 'corinthian'
+    const [a, f] = [z + h * 0.4, z + h * 0.73]
+    const bed = f + h * 0.09
+    under(r0, r1, z)
+    face(r1, z, a, carved ? CARVED.bands : null)
+    face(r1 - 0.04, a, f, carved ? CARVED.dentils : null)
+    under(r1 - 0.04, r1 + over * 0.4, f)
+    face(r1 + over * 0.4, f, bed, null)
+    under(r1 + over * 0.4, r1 + over, bed)
+    face(r1 + over, bed, z + h, null)
+    this.ring(0, 0, r0, r1 + over, z + h - 0.01, z + h, sides, col)
+  }
+
+  /**
    * The four upright faces of an entablature's course, carved as `kind` (`CARVED`): along
    * in metres, or in triglyphs from the first column's where `by` spaces them.
    */
@@ -2393,7 +2457,8 @@ export function tholos(
       }
       stage(S.walls, up(behind, P + H))
     }
-    F.column(u, v, D, P, H, t.order, face)
+    // Its base and capital turned to face out from the middle.
+    F.sub(u, v, Math.PI / 2 - a).column(0, 0, D, P, H, t.order, face)
   }
   F.b.fluted = false
   // The cella's round wall, a course at a time, a bed on each.
@@ -2407,7 +2472,17 @@ export function tholos(
   F.door(0, rCella, Math.min(2.4, rCella * 0.7), P, H * DOOR_H, face)
   const E = Math.max(0.8, H * ENTABLATURE * 0.9)
   stage(S.upper, up(P + H, P + H + E))
-  F.ring(0, 0, rCella - 0.2, rc + D * 0.65, P + H, P + H + E, 24, face)
+  // The architrave's face over the shafts' edge, the cornice out under the eaves.
+  F.roundEntablature(
+    rCella - 0.2,
+    rc + D * 0.45,
+    P + H,
+    E,
+    D * 0.45,
+    Math.max(32, t.columns * 2),
+    t.order,
+    face,
+  )
   const tiles = t.covering === 'gilt' ? PART.gilt : C.roofTemple
   const eaves = P + H + E
   const apex = eaves + (rc + D) * 0.42

@@ -1249,9 +1249,10 @@ const theatre: Build<Design & Theatre & Building> = (F, d, w, l, face, shade) =>
   const top = d.h
   for (let k = 0; k <= 40; k++) {
     const a = a0 + ((a1 - a0) * k) / 40
-    S.column(
-      Math.cos(a) * (R - gallery - 1),
-      Math.sin(a) * (R - gallery - 1),
+    const r = R - gallery - 1
+    S.sub(Math.cos(a) * r, Math.sin(a) * r, Math.PI / 2 - a).column(
+      0,
+      0,
       0.7,
       d.h - 3.5,
       5,

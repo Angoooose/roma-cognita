@@ -60,7 +60,7 @@ describe('a temple', () => {
   })
 })
 
-it('stands a round temple’s ring of columns on its top step', () => {
+it('stands a round temple’s columns on its top step, each facing out', () => {
   const columns = vi.spyOn(Frame.prototype, 'column')
   const drums = vi.spyOn(Frame.prototype, 'drum')
   const t: Tholos = {
@@ -74,6 +74,11 @@ it('stands a round temple’s ring of columns on its top step', () => {
   }
   tholos(new Frame(new Builder(0, 0), 0, 0, 0, 0), t, 9.25, WHITE, WHITE)
   const top = drums.mock.calls.find((c) => Math.abs(c[5] - 2) < 0.01)!
-  for (const [u, v, d] of columns.mock.calls)
-    expect(Math.hypot(u, v) + d / 2).toBeLessThan(top[2])
+  expect(columns).toHaveBeenCalledTimes(20)
+  columns.mock.contexts.forEach((c, i) => {
+    const F = c as Frame
+    const out = Math.hypot(F.cx, F.cy)
+    expect(out + columns.mock.calls[i][2] / 2).toBeLessThan(top[2])
+    expect((F.f[0] * F.cx + F.f[1] * F.cy) / out).toBeCloseTo(1)
+  })
 })
