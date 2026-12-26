@@ -9231,6 +9231,11 @@
       quote: >-
         the identification of the house of Hortensius, which later on was bought by
         Augustus
+      supports: []
+    - source: res-gestae
+      locator: '19.1–2'
+      quote: >-
+        the temple of Apollo on the Palatine with its porticoes
       supports: [to]
     - { source: pleiades, locator: places/971691208 }
   confidence: certain
