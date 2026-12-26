@@ -10057,8 +10057,15 @@
     - source: vitti-2010
       locator: '§ 10'
       quote: >-
+        Si può ipotizzare che la strada proveniente dall’area del Circo Flaminio …
         dovesse lambire il lato meridionale della platea del tempio di Apollo Medico
       supports: [location]
+    - source: vitti-2010
+      locator: '§ 10'
+      quote: >-
+        È probabile che in questo ultimo tratto la strada di età imperiale abbia
+        ricalcato il percorso
+      supports: [to]
     - source: livy
       locator: '27.37'
       url: 'https://www.gutenberg.org/cache/epub/12582/pg12582.txt'
@@ -10072,7 +10079,7 @@
       quote: >-
         were already in existence by the mid-2nd c. B.C.; their orientation seems to have
         followed the natural NE-SW direction of the road leading to the Tarentum
-      supports: [from, to]
+      supports: [from]
   confidence: uncertain
   review: draft
   note: >-
