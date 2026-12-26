@@ -11384,15 +11384,15 @@
   form:
     - part: base
       known: >-
-        A platform of squared tufa blocks, about 33 by 19 m.
+        A platform of squared stone blocks, about 33 by 19 m.
       guessed: >-
-        Its height and the steps before it.
+        That the blocks were tufa. Its height and the steps before it.
       sources:
         - source: digital-augustan-rome
           locator: 'Victoria, Aedes (Palatium)'
           url: https://www.digitalaugustanrome.org/records/victoria-aedes-palatium/
           quote: >-
-            opus quadratum … 33 x 19 m) originally supported a hexastyle
+            opus quadratum … podium ( … 33 x 19 m) originally supported a hexastyle
           supports: [known]
     - part: columns
       known: >-
@@ -11406,7 +11406,8 @@
           locator: 'Victoria, Aedes (Palatium)'
           url: https://www.digitalaugustanrome.org/records/victoria-aedes-palatium/
           quote: >-
-            temple with a double row of columns along the façade
+            a hexastyle, peripteral … sine postico … temple with a double row of columns
+            along the façade
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Victoria, Aedes (Palatium)'
@@ -11419,14 +11420,16 @@
         Rebuilt on the same plan: six across the front in a double row, more down both
         sides, and none behind.
       guessed: >-
-        The year, drawn as 40 BCE. Nine down each side, and their height.
+        The year, drawn as 40 BCE. The page it comes from also allows a rebuilding after
+        a fire of 3 CE. Nine down each side, and their height.
       from: 40 BCE
       sources:
         - source: digital-augustan-rome
           locator: 'Victoria, Aedes (Palatium)'
           url: https://www.digitalaugustanrome.org/records/victoria-aedes-palatium/
           quote: >-
-            temple with a double row of columns along the façade
+            a hexastyle, peripteral … sine postico … temple with a double row of columns
+            along the façade
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Victoria, Aedes (Palatium)'
@@ -11439,6 +11442,12 @@
           url: https://www.digitalaugustanrome.org/records/victoria-aedes-palatium/
           quote: >-
             which suggest a restoration during the third quarter of the 1st c. B.C.
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Victoria, Aedes (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/victoria-aedes-palatium/
+          quote: >-
+            perhaps in the wake of the fire of A.D. 3
           supports: [guessed]
     - part: capitals
       guessed: >-
@@ -11511,11 +11520,12 @@
   confidence: probable
   review: draft
   note: >-
-    The temple of Victory, dedicated in 294 BCE by the consul L. Postumius Megellus.
-    It held the Great Mother’s sacred stone from 204 until her own temple was ready in
-    191. Its foundations are on the Palatine, beside hers. It was restored with
-    Corinthian columns some time in the third quarter of the 1st century BCE. The map
-    shows the change at about 40, and the style of the older columns is a guess.
+    The temple of Victory, dedicated in 294 BCE by the consul L. Postumius Megellus. It
+    held the Great Mother’s sacred stone from 204 until her own temple was ready in 191.
+    Its foundations are on the Palatine, beside hers. It was restored with Corinthian
+    columns some time in the third quarter of the 1st century BCE. That may have been
+    after a fire of 3 CE instead. The map shows the change at about 40, and the style of
+    the older columns is a guess.
   reasoning: >-
     Dedicated by L. Postumius Megellus "when consul in 294 B.C."; it held the Magna
     Mater's stone from 204 to 191. Platner & Ashby did not know its site and guessed at
@@ -11524,8 +11534,9 @@
     placed there from Rose's plan (JRA 2025, fig. 5), which lies on OpenStreetMap's
     outline of the Magna Mater's podium to within about a metre. Its tufa temple was
     restored "during the third quarter of the 1st c. B.C." with a Corinthian order in
-    travertine on the same plan (Digital Augustan Rome, after Pensabene): the map takes
-    the change as about 40 BCE and draws the older columns Tuscan, their order not
+    travertine on the same plan (Digital Augustan Rome, after Pensabene): the same page
+    also says "perhaps in the wake of the fire of A.D. 3", after the period. The map
+    takes the change as about 40 BCE and draws the older columns Tuscan, their order not
     recorded.
 
 - id: aedicula-victoriae-virginis
