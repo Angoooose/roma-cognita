@@ -66,7 +66,7 @@
   location: [12.47768, 41.89058]
   names:
     - { text: Insula Tiberina, lang: la, preferred: true }
-    - { text: Tiber Island, lang: en }
+    - { text: Tiber Island, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -670,7 +670,7 @@
   location: [12.50169, 41.90185]
   names:
     - { text: Murus Servii Tullii, lang: la, preferred: true }
-    - { text: Servian Wall, lang: en }
+    - { text: Servian Wall, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -872,7 +872,7 @@
   location: [12.48409, 41.8924]
   names:
     - { text: Aedes Saturni, lang: la, preferred: true }
-    - { text: Temple of Saturn, lang: en }
+    - { text: Temple of Saturn, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -1128,7 +1128,7 @@
   location: [12.48563, 41.89167]
   names:
     - { text: Aedes Castoris, lang: la, preferred: true }
-    - { text: Temple of Castor, lang: en }
+    - { text: Temple of Castor, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -1395,7 +1395,7 @@
   location: [12.4862, 41.8917]
   names:
     - { text: Aedes Vestae, lang: la, preferred: true }
-    - { text: Temple of Vesta, lang: en }
+    - { text: Temple of Vesta, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -2467,7 +2467,7 @@
   location: [12.48514, 41.89369]
   names:
     - { text: Forum Iulium, lang: la, preferred: true }
-    - { text: Forum of Caesar, lang: en }
+    - { text: Forum of Caesar, lang: en, preferred: true }
   from: 54 BCE
   to: after 27 BCE
   condition:
@@ -2787,7 +2787,7 @@
   location: [12.48484, 41.89414]
   names:
     - { text: Venus Genetrix, lang: la, preferred: true }
-    - { text: Temple of Venus Genetrix, lang: en }
+    - { text: Temple of Venus Genetrix, lang: en, preferred: true }
   from: 48 BCE
   to: after 27 BCE
   condition:
@@ -3166,7 +3166,7 @@
   location: [12.486, 41.89204]
   names:
     - { text: Aedes Divi Iulii, lang: la, preferred: true }
-    - { text: Temple of the Deified Julius, lang: en }
+    - { text: Temple of the Deified Julius, lang: en, preferred: true }
   from: 42 BCE
   to: after 27 BCE
   condition:
@@ -3401,7 +3401,7 @@
   location: [12.48421, 41.89294]
   names:
     - { text: Aedes Concordiae, lang: la, preferred: true }
-    - { text: Temple of Concord, lang: en }
+    - { text: Temple of Concord, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -3628,7 +3628,7 @@
   location: [12.48629, 41.89154]
   names:
     - { text: Atrium Vestae, lang: la, preferred: true }
-    - { text: House of the Vestals, lang: en }
+    - { text: House of the Vestals, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -3758,7 +3758,7 @@
   location: [12.48595, 41.89156]
   names:
     - { text: Lacus Iuturnae, lang: la, preferred: true }
-    - { text: Spring of Juturna, lang: en }
+    - { text: Spring of Juturna, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -4153,7 +4153,7 @@
   location: [12.48498, 41.88949]
   names:
     - { text: Aedes Magnae Matris, lang: la, preferred: true }
-    - { text: Temple of the Great Mother, lang: en }
+    - { text: Temple of the Great Mother, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -4585,7 +4585,7 @@
   location: [12.48544, 41.89256]
   names:
     - { text: Sacrum Cloacinae, lang: la, preferred: true }
-    - { text: Shrine of Venus Cloacina, lang: en }
+    - { text: Shrine of Venus Cloacina, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -4663,7 +4663,7 @@
   location: [12.48566, 41.88878]
   names:
     - { text: Aedes Apollinis Palatini, lang: la, preferred: true }
-    - { text: Temple of Palatine Apollo, lang: en }
+    - { text: Temple of Palatine Apollo, lang: en, preferred: true }
   from: { earliest: 36 BCE, latest: 35 BCE }
   to: after 27 BCE
   condition:
@@ -4900,7 +4900,7 @@
   location: [12.48576, 41.8892]
   names:
     - { text: Domus Liviae, lang: la, preferred: true }
-    - { text: House of Livia, lang: en }
+    - { text: House of Livia, lang: en, preferred: true }
   from: before 36 BCE
   to: after 27 BCE
   prominence: 5
@@ -5037,7 +5037,7 @@
   names:
     - { text: Aedes Iovis Capitolini, lang: la, preferred: true }
     - { text: Capitolium, lang: la }
-    - { text: Temple of Jupiter Optimus Maximus, lang: en }
+    - { text: Temple of Jupiter Optimus Maximus, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -6063,7 +6063,7 @@
   location: [12.47375, 41.89517]
   names:
     - { text: Theatrum Pompei, lang: la, preferred: true }
-    - { text: Theatre of Pompey, lang: en }
+    - { text: Theatre of Pompey, lang: en, preferred: true }
   from: { earliest: 62 BCE, latest: 57 BCE }
   to: after 27 BCE
   condition:
@@ -6294,7 +6294,7 @@
   location: [12.47641, 41.906]
   names:
     - { text: Mausoleum Augusti, lang: la, preferred: true }
-    - { text: Mausoleum of Augustus, lang: en }
+    - { text: Mausoleum of Augustus, lang: en, preferred: true }
   from: before 31 BCE
   to: after 27 BCE
   condition: under construction
@@ -6494,7 +6494,7 @@
   names:
     - { text: Aedes Apollinis, lang: la, preferred: true }
     - { text: Apollo Medicus, lang: la }
-    - { text: Temple of Apollo, lang: en }
+    - { text: Temple of Apollo, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -6965,7 +6965,7 @@
   location: [12.4832, 41.89523]
   names:
     - { text: Sepulcrum Bibuli, lang: la, preferred: true }
-    - { text: Tomb of Bibulus, lang: en }
+    - { text: Tomb of Bibulus, lang: en, preferred: true }
   from: { earliest: 200 BCE, latest: 101 BCE }
   to: after 27 BCE
   prominence: 5
@@ -7126,7 +7126,7 @@
   location: [12.50055, 41.876]
   names:
     - { text: Sepulcrum Scipionum, lang: la, preferred: true }
-    - { text: Tomb of the Scipios, lang: en }
+    - { text: Tomb of the Scipios, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -7287,7 +7287,7 @@
   location: [12.4854, 41.89973]
   names:
     - { text: Sepulcrum Semproniorum, lang: la, preferred: true }
-    - { text: Tomb of the Sempronii, lang: en }
+    - { text: Tomb of the Sempronii, lang: en, preferred: true }
   from: { earliest: 50 BCE, latest: 27 BCE }
   to: after 27 BCE
   prominence: 5
@@ -7442,7 +7442,7 @@
   location: [12.48813, 41.89125]
   names:
     - { text: Sacra Via, lang: la, preferred: true }
-    - { text: Sacred Way, lang: en }
+    - { text: Sacred Way, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -8438,7 +8438,7 @@
   location: [12.4945, 41.8795]
   names:
     - { text: Via Appia, lang: la, preferred: true }
-    - { text: Appian Way, lang: en }
+    - { text: Appian Way, lang: en, preferred: true }
   from: 312 BCE
   to: after 27 BCE
   prominence: 5
@@ -9089,7 +9089,7 @@
   location: [12.47768, 41.89058]
   names:
     - { text: Tiberis, lang: la, preferred: true }
-    - { text: Tiber, lang: en }
+    - { text: Tiber, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9200,7 +9200,7 @@
   location: [12.48222, 41.89258]
   names:
     - { text: Capitolium, lang: la, preferred: true }
-    - { text: Capitoline Hill, lang: en }
+    - { text: Capitoline Hill, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9242,7 +9242,7 @@
   location: [12.48711, 41.88931]
   names:
     - { text: Palatium, lang: la, preferred: true }
-    - { text: Palatine Hill, lang: en }
+    - { text: Palatine Hill, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9283,7 +9283,7 @@
   location: [12.48333, 41.88333]
   names:
     - { text: Aventinus, lang: la, preferred: true }
-    - { text: Aventine Hill, lang: en }
+    - { text: Aventine Hill, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9317,7 +9317,7 @@
   location: [12.50269, 41.88519]
   names:
     - { text: Caelius, lang: la, preferred: true }
-    - { text: Caelian Hill, lang: en }
+    - { text: Caelian Hill, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9352,7 +9352,7 @@
   location: [12.49961, 41.89449]
   names:
     - { text: Esquiliae, lang: la, preferred: true }
-    - { text: Esquiline Hill, lang: en }
+    - { text: Esquiline Hill, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9397,7 +9397,7 @@
   location: [12.49654, 41.89341]
   names:
     - { text: Oppius, lang: la, preferred: true }
-    - { text: Oppian Hill, lang: en }
+    - { text: Oppian Hill, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9470,7 +9470,7 @@
   location: [12.49394, 41.89953]
   names:
     - { text: Viminalis, lang: la, preferred: true }
-    - { text: Viminal Hill, lang: en }
+    - { text: Viminal Hill, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9505,7 +9505,7 @@
   location: [12.48333, 41.9]
   names:
     - { text: Quirinalis, lang: la, preferred: true }
-    - { text: Quirinal Hill, lang: en }
+    - { text: Quirinal Hill, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9588,7 +9588,7 @@
   location: [12.46667, 41.88333]
   names:
     - { text: Ianiculum, lang: la, preferred: true }
-    - { text: Janiculum, lang: en }
+    - { text: Janiculum, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -9625,7 +9625,7 @@
   location: [12.48540, 41.89220]
   names:
     - { text: Forum Romanum, lang: la, preferred: true }
-    - { text: Roman Forum, lang: en }
+    - { text: Roman Forum, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -10039,7 +10039,7 @@
   location: [12.47677, 41.89359]
   names:
     - { text: Aedes Neptuni in Circo, lang: la, preferred: true }
-    - { text: Temple of Neptune, lang: en }
+    - { text: Temple of Neptune, lang: en, preferred: true }
   from: { earliest: 128 BCE, latest: 101 BCE }
   to: after 27 BCE
   prominence: 5
@@ -10138,7 +10138,7 @@
   location: [12.47179, 41.89663]
   names:
     - { text: Sepulcrum A. Hirtii, lang: la, preferred: true }
-    - { text: Tomb of Hirtius, lang: en }
+    - { text: Tomb of Hirtius, lang: en, preferred: true }
   from: 43 BCE
   to: after 27 BCE
   prominence: 5
@@ -10382,7 +10382,7 @@
   location: [12.4803, 41.8961]
   names:
     - { text: Petronia Amnis, lang: la, preferred: true }
-    - { text: Petronia stream, lang: en }
+    - { text: Petronia stream, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -10506,7 +10506,7 @@
   location: [12.4757, 41.9082]
   names:
     - { text: Silvae Mausolei Augusti, lang: la, preferred: true }
-    - { text: Groves of the Mausoleum, lang: en }
+    - { text: Groves of the Mausoleum, lang: en, preferred: true }
   from: 28 BCE
   to: after 27 BCE
   prominence: 5
@@ -10866,7 +10866,7 @@
   location: [12.4822, 41.8837]
   names:
     - { text: Aedes Dianae, lang: la, preferred: true }
-    - { text: Temple of Diana on the Aventine, lang: en }
+    - { text: Temple of Diana on the Aventine, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -10938,7 +10938,7 @@
   location: [12.4811, 41.8872]
   names:
     - { text: Aedes Cereris Liberi Liberaeque, lang: la, preferred: true }
-    - { text: 'Temple of Ceres, Liber and Libera', lang: en }
+    - { text: 'Temple of Ceres, Liber and Libera', lang: en, preferred: true }
   from: 493 BCE
   to: after 27 BCE
   condition:
@@ -11094,7 +11094,7 @@
   location: [12.4808, 41.8844]
   names:
     - { text: Aedes Iunonis Reginae, lang: la, preferred: true }
-    - { text: Temple of Juno Regina on the Aventine, lang: en }
+    - { text: Temple of Juno Regina on the Aventine, lang: en, preferred: true }
   from: 392 BCE
   to: after 27 BCE
   prominence: 5
@@ -11152,7 +11152,7 @@
   location: [12.4827, 41.88395]
   names:
     - { text: Aedes Minervae, lang: la, preferred: true }
-    - { text: Temple of Minerva on the Aventine, lang: en }
+    - { text: Temple of Minerva on the Aventine, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -11203,7 +11203,7 @@
   location: [12.4804, 41.8866]
   names:
     - { text: Aedes Lunae, lang: la, preferred: true }
-    - { text: Temple of Luna, lang: en }
+    - { text: Temple of Luna, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -11261,7 +11261,7 @@
   location: [12.4878, 41.88375]
   names:
     - { text: Aedes Mercurii, lang: la, preferred: true }
-    - { text: Temple of Mercury, lang: en }
+    - { text: Temple of Mercury, lang: en, preferred: true }
   from: 495 BCE
   to: after 27 BCE
   prominence: 5
@@ -11308,7 +11308,7 @@
   location: [12.489, 41.9011]
   names:
     - { text: Aedes Quirini, lang: la, preferred: true }
-    - { text: Temple of Quirinus, lang: en }
+    - { text: Temple of Quirinus, lang: en, preferred: true }
   from: 293 BCE
   to: after 27 BCE
   condition:
@@ -11385,7 +11385,7 @@
   location: [12.48545, 41.90025]
   names:
     - { text: Aedes Salutis, lang: la, preferred: true }
-    - { text: Temple of Salus, lang: en }
+    - { text: Temple of Salus, lang: en, preferred: true }
   from: 303 BCE
   to: after 27 BCE
   prominence: 5
@@ -11437,7 +11437,7 @@
   location: [12.48655, 41.8973]
   names:
     - { text: Aedes Semonis Sanci Dii Fidii, lang: la, preferred: true }
-    - { text: Temple of Semo Sancus Dius Fidius, lang: en }
+    - { text: Temple of Semo Sancus Dius Fidius, lang: en, preferred: true }
   from: 466 BCE
   to: after 27 BCE
   prominence: 5
@@ -11516,7 +11516,7 @@
   location: [12.4835, 41.8949]
   names:
     - { text: Aedes Iunonis Monetae, lang: la, preferred: true }
-    - { text: Temple of Juno Moneta, lang: en }
+    - { text: Temple of Juno Moneta, lang: en, preferred: true }
   from: 344 BCE
   to: after 27 BCE
   prominence: 5
@@ -11563,7 +11563,7 @@
   location: [12.4817, 41.89184]
   names:
     - { text: Aedes Fidei, lang: la, preferred: true }
-    - { text: Temple of Fides, lang: en }
+    - { text: Temple of Fides, lang: en, preferred: true }
   from: { earliest: 258 BCE, latest: 247 BCE }
   to: after 27 BCE
   condition:
@@ -11704,7 +11704,7 @@
   location: [12.4832, 41.89295]
   names:
     - { text: Aedes Veiovis, lang: la, preferred: true }
-    - { text: Temple of Veiovis, lang: en }
+    - { text: Temple of Veiovis, lang: en, preferred: true }
   from: 192 BCE
   to: after 27 BCE
   prominence: 5
@@ -11822,7 +11822,7 @@
   location: [12.485280, 41.889335]
   names:
     - { text: Aedes Victoriae, lang: la, preferred: true }
-    - { text: Temple of Victoria, lang: en }
+    - { text: Temple of Victoria, lang: en, preferred: true }
   from: 294 BCE
   to: after 27 BCE
   prominence: 5
@@ -11990,7 +11990,7 @@
   location: [12.485213, 41.889478]
   names:
     - { text: Aedicula Victoriae Virginis, lang: la, preferred: true }
-    - { text: Shrine of Victoria Virgo, lang: en }
+    - { text: Shrine of Victoria Virgo, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -12089,7 +12089,7 @@
   location: [12.4978, 41.8964]
   names:
     - { text: Aedes Iunonis Lucinae, lang: la, preferred: true }
-    - { text: Temple of Juno Lucina, lang: en }
+    - { text: Temple of Juno Lucina, lang: en, preferred: true }
   from: 375 BCE
   to: after 27 BCE
   prominence: 5
@@ -12169,7 +12169,7 @@
   location: [12.4925, 41.8936]
   names:
     - { text: Aedes Telluris, lang: la, preferred: true }
-    - { text: Temple of Tellus, lang: en }
+    - { text: Temple of Tellus, lang: en, preferred: true }
   from: 268 BCE
   to: after 27 BCE
   prominence: 5
@@ -12221,7 +12221,7 @@
   location: [12.49123, 41.88385]
   names:
     - { text: Aedes Honoris et Virtutis, lang: la, preferred: true }
-    - { text: Temple of Honour and Virtue, lang: en }
+    - { text: Temple of Honour and Virtue, lang: en, preferred: true }
   from: 234 BCE
   to: after 27 BCE
   prominence: 5
@@ -12303,7 +12303,7 @@
   location: [12.4799, 41.89128]
   names:
     - { text: Aedes Iani, lang: la, preferred: true }
-    - { text: Temple of Janus in the Forum Holitorium, lang: en }
+    - { text: Temple of Janus in the Forum Holitorium, lang: en, preferred: true }
   from: c. 260 BCE
   to: after 27 BCE
   prominence: 5
@@ -12458,7 +12458,7 @@
   location: [12.47998, 41.8909]
   names:
     - { text: Aedes Spei, lang: la, preferred: true }
-    - { text: Temple of Spes, lang: en }
+    - { text: Temple of Spes, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -12608,7 +12608,7 @@
   location: [12.47994, 41.89109]
   names:
     - { text: Aedes Iunonis Sospitae, lang: la, preferred: true }
-    - { text: Temple of Juno Sospita, lang: en }
+    - { text: Temple of Juno Sospita, lang: en, preferred: true }
   from: 194 BCE
   to: after 27 BCE
   prominence: 5
@@ -12783,7 +12783,7 @@
   location: [12.4801, 41.89165]
   names:
     - { text: Aedes Pietatis, lang: la, preferred: true }
-    - { text: Temple of Pietas, lang: en }
+    - { text: Temple of Pietas, lang: en, preferred: true }
   from: 181 BCE
   to: 45 BCE
   prominence: 5
@@ -12857,7 +12857,7 @@
   location: [12.47927, 41.89299]
   names:
     - { text: Aedes Iovis Statoris, lang: la, preferred: true }
-    - { text: Temple of Jupiter Stator in the Porticus Metelli, lang: en }
+    - { text: Temple of Jupiter Stator in the Porticus Metelli, lang: en, preferred: true }
   from: { earliest: 146 BCE, latest: 131 BCE }
   to: after 27 BCE
   prominence: 5
@@ -12976,7 +12976,7 @@
   location: [12.4789, 41.893]
   names:
     - { text: Aedes Iunonis Reginae, lang: la, preferred: true }
-    - { text: Temple of Juno Regina in the Porticus Metelli, lang: en }
+    - { text: Temple of Juno Regina in the Porticus Metelli, lang: en, preferred: true }
   from: { earliest: 179 BCE, latest: 146 BCE }
   to: after 27 BCE
   prominence: 5
@@ -13076,7 +13076,7 @@
   location: [12.4777, 41.8933]
   names:
     - { text: Aedes Herculis Musarum, lang: la, preferred: true }
-    - { text: Temple of Hercules of the Muses, lang: en }
+    - { text: Temple of Hercules of the Muses, lang: en, preferred: true }
   from: c. 187 BCE
   to: after 27 BCE
   prominence: 5
@@ -14270,7 +14270,7 @@
   location: [12.48675, 41.89187]
   names:
     - { text: Fornix Fabianus, lang: la, preferred: true }
-    - { text: Arch of Fabius, lang: en }
+    - { text: Arch of Fabius, lang: en, preferred: true }
   from: 121 BCE
   to: after 27 BCE
   condition:
@@ -14382,7 +14382,7 @@
   location: [12.482446, 41.891831]
   names:
     - { text: Fornix Scipionis, lang: la, preferred: true }
-    - { text: Arch of Scipio, lang: en }
+    - { text: Arch of Scipio, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -14743,7 +14743,7 @@
   location: [12.485188, 41.888867]
   names:
     - { text: Domus Augusti, lang: la, preferred: true }
-    - { text: House of Octavian, lang: en }
+    - { text: House of Octavian, lang: en, preferred: true }
   from: c. 42 BCE
   to: 36 BCE
   condition:
@@ -14935,7 +14935,7 @@
   location: [12.484895, 41.888985]
   names:
     - { text: Casa Romuli, lang: la, preferred: true }
-    - { text: Hut of Romulus, lang: en }
+    - { text: Hut of Romulus, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -15066,7 +15066,7 @@
   location: [12.4784, 41.8902]
   names:
     - { text: Aedes Aesculapii, lang: la, preferred: true }
-    - { text: Temple of Aesculapius, lang: en }
+    - { text: Temple of Aesculapius, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -15128,7 +15128,7 @@
   location: [12.47727, 41.89086]
   names:
     - { text: Aedes Iovis in Insula, lang: la, preferred: true }
-    - { text: Temple of Jupiter on the Island, lang: en }
+    - { text: Temple of Jupiter on the Island, lang: en, preferred: true }
   from: 194 BCE
   to: after 27 BCE
   prominence: 5
@@ -15182,7 +15182,7 @@
   location: [12.4759, 41.891]
   names:
     - { text: Aedes Fauni, lang: la, preferred: true }
-    - { text: Temple of Faunus, lang: en }
+    - { text: Temple of Faunus, lang: en, preferred: true }
   from: { earliest: 196 BCE, latest: 194 BCE }
   to: after 27 BCE
   prominence: 5
@@ -15627,7 +15627,7 @@
   location: [12.4747, 41.8799]
   names:
     - { text: Sepulcrum Ser. Sulpicii Galbae, lang: la, preferred: true }
-    - { text: Tomb of Servius Sulpicius Galba, lang: en }
+    - { text: Tomb of Servius Sulpicius Galba, lang: en, preferred: true }
   from: c. 100 BCE
   to: after 27 BCE
   prominence: 5
@@ -15714,7 +15714,7 @@
   location: [12.4809, 41.88925]
   names:
     - { text: Aedes Portuni, lang: la, preferred: true }
-    - { text: Temple of Portunus, lang: en }
+    - { text: Temple of Portunus, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   condition:
@@ -16143,7 +16143,7 @@
   location: [12.48117, 41.89074]
   names:
     - { text: Aedes Fortunae, lang: la, preferred: true }
-    - { text: Temple of Fortuna at S. Omobono, lang: en }
+    - { text: Temple of Fortuna at S. Omobono, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -16241,7 +16241,7 @@
   location: [12.48149, 41.89072]
   names:
     - { text: Aedes Matris Matutae, lang: la, preferred: true }
-    - { text: Temple of Mater Matuta, lang: en }
+    - { text: Temple of Mater Matuta, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -16444,7 +16444,7 @@
   location: [12.4815, 41.8887]
   names:
     - { text: Aedes Herculis, lang: la, preferred: true }
-    - { text: Round Temple of Hercules, lang: en }
+    - { text: Round Temple of Hercules, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -16551,7 +16551,7 @@
   location: [12.48144, 41.88905]
   names:
     - { text: Bos Aereus, lang: la, preferred: true }
-    - { text: Bronze Bull, lang: en }
+    - { text: Bronze Bull, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -16603,7 +16603,7 @@
   location: [12.48134, 41.89038]
   names:
     - { text: Fornices Stertinii, lang: la, preferred: true }
-    - { text: Arches of Stertinius, lang: en }
+    - { text: Arches of Stertinius, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -16917,7 +16917,7 @@
   location: [12.4755, 41.8953]
   names:
     - { text: Porticus Pompeiana, lang: la, preferred: true }
-    - { text: Portico of Pompey, lang: en }
+    - { text: Portico of Pompey, lang: en, preferred: true }
   from: { earliest: 62 BCE, latest: 57 BCE }
   to: after 27 BCE
   condition:
@@ -17078,7 +17078,7 @@
   location: [12.4765, 41.8953]
   names:
     - { text: Curia Pompeia, lang: la, preferred: true }
-    - { text: Curia of Pompey, lang: en }
+    - { text: Curia of Pompey, lang: en, preferred: true }
   from: { earliest: 62 BCE, latest: 57 BCE }
   to: after 27 BCE
   condition:
@@ -17481,7 +17481,7 @@
   location: [12.47685, 41.89537]
   names:
     - { text: Aedes Fortunae Huiusce Diei, lang: la, preferred: true }
-    - { text: Temple B of the Largo Argentina, lang: en }
+    - { text: Temple B of the Largo Argentina, lang: en, preferred: true }
   from: { earliest: 101 BCE, latest: 87 BCE }
   to: after 27 BCE
   prominence: 5
@@ -18169,7 +18169,7 @@
   location: [12.47425, 41.89362]
   names:
     - { text: Aedes Martis in Circo, lang: la, preferred: true }
-    - { text: Temple of Mars in the Circus Flaminius, lang: en }
+    - { text: Temple of Mars in the Circus Flaminius, lang: en, preferred: true }
   from: { earliest: 138 BCE, latest: 130 BCE }
   to: after 27 BCE
   prominence: 5
@@ -18318,7 +18318,7 @@
   location: [12.47989, 41.89238]
   names:
     - { text: Aedes Bellonae, lang: la, preferred: true }
-    - { text: Temple of Bellona, lang: en }
+    - { text: Temple of Bellona, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -18465,7 +18465,7 @@
   location: [12.4789, 41.893]
   names:
     - { text: Porticus Metelli, lang: la, preferred: true }
-    - { text: Portico of Metellus, lang: en }
+    - { text: Portico of Metellus, lang: en, preferred: true }
   from: { earliest: 147 BCE, latest: 146 BCE }
   to: after 27 BCE
   prominence: 5
@@ -18678,7 +18678,7 @@
   location: [12.477922, 41.893282]
   names:
     - { text: Porticus Philippi, lang: la, preferred: true }
-    - { text: Portico of Philippus, lang: en }
+    - { text: Portico of Philippus, lang: en, preferred: true }
   from: { earliest: 33 BCE, latest: 29 BCE }
   to: after 27 BCE
   prominence: 5
@@ -18896,7 +18896,7 @@
   location: [12.47695, 41.8923]
   names:
     - { text: Aedes Castoris in Circo, lang: la, preferred: true }
-    - { text: Temple of Castor and Pollux by the Circus Flaminius, lang: en }
+    - { text: Temple of Castor and Pollux by the Circus Flaminius, lang: en, preferred: true }
   from: { earliest: 71 BCE, latest: 46 BCE }
   to: after 27 BCE
   prominence: 5
@@ -18996,7 +18996,7 @@
   location: [12.47801, 41.89762]
   names:
     - { text: Saepta Iulia, lang: la, preferred: true }
-    - { text: Saepta Julia, lang: en }
+    - { text: Saepta Julia, lang: en, preferred: true }
   from: c. 43 BCE
   to: after 27 BCE
   condition:
@@ -19144,7 +19144,7 @@
   location: [12.4797, 41.89196]
   names:
     - { text: Theatrum Marcelli, lang: la, preferred: true }
-    - { text: Theatre of Marcellus, lang: en }
+    - { text: Theatre of Marcellus, lang: en, preferred: true }
   from: 44 BCE
   to: after 27 BCE
   condition: under construction
@@ -19405,7 +19405,7 @@
   location: [12.51029, 41.89747]
   names:
     - { text: Aqua Iulia, lang: la, preferred: true }
-    - { text: Aqua Julia, lang: en }
+    - { text: Aqua Julia, lang: en, preferred: true }
   from: 33 BCE
   to: after 27 BCE
   prominence: 5
@@ -19473,7 +19473,7 @@
   location: [12.4838, 41.9072]
   names:
     - { text: Horti Luculliani, lang: la, preferred: true }
-    - { text: Gardens of Lucullus, lang: en }
+    - { text: Gardens of Lucullus, lang: en, preferred: true }
   from: { earliest: 63 BCE, latest: 57 BCE }
   to: after 27 BCE
   prominence: 5
@@ -19541,7 +19541,7 @@
   location: [12.4728, 41.8958]
   names:
     - { text: Horti Pompeiani, lang: la, preferred: true }
-    - { text: Gardens of Pompey, lang: en }
+    - { text: Gardens of Pompey, lang: en, preferred: true }
   from: before 61 BCE
   to: after 27 BCE
   prominence: 5
@@ -19598,7 +19598,7 @@
   location: [12.4686, 41.879]
   names:
     - { text: Horti Caesaris, lang: la, preferred: true }
-    - { text: Gardens of Caesar, lang: en }
+    - { text: Gardens of Caesar, lang: en, preferred: true }
   from: before 44 BCE
   to: after 27 BCE
   prominence: 5
@@ -19662,7 +19662,7 @@
   location: [12.49693, 41.90809]
   names:
     - { text: Horti Sallustiani, lang: la, preferred: true }
-    - { text: Gardens of Sallust, lang: en }
+    - { text: Gardens of Sallust, lang: en, preferred: true }
   from: { earliest: 46 BCE, latest: 35 BCE }
   to: after 27 BCE
   prominence: 5
@@ -19845,7 +19845,7 @@
   location: [12.50134, 41.89401]
   names:
     - { text: Horti Maecenatis, lang: la, preferred: true }
-    - { text: Gardens of Maecenas, lang: en }
+    - { text: Gardens of Maecenas, lang: en, preferred: true }
   from: { earliest: 43 BCE, latest: 35 BCE }
   to: after 27 BCE
   prominence: 5
@@ -19921,7 +19921,7 @@
   location: [12.4652, 41.8843]
   names:
     - { text: Lucus Furrinae, lang: la, preferred: true }
-    - { text: Grove of Furrina, lang: en }
+    - { text: Grove of Furrina, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5
@@ -19983,7 +19983,7 @@
   location: [12.4935, 41.8828]
   names:
     - { text: Lucus Camenarum, lang: la, preferred: true }
-    - { text: Grove of the Camenae, lang: en }
+    - { text: Grove of the Camenae, lang: en, preferred: true }
   from: before 133 BCE
   to: after 27 BCE
   prominence: 5

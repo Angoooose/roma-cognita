@@ -1958,9 +1958,10 @@ copy. What we take from it:
   not used.
 - **Language:** Latin nominative by default. The Greek-speaking east keeps
   Greek forms where only Greek is attested. It is not silently latinised; this
-  is carried over. The places of the city of Rome are named in English where
-  they have an English name, in Latin where they do not, and search finds them
-  by either.
+  is carried over. A place in the city of Rome is named in English where
+  English writers use the English name (Temple of Saturn, Sacred Way), marked
+  `preferred` on that name, and in Latin where the Latin is the name (Emporium,
+  Rostra, Forum Boarium). Search finds it by either.
 
 ### 8.3 Discipline
 
