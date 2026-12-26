@@ -14287,7 +14287,7 @@
   form:
     - part: base
       known: >-
-        It stood on terraces cut in the slope.
+        It stood on two built terraces, one 7 to 9 m above the other.
       guessed: >-
         Its outline towards the Circus. Small rooms to the west are not drawn.
       sources:
@@ -14311,12 +14311,19 @@
           quote: >-
             un second péristyle, symétrique du premier, fut édifié à l’est de celui-ci
           supports: [known]
+        - source: gros-2009
+          locator: '§ 6'
+          url: https://books.openedition.org/pur/125841
+          quote: >-
+            ne devait jamais être conduite à son terme
+          supports: [known]
     - part: columns
       known: >-
         A colonnade stood round the court.
       guessed: >-
-        The stone: tufa and travertine in one study, coloured marbles in another. How
-        many and how high.
+        The stone: grey volcanic stone in one study, tufa and travertine in another,
+        once the court was rebuilt, and coloured marbles in a third. How many and how
+        high.
       sources:
         - source: gros-2009
           locator: '§ 6'
@@ -14329,6 +14336,12 @@
           url: https://books.openedition.org/pur/125841
           quote: >-
             reconstruits en travertin et munis d’architraves de tuf
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Domus: Augustus'
+          url: https://www.digitalaugustanrome.org/records/domus-augustus/
+          quote: >-
+            arrayed around a peristyle with peperino columns
           supports: [guessed]
         - source: pensabene-gallocchio-2022
           locator: '§ 13'
@@ -14378,7 +14391,7 @@
       locator: 'on the complex and its parts'
       quote: >-
         la casa di Ottaviano (42-36 a.C.) e la cosiddetta casa interrotta (36-35 a.C.)
-      supports: [from, condition]
+      supports: [from, to, condition]
     - source: pensabene-interview
       locator: 'on the doubling of the house'
       quote: >-
@@ -14398,7 +14411,7 @@
       quote: >-
         All this happened in the winter in which Lucius Gellius and Cocceius Nerva
         became consuls.
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '49.15.5'
       quote: >-
