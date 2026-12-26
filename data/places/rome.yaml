@@ -7812,12 +7812,27 @@
       quote: >-
         the ascent to the Palatine from the Velabrum on the west side
       supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Clivus Victoriae'
+      url: https://www.digitalaugustanrome.org/records/clivus-victoriae/
+      quote: >-
+        The remains of the street which ran along the heights of the NW angle of the
+        Palatine, once known as the “Clivus Victoriae” (Wiseman), are of Imperial date
+      supports: []
     - source: platner-ashby
       locator: 'cliva, Victoriae, p. 126'
       url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/cliva.html'
       quote: >-
         A repaving of it may be alluded to in an inscription of the Sullan period found in the
         forum
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Magna Mater, Aedes'
+      url: https://www.digitalaugustanrome.org/records/magna-mater-aedes/
+      quote: >-
+        Sometime after the fire of 111 B.C., modest vaults extended this precinct across
+        a street, here identified as the *Clivus Victoriae, that had previously limited
+        the platform on the SW
       supports: [from]
     - source: appian
       locator: 'BC 1.105'
@@ -7849,16 +7864,21 @@
   review: draft
   note: >-
     The way up the west side of the Palatine from the Velabrum, named after the temple
-    of Victory. Ancient paving has been found all along it. It may have been repaved
-    in Sulla’s time, and nothing dates it earlier, so it’s drawn from before 78 BCE,
-    the year he died.
+    of Victory. The map follows paving round the hill's north-west corner that was long
+    taken for it, but that paving is of the emperors' time, so it's drawn lighter. Newer
+    studies put the street further south, below the terrace of the Great Mother's
+    temple. It may have been repaved in Sulla’s time, and nothing dates it earlier, so
+    it’s drawn from before 78 BCE, the year he died.
   reasoning: >-
-    The ascent to the Palatine from the Velabrum on its west side, named from the
-    temple of Victory. "Ancient pavement exists all along this path" (Platner &
-    Ashby). The earliest the texts may date it is a repaving "alluded to in an
-    inscription of the Sullan period" (Platner & Ashby; Digital Augustan Rome: "may
-    also appear"), so it is drawn from before 78, the year Sulla died, and uncertain;
-    no text dates it earlier.
+    The ascent to the Palatine from the Velabrum on its west side, named from the temple
+    of Victory. "Ancient pavement exists all along this path" (Platner & Ashby). The
+    earliest the texts may date it is a repaving "alluded to in an inscription of the
+    Sullan period" (Platner & Ashby; Digital Augustan Rome: "may also appear"), so it is
+    drawn from before 78, the year Sulla died, and uncertain; no text dates it earlier.
+    The line drawn is Platner & Ashby's, along paving "of Imperial date" (Digital
+    Augustan Rome). Coarelli, Wiseman and Pensabene take the name for the street that
+    came down by the Scalae Caci and turned to run below the terrace of the Magna Mater;
+    past the edge of the hill its course "is open to debate", so it is not drawn there.
 
 - id: alta-semita
   kind: street

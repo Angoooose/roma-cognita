@@ -40,7 +40,9 @@ export interface StreetLine {
 
 /**
  * Streets traced along the modern street Platner & Ashby identify them with: the
- * modern line only approximates the ancient one, so they are marked less certain.
+ * modern line only approximates the ancient one, so they are marked less certain. The
+ * Clivus Victoriae is among them because the paving it follows is imperial, and its
+ * republican line is disputed.
  */
 export const TRACED = new Set([
   'alta-semita',
@@ -48,6 +50,7 @@ export const TRACED = new Set([
   'clivus-suburanus',
   'vicus-cuprius',
   'clivus-argentarius',
+  'clivus-victoriae',
 ])
 
 const inRing = ([x, y]: Pt, ring: Pt[]) => {
