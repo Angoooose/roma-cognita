@@ -50,6 +50,8 @@ import { terrainUniforms } from '../terrain/material.ts'
 export interface PlaceRecord {
   id: string
   name: string
+  /** What else it is called, for search. */
+  otherNames?: string[]
   pleiades?: string
   kind: string
   x: number

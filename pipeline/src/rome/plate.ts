@@ -72,6 +72,7 @@ import {
   WINDOW,
 } from './model.ts'
 import { CACHE_DIR } from '../load.ts'
+import { cityName } from '../names.ts'
 
 const CACHE = join(CACHE_DIR, 'mapterhorn-rome')
 const TEXEL_M = 4
@@ -854,7 +855,7 @@ export async function bakePlate(
     .sort((a, b) => rank(a) - rank(b))
   const boxes: [number, number, number, number][] = []
   for (const p of lettered) {
-    const text = (p.names.find((n) => n.preferred) ?? p.names[0]).text
+    const text = cityName(p.names)
     const hill = p.kind === 'hill'
     let [x, y] = projection.forward(...(LETTER_AT[p.id] ?? p.location))
     if (hill && !FIXED.has(p.id) && !LETTER_AT[p.id]) [x, y] = summit(smooth, grid, x, y)
@@ -929,7 +930,7 @@ export async function bakePlate(
       id: 'tiberis',
       font: 'garamond-italic',
       style: 'plan-water',
-      text: (tiber.names.find((n) => n.preferred) ?? tiber.names[0]).text,
+      text: cityName(tiber.names),
       years: [[tiber.from.year, tiber.to.year]],
       path: path.map(([x, y]) => [Math.round(x), Math.round(y)]),
       capHeight: 26,

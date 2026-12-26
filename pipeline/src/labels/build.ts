@@ -20,6 +20,7 @@ import { formatYear } from '@roma-cognita/schema'
 import { loadDataset, ROOT_DIR, DATA_DIR } from '../load.ts'
 import type { Ring } from '../water/raster.ts'
 import { cite, formParts } from './form.ts'
+import { cityName } from '../names.ts'
 import { projectRing } from '../water/sources.ts'
 import { coastTiles, readTile } from '../water/tiles.ts'
 import { placeLabel, textWidth, type FontMetrics } from './territories.ts'
@@ -234,6 +235,14 @@ const placeName = (id: string) =>
     ?.text ??
   data.names.find((n) => n.target.kind === 'place' && n.target.id === id)?.text ??
   id
+/** What a place is called, and in the city its other names too, so search finds them. */
+const placeNames = (p: { id: string; within?: string }) => {
+  if (p.within !== 'roma') return { name: placeName(p.id) }
+  const own = data.names.filter((n) => n.target.kind === 'place' && n.target.id === p.id)
+  const name = cityName(own)
+  const others = own.map((n) => n.text).filter((t) => t.toLowerCase() !== name.toLowerCase())
+  return { name, otherNames: others.length ? others : undefined }
+}
 const sourceById = new Map(data.sources.map((s) => [s.id, s]))
 /** The places drawn on the plan of Rome, and the ground each outline covers, m². */
 const planned = new Map<string, number>()
@@ -259,7 +268,7 @@ const places = data.places.map((p) => {
   const [x, y] = projection.forward(...p.location)
   return {
     id: p.id,
-    name: placeName(p.id),
+    ...placeNames(p),
     pleiades: p.pleiades,
     kind: p.kind,
     x: Math.round(x),

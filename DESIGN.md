@@ -1945,7 +1945,9 @@ copy. What we take from it:
   not used.
 - **Language:** Latin nominative by default. The Greek-speaking east keeps
   Greek forms where only Greek is attested. It is not silently latinised; this
-  is carried over.
+  is carried over. The places of the city of Rome are named in English where
+  they have an English name, in Latin where they do not, and search finds them
+  by either.
 
 ### 8.3 Discipline
 

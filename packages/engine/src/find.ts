@@ -79,7 +79,7 @@ export function entries(
     out.push({
       ref: { kind: 'place', id: p.id },
       name: p.name,
-      names: [],
+      names: p.otherNames ?? [],
       kind: p.within ? p.kind : (status ?? 'settlement'),
       years,
       of: city ?? seat?.name ?? (held !== p.name ? held : undefined),
