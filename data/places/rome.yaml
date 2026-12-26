@@ -19241,6 +19241,13 @@
       quote: >-
         The first book of the Satires was published probably in B.C. 35
       supports: [to]
+    - source: platner-ashby
+      locator: 'Campus Esquilinus, p. 91'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Campi.html
+      quote: >-
+        it had been reclaimed at the beginning of the Augustan period and was used as a
+        park
+      supports: []
     - source: macleane-1895
       locator: 'Satires 1.8, introduction'
       url: 'https://gutenberg.pglaf.org/4/6/9/3/46938/46938-0.txt'
@@ -19285,15 +19292,15 @@
     cypresses on the map come from his poems. Where they lie, and the outline, are
     approximate.
   reasoning: >-
-    The old burial ground on the Esquiline plateau outside the Porta Esquilina,
-    north of the road to Labici. Men honoured by the senate were buried there
-    (Cicero proposed a tomb there in 43 BCE), and slaves and the poor were thrown
-    into common pits in a plot Horace gives as a thousand feet by three hundred.
-    Stone-lined pits were found north-west of Piazza Vittorio in the 1870s, though
-    whether they are Horace's is disputed. By about 35 BCE, when Horace wrote, it
-    had been cleared and made healthy ground. The outline is approximate.
-    The bones, weeds, wild figs and cypresses the model draws there are Horace's; where
-    each grave lies is not known, and is illustrative.
+    The old burial ground on the Esquiline plateau outside the Porta Esquilina, north of
+    the road to Labici. Men honoured by the senate were buried there (Cicero proposed a
+    tomb there in 43 BCE), and slaves and the poor were thrown into common pits in a
+    plot Horace gives as a thousand feet by three hundred. Stone-lined pits were found
+    north-west of Piazza Vittorio in the 1870s, though whether they are Horace's is
+    disputed. By about 35 BCE, when Horace wrote, it had been cleared and made healthy
+    ground; Platner and Ashby put that "at the beginning of the Augustan period". The
+    outline is approximate. The bones, weeds, wild figs and cypresses the model draws
+    there are Horace's; where each grave lies is not known, and is illustrative.
 
 - id: horti-maecenatis
   kind: garden
