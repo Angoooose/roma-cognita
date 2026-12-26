@@ -28,6 +28,7 @@
  * plate-2: the country outside the wall, its farmland and gardens (fields.ts).
  * The fields are loaded without premultiplication, so alpha is data like the rest.
  */
+import { layRibbons, toRibbons, wetness } from './campus.ts'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import polygonClipping, { type Polygon } from 'polygon-clipping'
@@ -650,7 +651,34 @@ export async function bakePlate(
     ROAD_CLAMP_M,
   ).d
   const grounds = recordedGrounds(places, groundOutlines)
+  // The streams and paths of the Campus, and how wet its grass lies (campus.ts).
+  const pavedSegs = streets
+    .filter((l) => !l.earth)
+    .flatMap((l) => l.pts.slice(1).map((q, i) => [l.pts[i], q] as [Pt, Pt]))
+  const waysSegs = [...streets.filter((l) => l.earth).map((l) => l.pts), ...landed].flatMap(
+    (l) => l.slice(1).map((q, i) => [l[i], q] as [Pt, Pt]),
+  )
+  const toPaved = unsignedField(grid, pavedSegs, STREET_CLAMP_M).d
+  const toEarthWay = unsignedField(grid, waysSegs, STREET_CLAMP_M).d
+  const texel = ([x, y]: Pt) =>
+    Math.floor((y1 - y) / TEXEL_M) * width + Math.floor((x - x0) / TEXEL_M)
+  const ribbons = layRibbons(
+    places,
+    (p) => water[texel(p)],
+    (p) => toPaved[texel(p)],
+  )
+  const wet = wetness(
+    ribbons,
+    grounds
+      .filter((gr) => gr.kind === 'marsh' || gr.id === 'silvae-mausolei-augusti')
+      .map((gr) => gr.ring),
+  )
+  const toRibbon = toRibbons(ribbons, (r) => r.kind !== 'hollow')
   const fields = layFields({
+    turf: {
+      wet,
+      grown: (p) => toRibbon(p) > 3 && toPaved[texel(p)] > 7 && toEarthWay[texel(p)] > 6,
+    },
     grid,
     smooth,
     water,
@@ -704,6 +732,7 @@ export async function bakePlate(
     places,
     fields,
     grounds,
+    ribbons,
   })
   const shadowAt = (i: number) => model.shadow[i]
 

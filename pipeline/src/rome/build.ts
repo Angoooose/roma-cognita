@@ -76,7 +76,8 @@ for (const f of geo.features) {
 function forms(id: string) {
   const { kind } = places.get(id)!
   // The gardens and groves are on record; where their beds and trees stood is not.
-  if (GROUND_KINDS.has(kind)) return [{ from: -100000, guessed: true }]
+  // Nor is how wide a stream ran, or just where.
+  if (GROUND_KINDS.has(kind) || kind === 'river') return [{ from: -100000, guessed: true }]
   if (kind === 'city-wall' || kind === 'aqueduct')
     return [{ from: -100000, guessed: false }]
   return formsOf(DESIGNS[id] ?? DEFAULT_TEMPLE)

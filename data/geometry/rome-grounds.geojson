@@ -183,6 +183,27 @@
      ]
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "id": "silvae-mausolei-augusti",
+   "properties": {
+    "drawn": "behind the Mausoleum, whose door was on the south (Strabo 5.3.8), between the Via Flaminia and the river (Suetonius, Aug. 100.4); its north edge, short of the Piazza del Popolo, and its other bounds are a guess"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [12.4735, 41.9068],
+      [12.4775, 41.9068],
+      [12.477, 41.9081],
+      [12.4763, 41.9097],
+      [12.4748, 41.9101],
+      [12.4725, 41.9099],
+      [12.4735, 41.9068]
+     ]
+    ]
+   }
   }
  ]
 }

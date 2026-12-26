@@ -1485,10 +1485,44 @@ What is known and what is generated are kept apart in the data too:
     - North of that the Campus is open turf from the Via Flaminia to the river: "a meadow
       for horses and the most suitable drill-field for the youth", where a crop was
       once thrown into the river as accursed (Dionysius 5.13.2–3), so no fields. That
-      it had no trees or worn paths is our inference. Strabo's evergreen turf (5.3.8)
-      is Augustan. In its middle the She-goat's Marsh, sedge and shallow pools
+      it had no trees is our inference. Strabo's evergreen turf (5.3.8)
+      is Augustan. The plain was wet, "essenzialmente paludosa" (Facchin, p. 8), and
+      grazed, so the turf is greener in hollows and scuffed on rises; which spot is which
+      is generated. In its middle the She-goat's Marsh, sedge, reeds, mud and shallow pools
       with no hard edge, round the basin Agrippa made of it (Digital Augustan Rome,
-      Stagnum Agrippae). The Villa Publica and the voting enclosure are points, their
+      Stagnum Agrippae); no source says what grew there.
+    - **How wet it lies** is baked for each spot (plate-2, `wetness` in the pipeline's
+      `campus.ts`) and read by the turf and the grass alike, so the damp ground is greener
+      and its grass thicker and taller. **Old channels**, shallow dips with water standing
+      in them, cross it: two where Facchin has the Tiber's floods run (p. 8 n. 1, from
+      Marconi 2006), by the Via del Corso and the Via del Campo Marzio, and a third for the
+      plain's "numerosi piccoli corsi d'acqua" (p. 8), its place a guess. So are the depth
+      and the bends of all three.
+    - **Grass stands on it close in** (`grass.ts`): tufts on a lattice fixed to the ground
+      round the point looked at, short where it is dry and in rushes where it is wet, thinned
+      out before the lattice's edge. How high the grass stood is not recorded.
+    - **Streams** (`campus.ts`, in the pipeline for their lines and in the engine for their
+      look). The Petronia follows the Via del Plebiscito to the Largo Argentina (Platner &
+      Ashby; Facchin, p. 9) and is taken from there into the marsh, one of the two ways it
+      may have gone. The Aqua Sallustiana, a modern name, comes down the Via del Tritone and
+      by Montecitorio to the marsh (Platner & Ashby; Digital Augustan Rome), though
+      Richardson has it run west to the Tiber. The marsh's outlet reaches the river "forse"
+      by the Ponte Vittorio Emanuele (Facchin, p. 9), its way there a guess. The first two
+      fade in at the hills' foot and break under the Via Flaminia.
+      Each is cut into the ground, its water about a metre under the land and never running
+      uphill (`setLevels`, `cutGround`). The water is the Tiber's shader at a stream's size
+      (`riverWater`'s `brook`), between banks of mud, cut earth and long grass on a mesh of
+      its own, since the terrain's cells are wider than the stream. It widens into pools
+      and into a ford where a path crosses. Its depth, width, reeds and willows are guesses;
+      Ovid gives Rome's wet ground "willows and hollow canes" (_Fasti_ 6.405–406).
+    - **Paths and walks** are ribbons finer than the plates' texels, in the same files. The
+      path from the Porta Fontinalis to the voting ground is attested (Livy 35.10.12), its
+      line is not. The others, to the river, Pompey's theatre and the Mausoleum's yard, are
+      guesses, each from the year what it leads to is there, and spread wide at its door.
+    - **The Mausoleum's grove** stands behind it from 28 BCE (Suetonius, _Aug._ 100.4;
+      Strabo 5.3.8), over the open turf of the years before. Its bounds, its straight walks,
+      its kinds of tree and that they are young are guesses.
+    - The Villa Publica and the voting enclosure are points, their
       plans unknown.
   - **The ground between the houses** (`shading.ts`): trodden earth, varying only a
     little so it stays quieter than the houses, with thin grass where nobody walks.

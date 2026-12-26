@@ -9848,6 +9848,34 @@
         la superficie del Circo Flaminio dovette mantenere una pavimentazione in terra
         battuta
       supports: []
+    - source: livy
+      locator: '35.10.12'
+      url: 'https://www.thelatinlibrary.com/livy/liv.35.shtml'
+      quote: >-
+        alteram ab porta Fontinali ad Martis aram qua in Campum iter esset perduxerunt
+      supports: []
+    - source: platner-ashby
+      locator: 'Campus Martius, p. 93'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        From the beginning the campus Martius was used as pasture for sheep
+      supports: []
+    - source: facchin-2011
+      locator: 'p. 8'
+      quote: >-
+        La pianura del Campo Marzio si presentava essenzialmente paludosa
+      supports: []
+    - source: facchin-2011
+      locator: 'p. 8'
+      quote: >-
+        percorsa da numerosi piccoli corsi d’acqua diretti verso il Tevere
+      supports: []
+    - source: facchin-2011
+      locator: 'p. 8 n. 1'
+      quote: >-
+        scorrevano giù per via del Corso, da un lato, e per via del Campo Marzio e S. Maria
+        sopra la Minerva, dall’altro
+      supports: []
     - { source: pleiades, locator: places/422863 }
   confidence: certain
   review: draft
@@ -9856,24 +9884,34 @@
     for drilling soldiers. The map draws the north as open turf, with a marsh in the
     middle. The south, round the Circus Flaminius, had filled with grand buildings by
     the 2nd century BCE and is drawn as worn earth. Where the grass stopped is our
-    inference, and so is that it had no trees.
+    inference, and so is that it had no trees. The paths and the damp hollows in the grass
+    are illustrative.
   reasoning: >-
-    The level ground between the Capitoline, the Quirinal, the Pincian and the
-    Tiber (Platner & Ashby). Pleiades' point is approximate; the name is set in the
-    middle of the plain, in the bend of the river. The model draws it as open turf:
-    a meadow for horses and a drill-field, where Tarquin's crop was thrown into the
-    river as accursed (Dionysius, writing about 7 BCE of 509). Digital Augustan Rome
-    says the old open field was best preserved in the north-central part, between the
-    later Pantheon and Mausoleum. Strabo's "turf covered with herbage all the year
-    round" is the plain of Augustus' day, and he sets beside it
-    another plain with "sacred groves" and temples close together. That the turf had
-    no trees is an inference from its use. The turf stops at about the line of the
-    Corso Vittorio Emanuele: the south, round the Circus Flaminius, was "a zone of urban
-    grandeur" by the 2nd century BCE, and is drawn as worn earth. That is known at the
-    Largo Argentina, "beaten earth and gravel" before its paving, and argued for the
-    Circus; between them it is our inference. Even the plain was not all empty: the marsh in its
-    middle is drawn, the voting enclosure and the Villa Publica are points because
-    their plans are not known, and tombs such as Sulla's have no known site.
+    The level ground between the Capitoline, the Quirinal, the Pincian and the Tiber
+    (Platner & Ashby). Pleiades' point is approximate; the name is set in the middle of
+    the plain, in the bend of the river. The model draws it as open turf: a meadow for
+    horses and a drill-field, where Tarquin's crop was thrown into the river as accursed
+    (Dionysius, writing about 7 BCE of 509). Digital Augustan Rome says the old open
+    field was best preserved in the north-central part, between the later Pantheon and
+    Mausoleum. Strabo's "turf covered with herbage all the year round" is the plain of
+    Augustus' day, and he sets beside it another plain with "sacred groves" and temples
+    close together. That the turf had no trees is an inference from its use. The turf
+    stops at about the line of the Corso Vittorio Emanuele: the south, round the Circus
+    Flaminius, was "a zone of urban grandeur" by the 2nd century BCE, and is drawn as
+    worn earth. That is known at the Largo Argentina, "beaten earth and gravel" before
+    its paving, and argued for the Circus; between them it is our inference. The turf is
+    drawn uneven, greener in damp hollows and scuffed on the rises, since the plain was
+    "essenzialmente paludosa" (Facchin) and was grazed and drilled on; which spot was
+    which is generated. Two shallow channels follow the ways Facchin has the Tiber's
+    floods run over the plain, by the Via del Corso and the Via del Campo Marzio (p. 8
+    n. 1, from Marconi 2006), and a third stands for the plain's "numerosi piccoli corsi
+    d'acqua"; their depth, their bends and the water in them are guesses. The height of
+    the grass is illustrative. Of the paths, the way from the Porta Fontinalis into the
+    Campus is attested (Livy 35.10.12, of 193 BCE), its line is not; the rest join
+    buildings to the nearest road from the years they stood, or the voting ground to the
+    river, and are guesses. Even the plain was not all empty: the marsh in its middle is
+    drawn, the voting enclosure and the Villa Publica are points because their plans are
+    not known, and tombs such as Sulla's have no known site.
 
 - id: pallacinae
   kind: district
@@ -10268,20 +10306,222 @@
         Rising from the empty, wet surface of that swamp (soon to become the *Stagnum
         Agrippae), Pompey’s theater complex
       supports: [location, from, to]
+    - source: facchin-2011
+      locator: 'p. 9'
+      quote: >-
+        La sua estensione non è verificabile
+      supports: []
+    - source: facchin-2011
+      locator: 'p. 9'
+      quote: >-
+        sono assenti tracce di questa nei carotaggi condotti negli scavi di Crypta Balbi e
+        del tempio di via delle Botteghe oscure
+      supports: []
+    - source: facchin-2011
+      locator: 'p. 9'
+      quote: >-
+        era dotato di un emissario e che andava a sfociare nel Tevere, forse all’altezza del
+        moderno ponte Vittorio Emanuele II
+      supports: []
   confidence: probable
   review: draft
   note: >-
     The marsh in the middle of the Campus Martius where Romulus was said to have
     vanished. Agrippa later turned it into a basin, probably just after our period,
     whose bounds are fairly well known, and the marsh is drawn round those. How far the
-    wet ground really reached isn’t recorded.
+    wet ground really reached isn’t recorded. Its reeds and pools are illustrative, and
+    so is the line of the stream that drained it to the Tiber.
   reasoning: >-
     The marsh in the middle of the Campus Martius where Romulus was said to have
     vanished (Ovid; Livy 1.16). Agrippa later made a basin of it, about 240 by 190 m,
     whose bounds are fairly well known; the marsh is drawn round it. How far the wet
-    ground itself reached is not recorded, so it has no hard edge. The basin belongs to
-    Agrippa's works in the Campus, whose baths were fed from 19 BCE, after the window;
-    the texts cited don't give the basin's own year.
+    ground itself reached is not recorded, so it has no hard edge. Facchin thinks it
+    likelier to have filled much of the central Campus, but cores at the Crypta Balbi
+    and the temple under Via delle Botteghe Oscure found no trace of it, so it stopped
+    short of them. No source describes what grew in it: its reeds are those Ovid gives
+    the Velabrum's wet ground (Fasti 6.405–406). The basin belongs to Agrippa's works in
+    the Campus, whose baths were fed from 19 BCE, after the window; the texts cited
+    don't give the basin's own year. It had an outlet to the Tiber, "forse" by the Ponte
+    Vittorio Emanuele (Facchin); the way between is a guess.
+
+- id: petronia-amnis
+  kind: river
+  within: roma
+  location: [12.4803, 41.8961]
+  names:
+    - { text: Petronia Amnis, lang: la, preferred: true }
+    - { text: Petronia stream, lang: en }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: platner-ashby
+      locator: 'Petronia Amnis, p. 389'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        Petronia amnis est in Tiberim perfluens
+      supports: [to]
+    - source: platner-ashby
+      locator: 'Petronia Amnis, p. 389'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        necessitated the taking of the auspicia peremnia whenever the magistrates crossed
+        it to preside over the comitia centuriata
+      supports: [from]
+    - source: platner-ashby
+      locator: 'Petronia Amnis, p. 389'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        westward to the east end of the porticus Pompeiana. From this point its course is
+        doubtful.
+      supports: [location]
+    - source: facchin-2011
+      locator: 'p. 9'
+      quote: >-
+        seguire un percorso grossomodo coincidente con via del Plebiscito e la prima
+        parte di corso Vittorio Emanuele II
+      supports: [location]
+    - source: facchin-2011
+      locator: 'p. 9'
+      quote: >-
+        da qui non è chiaro che direzione prendesse il corso dell’amnis
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Cati Fons'
+      url: 'https://www.digitalaugustanrome.org/records/cati-fons/'
+      quote: >-
+        Until recently it was thought to stem from the Acqua di S. Felice, which rises
+        today in the courtyard of the Palazzo Quirinale
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    A brook from a spring on the Quirinal. Magistrates took the auspices before they
+    crossed it to hold an assembly in the Campus. It ran by today's Piazza Venezia and
+    Via del Plebiscito, but where it went after that is disputed: the map takes it into
+    the marsh. Its width, banks and bends are guesses.
+  reasoning: >-
+    Festus, a late epitome of the Augustan scholar Verrius Flaccus, says it flowed into
+    the Tiber and that magistrates crossed it with auspices taken when they had business
+    in the Campus (quoted by Platner & Ashby). That the assembly's rite needed it backs
+    it for the whole Republic. Platner & Ashby and Facchin, after Funiciello, trace the
+    same line: down from the Quirinal over the Piazza Venezia and west along the Via del
+    Plebiscito and the start of the Corso Vittorio Emanuele. Past there it either turned
+    south to the river or went on west into the She-goat's Marsh (Coarelli, in Facchin);
+    Platner & Ashby's own article on the spring has it flow "down into Caprae palus". It
+    is drawn into the marsh. Facchin gives the marsh an outlet to the Tiber, "forse" by
+    the Ponte Vittorio Emanuele; the map draws one to there, its way a guess. The
+    spring's place is disputed too: the courtyard of the Quirinal palace, or farther
+    south (Coarelli, in Digital Augustan Rome), so the drawn stream fades in at the
+    hill's foot. It is broken where the Via Flaminia crosses, as if by a culvert, which
+    no source records. Digital Augustan Rome's own page for the stream is empty.
+
+- id: aqua-sallustiana
+  kind: river
+  within: roma
+  location: [12.4838, 41.9024]
+  names:
+    - { text: Aqua Sallustiana, lang: la, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: platner-ashby
+      locator: 'Aqua Sallustiana'
+      url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+      quote: >-
+        crossed the via Lata near the Piazza
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Aqua Sallustiana'
+      url: https://www.digitalaugustanrome.org/records/aqua-sallustiana/
+      quote: >-
+        A modern name given to the subterranean waterway flowing out of the valley between
+        the *Collis Hortulorum and *Quirinal
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Aqua Sallustiana'
+      url: https://www.digitalaugustanrome.org/records/aqua-sallustiana/
+      quote: >-
+        In the pre-Augustan period, it probably fed into the
+      supports: [from, to]
+    - source: facchin-2011
+      locator: 'p. 9'
+      quote: >-
+        Essa era alimentata almeno da due corsi d’acqua principali
+      supports: [from, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A stream from the valley between the Quirinal and the Pincian that probably fed the
+    She-goat's Marsh. It now runs underground, its ancient name is lost and this one is
+    modern. The line is drawn through the few places it is put; its bends, width and banks
+    are guesses.
+  reasoning: >-
+    Facchin names two main streams feeding the marsh, this and the Petronia. Digital
+    Augustan Rome agrees that it "probably" did before Agrippa drained the marsh, and
+    reports its channels under the Via del Tritone (Lanciani) and a stretch found under
+    Montecitorio in 1913. Platner & Ashby take it over the Via Lata near the Piazza Colonna
+    and then south to the Pantheon, "according to one view". Richardson has it run on west to
+    the Tiber instead, by the Ponte Umberto I (in Digital Augustan Rome). The first is
+    drawn, since the marsh needed feeding and both newer sources prefer it. No source says
+    how it passed the Via Flaminia: the map breaks it there, as if by a culvert. Under
+    the Republic it ran in the open only by inference, from its feeding a marsh.
+
+- id: silvae-mausolei-augusti
+  kind: grove
+  within: roma
+  location: [12.4757, 41.9082]
+  names:
+    - { text: Silvae Mausolei Augusti, lang: la, preferred: true }
+    - { text: Groves of the Mausoleum, lang: en }
+  from: 28 BCE
+  to: after 27 BCE
+  prominence: 5
+  sources:
+    - source: suetonius-aug
+      locator: '100.4'
+      quote: >-
+        This structure he had built in his sixth consulship between the Via Flaminia and
+        the bank of the Tiber, and at the same time opened to the public the groves and
+        walks by which it was surrounded
+      supports: [from, location]
+    - source: strabo
+      locator: '5.3.8'
+      quote: >-
+        Behind is a large grove containing charming promenades
+      supports: [location, to]
+    - source: digital-augustan-rome
+      locator: 'Mausoleum: Augustus'
+      url: https://www.digitalaugustanrome.org/records/mausoleum-augustus/
+      quote: >-
+        This formal public landscape probably encompassed the area from the modern
+        Piazza del Popolo up to the pavements of the
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Campus Martius'
+      url: https://www.digitalaugustanrome.org/records/campus-martius/
+      quote: >-
+        the large public parks surrounding it were opened in 29 B.C.
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The groves and walks round his tomb that Augustus opened to the public, by Suetonius
+    in 28 BCE. Strabo puts a large grove behind it, so the map draws only that part.
+    Its bounds, its trees and the lines of its walks are guesses, and so is that the
+    trees were young.
+  reasoning: >-
+    Suetonius gives Augustus' sixth consulship, 28 BCE. Digital Augustan Rome gives 28 in
+    its article on the Mausoleum and 29 in the one on the Campus, citing the same
+    passages; the consulship decides it. Suetonius has the groves round the tomb and
+    Strabo a large one behind it: the door was on the south, so behind is north. Only
+    that is drawn, between the Via Flaminia and the river. Digital Augustan Rome thinks
+    the park "probably" also reached south to the later sundial's pavement; the tomb
+    was still being built there. No source names the trees of the grove (the evergreens
+    Strabo describes were on the mound). They are drawn small, as if planted for the
+    opening, though an older wood may have been taken in. "Silvae Mausolei Augusti" is a
+    description from Suetonius' words, not a recorded name.
 
 - id: villa-publica
   kind: villa

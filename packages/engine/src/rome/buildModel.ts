@@ -1,3 +1,4 @@
+import type { Ribbon } from './campus.ts'
 import * as THREE from 'three/webgpu'
 import {
   ALWAYS,
@@ -85,7 +86,9 @@ export interface BuiltModel {
   waterLevel: number
   /** The river's course, downstream, plane metres (pipeline riverside.ts). */
   riverCourse: [number, number][]
-  /** The clumps of reeds on its banks: x, y round `origin`, the ground, and their size. */
+  /** The streams, paths and walks of the Campus Martius (campus.ts). */
+  ribbons: Ribbon[]
+  /** The clumps of reeds on its banks, by the stream and in the marsh: x, y round `origin`, the ground, and their size. */
   reeds: Float32Array
   /** The detail of its streets, drawn close in (street.ts). */
   street: StreetDetail
@@ -600,6 +603,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     bounds,
     waterLevel: meta.waterLevel,
     riverCourse: meta.riverCourse ?? [],
+    ribbons: meta.ribbons ?? [],
     reeds: new Float32Array(reeds),
     street: street.done(),
     capitals: gather(b.capitals, ox, oy, COURSE),

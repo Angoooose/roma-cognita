@@ -102,6 +102,14 @@ interface Flow {
   bend: F
 }
 
+/** Water like the river's, but a stream's. */
+interface Brook {
+  /** How many times smaller than the river's its ripples, streaks and shallows are. */
+  times: number
+  /** How far from its water, metres, a step off the point drawn is: negative in it. */
+  shore: (step: V2) => F
+}
+
 /** The river's signed distance at `at`, metres from the plate's corner: negative in the water. */
 const shoreAt = (at: V2) =>
   texture(
@@ -121,14 +129,15 @@ const shoreAt = (at: V2) =>
  * laid down; drawn out along the current in streaks. Its face is broken by ripples of
  * several sizes, rougher in some reaches than others, that catch the light and mirror the
  * sky and the bank beyond. Each size goes as it gets too fine to draw at `mpp`, metres
- * per CSS pixel.
+ * per CSS pixel. A `brook` is the same water so many times smaller, with its own banks.
  */
-export function riverWater(at: V2, river: F, mpp: F, flow?: Flow): V3 {
-  const px = mpp.toVar()
-  const out = river.negate().toVar()
+export function riverWater(at: V2, river: F, mpp: F, flow?: Flow, brook?: Brook): V3 {
+  const times = brook?.times ?? 1
+  const px = mpp.mul(times).toVar()
+  const out = river.negate().mul(times).toVar()
   const way = flow ? normalize(flow.way) : vec2(1, 0)
-  const s = (flow ? flow.along : at.x).toVar()
-  const n = (flow ? flow.across : at.y).toVar()
+  const s = (flow ? flow.along : at.x).mul(times).toVar()
+  const n = (flow ? flow.across : at.y).mul(times).toVar()
   const fine = (across: number) => float(1).sub(smoothstep(across * 0.15, across * 0.5, px))
   const field = (long: number, wide: number, seed: number) =>
     bakedNoise(
@@ -142,7 +151,7 @@ export function riverWater(at: V2, river: F, mpp: F, flow?: Flow): V3 {
   // --- its depth and colour ------------------------------------------------------------
   const drift = field(75, 24, 1).toVar()
   /** 1 on the inside of a sharp bend, −1 on the outside. */
-  const inside = flow ? clamp(flow.bend.mul(n).mul(7), -1, 1) : float(0)
+  const inside = flow ? clamp(flow.bend.mul(n).mul(7 / times), -1, 1) : float(0)
   const depth = smoothstep(0, 32, out.sub(inside.mul(7)).add(drift.mul(6))).toVar()
   const streaks = flow
     ? field(110, 6.5, 2)
@@ -223,14 +232,18 @@ export function riverWater(at: V2, river: F, mpp: F, flow?: Flow): V3 {
   const sky = mix(HAZE, ZENITH, smoothstep(0.05, 0.85, R.z))
   // The ray off the water meets the bank if, by the height of what grows on it, it has
   // passed over the shore.
-  const tall = field(30, 30, 6).mul(2.5).add(6.5)
+  const tall = field(30, 30, 6)
+    .mul(2.5)
+    .add(6.5)
+    .div(brook ? 7 : 1)
   // Its line in the water is drawn from a calmer face: from the ripples' own, it would
   // break into specks.
   const calm = reflect(
     V.negate(),
     normalize(vec3(tilt.x.mul(-0.35), tilt.y.mul(-0.35), 1)),
   ).toVar()
-  const seen = shoreAt(at.add(calm.xy.div(max(calm.z, 0.12)).mul(tall)))
+  const past = calm.xy.div(max(calm.z, 0.12)).mul(tall)
+  const seen = brook ? brook.shore(past as unknown as V2).mul(times) : shoreAt(at.add(past))
   const bank = smoothstep(-3, 7, seen)
   colour.assign(mix(colour, mix(sky, SHORE, bank.mul(0.8)), mirror))
   const glint = pow(clamp(dot(N, normalize(L.add(V))), 0, 1), 110)

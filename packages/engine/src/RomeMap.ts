@@ -465,6 +465,7 @@ export class RomeMap {
       this.model.fit(
         target,
         mpp * Math.max(this.container.clientWidth, this.container.clientHeight),
+        mpp,
       )
     }
     this.hover(now)

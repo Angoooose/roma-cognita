@@ -62,6 +62,14 @@ import { bankOf, type BridgeSite, deckProfile } from './bridges.ts'
 import { type FarmKind, farmKind, layFarm, rangeCorners } from './farms.ts'
 import { tombOf } from './tombs.ts'
 import { bankPlants } from './riverside.ts'
+import {
+  cutGround,
+  type Ribbon,
+  ribbonRing,
+  setLevels,
+  toRibbons,
+  wetPlants,
+} from './campus.ts'
 import { bandBehind, type Wharf, wharfGround } from './wharf.ts'
 import { MENDS } from './mends.ts'
 import { bench, chain, type Held, HOLD, slide, trim } from './relief.ts'
@@ -96,7 +104,12 @@ export interface ModelInput {
   /** The country outside the wall (fields.ts), whose groves and orchards the model plants. */
   fields: Fields
   grounds: RecordedGround[]
+  /** The streams, hollows and paths of the Campus (campus.ts); the streams' levels are set here. */
+  ribbons: Ribbon[]
 }
+
+/** How far off its middle a stream is picked, metres: wider than its water, to be hit. */
+const STREAM_PICK_M = 4
 
 /**
  * How each kind of monument is raised: the body's height and roof over it, metres,
@@ -2341,6 +2354,21 @@ export function bakeModel(m: ModelInput) {
     ground[i] = wharfGround(m.wharves, p, ground[i], waterLevel) ?? ground[i]
   }
 
+  // The Campus' hollows, and the beds of its streams, which run in under the engine's own
+  // surface for them.
+  setLevels(m.ribbons, (p) => at(...p), waterLevel)
+  cutGround(ground, m.ribbons, ([x, y], reach, each) => {
+    for (let dy = -reach; dy <= reach; dy += g.texel)
+      for (let dx = -reach; dx <= reach; dx += g.texel) {
+        const i = idx(x + dx, y + dy)
+        if (i < 0) continue
+        each(i, [
+          g.x0 + ((i % g.width) + 0.5) * g.texel,
+          g.y1 - (Math.floor(i / g.width) + 0.5) * g.texel,
+        ])
+      }
+  })
+
   // Whatever was levelled beside the river, its strand stays at the water and the ground
   // rises from it no steeper than a bank, or the terrain's cells would carry the water's
   // edge up with them: a quay's wall or an abutment's stands in front of what is higher.
@@ -2898,7 +2926,13 @@ export function bakeModel(m: ModelInput) {
       ),
   )
 
+  // The stream and the paths over the Campus (campus.ts), which nothing is built on.
+  const { ribbons } = m
+  const toStream = toRibbons(ribbons, (r) => r.kind === 'stream')
+  const toPath = toRibbons(ribbons, (r) => r.kind === 'path' || r.kind === 'walk')
+
   const allowed = (p: Pt, suburb: boolean) => {
+    if (suburb && (toStream(p) < 10 || toPath(p) < 5)) return false
     if (aqueductGrid.nearest(p).d < 5) return false
     if (sample(m.water, p[0], p[1], -1) < 6) return false
     if (streetGrid.nearest(p).d < FABRIC.streetClear) return false
@@ -4057,7 +4091,9 @@ export function bakeModel(m: ModelInput) {
       streetGrid.nearest(p).d >= 6 &&
       monumentGrid.nearest(p).d >= 10 &&
       !insideMonument(p) &&
-      !onWall(p),
+      !onWall(p) &&
+      toStream(p) >= 9 &&
+      toPath(p) >= 3.5,
   ))
     // Until a monument begun within the window takes its ground, as a house does.
     tree(t.x, t.y, t.r, t.kind, [
@@ -4088,6 +4124,25 @@ export function bakeModel(m: ModelInput) {
     )
   })
   for (const t of bank) tree(t.x, t.y, t.r, t.kind)
+  const wet = wetPlants(
+    m.grounds,
+    ribbons,
+    (p) =>
+      streetGrid.nearest(p).d >= 7 &&
+      monumentGrid.nearest(p).d >= 6 &&
+      !insideMonument(p) &&
+      !lots.near(p, 0) &&
+      !inCircuit(p[0], p[1]) &&
+      toPath(p) >= 3,
+  )
+  for (const t of wet)
+    trees.push(
+      ...[t.x, t.y, t.r, t.z ?? at(t.x, t.y)].map((v) => round(v)),
+      ...[t.kind, -100000, 100000],
+    )
+  console.log(
+    `model: ${wet.length} reeds and willows in the marsh, the hollows and along the streams`,
+  )
   console.log(`model: ${bank.length} trees and clumps of reeds on the river's banks`)
   const TREE_STRIDE = 7
 
@@ -4231,6 +4286,14 @@ export function bakeModel(m: ModelInput) {
       treeCount: tre.length / TREE_STRIDE,
       river: m.riverRings.map((r) => r.map(([x, y]) => [round(x), round(y)])),
       riverCourse: m.riverCourse.map(([x, y]) => [round(x), round(y)]),
+      ribbons: ribbons.map((r) => ({
+        ...r,
+        pts: r.pts.map(([x, y, ...q]) => [
+          round(x),
+          round(y),
+          ...q.map((v) => round(v, 100)),
+        ]),
+      })),
       monuments: monuments.map((mo) => ({
         ...mo,
         rings: mo.rings.map((r) => r.map(([x, y]) => [round(x), round(y)])),
@@ -4325,6 +4388,9 @@ export function bakeModel(m: ModelInput) {
   ]
   const drawn = [
     ...monuments.filter((mo) => mo.approx).map((mo) => ({ id: mo.id, ring: mo.rings[0] })),
+    ...ribbons
+      .filter((r) => r.kind === 'stream' && m.places.get(r.id!)?.kind === 'river')
+      .map((r) => ({ id: r.id!, ring: ribbonRing(r, STREAM_PICK_M) })),
     ...(m.places.has('murus-servii-tullii')
       ? [{ id: 'murus-servii-tullii', ring: [...wallPick, wallPick[0]] }]
       : []),

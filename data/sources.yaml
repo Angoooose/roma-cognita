@@ -1845,9 +1845,12 @@
     G. Facchin, Archeologia e storia di un paesaggio urbano: l'area a nord di via delle
     Botteghe Oscure, doctoral thesis, Università Roma Tre (2010/2011)
   url: https://arcadia.sba.uniroma3.it/bitstream/2307/3900/1/Archeologia%20e%20Storia%20di%20un%20paesaggio%20urbano.pdf
+  usedBy: pipeline/src/rome/campus.ts
   note: >-
     Summarises the Siena excavations of 1996–98 at the temple of Via delle Botteghe
-    Oscure, with its size and phases. Cited by its pages.
+    Oscure, with its size and phases; and on pp. 8–15 the marsh, the Petronia and the ways
+    into the Campus, from Funiciello 1995 and Coarelli 1997. Cited by its pages; some of its
+    own references are left blank.
 
 - id: ciancio-rossetto-2022
   kind: modern

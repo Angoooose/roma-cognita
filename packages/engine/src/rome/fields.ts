@@ -88,7 +88,7 @@ export const fieldUniforms = {
 }
 
 /** What the land is used for (pipeline fields.ts `LAND`). */
-const LAND = {
+export const LAND = {
   garden: 1,
   vines: 2,
   olives: 3,
@@ -102,6 +102,8 @@ const LAND = {
   open: 11,
   recorded: 12,
 }
+/** How wet the turf lies in a recorded ground on the Campus: pipeline campus.ts `EDGE_WET`. */
+const TURF_WET = 0.58
 /** A recorded ground's kind (PlanLayer sets `grounds` from plan.json). */
 export const GROUND = { garden: 0, grove: 1, burial: 2, marsh: 3 }
 /** The rows of olives and orchard trees, metres (pipeline fields.ts `ROWS_M`). */
@@ -111,8 +113,8 @@ const ROWS_M = { olives: 9, orchard: 7 }
  * (pipeline fields.ts, which plants each quarter's trees by the same rule).
  */
 const GARDEN_WALK_M = 45
-/** How deep in from a marsh's outline plate-2's blue measures (pipeline fields.ts), metres. */
-const MARSH_DEPTH_M = 60
+/** How deep in from the outline of a ground with no plots plate-2's blue measures (pipeline fields.ts), metres. */
+const SOFT_DEPTH_M = 60
 const QUARTER = { planes: 0, beds: 1, laurels: 2, orchard: 3, lawn: 4 }
 const QUARTERS = [0, 4, 0, 1, 4, 3, 0, 2, 4, 3, 4]
 
@@ -146,6 +148,8 @@ const P = {
   scrub: hex('#8E8D5E'),
   scrubBush: hex('#6D7148'),
   open: hex('#B0A97A'),
+  damp: hex('#7F9455'),
+  tussock: hex('#6F7E48'),
   worn: hex('#B9A985'),
   lawn: hex('#90A064'),
   walk: hex('#CBBE9A'),
@@ -156,12 +160,22 @@ const P = {
   burial: hex('#A89B7E'),
   sedge: hex('#6F7F4C'),
   mire: hex('#6B6A4C'),
-  pool: hex('#5F7A78'),
+  pool: hex('#4C5F5A'),
+  poolSky: hex('#8FA5A3'),
+  shallows: hex('#5E5B43'),
   pit: hex('#5F5442'),
   spoil: hex('#C0B08C'),
   bone: hex('#E6DDC4'),
   hedge: hex('#6F6F49'),
   lane: hex('#C8BA93'),
+}
+
+/** The grass standing on the Campus (grass.ts): at its foot, dry, green, and rushes. */
+export const GRASS = {
+  foot: hex('#66743F'),
+  straw: hex('#B5AC74'),
+  blade: hex('#94A25C'),
+  rush: hex('#71803F'),
 }
 
 /**
@@ -232,6 +246,13 @@ export function fieldsMask(mx: F, my: F) {
     .mul(planUniforms.loaded)
 }
 
+/** A plot's draw for `keepPlot`: one for all open ground, whose second byte is how wet it lies. */
+const plotId = (code: F, g8: F) =>
+  code
+    .mul(256)
+    .add(select(floor(code.div(16)).equal(LAND.open), float(0), g8))
+    .add(7)
+
 /**
  * Whether a plot is drawn, 0 … 1: each has its own draw (`id`, from what it is and
  * the lie of its rows, which neighbours rarely share), and drops out once the
@@ -283,7 +304,7 @@ export function plotShown(mx: F, my: F) {
   const code = floor(raw.r.mul(255).add(0.5))
   const use = floor(code.div(16))
   const g8 = floor(raw.g.mul(255).add(0.5))
-  const keep = keepPlot(code.mul(256).add(g8).add(7), mx, my)
+  const keep = keepPlot(plotId(code, g8), mx, my)
   return select(use.equal(0).or(use.equal(LAND.recorded)), float(1), keep)
 }
 
@@ -373,7 +394,7 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
   // recorded ground carries the farmland it was laid out over, and its rows' direction
   // in 16 steps.
   const g8 = floor(raw.g.mul(255).add(0.5))
-  const keep = keepPlot(code.mul(256).add(g8).add(7), mx, my).toVar()
+  const keep = keepPlot(plotId(code, g8), mx, my).toVar()
   const isRecorded = use.equal(LAND.recorded)
   const a = select(isRecorded, g8.sub(floor(g8.div(16)).mul(16)).div(16), g8.div(256)).mul(
     Math.PI,
@@ -492,7 +513,34 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
     // (pipeline plate.ts `CAMPUS_WORN`); a recorded ground there is a marsh, all turf.
     const wear = select(use.equal(LAND.open), tone.div(15), float(0))
     const bare = smoothstep(0.3, 0.95, wear.mul(0.85).add(uneven.mul(0.75)))
-    return mix(grass, P.worn, bare.mul(0.85)).mul(float(1).add(mottle(3.2, 61).mul(0.1)))
+    // Where it lies low the grass stays damp and green, and on the rises it is dry and
+    // grazed thin, worn through to earth in places (plate-2's green, pipeline campus.ts).
+    const ragged = mottle(11, 62).mul(0.13).add(mottle(3.4, 63).mul(0.09))
+    const wet = select(use.equal(LAND.open), lin.g, float(TURF_WET)).add(ragged).toVar()
+    const damp = smoothstep(0.52, 0.74, wet)
+    const dry = float(1).sub(smoothstep(0.24, 0.46, wet))
+    const scuffed = smoothstep(0.1, 0.26, mottle(6, 86).add(mottle(1.9, 94).mul(0.5))).mul(
+      dry,
+    )
+    const sward = mix(mix(grass, P.damp, damp.mul(0.75)), P.open, dry.mul(0.7))
+    // Tussocks, close in: tufts left by the grazing, each darker on its shaded side.
+    const tuft = smoothstep(0.06, 0.24, mottle(2.1, 87).add(mottle(0.8, 95).mul(0.5))).mul(
+      float(0.45).add(damp.mul(0.55)),
+    )
+    const grazed = mix(mix(sward, P.worn, scuffed.mul(0.7)), P.tussock, tuft.mul(0.42))
+    const turfed = mix(grazed, P.worn, bare.mul(0.85)).mul(
+      float(1).add(mottle(3.2, 61).mul(0.12)).add(mottle(0.6, 88).mul(0.14)),
+    )
+    // Water stands in the lowest of the old channels, mud round it.
+    const low = wet.add(mottle(24, 96).mul(0.3)).add(mottle(4, 97).mul(0.1))
+    const muddy = smoothstep(0.98, 1.06, low)
+    const pool = smoothstep(1.06, 1.09, low)
+    const sky = clamp(float(0.45).add(mottle(9, 98)), 0, 1)
+    return mix(
+      mix(turfed, P.shallows, muddy.mul(0.55)),
+      mix(P.pool, P.poolSky, sky),
+      pool.mul(0.9),
+    )
   }
   const drawn = vec3(colour).toVar()
   // Inside the wall, and where the plots have thinned out, it is the ground as it was.
@@ -602,7 +650,7 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
             // The She-goat's Marsh in the Campus' turf (Ovid, _Fasti_ 2.491): sedge, mire
             // and shallow pools. Nobody recorded where it ended, so it has no edge, only
             // ground wetter towards the middle.
-            const depth = abs(signed(lin.b)).mul(MARSH_DEPTH_M).toVar()
+            const depth = abs(signed(lin.b)).mul(SOFT_DEPTH_M).toVar()
             const wet = smoothstep(
               4,
               44,
@@ -614,9 +662,23 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
             const sedge = mix(P.sedge, P.mire, smoothstep(-0.15, 0.3, lie)).mul(
               float(1).add(mottle(2.6, 85).mul(0.12)),
             )
-            const pool = smoothstep(0.24, 0.32, lie).mul(smoothstep(0.55, 0.95, wet))
+            // Pools in its lowest places, ragged with tufts, wet mud round them, dark where
+            // the reeds shade them and pale where they give back the sky.
+            const low = lie
+              .add(mottle(3.4, 89).mul(0.14))
+              .add(mottle(1.1, 90).mul(0.06))
+              .toVar()
+            const deep = smoothstep(0.5, 0.9, wet)
+            const muddy = smoothstep(0.06, 0.2, low).mul(deep)
+            const pool = smoothstep(0.17, 0.215, low).mul(deep)
+            const sky = clamp(float(0.4).add(mottle(17, 91).mul(0.9)), 0, 1)
+            const water = mix(P.pool, P.poolSky, sky.mul(smoothstep(0.2, 0.34, low)))
             look.assign(
-              mix(mix(campusTurf(), sedge, wet.mul(0.85)), P.pool, pool.mul(0.75)),
+              mix(
+                mix(mix(campusTurf(), sedge, wet.mul(0.85)), P.shallows, muddy.mul(0.6)),
+                water,
+                pool.mul(0.92),
+              ),
             )
           })
           .ElseIf(groundKind.equal(GROUND.grove), () => {
@@ -631,6 +693,17 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
                 float(1).add(mottle(2.8, 73).mul(0.09)),
               ),
             )
+            // One laid out on the Campus has no field's edge: its floor runs out raggedly
+            // into the turf, as a marsh does.
+            If(floor(g8.div(16)).equal(LAND.open), () => {
+              const depth = abs(signed(lin.b)).mul(SOFT_DEPTH_M)
+              const under = smoothstep(
+                2,
+                16,
+                depth.add(mottle(16, 92).mul(9)).add(mottle(4, 93).mul(3)),
+              ).mul(smoothstep(0, 5, depth))
+              look.assign(mix(campusTurf(), look, under))
+            })
           })
           .Else(() => {
             // A garden, quarter by quarter between its gravel walks (`QUARTER`): `u`, `v`

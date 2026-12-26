@@ -42,6 +42,8 @@ import {
   vec3,
   vec4,
 } from 'three/tsl'
+import { pathMesh, type Ribbon, streamMesh } from './campus.ts'
+import { Grass } from './grass.ts'
 import { TILE_DROP, terrainUniforms } from '../terrain/material.ts'
 import type { Ground } from './PlanLayer.ts'
 import { FINISH_SALT, FINISH_TO } from './finish.ts'
@@ -404,6 +406,10 @@ export class ModelLayer {
   private course: [number, number][] = []
   private river?: THREE.Mesh
   private reeds?: THREE.Mesh
+  private ribbonLines: Ribbon[] = []
+  /** The streams and the paths over the Campus (campus.ts), and its grass (grass.ts). */
+  private ribbons: THREE.Mesh[] = []
+  private grass = new Grass()
   private occlusion: Occlusion | null = null
   private ground: ((x: number, y: number) => number) | null = null
   private ceiling: Ceiling | null = null
@@ -545,6 +551,7 @@ export class ModelLayer {
     this.origin = [ox, oy]
     this.waterLevel = built.waterLevel
     this.course = built.riverCourse
+    this.ribbonLines = built.ribbons
     this.reeds = reedMesh(built.reeds, this.origin)
     this.group.add(this.reeds)
     // Its buildings, and its ground (`buildGround`) round its extent.
@@ -894,6 +901,11 @@ export class ModelLayer {
     )
     this.river.frustumCulled = false
     this.group.add(this.river)
+    const ground = this.ground
+    this.ribbons = [streamMesh, pathMesh].map((mesh) =>
+      mesh(this.ribbonLines, ground, this.origin),
+    )
+    this.group.add(...this.ribbons, this.grass.mesh)
     if (this.occlusion) {
       const ceiling = new Ceiling(this.occlusion.bounds, g, this.waterLevel)
       this.known?.eachBase((x, y, base) => ceiling.raise(x, y, base))
@@ -1086,7 +1098,12 @@ export class ModelLayer {
     sun.shadow.autoUpdate = true
     for (const c of this.group.children)
       c.visible =
-        c !== this.street && c !== this.river && c !== this.reeds && c !== this.litGroup
+        c !== this.street &&
+        c !== this.river &&
+        !this.ribbons.includes(c as THREE.Mesh) &&
+        c !== this.grass.mesh &&
+        c !== this.reeds &&
+        c !== this.litGroup
     this.levelTiles(null, 0)
     // `fit` sets the shadow back to the view on the next frame.
     sun.shadow.radius = SOFT_TEXELS
@@ -1289,7 +1306,8 @@ export class ModelLayer {
    * its texels stay near a metre however close the view; called per frame while the
    * model shows.
    */
-  fit(target: THREE.Vector3, viewM: number) {
+  fit(target: THREE.Vector3, viewM: number, mpp: number) {
+    this.grass.follow(target.x, target.y, mpp)
     this.viewM.value = viewM
     const half = Math.min(3200, Math.max(250, viewM * 0.75))
     const cam = sun.shadow.camera
