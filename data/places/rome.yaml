@@ -13521,6 +13521,12 @@
           quote: >-
             west of the curia, IN Lautumiis
           supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Porcia, p. 82'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/basilicae.html
+          quote: >-
+            It stood a little west of the curia
+          supports: [known]
         - source: zampieri-2017
           locator: 'p. 129'
           url: https://pstorage-leicester-213265548798.s3.amazonaws.com/18484844/2017ZAMPIERIEPhD.pdf
@@ -13607,6 +13613,12 @@
         It was burned in 52 B.C. with the curia of Sulla at the funeral of Clodius,
         and probably totally destroyed, as there is no further mention of it
       supports: [to, condition]
+    - source: digitales-forum-romanum
+      locator: 'Basilica Porcia'
+      url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-porcia/basilica-porcia
+      quote: >-
+        Die Basilica wurde nicht mehr neu aufgebaut
+      supports: [to]
   confidence: uncertain
   review: draft
   note: >-
