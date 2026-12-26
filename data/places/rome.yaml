@@ -8306,6 +8306,13 @@
       supports: [location]
     - source: digital-augustan-rome
       locator: 'Via di S. Gregorio'
+      url: https://www.digitalaugustanrome.org/records/via-di-s-gregorio/
+      quote: >-
+        the connection of the intramural street with the *Via Appia is entirely
+        hypothetical
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Via di S. Gregorio'
       url: 'https://www.digitalaugustanrome.org/records/via-di-s-gregorio/'
       quote: >-
         its antiquity and course are assured archaeologically with finds of street pavers
@@ -8323,9 +8330,9 @@
   review: draft
   note: >-
     The street from the Porta Capena, where the Via Appia left the city, up the valley
-    between the Palatine and the Caelian to the Sacra Via. Its ancient name isn’t
-    known. An excavation found it paved and nearly 6 m wide, with footways. The ground
-    between the known stretches is a likely line.
+    between the Palatine and the Caelian to the Sacra Via. Its ancient name isn’t known.
+    An excavation found it paved and nearly 6 m wide, with footways. Between there and
+    the gate nothing of it has been found, so that part is a likely line and no more.
   reasoning: >-
     The street from the Porta Capena, where the Via Appia left the city, north up
     the valley between the Palatine and the Caelian to the Sacra Via. Its ancient
