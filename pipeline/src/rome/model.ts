@@ -2001,6 +2001,26 @@ export function bakeModel(m: ModelInput) {
       })
     }
   }
+  // The stairs cut down into a terrace (a design's `stair`): the ground under one taken
+  // down below its steps, as far to either side as its own coarse mesh would show in it.
+  for (const mo of sites) {
+    const { centre, axis } = mo.design!
+    const stair = (mo.design!.d as { stair?: Stair }).stair
+    if (!stair) continue
+    const { u, v, fall } = stair
+    const reach = Math.hypot(...u, ...v) + g.texel
+    for (let y = centre[1] - reach; y <= centre[1] + reach; y += g.texel)
+      for (let x = centre[0] - reach; x <= centre[0] + reach; x += g.texel) {
+        const k = idx(x, y)
+        if (k < 0) continue
+        const dx = g.x0 + ((k % g.width) + 0.5) * g.texel - centre[0]
+        const dy = g.y1 - (Math.floor(k / g.width) + 0.5) * g.texel - centre[1]
+        const [a, b] = [dx * axis[1] - dy * axis[0], dx * axis[0] + dy * axis[1]]
+        if (a < u[0] - g.texel || a > u[1] + g.texel || b < v[0] || b > v[1]) continue
+        const down = Math.min(1, (b + g.texel - v[0]) / (v[1] - v[0]))
+        ground[k] = Math.min(ground[k], mo.base - fall * down - 0.2)
+      }
+  }
   // The pits dug for foundations (a design's `pit`), after every site near them, whose
   // walks they were cut into: a half-round and what lies before it, at its level, the
   // ground outside coming down to it over `bank`. The building is told how high that
@@ -4489,6 +4509,13 @@ interface Shops {
   sides: boolean[]
   from?: number
   to?: number
+}
+
+/** A terrace's stair as its design has it: across, along from head to foot, and its fall. */
+interface Stair {
+  u: [number, number]
+  v: [number, number]
+  fall: number
 }
 
 /** A road up along a precinct's front to its gate (the engine's `Porticus.ramp`). */

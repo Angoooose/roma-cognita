@@ -8,6 +8,7 @@ const DESIGN = {
   model: 'terrace',
   paving: 'tufa',
   deck: DECK,
+  stair: { u: [-19, -15], v: [4, 22], fall: 5 },
   centre: [0, 0],
   size: [40, 40],
   bearing: 0,
@@ -45,6 +46,13 @@ it('leaves the street under a terrace open from end to end', () => {
   expect(clear([-16, 24.1, -4], [16, 24.1, -10.4])).toBe(true)
   // But not beside it, through the masonry.
   expect(clear([-16, 21, -4], [16, 21, -10.4])).toBe(false)
+})
+
+it('brings its stair down through it to the street, and leaves the way up open', () => {
+  expect(clear([-17, 26, -3.4], [-17, 3, 1.6])).toBe(true)
+  // Its foot, at the height it falls to.
+  expect(clear([-17, 21.9, -4], [-17, 21.9, -4.8])).toBe(true)
+  expect(clear([-17, 21.9, -4], [-17, 21.9, -5.2])).toBe(false)
 })
 
 it('opens each shop under it in front, and by a door onto the street', () => {

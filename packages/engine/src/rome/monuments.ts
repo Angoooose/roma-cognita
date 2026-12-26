@@ -3863,8 +3863,8 @@ interface Terrace {
   paving: 'tufa' | 'travertine'
   /** From and to across, how far out, how many shops, and the street under it. */
   deck?: { u: [number, number]; out: number; shops: number; street: Covered }
-  /** From and to across, how far it runs out, and how far it goes down. */
-  stair?: { u: [number, number]; out: number; fall: number }
+  /** Cut down into it: from and to across, from its head to its foot, and how far it goes down. */
+  stair?: { u: [number, number]; v: [number, number]; fall: number }
   /** Its middle, and its size across and along. */
   basin?: { at: Pt; size: Pt }
 }
@@ -4048,7 +4048,13 @@ const terrace: Build<Design & Terrace> = (F, d, w, l, face) => {
   const T = PART.tufaGrey
   const slab = (u0: number, u1: number, v0: number, v1: number) =>
     F.box(u0, u1, v0, v1, -F.deep, floor, T, C[d.paving])
-  slab(-w / 2, w / 2, -l / 2, l / 2)
+  if (d.stair) {
+    // Its masonry on either side of the stair and behind it.
+    const { u, v } = d.stair
+    slab(-w / 2, u[0], -l / 2, l / 2)
+    slab(u[1], w / 2, -l / 2, l / 2)
+    slab(u[0], u[1], -l / 2, v[0])
+  } else slab(-w / 2, w / 2, -l / 2, l / 2)
   // A coping along the edges that stand over lower ground, open where something meets them.
   const cope = (from: number, to: number, v: number) => {
     if (to - from > 0.5) F.box(from, to, v - 0.7, v + 0.12, floor - 0.3, kerb, face)
@@ -4089,24 +4095,24 @@ const terrace: Build<Design & Terrace> = (F, d, w, l, face) => {
       )
   }
   if (d.stair) {
-    const { u, out, fall } = d.stair
-    const [v0, v1] = [l / 2, l / 2 + out]
-    for (const e of u) {
-      const [a, b, p, q] = [e - 0.2, e + 0.2, floor + 0.5, floor - fall + 0.5]
-      const low = -fall - 3
-      F.quad([a, v1, q], [b, v1, q], [b, v0, p], [a, v0, p], face)
-      F.quad([b, v1, low], [b, v0, low], [b, v0, p], [b, v1, q], T)
-      F.quad([a, v0, low], [a, v1, low], [a, v1, q], [a, v0, p], T)
-      F.quad([a, v1, low], [b, v1, low], [b, v1, q], [a, v1, q], T)
-    }
+    const { u, v, fall } = d.stair
     // A paved slope with a step every two metres or so.
-    const n = Math.round(out / 2)
-    const at = (k: number) => floor - (fall * k) / n
+    const n = Math.round((v[1] - v[0]) / 2)
+    const at = (x: number) => floor - (fall * (x - v[0])) / (v[1] - v[0])
     for (let k = 0; k < n; k++) {
-      const [a, b] = [v0 + ((v1 - v0) * k) / n, v0 + ((v1 - v0) * (k + 1)) / n]
-      const [za, zb] = [at(k) - 0.14, at(k + 1)]
+      const [a, b] = [k, k + 1].map((i) => v[0] + ((v[1] - v[0]) * i) / n)
+      const [za, zb] = [at(a) - 0.14, at(b)]
       F.quad([u[0], b, zb], [u[1], b, zb], [u[1], a, za], [u[0], a, za], C.tufa)
       F.box(u[0], u[1], b - 0.35, b, zb - 0.4, zb + 0.02, face)
+    }
+    // The coping of the terrace on either side of it, and past the terrace its own low walls.
+    for (const [e, s] of [
+      [u[0], -1],
+      [u[1], 1],
+    ]) {
+      const [a, b] = [Math.min(e, e + 0.5 * s), Math.max(e, e + 0.5 * s)]
+      F.box(a, b, v[0], l / 2, floor - 0.3, kerb, face)
+      F.box(a, b, l / 2, v[1], -fall - 3, at(l / 2) + 0.5, T, face)
     }
   }
   if (d.basin) {

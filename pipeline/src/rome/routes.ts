@@ -187,7 +187,7 @@ export const ROUTES: Route[] = [
     lines: [
       [
         {
-          at: [12.484969, 41.889037],
+          at: [12.485005, 41.889014],
           next: 'straight',
           what: 'the stairs of Cacus: it "descended the hill at the Scalae Caci, before turning at a right angle to run below the platform of the Temple of Magna Mater" (Digital Augustan Rome, Clivus Victoriae)',
         },

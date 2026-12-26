@@ -238,8 +238,9 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     ease: 16,
     paving: 'tufa',
     basin: { at: [18.5, 22.5], size: [3, 3.6] },
-    // The Scalae Caci, down the slope towards the Circus from before Victory's temple.
-    stair: { u: [-22.5, -18.5], out: 26, fall: 8.5 },
+    // The Scalae Caci, down between the platform and Augustus's house from before Victory's
+    // temple, to the ground's height where the street comes out from under the vaults.
+    stair: { u: [-27, -23], v: [9.5, 29.4], fall: 5.4 },
     kept: [-29, 29, 27, 54],
     // After the fire of 111 BCE carried out over the street, on vaults with shops in them.
     // The street's heights are those of the ground along it.
@@ -249,7 +250,7 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
         deck: { u: [-16.5, 21], out: 17, shops: 7, street: { wide: 4.4, z: [-6.1, -14] } },
       },
     ],
-    why: 'The "large, paved platform" before the Magna Mater\'s steps where her games were played (DAR, Magna Mater, Aedes; Cicero, De haruspicum responso 24), one level with the shrine and temple of Victory beside it. It ended at the Clivus Victoriae until some time after the fire of 111 BCE, when "modest vaults" carried it over the street, with shops "opening onto the street" in them (DAR, after Pensabene): drawn as a barrel over the street and a row of vaulted rooms with their doors on it, stepping down with the slope; that they were open in the outer wall too is a guess. Its edges are drawn on Rose\'s plan after Carandini\'s Atlas (JRA 38, 2025, fig. 5, scale bar 40 m), laid on OpenStreetMap\'s outline of the Magna Mater\'s podium (the House of Livia then falls within a metre of its own): the street\'s inner side, and the outer side of the later building over it. Its south edge is "indeterminate" (DAR), its paving\'s stone, its height over the slope, the shops\' number and the end of the stair are guessed. The basin, "3 x 3.6 m" of tufa, lay before the temple; its spot is a guess.',
+    why: 'The "large, paved platform" before the Magna Mater\'s steps where her games were played (DAR, Magna Mater, Aedes; Cicero, De haruspicum responso 24), one level with the shrine and temple of Victory beside it. It ended at the Clivus Victoriae until some time after the fire of 111 BCE, when "modest vaults" carried it over the street, with shops "opening onto the street" in them (DAR, after Pensabene): drawn as a barrel over the street and a row of vaulted rooms with their doors on it, stepping down with the slope; that they were open in the outer wall too is a guess. Its edges are drawn on Rose\'s plan after Carandini\'s Atlas (JRA 38, 2025, fig. 5, scale bar 40 m), laid on OpenStreetMap\'s outline of the Magna Mater\'s podium (the House of Livia then falls within a metre of its own): the street\'s inner side, and the outer side of the later building over it. Its south edge is "indeterminate" (DAR), its paving\'s stone, its height over the slope, the shops\' number and how steep the stair was are guessed. The stair ran "between the platform of the Temple of Magna Mater and a foundation wall belonging to Augustus\' residence" and its steps "intersect the Clivus Victoriae as it emerged from below the platform" (DAR, Scalae Caci): it is drawn down to the street there and no further, since how far it went on "is unknown". The basin, "3 x 3.6 m" of tufa, lay before the temple; its spot is a guess.',
   },
   'aedes-magnae-matris': {
     model: 'temple',
@@ -378,11 +379,11 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
   },
   'casa-romuli': {
     model: 'hut',
-    at: [12.485013, 41.88898],
+    at: [12.484895, 41.888985],
     size: [3.6, 4.9],
     kept: [-7, 7, -5, 11],
     bearing: 225,
     h: 1.9,
-    why: 'A thatched hut kept up as a relic and rebuilt in the same style when damaged (Dionysius 1.79.11); drawn as the excavated Iron Age huts on the Cermalus, "c. 5 x 4 m" (DAR), Hut A 4.9 by 3.6 m. Burnt in 38 BCE (Dio 48.43.4) and rebuilt. Its exact spot is not known: it is drawn beside the Scalae Caci near their head.',
+    why: 'A thatched hut kept up as a relic and rebuilt in the same style when damaged (Dionysius 1.79.11); drawn as the excavated Iron Age huts on the Cermalus, "c. 5 x 4 m" (DAR), Hut A 4.9 by 3.6 m. Burnt in 38 BCE (Dio 48.43.4) and rebuilt. Its exact spot is not known: it is drawn beside the foot of the stretch of the Scalae Caci that is drawn.',
   },
 }

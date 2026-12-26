@@ -4314,11 +4314,12 @@
   form:
     - part: base
       known: >-
-        The stairs of Cacus came up beside it, a gentle slope with a step every 2 m.
+        The stairs of Cacus came up beside it, a gentle slope with a step every 2 m. They
+        met the street that ran below it.
       guessed: >-
         How high it stood over the slope, its walls and where its sides ran. Its
-        southern edge has not been found. When the stairs were made, and how far down they
-        went.
+        southern edge has not been found. When the stairs were made, how steep they
+        were, and how far they went on below the street, where none are drawn.
       to: 110 BCE
       sources:
         - source: digital-augustan-rome
@@ -4328,6 +4329,13 @@
             several steps with a gentle grade (a step every 2 m: Pensabene 239) are
             preserved between the platform of the Temple of Magna Mater and a foundation
             wall
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Scalae Caci'
+          url: https://www.digitalaugustanrome.org/records/scalae-caci/
+          quote: >-
+            The steps intersect the … as it emerged from below the platform of the Temple
+            of Magna Mater
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Scalae Caci'
@@ -4346,11 +4354,12 @@
       known: >-
         Vaults carried it out over the street below, with small shops in them that
         opened onto it. The stairs of Cacus came up beside it, a gentle slope with a
-        step every 2 m.
+        step every 2 m, and met the street where it came out from under the vaults.
       guessed: >-
         The year the vaults were built, after the fire of 111 BCE. Their height, how many
         shops, and that these were open in front as well as on the street. The southern
-        edge, when the stairs were made and how far down they went.
+        edge, when the stairs were made, how steep they were, and how far they went on
+        below the street, where none are drawn.
       from: 109 BCE
       sources:
         - source: digital-augustan-rome
@@ -4360,6 +4369,13 @@
             several steps with a gentle grade (a step every 2 m: Pensabene 239) are
             preserved between the platform of the Temple of Magna Mater and a foundation
             wall
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Scalae Caci'
+          url: https://www.digitalaugustanrome.org/records/scalae-caci/
+          quote: >-
+            The steps intersect the … as it emerged from below the platform of the Temple
+            of Magna Mater
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Scalae Caci'
@@ -14643,7 +14659,7 @@
 - id: casa-romuli
   kind: house
   within: roma
-  location: [12.485013, 41.88898]
+  location: [12.484895, 41.888985]
   names:
     - { text: Casa Romuli, lang: la, preferred: true }
     - { text: Hut of Romulus, lang: en }
@@ -14763,8 +14779,8 @@
     not said, so that it stood again the next year is a guess. Drawn as the Iron Age
     huts found beside it, about 5 by 4 m. Those were covered by the Magna Mater's
     platform, so this one "must have stood elsewhere in the vicinity" (Digital Augustan
-    Rome); its exact spot is not known, and it is drawn beside the stairs near their
-    head.
+    Rome); its exact spot is not known, and it is drawn
+    beside the foot of the stretch of stairs that is drawn.
 
 # --- the river and the Forum Boarium, further ------------------------------------
 # For the model's buildings (pipeline/src/rome/designs/south.ts). The Forum
