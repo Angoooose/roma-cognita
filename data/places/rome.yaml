@@ -7651,6 +7651,14 @@
         the via Tiburtina and Labicana , … the Subura and the Argiletum — all reached the
         crossing over the Tiber just below the island … It was thus, there is little doubt, a
         part of the original trade route
+      supports: []
+    - source: livy
+      locator: '1.19.2–3'
+      url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0151:book=1:chapter=19
+      quote: >-
+        built the temple of Janus at the bottom of the Argiletum … Twice since Numa's
+        reign has it been closed: once in the consulship of Titus Manlius, after the
+        conclusion of the First Punic War
       supports: [from]
     - source: cicero-att
       locator: '1.14.7'
