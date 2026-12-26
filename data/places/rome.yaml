@@ -13654,6 +13654,13 @@
             On the west it was united to the house of the Vestals by "the common
             wall" of which we have spoken.
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Domus Publica'
+          url: https://www.digitalaugustanrome.org/records/domus-publica/
+          quote: >-
+            A wall of Republican date divided the … from the Atrium Vestae and formed
+            its W boundary
+          supports: [known]
     - part: walls
       guessed: >-
         The plan of its rooms, how far east it ran, and the shops along the Sacred
@@ -13750,6 +13757,13 @@
       quote: >-
         after he became pontifex maximus, in the official residence on the Sacred
         Way
+      supports: []
+    - source: van-deman-1909
+      locator: 'p. 11'
+      url: https://archive.org/download/atriumvestae00vanduoft/atriumvestae00vanduoft_djvu.txt
+      quote: >-
+        during the later Republic and the early Empire … there were recognized four
+        separate parts … the Domus publica, in which the Pontifex
       supports: [from]
     - source: digital-augustan-rome
       locator: 'Domus Publica'
