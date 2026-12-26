@@ -242,8 +242,14 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     stair: { u: [-22.5, -18.5], out: 26, fall: 8.5 },
     kept: [-29, 29, 27, 54],
     // After the fire of 111 BCE carried out over the street, on vaults with shops in them.
-    phases: [{ from: -108, deck: { u: [-16.5, 21], out: 17, shops: 7, street: 4.4 } }],
-    why: "The \"large, paved platform\" before the Magna Mater's steps where her games were played (DAR, Magna Mater, Aedes; Cicero, De haruspicum responso 24), one level with the shrine and temple of Victory beside it. It ended at the Clivus Victoriae until some time after the fire of 111 BCE, when vaults carried it over the street, with shops in them (DAR, after Pensabene). Its edges are drawn on Rose's plan after Carandini's Atlas (JRA 38, 2025, fig. 5, scale bar 40 m), laid on OpenStreetMap's outline of the Magna Mater's podium (the House of Livia then falls within a metre of its own): the street's inner side, and the outer side of the later building over it. Its south edge is \"indeterminate\" (DAR), its paving's stone, its height over the slope, the shops' number and the end of the stair are guessed. The basin, \"3 x 3.6 m\" of tufa, lay before the temple; its spot is a guess.",
+    // The street's heights are those of the ground along it.
+    phases: [
+      {
+        from: -108,
+        deck: { u: [-16.5, 21], out: 17, shops: 7, street: { wide: 4.4, z: [-6.1, -14] } },
+      },
+    ],
+    why: 'The "large, paved platform" before the Magna Mater\'s steps where her games were played (DAR, Magna Mater, Aedes; Cicero, De haruspicum responso 24), one level with the shrine and temple of Victory beside it. It ended at the Clivus Victoriae until some time after the fire of 111 BCE, when "modest vaults" carried it over the street, with shops "opening onto the street" in them (DAR, after Pensabene): drawn as a barrel over the street and a row of vaulted rooms with their doors on it, stepping down with the slope; that they were open in the outer wall too is a guess. Its edges are drawn on Rose\'s plan after Carandini\'s Atlas (JRA 38, 2025, fig. 5, scale bar 40 m), laid on OpenStreetMap\'s outline of the Magna Mater\'s podium (the House of Livia then falls within a metre of its own): the street\'s inner side, and the outer side of the later building over it. Its south edge is "indeterminate" (DAR), its paving\'s stone, its height over the slope, the shops\' number and the end of the stair are guessed. The basin, "3 x 3.6 m" of tufa, lay before the temple; its spot is a guess.',
   },
   'aedes-magnae-matris': {
     model: 'temple',
@@ -372,7 +378,7 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
   },
   'casa-romuli': {
     model: 'hut',
-    at: [12.484938, 41.889074],
+    at: [12.485013, 41.88898],
     size: [3.6, 4.9],
     kept: [-7, 7, -5, 11],
     bearing: 225,

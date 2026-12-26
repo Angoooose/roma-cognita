@@ -4344,12 +4344,13 @@
           supports: [guessed]
     - part: base
       known: >-
-        Vaults carried it out over the street below, with small shops in them. The
-        stairs of Cacus came up beside it, a gentle slope with a step every 2 m.
+        Vaults carried it out over the street below, with small shops in them that
+        opened onto it. The stairs of Cacus came up beside it, a gentle slope with a
+        step every 2 m.
       guessed: >-
-        The year the vaults were built, after the fire of 111 BCE. Their height and how
-        many shops. The southern edge, when the stairs were made and how far down they
-        went.
+        The year the vaults were built, after the fire of 111 BCE. Their height, how many
+        shops, and that these were open in front as well as on the street. The southern
+        edge, when the stairs were made and how far down they went.
       from: 109 BCE
       sources:
         - source: digital-augustan-rome
@@ -14642,7 +14643,7 @@
 - id: casa-romuli
   kind: house
   within: roma
-  location: [12.484938, 41.889074]
+  location: [12.485013, 41.88898]
   names:
     - { text: Casa Romuli, lang: la, preferred: true }
     - { text: Hut of Romulus, lang: en }

@@ -36,7 +36,7 @@ import {
   type Tholos,
   tholos,
 } from './architecture.ts'
-import { type Builder, C, type Pt, SKIN, STONE } from './builder.ts'
+import { BLOCKS, type Builder, C, type Pt, SKIN, STONE } from './builder.ts'
 import {
   beak,
   draped,
@@ -3853,14 +3853,193 @@ const square: Build<
  * in shops and whose ends let the street through; a stepped way goes down from its
  * front (`stair`), and a basin is sunk in its floor.
  */
+interface Covered {
+  wide: number
+  /** Its height at either end, under the terrace's paving. */
+  z: [number, number]
+}
+
 interface Terrace {
   paving: 'tufa' | 'travertine'
-  /** From and to across, how far out, how many shops, and how wide the street under it is. */
-  deck?: { u: [number, number]; out: number; shops: number; street: number }
+  /** From and to across, how far out, how many shops, and the street under it. */
+  deck?: { u: [number, number]; out: number; shops: number; street: Covered }
   /** From and to across, how far it runs out, and how far it goes down. */
   stair?: { u: [number, number]; out: number; fall: number }
   /** Its middle, and its size across and along. */
   basin?: { at: Pt; size: Pt }
+}
+
+/**
+ * The masonry between the street and the shops and on either side of a shop, and behind
+ * the street's inner wall, so that its paving runs down the middle; how far a floor lies
+ * over the ground at its higher end; how high the vaults stand over their floors; the
+ * least there is over a crown; and a shop's door. Their heights are guesses.
+ */
+const VAULTS = {
+  wall: 0.7,
+  inner: 1.9,
+  floor: 0.3,
+  shop: 4.4,
+  street: 5,
+  over: 1.2,
+  door: { w: 2.6, h: 2.7 },
+}
+
+/** An arch's outline, `r` in radius about `x`, sprung at `z`: along and up. */
+const archLine = (x: number, z: number, r: number, n = 10) =>
+  Array.from({ length: n + 1 }, (_, k): Pt => {
+    const a = Math.PI * (1 - k / n)
+    return [x + Math.cos(a) * r, z + Math.sin(a) * r]
+  })
+
+/** A wall's face (at v = 0) from a to b and lo to hi, open in an arch from `sill` up, with its ring of voussoirs. */
+const pierced = (
+  F: Frame,
+  [a, b]: Pt,
+  [lo, hi]: Pt,
+  arch: { x: number; r: number; spring: number; sill: number },
+  col: THREE.Color,
+  ring: THREE.Color,
+) => {
+  const { x, r, spring, sill } = arch
+  const plain = F.b.look
+  const blocks = SKIN.blocks * 10 + BLOCKS.tufa
+  F.b.look = blocks
+  const plate = (u0: number, u1: number, z0: number, z1: number) =>
+    F.quad([u1, 0, z0], [u0, 0, z0], [u0, 0, z1], [u1, 0, z1], col)
+  plate(a, x - r, lo, hi)
+  plate(x + r, b, lo, hi)
+  if (sill > lo) plate(x - r, x + r, lo, sill)
+  const [line, outer] = [archLine(x, spring, r), archLine(x, spring, r + 0.5)]
+  for (let k = 0; k + 1 < line.length; k++) {
+    const [p, q, s, t] = [line[k], line[k + 1], outer[k + 1], outer[k]]
+    F.quad([q[0], 0, q[1]], [p[0], 0, p[1]], [p[0], 0, hi], [q[0], 0, hi], col)
+    F.b.look = plain
+    F.quad(
+      [q[0], 0.05, q[1]],
+      [p[0], 0.05, p[1]],
+      [t[0], 0.05, t[1]],
+      [s[0], 0.05, s[1]],
+      ring,
+    )
+    F.b.look = blocks
+  }
+  F.b.look = plain
+}
+
+/**
+ * The vaults that carry a terrace out over a street on a slope: a barrel over the street
+ * along the terrace's old edge, and between it and the outer wall a row of vaulted shops,
+ * each with a door on the street and open in front. All step down with the street, shop
+ * by shop; its floor is the ground's own.
+ */
+const vaults = (
+  F: Frame,
+  [u0, u1]: Pt,
+  [v0, v1]: Pt,
+  shops: number,
+  street: Covered,
+  stone: THREE.Color,
+  ring: THREE.Color,
+) => {
+  const V = VAULTS
+  const [dim, dark] = [0.72, 0.5].map((k) => stone.clone().multiplyScalar(k))
+  const [lo, hi] = [-F.deep, 0.2 - V.over]
+  const bay = (u1 - u0) / shops
+  const [sr, r] = [street.wide / 2, (bay - 2 * V.wall) / 2]
+  const mid = v0 + V.inner + sr
+  // The shops' back wall, from the street's side to their own.
+  const [b0, b1] = [mid + sr, mid + sr + V.wall]
+  const ground = (u: number) =>
+    street.z[0] + ((street.z[1] - street.z[0]) * (u - u0)) / (u1 - u0)
+  const bays = Array.from({ length: shops }, (_, k) => {
+    const [a, b] = [u0 + bay * k, u0 + bay * (k + 1)]
+    const high = Math.max(ground(a), ground(b))
+    const floor = high + V.floor
+    return {
+      a,
+      b,
+      floor,
+      shop: Math.min(floor + V.shop, -V.over) - r,
+      over: Math.min(high + V.street, -V.over) - sr,
+    }
+  })
+  const plain = F.b.look
+  const blocks = SKIN.blocks * 10 + BLOCKS.tufa
+  for (const [k, { a: from, b: to, floor, shop, over }] of bays.entries()) {
+    const x = (from + to) / 2
+    const next = bays[k + 1] && archLine(mid, bays[k + 1].over, sr)
+    // Each a little into the next, so that no light shows between them, and within the
+    // faces of the two ends.
+    const [a, b] = [k ? from : from + 0.03, to + (next ? 0.03 : -0.03)]
+    F.b.look = blocks
+    // The street's inner wall and its vault, and the step down to the next one.
+    F.quad(
+      [a, v0 + V.inner, lo],
+      [b, v0 + V.inner, lo],
+      [b, v0 + V.inner, over],
+      [a, v0 + V.inner, over],
+      dark,
+    )
+    F.b.look = plain
+    const line = archLine(mid, over, sr)
+    for (let j = 0; j + 1 < line.length; j++) {
+      const [p, q] = [line[j], line[j + 1]]
+      F.quad([a, ...p], [b, ...p], [b, ...q], [a, ...q], dark)
+      if (next) F.quad([to, ...p], [to, ...q], [to, ...next[j + 1]], [to, ...next[j]], dark)
+    }
+    // The wall between it and the shop, with its door.
+    const [d0, d1, top] = [x - V.door.w / 2, x + V.door.w / 2, floor + V.door.h]
+    F.b.look = blocks
+    F.box(a, d0, b0, b1, lo, hi, dark, null)
+    F.box(d1, b, b0, b1, lo, hi, dark, null)
+    F.box(d0, d1, b0, b1, top, hi, dark, null, true)
+    F.b.look = plain
+    F.box(d0, d1, b0, b1, lo, floor, dark, dim)
+    // The shop: its floor, its side walls and its vault.
+    F.quad(
+      [x - r, b1, floor],
+      [x + r, b1, floor],
+      [x + r, v1, floor],
+      [x - r, v1, floor],
+      dim,
+    )
+    F.b.look = blocks
+    for (const s of [-1, 1]) {
+      const u = x + s * r
+      F.quad([u, b1, floor], [u, v1, floor], [u, v1, shop], [u, b1, shop], dim)
+    }
+    F.b.look = plain
+    const arc = archLine(x, shop, r)
+    for (let j = 0; j + 1 < arc.length; j++) {
+      const [p, q] = [arc[j], arc[j + 1]]
+      F.quad([p[0], b1, p[1]], [q[0], b1, q[1]], [q[0], v1, q[1]], [p[0], v1, p[1]], dim)
+    }
+    pierced(
+      F.sub(x, v1),
+      [-bay / 2, bay / 2],
+      [lo, hi],
+      { x: 0, r, spring: shop, sill: floor },
+      stone,
+      ring,
+    )
+  }
+  // The two ends, open where the street goes through.
+  for (const [u, s, end] of [
+    [u0, -1, bays[0]],
+    [u1, 1, bays[shops - 1]],
+  ] as const) {
+    const S = F.sub(u, mid, (s * Math.PI) / 2)
+    const [p, q] = [S.local(...F.p(u, v0))[0], S.local(...F.p(u, v1))[0]]
+    pierced(
+      S,
+      [Math.min(p, q), Math.max(p, q)],
+      [lo, hi],
+      { x: 0, r: sr, spring: end.over, sill: lo },
+      stone,
+      ring,
+    )
+  }
 }
 
 const terrace: Build<Design & Terrace> = (F, d, w, l, face) => {
@@ -3885,7 +4064,18 @@ const terrace: Build<Design & Terrace> = (F, d, w, l, face) => {
   if (d.deck) {
     const { u, out, shops, street } = d.deck
     const [v0, v1] = [l / 2, l / 2 + out]
-    slab(u[0], u[1], v0, v1)
+    vaults(F, u, [v0, v1], shops, street, T, face)
+    const look = F.b.look
+    F.b.look = SKIN.blocks * 10 + BLOCKS.tufa
+    F.box(u[0], u[1], v0, v1, 0.2 - VAULTS.over, floor, T, null)
+    F.b.look = look
+    F.quad(
+      [u[0], v0, floor],
+      [u[1], v0, floor],
+      [u[1], v1, floor],
+      [u[0], v1, floor],
+      C[d.paving],
+    )
     cope(u[0], u[1], v1)
     for (const s of [0, 1])
       F.box(
@@ -3897,11 +4087,6 @@ const terrace: Build<Design & Terrace> = (F, d, w, l, face) => {
         kerb,
         face,
       )
-    const bay = (u[1] - u[0]) / shops
-    for (let k = 0; k < shops; k++)
-      mouth(F.sub(u[0] + bay * (k + 0.5), v1), bay * 0.31, -2.4, face)
-    mouth(F.sub(u[1], v0 + street / 2 + 0.6, Math.PI / 2), street / 2, -2.2, face)
-    mouth(F.sub(u[0], v0 + street / 2 + 0.6, -Math.PI / 2), street / 2, -2.2, face)
   }
   if (d.stair) {
     const { u, out, fall } = d.stair
@@ -4113,33 +4298,6 @@ const villa: Build<Design & Villa> = (F, d, w, l, face, shade) => {
     [0.35, -0.02],
   ])
     F.tree(u * w, v * l, 3, 'oak')
-}
-
-/** The mouth of a vault in a wall (at v = 0, facing +v): dark, `r` in radius, its crown at `z`, a ring of voussoirs round it. */
-const mouth = (F: Frame, r: number, z: number, ring: THREE.Color) => {
-  const N = 10
-  const spring = z - r
-  const on = (q: number, k: number, v: number) => {
-    const a = Math.PI * (1 - k / N)
-    return [Math.cos(a) * q, v, spring + Math.sin(a) * q]
-  }
-  F.quad(
-    [-r, 0.05, -F.deep],
-    [r, 0.05, -F.deep],
-    [r, 0.05, spring],
-    [-r, 0.05, spring],
-    PART.dark,
-  )
-  for (let k = 0; k < N; k++) {
-    F.tri([0, 0.05, spring], on(r, k, 0.05), on(r, k + 1, 0.05), PART.dark)
-    F.quad(
-      on(r, k, 0.09),
-      on(r, k + 1, 0.09),
-      on(r + 0.5, k + 1, 0.09),
-      on(r + 0.5, k, 0.09),
-      ring,
-    )
-  }
 }
 
 /** The cloths of market stalls: undyed linen, and wool in madder, ochre and weld. */
