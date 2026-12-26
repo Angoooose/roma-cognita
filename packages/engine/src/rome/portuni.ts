@@ -61,6 +61,8 @@ export interface Portuni {
   column: number
   order: Order
   front: number
+  margin: number
+  porchGap: number
 }
 
 const YEARS = 5
@@ -84,37 +86,38 @@ export function portuni(
   const D = Frame.diameter(H, d.order)
   const [half, back, front] = [w / 2, -l / 2, l / 2]
   const brow = front - Math.min(l * 0.3, Frame.flight(P))
-  // The finished temple's own lines (architecture.ts `temple`).
-  const margin = D * 0.85
+  // The finished temple's own lines (architecture.ts `temple`): two columns down each side of
+  // its porch and five half-columns along each side of the cella, all as far apart.
+  const margin = d.margin
+  const g = d.porchGap
   const iw = w - 2 * margin
   const s = iw / (d.front - 1)
   const U = Array.from({ length: d.front }, (_, i) => -iw / 2 + s * i)
   const v0 = brow - margin
-  const door = v0 - s * 2 - D * 0.9
-  const side = (iw + D) / 2 - 0.25
-  const rear = back + 0.45
-  const n = Math.round((door - rear) / s)
+  const door = v0 - g * 2
+  const side = iw / 2
+  const rear = back + margin
   const R: Raised = {
     P,
     H,
     D,
     order: d.order,
     U,
-    rows: [v0, v0 - s, v0 - 2 * s],
+    rows: [v0, v0 - g],
     side,
     door,
     rear,
     thick: 1.1,
     doorW: 3.4,
     doorH: H * 0.7,
-    flanks: Array.from({ length: n }, (_, j) => door - ((door - rear) * (j + 1)) / n),
+    flanks: Array.from({ length: 5 }, (_, j) => door - ((door - rear) * j) / 4),
     behind: true,
     antae: 0,
     wall: ANIO,
     column: TRAVERTINE,
     top: TRAVERTINE,
-    eu: side + 0.4,
-    eb: rear - 0.1,
+    eu: side + D * 0.65,
+    eb: rear - D * 0.65,
     ef: v0 + D * 0.65,
     E: H * 0.24,
   }
@@ -126,11 +129,11 @@ export function portuni(
         base(S, L, i)
         if (i === 2) {
           raiseCella(S, { ...R, column: ANIO }, 6, 3)
-          raisePorch(S, R, [3, 5, 6])
+          raisePorch(S, R, [3, 5])
         }
         if (i === 3) {
           raiseCella(S, { ...R, column: ANIO }, HIGH, 3)
-          raisePorch(S, R, [HIGH, HIGH, HIGH])
+          raisePorch(S, R, [HIGH, HIGH])
           raiseCrown(S, R, 'timbers')
         }
       }

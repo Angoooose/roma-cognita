@@ -1584,7 +1584,8 @@
         Nearly the same plan as the later marble building: three rooms beside a
         court, the middle one reached from the street.
       guessed: >-
-        Their height and windows. Drawn in tufa, the stone of the earliest walls.
+        Their height and windows. An entrance hall at the east and a small room at the
+        west, as in the marble building. Drawn in tufa, the stone of the earliest walls.
       to: 37 BCE
       sources:
         - source: platner-ashby
@@ -1639,8 +1640,9 @@
           supports: [known]
     - part: walls
       known: >-
-        Built of white marble blocks, with three rooms. Pieces of the marble cornice
-        survive; of the walls, little but the lowest courses.
+        Built of white marble blocks, with three rooms, an entrance hall at the east and
+        a small room at the west. Pieces of the marble cornice survive; of the walls,
+        little but the lowest courses.
       guessed: >-
         Their height and windows.
       from: 36 BCE
@@ -1657,6 +1659,19 @@
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             The interior was divided into three rooms
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Regia, p. 442'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Regia.html
+          quote: >-
+            with a covered ante-chamber at the east end, where the main entrance seems
+            to have been
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Regia, p. 442'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Regia.html
+          quote: >-
+            At the south-west end of the marble building is a small room
           supports: [known]
         - source: platner-ashby
           locator: 'Regia, p. 441'
@@ -1923,7 +1938,8 @@
         Rebuilt as deep as before, but shorter from end to end. New footings of
         concrete and stone were cut into the old ones.
       guessed: >-
-        Its exact size and its steps.
+        How much shorter, which is not drawn. Its exact size and its steps. Another
+        study, followed here, has its front come 3 m further out than the first one’s.
       from: 55 BCE
       sources:
         - source: digital-augustan-rome
@@ -2313,7 +2329,9 @@
           supports: [guessed]
     - part: columns
       guessed: >-
-        Two storeys of arches with half-columns, after the later building.
+        Two storeys of arches with half-columns, after the later building. That had 18
+        piers on a long side and 8 on a short one; 19 and 10 are drawn, so that every
+        arch is as wide.
       sources:
         - source: digitales-forum-romanum
           locator: 'Basilica Sempronia, Basilica Iulia'
@@ -2577,7 +2595,8 @@
         19 shops cut into the hill on the south-west. Two entrances, one at each end
         of the front. The shops weren't finished when the forum was dedicated.
       guessed: >-
-        Wall heights, the upper windows, and that the shops were done by 43 BCE.
+        The niche at the head of each side colonnade. Wall heights, the upper windows,
+        and that the shops were done by 43 BCE.
       sources:
         - source: zampieri-2017
           locator: 'Forum Caesaris, p. 275'
@@ -2621,7 +2640,8 @@
           supports: [known]
     - part: roof
       guessed: >-
-        A single sloping roof over each colonnade, as excavators reconstruct it.
+        A single sloping roof over each colonnade, as excavators reconstruct it, and a
+        ridged one over the entrance once Augustus had added it.
       sources:
         - source: zampieri-2017
           locator: 'Forum Caesaris, p. 275'
@@ -3618,7 +3638,7 @@
         A small court with rows of rooms to its south and west, sharing a wall with
         the chief priest’s house. Some walls survive.
       guessed: >-
-        Heights, doors and gateway. Which of two walls was the shared one.
+        Heights and doors. Which of two walls was the shared one.
       sources:
         - source: platner-ashby
           locator: 'Atrium Vestae, p. 59'
@@ -4023,7 +4043,7 @@
         A straight-fronted platform was built out from Caesar’s curved one, about 24
         m wide.
       guessed: >-
-        The year: probably 29 BCE.
+        The year: probably 29 BCE. The parapet along its edge.
       from: 29 BCE
       sources:
         - source: digitales-forum-romanum
@@ -4053,7 +4073,8 @@
         Ships’ rams from the old platform, and statues of Sulla and Pompey on
         horseback, moved here by Caesar.
       guessed: >-
-        The number of rams, and where the horsemen stood. Octavian’s joined them in 43 BCE.
+        The number of rams, where the horsemen stood, and that they were gilded.
+        Octavian’s joined them in 43 BCE.
       sources:
         - source: digitales-forum-romanum
           locator: 'Rostra Augusti'
@@ -4462,7 +4483,8 @@
         laid over it in the 1st century BCE.
       guessed: >-
         Its outline, about 10 by 9 m, stone top, kerb, well-head and railing. Accounts
-        date these differently. The year the travertine was laid.
+        date these differently. The year the travertine was laid, drawn as 46 BCE, when
+        Caesar was changing the Forum.
       sources:
         - source: digital-augustan-rome
           locator: 'Lacus Curtius'
@@ -4637,9 +4659,9 @@
         A high podium of concrete between walls of cut stone, reached by a long flight of
         steps.
       guessed: >-
-        That it faced the Circus, as most think; one study has it face the other way. Its
-        size to the metre, its marble facing, and how many steps there were. While it is being built: how
-        much stood in each year.
+        That it faced the Circus, as most think; one study has it face the other way.
+        Its size to the metre, its marble facing, how many steps there were, and the
+        altar before them. While it is being built: how much stood in each year.
       sources:
         - source: digital-augustan-rome
           locator: 'Apollo, Templum (Palatium)'
@@ -4883,7 +4905,8 @@
         Two courts: one to the west, and one on higher ground to the east with a pool for
         rain.
       guessed: >-
-        The way in from the street. That the eastern court was the smaller.
+        Where the way in was: it came from the east, and is drawn in the south-east
+        side. That the eastern court was the smaller.
       sources:
         - source: digital-augustan-rome
           locator: 'Domus: Livia'
@@ -5429,9 +5452,10 @@
   form:
     - part: base
       known: >-
-        A huge wall of squared blocks, rising almost to the level of the saddle between
-        the hill’s two tops, with six narrow windows. It has 25 courses, grey stone
-        outside and red tufa inside, and concrete packed in behind it.
+        A huge wall of squared blocks under a thin, hard plaster, rising almost to the
+        level of the saddle between the hill’s two tops, with six narrow windows. It has
+        25 courses, grey stone outside and red tufa inside, and concrete packed in
+        behind it.
       guessed: >-
         The ground level at its north end. How far the work had got in each year, and
         where the cranes, scaffold and stone yards stood.
@@ -5462,6 +5486,12 @@
           url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
           quote: >-
             Die Hinterfüllung der Stützmauer besteht aus Mörtelwerk, unbekannter Tiefe
+          supports: [known]
+        - source: delbrueck-1907
+          locator: 'p. 28'
+          url: https://archive.org/download/hellenistischeba01delb/hellenistischeba01delb_djvu.txt
+          quote: >-
+            Flächen trugen meistens Stuck; er ist etwa 3 mm stark, sehr dicht
           supports: [known]
         - source: delbrueck-1907
           locator: 'p. 27'
@@ -5524,8 +5554,8 @@
         of the wall below, under the ninth arch from the north. Behind were more rooms
         and four sealed chambers, set in a mass of concrete.
       guessed: >-
-        All of the storey on top: a second arcade, with rooms round an open court
-        behind it.
+        The size of a niche in the south-west end. All of the storey on top: a second
+        arcade, with rooms round an open court behind it.
       sources:
         - source: platner-ashby
           locator: 'Tabularium, p. 507'
@@ -5729,8 +5759,8 @@
         Twelve starting gates across the west end, their front a row of arches in tufa
         with wooden doors.
       guessed: >-
-        The magistrate’s box over the middle, the towers at the ends, the curve they
-        stand on and the colour of the doors.
+        The magistrate’s box over the middle, the towers at the ends and their
+        battlements, the curve they stand on and the colour of the doors.
       to: 47 BCE
       sources:
         - source: digital-augustan-rome
@@ -5763,8 +5793,8 @@
         Twelve starting gates with arches of tufa and wooden doors. Round the outside
         ran one storey of shops with rooms over them, and a way in at every shop.
       guessed: >-
-        The magistrate’s box, the towers and the curve of the gates. The shops’ size and
-        number.
+        The magistrate’s box, the towers, the battlements and the curve of the gates.
+        The shops’ size and number.
       from: 46 BCE
       sources:
         - source: digital-augustan-rome
@@ -5798,8 +5828,8 @@
         Statues on columns stood along the middle, with seven eggs to count the laps and
         a turning post at each end.
       guessed: >-
-        Where each stood, their size and their look. The turning posts were wood, drawn
-        as three cones as on later reliefs.
+        Where each stood, their size and their look, and three altars before them. The
+        turning posts were wood, drawn as three cones as on later reliefs.
       to: 34 BCE
       sources:
         - source: digital-augustan-rome
@@ -5832,7 +5862,8 @@
         Statues on columns stood along the middle, with a turning post at each end. In
         33 BCE Agrippa added seven dolphins and a second set of eggs to count the laps.
       guessed: >-
-        Where each stood, their size and their look. The frame the dolphins stand on.
+        Where each stood, their size and their look, and three altars before them. The
+        frame the dolphins stand on.
       from: 33 BCE
       sources:
         - source: digital-augustan-rome
@@ -12174,7 +12205,8 @@
       known: >-
         Six across the front and a row all round, of travertine under plaster. They were about seven times as high as thick, with smooth shafts.
       guessed: >-
-        How many down each side, drawn as thirteen after an old plan.
+        How many down each side, drawn as thirteen after an old plan, and four more
+        inside the porch.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Templi repubblicani di San Nicola in Carcere'
@@ -12761,8 +12793,9 @@
   form:
     - part: base
       guessed: >-
-        A platform about 48 by 21 m with niches down its sides, from a map of the city
-        carved over 300 years later. Its height, drawn 1.5 m; another study gives 3.5.
+        A platform about 48 by 21 m with niches down its sides, a half-round back and a
+        round altar in front, from a map of the city carved over 300 years later. Its
+        height, drawn 1.5 m; another study gives 3.5.
       sources:
         - source: albers-2015
           locator: 'p. 46'
@@ -13410,8 +13443,9 @@
       known: >-
         North of the meeting ground, facing south, reached by a flight of steps.
       guessed: >-
-        Its size, platform height and exact spot. Never dug. The study it is drawn after
-        has it facing south in one place and south-east in another.
+        Its size, drawn 22 by 14 m after one study, its platform’s height and exact
+        spot. Never dug. The study it is drawn after has it facing south in one place
+        and south-east in another.
       to: 81 BCE
       sources:
         - source: platner-ashby
@@ -14250,8 +14284,9 @@
         Each statue is one that writers name, and stands in the years they give. The
         Apollo was 45 feet high.
       guessed: >-
-        Where each one stood, and the size of all but the Apollo. The unnamed men in
-        togas stand for many others.
+        Where each one stood and its pose, how many horsemen and trophies there were,
+        and the size of all but the Apollo. The unnamed men in togas stand for many
+        others.
       sources:
         - source: pliny-nh
           locator: '34.39'
@@ -14431,7 +14466,8 @@
       known: >-
         It stood on two built terraces, one 7 to 9 m above the other.
       guessed: >-
-        Its outline towards the Circus. Small rooms to the west are not drawn.
+        Its outline towards the Circus. It is drawn on one level, as the map’s ground is
+        too coarse to show the two. Small rooms to the west are not drawn.
       sources:
         - source: digital-augustan-rome
           locator: 'Domus: Augustus'
@@ -15060,7 +15096,7 @@
         Its floor went down towards the river in steps.
       guessed: >-
         Three steps, about 3.5 m in all, after Gatti’s drawing. What the floor was made
-        of.
+        of. It is drawn level.
       sources:
         - source: turismo-roma
           locator: 'Porticus Aemilia'
@@ -15456,8 +15492,8 @@
           supports: [known]
     - part: columns
       known: >-
-        Four Ionic columns in front and two more down each side of the porch.
-        Half-columns run round the walls of the room. They stand 8.24 m high.
+        Four Ionic columns in front and one more behind each corner. Half-columns run
+        round the walls of the room, five to a side. They stand 8.24 m high.
       guessed: >-
         How thick they are.
       from: 80 BCE
@@ -15621,15 +15657,22 @@
   form:
     - part: base
       known: >-
-        A round tufa podium 2 m high, on a raised strip by the river.
+        A round tufa podium 2 m high with steps all round it, on a raised strip by the
+        river.
       guessed: >-
-        The steps round it.
+        How many steps stood round it, drawn as five.
       sources:
         - source: platner-ashby
           locator: 'Portunium, p. 431'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             stands on a podium of tufa, 2 metres high
+          supports: [known]
+        - source: museionline
+          locator: 'Tempio di Ercole Oleario'
+          url: https://museionline.info/tipologie-museo/tempio-di-ercole-oleario
+          quote: >-
+            La base presenta un crepidoma (base a gradini)
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Round Temple: Tiberis'
@@ -15641,6 +15684,8 @@
       known: >-
         A ring of twenty columns of marble brought from Greece. It still stands, partly
         repaired later in another marble.
+      guessed: >-
+        Their height, drawn 10.7 m.
       sources:
         - source: digital-augustan-rome
           locator: 'Round Temple: Tiberis'
@@ -15790,18 +15835,17 @@
     leaves the ground open.
   reasoning: >-
     The round marble temple by the Tiber, standing today: twenty Corinthian columns
-    10.66 m high round a cella 10 m across, of Pentelic marble on a tufa podium 2 m
-    high. Whose it was is disputed: Hercules Olivarius (Coarelli) or Hercules Victor
-    (Ziolkowski).
-    Digital Augustan Rome dates it to the first half of the 1st century BCE (Strong
-    and Ward-Perkins), "more precisely" its early years (Rakob and Heilmeyer, from its
-    architecture), so the map shows it from the middle of 100–51 BCE. Coarelli's
-    about 120 (the oil merchant M. Octavius Herrenus and the Greek architect
-    Hermodorus) is in no readable text. Platner & Ashby (1929) put the marble temple in the early empire, on a
-    Republican podium; the readable sources disagree, so the confidence is
-    uncertain. Ziolkowski's reading, Mummius's temple of Hercules Victor dedicated
-    in 142 BCE, would put it before 133. Nothing is known of what stood on its
-    platform before; the model leaves it open.
+    round a cella 10 m across, of Pentelic marble on a tufa podium 2 m high. Whose it
+    was is disputed: Hercules Olivarius (Coarelli) or Hercules Victor (Ziolkowski).
+    Digital Augustan Rome dates it to the first half of the 1st century BCE (Strong and
+    Ward-Perkins), "more precisely" its early years (Rakob and Heilmeyer, from its
+    architecture), so the map shows it from the middle of 100–51 BCE. Coarelli's about
+    120 (the oil merchant M. Octavius Herrenus and the Greek architect Hermodorus) is in
+    no readable text. Platner & Ashby (1929) put the marble temple in the early empire,
+    on a Republican podium; the readable sources disagree, so the confidence is
+    uncertain. Ziolkowski's reading, Mummius's temple of Hercules Victor dedicated in
+    142 BCE, would put it before 133. Nothing is known of what stood on its platform
+    before; the model leaves it open.
 
 - id: aedes-fortunae-foro-boario
   kind: temple
@@ -16333,7 +16377,7 @@
       known: >-
         It ran 200 m along the bank, up to the Pons Aemilius.
       guessed: >-
-        The height of its top above the river.
+        The height of its top above the river. Drawn 188 m long.
       sources:
         - source: digital-augustan-rome
           locator: 'Tiberis: Grand Embankment'
@@ -16933,8 +16977,8 @@
       known: >-
         Four across the front, of grey volcanic stone.
       guessed: >-
-        Two more down each side. Digital Augustan Rome has it given six across the front
-        in the 2nd century BCE. Drawn 5.9 m tall and fluted under white plaster.
+        One more behind each corner. Digital Augustan Rome has it given six across the
+        front in the 2nd century BCE. Drawn 5.9 m tall and fluted under white plaster.
       to: 101 BCE
       sources:
         - source: sovrintendenza-capitolina
@@ -16999,10 +17043,11 @@
           supports: [guessed]
     - part: columns
       known: >-
-        A ring of thirty tufa columns coated in white plaster.
+        A ring of tufa columns coated in white plaster.
       guessed: >-
-        How they were shared out: drawn six across and nine down each side, which makes
-        twenty-six. Six and eleven would make thirty. Their height, drawn 9 m.
+        How many: one study counted thirty, which six by eleven would make. Drawn six
+        across and nine down each side, which makes twenty-six, with eight more in the
+        porch. Their height, drawn 9 m.
       from: 100 BCE
       sources:
         - source: digital-augustan-rome
@@ -17562,8 +17607,8 @@
         One colonnade ran just north of the first temple, another ran north to south
         east of them all.
       guessed: >-
-        The eastern one’s length and arches; its piers with half-columns are partly
-        found. The northern one’s style.
+        The eastern one’s length, its arches and a row of columns inside it; its piers
+        with half-columns are partly found. The northern one’s style.
       sources:
         - source: digital-augustan-rome
           locator: '"Area Sacra": Largo Argentina'
@@ -18330,7 +18375,7 @@
       known: >-
         Of grey volcanic stone, built up in drums, about 3 m apart.
       guessed: >-
-        Their height, and one row all round, after the later map.
+        Drawn plastered. Their height, and one row all round, after the later map.
       sources:
         - source: albers-2015
           locator: 'p. 47'
@@ -18362,7 +18407,8 @@
         A single slope of tiles.
     - part: court
       guessed: >-
-        Its surface. Drawn paved.
+        Its surface and its level. Drawn paved, and level with the colonnades’ floor,
+        which stood higher.
   sources:
     - source: platner-ashby
       locator: 'Hercules Musarum, aedes, p. 255'

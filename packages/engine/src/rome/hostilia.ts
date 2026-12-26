@@ -2,8 +2,9 @@
  * The old senate house after its fire. In January 52 BCE the crowd burnt Clodius's body in it
  * on a pyre of its own "benches, platforms, tables and record books" (Asconius, In Milonianam
  * 33 C) and the hall went up with it, still smouldering at the funeral feast (Dio 40.49.3).
- * The Senate gave the rebuilding to Faustus Sulla, its builder's son (Dio 40.50.2). It was
- * rebuilt, and pulled down again before 44 (Dio 44.5.1).
+ * The Senate gave the rebuilding to Faustus Sulla, its builder's son (Dio 40.50.2). What
+ * stood was pulled down again before 44 (Dio 44.5.1), and whether it was ever finished is
+ * not certain.
  *
  * No source says when it was finished. Cicero, thanking Caesar in the Senate in 46, speaks of
  * "the walls of this curia" (Pro Marcello 10), taken here as this one: so it is drawn finished

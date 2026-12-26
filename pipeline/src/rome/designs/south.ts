@@ -46,7 +46,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     spans: [17, 18.5, 19.5, 19.5, 18.5, 17],
     piers: [5, 5, 5, 5, 5],
     rise: 0.5,
-    why: 'Six stone arches on five piers, 135 m long (Roma Capitale; DAR), vaulted by the censors of 142 BCE on the piers of 179 (Livy 40.51.4; P&A, Pons Aemilius, pp. 397–398), crossing at about 76°. Its width is not known: about 8 m.',
+    why: 'Drawn with six stone arches on five piers, 135 m long (Roma Capitale), after the later bridge; DAR counts six piers. The censors of 142 BCE vaulted it on the piers of 179 (Livy 40.51.4), in stone or in wood, which is disputed (P&A, Pons Aemilius, pp. 397–398). It crosses at about 76°. Its width is not known: about 8 m.',
   },
   'pons-ligneus-insulae': {
     model: 'bridge',
@@ -249,7 +249,8 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     stairs: 'front',
     cellae: 3,
     sculpture: 'tuscan',
-    why: 'A Tuscan temple, araeostyle, its gable set with statues of terracotta or gilt bronze (Vitruvius 3.3.5), three figures being a guess, "directly above the starting gates" (Dionysius 6.94.3), a triad\'s three cellae likely; its size, about 20 by 24 m, is conjectural. Burnt in 31 BCE (Dio 50.10.3) and a ruin through the window. Facing the Circus and the Forum Boarium, conjecturally.',
+    beams: true,
+    why: 'A Tuscan temple, araeostyle, its columns carrying "wooden beams", its gable set with statues of terracotta or gilt bronze (Vitruvius 3.3.5), three figures being a guess, "directly above the starting gates" (Dionysius 6.94.3), a triad\'s three cellae likely; its size, about 20 by 24 m, is conjectural. Burnt in 31 BCE (Dio 50.10.3) and a ruin through the window. Facing the Circus and the Forum Boarium, conjecturally.',
   },
   'aedes-minervae-aventinensis': {
     model: 'unknownTemple',
@@ -299,7 +300,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     grove: [40, 60],
     phases: [{ from: -40, precinct: [40, 60] }],
     guessed: true,
-    why: "A temple of 375 BCE in an ancient grove (Pliny, NH 16.235; P&A, Iuno Lucina, pp. 288–289); in 41 BCE the quaestor Q. Pedius built the wall round the temple and grove (CIL VI 358). The temple's form is not known, so it is the plain shape of DEFAULT_TEMPLE. The precinct's size, about 40 by 60 m, is conjectural.",
+    why: 'A temple of 375 BCE in an ancient grove (Pliny, NH 16.235; P&A, Iuno Lucina, pp. 288–289); in 41 BCE the quaestor Q. Pedius built or restored a wall which "seems to have surrounded both" temple and grove (P&A, p. 289; CIL VI 358). The temple\'s form is not known, so it is the plain shape of DEFAULT_TEMPLE. The precinct\'s size, about 40 by 60 m, is conjectural.',
   },
   'sepulcrum-scipionum': {
     model: 'tomb',
@@ -392,13 +393,17 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
         podium: 2.5,
         stairs: 'front',
         plan: 'pseudoperipteral',
-        porch: 3,
+        // Two free columns down each side of the porch, then five engaged in the cella's wall
+        // (P&A, p. 331), all as far apart.
+        porch: 2,
+        margin: 0.78,
+        porchGap: 3.594,
         order: 'ionic',
         column: 8.24,
       },
     ],
     guessed: true,
-    why: 'The older temple, of the late 4th or early 3rd century, stood on a podium of Grotta Oscura tufa "6-m-tall", with "a tall, arched passageway (H. 6 m)" in its north front, much of it buried by the raising of the ground round it in the early 2nd century; its superstructure is not known, so it is the plain shape of DEFAULT_TEMPLE on the same footprint, the passage not drawn. The present temple was "built on the same podium around 80/70 B.C." (DAR, Portunus, after Ruggiero 265–282 and Colini and Buzzetti 16–20; Coarelli argued for the early 2nd century), "essentially built of Anio tufa, with special elements articulated in travertine" (DAR, after Adam and Ruggiero), rising from 80 BCE: "20 metres long and 12 wide", on a podium "2.50 metres in height and originally 26 metres long" (P&A, Mater Matuta, pp. 330–331), Ionic, four columns across and two more down each side of the porch, half-columns engaged in the cella\'s walls; of tufa and travertine under white stucco; facing north-north-west to the river and the Pons Aemilius (OpenStreetMap, way 251331418). Its precinct lay "at a notably lower elevation than the Forum" (DAR, Tiberis: Grand Embankment), how much is not given: taken as 11 m above the sea, a metre below it. Its columns are 8.24 m high (Adam 1994, p. 10). Its works are drawn year by year by the engine\'s portuni.ts, where their sources are.',
+    why: 'The older temple, of the late 4th or early 3rd century, stood on a podium of Grotta Oscura tufa "6-m-tall", with "a tall, arched passageway (H. 6 m)" in its north front, much of it buried by the raising of the ground round it in the early 2nd century; its superstructure is not known, so it is the plain shape of DEFAULT_TEMPLE on the same footprint, the passage not drawn. The present temple was "built on the same podium around 80/70 B.C." (DAR, Portunus, after Ruggiero 265–282 and Colini and Buzzetti 16–20; Coarelli argued for the early 2nd century), "essentially built of Anio tufa, with special elements articulated in travertine" (DAR, after Adam and Ruggiero), rising from 80 BCE: "20 metres long and 12 wide", on a podium "2.50 metres in height and originally 26 metres long" (P&A, Mater Matuta, pp. 330–331), Ionic, four columns across and two more down each side of the porch, "five engaged columns in the side walls of the cella"; of tufa and travertine under white stucco; facing north-north-west to the river and the Pons Aemilius (OpenStreetMap, way 251331418). Its precinct lay "at a notably lower elevation than the Forum" (DAR, Tiberis: Grand Embankment), how much is not given: taken as 11 m above the sea, a metre below it. Its columns are 8.24 m high (Adam 1994, p. 10). Its works are drawn year by year by the engine\'s portuni.ts, where their sources are.',
   },
   'aedes-herculis-olivarii': {
     model: 'tholos',
@@ -409,10 +414,13 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     column: 10.66,
     podium: 2,
     crepis: true,
+    // As many as bring the ring to the outline that stands today.
+    steps: 5,
+    cella: 10,
     level: 14,
     // Built on the raised strip by the river, open ground before it (DAR).
     open: true,
-    why: '"14.8 m in diameter" at its colonnade, the cella "10 m", twenty Corinthian columns "10.66 m high", on a tufa podium "2 metres high" (P&A, Portunium, p. 430), of Pentelic marble, its door to the east. Built between about 120 BCE (Coarelli, Il Foro Boario 180–204, who gives it to the oil merchant M. Octavius Herrenus and the architect Hermodorus) and the early 1st century (Rakob and Heilmeyer 19, 35–36, in DAR): drawn from 105 BCE, the middle of that span. It stood on an artificial platform "2–3 m above the Forum Bovarium" (DAR, after Coarelli 38 fig. 4): 14 m above the sea. Nothing is known of what stood on it before, which is left open. Its roof is lost: drawn as a low cone.',
+    why: 'Twenty Corinthian columns of Pentelic marble round a cella "10 metres in diameter", on a tufa podium "2 metres high" (P&A, Portunium, pp. 430–431), its door to the east. Across its ring it measures "14.8 metri" and it stood on steps, not an Italic podium (MuseiOnline, Tempio di Ercole Oleario): the number of steps and the height of the columns, about ten diameters, are guessed. Built in the first half of the 1st century BCE (Strong and Ward-Perkins, in DAR), in its early years by its architecture (Rakob and Heilmeyer 19, 35–36, in DAR): drawn from the middle of that span, 75 BCE. Coarelli has it about 120 (Il Foro Boario 180–204), given by the oil merchant M. Octavius Herrenus and built by Hermodorus. It stood on an artificial platform "2–3 m above the Forum Bovarium" (DAR, after Coarelli 38 fig. 4): 14 m above the sea. Nothing is known of what stood on it before, which is left open. Its roof is lost: drawn as a low cone.',
   },
   'aedes-fortunae-foro-boario': {
     model: 'temple',
@@ -517,7 +525,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
       { u: 32, r: 2.25, rings: 3 },
       { u: -66, r: 1.3, rings: 1 },
     ],
-    why: 'The wall "of tufa blocks with a core of opus caementicium (2–3 m thick, pres. H 6 m)", 200 m long, that held the bank from the drain of the Circus valley to the Pons Aemilius, recorded by Lanciani before it was destroyed and given to the early 2nd century BCE with the raising of the market (DAR, Tiberis: Grand Embankment, after Coarelli 37–38). Drawn straight along the bank as it is mapped; the level of its top is not published: 12 m above the sea, as the ground behind it. In it the mouth of the Cloaca Maxima, "three concentric arches", of Gabine stone and Grotta Oscura tufa, "assigned to 100 B.C. or slightly before" (P&A, Cloaca Maxima, p. 127), its span about 4.5 m, and about 100 m below it that of the Circus valley\'s drain (P&A, Circus Maximus, pp. 114–120). The model\'s water stands higher against the wall than the ancient river\'s did.',
+    why: 'The wall "of tufa blocks with a core of opus caementicium (2–3 m thick, pres. H 6 m)", 200 m long, that held the bank from the drain of the Circus valley to the Pons Aemilius, recorded by Lanciani before it was destroyed and given to the early 2nd century BCE with the raising of the market (DAR, Tiberis: Grand Embankment, after Coarelli 37–38). Drawn 188 m long, and straight along the bank as it is mapped; the level of its top is not published: 12 m above the sea, as the ground behind it. In it the mouth of the Cloaca Maxima, "three concentric arches", of Gabine stone and Grotta Oscura tufa, "assigned to 100 B.C. or slightly before" (P&A, Cloaca Maxima, p. 127), its span about 4.5 m, and about 100 m below it that of the Circus valley\'s drain (P&A, Circus Maximus, pp. 114–120). The model\'s water stands higher against the wall than the ancient river\'s did.',
   },
   'portus-tiberinus': {
     model: 'quay',

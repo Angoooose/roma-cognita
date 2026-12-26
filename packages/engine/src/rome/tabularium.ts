@@ -103,7 +103,7 @@ function lines(F: Frame, d: Tabularium, w: number, l: number) {
   const B = (2 * end0) / d.bays
   /** The middle of a bay, counted from the north-east. */
   const bay = (n: number) => -end0 + (n - 0.5) * B
-  const crown = FLOOR + s.h - ent - 0.35
+  const crown = FLOOR + (s.arch ?? s.h - ent - 0.35)
   const span = B - pier
   /** Its Forum face at a height, set back a little as it rises. */
   const faceAt = (z: number) =>
@@ -114,7 +114,13 @@ function lines(F: Frame, d: Tabularium, w: number, l: number) {
   const nv = (strips[1] + strips[2]) / 2
   return {
     ...{ w, l, s, pier, drop, ent, half, front, back, end0, B, bay, crown, span, faceAt },
-    ...{ end, strips, spring: crown - span / 2, top: FLOOR + s.h, capped: crown + 0.35 },
+    ...{
+      end,
+      strips,
+      spring: crown - span / 2,
+      top: FLOOR + s.h,
+      capped: FLOOR + s.h - ent,
+    },
     niche: [nv - T.niche.w / 2, nv + T.niche.w / 2] as Pt,
     corner: d.notch ? d.notch[0] : w / 2,
   }

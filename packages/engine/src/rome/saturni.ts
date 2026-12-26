@@ -113,7 +113,7 @@ export function saturni(F: Frame, d: Saturni, w: number, l: number, marble: THRE
     doorW: 4.4,
     doorH: H * 0.7,
     flanks: Array.from({ length: n }, (_, j) => door - ((door - rear) * (j + 1)) / n),
-    behind: true,
+    behind: false,
     antae: 0,
     wall: TRAVERTINE,
     column: marble,

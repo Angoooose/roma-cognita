@@ -68,8 +68,8 @@ export const SHOPS_TOP = 12
 /** How thick its outer walls are, and how deep each of the porticoes' three steps. */
 export const T = 0.9
 const TREAD = 0.45
-/** The levels of the square and of the porticoes' floors. */
-export const [COURT, FLOOR] = [0.25, 0.85]
+/** The levels of the square and of the porticoes' floors, 1 m over it (Zampieri 2017, p. 275). */
+export const [COURT, FLOOR] = [0.25, 1.25]
 
 /** Its walls: travertine, but peperino before the shops and round the niches. */
 export const PEPERINO = PART.tufaGrey

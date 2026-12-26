@@ -2651,6 +2651,12 @@ interface Domus {
   halls?: { n: number; w: number }
   /** How deep the walk behind a colonnade is, metres, if not `WALK`. */
   walk?: number
+  /** Which of `courts` have a pool for rain, where that is known; otherwise all not gardens. */
+  pools?: number[]
+  /** Which of `courts` has a gutter of travertine round it, inside its columns, its floor tufa. */
+  gutter?: number
+  /** Whether its door is in its back, not its front. */
+  rearDoor?: boolean
   /** A warehouse's rooms opening on its courts, not a house's front door. */
   store?: boolean
 }
@@ -2689,7 +2695,7 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
       v1 + walk,
       0.02,
       0.06,
-      garden ? PART.garden : d.store ? C.tufa : C.travertine,
+      garden ? PART.garden : d.store || d.gutter === k ? C.tufa : C.travertine,
     )
     for (const [a, b, c, e] of [
       [u0 - walk, u1 + walk, v0 - walk - 0.02, v0 - walk],
@@ -2719,7 +2725,7 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
         for (const u of [u0 - D / 2, u1 + D / 2]) post(u, v0 - D / 2 + ((cl + D) * i) / nv)
       for (const [u, v] of at.values())
         F.column(u, v, d.store ? 0.7 : 0.5, 0.06, H - beam - 0.06, 'tuscan', C.travertine)
-      if (!d.store) return
+      if (!d.store && d.gutter !== k) return
     }
     if (d.store) {
       // Doors all round the yard, one to each storeroom.
@@ -2735,7 +2741,17 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
             PART.dark,
           )
       }
-    } else if (!garden)
+    } else if (d.gutter === k) {
+      const t = 0.5
+      for (const [a, b, c, e] of [
+        [u0, u1, v0, v0 + t],
+        [u0, u1, v1 - t, v1],
+        [u0, u0 + t, v0 + t, v1 - t],
+        [u1 - t, u1, v0 + t, v1 - t],
+      ])
+        F.box(a, b, c, e, 0.06, 0.1, C.travertine)
+    } else if (d.pools && !d.pools.includes(k)) return
+    else if (!garden)
       F.box(cu - cw / 4, cu + cw / 4, cv - cl / 4, cv + cl / 4, 0.06, 0.1, PART.water)
     else
       for (const [u, v] of [
@@ -2770,13 +2786,8 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
   }
   if (d.row) shopRow(F, d.row, l / 2, face)
   const dw = d.store ? 3 : 1
-  F.quad(
-    [-dw, l / 2 + 0.03, 0],
-    [dw, l / 2 + 0.03, 0],
-    [dw, l / 2 + 0.03, 3],
-    [-dw, l / 2 + 0.03, 3],
-    PART.door,
-  )
+  const at = (d.rearDoor ? -1 : 1) * (l / 2 + 0.03)
+  F.quad([-dw, at, 0], [dw, at, 0], [dw, at, 3], [-dw, at, 3], PART.door)
 }
 
 /**
@@ -2898,9 +2909,8 @@ interface CourtHouse {
   ranges: [number, number]
   /** Rooms in the back range, a door to each. */
   rooms: number
-  /** Its front wall's height, and its gateway's width. */
+  /** How high the wall it shares is. Its court has none before it. */
   wall: number
-  gate: number
 }
 
 const courtHouse: Build<Design & CourtHouse> = (F, d, w, l, face) => {
@@ -2937,11 +2947,8 @@ const courtHouse: Build<Design & CourtHouse> = (F, d, w, l, face) => {
   }
   range((x, s, ...z) => [s, x, ...z], -l / 2, vb, -w / 2, w / 2)
   range((x, s, ...z) => [x, s, ...z], -w / 2, ub, vb, l / 2)
-  F.box(ub, w / 2 - t, vb, l / 2 - t, 0.02, 0.06, C.travertine)
+  F.box(ub, w / 2 - t, vb, l / 2, 0.02, 0.06, C.travertine)
   F.box(w / 2 - t, w / 2, vb, l / 2, -F.deep, d.wall, face)
-  const mid = (ub + w / 2) / 2
-  F.box(ub, mid - d.gate / 2, l / 2 - t, l / 2, -F.deep, d.wall, face)
-  F.box(mid + d.gate / 2, w / 2 - t, l / 2 - t, l / 2, -F.deep, d.wall, face)
   const door = (p: [number, number], q: [number, number]) =>
     F.quad([...p, 0], [...q, 0], [...q, 2.4], [...p, 2.4], PART.door)
   for (let k = 0; k < d.rooms; k++) {
@@ -2962,8 +2969,8 @@ interface Rostra {
   h: number
   /** Beaks along the front: on an arcade one to a pier, so its bays are one fewer. */
   beaks: number
-  /** Its back a hemicycle of steps (Caesar's), or a plain flight. */
-  curved?: boolean
+  /** Caesar's, kept behind a straight front set before it: its own chord, depth and `bow`. */
+  behind?: { w: number; l: number; bow: number }
   /** The radius its front bows out on, metres, its steps behind on the same centre (Caesar's). */
   bow?: number
   /** Statues of men on horseback on it, the first two at its ends. */
@@ -2990,33 +2997,27 @@ const statueRow = (F: Frame, at: Pt[], z: number, base: THREE.Color) => {
 const rostra: Build<Design & Rostra> = (F, d, w, l, face) => {
   if (d.arc) return arcRostra(F, d, d.arc, w, l)
   if (d.bow) return bowedRostra(F, d, d.bow, w, l, face)
-  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, d.h, face)
-  F.box(-w / 2 - 0.2, w / 2 + 0.2, -l / 2 - 0.2, l / 2 + 0.2, d.h - 0.4, d.h, face)
-  F.box(-w / 2 - 0.15, w / 2 + 0.15, -l / 2, l / 2 + 0.15, -F.deep, 0.4, face)
+  let back = -l / 2
+  if (d.behind) {
+    // The straight front starts where the ends of the curved one stand.
+    const { w: cw, l: cl, bow } = d.behind
+    const own = { ...d, h: d.h - 0.02, beaks: 0, riders: 0 }
+    bowedRostra(F.sub(0, -l / 2 + cl / 2), own, bow, cw, cl, face)
+    back += cl - (bow - Math.sqrt(bow ** 2 - (cw / 2) ** 2)) - 0.3
+  }
+  F.box(-w / 2, w / 2, back, l / 2, -F.deep, d.h, face)
+  F.box(-w / 2 - 0.2, w / 2 + 0.2, back - 0.2, l / 2 + 0.2, d.h - 0.4, d.h, face)
+  F.box(-w / 2 - 0.15, w / 2 + 0.15, back, l / 2 + 0.15, -F.deep, 0.4, face)
   for (let k = 0; k < d.beaks; k++)
     beak(F, -w / 2 + ((k + 0.5) * w) / d.beaks, l / 2, d.h * 0.5, 1.1, PART.bronze)
   for (const [u0, u1, v0, v1] of [
     [-w / 2, w / 2, l / 2 - 0.3, l / 2],
-    [-w / 2, -w / 2 + 0.3, -l / 2, l / 2],
-    [w / 2 - 0.3, w / 2, -l / 2, l / 2],
+    [-w / 2, -w / 2 + 0.3, back, l / 2],
+    [w / 2 - 0.3, w / 2, back, l / 2],
   ])
     F.box(u0, u1, v0, v1, d.h, d.h + 1, face)
-  if (d.curved) {
-    for (let k = 0; k < 6; k++)
-      F.ring(
-        0,
-        -l / 2,
-        0.1,
-        w / 2 - k * 0.4,
-        -1,
-        (d.h * (k + 1)) / 6,
-        16,
-        face,
-        face,
-        Math.PI,
-        Math.PI * 2,
-      )
-  } else F.steps(-w * 0.3, w * 0.3, -l / 2 - Frame.flight(d.h), -l / 2, 0, d.h, '-v', face)
+  if (!d.behind)
+    F.steps(-w * 0.3, w * 0.3, -l / 2 - Frame.flight(d.h), -l / 2, 0, d.h, '-v', face)
   const n = d.statues ?? 0
   statueRow(
     F,
@@ -3025,7 +3026,7 @@ const rostra: Build<Design & Rostra> = (F, d, w, l, face) => {
     face,
   )
   for (let k = 0; k < (d.riders ?? 0); k++)
-    mounted(F.sub([-w / 2 + 2.2, w / 2 - 2.2, -w / 4][k], 0), d.h, face)
+    mounted(F.sub([-w / 2 + 2.2, w / 2 - 2.2, -w / 4][k], l / 2 - 5), d.h, face)
 }
 
 /** A gilded man on horseback on a base standing on `z`, facing the front. */
@@ -3183,6 +3184,8 @@ interface Shrine {
   statues?: number
   /** How far a basin lies turned from its bearing, degrees clockwise. */
   turn?: number
+  /** Whether its paving has been laid over in travertine. */
+  relaid?: boolean
   /** Whether Castor and Pollux stand in the basin beside their horses. */
   dioscuri?: boolean
 }
@@ -3208,6 +3211,16 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
     }
     for (const z of [0.4 + h * 0.5, 0.4 + h])
       F.ring(0, 0, r - 0.14, r - 0.06, z - 0.07, z, 28, PART.bronze)
+    // The lattice between the posts.
+    const m = 42
+    for (let k = 0; k < m; k++)
+      for (const s of [-1, 1]) {
+        const p = (j: number, z: number) => {
+          const a = ((j + 1.5) / m) * Math.PI * 2
+          return [Math.cos(a) * (r - 0.1), Math.sin(a) * (r - 0.1), z]
+        }
+        beam(F, p(k, 0.42), p(k + s * 2, 0.36 + h), 0.03, PART.bronze)
+      }
     for (let k = 0; k < (d.statues ?? 2); k++)
       draped(F, (k - 0.5) * r * 0.85, 0, 0.4, 1.75, face, 'plain')
   } else if (d.form === 'basin') {
@@ -3234,15 +3247,26 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
       spearman(B, 1.15, 0.02, 0.42, 1.7, white)
     }
   } else if (d.form === 'paved') {
-    F.box(-w / 2, w / 2, -l / 2, l / 2, -0.3, 0.3, C.tufa)
+    F.box(-w / 2, w / 2, -l / 2, l / 2, -0.3, 0.3, d.relaid ? C.travertine : C.tufa)
     F.ring(0, 0, Math.min(w, l) * 0.22, Math.min(w, l) * 0.27, 0.3, 1.1, 12, face)
-    for (const [u0, u1, v0, v1] of [
-      [-w / 2, w / 2, -l / 2, -l / 2 + 0.15],
-      [-w / 2, w / 2, l / 2 - 0.15, l / 2],
-      [-w / 2, -w / 2 + 0.15, -l / 2, l / 2],
-      [w / 2 - 0.15, w / 2, -l / 2, l / 2],
-    ])
-      F.box(u0, u1, v0, v1, 0.3, 1.2, PART.bronze, null)
+    // The railing round it: posts, and two rails between them.
+    const [hu, hv] = [w / 2 - 0.12, l / 2 - 0.12]
+    const ring: Pt[] = [
+      [-hu, -hv],
+      [hu, -hv],
+      [hu, hv],
+      [-hu, hv],
+    ]
+    for (const [k, p] of ring.entries()) {
+      const q = ring[(k + 1) % 4]
+      const n = Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 1.1)
+      for (let i = 0; i < n; i++) {
+        const [x, y] = [0, 1].map((c) => p[c] + ((q[c] - p[c]) * i) / n)
+        F.box(x - 0.05, x + 0.05, y - 0.05, y + 0.05, 0.3, 1.25, PART.bronze)
+      }
+      for (const z of [0.7, 1.18])
+        beam(F, [p[0], p[1], z], [q[0], q[1], z], 0.06, PART.bronze)
+    }
   } else if (d.form === 'altar') {
     F.box(-w / 2, w / 2, -l / 2, l / 2, -0.5, h, face)
     F.box(-w / 2 - 0.15, w / 2 + 0.15, -l / 2 - 0.15, l / 2 + 0.15, h - 0.25, h, face)
@@ -3360,6 +3384,7 @@ const scipiosTomb = (
     )
   const D = order * 0.13
   const step = (2 * hw - D * 1.4) / 3
+  F.b.fluted = true
   for (let k = 0; k < 4; k++)
     F.sub(-hw + D * 0.7 + step * k, back, Math.PI).column(
       0,
@@ -3371,6 +3396,7 @@ const scipiosTomb = (
       trim,
       true,
     )
+  F.b.fluted = false
   for (const u of [-step, 0, step]) {
     F.box(u - 0.45, u + 0.45, f - 1.35, f - 0.45, z, z + 0.4, trim)
     togatus(F, u, f - 0.9, z + 0.4, 1.85, PART.statue)
@@ -3691,7 +3717,9 @@ interface Regia {
   fine?: boolean
 }
 
-const regia: Build<Design & Regia> = (F, d, _w, _l, face) => {
+const regia: Build<Design & Regia> = (F, d, _w, _l, stone) => {
+  // Of tufa until it was rebuilt in marble.
+  const face = d.fine ? stone : C.tufa
   const [u0, u1, v0, v1] = d.range
   const mid = (r: Rect): Pt => [(r[0] + r[1]) / 2, (r[2] + r[3]) / 2]
   const part = (r: Rect, h: number, along: 'u' | 'v', door?: number) => {

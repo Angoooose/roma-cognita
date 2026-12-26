@@ -9,7 +9,7 @@ const DESIGN = {
   model: 'temple',
   plan: 'sine-postico',
   front: 6,
-  flank: 7,
+  flank: 6,
   porch: 3,
   fullPorch: true,
   porchGap: 8.89,

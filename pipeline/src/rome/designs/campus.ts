@@ -1,4 +1,5 @@
 import type { Design } from '../designs.ts'
+import { TRAVERTINE } from './stone.ts'
 
 /**
  * The Campus Martius and the Circus Flaminius (designs.ts). Where Platner & Ashby
@@ -101,6 +102,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     column: 5.85,
     diameter: 0.65,
     podium: 4,
+    steps: 18,
     stairs: 'front',
     stairWidth: 0.66,
     ara: { at: 9.4, size: [1.25, 2.5, 1.25], platform: [12, 17] },
@@ -120,11 +122,12 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         column: 9,
         diameter: null,
         podium: 2.6,
+        steps: null,
         buried: 0,
         stairWidth: 1,
       },
     ],
-    why: 'At first "a prostyle temple of ca. 22.01 × 9.05 m, featuring four frontal columns and two on the side (… lower columnar diameter ca. 0.65 m)", its podium "nearly four meters" high (Zink and others 2025, p. 159), up 18 steps (Sovrintendenza, I templi repubblicani), the flight between broad cheeks; its columns fluted and Italic Ionic, of grey peperino under white stucco, about 5.85 m high, scaled from the drawing of Pflug and Zink (Zink and others 2024, fig. 5), as are its altar of peperino, about 2.5 by 1.25 m, and the tufa platform before it (fig. 4). After the fire of 111 BCE the ground was raised about 1.40 m (Caprioli 2010, p. 49), so its podium stood about 2.6 m over the new paving. It was then "von Grund auf erneuert und erweitert" "am Ende des 2. Jahrhunderts v. Chr." (Zink, D\'Angelo and Ceci 2021), drawn from 100 BCE; the Sovrintendenza and Richardson (in DAR) put this after 50. The new temple on its podium of 15 by 27.5 m (DAR): six columns across and nine down each side (Sovrintendenza), round the old cella, which now had half-columns on its walls, with three rows of columns before its door (Zink and Pflug 2019, fig. 4); Richardson counted thirty columns, six by eleven. Stuccoed Anio tufa with Corinthian capitals (DAR). The columns\' height is from the podium\'s width and the order\'s proportions, the podium\'s that of the old floor.',
+    why: 'At first "a prostyle temple of ca. 22.01 × 9.05 m, featuring four frontal columns and two on the side (… lower columnar diameter ca. 0.65 m)", its podium "nearly four meters" high (Zink and others 2025, p. 159), up 18 steps (Sovrintendenza, I templi repubblicani), the flight between broad cheeks; its columns fluted and Italic Ionic, of grey peperino under white stucco, about 5.85 m high, scaled from the drawing of Pflug and Zink (Zink and others 2024, fig. 5), as are its altar of peperino, about 2.5 by 1.25 m, and the tufa platform before it (fig. 4). After the fire of 111 BCE the ground was raised about 1.40 m (Caprioli 2010, p. 49), so its podium stood about 2.6 m over the new paving. It was then "von Grund auf erneuert und erweitert" "am Ende des 2. Jahrhunderts v. Chr." (Zink, D\'Angelo and Ceci 2021), drawn from 100 BCE; the Sovrintendenza and Richardson (in DAR) put this after 50. The new temple on its podium of 15 by 27.5 m (DAR): six columns across and nine down each side (Sovrintendenza), round the old cella, which now had half-columns on its walls, with three rows of columns before its door (Zink and Pflug 2019, fig. 4); that makes twenty-six in the ring and eight more in the porch, where Richardson counted thirty in a ring of six by eleven. Stuccoed Anio tufa with Corinthian capitals (DAR). The columns\' height is from the podium\'s width and the order\'s proportions, the podium\'s that of the old floor.',
   },
 
   'aedes-fortunae-huiusce-diei': {
@@ -136,6 +139,8 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     order: 'corinthian',
     column: 11.8,
     podium: 2.1,
+    steps: 9,
+    cella: 11.45,
     walled: false,
     porch: [11, 2.2],
     bases: { size: [6.66, 2.1, 1.3], at: [8.7, 9], statues: 4 },
@@ -156,6 +161,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     column: 6.8,
     diameter: 0.75,
     podium: 3.8,
+    steps: 20,
     stairs: 'front',
     ara: { at: 8.3, size: [1.55, 2.6, 1.37], platform: [15, 15] },
     // The ground before it raised about 1.40 m after the fire of 111 BCE.
@@ -183,7 +189,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     podium: 3,
     stairs: 'front',
     guessed: true,
-    why: "A podium of 23.5 by 37 m about 3 m high, six columns across its front (DAR, Area Sacra Temple D; Richardson; Claridge), facing east; placed by its north flank and its front, which lines up with its neighbours', on the Sovrintendenza's survey plan of the site, though that draws it only 18.5 m wide. Large from the late 2nd century BCE at the latest, its travertine facing of a renewal at the end of the 1st (Sovrintendenza), so stuccoed here.",
+    why: 'A podium of 23.5 by 37 m (DAR, Area Sacra Temple D), its height, 3 m, a guess; six columns across its front, "probabilmente" (Sovrintendenza); facing east; placed by its north flank and its front, which lines up with its neighbours\', on the Sovrintendenza\'s survey plan of the site, though that draws it only 18.5 m wide. Large from the late 2nd century BCE at the latest, its travertine facing of a renewal at the end of the 1st (Sovrintendenza), so stuccoed here.',
   },
   'mausoleum-augusti': {
     model: 'mausoleum',
@@ -207,6 +213,8 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     order: 'tuscan',
     column: 10.5,
     podium: 7.1,
+    // Dark brown cappellaccio and tufa, as sosianus.ts has it.
+    baseColour: '#9A8468',
     stairs: 'front',
     phases: [
       {
@@ -215,6 +223,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         model: 'sosianus',
         extent: [21.3, 40],
         podium: 5.5,
+        baseColour: null,
         column: 14,
         platform: 3,
       },
@@ -254,7 +263,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
       },
     ],
     guessed: true,
-    why: "Until its rebuilding, probably by Ap. Claudius Pulcher in 33 or 32 BCE, the temple Ap. Claudius Caecus vowed in 296, of which nothing is known, so it is the plain shape of DEFAULT_TEMPLE. The rebuilt temple: six columns across its front, a deep porch and columns round it on a high platform (DAR, Bellona Aedes), eleven down each side, which spaces them as the front's are (nine and eleven are both given), the podium 42.4 by 18.3 m (OpenStreetMap, way 998844739), facing south beside Apollo. The order is taken as Apollo's. The small column before it is the Columna Bellica, over which the fetials threw a spear to declare war; a round footing traced on the paving there is taken for it (DAR, after La Rocca): its look and its height are guessed.",
+    why: "Until its rebuilding, probably by Ap. Claudius Pulcher in 33 or 32 BCE, the temple Ap. Claudius Caecus vowed in 296, of which nothing is known, so it is the plain shape of DEFAULT_TEMPLE. The rebuilt temple: six columns across its front, a deep porch and columns round it on a high platform (DAR, Bellona Aedes), eleven down each side, which spaces them as the front's are (nine and eleven are both given), the podium 42.4 by 18.3 m (OpenStreetMap, way 998844739), facing south beside Apollo. The order is taken as Apollo's. The small column before it is the Columna Bellica, over which the fetials threw a spear to declare war; where it stood is a guess: the round mark in the paving that La Rocca took for its footing (in DAR) was ruled out when the ground was cleaned (Vitti 2010, §44). Its look and its height are guessed too.",
   },
   'area-sacra-largo-argentina': {
     model: 'porticus',
@@ -282,11 +291,13 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     plan: 'peripteral',
     front: 8,
     flank: 12,
-    porch: 2,
+    // The colonnade doubled in line with the cella's walls (Facchin 2011).
+    inner: 1,
     order: 'corinthian',
     column: 10,
     podium: 2.05,
     crepis: 0.85,
+    baseColour: TRAVERTINE,
     stairs: 'front',
     why: 'A podium "di quasi 3 metri" and "42 x 25 m, corrispondenti a 142 x 84 piedi romani", faced in travertine, carrying "un periptero ottastilo (8 x 12 colonne) … con la fronte rivolta a ovest", the colonnade doubled in the pronaos, on travertine steps "lungo tutto il perimetro" that rose 0.85 m, not certainly of the first temple (Facchin 2011, pp. 27–29, after the Siena excavations of 1996–98); columns of stuccoed peperino "di circa dieci metri" with Corinthian capitals of travertine of the late 2nd century BCE (Illustrazione Italiana 1938; Manacorda and Zanini 1997). Its podium core is of the 2nd century BCE, its column bases and mouldings as seen of the mid-1st (Sovrintendenza). Placed from its south colonnade (OpenStreetMap, way 125375013) and its cella under Via Celsa, to about 10 m, facing the Largo Argentina temples.',
   },
@@ -359,6 +370,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     diameter: 1.2,
     podium: 3,
     stairs: 'front',
+    flight: 5.7,
     stairWidth: 0.8,
     why: 'Hermodorus\'s temple, the first in Rome "entirely of marble" (Velleius 1.11.5), peripteral, six columns by eleven (Vitruvius 3.2.5), facing the Circus Flaminius with its porticus. Its platform is about 24.3 by 40.5 m on the Marble Plan, with steps 5.7 m deep and 19.7 wide, and its front columns 4.4 m apart (measured on Ciancio Rossetto 2022, fig. 14), placed from Albers\'s plan of the area on the Marble Plan and the remains (2015, Abb. 1); its order and heights are guessed.',
   },
@@ -375,6 +387,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     diameter: 1.2,
     podium: 3,
     stairs: 'front',
+    flight: 6.4,
     stairWidth: 0.74,
     why: "Six columns across its front, prostyle on the Marble Plan (Platner & Ashby, p. 304), beside Jupiter Stator and probably its mirror (Ciancio Rossetto 2022, §3). Its platform is about 24.2 by 39.4 m there, with steps 6.4 m deep and 17.8 wide (measured on her fig. 14), placed from Albers's plan of the area on the Marble Plan and the remains (2015, Abb. 1); its order and heights are guessed: the Corinthian columns of 12.50 m that stand are of a later rebuilding.",
   },
@@ -409,6 +422,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     diameter: 0.7,
     fluted: false,
     podium: 2.5,
+    baseColour: TRAVERTINE,
     stairs: 'front',
     flight: 4.8,
     block: [5.1, 1.9],
@@ -451,10 +465,13 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     order: 'ionic',
     column: 8.7,
     diameter: 0.9,
+    // "Mit zwanzig Furchen" (Delbrück 1903).
+    fluted: 20,
     podium: 2.5,
     stairs: 'front',
+    steps: 13,
     flight: 4.7,
-    block: [4.9, 1.95],
+    block: [4.9, 1.95, 3],
     why: 'The central and largest of the three under S. Nicola in Carcere, "m. 30 x 15 … esastilo, periptero, di ordine ionico, con triplice fila di colonne sulla fronte" (Sovrintendenza, Templi repubblicani di San Nicola in Carcere), its columns 8.70 m high and 0.90 thick (Platner & Ashby, Aedes Spei, p. 493, who took it for Spes). Delbrück (1903, pp. 20–21) restores six by eleven, 2.53 m from axis to axis, two inner rows of a pair each side before the cella with the way to its door open, and thirteen steps up about 2.5 m, parted by a great block up to the tenth; his spacing gives the length. Its width, 14 m, is that of Middleton\'s restored plan (1892, 2, fig. 83). The Sovrintendenza gives it two rows of columns behind; one is drawn, as on both plans. Juno Sospita\'s, as Coarelli, Crozzoli Aite and the Sovrintendenza have it; its standing remains are of a rebuilding early in the 1st century BCE.',
   },
   'aedes-pietatis-foro-holitorio': {
@@ -474,7 +491,8 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     column: 3.5,
     podium: 4.76,
     stairs: 'none',
-    why: 'A "distyle in antis" temple-tomb "with a high podium and cell covered in travertine", its façade with a false door on the short north side facing the road (Archeometra, 2024, for the Sovrintendenza), over a stereobate 4.76 m high and 6.50 m long (Platner & Ashby, Sepulcrum Bibuli, p. 477): the surviving wall, with four Tuscan pilasters and an entablature of garlands, bucrania and rosettes, is its flank, facing south-west (OpenStreetMap, way 124808519), and its front faces about 302°. Its width (about 5 m) and the height of its cella are not known.',
+    pilasters: 4,
+    why: 'A "distyle in antis" temple-tomb "with a high podium and cell covered in travertine", its façade with a false door on the short north side facing the road (Archeometra, 2024, for the Sovrintendenza), over a stereobate 4.76 m high and 6.50 m long (Platner & Ashby, Sepulcrum Bibuli, p. 477): the surviving wall, with four Tuscan pilasters and an entablature of garlands, bucrania and rosettes, is its flank, drawn alike on both, facing south-west (OpenStreetMap, way 124808519), and its front faces about 302°. Its width (about 5 m) and the height of its cella are not known.',
   },
   'circus-flaminius': {
     model: 'square',
@@ -557,12 +575,12 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     front: 4,
     porch: 3,
     cellaWidth: 24.4,
+    cellaDepth: 12.3,
     porchWidth: 14,
     order: 'corinthian',
     column: 9,
     podium: 2.5,
     stairs: 'front',
-    stairWidth: 0.6,
     why: 'A "tetrastyle, prostyle temple" with a crosswise cella on the marble plan found in Via Anicia (DAR, Castor et Pollux, Aedes): its cella about 24.4 by 12.3 m and its porch about 14 m wide, measured on Albers\'s drawing of that plan (2015, Abb. 1), which also gives its place and the way it faces, along the river side of the Circus. Vitruvius names it for that plan (4.8.4). Where it stood is disputed by some tens of metres; its order and all its heights are guessed.',
   },
   'porticus-philippi': {
@@ -578,6 +596,6 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     gate: { w: 4, fall: 1.5 },
     level: 20.6,
     ledge: true,
-    why: "One row of columns round a court of about 61 by 91 m, the temple of Hercules in its middle, on the Marble Plan; columns of peperino drums about 3 m apart and a travertine floor were found (Albers 2015, pp. 45–48). Its front carries on the line of the Porticus Octaviae's and it had no monumental entrance (DAR, Porticus Philippi). Their height, about 5.5 m, their order and the way in are guessed.",
+    why: "One row of columns round a court of about 61 by 91 m, the temple of Hercules in its middle, on the Marble Plan; columns of peperino drums about 3 m apart and a travertine floor were found (Albers 2015, pp. 45–48). Its front carries on the line of the Porticus Octaviae's and it had no monumental entrance (DAR, Porticus Philippi). The columns stood on a wall 2.6 to 3 m high towards the court (Albers, p. 48), whose own level is not published, so the court is drawn level with the floor; and they are drawn plastered. Their height, about 5.5 m, their order and the way in are guessed.",
   },
 }

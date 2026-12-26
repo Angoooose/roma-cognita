@@ -337,8 +337,8 @@ export class Builder {
   shade = STONE.stucco.shade
   /** The stone whose blocks the walls being built now show (`BLOCKS`); null for none. */
   blocks: number | null = null
-  /** Whether the columns being built are fluted (`Frame.column`). */
-  fluted = false
+  /** Whether the columns being built are fluted (`Frame.column`), or by how many flutes. */
+  fluted: boolean | number = false
   private normal = f32(1 << 16)
   private colour = f32(1 << 16)
   /**

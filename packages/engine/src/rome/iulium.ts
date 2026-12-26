@@ -1043,7 +1043,7 @@ export interface Genetrix {
 
 /** The columns' rows back from the front, and what of each is up in 47, in courses of `HIGH`. */
 const HIGH = 24
-const UP = [7, 14, 20, 24, 24, 24, 24]
+const UP = [7, 14, 20, 24, 24, 24, 24, 24]
 
 /** Venus's temple: vowed in 48, dedicated in 46 "in the haste to dedicate", and unfinished. */
 export function genetrix(F: Frame, d: Genetrix, w: number, l: number, face: THREE.Color) {
@@ -1055,12 +1055,12 @@ export function genetrix(F: Frame, d: Genetrix, w: number, l: number, face: THRE
   const v0 = brow - margin
   const iw = w - 2 * margin
   const s = iw / (d.front - 1)
-  const gap = (v0 - back - margin) / (d.flank - 1)
+  const gap = (v0 - back - margin) / d.flank
   const side = (iw - s * 0.9) / 2
   const door = v0 - Math.max(2 * gap, (v0 - back - margin) * 0.3, D * 1.2)
   const rear = back + 0.3
   const U = Array.from({ length: d.front }, (_, k) => -iw / 2 + s * k)
-  const V = Array.from({ length: d.flank - 1 }, (_, j) => v0 - gap * j)
+  const V = Array.from({ length: d.flank }, (_, j) => v0 - gap * j)
   if (F.b.works?.finishing) {
     // Whole, but for the last of the carving: a scaffold moved along it.
     yearly(F, 3, (S, i) =>
@@ -1182,7 +1182,7 @@ export function genetrix(F: Frame, d: Genetrix, w: number, l: number, face: THRE
         rear,
         side * 0.56,
         side * 0.56,
-        P,
+        -S.deep,
         P + at * 21,
         12,
         face,

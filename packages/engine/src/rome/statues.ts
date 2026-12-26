@@ -191,6 +191,7 @@ export function horse(
   col: THREE.Color,
   gait: Gait = 'standing',
   rough = false,
+  half = false,
 ) {
   const rears = gait === 'rearing'
   const hand = (by: Carve) => (rough ? coarse(by) : by)
@@ -199,10 +200,14 @@ export function horse(
   // The barrel, from the buttocks over the croup, the loins and the girth to the breast.
   carve(
     [
-      [0, -0.52, 0.8, 0.09, 0.12],
-      [0, -0.42, 0.81, 0.16, 0.18],
-      [0, -0.28, 0.81, 0.18, 0.19],
-      [0, -0.08, 0.765, 0.165, 0.175],
+      ...(half
+        ? [[0, 0.02, 0.76, 0.17, 0.185] as Drawn]
+        : ([
+            [0, -0.52, 0.8, 0.09, 0.12],
+            [0, -0.42, 0.81, 0.16, 0.18],
+            [0, -0.28, 0.81, 0.18, 0.19],
+            [0, -0.08, 0.765, 0.165, 0.175],
+          ] as Drawn[])),
       [0, 0.12, 0.755, 0.175, 0.195],
       [0, 0.26, 0.785, 0.158, 0.195],
       [0, 0.35, 0.78, 0.136, 0.175],
@@ -301,6 +306,7 @@ export function horse(
     n: 6,
   })
   carve(rears ? lifted(0.09) : fore(0.09, -0.02), { n: 6 })
+  if (half) return
   planted(hind(-0.09, 0), { n: 6 })
   planted(hind(0.09, gait === 'standing' ? 0.04 : 0.14), { n: 6 })
   // The tail, carried out from the dock and falling to the hocks.

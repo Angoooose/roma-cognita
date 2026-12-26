@@ -1398,6 +1398,15 @@
     bridges, the Porticus Aemilia, the Tomb of the Scipios). Locators are its page
     titles.
 
+- id: museionline
+  kind: modern
+  citation: >-
+    MuseiOnline: the pages on Italy's museums and monuments
+  url: https://museionline.info/
+  note: >-
+    An unsigned guide, used for the steps and the width of the round temple by the
+    Tiber. Locators are its page titles.
+
 - id: musei-capitolini
   kind: modern
   citation: >-

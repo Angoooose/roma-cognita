@@ -199,6 +199,13 @@ const STONE_OF: Record<
       why: 'Metellus was "the first to build a temple in Rome entirely of marble" (Iuppiter Stator, p. 304)',
     },
   ],
+  'aedes-divi-iulii': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: '"Prächtige Marmorverkleidung zierte den Tempelbau" (Digitales Forum Romanum, Caesartempel)',
+    },
+  ],
   'aedes-martis-in-circo': [
     {
       from: -100000,
