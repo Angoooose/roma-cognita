@@ -1373,6 +1373,8 @@ What is known and what is generated are kept apart in the data too:
       when the land was bought in 54 (Cicero, Letters to Atticus 4.16.8). Heights
       do not change with the year: the texts show blocks growing taller but give
       no numbers by date.
+      Ground an earlier building stood on, beyond its later site, has no house until
+      that building goes: behind the old Curia, until Sulla's of 80.
     - **Outside it** the texts that describe a suburb without a break are
       Augustan (Dionysius 4.13.3–5; Strabo 5.3.7–8); the law of about 45 BCE
       speaks of "continuous habitation" within a mile (Tabula Heracleensis). The

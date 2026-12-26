@@ -2670,6 +2670,24 @@ export function bakeModel(m: ModelInput) {
     ])
     return [{ ring, from: t.from }]
   })
+  // A building that stood first beyond its site (`size`) keeps houses off that ground
+  // until the phase that moves it: the old Curia reached behind Sulla's.
+  const freed = early.flatMap((mo) => {
+    const first = mo.design && firstBeyond(mo.design.d)
+    if (!first) return []
+    const { centre, axis } = mo.design!
+    const ring = first.box.map(([u, v]): Pt => [
+      centre[0] + axis[1] * u + axis[0] * v,
+      centre[1] - axis[0] * u + axis[1] * v,
+    ])
+    return [{ ring, from: first.to }]
+  })
+  /** The first year a house at `pts` may stand: once an earlier building is off its ground. */
+  const freeFrom = (pts: Pt[]) =>
+    Math.max(
+      -100000,
+      ...freed.filter((f) => overlaps(f.ring, pts.slice(0, 4))).map((f) => f.from),
+    )
   const until = (pts: Pt[], own?: RecordedGround) =>
     Math.min(
       100000,
@@ -3000,7 +3018,7 @@ export function bakeModel(m: ModelInput) {
       kind,
       roof,
       Math.round(tone * 1000) / 1000,
-      from ?? since(site, whole ? LOT_KIND.house : kind),
+      Math.max(from ?? since(site, whole ? LOT_KIND.house : kind), freeFrom(pts)),
     )
   }
 
@@ -4589,6 +4607,26 @@ interface Stair {
 interface Ramp {
   w: number
   landing: number
+}
+
+/**
+ * The box a building stands in at first, across and along from its site's middle, and the
+ * year it leaves it, where that box reaches out of its site (`size`); else nothing.
+ */
+export function firstBeyond(d: Design): { box: Pt[]; to: number } | undefined {
+  const moves = d.phases?.filter((ph) => ph.offset || ph.extent).map((ph) => ph.from)
+  const [ou, ov] = (d.offset as Pt | undefined) ?? [0, 0]
+  if (!d.extent || !d.size || !moves?.length) return undefined
+  const [w, l] = [d.extent[0] / 2, d.extent[1] / 2]
+  if (Math.abs(ou) + w <= d.size[0] / 2 && Math.abs(ov) + l <= d.size[1] / 2)
+    return undefined
+  const box: Pt[] = [
+    [ou - w, ov - l],
+    [ou + w, ov - l],
+    [ou + w, ov + l],
+    [ou - w, ov + l],
+  ]
+  return { box, to: Math.min(...moves) }
 }
 
 /**

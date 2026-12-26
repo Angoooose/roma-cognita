@@ -473,14 +473,15 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     at: [12.4849, 41.8931],
     size: [18, 27],
     bearing: 180,
-    // Until Sulla the older curia, behind the Comitium's north steps.
+    // Until Sulla the older curia, behind the Comitium's north steps and on its middle line,
+    // clear of the Basilica Porcia to the west.
     extent: [14, 22],
-    offset: [0, -9.5],
+    offset: [-4.2, -9.5],
     h: 15,
     podium: 1.5,
     phases: [{ from: -79, extent: [18, 27], offset: [0, 0], h: 18 }],
     guessed: true,
-    why: "Its site is north of the Comitium, facing south (P&A, Curia Hostilia, pp. 142–143), unexcavated under SS. Luca e Martina; the size is DFR's hypothesis for Sulla's enlargement, about 27 by 18 m. DFR gives the old one about 15 m of height and enlarges Sulla's in proportion, about 18; Vitruvius' rule for a curia, half the sum of its length and width (5.2.1), would give 22. Sulla pulled the old curia down and built it larger in 81–80 BCE, forward over the Comitium's north 'horns' where the statues of Pythagoras and Alcibiades had stood (Pliny, NH 34.26; Humm 2005, p. 611); P&A's 'somewhat enlarged'. The older curia's size is not known: DFR gives it about 22 by 14 m, drawn so behind the Comitium's steps. Its burnt shell and its rebuilding are drawn by the engine's hostilia.ts, where their sources are.",
+    why: "Its site is north of the Comitium, facing south (P&A, Curia Hostilia, pp. 142–143), unexcavated under SS. Luca e Martina; the size is DFR's hypothesis for Sulla's enlargement, about 27 by 18 m. DFR gives the old one about 15 m of height and enlarges Sulla's in proportion, about 18; Vitruvius' rule for a curia, half the sum of its length and width (5.2.1), would give 22. Sulla pulled the old curia down and built it larger in 81–80 BCE, forward over the Comitium's north 'horns' where the statues of Pythagoras and Alcibiades had stood (Pliny, NH 34.26; Humm 2005, p. 611); P&A's 'somewhat enlarged'. The older curia's size is not known: DFR gives it about 22 by 14 m, drawn so behind the Comitium's steps, on the Comitium's own middle line, which leaves about a metre to the Basilica Porcia beside it; just where it stood is a guess. Its burnt shell and its rebuilding are drawn by the engine's hostilia.ts, where their sources are.",
   },
   'basilica-porcia': {
     model: 'basilica',
