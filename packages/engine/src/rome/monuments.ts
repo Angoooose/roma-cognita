@@ -4046,15 +4046,35 @@ const terrace: Build<Design & Terrace> = (F, d, w, l, face) => {
   const floor = 0.12
   const kerb = 0.45
   const T = PART.tufaGrey
-  const slab = (u0: number, u1: number, v0: number, v1: number) =>
-    F.box(u0, u1, v0, v1, -F.deep, floor, T, C[d.paving])
-  if (d.stair) {
-    // Its masonry on either side of the stair and behind it.
-    const { u, v } = d.stair
-    slab(-w / 2, u[0], -l / 2, l / 2)
-    slab(u[1], w / 2, -l / 2, l / 2)
-    slab(u[0], u[1], -l / 2, v[0])
-  } else slab(-w / 2, w / 2, -l / 2, l / 2)
+  // Its walls all round, in and out again where a stair is cut into it, and its paving,
+  // laid in pieces that share their corners so that no seam shows between them.
+  const [us, vs] = d.stair
+    ? [
+        [-w / 2, ...d.stair.u, w / 2],
+        [-l / 2, d.stair.v[0], l / 2],
+      ]
+    : [
+        [-w / 2, w / 2],
+        [-l / 2, l / 2],
+      ]
+  const [end, front] = [us.length - 1, vs.length - 1]
+  const edge: Pt[] = [
+    [us[0], vs[0]],
+    [us[end], vs[0]],
+    [us[end], vs[front]],
+  ]
+  if (d.stair) edge.push([us[2], vs[2]], [us[2], vs[1]], [us[1], vs[1]], [us[1], vs[2]])
+  edge.push([us[0], vs[front]], [us[0], vs[0]])
+  for (let k = 0; k + 1 < edge.length; k++) {
+    const [a, b] = [edge[k], edge[k + 1]]
+    F.quad([...a, -F.deep], [...b, -F.deep], [...b, floor], [...a, floor], T)
+  }
+  for (let i = 0; i < end; i++)
+    for (let j = 0; j < front; j++) {
+      if (d.stair && i === 1 && j === 1) continue
+      const [a, b, p, q] = [us[i], us[i + 1], vs[j], vs[j + 1]]
+      F.quad([a, p, floor], [b, p, floor], [b, q, floor], [a, q, floor], C[d.paving])
+    }
   // A coping along the edges that stand over lower ground, open where something meets them.
   const cope = (from: number, to: number, v: number) => {
     if (to - from > 0.5) F.box(from, to, v - 0.7, v + 0.12, floor - 0.3, kerb, face)

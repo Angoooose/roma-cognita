@@ -240,7 +240,7 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     basin: { at: [18.5, 22.5], size: [3, 3.6] },
     // The Scalae Caci, down between the platform and Augustus's house from before Victory's
     // temple, to the ground's height where the street comes out from under the vaults.
-    stair: { u: [-27, -23], v: [9.5, 29.4], fall: 5.4 },
+    stair: { u: [-27, -23], v: [9.5, 29.4], fall: 5.9 },
     kept: [-29, 29, 27, 54],
     // After the fire of 111 BCE carried out over the street, on vaults with shops in them.
     // The street's heights are those of the ground along it.

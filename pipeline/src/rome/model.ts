@@ -2002,7 +2002,8 @@ export function bakeModel(m: ModelInput) {
     }
   }
   // The stairs cut down into a terrace (a design's `stair`): the ground under one taken
-  // down below its steps, as far to either side as its own coarse mesh would show in it.
+  // down below its steps, as far to either side as its own coarse mesh would show in it,
+  // and no lower than its foot.
   for (const mo of sites) {
     const { centre, axis } = mo.design!
     const stair = (mo.design!.d as { stair?: Stair }).stair
@@ -2018,7 +2019,7 @@ export function bakeModel(m: ModelInput) {
         const [a, b] = [dx * axis[1] - dy * axis[0], dx * axis[0] + dy * axis[1]]
         if (a < u[0] - g.texel || a > u[1] + g.texel || b < v[0] || b > v[1]) continue
         const down = Math.min(1, (b + g.texel - v[0]) / (v[1] - v[0]))
-        ground[k] = Math.min(ground[k], mo.base - fall * down - 0.2)
+        ground[k] = Math.min(ground[k], mo.base - Math.min(fall, fall * down + 0.2))
       }
   }
   // The pits dug for foundations (a design's `pit`), after every site near them, whose
