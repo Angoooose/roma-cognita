@@ -13244,7 +13244,8 @@
       known: >-
         North of the meeting ground, facing south, reached by a flight of steps.
       guessed: >-
-        Its size, platform height and exact spot. Never dug.
+        Its size, platform height and exact spot. Never dug. The study it is drawn after
+        has it facing south in one place and south-east in another.
       to: 81 BCE
       sources:
         - source: platner-ashby
@@ -13354,11 +13355,13 @@
           quote: >-
             Auch diese Rekonstruktion bleibt freilich hypothetisch
           supports: [guessed]
-        - source: gorski-packer-2015
-          locator: 'p. 394, n. 44'
-          url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+        - source: vitruvius
+          locator: '5.2.1'
+          url: https://www.gutenberg.org/cache/epub/20239/pg20239.txt
           quote: >-
-            should be half the sum of its length and height
+            if it is to be oblong, add together its length and breadth and, having got
+            the total, let half of it be devoted to the height up to the coffered
+            ceiling
           supports: [guessed]
     - part: roof
       guessed: >-
@@ -13398,6 +13401,17 @@
         In 52 B.C. it was burnt down by the partisans of Clodius and rebuilt by
         Sulla's son Faustus
       supports: [condition]
+    - source: cassius-dio
+      locator: '40.50.2'
+      quote: >-
+        assigned the rebuilding of the senate-house to Faustus, the son of Sulla
+      supports: [condition]
+    - source: digitales-forum-romanum
+      locator: 'Comitium'
+      url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/comidium/comidium
+      quote: >-
+        wobei unklar ist, wie weit die Restaurierungsmaßnahmen überhaupt kamen
+      supports: []
     - source: platner-ashby
       locator: 'Curia Hostilia, pp. 142–143'
       url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Curia_Hostilia.html'
@@ -13432,13 +13446,13 @@
   confidence: uncertain
   review: draft
   note: >-
-    The old senate house, on the north side of the Comitium. In 100 BCE a crowd tore
-    the tiles off its roof to stone Saturninus and Glaucia, who were shut inside.
-    Sulla enlarged it in 80. In January 52 a mob burned Clodius’s body in it on a
-    pyre of benches and record books, and the building burned too. Sulla’s son
-    rebuilt it. When he finished isn’t recorded: the map has the work done by 46,
-    when Cicero seems to speak in it. It was pulled down in 44 as Caesar built a new
-    one.
+    The old senate house, on the north side of the Comitium. In 100 BCE a crowd tore the
+    tiles off its roof to stone Saturninus and Glaucia, who were shut inside. Sulla
+    enlarged it in 80. In January 52 a mob burned Clodius’s body in it on a pyre of
+    benches and record books, and the building burned too. Sulla’s son rebuilt it. When
+    he finished isn’t recorded: the map has the work done by 46, when Cicero seems to
+    speak in it, though it isn’t certain the work was ever finished. It was pulled down
+    in 44 as Caesar built a new one.
   reasoning: >-
     The old senate house on the north side of the Comitium, facing south, enlarged
     by Sulla in 80 BCE. Burnt at Clodius's funeral in January 52 BCE (Asconius 33 C)
