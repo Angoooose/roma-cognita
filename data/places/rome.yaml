@@ -13923,15 +13923,21 @@
   form:
     - part: base
       known: >-
-        Over the road at the top of the climb to the Capitol.
+        At the top of the climb to the Capitol, facing the road.
       guessed: >-
-        The exact spot, and its size.
+        The exact spot, that the road ran under it, and its size.
       sources:
         - source: platner-ashby
           locator: 'Fornix Scipionis, p. 212'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
             at the top of the clivus Capitolinus
+          supports: [known]
+        - source: livy
+          locator: '37.3'
+          url: https://www.gutenberg.org/cache/epub/44318/pg44318.txt
+          quote: >-
+            erected an arch on the Capitol, facing the road by which we ascend to it
           supports: [known]
     - part: walls
       guessed: >-
