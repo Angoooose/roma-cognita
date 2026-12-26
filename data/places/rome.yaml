@@ -8094,27 +8094,28 @@
       url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0026:book=1:chapter=48'
       quote: >-
         the memory of which the place still bears, for they call it the Vicus Sceleratus
-      supports: [to]
+      supports: []
     - source: platner-ashby
       locator: 'vici, Cuprius'
       url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/vici.html'
       quote: >-
         The churches of S. Maria and S. Nicolao inter duo were so called because they stood
         between this street and the Compitum Acilii
-      supports: []
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    The street running north across the slope of the Carinae to the Subura. Legend
-    said that Tullia drove her carriage over her father’s body here. It seems to have
-    followed two modern streets, the Via del Colosseo and the Via del Cardello, so
-    it’s traced along them and drawn lighter.
+    The street running north across the slope of the Carinae to the Subura. Legend said
+    that Tullia drove her carriage over her father’s body at the top of it, where
+    another street crossed. It seems to have followed two modern streets, the Via del
+    Colosseo and the Via del Cardello, so it’s traced along them and drawn lighter.
   reasoning: >-
-    The street from the Tigillum Sororium north across the slope of the Carinae to
-    the Subura, where Tullia drove over her father's body (Livy 1.48; Varro, LL
-    5.159). It "seems to have coincided with the Vie del Colosseo and del Cardello"
-    (Platner & Ashby); traced along them, leaving the north end of the Via del
-    Colosseo, which Platner & Ashby give to the Vicus Sandaliarius, and drawn
+    The street from the Tigillum Sororium north across the slope of the Carinae to the
+    Subura, with the crossing where Tullia drove over her father's body (Livy 1.48). The
+    street named after that, the Vicus Sceleratus, was the one that crossed it there,
+    "near" it in Varro (LL 5.159). It "seems to have coincided with the Vie del Colosseo
+    and del Cardello" (Platner & Ashby); traced along them, leaving the north end of the
+    Via del Colosseo, which Platner & Ashby give to the Vicus Sandaliarius, and drawn
     lighter.
 
 - id: clivus-argentarius
