@@ -9715,6 +9715,19 @@
       quote: >-
         The Velabrum was an important centre of industrial and commercial activity,
         and in particular of the trade in food-stuffs, oil and wine
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Velabrum'
+      url: https://www.digitalaugustanrome.org/records/velabrum/
+      quote: >-
+        in the later 1st c. B.C. Horace refers to it in this way, highlighting the Vicus
+        Tuscus as the area’s main business artery
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Velabrum'
+      url: https://www.digitalaugustanrome.org/records/velabrum/
+      quote: >-
+        Late-Republican and Augustan writers preserve an image of the ancient Velabrum
       supports: [to]
     - { source: pleiades, locator: places/432833118 }
   confidence: certain
