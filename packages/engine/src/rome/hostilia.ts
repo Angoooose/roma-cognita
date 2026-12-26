@@ -64,10 +64,10 @@ const TUFA = SITE.tufa
 /** Its stone where the fire has been at it, less and more, and its plaster smoked. */
 const SCORCHED = new THREE.Color('#8E7F66')
 const SOOT = new THREE.Color('#5B5146')
-const SMOKED = new THREE.Color('#A99D8A')
+export const SMOKED = new THREE.Color('#A99D8A')
 /** Reused for each piece's own stain. */
 const shade = new THREE.Color()
-const ASH = new THREE.Color('#77706A')
+export const ASH = new THREE.Color('#77706A')
 /** The door and the three windows, as the finished hall has them. */
 const [DOOR, DOOR_H] = [1.6, 7]
 const LIGHT = 1.1
@@ -112,6 +112,34 @@ function pieces(L: Lines): [number, number, number, number][] {
 
 // --- the fire -----------------------------------------------------------------------------
 
+/**
+ * A piece of a burnt wall from z to `top`: plaster smoked below, bare scorched stone, then
+ * soot. The whole wall stood `H` high on `P`, in `courses`; `s` varies where its stains change.
+ */
+export function burntWall(
+  F: Frame,
+  r: Rect,
+  P: number,
+  H: number,
+  courses: number,
+  z: number,
+  top: number,
+  s: number,
+) {
+  const c = H / courses
+  const n = 7
+  for (let k = 0; k < n && z < top; k++) {
+    const [lo, hi] = [k, k + 1].map((x) => P + Math.round((x * courses) / n) * c)
+    if (hi <= z) continue
+    const e = Math.min(top, hi)
+    const t = Math.min(1, Math.max(0, (k + lag(s * 3 + k * 5) * 1.3 - 0.8) / (n - 2.4)))
+    const col = shade
+      .copy(t < 0.5 ? SMOKED : SCORCHED)
+      .lerp(t < 0.5 ? SCORCHED : SOOT, t < 0.5 ? t * 2 : t * 2 - 1)
+    ashlar(F, r, Math.max(z, lo), e, c, col, e >= top - 0.01)
+  }
+}
+
 /** What the fire left: the shell, its roof fallen in, for the rest of the year. */
 export function hostiliaBurnt(
   F: Frame,
@@ -130,21 +158,8 @@ export function hostiliaBurnt(
     const n = 0.5 + 0.5 * Math.sin(s * 0.42 + 1.1) * Math.sin(s * 0.17 + 0.4)
     return P + H * Math.min(1, best - 0.36 * n)
   }
-  const c = H / HIGH
-  /** A piece of wall from the ground up: plaster smoked below, bare scorched stone, then soot. */
-  const piece = (r: Rect, z: number, top: number, s: number) => {
-    const n = 7
-    for (let k = 0; k < n && z < top; k++) {
-      const [lo, hi] = [k, k + 1].map((x) => P + Math.round((x * HIGH) / n) * c)
-      if (hi <= z) continue
-      const e = Math.min(top, hi)
-      const t = Math.min(1, Math.max(0, (k + lag(s * 3 + k * 5) * 1.3 - 0.8) / (n - 2.4)))
-      const col = shade
-        .copy(t < 0.5 ? SMOKED : SCORCHED)
-        .lerp(t < 0.5 ? SCORCHED : SOOT, t < 0.5 ? t * 2 : t * 2 - 1)
-      ashlar(F, r, Math.max(z, lo), e, c, col, e >= top - 0.01)
-    }
-  }
+  const piece = (r: Rect, z: number, top: number, s: number) =>
+    burntWall(F, r, P, H, HIGH, z, top, s)
   const run = (
     from: number,
     to: number,

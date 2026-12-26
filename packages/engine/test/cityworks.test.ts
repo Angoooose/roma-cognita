@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import { describe, expect, it } from 'vitest'
 import { Builder } from '../src/rome/builder.ts'
+import { raise } from '../src/rome/buildModel.ts'
 import { buildDesign, type Design, ownRuin } from '../src/rome/monuments.ts'
 import { Works } from '../src/rome/works.ts'
 
@@ -29,6 +30,21 @@ const HOSTILIA = {
   h: 18,
   podium: 1.5,
   size: [18, 27],
+} as unknown as Design
+
+const CERES = {
+  ...PLACED,
+  model: 'temple',
+  ownWorks: 'aedes-cereris',
+  plan: 'prostyle',
+  stairs: 'front',
+  front: 4,
+  porch: 2,
+  podium: 3,
+  order: 'tuscan',
+  column: 8,
+  cellae: 3,
+  size: [20, 24],
 } as unknown as Design
 
 const HOUSE = {
@@ -117,5 +133,52 @@ describe('the burnt senate house', () => {
   it('is only drawn for a design that has one', () => {
     const b = new Builder(0, 0)
     expect(ownRuin(b, SAEPTA, 0)).toBe(false)
+  })
+})
+
+describe('the burnt temple of Ceres', () => {
+  const at = drawn(null, [-30, -26], (b) => expect(ownRuin(b, CERES, 0)).toBe(true))
+
+  it('is the same ruin in every year, all of it in numbers', () => {
+    for (let y = -30; y <= -26; y++) {
+      expect(at.get(y)!.length).toBe(at.get(-30)!.length)
+      expect(at.get(y)!.every((p) => p.slice(0, 3).every(Number.isFinite))).toBe(true)
+    }
+  })
+
+  it('has columns still at their height, and its rooms open to the sky', () => {
+    const top = Math.max(...at.get(-30)!.map((p) => p[2]))
+    expect(top).toBeGreaterThan(10.9)
+    expect(top).toBeLessThan(11.5)
+    // Clear of the walls, nothing in the middle room is higher than its fallen beam.
+    const room = at.get(-30)!.filter(([x, y]) => Math.abs(x) < 2.6 && y > -10 && y < -1)
+    expect(Math.max(...room.map((p) => p[2]))).toBeLessThan(8)
+  })
+
+  it('keeps to its own ground, clear of the houses round it', () => {
+    for (const [x, y] of at.get(-30)!) {
+      expect(Math.abs(x)).toBeLessThan(10.6)
+      expect(Math.abs(y)).toBeLessThan(12.6)
+    }
+  })
+})
+
+describe('a building with a ruin of its own', () => {
+  it.each([
+    { name: 'Ceres’s temple', design: CERES, from: -132, fire: [-30, -26], to: -26 },
+    { name: 'the senate house', design: HOSTILIA, from: -79, fire: [-51, -51], to: -51 },
+    { name: 'one mended after it', design: CERES, from: -60, fire: [-50, -49], to: -40 },
+  ])('$name stands whole but for its burnt years', ({ design, from, fire, to }) => {
+    const [w0, w1] = fire
+    const sp = { kind: 'burnt' as const, years: [w0, w1] as [number, number] }
+    const m = { design, base: 0, spans: [sp] } as unknown as Parameters<typeof raise>[1]
+    const got = drawn(null, [from, to], (b) => raise(b, m, from, from, to, sp))
+    const whole = drawn(null, [from, from], (b) => buildDesign(b, design, 0)).get(from)!
+    const ruin = drawn(null, [w0, w0], (b) => ownRuin(b, design, 0)).get(w0)!
+    expect(whole.length).not.toBe(ruin.length)
+    for (let y = from; y <= to; y++)
+      expect(got.get(y)!.length, `year ${y}`).toBe(
+        (y >= w0 && y <= w1 ? ruin : whole).length,
+      )
   })
 })

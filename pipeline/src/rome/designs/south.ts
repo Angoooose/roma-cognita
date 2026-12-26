@@ -237,6 +237,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   },
   'aedes-cereris-liberi-liberae': {
     model: 'temple',
+    ownWorks: 'aedes-cereris',
     size: [20, 24],
     bearing: 30,
     plan: 'prostyle',
@@ -250,7 +251,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     cellae: 3,
     sculpture: 'tuscan',
     beams: true,
-    why: 'A Tuscan temple, araeostyle, its columns carrying "wooden beams", its gable set with statues of terracotta or gilt bronze (Vitruvius 3.3.5), three figures being a guess, "directly above the starting gates" (Dionysius 6.94.3), a triad\'s three cellae likely; its size, about 20 by 24 m, is conjectural. Burnt in 31 BCE (Dio 50.10.3) and a ruin through the window. Facing the Circus and the Forum Boarium, conjecturally.',
+    why: 'A Tuscan temple, araeostyle, its columns carrying "wooden beams", its gable set with statues of terracotta or gilt bronze (Vitruvius 3.3.5), three figures being a guess, "directly above the starting gates" (Dionysius 6.94.3), a triad\'s three cellae likely; its size, about 20 by 24 m, is conjectural. Burnt in 31 BCE (Dio 50.10.3) and a ruin through the window, how much of it stood and what lay where being a guess (ceres.ts in the engine). Facing the Circus and the Forum Boarium, conjecturally.',
   },
   'aedes-minervae-aventinensis': {
     model: 'unknownTemple',

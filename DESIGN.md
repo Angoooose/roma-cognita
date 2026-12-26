@@ -1645,6 +1645,11 @@ What is known and what is generated are kept apart in the data too:
     the roof's charred timbers inside. Faustus Sulla then builds on what is sound, idle in 48 while
     he is with the Pompeians, finished by 46, when Cicero speaks of its walls (_Marc._ 10).
     How much stood, what was kept and each year's state are guesses, and the record says so.
+  - **The temple of Ceres lies in ruins** (`ceres.ts`), from the fire of 31 BCE to the end of the
+    map: its three rooms open to the sky, their walls broken along their courses, its Tuscan columns
+    whole, snapped or fallen, and the wooden roof, its tiles and a clay figure from its gable where
+    they came down. No source describes the ruin, so all of its state is a guess, and the record
+    says so.
   - **The Saepta rises from its south end** (`saepta.ts`), a state for each year from 43 to
     40 BCE, on footings dug round the old voting lanes. Its long walks go up side by side
     (`walk.ts`), without the marble that Agrippa added (Dio 53.23.2). No source dates any

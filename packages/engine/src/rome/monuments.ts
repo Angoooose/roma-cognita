@@ -5,6 +5,7 @@ import { type Bridge, deckOf, floodOf, risen, timberBridge, toe } from './bridge
 import { cestius, corbels, fabricius, sublicius } from './bridgeworks.ts'
 import { theatreFooting } from './marcellus.ts'
 import { capitolinus } from './capitolinus.ts'
+import { ceresBurnt } from './ceres.ts'
 import { forum } from './forum.ts'
 import { iulia } from './iulia.ts'
 import { curiaIulia, type CuriaIulia } from './curiaiulia.ts'
@@ -130,6 +131,9 @@ export function buildDesign(b: Builder, d: Design, base: number) {
   build(F, d as never, w, l, b.face, b.shade)
 }
 
+/** Whether a design has a ruin of its own, for after a fire. */
+export const hasRuin = (d: Design) => (d.ownWorks as string) in OWN_RUINS
+
 /** Draws a building's ruin after a fire, where its design has one of its own; false where it has none. */
 export function ownRuin(b: Builder, d: Design, base: number) {
   const ruin = OWN_RUINS[d.ownWorks as string]
@@ -140,7 +144,10 @@ export function ownRuin(b: Builder, d: Design, base: number) {
   return true
 }
 
-const OWN_RUINS: Record<string, Build<never>> = { 'curia-hostilia': hostiliaBurnt }
+const OWN_RUINS: Record<string, Build<never>> = {
+  'curia-hostilia': hostiliaBurnt,
+  'aedes-cereris': ceresBurnt,
+}
 
 /** Buildings whose works are drawn year by year from their own evidence, by their design's `ownWorks`. */
 const OWN_WORKS: Record<string, Build<never>> = {

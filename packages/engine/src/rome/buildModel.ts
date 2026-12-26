@@ -17,7 +17,7 @@ import {
   BLOCKS,
   type Stone,
 } from './builder.ts'
-import { buildDesign, type Design, ownRuin } from './monuments.ts'
+import { buildDesign, type Design, hasRuin, ownRuin } from './monuments.ts'
 import { Frame, PART } from './architecture.ts'
 import { LEVEL } from './evidence.ts'
 import { type Footprints, footprints } from './footprints.ts'
@@ -615,10 +615,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
  * (works.ts); before them it stands as it was. Any other building being built stands
  * cut off at about
  * two-fifths of its height, or as far as its design says its works had got
- * (`progress`); a burnt one is a roofless shell. `phase` is the year its design's
+ * (`progress`); a burnt one is a roofless shell, or the ruin its design has of its own. `phase` is the year its design's
  * form is taken from.
  */
-function raise(
+export function raise(
   b: Builder,
   m: Monument,
   phase: number,
@@ -665,9 +665,19 @@ function raise(
     return
   }
   const burnt = sp.kind === 'burnt'
-  if (burnt && m.design) {
-    b.dates = [a, z, 1, 0]
-    if (ownRuin(b, inPhase(m.design, phase), m.base)) return
+  if (burnt && m.design && hasRuin(m.design)) {
+    // The building itself stands until the fire, and again after a ruin that ends.
+    for (const [from, to] of [
+      [a, w0 - 1],
+      [Math.max(a, w0), Math.min(z, w1)],
+      [w1 + 1, z],
+    ]) {
+      if (from > to) continue
+      b.dates = [from, to, 1, 0]
+      if (from >= w0 && to <= w1) ownRuin(b, inPhase(m.design, phase), m.base)
+      else monument(b, m, phase)
+    }
+    return
   }
   b.dates = [a, z, w0, w1]
   const start = b.mark()
