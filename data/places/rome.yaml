@@ -13824,6 +13824,12 @@
             an honorary arch erected on or over the Sacra via at the east end of the
             forum
           supports: [known]
+        - source: huelsen-1909
+          locator: 'XXXVII, The Fornix Fabianus'
+          url: https://archive.org/download/roman-forum-the-its-history-and-its-monuments-huelsen-christian/Roman%20Forum%2C%20The%20-%20Its%20History%20and%20Its%20Monuments%20%28Huelsen%2C%20Christian%29_djvu.txt
+          quote: >-
+            the Sacra Via was spanned by an honorary arch
+          supports: [known]
     - part: walls
       guessed: >-
         Its size, its stone and its one opening, drawn 4 m wide.
@@ -13881,6 +13887,13 @@
       quote: >-
         ‘before the Sacra Via between the Temple of Faustina and the Temple of
         Vesta’
+      supports: [location]
+    - source: huelsen-1909
+      locator: 'XXXVII, The Fornix Fabianus'
+      url: https://archive.org/download/roman-forum-the-its-history-and-its-monuments-huelsen-christian/Roman%20Forum%2C%20The%20-%20Its%20History%20and%20Its%20Monuments%20%28Huelsen%2C%20Christian%29_djvu.txt
+      quote: >-
+        The arch seems to have been preserved as late as the fifth or sixth century A.
+        D.
       supports: [to]
   confidence: probable
   review: draft
@@ -13888,14 +13901,15 @@
     The arch of Q. Fabius Allobrogicus over the Sacra Via, at the east entrance of the
     Forum. He built it in 121 BCE, and his grandson restored it in about 57. Its tufa
     foundations have been found. How much of the first arch the grandson kept isn’t
-    known.
+    known: the map has him rebuild it from the foundations.
   reasoning: >-
-    Q. Fabius Allobrogicus's arch of 121 BCE over the Sacra Via at the east entrance
-    of the Forum, north of the Regia, restored by his grandson in 57/56 BCE. The
+    Q. Fabius Allobrogicus's arch of 121 BCE over the Sacra Via at the east entrance of
+    the Forum, north of the Regia, restored by his grandson in 57/56 BCE. The
     restoration is his grandson's as curule aedile ("restituit", CIL VI 1303), which
-    Broughton puts in 57, so it is shown rebuilt then on the old arch's footings:
-    its tufa foundations were found north of the Temple of Caesar (Van Deman, in P&A
-    p. 212); what else was kept is not known.
+    Broughton and Digital Augustan Rome put in 57 (Platner & Ashby in 56), so it is
+    shown rebuilt then. That it was taken down to its footings is a guess: its tufa
+    foundations were found north of the Temple of Caesar (Van Deman, in P&A p. 212);
+    what else was kept is not known.
 - id: fornix-scipionis
   kind: arch
   within: roma
