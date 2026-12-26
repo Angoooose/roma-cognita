@@ -19499,6 +19499,13 @@
       supports: [from]
     - source: macleane-1895
       locator: 'Satires 1.8, introduction'
+      url: https://gutenberg.pglaf.org/4/6/9/3/46938/46938-0.txt
+      quote: >-
+        The following Satire was suggested by a figure of Priapus set up in Mæcenas's
+        garden
+      supports: [from]
+    - source: macleane-1895
+      locator: 'Satires 1.8, introduction'
       url: 'https://gutenberg.pglaf.org/4/6/9/3/46938/46938-0.txt'
       quote: >-
         was given (as some say) by a decree of the senate to Mæcenas, or else purchased
