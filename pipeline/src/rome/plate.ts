@@ -263,7 +263,7 @@ const TIBER_COURSE: [number, number][] = [
 const SPURS = new Set(['mons-oppius', 'mons-cispius', 'velia-roma'])
 /**
  * Hills lettered at their record's location, not their summit: the Velia is a saddle,
- * and the Esquiline's summit is its Cispius spur, so its name goes on the tableland.
+ * and the Esquiline's name covers its two spurs, so it goes where they meet.
  */
 const FIXED = new Set(['velia-roma', 'esquiliae'])
 /**

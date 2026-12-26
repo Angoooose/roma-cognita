@@ -9314,7 +9314,7 @@
   kind: hill
   within: roma
   pleiades: '679976755'
-  location: [12.5068, 41.8955]
+  location: [12.49961, 41.89449]
   names:
     - { text: Esquiliae, lang: la, preferred: true }
     - { text: Esquiline Hill, lang: en }
@@ -9323,12 +9323,18 @@
   prominence: 5
   sources:
     - source: platner-ashby
+      locator: 'Esquiliae, p. 202'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Esquiliae.html
+      quote: >-
+        the earlier general name for the Mons Oppius and Mons Cispius
+      supports: [location]
+    - source: platner-ashby
       locator: 'Esquiliae, p. 203'
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Esquiliae.html
       quote: >-
-        the name of the fifth region of Augustus' city, which was entirely outside
-        the line of the Servian wall
-      supports: [location, to]
+        Of the republican Esquiliae, the Oppius fell in the third and the Cispius in the
+        fourth region
+      supports: [to]
     - source: livy
       locator: '26.10.1'
       url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0147:book=26:chapter=10
@@ -9340,10 +9346,14 @@
   confidence: certain
   review: draft
   note: >-
-    Pleiades gives the hill only by association (12.49961, 41.89449). It is lettered
-    on its tableland outside the agger, which the wall crossed rather than
-    following an edge; its two spurs inside, the Oppius and the Cispius, are named
-    themselves.
+    In our period this was the name of two hills together, the Oppius and the Cispius, so
+    it stands where they meet, inside the wall. Augustus later gave it to a district
+    outside the wall, which took in none of the old Esquiliae.
+  reasoning: >-
+    Set at Pleiades' point, by the root of the two spurs. The tableland outside the agger
+    was "afterwards known as the mons Esquilinus" (Platner & Ashby), a name found once in
+    Cicero and common only after the 1st century CE; it already held the burial ground, the
+    Campus Esquilinus.
 
 - id: mons-oppius
   kind: hill
