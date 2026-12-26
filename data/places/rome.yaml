@@ -7957,6 +7957,13 @@
       supports: [location]
     - source: digital-augustan-rome
       locator: 'Vicus Patricius'
+      url: https://www.digitalaugustanrome.org/records/vicus-patricius/
+      quote: >-
+        did not continue along Via D’Azeglio straight to the *Porta Viminalis, but
+        turned N toward the S corner of the Baths of Diocletian
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Vicus Patricius'
       url: 'https://www.digitalaugustanrome.org/records/vicus-patricius/'
       quote: >-
         Patricius vicus Romae dictus eo, quod ibi patricii habitaverunt
@@ -7976,9 +7983,11 @@
   confidence: probable
   review: draft
   note: >-
-    The street from the Subura north between the Cispius and the Viminal to the
-    Porta Viminalis, which "corresponded closely with the modern Via Urbana"
-    (Platner & Ashby). Traced along it, inside the wall, and drawn lighter.
+    The street from the Subura north between the Cispius and the Viminal to the Porta
+    Viminalis, which "corresponded closely with the modern Via Urbana" (Platner &
+    Ashby). Traced along it, inside the wall, and drawn lighter. One study has its upper
+    end turn north before the gate. A Roman story put its name in the time of King
+    Servius Tullius; nothing else dates it.
 
 - id: clivus-suburanus
   kind: street
