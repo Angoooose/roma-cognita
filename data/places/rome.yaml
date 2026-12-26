@@ -15036,8 +15036,14 @@
           locator: 'Sepulcrum: Ser. Sulpicius Galba'
           url: https://www.digitalaugustanrome.org/records/sepulcrum-ser-sulpicius-galba/
           quote: >-
-            a prominent member of the Sulpicii Galbae family, according to the building
-            inscription
+            As a small square structure in plan
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Ser. Sulpicius Galba'
+          url: https://www.digitalaugustanrome.org/records/sepulcrum-ser-sulpicius-galba/
+          quote: >-
+            belonging to Servius Sulpicius Galba, a prominent member of the Sulpicii
+            Galbae family, according to the building inscription
           supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Horrea Galbae, p. 261' }
