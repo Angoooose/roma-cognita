@@ -7733,7 +7733,7 @@
 - id: clivus-palatinus
   kind: street
   within: roma
-  location: [12.48788, 41.8903]
+  location: [12.48826, 41.89044]
   names:
     - { text: Clivus Palatinus, lang: la, preferred: true }
   from: before 78 BCE
@@ -7742,15 +7742,19 @@
   sources:
     - { source: platner-ashby, locator: 'cliva#Palatinus, pp. 122–126' }
     - source: osm-rome
-      locator: >-
-        way/28044906, way/137620702, way/137620703, way/137620704, way/137620705,
-        way/137620706, way/137620707, way/137620708, way/137620709, way/137620721,
-        way/1005260380
+      locator: way/28044906, way/137620707, way/137620721
     - source: platner-ashby
       locator: 'cliva, Palatinus, p. 124'
       url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/cliva.html'
       quote: >-
         the road ascending to the Palatine from the Sacra Via (q.v.) near the Arch of Titus
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: '"Clivus Palatinus"'
+      url: https://www.digitalaugustanrome.org/records/clivus-palatinus/
+      quote: >-
+        climbed the N *Palatine slope from the *Sacra Via … No traces of the Republican
+        or early-Imperial street remain higher up the Palatine slope
       supports: [location]
     - source: platner-ashby
       locator: 'cliva, Palatinus, p. 124'
@@ -7774,14 +7778,18 @@
   confidence: probable
   review: draft
   note: >-
-    The road up the Palatine from the Sacra Via. Its ancient name isn’t known: this
-    one is modern. A piece of its paving from Sulla’s time was found, and nothing
-    dates it earlier, so it’s drawn from before 78 BCE, the year he died.
+    The road up the Palatine from the Sacra Via. Its ancient name isn’t known: this one
+    is modern. A piece of its paving from Sulla’s time was found, and nothing dates it
+    earlier, so it’s drawn from before 78 BCE, the year he died. Only the bottom of it
+    is drawn: nobody has found where it went higher up the hill.
   reasoning: >-
-    The road up the Palatine from the Sacra Via by the Arch of Titus. The name is
-    modern (it "has no ancient warranty", Platner & Ashby); a piece of its paving
-    of Sulla's time was found. That paving is the earliest the texts date it, so it is
-    drawn from before 78, the year Sulla died; no text dates it earlier.
+    The road up the Palatine from the Sacra Via by the Arch of Titus. The name is modern
+    (it "has no ancient warranty", Platner & Ashby); a piece of its paving of Sulla's
+    time was found. That paving is the earliest the texts date it, so it is drawn from
+    before 78, the year Sulla died; no text dates it earlier. Only its lower stretch is
+    drawn, from the Sacra Via past the Nova Via, as on Digital Augustan Rome's map: "its
+    path across the heights of the Palatine remains unknown", and the paths and steps
+    OpenStreetMap carries on under its name are the modern visitor's.
 
 - id: clivus-victoriae
   kind: street
