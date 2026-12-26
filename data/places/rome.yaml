@@ -11607,7 +11607,7 @@
       quote: >-
         the smaller shrine, which shares the temple’s orientation, had been known as the
         “Auguratorium” (Platner–Ashby) until Coarelli questioned tradition and
-        identified it as the Temple of … LTUR
+        identified it as the Temple of *Victoria Virgo
       supports: [location]
     - source: rose-2025
       locator: 'pp. 682–700'
@@ -11616,6 +11616,13 @@
         can most plausibly be identified as the aedicula of Victoria Virgo that was
         rebuilt by Augustus along with the adjacent temples of Victoria and the Magna
         Mater
+      supports: [to]
+    - source: rose-2025
+      locator: 'pp. 682–700'
+      url: https://www.cambridge.org/core/journals/journal-of-roman-archaeology/article/magna-mater-victoria-and-victoria-virgo-in-rome/EC02C55BB55FED5517239AD024BE208A
+      quote: >-
+        which burned at the end of the 1st c. BCE along with the Magna Mater temple, it
+        too must have been reconstructed by Augustus
       supports: [to]
   confidence: probable
   review: draft
