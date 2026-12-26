@@ -9864,6 +9864,12 @@
         since the time of Sulla
       supports: [location, from]
     - source: digital-augustan-rome
+      locator: 'Pallacinae'
+      url: https://www.digitalaugustanrome.org/records/pallacinae/
+      quote: >-
+        The name retained its currency through the late-antique and mediaeval periods
+      supports: [to]
+    - source: digital-augustan-rome
       locator: 'Theatrum: Balbus'
       url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
       quote: >-
