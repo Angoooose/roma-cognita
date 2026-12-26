@@ -18624,11 +18624,12 @@
     - part: base
       known: >-
         Caesar laid its foundations and left it there. What lies under the theatre is a
-        thick slab of concrete, set on oak piles beneath its outer edge.
+        bed of concrete, set on oak piles beneath its outer edge.
       guessed: >-
-        How much of that was Caesar's and which end was left undone, that no one worked on
-        it from 43 to 27 BCE, and how it looked as it lay. Only the slab's top 2 m are
-        drawn, over a shallower pit, and the piles further apart than they were.
+        How thick it is. How much of that was Caesar's and which end was left undone,
+        that no one worked on it from 43 to 27 BCE, and how it looked as it lay. Only
+        the slab's top 2 m are drawn, over a shallower pit, and the piles further apart
+        than they were.
       sources:
         - source: cassius-dio
           locator: '43.49.2'
@@ -18644,6 +18645,7 @@
           supports: [known]
         - source: passos-2021
           locator: 'p. 203'
+          url: https://revistas.usp.br/revmae/article/download/163784/174945
           quote: >-
             foi necessário a utilização de uma paliçada de carvalho, com postes colocados
             entre 10 e 20 cm de distância um do outro. Esse processo ocorreu na parte
@@ -18651,12 +18653,14 @@
           supports: [known]
         - source: passos-2021
           locator: 'p. 203'
+          url: https://revistas.usp.br/revmae/article/download/163784/174945
           quote: >-
             foi lançado o cimento - constituído por um aglutinante de cal, argamassa e
             cinzas pozolânicas por todo espaço da cavea e da orchestra
           supports: [known]
         - source: passos-2021
           locator: 'p. 203'
+          url: https://revistas.usp.br/revmae/article/download/163784/174945
           quote: >-
             para a parte da orchestra e cavea foram cavados cerca de 7,5 metros abaixo da
             superfície
@@ -18667,7 +18671,7 @@
           quote: >-
             set with piles made of charred alder or olive wood or oak, and these must be
             driven down by machinery, very closely together like bridge-piles
-          supports: [known]
+          supports: [guessed]
   sources:
     - { source: cassius-dio, locator: '43.49.2–3' }
     - source: suetonius-iul
