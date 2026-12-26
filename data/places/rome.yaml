@@ -7568,6 +7568,19 @@
       quote: >-
         a street that led from the forum, between the basilica Iulia and the temple of Castor
         , to the porta Carmentalis
+      supports: []
+    - source: gorski-packer-2015
+      locator: 'glossary, Vicus Iugarius'
+      url: https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt
+      quote: >-
+        The street leading into the Forum from the southeast between the Temple of
+        Saturn and the Basilica Julia
+      supports: [location]
+    - source: platner-ashby
+      locator: 'Vicus Iugarius, p. 574'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Vicus_Jugarius.html
+      quote: >-
+        to the porta Carmentalis
       supports: [location]
     - source: platner-ashby
       locator: 'Vicus Iugarius, p. 574'
@@ -7599,12 +7612,17 @@
       supports: [to]
   confidence: certain
   review: draft
+  reasoning: >-
+    Platner & Ashby's article has it leave the Forum "between the basilica Iulia and the
+    temple of Castor", which is the Vicus Tuscus: a slip for the temple of Saturn, where
+    Gorski and Packer, and its paving, have it.
   note: >-
-    The street from the Forum along the foot of the Capitol to the Porta
-    Carmentalis, "very near the intersection of the present Via della Consolazione
-    and the Via della Bocca della Verità" (Platner & Ashby). Only its first stretch
-    is surveyed; the rest is drawn over the easiest ground to the gate, and
-    lighter.
+    The street from the Forum, between the temple of Saturn and the Basilica Iulia,
+    along the foot of the Capitol to the Porta Carmentalis, "very near the intersection
+    of the present Via della Consolazione and the Via della Bocca della Verità" (Platner
+    & Ashby). Only its first stretch is surveyed; the rest is drawn over the easiest
+    ground to the gate, and lighter. Before Augustus it ran a little further south-east
+    than the paving that survives.
 
 - id: argiletum
   kind: street
