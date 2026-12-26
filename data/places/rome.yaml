@@ -14013,6 +14013,12 @@
           locator: 'Area Capitolina, pp. 47–50'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
+            therefore in effect a built-up platform
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
             which prove that the area extended in this direction about 35 metres from
             the temple
           supports: [known]
@@ -14039,7 +14045,7 @@
           locator: 'Area Capitolina, pp. 47–50'
           url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
           quote: >-
-            on the inner side of the wall
+            a porticus built in 159 B.C. on the inner side of the wall
           supports: [known]
     - part: capitals
       guessed: >-
@@ -14078,6 +14084,25 @@
           quote: >-
             a considerable number of temples
           supports: [known]
+        - source: suetonius-iul
+          locator: '11'
+          url: https://topostext.org/work/202
+          quote: >-
+            he restored the trophies commemorating the victories of Gaius Marius
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            as well as of several altars or shrines
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Area Capitolina, pp. 47–50'
+          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
+          quote: >-
+            Very many bronze tablets containing treaties and laws and military diplomas
+            were preserved within the area
+          supports: [known]
     - part: sculpture
       known: >-
         Each statue is one that writers name, and stands in the years they give. The
@@ -14090,7 +14115,8 @@
           locator: '34.39'
           url: https://topostext.org/work/148
           quote: >-
-            Such is the Apollo on the Capitol
+            Such is the Apollo on the Capitol, brought over by Marcus Lucullus from
+            Apollonia, a city of Pontus, 45 ft. high
           supports: [known]
         - source: appian
           locator: 'BC 1.16'
@@ -14103,6 +14129,18 @@
           url: https://topostext.org/work/219
           quote: >-
             another on the Capitol beside the former kings of Rome
+          supports: [known]
+        - source: livy
+          locator: '9.44'
+          url: https://www.gutenberg.org/cache/epub/10907/pg10907.txt
+          quote: >-
+            The great statue of Hercules was erected in the Capitol, and dedicated
+          supports: [known]
+        - source: cassius-dio
+          locator: '37.34.3–4'
+          quote: >-
+            the statue of Jupiter was set up on the Capitol, at the very time of the
+            assembly
           supports: [known]
   sources:
     - { source: platner-ashby, locator: 'Area Capitolina, pp. 47–50' }
