@@ -13100,8 +13100,8 @@
   form:
     - part: base
       guessed: >-
-        All of it: the round shape, about 42 m across, and eight steps. Some doubt
-        it was round.
+        All of it: the round shape, and eight steps. Drawn about 42 m across, where one
+        study gives 46. Some doubt it was round.
       to: 81 BCE
       sources:
         - source: humm-2005
@@ -13124,8 +13124,8 @@
       to: 81 BCE
     - part: base
       guessed: >-
-        The round shape, about 42 m across, and its steps. Some doubt it was round.
-        Sulla’s senate house cut into its north side.
+        The round shape and its steps. Drawn about 42 m across, where one study gives
+        46. Some doubt it was round. Sulla’s senate house cut into its north side.
       from: 80 BCE
       sources:
         - source: digitales-forum-romanum
@@ -13214,16 +13214,16 @@
     the ring in 80, and Caesar’s building work ended it from 44. Its place is known to
     about 10 m.
   reasoning: >-
-    The inaugurated assembly place in front of the senate house, with the Rostra on
-    its south side facing the Forum. From the late 4th or early 3rd century it was,
-    on the reading most archaeologists follow (Coarelli, Humm), a ring of stepped
-    tufa about 46 m across like the comitia of Cosa and Paestum; Carafa (1998)
-    argues it was only ever an irregular open space. In 145 BCE C. Licinius Crassus
-    first turned the people's assemblies to the Forum. Sulla's larger curia of 80
-    BCE destroyed the ring's north "horns" and the square was repaved; Caesar's new
-    rostra and curia from 44 BCE ended it. Nothing of it stands above the Caesarian
-    level: its site is placed between the old Rostra and the Curia Hostilia, to
-    about 10 m.
+    The inaugurated assembly place in front of the senate house, with the Rostra on its
+    south side facing the Forum. From the late 4th or early 3rd century it was, on the
+    reading most archaeologists follow (Coarelli, Humm), a ring of stepped tufa about 46
+    m across like the comitia of Cosa and Paestum; Carafa (1998) argues it was only ever
+    an irregular open space. In 145 BCE C. Licinius Crassus first turned the people's
+    assemblies to the Forum. Sulla's larger curia of 80 BCE destroyed the ring's north
+    "horns" and the square was repaved; Caesar's new rostra and curia from 44 BCE ended
+    it as it had been: what he left was only a small paved area before his curia
+    (Platner & Ashby, p. 136). Nothing of it stands above the Caesarian level: its site
+    is placed between the old Rostra and the Curia Hostilia, to about 10 m.
 - id: curia-hostilia
   kind: curia
   within: roma
