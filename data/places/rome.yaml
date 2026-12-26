@@ -12760,7 +12760,7 @@
   location: [12.48478, 41.89196]
   names:
     - { text: Basilica Sempronia, lang: la, preferred: true }
-  from: 170 BCE
+  from: 169 BCE
   to: 55 BCE
   prominence: 5
   form:
@@ -12860,6 +12860,13 @@
         Basilica Sempronia: erected in 170 B.C. by the censor Ti. Sempronius
         Gracchus, behind the Tabernae Veteres (q.v.) and near the statue of
         Vortumnus
+      supports: [location]
+    - source: digitales-forum-romanum
+      locator: 'Basilica Sempronia, Basilica Iulia'
+      url: https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/spaete-republik-ii/basilica-sempronia/basilica-sempronia-basilica-iulia
+      quote: >-
+        welche 169 v.Chr. Tiberius Sempronius Gracchus südlich der Tabernae veteres an
+        der Stelle ehemaliger Atriumhäuser hatte bauen lassen
       supports: [from, location]
     - source: platner-ashby
       locator: 'Basilica Sempronia, p. 82'
@@ -12876,8 +12883,25 @@
         It was perhaps begun by Aemilius Paullus on behalf of Caesar, probably in 54
         B.C.
       supports: [to]
+    - source: huelsen-1909
+      locator: 'I, The Basilica Julia'
+      url: https://archive.org/download/roman-forum-the-its-history-and-its-monuments-huelsen-christian/Roman%20Forum%2C%20The%20-%20Its%20History%20and%20Its%20Monuments%20%28Huelsen%2C%20Christian%29_djvu.txt
+      quote: >-
+        The Basilica was begun in the year B. C. 54
+      supports: [to]
+    - source: huelsen-1909
+      locator: 'I, The Basilica Julia'
+      url: https://archive.org/download/roman-forum-the-its-history-and-its-monuments-huelsen-christian/Roman%20Forum%2C%20The%20-%20Its%20History%20and%20Its%20Monuments%20%28Huelsen%2C%20Christian%29_djvu.txt
+      quote: >-
+        the Tabernae veteres and the Basilica Sempronia (see above p. 13) had to make
+        way for it
+      supports: [to]
   confidence: probable
   review: draft
+  reasoning: >-
+    Platner and Ashby date it to 170 BCE and the Digitales Forum Romanum to 169 (once
+    "170/169"). Livy tells of it just before the end of a consular year (44.16–17), the
+    one before Aemilius Paullus's second consulship of 168, so 169 is followed.
   note: >-
     Built by Ti. Sempronius Gracchus as censor in 169 BCE behind the Tabernae
     Veteres, on the site where Caesar began the Basilica Julia about 54 BCE.
