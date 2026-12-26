@@ -19568,6 +19568,13 @@
         according to tradition, Numa built beside it a small bronze aedicula … which,
         after having been struck by lightning and removed to the temple of Honos et
         Virtus , was again transferred by Fulvius Nobilior to the temple of Hercules
+      supports: []
+    - source: livy
+      locator: '1.21.3'
+      url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0151:book=1:chapter=21
+      quote: >-
+        There was a grove watered by a perennial spring … so he dedicated the grove to
+        the Camenae
       supports: [from]
     - source: digital-augustan-rome
       locator: 'Camenae, Camenarum Fons'
