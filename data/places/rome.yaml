@@ -9070,6 +9070,13 @@
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Tiberis.html
       quote: >-
         Protecting walls were built at least as early as the second century B.C.
+      supports: []
+    - source: livy
+      locator: '35.9.2'
+      url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0165:book=35:chapter=9
+      quote: >-
+        There were great floods that year, and the Tiber overflowed the flat parts of
+        the City
       supports: [from]
     - source: platner-ashby
       locator: 'Tiberis, p. 537'
