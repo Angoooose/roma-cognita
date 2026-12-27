@@ -414,7 +414,7 @@
     - { text: 'Death of Lucius Caesar', lang: en, preferred: true }
   summary: >-
     Lucius Caesar, Augustus' adopted son, died of a sudden illness at Massilia.
-  from: 2 CE
+  from: { earliest: 2 CE, latest: 3 CE }
   where:
     place: massilia
     confidence: certain
@@ -429,12 +429,19 @@
           supports: [people, role]
   prominence: 3
   sources:
-    - source: cassius-dio
-      locator: '55.10.23'
+    - source: velleius
+      locator: '2.103.1'
       quote: >-
-        This was in the following year, when Publius Vinicius and Publius
-        Varus were consuls
+        the return of Tiberius Nero from Rhodes in the consulship of Publius
+        Vinicius , your father, and before the death of either of these
+        youths
       supports: [from]
+    - source: velleius
+      locator: '2.102.3'
+      quote: >-
+        he died in a city of Lycia which they call Limyra , his brother
+        Lucius having died about a year before at Massilia
+      supports: [from, where]
     - source: cassius-dio
       locator: '55.10.23'
       quote: >-
@@ -442,6 +449,8 @@
       supports: [where]
   confidence: probable
   review: draft
+  note: >-
+    Velleius has Lucius alive when Tiberius came back from Rhodes in 2 CE and dead about a year before Gaius. No passage read states his year outright.
 
 - id: adoption-of-tiberius
   kind: decree
