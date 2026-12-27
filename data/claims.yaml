@@ -111,7 +111,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [lex-julia-on-citizenship]
   confidence: certain
   review: draft
@@ -227,7 +227,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [lex-julia-on-citizenship]
   confidence: probable
   review: draft
@@ -325,7 +325,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [lex-julia-on-citizenship]
   confidence: probable
   review: draft
@@ -412,7 +412,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [lex-julia-on-citizenship]
   confidence: probable
   review: draft
@@ -572,7 +572,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [siege-of-asculum]
   confidence: probable
   review: draft
@@ -754,7 +754,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [submission-of-the-marsi]
   confidence: probable
   review: draft
@@ -921,7 +921,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [sulla-destroys-stabiae]
   confidence: probable
   review: draft
@@ -1069,7 +1069,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [sulla-takes-aeclanum]
   confidence: probable
   review: draft
@@ -1226,7 +1226,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [metellus-takes-venusia]
   confidence: probable
   review: draft
@@ -1379,7 +1379,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [samnites-join-marius-and-cinna]
   confidence: probable
   review: draft
@@ -1530,7 +1530,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   confidence: probable
   review: draft
 
@@ -1743,7 +1743,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [cisalpine-gaul-ceases-to-be-a-province]
   confidence: probable
   review: draft
@@ -12649,7 +12649,7 @@
         allies thrived in such peace and plenty as that which was afforded them
         by Augustus Caesar , from the time he assumed the absolute authority,
         and is now being afforded them by his son and successor, Tiberius
-      supports: [polity, relation, to]
+      supports: [polity, to]
   startedBy: [cisalpine-gaul-ceases-to-be-a-province]
   confidence: probable
   review: draft
