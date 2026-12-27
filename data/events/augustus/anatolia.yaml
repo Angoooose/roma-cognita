@@ -46,6 +46,13 @@
       quote: >-
         Augustus, who was now consul for the ninth time
       supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 455'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        the great road-junction Ancyra, the chief settlement of the Tectosages
+        . … became the administrative centre of the new province
+      supports: [where]
 
 - id: lesser-armenia-to-archelaus
   kind: decree
@@ -216,6 +223,12 @@
         passing into the country of the Homonadeis, who were considered too strong
         to capture
       supports: [where]
+    - source: cassius-dio
+      locator: '54.28.2'
+      quote: >-
+        this was the year in which Marcus Valerius and Publius Sulpicius were
+        the consuls
+      supports: [from]
 
 - id: isaurian-war
   kind: war
