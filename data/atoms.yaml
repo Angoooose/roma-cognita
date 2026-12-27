@@ -822,6 +822,36 @@
     13.382), and taken it again. Takes the Dead Sea shore and Zoara from
     nabataea.
 
+- id: dodecaschoenus
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [32.52, 24.0]
+        - [33.2, 24.0]
+        - {
+            at: [33.2, 23.4],
+            note: 'drawn wide of the edge of triakontaschoinos, to leave no sliver',
+          }
+        - { at: [32.93, 23.07] }
+        - { at: [32.66, 23.06], note: Hiera Sykaminos (Maharraqa) }
+        - { at: [32.66, 23.22] }
+  sources:
+    - source: eller-2025
+      locator: 'p. 69'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        It seems, therefore, that the southern frontier of Roman Egypt was set in the vicinity of Maharraqa.
+      supports: [construction]
+    - { source: pleiades, locator: places/795815 }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The northern end of Lower Nubia, from Philae to Hiera Sykaminos: the
+    Dodecaschoenus, which Rome kept when the rest of Lower Nubia went back to
+    Kush (Eller). Its sides are triakontaschoinos' own, cut across the valley
+    at Maharraqa. Takes Philae from aegyptus.
+
 - id: triakontaschoinos
   evidence: schematic
   construction:
@@ -859,7 +889,8 @@
     Lower Nubia from Philae to the Second Cataract: the Triacontaschoenus,
     thirty schoinoi above Syene, of the Philae stele of 29, which Cornelius
     Gallus set under a ruler of his own. Kush held it before; its outline is kush's own north of the cataract, cut across
-    the valley there. Takes Philae from aegyptus.
+    the valley there. North of Maharraqa is dodecaschoenus, earlier in this file, which is
+    cut out of it.
 
 - id: kush
   evidence: schematic

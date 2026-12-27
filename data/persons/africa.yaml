@@ -1,0 +1,62 @@
+# People of the Augustan years in Africa, Egypt and Nubia.
+
+- id: juba-ii
+  names:
+    - { text: Juba II, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: p-petronius
+  names:
+    - { text: P. Petronius, preferred: true }
+  sources:
+    - source: pliny-nh
+      locator: '6.181'
+      quote: >-
+        under the command of P. Petronius, a man of Equestrian rank, and prefect of Egypt
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: amanirenas
+  names:
+    - { text: Amanirenas, preferred: true }
+  sources:
+    - source: eller-2025
+      locator: 'p. 68 n. 40'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        it identi fi es Teriteqas as qore (king), Amanirenas as kandake and Akinidad as pqr (prince)
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: l-cornelius-balbus-minor
+  names:
+    - { text: L. Cornelius Balbus (the younger), preferred: true }
+  sources:
+    - source: pliny-nh
+      locator: '5.36'
+      quote: >-
+        It was on this occasion that Cornelius Balbus was honoured with a triumph
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: cn-cornelius-lentulus-cossus
+  names:
+    - { text: Cossus Cornelius Lentulus, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.116.2'
+      quote: >-
+        Cossus passed on to his son, a young man born to exhibit every variety of excellence, a cognomen that still testifies to his victory.
+      supports: []
+  confidence: certain
+  review: draft

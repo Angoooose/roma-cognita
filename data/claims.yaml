@@ -5805,7 +5805,7 @@
   polity: africa
   relation: province
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Pun. 135'
@@ -5828,6 +5828,16 @@
         districts … were held to belong to the people and the senate
       supports: [polity, relation, to]
     - { source: broughton-mrr }
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        the whole of Africa in possession of the Romans, excepting that part which was under the authority, first of Juba, but now of his son Ptolemy
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '1.53'
+      quote: >-
+        by Lucius Asprenas, the proconsul of Africa
+      supports: [polity, to]
   confidence: certain
   review: draft
   note: >-
@@ -9963,7 +9973,7 @@
   polity: kush
   relation: independent
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: sai-mission
       locator: 'Powerful Nubian kingdoms'
@@ -9995,7 +10005,7 @@
   polity: garamantes
   relation: independent
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: gonzalez-rodriguez-2015
       locator: 'p. 29'
@@ -10026,6 +10036,11 @@
         Cornelius Balbus was honoured with a triumph
       supports: [polity]
     - { source: mattingly-2003 }
+    - source: tacitus-ann
+      locator: '4.23'
+      quote: >-
+        The king of the Garamantes acted as partner in Tacfarinas
+      supports: [relation, to]
   confidence: probable
   review: draft
 
@@ -13561,7 +13576,7 @@
   polity: mauretania-roman
   relation: province
   from: 33 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.43.6'
@@ -13597,13 +13612,103 @@
     polity). The western "Iulia" colonies (Zilil, Babba, Banasa) are usually put
     before 27 (Amela Valverde 2012, 156–157). It went to Juba II, with
     Bogud's, in Augustus' ninth consulship, 25 (Dio 53.25.3, 53.26.2), so it was
-    still Roman in 27.
+    Roman to 26.
+
+- atom: mauretania-west
+  polity: mauretania-juba
+  relation: client
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [polity, relation, to]
+  startedBy: [juba-given-mauretania]
+  confidence: probable
+  review: draft
+  note: >-
+    Bogud's old kingdom, given to Juba in 25 BCE. Augustus' colonies at Zilil,
+    Babba and Banasa stood inside it without belonging to it.
 
 - atom: mauretania-central
   polity: mauretania-roman
   relation: province
   from: 33 BCE
-  to: after 27 BCE
+  to: 26 BCE
+  sources:
+    - source: cassius-dio
+      locator: '49.43.6'
+      quote: >-
+        Caesar became consul for the second time, with Lucius Tullus as his
+        colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.43.7'
+      quote: >-
+        At the death of Bocchus he gave his kingdom to no one else, but enrolled
+        it among the Roman provinces.
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as
+        colleague
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's
+        hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [to]
+  startedBy: [annexation-of-mauretania]
+  confidence: uncertain
+  review: needs-check
+  note: As mauretania-west.
+
+- atom: mauretania-central
+  polity: mauretania-juba
+  relation: client
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [polity, relation, to]
+  startedBy: [juba-given-mauretania]
+  confidence: probable
+  review: draft
+  note: >-
+    Juba's heartland, with his capital Caesarea (Iol).
+
+- atom: mauretania-east
+  polity: mauretania-roman
+  relation: province
+  from: 33 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.43.6'
@@ -13635,45 +13740,37 @@
   note: As mauretania-west.
 
 - atom: mauretania-east
-  polity: mauretania-roman
-  relation: province
-  from: 33 BCE
-  to: after 27 BCE
+  polity: mauretania-juba
+  relation: client
+  from: 25 BCE
+  to: after 14 CE
   sources:
-    - source: cassius-dio
-      locator: '49.43.6'
-      quote: >-
-        Caesar became consul for the second time, with Lucius Tullus as his
-        colleague
-      supports: [from]
-    - source: cassius-dio
-      locator: '49.43.7'
-      quote: >-
-        At the death of Bocchus he gave his kingdom to no one else, but enrolled
-        it among the Roman provinces.
-      supports: [polity, relation, from]
     - source: cassius-dio
       locator: '53.25.3'
       quote: >-
-        Augustus, who was now consul for the ninth time, with Marcus Silanus as
-        colleague
-      supports: [to]
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
     - source: cassius-dio
       locator: '53.26.2'
       quote: >-
-        To Juba he gave portions of Gaetulia in return for the prince's
-        hereditary domain … and also the possessions of Bocchus and Bogud.
-      supports: [to]
-  startedBy: [annexation-of-mauretania]
-  confidence: uncertain
-  review: needs-check
-  note: As mauretania-west.
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [polity, relation, to]
+  startedBy: [juba-given-mauretania]
+  confidence: probable
+  review: draft
+  note: >-
+    Bocchus' eastern lands, given with the rest in 25 BCE (Dio 53.26.2).
 
 - atom: numidia-soummam
   polity: mauretania-roman
   relation: province
   from: 33 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.43.6–7'
@@ -13709,13 +13806,55 @@
     who has his kingdom reach the Ampsaga from 38 to his death in 33 (¶103).
     Enrolled among the provinces in Octavian's second consulship, 33 (Dio
     49.43.6–7), and given to Juba with "the possessions of Bocchus" in Augustus'
-    ninth, 25 (53.25.3, 53.26.2), so still Rome's in 27.
+    ninth, 25 (53.25.3, 53.26.2).
+
+- atom: numidia-soummam
+  polity: mauretania-juba
+  relation: client
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [polity, relation, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        la fraction occidentale du domaine de Massinissa II avait été placée sous le contrôle du puissant roi maure, Bocchus II, maître désormais d’un fief énorme s’étendant de l’Océan à l’ Ampsaga (oued el- Kebir)
+      supports: [polity, relation]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶27'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        très certainement un territoire peuplé de Gétules … de lieux proches de l’Ampsaga , jadis englobés dans la petite vassalité de Massinissa II
+      supports: [polity, relation]
+  startedBy: [juba-given-mauretania]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Drawn as Juba's: Dio gives him all Bocchus had, which reached the Ampsaga,
+    and a part of Gaetulia, which Coltelloni-Trannoy puts near the Ampsaga.
+    Strabo (17.3.12) instead makes Saldae, at the western edge of this ground,
+    the line between Juba and the Romans.
 
 - atom: numidia-igilgili
   polity: mauretania-roman
   relation: province
   from: 33 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.43.6–7'
@@ -13748,11 +13887,51 @@
   review: needs-check
   note: As numidia-soummam.
 
+- atom: numidia-igilgili
+  polity: mauretania-juba
+  relation: client
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [polity, relation, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        la fraction occidentale du domaine de Massinissa II avait été placée sous le contrôle du puissant roi maure, Bocchus II, maître désormais d’un fief énorme s’étendant de l’Océan à l’ Ampsaga (oued el- Kebir)
+      supports: [polity, relation]
+    - source: pliny-nh
+      locator: '5.21'
+      quote: >-
+        The river Ampsaga is distant from Caesarea 322 miles. The length of the two Mauritanias is 1038
+      supports: [polity]
+  startedBy: [juba-given-mauretania]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    As numidia-soummam. Strabo (17.3.12) puts the boundary of Juba's ground at
+    Saldae, west of here; Pliny's Mauretania reaches the Ampsaga, in the
+    provinces made after the kingdom.
+
 - atom: numidia
   polity: africa
   relation: province
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: fishwick-1993
       locator: 'p. 53'
@@ -13782,6 +13961,16 @@
         and for a long period thereafter they were administered two and three
         together.
       supports: [polity]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        the whole of Africa in possession of the Romans, excepting that part which was under the authority, first of Juba, but now of his son Ptolemy
+      supports: [relation, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Two legions held the rest of North Africa, and the same number held Egypt
+      supports: [to]
   startedBy: [settlement-of-27]
   confidence: probable
   review: draft
@@ -13798,7 +13987,7 @@
   polity: africa
   relation: province
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: fishwick-1993
       locator: 'p. 53'
@@ -13828,6 +14017,16 @@
         and for a long period thereafter they were administered two and three
         together.
       supports: [polity]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        the whole of Africa in possession of the Romans, excepting that part which was under the authority, first of Juba, but now of his son Ptolemy
+      supports: [relation, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Two legions held the rest of North Africa, and the same number held Egypt
+      supports: [to]
   startedBy: [settlement-of-27]
   confidence: uncertain
   review: draft
@@ -13837,7 +14036,7 @@
   polity: aegyptus-province
   relation: province
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '51.17.1'
@@ -13869,6 +14068,16 @@
       supports: [polity, relation, to]
     - { source: cassius-dio, locator: '51.19.6' }
     - { source: macrobius-sat, locator: '1.12.35' }
+    - source: strabo
+      locator: '17.1.12'
+      quote: >-
+        At present Egypt is a (Roman) province, pays considerable tribute
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Two legions held the rest of North Africa, and the same number held Egypt
+      supports: [to]
   startedBy: [annexation-of-egypt]
   confidence: certain
   review: draft
@@ -13982,7 +14191,7 @@
   polity: creta-cyrenae
   relation: province
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -13995,6 +14204,16 @@
       locator: '53.2.7'
       quote: he entered the senate in his seventh consulship
       supports: [from]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … the eighth Crete, with Cyrenaea
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '3.38'
+      quote: >-
+        Caesius Cordus, the proconsul of Crete and Cyrene
+      supports: [polity, to]
   startedBy: [settlement-of-27]
   confidence: probable
   review: draft
@@ -14006,7 +14225,7 @@
   polity: creta-cyrenae
   relation: province
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -14019,6 +14238,16 @@
       locator: '53.2.7'
       quote: he entered the senate in his seventh consulship
       supports: [from]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … the eighth Crete, with Cyrenaea
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '3.38'
+      quote: >-
+        Caesius Cordus, the proconsul of Crete and Cyrene
+      supports: [polity, to]
   startedBy: [settlement-of-27]
   confidence: probable
   review: draft
@@ -14090,7 +14319,7 @@
   polity: triakontaschoinos
   relation: client
   from: 29 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: philae-stele
       locator: 'Latin version'
@@ -14163,7 +14392,231 @@
     Alexandria in August 30 (Dio 51.19.6), whose fourth winter month fell in the
     spring of 29. It stood until the Meroites came back while Aelius Gallus was
     in Arabia: 25 to Eller (p. 68), Augustus' tenth consulship, 24, to Dio
-    (53.28.1, 53.29.3; Strabo 17.1.54). Either way it was in force in 27.
+    (53.28.1, 53.29.3; Strabo 17.1.54). Its last year here is 26, the year before Eller's.
+
+- atom: triakontaschoinos
+  polity: kush
+  relation: independent
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: eller-2025
+      locator: 'p. 68'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        Only a few years later, in 25 … the Meroites took advan- tage of the departure of half the legions stationed in Egypt for Arabia to regain a foothold in Lower Nubia
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        The Ethiopians, emboldened in consequence of a part of the forces in Egypt being drawn off by Aelius Gallus … invaded the Thebais
+      supports: [polity, relation]
+    - source: eller-2025
+      locator: 'p. 69'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        Rome retained control over the Dodekaschoinos, while the southern two-thirds of Lower Nubia were left to the Meroites, a situation that would last until the end of the third century
+      supports: [to]
+  startedBy: [kushite-war]
+  confidence: probable
+  review: draft
+  note: >-
+    Back in Meroitic hands in 25 (Eller; Dio's years put it later) and left there
+    by the settlement of 21/20, south of Maharraqa. Rome held Primis (Qasr Ibrim)
+    with a garrison until then, which is not drawn as ground.
+
+- atom: dodecaschoenus
+  polity: kush
+  relation: independent
+  from: before 68 BCE
+  to: 30 BCE
+  sources:
+    - source: philae-stele
+      locator: 'Latin version'
+      quote: >-
+        brought the army beyond the Nile Cataract, a region to which neither the
+        Roman people nor the kings of Egypt had marched … and installed a ruler
+        over the Triacontaschoenos on Aethiopian territory
+      supports: [polity, relation, from, to]
+    - source: philae-stele
+      locator: 'Hieroglyphic version'
+      quote: Regnal year 1, fourth month of the winter season
+      supports: [to]
+    - source: eller-2025
+      locator: 'p. 67'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        which Ptolemy VI expanded by reestablishing control over Lower Nubia up
+        to the Second Cataract
+      supports: []
+    - source: eller-2025
+      locator: 'p. 67'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        Due to the scarcity of both Egyptian and Meroitic sources, the political
+        situation in Lower Nubia during much of the fi rst century … remains di
+        ffi cult to determine
+      supports: []
+    - source: eller-2025
+      locator: 'p. 68'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        whether the Ptolemies retained control over the entire region at the
+        time of Egypt’s annexation by Rome, or whether their authority was
+        limited to the Dodekaschoinos … suggesting that while Ptolemaic control
+        may not have extended to the Second Cataract, it likely reached at least
+        beyond Maharraqa.
+      supports: []
+    - { source: torok-1997, locator: 'chs. 4–5' }
+    - { source: barrington, locator: 'map 81' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The row is kush's. The stele of Octavian's first Egyptian regnal year (29)
+    has Gallus march "beyond the Nile Cataract, a region to which neither the
+    Roman people nor the kings of Egypt had marched", and set a ruler over the
+    Triacontaschoenus "on Aethiopian territory": Kushite ground before him, on
+    the stele's word. Eller disagrees: Ptolemy VI had reestablished control "up
+    to the Second Cataract", and at the annexation Ptolemaic control "likely
+    reached at least beyond Maharraqa", though the first century "remains
+    difficult to determine" (2025, 67–68); Burstein (Barrington map 81) puts the
+    boundary at Hierasykaminos. The readable texts disagree on whose the
+    northern part was, which is why the row is uncertain. Left at "before 68" on
+    purpose, and 133–69 unclaimed, because when the Ptolemies lost it again is
+    not known.
+
+- atom: dodecaschoenus
+  polity: triakontaschoinos
+  relation: client
+  from: 29 BCE
+  to: 26 BCE
+  sources:
+    - source: philae-stele
+      locator: 'Latin version'
+      quote: >-
+        received the same king under his protection , and installed a ruler
+        over the Triacontaschoenos on Aethiopian territory
+      supports: [polity, relation, from]
+    - source: philae-stele
+      locator: 'Greek version'
+      quote: >-
+        and installed a ruler over the Triakontaschoinos, a district of
+        Aethiopia
+      supports: [polity, relation]
+    - source: philae-stele
+      locator: 'Hieroglyphic version'
+      quote: Regnal year 1, fourth month of the winter season
+      supports: [from]
+    - source: cassius-dio
+      locator: '51.19.6'
+      quote: >-
+        The day on which Alexandria had been captured they declared a lucky day,
+        and directed that in future years it should be taken by the inhabitants
+        of that city as the starting-point in their reckoning of time.
+      supports: [from]
+    - source: eller-2025
+      locator: 'p. 68'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        No sooner had the Romans taken control of Egypt than they had to confront
+        the kingdom of Meroe in … Cornelius Gallus led the repression and
+        appointed a Nubian tyrannos to govern the Triakontaschoinos.
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        The Ethiopians, emboldened in consequence of a part of the forces in
+        Egypt being drawn off by Aelius Gallus, who was engaged in war with the
+        Arabs, invaded the Thebais, and attacked the garrison, consisting of
+        three cohorts, near Syene; surprised and took Syene, Elephantine, and
+        Philae
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.28.1'
+      quote: >-
+        Augustus now became consul for the tenth time, with Gaius Norbanus as
+        colleague
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.29.3'
+      quote: >-
+        While this was going on, another and a new campaign had at once its
+        beginning and its end. It was conducted by Aelius Gallus, the governor of
+        Egypt, against the country called Arabia Felix
+      supports: [to]
+    - source: eller-2025
+      locator: 'p. 68'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        the Meroites took advan- tage of the departure of half the legions
+        stationed in Egypt for Arabia to regain a foothold in Lower Nubia
+      supports: [to]
+    - { source: hoffmann-2009 }
+  startedBy: [gallus-in-the-thebaid]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Gallus' buffer under a ruler of his own, from Syene to the Second Cataract,
+    the region's name for its extent (see the polity). Dated by the stele's
+    first regnal year of Caesar, the year counted from the capture of
+    Alexandria in August 30 (Dio 51.19.6), whose fourth winter month fell in the
+    spring of 29. It stood until the Meroites came back while Aelius Gallus was
+    in Arabia: 25 to Eller (p. 68), Augustus' tenth consulship, 24, to Dio
+    (53.28.1, 53.29.3; Strabo 17.1.54). Its last year here is 26, the year before Eller's.
+
+- atom: dodecaschoenus
+  polity: kush
+  relation: independent
+  from: 25 BCE
+  to: 25 BCE
+  sources:
+    - source: eller-2025
+      locator: 'p. 68'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        Only a few years later, in 25 … the Meroites took advan- tage of the departure of half the legions stationed in Egypt for Arabia to regain a foothold in Lower Nubia
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        The Ethiopians, emboldened in consequence of a part of the forces in Egypt being drawn off by Aelius Gallus … invaded the Thebais
+      supports: [polity, relation]
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        Petronius, marching with less than 10,000 infantry and 800 horse against an army of 30,000 men, first compelled them to retreat to Pselchis
+      supports: [to]
+  startedBy: [kushite-war]
+  confidence: probable
+  review: draft
+  note: >-
+    The Meroites' raid, which took Syene, Elephantine and Philae, until Petronius
+    drove them out.
+
+- atom: dodecaschoenus
+  polity: aegyptus-province
+  relation: province
+  from: 24 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        He then attacked Pselchis and took it.
+      supports: [polity, from]
+    - source: eller-2025
+      locator: 'p. 69'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        Rome retained control over the Dodekaschoinos, while the southern two-thirds of Lower Nubia were left to the Meroites, a situation that would last until the end of the third century
+      supports: [polity, relation, to]
+  startedBy: [kushite-war]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Taken back by Petronius and kept by the treaty of 21/20, as part of Egypt's
+    frontier. The year Rome recovered it rests on Eller's and Strabo's order of
+    events (25/24); Dio tells the war under 22.
 
 - atom: pontus-inner
   polity: bithynia-pontus
