@@ -9677,6 +9677,34 @@
     Deiotarus Philadelphus, confirmed by Octavian after Actium, and was annexed
     only on his death in 6/5 (Magie I 434, 443, 465).
 
+- atom: paphlagonia
+  polity: galatia-province
+  relation: province
+  from: 6 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-paphlagonia]
+  confidence: probable
+  review: draft
+  note: >-
+    Inner Paphlagonia with Gangra was annexed in 6/5 BCE, the year from which its
+    cities counted (Magie I 465); the Romans held it when Strabo wrote (12.3.41).
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire. Not only eastern Paphlagonia,
+        including Gangra, the capital, and the valley of the Amnias, with the city
+        of Pompeiopolis, but, east of the Halys, the region of Phazimonitis as
+        well became part of the Galatian province.
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: 12.3.41
+      quote: >-
+        the family of kings having died out, it is now in possession of the Romans
+      supports: [to]
+
 - atom: olba
   polity: olba
   relation: independent
