@@ -27,7 +27,7 @@
   names:
     - { text: Roma, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status: caput mundi
   sources:
@@ -433,13 +433,165 @@
   names:
     - { text: Syracusae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status: provincial seat
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/462503 }
+    - source: pleiades
+      locator: places/462503
+      url: https://pleiades.stoa.org/places/462503/json
+      quote: >-
+        "reprPoint": [ 15.283335658142617, 37.070078971013665 ]
+      supports: [location]
+    - source: cassius-dio
+      locator: '54.7.1'
+      quote: >-
+        making Roman colonies of Syracuse and certain other cities
+      supports: [to]
+    - source: pliny-nh
+      locator: '3.89'
+      quote: >-
+        the colony of Syracuse , with the fountain of Arethusa
+      supports: [to]
   confidence: certain
+  review: draft
+  note: Augustus made it a Roman colony in 21 BCE (Dio 54.7.1); it is marked here as the seat of the province.
+
+- id: tauromenium
+  pleiades: '462506'
+  kind: settlement
+  location: [15.2921, 37.8524]
+  names:
+    - { text: Tauromenium, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 21 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among Pliny's five colonies of Sicily (3.88); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1).
+  sources:
+    - source: pleiades
+      locator: places/462506
+      url: https://pleiades.stoa.org/places/462506/json
+      quote: >-
+        "reprPoint": [ 15.292123, 37.852391 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.88'
+      quote: >-
+        the colony of Tauromenium , formerly called Naxos
+      supports: [status, to]
+    - source: cassius-dio
+      locator: '54.7.1'
+      quote: >-
+        making Roman colonies of Syracuse and certain other cities
+      supports: [status]
+  confidence: probable
+  review: draft
+
+- id: catina
+  pleiades: '462270'
+  kind: settlement
+  location: [15.0881, 37.503]
+  names:
+    - { text: Catina, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 21 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among Pliny's five colonies of Sicily (3.89); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1).
+  sources:
+    - source: pleiades
+      locator: places/462270
+      url: https://pleiades.stoa.org/places/462270/json
+      quote: >-
+        "reprPoint": [ 15.088142, 37.502959 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.89'
+      quote: >-
+        the colony of Catina
+      supports: [status, to]
+    - source: cassius-dio
+      locator: '54.7.1'
+      quote: >-
+        making Roman colonies of Syracuse and certain other cities
+      supports: [status]
+  confidence: probable
+  review: draft
+
+- id: thermae-himeraeae
+  pleiades: '462513'
+  kind: settlement
+  location: [13.6963, 37.9852]
+  names:
+    - { text: Thermae Himeraeae, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 21 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among Pliny's five colonies of Sicily (3.90); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1).
+  sources:
+    - source: pleiades
+      locator: places/462513
+      url: https://pleiades.stoa.org/places/462513/json
+      quote: >-
+        "reprPoint": [ 13.696253500000001, 37.9851965 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.90'
+      quote: >-
+        the colony of Thermae
+      supports: [status, to]
+    - source: cassius-dio
+      locator: '54.7.1'
+      quote: >-
+        making Roman colonies of Syracuse and certain other cities
+      supports: [status]
+  confidence: probable
+  review: draft
+
+- id: tyndaris
+  pleiades: '462527'
+  kind: settlement
+  location: [15.0446, 38.1427]
+  names:
+    - { text: Tyndaris, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 21 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among Pliny's five colonies of Sicily (3.90); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1).
+  sources:
+    - source: pleiades
+      locator: places/462527
+      url: https://pleiades.stoa.org/places/462527/json
+      quote: >-
+        "reprPoint": [ 15.0445609, 38.14272495 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.90'
+      quote: >-
+        the colony of Tyndaris
+      supports: [status, to]
+    - source: cassius-dio
+      locator: '54.7.1'
+      quote: >-
+        making Roman colonies of Syracuse and certain other cities
+      supports: [status]
+  confidence: probable
   review: draft
 
 - id: gades
@@ -1067,7 +1219,7 @@
   names:
     - { text: Brundisium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: colonia latina
@@ -1076,7 +1228,7 @@
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
     - value: colonia
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
   sources:
     - source: pleiades
       locator: places/442509
@@ -1130,12 +1282,12 @@
   names:
     - { text: Capua, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: colonia
       from: 59 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: Capua was a prefecture with no civic rights of its own from 211 until Caesar's law of 59 settled 20,000 citizens on its land and restored them (Vell. 2.44.4). M. Brutus' colony there of 83 did not outlast Sulla.
   labelSide: n
   sources:
@@ -1177,7 +1329,7 @@
   names:
     - { text: Neapolis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: civitas foederata
@@ -1186,7 +1338,7 @@
       note: an ally under treaty since 326 (Beloch 52, 175).
     - value: municipium
       from: { earliest: 90 BCE, latest: 89 BCE }
-      to: after 27 BCE
+      to: after 14 CE
       note: its people disputed whether to take citizenship under the lex Iulia or keep their treaty (Cic. Balb. 21); no quoted text says which side won, only that the people are Romans in Strabo's day (5.4.7), so the record is probable, not certain.
   labelSide: s
   sources:
@@ -1247,7 +1399,7 @@
   names:
     - { text: Puteoli, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: colonia
   labelSide: w
@@ -1263,7 +1415,7 @@
   names:
     - { text: Ostia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: colonia
   labelSide: s
@@ -1279,13 +1431,25 @@
   names:
     - { text: Ravenna, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/393480 }
+    - source: pleiades
+      locator: places/393480
+      url: https://pleiades.stoa.org/places/393480/json
+      quote: >-
+        "reprPoint": [ 12.196604, 44.415718 ]
+      supports: [location]
+    - source: suetonius-aug
+      locator: '49'
+      quote: >-
+        stationed a fleet at Misenum and another at Ravenna , to defend the
+        Upper and Lower seas
+      supports: [to]
   confidence: certain
   review: draft
+  note: Augustus stationed one of his two fleets here (Suet. Aug. 49).
 
 - id: ariminum
   pleiades: '393379'
@@ -1294,7 +1458,7 @@
   names:
     - { text: Ariminum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: colonia latina
@@ -1303,7 +1467,7 @@
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
     - value: colonia
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
   labelSide: e
   sources:
     - source: pleiades
@@ -1356,7 +1520,7 @@
   names:
     - { text: Mediolanum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: n
   sources:
@@ -1371,7 +1535,7 @@
   names:
     - { text: Aquileia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: colonia latina
@@ -1380,7 +1544,7 @@
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
     - value: colonia
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
   labelSide: n
   sources:
     - source: pleiades
@@ -1429,6 +1593,75 @@
   confidence: certain
   review: draft
 
+- id: tergeste
+  pleiades: '187578'
+  kind: settlement
+  location: [13.7717, 45.6491]
+  names:
+    - { text: Tergeste, preferred: true }
+  from: before 51 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: a colony in Pliny (3.127); when it became one is not recorded.
+  sources:
+    - source: pleiades
+      locator: places/187578
+      url: https://pleiades.stoa.org/places/187578/json
+      quote: >-
+        "reprPoint": [ 13.7717, 45.649148 ]
+      supports: [location]
+    - source: caesar-bg
+      locator: '8.24'
+      quote: >-
+        similar to that which had occurred the summer before to the men of
+        Tergeste
+      supports: [from]
+    - source: pliny-nh
+      locator: '3.127'
+      quote: >-
+        the Gulf of Tergeste , and the colony of that name
+      supports: [status, to]
+  confidence: certain
+  review: draft
+
+- id: pola
+  pleiades: '197448'
+  kind: settlement
+  location: [13.8411, 44.8696]
+  names:
+    - { text: Pola, preferred: true }
+  from: before 27 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: Pietas Julia, a colony in Pliny (3.129); when it became one is not recorded.
+  sources:
+    - source: pleiades
+      locator: places/197448
+      url: https://pleiades.stoa.org/places/197448/json
+      quote: >-
+        "reprPoint": [ 13.841124, 44.869567 ]
+      supports: [location]
+    - source: strabo
+      locator: '5.1.9'
+      quote: >-
+        the sea-coast of Istria as far as Pola , which appertains to Italy
+      supports: [to]
+    - source: pliny-nh
+      locator: '3.129'
+      quote: >-
+        the colony of Pola , now Pietas Julia
+      supports: [status]
+  confidence: certain
+  review: draft
+
 - id: tarentum
   pleiades: '442810'
   kind: settlement
@@ -1436,7 +1669,7 @@
   names:
     - { text: Tarentum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: civitas foederata
@@ -1445,7 +1678,7 @@
       note: an ally, on worse terms after 209, much of its land Roman public land (Beloch 63–64). The colony of Neptunia was planted on that land in 123–122 (Vell. 1.15.4; Gaius Gracchus proposed one at Tarentum, Plut. C. Gracch. 8.3), but Beloch finds it had nothing to do with the Greek city until the two were joined, under Sulla or Augustus (64).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia. Whether Neptunia had been joined to the city by 68–27 is not known. No quoted text says the city took the lex Iulia (Broughton has it for loyal Latins and Italians in general), so the record is probable, not certain.
   labelSide: s
   sources:
@@ -1508,7 +1741,7 @@
     - { text: Regium }
     - { text: Rhegion }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: civitas foederata
@@ -1517,7 +1750,7 @@
       note: a Greek ally that stayed loyal through the Hannibalic war (Beloch 62).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia. No quoted text says the city took the lex Iulia (Broughton has it for loyal Latins and Italians in general), so the record is probable, not certain.
   labelSide: s
   sources:
@@ -1575,7 +1808,7 @@
   names:
     - { text: Genua, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: n
   sources:
@@ -1590,12 +1823,22 @@
   names:
     - { text: Messana, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
-  status: civitas foederata
+  status:
+    - value: civitas foederata
+      from: before 133 BCE
+      to: { earliest: 27 BCE, latest: 14 CE }
+      note: Pliny has its people enjoying the rights of Roman citizens (3.88); when they got them is not recorded.
   labelSide: n
   sources:
     - { source: pleiades, locator: places/462538 }
+    - source: pliny-nh
+      locator: '3.88'
+      quote: >-
+        the town of Messana , whose inhabitants are also called Mamertini and
+        enjoy the rights of Roman citizens
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -1606,11 +1849,32 @@
   names:
     - { text: Panormus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
+  status:
+    - value: colonia
+      from: { earliest: 21 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: a Roman settlement in Strabo's day (6.2.5); Augustus made colonies of Syracuse and other Sicilian towns in 21 (Dio 54.7.1).
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/462410 }
+    - source: pleiades
+      locator: places/462410
+      url: https://pleiades.stoa.org/places/462410/json
+      quote: >-
+        "reprPoint": [ 13.3524434, 38.1112268 ]
+      supports: [location]
+    - source: strabo
+      locator: '6.2.5'
+      quote: >-
+        Panormus has also a Roman settlement
+      supports: [status, to]
+    - source: cassius-dio
+      locator: '54.7.1'
+      quote: >-
+        after arranging various matters in Sicily and making Roman colonies of
+        Syracuse and certain other cities
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -1621,7 +1885,7 @@
   names:
     - { text: Lilybaeum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: conventus
   labelSide: w
@@ -1637,12 +1901,41 @@
   names:
     - { text: Caralis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: s
   sources:
     - { source: pleiades, locator: places/471899 }
   confidence: certain
+  review: draft
+
+- id: turris-libisonis
+  pleiades: '472035'
+  kind: settlement
+  location: [8.3957, 40.8372]
+  names:
+    - { text: Turris Libisonis, preferred: true }
+  from: { earliest: 43 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: the one colony of Sardinia in Pliny (3.85); when it was founded is not recorded.
+  sources:
+    - source: pleiades
+      locator: places/472035
+      url: https://pleiades.stoa.org/places/472035/json
+      quote: >-
+        "reprPoint": [ 8.395662214206892, 40.83723600599313 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.85'
+      quote: >-
+        There is also one colony which is called Ad Turrim Libysonis
+      supports: [from, status, to]
+  confidence: probable
   review: draft
 
 - id: carthago-nova
@@ -3337,7 +3630,7 @@
   names:
     - { text: Beneventum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: colonia latina
@@ -3346,7 +3639,7 @@
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
     - value: colonia
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
   labelSide: e
   sources:
     - source: pleiades
@@ -3393,7 +3686,7 @@
   names:
     - { text: Placentia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: colonia latina
@@ -3402,12 +3695,16 @@
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: { earliest: 43 BCE, latest: 14 CE }
       note: >-
         Cicero called it a municipium in 55, to Asconius' surprise, who knew it
         as a Latin colony of 218 (Ascon. 2–3 C). Pliny lists it among the colonies (3.115), and
         Beloch takes it as a colony again by Asconius' day (p. 12); when it
         became one is not known.
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   labelSide: n
   sources:
     - source: pleiades
@@ -3447,6 +3744,17 @@
         chief place of Etruria , Brixillum , Mutina , Parma , and Placentia
       supports: [to]
     - { source: beloch-1880, locator: 'pp. 65, 67' }
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.115'
+      quote: >-
+        Brixillum , Mutina , Parma , and Placentia
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -3457,7 +3765,7 @@
   names:
     - { text: Pisae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: civitas foederata
@@ -3466,11 +3774,15 @@
       note: an ally under treaty.
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: { earliest: 43 BCE, latest: 14 CE }
       note: >-
         enfranchised under the lex Iulia. Pleiades has it "a Roman colony in
         89 B.C." and Pliny "the colony of Pisae" (3.50), in his day; no open
         text calls it a municipium, so the record is probable, not certain.
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   labelSide: w
   sources:
     - source: pleiades
@@ -3513,6 +3825,17 @@
         Arnus
       supports: [to]
     - { source: appian, locator: 'BC 1.49' }
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.50'
+      quote: >-
+        nearer to it again the colony of Pisae
+      supports: [status]
   confidence: probable
   review: draft
 
@@ -3523,7 +3846,7 @@
   names:
     - { text: Agrigentum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
@@ -3538,12 +3861,12 @@
   names:
     - { text: Aleria, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: colonia
       from: { earliest: 82 BCE, latest: 79 BCE }
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         a colony of the dictator Sulla (Pliny 3.80), so founded in his
         dictatorship, which Broughton gives from 82 and still in 80 and Appian
@@ -7841,7 +8164,7 @@
   names:
     - { text: Arpinum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: municipium
   labelSide: e
@@ -7857,7 +8180,7 @@
   names:
     - { text: Formiae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: municipium
   labelSide: e
@@ -7873,7 +8196,7 @@
   names:
     - { text: Tusculum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: municipium
   labelSide: e
@@ -7889,7 +8212,7 @@
   names:
     - { text: Astura, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: s
   sources:
@@ -7904,7 +8227,7 @@
   names:
     - { text: Antium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   labelSide: w
@@ -7920,7 +8243,7 @@
   names:
     - { text: Cumae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: w
   sources:
@@ -7935,7 +8258,7 @@
   names:
     - { text: Baiae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: s
   sources:
@@ -7950,13 +8273,51 @@
   names:
     - { text: Misenum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/432941 }
+    - source: pleiades
+      locator: places/432941
+      url: https://pleiades.stoa.org/places/432941/json
+      quote: >-
+        "reprPoint": [ 14.084884, 40.786279 ]
+      supports: [location]
+    - source: suetonius-aug
+      locator: '49'
+      quote: >-
+        stationed a fleet at Misenum and another at Ravenna , to defend the
+        Upper and Lower seas
+      supports: [to]
   confidence: certain
   review: draft
+  note: Augustus stationed one of his two fleets here (Suet. Aug. 49).
+
+- id: pandataria
+  pleiades: '433011'
+  kind: island
+  location: [13.4249, 40.7939]
+  names:
+    - { text: Pandateria, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: places/433011
+      url: https://pleiades.stoa.org/places/433011/json
+      quote: >-
+        "reprPoint": [ 13.424868631114569, 40.79394361480693 ]
+      supports: [location]
+    - source: cassius-dio
+      locator: '55.10.14'
+      quote: >-
+        Julia was banished to the island of Pandateria , lying off Campania
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    The island to which Augustus banished his daughter Julia in 2 BCE.
 
 - id: pompeii
   pleiades: '433032'
@@ -7965,7 +8326,7 @@
   names:
     - { text: Pompeii, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -7978,7 +8339,7 @@
       note: enfranchised after its capture, under the law of Plautius and Papirius of 89 or the grants to those who laid down their arms (Vell. 2.16.4).
     - value: colonia
       from: c. 80 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: a colony of Sulla's veterans, led out by P. Sulla, whose settlers' quarrels with the old townsmen Cicero describes in 62 (Sull. 60–62); Broughton puts the settlement under 80.
   labelSide: s
   sources:
@@ -8059,7 +8420,7 @@
   names:
     - { text: Herculaneum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -8068,7 +8429,7 @@
       note: one of the Nucerine league (Beloch 171); with the insurgents until Minatius Magius and Didius took it in 89 (Vell. 2.16.2; Broughton).
     - value: municipium
       from: 89 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised after its capture, under the law of Plautius and Papirius of 89 or the grants to those who laid down their arms (Vell. 2.16.4).
   labelSide: s
   sources:
@@ -8129,7 +8490,7 @@
   names:
     - { text: Nuceria, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -8138,7 +8499,7 @@
       note: the head of the Nucerine league of allied cities (Beloch 171); loyal, its country ravaged by Papius Mutilus in 90 (App. BC 1.42).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia.
   labelSide: e
   sources:
@@ -8183,6 +8544,32 @@
   confidence: certain
   review: draft
 
+- id: surrentum
+  pleiades: '433139'
+  kind: settlement
+  location: [14.3708, 40.6255]
+  names:
+    - { text: Surrentum, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: places/433139
+      url: https://pleiades.stoa.org/places/433139/json
+      quote: >-
+        "reprPoint": [ 14.370774999999998, 40.625463999999994 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.62'
+      quote: >-
+        Surrentum , with the Promontory of Minerva
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Augustus sent the disowned Agrippa Postumus here before moving him to an island (Suet. Aug. 65).
+
 - id: nola
   pleiades: '432981'
   kind: settlement
@@ -8190,13 +8577,17 @@
   names:
     - { text: Nola, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
       from: before 133 BCE
       to: 91 BCE
       note: an ally under the treaty of 311 (Beloch 52), still sovereign in Beloch's list for 218 (p. 176) and to the Social War (p. 171); taken by Papius Mutilus in 90 and held by the insurgents until Sulla took it in 80 (App. BC 1.42; Livy Per. 89).
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   labelSide: e
   sources:
     - source: pleiades
@@ -8234,6 +8625,19 @@
         country, Aquinum, Suessa, Venafrum, Sora, Teanum surnamed Sidicinum,
         Nola
       supports: [to]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.63'
+      quote: >-
+        there are the following colonies: — Capua , so called from its
+        champaign country, Aquinum , Suessa , Venafrum , Sora , Teanum
+        surnamed Sidicinum , Nola
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -8244,12 +8648,12 @@
   names:
     - { text: Salernum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia
       from: before 133 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: A Roman colony of 194 (Beloch 63; Vell. 1.15.3); taken by Papius Mutilus in 90, "a Roman colony" (App. BC 1.42).
   labelSide: e
   sources:
@@ -8292,7 +8696,7 @@
   names:
     - { text: Paestum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -8355,7 +8759,7 @@
   names:
     - { text: Velia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -8364,7 +8768,7 @@
       note: a Greek ally (Beloch 63, 175; Cic. Balb. 55).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia.
   labelSide: s
   sources:
@@ -8424,7 +8828,7 @@
   names:
     - { text: Caieta, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: s
   sources:
@@ -8439,7 +8843,7 @@
   names:
     - { text: Minturnae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   labelSide: s
@@ -8455,7 +8859,7 @@
   names:
     - { text: Sinuessa, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   labelSide: s
@@ -8471,7 +8875,7 @@
   names:
     - { text: Tarracina, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   labelSide: s
@@ -8487,7 +8891,7 @@
   names:
     - { text: Anagnia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: e
   sources:
@@ -8502,7 +8906,7 @@
   names:
     - { text: Praeneste, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -8515,7 +8919,7 @@
       note: enfranchised under the lex Iulia; held for the younger Marius, consul in 82, and taken by Sulla's men that year (App. BC 1.94; Broughton).
     - value: colonia
       from: c. 81 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: a colony of Sulla's veterans (Beloch 5); Cicero calls it a colony in 63 (Cat. 1.8). The year is not recorded; it lies between the town's fall in 82 and 63.
   labelSide: e
   sources:
@@ -8583,7 +8987,7 @@
   names:
     - { text: Tibur, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -8592,7 +8996,7 @@
       note: a Latin state, one of the old Latin league left sovereign (Beloch 49–50), unchanged until the lex Iulia (p. 170).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia.
   labelSide: n
   sources:
@@ -8634,7 +9038,7 @@
   names:
     - { text: Aricia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: w
   sources:
@@ -8649,7 +9053,7 @@
   names:
     - { text: Lanuvium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: s
   sources:
@@ -8664,7 +9068,7 @@
   names:
     - { text: Bovillae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: w
   sources:
@@ -8679,7 +9083,7 @@
   names:
     - { text: Ardea, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -8737,7 +9141,7 @@
   names:
     - { text: Lavinium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: w
   sources:
@@ -8752,7 +9156,7 @@
   names:
     - { text: Veii, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: w
   sources:
@@ -8767,7 +9171,7 @@
   names:
     - { text: Reate, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: municipium
   labelSide: e
@@ -8783,7 +9187,7 @@
   names:
     - { text: Interamna, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: n
   sources:
@@ -8798,7 +9202,7 @@
   names:
     - { text: Narnia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -8854,7 +9258,7 @@
   names:
     - { text: Ocriculum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -8863,7 +9267,7 @@
       note: an ally under the treaty of 308 (Beloch 51, 165), still in Beloch's list of allies for 218 (p. 176).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia.
   labelSide: w
   sources:
@@ -8937,7 +9341,7 @@
   names:
     - { text: Spoletium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -8946,7 +9350,7 @@
       note: a Latin colony of 241 (Vell. 1.14.8; Beloch 145); its people became Roman citizens under the lex Iulia of 90.
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         the Latin colonies were municipia from the lex Iulia (Beloch 5). Beloch counts Spoletium among
         Sulla's colonies (p. 8), but no readable text dates that settlement, so
@@ -9013,7 +9417,7 @@
   names:
     - { text: Nursia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: e
   sources:
@@ -9028,7 +9432,7 @@
   names:
     - { text: Sulmo, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9037,7 +9441,7 @@
       note: a town of the Paeligni, allies under treaty to the Social War (Beloch 52, 165).
     - value: municipium
       from: 89 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised after the Paeligni surrendered to Pompeius Strabo in 89, the year he took Asculum (Livy Per. 76; Broughton), under the law of Plautius and Papirius or the grants to those who laid down their arms (Vell. 2.16.4).
   labelSide: e
   sources:
@@ -9098,7 +9502,7 @@
   names:
     - { text: Corfinium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence:
     - { value: 4, from: before 133 BCE, to: 92 BCE }
     - value: 2
@@ -9149,7 +9553,7 @@
   names:
     - { text: Asculum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9158,8 +9562,12 @@
       note: the one Picene people left sovereign, beside Greek Ancona (Beloch 55, 165), where the revolt began in 91 (App. BC 1.38).
     - value: municipium
       from: 89 BCE
-      to: after 27 BCE
+      to: { earliest: 43 BCE, latest: 14 CE }
       note: enfranchised after Pompeius Strabo took it late in 89 (Livy Per. 76; Broughton), under the law of Plautius and Papirius or the grants to those who laid down their arms (Vell. 2.16.4).
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   labelSide: e
   sources:
     - source: pleiades
@@ -9225,6 +9633,17 @@
       quote: >-
         itself and Asculum Picenum, a very strong position
       supports: [to]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.111'
+      quote: >-
+        the colony of Asculum , the most illustrious in Picenum
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -9235,7 +9654,7 @@
   names:
     - { text: Ancona, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9244,7 +9663,7 @@
       note: a Greek city allied to Rome (Beloch 55, 165, 176), which kept its constitution to the Social War (p. 176).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia; of the Picene communities only Asculum fell away from Rome (Beloch 55).
   labelSide: e
   sources:
@@ -9305,11 +9724,27 @@
   names:
     - { text: Fanum Fortunae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: e
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   sources:
     - { source: pleiades, locator: places/413129 }
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.113'
+      quote: >-
+        the colonies of Fanum Fortunae and Pisaurum
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -9320,7 +9755,7 @@
   names:
     - { text: Sena Gallica, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: e
   sources:
@@ -9335,7 +9770,7 @@
   names:
     - { text: Arretium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9344,7 +9779,7 @@
       note: an ally under treaty, in Beloch's list of the Etruscan allies for 218 (p. 176).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia, which the Etruscans "gladly accepted" (App. BC 1.49).
   labelSide: e
   sources:
@@ -9416,7 +9851,7 @@
   names:
     - { text: Cortona, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9425,7 +9860,7 @@
       note: an ally under treaty, in Beloch's list of the Etruscan allies for 218 (p. 176).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia, which the Etruscans "gladly accepted" (App. BC 1.49).
   labelSide: e
   sources:
@@ -9496,7 +9931,7 @@
   names:
     - { text: Perusia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9505,7 +9940,7 @@
       note: an ally under treaty, in Beloch's list of the Etruscan allies for 218 (p. 176).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia, which the Etruscans "gladly accepted" (App. BC 1.49).
   labelSide: e
   sources:
@@ -9582,7 +10017,7 @@
   names:
     - { text: Clusium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9591,7 +10026,7 @@
       note: an ally under treaty, in Beloch's list of the Etruscan allies for 218 (p. 176).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia, which the Etruscans "gladly accepted" (App. BC 1.49).
   labelSide: w
   sources:
@@ -9663,7 +10098,7 @@
   names:
     - { text: Volsinii, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9672,7 +10107,7 @@
       note: an ally under treaty, in Beloch's list of the Etruscan allies for 218 (p. 176).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia, which the Etruscans "gladly accepted" (App. BC 1.49).
   labelSide: w
   sources:
@@ -9735,11 +10170,27 @@
   names:
     - { text: Falerii, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: w
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   sources:
     - { source: pleiades, locator: places/413125 }
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.51'
+      quote: >-
+        we have the colonies of Falisci
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -9750,7 +10201,7 @@
   names:
     - { text: Volaterrae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9759,7 +10210,7 @@
       note: an ally under treaty.
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia; it held out against Sulla until c. 80 (Livy Per. 89).
   labelSide: w
   sources:
@@ -9820,7 +10271,7 @@
   names:
     - { text: Populonia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -9829,7 +10280,7 @@
       note: an ally under treaty.
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia.
   labelSide: w
   sources:
@@ -9882,6 +10333,32 @@
     By Strabo's day (5.2.6) the hill town was all but deserted, its temples
     and a few houses standing, and the port below better inhabited.
 
+- id: planasia
+  pleiades: '403255'
+  kind: island
+  location: [10.0808, 42.59]
+  names:
+    - { text: Planasia, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: places/403255
+      url: https://pleiades.stoa.org/places/403255/json
+      quote: >-
+        "reprPoint": [ 10.080832313931333, 42.58999326791157 ]
+      supports: [location]
+    - source: cassius-dio
+      locator: '55.32.2'
+      quote: >-
+        he himself was put ashore on Planasia , the island near Corsica
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Agrippa Postumus was held here from 7 CE, and killed when Augustus died.
+
 - id: cosa
   pleiades: '413107'
   kind: settlement
@@ -9889,7 +10366,7 @@
   names:
     - { text: Cosa, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -9898,7 +10375,7 @@
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         a municipal town by the time of Verres (Cic. Verr. 2.5.161).
   labelSide: w
@@ -9963,13 +10440,17 @@
   names:
     - { text: Luca, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
       from: before 133 BCE
       to: 91 BCE
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   labelSide: n
   sources:
     - source: pleiades
@@ -10020,6 +10501,17 @@
       locator: '3.50'
       quote: then the colony of Luca, at some distance from the sea
       supports: [to]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.50'
+      quote: >-
+        then the colony of Luca , at some distance from the sea
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -10030,12 +10522,12 @@
   names:
     - { text: Luna, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia
       from: before 133 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: A Roman colony of 177 (Beloch 66).
   labelSide: w
   sources:
@@ -10067,7 +10559,7 @@
   names:
     - { text: Bononia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -10076,10 +10568,13 @@
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: 33 BCE
       note: >-
         Festus names Bononia among the old Latin colonies that became municipia through the Social War (Beloch 147), and the Latin colonies were municipia from the lex Iulia (Beloch 5).
-        Pliny calls Bononia a colony (3.115), but his colonies are those Augustus himself made (Beloch 5), at a date nothing here gives.
+    - value: colonia
+      from: 32 BCE
+      to: after 14 CE
+      note: before Actium Octavian gave the settlers there a new charter, so that the colony passed for his (Dio 50.6.3).
   labelSide: e
   sources:
     - source: pleiades
@@ -10134,6 +10629,18 @@
         In the interior there are the colonies of Bononia, formerly called
         Felsina
       supports: [to]
+    - source: cassius-dio
+      locator: '50.6.3'
+      quote: >-
+        he personally gave a new charter to the colonists who had settled in
+        Bononia , so that the impression might prevail that the colony had
+        been sent out by him
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.115'
+      quote: >-
+        there are the colonies of Bononia , formerly called Felsina
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -10144,7 +10651,7 @@
   names:
     - { text: Mutina, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   labelSide: n
@@ -10160,7 +10667,7 @@
   names:
     - { text: Parma, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   labelSide: n
@@ -10176,7 +10683,7 @@
   names:
     - { text: Cremona, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -10189,7 +10696,7 @@
         are about the Transpadani, not the old colonies.
     - value: colonia
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         As Aquileia. Pliny's "colonies of Cremona" (3.130) may be the triumvirs' or Augustus' (Beloch 5); whether an old Latin colony was a colonia or a municipium after 90 is open.
   labelSide: s
@@ -10262,7 +10769,7 @@
   names:
     - { text: Verona, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: n
   sources:
@@ -10277,12 +10784,82 @@
   names:
     - { text: Patavium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: e
   sources:
     - { source: pleiades, locator: places/393473 }
   confidence: certain
+  review: draft
+
+- id: ateste
+  pleiades: '393382'
+  kind: settlement
+  location: [11.6566, 45.2277]
+  names:
+    - { text: Ateste, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
+  sources:
+    - source: pleiades
+      locator: places/393382
+      url: https://pleiades.stoa.org/places/393382/json
+      quote: >-
+        "reprPoint": [ 11.656616, 45.227738 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.130'
+      quote: >-
+        Ateste belonging to the Veneti
+      supports: [status, to]
+  confidence: certain
+  review: draft
+
+- id: concordia-iulia
+  pleiades: '393441'
+  kind: settlement
+  location: [12.8428, 45.7583]
+  names:
+    - { text: Iulia Concordia, preferred: true }
+  from: { earliest: 43 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
+  sources:
+    - source: pleiades
+      locator: places/393441
+      url: https://pleiades.stoa.org/places/393441/json
+      quote: >-
+        "reprPoint": [ 12.842768021845973, 45.758285000497224 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.126'
+      quote: >-
+        the colony of Concordia
+      supports: [status, to]
+  confidence: probable
   review: draft
 
 - id: brixia
@@ -10292,11 +10869,27 @@
   names:
     - { text: Brixia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   labelSide: n
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   sources:
     - { source: pleiades, locator: places/383603 }
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.130'
+      quote: >-
+        the colonies of Cremona , Brixia in the territory of the Cenomanni
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -10307,7 +10900,7 @@
   names:
     - { text: Aesernia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -10377,13 +10970,17 @@
   names:
     - { text: Venusia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
       from: before 133 BCE
       to: 91 BCE
       note: a Latin colony, which went over to the insurgents in 90 (App. BC 1.42).
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   labelSide: e
   sources:
     - source: pleiades
@@ -10428,6 +11025,17 @@
       locator: '5.4.11'
       quote: Beneventum, however, has held up very well, and so has Venusia.
       supports: [to]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.104'
+      quote: >-
+        the colonies of Luceria and Venusia
+      supports: [status]
   confidence: certain
   review: draft
   note: >-
@@ -10444,7 +11052,7 @@
   names:
     - { text: Canusium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -10453,7 +11061,7 @@
       note: an Apulian ally under the treaty of 318 (Beloch 175); it went over to Vidacilius in 90 (App. BC 1.42).
     - value: municipium
       from: 88 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised once Apulia was retaken.
   labelSide: e
   sources:
@@ -10499,13 +11107,17 @@
   names:
     - { text: Luceria, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
       from: before 133 BCE
       to: 91 BCE
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   labelSide: n
   sources:
     - source: pleiades
@@ -10551,6 +11163,17 @@
         Daunii, but is now reduced
       supports: [to]
     - { source: beloch-1880, locator: 'p. 51' }
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.104'
+      quote: >-
+        the colonies of Luceria and Venusia
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -10561,7 +11184,7 @@
   names:
     - { text: Barium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -10605,7 +11228,7 @@
   names:
     - { text: Hydruntum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -10614,7 +11237,7 @@
       note: an ally under treaty.
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia.
   labelSide: e
   sources:
@@ -10669,12 +11292,12 @@
   names:
     - { text: Croton, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia
       from: before 133 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: A Roman colony of 194 (Beloch 62).
   labelSide: e
   sources:
@@ -10708,7 +11331,7 @@
   names:
     - { text: Thurii, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -10773,7 +11396,7 @@
   names:
     - { text: Vibo Valentia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -10834,7 +11457,7 @@
   names:
     - { text: Locri, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: civitas foederata
@@ -10843,7 +11466,7 @@
       note: a Greek ally (Beloch 62, 176).
     - value: municipium
       from: 90 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: enfranchised under the lex Iulia.
   labelSide: e
   sources:
@@ -11561,7 +12184,7 @@
   names:
     - { text: Fregellae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -11631,7 +12254,7 @@
   names:
     - { text: Fabrateria Nova, preferred: true }
   from: 124 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   sources:
@@ -11677,12 +12300,12 @@
     - { text: Minervia }
     - { text: Scylletium }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia
       from: { earliest: 123 BCE, latest: 122 BCE }
-      to: after 27 BCE
+      to: after 14 CE
       note: Minervia, a colony of 123–122 (Vell. 1.15.4), on Roman public land; Beloch gives it to Gracchus' rival Livius Drusus (63).
   sources:
     - source: pleiades
@@ -11728,7 +12351,7 @@
   names:
     - { text: Eporedia, preferred: true }
   from: 100 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   sources:
@@ -11764,6 +12387,44 @@
     guarding the road to the Salassi; the only citizen community north of the
     Po before the Social War (Beloch 67).
 
+- id: augusta-taurinorum
+  pleiades: '383580'
+  kind: settlement
+  location: [7.686, 45.0718]
+  names:
+    - { text: Augusta Taurinorum, preferred: true }
+  from: { earliest: 27 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
+  sources:
+    - source: pleiades
+      locator: places/383580
+      url: https://pleiades.stoa.org/places/383580/json
+      quote: >-
+        "reprPoint": [ 7.685998, 45.0717795 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.123'
+      quote: >-
+        at the foot of the Alps , the colony of Augusta Taurinorum , at which
+        place the Padus becomes navigable
+      supports: [status, to]
+  confidence: probable
+  review: draft
+  note: >-
+    Named for Augustus, so founded or renamed from 27 BCE.
+
 - id: alba-fucens
   pleiades: '413005'
   kind: settlement
@@ -11771,7 +12432,7 @@
   names:
     - { text: Alba Fucens, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -11828,7 +12489,7 @@
   names:
     - { text: Firmum Picenum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status:
     - value: colonia latina
@@ -11887,8 +12548,13 @@
   names:
     - { text: Bovianum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 43 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   sources:
     - source: pleiades
       locator: places/432725
@@ -11918,6 +12584,17 @@
       locator: '3.107'
       quote: the colony of old Bovianum
       supports: [to]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        pointing out the colonies of which he has made mention in his
+        enumeration
+      supports: [status]
+    - source: pliny-nh
+      locator: '3.107'
+      quote: >-
+        the colony of old Bovianum
+      supports: [status]
   confidence: certain
   review: draft
   note: >-
@@ -11971,7 +12648,7 @@
     - { text: Henna, preferred: true }
     - { text: Enna }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   sources:
     - source: pleiades
@@ -12010,7 +12687,7 @@
   names:
     - { text: Triocala, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   sources:
     - source: pleiades
@@ -12058,7 +12735,7 @@
   names:
     - { text: Mariana, preferred: true }
   from: { earliest: 103 BCE, latest: 86 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   status: colonia
   sources:

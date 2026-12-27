@@ -5853,6 +5853,43 @@
     province of c. 81, though Beloch has much of the Ligurian plain south of
     the Po Roman citizen land already (Beloch 67).
 
+- id: italia-histria
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [13.74, 45.55]
+          note: the Formio, "antiquus auctae Italiae terminus" (Pliny 3.127)
+        - [13.3, 45.5]
+        - [13.3, 44.7]
+        - [14.0, 44.7]
+        - at: [14.05, 44.95]
+          note: mouth of the Arsia (Raša), "now the boundary of Italy" (Pliny 3.129)
+        - [14.2, 45.2]
+        - at: [14.2, 45.45]
+          note: the head of the Arsia's valley, under the Učka
+        - at: [13.9, 45.75]
+          note: the Karst above Tergeste
+  sources:
+    - source: pliny-nh
+      locator: '3.129'
+      quote: >-
+        after which we come to the town of Nesactium , and the river Arsia , now
+        the boundary of Italy
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.127'
+      quote: >-
+        lies the river Formio, 189 miles distant from Ravenna , the ancient
+        boundary of enlarged Italy , and now the frontier of Istria
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: probable
+  review: draft
+  note: >-
+    Istria between the Formio and the Arsia, the ground Augustus added to Italy.
+    The line from the Arsia to the Karst is schematic.
+
 - id: noricum
   evidence: schematic
   construction:
