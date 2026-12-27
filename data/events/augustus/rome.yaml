@@ -578,7 +578,7 @@
     - { text: 'Banishment of Agrippa Postumus', lang: en, preferred: true }
   summary: >-
     Augustus disowned Agrippa Postumus for his violent temper and had him confined on the island of Planasia.
-  from: 7 CE
+  from: { earliest: 6 CE, latest: 7 CE }
   where:
     place: planasia
     confidence: certain
@@ -606,11 +606,22 @@
       locator: '55.32.2'
       quote: >-
         he himself was put ashore on Planasia , the island near Corsica
-      supports: [from, where]
+      supports: [where]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.33.1'
+      quote: >-
+        These were the achievements of that year. In the consulship of
+        Marcus Furius and Sextus Nonius
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
-    The year is Dio's, who puts it in the war in Pannonia; Suetonius has him sent to Surrentum first (Aug. 65).
+    Dio tells it after the consuls of 6 CE and before those of 8, without saying which of the two years; Suetonius has him sent to Surrentum first (Aug. 65).
 
 - id: lex-papia-poppaea
   kind: law
