@@ -3868,6 +3868,11 @@
         as a procurator
       supports: [kind, from]
     - source: josephus-aj
+      locator: '17.342'
+      quote: >-
+        But in the tenth year of Archelaus's government
+      supports: [from]
+    - source: josephus-aj
       locator: '18.2'
       quote: >-
         Cyrenius came himself into Judea, which was now added to the

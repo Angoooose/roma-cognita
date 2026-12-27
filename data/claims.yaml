@@ -17175,11 +17175,12 @@
         wrongdoing or other, was banished beyond the Alps and a portion of
         the domain was confiscated to the state.
       supports: [to]
-    - source: josephus-aj
-      locator: '15.217'
+    - source: schurer-1891
+      locator: 'p. 428'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
       quote: >-
-        He also added to his kingdom Gadara, Hippos, and Samaria; and,
-        besides those, the maritime cities, Gaza
+        Antony, who, as well as Cleopatra, had committed suicide in
+        August b.c. 30
       supports: [from]
   confidence: uncertain
   review: needs-check

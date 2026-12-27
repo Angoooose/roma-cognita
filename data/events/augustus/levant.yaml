@@ -120,7 +120,6 @@
     In Syria Augustus gave Zenodorus' land to Herod, restored kings at Emesa
     and in the Amanus, and gave Commagene to a boy, Mithridates.
   from: 20 BCE
-  where: { place: antiochia, confidence: certain }
   parties:
     - people: [octavian]
       polity: rome
@@ -413,6 +412,11 @@
         wrongdoing or other, was banished beyond the Alps and a portion of
         the domain was confiscated to the state.
       supports: [from]
+    - source: josephus-aj
+      locator: '17.342'
+      quote: >-
+        But in the tenth year of Archelaus's government
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
@@ -430,7 +434,7 @@
   parties:
     - people: [quirinius]
       polity: rome
-      role: commander
+      role: agent
       sources:
         - source: josephus-aj
           locator: '18.1'
