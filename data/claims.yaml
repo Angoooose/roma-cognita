@@ -8053,11 +8053,39 @@
     has the arrangements begun at Amisus in the spring of 64 (I 360), and the
     polity's start is the range 64–62.
 
+- atom: colchis
+  polity: pontus-polemon
+  relation: client
+  from: 8 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '11.2.18'
+      quote: >-
+        At last Polemon got Colchis; and since his death his wife
+        Pythodoris has been in power, being queen, not only of the
+        Colchians
+      supports: [polity, relation, from, to]
+    - source: minns-1913
+      locator: 'p. 594'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        Towards the end of his life he reigned over most of the
+        countries that formed the kingdom of Mithridates. He subdued
+        Colchis
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Polemon had Colchis before his death, about 8 BCE, and Pythodoris after
+    him (Strabo 11.2.18); when he got it is not said, so the row is drawn
+    from 8 and the years from 47 are blank.
+
 - atom: iberia-caucasia
   polity: iberia-caucasia
   relation: allied
   from: 65 BCE
-  to: after 36 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '37.2.7'
@@ -8085,22 +8113,37 @@
         embassies to seek our friendship
       supports: []
     - { source: cassius-dio, locator: '37.1–2' }
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [polity, relation, to]
   startedBy: [pompey-defeats-the-iberians]
   confidence: uncertain
   review: needs-check
   note: >-
-    Allied, not client: the texts give a treaty, peace or alliance (Dio 37.2.7,
-    37.5.1, 49.24.1; Magie I 359), and none has Rome set up or depose the king,
-    as on the relation. Submitted to Pompey after his invasion of 65. Last
-    attested in 36, when Canidius beat Pharnabazus and brought the Iberians into
-    alliance (Dio 49.24.1); the row ends open there. Augustus records their
-    kings' embassies seeking his friendship (Res Gestae 31) without a date.
+    Allied, not client: the texts give a treaty, peace or alliance (Dio
+    37.2.7, 37.5.1, 49.24.1; Magie I 359), and none has Rome set up or
+    depose the king, as on the relation. Submitted to Pompey after his
+    invasion of 65. Last attested in 36, when Canidius beat Pharnabazus and
+    brought the Iberians into alliance (Dio 49.24.1); the row ends open
+    there. Augustus records their kings' embassies seeking his friendship
+    (Res Gestae 31) without a date. Rome's friends still under Augustus,
+    who had embassies from their kings (Res Gestae 31), and under Rome's
+    protection in 23 CE (Tac. Ann. 4.5).
 
 - atom: albania
   polity: albania
   relation: allied
   from: 65 BCE
-  to: after 36 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '37.5.1'
@@ -8137,17 +8180,32 @@
       supports: []
     - { source: plutarch, locator: 'Pompey 35' }
     - { source: cassius-dio, locator: '37.3–5' }
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [polity, relation, to]
   startedBy: [battle-of-the-abas]
   confidence: uncertain
   review: needs-check
   note: >-
-    Allied, not client: the texts give a treaty, peace or alliance (Dio 37.2.7,
-    37.5.1, 49.24.1; Magie I 359), and none has Rome set up or depose the king,
-    as on the relation. Oroeses sued for peace after Pompey's campaign of 65.
-    Last attested in 36, when Canidius, in the year of Gellius and Nerva, beat
-    Zober and "conciliated" the Albanians as he had the Iberians (Dio 49.24.1);
-    the row ends open there. Augustus records their kings' embassies seeking his
-    friendship (Res Gestae 31) without a date.
+    Allied, not client: the texts give a treaty, peace or alliance (Dio
+    37.2.7, 37.5.1, 49.24.1; Magie I 359), and none has Rome set up or
+    depose the king, as on the relation. Oroeses sued for peace after
+    Pompey's campaign of 65. Last attested in 36, when Canidius, in the
+    year of Gellius and Nerva, beat Zober and "conciliated" the Albanians
+    as he had the Iberians (Dio 49.24.1); the row ends open there. Augustus
+    records their kings' embassies seeking his friendship (Res Gestae 31)
+    without a date. Rome's friends still under Augustus, who had embassies
+    from their kings (Res Gestae 31), and under Rome's protection in 23 CE
+    (Tac. Ann. 4.5).
 
 - atom: armenia
   polity: armenia
@@ -10901,7 +10959,7 @@
   polity: bosporus
   relation: client
   from: c. 41 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: vnukov-kovalenko-2007
       locator: 'p. 19'
@@ -10943,27 +11001,43 @@
         But since the time of Mithridates the kingdom has been subject to the
         Romans.
       supports: [relation, to]
+    - source: cassius-dio
+      locator: '54.24.6'
+      quote: >-
+        they laid down their arms and were delivered up to Polemon; and
+        the woman Dynamis became his wife, naturally not without the
+        sanction of Augustus.
+      supports: [polity, relation]
+    - source: minns-1913
+      locator: 'p. 596'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        a servi mamauissio from Phanagoria tells us that he was
+        reigning in a.b. 3r3=A.D. 17
+      supports: [polity, to]
   confidence: uncertain
   review: needs-check
   note: >-
-    Asander's gold staters read "archon" for years 1–4 and "king" from year 4
-    to 29. On Vnukov and Kovalenko's chronology, year 1 is 44/43 at the
-    earliest, so the royal title — and with it, most likely, Roman recognition —
-    comes in 41/40 at the earliest, while Antony was ordering the East. Other
-    chronologies put year 1 in 50/49 or 49/48, which would move it under
-    Caesar; and ps.-Lucian (Macr. 17) says Asander "was proclaimed king of
-    Bosporus by the divine Augustus", which read literally points after Actium.
-    Strabo: "since the time of Mithridates the kingdom has been subject to the
-    Romans" (7.4.4). The year is arithmetic on Vnukov and Kovalenko's
-    earliest year 1 (44/43): year 4, the first with the royal title, is 41/40.
-    Their last year, 29, falls in 16/15 at the earliest, so the row runs past
-    27.
+    Asander's gold staters read "archon" for years 1–4 and "king" from year
+    4 to 29. On Vnukov and Kovalenko's chronology, year 1 is 44/43 at the
+    earliest, so the royal title — and with it, most likely, Roman
+    recognition — comes in 41/40 at the earliest, while Antony was ordering
+    the East. Other chronologies put year 1 in 50/49 or 49/48, which would
+    move it under Caesar; and ps.-Lucian (Macr. 17) says Asander "was
+    proclaimed king of Bosporus by the divine Augustus", which read
+    literally points after Actium. Strabo: "since the time of Mithridates
+    the kingdom has been subject to the Romans" (7.4.4). The year is
+    arithmetic on Vnukov and Kovalenko's earliest year 1 (44/43): year 4,
+    the first with the royal title, is 41/40. Their last year, 29, falls in
+    16/15 at the earliest, so the row runs past 27. Rome kept the disposal
+    of the kingdom: Agrippa gave it to Polemon in 14, and Aspurgus, Rome's
+    friend, was king by 17 CE.
 
 - atom: bosporus-tanais
   polity: bosporus
   relation: client
   from: c. 41 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '11.2.11'
@@ -10990,11 +11064,27 @@
       quote: >-
         ΒΑΣΙΛΕΩΣ ΑΣΑΝ∆ΡΟΥ, together with the year' indication from 4 to 29
       supports: [from]
+    - source: cassius-dio
+      locator: '54.24.6'
+      quote: >-
+        they laid down their arms and were delivered up to Polemon; and
+        the woman Dynamis became his wife, naturally not without the
+        sanction of Augustus.
+      supports: [polity, relation]
+    - source: minns-1913
+      locator: 'p. 596'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        a servi mamauissio from Phanagoria tells us that he was
+        reigning in a.b. 3r3=A.D. 17
+      supports: [polity, to]
   confidence: uncertain
   review: needs-check
   note: >-
     As bosporus. Strabo has the Bosporan rulers holding the country to the
-    Tanais, Asander and his successor Polemon among them (11.2.11).
+    Tanais, Asander and his successor Polemon among them (11.2.11). Rome
+    kept the disposal of the kingdom: Agrippa gave it to Polemon in 14, and
+    Aspurgus, Rome's friend, was king by 17 CE.
 
 - atom: chersonesus
   polity: chersonesus
@@ -11039,7 +11129,7 @@
   polity: bosporus
   relation: client
   from: { earliest: 44 BCE, latest: 37 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '7.4.3'
@@ -11073,16 +11163,26 @@
         Heraclea Chersonesus, to which its freedom has been granted by the
         Romans
       supports: []
+    - source: minns-1913
+      locator: 'p. 526'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        even if it were not politically successful, and the Bosporans
+        maintained their hold until after the date of Strabo's death
+      supports: []
   confidence: uncertain
   review: needs-check
   note: >-
-    As bosporus. Strabo has the city "subject to the potentates of the Bosporus"
-    down to his own day (7.4.3). Pliny records an undated grant of freedom by the
-    Romans (4.85), which Vnukov and Kovalenko put in 45, under Caesar; they
-    place the Bosporan hold after Caesar's death and, from a coin of Asander's
-    year 8 (37/36) found at Kara-Tobe in the city's old chora, by about 37/36.
-    So the start is the range 44–37, drawn at 40, after the free row before
-    it.
+    As bosporus. Strabo has the city "subject to the potentates of the
+    Bosporus" down to his own day (7.4.3). Pliny records an undated grant
+    of freedom by the Romans (4.85), which Vnukov and Kovalenko put in 45,
+    under Caesar; they place the Bosporan hold after Caesar's death and,
+    from a coin of Asander's year 8 (37/36) found at Kara-Tobe in the
+    city's old chora, by about 37/36. So the start is the range 44–37,
+    drawn at 40, after the free row before it. Strabo, who wrote into
+    Tiberius' reign, has it so "down to the present"; a new era of the city
+    from 25/24 may mark a grant of freedom that Bosporan rule outlasted or
+    interrupted (Minns p. 526), so the row is uncertain to the end.
 
 # The West
 
@@ -15342,7 +15442,7 @@
   polity: armenia
   relation: allied
   from: { earliest: 32 BCE, latest: 30 BCE }
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: tacitus-ann
       locator: '2.3'
@@ -15404,6 +15504,143 @@
     after Antony's compact on the Araxes in 33, by 30; drawn from 31. Still king
     in 20, when Tiberius was sent to drive him out (54.9.4).
 
+- atom: armenia
+  polity: armenia
+  relation: client
+  from: 20 BCE
+  to: 2 BCE
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        I preferred, following the model set by our ancestors, to hand
+        over that kingdom to Tigranes … Tiberius Nero, who was then my
+        stepson, carried this out.
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: [from]
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The Parthian, breaking away from his alliance with us, laid
+        hold of Armenia
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Tigranes III, set on the throne by Tiberius in 20 (Res Gestae 27), and
+    after him the kings and queen Augustus allowed or set up: Tigranes IV
+    and Erato first reigned without his leave, and he put up Artavasdes
+    III, who was driven out (Tac. Ann. 2.3–4). Those short reigns have no
+    recorded years, so the row runs to the Parthian hold on Armenia that
+    Velleius ties to Tiberius' retirement and Dio tells before Gaius'
+    mission (2.100.1; 55.10.18).
+  startedBy: [tigranes-iii-crowned]
+
+- atom: armenia
+  polity: armenia
+  relation: allied
+  from: 1 BCE
+  to: 1 CE
+  sources:
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The Parthian, breaking away from his alliance with us, laid
+        hold of Armenia
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '55.10.18'
+      quote: >-
+        When the Armenians revolted and the Parthians joined with them
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        This was in the following year, when Publius Vinicius and
+        Publius Varus were consuls [2 CE].
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Tigranes IV and Erato with Parthian help against Rome, until Phraataces
+    gave up Armenia in his terms with Gaius (Dio 55.10a). When the revolt
+    began is between 6 and 1 BCE; drawn from 1 BCE.
+  startedBy: [armenia-goes-over-to-parthia]
+
+- atom: armenia
+  polity: armenia
+  relation: client
+  from: 2 CE
+  to: 9 CE
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        When the same people later rebelled and went to war, I subdued
+        them through the agency of my son Gaius and handed them over to
+        be ruled by King Ariobarzanes
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        This was in the following year, when Publius Vinicius and
+        Publius Varus were consuls [2 CE].
+      supports: [from]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        was proclaimed king about a.p. 12.
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Ariobarzanes of Media, then his son Artavasdes, then a Tigranes, each
+    from Rome (Res Gestae 27; Tac. Ann. 2.4), and Erato again for a short
+    time. No year is recorded for the last of these; the row ends where
+    Artabanus' struggle for Parthia begins, after which Armenia had no king
+    of Rome's.
+  startedBy: [meeting-on-the-euphrates]
+
+- atom: armenia
+  polity: armenia
+  relation: independent
+  from: 10 CE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '2.4'
+      quote: >-
+        the weak and wavering people, masterless rather than free,
+        accepted Vonones the fugitive as their king.
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '2.3'
+      quote: >-
+        The defeated Vonones found refuge in Armenia, between Parthian
+        and Roman territory, at that time ungoverned
+      supports: [relation]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        was proclaimed king about a.p. 12.
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    "Masterless rather than free", Armenia took the Parthian fugitive
+    Vonones as king (Tac. Ann. 2.4), and Rome would not back him (Josephus
+    AJ 18.52). The year he was taken is about 12; the row starts in 10,
+    when Artabanus' war with him began, so that no year is left blank.
+    Strabo still calls the country subject to Rome (11.14.15).
+  startedBy: [artabanus-takes-parthia]
+
 - atom: atropatene
   polity: atropatene
   relation: allied
@@ -15457,7 +15694,7 @@
   polity: atropatene
   relation: client
   from: { earliest: 32 BCE, latest: 30 BCE }
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: cassius-dio
       locator: '49.44.4'
@@ -15503,6 +15740,85 @@
     Antony's recall of his soldiers in 32 (49.44.3–4), and by the Mede's
     asylum in 30 (51.16.2): between 32 and 30, as Armenia's independence is,
     drawn at the midpoint, 31.
+
+- atom: atropatene
+  polity: atropatene
+  relation: allied
+  from: 20 BCE
+  to: 9 CE
+  sources:
+    - source: strabo
+      locator: '11.13.2'
+      quote: >-
+        they themselves have attained to friendship with Caesar. But
+        they are also paying court to the Parthians at the same time.
+      supports: [polity, relation]
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [relation]
+    - source: res-gestae
+      locator: '33'
+      quote: >-
+        sought and received kings from me … for the Medes,
+        Ariobarzanes, son of King Artavasdes
+      supports: [polity]
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: [from]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On his first attempt to secure the throne, in 4.D. 9/10,
+        Artabanus was badly defeated
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Augustus gave the Medes their king Ariobarzanes at their asking (Res
+    Gestae 33), and Strabo has them Caesar's friends while courting the
+    Parthians (11.13.2). Neither is dated: drawn from the settlement of the
+    east in 20 to the year Artabanus, then king of Media, is first found
+    fighting for the Parthian throne.
+
+- atom: atropatene
+  polity: atropatene
+  relation: client
+  from: 10 CE
+  to: after 14 CE
+  sources:
+    - source: josephus-aj
+      locator: '18.48'
+      quote: >-
+        So they presently invited Artabanus, king of Media, to be their
+        king
+      supports: [polity, relation]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On his first attempt to secure the throne, in 4.D. 9/10,
+        Artabanus was badly defeated
+      supports: [from]
+    - source: strabo
+      locator: '11.13.1'
+      quote: >-
+        and his succession of descendants is preserved to this day
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Artabanus, an Arsacid, was king of Media when the Parthians called him
+    (Josephus AJ 18.48), and took Parthia about 12. No text says how Media
+    Atropatene stood once he had; it is drawn with Parthia from his first
+    attempt, 9/10.
+  startedBy: [artabanus-takes-parthia]
 
 # --- from 133 BCE: Anatolia --------------------------------------------------
 #
@@ -21503,7 +21819,7 @@
   polity: armenia
   relation: allied
   from: { earliest: 32 BCE, latest: 30 BCE }
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: tacitus-ann
       locator: '2.3'
@@ -21556,6 +21872,143 @@
   note: >-
     As armenia (the row is armenia's), whose start is 32–30. Allied (with
     Parthia), not independent, and uncertain, not probable, with armenia's row.
+
+- atom: sophene
+  polity: armenia
+  relation: client
+  from: 20 BCE
+  to: 2 BCE
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        I preferred, following the model set by our ancestors, to hand
+        over that kingdom to Tigranes … Tiberius Nero, who was then my
+        stepson, carried this out.
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: [from]
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The Parthian, breaking away from his alliance with us, laid
+        hold of Armenia
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Tigranes III, set on the throne by Tiberius in 20 (Res Gestae 27), and
+    after him the kings and queen Augustus allowed or set up: Tigranes IV
+    and Erato first reigned without his leave, and he put up Artavasdes
+    III, who was driven out (Tac. Ann. 2.3–4). Those short reigns have no
+    recorded years, so the row runs to the Parthian hold on Armenia that
+    Velleius ties to Tiberius' retirement and Dio tells before Gaius'
+    mission (2.100.1; 55.10.18).
+  startedBy: [tigranes-iii-crowned]
+
+- atom: sophene
+  polity: armenia
+  relation: allied
+  from: 1 BCE
+  to: 1 CE
+  sources:
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The Parthian, breaking away from his alliance with us, laid
+        hold of Armenia
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '55.10.18'
+      quote: >-
+        When the Armenians revolted and the Parthians joined with them
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        This was in the following year, when Publius Vinicius and
+        Publius Varus were consuls [2 CE].
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Tigranes IV and Erato with Parthian help against Rome, until Phraataces
+    gave up Armenia in his terms with Gaius (Dio 55.10a). When the revolt
+    began is between 6 and 1 BCE; drawn from 1 BCE.
+  startedBy: [armenia-goes-over-to-parthia]
+
+- atom: sophene
+  polity: armenia
+  relation: client
+  from: 2 CE
+  to: 9 CE
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        When the same people later rebelled and went to war, I subdued
+        them through the agency of my son Gaius and handed them over to
+        be ruled by King Ariobarzanes
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        This was in the following year, when Publius Vinicius and
+        Publius Varus were consuls [2 CE].
+      supports: [from]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        was proclaimed king about a.p. 12.
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Ariobarzanes of Media, then his son Artavasdes, then a Tigranes, each
+    from Rome (Res Gestae 27; Tac. Ann. 2.4), and Erato again for a short
+    time. No year is recorded for the last of these; the row ends where
+    Artabanus' struggle for Parthia begins, after which Armenia had no king
+    of Rome's.
+  startedBy: [meeting-on-the-euphrates]
+
+- atom: sophene
+  polity: armenia
+  relation: independent
+  from: 10 CE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '2.4'
+      quote: >-
+        the weak and wavering people, masterless rather than free,
+        accepted Vonones the fugitive as their king.
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '2.3'
+      quote: >-
+        The defeated Vonones found refuge in Armenia, between Parthian
+        and Roman territory, at that time ungoverned
+      supports: [relation]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        was proclaimed king about a.p. 12.
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    "Masterless rather than free", Armenia took the Parthian fugitive
+    Vonones as king (Tac. Ann. 2.4), and Rome would not back him (Josephus
+    AJ 18.52). The year he was taken is about 12; the row starts in 10,
+    when Artabanus' war with him began, so that no year is left blank.
+    Strabo still calls the country subject to Rome (11.14.15).
+  startedBy: [artabanus-takes-parthia]
 
 - atom: atropatene
   polity: atropatene
@@ -21912,7 +22365,7 @@
   polity: parthia
   relation: independent
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: justin
       locator: '41.1'
@@ -21953,18 +22406,32 @@
     - { source: justin, locator: '42.1–42.4' }
     - { source: debevoise-1938 }
     - { source: sherwin-white-1984 }
+    - source: res-gestae
+      locator: '33'
+      quote: >-
+        The Parthian and Median peoples sent to me ambassadors of their
+        nobility who sought and received kings from me
+      supports: [polity]
+    - source: tacitus-ann
+      locator: '2.58'
+      quote: >-
+        ambassadors had arrived from Artabanus III of Parthia. They had
+        been sent to revive the friendship and treaty between the
+        nations
+      supports: [polity, relation, to]
   confidence: certain
   review: draft
   note: >-
-    In force in 133 and after 27 by passages that bracket each end: the
+    In force in 133 and in 14 CE by passages that bracket each end: the
     Parthians held Demetrius II captive through Antiochus VII's reign,
-    138–128 (Schürer p. 177), and Antiochus then marched against them (Justin
-    38.10); Phraates had the kingdom in the consulship of Agrippa and Gallus
-    (37, Dio 49.23.3–5) and was still king, and no subject of Rome's, when he
-    sent back the standards in the year of Apuleius and Silius (20, Dio
-    54.7.4–8.1).
-    Not drawn inside the atom: Antiochus VII's recovery of Babylonia in 130–129,
-    when "nothing was left to the Parthians but their own country" (Justin
-    38.10), Characene's independence under Hyspaosines, and
-    Tigranes' conquest of northern Mesopotamia and Adiabene (Strabo 11.14.15),
-    none of which has a line the sources give at this grain.
+    138–128 (Schürer p. 177), and Antiochus then marched against them
+    (Justin 38.10); Phraates had the kingdom in the consulship of Agrippa
+    and Gallus (37, Dio 49.23.3–5) and was still king, and no subject of
+    Rome's, when he sent back the standards in the year of Apuleius and
+    Silius (20, Dio 54.7.4–8.1). Not drawn inside the atom: Antiochus VII's
+    recovery of Babylonia in 130–129, when "nothing was left to the
+    Parthians but their own country" (Justin 38.10), Characene's
+    independence under Hyspaosines, and Tigranes' conquest of northern
+    Mesopotamia and Adiabene (Strabo 11.14.15), none of which has a line
+    the sources give at this grain. Still its own master in 18, when
+    Artabanus sent to renew the treaty (Tac. Ann. 2.58).
