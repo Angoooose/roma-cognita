@@ -13,7 +13,7 @@
   type: citizen-territory-of
   of: rome
   from: 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.40'
@@ -57,7 +57,7 @@
         Gnaeus Lentulus … The sum amounted to about 600,000,000 sesterces paid
         for lands in Italy, and about 260,000,000 disbursed for provincial
         lands.
-      supports: [to]
+      supports: []
     - source: broughton-mrr
       locator: 'vol. II, 90 B.C., p. 25'
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
@@ -67,6 +67,14 @@
         [talians who had remained loyal
       supports: [from]
     - { source: cicero-arch, locator: '7' }
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [type, to]
   confidence: certain
   review: draft
   note: >-
@@ -177,7 +185,7 @@
   type: province-of
   of: rome
   from: { earliest: 241 BCE, latest: 211 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Sic. 2'
@@ -220,6 +228,12 @@
         Sicily, Crete and the Cyrenaic portion of Libya … were held to belong to
         the people and the senate
       supports: [type, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [type, to]
   confidence: probable
   review: draft
   note: >-
@@ -231,7 +245,7 @@
   type: province-of
   of: rome
   from: 227 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 227 B.C., p. 229'
@@ -255,6 +269,12 @@
       locator: '17.3.25'
       quote: >-
         The third was Sardinia, with Corsica; the fourth Sicily
+      supports: [type, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
       supports: [type, to]
   confidence: certain
   review: draft

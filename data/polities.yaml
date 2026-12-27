@@ -17,7 +17,7 @@
   names:
     - { text: Roma, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.9'
@@ -33,22 +33,38 @@
         wars, and at a time when with universal consent I was in complete
         control of affairs, I transferred the republic from my power to the
         dominion of the senate and people of Rome.
-      supports: [kind, to]
+      supports: [kind]
     - { source: broughton-mrr }
+    - source: res-gestae
+      locator: '8'
+      quote: >-
+        with Tiberius Caesar , my son, as colleague, in the consulship of Sextus
+        Pompeius and Sextus Appuleius … at that lustrum 4,957,000 citizens were
+        registered
+      supports: [to]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
     The other end of every province-of and client-of relation. In force at
     133, Tiberius Gracchus' tribunate (App. BC 1.9), and at 27, when Augustus
     in his sixth and seventh consulships (28–27) handed the republic back to
-    the senate and people (RG 34).
+    the senate and people (RG 34). In force in 14 CE, at Augustus' last census
+    (RG 8) and under Tiberius (Strabo 6.4.2).
 
 - id: italia
   kind: citizen-territory
   names:
     - { text: Italia, lang: la, preferred: true }
   from: 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.40'
@@ -92,7 +108,7 @@
         Gnaeus Lentulus … The sum amounted to about 600,000,000 sesterces paid
         for lands in Italy, and about 260,000,000 disbursed for provincial
         lands.
-      supports: [to]
+      supports: []
     - source: cicero-arch
       locator: '7'
       quote: >-
@@ -107,6 +123,14 @@
         area … In Rome he carried his law to give citizenship to all Latins and
         [talians who had remained loyal
       supports: [from]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -121,7 +145,8 @@
     ITALIA. Appian puts the senate's grant among the events of the consuls
     Julius Caesar and Rutilius (BC 1.40, 1.49), before Pompeius Strabo's
     consulship of 89 (1.50), hence 90; the Res Gestae still sets Italy's land
-    against the provinces' in 14 (RG 16).
+    against the provinces' in 14 (RG 16). Augustus divided Italy into eleven
+    regions (Pliny 3.46); they were districts, not states, and are not drawn.
 
 # --- Italy before the Social War ---------------------------------------------
 # Before 90 the peninsula was a patchwork: the Roman citizen land (ager-romanus),
@@ -560,7 +585,7 @@
   names:
     - { text: Sicilia, lang: la, preferred: true }
   from: { earliest: 241 BCE, latest: 211 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Sic. 2'
@@ -613,6 +638,12 @@
         Sicily, Crete and the Cyrenaic portion of Libya … were held to belong to
         the people and the senate
       supports: [kind, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -629,7 +660,7 @@
   names:
     - { text: Sardinia et Corsica, lang: la, preferred: true }
   from: 227 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 227 B.C., p. 229'
@@ -660,13 +691,28 @@
       quote: >-
         The third was Sardinia, with Corsica; the fourth Sicily
       supports: [kind, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [kind, to]
+    - source: cassius-dio
+      locator: '55.28.1'
+      quote: >-
+        Sardinia had no senator as governor for some years, but was in charge of
+        soldiers with knights as commanders
+      supports: []
   confidence: certain
   review: draft
   note: >-
     A province from 227, when M. Valerius was the first praetor sent to
     Sardinia (Solinus 5.1; MRR), and the people's in 27 (Dio 53.12.4, who
     names Sardinia only). Corsica was governed with it before and after 133
-    (see the corsica claim).
+    (see the corsica claim). From 6 CE raiding kept senators out and the
+    emperor's soldiers governed Sardinia under knights (Dio 55.28.1); Strabo,
+    writing under Tiberius, still lists it among the people's provinces
+    (17.3.25). It stayed a province of Rome, under whichever governor.
 
 - id: hispania-citerior
   kind: province

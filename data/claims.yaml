@@ -73,7 +73,7 @@
   polity: italia
   relation: citizen-territory
   from: 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. II, 90 B.C., p. 25'
@@ -105,6 +105,14 @@
       supports: [polity, relation, to]
     - { source: cicero-arch, locator: '7' }
   startedBy: [lex-julia-on-citizenship]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: certain
   review: draft
   note: >-
@@ -169,7 +177,7 @@
   polity: italia
   relation: citizen-territory
   from: 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.49'
@@ -213,6 +221,14 @@
         rose against their mother and parent city.
       supports: []
   startedBy: [lex-julia-on-citizenship]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
@@ -272,7 +288,7 @@
   polity: italia
   relation: citizen-territory
   from: 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. II, 90 B.C., p. 25'
@@ -303,6 +319,14 @@
         of Italians and Romans
       supports: [polity, relation, to]
   startedBy: [lex-julia-on-citizenship]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
@@ -351,7 +375,7 @@
   polity: italia
   relation: citizen-territory
   from: 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. II, 90 B.C., p. 25'
@@ -382,6 +406,14 @@
         of Italians and Romans
       supports: [polity, relation, to]
   startedBy: [lex-julia-on-citizenship]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
@@ -501,7 +533,7 @@
   polity: italia
   relation: citizen-territory
   from: 89 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. II, 89 B.C., p. 32'
@@ -534,6 +566,14 @@
     - { source: livy-per, locator: '76' }
     - { source: appian, locator: 'BC 1.47–48' }
   startedBy: [siege-of-asculum]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
@@ -672,7 +712,7 @@
   polity: italia
   relation: citizen-territory
   from: 89 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.52'
@@ -708,6 +748,14 @@
       supports: [polity, relation, to]
     - { source: livy-per, locator: '75–76' }
   startedBy: [submission-of-the-marsi]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
@@ -836,7 +884,7 @@
   polity: italia
   relation: citizen-territory
   from: 89 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pliny-nh
       locator: '3.70'
@@ -867,6 +915,14 @@
       supports: [polity, relation, to]
     - { source: velleius, locator: '2.16.2' }
   startedBy: [sulla-destroys-stabiae]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
@@ -966,7 +1022,7 @@
   polity: italia
   relation: citizen-territory
   from: 89 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.50–51'
@@ -1007,6 +1063,14 @@
         Apulia , and the Salentini
       supports: [to]
   startedBy: [sulla-takes-aeclanum]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
@@ -1132,7 +1196,7 @@
   polity: italia
   relation: citizen-territory
   from: 88 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.53'
@@ -1156,6 +1220,14 @@
         Apulia , and the Salentini
       supports: [to]
   startedBy: [metellus-takes-venusia]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
 
@@ -1278,7 +1350,7 @@
   polity: italia
   relation: citizen-territory
   from: 87 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '80'
@@ -1301,6 +1373,14 @@
         called Sabelli
       supports: [to]
   startedBy: [samnites-join-marius-and-cinna]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
 
@@ -1417,7 +1497,7 @@
   polity: italia
   relation: citizen-territory
   from: 87 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.53'
@@ -1443,6 +1523,14 @@
       quote: >-
         Lamponius and Clepitius, who commanded what were left of the Lucanians
       supports: []
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
 
@@ -1625,7 +1713,7 @@
   polity: italia
   relation: citizen-territory
   from: 42 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 5.3'
@@ -1649,6 +1737,14 @@
         Parma , and Placentia
       supports: [to]
   startedBy: [cisalpine-gaul-ceases-to-be-a-province]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
@@ -1801,7 +1897,7 @@
   polity: sicilia
   relation: province
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '56'
@@ -1831,6 +1927,12 @@
         the people and the senate
       supports: [polity, relation, to]
     - { source: broughton-mrr }
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [polity, relation, to]
   confidence: certain
   review: draft
   note: >-
@@ -1848,7 +1950,7 @@
   polity: sardinia-corsica
   relation: province
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 163 B.C., p. 440'
@@ -1886,6 +1988,12 @@
       quote: >-
         The third was Sardinia, with Corsica; the fourth Sicily
       supports: [polity, relation, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [polity, relation, to]
   confidence: certain
   review: draft
   note: >-
@@ -1894,13 +2002,15 @@
     60). Not a change of hands. Nothing readable puts the island in 133
     itself: Ti. Gracchus' command in Corsica and Sardinia in 163 and
     Orestes' in 126 bracket it (MRR), and Dio's and Strabo's lists of
-    Augustus' division in 27 both name it.
+    Augustus' division in 27 both name it. From 6 CE knights with soldiers
+    governed it for the emperor in place of a senator (Dio 55.28.1): a change
+    of governor, not of holder.
 
 - atom: corsica
   polity: sardinia-corsica
   relation: province
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 115 B.C., p. 531'
@@ -1934,6 +2044,12 @@
         invades the country, and, penetrating into the wilds, seizes a vast
         number of slaves
       supports: []
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [polity, relation, to]
   confidence: certain
   review: draft
   note: >-
@@ -10173,7 +10289,7 @@
   polity: italia
   relation: citizen-territory
   from: 42 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 5.3'
@@ -10211,6 +10327,14 @@
       supports: [to]
     - { source: laffi-1992 }
   startedBy: [cisalpine-gaul-ceases-to-be-a-province]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [polity, relation, to]
   confidence: probable
   review: draft
   note: >-
