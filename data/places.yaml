@@ -10568,13 +10568,13 @@
       note: a Latin colony; its people became Roman citizens under the lex Iulia of 90.
     - value: municipium
       from: 90 BCE
-      to: 33 BCE
+      to: { earliest: 43 BCE, latest: 32 BCE }
       note: >-
         Festus names Bononia among the old Latin colonies that became municipia through the Social War (Beloch 147), and the Latin colonies were municipia from the lex Iulia (Beloch 5).
     - value: colonia
-      from: 32 BCE
+      from: { earliest: 43 BCE, latest: 32 BCE }
       to: after 14 CE
-      note: before Actium Octavian gave the settlers there a new charter, so that the colony passed for his (Dio 50.6.3).
+      note: Antony had settled colonists there, and before Actium Octavian gave them a new charter, so that the colony passed for his (Dio 50.6.3).
   labelSide: e
   sources:
     - source: pleiades
@@ -10632,9 +10632,8 @@
     - source: cassius-dio
       locator: '50.6.3'
       quote: >-
-        he personally gave a new charter to the colonists who had settled in
-        Bononia , so that the impression might prevail that the colony had
-        been sent out by him
+        all those who had been placed in colonies by Antony … he personally
+        gave a new charter to the colonists who had settled in Bononia
       supports: [status]
     - source: pliny-nh
       locator: '3.115'
