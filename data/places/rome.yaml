@@ -16,7 +16,7 @@
 # Dates follow the atlas's rules: `from` is when a thing stood (or works began, with
 # `condition: under construction` until the dedication), open ends are bounds, and
 # the year of a change belongs to what came after it. The window is before 133 BCE
-# to after 27 BCE.
+# to after 14 CE.
 #
 # Researched and left out, and why:
 #
@@ -32,8 +32,7 @@
 #   Virtus of Marius (c. 101, the Velia or the Capitol). The Porticus Minucia (round
 #   the Largo Argentina or east of it) is a point, so the paved Largo and the temple
 #   under Via delle Botteghe Oscure are drawn under neutral names.
-# - Known site, unknown form or size: the Pantheon (begun 27, finished 25: at most
-#   a building site, its first plan disputed); the Actian arch of 29 beside the
+# - Known site, unknown form or size: the Actian arch of 29 beside the
 #   Divus Iulius (its existence doubted: Nedergaard, Gurval); the Porticus
 #   Philippi round Hercules of the Muses (the temple is drawn); the east side of the
 #   Largo Argentina's court (a portico or a wall: its foundations only); the arches of Scipio (190) and Stertinius
@@ -660,6 +659,141 @@
     It is commonly given to the L. Cestius who was one of those left to govern Rome in 46
     (Camardo and Rossetto; Lanciani 1897, p. 18), so it is drawn being built in that year,
     in one year as the Fabrician was. Both the year and its length are guesses.
+
+- id: pons-agrippae
+  kind: bridge
+  within: roma
+  location: [12.469985, 41.893157]
+  names:
+    - { text: Pons Agrippae, lang: la, preferred: true }
+    - { text: Bridge of Agrippa, lang: en, preferred: true }
+  from: c. 22 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 22 BCE, to: 20 BCE }
+    - { value: standing, from: 19 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        Four piers of concrete faced with big travertine blocks, 1.2 m high and held
+        together by iron clamps set in lead. The one measured was 6.5 m thick.
+      guessed: >-
+        Their pointed ends, which the engineer who found them expected but did not see.
+        The dams they are being founded in from 22 BCE, as Vitruvius says to build under
+        water, and how far they had got in each year.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pons Agrippae'
+          url: 'https://www.digitalaugustanrome.org/records/pons-agrippae/'
+          quote: >-
+            four concrete foundation piers for a bridge across the Tiber were found near
+            the same location
+          supports: [known]
+        - source: borsari-1887-ponte
+          locator: 'p. 326'
+          url: 'https://archive.org/download/notiziedeglisca4188unse_1/notiziedeglisca4188unse_1_djvu.txt'
+          quote: >-
+            esistenza di una grossa pila, larga m. 6,50, in linea colla testata, e
+            anch'essa composta di grossi blocchi alti m. 1,20
+          supports: [known]
+        - source: borsari-1887-ponte
+          locator: 'p. 326'
+          url: 'https://archive.org/download/notiziedeglisca4188unse_1/notiziedeglisca4188unse_1_djvu.txt'
+          quote: >-
+            altrimenti la pila, nella parte rivolta a monte, avrebbe dovuto essere
+            superiormente speronata, per resistere alla corrente
+          supports: [guessed]
+        - source: vitruvius
+          locator: '5.12.5'
+          url: 'https://www.gutenberg.org/cache/epub/20239/pg20239.txt'
+          quote: >-
+            A cofferdam with double sides, composed of charred stakes fastened together
+            with ties
+          supports: [guessed]
+    - part: walls
+      known: >-
+        The openings between the piers were unequal: 23.5 m towards the city, then 11.5
+        and 9.3 m towards the far bank.
+      guessed: >-
+        The arches themselves, since nothing of them was found: that they were of stone,
+        their curve, and one more at each bank. Which of the two narrow ones came first.
+        The bridge’s width, 7 m, its parapets and the slope of its road.
+      sources:
+        - source: hoggarth-2019
+          locator: 'p. 39'
+          url: 'https://kar.kent.ac.uk/80331/1/153Hoggarth_Bridging_The_Tiber_Movement_Space_and_Experience_REDACTED.pdf'
+          quote: >-
+            the narrow arches toward the western bank which at 9.30 metres and 11.50
+            meters were significantly thinner than the other Tiber bridges
+          supports: [known]
+        - source: hoggarth-2019
+          locator: 'p. 39'
+          url: 'https://kar.kent.ac.uk/80331/1/153Hoggarth_Bridging_The_Tiber_Movement_Space_and_Experience_REDACTED.pdf'
+          quote: >-
+            the larger eastern arch which was 23.50 metres wide
+          supports: [known]
+        - source: hoggarth-2019
+          locator: 'p. 43'
+          url: 'https://kar.kent.ac.uk/80331/1/153Hoggarth_Bridging_The_Tiber_Movement_Space_and_Experience_REDACTED.pdf'
+          quote: >-
+            The other explanation would be to assign the bridge a wooden superstructure
+          supports: [guessed]
+  sources:
+    - source: borsari-1887-ponte
+      locator: 'p. 323'
+      url: 'https://archive.org/download/notiziedeglisca4188unse_1/notiziedeglisca4188unse_1_djvu.txt'
+      quote: >-
+        Ripam cippis pos(itis)| terminaverunt a Tr(ig)ar(io)| ad pontem Agrip(ae)
+      supports: [to]
+    - source: platner-ashby
+      locator: 'Pons Agrippae, p. 398'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pons_Agrippae.html'
+      quote: >-
+        a bridge 160 metres above the Ponte Sisto, known from an inscribed cippus set up
+        by the curatores riparum in the principate of Claudius
+      supports: [location, to]
+    - source: digital-augustan-rome
+      locator: 'Pons Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/pons-agrippae/'
+      quote: >-
+        may have carried Agrippa’s *Aqua Virgo across the Tiber to supply water to Trans
+        Tiberim
+      supports: [from, condition]
+    - source: frontinus
+      locator: '1.10'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
+      quote: >-
+        We learn that June 9 was the day that it first began to flow in the City.
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Pons Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/pons-agrippae/'
+      quote: >-
+        Our map follows the widely-accepted, traditional identification of the Pons
+        Agrippae with the four N concrete piers, but with some reservations.
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    The northernmost bridge of Augustus’ Rome, from the Campus Martius to the villas
+    across the river. No ancient writer mentions it: a boundary stone of the emperor
+    Claudius names it, and four piers under the water were found in 1887. When it was
+    built isn’t recorded. It is drawn with the aqueduct it may have carried, finished in
+    19 BCE.
+  reasoning: >-
+    The stone of Claudius' bank commissioners runs "a Trigario ad pontem Agrippae" (CIL
+    VI 31545), and the calendar of Ostia has Antoninus Pius restoring the bridge in 147
+    CE, so it stood through 14 CE. Agrippa died in 12 BCE. Lloyd and Taylor think the
+    bridge took a branch of his Aqua Virgo over the river, which would put it near 19
+    BCE, when the water first ran; the years are the aqueduct's on this map, and a
+    guess. Borsari found the piers and gave them the name. Gatti (1887), Le Gall and
+    Coarelli hold instead that Agrippa's bridge was the first on the site of the Ponte
+    Sisto; Hoggarth (2019, pp. 33–45) doubts the piers were ever finished in stone, and
+    would look for it farther north. Digital Augustan Rome follows Borsari "with some
+    reservations", and so does the map. The openings are those Hoggarth gives from Le
+    Gall and Galliazzo; the one at the city's bank is taken from masonry suspected 12.2
+    m from the last pier, and the one at the far bank is drawn like its neighbour.
 
 # --- the walls ----------------------------------------------------------------
 
@@ -6389,8 +6523,10 @@
     - { text: Mausoleum Augusti, lang: la, preferred: true }
     - { text: Mausoleum of Augustus, lang: en, preferred: true }
   from: before 31 BCE
-  to: after 27 BCE
-  condition: under construction
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: before 31 BCE, to: 23 BCE }
+    - { value: standing, from: 22 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -6398,7 +6534,9 @@
         A round building 87 to 89 m across, with its door on the south.
       guessed: >-
         The thick bed of concrete under it, measured on a published section. How far the
-        work had got in each year. The yard round it, with its heaps and stacks.
+        work had got in each year. The yard round it, with its heaps and stacks. The
+        travertine pavement round the finished tomb: a wide stretch of it was found before
+        the door, and how far it ran is one scholar’s reckoning.
       sources:
         - source: digital-augustan-rome
           locator: 'Mausoleum: Augustus'
@@ -6425,6 +6563,13 @@
           quote: >-
             the construction may not have been complete
           supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Mausoleum: Augustus'
+          url: 'https://www.digitalaugustanrome.org/records/mausoleum-augustus/'
+          quote: >-
+            Von Hesberg reconstructs a 120 x 120 m travertine pavement around
+            the Mausoleum
+          supports: [guessed]
     - part: walls
       known: >-
         Its outer ring was of travertine blocks and rose about 12 m. Inside it were four
@@ -6433,7 +6578,9 @@
         way up.
       guessed: >-
         That the vaults of the chambers were cast over packed earth. How much of it was
-        up in each year, and the cranes and the ramp of earth.
+        up in each year, and the cranes and the ramp of earth. The upper drum, rising from
+        one of the inner rings: which ring, and how high, are disputed, and it is drawn on
+        the second from the core. The low walls that step the mound between.
       sources:
         - source: cordingley-richmond-1927
           locator: 'p. 34'
@@ -6491,6 +6638,82 @@
           quote: >-
             Su di un basamento alto circa m 12
           supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Mausoleo di Augusto'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_augusto'
+          quote: >-
+            un secondo ordine architettonico coronato da una trabeazione dorica,
+            di cui vari elementi sono stati rinvenuti nell’area del monumento
+          supports: [guessed]
+        - source: ozdengiz-mausoleum
+          locator: 'p. 37'
+          url: 'https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf'
+          quote: >-
+            while walls ‘2’-‘0’ constitute the higher inner cylinder that is
+            surmounted by a second earthen mound
+          supports: [guessed]
+        - source: ozdengiz-mausoleum
+          locator: 'p. 38'
+          url: 'https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf'
+          quote: >-
+            Hesberg estimates a total height of 45 meters for the Mausoleum
+          supports: [guessed]
+    - part: roof
+      known: >-
+        A mound of earth on the white stone base, covered to the top with evergreens.
+      guessed: >-
+        That the mound was in two parts, one round the upper drum and one on it, and how
+        steep. Which evergreens: they are drawn as low bushes, since tall cypresses would
+        have hidden the drum and the statue.
+      sources:
+        - source: strabo
+          locator: '5.3.8'
+          quote: >-
+            a mound of earth raised upon a high foundation of white marble,
+            situated near the river, and covered to the top with ever-green
+            shrubs
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Mausoleum: Augustus'
+          url: 'https://www.digitalaugustanrome.org/records/mausoleum-augustus/'
+          quote: >-
+            rose higher to form a cylindrical tower which held a second earthen
+            mound and the statue of the emperor on the summit
+          supports: [guessed]
+        - source: ozdengiz-mausoleum
+          locator: 'p. 47'
+          url: 'https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf'
+          quote: >-
+            the idea of cypress trees has been disputed by scholars lately
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        A bronze statue of Augustus on the summit. Blocks of a Doric entablature in marble
+        and a piece of a marble shield were found.
+      guessed: >-
+        The statue’s pose and size. That the entablature and its shields crowned the upper
+        drum, and that marble faced the base for about 20 m on each side of the door.
+      sources:
+        - source: strabo
+          locator: '5.3.8'
+          quote: >-
+            Upon the summit is a bronze statue of Augustus Caesar
+          supports: [known]
+        - source: ozdengiz-mausoleum
+          locator: 'p. 39'
+          url: 'https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf'
+          quote: >-
+            Few blocks of a doric entablature, one with a lion head and floral
+            coffers, a fragment of a laurel relief, and a piece of a shield
+            known as clipeus virtulis
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Mausoleum: Augustus'
+          url: 'https://www.digitalaugustanrome.org/records/mausoleum-augustus/'
+          quote: >-
+            Von Hesberg reconstructs a marble Doric entablature for the upper
+            drum, punctuated by shield plates and a marble revetment for the lower socle … 20 m on each side of its main doorway
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Mausoleum Augusti, p. 332'
@@ -6539,15 +6762,53 @@
       quote: >-
         reprPoint: [12.47641228819921, 41.90599920726595]
       supports: [location]
+    - source: strabo
+      locator: '5.3.8'
+      quote: >-
+        beneath the mound are the ashes of himself, his relatives, and friends
+      supports: [condition, to]
+    - source: cassius-dio
+      locator: '54.28.5'
+      quote: >-
+        he buried him in his own sepulchre, though Agrippa had taken one for
+        himself in the Campus Martius
+      supports: []
+    - source: cassius-dio
+      locator: '55.2.3'
+      quote: >-
+        the ashes were deposited in the sepulchre of Augustus
+      supports: []
+    - source: suetonius-aug
+      locator: '101.4'
+      quote: >-
+        which he desired to have cut upon bronze tablets and set up at the
+        entrance to the Mausoleum
+      supports: []
+    - source: ammianus
+      locator: '17.4.16'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ammian/17*.html'
+      quote: >-
+        subsequent generations have brought over other obelisks
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Mausoleum: Augustus'
+      url: 'https://www.digitalaugustanrome.org/records/mausoleum-augustus/'
+      quote: >-
+        it is now believed that they were raised during the lifetime of Augustus
+      supports: []
     - { source: osm-rome, locator: relation/2709954 }
   confidence: probable
   review: draft
   note: >-
     The tomb Augustus built for himself and his family in the northern Campus Martius.
     The style of its stonework suggests it was begun before 31 BCE. Suetonius dates it
-    to 28, but it was still being built in 23, so the map shows it under construction
-    to the end of our period. How it was built can still be read in its concrete; how
-    far it had got in each year is our guess.
+    to 28, but it was still being built in 23, when Marcellus was buried in it. No source
+    says when it was finished: the map takes the year after. Agrippa, Drusus, Lucius and
+    Gaius Caesar were buried there, and in 14 CE Augustus himself. How it was built can
+    still be read in its concrete; how far it had got in each year is our guess. So is
+    much of its upper part, which follows one of several reconstructions. The two
+    obelisks beside its door are left out, since an ancient writer puts them after
+    Augustus’ time, though some scholars now think he raised them.
   reasoning: >-
     Built by Augustus for himself and his family in the northern Campus Martius. Von
     Hesberg, from the style of its Doric entablature, argues the works began before 31
@@ -6555,7 +6816,8 @@
     Augustus had built it in his sixth consulship, 28 BCE (Aug. 100.4), but in 23
     Augustus buried Marcellus "in the tomb he was building" (Dio 53.30.5), and Digital
     Augustan Rome reads Suetonius as "perhaps only to a certain extent": it is shown
-    under construction through 27. Platner & Ashby's "as early as 28" is Suetonius's
+    under construction through 23. Its last year of works is a guess, the first in which
+    nothing says it was still building. Platner & Ashby's "as early as 28" is Suetonius's
     date for a building already put up, not for its start. Others do start it later: the
     Sovrintendenza in 28, and Brangers and Donderer after Augustus came back from Egypt
     in 29 (Özdengiz 2020).
@@ -6571,11 +6833,27 @@
     building is less sure than in the niches, where digging found it.
     The years are shared out so that the bed is being laid in 31, the outer wall is
     near its height in 28, Suetonius's year for it, and in 27 the inner rings stand
-    above it with the mound begun and no trees or statue yet. The cranes are
+    above it with the mound begun. From 26 the upper drum rises, the marble is fixed, the
+    mound is heaped and planted, and in 23 only the summit is unfinished. The cranes are
     Vitruvius's. The ramp is a known way of raising heavy things, not recorded here;
     the yard's sorted heaps follow the building site found at Pompeii as it was left in
     79 CE; and its travertine lies towards the Tiber because Strabo says such stone came
     to Rome by river.
+
+    The finished tomb is von Hesberg's, from his elevation (1994, Abb. 49, in Özdengiz
+    2020, fig. 26): an outer wall, terraces of earth stepped by two low walls, an upper
+    drum with a Doric entablature, a second mound and the statue on a tall base. Its
+    drum and mound come to about 45 m without the statue, the height the thesis gives as
+    his and the city's own report repeats. The Sovrintendenza's page sets the statue at 100 Roman
+    feet, about 30 m. Its excavators of 2007–2010 think the outer wall stood much higher
+    than what is left, "un tumulo cinto all'esterno da un possente elevato cilindrico";
+    they publish no height for it, so it stays at 12 m.
+
+    The obelisks: Ammianus gives them to "subsequent generations", and neither Strabo nor
+    Pliny names them (Platner & Ashby, Obelisci Mausolei Augusti). Digital Augustan Rome
+    argues for Augustus' lifetime from a short-lived canal dug to the foot of one. The
+    bronze tablets of the Res Gestae were to be set up by Augustus' will, so after his
+    death in August of 14 CE, and no source says when they were; they are left out.
 
 # --- the Campus Martius, the river quarter and the tombs -------------------------
 
@@ -8478,7 +8756,7 @@
     - { text: Via Flaminia, lang: la, preferred: true }
     - { text: Via Lata, lang: la }
   from: 220 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Flaminia#Flaminia, pp. 562–563' }
@@ -8508,6 +8786,12 @@
       quote: >-
         In my seventh consulship … I restored the Via Flaminia from the city as far as
         Ariminium
+      supports: []
+    - source: suetonius-aug
+      locator: '100.4'
+      quote: >-
+        This structure he had built in his sixth consulship between the Via
+        Flaminia and the bank of the Tiber
       supports: [to]
   confidence: certain
   review: draft
@@ -8880,7 +9164,7 @@
         bank of the Tiber bear the names of towns which belong to it—Nomentum, Tibur
       supports: [from]
     - source: ashby-1927
-      locator: 'p. 94'
+      locator: 'p. 47'
       url: 'https://archive.org/download/romancampagnainc00ashb/romancampagnainc00ashb_djvu.txt'
       quote: >-
         the arch erected by Augustus in 5 B.c. for the passage of the Aquae Marcia Tepula and
@@ -10785,7 +11069,7 @@
     - { text: Silvae Mausolei Augusti, lang: la, preferred: true }
     - { text: Groves of the Mausoleum, lang: en, preferred: true }
   from: 28 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: suetonius-aug
@@ -10819,18 +11103,151 @@
     The groves and walks round his tomb that Augustus opened to the public, by Suetonius
     in 28 BCE. Strabo puts a large grove behind it, so the map draws only that part.
     Its bounds, its trees and the lines of its walks are guesses, and so is that the
-    trees were young.
+    trees were young when it opened.
   reasoning: >-
     Suetonius gives Augustus' sixth consulship, 28 BCE. Digital Augustan Rome gives 28 in
     its article on the Mausoleum and 29 in the one on the Campus, citing the same
     passages; the consulship decides it. Suetonius has the groves round the tomb and
     Strabo a large one behind it: the door was on the south, so behind is north. Only
     that is drawn, between the Via Flaminia and the river. Digital Augustan Rome thinks
-    the park "probably" also reached south to the later sundial's pavement; the tomb
-    was still being built there. No source names the trees of the grove (the evergreens
+    the park "probably" also reached south to the obelisk's pavement; no walk or tree of
+    it is attested there, so that ground is left as turf. No source names the trees of the grove (the evergreens
     Strabo describes were on the mound). They are drawn small, as if planted for the
     opening, though an older wood may have been taken in. "Silvae Mausolei Augusti" is a
     description from Suetonius' words, not a recorded name.
+
+- id: campus-agrippae
+  kind: garden
+  within: roma
+  location: [12.4819, 41.9016]
+  names:
+    - { text: Campus Agrippae, lang: la, preferred: true }
+    - { text: Field of Agrippa, lang: en, preferred: true }
+  from: 7 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: cassius-dio
+      locator: '55.8.3'
+      quote: >-
+        The Campus Agrippae and the Diribitorium were made public property by Augustus
+        himself.
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Campus Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/campus-agrippae/'
+      quote: >-
+        During the Augustan period, it was converted into a large public park where
+        grammarians would later enjoy strolling
+      supports: [from, to]
+    - source: digital-augustan-rome
+      locator: 'Campus Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/campus-agrippae/'
+      quote: >-
+        The extent of the Campus Agrippae can be reconstructed with reasonable
+        confidence. It lay to the E of the *Via Flaminia
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Campus Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/campus-agrippae/'
+      quote: >-
+        may have formed the park’s E and S boundaries
+      supports: [location]
+    - source: gellius
+      locator: '14.5.1'
+      url: 'https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Gellius/14*.html'
+      quote: >-
+        laxandi levandique animi gratia in Agrippae campo deambulabam
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A park on Agrippa’s own land across the Via Lata from the Campus Martius. Augustus
+    opened it to the public in 7 BCE, five years after Agrippa’s death. A writer of the
+    2nd century CE went there to walk and clear his head. Its bounds are partly known;
+    its paths and planting are guesses.
+  reasoning: >-
+    Dio gives the year. How much was planted before then is not said, so the ground is
+    drawn as fields until the park opens. Digital Augustan Rome bounds it by the Via
+    Flaminia on the west, perhaps the Aqua Virgo's piers on the south and east, the feet
+    of the Pincian and Quirinal, and has it reach at least to Aurelian's temple of the
+    Sun by the Piazza S. Silvestro, which stood "in campo Agrippae". The north edge is
+    drawn there. The same article thinks it "probably quite similar to the landscaped
+    groves" of the Mausoleum. The name is first found in 38 CE.
+
+- id: nemus-agrippae
+  kind: grove
+  within: roma
+  location: [12.473, 41.8974]
+  names:
+    - { text: Nemus Agrippae, lang: la, preferred: true }
+    - { text: Grove of Agrippa, lang: en, preferred: true }
+  from: c. 19 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: sculpture
+      known: >-
+        The Fallen Lion, a work of the Greek sculptor Lysippus, which Agrippa took from
+        Lampsacus on the Hellespont and set up here.
+      guessed: >-
+        Where in the grove it stood, its base, its size, how it lay, and that it was
+        bronze.
+      sources:
+        - source: strabo
+          locator: '13.1.19'
+          quote: >-
+            he dedicated it in the sacred precinct (alsos) between the Lake and the
+            Euripus
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Nemus: Agrippa'
+          url: 'https://www.digitalaugustanrome.org/records/nemus-agrippa/'
+          quote: >-
+            M. Agrippa adorned the park with ‘The Fallen Lion’ of Lysippus
+          supports: [known]
+  sources:
+    - source: strabo
+      locator: '13.1.19'
+      quote: >-
+        he dedicated it in the sacred precinct (alsos) between the Lake and the Euripus
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Nemus: Agrippa'
+      url: 'https://www.digitalaugustanrome.org/records/nemus-agrippa/'
+      quote: >-
+        probably spread along the W bank of the pool, filling the triangular space
+        between the two waterworks; its borders to the N and W remain unknown
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Stagnum Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
+      quote: >-
+        Most believe the Stagnum received its water from the *Aqua Virgo
+      supports: [from]
+    - source: tacitus-ann
+      locator: '15.37'
+      quote: >-
+        all the neighbouring grove and the houses around echoed with song and glittered
+        with light
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The grove between Agrippa’s lake and his canal, where he set up a famous Greek
+    statue of a lion. When it was planted isn’t recorded: it is drawn from 19 BCE, with
+    the lake full. Its north and west edges are guesses.
+  reasoning: >-
+    Strabo, writing under Augustus and Tiberius, puts the lion in the grove "between the
+    Lake and the Euripus", and Agrippa was dead by 12 BCE, so the grove is his or older.
+    Its year is the lake's, itself inferred from the aqueduct. Digital Augustan Rome
+    fills the triangle west of the pool and north of the canal with it, and suggests as
+    its farthest edge on the north the older foundations under the Stadium of Domitian.
+    Under Nero it could be seen from boats on the lake (Tacitus). Richardson makes
+    Strabo's grove and Tacitus' two; Digital Augustan Rome finds no good reason to. No
+    text calls it by Agrippa's name: "Nemus Agrippae" is a description. Its trees are
+    drawn young, as if planted for the lake, though Strabo's word can mean an older
+    sacred wood.
 
 - id: villa-publica
   kind: villa
@@ -19081,6 +19498,142 @@
     Republic under it may belong to an older enclosure, which is not drawn, since its
     form is not known.
 
+- id: porticus-vipsania
+  kind: portico
+  within: roma
+  location: [12.4813, 41.90025]
+  names:
+    - { text: Porticus Vipsania, lang: la, preferred: true }
+    - { text: Portico of Vipsania, lang: en, preferred: true }
+  from: c. 10 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 10 BCE, to: c. 5 BCE }
+    - { value: standing, from: c. 4 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: columns
+      guessed: >-
+        Martial speaks of its columns, but not how many there were, how high or of what
+        stone. Two rows are drawn on each side, 7 m high.
+      sources:
+        - source: martial
+          locator: '4.18'
+          url: 'https://www.tertullian.org/fathers/martial_epigrams_book04.htm'
+          quote: >-
+            Just where the gate near the portico of Agrippa is always dripping with
+            water
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Doric, after pilasters found in the area that may not be this building’s.
+      sources:
+        - source: platner-ashby
+          locator: 'Porticus Vipsania, p. 430'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Vipsania.html'
+          quote: >-
+            parts of semi-circular arches with travertine pillars and pilasters with
+            Doric capitals have been found
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        Its size, 112 m by 58, and its plain outer walls. The wall the map of the world
+        was shown on, and that it was painted there: it may have been cut in marble. The
+        map’s size and the outline of its lands, like a soldier’s cloak, follow Strabo’s
+        account of the world; its shapes are a sketch, not a copy.
+      sources:
+        - source: pliny-nh
+          locator: '3.17'
+          quote: >-
+            For it was that emperor who completed the … Portico which had been begun by
+            his sister, and in which the survey was to be kept
+          supports: [guessed]
+        - source: strabo
+          locator: '2.5.6'
+          quote: >-
+            the inhabited earth, which is an island in this, and shaped like a chlamys or
+            soldier's cloak
+          supports: [guessed]
+    - part: court
+      guessed: >-
+        Laurels grew in or beside it. That they stood in beds in a court inside is a
+        guess.
+      sources:
+        - source: martial
+          locator: '1.108'
+          url: 'https://www.tertullian.org/fathers/martial_epigrams_book01.htm'
+          quote: >-
+            my garret looks upon the laurels of Agrippa
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Lean-to roofs of tiles, as on other porticoes.
+    - part: gates
+      guessed: >-
+        One wide way in, from the Via Lata.
+  sources:
+    - source: cassius-dio
+      locator: '55.8.4'
+      quote: >-
+        The portico in the Campus, however, which was being built by Polla, Agrippa 's
+        sister, who also adorned the race-courses, was not yet finished.
+      supports: [condition, location]
+    - source: pliny-nh
+      locator: '3.17'
+      quote: >-
+        when seconded by the late emperor the divine Augustus? For it was that emperor
+        who completed the … Portico which had been begun by his sister
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Porticus Vipsania, p. 430'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Vipsania.html'
+      quote: >-
+        It extended along the east side of the via Lata, occupying the western part of
+        the Campus Agrippae
+      supports: [location]
+    - source: borsari-1887-portici
+      locator: 'p. 146'
+      url: 'https://archive.org/download/bullettinodella29unkngoog/bullettinodella29unkngoog_djvu.txt'
+      quote: >-
+        del portico Vipsanio correva quasi parallelamente alle
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Porticus Vipsania'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-vipsania/'
+      quote: >-
+        Many sets of remains have been identified with Polla’s portico, but none has
+        gained universal acceptance.
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Porticus Vipsania'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-vipsania/'
+      quote: >-
+        The fact that an Illyrian army was stationed
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The portico Agrippa’s sister Polla began in his park beside the Via Lata, where his
+    map of the world was put on show after his death. It was still unfinished in 7 BCE,
+    and Augustus completed it. Its remains have not been identified for certain, so its
+    exact place, size and plan here are guesses.
+  reasoning: >-
+    Dio has Polla still building it when the park was opened in 7 BCE, and Pliny has
+    Augustus finish it, from his friend's design and notes. Neither gives a first or
+    last year: the works are drawn from 10 to 5, on the thought that she began after
+    Agrippa's death in 12. Dio puts it in the Campus Agrippae and Martial beside the
+    dripping gate, taken as the Aqua Virgo's arch over the Via Lata. Digital Augustan
+    Rome gives the park the aqueduct's piers as its south and east bounds, which puts
+    the portico north of them; Borsari (1887) has one side run nearly parallel to the
+    arches, and Platner & Ashby have it along the east side of the road. It is drawn
+    there, just north of the arch, square to the road. Against this, Digital Augustan
+    Rome's "strongest candidate" is a stretch of remains under the Galleria Sciarra,
+    just south of the aqueduct (Coarelli), and Platner & Ashby put its south end farther
+    north, at the Via del Tritone; much of what was found there is of the Flavian age or
+    later. Tacitus and Plutarch have soldiers camped in it in 69 CE, so it was large.
+    "Porticus Vipsania" is the name in Tacitus and Martial; Dio calls it only the
+    portico in the Campus.
+
 - id: circus-flaminius
   kind: circus
   within: roma
@@ -19491,6 +20044,404 @@
     43 to 40. Its marble was Agrippa's (Dio 53.23.2), so none is drawn on the
     first site; the two years drawn for it before the dedication are a guess. In 7 BCE the
     funeral games for Agrippa were held in it (Dio 55.8.5).
+
+- id: ara-pacis
+  kind: altar
+  within: roma
+  location: [12.478934, 41.902697]
+  names:
+    - { text: Ara Pacis Augustae, lang: la, preferred: true }
+    - { text: Ara Pacis, lang: en, preferred: true }
+    - { text: Altar of Augustan Peace, lang: en }
+  from: 13 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: 13 BCE, to: 10 BCE }
+    - { value: standing, from: 9 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        It stood on a marble base at the edge of a terrace. Nine steps climbed to its west
+        door, and its east door was level with the Via Flaminia, with a paved way between
+        them.
+      guessed: >-
+        How high the terrace was, taken as nine ordinary steps. Its outline, the low wall
+        along its edge, and how it sloped to the plain at its sides.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pax Augusta, Ara'
+          url: 'https://www.digitalaugustanrome.org/records/pax-augusta-ara/'
+          quote: >-
+            It was originally situated at the edge of a terrace, so that a
+            staircase of 9 steps was necessary
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pax Augusta, Ara'
+          url: 'https://www.digitalaugustanrome.org/records/pax-augusta-ara/'
+          quote: >-
+            the E entrance was even with the level of the Via Flaminia
+          supports: [known]
+        - source: frischer-2017
+          locator: '1:24'
+          url: 'https://scholarworks.iu.edu/journals/index.php/sdh/article/download/23331/29275?inline=1'
+          quote: >-
+            From the east entrance of the Ara Pacis to the Via Flaminia, we do
+            have evidence that the axial line was paved
+          supports: [known]
+        - source: museo-ara-pacis
+          locator: 'External'
+          url: 'https://www.arapacis.it/en/node/116794'
+          quote: >-
+            The enclosure is placed on a large marble base, almost entirely
+            restored
+          supports: [guessed]
+    - part: walls
+      known: >-
+        A screen of Luna marble round the altar, 11.6 m by 10.5 m and about 6 m high, with
+        a door in the middle of its east and west sides, and pilasters at the doors and
+        corners.
+      guessed: >-
+        Its cornice: the one there today is a modern restoration.
+      sources:
+        - source: platner-ashby
+          locator: 'Ara Pacis, pp. 30–32'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Ara_Pacis.html'
+          quote: >-
+            an enclosing wall of white marble, about 6 metres high, which formed
+            a rectangle measuring 11.625 metres east and west, and 10.55 north
+            and south
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Ara Pacis, pp. 30–32'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Ara_Pacis.html'
+          quote: >-
+            In the middle of the east and west sides were entrances flanked with
+            pilasters, and other pilasters stood at each angle of the enclosure
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pax Augusta, Ara'
+          url: 'https://www.digitalaugustanrome.org/records/pax-augusta-ara/'
+          quote: >-
+            It was constructed entirely of Luna marble
+          supports: [known]
+        - source: ozdengiz-mausoleum
+          locator: 'p. 112'
+          url: 'https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf'
+          quote: >-
+            The plain cornice that can be seen today is a modern restoration
+          supports: [guessed]
+    - part: roof
+      known: >-
+        None: the altar stood under the open sky.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pax Augusta, Ara'
+          url: 'https://www.digitalaugustanrome.org/records/pax-augusta-ara/'
+          quote: >-
+            inside which the U-shaped altar stood beneath the open sky on a
+            stepped platform
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Outside, scrolls of acanthus below, and above them two long processions on the
+        north and south and a scene from legend on each side of the doors. A band of
+        meander divided the two. Inside, garlands hung from ox-skulls over fluted panels
+        like a fence of boards.
+      guessed: >-
+        The reliefs are drawn as shallow shapes in their places: they show where the
+        figures and scrolls went, not each one. They were painted, and the colours are not
+        drawn.
+      sources:
+        - source: ozdengiz-mausoleum
+          locator: 'p. 112'
+          url: 'https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf'
+          quote: >-
+            On north and south, two long processions as if moving towards west
+            are depicted
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Ara Pacis, pp. 30–32'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Ara_Pacis.html'
+          quote: >-
+            The inside of the enclosing wall was decorated with a frieze of
+            garlands and ox-skulls above a maeander pattern, beneath which was a
+            panelling of fluted marble
+          supports: [known]
+        - source: museo-ara-pacis
+          locator: 'External'
+          url: 'https://www.arapacis.it/en/node/116794'
+          quote: >-
+            is divided into two decorative registers: the lower vegetable, the
+            upper figure, with representation of mythical scenes on either side
+            of the two entrances
+          supports: [known]
+        - source: ozdengiz-mausoleum
+          locator: 'p. 112'
+          url: 'https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf'
+          quote: >-
+            the monument was once rich in color
+          supports: [guessed]
+    - part: court
+      known: >-
+        The altar filled almost all the space inside. It stood on four steps, with four
+        more on its front, and its table lay between two side walls ending in scrolls and
+        winged lions.
+      guessed: >-
+        The size of each step, and how high the table stood.
+      sources:
+        - source: museo-ara-pacis
+          locator: 'Altar'
+          url: 'https://www.arapacis.it/en/node/116796'
+          quote: >-
+            The altar consists of a podium of four steps on which rests a base,
+            which has four more steps on the front only
+          supports: [known]
+        - source: museo-ara-pacis
+          locator: 'Altar'
+          url: 'https://www.arapacis.it/en/node/116796'
+          quote: >-
+            The two lateral banks present … with vegetable volutes and winged lions
+          supports: [known]
+  sources:
+    - source: res-gestae
+      locator: '12.2'
+      quote: >-
+        On my return from Spain and Gaul in the consulship of Tiberius Nero and
+        Publius Quintilius … the senate resolved that an altar of the Augustan
+        Peace should be consecrated next to the Campus Martius
+      supports: [from, location]
+    - source: platner-ashby
+      locator: 'Ara Pacis, pp. 30–32'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Ara_Pacis.html'
+      quote: >-
+        The decree of the senate was dated 4th July, 13 B.C.
+      supports: [from]
+    - source: platner-ashby
+      locator: 'Ara Pacis, pp. 30–32'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Ara_Pacis.html'
+      quote: >-
+        dedicated 30th January, 9 B.C.
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Pax Augusta, Ara'
+      url: 'https://www.digitalaugustanrome.org/records/pax-augusta-ara/'
+      quote: >-
+        voted by the senate in 13 B.C. to celebrate Augustus’ return from Gaul
+        and Spain and dedicated on 30 January 9 B.C.
+      supports: [from, condition]
+    - source: platner-ashby
+      locator: 'Ara Pacis, pp. 30–32'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Ara_Pacis.html'
+      quote: >-
+        The altar is represented on coins of Nero
+      supports: [to]
+    - source: platner-ashby
+      locator: 'Ara Pacis, pp. 30–32'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Ara_Pacis.html'
+      quote: >-
+        This altar stood on the west side of the via Flaminia and some distance
+        north of the buildings of Agrippa
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Pax Augusta, Ara'
+      url: 'https://www.digitalaugustanrome.org/records/pax-augusta-ara/'
+      quote: >-
+        near the intersection of Via in Lucina and Via dell’Impresa
+      supports: [location]
+  confidence: certain
+  review: draft
+  note: >-
+    The Altar of Augustan Peace, which the Senate voted in 13 BCE for Augustus’ safe return
+    from Spain and Gaul and dedicated on 30 January 9 BCE. What survives was dug from under
+    a palace on the Corso and put together again beside the Mausoleum, turned a quarter
+    round; here it stands where it was found. How far the work had got in each year is a
+    guess.
+  reasoning: >-
+    Decreed on 4 July 13 BCE and dedicated on 30 January 9 BCE (the calendars, in Platner &
+    Ashby), so its works are drawn from 13 to 10. Coins of Nero show it, so it stood
+    through 14 CE. The point is Digital Augustan Rome's. Its axis is square to the Via
+    Flaminia, which ran 18° 37' west of north (Frischer 2017, 1:35). Platner & Ashby's
+    11.625 by 10.55 m and about 6 m are from the digging of 1903; Özdengiz (2020, p. 111)
+    has 11.60 by 10.50 and 6.30 m for the monument as rebuilt, over its base. The terrace
+    is not measured in any text read: Digital Augustan Rome gives nine steps, and
+    Frischer's model puts the plain on the west 1.28 m under the road on the east.
+    Platner & Ashby and later scholars name some of the reliefs differently; the map names
+    none of them.
+
+- id: obeliscus-campi-martii
+  kind: obelisk
+  within: roma
+  location: [12.477888, 41.902484]
+  names:
+    - { text: Obeliscus Augusti, lang: la, preferred: true }
+    - { text: Obelisk of Augustus, lang: en, preferred: true }
+    - { text: Horologium Augusti, lang: la }
+    - { text: Solarium Augusti, lang: la }
+  from: c. 12 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 12 BCE, to: 11 BCE }
+    - { value: standing, from: 10 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A granite base with Augustus’ dedication to the Sun, set square to the Ara Pacis
+        and not to the points of the compass. Its foundations were said to go as deep as
+        the obelisk was high.
+      guessed: >-
+        The base’s size and its steps, made up to a height of about 30 m for the whole.
+      sources:
+        - source: frischer-2017
+          locator: '1:53'
+          url: 'https://scholarworks.iu.edu/journals/index.php/sdh/article/download/23331/29275?inline=1'
+          quote: >-
+            In order to achieve this height (ca. 29.60 m),88 a granite base and
+            a once gilded bronze finial, or top ornament, were added to the
+            obelisk’s shaft, which originally stood only 21.79 m high
+          supports: [known]
+        - source: frischer-2017
+          locator: '1:77'
+          url: 'https://scholarworks.iu.edu/journals/index.php/sdh/article/download/23331/29275?inline=1'
+          quote: >-
+            the obelisk is aligned not to the meridian and cardinal points
+          supports: [known]
+        - source: pliny-nh
+          locator: '36.73'
+          quote: >-
+            the foundations are said to have been sunk to a depth equal to the
+            height of the load they have to carry
+          supports: [known]
+    - part: sculpture
+      known: >-
+        An Egyptian obelisk of red granite, 21.79 m high, covered with hieroglyphs. On its
+        point was a gilt ball.
+      guessed: >-
+        How thick it was. The hieroglyphs are drawn as rows of marks, not read.
+      sources:
+        - source: platner-ashby
+          locator: 'Obeliscus Augusti, pp. 366–367'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Obeliscus_Augusti.html'
+          quote: >-
+            It is of red granite, 21.79 metres high
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Obeliscus Augusti, pp. 366–367'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Obeliscus_Augusti.html'
+          quote: >-
+            and covered with hieroglyphics
+          supports: [known]
+        - source: pliny-nh
+          locator: '36.72'
+          quote: >-
+            He placed on the pinnacle a gilt ball
+          supports: [known]
+    - part: court
+      known: >-
+        A stone pavement ran from it as far as its shadow reached at noon on the shortest
+        day, with bronze strips let in to measure the shadow.
+      guessed: >-
+        The pavement’s width and its marks: they follow the piece dug up, which belongs to
+        a relaying about a century later. Whether the paving spread wider, as a great
+        sundial with lines for the hours, is disputed, and only the noon line is drawn.
+      sources:
+        - source: pliny-nh
+          locator: '36.72'
+          quote: >-
+            A pavement was laid down for a distance appropriate to the height of
+            the obelisk so that the shadow cast at noon on the shortest day of
+            the year might exactly coincide with it. Bronze rods let into the
+            pavement were meant to measure the shadow day by day
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: '“Horologium Augusti”'
+          url: 'https://www.digitalaugustanrome.org/records/horologium-augusti/'
+          quote: >-
+            Remains of this N–S meridian line were discovered in 1979-81,
+            reinstalled in a travertine pavement of Domitianic date
+          supports: [guessed]
+        - source: ozdengiz-mausoleum
+          locator: 'p. 119'
+          url: 'https://open.metu.edu.tr/bitstream/handle/11511/45203/index.pdf'
+          quote: >-
+            a portion of a travertine pavement strip, ca. 7.5 meters long and
+            ca. 5.4 meters wide
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: '“Horologium Augusti”'
+          url: 'https://www.digitalaugustanrome.org/records/horologium-augusti/'
+          quote: >-
+            as yet there is no hard evidence to suggest the presence of other
+            bronze lines to mark hours of the day other than noon
+          supports: [guessed]
+  sources:
+    - source: platner-ashby
+      locator: 'Obeliscus Augusti, pp. 366–367'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Obeliscus_Augusti.html'
+      quote: >-
+        brought to Rome by Augustus in 10 B.C. and set up in campus Martius
+        between the ara Pacis Augustae and the columna Antonini Pii
+      supports: [condition, location]
+    - source: digital-augustan-rome
+      locator: '“Horologium Augusti”'
+      url: 'https://www.digitalaugustanrome.org/records/horologium-augusti/'
+      quote: >-
+        designed by the mathematician Novius Facundus and constructed by
+        Augustus in 10 B.C.
+      supports: [condition]
+    - source: strabo
+      locator: '17.1.27'
+      quote: >-
+        he injured the obelisks, two of which, that were not entirely spoilt,
+        were transported to Rome
+      supports: []
+    - source: frischer-2017
+      locator: '1:54'
+      url: 'https://scholarworks.iu.edu/journals/index.php/sdh/article/download/23331/29275?inline=1'
+      quote: >-
+        with Egypt restored to the power of the Roman people, Augustus dedicated
+        [this] to Sol
+      supports: []
+    - source: platner-ashby
+      locator: 'Obeliscus Augusti, pp. 366–367'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Obeliscus_Augusti.html'
+      quote: >-
+        It was standing in the eighth century
+      supports: [to]
+    - source: frischer-2017
+      locator: '1:34'
+      url: 'https://scholarworks.iu.edu/journals/index.php/sdh/article/download/23331/29275?inline=1'
+      quote: >-
+        The Ara Pacis is located ca. 90 m from the obelisk
+      supports: [location]
+    - source: ammianus
+      locator: '17.4.15'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ammian/17*.html'
+      quote: >-
+        to tall beams which were brought and raised on end (so that you would
+        see a very grove of derricks) were fastened long and heavy ropes
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    One of two obelisks Augustus brought from Heliopolis in Egypt, set up in 10 BCE and
+    dedicated to the Sun. The mathematician Novius Facundus made it the pointer of a noon
+    line: its shadow at midday, longest in midwinter, was read off along a marked pavement.
+    It now stands in Piazza di Montecitorio. The two years of works before it are a guess,
+    after how a later obelisk was raised in the Circus Maximus.
+  reasoning: >-
+    Platner & Ashby and Digital Augustan Rome date it to 10 BCE; the dedication (CIL VI 702)
+    names Augustus' fourteenth year of tribunician power, 10/9. No source tells of its
+    works. They are drawn in 12 and 11: a year for the foundations, which Pliny says went
+    as deep as the load was high, and one for raising it, after Ammianus' account of the
+    obelisk raised in the Circus Maximus in 357 CE. The point is Digital Augustan Rome's;
+    the model stands it on the Ara Pacis' own axis 90 m west of it, as Frischer 2017 does
+    (1:25), which moves it 5 m. Its base was found turned 15° 10' off the compass (1:23).
+    With base and ball it is put at 29.6 to 30.7 m; 29.6 m is drawn. At that height the
+    noon shadow of midwinter is about 65 m long at this latitude, and the pavement is drawn
+    to that length. The Augustan pavement itself has not been found. "Horologium" and
+    "Solarium" are modern names for it.
 
 - id: pantheon
   kind: temple

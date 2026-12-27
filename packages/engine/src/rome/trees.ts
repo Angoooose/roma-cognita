@@ -34,8 +34,8 @@ export const TREE = {
 /**
  * A tree's numbers: x, y, its ground and its turn; its crown's half-width, half-height
  * and middle over the ground, and its trunk's half-width; its colour, and how far its
- * crown tapers; the years it stands, how flat its crown is beneath, and, in one
- * number, whether its leaves are needles (1) and how it is known (2 × its `LEVEL`).
+ * crown tapers; the years it stands, how flat its crown is beneath (its fraction) with how
+ * high over the ground its foot is, in tenths of a metre (`footOf`), and, in one number, whether its leaves are needles (1) and how it is known (2 × its `LEVEL`).
  */
 export const TREE_FLOATS = 16
 /** The sides of the tiles trees are drawn in, metres: close in, and from afar. */
@@ -73,6 +73,7 @@ export function treeForm([
   from,
   to,
   level = LEVEL.generated,
+  up = 0,
 ]: number[]): number[] {
   const rand = mulberry32(Math.round(x * 10) * 73856093 + Math.round(y * 10) * 19349663)
   let k = kind
@@ -128,10 +129,13 @@ export function treeForm([
     taper,
     from,
     to,
-    flat,
+    flat + Math.round(up * 10),
     needle + 2 * level,
   ]
 }
+
+/** How high over the ground a tree's foot is, metres, of a terrace or a mound, from its numbers. */
+export const footOf = (flat: number) => Math.floor(flat) / 10
 
 /** Sorts trees into tiles, and those into the larger tiles they are drawn by from afar. */
 export function tileTrees(rows: number[][]): Trees {

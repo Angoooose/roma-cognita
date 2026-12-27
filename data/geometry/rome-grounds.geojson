@@ -205,6 +205,54 @@
      ]
     ]
    }
+  },
+  {
+   "type": "Feature",
+   "id": "campus-agrippae",
+   "properties": {
+    "drawn": "east of the Via Flaminia, inside the piers of the Aqua Virgo, which \"may have formed the park’s E and S boundaries\", and north to the Piazza S. Silvestro, by Aurelian's temple of the Sun (Digital Augustan Rome, Campus Agrippae); the north edge is a guess"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [12.48123, 41.89958],
+      [12.481897, 41.899852],
+      [12.482217, 41.900052],
+      [12.482817, 41.900552],
+      [12.48309, 41.90085],
+      [12.48309, 41.90143],
+      [12.48363, 41.90215],
+      [12.48368, 41.9025],
+      [12.4829, 41.903],
+      [12.4814, 41.90315],
+      [12.4797, 41.9031],
+      [12.48018, 41.90186],
+      [12.48123, 41.89958]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "nemus-agrippae",
+   "properties": {
+    "drawn": "\"along the W bank of the pool, filling the triangular space between the two waterworks\" (Digital Augustan Rome, Nemus: Agrippa); the north edge short of the older foundations under the Stadium of Domitian, and the west, are guesses"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [12.47402, 41.89652],
+      [12.47395, 41.8981],
+      [12.473, 41.8983],
+      [12.4719, 41.8978],
+      [12.4715, 41.89705],
+      [12.47265, 41.89668],
+      [12.47402, 41.89652]
+     ]
+    ]
+   }
   }
  ]
 }

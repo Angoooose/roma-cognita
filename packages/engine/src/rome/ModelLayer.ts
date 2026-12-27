@@ -74,7 +74,7 @@ import {
 } from './street.ts'
 import { CAPITAL_STRIDE, type Capitals, type Carved, carving } from './capitals.ts'
 import { COURSE } from './works.ts'
-import { leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
+import { footOf, leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
 import { cutOffIn, type MeshTile, passingIn, runIn, WHOLE_M } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown, turf } from './fields.ts'
@@ -804,9 +804,10 @@ export class ModelLayer {
       const box = new THREE.Box3()
       for (let i = 0; i < run.length; i += TREE_FLOATS) {
         const [x, y, z, , R, H, Z] = run.subarray(i, i + 7)
+        const up = footOf(run[i + 14])
         box.expandByPoint(new THREE.Vector3(x - R * 1.5, y - R * 1.5, (z - 1) * vex))
         box.expandByPoint(
-          new THREE.Vector3(x + R * 1.5, y + R * 1.5, z * vex + Z + H * 1.4),
+          new THREE.Vector3(x + R * 1.5, y + R * 1.5, z * vex + up + Z + H * 1.4),
         )
       }
       const own = names.map((_, k) => {
@@ -2580,7 +2581,9 @@ function treeMaterial(
   // The crown narrows upwards as far as it tapers, and is flat beneath as far as it is.
   const up01 = clamp(p.z.add(1).mul(0.5), 0, 1)
   const narrow = float(1).sub(tint.w.mul(up01).mul(0.72))
-  const pz = select(p.z.lessThan(0), p.z.mul(float(1).sub(years.z)), p.z)
+  const pz = select(p.z.lessThan(0), p.z.mul(float(1).sub(fract(years.z))), p.z)
+  // How high over the ground it is planted (trees.ts `footOf`).
+  const up = floor(years.z).div(10)
   const sprig = sqrt(wide.mul(tall)).mul(0.25).max(0.36)
   const crown = vec3(p.xy.mul(wide).mul(narrow), middle.add(pz.mul(tall))).add(
     corner.mul(select(isLeaves, sprig, float(0))),
@@ -2594,7 +2597,10 @@ function treeMaterial(
   const sink = select(shows, float(0), float(40))
   mat.positionNode = vec3(
     at.xy.add(stood.xy),
-    at.z.sub(sink).mul(vex).add(stood.z.mul(modelUniforms.grow)),
+    at.z
+      .sub(sink)
+      .mul(vex)
+      .add(stood.z.add(select(shows, up, float(0))).mul(modelUniforms.grow)),
   )
   // The crown's own roundness lights its leaves, whichever way each faces.
   const n = attribute('normal', 'vec3')
@@ -2615,7 +2621,7 @@ function treeMaterial(
     float(LEVEL.guessed),
     own,
   ).toVarying()
-  const height = local.z.toVarying()
+  const height = local.z.add(up).toVarying()
   // Deep in the crown, and under it, little of the sky is seen.
   const out = clamp(length(positionGeometry).sub(0.6).div(0.42), 0, 1)
   const deep = select(isWood, float(0.75), mix(float(0.5), float(1), out))

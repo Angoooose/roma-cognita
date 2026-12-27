@@ -167,6 +167,13 @@ const STONE_OF: Record<
   string,
   { from: number; stone: 'stucco' | 'marble' | 'travertine'; why: string }[]
 > = {
+  'ara-pacis': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: '"constructed entirely of Luna marble" (DAR, Pax Augusta, Ara)',
+    },
+  ],
   pantheon: [
     {
       from: -100000,
@@ -200,6 +207,20 @@ const STONE_OF: Record<
       from: -100000,
       stone: 'travertine',
       why: 'as the Fabricius: "the general appearance and form of the two bridges were doubtless about the same" (Pons Cestius, p. 400)',
+    },
+  ],
+  'pons-agrippae': [
+    {
+      from: -100000,
+      stone: 'travertine',
+      why: 'its pier and abutment "composto di grandi blocchi di travertino" (Borsari 1887, p. 326)',
+    },
+  ],
+  'porticus-vipsania': [
+    {
+      from: -100000,
+      stone: 'stucco',
+      why: 'a guess: no stone of it is known',
     },
   ],
   'aedes-saturni': [

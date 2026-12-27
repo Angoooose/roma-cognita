@@ -992,11 +992,14 @@ export class Builder {
     this.look = look
   }
 
-  /** A tree (trees.ts), standing for the years being built: its kind and its size. */
-  tree(kind: number, x: number, y: number, r: number, base: number) {
+  /**
+   * A tree (trees.ts), standing for the years being built: its kind, its size, the ground
+   * under it, and how far `up` from that it is planted, on a terrace or a mound.
+   */
+  tree(kind: number, x: number, y: number, r: number, base: number, up = 0) {
     // A part of a work not standing in any year has none (works.ts).
     if (this.dates[0] > this.dates[1]) return
-    this.trees.push([x, y, r, base, kind, this.dates[0], this.dates[1], this.level])
+    this.trees.push([x, y, r, base, kind, this.dates[0], this.dates[1], this.level, up])
   }
 
   /** What a tree's crown, half-width `R` and `z` up, overshadows (`tops`): a square of it. */

@@ -33,7 +33,7 @@ import { type MeshTile, tileIndex } from './tiles.ts'
 import { farmGround, type FarmGround } from './farms.ts'
 import { wharf, type WharfLine } from './harbour.ts'
 import { roadTomb, type RoadTomb } from './tombs.ts'
-import { tileTrees, TREE, treeForm, type Trees } from './trees.ts'
+import { footOf, tileTrees, TREE, treeForm, type Trees } from './trees.ts'
 import { COURSE, type Kept, Works } from './works.ts'
 import {
   curtain,
@@ -571,8 +571,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   b.dates = ALWAYS
   // And those the known buildings have in their grounds.
   const forms = b.trees.map((t) => treeForm(t))
-  for (const [x, y, , , R, , Z, , , , , , from, to] of forms)
-    b.overshadow(x, y, R, Z, from, to)
+  for (const [x, y, , , R, , Z, , , , , , from, to, flat] of forms)
+    b.overshadow(x, y, R, Z + footOf(flat), from, to)
   const trees = tileTrees(forms.map(([x, y, ...rest]) => [x - ox, y - oy, ...rest]))
 
   // The model's ground reaches round the aqueducts too.

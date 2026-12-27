@@ -41,6 +41,19 @@ const BRIDGES = {
     springs: [4.35, 2.3, 4.35],
     deck: deck(35, 11, 7),
   },
+  agrippae: {
+    ...at,
+    ownWorks: 'pons-agrippae',
+    size: [7, 100],
+    spans: [12.2, 23.5, 11.5, 9.3, 9.3],
+    piers: [6.5, 6.5, 6.5, 6.5],
+    rise: 0.4,
+    ring: 1.2,
+    dressed: true,
+    oneStone: true,
+    springs: [4, 2.3, 4, 4, 4],
+    deck: deck(63, 13.4, 7),
+  },
   sublicius: {
     ...at,
     ownWorks: 'pons-sublicius',
@@ -63,13 +76,13 @@ const FOOTBRIDGE = {
 }
 
 /** Every corner a bridge draws: in its frame's year of works, or whole. */
-function drawn(design: object, works: boolean) {
+function drawn(design: object, works: boolean, [from, to] = [-61, -61]) {
   const out: number[][] = []
   const b = new Builder(0, 0)
   b.face = new THREE.Color('white')
   b.shade = b.face
-  b.works = works ? new Works(-61, -61, -61, -61) : null
-  b.dates = [-61, -61, 1, 0]
+  b.works = works ? new Works(from, to, from, to) : null
+  b.dates = [from, to, 1, 0]
   b.spansGround = true
   const tri = b.tri.bind(b)
   b.tri = (...t: Parameters<Builder['tri']>) => {
@@ -97,6 +110,22 @@ describe('the bridges being built', () => {
       expect(pts.length / 3).toBeGreaterThan(1500)
       expect(pts.length / 3).toBeLessThan(30000)
     }
+  })
+
+  it("Agrippa's goes up over three years, and stands on four piers", () => {
+    const [a, b, c] = [0, 1, 2].map((i) =>
+      drawn(BRIDGES.agrippae, true, [-61 - i, -59 - i]),
+    )
+    const high = (pts: number[][]) => Math.max(...pts.map((p) => p[2]))
+    for (const pts of [a, b, c])
+      expect(pts.every((p) => p.every(Number.isFinite))).toBe(true)
+    // Its great arch's frame is up only from the second year.
+    const overWater = (pts: number[][]) =>
+      pts.filter((p) => Math.abs(p[1]) < 20 && Math.abs(p[0]) < 3 && p[2] > 8).length
+    expect(overWater(b)).toBeGreaterThan(0)
+    expect(overWater(a)).toBeLessThan(overWater(b))
+    expect(high(c)).toBeGreaterThan(12)
+    expect(drawn(BRIDGES.agrippae, false).length / 3).toBeLessThan(9000)
   })
 
   it('a footbridge runs on over its banks on its own piles', () => {

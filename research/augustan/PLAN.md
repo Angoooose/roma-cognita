@@ -87,7 +87,7 @@ until the world map goes on too.
 | Obelisk and meridian | new | A, C | a strip of paving, not a whole plaza |
 | Mausoleum | finish | A below, B above | standing from about 22 *g* |
 | Campus Agrippae, Porticus Vipsania | new | B, C | park first; portico plain |
-| Pons Agrippae | new | B line, C form | |
+| Pons Agrippae | new | B line, C form | four piers; stone arches guessed |
 
 ### 2. The southern Campus and the river
 
@@ -145,8 +145,11 @@ These concern the present window, or its last years.
 |---|---|
 | Actian arch: north, south or never built | Draw the Parthian arch only |
 | Mausoleum obelisks: Augustan or later | Leave out: Ammianus gives them to later generations |
+| Mausoleum's height: about 45 m or about 30 m, both from the Sovrintendenza | Von Hesberg's elevation: the statue's base ends at 45 m |
 | Pons Aemilius: rebuilt by Augustus? | Leave the bridge as it is; its own supporters have dropped the claim |
 | Augustus' house: the excavators or Wiseman | Keep the House of Livia as the block, and the temple of Apollo facing south-west |
+| Pons Agrippae: the four piers or the Ponte Sisto | The piers, as Digital Augustan Rome, "with some reservations" |
+| Porticus Vipsania: north or south of the Virgo | North, in the park, on Dio and Martial; the south site is in its record |
 | Naumachia: Taylor's site or Coarelli's | Taylor's, marked disputed; confirm on the plan that it clears the Trastevere quarter |
 | Basilica Julia fire: 12 or 9 BCE | 12 *g*, the range in the note |
 
@@ -154,6 +157,7 @@ These concern the present window, or its last years.
 
 - **Site unknown:** amphitheatre of Statilius Taurus, Mars Ultor on the Capitol, Porticus ad Nationes,
   Augustus' ustrinum, Iuventas, Jupiter Libertas, Bona Dea, Vesta on the Palatine, Lupercal.
+- **Bounds unknown:** Agrippa's gardens, south of the grove (Dio 54.29.4).
 - **Form unknown:** arch at the Pons Aemilius, arch of Lentulus and Crispinus, arch of Drusus, Isis in the Campus.
 - **Date not secure:** Macellum Liviae, tomb of Platorinus (perhaps 20 CE).
 - **Later, though often shown as Augustan:** the standing Pantheon and basilica of Neptune, the Porticus
@@ -164,7 +168,6 @@ These concern the present window, or its last years.
 
 - Dimensions: Tiburtina arch, Eurysaces' height, Virgo arches, Farnesina villa, Diribitorium.
 - The flanks and column height of Mars Ultor: the sources read disagree.
-- The Mausoleum's height: about 45 m or about 30 m, both from the Sovrintendenza.
 - Excavated houses in Digital Augustan Rome that no area file covers, chiefly on the
   Palatine, Velia, Caelian and Viminal, and the sanctuary of Isis on the Oppian. Many may
   belong to the present window as well.

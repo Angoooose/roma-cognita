@@ -128,6 +128,12 @@ interface Placing {
    * `trodden`): a port's or a warehouse's, outside the walled city.
    */
   worn?: [number, number, number, number]
+  /**
+   * Ground round it that its own model lays, across from and to and along from and to:
+   * paving, a terrace. No tufts stand there (the engine's grass.ts) in any year, since they
+   * would stand through it.
+   */
+  covers?: [number, number, number, number]
   /** How much of it stands while it is being built, as a share of its height. */
   progress?: number
   /**
@@ -283,6 +289,10 @@ export interface OtherDesign {
     | 'pantheon'
     | 'thermae'
     | 'diribitorium'
+    | 'ara-pacis'
+    | 'obelisk'
+    | 'vipsania'
+    | 'fallen-lion'
     | 'plain'
   [k: string]: unknown
 }
@@ -333,6 +343,8 @@ export function designFootprints(places: Map<string, Place>): {
   id: string
   ring: [number, number][]
   worn?: [number, number][]
+  /** The ground its model lays round it (`Placing.covers`). */
+  covers?: [number, number][]
   /** The sculpted ground round it (crag.ts). */
   crag?: [number, number][][]
 }[] {
@@ -368,6 +380,7 @@ export function designFootprints(places: Map<string, Place>): {
         id,
         ring,
         ...(d.worn && { worn: box(...d.worn) }),
+        ...(d.covers && { covers: box(...d.covers) }),
         ...(d.crag && {
           crag: cragRings({ centre: [ox, oy], bearing: b, crag: d.crag }).map((q) => [
             ...q,

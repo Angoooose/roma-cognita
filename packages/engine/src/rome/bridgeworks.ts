@@ -1,7 +1,7 @@
 /**
- * Rome's bridges being built: the Fabrician in 62 BCE, the Cestian in 46, and the old bridge
- * of piles going up again after the storms of 60 and 32. No ancient writer describes the
- * building of any of them, so each is drawn at one moment of its year.
+ * Rome's bridges being built: the Fabrician in 62 BCE, the Cestian in 46, Agrippa's from 22,
+ * and the old bridge of piles going up again after the storms of 60 and 32. No ancient writer
+ * describes the building of any of them, so each is drawn at one moment of each year.
  *
  * What is known of how they were built:
  * - A pier was founded inside a dam: "a cofferdam with double sides, composed of charred
@@ -594,6 +594,102 @@ function setting(d: Bridge) {
   return { T, arches, piers }
 }
 
+/** A bridge's ends on its banks, with its ramps, carried up to near their full height. */
+function banks(
+  S: Frame,
+  w: number,
+  wl: number,
+  T: number,
+  deck: (u: number) => number,
+  ends: Pt,
+) {
+  for (const [a, b] of [
+    [ends[0], -T / 2],
+    [T / 2, ends[1]],
+  ]) {
+    const top = (u: number) => deck(u) - 0.35
+    const n = Math.max(1, Math.round(Math.abs(b - a) / 2))
+    for (let i = 0; i < n; i++) {
+      const [p, q] = [a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n]
+      for (const s of [-1, 1])
+        coursed(
+          S,
+          [
+            [p, (s * w) / 2],
+            [q, (s * w) / 2],
+          ],
+          wl - 4,
+          [top(p), top(q)],
+          M.course,
+          STONE.face,
+        )
+    }
+    for (const u of [a, b])
+      coursed(
+        S,
+        [
+          [u, -w / 2],
+          [u, w / 2],
+        ],
+        wl - 4,
+        top(u),
+        M.course,
+        STONE.face,
+      )
+    way(S, a, b, w, top)
+  }
+}
+
+/** A bridge's ends begun on both banks, a few courses up in a cutting for each. */
+function endsBegun(
+  S: Frame,
+  w: number,
+  wl: number,
+  T: number,
+  deck: (u: number) => number,
+  ends: Pt,
+  inner: THREE.Color,
+) {
+  for (const [a, b] of [
+    [ends[0], -T / 2],
+    [T / 2, ends[1]],
+  ]) {
+    const near = a < 0 ? b : a
+    const top = (u: number) => {
+      const x = Math.abs(u - near)
+      return Math.max(
+        wl + 1,
+        Math.min(deck(u) - 0.35, wl + 4.2 - Math.floor(x / 2.4) * -0.4),
+      )
+    }
+    filling(S, a, b, w, () => wl - 3, top)
+    coursed(
+      S,
+      [
+        [near, -w / 2],
+        [near, w / 2],
+      ],
+      wl - 3,
+      wl + 4,
+      M.course,
+      inner,
+    )
+  }
+}
+
+/** The height of the back of each arch's ring, along it. */
+const backs =
+  (d: Bridge, arches: Pt[], wl: number, ring: number) => (i: number) => (u: number) => {
+    const [a, b] = arches[i]
+    const t = Math.min(1, Math.max(0, (u - a) / (b - a)))
+    const x = Math.min(1, Math.max(-1, t * 2 - 1))
+    const [r, h] = [(b - a) / 2 + ring, (d.rise ?? 0.5) * (b - a) + risen(ring)]
+    return (
+      (d.springs?.[i] ?? wl + 0.3) +
+      h * Math.sqrt(Math.max(0, 1 - ((x * (b - a)) / 2 / r) ** 2))
+    )
+  }
+
 /**
  * The Fabrician bridge in 62 BCE: its pier up inside the dam it was founded in, one arch closed
  * and its walls going up over it, the other's stones climbing their frame from both ends.
@@ -612,43 +708,7 @@ export function fabricius(F: Frame, d: Span, w: number, l: number) {
     const [pa, pb] = piers[0]
     const plan = pierPlan(pa, pb, w)
     dam(S, plan, wl, 3)
-    // The banks' ends of it, and its ramps, carried up to near their full height.
-    const DONE = 1
-    for (const [a, b] of [
-      [ends[0], -T / 2],
-      [T / 2, ends[1]],
-    ]) {
-      const top = (u: number) => deck(u) - 0.35
-      const n = Math.max(1, Math.round(Math.abs(b - a) / 2))
-      for (let i = 0; i < n; i++) {
-        const [p, q] = [a + ((b - a) * i) / n, a + ((b - a) * (i + 1)) / n]
-        for (const s of [-1, 1])
-          coursed(
-            S,
-            [
-              [p, (s * w) / 2],
-              [q, (s * w) / 2],
-            ],
-            wl - 4,
-            [top(p), top(q)],
-            M.course,
-            STONE.face,
-          )
-      }
-      for (const u of [a, b])
-        coursed(
-          S,
-          [
-            [u, -w / 2],
-            [u, w / 2],
-          ],
-          wl - 4,
-          top(u),
-          M.course,
-          STONE.face,
-        )
-      way(S, a, b, w, top)
-    }
+    banks(S, w, wl, T, deck, ends)
     // The pier to the springing of its flood arch, its corbels, and the frames.
     const zp = wl + 3
     pierTo(S, plan, wl, zp, STONE.face, 5)
@@ -657,19 +717,10 @@ export function fabricius(F: Frame, d: Span, w: number, l: number) {
       corbels(S, b, -1, w, wl, STONE.grey)
       frame(S, curves[i], w, wl)
     }
-    voussoirs(S, curves[0], ring, w, DONE, 7)
+    voussoirs(S, curves[0], ring, w, 1, 7)
     voussoirs(S, curves[1], ring, w, 0.62, 19)
     // Over the arches: level courses, rising from the banks, and the pier between.
-    const over = (i: number) => (u: number) => {
-      const [a, b] = arches[i]
-      const t = Math.min(1, Math.max(0, (u - a) / (b - a)))
-      const x = Math.min(1, Math.max(-1, t * 2 - 1))
-      const [r, h] = [(b - a) / 2 + ring, rise * (b - a) + risen(ring)]
-      return (
-        (d.springs?.[i] ?? wl + 0.3) +
-        h * Math.sqrt(Math.max(0, 1 - ((x * (b - a)) / 2 / r) ** 2))
-      )
-    }
+    const over = backs(d, arches, wl, ring)
     const band = (u: number) => deck(u) - 1.2
     const [a0, b0] = arches[0]
     filling(S, a0, b0, w, over(0), (u) =>
@@ -737,6 +788,11 @@ const YARDS: Record<string, number[][]> = {
     [43, 13, Math.PI, 8, 1],
     [44, -14, 0, 12, 0],
   ],
+  agrippae: [
+    [-72, 15, 0.1, 4, 1],
+    [-74, -14, 0, 8, 0],
+    [72, 14, Math.PI, 6, 1],
+  ],
   cestius: [
     [-41, 14, 0.1, 5, 1],
     [45, 13, Math.PI, 9, 0],
@@ -763,32 +819,7 @@ export function cestius(F: Frame, d: Span, w: number, l: number) {
     const m = (two[0] + two[1]) / 2
     dam(S, second, wl, 23, ([u, v]) => v < w / 2 - 1 || (u < m && v < w / 2 + 3.4))
     plain(S, m + 2.4, w / 2 + 9.2, wl, Math.PI + 0.3, rammer)
-    // Its ends on the banks, a few courses up in a cutting for each.
-    for (const [a, b] of [
-      [ends[0], -T / 2],
-      [T / 2, ends[1]],
-    ]) {
-      const near = a < 0 ? b : a
-      const top = (u: number) => {
-        const x = Math.abs(u - near)
-        return Math.max(
-          wl + 1,
-          Math.min(deck(u) - 0.35, wl + 4.2 - Math.floor(x / 2.4) * -0.4),
-        )
-      }
-      filling(S, a, b, w, () => wl - 3, top)
-      coursed(
-        S,
-        [
-          [near, -w / 2],
-          [near, w / 2],
-        ],
-        wl - 3,
-        wl + 4,
-        M.course,
-        STONE.grey,
-      )
-    }
+    endsBegun(S, w, wl, T, deck, ends, STONE.grey)
     corbels(S, -T / 2, 1, w, wl, STONE.grey)
     corbels(S, T / 2, -1, w, wl, STONE.grey)
     // Water out of the drained dam, by a wheel and a screw.
@@ -812,6 +843,128 @@ export function cestius(F: Frame, d: Span, w: number, l: number) {
     plain(S, c + 9.6, -w / 2 - 5, wl, 0.15, (P) => stoneBoat(P, 5))
     for (const [x, s, turn, seed, big] of YARDS.cestius)
       plain(S, x, s, deck(x < 0 ? ends[0] : ends[1]), turn, (P) => yard(P, seed, !!big))
+  })
+}
+
+/** What stands of each of the bridge of Agrippa's piers and arches in each year of its works. */
+const AGRIPPAE = {
+  /** Its piers: 0 not begun, 1 its dam being staked, 2 rising in its dam, 3 up. */
+  piers: [
+    [2, 1, 0, 0],
+    [3, 3, 2, 1],
+    [3, 3, 3, 3],
+  ],
+  /** How far each arch's stones have climbed its timber frame, 1 its crown; null, no frame yet. */
+  arches: [
+    [null, null, null, null, null],
+    [1, 0.55, null, null, null],
+    [1, 1, 1, 0.7, 0],
+  ],
+}
+
+/**
+ * The bridge of Agrippa going up from the city's bank, from 22 to 20 BCE: its piers founded one
+ * after another in dams, and its arches turned after them. Its years are guesses, taken from
+ * the aqueduct it may have carried; that its piers were travertine blocks clamped together is
+ * from the one the divers saw (Borsari 1887, p. 326), and all the rest of its works is guessed
+ * after the older bridges'.
+ */
+export function agrippae(F: Frame, d: Span, w: number, l: number) {
+  yearly(F, 3, (G, year) => {
+    const S = G.sub(0, 0, Math.PI / 2)
+    const wl = d.water ?? 2
+    const { deck, ends } = deckOf(d, l, wl)
+    const { T, arches, piers } = setting(d)
+    const rise = d.rise ?? 0.5
+    const ring = d.ring ?? RING
+    const springs = arches.map((_, i) => d.springs?.[i] ?? wl + 0.3)
+    const mid = ([a, b]: Pt) => (a + b) / 2
+    if (year) banks(S, w, wl, T, deck, ends)
+    else endsBegun(S, w, wl, T, deck, ends, STONE.face)
+    // The piers: up to a little over the springing of the arches either side.
+    const head = piers.map((_, i) => Math.max(springs[i], springs[i + 1]) + 1.2)
+    for (const [i, p] of piers.entries()) {
+      const plan = pierPlan(p[0], p[1], w)
+      const state = AGRIPPAE.piers[year][i]
+      if (state === 1) {
+        dam(S, plan, wl, 23 + i, ([u, v]) => v < w / 2 - 1 || (u < mid(p) && v < w / 2 + 3))
+        plain(S, mid(p) + 2.4, w / 2 + 9.4, wl, Math.PI + 0.3, rammer)
+      }
+      if (state === 2) {
+        dam(S, plan, wl, 11 + i)
+        pierTo(S, plan, wl, wl + 1.6, STONE.face, 9 + i)
+        plain(S, mid(p) + 4.9, w / 2 + 1.7, wl, -0.7, wheel)
+        plain(S, p[0] - 0.9, -w / 2 - 1.5, wl, 0, (P) =>
+          screw(P, [0, 0, -0.2], [-3.3, -2.6, 2.2]),
+        )
+      }
+      if (state === 3) pierTo(S, plan, wl, head[i], STONE.face, 5 + i)
+    }
+    // The arches on their frames, and what is laid over them, highest at the city's end.
+    const over = backs(d, arches, wl, ring)
+    const band = (u: number) => deck(u) - 1.2
+    /** How high the walls over the arches have got, going down from the city's bank. */
+    const laid = (u: number) => {
+      const x = (u + T / 2) / T
+      return year === 1
+        ? band(u) + 0.4 - Math.max(0, x - 0.1) * 26
+        : band(u) + 0.4 - Math.max(0, x - 0.42) * 17
+    }
+    for (const [i, [a, b]] of arches.entries()) {
+      const share = AGRIPPAE.arches[year][i]
+      if (share === null) continue
+      const foot = springs[i] - 0.3
+      corbels(S, a, 1, w, foot, STONE.face)
+      corbels(S, b, -1, w, foot, STONE.face)
+      const curve = curveOf(a, b, springs[i], rise)
+      // The first arch's frame is struck by the last year.
+      if (year < 2 || i > 0) frame(S, curve, w, foot)
+      if (share) voussoirs(S, curve, ring, w, share, 7 + i * 6)
+      if (share === 1) filling(S, a, b, w, over(i), (u) => Math.min(band(u), laid(u)))
+    }
+    for (const [i, [a, b]] of piers.entries())
+      if (AGRIPPAE.piers[year][i] === 3 && AGRIPPAE.arches[year][i] === 1)
+        filling(
+          S,
+          a,
+          b,
+          w,
+          () => head[i] - 0.5,
+          (u) => Math.min(band(u), Math.max(head[i] + 0.4, laid(u))),
+        )
+    // A crane at the city's end, and one on the furthest pier that is up.
+    const crane = (u: number, z0: number, out: number, h: number, seed: number) =>
+      plain(S, u, 0, z0, 0, (P) =>
+        hoist(
+          P,
+          { foot: [0, 0], spread: [0, 1], head: [out, 0, h] },
+          STONE.face,
+          0,
+          3.2 + lag(seed) * 1.5,
+          0.42,
+        ),
+      )
+    if (year === 0) crane(-T / 2 - 4.5, wl + 4.2, 11, 11.5, 1)
+    if (year === 1) {
+      crane(mid(piers[0]), Math.max(head[0] + 0.4, laid(mid(piers[0]))), 8, 10, 2)
+      crane(mid(piers[1]), head[1], -8, 9.5, 3)
+    }
+    if (year === 2) {
+      crane(mid(piers[2]), Math.max(head[2] + 0.4, laid(mid(piers[2]))), 7, 9, 4)
+      crane(T / 2 + 5, deck(T / 2 + 5) - 0.35, -8, 10, 5)
+    }
+    // Lighters with stone, by the pier the masons are at.
+    const at = [0, 2, 3][year]
+    for (const [e, turn] of [
+      [1, 0.12],
+      [-1, Math.PI - 0.1],
+    ])
+      plain(S, mid(piers[at]) + e * 9.5, e * (w / 2 + 11), wl, turn, (P) =>
+        stoneBoat(P, at + e + 5),
+      )
+    for (const [u, s, turn, seed, big] of YARDS.agrippae)
+      if (year < 2 || seed !== 8)
+        plain(S, u, s, deck(u < 0 ? ends[0] : ends[1]), turn, (P) => yard(P, seed, !!big))
   })
 }
 

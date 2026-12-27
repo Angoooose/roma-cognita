@@ -36,6 +36,8 @@ export interface Walk {
   columns: number
   beams: number
   roof: number
+  /** A stretch still open between its rafters, from and to along it. */
+  open?: Pt
   seed: number
 }
 
@@ -117,7 +119,8 @@ export function raiseWalk(S: Site, g: Walk) {
   if (g.beams > 0) {
     const [p, q] = span(g.beams)
     for (let u = p + 0.5; u < q; u += 1.6) {
-      if (g.roof > 0 && along(u) < g.roof - 0.02) continue
+      const bare = g.open && u > g.open[0] && u < g.open[1]
+      if (g.roof > 0 && along(u) < g.roof - 0.02 && !bare) continue
       if (u < a + (inA ? depth : 0) || u > b - (inB ? depth : 0)) continue
       beam(S, [u, -0.6, z1 - 0.25], [u, depth + 0.2, z0 - 0.02], 0.2, SITE.timber)
     }
@@ -128,18 +131,27 @@ export function raiseWalk(S: Site, g: Walk) {
   if (g.roof <= 0) return
   const [p, q] = span(g.roof)
   const [r0, r1] = [p <= w0 + 0.01 ? p - 2 : p, q >= w1 - 0.01 ? q + 2 : q]
-  const skin = (u: number, v: number) => {
-    const e = put(u, v)
-    return [...e, e[0] - r0, v + 1.1, down]
-  }
   const look = S.b.look
   S.b.look = SKIN.roof * 10 + 0.36
-  S.skinQuad(
-    skin(r0, -1.1),
-    skin(r1, -1.1),
-    skin(r1, depth + 0.3),
-    skin(r0, depth + 0.3),
-    C.roofTemple,
-  )
+  const tiled: Pt[] = g.open
+    ? [
+        [r0, Math.min(r1, g.open[0])],
+        [Math.max(r0, g.open[1]), r1],
+      ]
+    : [[r0, r1]]
+  for (const [x, y] of tiled) {
+    if (y <= x) continue
+    const skin = (u: number, v: number) => {
+      const e = put(u, v)
+      return [...e, e[0] - r0, v + 1.1, down]
+    }
+    S.skinQuad(
+      skin(x, -1.1),
+      skin(y, -1.1),
+      skin(y, depth + 0.3),
+      skin(x, depth + 0.3),
+      C.roofTemple,
+    )
+  }
   S.b.look = look
 }

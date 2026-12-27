@@ -380,6 +380,7 @@ export const PlaceSchema = z
       'portico',
       'house',
       'altar',
+      'obelisk',
       'statue',
       'prison',
       'fountain',

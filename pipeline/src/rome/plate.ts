@@ -28,7 +28,7 @@
  * plate-2: the country outside the wall, its farmland and gardens (fields.ts).
  * The fields are loaded without premultiplication, so alpha is data like the rest.
  */
-import { layRibbons, toRibbons, wetness } from './campus.ts'
+import { COURSES as PATHS, layRibbons, toRibbons, wetness } from './campus.ts'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import polygonClipping, { type Polygon } from 'polygon-clipping'
@@ -592,7 +592,13 @@ export async function bakePlate(
   }
   const firstYear = (id: string) => places.get(id)?.from.year ?? -Infinity
   const ends = landings(
-    [...bridgeEnds, ...ways.ends.map((end) => ({ end, id: 'a dock' }))],
+    [
+      // A bridge the Campus' own paths lead to has them (campus.ts).
+      ...bridgeEnds.filter(
+        ({ id }) => !PATHS.some((c) => c.kind === 'path' && c.id === id),
+      ),
+      ...ways.ends.map((end) => ({ end, id: 'a dock' })),
+    ],
     streets.map((l) => l.pts),
     (p) => inRiver(...p) || (isleShore >= 0 && inRing(p, riverRings[isleShore])),
     ([x, y]) => landingGround.keepOff(x, y),
@@ -689,10 +695,15 @@ export async function bakePlate(
       ) as Pt[][][]
     ).map((poly) => poly[0]),
   )
+  const covered = insideAny(designed.flatMap((d) => (d.covers ? [d.covers] : [])))
   const fields = layFields({
     turf: {
       wet,
-      grown: (p) => toRibbon(p) > 3 && toPaved[texel(p)] > 7 && toEarthWay[texel(p)] > 6,
+      grown: (p) =>
+        toRibbon(p) > 3 &&
+        toPaved[texel(p)] > 7 &&
+        toEarthWay[texel(p)] > 6 &&
+        !covered(p[0], p[1]),
     },
     grid,
     smooth,

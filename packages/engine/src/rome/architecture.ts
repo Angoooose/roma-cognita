@@ -1308,7 +1308,7 @@ export class Frame {
     const [x, y] = this.p(u, v)
     // On a terrace it is as high over the ground as the terrace is.
     const of = kind === 'cypress' ? TREE.cypress : kind === 'pine' ? TREE.pine : TREE.oak
-    this.b.tree(of, x, y, r, this.base + z)
+    this.b.tree(of, x, y, r, this.base, z)
   }
 }
 

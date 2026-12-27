@@ -316,8 +316,9 @@ boundary stone naming the bridge; concrete like that of Agrippa's baths (DAR,
 https://www.digitalaugustanrome.org/records/pons-agrippae/). DAR 41.893156, 12.469985. It may
 have carried the Aqua Virgo across (Taylor), which would put it about 19; that is inference.
 Disputed: Le Gall and Coarelli make the Ponte Sisto (pons Aurelius) its rebuilding. "All but
-unknown from ancient texts". Arches, width and material above water unknown. Grade B for the
-line, C for the form. Importance medium. It may fall to whoever has the western Campus.
+unknown from ancient texts". Its openings and one pier were measured
+([north Campus](campus-north.md)); its width and what stood above the water are unknown.
+Grade B for the line, C for the form. Importance medium.
 
 ## Tiber banks (new: boundary stones)
 

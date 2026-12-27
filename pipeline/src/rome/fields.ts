@@ -988,9 +988,9 @@ export const TREE = {
  * paints (plate-2's direction, at `ROWS_M` apart, measured from the grid's north-west
  * corner); scattered on the scrub; and in the recorded grounds, planted as the
  * record's kind. None stand on the Campus Martius, "a meadow for horses and the most
- * suitable drill-field for the youth" (Dionysius 5.13.2), but in the grove Augustus opened
- * behind his Mausoleum: that the rest had no trees is our inference from that use, not
- * something a source says.
+ * suitable drill-field for the youth" (Dionysius 5.13.2), but in the two groves planted
+ * there, Augustus' behind his Mausoleum and Agrippa's by his lake: that the rest had no trees
+ * is our inference from that use, not something a source says.
  */
 export const ROWS_M = { olives: 9, orchard: 7 }
 /**
@@ -1134,7 +1134,7 @@ export function fieldTrees(
   grounds.forEach((gr, k) => {
     if (gr.kind !== 'grove' || gr.of !== undefined) return
     // A sacred grove: a stand of trees with glades in it, not a wood. One planted within the
-    // window (the Mausoleum's) stands closer, its trees small yet: a guess.
+    // window (the Mausoleum's, Agrippa's) stands closer, its trees small yet: a guess.
     const young = gr.years[0] > YOUNG_FROM
     const S = young ? 7.5 : 10
     const [bx0, by0, bx1, by1] = box(gr.ring)

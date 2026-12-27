@@ -30,6 +30,9 @@ const places = new Map([
     } as unknown as Place,
   ],
   ['silvae-mausolei-augusti', record(-27, -26)],
+  ['ara-pacis', record(-12, 14)],
+  ['pons-agrippae', record(-21, 14)],
+  ['porticus-vipsania', record(-9, 14)],
 ])
 const far = () => 1e6
 const ribbons = layRibbons(places, far, far)
@@ -51,7 +54,8 @@ it('keeps each course near the points it is drawn through, in even steps', () =>
 it('takes the years of its record, and leaves out a course with none', () => {
   expect(stream.years).toEqual([-132, -26])
   expect(ribbons.filter((r) => r.kind === 'walk').map((r) => r.years[0])).toEqual([
-    -27, -27,
+    // The altar's way is laid in the last year of its works, the portico's once it stands.
+    -9, -3, -27, -27,
   ])
   expect(() => layRibbons(new Map(), far, far)).toThrow('petronia-amnis')
 })

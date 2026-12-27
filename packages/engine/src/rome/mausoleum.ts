@@ -1,5 +1,6 @@
 /**
- * The Mausoleum of Augustus, which the model's years only ever see going up.
+ * The Mausoleum of Augustus in its first five years of works, 31 to 27 BCE: its bed, its
+ * rings and its outer wall. Its upper drum, its mound and the finished tomb are tumulus.ts's.
  *
  * Its plan is von Hesberg's (Hesberg and Panciera, Das Mausoleum des Augustus, 1994, figs
  * 1 and 2, reproduced in the METU thesis `ozdengiz-mausoleum`, fig. 27), which numbers
@@ -25,7 +26,7 @@
  */
 import * as THREE from 'three/webgpu'
 import { type Frame, PART } from './architecture.ts'
-import { ALWAYS, BLOCK, LIFT, type Pt, RAW } from './builder.ts'
+import { BLOCK, LIFT, type Pt, RAW } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { beam, hoist, lag, SITE_COLOURS as SITE } from './works.ts'
 import {
@@ -46,7 +47,7 @@ import {
 } from './worksite.ts'
 
 /** The faces of its rings, metres from the middle, inner and outer, and what is between them. */
-const RING = {
+export const RING = {
   core: 4.5,
   one: [7.35, 9.8],
   two: [12.3, 18],
@@ -57,16 +58,16 @@ const RING = {
   face: 44.5,
 } as const
 /** The top of its bed of concrete, the floor inside it, over the ground. */
-const FLOOR = 1.8
+export const FLOOR = 1.8
 /** Where the outer wall's courses start, over its steps and base. */
-const SPRING = 2.5
+export const SPRING = 2.5
 /** Its whole height, to the top of the cornice (Sovrintendenza Capitolina, "alto circa m 12"). */
-const COURSES = 12
-const TOP = 12
+export const COURSES = 12
+export const TOP = 12
 /** The passage: half as wide between its walls' faces, bare and lined with travertine, and those walls' outer sides. */
 const PASSAGE = { lined: 1.625, bare: 2.45, side: 4.9 }
 /** The door, half as wide, and how many courses up its head is. */
-const DOOR = { half: 1.75, courses: 7 }
+export const DOOR = { half: 1.75, courses: 7 }
 /** The niches: how far they reach in, and half the thickness of the ribs between their halves. */
 const NICHE = { r: 7.4, rib: 1 }
 /** Half the thickness of the walls between the wedge-shaped chambers: "eight-foot radiating walls". */
@@ -76,7 +77,7 @@ const CROWN = FLOOR + 11.5
 /** Half-bays round it: a niche's half each. */
 const HALVES = 24
 const STEP = (Math.PI * 2) / HALVES
-const SOUTH = Math.PI / 2
+export const SOUTH = Math.PI / 2
 
 /** How far each part had got, a year a line: by guess, but for all rising together. */
 interface Stage {
@@ -90,7 +91,7 @@ interface Stage {
   /** How far the gangs working round it are apart, in courses. */
   uneven: number
 }
-const YEARS: (Stage | null)[] = [
+export const YEARS: (Stage | null)[] = [
   // The bed of concrete.
   null,
   { face: 2, four: 2, three: 2, two: 2, one: 3, core: 3, uneven: 0.8 },
@@ -100,31 +101,15 @@ const YEARS: (Stage | null)[] = [
 ]
 
 /** The angle a point `t` off a line from the middle lies round from it, at radius r. */
-const off = (t: number, r: number) => Math.asin(t / r)
-const arc = (r: number, a0: number, a1: number, n: number): Pt[] =>
+export const off = (t: number, r: number) => Math.asin(t / r)
+export const arc = (r: number, a0: number, a1: number, n: number): Pt[] =>
   Array.from({ length: n + 1 }, (_, i) => at(r, a0 + ((a1 - a0) * i) / n))
-
-export function mausoleum(F: Frame, face: THREE.Color) {
-  const b = F.b
-  const W = b.works
-  // Never seen finished: with no works it stands as they left it.
-  if (!W) return raise(F, face, YEARS.length - 1)
-  const occludes = b.occludes
-  b.rise = null
-  for (let y = Math.max(W.from, W.first); y <= Math.min(W.to, W.last); y++) {
-    b.dates = [y, y, 1, 0]
-    const i = Math.round(((y - W.from) / Math.max(1, W.years - 1)) * (YEARS.length - 1))
-    raise(F, face, i)
-  }
-  b.dates = ALWAYS
-  b.occludes = occludes
-}
 
 /**
  * A curved run of travertine between radii r0 and r1, from course height z0 to z1, its
  * joints counted from the angle `from`; its outer face shaded round.
  */
-function stones(
+export function stones(
   F: Frame,
   [r0, r1]: readonly [number, number],
   [a0, a1]: [number, number],
@@ -179,7 +164,7 @@ function stones(
  * A ring of travertine going up in courses from z0, each block's own number of courses
  * given by `up`; open at `gaps`, [middle, half-width], as angles, up to `gap` courses.
  */
-function ring(
+export function ring(
   F: Frame,
   r: readonly [number, number],
   z0: number,
@@ -214,7 +199,7 @@ function ring(
 }
 
 /** The whole of it and its site, in stage `i` of its years. */
-function raise(F: Frame, face: THREE.Color, i: number) {
+export function raise(F: Frame, face: THREE.Color, i: number) {
   const s = YEARS[i]
   F.b.occludes = true
   if (s) building(F, face, s, i)
@@ -330,6 +315,23 @@ function bed(F: Frame, face: THREE.Color) {
   }
 }
 
+/** The bed's edge and the floor of its passages; its steps and base. */
+export function foot(F: Frame, face: THREE.Color) {
+  F.drum(0, 0, 46.2, 46.2, -F.deep, 0.5, 100, face, null)
+  F.drum(0, 0, 43.5, 43.5, 0, FLOOR - 0.06, 60, PART.earth, PART.earth)
+  F.box(-PASSAGE.bare, PASSAGE.bare, 20, 44, 0, FLOOR, face)
+  const krepis: [number, number, number][] = [
+    [47.4, 0, 0.5],
+    [46.6, 0.5, 1],
+    [45.8, 1, 1.5],
+    [45.05, 1.5, 2.2],
+  ]
+  for (const [r, a, c] of krepis)
+    stones(F, [r - 0.9, r], [0, Math.PI * 2], [a, c], face, 0, false)
+  F.drum(0, 0, 45.05, RING.face, 2.2, SPRING, 100, face, null, 0, Math.PI * 2, true)
+  F.steps(-2.6, 2.6, 44.6, 48.6, 0, FLOOR + 0.02, '+v', face)
+}
+
 /** The building above its bed. */
 function building(F: Frame, face: THREE.Color, s: Stage, i: number) {
   const last = i === YEARS.length - 1
@@ -365,20 +367,7 @@ function building(F: Frame, face: THREE.Color, s: Stage, i: number) {
     SOUTH + (k + 1) * STEP - (k === HALVES - 1 ? off(t, r) : 0),
   ]
 
-  // The bed's edge and the floor of its passages; its steps and base.
-  F.drum(0, 0, 46.2, 46.2, -F.deep, 0.5, 100, face, null)
-  F.drum(0, 0, 43.5, 43.5, 0, FLOOR - 0.06, 60, PART.earth, PART.earth)
-  F.box(-PASSAGE.bare, PASSAGE.bare, 20, 44, 0, FLOOR, face)
-  const krepis: [number, number, number][] = [
-    [47.4, 0, 0.5],
-    [46.6, 0.5, 1],
-    [45.8, 1, 1.5],
-    [45.05, 1.5, 2.2],
-  ]
-  for (const [r, a, c] of krepis)
-    stones(F, [r - 0.9, r], [0, Math.PI * 2], [a, c], face, 0, false)
-  F.drum(0, 0, 45.05, RING.face, 2.2, SPRING, 100, face, null, 0, Math.PI * 2, true)
-  F.steps(-2.6, 2.6, 44.6, 48.6, 0, FLOOR + 0.02, '+v', face)
+  foot(F, face)
 
   // The travertine, course by course, a little ahead of what is behind it.
   const door: [number, number] = [SOUTH, off(DOOR.half, RING.face)]
@@ -456,7 +445,7 @@ function building(F: Frame, face: THREE.Color, s: Stage, i: number) {
 }
 
 /** The cornice where it is laid: a string over the wall, the slabs standing out over it. */
-function cornice(F: Frame, face: THREE.Color, crowned: (a: number) => boolean) {
+export function cornice(F: Frame, face: THREE.Color, crowned: (a: number) => boolean) {
   const n = 200
   const from = SPRING + COURSES * LIFT
   for (const [on, j0, j1] of runs(n, (j) =>
@@ -467,8 +456,13 @@ function cornice(F: Frame, face: THREE.Color, crowned: (a: number) => boolean) {
       SOUTH + (j0 / n) * Math.PI * 2,
       SOUTH + (j1 / n) * Math.PI * 2,
     ]
-    // Its slabs run on a little short of what they rest on, course by course.
-    const back = (k: number): [number, number] => [a[0] + k * 0.03, a[1] - k * 0.05]
+    // Its slabs run on a little short of what they rest on, course by course, until they
+    // meet all the way round.
+    const short = j1 - j0 < n ? 1 : 0
+    const back = (k: number): [number, number] => [
+      a[0] + short * k * 0.03,
+      a[1] - short * k * 0.05,
+    ]
     stones(F, [43.05, 44.68], back(0), [from, from + 0.3], face)
     stones(F, [43.05, 45.2], back(1), [from + 0.3, from + 0.62], face)
     stones(F, [43.05, 45.45], back(1), [from + 0.62, from + 0.8], face)
@@ -893,7 +887,7 @@ function cranes(
 }
 
 /** A ramp of earth up round the outside to the top of the works, lengthened as they rise. */
-function ramp(F: Frame, top: number) {
+export function ramp(F: Frame, top: number) {
   const [r0, r1] = [RING.face + 0.05, RING.face + 5]
   const from = SOUTH + 1.15
   const run = (top * 5.6) / 47
@@ -955,7 +949,7 @@ function ramp(F: Frame, top: number) {
 }
 
 /** The ground of the site, trodden bare about the works and out towards the river, into turf. */
-function ground(F: Frame) {
+export function ground(F: Frame) {
   const n = 96
   const rows: [number, number, number][] = [
     [40, 1, 0.03],
@@ -1001,7 +995,7 @@ function ground(F: Frame) {
 }
 
 /** What lies about the works: each stuff heaped or stacked in its own place. */
-function yard(F: Frame, face: THREE.Color, i: number) {
+export function yard(F: Frame, face: THREE.Color, i: number) {
   /** A place on the site: its angle in degrees, metres out, and its own turn; +v outwards. */
   const spot = (deg: number, r: number, turn = 0) => {
     const a = (deg * Math.PI) / 180

@@ -195,10 +195,46 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     model: 'mausoleum',
     size: [89, 89],
     bearing: 180,
-    // The ground of its site: its yard, and the ways round it.
-    apron: 24,
+    // The ground of its site: its yard, the ways round it, and the pavement laid over both.
+    apron: 40,
     ease: 24,
-    why: '89 m across (von Hesberg, in DAR; "300 piedi romani (circa m 87)", Sovrintendenza Capitolina), its door on the south, its outer wall "alto circa m 12" (Sovrintendenza). Its ring walls 0 to 5, the bed of concrete under them and the vaults over its passages are at von Hesberg’s sizes (his plan and section, in the METU thesis, fig. 27); the twelve niches with their ribs, the twelve wedge-shaped chambers and the passage from the survey of 1927 (Cordingley and Richmond, pls X and XIV). Built as that survey found: course by course, earth rammed in behind, with no scaffold (engine mausoleum.ts). How far it had got in each year from 31 to 27 BCE is a guess.',
+    covers: [-61, 61, -61, 61],
+    why: '89 m across (von Hesberg, in DAR; "300 piedi romani (circa m 87)", Sovrintendenza Capitolina), its door on the south, its outer wall "alto circa m 12" (Sovrintendenza). Its ring walls 0 to 5, the bed of concrete under them and the vaults over its passages are at von Hesberg’s sizes (his plan and section, in the METU thesis, fig. 27); the twelve niches with their ribs, the twelve wedge-shaped chambers and the passage from the survey of 1927 (Cordingley and Richmond, pls X and XIV). Built as that survey found: course by course, earth rammed in behind, with no scaffold (engine mausoleum.ts). Above the outer wall it is his elevation (fig. 26 there), measured: two terraces stepped by low walls, a drum 29.6 m across with a Doric entablature and shields, a second mound, and the statue on a base whose top is at 45 m; the marble "c. 20 m on each side of its main doorway" and the "120 x 120 m travertine pavement" are his too (DAR). How far it had got in each year from 31 to 23 BCE, and that it was finished in the next, are guesses (engine tumulus.ts).',
+  },
+  'ara-pacis': {
+    model: 'ara-pacis',
+    ownWorks: 'ara-pacis',
+    size: [10.55, 11.625],
+    // Its west front, square to the Via Flaminia, "rotated 18° 37’ west of north".
+    bearing: 251.4,
+    open: true,
+    // The terrace it stands on, which its model draws.
+    kept: [-27, 27, -33, 10],
+    covers: [-27, 27, -32, 6],
+    raised: 1.5,
+    steps: 9,
+    h: 6,
+    wall: 0.65,
+    door: 3.6,
+    why: 'A screen "about 6 metres high, which formed a rectangle measuring 11.625 metres east and west, and 10.55 north and south" (P&A, Ara Pacis, of the digging of 1903), square to the Via Flaminia, which ran 18° 37’ west of north there (Frischer 2017, 1:35). "A staircase of 9 steps" climbed to the west door from the plain, while the east was level with the road (DAR, Pax Augusta, Ara): the terrace is drawn as nine steps of a sixth of a metre high, 1.5 m; Frischer’s model has 1.28 m between the two levels. Guessed: the doors’ width, the walls’ thickness, the terrace’s outline and the heights of its bands. The engine’s arapacis.ts draws it and its works.',
+  },
+  'obeliscus-campi-martii': {
+    model: 'obelisk',
+    ownWorks: 'obeliscus-campi-martii',
+    // On the Ara Pacis’ own axis, 90 m west of it. The site runs north from it.
+    at: [12.477904, 41.902438],
+    atLocal: [0, -31.5],
+    size: [9, 76],
+    bearing: 0,
+    open: true,
+    foot: -31.5,
+    // 15° 10’ anticlockwise.
+    turn: -0.2647,
+    shaft: { h: 21.79, foot: 2.45, head: 1.55, point: 2.1 },
+    whole: 29.6,
+    strip: { w: 5.4, past: 2.5 },
+    latitude: 41.9024,
+    why: 'The shaft "of red granite, 21.79 metres high" (P&A, Obeliscus Augusti). With base and ball "ca. 29.60 m", or 30.7 by another reckoning (Frischer 2017, 1:23, 1:53); on the Ara Pacis’ axis and about 90 m from it (1:25, 1:34), its base turned 15° 10’ from the compass (1:23). The pavement is as long as the noon shadow of midwinter (Pliny, NH 36.72), 65 m for that height and latitude, and as wide as the piece relaid under Domitian, "ca. 5.4 meters wide" (METU thesis, p. 119). Guessed: the shaft’s thickness and the base. The engine’s obelisk.ts draws it and its works.',
   },
   'aedes-apollinis': {
     model: 'temple',
@@ -689,5 +725,32 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     level: 20.6,
     ledge: true,
     why: "One row of columns round a court of about 61 by 91 m, the temple of Hercules in its middle, on the Marble Plan; columns of peperino drums about 3 m apart and a travertine floor were found (Albers 2015, pp. 45–48). Its front carries on the line of the Porticus Octaviae's and it had no monumental entrance (DAR, Porticus Philippi). The columns stood on a wall 2.6 to 3 m high towards the court (Albers, p. 48), whose own level is not published, so the court is drawn level with the floor; and they are drawn plastered. Their height, about 5.5 m, their order and the way in are guessed.",
+  },
+  'porticus-vipsania': {
+    model: 'vipsania',
+    ownWorks: 'porticus-vipsania',
+    at: [12.481303, 41.900248],
+    size: [112, 58],
+    // Its front on the Via Lata, which runs 18° 37’ west of north.
+    bearing: 251.4,
+    ease: 24,
+    // Down to the road, so no tomb stands before its gate.
+    approach: 9,
+    depth: 11,
+    h: 7,
+    order: 'doric',
+    gate: 8,
+    map: { w: 12, h: 5.15 },
+    guessed: true,
+    why: 'Its plan is not known and no remains are surely its own (DAR, Porticus Vipsania). Placed "along the east side of the via Lata" (P&A, Porticus Vipsania), just north of the Aqua Virgo\'s arch over the road: one side "correva quasi parallelamente" to the aqueduct (Borsari 1887, p. 146), whose piers may have bounded the park on the south (DAR, Campus Agrippae), and the dripping gate was near it (Martial 4.18). Guessed: a court with a colonnade on each side, two rows deep, as the Porticus Liviae\'s; its size, which had to hold a camp of soldiers (Tacitus, Hist. 1.31); its height and Doric order; the laurels of Martial 1.108 in beds in its court; and Agrippa\'s map of the world on the inner wall of its east side, across the court from the way in, seven parts wide to three high, as Strabo measures the inhabited world (2.5.6). The engine\'s vipsania.ts draws it and its works.',
+  },
+  // The grove itself is a recorded ground (fields.ts); this is the statue in it.
+  'nemus-agrippae': {
+    model: 'fallen-lion',
+    at: [12.47315, 41.8972],
+    size: [3.8, 2],
+    bearing: 95,
+    open: true,
+    why: 'The "Fallen Lion, a work of Lysippus", which Agrippa took from Lampsacus to the grove "between the Lake and the Euripus" (Strabo 13.1.19). Guessed: where in the grove, the bronze, half as big again as life, the base, and how it had fallen: sunk on its side, its head going down. The engine\'s lion.ts draws it.',
   },
 }

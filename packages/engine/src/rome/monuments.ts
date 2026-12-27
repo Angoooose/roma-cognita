@@ -3,7 +3,7 @@ import { base, basilica, type Building, frame, staging } from './basilica.ts'
 import { basin, type BasinDesign, basinWorks } from './basin.ts'
 import { aemilia } from './aemilia.ts'
 import { type Bridge, deckOf, floodOf, risen, timberBridge, toe } from './bridge.ts'
-import { cestius, corbels, fabricius, sublicius } from './bridgeworks.ts'
+import { agrippae, cestius, corbels, fabricius, sublicius } from './bridgeworks.ts'
 import { theatreFooting } from './marcellus.ts'
 import { capitolinus } from './capitolinus.ts'
 import { ceresBurnt } from './ceres.ts'
@@ -20,8 +20,12 @@ import { genetrix, iulium } from './iulium.ts'
 import { palatinus } from './palatinus.ts'
 import { pompeyCuria, pompeyPortico, pompeyTheatre } from './pompey.ts'
 import { sosianus } from './sosianus.ts'
-import { mausoleum } from './mausoleum.ts'
+import { mausoleum } from './tumulus.ts'
+import { type AraPacis, araPacis, araPacisWorks } from './arapacis.ts'
+import { type Obelisk, obelisk, obeliskWorks } from './obelisk.ts'
 import { tabularium } from './tabularium.ts'
+import { fallenLion } from './lion.ts'
+import { type Vipsania, vipsania, vipsaniaWorks } from './vipsania.ts'
 import { unknownTemple } from './unknownTemple.ts'
 import {
   type Covering,
@@ -186,10 +190,15 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'pons-fabricius': fabricius,
   'pons-cestius': cestius,
   'pons-sublicius': sublicius,
+  'pons-agrippae': agrippae,
   'stagnum-agrippae': (F, d: Design & BasinDesign, w, l) => basinWorks(F, d, w, l),
   pantheon: pantheonWorks,
   'thermae-agrippae': thermaeWorks,
   diribitorium: diribitoriumWorks,
+  'ara-pacis': (F, d: Design & AraPacis, w, l) => araPacisWorks(F, d, w, l),
+  'obeliscus-campi-martii': (F, d: Design & Obelisk) => obeliskWorks(F, d),
+  'porticus-vipsania': (F, d: Design & Vipsania, w, l, face, shade) =>
+    vipsaniaWorks(F, d, w, l, face, shade),
 }
 
 /** The types whose builders stage their own works (works.ts); any other rises whole (`rising`). */
@@ -2259,7 +2268,7 @@ const bridge: Build<Design & Bridge> = (F, d, w, l, face) => {
   const carved = face.clone().lerp(PART.dark, 0.35)
   const joint = trim.clone().multiplyScalar(0.74)
   // The undersides of its arches: grey where it was faced, its own stone where not.
-  const soffit = d.dressed ? C.peperino : face.clone().lerp(PART.dark, 0.3)
+  const soffit = d.dressed && !d.oneStone ? C.peperino : face.clone().lerp(PART.dark, 0.3)
   // Its arches and piers at their sourced size, centred, its abutments out to its
   // length; its deck as the model set it from its design, or level where it set none.
   const T = d.spans.reduce((s, x) => s + x, 0) + d.piers.reduce((s, x) => s + x, 0)
@@ -5071,4 +5080,9 @@ const BUILD: Record<string, Build<never>> = {
   pantheon,
   thermae,
   diribitorium,
+  'ara-pacis': (F, d: Design & AraPacis, w, l) => araPacis(F, d, w, l),
+  obelisk: (F, d: Design & Obelisk) => obelisk(F, d),
+  vipsania: (F, d: Design & Vipsania, w, l, face, shade) =>
+    vipsania(F, d, w, l, face, shade),
+  'fallen-lion': (F, _d, w, l) => fallenLion(F, w, l),
 }

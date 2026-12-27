@@ -96,6 +96,21 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     ownWorks: 'pons-cestius',
     why: 'Its Republican form is not known; the late bridge on its line was "48 metres long and 8.20 wide, with one central arch, 23.65 metres in span, and a small arch on each side, 5.80 metres wide", and "the general appearance and form of the two bridges were doubtless about the same" (P&A, Pons Cestius, p. 400). Its works, in a guessed year, are bridgeworks.ts.',
   },
+  'pons-agrippae': {
+    model: 'bridge',
+    at: [12.469985, 41.893157],
+    size: [7, 100],
+    bearing: 60,
+    // From the city's bank to the far one.
+    spans: [12.2, 23.5, 11.5, 9.3, 9.3],
+    piers: [6.5, 6.5, 6.5, 6.5],
+    rise: 0.4,
+    ring: 1.2,
+    dressed: true,
+    oneStone: true,
+    ownWorks: 'pons-agrippae',
+    why: 'Four piers found 160 m above the Ponte Sisto (Borsari 1887, p. 326: one "larga m. 6,50", of travertine blocks 1.20 m high clamped with iron), taken as the bridge the Claudian stone names, "with some reservations" (DAR, Pons Agrippae). Its openings "toward the western bank" 9.30 and 11.50 m, "the larger eastern arch" 23.50 (Hoggarth 2019, p. 39, after Le Gall and Galliazzo), and 12.2 m on from the last pier to masonry under the eastern embankment (her n. 127), taken as its abutment. Guessed: the arch at the far bank, like its neighbour; the order of the two narrow ones; that it was of stone above the water, where nothing was found; the arches\' rise and rings; its width, between the Fabrician\'s and the Aemilian\'s; and its line, a little askew to the river, as its piers were. Its works, in guessed years, are bridgeworks.ts.',
+  },
   'pons-sublicius': {
     model: 'bridge',
     at: [12.4793, 41.8884],

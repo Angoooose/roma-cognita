@@ -142,7 +142,7 @@ Quote: "even at his death he left them gardens and the baths named after him, so
 ### Pons Agrippae (`pons-agrippae`, bridge)
 - Known from a Claudian boundary stone (CIL VI 31545) and four concrete piers 160 m above Ponte Sisto. Date inferred: with the Virgo's branch to Transtiberim, c. 19; no text dates it.
 - Dispute: Le Gall and Coarelli identify it with the pons Aurelius (Ponte Sisto); Taylor refutes. DAR follows the piers "with some reservations".
-- Form: not read (number of arches from four piers: five inferred). Tomb of the Sulpicii Platorini at the far end, 7.44 x 7.12 m on a travertine podium, late Augustan or c. 20 CE (Silvestrini). Villa under the Farnesina c. 30-20 BCE beyond (Transtiber area).
+- Form: Borsari (Notizie degli scavi 1887, pp. 323-327) had divers' measurements: an abutment and a pier 6.50 m thick, of travertine blocks 1.20 m high clamped with iron. Openings 23.5, 11.5 and 9.3 m from the city's side, and suspected masonry 12.2 m from the last pier (Hoggarth 2019, p. 39 and n. 127, after Le Gall and Galliazzo). Hoggarth doubts the piers are the bridge's. Borsari's follow-up (Bull. Com. 16, 1888, 92-98) and Taylor's and Lloyd's arguments: UNREAD. Tomb of the Sulpicii Platorini at the far end, 7.44 x 7.12 m on a travertine podium, late Augustan or c. 20 CE (Silvestrini). Villa under the Farnesina c. 30-20 BCE beyond (Transtiber area).
 - Grade B site, C elevation. Medium.
 
 ### Tarentum and the games of 17 BCE (`tarentum`, sanctuary)
@@ -160,7 +160,7 @@ Open riding ground by the river north of the Pons Agrippae [12.466684, 41.897135
 ### Ara Pacis (`ara-pacis`, altar; Ara Pacis Augustae)
 - Voted 4 July 13 (RG 12; calendars in P&A), dedicated 30 January 9 (Ovid Fasti 1.709-722; P&A, DAR). Under construction 13-10, standing 9.
 - Site: certain, west of the Via Flaminia at Via in Lucina; [12.478934, 41.902697]. Original orientation: entrances east and west (the modern pavilion turns it north-south). Set at the edge of a terrace: 9 steps up from the west, level with the road on the east (DAR). Ground there toward the road about 10.5 m above sea level (search extract only, UNREAD).
-- Form: Luna marble screen 11.625 m E-W by 10.55 N-S (P&A; DAR says 11 x 10), about 6 m high in P&A (a student page gives 3.68 m: UNREAD, check before modelling; the reconstructed monument's own published height is needed). Door each in east and west, pilasters at corners and doors; outside, floral scrolls below, processions (north and south) and four panels (west: Mars/Lupercal and Aeneas sacrificing; east: Tellus and Roma); inside, fence-board panelling below garlands and ox skulls; U-shaped altar on steps, open to the sky. Colour: painted (UNREAD).
+- Form: Luna marble screen 11.625 m E-W by 10.55 N-S (P&A; DAR says 11 x 10), about 6 m high in P&A (drawn so; a student page gives 3.68 m, UNREAD). Door each in east and west, pilasters at corners and doors; outside, floral scrolls below, processions (north and south) and four panels (west: Mars/Lupercal and Aeneas sacrificing; east: Tellus and Roma); inside, fence-board panelling below garlands and ox skulls; U-shaped altar on steps, open to the sky. Colour: painted (UNREAD).
 - The brick wall holding back the rising ground is later.
 - Grade A. High.
 
@@ -191,6 +191,7 @@ Quotes:
 ### Campus Agrippae and Porticus Vipsania (`campus-agrippae`, garden; `porticus-vipsania`)
 - East of the Via Lata, from about the Virgo to Piazza S. Silvestro or beyond, to the feet of the Pincian and Quirinal. Made public 7 BCE. Walks and planting. The name is first attested 38 CE.
 - Portico: being built by Polla, unfinished in 7 (Dio 55.8.4), finished by Augustus (Pliny 3.17), year unknown; held Agrippa's map of the world. Site not secure: DAR favours remains under Galleria Sciarra, south of the aqueduct; P&A a colonnade by Via del Tritone; Hülsen identifies it with the Porticus Europae. Remains include Flavian and later work. Point [12.481642, 41.899384] ("uncertain plan").
+- Drawn just north of the Virgo's arch, along the road: Borsari (Bull. Com. 15, 1887, p. 146) has one side nearly parallel to the aqueduct. P&A's Doric pilasters may not be its own.
 - Dio 55.8.4 adds that Polla "also adorned the race-courses".
 - Grade B park, C portico. Medium.
 
@@ -241,13 +242,13 @@ End the marsh when the Stagnum is made (see above). DAR: by the time of the bath
 ## Things in existing records or notes to look at
 - `palus-caprae` draws to `after 27`; correct, but it needs an end when the model reaches 25-19.
 - The rome.yaml header's "Pantheon (begun 27...)": the start year is inference from the inscription.
-- `mausoleum-augusti` design: the 2007-2010 excavators' tall outer cylinder and about 45 m height, and the travertine apron, should be checked against the drawn form.
+- `mausoleum-augusti` design: the 2007-2010 excavators' tall outer cylinder and about 45 m height, and the travertine apron, are not what is drawn: the form is von Hesberg's, stepped, with the outer wall 12 m high and the summit at the same 45 m.
 - `saepta-iulia` reasoning rests its plan on the later Marble Plan; no change needed, but the marble facing begins 26.
 
 ## Open questions
 1. Mausoleum obelisks: Augustan or later.
-2. Mausoleum's height and completion year.
-3. Ara Pacis enclosure height (published figures not read reliably).
+2. Mausoleum's completion year; its height, drawn after von Hesberg's elevation.
+3. Ara Pacis enclosure height: Platner & Ashby's 6 m is drawn; no measured height of the monument as it stands was read.
 4. Stoa of Poseidon: Saepta portico or separate basilica.
 5. Behind the Pantheon's porch: court, roofed ring or nothing.
 6. Stagnum, Euripus, grove, Pons Agrippae: no dates in any text.

@@ -26,7 +26,7 @@ interface Course {
   kind: 'stream' | 'hollow' | 'path' | 'walk'
   /** The record it is drawn for, whose years it takes. */
   id?: string
-  /** The first year it is worn, astronomical, where it has no record. */
+  /** The first year it is worn or laid, astronomical, where it has no record or that is later than its record's. */
   from?: number
   /** Half its width, metres. */
   half: number
@@ -219,6 +219,29 @@ export const COURSES: Course[] = [
     ],
   },
   {
+    kind: 'path',
+    id: 'pons-agrippae',
+    half: 1.7,
+    fades: [0, 6],
+    points: [
+      { at: [12.47056, 41.89335], what: "the bridge's end on the city's bank" },
+      { at: [12.4712, 41.89355], what: 'over the plain: a guess' },
+      { at: [12.4723, 41.89385], what: 'the same' },
+      { at: [12.4732, 41.8942], what: "the path by Pompey's theatre: a guess" },
+    ],
+  },
+  {
+    kind: 'path',
+    id: 'pons-agrippae',
+    half: 1.7,
+    fades: [0, 0],
+    points: [
+      { at: [12.46941, 41.89296], what: "the bridge's end on the far bank" },
+      { at: [12.4685, 41.8926], what: 'between the farms across the river: a guess' },
+      { at: [12.46735, 41.8921], what: 'the lane along that bank: a guess' },
+    ],
+  },
+  {
     // The works on the Mausoleum begin in 31 BCE on the map.
     kind: 'path',
     from: -30,
@@ -228,7 +251,33 @@ export const COURSES: Course[] = [
     points: [
       { at: [12.47853, 41.9056], what: 'the Via Flaminia' },
       { at: [12.4779, 41.90548], what: 'a guess' },
-      { at: [12.47695, 41.90566], what: "the Mausoleum's yard" },
+      // Short of the pavement laid over the yard at the end of the works.
+      { at: [12.47716, 41.90561], what: "the edge of the Mausoleum's yard" },
+    ],
+  },
+  {
+    // Paved from the altar's east door to the road (Frischer 2017, 1:24): over its terrace
+    // the altar's own model draws it, laid like this in the last year of its works.
+    kind: 'walk',
+    id: 'ara-pacis',
+    from: -9,
+    half: 1.8,
+    fades: [0, 1.5],
+    points: [
+      { at: [12.47965, 41.90288], what: 'the Via Flaminia' },
+      { at: [12.479231, 41.902772], what: "the foot of the altar's terrace" },
+    ],
+  },
+  {
+    // Laid when the portico was done; that the gate was here is a guess.
+    kind: 'walk',
+    id: 'porticus-vipsania',
+    from: -3,
+    half: 3.4,
+    fades: [0, 0],
+    points: [
+      { at: [12.48081, 41.900123], what: 'the Via Lata' },
+      { at: [12.480958, 41.900162], what: "the portico's gate" },
     ],
   },
   {
@@ -316,7 +365,10 @@ export function layRibbons(
       id: c.id,
       ...(c.walled && record && { walled: { from: record.from.year } }),
       years: record
-        ? [c.walled ? stands(record) : record.from.year, record.to.year]
+        ? [
+            c.walled ? stands(record) : Math.max(record.from.year, c.from ?? -Infinity),
+            record.to.year,
+          ]
         : ([c.from ?? -100000, 100000] as [number, number]),
       pts: line.map(([x, y], i) => {
         const s = i * STEP_M

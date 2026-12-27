@@ -1042,9 +1042,8 @@ What is known and what is generated are kept apart in the data too:
       houses stand on a later monument's site until it is begun (Caesar's forum
       went up on the houses he bought).
     - What was researched and left out, and why, is listed in the header of
-      `data/places/rome.yaml`: among them the Pantheon (begun in 27, finished in
-      25), the Amphitheatre of Statilius Taurus and the Porticus Octavia of 168
-      BCE (sites unknown), the Actian arch (doubted).
+      `data/places/rome.yaml`: among them the Amphitheatre of Statilius Taurus and the
+      Porticus Octavia of 168 BCE (sites unknown), the Actian arch (doubted).
   - **The aqueducts** (`aqueducts.ts`). Before the Virgo only the Marcia's arcade stood above
     ground near Rome: the Appia and the Anio Vetus ran underground into the city
     (Frontinus 1.5–1.6), and are recorded but not drawn. The Marcia is drawn for
@@ -1564,11 +1563,16 @@ What is known and what is generated are kept apart in the data too:
       Ovid gives Rome's wet ground "willows and hollow canes" (_Fasti_ 6.405–406).
     - **Paths and walks** are ribbons finer than the plates' texels, in the same files. The
       path from the Porta Fontinalis to the voting ground is attested (Livy 35.10.12), its
-      line is not. The others, to the river, Pompey's theatre and the Mausoleum's yard, are
-      guesses, each from the year what it leads to is there, and spread wide at its door.
+      line is not. The others, to the river, Pompey's theatre, the Mausoleum's yard and
+      Agrippa's bridge, are guesses, each from the year what it leads to is there, and spread wide at its door.
     - **The Mausoleum's grove** stands behind it from 28 BCE (Suetonius, _Aug._ 100.4;
       Strabo 5.3.8), over the open turf of the years before. Its bounds, its straight walks,
       its kinds of tree and that they are young are guesses.
+    - **Agrippa's grove** fills the ground between his lake and his canal from 19 BCE, with
+      Lysippus' Fallen Lion in it (`lion.ts`; Strabo 13.1.19). How the lion lay is not
+      recorded. His park across the Via Lata is a recorded garden, planted from 7 BCE.
+    - No tufts stand on ground a building's own model lays round it, its paving or its
+      terrace (`covers` in designs.ts), in any year.
     - The Villa Publica and the voting enclosure are points, their
       plans unknown.
   - **The ground between the houses** (`shading.ts`): trodden earth, varying only a
@@ -1627,14 +1631,33 @@ What is known and what is generated are kept apart in the data too:
     porticoes and forums (`PORTICUS_WORKS`, the court as the yard), and every
     other type (`GENERAL_WORKS`, rising a course at a time). A bridge has
     no scaffold.
-  - **The Mausoleum of Augustus is only ever a building site**, since our period ends
-    before it was finished, so it has a model of its own (`mausoleum.ts`), a state for
-    each year from 31 to 27 BCE. Its plan is von Hesberg's. Its method is Cordingley and
+  - **The Mausoleum of Augustus** has a model of its own, a state for each year from 31 to
+    23 BCE and then the finished tomb. Its rings and outer wall (`mausoleum.ts`) are on von
+    Hesberg's plan. Their method is Cordingley and
     Richmond's, read off its concrete (_PBSR_ 10, 1927, pp. 28, 34): the travertine
     laid course by course and the concrete behind it, inner walls cast between short
     planks tied over the top, earth rammed into the hollows as each lift hardened, all
-    of it rising together with no scaffold. What stood in each year, the cranes' places,
-    the ramp and the yard are guesses, and its record says so.
+    of it rising together with no scaffold. What is over the outer wall (`tumulus.ts`) is
+    his restoration, measured off his elevation: terraces of earth stepped by two low
+    walls, a drum with a Doric entablature and shields, a second mound, and Augustus in
+    bronze on the top. Strabo gives the mound, its evergreens and the statue (5.3.8), and
+    blocks of the entablature were found; the rest is reconstruction. The evergreens are
+    low bushes, since cypresses would hide the drum. The two obelisks and the bronze
+    tablets by its door are left out as later. What stood in each year, that it was finished
+    in 22, the cranes' places, the ramp and the yard are guesses, and its record says so.
+  - **The Ara Pacis** (`arapacis.ts`) goes up from 13 to 10 BCE and stands from its
+    dedication in 9. Its size, its two doors, its nine steps and what was carved where are
+    known; its reliefs are shapes in their places, not copies. It stands on a terrace level
+    with the Via Flaminia, whose outline is a guess, as are the heights of its bands, its
+    doors' width and the order of its works. It is drawn in bare marble: it was painted, but
+    no source read here says how.
+  - **Augustus' obelisk** (`obelisk.ts`) is raised in 11 BCE among derricks, as Ammianus
+    describes another's raising in 357 CE (17.4.15), and stands from 10. North of it runs a
+    strip of paving with a bronze line for its shadow at noon (Pliny, _NH_ 36.72), its bars
+    where the shadow of a point 29.6 m up falls through the year. It is not the dial over a
+    whole plaza once proposed, for which nothing has been found. The strip's width is that of
+    the piece relaid under Domitian. The base, the shaft's thickness and the works are
+    guesses.
   - **The Tabularium goes up on its own plan** (`tabularium.ts`), a state for each year
     from 78 to 66 BCE, because what is known best of it is what the finished building
     hides: the shafts, rooms and sealed chambers in its concrete (Delbrück,
@@ -1751,15 +1774,26 @@ What is known and what is generated are kept apart in the data too:
     guess. The Diribitorium (`diribitorium.ts`), slowly from about 20 and unroofed at Agrippa's
     death in 12 (Dio 55.8.4), then under its larch beams 100 Roman feet long. Only the years
     they were finished are recorded, and the records say so.
+  - **Agrippa's bridge** has four piers and the openings between them from what lay on the
+    river's bed (Borsari 1887; Hoggarth 2019, p. 39). Nothing of it was found above the
+    water: its stone arches, width and height are guesses, and so are its years, which are
+    those of the aqueduct it may have carried.
+  - **The Porticus Vipsania** (`vipsania.ts`) goes up from 10 to 5 BCE, half built in 7 when Dio
+    has it "not yet finished" (55.8.4). Its remains are not identified, so its place in the
+    park, its plan and its six states are guesses. Agrippa's map of the world is painted on its
+    inner wall, a sketch in the cloak-shaped outline Strabo gives the inhabited world (2.5.6),
+    not a copy: nothing of the map survives. The finished roof hides it at every tilt the
+    camera has, so in 5 the roof is still open over it, for the painters' light.
   - **Portunus's temple goes up on an older one** (`portuni.ts`), a state for each year from
     80 to 76 BCE: the old platform cut down, travertine slabs clamped round tufa and rammed
     earth, tufa walls between travertine columns, white stucco last (Adam 1994, pp. 6, 45–49,
     102; Fiechter 1906, p. 245). It is dated only to within a few decades, so the years, the order
     and the yard are guesses, and the record says so.
-  - **Three bridges are building sites** (`bridgeworks.ts`), each drawn at one moment of
-    its year: the Fabrician in 62 BCE with one arch closed and the other half laid; the
+  - **Four bridges are building sites** (`bridgeworks.ts`), each drawn at one moment of
+    each year: the Fabrician in 62 BCE with one arch closed and the other half laid; the
     Cestian in 46, a guessed year, with its piers being founded; the old bridge of piles in
-    60 and 32, broken by storm (Dio 37.58.3, 50.8.3) and going up again. The dams of stakes
+    60 and 32, broken by storm (Dio 37.58.3, 50.8.3) and going up again; and Agrippa's from 22
+    to 20, pier by pier from the city's bank. The dams of stakes
     and clay, and the screw and wheel that empty them, are Vitruvius's (5.12.5–6). The
     stones that carried the Fabrician bridge's timber frames still stand out from its pier
     (Camardo and Rossetto). The frames themselves, how far each had got, the boats, rafts,

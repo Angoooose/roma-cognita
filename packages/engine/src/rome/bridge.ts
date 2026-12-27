@@ -34,6 +34,8 @@ export interface Bridge {
   footings?: boolean
   /** Faced in travertine, its piers and the undersides of its arches in grey peperino. */
   dressed?: boolean
+  /** Dressed in one stone throughout, the undersides of its arches too. */
+  oneStone?: boolean
   /** Its parapet of bronze rails between posts with four-faced heads, not a wall. */
   herms?: boolean
   /** Pilasters framing its flood arch. */

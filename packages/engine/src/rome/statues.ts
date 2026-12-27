@@ -57,14 +57,14 @@ const HAUNCHES: [number, number] = [-0.34, 0.76]
 /** How far back it rears, radians. */
 const REARED = 0.52
 
-type Carve = (ovals: Drawn[], how?: Carving) => void
+export type Carve = (ovals: Drawn[], how?: Carving) => void
 
 /**
  * A sculptor's hand at (u, v) on `z`: it carves in units of `s` metres, x to the right
  * of the frame's front, y towards the front, z up. With `reared`, all it carves is
  * tipped back by that angle about a horse's haunches.
  */
-function carver(
+export function carver(
   F: Frame,
   u: number,
   v: number,

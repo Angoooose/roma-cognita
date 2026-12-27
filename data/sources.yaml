@@ -1364,6 +1364,41 @@
     on wood" (p. 27). Its outer face on a tall base mould, "in headers and stretchers", from
     Peruzzi's drawing. Its compartments and passage are the model's (pls X, XIV).
 
+- id: ammianus
+  kind: ancient
+  citation: Ammianus Marcellinus, Res Gestae
+  edition: J. C. Rolfe's English translation (Loeb, 1935–1940), on LacusCurtius, one page per book
+  url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Ammian/home.html
+  usedBy: packages/engine/src/rome/obelisk.ts
+  note: >-
+    17.4.13–15 tells how the largest obelisk in Rome was brought by ship and raised in the
+    Circus Maximus in 357 CE, with "a very grove of derricks" and men turning wheels.
+
+- id: frischer-2017
+  kind: modern
+  citation: >-
+    B. Frischer et al., "New Light on the Relationship between the Montecitorio Obelisk and
+    Ara Pacis of Augustus", Studies in Digital Heritage 1.1 (2017), pp. 18–119
+  url: https://scholarworks.iu.edu/journals/index.php/sdh/article/view/23331
+  usedBy: >-
+    packages/engine/src/rome/obelisk.ts, packages/engine/src/rome/arapacis.ts,
+    pipeline/src/rome/designs/campus.ts
+  note: >-
+    Open access. Locators are the page numbers printed in it ("1:35"). Where the obelisk
+    and the altar stood and how each was turned, the obelisk's height, and what paving is
+    attested between them.
+
+- id: museo-ara-pacis
+  kind: modern
+  citation: >-
+    Sovrintendenza Capitolina ai Beni Culturali, Museo dell'Ara Pacis: the pages on the
+    altar's outside, inside and altar table
+  url: https://www.arapacis.it/en
+  usedBy: packages/engine/src/rome/arapacis.ts
+  note: >-
+    Locators are its page titles. The monument as it was rebuilt in 1938, a quarter turned
+    from how it stood.
+
 - id: ozdengiz-mausoleum
   kind: modern
   citation: >-
@@ -1524,7 +1559,9 @@
   kind: ancient
   citation: Aulus Gellius, Noctes Atticae
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/2*.html
-  note: 2.10, Varro on the favisae and Catulus's wish to lower the Area Capitolina.
+  note: >-
+    2.10, Varro on the favisae and Catulus's wish to lower the Area Capitolina; 14.5.1, a
+    walk in the Campus Agrippae.
 
 - id: cicero-div
   kind: ancient
@@ -3711,3 +3748,38 @@
   note: >-
     The excavator's own summary of the house's two phases and their dates; the book itself was
     not open to read.
+
+- id: borsari-1887-ponte
+  kind: modern
+  citation: >-
+    L. Borsari, report on a boundary stone of the Tiber's banks, Notizie degli scavi di
+    antichità (1887), pp. 323–327
+  url: https://archive.org/details/notiziedeglisca4188unse_1
+  usedBy: pipeline/src/rome/designs/south.ts, packages/engine/src/rome/bridgeworks.ts
+  note: >-
+    In Italian, public domain. The stone that names the Pons Agrippae, and the bridge's
+    abutment and a pier found 160 m above the Ponte Sisto, with their stone, courses and
+    clamps, as the divers described them.
+
+- id: borsari-1887-portici
+  kind: modern
+  citation: >-
+    L. Borsari, "I portici della regione VII", Bullettino della Commissione archeologica
+    comunale di Roma 15 (1887), pp. 141–148
+  url: https://archive.org/details/bullettinodella29unkngoog
+  usedBy: packages/engine/src/rome/vipsania.ts, pipeline/src/rome/designs/campus.ts
+  note: >-
+    In Italian, public domain; the scan's letters are often misread. What had been found
+    of the porticoes along the east side of the Via Lata, and where he put Polla's.
+
+- id: hoggarth-2019
+  kind: modern
+  citation: >-
+    C. Hoggarth, Bridging the Tiber: Movement, Space and Experience (PhD thesis, University
+    of Kent, 2019)
+  url: https://kar.kent.ac.uk/80331/
+  usedBy: pipeline/src/rome/designs/south.ts
+  note: >-
+    Open access. Locators are its printed pages. Pp. 33–45 set out the evidence for the
+    Pons Agrippae and the openings between its piers (after Le Gall and Galliazzo), and
+    doubt that the piers are its.
