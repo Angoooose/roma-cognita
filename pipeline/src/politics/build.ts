@@ -25,7 +25,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { availableParallelism } from 'node:os'
 import { Worker } from 'node:worker_threads'
-import { DATA_RECT, TILE_TEXELS, tileRect } from '@roma-cognita/world'
+import { DATA_RECT, TILE_TEXELS, tileRect, WINDOW } from '@roma-cognita/world'
 import { formatYear, type Endpoint, type SourceRef } from '@roma-cognita/schema'
 import { loadDataset, ROOT_DIR } from '../load.ts'
 import { passageUrl, workUrl } from '../passages/passage.ts'
@@ -133,7 +133,9 @@ async function main() {
               ii < 0 || jj < 0 || ii >= n || jj >= n ? 0 : waterCodes[level][jj * n + ii]
             const source = code === 2 ? findCoastTile({ level, i: ii, j: jj }) : null
             if (code === 2 && !source)
-              throw new Error(`coast tile ${level}/${ii}/${jj} is a shore tile but was not found`)
+              throw new Error(
+                `coast tile ${level}/${ii}/${jj} is a shore tile but was not found`,
+              )
             shore.push(source ? { code, source } : { code })
           }
         }
@@ -231,13 +233,11 @@ function timeSeries(data: ReturnType<typeof loadDataset>) {
   // The page a quote was read on, where there is one, before the link the locator builds.
   const cited = (sources: SourceRef[]) =>
     sources.map((s) => ({ ...s, passage: s.url ?? passageUrl(s.source, s.locator) }))
-  const years = data.claims.flatMap((c) => [c.from.year, c.to.year])
-  const window = [Math.min(...years), Math.max(...years)]
   return {
     _comment:
       'Years are astronomical (1 BCE = 0). Atom labels are 1-based positions in `atoms`; 0 is unclaimed land, `sea` the open sea.',
-    window,
-    windowText: window.map((y) => formatYear(y)),
+    window: WINDOW,
+    windowText: WINDOW.map((y) => formatYear(y)),
     sea: SEA,
     atoms: data.atoms.map((a) => ({
       id: a.id,

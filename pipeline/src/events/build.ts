@@ -82,7 +82,18 @@ const date = (d: HistoricalEvent['from']): EventDate => ({
   text: d.text,
 })
 
-const personName = (id: string) => preferred(persons.get(id)!.names)
+/** What a person was called in `year`: a name with dates holds within them, over one without. */
+function personName(id: string, year: number) {
+  const { names } = persons.get(id)!
+  const dated = names.find(
+    (n) =>
+      n.preferred &&
+      (n.from || n.to) &&
+      (!n.from || n.from.year <= year) &&
+      (!n.to || year <= n.to.year),
+  )
+  return dated?.text ?? preferred(names)
+}
 
 /** The fields a passage may support, in the words the panel prints: `for the date`. */
 function inWords(field: string): string | undefined {
@@ -135,7 +146,7 @@ function sourcesOf(e: HistoricalEvent): EventSource[] {
   for (const p of e.parties) {
     // A party's passage is for the people in it, or the state where it names nobody.
     const who = p.people.length
-      ? p.people.map(personName)
+      ? p.people.map((id) => personName(id, e.from.year))
       : p.polity
         ? [nameOf('polity', p.polity, e.from.year)]
         : []
@@ -170,7 +181,10 @@ async function entry(e: HistoricalEvent): Promise<EventEntry> {
       outcome: p.outcome,
       people: p.people.map((id) => {
         const { dprr } = persons.get(id)!
-        return { name: personName(id), id: dprr ? (`dprr:${dprr}` as const) : undefined }
+        return {
+          name: personName(id, e.from.year),
+          id: dprr ? (`dprr:${dprr}` as const) : undefined,
+        }
       }),
       confidence: p.confidence ?? e.confidence,
       note: p.note,

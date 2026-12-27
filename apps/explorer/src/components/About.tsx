@@ -45,9 +45,9 @@ export function About({ years }: { years: string }) {
         <ScrollArea className="min-h-0 flex-1">
           <div className="space-y-6 px-8 pb-8 text-[0.9375rem] leading-relaxed">
             <p className="text-base">
-              A map of the late Roman Republic, from the Gracchi in 133 BCE to Augustus’s
-              settlement in 27. As you move through the years, provinces and kingdoms change
-              hands, roads appear as they’re built, and each province shows who governed it.
+              A map of the Roman world, from the Gracchi in 133 BCE to the death of Augustus
+              in 14 CE. As you move through the years, provinces and kingdoms change hands,
+              roads appear as they’re built, and each province shows who governed it.
             </p>
 
             <Section title="Where it stands">
@@ -55,10 +55,11 @@ export function About({ years }: { years: string }) {
                 It’s a work in progress. The provinces, client kingdoms, neighbouring
                 powers, towns and roads cover the whole period. All 4,876 people in the
                 Digital Prosopography of the Roman Republic are in, but the ones it doesn’t
-                cover, like the client kings, aren’t yet. Zoom right into Rome and a 3D
-                model of the city rises out of the ground. Some of the landscape is still
-                modern, mostly river courses and a scatter of small lakes, and it’s being
-                corrected bit by bit. It’s made for desktop browsers.
+                cover, like the client kings and everyone who held office after 31 BCE,
+                aren’t yet. Zoom right into Rome and a 3D model of the city rises out of the
+                ground. Some of the landscape is still modern, mostly river courses and a
+                scatter of small lakes, and it’s being corrected bit by bit. It’s made for
+                desktop browsers.
               </p>
             </Section>
 

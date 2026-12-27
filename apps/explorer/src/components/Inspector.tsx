@@ -41,7 +41,7 @@ import { PersonLink } from '@/components/PersonLink.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { type FastiLine, knownName } from '@/lib/people.ts'
+import { type FastiLine, knownName, PEOPLE_LAST_YEAR } from '@/lib/people.ts'
 
 /**
  * The inspector: click the map, and it says who held that ground in the year shown,
@@ -665,7 +665,8 @@ function TermBar(props: {
  * Who held command in the year shown, from DPRR through data/dprr-provinces.yaml, with
  * their staff folded beneath. "In command", not "governor": in a civil war the generals
  * in a province are listed with its governor. Two in one year is ordinary, the outgoing
- * man before his successor. "No one attested" is an answer, not a blank.
+ * man before his successor. "No one attested" is an answer, not a blank; past the end of
+ * DPRR's own record it would be a false one, so the row says that instead.
  */
 function InCommand({ polity, year }: { polity: string; year: number }) {
   const people = usePeople((s) => s.people)!
@@ -695,7 +696,7 @@ function InCommand({ polity, year }: { polity: string; year: number }) {
           ))
         ) : (
           <IndexRow mark={<EmptySwatch />} from={year} to={year} now={said} faint>
-            No one attested
+            {year > PEOPLE_LAST_YEAR ? 'Not recorded after 31 BCE' : 'No one attested'}
           </IndexRow>
         )}
       </ol>
@@ -736,7 +737,9 @@ function AllGovernors({ hit }: { hit: PoliticalHit }) {
   const fills = useRomeFills()
   const { span, claims } = useClaims(hit)
   if (!span) return null
-  const lines = people.fasti(hit.polity!.id, heldYears(claims, span))
+  // Past the end of DPRR's record a year without a name is not a gap in the evidence.
+  const years = heldYears(claims, span).filter((y) => y <= PEOPLE_LAST_YEAR)
+  const lines = people.fasti(hit.polity!.id, years)
   const count = new Set(lines.flatMap((l) => (l.kind === 'term' ? [l.person.id] : []))).size
   if (!count) return null
   const said = (y: string) => `In command in ${y}`

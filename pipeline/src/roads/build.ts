@@ -31,7 +31,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { DATA_RECT, projection } from '@roma-cognita/world'
+import { DATA_RECT, projection, WINDOW } from '@roma-cognita/world'
 import { formatYear } from '@roma-cognita/schema'
 import { loadDataset, ROOT_DIR, CACHE_DIR } from '../load.ts'
 import { firstYear } from './dating.ts'
@@ -40,8 +40,8 @@ const SRC = join(CACHE_DIR, 'itinere/itinere_roads.geojson')
 const URL_SRC = 'https://zenodo.org/records/17122148/files/itinere_roads.geojson?download=1'
 const OUT = join(ROOT_DIR, 'build/roads')
 
-/** The last year the map claims to show: the end of the window, 27 BCE. */
-const CUTOFF = -26
+/** The last year the map claims to show. */
+const CUTOFF = WINDOW[1]
 /** Douglas–Peucker tolerance in plane metres: well under a pixel at the closest zoom. */
 const TOLERANCE_M = 25
 

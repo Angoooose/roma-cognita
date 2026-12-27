@@ -576,6 +576,9 @@ export interface Relative {
   group: FamilyGroup['name']
 }
 
+/** The last year DPRR records who held office, astronomical: 31 BCE. */
+export const PEOPLE_LAST_YEAR = -30
+
 const GROUPS = ['Parents', 'Spouses', 'Children', 'Siblings', 'Wider family'] as const
 export interface FamilyGroup {
   name: (typeof GROUPS)[number]

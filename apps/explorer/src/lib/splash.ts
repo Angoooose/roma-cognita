@@ -49,8 +49,8 @@ const started = performance.now()
  */
 export function startSplash(year: number) {
   if (!ruler || !yearText) return
-  const first = 1 - Number(ruler.dataset.first)
-  const last = 1 - Number(ruler.dataset.last)
+  const first = Number(ruler.dataset.first)
+  const last = Number(ruler.dataset.last)
   const at = (Math.min(last, Math.max(first, year)) - first) / (last - first)
   ruler.style.setProperty('--at', String(at))
   yearText.textContent = formatYear(year)

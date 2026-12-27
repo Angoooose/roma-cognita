@@ -18,7 +18,7 @@ import {
   Spark,
   sortKey,
 } from './book.tsx'
-import { DATA, type Kind, KINDS, type Source } from './data.ts'
+import { DATA, type Kind, KINDS, mapYears, type Source } from './data.ts'
 
 /**
  * The sources as the index at the back of a book: one leaf, running heads, a preface
@@ -88,7 +88,7 @@ export function BookIndex({ onOpen }: { onOpen: (id: string) => void }) {
         </h1>
         <Fleuron className="mx-auto my-5 w-64" />
         <p className="text-lg text-muted-foreground italic">
-          the works on which the map of the Roman world, 133–27 BCE, rests
+          the works on which the map of the Roman world, {mapYears()}, rests
         </p>
       </header>
 
@@ -342,7 +342,7 @@ function Slip({ s }: { s: Source }) {
         <>
           <div className="flex items-end gap-3">
             <Spark values={s.coverage} width={150} height={20} color="currentColor" />
-            <span className="figures text-[0.7rem] opacity-70">133–27 BCE</span>
+            <span className="figures text-[0.7rem] opacity-70">{mapYears()}</span>
           </div>
           <div className="figures opacity-80">
             {s.records} records

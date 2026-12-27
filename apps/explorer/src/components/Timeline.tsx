@@ -156,11 +156,11 @@ export function TimelinePanel({
 }
 
 /**
- * The ruler grows with the window, 4.2 px a year, between 300 px (68–27 BCE fitted it)
- * and 460, so a longer window stays legible without taking the corner.
+ * The ruler grows with the window, 4.2 px a year, between 300 px and 620, so each year
+ * keeps its own tick and bar without the ruler taking the whole foot of the map.
  */
 const scaleWidth = (first: number, last: number) =>
-  Math.round(Math.min(460, Math.max(300, (last - first) * 4.2)))
+  Math.round(Math.min(620, Math.max(300, (last - first) * 4.2)))
 /** The narrowest gap, in px, a number on the ruler keeps from its neighbour. */
 const LABEL_GAP = 22
 /** The index is the sea names' gold (labels/LabelLayer.ts), apart from the cream rule. */
@@ -189,13 +189,15 @@ function Scale(props: {
   // too close to an end gives way to it.
   const perYear = (scaleWidth(first, last) - 28) / (last - first)
   const every = perYear * 5 >= LABEL_GAP ? 5 : 10
-  const ticks: { year: number; bce: number; major: boolean; label: boolean }[] = []
+  const ticks: { year: number; text: string; major: boolean; label: boolean }[] = []
   for (let y = first; y <= last; y++) {
-    const bce = 1 - y
-    const major = bce % 5 === 0
+    // Counted in its own era, which the last year names where it is not BCE.
+    const n = y <= 0 ? 1 - y : y
+    const major = n % 5 === 0
     const end = y === first || y === last
     const clear = Math.min(y - first, last - y) * perYear >= LABEL_GAP
-    ticks.push({ year: y, bce, major, label: end || (bce % every === 0 && clear) })
+    const text = y === last && y > 0 ? formatYear(y) : String(n)
+    ticks.push({ year: y, text, major, label: end || (n % every === 0 && clear) })
   }
   const [pointed, setPointed] = useState<{ year: number; x: number; top: number } | null>(
     null,
@@ -262,13 +264,15 @@ function Scale(props: {
                 {t.label && (
                   <text
                     x={at(t.year)}
+                    // The last, with its era, keeps inside the strip.
+                    dx={t.text.includes(' ') ? 7 : 0}
                     y={RULE_Y + 18}
-                    textAnchor="middle"
+                    textAnchor={t.text.includes(' ') ? 'end' : 'middle'}
                     fill="currentColor"
                     fillOpacity={t.major ? 0.9 : 0.65}
                     className="figures text-xs"
                   >
-                    {t.bce}
+                    {t.text}
                   </text>
                 )}
               </g>

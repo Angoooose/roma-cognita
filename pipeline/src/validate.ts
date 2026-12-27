@@ -12,6 +12,8 @@
  *   npm run data:validate -- <dir>      validate another data directory
  */
 import { resolve } from 'node:path'
+import { formatYear } from '@roma-cognita/schema'
+import { WINDOW } from '@roma-cognita/world'
 import { DATA_DIR, readDataset, type Issue } from './load.ts'
 import { checkDataset, doubts, evidence, type Doubt } from './rules.ts'
 
@@ -76,6 +78,14 @@ export function validate(
     out += section(
       `UNCERTAIN — confidence: uncertain (${d.uncertain.length})`,
       doubtLines(d.uncertain),
+    )
+    out += section(
+      `UNREAD PAST 27 BCE — records of the city drawn on to ${formatYear(WINDOW[1])} as they stood in 27 (${d.unreadEnds.length})`,
+      doubtLines(d.unreadEnds),
+    )
+    out += section(
+      `UNREAD PAST 27 BCE — records of the world not drawn after 27 (${d.unreadWorld.length})`,
+      doubtLines(d.unreadWorld),
     )
     out += section('NOT CHECKED', [
       ...(e.quotes.unread
