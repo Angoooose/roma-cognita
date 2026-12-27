@@ -38,7 +38,7 @@
       quote: >-
         the hostility of the Cantabri and Astures. … Augustus, who was now
         consul for the ninth time, with Marcus Silanus as colleague
-      supports: [from, parties]
+      supports: [parties]
     - source: cassius-dio
       locator: '54.11.5'
       quote: >-
@@ -49,6 +49,30 @@
       url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
       quote: >-
         praeterea ulteriores Gallaeciae partes
+      supports: [parties]
+    - source: cassius-dio
+      locator: '53.23.1'
+      quote: >-
+        After this he became consul for the eighth time, together with
+        Statilius Taurus
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.10.1'
+      quote: >-
+        The consul that year was Gaius Sentius
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.5.1'
+      quote: >-
+        they were defeated and reduced to slavery by him, and the Astures
+        likewise
+      supports: [parties]
+    - source: florus
+      locator: '2.33.52'
+      quote: >-
+        he brought some of the inhabitants down from the mountains, secured
+        the fidelity of others by taking hostages, and sold others, by right
+        of conquest, into slavery.
       supports: [parties]
   confidence: certain
   review: draft
@@ -96,7 +120,7 @@
   summary: >-
     Augustus' legates ringed the Gallaecians on Mount Medullius with a ditch;
     most of them killed themselves rather than be taken.
-  from: 25 BCE
+  from: { earliest: 26 BCE, latest: 25 BCE }
   partOf: [augustus-cantabrian-war]
   prominence: 4
   parties:
@@ -125,11 +149,26 @@
       quote: >-
         Antistius et Firmius legati magnis grauibusque bellis perdomuerunt.
       supports: [parties]
+    - source: florus
+      locator: '2.33.51'
+      quote: >-
+        Caesar received the news of these operations, which were carried out
+        by Antistius and Furnius, his lieutenant-generals, and Agrippa, while
+        he was wintering on the coast at Tarraco.
+      supports: [from, parties]
+    - source: suetonius-aug
+      locator: '26'
+      quote: >-
+        the eighth and ninth at Tarraco
+      supports: [from]
   confidence: uncertain
   review: needs-check
   note: >-
-    The year is that of Augustus' campaign; neither writer gives it. The hill is
-    not located.
+    Neither Florus nor Orosius (who writes "Firmius") gives the year; Florus
+    puts it before a winter Augustus spent at Tarraco, as he did at the start
+    of 26 and of 25. Dio has C. Furnius newly arrived in 22 (54.5.1), so
+    either the legate at the hill is another man or the siege is later. The
+    hill is not located.
 
 - id: cantabrian-rising-of-22
   kind: revolt
@@ -160,9 +199,10 @@
         he also aided Carisius
       supports: [parties]
     - source: cassius-dio
-      locator: '54.4.1'
+      locator: '54.1.1'
       quote: >-
-        he restored to the people both Cyprus and Gallia Narbonensis
+        The following year, in which Marcus Marcellus and Lucius Arruntius
+        were consuls
       supports: [from]
   confidence: probable
   review: draft
