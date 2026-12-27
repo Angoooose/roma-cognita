@@ -603,15 +603,28 @@
   from: before 133 BCE
   to: after 14 CE
   prominence: 1
-  status: civitas foederata
+  status:
+    - value: civitas foederata
+      from: before 133 BCE
+      to: 50 BCE
+    - value: municipium
+      from: 49 BCE
+      to: after 14 CE
+      note: Caesar gave all its people the citizenship (Dio 41.24.1).
   labelSide: s
   sources:
     - { source: pleiades, locator: places/256177 }
-    - source: strabo
-      locator: '3.1.5'
+    - source: cassius-dio
+      locator: '41.24.1'
       quote: >-
-        having himself passed thirty days at Gades
-      supports: [to]
+        to all the people of Gades he granted citizenship, which the people
+        of Rome later confirmed to them
+      supports: [status]
+    - source: pliny-nh
+      locator: '4.119'
+      quote: >-
+        it has on it a city which enjoys the rights of Roman citizens
+      supports: [status, to]
   confidence: certain
   review: draft
 
