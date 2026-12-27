@@ -979,7 +979,7 @@
   names:
     - { text: Mare Aegyptium, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.113'

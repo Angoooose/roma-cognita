@@ -814,7 +814,7 @@
 - id: gulf-of-utica
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pleuger-2019
       locator: '§ 5.2.2'
@@ -980,7 +980,7 @@
 - id: alexandria-heptastadion
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: marriner-2008
       locator: 'abstract'
@@ -1029,7 +1029,7 @@
 - id: alexandria-great-harbour
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: goiran-2014
       locator: 'p. 26'
