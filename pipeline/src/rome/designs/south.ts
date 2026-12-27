@@ -541,4 +541,14 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     guessed: true,
     why: "The city's old river port, \"just N of\" the Pons Aemilius (DAR, Portunus; Tiberis: Grand Embankment), built or rebuilt in 179 BCE by M. Fulvius with the piers of the bridge (Livy 40.51.4). Its form and size are not known, and it may have been a basin cut into the bank: drawn as a quay along it with two flights of steps down to a landing, as the Emporium's had steps, and two barges at it, smaller than the Emporium's.",
   },
+  'domus-sub-s-caecilia': {
+    model: 'atriumHouse',
+    at: [12.475929, 41.887547],
+    size: [35, 41.5],
+    bearing: 296.7,
+    h: 5.2,
+    // The street its door is drawn on.
+    approach: 8,
+    why: "The house under S. Cecilia in Trastevere, on the pieces of it SITAR maps (27527), measured along the wall of Grotta Oscura tufa, which lies about 31° east of north. Two tufa columns stand 3.75 m apart across that line and 3 m along it: taken as opposite corners of the four round the opening of the atrium's roof, they put its middle 5.6 m from that wall and 5.2 m from another short wall north of them, an atrium of about 11.2 by 10.3 m, where SITAR has it 'circa 11,40 x 9,90 m, forse con ingresso da ovest'. A street paved in basalt ran along that side, about 14 m from the atrium (27530): the front and door are drawn towards it, at a guess of the depth of the rooms between. Two columns of peperino 3.1 m apart, 17 m south of the atrium's wall there, 'potrebbero appartenere a un peristilio': drawn as part of its south walk, its other sides guessed. A decorated floor 19 to 24 m east of the wall is 'probabilmente' of the same house: drawn as a second range round a yard, its plan guessed, with a walled garden beside it. All heights, roofs and doors are guessed.",
+  },
 }

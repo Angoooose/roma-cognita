@@ -248,6 +248,7 @@ export interface OtherDesign {
     | 'tabularium'
     | 'regia'
     | 'domus'
+    | 'atriumHouse'
     | 'courtHouse'
     | 'rostra'
     | 'shrine'

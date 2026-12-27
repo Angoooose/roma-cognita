@@ -352,6 +352,10 @@ export const ROADS: Road[] = [
           what: 'the right-bank end of the Pons Aemilius: its first stretch was the later Via Portuensis\', which "started from the pons Aemilius" (Platner & Ashby, Via Campana, p. 561; Via Portuensis, p. 566)',
         },
         {
+          at: [12.476172, 41.887322],
+          what: 'clear of the east end of the house under S. Cecilia (SITAR 27527), whose floors reach some 24 m east of its atrium: that the road passed on this side of it is a guess',
+        },
+        {
           sitar: 11922,
           what: 'a road running north–south, 4–5 m wide, beside a burial ground of the 1st century BCE (SITAR 11922), on the shared stretch before the Portuensis "diverged to the right into hilly country from a far older road, the Via Campana" (Ashby 1927, p. 217)',
         },

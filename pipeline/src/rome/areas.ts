@@ -115,6 +115,20 @@ export const OUTSIDE: Profile = {
   trees: 0.06,
 }
 
+/**
+ * The quarter across the river (model.ts `QUARTERS`): half rural, so its houses are low and
+ * stand along the streets with their gardens behind them, a few with an atrium.
+ */
+export const TRANSTIBERIM: Profile = {
+  block: { depth: [44, 56], length: [60, 90] },
+  frontage: [7, 13],
+  storeys: [1, 2],
+  open: 0.35,
+  small: 0.2,
+  trees: 0.35,
+  gardens: true,
+}
+
 export const AREAS: Area[] = [
   // The slopes under the houses of the top: a shop on the street with a house of about
   // 50 BCE by it (SITAR, investigation 8336).

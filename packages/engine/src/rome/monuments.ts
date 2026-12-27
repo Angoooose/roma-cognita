@@ -2673,8 +2673,12 @@ interface Domus {
   pools?: number[]
   /** Which of `courts` has a gutter of travertine round it, inside its columns, its floor tufa. */
   gutter?: number
+  /** Which of `courts` is an atrium's opening, its roof on a column at each corner, and how far its walls stand behind them, across and along. */
+  tetrastyle?: { court: number; hall: [number, number] }
   /** Whether its door is in its back, not its front. */
   rearDoor?: boolean
+  /** How far across from the middle its door is, metres. */
+  door?: number
   /** A warehouse's rooms opening on its courts, not a house's front door. */
   store?: boolean
 }
@@ -2702,27 +2706,29 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
     })
   // The courts: their walls down to the ground, a pool, a garden or a paved yard.
   courts.forEach(([cw, cl, cu, cv, garden], k) => {
+    const atrium = d.tetrastyle?.court === k ? d.tetrastyle.hall : null
     const walk =
       d.colonnade === 'all' ? WALK + 0.8 : d.colonnade === k ? (d.walk ?? WALK) : 0
+    const [wu, wv] = atrium ?? [walk, walk]
     const [u0, u1] = [cu - cw / 2, cu + cw / 2]
     const [v0, v1] = [cv - cl / 2, cv + cl / 2]
     F.box(
-      u0 - walk,
-      u1 + walk,
-      v0 - walk,
-      v1 + walk,
+      u0 - wu,
+      u1 + wu,
+      v0 - wv,
+      v1 + wv,
       0.02,
       0.06,
       garden ? PART.garden : d.store || d.gutter === k ? C.tufa : C.travertine,
     )
     for (const [a, b, c, e] of [
-      [u0 - walk, u1 + walk, v0 - walk - 0.02, v0 - walk],
-      [u0 - walk, u1 + walk, v1 + walk, v1 + walk + 0.02],
-      [u0 - walk - 0.02, u0 - walk, v0 - walk, v1 + walk],
-      [u1 + walk, u1 + walk + 0.02, v0 - walk, v1 + walk],
+      [u0 - wu, u1 + wu, v0 - wv - 0.02, v0 - wv],
+      [u0 - wu, u1 + wu, v1 + wv, v1 + wv + 0.02],
+      [u0 - wu - 0.02, u0 - wu, v0 - wv, v1 + wv],
+      [u1 + wu, u1 + wu + 0.02, v0 - wv, v1 + wv],
     ])
       F.box(a, b, c, e, 0, H, wall, null)
-    if (walk) {
+    if (wu) {
       const [beam, D] = [0.6, 0.6]
       for (const [a, b, c, e] of [
         [u0 - D, u1 + D, v0 - D, v0],
@@ -2732,7 +2738,7 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
       ])
         F.box(a, b, c, e, H - beam, H, face, null, true)
       const [nu, nv] = [cw, cl].map((s) =>
-        Math.max(2, Math.round(s / (d.store ? 5.5 : 3.2))),
+        atrium ? 1 : Math.max(2, Math.round(s / (d.store ? 5.5 : 3.2))),
       )
       const at = new Map<string, [number, number]>()
       const post = (u: number, v: number) =>
@@ -2742,8 +2748,16 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
       for (let i = 0; i <= nv; i++)
         for (const u of [u0 - D / 2, u1 + D / 2]) post(u, v0 - D / 2 + ((cl + D) * i) / nv)
       for (const [u, v] of at.values())
-        F.column(u, v, d.store ? 0.7 : 0.5, 0.06, H - beam - 0.06, 'tuscan', C.travertine)
-      if (!d.store && d.gutter !== k) return
+        F.column(
+          u,
+          v,
+          d.store ? 0.7 : 0.5,
+          0.06,
+          H - beam - 0.06,
+          'tuscan',
+          atrium ? C.tufa : C.travertine,
+        )
+      if (!d.store && !atrium && d.gutter !== k) return
     }
     if (d.store) {
       // Doors all round the yard, one to each storeroom.
@@ -2805,7 +2819,44 @@ const domus: Build<Design & Domus> = (F, d, w, l, face) => {
   if (d.row) shopRow(F, d.row, l / 2, face)
   const dw = d.store ? 3 : 1
   const at = (d.rearDoor ? -1 : 1) * (l / 2 + 0.03)
-  F.quad([-dw, at, 0], [dw, at, 0], [dw, at, 3], [-dw, at, 3], PART.door)
+  const c = d.door ?? 0
+  F.quad([c - dw, at, 0], [c + dw, at, 0], [c + dw, at, 3], [c - dw, at, 3], PART.door)
+}
+
+/**
+ * The house under S. Cecilia (pipeline designs/south.ts, where its sources are): rooms
+ * round an atrium of four columns and a colonnaded garden beside it, a lower range round
+ * a yard behind, and a walled garden in the corner between them. Its front is to the
+ * street on the west; the atrium is on its right as one looks out.
+ */
+const atriumHouse: Build<Design & { h: number }> = (F, d, w, l, face, shade) => {
+  // The front block's length, and the back one's width.
+  const [front, back] = [22.5, 18]
+  const main: Domus = {
+    h: d.h,
+    courts: [
+      [3, 3.75, 7.25, -0.15, false],
+      [8.4, 8.55, -10.3, 3.27, true],
+    ],
+    tetrastyle: { court: 0, hall: [3.65, 3.7] },
+    colonnade: 1,
+    door: 7.25,
+  }
+  const rear: Domus = { h: d.h - 1.4, courts: [[6, 6, 0, 0, false]], pools: [] }
+  const at = w / 2 - back / 2 - 5
+  domus(F.sub(0, (l - front) / 2), { ...d, ...main }, w, front, face, shade)
+  domus(F.sub(at, -front / 2), { ...d, ...rear }, back, l - front, face, shade)
+  const [u1, v0, v1] = [at - back / 2, -l / 2, l / 2 - front]
+  const T = 0.45
+  F.box(-w / 2, u1, v0, v1, 0.02, 0.06, PART.garden)
+  F.box(-w / 2, u1, v0, v0 + T, -F.deep, 2.4, face)
+  F.box(-w / 2, -w / 2 + T, v0, v1, -F.deep, 2.4, face)
+  for (const [u, v] of [
+    [0.3, 0.3],
+    [0.7, 0.35],
+    [0.35, 0.75],
+  ])
+    F.tree(-w / 2 + (u1 + w / 2) * u, v0 + (v1 - v0) * v, 1.8, 'oak')
 }
 
 /**
@@ -4971,6 +5022,7 @@ const BUILD: Record<string, Build<never>> = {
   ara,
   bull,
   horrea: domus,
+  atriumHouse,
   temple: (F, d, w, l, face, shade) => temple(F, d as Temple, w, l, face, shade),
   tholos: (F, d, w, _l, face, shade) => tholos(F, d as Tholos, w / 2, face, shade),
   unknownTemple,

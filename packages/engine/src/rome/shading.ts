@@ -413,8 +413,8 @@ function planOver(
     mix(out, rgb(EARTH).mul(lit), walled.mul(0.8).mul(planUniforms.meshShown).mul(plate)),
   )
   const near = float(1).sub(smoothstep(1.2, 3, css(pxM)))
-  const worn = walled.mul(near).mul(plate).mul(planUniforms.meshShown)
-  If(worn.greaterThan(0.01), () => {
+  const shown = near.mul(plate).mul(planUniforms.meshShown)
+  If(shown.greaterThan(0.01), () => {
     const past = p0.b.mul(planUniforms.streetClamp).sub(3)
     const at = ex
       .add(planUniforms.plateOrigin.sub(planUniforms.laneOrigin))
@@ -430,7 +430,11 @@ function planOver(
       .greaterThan(years.x.sub(0.5))
       .and(planUniforms.year.lessThan(years.y.add(0.5)))
     const lane = min(lanes.r, select(stands, lanes.g, 1)).mul(LANE_CLAMP_M)
-    out.assign(mix(out, troddenEarth(ex, past, lane, css(pxM)).mul(lit), worn.mul(0.85)))
+    const earth = troddenEarth(ex, past, lane, css(pxM)).mul(lit)
+    // Outside the walls only the lanes are earth, the turf coming in along their edges.
+    const edge = lane.add(roughness(ex, 3.4, 38, css(pxM)).mul(1.1))
+    const track = float(1).sub(smoothstep(1.2, 2.8, edge))
+    out.assign(mix(out, earth, max(walled, track).mul(shown).mul(0.85)))
   })
 
   // The river's bank over the edges of the fields, outside the wall.

@@ -1383,14 +1383,32 @@ What is known and what is generated are kept apart in the data too:
       Emporium filling with warehouses, a fifth of its ground in 133 to
       seven-tenths from 50; outside the Porta Esquilina and along the Labicana and
       Praenestina; houses by the Porta Collina, but tombs only along the Salaria,
-      Nomentana and Tiburtina; the Trastevere bridgehead, filling a little by
-      50 (De Cristofaro, Di Mento and Rossi 2017); the valley between the Quirinal and
+      Nomentana and Tiburtina; across the river a small quarter at the Pons Aemilius
+      (below); the valley between the Quirinal and
       the Pincian, where fine floors were found some 250 m from the wall and from any
       known road (SITAR 2091, 2040), so its houses stand loose among the plots, on up to
       two in five, clear of the gardens; houses against the
       wall's outer face by the gates, late. The Campus west of the Flaminia is
       left open to the road's edge (Caesar's plan to build over it came to nothing: Cicero, Letters
       to Atticus 13.33a.1), and so is the Caelian beyond the wall.
+    - **Across the Tiber** the ground was half rural and thinly lived in until Augustus,
+      with building picking up in the late Republic (De Cristofaro, Di Mento and Rossi
+      2017, pp. 4–6), and the quarter by the bridge "rather modest" (Digital Augustan
+      Rome, Continentia). So it is one small quarter (`transtiberim` in `QUARTERS`,
+      `TRANSTIBERIM` in areas.ts), mostly one or two storeys high, on the fork of the Aurelia
+      and the Campana at the bridge's foot: houses along the streets, gardens behind
+      them, growing out from the bridge, from half its reach in 133 to all of it in 27. The lanes are worn in the turf in the years
+      houses stand along them (`lanes.ts`); one passes a piece of basalt paving found under the
+      Via Anicia (SITAR 27530), its line beyond that piece guessed. The quarter's limits, lanes
+      and houses are generated, but for the house under S. Cecilia, a record of its own
+      (`domus-sub-s-caecilia`): its atrium is set out from the walls and columns SITAR
+      maps, the rest of its plan guessed. No large building there has a flat roof, by
+      guess. Market
+      gardens and fields come up to its edge, which follows their hedges: garden ground has been dug some
+      600 m west of the quarter (SITAR 26809, of 400–201 BCE; 26811, Augustan), and Cicero thought of
+      buying gardens there (Letters to Atticus 12.19). Its tombs begin where the houses
+      end, with farms and country houses among them. The warehouses, mills and tall blocks
+      Trastevere is known for are the empire's, and are not drawn.
     - **The tombs** along the roads thicken, ×0.4 of the most in 133, ×0.6 by
       80, ×1.0 by 45, as SITAR's dated tombs within 4 km do (17 before 133, 45 in
       133–81, 58 in 80–28).

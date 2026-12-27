@@ -5027,6 +5027,98 @@
     the enlarged house was ready. That identification rests on placing the
     temple on the podium next to it, so it is uncertain.
 
+# --- across the Tiber ------------------------------------------------------------
+
+- id: domus-sub-s-caecilia
+  kind: house
+  within: roma
+  location: [12.47588, 41.88754]
+  names:
+    - { text: House under Santa Cecilia, lang: en, preferred: true }
+  from: { earliest: 124 BCE, latest: 101 BCE }
+  to: after 27 BCE
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A wall of large tufa blocks along the atrium’s east side, and shorter pieces of
+        others.
+      guessed: >-
+        Its outline, its other rooms, how high they stood, and that the door was to the
+        west.
+      sources:
+        - source: sitar
+          locator: '27527'
+          url: 'https://repositar.archeositarproject.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sitar:v_st_archaeo_part&outputFormat=application/json&propertyName=codice_pa,anno_da,anno_a,descrizione&cql_filter=codice_pa=27527'
+          quote: >-
+            un muro in grandi blocchi di tufo di Grotta Oscura
+          supports: [known]
+        - source: sitar
+          locator: '27527'
+          url: 'https://repositar.archeositarproject.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sitar:v_st_archaeo_part&outputFormat=application/json&propertyName=codice_pa,anno_da,anno_a,descrizione&cql_filter=codice_pa=27527'
+          quote: >-
+            forse con ingresso da ovest
+          supports: [guessed]
+    - part: court
+      known: >-
+        An atrium with four columns, about 11.4 by 9.9 m.
+      guessed: >-
+        A garden with a colonnade south of it, from two columns that may have belonged to
+        one, and the yard and walled garden at the back.
+      sources:
+        - source: sitar
+          locator: '27527'
+          url: 'https://repositar.archeositarproject.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sitar:v_st_archaeo_part&outputFormat=application/json&propertyName=codice_pa,anno_da,anno_a,descrizione&cql_filter=codice_pa=27527'
+          quote: >-
+            Muro e colonne sono interpretati come parte di un atrio tetrastilo di circa
+            11,40 x 9,90 m
+          supports: [known]
+        - source: sitar
+          locator: '27527'
+          url: 'https://repositar.archeositarproject.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sitar:v_st_archaeo_part&outputFormat=application/json&propertyName=codice_pa,anno_da,anno_a,descrizione&cql_filter=codice_pa=27527'
+          quote: >-
+            due colonne in peperino … potrebbero appartenere a un peristilio
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Its roofs and their tiles.
+  sources:
+    - source: sitar
+      locator: '2518'
+      url: 'https://repositar.archeositarproject.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sitar:v_st_archaeo_part&outputFormat=application/json&propertyName=codice_pa,anno_da,anno_a,descrizione&cql_filter=codice_pa=2518'
+      quote: >-
+        Domus di età repubblicana
+      supports: [from]
+    - source: sitar
+      locator: '27527'
+      url: 'https://repositar.archeositarproject.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sitar:v_st_archaeo_part&outputFormat=application/json&propertyName=codice_pa,anno_da,anno_a,descrizione&cql_filter=codice_pa=27527'
+      quote: >-
+        "anno_da":-124,"anno_a":-1
+      supports: [from]
+    - source: sitar
+      locator: '2518'
+      url: 'https://repositar.archeositarproject.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sitar:v_st_archaeo_part&outputFormat=application/json&propertyName=codice_pa,anno_da,anno_a,descrizione&cql_filter=codice_pa=2518'
+      quote: >-
+        "anno_da":-200,"anno_a":-101
+      supports: [from]
+    - source: sitar
+      locator: '27528'
+      url: 'https://repositar.archeositarproject.it/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=sitar:v_st_archaeo_part&outputFormat=application/json&propertyName=codice_pa,anno_da,anno_a,descrizione&cql_filter=codice_pa=27528'
+      quote: >-
+        Nel I secolo d.C. la domus è ristrutturata e alcuni ambienti cambiano funzione
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A house across the Tiber, found under the church of Santa Cecilia in Trastevere. Its
+    atrium had four columns, and it may have had a colonnaded garden. Only parts of it
+    were dug, so most of its plan is guessed.
+  reasoning: >-
+    SITAR dates the remains it maps (27527) to 124–1 BCE, and an older entry for a
+    Republican house on the site (2518), which it could not place exactly, to 200–101. The
+    years both allow are given, taking them as one house. It was rebuilt in the 1st
+    century CE.
+
 # --- the Capitol ---------------------------------------------------------------
 
 - id: aedes-iovis-capitolini
@@ -18896,7 +18988,11 @@
   location: [12.47695, 41.8923]
   names:
     - { text: Aedes Castoris in Circo, lang: la, preferred: true }
-    - { text: Temple of Castor and Pollux by the Circus Flaminius, lang: en, preferred: true }
+    - {
+        text: Temple of Castor and Pollux by the Circus Flaminius,
+        lang: en,
+        preferred: true,
+      }
   from: { earliest: 71 BCE, latest: 46 BCE }
   to: after 27 BCE
   prominence: 5

@@ -48,6 +48,7 @@ import {
   waysOut,
 } from './streets.ts'
 import {
+  distToRing,
   EDGE_CLAMP_M,
   FIELDS_REACH_M,
   LANE_CLAMP_M,
@@ -66,6 +67,8 @@ import {
   ditchRoad,
   bakeModel,
   builtGround,
+  gardenedGround,
+  greenGround,
   marketGround,
   RIVER_LOW_M,
   writeGround,
@@ -675,6 +678,17 @@ export async function bakePlate(
       .map((gr) => gr.ring),
   )
   const toRibbon = toRibbons(ribbons, (r) => r.kind !== 'hollow')
+  const overRiver = builtGround().flatMap((ring) =>
+    overTiber(ring, riverPolys, circuitRing),
+  )
+  const built = builtGround().flatMap((ring) =>
+    (
+      polygonClipping.difference(
+        [[...ring, ring[0]]] as Polygon,
+        overRiver.map((r) => [r]) as Polygon[],
+      ) as Pt[][][]
+    ).map((poly) => poly[0]),
+  )
   const fields = layFields({
     turf: {
       wet,
@@ -691,7 +705,9 @@ export async function bakePlate(
     riverRings,
     waterLevel: riverHigh,
     monuments: [...cleared, ...bridgeEnds.map((e) => e.ramp)],
-    built: builtGround(),
+    built,
+    green: greenGround(),
+    gardened: gardenedGround(),
     markets: [...marketGround(places), ...squares, ...wharves.map(troddenBehind)],
     open: [
       {
@@ -719,6 +735,7 @@ export async function bakePlate(
     course,
     streets,
     riverRings,
+    overRiver,
     riverCourse: courseOver(
       riverLine.map((q) => projection.forward(...q)),
       grid,
@@ -1065,6 +1082,22 @@ const BANK_M = 14
 
 /** How tall a band of `insideAny`'s index is, metres. */
 const BAND_M = 8
+
+/**
+ * What of a suburb's outline lies over the Tiber from the city: the outline is drawn
+ * loosely across the water, and only its piece nearest the wall was built on.
+ */
+function overTiber(ring: Pt[], river: Pt[][][], wall: Pt[]): Pt[][] {
+  const toWall = (poly: Pt[][]) => Math.min(...poly[0].map((p) => distToRing(p, wall)))
+  const pieces = polygonClipping.difference(
+    [[...ring, ring[0]]] as Polygon,
+    river as Polygon[],
+  ) as Pt[][][]
+  return pieces
+    .sort((a, b) => toWall(a) - toWall(b))
+    .slice(1)
+    .map((poly) => poly[0])
+}
 
 /**
  * Whether a point is inside any of some rings, each even-odd, as `inRing` says of

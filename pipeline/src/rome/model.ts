@@ -41,7 +41,7 @@ import {
   ROOF,
   storeys,
 } from './city.ts'
-import { excavatedHouses, OUTSIDE, profileAt } from './areas.ts'
+import { excavatedHouses, OUTSIDE, profileAt, TRANSTIBERIM, type Profile } from './areas.ts'
 import { cragRings, noise, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
 import { layFurniture } from './furniture.ts'
 import { layShrines, SHRINE, type Wall } from './shrines.ts'
@@ -86,6 +86,8 @@ export interface ModelInput {
   course: Course
   streets: StreetLine[]
   riverRings: Pt[][]
+  /** What the suburbs' outlines (`builtGround`) take in over the Tiber from the city, where they were not built. */
+  overRiver: Pt[][]
   /** The river's course, downstream, in even steps (riverside.ts). */
   riverCourse: Pt[]
   /** The bridges placed over the river, which is fitted to them (bridges.ts). */
@@ -692,7 +694,7 @@ const GROWN: {
     id: string
     ring: [number, number][]
     curve: Curve
-    kind: 'house' | 'town' | 'warehouse'
+    kind: 'house' | 'warehouse'
     /** Built on every row of plots, not only the first few from a road: no known road runs through it. */
     deep?: boolean
   }[]
@@ -790,10 +792,30 @@ const GROWN: {
     'via-flaminia': [[450, [[-132, 0.55]]]],
     // Beyond the Emporium the Ostiensis ran through fields and a few tombs (SITAR).
     'via-ostiensis': [],
-    // Across the river, the bridgehead quarter (below), and beyond it a thin suburb
-    // along the roads (the pagus Ianiculensis; SITAR 2518).
-    'via-aurelia': [[400, [[-132, 0.25]]]],
-    'via-campana': [[400, [[-132, 0.25]]]],
+    // Across the river, beyond the quarter at the bridge (`QUARTERS`): country houses and
+    // farms along the Campana, more of them in the late Republic, in a district still
+    // suburban (De Cristofaro, Di Mento and Rossi 2017, pp. 4–6), and the same guessed for
+    // the Aurelia as far as the hill.
+    'via-aurelia': [
+      [
+        900,
+        [
+          [-132, 0.06],
+          [-59, 0.14],
+          [-26, 0.18],
+        ],
+      ],
+    ],
+    'via-campana': [
+      [
+        1200,
+        [
+          [-132, 0.06],
+          [-59, 0.16],
+          [-26, 0.22],
+        ],
+      ],
+    ],
   },
   areas: [
     // The Emporium, filled with warehouses mostly after 100 BCE: the Horrea Galbana of
@@ -853,29 +875,6 @@ const GROWN: {
       curve: [
         [-132, 0.3],
         [-79, 0.4],
-      ],
-    },
-    // The Trastevere bridgehead: houses and flats of two or three storeys, "rather
-    // modest" (DAR, Continentia), a Republican house by the bridge (SITAR 2518).
-    {
-      id: 'trastevere',
-      kind: 'town',
-      // Kept to the ground by the Pons Aemilius and the island's bridges, about 350 m in.
-      ring: [
-        [12.4715, 41.8925],
-        [12.4765, 41.8915],
-        [12.4785, 41.8885],
-        [12.4775, 41.8865],
-        [12.4725, 41.8862],
-        [12.47, 41.8895],
-      ],
-      // A modest quarter in the Republic, thinner than the Emporium's; building picks up
-      // across Trastevere in the late Republic, though it stays a suburb (De Cristofaro,
-      // Di Mento and Rossi 2017, pp. 4–5).
-      curve: [
-        [-132, 0.18],
-        [-59, 0.36],
-        [-26, 0.42],
       ],
     },
   ],
@@ -955,6 +954,10 @@ const QUARTERS: {
   to?: number
   /** The lanes the rest grow from: generated like them, not known streets. */
   lanes?: [number, number][][]
+  /** How it is built (areas.ts), where not as `OUTSIDE`. */
+  profile?: Profile
+  /** Its ground is turf and earth, as a suburb's (`greenGround`), not a market's trodden earth. */
+  green?: boolean
 }[] = [
   // The Pallacinae, "inhabited at least since the time of Sulla" (Digital Augustan Rome):
   // baths and a dinner in 81 (Cicero, Pro Roscio 18), floors of late Republican buildings
@@ -1044,7 +1047,54 @@ const QUARTERS: {
       ],
     ],
   },
+  // Across the river, where the Via Aurelia and the Via Campana "forked at the W foot of
+  // the bridge", which shaped "the early Transtiberine urban topography and street pattern"
+  // (Digital Augustan Rome, Pons Aemilius). The quarter was "rather modest" (Continentia),
+  // half rural and thinly lived in until Augustus, though building picked up in the late
+  // Republic (De Cristofaro, Di Mento and Rossi 2017, pp. 4–6). So it is houses along the two
+  // roads and the way to the island's bridge, gardens behind them, and fields round it. The
+  // one house found that can be placed is a record of its own (`domus-sub-s-caecilia`).
+  {
+    id: 'transtiberim',
+    ring: [
+      [12.4786, 41.8896],
+      [12.4777, 41.8898],
+      [12.4768, 41.8899],
+      [12.4757, 41.8898],
+      [12.4745, 41.8897],
+      [12.4744, 41.8886],
+      [12.4757, 41.8884],
+      [12.4751, 41.8877],
+      [12.4752, 41.887],
+      [12.4763, 41.8868],
+      [12.4774, 41.8876],
+      [12.4784, 41.8885],
+    ],
+    from: [12.4785, 41.8892],
+    curve: [
+      [-132, 0.5],
+      [-59, 0.8],
+      [-26, 1],
+    ],
+    profile: TRANSTIBERIM,
+    // The street under the Via Anicia, paved in basalt at some time before 27 BCE (SITAR
+    // 27530): a piece of it was found, and its line on either side is that piece's.
+    lanes: [
+      [
+        [12.47645, 41.8889],
+        [12.475909, 41.888124],
+        [12.475689, 41.887808],
+        [12.475469, 41.887491],
+        [12.47525, 41.88718],
+      ],
+    ],
+    green: true,
+  },
 ]
+/** The largest building across the river with a flat terrace for a roof, m²: a guess. */
+const TERRACE_M2 = 60
+/** The roads out of the quarter across the river, whose houses are roofed as it is. */
+const ACROSS_RIVER = new Set(['via-aurelia', 'via-campana'])
 /** How far a quarter's outline wanders, metres, and how far in from it some buildings are missing. */
 const QUARTER_EDGE = { wander: 9, thin: 22, share: 0.4 }
 
@@ -1092,8 +1142,8 @@ function boariumGround(places: Map<string, Place>): Pt[] | null {
 }
 
 /**
- * The ground outside the wall that was a town, not farmed: the quarters of `GROWN`
- * built up as a town or with warehouses.
+ * The ground outside the wall that was built over, not farmed: the areas of `GROWN`
+ * filled with warehouses.
  * The country (fields.ts) is not drawn there, so it shows the city's own ground; the
  * suburb's houses stand on farm plots, and keep them.
  */
@@ -1102,6 +1152,28 @@ export function builtGround(): Pt[][] {
     .filter((a) => a.kind !== 'house')
     .map((a) => a.ring.map((c) => projection.forward(...c)))
 }
+
+/** The `green` quarters' ground: turf between the houses, ending at the fields' hedges (fields.ts). */
+export const greenGround = (): Pt[][] =>
+  QUARTERS.filter((q) => q.green).map((q) => quarterRing(q.ring))
+
+/**
+ * Low ground by the river dug as gardens as well as mown: the plain across the Tiber, from
+ * the river to the Janiculum's foot. Close-set furrows of a vegetable plot of 400–201 BCE
+ * and a terraced garden of Augustus' time were dug there (SITAR 26809, 26811), and Cicero
+ * thought of buying gardens (Letters to Atticus 12.19). Its outline is inferred.
+ */
+const GARDENED: [number, number][] = [
+  [12.47, 41.8925],
+  [12.477, 41.8905],
+  [12.48, 41.888],
+  [12.4785, 41.884],
+  [12.474, 41.88],
+  [12.468, 41.88],
+  [12.4655, 41.886],
+  [12.466, 41.891],
+]
+export const gardenedGround = (): Pt[] => GARDENED.map((c) => projection.forward(...c))
 
 /**
  * The markets by the river outside the wall, trodden ground and not farmed: from the
@@ -1130,7 +1202,7 @@ export function marketGround(places: Map<string, Place>): Pt[][] {
     .map((p) => projection.forward(...p.location))
   return [
     ...(markets.length > 2 ? [grow(hull(markets), 90)] : []),
-    ...QUARTERS.map((q) => quarterRing(q.ring)),
+    ...QUARTERS.filter((q) => !q.green).map((q) => quarterRing(q.ring)),
   ]
 }
 
@@ -3279,6 +3351,7 @@ export function bakeModel(m: ModelInput) {
   )
   const ringOf = (r: [number, number][]) => r.map((c) => projection.forward(...c))
   const areas = GROWN.areas.map((a) => ({ ...a, pts: ringOf(a.ring) }))
+  const overRiver = (p: Pt) => m.overRiver.some((r) => inRing(p, r))
   const quarters = QUARTERS.map((q) => ({ ...q, pts: quarterRing(q.ring) }))
   const kept = [...GROWN.open.map(ringOf), ...quarters.map((q) => q.pts)]
   const gateAt = new Map(m.course.gates.map((gt) => [gt.name, gt.at]))
@@ -3351,6 +3424,10 @@ export function bakeModel(m: ModelInput) {
       ? -planeBearing(d.bearing, d.at ?? m.places.get('porticus-aemilia')!.location)
       : 0)(DESIGNS['porticus-aemilia'])
 
+  /** Trees in the gardens behind the quarters' houses, planted after the rest so that they move none. */
+  const quarterTrees: typeof courtyardTrees = []
+  /** The lanes of the quarter across the river, worn in the turf (engine lanes.ts). */
+  const quarterLanes: Pt[][] = []
   // The quarters on open ground, laid out as the city is, each from a seed of its own so
   // the city's streets do not depend on them.
   for (const [n, q] of quarters.entries()) {
@@ -3369,7 +3446,7 @@ export function bakeModel(m: ModelInput) {
       at,
       slopeAt,
       wet: (x, y) => sample(m.water, x, y, -1) < 6,
-      profileAt: () => OUTSIDE,
+      profileAt: () => q.profile ?? OUTSIDE,
       rand: rnd,
     })
     const away = (p: Pt) => Math.hypot(p[0] - from[0], p[1] - from[1])
@@ -3394,10 +3471,25 @@ export function bakeModel(m: ModelInput) {
         Math.min(0.999, (away(c) / reach) * 0.85 + roll * 0.15),
       )
       if (year === null) continue
-      for (const l of parts)
-        put(l.pts, l.h, frontKind(l), l.roof, year, tone, q.to, l.whole)
+      for (const l of parts) {
+        // Across the river no large building has a flat roof: tiled, as the rest are.
+        const terrace = q.green && l.roof === ROOF.flat && !OPEN_GROUND.has(l.kind)
+        const roof = terrace && Math.abs(ringArea(l.pts)) > TERRACE_M2 ? ROOF.along : l.roof
+        put(l.pts, l.h, frontKind(l), roof, year, tone, q.to, l.whole)
+      }
       stand++
     }
+    if (q.green) quarterLanes.push(...laid.mains, ...laid.locals)
+    // A tree comes with the houses round it.
+    if (q.profile?.gardens)
+      for (const p of laid.gardens) {
+        const year = builtFrom(q.curve, Math.min(0.999, (away(p) / reach) * 0.85 + 0.15))
+        if (year !== null && allowed(p, true))
+          quarterTrees.push({
+            at: p,
+            years: [year, Math.min(crownUntil(p), q.to ?? Infinity)],
+          })
+      }
     console.log(`model: ${q.id}, ${stand} buildings along ${laid.locals.length} lanes`)
   }
 
@@ -3407,7 +3499,7 @@ export function bakeModel(m: ModelInput) {
     if (inCircuit(p[0], p[1])) return null
     if (kept.some((r) => inRing(p, r))) return null
     if (bare.some((b) => Math.hypot(b.at[0] - p[0], b.at[1] - p[1]) < b.r)) return null
-    const area = areas.find((a) => inRing(p, a.pts))
+    const area = areas.find((a) => inRing(p, a.pts) && !overRiver(p))
     if (area) {
       if (area.kind === 'warehouse' || (iv > SUBURB.rows && !area.deep)) return null
       const edge = Math.min(1, distToRing(p, area.pts) / GROWN_EDGE)
@@ -3434,7 +3526,15 @@ export function bakeModel(m: ModelInput) {
       const st = stretches.find(([out]) => fromWall < out)
       const shops = GROWN.shops[best.id] ?? SUBURB.shops
       return st
-        ? { curve: st[1], edge: 1, kind: 'road' as const, deep: false, fromWall, shops }
+        ? {
+            curve: st[1],
+            edge: 1,
+            kind: 'road' as const,
+            deep: false,
+            fromWall,
+            shops,
+            tiled: ACROSS_RIVER.has(best.id),
+          }
         : null
     }
     if (fromWall < SUBURB.wall && toGate(p) < GROWN.wall.near)
@@ -3499,30 +3599,26 @@ export function bakeModel(m: ModelInput) {
       const bMax = front0 + P.d - 1
       const nearGate = toGate(toWorld(P.w / 2, b0)) < zone.shops
       const type =
-        zone.kind === 'town'
-          ? pick < 0.55
+        nearGate && P.iv === 0
+          ? pick < 0.6
             ? 'row'
             : 'house'
-          : nearGate && P.iv === 0
-            ? pick < 0.6
-              ? 'row'
-              : 'house'
-            : zone.fromWall > 650
-              ? pick < 0.45
-                ? 'farm'
-                : pick < 0.8
-                  ? 'house'
-                  : 'workshop'
-              : pick < 0.62
+          : zone.fromWall > 650
+            ? pick < 0.45
+              ? 'farm'
+              : pick < 0.8
                 ? 'house'
                 : 'workshop'
+            : pick < 0.62
+              ? 'house'
+              : 'workshop'
       const tone = r()
       const parts: [Pt[], number, number, number][] = []
       let yardOf: { ring: Pt[]; walls: { pts: Pt[]; h: number }[] } | undefined
       if (type === 'row') {
         // Shops with rooms over them, the plot's whole frontage, so neighbours make a row.
         const depth = 9 + r() * 4
-        const storeys = zone.kind === 'town' || r() < 0.4 ? 2 : 1
+        const storeys = r() < 0.4 ? 2 : 1
         parts.push([
           box(0.25, P.w - 0.25, b0, b0 + depth),
           3.8 + 3 * storeys,
@@ -3544,7 +3640,15 @@ export function bakeModel(m: ModelInput) {
         const h = r() < 0.35 ? 6.8 + r() * 0.6 : 4.2 + r() * 1.2
         const rr = r()
         const roof =
-          rr < 0.55 ? ROOF.along : rr < 0.8 ? ROOF.across : rr < 0.9 ? ROOF.lean : ROOF.flat
+          rr < 0.55
+            ? ROOF.along
+            : rr < 0.8
+              ? ROOF.across
+              : rr < 0.9
+                ? ROOF.lean
+                : 'tiled' in zone && zone.tiled && bw * depth > TERRACE_M2
+                  ? ROOF.along
+                  : ROOF.flat
         parts.push([box(a0, a0 + bw, b0, b0 + depth), h, LOT_KIND.suburb, roof])
         // A wing at the back, at one side, a storey lower: the plan an L.
         if (r() < 0.4 && bw > 9) {
@@ -3672,7 +3776,7 @@ export function bakeModel(m: ModelInput) {
         const d = deep
         const [u, v] = [i * (cell + street) + (w - cell) / 2, j * (deep + street)]
         const c: Pt = [ex + ca * u - sa * v, ey + sa * u + ca * v]
-        if (!inRing(c, emporium.pts)) continue
+        if (!inRing(c, emporium.pts) || overRiver(c)) continue
         const edge = Math.min(1, distToRing(c, emporium.pts) / GROWN_EDGE)
         // The area's shares were of the old blocks, about two of these cells: a cell is
         // built if either would be, as a plot is.
@@ -3806,6 +3910,8 @@ export function bakeModel(m: ModelInput) {
           if (!reachOk(c) || !corners.every((q) => allowed(q, true)) || !allowed(c, true))
             continue
           if (onAnyRoad([c, ...corners])) continue
+          // Across the river the houses line the roads, and the tombs begin where they end.
+          if (quarters.some((q) => q.green && inRing(c, q.pts))) continue
           const rr = Math.hypot(w, d) / 2
           if (placed.near(c, rr + 1.5)) continue
           placed.add(c, rr)
@@ -4233,6 +4339,7 @@ export function bakeModel(m: ModelInput) {
         ],
       })
   }
+  courtyardTrees.push(...quarterTrees)
   const fab = new Float32Array(fabric)
   for (const t of farmTrees) tree(t.at[0], t.at[1], t.r, t.kind)
   for (const {
@@ -4376,7 +4483,9 @@ export function bakeModel(m: ModelInput) {
       // the engine wears into the ground (engine lanes.ts).
       streets: {
         main: city.mains.map((l) => l.map(([x, y]) => [round(x), round(y)])),
-        local: city.locals.map((l) => l.map(([x, y]) => [round(x), round(y)])),
+        local: [...city.locals, ...quarterLanes].map((l) =>
+          l.map(([x, y]) => [round(x), round(y)]),
+        ),
       },
     }),
   )

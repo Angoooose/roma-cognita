@@ -147,6 +147,12 @@ const SUBURB_WORN = 0.45
 const BANK_TEXELS = 4
 /** Meadow: ground this little over the river's level, within this of it, metres. */
 const MEADOW = { over: 5, within: 500 }
+/** What the low ground dug as gardens grows (`gardened` below), by share: a guess. */
+const GARDENED: [number, number][] = [
+  [LAND.garden, 0.5],
+  [LAND.orchard, 0.2],
+  [LAND.meadow, 0.3],
+]
 /** The land is drawn this far beyond everything on the plan; the shader fades it out before. */
 export const FIELDS_REACH_M = 1350
 /** plate-2's distances are clamped at these, metres. */
@@ -158,6 +164,8 @@ const SOFT_RIM = 3
 export const LANE_CLAMP_M = 10
 /** How near a rock face no plot is worked, metres. */
 const ROCK_CLEAR_M = 6
+/** The least share of a plot a quarter among the fields covers for the plot to be its turf. */
+const GREEN_SHARE = 0.3
 /** Monuments standing in the country keep this much open ground round them, metres. */
 const MONUMENT_CLEAR_M = 14
 /** What open ground leaves of a plot it cuts is open too, if smaller than this: too little to farm, square metres. */
@@ -204,6 +212,13 @@ export interface FieldsInput {
   rock: Pt[][]
   /** Ground outside the wall built up as a town, where no farmland is drawn (model.ts `builtGround`). */
   built: Pt[][]
+  /**
+   * Quarters of houses among the fields (model.ts `greenGround`): each takes the plots it
+   * covers `GREEN_SHARE` of whole, so its turf ends at their hedges and not across them.
+   */
+  green?: Pt[][]
+  /** Low ground by the river that was dug as gardens as well as mown (model.ts `gardenedGround`). */
+  gardened?: Pt[]
   /** Markets outside the wall: trodden ground (model.ts `marketGround`). */
   markets: Pt[][]
   /**
@@ -645,7 +660,11 @@ export function layFields(f: FieldsInput): Fields {
     let use_: number
     if (f.water[m] < BANK_SLOPE_M) use_ = LAND.meadow
     else if (slope > SCRUB_SLOPE) use_ = LAND.scrub
-    else if (low) use_ = LAND.meadow
+    else if (low && f.gardened && inRing(at(m), f.gardened)) {
+      const r = hash(key * 131 + iu, iv, 15)
+      let acc = 0
+      use_ = GARDENED.find(([, share]) => r < (acc += share))?.[0] ?? LAND.meadow
+    } else if (low) use_ = LAND.meadow
     else {
       const weights = zoneWeights(b.fromWall).map((wt, k) => {
         const crop = CROPS[k]
@@ -691,6 +710,15 @@ export function layFields(f: FieldsInput): Fields {
       for (const i of texels) hedgeAt[i] = 0
     }
   console.log(`fields: ${plots.size} plots, ${scraps} scraps of them left to the hedges`)
+
+  const green = new Uint8Array(n)
+  for (const ring of f.green ?? []) rasterise(g, ring, (i) => (green[i] = 1))
+  for (const texels of plots.values()) {
+    if (texels.filter((i) => green[i]).length < texels.length * GREEN_SHARE) continue
+    for (const i of texels)
+      if (use[i] !== LAND.recorded && use[i] !== LAND.open)
+        ((use[i] = LAND.open), (tone[i] = Math.round(SUBURB_WORN * 15)), (dirByte[i] = 0))
+  }
 
   // A plot that rock breaks into is left to grass whole, so the turf ends at the hedges.
   const rock = new Uint8Array(n)
@@ -1296,7 +1324,7 @@ function box(ring: Pt[]): [number, number, number, number] {
 }
 
 /** How far `p` is from a ring's edge, closed or not. */
-function distToRing([x, y]: Pt, ring: Pt[]) {
+export function distToRing([x, y]: Pt, ring: Pt[]) {
   let d = Infinity
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [ax, ay] = ring[j]
