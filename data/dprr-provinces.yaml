@@ -20,8 +20,8 @@
 #
 # Rules followed:
 # - A join names only polities in polities.yaml, and agrees with claims.yaml:
-#   where the ground changed hands in 133–27 BCE, the join is dated to match
-#   (Pontus from 63, Cyprus 58–48).
+#   where the ground changed hands while DPRR has posts (to 31 BCE), the join is
+#   dated to match (Pontus from 63, Cyprus 58–48).
 # - An undated join holds whenever both the DPRR post and the polity exist. So a
 #   post from before a province was created (Crete before 66, Syria before 64)
 #   is simply not shown; that is left to the polity's dates, never faked here.
