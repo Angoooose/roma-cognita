@@ -26,6 +26,11 @@
       locator: '2.93.1'
       quote: >-
         Marcus Marcellus died, the son of Octavia , sister of Augustus
+      supports: []
+    - source: cassius-dio
+      locator: '53.30.1'
+      quote: >-
+        When Augustus was consul for the eleventh time, with Calpurnius Piso
       supports: [from]
     - source: cassius-dio
       locator: '53.30.5'
@@ -57,6 +62,11 @@
           supports: [people, role]
   prominence: 2
   sources:
+    - source: cassius-dio
+      locator: '53.30.1'
+      quote: >-
+        When Augustus was consul for the eleventh time, with Calpurnius Piso
+      supports: [from]
     - source: cassius-dio
       locator: '53.32.3'
       quote: >-
@@ -95,8 +105,8 @@
     - source: cassius-dio
       locator: '54.1.1'
       quote: >-
-        The pestilence raged throughout all Italy so that no one tilled the
-        land
+        in which Marcus Marcellus and Lucius Arruntius were consuls … The
+        pestilence raged throughout all Italy so that no one tilled the land
       supports: [from]
     - source: cassius-dio
       locator: '54.1.3'
@@ -134,6 +144,11 @@
       quote: >-
         He laid heavier assessment upon the unmarried men and upon the women
         without husbands
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.12.4'
+      quote: >-
+        this was in the consulship of Publius and Gnaeus Lentulus
       supports: [from]
     - source: cassius-dio
       locator: '54.16.3'
@@ -310,7 +325,7 @@
       locator: '55.9.5'
       quote: >-
         At any rate he was sent to Rhodes
-      supports: [from]
+      supports: []
   confidence: certain
   review: draft
 
@@ -399,7 +414,7 @@
     - { text: 'Death of Lucius Caesar', lang: en, preferred: true }
   summary: >-
     Lucius Caesar, Augustus' adopted son, died of a sudden illness at Massilia.
-  from: 2 CE
+  from: { earliest: 2 CE, latest: 3 CE }
   where:
     place: massilia
     confidence: certain
@@ -414,12 +429,19 @@
           supports: [people, role]
   prominence: 3
   sources:
-    - source: cassius-dio
-      locator: '55.10.23'
+    - source: velleius
+      locator: '2.103.1'
       quote: >-
-        This was in the following year, when Publius Vinicius and Publius
-        Varus were consuls
+        the return of Tiberius Nero from Rhodes in the consulship of Publius
+        Vinicius , your father, and before the death of either of these
+        youths
       supports: [from]
+    - source: velleius
+      locator: '2.102.3'
+      quote: >-
+        he died in a city of Lycia which they call Limyra , his brother
+        Lucius having died about a year before at Massilia
+      supports: [from, where]
     - source: cassius-dio
       locator: '55.10.23'
       quote: >-
@@ -427,6 +449,8 @@
       supports: [where]
   confidence: probable
   review: draft
+  note: >-
+    Velleius has Lucius alive when Tiberius came back from Rhodes in 2 CE and dead about a year before Gaius. No passage read states his year outright.
 
 - id: adoption-of-tiberius
   kind: decree
@@ -510,9 +534,17 @@
       quote: >-
         commanded that three of the ex-praetors, to be chosen by lot, should
         administer it
-      supports: [where]
+      supports: []
+    - source: cassius-dio
+      locator: '55.25.5'
+      quote: >-
+        established the tax of five per cent. on the inheritances and
+        bequests
+      supports: []
   confidence: certain
-  review: draft
+  review: needs-check
+  note: >-
+    Dio does not name the city where the treasury was; Rome is taken for granted.
 
 - id: night-watch-of-rome
   kind: decree
@@ -554,7 +586,7 @@
     - { text: 'Banishment of Agrippa Postumus', lang: en, preferred: true }
   summary: >-
     Augustus disowned Agrippa Postumus for his violent temper and had him confined on the island of Planasia.
-  from: 7 CE
+  from: { earliest: 6 CE, latest: 7 CE }
   where:
     place: planasia
     confidence: certain
@@ -582,11 +614,22 @@
       locator: '55.32.2'
       quote: >-
         he himself was put ashore on Planasia , the island near Corsica
-      supports: [from, where]
+      supports: [where]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.33.1'
+      quote: >-
+        These were the achievements of that year. In the consulship of
+        Marcus Furius and Sextus Nonius
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
-    The year is Dio's, who puts it in the war in Pannonia; Suetonius has him sent to Surrentum first (Aug. 65).
+    Dio tells it after the consuls of 6 CE and before those of 8, without saying which of the two years; Suetonius has him sent to Surrentum first (Aug. 65).
 
 - id: lex-papia-poppaea
   kind: law
@@ -621,7 +664,7 @@
     - { text: 'Tiberius given equal power', lang: en, preferred: true }
   summary: >-
     At Augustus' request Tiberius received a power equal to his own over all the provinces and armies.
-  from: 13 CE
+  from: { earliest: 12 CE, latest: 13 CE }
   parties:
     - people: [tiberius]
       role: recipient
@@ -646,11 +689,26 @@
       locator: '2.121.1'
       quote: >-
         the senate and Roman people so decreed
+      supports: []
+    - source: suetonius-tib
+      locator: '20'
+      url: https://topostext.org/work/202
+      quote: >-
+        After two years he returned to the city from Germania and celebrated
+        the triumph which he had postponed
+      supports: [from]
+    - source: suetonius-tib
+      locator: '21'
+      url: https://topostext.org/work/202
+      quote: >-
+        Since the consuls caused a law to be passed soon after this that he
+        should govern the provinces jointly with Augustus and hold the
+        census with him
       supports: [from]
   confidence: probable
-  review: draft
+  review: needs-check
   note: >-
-    Velleius gives no year; it followed the campaigns in Germany and is put in 13.
+    No passage read gives the year. Suetonius puts the law soon after Tiberius' triumph and before the census of 14 CE; Velleius tells the grant before the triumph.
 
 - id: death-of-augustus
   kind: death
@@ -707,6 +765,13 @@
           locator: '1.6'
           quote: >-
             The first crime of the new principate was the murder of Postumus
+          supports: [people, role]
+        - source: suetonius-tib
+          locator: '22'
+          url: https://topostext.org/work/202
+          quote: >-
+            The latter was slain by a tribune of the soldiers appointed to guard
+            him
           supports: [people, role]
   prominence: 3
   sources:
