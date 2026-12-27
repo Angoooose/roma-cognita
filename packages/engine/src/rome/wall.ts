@@ -1,4 +1,4 @@
-import type * as THREE from 'three/webgpu'
+import * as THREE from 'three/webgpu'
 import { EXAGGERATION } from '@roma-cognita/world'
 import { Frame, PART } from './architecture.ts'
 import { ALWAYS, type Builder, C, SKIN } from './builder.ts'
@@ -18,10 +18,44 @@ export interface WallBuild {
   bay: number
   gate: { passage: number; pier: number; bastion: number; proud: number; court: number }
   buttress: { wide: number; gap: number; deep: number }
+  /** The share of the wall's length that has lost its merlons, its parapet and its top courses, by year (pipeline extent.ts `WALL_DECAY`); none is lost without it. */
+  decay?: Record<'merlons' | 'parapet' | 'broken', [number, number][]>
 }
 
-/** A point of the curtain: x, y, the ground outside and inside its faces, and its walk. */
+/**
+ * A point of the curtain: x, y, the ground outside and inside its faces, its walk, and how
+ * soon it wears, 0 the first to 1 the last (pipeline model.ts `wear`).
+ */
 type WallPt = number[]
+const WEAR = 5
+/** A year after all of them. */
+const NEVER = 100000
+
+/** A draw from 0 to 1 for a stone, the same in every build. */
+const chance = (a: number, c: number) => {
+  const v = Math.sin(a * 127.1 + c * 311.7) * 43758.5453
+  return v - Math.floor(v)
+}
+
+/** The first year the share gone passes `rank`: when a stone of that rank is lost. */
+export function lostIn(curve: [number, number][] | undefined, rank: number) {
+  if (!curve) return NEVER
+  for (let k = 1; k < curve.length; k++) {
+    const [[y0, s0], [y1, s1]] = [curve[k - 1], curve[k]]
+    if (s1 > rank) return Math.ceil(y0 + ((y1 - y0) * Math.max(0, rank - s0)) / (s1 - s0))
+  }
+  return NEVER
+}
+
+/** Draws with the years narrowed to `from`–`to`, or not at all where none are left. */
+function during(b: Builder, from: number, to: number, draw: () => void) {
+  const dates = b.dates
+  const [first, last] = [Math.max(dates[0], from), Math.min(dates[1], to)]
+  if (first > last) return
+  b.dates = [first, last, 1, 0]
+  draw()
+  b.dates = dates
+}
 
 /**
  * How high the walk is drawn over the ground `g` at a point of the curtain. It stands at
@@ -148,6 +182,84 @@ function merlon(
   )
 }
 
+/** How far, as a share of the wall's length, stones side by side differ in when they go: what makes its edge ragged. */
+const RAGGED = 0.3
+/** A stone of the parapet's length, and how far from a gatehouse the wall keeps its courses, metres. */
+const STONE_M = 1.3
+const CLEAR_OF_GATE = 10
+/** The walk under grass, and a bush rooted in it. */
+const OVERGROWN = new THREE.Color('#A39A72')
+const SCRUB = new THREE.Color('#6F7B48')
+
+/** A merlon while it is whole, and the stump of it, with no cap, that is left until its parapet goes. */
+function wornMerlon(
+  F: Frame,
+  u: number,
+  v: number,
+  turn: number,
+  wide: number,
+  z: number,
+  W: WallBuild,
+  wear: number,
+  own: number,
+) {
+  const rank = Math.max(0, wear + (chance(own, 1) - 0.5) * RAGGED)
+  const falls = lostIn(W.decay?.merlons, rank)
+  const goes = Math.max(falls, lostIn(W.decay?.parapet, wear - RAGGED / 2))
+  during(F.b, -NEVER, falls - 1, () => merlon(F, u, v, turn, wide, z, W))
+  // Two stones to a course, one lost lower than the other.
+  const high = W.parapet - CAP.high - SILL_M
+  during(F.b, falls, goes - 1, () => {
+    const S = F.sub(u, v, turn)
+    for (const e of [0, 1]) {
+      const left = Math.round(chance(own, 2 + e) * 2.4) / 3
+      if (!left) continue
+      const [u0, u1] = e ? [0, wide / 2] : [-wide / 2, 0]
+      const t = PARAPET_THICK_M / 2
+      S.box(
+        u0,
+        u1,
+        -t,
+        t,
+        z + SILL_M - 0.05,
+        z + SILL_M + high * left,
+        C.wallTufa,
+        C.wallWalk,
+      )
+    }
+  })
+}
+
+/**
+ * A stone's length of a parapet from the year its stretch begins to go: first its upper course
+ * goes, then its lower, each in a year of its own.
+ */
+function wornParapet(
+  F: Frame,
+  u0: number,
+  u1: number,
+  v0: number,
+  v1: number,
+  z: number,
+  W: WallBuild,
+  wear: number,
+  own: number,
+) {
+  const rank = Math.max(0, wear + (chance(own, 21) - 0.5) * RAGGED)
+  const upper = lostIn(W.decay?.parapet, rank)
+  // Some of its lowest stones, bedded in the walk, outlast the years drawn.
+  const stays = chance(own, 24) < 0.35
+  const lower = stays
+    ? NEVER
+    : lostIn(W.decay?.parapet, rank + 0.04 + chance(own, 22) * 0.22)
+  const box = (h: number, top: THREE.Color) =>
+    coursedBox(F, u0, u1, v0, v1, z, z + h, own, top)
+  during(F.b, -NEVER, upper - 1, () => box(SILL_M, C.wallCap))
+  during(F.b, upper, lower - 1, () =>
+    box(SILL_M * (0.4 + chance(own, 23) * 0.2), C.wallWalk),
+  )
+}
+
 /** One run of the curtain, from gatehouse to gatehouse. */
 export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, has: Along) {
   const n = pts.length
@@ -187,10 +299,21 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
     g1: (i: number) => number,
     col: THREE.Color,
     where?: (i: number) => boolean,
+    /** The years each stretch of it is drawn, if not all. */
+    span?: (i: number) => [number, number],
   ) => {
+    const dates = b.dates
     for (let i = 0; i + 1 < n; i++) {
       const [j, k] = [i, i + 1]
       if (where && !(where(j) && where(k))) continue
+      if (span) {
+        const [first, last] = [
+          Math.max(dates[0], span(i)[0]),
+          Math.min(dates[1], span(i)[1]),
+        ]
+        if (first > last) continue
+        b.dates = [first, last, 1, 0]
+      }
       const pa = off(j, d0)
       const pb = off(k, d0)
       const pc = off(k, d1)
@@ -204,7 +327,25 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
         col,
       )
     }
+    b.dates = dates
   }
+  // When each stretch between two points begins to lose its parapet, and, off the agger, its
+  // top courses: until then it is whole, and after it stands stone by stone (`worn`).
+  const near = (i: number) =>
+    along[i] < CLEAR_OF_GATE || along[n - 1] - along[i + 1] < CLEAR_OF_GATE
+  const frays = pts.map((q) => lostIn(W.decay?.parapet, (q[WEAR] ?? 1) - RAGGED / 2))
+  const breaks = pts.map((q, i) =>
+    has.agger || i + 1 >= n || near(i) ? NEVER : lostIn(W.decay?.broken, q[WEAR] ?? 1),
+  )
+  const unfrayed = (i: number): [number, number] => [
+    -NEVER,
+    Math.min(frays[i], breaks[i]) - 1,
+  ]
+  const unbroken = (i: number): [number, number] => [-NEVER, breaks[i] - 1]
+  // Grass takes the walk from the time the merlons go.
+  const untrod = pts.map((q) => lostIn(W.decay?.merlons, q[WEAR] ?? 1))
+  const trod = (i: number): [number, number] => [-NEVER, Math.min(untrod[i], breaks[i]) - 1]
+  const grown = (i: number): [number, number] => [untrod[i], breaks[i] - 1]
   const sill = (i: number) => wOut(i) + SILL_M
   const deep = () => -FOOT_M
   const footing = () => FOOTING.high
@@ -213,20 +354,47 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
   ashlar(b, seed)
   // The outer face: its footing, the wall over it, and the parapet to its sill.
   strip(foot, deep, gOut, foot, footing, gOut, C.wallTufa)
-  strip(half, footing, gOut, half, under, gOut, C.wallTufa)
-  strip(half, wOut, gOut, half, sill, gOut, C.wallTufa)
+  strip(half, footing, gOut, half, under, gOut, C.wallTufa, undefined, unbroken)
+  strip(half, wOut, gOut, half, sill, gOut, C.wallTufa, undefined, unfrayed)
   // The inner face, up to the walk, and the parapet's back.
-  strip(-half, deep, gIn, -half, wIn, gIn, C.wallTufa)
-  strip(half - PARAPET_THICK_M, wOut, gOut, half - PARAPET_THICK_M, sill, gOut, C.wallTufa)
+  strip(-half, deep, gIn, -half, wIn, gIn, C.wallTufa, undefined, unbroken)
+  strip(
+    half - PARAPET_THICK_M,
+    wOut,
+    gOut,
+    half - PARAPET_THICK_M,
+    sill,
+    gOut,
+    C.wallTufa,
+    undefined,
+    unfrayed,
+  )
   b.look = 0
   strip(foot, footing, gOut, half, footing, gOut, C.wallTufa)
   // The string-course at the walk's level.
-  strip(half, under, gOut, string, under, gOut, C.wallShade)
-  strip(string, under, gOut, string, wOut, gOut, C.wallCap)
-  strip(string, wOut, gOut, half, wOut, gOut, C.wallCap)
+  strip(half, under, gOut, string, under, gOut, C.wallShade, undefined, unbroken)
+  strip(string, under, gOut, string, wOut, gOut, C.wallCap, undefined, unbroken)
+  strip(string, wOut, gOut, half, wOut, gOut, C.wallCap, undefined, unbroken)
   // The parapet's sill and the walk.
-  strip(half, sill, gOut, half - PARAPET_THICK_M, sill, gOut, C.wallCap)
-  strip(half - PARAPET_THICK_M, wOut, gOut, -half, wIn, gIn, C.wallWalk)
+  strip(
+    half,
+    sill,
+    gOut,
+    half - PARAPET_THICK_M,
+    sill,
+    gOut,
+    C.wallCap,
+    undefined,
+    unfrayed,
+  )
+  // (The walk runs on under the parapet, for the years it is gone.)
+  for (const [col, span] of [
+    [C.wallWalk, trod],
+    [OVERGROWN, grown],
+  ] as const) {
+    strip(half, wOut, gOut, half - PARAPET_THICK_M, wOut, gOut, col, undefined, span)
+    strip(half - PARAPET_THICK_M, wOut, gOut, -half, wIn, gIn, col, undefined, span)
+  }
   // The bank's top, from the walk back to the terrain's.
   const bankTop = () => 0.15
   const back = -half - BANK_TOP.reach
@@ -252,12 +420,13 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
       gIn: lerp(gIn(i), gIn(i + 1)),
       wOut: lerp(wOut(i), wOut(i + 1)),
       wIn: lerp(wIn(i), wIn(i + 1)),
+      wear: lerp(pts[i][WEAR] ?? 1, pts[i + 1][WEAR] ?? 1),
+      breaks: breaks[i],
     }
   }
   // The battlements, one every bay along the parapet; where the engines' openings come,
   // only until they do.
   const bays = Math.floor(L / W.bay)
-  const dates = b.dates
   const start = (L - bays * W.bay) / 2
   for (let k = 0; k < bays; k++) {
     const p = spot(start + (k + 0.5) * W.bay)
@@ -265,9 +434,68 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
     const givesWay = has.engines.bays.some(
       (e) => Math.hypot(e.at[0] - p.x, e.at[1] - p.y) < (has.engines.bay + W.merlon) / 2,
     )
-    if (givesWay) b.dates = [dates[0], has.engines.from - 1, 1, 0]
-    merlon(F, 0, half - PARAPET_THICK_M / 2, 0, W.merlon, p.wOut, W)
-    b.dates = dates
+    const until = Math.min(p.breaks, givesWay ? has.engines.from : NEVER) - 1
+    during(b, -NEVER, until, () =>
+      wornMerlon(
+        F,
+        0,
+        half - PARAPET_THICK_M / 2,
+        0,
+        W.merlon,
+        p.wOut,
+        W,
+        p.wear,
+        seed + k,
+      ),
+    )
+  }
+  // Where it is worn: the parapet stone by stone, the courses under the walk where they have
+  // gone too, what fell lying along its foot, and bushes rooted in the top.
+  for (let i = 0; i + 1 < n; i++) {
+    const goes = Math.min(frays[i], breaks[i])
+    if (goes >= NEVER && untrod[i] >= NEVER) continue
+    const long = along[i + 1] - along[i]
+    const stones = Math.max(1, Math.round(long / STONE_M))
+    const w = long / stones / 2
+    for (let k = 0; k < stones; k++) {
+      const s = along[i] + (k + 0.5) * 2 * w
+      const p = spot(s)
+      const F = new Frame(b, p.x, p.y, p.bearing, p.gOut)
+      const own = seed * 7 + s
+      const draw = (j: number) => chance(own, j)
+      const v = half - PARAPET_THICK_M
+      during(b, frays[i], breaks[i] - 1, () =>
+        wornParapet(F, -w, w, v, half, p.wOut, W, p.wear, own),
+      )
+      // Broken down course by course, its outer stones further than its inner.
+      during(b, breaks[i], NEVER, () => {
+        const deepest = Math.max(1, Math.min(4, Math.floor((p.wOut - 2) / COURSE_M)))
+        const mid = Math.sin(((s - along[i]) / long) * Math.PI) * 0.6 + draw(3) * 0.8
+        const down = Math.min(deepest, Math.round(mid * 3))
+        const cut = (c: number) => p.wOut - STRING.high - c * COURSE_M
+        const back = Math.max(0, down - 1 - Math.round(draw(4)))
+        const split = half * (draw(5) - 0.3)
+        // Each face's foot reaches the ground on its own side.
+        const low = Math.min(0, (p.gIn - p.gOut) * EXAGGERATION) - FOOT_M
+        coursedBox(F, -w, w, split, half, -FOOT_M, cut(down), own, C.wallWalk)
+        coursedBox(F, -w, w, -half, split, low, cut(back), own + 0.4, OVERGROWN)
+      })
+      // What fell outside, sunk a little and lying every way.
+      if (draw(6) < 0.4 && !near(i))
+        during(b, goes + Math.floor(draw(7) * 12), NEVER, () => {
+          const out = half + 0.7 + draw(8) ** 2 * 2.4
+          const size = 0.45 + draw(9) * 0.7
+          const turn = (draw(10) - 0.5) * 2.6
+          const high = 0.2 + draw(11) * 0.32
+          F.obox(0, out, turn, size, 0.5, -0.7, high, C.wallTufa, C.wallWalk)
+        })
+      if (draw(12) < 0.16)
+        during(b, untrod[i] + Math.floor(draw(13) * 14), breaks[i] - 1, () => {
+          const r = 0.25 + draw(14) * 0.45
+          const at = (draw(15) - 0.5) * (W.thick - 1.6)
+          F.drum(0, at, r, r * 0.35, p.wOut - 0.1, p.wOut + r * 1.5, 6, SCRUB)
+        })
+    }
   }
   // The agger's buttresses, evenly between one tower or gatehouse and the next.
   if (has.agger) {
@@ -402,13 +630,43 @@ function battlements(
   v1: number,
   z: number,
   W: WallBuild,
+  /** How soon the wall beside it wears, and a number of its own. */
+  wear: number,
+  own: number,
 ) {
   const t = PARAPET_THICK_M
-  // The parapet, four walls to the sill.
-  coursedBox(F, u0, u1, v1 - t, v1, z, z + SILL_M, 0.3, C.wallCap)
-  coursedBox(F, u0, u1, v0, v0 + t, z, z + SILL_M, 0.3, C.wallCap)
-  coursedBox(F, u0, u0 + t, v0 + t, v1 - t, z, z + SILL_M, 0.3, C.wallCap)
-  coursedBox(F, u1 - t, u1, v0 + t, v1 - t, z, z + SILL_M, 0.3, C.wallCap)
+  // The parapet, four walls to the sill, each whole until it begins to go.
+  const frays = lostIn(W.decay?.parapet, wear - RAGGED / 2)
+  const sides: [number, number, number, number][] = [
+    [u0, u1, v1 - t, v1],
+    [u0, u1, v0, v0 + t],
+    [u0, u0 + t, v0 + t, v1 - t],
+    [u1 - t, u1, v0 + t, v1 - t],
+  ]
+  sides.forEach(([a0, a1, c0, c1], side) => {
+    during(F.b, -NEVER, frays - 1, () =>
+      coursedBox(F, a0, a1, c0, c1, z, z + SILL_M, 0.3, C.wallCap),
+    )
+    during(F.b, frays, NEVER, () => {
+      const across = side < 2
+      const n = Math.max(1, Math.round((across ? a1 - a0 : c1 - c0) / STONE_M))
+      for (let k = 0; k < n; k++) {
+        const [e0, e1] = [k / n, (k + 1) / n]
+        const [w, l] = [a1 - a0, c1 - c0]
+        wornParapet(
+          F,
+          across ? a0 + w * e0 : a0,
+          across ? a0 + w * e1 : a1,
+          across ? c0 : c0 + l * e0,
+          across ? c1 : c0 + l * e1,
+          z,
+          W,
+          wear,
+          own + side * 31 + k,
+        )
+      }
+    })
+  })
   // A merlon at each corner of a side and evenly between.
   const row = (long: number, put: (s: number, wide: number) => void) => {
     const wide = Math.min(W.merlon, long / 4)
@@ -416,9 +674,13 @@ function battlements(
     for (let k = 0; k <= n; k++) put(wide / 2 + ((long - wide) * k) / n, wide)
   }
   for (const v of [v0 + t / 2, v1 - t / 2])
-    row(u1 - u0, (s, wide) => merlon(F, u0 + s, v, 0, wide, z, W))
+    row(u1 - u0, (s, wide) =>
+      wornMerlon(F, u0 + s, v, 0, wide, z, W, wear, own + s + v * 3),
+    )
   for (const u of [u0 + t / 2, u1 - t / 2])
-    row(v1 - v0, (s, wide) => merlon(F, u, v0 + s, Math.PI / 2, wide, z, W))
+    row(v1 - v0, (s, wide) =>
+      wornMerlon(F, u, v0 + s, Math.PI / 2, wide, z, W, wear, own + s + u * 5),
+    )
 }
 
 /** Narrow slits in a face at v, `z` up. */
@@ -517,7 +779,7 @@ export function tower(b: Builder, t: Tower, on: WallPt, W: WallBuild, seed: numb
   stringCourse(F, u0, u1, v0, v1, top)
   slits(F, [-1.6, 1.6], v1, walkZ + 1.2)
   slits(F, [0], v1, walkZ * 0.5)
-  battlements(F, u0, u1, v0, v1, top, W)
+  battlements(F, u0, u1, v0, v1, top, W, on[WEAR] ?? 1, seed * 13)
 }
 
 /**
@@ -628,7 +890,7 @@ export function gatehouse(b: Builder, g: Gate, on: WallPt, W: WallBuild, seed: n
     const c = (u0 + u1) / 2
     slits(F, [c - 1.5, c + 1.5], vF, walkZ + 1.4)
     slits(F, [c], vF, walkZ * 0.48)
-    battlements(F, u0, u1, vB, vF, top, W)
+    battlements(F, u0, u1, vB, vF, top, W, on[WEAR] ?? 1, seed * 13 + s)
   }
   // The passages' arches, the wall's courses over them, and the piers between.
   const spring = Math.min(3.7, walkZ - 2.9)

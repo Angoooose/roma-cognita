@@ -179,12 +179,20 @@ export const GATES: {
  * place, lon/lat, and how far to each side, metres. Its two arches took a gate's place each
  * (`until`), and what they stand in is the arch's own (the engine's porta.ts).
  */
-export const BREACHES: { at: Pt; half: number; until: number; what: string }[] = [
+export const BREACHES: {
+  at: Pt
+  half: number
+  /** How far the gap runs on from `at` against the course, clockwise round the city, metres. */
+  back?: number
+  until: number
+  what: string
+}[] = [
   {
     at: [12.50133, 41.893941],
     half: 13,
+    back: 150,
     until: -40,
-    what: 'the hall of Maecenas\'s gardens, which "stands obliquely across the line of the Servian wall" (Platner & Ashby, Auditorium Maecenatis, p. 60)',
+    what: 'the hall of Maecenas\'s gardens, which "stands obliquely across the line of the Servian wall" (Platner & Ashby, Auditorium Maecenatis, p. 60); about 150 m of the wall south-west of its axis was taken down (Digital Augustan Rome, Domus: Horti Maecenatis 1, after Häuber)',
   },
 ]
 /** How far to each side of a gate an arch took the place of the wall with it. */

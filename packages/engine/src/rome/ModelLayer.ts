@@ -70,6 +70,7 @@ import {
   DOOR_CLEAR_M,
   ON_GROUND,
   SHOP_FRONT_M,
+  STORE,
   type StreetDetail,
 } from './street.ts'
 import { CAPITAL_STRIDE, type Capitals, type Carved, carving } from './capitals.ts'
@@ -1754,10 +1755,22 @@ function wallPaint(
   // Whole ones only, clear of the door, as `frontBays` has them.
   const clear = bay.add(0.5).mul(bayW).sub(len.mul(0.5)).abs().sub(bayW.mul(0.5))
   const houseShops = shop.mul(step(12, len)).mul(step(DOOR_CLEAR_M, clear))
-  // A warehouse's wide door.
-  const gate = band(along, len.mul(0.5).sub(1.6), len.mul(0.5).add(1.6), px).mul(
-    band(up, 0, 3.4, px),
-  )
+  // A warehouse's storerooms, a door to each (street.ts `STORE`), and high up over it the slit
+  // that gives it light: too small and high to climb in by. Its other walls have fewer.
+  const roomW = len.div(max(float(1), floor(len.div(STORE.bay))))
+  const room = floor(along.div(roomW))
+  const inRoom = along.sub(room.add(0.5).mul(roomW)).abs()
+  const gate = float(1)
+    .sub(smoothstep(float(STORE.half).sub(px), float(STORE.half).add(px), inRoom))
+    .mul(band(up, 0.12, STORE.high, px))
+  const lightAt = (z: F) => band(up, z, z.add(0.55), px)
+  const slit = float(1)
+    .sub(smoothstep(float(0.3).sub(px), float(0.3).add(px), inRoom))
+    .mul(max(lightAt(min(top.sub(1.35), float(3.7))), lightAt(top.sub(1.35))))
+    .mul(store)
+    .mul(max(front, step(0.55, hash(id.add(room.mul(11)).add(surface.mul(5))))))
+    .mul(step(0.5, surface).mul(step(surface, 2.5)))
+    .mul(detail)
   // A house outside the wall has a plain door towards one end of its front, and a long
   // one a second by the other: the farmhouse on the Monte Forco ridge, 11 m long, had two
   // (Rathbone 2008).
@@ -1812,6 +1825,7 @@ function wallPaint(
     .mul(step(up, top.sub(0.7)))
     // A bath's rooms have only the chinks built into them (bath.ts).
     .mul(float(1).sub(step(3.5, kind).mul(step(kind, 4.5))))
+    .mul(float(1).sub(store))
     .mul(float(1).sub(front.mul(country).mul(plain).mul(step(up, 3))))
     .mul(step(keep, hash(id.add(col.mul(13)).add(storey.mul(101)).add(surface.mul(7)))))
     .mul(detail)
@@ -1959,11 +1973,20 @@ function wallPaint(
     .mul(shade)
     .mul(mix(float(0.95), float(1), broad))
   const leaf = vec3(0.3, 0.22, 0.17)
+  // A storeroom's leaves are plain oak, the boards showing, and a few stand open on the dark.
+  const ajar = step(0.82, hash(id.add(room.mul(19)).add(surface)))
+  const board = fract(inRoom.div(0.25)).sub(0.5).abs()
+  const oak = float(1.75).sub(smoothstep(0.38, 0.5, board).mul(0.7).mul(detail))
+  const boarded = mix(
+    float(1),
+    mix(oak, float(0.55), max(ajar, step(STORE.high, up))),
+    store.mul(front),
+  )
   return mix(
     mix(
       mix(plaster, roomShade, rooms.mul(broad).mul(inside)),
-      leaf,
-      doors.mul(broad).mul(inside),
+      leaf.mul(boarded),
+      max(doors.mul(broad), slit).mul(inside),
     ),
     pane,
     win.mul(inside),
@@ -2281,6 +2304,12 @@ const BED = {
   hedge: new THREE.Color('#4F6238'),
   plants: [new THREE.Color('#6B7F45'), new THREE.Color('#8E9B5E')],
   path: new THREE.Color('#C6B78F'),
+  crops: [new THREE.Color('#75854A'), new THREE.Color('#8C9658')],
+  dug: new THREE.Color('#A18862'),
+  grass: new THREE.Color('#929A5E'),
+  dry: new THREE.Color('#B3A873'),
+  /** The trodden earth between the houses, as the ground there is drawn (shading.ts). */
+  trodden: new THREE.Color('#BCA682'),
 }
 
 /**
@@ -2289,7 +2318,7 @@ const BED = {
  * with shrubs, as the garden of the house of the Vettii was found to be (Mau 1902).
  * What grows where is illustrative.
  */
-function bedsPaint(surface: F, u: F, v: F, size: F) {
+function bedsPaint(surface: F, use: F, u: F, v: F, size: F) {
   const col = ({ r, g, b }: THREE.Color) => vec3(r, g, b)
   const px = fwidth(u).max(fwidth(v)).max(0.001)
   return Fn(() => {
@@ -2317,7 +2346,56 @@ function bedsPaint(surface: F, u: F, v: F, size: F) {
       )
       const planted = mix(bed, col(BED.hedge), hedge.mul(0.8))
       const onBed = smoothstep(px.mul(-0.7), px.mul(0.7), inside)
-      out.assign(mix(col(BED.path), planted, onBed).div(col(C.garden)))
+      out.assign(mix(col(BED.path), planted, onBed))
+      // A plot worked or let go (plots.ts), its edges trodden into the ground round it.
+      If(use.greaterThan(0.5), () => {
+        const is = (n: number) => step(n - 0.5, use).mul(step(use, n + 0.5))
+        const broadly = mx_noise_float(p.mul(0.35).add(4))
+        // Rows, `every` metres from one to the next, blurred out as they get too fine to draw.
+        const rows = (at: F, every: number, wide: number) => {
+          const off = fract(at.div(every)).sub(0.5).abs().mul(every)
+          const drawn = float(1).sub(smoothstep(every * 0.18, every * 0.5, px))
+          const row = float(1).sub(
+            smoothstep(float(wide).sub(px), float(wide).add(px), off.add(clump.mul(0.1))),
+          )
+          return mix(float((2 * wide) / every), row, drawn)
+        }
+        // Vegetables: beds some 4 m long, each its own crop, a few of them dug and bare.
+        const bedAt = floor(v.div(4.2))
+        const crop = hash(bedAt.mul(3).add(floor(size)).add(1))
+        const between = float(1).sub(
+          smoothstep(0.2, float(0.35).add(px), fract(v.div(4.2)).mul(4.2)),
+        )
+        const crops = mix(col(BED.crops[0]), col(BED.crops[1]), smoothstep(0.3, 0.7, crop))
+        const kitchen = mix(
+          mix(col(BED.dug), crops, rows(u, 0.9, 0.27).mul(step(0.22, crop))),
+          col(BED.path),
+          between.mul(0.7),
+        )
+        const vineyard = mix(
+          mix(col(BED.dug), col(BED.grass), smoothstep(-0.2, 0.5, clump).mul(0.55)),
+          col(BED.crops[1]),
+          rows(v, 2.4, 0.3).mul(0.6),
+        )
+        const grass = mix(
+          col(BED.grass),
+          col(BED.dry),
+          smoothstep(-0.35, 0.45, broadly.add(clump.mul(0.35))),
+        )
+        const worn = mix(
+          col(BED.trodden),
+          col(BED.dry),
+          smoothstep(0.15, 0.6, clump).mul(0.45),
+        )
+        const ground = kitchen
+          .mul(is(1))
+          .add(vineyard.mul(is(2)))
+          .add(grass.mul(is(3).add(is(5))))
+          .add(worn.mul(is(4)))
+        const ragged = smoothstep(0, 0.9, edge.add(clump.mul(0.45)))
+        out.assign(mix(col(BED.trodden), ground, ragged))
+      })
+      out.assign(out.div(col(C.garden)))
     })
     return out
   })()
@@ -3110,7 +3188,7 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
     ),
     select(
       surface.greaterThan(4.5),
-      bedsPaint(surface, skin.y, skin.z, skin.w),
+      bedsPaint(surface, kind, skin.y, skin.z, skin.w),
       select(
         surface.greaterThan(3.5),
         ashlarPaint(seed, skin.y, skin.z, skin.w, far),

@@ -1087,6 +1087,13 @@ What is known and what is generated are kept apart in the data too:
       10 m, as at Termini. No top of it survives: the walk, the string-course, the
       capped battlements and the stairs up its inner face are a reconstruction, as
       Strabo's "wall flanked with towers" and Livy's repairs of walls and towers allow.
+    - **Falling out of use** (`extent.ts` `WALL_DECAY`). It is whole while it was a working
+      defence, repaired in 87 and manned in 82. After that it loses its battlements, then its
+      parapet, in stretches some 45 m long: a quarter of the merlons by 50, half by 27 and four in
+      five by 14 CE. Dionysius found it "hard to be discovered", with only "some traces of its
+      ancient structure" in several parts (4.13.5); no source dates the loss, so the shares are
+      guesses. About 150 m of it is gone by Maecenas's hall from 39 (Digital Augustan Rome,
+      Domus: Horti Maecenatis 1).
     - **The Aventine's arches**: a row of openings in the wall's upper part, of red
       tufa, measured from the one that stands (Middleton 1892, fig. 20), at the
       surveyed stretch on the Via di Sant'Anselmo. They may have been for catapults.
@@ -1097,7 +1104,9 @@ What is known and what is generated are kept apart in the data too:
       (Dionysius 9.68) and its earth bank 10 m high behind it (Middleton), with
       towers along it every ~36 m, buttresses between them of the size Middleton
       measured (fig. 18), and a road along the ditch's outer edge. The ditch is turf,
-      its sides rounded. The wall lays the bank's top behind it itself, since the
+      its sides rounded. For 280 m north of the Porta Esquilina, at Piazza Fanti, it is half
+      filled from 27 BCE and level and built on from 1 CE, since rooms opening on a portico stood
+      there against the wall's outer face (SITAR 13926); the rest stays open. The wall lays the bank's top behind it itself, since the
       terrain's cells are too coarse to step 10 m inside the wall's thickness.
     - **Fourteen gates**, placed by their surveyed remains or SITAR's sites, and the
       Porta Flumentana where the street from the Pons Aemilius meets the wall: each
@@ -1111,8 +1120,13 @@ What is known and what is generated are kept apart in the data too:
       court. Routes keep off the wall and its foot, a gate no recorded road leaves by
       has an earth way to the nearest road outside, and the build stops if any line
       cuts the wall elsewhere (`streets.ts` `cutByWall`).
-    - Houses keep 3 m from its inner face and off the agger's bank, and the
-      ground at its foot outside is kept open for 12 m. Known buildings placed
+    - **Houses against it** (`extent.ts` `AGAINST_WALL`). The generated streets keep 3 m from its
+      inner face, off the agger's bank and 12 m from its outer foot, and rows of small houses
+      fill those strips as the years go. Inside, where buildings "nunc volgo etiam coniungunt"
+      (Livy 1.44.4), 15% of its length off the agger has them in 133, 60% by 27 and 70% by 14 CE.
+      Outside, within 250 m of a gate and on gentle ground, none has before 80, a quarter by 27
+      and 55% by 14 CE, for the "buildings that surround it in many places" (Dionysius 4.13.5).
+      The agger's bank stays open, a walk in Horace's day (Satires 1.8.15). Known buildings placed
       only roughly that would stand on it (Juno Moneta, Luna) are moved in off
       it; the wall is the better known.
   - The Tiber on OpenStreetMap's course, from above the Ponte Milvio to the
@@ -1297,6 +1311,28 @@ What is known and what is generated are kept apart in the data too:
     stand on lots 6–11 m wide in the valleys and 7–13 m on the hills; Cicero's Rome is
     "raised up and hanging" on its upper floors (_De lege agraria_ 2.96). Low ground
     near the river has warehouses.
+    - **Hills of houses in gardens** (`extent.ts` `LOOSE`). The profile's open share only holds
+      back building behind the street fronts, which alone roof some three fifths of the ground, as
+      in the Subura. Where the sources have a hill loosely built, its streets and plots are laid
+      out in full and the houses on them come in an order, each once the year's share of roofs
+      reaches it; the other plots are walled gardens. Shares of the ground roofed, all guesses:
+
+      | Hill                                    | 133 | 80  | 50  | 27  | 14 CE |
+      | --------------------------------------- | --- | --- | --- | --- | ----- |
+      | Quirinal north, Viminal                 | 35% | 37% | 40% | 42% | 45%   |
+      | Viminal's crest, Little Aventine        | 30% | 32% | 34% | 36% | 38%   |
+      | Caelian, Quirinal south                 | 42% | 44% | 46% | 48% | 50%   |
+      | Caelian, east of the Porta Caelimontana | 0%  | 0%  | 0%  | 0%  | 35%   |
+
+      "Large intramural areas of both the Quirinal and Viminal were free of dense urban
+      development" (Digital Augustan Rome, Continentia). The build stops if a share is missed by
+      more than three points.
+
+    - **The Caelian's east** was tombs and open ground until a street with a row of shops over 40 m
+      long, under Augustus. Digital Augustan Rome puts them "well outside the Servian Wall", but
+      calls the wall's course over the hill hypothetical; SITAR's, which is drawn, takes them in.
+      The ground is kept open to 27 BCE either way, with a few trees; its lanes, painted on the
+      ground for every year, show there from the start.
     - **The Caelian is disputed.** Platner & Ashby have it "thickly populated during
       the republic" (p. 89); Digital Augustan Rome finds its density can only be
       guessed at, and moderate. The model follows the second, the later, which gives
@@ -1351,7 +1387,7 @@ What is known and what is generated are kept apart in the data too:
     83 BCE, on the site of the Tabularium: older buildings stood there "on multiple
     levels along the slope of the hill" (Musei Capitolini), of which only floors
     survive.
-  - About 34,000 lots in all, some 13,000 of them behind the frontages; a lot is one part
+  - About 35,700 lots in all, some 11,800 of them behind the frontages and 3,200 of them gardens; a lot is one part
     of a building, a range or a wing, and a great house is seven to a dozen; some 800 of them have an atrium. The
     regional catalogues of the 4th century CE count some 46,000 blocks of flats and
     1,790 houses in the imperial city.
@@ -1366,7 +1402,7 @@ What is known and what is generated are kept apart in the data too:
     (model.ts) a grid of blocks square to the Porticus Aemilia holds the kinds a
     river port's warehouse quarter had on the Marble Plan and at Ostia:
     storerooms round courts, long ranges, timber and stone yards ("inter
-    lignarios", Livy 35.41.10). No building comes within 8 m of a road's line or
+    lignarios", Livy 35.41.10). No building comes within 8 m of a road's line, 6 m of an earth way's (round the docks, from the bridges and gates) or
     3 m of the middle of a field lane,
     and tombs stand 7.5 m back. Which plots are built, and as what, is generated:
     illustrative, not of any building.
@@ -1379,7 +1415,8 @@ What is known and what is generated are kept apart in the data too:
     direction of each change is sourced:
     - **Inside the wall** the city was full by 133: private houses of the 2nd
       century BCE are found in every quarter excavated (SITAR), and Livy has
-      three-storey blocks in 218 (21.62.3). Nothing there is thinned, except the
+      three-storey blocks in 218 (21.62.3). Nothing there is thinned, except the hills
+      of houses in gardens (above), which fill slowly, the
       Capitol's slopes, half of whose houses come only after the priests' land
       was sold in 89 BCE (Orosius 5.18.27), and Caesar's forum, whose houses go
       when the land was bought in 54 (Cicero, Letters to Atticus 4.16.8). Heights
@@ -1392,19 +1429,20 @@ What is known and what is generated are kept apart in the data too:
       speaks of "continuous habitation" within a mile (Tabula Heracleensis). The
       suburb was "less evenly distributed" than a ring (Digital Augustan Rome), so
       it grows road by road where the remains put it: the Appia's first mile; the
-      Emporium filling with warehouses, a fifth of its ground in 133 to
-      seven-tenths from 50; outside the Porta Esquilina and along the Labicana and
+      Emporium filling with warehouses, from a fifth of the roofs its blocks have room for
+      in 133 to nearly nine-tenths by 50 and all of them by 14 CE, on trodden ground; outside the Porta Esquilina and along the Labicana and
       Praenestina; houses by the Porta Collina, but tombs only along the Salaria,
       Nomentana and Tiburtina; across the river a small quarter at the Pons Aemilius
       (below); the valley between the Quirinal and
       the Pincian, where fine floors were found some 250 m from the wall and from any
       known road (SITAR 2091, 2040), so its houses stand loose among the plots, on up to
-      two in five, clear of the gardens; houses against the
-      wall's outer face by the gates, late. The Campus west of the Flaminia is
+      two in five, clear of the gardens. The Campus west of the Flaminia is
       left open to the road's edge (Caesar's plan to build over it came to nothing: Cicero, Letters
       to Atticus 13.33a.1), and so is the Caelian beyond the wall by its gate. From 27 BCE to 14
       CE it fills only where SITAR has houses or stores that begin then: south-east of the Porta
-      Esquilina, where a house "edificata in età augustea" was the first on its ground (2945);
+      Esquilina, ground of sandpits until about 50 BCE (Cicero, Pro Cluentio 37; SITAR 3335), where a
+      tenth of the plots have a house in 133 and just over half by 14 CE, and where a house
+      "edificata in età augustea" was the first on its ground (2945);
       under the later Lateran (3877); in the valley by the Pincian (1989); and along the Campana,
       where the warehouses start (6025, 6027). SITAR has none on the Appia or by the Porta Collina,
       so the shares there stay.

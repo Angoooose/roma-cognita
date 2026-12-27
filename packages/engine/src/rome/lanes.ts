@@ -28,6 +28,8 @@ export const LANE_CLAMP_M = 12
 const BESIDE_M = 4
 /** The longest gap between the houses along a lane it is still worn across, metres. */
 const GAP_M = 24
+/** The shortest stretch of a lane worn on its own, metres: less leads from nowhere to nowhere. */
+const SHORTEST_M = 14
 /** How far apart it is looked for whether a lane has houses, metres. */
 const STEP_M = 3
 
@@ -124,18 +126,30 @@ export function builtLanes(
       const to = (starts[i + 1] ?? LAST + 1) - 1
       // The last point with a house by it that the lane can be carried on from.
       let last = -1
+      // The stretch being worn, from its first point to its last.
+      let run: [number, number] | null = null
+      const lay = () => {
+        if (run && along[run[1]] - along[run[0]] >= SHORTEST_M)
+          for (let s = run[0] + 1; s <= run[1]; s++) {
+            const before = worn[s][worn[s].length - 1]
+            if (before?.[1] === from - 1) before[1] = to
+            else worn[s].push([from, to])
+          }
+        run = null
+      }
       for (let k = 0; k < pts.length; k++) {
-        if (inYears(from, under[k])) last = -1
-        else if (inYears(from, beside[k])) {
-          if (last >= 0 && along[k] - along[last] <= GAP_M)
-            for (let s = last + 1; s <= k; s++) {
-              const before = worn[s][worn[s].length - 1]
-              if (before?.[1] === from - 1) before[1] = to
-              else worn[s].push([from, to])
-            }
+        if (inYears(from, under[k])) {
+          lay()
+          last = -1
+        } else if (inYears(from, beside[k])) {
+          if (last >= 0 && along[k] - along[last] <= GAP_M) {
+            if (run) run[1] = k
+            else run = [last, k]
+          } else lay()
           last = k
         }
       }
+      lay()
     })
     // Steps on end worn in the same years are one piece.
     let going: LanePiece[] = []

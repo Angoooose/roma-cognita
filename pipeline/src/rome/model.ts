@@ -44,8 +44,22 @@ import {
 import { excavatedHouses, OUTSIDE, profileAt, TRANSTIBERIM, type Profile } from './areas.ts'
 import { cragRings, noise, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
 import { unread } from '../load.ts'
-import { basinBank, digBasin, raiseGround, endedAt, outside } from './dug.ts'
+import { basinBank, digBasin, patchGround, raiseGround, endedAt, outside } from './dug.ts'
+import type { GroundChange } from './dug.ts'
+import {
+  AGAINST_WALL,
+  FANTI,
+  WALL_DECAY,
+  builtFrom,
+  fillTo,
+  missedBy,
+  MISSED_MOST,
+  looseAt,
+  OPEN_HILLS,
+  type Curve,
+} from './extent.ts'
 import { layFurniture } from './furniture.ts'
+import { layPlot, orchardRows, type Plot, USE, useOf } from './plots.ts'
 import { COMPITUM_APART_M, layShrines, renewed, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
@@ -662,6 +676,8 @@ const AGGER = {
   causeway: 7,
   cut: 5,
 }
+/** A year past the window's end, for what is not lost within it. */
+const NEVER = 9999
 /** How far behind the wall's inner face the terrain has reached the bank's top, metres. */
 const BANK_TOP_M = 9
 
@@ -772,6 +788,29 @@ const GROWTH: {
     kinds: [LOT_KIND.flats, LOT_KIND.house],
   },
 ]
+/**
+ * The plots left open on the loosely built hills (plots.ts), metres: the least worth laying
+ * out, m²; the most ground a garden laid out in beds may fall across, and the fall past which
+ * a plot is left to grass; how near a great house such a garden is; how far apart the holdings
+ * of one use lie, and the share of plots that differ from those round them; and the share with
+ * a tree.
+ */
+const PLOT = {
+  least: 24,
+  level: 1.4,
+  steep: 4,
+  beside: 12,
+  alike: 32,
+  own: 0.35,
+  tree: 0.3,
+}
+/**
+ * The holdings on the open east of the Caelian (extent.ts `caelian-east`): how wide and deep,
+ * the path between two, the way they lie, degrees, and the share with a hut. All guesses.
+ */
+const HOLDING = { wide: 24, deep: 34, path: 1.6, turn: -24, hut: 0.22 }
+/** The last year that ground is all holdings: its first houses come after. */
+const OPEN_HILL_TO = -27
 /** How far from a gate's middle no shrine stands, metres: the gate, its court and its traffic. */
 const GATE_CLEAR_M = 30
 /**
@@ -788,16 +827,16 @@ const OLD_SHRINES: { at: [number, number]; form: number }[] = [
 ]
 /**
  * The suburb beyond the wall: houses along the roads out of the gates, as far as
- * `reach` metres from the wall and within `road` of the road, and a few against the
- * wall itself, within `wall`; and how much of each is built.
+ * `reach` metres from the wall and within `road` of the road; and how much is built.
  */
 const SUBURB = {
   reach: 450,
   road: 38,
-  wall: 70,
   density: [0.55, 0.25],
   /** How far every part of a suburban building keeps from a road's or street's line: its drawn half-width, about 5 m, and a margin. */
   roadClear: 8,
+  /** The same from a way of trodden earth, whose edge is worn, not kerbed. */
+  wayClear: 6,
   /** The most the ground may fall across a house and its yard, metres: they stand on one level. */
   fall: 2.6,
   /** How far from a gate the road is lined with rows of shops, metres. */
@@ -811,17 +850,21 @@ const SUBURB = {
 }
 /**
  * The Emporium's grid: a cell `cell` along the Porticus Aemilia and `deep` across it,
- * `street` between them; a block is a cell or two.
+ * `street` between them; a block is a cell or two, cut back by up to `trim` metres a side
+ * to fit beside a road or the river, and never under `least` across; a court with room for
+ * them has porticoes `portico` deep, as the Horrea Galbana's had colonnades.
  */
-const HORREA = { cell: 26, deep: 30, street: 6 }
+const HORREA = {
+  cell: 30,
+  deep: 34,
+  street: 5,
+  trim: [0, 5, 10, 15],
+  least: 13,
+  portico: 2.5,
+}
+/** A walk's roof column where rooms open on it, so that it has no wall of its own at its back (engine `Builder.walk`). */
+const OPEN_BEHIND = 1
 
-/**
- * How much of a stretch of suburb is built, year by year: [astronomical year, share of
- * tries built], the share held before the first year and after the last, and straight
- * between. Each try draws one number; it is built from the first year the share
- * passes it, so a house once built stays.
- */
-type Curve = [number, number][]
 /**
  * The suburb as it grew, 133 BCE – 14 CE (DESIGN.md §7.7, "The city growing"; the research
  * behind it is summarised there). The texts that describe a suburb running on without
@@ -853,8 +896,6 @@ const GROWN: {
   shops: Record<string, number>
   /** Ground kept open, lon/lat. */
   open: [number, number][][]
-  /** Against the wall's outer face, within `near` metres of a gate. */
-  wall: { near: number; curve: Curve }
   /** The gates beyond which no suburb stood, and how far round them. */
   bare: { gate: string; r: number }[]
   /** Tombs along the roads: how many stand, as a share of the most (at 27 BCE). */
@@ -988,18 +1029,27 @@ const GROWN: {
         [12.4795, 41.882],
         [12.4812, 41.886],
       ],
+      // By Augustus "the entire area must already have … been developed into a vast
+      // industrial and commercial zone" (Digital Augustan Rome, Emporium). The share is of
+      // the roofs its blocks would have were every one built: what the river, the roads and
+      // its great halls leave of its ground is all the grid can fill.
       curve: [
         [-132, 0.2],
-        [-99, 0.35],
         [-79, 0.5],
-        [-49, 0.7],
+        [-49, 0.87],
+        [-26, 0.95],
+        [13, 1],
       ],
     },
     // Outside the Porta Esquilina, south of the Labicana, where the excavated houses of
-    // the 2nd century BCE lie (SITAR 2555, 2770, 13830, 2748).
+    // the 2nd century BCE lie (SITAR 2555, 2770, 13830, 2748). Few, though, until late: it was
+    // ground of sandpits, where Cicero has a murder done outside the gate (Pro Cluentio 37)
+    // and pozzolana was still dug to about 50 BCE (SITAR 3335, 13374), and most of its houses
+    // that are dated are Augustan. The share is of its plots.
     {
       id: 'esquiline-south',
       kind: 'house',
+      deep: true,
       ring: [
         [12.5015, 41.895],
         [12.5075, 41.895],
@@ -1007,9 +1057,11 @@ const GROWN: {
         [12.502, 41.89],
       ],
       curve: [
-        [-132, 0.25],
-        [-79, 0.4],
-        [-59, 0.5],
+        [-132, 0.1],
+        [-79, 0.15],
+        [-49, 0.2],
+        [-26, 0.3],
+        [13, 0.55],
       ],
     },
     // Some 450 m beyond that gate, by the later Via Merulana's far end: a house "edificata in
@@ -1100,20 +1152,9 @@ const GROWN: {
       [12.469, 41.906],
     ],
   ],
-  // Houses backed onto the wall "now commonly" (Livy 1.44.4) and hid it "in many
-  // places" (Dionysius 4.13.5): Augustan witnesses, so the change is put late; by the
-  // gates only.
-  wall: {
-    near: 250,
-    curve: [
-      [-132, 0.1],
-      [-59, 0.25],
-      [-29, 0.45],
-      [-6, 0.6],
-    ],
-  },
   // The Caelian beyond the wall was tombs, the Campus Martialis and fields; its houses
-  // are Augustan (DAR, Caelius Mons).
+  // are Augustan (DAR, Caelius Mons). The street east from the gate, with its shops, lies
+  // within the wall as it is drawn (extent.ts, `caelian-east`).
   // (Kept to 300 m, short of the Porta Capena and the Appia's first stretch.)
   bare: [{ gate: 'Porta Caelimontana', r: 300 }],
   // Of the dated tombs within 4 km, 17 begin before 133, 45 in 133–81 (most "from
@@ -1445,15 +1486,6 @@ export function marketGround(places: Map<string, Place>): Pt[][] {
   ]
 }
 
-/** The first year a draw `t` is built under `c`, or null if never: -100000 if from before the window. */
-function builtFrom(c: Curve, t: number): number | null {
-  if (t < c[0][1]) return -100000
-  for (let k = 1; k < c.length; k++) {
-    const [[y0, s0], [y1, s1]] = [c[k - 1], c[k]]
-    if (t < s1) return Math.ceil(y0 + ((t - s0) / (s1 - s0)) * (y1 - y0))
-  }
-  return null
-}
 /**
  * The tombs along the roads (`bakeModel`): tried every `step` metres each side,
  * from `from` metres beyond the wall out to `reach`, with a chance of `density` that
@@ -2572,6 +2604,8 @@ export function bakeModel(m: ModelInput) {
   const [a0, a1] = m.course.agger
   const aggerGates = m.course.gates.filter((gt) => gt.i >= a0 && gt.i <= a1)
   const g0 = ring.map(([x, y]) => at(x, y))
+  /** The ditch's texels where it is filled in again (`FANTI`), and how high the fill comes. */
+  const filled = new Map<number, number>()
   {
     const pad = WALL.thick / 2 + AGGER.berm + AGGER.ditch + AGGER.top + AGGER.run + 8
     const span = ring.slice(a0, a1 + 1)
@@ -2602,6 +2636,9 @@ export function bakeModel(m: ModelInput) {
           const depth =
             AGGER.depth * smoothstep(0, AGGER.ditch / 2, Math.min(e, AGGER.ditch - e))
           ground[k] = Math.min(before[k], before[k] - (before[k] - (g0[i] - depth)) * w)
+          const fill = 1 - smoothstep(FANTI.reach - 24, FANTI.reach, (i - a0) * STEP_M)
+          if (fill > 0 && before[k] - ground[k] > 0.1)
+            filled.set(k, ground[k] + (before[k] - ground[k]) * fill)
         }
         const f = -across - WALL.thick / 2
         if (f > AGGER.behind && f < AGGER.top + AGGER.run) {
@@ -2790,6 +2827,33 @@ export function bakeModel(m: ModelInput) {
       const d = Math.min(Math.abs(i - gt.i), N - Math.abs(i - gt.i)) * STEP_M
       return d < gateHalf(gt.openings) + more
     })
+  // Where it was cut through later, and the points of the course the gap runs from and to.
+  const breaches = BREACHES.map((q) => {
+    const at = projection.forward(...q.at) as Pt
+    let [to, d] = [0, Infinity]
+    for (let i = 0; i < N; i++) {
+      const e = Math.hypot(ring[i][0] - at[0], ring[i][1] - at[1])
+      if (e < d) [to, d] = [i, e]
+    }
+    return { ...q, at, from: to - Math.round((q.back ?? 0) / STEP_M), to }
+  })
+  const breached = (i: number) =>
+    breaches.some((q) => i >= q.from - 2 && i <= q.to + Math.ceil(q.half / STEP_M) + 2)
+  // How soon each point of the course wears, 0 the first to 1 the last (`WALL_DECAY`): by a
+  // pattern of stretches, ranked, so that a year's share of the wall's length has worn.
+  const wear = (() => {
+    const spans = Math.round((N * STEP_M) / WALL_DECAY.stretch)
+    const rank = Array.from({ length: N }, (_, i) => {
+      const s = (i / N) * spans
+      const [k, t] = [Math.floor(s), s - Math.floor(s)]
+      const [a, c] = [hash2(k * 3.7, 41), hash2(((k + 1) % spans) * 3.7, 41)]
+      return a + (c - a) * t * t * (3 - 2 * t)
+    })
+    const order = rank.map((_, i) => i).sort((a, b) => rank[a] - rank[b])
+    const out = rank.map(() => 1)
+    order.forEach((i, k) => (out[i] = Math.round((k / N) * 1000) / 1000))
+    return out
+  })()
   // The curtain in runs between the gatehouses.
   const wall: { pts: number[][]; agger: boolean; until?: number }[] = []
   {
@@ -2797,16 +2861,20 @@ export function bakeModel(m: ModelInput) {
     let run: number[][] = []
     let runAgger = false
     // Where it was cut through later, those stretches are runs of their own.
-    const cuts = [
-      ...BREACHES.map((q) => ({ ...q, at: projection.forward(...q.at) as Pt })),
+    const cuts: { at: Pt; half: number; until: number; from?: number; to?: number }[] = [
+      ...breaches,
       ...m.course.gates.flatMap((gt) =>
         gt.until === undefined
           ? []
           : [{ at: gateMiddle(gt), half: ARCH_HALF_M, until: gt.until }],
       ),
     ]
-    const untilAt = (p: Pt) =>
-      cuts.find((q) => Math.hypot(p[0] - q.at[0], p[1] - q.at[1]) < q.half)?.until
+    const untilAt = (p: Pt, i: number) =>
+      cuts.find(
+        (q) =>
+          Math.hypot(p[0] - q.at[0], p[1] - q.at[1]) < q.half ||
+          (q.from !== undefined && i >= q.from && i <= q.to!),
+      )?.until
     let runUntil: number | undefined
     const put = () => {
       if (run.length > 1)
@@ -2825,7 +2893,7 @@ export function bakeModel(m: ModelInput) {
         continue
       }
       const p = ring[i]
-      const until = untilAt(p)
+      const until = untilAt(p, i)
       if (!run.length) runUntil = until
       else if (runUntil === undefined && until !== undefined) {
         // One cut through later begins at the last point of the wall that is left.
@@ -2839,6 +2907,7 @@ export function bakeModel(m: ModelInput) {
         round(sides[i].out),
         round(sides[i].in),
         round(walk[i]),
+        wear[i],
       ]
       run.push(pt)
       runAgger ||= i >= a0 && i <= a1
@@ -2986,6 +3055,11 @@ export function bakeModel(m: ModelInput) {
     m.streets.flatMap((l) => l.pts.slice(1).map((q, i) => [l.pts[i], q] as [Pt, Pt])),
     40,
   )
+  /** The ways of trodden earth from the docks, the bridges' ends and the gates. */
+  const wayGrid = new SegmentGrid(
+    m.landings.flatMap((l) => l.slice(1).map((q, i) => [l[i], q] as [Pt, Pt])),
+    40,
+  )
   // Monuments standing from before the window keep houses off their sites for good;
   // later ones take their site from the houses in the year they were begun.
   const clearing = monuments.filter((mo) => mo.clear !== false)
@@ -3101,7 +3175,8 @@ export function bakeModel(m: ModelInput) {
    * city inside the wall was full by 133 BCE: private houses of the 2nd century BCE
    * are found in every quarter excavated (SITAR), and Livy already has three-storey
    * blocks in 218 (21.62.3). So a lot inside the wall stands from before the window,
-   * except where a source dates the building: `GROWTH`.
+   * except where a source dates the building, `GROWTH`, and on the loosely built hills,
+   * which fill slowly (extent.ts).
    */
   const since = (pts: Pt[], kind: number) => {
     const c: Pt = [
@@ -3354,10 +3429,20 @@ export function bakeModel(m: ModelInput) {
   // --- the generated city ------------------------------------------------------------------
   const fabric: number[] = []
   /** Trees in gardens and groves, and the years they stand (a house's, its garden's). */
-  const courtyardTrees: { at: Pt; years?: number[] }[] = []
+  const courtyardTrees: { at: Pt; years?: number[]; kind?: number; r?: number }[] = []
   const placed = new SpatialHash(30)
   /** Every building's footprint, so a tree keeps off a long one as well as a short one. */
   const lots = new FootprintGrid(30)
+  /** The ground a building is set on: the years' own, where it stands on a fill. */
+  let groundOf = at
+  /** The one level a great house or a warehouse stands on. */
+  const levelUnder = (whole: Pt[]) => {
+    const grounds = whole.map((c) => groundOf(c[0], c[1]))
+    return (
+      plots.get(whole) ??
+      Math.min(Math.max(...grounds), Math.min(...grounds) + HOUSE_TERRACE_M)
+    )
+  }
   const lot = (
     pts: Pt[],
     h: number,
@@ -3374,15 +3459,14 @@ export function bakeModel(m: ModelInput) {
     // and down it they stand on foundations. A great house's parts share one level, and
     // open ground lies at its lowest.
     const site = whole ?? pts
-    const grounds = site.map((c) => at(c[0], c[1]))
+    const grounds = site.map((c) => groundOf(c[0], c[1]))
     const lowest = Math.min(...grounds)
     const walled = h > UPHILL.shows && kind !== LOT_KIND.yard && kind !== LOT_KIND.garden
     let floor = lowest
-    if (whole)
-      floor = plots.get(whole) ?? Math.min(Math.max(...grounds), lowest + HOUSE_TERRACE_M)
+    if (whole) floor = levelUnder(whole)
     else if (walled) {
       floor = Math.min(
-        at((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2),
+        groundOf((pts[0][0] + pts[1][0]) / 2, (pts[0][1] + pts[1][1]) / 2),
         lowest + UPHILL.reach / EXAGGERATION,
       )
       const eaves = (Math.max(...grounds) - floor) * EXAGGERATION + UPHILL.shows
@@ -3522,21 +3606,181 @@ export function bakeModel(m: ModelInput) {
   for (const h of found)
     if (!city.sited.get(h.at))
       console.warn(`model: no plot for the excavated house ${h.investigation}`)
+  // On the hills loosely built (extent.ts `looseAt`), the year each building comes, or null
+  // where its plot stays a garden: the streets and plots are the same either way. The
+  // houses along the main streets come first and those behind the frontages last, but for
+  // a draw that leaves gardens between houses on every street.
+  const settledIn = new Map<number, number | null>()
+  /** Stops the build where the city laid out does not have the share its curve asks for. */
+  const asAsked = (
+    name: string,
+    items: { size: number; passing?: boolean }[],
+    years: (number | null)[],
+    whole: number,
+    curve: Curve,
+  ) => {
+    const off = missedBy(items, years, whole, curve)
+    if (off > MISSED_MOST)
+      throw new Error(`model: ${name} misses its share by ${Math.round(off * 100)}%`)
+  }
+  {
+    const ground = new Map<string, number>()
+    const [x0, y0, x1, y1] = bounds(m.circuit, 0)
+    const gone = (p: Pt) => laidOut.some((gr) => inRing(p, gr.ring))
+    const texelM2 = 100
+    for (let y = y0; y <= y1; y += 10)
+      for (let x = x0; x <= x1; x += 10) {
+        if (!inCircuit(x, y) || gone([x, y])) continue
+        const hill = looseAt([x, y])
+        if (hill) ground.set(hill.id, (ground.get(hill.id) ?? 0) + texelM2)
+      }
+    const majors = new SegmentGrid(
+      [...city.mains, ...m.streets.map((s) => s.pts as Pt[])].flatMap((l) =>
+        l.slice(1).map((q, i) => [l[i], q] as [Pt, Pt]),
+      ),
+      40,
+    )
+    const buildings = new Map<number, typeof city.lots>()
+    for (const l of city.lots) {
+      if ((l.whole ?? l.pts).some((q) => isOpen(q))) continue
+      const parts = buildings.get(l.tone)
+      if (parts) parts.push(l)
+      else buildings.set(l.tone, [l])
+    }
+    const byHill = new Map<
+      string,
+      {
+        curve: Curve
+        items: { tone: number; size: number; key: number; passing: boolean }[]
+      }
+    >()
+    const middle = (pts: Pt[]): Pt => [
+      pts.reduce((t, q) => t + q[0], 0) / pts.length,
+      pts.reduce((t, q) => t + q[1], 0) / pts.length,
+    ]
+    for (const [tone, parts] of buildings) {
+      const pts = parts.flatMap((l) => l.whole ?? l.pts)
+      const c = middle(pts)
+      const hill = looseAt(c)
+      if (!hill) continue
+      // A house that excavation found stands through the window.
+      if (parts[0].whole && [...city.sited.values()].some((q) => q && inRing(c, q)))
+        continue
+      const behind = parts.every((l) => l.kind === LOT_KIND.back)
+      const front = majors.nearest(middle(parts[0].pts.slice(0, 2))).d < 9
+      const list = byHill.get(hill.id) ?? { curve: hill.curve, items: [] }
+      byHill.set(hill.id, list)
+      list.items.push({
+        tone,
+        size: parts
+          .filter((l) => !OPEN_GROUND.has(l.kind))
+          .reduce((t, l) => t + lotArea(l.pts), 0),
+        key:
+          hill.first && Math.hypot(c[0] - hill.first[0], c[1] - hill.first[1]) < 30
+            ? -1
+            : hash2(tone * 811, tone * 97) + (behind ? 0.45 : 0) - (front ? 0.4 : 0),
+        passing: until(pts) < WINDOW[1],
+      })
+    }
+    for (const [id, { curve, items }] of byHill) {
+      const years = fillTo(items, ground.get(id)!, curve)
+      asAsked(id, items, years, ground.get(id)!, curve)
+      items.forEach((b, i) => settledIn.set(b.tone, years[i]))
+    }
+  }
+  /** Whether a generated building stands from before the window to its end's start: a loose hill's may not. */
+  const throughout = (l: { tone: number }) => {
+    const from = settledIn.get(l.tone)
+    return from === undefined || (from !== null && from <= WINDOW[0])
+  }
+  /** The ground of the plots not built on, or not yet. */
+  const gardenPlots = new FootprintGrid(30)
+  const plotsOf: Plot[] = []
+  // The great houses standing on the loose hills: only beside one is a plot laid out in beds.
+  const great = new FootprintGrid(30)
+  for (const l of city.lots)
+    if (l.whole && settledIn.get(l.tone) !== null) great.add(l.whole.slice(0, 4))
+  const middleOf = (q: Pt[]): Pt => [
+    q.reduce((t, p) => t + p[0], 0) / q.length,
+    q.reduce((t, p) => t + p[1], 0) / q.length,
+  ]
+  /** The use of the ground at `c`: alike over some `PLOT.alike` metres, so that plots side by side are often one holding. */
+  const useAt = (c: Pt, open: boolean) => {
+    const cell = (v: number) => Math.floor(v / PLOT.alike)
+    const own = hash2(c[0] * 1.7, c[1] * 1.3) < PLOT.own
+    return useOf(
+      own ? hash2(c[0] * 0.9, c[1] * 1.9) : hash2(cell(c[0]) * 5.3, cell(c[1]) * 7.9),
+      open,
+    )
+  }
+  /** Lays a plot out for its use, with its trees. */
+  const plant = (ring: Pt[], use: number, tone: number, years: [number, number]) => {
+    plotsOf.push(layPlot(ring, use, years, tone, at))
+    const last = (p: Pt) => Math.min(years[1], crownUntil(p))
+    const draw = (p: Pt) => hash2(p[0] * 2.1, p[1] * 3.3)
+    if (use === USE.orchard)
+      for (const p of orchardRows(ring))
+        if (draw(p) > 0.12)
+          courtyardTrees.push({
+            at: p,
+            years: [years[0], last(p)],
+            kind: draw([p[1], p[0]]) < 0.75 ? TREE.fruit : TREE.olive,
+            r: 1.4 + draw(p) * 0.7,
+          })
+    const c = middleOf(ring)
+    if (use !== USE.orchard && use !== USE.vines && draw(c) < PLOT.tree)
+      courtyardTrees.push({ at: c, years: [years[0], last(c)] })
+  }
+  const gardenOf = (plot: Pt[], tone: number, to?: number) => {
+    const open = !!looseAt(plot[0])?.open
+    const levels = plot.map((q) => at(q[0], q[1]))
+    const fall = Math.max(...levels) - Math.min(...levels)
+    const c = middleOf(plot)
+    const size = lotArea(plot)
+    // Before its houses the open hill has holdings of its own, below.
+    const years: [number, number] = [open ? OPEN_HILL_TO + 1 : -100000, to ?? NEVER]
+    if (size < PLOT.least || years[0] > years[1]) return
+    gardenPlots.add(plot.slice(0, 4))
+    if (
+      !open &&
+      fall < PLOT.level &&
+      great.near(c, PLOT.beside) &&
+      hash2(c[0], c[1]) < 0.6
+    ) {
+      lot(plot, 1.5, LOT_KIND.garden, USE.beds, tone, undefined, to)
+      courtyardTrees.push({ at: c, years: [-100000, Math.min(crownUntil(c), to ?? NEVER)] })
+      return
+    }
+    plant(plot, fall > PLOT.steep ? USE.rough : useAt(c, false), tone, years)
+  }
   // The city is laid out round the Forum proper, then cleared off the Comitium, so
   // the ground kept open there does not reshuffle the streets across the city.
-  for (const l of city.lots)
-    if (!(l.whole ?? l.pts).some((q) => isOpen(q)))
-      lot(
-        l.pts,
-        l.h,
-        frontKind(l),
-        l.roof,
-        l.tone,
-        // It grew up with the rest of its building.
-        l.inner ? since(l.pts, l.kind) : undefined,
-        undefined,
-        l.whole,
-      )
+  const gardened = new Set<Pt[]>()
+  for (const l of city.lots) {
+    const site = l.whole ?? l.pts
+    if (site.some((q) => isOpen(q))) continue
+    const settles = settledIn.get(l.tone)
+    if ((settles === null || (settles ?? -Infinity) > WINDOW[0]) && !gardened.has(site)) {
+      gardened.add(site)
+      gardenOf(site, l.tone, settles === null ? undefined : settles! - 1)
+    }
+    if (settles === null) continue
+    lot(
+      l.pts,
+      l.h,
+      frontKind(l),
+      l.roof,
+      l.tone,
+      settles !== undefined
+        ? Math.max(settles, since(site, l.whole ? LOT_KIND.house : l.kind))
+        : // It grew up with the rest of its building.
+          l.inner
+          ? since(l.pts, l.kind)
+          : undefined,
+      undefined,
+      l.whole,
+    )
+  }
   // The slope under the Tabularium: its houses until the fire, and no street across it.
   const slopeSite = monuments.find((mo) => mo.id === TABULARIUM_SLOPE.site)
   if (slopeSite?.design) {
@@ -3611,7 +3855,7 @@ export function bakeModel(m: ModelInput) {
   const walls = new Map<string, Wall[]>()
   for (const l of city.lots) {
     if (l.kind === LOT_KIND.court || l.kind === LOT_KIND.walk) continue
-    if (until(l.whole ?? l.pts) < WINDOW[1]) continue
+    if (until(l.whole ?? l.pts) < WINDOW[1] || !throughout(l)) continue
     const shut = frontKind(l) === LOT_KIND.back || l.kind === LOT_KIND.wing
     for (let i = shut ? 0 : 1; i < 4; i++) {
       const [a, b] = [l.pts[i], l.pts[(i + 1) % 4]]
@@ -3689,7 +3933,7 @@ export function bakeModel(m: ModelInput) {
     const d = wallGrid.nearest(p).d
     return d < Infinity ? d : distToRing(p, m.circuit)
   }
-  /** Clear of every road and street by their drawn width and a margin, all along its outline. */
+  /** Clear of every road, street and earth way by their drawn width and a margin, all along its outline. */
   const clearOfRoads = (ring: Pt[]) =>
     ring.every((a, k) => {
       const c = ring[(k + 1) % ring.length]
@@ -3700,6 +3944,7 @@ export function bakeModel(m: ModelInput) {
           a[1] + ((c[1] - a[1]) * t) / (L || 1),
         ]
         if (streetGrid.nearest(q).d < SUBURB.roadClear) return false
+        if (wayGrid.nearest(q).d < SUBURB.wayClear) return false
       }
       return true
     })
@@ -3859,15 +4104,6 @@ export function bakeModel(m: ModelInput) {
           }
         : null
     }
-    if (fromWall < SUBURB.wall && toGate(p) < GROWN.wall.near)
-      return {
-        curve: GROWN.wall.curve,
-        edge: 1,
-        kind: 'wall' as const,
-        deep: false,
-        fromWall,
-        shops: SUBURB.shops,
-      }
     return null
   }
 
@@ -4079,6 +4315,8 @@ export function bakeModel(m: ModelInput) {
   // yard for timber or stone, walled, with a shed ("inter lignarios", the timber
   // merchants' quarter by the Porta Trigemina, Livy 35.41.10); and a merchant's house
   // with shops on the street. Which, and how big, is generated.
+  const gateways: { at: Pt; along: Pt; base: number; years: [number, number] }[] = []
+  const portLanes: Pt[][] = []
   const emporium = areas.find((a) => a.kind === 'warehouse')
   if (emporium) {
     const [ex, ey] = [
@@ -4086,77 +4324,158 @@ export function bakeModel(m: ModelInput) {
       emporium.pts.reduce((s, q) => s + q[1], 0) / emporium.pts.length,
     ]
     const [ca, sa] = [Math.cos(emporiumAngle), Math.sin(emporiumAngle)]
-    const { cell, deep, street } = HORREA
+    const { cell, deep, street: gap, trim, least } = HORREA
     const taken = new Set<string>()
+    /** The blocks with room to stand, each with its roofs, before the years are given out. */
+    const blocks: {
+      key: number
+      size: number
+      tone: number
+      parts: [Pt[], number, number, number][]
+      /** Its whole ground, one level; and whether it has a gateway on the street. */
+      whole: Pt[]
+      gate: boolean
+    }[] = []
+    const reach = Math.max(...emporium.pts.map((q) => Math.hypot(q[0] - ex, q[1] - ey)))
+    /** Whether a block's ground is free of the houses outside the grid: no part of it may lie over one. */
+    const unbuilt = (ring: Pt[]) => {
+      const [a, b, , d] = ring
+      for (let u = 0; u <= 1; u += 0.125)
+        for (let v = 0; v <= 1; v += 0.125)
+          if (
+            lots.near(
+              [
+                a[0] + (b[0] - a[0]) * u + (d[0] - a[0]) * v,
+                a[1] + (b[1] - a[1]) * u + (d[1] - a[1]) * v,
+              ],
+              1,
+            )
+          )
+            return false
+      return true
+    }
     for (let j = -16; j <= 16; j++)
       for (let i = -24; i <= 24; i++) {
         if (taken.has(`${i},${j}`)) continue
         const r = mulberry32(i * 1000 + j * 7 + 99)
         // Some blocks take the next cell along too.
         const span = r() < 0.35 && !taken.has(`${i + 1},${j}`) ? 2 : 1
-        const w = cell * span + street * (span - 1)
+        const w = cell * span + gap * (span - 1)
         const d = deep
-        const [u, v] = [i * (cell + street) + (w - cell) / 2, j * (deep + street)]
+        const [u, v] = [i * (cell + gap) + (w - cell) / 2, j * (deep + gap)]
         const c: Pt = [ex + ca * u - sa * v, ey + sa * u + ca * v]
         if (!inRing(c, emporium.pts) || overRiver(c)) continue
-        const edge = Math.min(1, distToRing(c, emporium.pts) / GROWN_EDGE)
-        // The area's shares were of the old blocks, about two of these cells: a cell is
-        // built if either would be, as a plot is.
-        const from = builtFrom(
-          emporium.curve.map(([yr, sh]) => [yr, 1 - (1 - sh) ** 2] as [number, number]),
-          hash2(i * 13.1 + 5, j * 7.7 - 3) / Math.max(edge, 1e-3),
-        )
-        if (from === null) continue
         const at = (a: number, b: number): Pt => [
           c[0] + ca * a - sa * b,
           c[1] + sa * a + ca * b,
         ]
-        // A box in the block's frame: `a` along the street, `b` across, from its middle.
-        const box = (a0: number, a1: number, b0: number, b1: number): Pt[] => [
-          at(a0, b0),
-          at(a1, b0),
-          at(a1, b1),
-          at(a0, b1),
-        ]
-        // Each block stands back a little from its street, by its own amount.
-        const [sw, sd] = [w - r() * 4, d - r() * 5]
-        const whole = box(-sw / 2, sw / 2, -sd / 2, sd / 2)
-        if (!fits(whole) || placed.near(c, Math.hypot(sw, sd) / 2)) continue
+        // A box in the block's frame: `a` along the street, `b` across, from its middle. Its
+        // front is its side to the street before it, or as `facing` turns it: a quarter turn
+        // at a time, towards the right, the back and the left.
+        const box = (a0: number, a1: number, b0: number, b1: number, facing = 0): Pt[] => {
+          const q = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)]
+          return [...q.slice(facing), ...q.slice(0, facing)]
+        }
+        const [RIGHT, BACK, LEFT] = [1, 2, 3]
+        // The largest it can be here, cut back on the sides where something stands or runs.
+        const cuts = trim
+          .flatMap((a0) =>
+            trim.flatMap((a1) => trim.flatMap((b0) => trim.map((b1) => [a0, a1, b0, b1]))),
+          )
+          .map((q) => [q, (w - q[0] - q[1]) * (d - q[2] - q[3])] as [number[], number])
+          .filter(([q]) => w - q[0] - q[1] >= least && d - q[2] - q[3] >= least)
+          .sort((p, q) => q[1] - p[1])
+        const cut = cuts.find(([[a0, a1, b0, b1]]) => {
+          const ring = box(-w / 2 + a0, w / 2 - a1, -d / 2 + b0, d / 2 - b1)
+          return fits(ring) && unbuilt(ring)
+        })?.[0]
+        if (!cut) continue
+        // Its middle, moved as it was cut back, and its own small set-back from the street.
+        const [du, dv] = [(cut[0] - cut[1]) / 2, (cut[2] - cut[3]) / 2]
+        c[0] += ca * du - sa * dv
+        c[1] += sa * du + ca * dv
+        const [sw, sd] = [w - cut[0] - cut[1] - r() * 1.5, d - cut[2] - cut[3] - r() * 2]
         for (let k = 0; k < span; k++) taken.add(`${i + k},${j}`)
         const tone = r()
         const storeys = r() < 0.4 ? 2 : 1
         const h = storeys === 2 ? 7.5 + r() * 1.5 : 4.8 + r() * 1.2
-        const rd = 5.5 + r() * 3
+        const rd = Math.min(6 + r() * 3, sw * 0.36, sd * 0.36)
         const [A, B] = [sw / 2, sd / 2]
+        const parts: [Pt[], number, number, number][] = []
         const add = (ring: Pt[], hh: number, kind: number, roof: number) =>
-          put(ring, hh, kind, roof, from, tone)
+          parts.push([ring, hh, kind, roof])
+        // Built outward from the wharf and its great hall, unevenly.
+        const from = Math.hypot(c[0] - ex, c[1] - ey) / reach
+        const block = {
+          key: from * 0.6 + hash2(i * 13.1 + 5, j * 7.7 - 3) * 0.4,
+          size: 0,
+          tone,
+          parts,
+          whole: box(-A, A, -B, B),
+          gate: false,
+        }
+        blocks.push(block)
         const pick = r()
-        if (pick < 0.4) {
-          // Storerooms round a court, or two courts with a range between them.
-          add(box(-A, A, -B, -B + rd), h, LOT_KIND.warehouse, ROOF.along)
-          add(box(-A, A, B - rd, B), h, LOT_KIND.warehouse, ROOF.along)
-          add(box(-A, -A + rd, -B + rd, B - rd), h, LOT_KIND.warehouse, ROOF.across)
-          add(box(A - rd, A, -B + rd, B - rd), h, LOT_KIND.warehouse, ROOF.across)
+        /** What a yard is for: timber most of all near the Porta Trigemina (Livy 35.41.10). */
+        const store = [USE.timber, USE.jars, USE.stone][Math.floor(r() * 3)]
+        /** A court from `a0` to `a1`, and the porticoes round it where there is room. */
+        const court = (a0: number, a1: number) => {
+          const [b0, b1] = [-B + rd, B - rd]
+          add(box(a0, a1, b0, b1), 0, LOT_KIND.yard, USE.court)
+          if (Math.min(a1 - a0, b1 - b0) < HORREA.portico * 2 + 5) return
+          const t = HORREA.portico
+          const high = Math.min(3.1, h - 1.4)
+          const outer = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)]
+          const inner = [
+            at(a0 + t, b0 + t),
+            at(a1 - t, b0 + t),
+            at(a1 - t, b1 - t),
+            at(a0 + t, b1 - t),
+          ]
+          for (let k = 0; k < 4; k++) {
+            const l = (k + 1) % 4
+            add([outer[k], outer[l], inner[l], inner[k]], high, LOT_KIND.walk, OPEN_BEHIND)
+          }
+        }
+        if (pick < 0.52) {
+          // Storerooms round a court, or two courts with a range between them, each room's
+          // door on the court, and one gateway to the street.
+          block.gate = true
+          const low = h - 0.25
+          add(box(-A, A, -B, -B + rd, BACK), h, LOT_KIND.warehouse, ROOF.hip)
+          add(box(-A, A, B - rd, B), h, LOT_KIND.warehouse, ROOF.hip)
+          add(box(-A, -A + rd, -B + rd, B - rd, RIGHT), low, LOT_KIND.warehouse, ROOF.along)
+          add(box(A - rd, A, -B + rd, B - rd, LEFT), low, LOT_KIND.warehouse, ROOF.along)
           if (sw > 40) {
-            add(box(-rd / 2, rd / 2, -B + rd, B - rd), h, LOT_KIND.warehouse, ROOF.across)
-            add(box(-A + rd, -rd / 2, -B + rd, B - rd), 0.3, LOT_KIND.yard, ROOF.flat)
-            add(box(rd / 2, A - rd, -B + rd, B - rd), 0.3, LOT_KIND.yard, ROOF.flat)
-          } else add(box(-A + rd, A - rd, -B + rd, B - rd), 0.3, LOT_KIND.yard, ROOF.flat)
-        } else if (pick < 0.6) {
-          // Two ranges back to back along a corridor open to the sky.
+            add(
+              box(-rd / 2, rd / 2, -B + rd, B - rd, RIGHT),
+              low,
+              LOT_KIND.warehouse,
+              ROOF.along,
+            )
+            court(-A + rd, -rd / 2)
+            court(rd / 2, A - rd)
+          } else court(-A + rd, A - rd)
+        } else if (pick < 0.74) {
+          // Two ranges back to back along a corridor open to the sky, the doors on it.
           const cw = 3 + r() * 2
-          add(box(-A, A, -B, -cw / 2), h, LOT_KIND.warehouse, ROOF.along)
-          add(box(-A, A, cw / 2, B), h, LOT_KIND.warehouse, ROOF.along)
-          add(box(-A, A, -cw / 2, cw / 2), 0.3, LOT_KIND.yard, ROOF.flat)
-        } else if (pick < 0.75) {
-          // A long range of storerooms on the street, its yard behind.
+          add(box(-A, A, -B, -cw / 2, BACK), h, LOT_KIND.warehouse, ROOF.hip)
+          add(box(-A, A, cw / 2, B), h, LOT_KIND.warehouse, ROOF.hip)
+          add(box(-A, A, -cw / 2, cw / 2), 0, LOT_KIND.yard, ROOF.flat)
+        } else if (pick < 0.87) {
+          // A long range of storerooms along the street, opening on its yard behind.
           const dd = Math.min(sd - 6, 8 + r() * 4)
-          add(box(-A, A, -B, -B + dd), h, LOT_KIND.warehouse, ROOF.lean)
-          add(box(-A + 0.6, A - 0.6, -B + dd, B), 1.9, LOT_KIND.yard, ROOF.flat)
-        } else if (pick < 0.9) {
+          add(box(-A, A, -B, -B + dd, BACK), h, LOT_KIND.warehouse, ROOF.hip)
+          add(box(-A + 0.6, A - 0.6, -B + dd, B, BACK), 1.9, LOT_KIND.yard, store)
+        } else if (pick < 0.94) {
           // An open yard, walled, a shed along one side and a lodge at its gate.
           const side = r() < 0.5 ? -1 : 1
-          add(box(-A, A, -B, B), 2.2, LOT_KIND.yard, ROOF.flat)
+          add(
+            box(-A, A, -B, B),
+            2.2,
+            LOT_KIND.yard,
+            store === USE.jars ? USE.timber : store,
+          )
           const sh = 5 + r() * 2
           add(
             box(
@@ -4164,6 +4483,7 @@ export function bakeModel(m: ModelInput) {
               A - 1,
               side < 0 ? -B + 1 : B - 1 - sh,
               side < 0 ? -B + 1 + sh : B - 1,
+              side < 0 ? BACK : 0,
             ),
             4 + r(),
             LOT_KIND.warehouse,
@@ -4175,10 +4495,409 @@ export function bakeModel(m: ModelInput) {
           // A merchant's house, shops on the street, a court behind.
           const dd = 10 + r() * 3
           add(box(-A, A, -B, -B + dd), 6.8 + r() * 3, LOT_KIND.flats, ROOF.along)
-          add(box(-A + 0.6, A - 0.6, -B + dd, B), 1.9, LOT_KIND.garden, ROOF.flat)
+          add(box(-A + 0.6, A - 0.6, -B + dd, B, BACK), 1.9, LOT_KIND.yard, store)
         }
       }
+    for (const b of blocks)
+      b.size = b.parts
+        .filter(([, , kind]) => !OPEN_GROUND.has(kind))
+        .reduce((t, [ring]) => t + lotArea(ring), 0)
+    const room = blocks.reduce((t, b) => t + b.size, 0)
+    const years = fillTo(blocks, room, emporium.curve)
+    asAsked('emporium', blocks, years, room, emporium.curve)
+    blocks.forEach(({ tone, parts, whole, gate }, k) => {
+      const from = years[k]
+      if (from === null) return
+      for (const [ring, h, kind, roof] of parts)
+        put(ring, h, kind, roof, from, tone, undefined, whole)
+      if (gate) {
+        const [a, b] = whole
+        gateways.push({
+          at: [round((a[0] + b[0]) / 2), round((a[1] + b[1]) / 2)],
+          along: [b[0] - a[0], b[1] - a[1]].map(
+            (v) => Math.round((v / Math.hypot(b[0] - a[0], b[1] - a[1])) * 1e4) / 1e4,
+          ) as Pt,
+          base: round(levelUnder(whole)),
+          years: [from, until(whole)],
+        })
+      }
+    })
+    // The streets between the blocks, worn from the year the blocks beside them come (engine
+    // lanes.ts), but where a block runs across two cells.
+    const standing = new FootprintGrid(30)
+    for (const b of blocks) standing.add(b.whole)
+    const street = (from: Pt, to: Pt) => {
+      const n = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 3)
+      let run: Pt[] = []
+      const end = () => {
+        if (run.length > 2) portLanes.push(run)
+        run = []
+      }
+      for (let k = 0; k <= n; k++) {
+        const p: Pt = [0, 1].map((c) => from[c] + ((to[c] - from[c]) * k) / n) as Pt
+        if (
+          inRing(p, emporium.pts) &&
+          !overRiver(p) &&
+          !insideMonument(p) &&
+          !standing.near(p, 0.8)
+        )
+          run.push(p)
+        else end()
+      }
+      end()
+    }
+    // The streets along the hall and to the quay, broad ones, worn in two tracks.
+    for (const l of m.landings)
+      for (let i = 1; i < l.length; i++) {
+        const [a, b] = [l[i - 1], l[i]]
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+        const out = (p: Pt, d: number): Pt => [
+          p[0] - ((b[1] - a[1]) / L) * d,
+          p[1] + ((b[0] - a[0]) / L) * d,
+        ]
+        for (const d of [-3, 3]) street(out(a, d), out(b, d))
+      }
+    const on = (u: number, v: number): Pt => [ex + ca * u - sa * v, ey + sa * u + ca * v]
+    const far = reach + cell
+    for (let i = -24; i <= 24; i++) {
+      const u = (i + 0.5) * (cell + gap)
+      street(on(u, -far), on(u, far))
+    }
+    for (let j = -16; j <= 16; j++) {
+      const v = (j + 0.5) * (deep + gap)
+      street(on(-far, v), on(far, v))
+    }
+    console.log(
+      `model: the Emporium, ${blocks.length} blocks, ${round(room / 1e4)} ha of roofs at the most`,
+    )
   }
+
+  // --- the houses against the wall ------------------------------------------------------
+  // A row of plots along each face of the wall (extent.ts `AGAINST_WALL`), each as deep as the
+  // ground before it is free, up to the back of the house behind the strip if that is near.
+  {
+    const { inner, outer, near, fall, wide, deep, rooms } = AGAINST_WALL
+    const [a0, a1] = m.course.agger
+    const foot = WALL.thick / 2 - 0.1
+    const alleys = new SegmentGrid(
+      [...city.mains, ...city.locals].flatMap((l) =>
+        l.slice(1).map((q, i) => [l[i], q] as [Pt, Pt]),
+      ),
+      40,
+    )
+    /** A point `d` metres out from the course at `s`, in steps along it: negative, into the city. */
+    const by = (s: number, d: number): Pt => {
+      const [i, t] = [Math.floor(s), s - Math.floor(s)]
+      const [p, q, n, o] = [pt(i), pt(i + 1), outward(i), outward(i + 1)]
+      return [
+        p[0] + (q[0] - p[0]) * t + (n[0] + (o[0] - n[0]) * t) * d,
+        p[1] + (q[1] - p[1]) * t + (n[1] + (o[1] - n[1]) * t) * d,
+      ]
+    }
+    const onGround = (p: Pt, within: boolean) =>
+      inCircuit(p[0], p[1]) === within &&
+      !isOpen(p) &&
+      !insideMonument(p) &&
+      monumentGrid.nearest(p).d >= 2 &&
+      sample(m.water, p[0], p[1], -1) >= 6 &&
+      aqueductGrid.nearest(p).d >= 5 &&
+      streetGrid.nearest(p).d >= (within ? HALF.road + 0.5 : SUBURB.roadClear) &&
+      slopeAt(p[0], p[1]) <= FABRIC.maxSlope &&
+      !m.grounds.some((gr) => gr.years[0] <= WINDOW[0] && inRing(p, gr.ring)) &&
+      (within
+        ? alleys.nearest(p).d >= HALF.local[1]
+        : m.fields.toLane(p) >= SUBURB.lane && toStream(p) >= 10 && toPath(p) >= 5) &&
+      !m.landings.some((l) => l.slice(1).some((q, i) => segDist(p, l[i], q) < 6))
+    // The stairs up the inner face stay clear (engine wall.ts `STAIR`).
+    const stairs: Pt[] = wall.flatMap(({ pts }) => {
+      const spots: Pt[] = []
+      let run = 0
+      for (let i = 1; i < pts.length; i++) {
+        const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])
+        for (let k = Math.ceil((run - 60) / 120); k * 120 + 60 < run + L; k++)
+          if (k >= 0) {
+            const t = (k * 120 + 60 - run) / L
+            spots.push([
+              pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * t,
+              pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * t,
+            ])
+          }
+        run += L
+      }
+      return spots
+    })
+    const gatesNear = m.course.gates.filter(
+      (gt) => !GROWN.bare.some((b) => b.gate === gt.name),
+    )
+    /** Whether a point of the course counts in a face's length. */
+    const counts = (i: number, within: boolean) => {
+      if (nearGate(i, 3) || breached(i) || (i >= a0 && i <= a1)) return false
+      if (within) return true
+      const p = pt(i)
+      const [z0, z1] = [by(i, foot + 1), by(i, foot + 9)].map((q) => at(q[0], q[1]))
+      return (
+        Math.abs(z1 - z0) <= fall &&
+        !kept.some((r) => inRing(by(i, foot + 4), r)) &&
+        gatesNear.some((gt) => Math.hypot(gt.at[0] - p[0], gt.at[1] - p[1]) < near)
+      )
+    }
+    for (const within of [true, false]) {
+      const side = within ? -1 : 1
+      const r = mulberry32(within ? 1441 : 4135)
+      const plots: { ring: Pt[]; key: number; size: number; h: number; roof: number }[] = []
+      let length = 0
+      for (let i = 0; i < N; i++) if (counts(i, within)) length += STEP_M
+      let s = 0
+      while (s < N) {
+        const w = (wide[0] + r() * (wide[1] - wide[0])) / STEP_M
+        const [e, want, tall, draw] = [s + w, 5 + r() * 4, r(), r()]
+        const start = s
+        s = e
+        if (![start, (start + e) / 2, e].every((q) => counts(Math.floor(q) % N, within))) {
+          s = start + 0.4
+          continue
+        }
+        const mid = by((start + e) / 2, side * foot)
+        if (
+          within &&
+          stairs.some(
+            (q) => Math.hypot(q[0] - mid[0], q[1] - mid[1]) < (w * STEP_M) / 2 + 5,
+          )
+        ) {
+          s = start + 0.4
+          continue
+        }
+        // Out from the wall till something stands in the way, with a hand's breadth between.
+        let free = 0
+        for (let d = 0.8; d <= deep[1] + 0.6; d += 0.4) {
+          const row = [0.03, 0.25, 0.5, 0.75, 0.97].map((t) =>
+            by(start + (e - start) * t, side * (foot + d)),
+          )
+          if (
+            row.some(
+              (p) => !onGround(p, within) || lots.near(p, 0.1) || gardenPlots.near(p, 0),
+            )
+          )
+            break
+          free = d
+        }
+        const depth = free < deep[1] - 1.5 ? free : Math.min(free, want)
+        if (depth < (within ? deep[0] : rooms)) {
+          // A little further on there may be room.
+          s = start + 0.4
+          continue
+        }
+        const [f0, f1] = [by(start, side * foot), by(e, side * foot)]
+        const [b0, b1] = [start, e].map((q) => by(q, side * (foot + depth)))
+        // A shallow one leans on the wall, its front the high side; a deeper has a ridge.
+        const lean = depth < 5
+        const ring = lean
+          ? within
+            ? [f0, f1, b1, b0]
+            : [f1, f0, b0, b1]
+          : within
+            ? [b1, b0, f0, f1]
+            : [b0, b1, f1, f0]
+        plots.push({
+          ring,
+          // In stretches some 50 m long, as neighbours built against each other.
+          key: hash2(Math.floor(start / 12) * 5.3, within ? 3 : 9) * 0.6 + draw * 0.4,
+          size: w * STEP_M,
+          h: lean || tall < 0.55 ? 3.5 + tall : 6.3 + tall * 0.8,
+          roof: lean ? ROOF.lean : ROOF.along,
+        })
+      }
+      const curve = within ? inner : outer
+      const years = fillTo(plots, length, curve)
+      asAsked(`${within ? 'inside' : 'outside'} the wall`, plots, years, length, curve)
+      plots.forEach((q, k) => {
+        const from = years[k]
+        if (from !== null) put(q.ring, q.h, LOT_KIND.back, q.roof, from, q.key)
+      })
+      const room = plots.reduce((t, q) => t + q.size, 0) / length
+      console.log(
+        `model: ${within ? 'inside' : 'outside'} the wall, ${years.filter((y) => y !== null).length} houses against ${Math.round(length)} m of it, room for ${Math.round(room * 100)}%`,
+      )
+    }
+    // Over the ditch at Piazza Fanti (`FANTI`): the rooms against the wall, clear of its
+    // towers, open ground before them, and two rows of houses back to back out to the road
+    // along its old brink.
+    groundOf = (x, y) => filled.get(idx(x, y)) ?? at(x, y)
+    const r = mulberry32(13926)
+    for (const [d0, d1, faces] of [
+      [foot, foot + 6.2, 1],
+      [foot + 12.5, foot + 21.5, -1],
+      [foot + 22.5, foot + 31.5, 1],
+    ]) {
+      // North from the Porta Esquilina, where the agger's course begins.
+      const end = a0 + (FANTI.reach - 24) / STEP_M
+      let s = a0
+      while (s < end) {
+        const w = (d0 === foot ? 5 + r() * 1.5 : 7 + r() * 6) / STEP_M
+        const [e, draw, tall, set, when] = [s + w, r(), r(), r(), r()]
+        const start = s
+        s = e
+        if (e > end || nearGate(Math.round(e), 4) || draw > FANTI.share) continue
+        const mid = by((start + e) / 2, 0)
+        if (
+          d0 === foot &&
+          towers.some(
+            (t) => Math.hypot(t.at[0] - mid[0], t.at[1] - mid[1]) < (w * STEP_M) / 2 + 4,
+          )
+        )
+          continue
+        const deepest = d1 - (d0 === foot ? 0 : set * 1.5)
+        const [n0, n1, o0, o1] = [
+          by(start, d0),
+          by(e - 0.02, d0),
+          by(start, deepest),
+          by(e - 0.02, deepest),
+        ]
+        const ring = faces > 0 ? [o0, o1, n1, n0] : [n1, n0, o0, o1]
+        if (
+          !ring.every(
+            (p) =>
+              streetGrid.nearest(p).d >= SUBURB.roadClear &&
+              !insideMonument(p) &&
+              aqueductGrid.nearest(p).d >= 5 &&
+              !lots.near(p, 0) &&
+              !m.landings.some((l) => l.slice(1).some((q, i) => segDist(p, l[i], q) < 4.5)),
+          )
+        )
+          continue
+        put(
+          ring,
+          d0 === foot || tall < 0.5 ? 4 + tall : 6.4 + tall * 0.7,
+          d0 === foot ? LOT_KIND.back : LOT_KIND.suburb,
+          ROOF.along,
+          FANTI.filled + Math.floor(when * 11),
+          draw,
+        )
+      }
+    }
+    groundOf = at
+  }
+
+  // The open east of the Caelian, before its street and houses: holdings of its own, not the
+  // plots of the houses to come, so that no street plan shows before there is one.
+  {
+    // What stands there by then, not what is to come.
+    const by = new FootprintGrid(30)
+    for (let i = 0; i < fabric.length; i += FABRIC_STRIDE)
+      if (fabric[i + 14] <= OPEN_HILL_TO)
+        by.add([0, 2, 4, 6].map((k): Pt => [fabric[i + k], fabric[i + k + 1]]))
+    const ringOfHill = OPEN_HILLS.map((r) => r.map((q) => projection.forward(...q) as Pt))
+    const [ca, sa] = [HOLDING.turn].flatMap((a) => [
+      Math.cos((a * Math.PI) / 180),
+      Math.sin((a * Math.PI) / 180),
+    ])
+    for (const hill of ringOfHill) {
+      const c = middleOf(hill)
+      const free = (p: Pt) =>
+        inRing(p, hill) &&
+        inCircuit(p[0], p[1]) &&
+        !onWall(p) &&
+        !insideMonument(p) &&
+        !isOpen(p) &&
+        aqueductGrid.nearest(p).d >= 5 &&
+        streetGrid.nearest(p).d >= SUBURB.wayClear &&
+        !by.near(p, 1.5)
+      const reach = Math.max(...hill.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1])))
+      const [W, D] = [HOLDING.wide + HOLDING.path, HOLDING.deep + HOLDING.path]
+      const n = Math.ceil(reach / HOLDING.wide)
+      for (let i = -n; i <= n; i++)
+        for (let j = -n; j <= n; j++) {
+          // Each row slips a little, and its edges wander.
+          const slip = (hash2(j * 3.1, 17) - 0.5) * W
+          const corner = (di: number, dj: number): Pt => {
+            const stir = (k: number) =>
+              (hash2((i + di) * 7.7 + k, (j + dj) * 5.1) - 0.5) * 3
+            const u = (i + di) * W + slip + (di ? -1 : 1) * (HOLDING.path / 2)
+            const v = (j + dj) * D + stir(2) + (dj ? -1 : 1) * (HOLDING.path / 2)
+            return [c[0] + ca * u - sa * v, c[1] + sa * u + ca * v]
+          }
+          const whole = [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]
+          // Quartered where something cuts into it, so that the edge of the hill is not bare.
+          const on = (s: number, t: number): Pt =>
+            [0, 1].map(
+              (k) =>
+                (whole[0][k] * (1 - s) + whole[1][k] * s) * (1 - t) +
+                (whole[3][k] * (1 - s) + whole[2][k] * s) * t,
+            ) as Pt
+          const part = (s0: number, s1: number, t0: number, t1: number) => [
+            on(s0, t0),
+            on(s1, t0),
+            on(s1, t1),
+            on(s0, t1),
+          ]
+          const clear = (q: Pt[]) =>
+            [0, 0.25, 0.5, 0.75, 1].every((s) =>
+              [0, 0.25, 0.5, 0.75, 1].every((t) =>
+                free(
+                  [0, 1].map(
+                    (k) =>
+                      (q[0][k] * (1 - s) + q[1][k] * s) * (1 - t) +
+                      (q[3][k] * (1 - s) + q[2][k] * s) * t,
+                  ) as Pt,
+                ),
+              ),
+            )
+          const tone = hash2(i * 9.1, j * 4.3)
+          const use = useOf(hash2(i * 2.9 + 1, j * 6.1), true)
+          const years: [number, number] = [-100000, OPEN_HILL_TO]
+          if (clear(whole)) {
+            plant(whole, use, tone, years)
+            if (use !== USE.orchard && hash2(i * 1.9, j * 8.3) < HOLDING.hut)
+              lot(
+                [on(0.06, 0.06), on(0.24, 0.06), on(0.24, 0.2), on(0.06, 0.2)],
+                2.3,
+                LOT_KIND.suburb,
+                ROOF.along,
+                tone,
+                undefined,
+                OPEN_HILL_TO,
+              )
+            continue
+          }
+          for (const [s0, t0] of [
+            [0, 0],
+            [0.5, 0],
+            [0, 0.5],
+            [0.5, 0.5],
+          ]) {
+            const q = part(s0, s0 + 0.5, t0, t0 + 0.5)
+            if (clear(q)) plant(q, use, tone, years)
+          }
+        }
+    }
+  }
+  // No generated building, yard, garden or plot may lie over a road, a street or an earth way, nor
+  // outside the wall on its edge; inside, houses front the narrower streets.
+  const blocked = new Set<string>()
+  const laid = new FootprintGrid(30)
+  for (let i = 0; i < fabric.length; i += FABRIC_STRIDE)
+    laid.add([0, 2, 4, 6].map((k): Pt => [fabric[i + k], fabric[i + k + 1]]))
+  for (const { across: n, pts } of plotsOf)
+    laid.add(
+      [0, n - 1, pts.length / 3 - 1, pts.length / 3 - n].map((k): Pt => [
+        pts[k * 3],
+        pts[k * 3 + 1],
+      ]),
+    )
+  for (const { id, pts } of [
+    ...m.streets,
+    ...m.landings.map((pts) => ({ id: 'an earth way', pts })),
+  ])
+    for (let i = 1; i < pts.length; i++) {
+      const [a, b] = [pts[i - 1], pts[i]]
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1])))
+      for (let k = 0; k <= n; k++) {
+        const q: Pt = [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]
+        if (laid.near(q, inCircuit(...q) ? 0.1 : SUBURB.wayClear - 2))
+          blocked.add(`${id} at ${q.map(Math.round)}`)
+      }
+    }
+  if (blocked.size) throw new Error(`model: built over ${[...blocked].join('; ')}`)
 
   // --- tombs along the roads ------------------------------------------------------------
   // No one was buried or burned in the city (the Twelve Tables, in Cicero, Laws 2.58),
@@ -4706,7 +5425,8 @@ export function bakeModel(m: ModelInput) {
   }
   for (const mo of early)
     if (yearsOf(mo.id)[1] >= WINDOW[1]) cast(mo.rings[0].slice(0, -1), mo.podium + mo.body)
-  for (const w of wall)
+  for (const w of wall) {
+    if (w.until !== undefined) continue
     for (let k = 0; k + 1 < w.pts.length; k++) {
       const [p, q] = [w.pts[k], w.pts[k + 1]]
       cast(
@@ -4714,6 +5434,7 @@ export function bakeModel(m: ModelInput) {
         Math.max(p[4], q[4]) + WALL.parapet - Math.min(p[2], q[2]),
       )
     }
+  }
   for (const t of roadTombs) {
     const [cx, cy] = t.centre as Pt
     const [w, d] = t.size as Pt
@@ -4756,8 +5477,10 @@ export function bakeModel(m: ModelInput) {
   for (const {
     at: [x, y],
     years,
+    kind,
+    r,
   } of courtyardTrees)
-    tree(x, y, 2.5 + rand() * 1.5, TREE.mixed, years)
+    tree(x, y, r ?? 2.5 + rand() * 1.5, kind ?? TREE.mixed, years)
   // Those on its banks were felled for the digging, and stand again on the new ground; none on its quay.
   for (let i = 0, n = trees.length; i < n; i += TREE_STRIDE) {
     const [x, y, r, z, kind, first, last] = trees.slice(i, i + TREE_STRIDE)
@@ -4767,6 +5490,10 @@ export function bakeModel(m: ModelInput) {
     trees[i + 6] = dug.from - 1
     if (dug.out >= dug.walk + 1) trees.push(x, y, r, round(dug.z), kind, dug.from, last)
   }
+  // Nor does one outlast the filling of the ditch it stood in.
+  for (let i = 0; i < trees.length; i += TREE_STRIDE)
+    if (filled.has(idx(trees[i], trees[i + 1])))
+      trees[i + 6] = Math.min(trees[i + 6], FANTI.filling - 1)
   // The grove round it, thinning out into the fields (`BASIN_GROVE`): its first rows are the
   // basin's own (engine basin.ts), and it keeps to the basin's side of the road on its north.
   const sown = mulberry32(BASIN_GROVE.seed)
@@ -4901,7 +5628,7 @@ export function bakeModel(m: ModelInput) {
       gates,
       towers,
       engines: { from: ENGINES.from, bay: ENGINES.bay, bays: engines },
-      wallBuild: WALL,
+      wallBuild: { ...WALL, decay: WALL_DECAY },
       // The retaining walls round the levelled sites: each a line along its edge at the
       // site's level, with the wall's height at each point, and its monument's years.
       retaining,
@@ -4945,13 +5672,17 @@ export function bakeModel(m: ModelInput) {
       })),
       // The basins at the main streets' corners (furniture.ts).
       furniture,
+      // The open plots between the houses, each for its use (plots.ts), and the warehouses'
+      // gateways: the middle of each at its wall's face, along it, its level and its years.
+      plots: plotsOf,
+      gateways,
       // The shrines of the crossroads (shrines.ts).
       shrines,
       // The generated streets: the main ones, for reference, and the local ones, which
       // the engine wears into the ground (engine lanes.ts).
       streets: {
         main: city.mains.map((l) => l.map(([x, y]) => [round(x), round(y)])),
-        local: [...city.locals, ...quarterLanes].map((l) =>
+        local: [...city.locals, ...quarterLanes, ...portLanes].map((l) =>
           l.map(([x, y]) => [round(x), round(y)]),
         ),
       },
@@ -5024,7 +5755,22 @@ export function bakeModel(m: ModelInput) {
     axis: [Math.cos(length), Math.sin(length)] as Pt,
   }
   // The ground dug inside the map's years, over the rest, now that is done (dug.ts).
-  const changes = monuments.flatMap((mo) => {
+  // The agger's ditch at its south end, half filled and then level (`FANTI`).
+  const refilled = (
+    [
+      [[FANTI.filling, FANTI.filled - 1], 0.5],
+      [[FANTI.filled, WINDOW[1]], 1],
+    ] as [[number, number], number][]
+  ).map(([years, share]) =>
+    patchGround(
+      g,
+      `ditch-${years[0]}`,
+      years,
+      filled,
+      (k, to) => ground[k] + (to - ground[k]) * share,
+    ),
+  )
+  const changes: GroundChange[] = monuments.flatMap((mo) => {
     const { d, centre, size, axis } = mo.design ?? {}
     if (!d?.pool && !d?.fill) return []
     if (typeof d.level !== 'number')
@@ -5040,6 +5786,7 @@ export function bakeModel(m: ModelInput) {
     const site = { id: mo.id, years, centre, size, axis, level: d.level, basin: d.pool }
     return [digBasin(g, ground, site as Parameters<typeof digBasin>[2], kept)]
   })
+  changes.push(...refilled)
   // The river's bed, drawn under the water's own surface (engine river.ts), which lies
   // clear of it out to the end of the level strand. Everything above stands on `ground`,
   // at the water's level there.
@@ -5159,6 +5906,10 @@ function ringArea(r: Pt[]) {
   for (let i = 0; i + 1 < r.length; i++) s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]
   return s / 2
 }
+
+/** A lot's area, m²: its corners need not come back to the first. */
+const lotArea = (r: Pt[]) =>
+  Math.abs(ringArea([...r, r[0]].map(([x, y]) => [x - r[0][0], y - r[0][1]] as Pt)))
 
 /** The smallest rectangle round a ring, by its edges' directions: centre, its long axis (a unit vector), and its sides. */
 export function orientedBox(r: Pt[]) {

@@ -1311,7 +1311,8 @@ export class Builder {
   /**
    * A colonnaded walk round a garden, corners as a lot's: a wall along its front, open
    * columns along its back, and a roof falling from the one to the other. `h` is the
-   * columns' height, near the walk's width (Vitruvius 6.3.7).
+   * columns' height, near the walk's width (Vitruvius 6.3.7). One before a building's rooms
+   * is not `backed`: its wall is theirs, with their doors.
    */
   walk(
     q: Pt[],
@@ -1320,6 +1321,7 @@ export class Builder {
     wall: THREE.Color,
     tiles: THREE.Color,
     col: THREE.Color,
+    backed = true,
   ) {
     const [f0, f1, b1, b0] = q
     const kind = this.look
@@ -1330,8 +1332,10 @@ export class Builder {
     const top = h + 0.3 * deep
     const at = (p: Pt, z: number) => [p[0], p[1], z]
     this.look = 0
-    this.quad(at(f0, -FOOTING), at(f1, -FOOTING), at(f1, top), at(f0, top), base, wall)
-    this.quad(at(f1, 0), at(f0, 0), at(f0, top), at(f1, top), base, wall)
+    if (backed) {
+      this.quad(at(f0, -FOOTING), at(f1, -FOOTING), at(f1, top), at(f0, top), base, wall)
+      this.quad(at(f1, 0), at(f0, 0), at(f0, top), at(f1, top), base, wall)
+    }
     // Its floor's edges, where the terrace stands over lower ground.
     this.quad(at(f1, -FOOTING), at(b1, -FOOTING), at(b1, 0.15), at(f1, 0.15), base, wall)
     this.quad(at(b0, -FOOTING), at(f0, -FOOTING), at(f0, 0.15), at(b0, 0.15), base, wall)

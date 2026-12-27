@@ -48,6 +48,7 @@ import {
   type WallBuild,
 } from './wall.ts'
 import { bath } from './bath.ts'
+import { type Gateway, gateway, goods, type Plot, plot } from './plots.ts'
 import { castellum, virgoWorks } from './virgo.ts'
 import { canal } from './euripus.ts'
 import { FINISH, finishOf } from './finish.ts'
@@ -424,6 +425,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       b.look = 0
       b.quad(p0, p1, p2, p3, ground, C.yard)
     }
+    // A court has the buildings round it for its walls.
+    if (h <= 0) return void (b.look = look)
     const T = 0.45
     const wall = (a: Pt, c: Pt) => {
       const L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1
@@ -483,6 +486,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     b.dates = [since, until, 1, 0]
     if (kind === LOT.yard || kind === LOT.garden) {
       yard(q, h, ground, kind === LOT.garden)
+      goods(b, q, ground, roof, Math.floor(tone * 1e4) + i)
       continue
     }
     if (kind === LOT.court) {
@@ -545,7 +549,9 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     }
     b.look = look + Math.floor(tone * 900) / 1000
     if (kind === LOT.walk) {
-      b.walk(q, h, ground, wall, tiles, STONE.stucco.face)
+      // One before a warehouse's rooms has travertine columns, as the Horrea Galbana's had.
+      const open = roof === ROOF.across
+      b.walk(q, h, ground, wall, tiles, open ? C.travertine : STONE.stucco.face, !open)
       continue
     }
     b.lot(q, h, ground, wall, tiles, roof)
@@ -567,6 +573,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       street.joists(at(0.06), at(0.94), 0.75, 3.6 + (storey - 1) * 3, ground)
     }
   }
+  for (const p of (meta.plots ?? []) as Plot[]) plot(b, street, p)
+  for (const g of (meta.gateways ?? []) as Gateway[]) gateway(b, g)
   b.dates = ALWAYS
   b.look = 0
   for (const s of (meta.shrines ?? []) as Shrine[]) shrine(b, s)

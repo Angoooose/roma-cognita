@@ -185,3 +185,24 @@ export function endedAt<P, R extends { pts: P[]; years: [number, number] }>(
   }
   return runs
 }
+
+/** The ground in the texels of `cells` as `height` has it of each and its value there, for `years`. */
+export function patchGround(
+  g: Grid,
+  id: string,
+  years: [number, number],
+  cells: Map<number, number>,
+  height: (k: number, value: number) => number,
+): GroundChange {
+  const cols = [...cells.keys()].map((k) => k % g.width)
+  const rows = [...cells.keys()].map((k) => Math.floor(k / g.width))
+  const [col, row] = [cols, rows].map((v) => v.reduce((a, b) => Math.min(a, b), Infinity))
+  const [right, foot] = [cols, rows].map((v) => v.reduce((a, b) => Math.max(a, b), 0))
+  const [width, tall] = [right - col + 1, foot - row + 1]
+  const cm = new Array<number>(width * tall).fill(0)
+  for (const [k, value] of cells)
+    cm[(Math.floor(k / g.width) - row) * width + (k % g.width) - col] = Math.round(
+      height(k, value) * 100,
+    )
+  return { id, years, col, row, width, height: tall, cm }
+}

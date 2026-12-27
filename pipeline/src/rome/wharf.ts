@@ -181,6 +181,9 @@ export function bandBehind({ line }: Wharf, from: number, to: number): Pt[] {
 /** What of it is trodden bare. */
 export const troddenBehind = (w: Wharf) => bandBehind(w, 0, TRODDEN_M)
 
+/** How far the street behind the Porticus Aemilia runs on past its end, metres. */
+const BEHIND_ON_M = 60
+
 /**
  * The ways worn round the docks, but for their joining the streets: `lines` as they lie,
  * and `ends`, from which each goes on to the street nearest it (bridges.ts `landings`).
@@ -197,6 +200,13 @@ export function dockWays(wharves: Wharf[]): { lines: Pt[][]; ends: Pt[] } {
   const street: Pt[] = [
     hall.p(-hall.w / 2, hall.l / 2 + 8),
     hall.p(hall.w / 2, hall.l / 2 + 8),
+  ]
+  // The street behind the hall, between it and the Horrea Galbana, on towards the Horrea
+  // Lolliana: "a major artery" southward (Digital Augustan Rome, Emporium, in short). Its line
+  // along the hall's back wall, its width and that it was of earth are guesses.
+  const behind: Pt[] = [
+    hall.p(-hall.w / 2 - BEHIND_ON_M, -hall.l / 2 - 8),
+    hall.p(hall.w / 2, -hall.l / 2 - 8),
   ]
   /** Where the street passes a point, square on to it. */
   const onStreet = (p: Pt): Pt => {
@@ -232,11 +242,12 @@ export function dockWays(wharves: Wharf[]): { lines: Pt[][]; ends: Pt[] } {
   return {
     lines: [
       street,
+      behind,
       ...carts,
       [port.p(gaps[gaps.length - 1], back - 7), ...along.slice(3)],
       [dock, old.p(4, -old.l / 2 - 6)],
     ],
-    ends: [street[1], along[along.length - 1], old.p(4, -old.l / 2 - 6)],
+    ends: [street[1], behind[1], along[along.length - 1], old.p(4, -old.l / 2 - 6)],
   }
 }
 

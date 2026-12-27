@@ -34,7 +34,9 @@ export interface Profile {
   storeys: Range
   /**
    * The share of a block left open, as courts, light-wells and gardens: the least, since
-   * the gaps between its buildings come to near a fifth of any block.
+   * the gaps between its buildings come to near a fifth of any block. It stops the building
+   * behind the frontages, which alone roof most of a block: a hill of houses in gardens is
+   * thinned to its share of roofs by extent.ts.
    */
   open: number
   /**
