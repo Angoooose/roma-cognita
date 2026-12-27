@@ -305,7 +305,7 @@
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [type, to]
+      supports: [type]
     - source: strabo
       locator: '3.4.20'
       quote: >-
@@ -356,13 +356,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: lopez-barja-2017
       locator: '240'
       url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
@@ -638,12 +638,12 @@
       quote: >-
         and all the Gauls, — that is, Gallia Narbonensis, Gallia Lugdunensis,
         Aquitania, and Belgica
-      supports: [type, to]
+      supports: [type]
     - source: cassius-dio
       locator: '54.4.1'
       quote: >-
         he restored to the people both Cyprus and Gallia Narbonensis
-      supports: [type, of, to]
+      supports: [type, of]
     - source: strabo
       locator: '17.3.25'
       quote: >-
@@ -1004,13 +1004,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf

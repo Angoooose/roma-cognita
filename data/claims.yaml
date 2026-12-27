@@ -2127,7 +2127,7 @@
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: strabo
       locator: '3.4.20'
       quote: >-
@@ -2194,7 +2194,7 @@
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: strabo
       locator: '3.4.20'
       quote: >-
@@ -2392,13 +2392,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: lopez-barja-2017
       locator: '240'
       url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
@@ -2460,13 +2460,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -2512,13 +2512,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: lopez-barja-2017
       locator: '240'
       url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
@@ -2576,13 +2576,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -2796,13 +2796,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: lopez-barja-2017
       locator: '240'
       url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
@@ -2859,13 +2859,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -2904,7 +2904,7 @@
       quote: >-
         and all the Gauls, — that is, Gallia Narbonensis, Gallia Lugdunensis,
         Aquitania, and Belgica
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - { source: livy-per, locator: '47, 60–61' }
     - { source: velleius, locator: '2.10.2, 2.39.1' }
     - { source: strabo, locator: '4.1.5, 4.1.11' }
@@ -2912,7 +2912,7 @@
       locator: '54.4.1'
       quote: >-
         he restored to the people both Cyprus and Gallia Narbonensis
-      supports: [relation, to]
+      supports: [relation]
     - source: strabo
       locator: '17.3.25'
       quote: >-
@@ -3065,7 +3065,7 @@
       quote: >-
         and all the Gauls, — that is, Gallia Narbonensis, Gallia Lugdunensis,
         Aquitania, and Belgica
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - { source: orosius, locator: '5.15.25' }
     - source: strabo
       locator: '17.3.25'
@@ -3134,13 +3134,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -3178,13 +3178,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -3268,13 +3268,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -3307,13 +3307,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -3396,13 +3396,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -3440,13 +3440,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -11366,7 +11366,7 @@
         Comata, is divided into three races of people … From the Scaldis to
         the Sequana it is Belgic Gaul … the Mediomatrici, the Sequani, the
         Raurici, and the Helvetii.
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '53.12.5'
       quote: >-
@@ -11379,13 +11379,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -11417,13 +11417,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -11551,7 +11551,7 @@
         Comata, is divided into three races of people … From the Scaldis to
         the Sequana it is Belgic Gaul … the Mediomatrici, the Sequani, the
         Raurici, and the Helvetii.
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '53.12.5'
       quote: >-
@@ -11564,13 +11564,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -11600,13 +11600,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -11796,7 +11796,7 @@
       quote: >-
         GALLIA LUGDUNENSIS: … and in the interior are the Aedui, a federal
         people
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '53.12.5'
       quote: >-
@@ -11809,13 +11809,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -11849,13 +11849,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -11988,7 +11988,7 @@
         GALLIA AQUITANICA: In Aquitanica are … Joining up to the Pictones are
         the Bituriges, a free people, who are also known as the Cubi, and then
         the Lemovices, the Arverni, a free people
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '53.12.5'
       quote: >-
@@ -12001,13 +12001,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -12041,13 +12041,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -12215,7 +12215,7 @@
         the Cantabri and the Astures broke out into war again, the
         Astures on account of the luxurious ways and cruelty of
         Carisius
-      supports: [polity]
+      supports: []
     - source: villanueva-acuna-2011
       locator: '71'
       url: https://dialnet.unirioja.es/descarga/articulo/4087395.pdf
@@ -12304,7 +12304,7 @@
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -12387,7 +12387,7 @@
       locator: '54.5.1'
       quote: >-
         they despised their own governor, Gaius Furnius
-      supports: [polity]
+      supports: []
     - source: strabo
       locator: '3.4.20'
       quote: >-
@@ -12582,7 +12582,7 @@
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -13884,7 +13884,7 @@
         which adjoins the cliffs where the Pyrenees end … The Cantabrians rose
         first … and harassed the Vaccaei, the Turmogi and the Autrigones by
         frequent raids.
-      supports: [relation, to]
+      supports: []
     - { source: orosius, locator: '6.21.3' }
     - source: strabo
       locator: '3.4.20'

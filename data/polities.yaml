@@ -751,7 +751,7 @@
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [kind, to]
+      supports: [kind]
     - { source: perea-yebenes-2017 }
     - { source: appian, locator: 'Hisp. 98–100' }
     - { source: strabo, locator: '3.5.1' }
@@ -831,13 +831,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: lopez-barja-2017
       locator: '240'
       url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
@@ -921,13 +921,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -984,13 +984,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -1329,7 +1329,7 @@
       locator: '53.12.5'
       quote: >-
         to Caesar belonged … all the Gauls, — that is, Gallia Narbonensis
-      supports: [kind, to]
+      supports: [kind]
     - { source: broughton-mrr }
     - { source: livy-per, locator: '60–61, 65–68, 73' }
     - { source: velleius, locator: '2.7.8, 2.10.2, 2.39.1' }
@@ -1343,7 +1343,7 @@
         he restored to the people both Cyprus and Gallia Narbonensis
         as districts no longer needing the presence of his armies; and
         thus proconsuls began to be sent to those provinces also.
-      supports: [kind, to]
+      supports: [kind]
     - source: strabo
       locator: '17.3.25'
       quote: >-
@@ -1825,13 +1825,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [to]
+      supports: []
     - source: arbabe-2013
       locator: 'vol. I, abstract'
       url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
@@ -1872,7 +1872,7 @@
         parts, the one extending to the upper districts of the Rhine
         he made dependent upon Lugdunum, the other [he assigned] to
         the Belgae.
-      supports: [kind, from, to]
+      supports: [kind, to]
     - source: pliny-nh
       locator: '4.108'
       quote: >-
@@ -1901,13 +1901,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -1933,7 +1933,7 @@
         parts, the one extending to the upper districts of the Rhine
         he made dependent upon Lugdunum, the other [he assigned] to
         the Belgae.
-      supports: [kind, from, to]
+      supports: [kind, to]
     - source: pliny-nh
       locator: '4.107'
       quote: >-
@@ -1962,13 +1962,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -1993,7 +1993,7 @@
         parts, the one extending to the upper districts of the Rhine
         he made dependent upon Lugdunum, the other [he assigned] to
         the Belgae.
-      supports: [kind, from, to]
+      supports: [kind, to]
     - source: pliny-nh
       locator: '4.105'
       quote: >-
@@ -2021,13 +2021,13 @@
       quote: >-
         Next he set out for Gaul, during the consulship of Lucius
         Domitius and Publius Scipio
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.25.1'
       quote: >-
         when Augustus had finished all the business which occupied him
         in the several provinces of Gaul, of Germania and of Spain
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -6586,7 +6586,7 @@
       quote: >-
         Here two powerful nations, the Cantabrians and the Asturians , lived in
         freedom from the rule of Rome .
-      supports: [kind, to]
+      supports: [kind]
     - source: cassius-dio
       locator: '51.20.1'
       quote: >-
@@ -6726,7 +6726,7 @@
         people and senate of the Romans, and the others to the emperor … guards
         the whole country north of the Douro, the inhabitants of which formerly
         were styled Lusitanians, but are now called Gallicians.
-      supports: [kind, to]
+      supports: [kind]
     - { source: strabo, locator: '3.3–4' }
     - { source: curchin-1991 }
     - { source: appian, locator: 'Hisp. 72' }
@@ -8611,7 +8611,7 @@
       locator: '53.22.5'
       quote: >-
         the Britons seemed likely to make terms with him
-      supports: [kind, to]
+      supports: [kind]
     - source: strabo
       locator: '4.5.3'
       quote: >-
