@@ -469,9 +469,10 @@
   prominence: 4
   status:
     - value: colonia
-      from: { earliest: 21 BCE, latest: 14 CE }
+      from: { earliest: 43 BCE, latest: 14 CE }
       to: after 14 CE
-      note: among Pliny's five colonies of Sicily (3.88); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1).
+      note: >-
+        among Pliny's five colonies of Sicily (3.88); Diodorus has Caesar expel its people and settle Roman citizens there in his own lifetime (16.7.1).
   sources:
     - source: pleiades
       locator: places/462506
@@ -495,6 +496,13 @@
         The inhabitants of Catana and Tauromenium and also several other
         peoples suffered this same fate
       supports: [from]
+    - source: diodorus
+      locator: '16.7.1'
+      quote: >-
+        finally in our own lifetime, after Caesar had expelled the
+        inhabitants of Tauromenium from their native land, received a colony
+        of Roman citizens
+      supports: [status]
   confidence: probable
   review: draft
 
@@ -511,7 +519,7 @@
     - value: colonia
       from: { earliest: 21 BCE, latest: 14 CE }
       to: after 14 CE
-      note: among Pliny's five colonies of Sicily (3.89); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1).
+      note: among Pliny's five colonies of Sicily (3.89); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1); Dio names only Syracuse.
   sources:
     - source: pleiades
       locator: places/462270
@@ -536,7 +544,7 @@
         peoples suffered this same fate
       supports: [from]
   confidence: probable
-  review: draft
+  review: needs-check
 
 - id: thermae-himeraeae
   pleiades: '462513'
@@ -551,7 +559,7 @@
     - value: colonia
       from: { earliest: 21 BCE, latest: 14 CE }
       to: after 14 CE
-      note: among Pliny's five colonies of Sicily (3.90); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1).
+      note: among Pliny's five colonies of Sicily (3.90); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1); Dio names only Syracuse.
   sources:
     - source: pleiades
       locator: places/462513
@@ -576,7 +584,7 @@
         at Thermae
       supports: [from]
   confidence: probable
-  review: draft
+  review: needs-check
 
 - id: tyndaris
   pleiades: '462527'
@@ -591,7 +599,7 @@
     - value: colonia
       from: { earliest: 21 BCE, latest: 14 CE }
       to: after 14 CE
-      note: among Pliny's five colonies of Sicily (3.90); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1).
+      note: among Pliny's five colonies of Sicily (3.90); Augustus colonised Syracuse and other towns there in 21 BCE (Dio 54.7.1); Dio names only Syracuse.
   sources:
     - source: pleiades
       locator: places/462527
@@ -615,7 +623,7 @@
         The Messenians named their city Tyndaris
       supports: [from]
   confidence: probable
-  review: draft
+  review: needs-check
 
 - id: gades
   pleiades: '256177'
@@ -1633,9 +1641,10 @@
   prominence: 3
   status:
     - value: colonia
-      from: { earliest: 43 BCE, latest: 14 CE }
+      from: { earliest: 58 BCE, latest: 52 BCE }
       to: after 14 CE
-      note: a colony in Pliny (3.127); when it became one is not recorded.
+      note: >-
+        Pleiades has it a colony under Caesar, before 52 BCE; Pliny lists the colony (3.127) without a year.
   sources:
     - source: pleiades
       locator: places/187578
@@ -1654,8 +1663,14 @@
       quote: >-
         the Gulf of Tergeste , and the colony of that name
       supports: [status, to]
+    - source: pleiades
+      locator: 'places/187578'
+      url: https://pleiades.stoa.org/places/187578/json
+      quote: >-
+        later became a colony under Caesar, sometime before 52 B.C.
+      supports: [status]
   confidence: certain
-  review: draft
+  review: needs-check
 
 - id: pola
   pleiades: '197448'
@@ -1884,7 +1899,7 @@
     - value: colonia
       from: { earliest: 21 BCE, latest: 14 CE }
       to: after 14 CE
-      note: a Roman settlement in Strabo's day (6.2.5); Augustus made colonies of Syracuse and other Sicilian towns in 21 (Dio 54.7.1).
+      note: a Roman settlement in Strabo's day (6.2.5); Augustus made colonies of Syracuse and other Sicilian towns in 21 (Dio 54.7.1); Dio names only Syracuse.
   labelSide: n
   sources:
     - source: pleiades
@@ -1905,7 +1920,7 @@
         Syracuse and certain other cities
       supports: [status]
   confidence: certain
-  review: draft
+  review: needs-check
 
 - id: lilybaeum
   pleiades: '462281'
@@ -3784,6 +3799,13 @@
       quote: >-
         Brixillum , Mutina , Parma , and Placentia
       supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -3864,6 +3886,13 @@
       locator: '3.50'
       quote: >-
         nearer to it again the colony of Pisae
+      supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
       supports: [status]
   confidence: probable
   review: draft
@@ -8678,6 +8707,13 @@
         champaign country, Aquinum , Suessa , Venafrum , Sora , Teanum
         surnamed Sidicinum , Nola
       supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -9684,6 +9720,13 @@
       quote: >-
         the colony of Asculum , the most illustrious in Picenum
       supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -9784,6 +9827,13 @@
       locator: '3.113'
       quote: >-
         the colonies of Fanum Fortunae and Pisaurum
+      supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
       supports: [status]
   confidence: certain
   review: draft
@@ -10231,6 +10281,13 @@
       quote: >-
         we have the colonies of Falisci
       supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -10557,6 +10614,13 @@
       quote: >-
         then the colony of Luca , at some distance from the sea
       supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -10868,6 +10932,13 @@
       quote: >-
         Ateste belonging to the Veneti
       supports: [status, to]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -10903,6 +10974,20 @@
       quote: >-
         the colony of Concordia
       supports: [status, to]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
+      supports: [status]
+    - source: pleiades
+      locator: 'places/393441'
+      url: https://pleiades.stoa.org/places/393441/json
+      quote: >-
+        Iulia Concordia (Concordia Sagittaria) was established by the Romans
+        in 42 BC
+      supports: [from]
   confidence: probable
   review: draft
 
@@ -10933,6 +11018,13 @@
       locator: '3.130'
       quote: >-
         the colonies of Cremona , Brixia in the territory of the Cenomanni
+      supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
       supports: [status]
   confidence: certain
   review: draft
@@ -11080,6 +11172,13 @@
       quote: >-
         the colonies of Luceria and Venusia
       supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
+      supports: [status]
   confidence: certain
   review: draft
   note: >-
@@ -11217,6 +11316,13 @@
       locator: '3.104'
       quote: >-
         the colonies of Luceria and Venusia
+      supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
       supports: [status]
   confidence: certain
   review: draft
@@ -12437,14 +12543,15 @@
   location: [7.686, 45.0718]
   names:
     - { text: Augusta Taurinorum, preferred: true }
-  from: { earliest: 27 BCE, latest: 14 CE }
+  from: { earliest: 28 BCE, latest: 14 CE }
   to: after 14 CE
   prominence: 3
   status:
     - value: colonia
-      from: { earliest: 27 BCE, latest: 14 CE }
+      from: { earliest: 28 BCE, latest: 14 CE }
       to: after 14 CE
-      note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
+      note: >-
+        among the colonies Augustus listed (Pliny 3.46); Pleiades dates a veteran colony to 28 BCE.
   sources:
     - source: pleiades
       locator: places/383580
@@ -12464,10 +12571,16 @@
         at the foot of the Alps , the colony of Augusta Taurinorum , at which
         place the Padus becomes navigable
       supports: [status, to]
+    - source: pleiades
+      locator: 'places/383580'
+      url: https://pleiades.stoa.org/places/383580/json
+      quote: >-
+        was re-settled as a Roman veteran colony in 28 BC
+      supports: [from, status]
   confidence: probable
   review: draft
   note: >-
-    Named for Augustus, so founded or renamed from 27 BCE.
+    A veteran colony of 28 BCE, as Pleiades dates it; the name Augusta is from 27 or later.
 
 - id: alba-fucens
   pleiades: '413005'
@@ -12638,6 +12751,13 @@
       locator: '3.107'
       quote: >-
         the colony of old Bovianum
+      supports: [status]
+    - source: beloch-1880
+      locator: 'p. 5'
+      url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
+      quote: >-
+        Und zwar sind das nur die Colonien, die Augustus allein oder in
+        Gemeinschaft mit Antonius und Lepidus deducirt hatte
       supports: [status]
   confidence: certain
   review: draft
