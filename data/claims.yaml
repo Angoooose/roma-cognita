@@ -8505,6 +8505,135 @@
     part may put it later, to 31. Drawn from 39, the earliest, next to the
     row before, as Amyntas' and Polemo's grants are.
 
+- atom: elaeussa
+  polity: olba
+  relation: independent
+  from: 67 BCE
+  to: 40 BCE
+  sources:
+    - source: strabo
+      locator: '14.5.10'
+      quote: >-
+        a city Olbe, with a sanctuary of Zeus … The priest of this sanctuary
+        became dynast of Cilicia Tracheia; and then the country was beset by
+        numerous tyrants, and the gangs of pirates were organized. And after the
+        overthrow of these they called this country the domain of Teucer, and
+        called the same also the priesthood of Teucer
+      supports: [polity, from]
+    - source: cassius-dio
+      locator: '36.37.3–38.1'
+      quote: >-
+        he subdued the greater part of it that very year … Among the other
+        cities settled at this time was the one called Pompeiopolis. It is on
+        the coast of Cilicia … Besides these events in the year of Acilius and
+        Piso
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, 434'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        temple-state of Olba was ruled by Aba … This woman, by courting the
+        favour of Antony and Cleopatra, succeeded in retaining her power
+      supports: [polity]
+    - source: cassius-dio
+      locator: '48.34.1'
+      quote: >-
+        the next year, when Lucius Marcius and Gaius Sabinus held the
+        consulship, the acts of the triumvirs from the time they had formed
+        their oligarchy received ratification at the hands of the senate
+      supports: [to]
+    - { source: plutarch, locator: 'Pompey 28' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The priests' domain is drawn from Pompey's war on the pirates, which Dio
+    puts in the year of Acilius and Piso, 67 (36.37.3–38.1); before it the
+    country is left unclaimed with the rest of the Tracheia. Nothing read states
+    the relation in these years. To 40: Aba held it later by Antony's grant
+    (see the next row).
+
+- atom: elaeussa
+  polity: olba
+  relation: client
+  from: 39 BCE
+  to: 26 BCE
+  sources:
+    - source: strabo
+      locator: '14.5.10'
+      quote: >-
+        But Aba, the daughter of Xenophanes, one of the tyrants, came into this
+        family by marriage and herself took possession of the empire … But
+        later both Antony and Cleopatra conferred it upon her as a favor
+      supports: [polity, relation]
+    - source: magie-1950
+      locator: 'vol. I, 433'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        But after Antony’s rule over the East had been established in
+        consequence of the compact of Brundisium, the senators seem to have
+        ratified in advance all the measures that he might take. Of these
+        perhaps the most important were his arrangements concerning the
+        client-kingdoms.
+      supports: [relation]
+    - source: cassius-dio
+      locator: '48.34.1'
+      quote: >-
+        the next year, when Lucius Marcius and Gaius Sabinus held the
+        consulship, the acts of the triumvirs from the time they had formed
+        their oligarchy received ratification at the hands of the senate
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, 434'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        temple-state of Olba was ruled by Aba … This woman, by courting the
+        favour of Antony and Cleopatra, succeeded in retaining her power, and
+        under Augustus her descendants continued to rule this mountain-region.
+      supports: [polity, relation, from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    "Both Antony and Cleopatra conferred it upon her as a favor" (Strabo
+    14.5.10): Aba held Olba by Antony's grant, among his arrangements for the
+    client kingdoms once the senate had ratified his acts after Brundisium
+    (Magie I 433–434), and her descendants kept it under Augustus. A client,
+    by the closest type the texts describe: a ruler Rome's triumvir set up.
+    When she had the grant is not stated: no earlier than the ratification
+    in the consulship of Marcius and Sabinus (39; Dio 48.34.1), and Cleopatra's
+    part may put it later, to 31. Drawn from 39, the earliest, next to the
+    row before, as Amyntas' and Polemo's grants are.
+
+- atom: elaeussa
+  polity: cappadocia
+  relation: client
+  from: 25 BCE
+  to: after 14 CE
+  confidence: probable
+  review: draft
+  note: >-
+    Archelaus had Rough Cilicia "except Seleuceia" and lived at Elaeussa (Strabo
+    14.5.6, 12.2.7); Herod met him there about 12 BCE (Josephus AJ 16.131). Drawn
+    from 25, the range being 25–20, as on cilicia-tracheia.
+  sources:
+    - source: strabo
+      locator: 14.5.6
+      quote: >-
+        Elaeussa, an island lying close to the mainland, which Archelaus settled,
+        making it a royal residence
+      supports: [polity, relation, to]
+    - source: magie-1950
+      locator: vol. I, p. 453
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        was given either at this time or shortly afterward to King Archelaus of
+        Cappadocia
+      supports: [from]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        he lured Archelaus out of Cappadocia with a letter from Livia
+      supports: [to]
+
 - atom: derbe
   polity: derbe
   relation: client
@@ -17502,6 +17631,333 @@
     36.43.2), but they reached Lucullus only in 67, and Pontus was never a
     province before Pompey. Mithridates came back in 68 (Dio 36.9).
 
+- atom: amnias
+  polity: bithynia-pontus
+  relation: province
+  from: 63 BCE
+  to: 37 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.1'
+      quote: >-
+        this country was comprised within these boundaries when Pompey took it
+        over, upon his overthrow of Mithridates. … the remaining parts he divided
+        into eleven states and added them to Bithynia, so that out of both there
+        was formed a single province.
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '37.10.4'
+      quote: >-
+        when Marcus Cicero had become consul with Gaius Antonius, and
+        Mithridates no longer caused any injury to the Romans, but had destroyed
+        himself
+      supports: [from]
+    - source: livy-per
+      locator: '102'
+      quote: >-
+        Gnaeus Pompey organized Pontus as a province.
+      supports: [relation]
+    - source: cassius-dio
+      locator: '53.12.4'
+      quote: >-
+        Bithynia with Pontus which adjoined it, Sardinia and Baetica were held to
+        belong to the people and the senate
+      supports: [polity, relation]
+    - { source: hojte-2009 }
+    - source: strabo
+      locator: 12.3.6
+      quote: >-
+        The city belongs to the Pontic Province which was united with Bithynia
+      supports: []
+    - source: tacitus-ann
+      locator: '1.74'
+      quote: >-
+        Granius Marcellus, the governor of Bithynia, was charged with treason
+      supports: []
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        the tenth Bithynia, with the Propontis and some parts of Pontus
+      supports: []
+  startedBy: [pontus-made-a-province]
+  confidence: probable
+  review: draft
+  note: >-
+    The row is pontus's, to the year before the kings of Paphlagonia are known
+    to have had the basin.
+
+- atom: amnias
+  polity: pontus-regnum
+  relation: independent
+  from: 88 BCE
+  to: 66 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.11'
+      quote: >-
+        Eupator was both born and reared at Sinope; and he accorded it especial
+        honor and treated it as the metropolis of his kingdom.
+      supports: [polity]
+    - source: appian
+      locator: 'Mithr. 22'
+      quote: >-
+        As soon as his outbreak and invasion of Asia were known at Rome they
+        declared war against him … When the consuls cast lots, the government of
+        Asia and the Mithridatic war fell to Cornelius Sulla.
+      supports: [relation, from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        the first civil war began at Rome; and in the same year also the
+        Mithridatic war. … for when Sulla. the consul, was sent to conduct the
+        war against Mithridates
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '36.50.1'
+      quote: >-
+        Failing, therefore, of the expected refuge, he turned aside into Colchis
+      supports: [to]
+    - source: cassius-dio
+      locator: '37.1.1'
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and
+        Lucius Torquatus, Pompey engaged in warfare with both the Albanians and
+        the Iberians.
+      supports: [to]
+    - { source: appian, locator: 'Mithr. 17–21, 55–58, 88–89, 99–100' }
+    - { source: cassius-dio, locator: '36.9–12' }
+  startedBy: [first-mithridatic-war]
+  confidence: probable
+  review: draft
+  note: >-
+    At war with Rome from 89, when the Roman envoys and generals attacked
+    "without any public decree" (App. Mithr. 19); Rome declared war in 88, in
+    Sulla's consulship (Mithr. 22), and Eutropius puts the war's start in the
+    year of the first civil war (5.4), so the alliance's row ends with 89. The
+    kingdom went on while Lucullus held it in 71–69 (the occupation is its own
+    row); Mithridates slipped back in 68, won back "almost all his domain" (Dio
+    36.17.1) and lost it to Pompey in 66: the battle and his flight to Colchis
+    (Dio 36.48–50) came the year before Cotta and Torquatus' consulship, 65
+    (37.1.1).
+
+- atom: amnias
+  polity: bosporus
+  relation: occupied
+  from: 48 BCE
+  to: 47 BCE
+  startedBy: [battle-of-nicopolis]
+  endedBy: [battle-of-zela]
+  sources:
+    - source: cassius-dio
+      locator: '42.45.2'
+      quote: >-
+        This king was a son of Mithridates and ruled the Cimmerian Bosporus
+      supports: [polity]
+    - source: magie-1950
+      locator: 'vol. I, p. 409'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In the autumn of 48, nearly four months after the battle of Pharsalus,
+        Calvinus with his somewhat makeshift army set out from Comana against
+        Pharnaces. … This victory made Pharnaces master of Pontus. Following up
+        his success, he overran the kingdom of his ancestors
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '42.46.3'
+      quote: >-
+        after acquiring all the rest of Pontus, captured Amisus also
+      supports: [relation]
+    - source: magie-1950
+      locator: 'vol. I, p. 410'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        he hastened northward to recover Rome’s lost possessions. … Here he
+        arrived about the ist of July 47
+      supports: [to]
+    - source: cassius-dio
+      locator: '42.48.3'
+      quote: >-
+        Next he recovered all the territory belonging to the Romans and those
+        under treaty with them which Pharnaces had taken
+      supports: [to]
+    - { source: bellum-alexandrinum, locator: '34–41, 65–77' }
+  confidence: certain
+  review: draft
+  note: >-
+    Pharnaces II overran Lesser Armenia and Pontus after Pompey's defeat, until
+    Caesar, who reached Tarsus in 47 (Magie I 410), broke him at Zela in August
+    47.
+
+- atom: amnias
+  polity: pontus-regnum
+  relation: allied
+  from: before 133 BCE
+  to: 89 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.11'
+      quote: >-
+        although it was independent for a long time, it could not eventually
+        preserve its freedom, but was captured by siege, and was first enslaved
+        by Pharnaces and afterwards by his successors down to Eupator and to
+        the Romans who overthrew Eupator. Eupator was both born and reared at
+        Sinope; and he accorded it especial honor and treated it as the
+        metropolis of his kingdom.
+      supports: [polity, from]
+    - source: appian
+      locator: 'Mithr. 10'
+      quote: >-
+        At any rate a king of Pontus, the Mithridates surnamed Euergetes (the
+        Benefactor), who was the first of them inscribed as a friend of the
+        Roman people, and who even sent some ships and a small force of
+        auxiliaries to aid them against the Carthaginians
+      supports: [polity, relation, from]
+    - source: justin
+      locator: '37.1'
+      quote: >-
+        AFTER Aristonicus was taken prisoner … Rewards were then bestowed on
+        the princes who had given aid against Aristonicus; to Mithridates of
+        Pontus was allotted Greater Phrygia
+      supports: [polity, relation, from]
+    - source: appian
+      locator: 'Mithr. 12'
+      quote: >-
+        Nicomedes returned with large booty and Mithridates sent Pelopidas to
+        the Roman generals and ambassadors. … Mithridates, who is your friend
+        and ally, calls upon you as friends and allies (for so the treaty
+        reads)
+      supports: [relation, to]
+    - source: livy-per
+      locator: '74'
+      quote: >-
+        In Bithynia Nicomedes was restored to the throne and Ariobarzanes in the
+        kingdom of Cappadocia. … Consul Gnaeus Pompeius defeated the Marsians in
+        an open battle.
+      supports: [to]
+    - { source: strabo, locator: '12.3.39' }
+    - { source: appian, locator: 'Mithr. 11, 13, 56–57' }
+    - { source: justin, locator: '38.5' }
+  confidence: probable
+  review: needs-check
+  note: >-
+    The kingdom of Mithridates V, a friend and ally of Rome who fought for it
+    against Aristonicus, and of his son, still formally a friend and ally when
+    Aquillius' embassy provoked the war (App. Mithr. 10–13, 56–57). Sinope,
+    taken by Pharnaces I, was its "metropolis" under Eupator (Strabo 12.3.11).
+    The coast from the Parthenius to Themiscyra with the Amnias basin; Amastris
+    and Sinope were Pontic well before 133. The years: in force before 133,
+    when Euergetes, already Rome's friend in the Third Punic War, was
+    rewarded after Aristonicus' capture (130); it ends with 89, when the
+    king's envoy still invoked the treaty after Nicomedes' raid, which
+    followed his restoration in the year Pompeius was consul, 89 (Livy Per.
+    74), as the alliance (relations).
+
+- atom: amnias
+  polity: rome
+  relation: occupied
+  from: { earliest: 71 BCE, latest: 70 BCE }
+  to: 69 BCE
+  sources:
+    - source: appian
+      locator: 'Mithr. 83'
+      quote: >-
+        Sinope continued to resist him vigorously … Lucullus at once made it a
+        free city … After Sinope Lucullus restored to their homes the citizens
+        of Amisus
+      supports: [polity, relation]
+    - source: magie-1950
+      locator: 'vol. I, pp. 336–338'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        With the King’s flight from Pontus in the summer of 71 all opposition
+        to the Romans, except in isolated places, collapsed at once. … then by
+        a surprise attack at night captured Amisus itself … With the fall of
+        Amisus most of eastern Pontus came under Lucullus’s power.
+      supports: [polity, relation, from]
+    - source: kallet-marx-1995
+      locator: 'p. 303'
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        By the end of 70 the last Pontic strongholds at Amisus, Sinope, Amasea,
+        and Heraclea fell, and Mithridates' kingdom was entirely in Lucullus's
+        hands.
+      supports: [polity, relation, from]
+    - source: kallet-marx-1995
+      locator: 'p. 312'
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Mithridates was able to slip back into his kingdom in 68 with a new
+        army provided by Tigranes
+      supports: [to]
+    - { source: appian, locator: 'Mithr. 78, 82' }
+    - { source: memnon, locator: '30, 37' }
+    - { source: plutarch, locator: 'Lucullus 19, 23, 35.5' }
+    - { source: cassius-dio, locator: '36.43.2' }
+    - { source: kallet-marx-1995, locator: 'pp. 303, 312' }
+  startedBy: [battle-of-cabira]
+  endedBy: [mithridates-return-to-pontus]
+  confidence: probable
+  review: draft
+  note: >-
+    Lucullus took Amisus and Eupatoria, then Sinope, which he made free (App.
+    Mithr. 83), and Amaseia (Memnon 37): "by the end of 70 the last Pontic
+    strongholds at Amisus, Sinope, Amasea, and Heraclea fell" (Kallet-Marx
+    303). The senate sent ten commissioners to organise it "on the
+    supposition that it was a secure Roman possession" (Plut. Luc. 35.5; Dio
+    36.43.2), but they reached Lucullus only in 67, and Pontus was never a
+    province before Pompey. Mithridates came back in 68 (Dio 36.9).
+
+- atom: amnias
+  polity: paphlagonia
+  relation: client
+  from: 36 BCE
+  to: 7 BCE
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The kings of Paphlagonia had the Amnias basin with Pompeiopolis by 37/36 at
+    the latest (Magie I 434).
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 434
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        the basin of the river Amnias with the city of Pompeiopolis, were inherited
+        by his son, Deiotarus Philadelphus
+      supports: [polity, relation, from]
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire.
+      supports: [to]
+
+- atom: amnias
+  polity: galatia-province
+  relation: province
+  from: 6 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-paphlagonia]
+  confidence: probable
+  review: draft
+  note: >-
+    Annexed with inner Paphlagonia in 6/5 BCE, the year from which its cities
+    counted (Magie I 465); the Romans held it when Strabo wrote (12.3.41).
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire.
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: 12.3.41
+      quote: >-
+        the family of kings having died out, it is now in possession of the Romans
+      supports: [to]
+
 - atom: pontus-inner
   polity: rome
   relation: occupied
@@ -17554,6 +18010,686 @@
     summer of 71"; no readable text gives 72, "the older chronology".
     Mithridates came back in 68 (Kallet-Marx 312), beat the legate Fabius and
     besieged him in Cabira (Dio 36.9–10).
+
+- atom: amaseia
+  polity: bithynia-pontus
+  relation: province
+  from: 63 BCE
+  to: 37 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.1'
+      quote: >-
+        this country was comprised within these boundaries when Pompey took it
+        over, upon his overthrow of Mithridates. … the remaining parts he divided
+        into eleven states and added them to Bithynia, so that out of both there
+        was formed a single province.
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '37.10.4'
+      quote: >-
+        when Marcus Cicero had become consul with Gaius Antonius, and Mithridates
+        no longer caused any injury to the Romans, but had destroyed himself
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 434'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In 37/6 b.c. Castor, ruler of Galatia and Paphlagonia, died or was
+        deposed from his throne. … Polemo, however, was provided with other
+        dominions, namely that portion of Pontus which lay east of the river
+        Iris, and he also received the title of King.
+      supports: [to]
+    - source: magie-1950
+      locator: 'vol. I, p. 435'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Nevertheless, he did not receive all of the province which Pompey had
+        formed out of the former Pontic kingdom.
+      supports: [polity, relation]
+    - { source: hojte-2009 }
+  startedBy: [pontus-made-a-province]
+  confidence: probable
+  review: draft
+  note: >-
+    The row is pontus's. Pompey's settlement: he took the kingdom over on the
+    fall of Mithridates and joined it to Bithynia as one province (Strabo
+    12.3.1), in the year Cicero and Antonius were consuls, 63 (Dio 37.10.4).
+    Divided among kings and priests when Polemon was given Pontus east of the
+    Iris in 37/36 (Magie I 434–435). Darius, king "in Pontus" from 39, held
+    Phazimonitis to the west (Magie I 434); how much else of this ground was his
+    in 39–37 is not known, so the province is drawn to 37.
+
+- atom: amaseia
+  polity: pontus-regnum
+  relation: independent
+  from: 88 BCE
+  to: 66 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.1'
+      quote: >-
+        As for Pontus, Mithridates Eupator established himself as king of it; and
+        he held the country bounded by the Halys River as far as the Tibarani
+        and Armenia
+      supports: [polity]
+    - source: strabo
+      locator: '12.3.30'
+      quote: >-
+        It was at Cabeira that the palace of Mithridates was built, and also the
+        water-mill
+      supports: [polity]
+    - source: appian
+      locator: 'Mithr. 22'
+      quote: >-
+        As soon as his outbreak and invasion of Asia were known at Rome they
+        declared war against him … When the consuls cast lots, the government of
+        Asia and the Mithridatic war fell to Cornelius Sulla.
+      supports: [relation, from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        the first civil war began at Rome; and in the same year also the
+        Mithridatic war. … for when Sulla. the consul, was sent to conduct the war
+        against Mithridates
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '36.50.1'
+      quote: Failing, therefore, of the expected refuge, he turned aside into Colchis
+      supports: [to]
+    - source: cassius-dio
+      locator: '37.1.1'
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and
+        Lucius Torquatus, Pompey engaged in warfare with both the Albanians and
+        the Iberians.
+      supports: [to]
+    - { source: appian, locator: 'Mithr. 17–21, 55–58, 88–89, 99–100' }
+    - { source: cassius-dio, locator: '36.9–12' }
+  startedBy: [first-mithridatic-war]
+  confidence: probable
+  review: draft
+  note: >-
+    The row is pontus's. Mithridates' own country, with his palace at Cabeira
+    (Strabo 12.3.30). At war with Rome from 89; Rome declared war in Sulla's
+    consulship, 88 (App. Mithr. 22; Eutr. 5.4). The kingdom went on while
+    Lucullus held it in 71–69 (the occupation is its own row); Mithridates
+    slipped back in 68, won back "almost all his domain" (Dio 36.17.1) and lost
+    it to Pompey in 66, the year before Cotta and Torquatus' consulship
+    (36.50.1, 37.1.1).
+
+- atom: amaseia
+  polity: bosporus
+  relation: occupied
+  from: 48 BCE
+  to: 47 BCE
+  startedBy: [battle-of-nicopolis]
+  endedBy: [battle-of-zela]
+  sources:
+    - source: cassius-dio
+      locator: '42.45.2'
+      quote: This king was a son of Mithridates and ruled the Cimmerian Bosporus
+      supports: [polity]
+    - source: magie-1950
+      locator: 'vol. I, p. 409'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In the autumn of 48, nearly four months after the battle of Pharsalus,
+        Calvinus with his somewhat makeshift army set out from Comana against
+        Pharnaces. … This victory made Pharnaces master of Pontus. Following up
+        his success, he overran the kingdom of his ancestors
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '42.46.3'
+      quote: after acquiring all the rest of Pontus, captured Amisus also
+      supports: [relation]
+    - source: magie-1950
+      locator: 'vol. I, p. 410'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        he hastened northward to recover Rome’s lost possessions. … Here he
+        arrived about the ist of July 47
+      supports: [to]
+    - source: cassius-dio
+      locator: '42.48.3'
+      quote: >-
+        Next he recovered all the territory belonging to the Romans and those
+        under treaty with them which Pharnaces had taken
+      supports: [to]
+    - { source: bellum-alexandrinum, locator: '34–41, 65–77' }
+  confidence: certain
+  review: draft
+  note: >-
+    The row is pontus's. Pharnaces II overran Lesser Armenia and Pontus after
+    Pompey's defeat, in the autumn of 48 (Magie I 409), until Caesar, who
+    reached Tarsus in 47 (Magie I 410), broke him at Zela in August 47.
+
+- atom: amaseia
+  polity: pontus-polemon
+  relation: client
+  from: 36 BCE
+  to: 4 BCE
+  sources:
+    - source: magie-1950
+      locator: 'vol. I, p. 433'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Of these perhaps the most important were his arrangements concerning
+        the client-kingdoms.
+      supports: [relation]
+    - source: magie-1950
+      locator: 'vol. I, p. 434'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In 37/6 b.c. Castor, ruler of Galatia and Paphlagonia, died or was
+        deposed from his throne. … Polemo, however, was provided with other
+        dominions, namely that portion of Pontus which lay east of the river
+        Iris, and he also received the title of King.
+      supports: [polity, from]
+    - source: magie-1950
+      locator: 'vol. I, p. 435'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        It is highly probable that, together with eastern Pontus, Polemo
+        obtained from Antony the cities of Amaseia and Amisus
+      supports: [polity]
+    - source: strabo
+      locator: '12.3.39'
+      quote: Amaseia was also given to kings, though it is now a province.
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '49.24.1'
+      quote: >-
+        During the remainder of the winter, when Gellius and Nerva were now
+        holding office
+      supports: [from]
+    - source: cassius-dio
+      locator: '49.25.4'
+      quote: >-
+        slew his whole detachment, with the exception of Polemon, king of
+        Pontus, who was then accompanying Statianus
+      supports: [polity, from]
+    - source: dmitriev-2000
+      locator: 'p. 370'
+      url: https://grbs.library.duke.edu/index.php/grbs/article/download/2041/3231/12181
+      quote: >-
+        When in late 37 or 36 Polemo left for Pontus which he received from
+        Antony who had taken it away from Darius, son of Pharnaces
+      supports: [polity, relation, from]
+    - source: magie-1950
+      locator: 'vol. I, p. 443'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Archelaus and Polemo were likewise per- mitted to keep their kingdoms of
+        Cappadocia and Pontus. Polemo, indeed, was punished by a delay in
+        confirming his position, for it was not until four years later — in 26
+        b.c. — that he was formally declared a “friend and ally” of Rome.
+      supports: [relation]
+    - source: cassius-dio
+      locator: '53.25.1'
+      quote: >-
+        In this same year Polemon, the king of Pontus, was enrolled among the
+        friends and allies of the Roman people
+      supports: []
+  startedBy: [antony-grants-kingdoms-36]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Polemon very probably had Amaseia (Magie I 435), and it "was also given to
+    kings" (Strabo 12.3.39); Pythodoris' until it was annexed in 3/2 BCE.
+
+- atom: amaseia
+  polity: pontus-regnum
+  relation: allied
+  from: before 133 BCE
+  to: 89 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.39'
+      quote: >-
+        My city [Amaseia] is situated in a large deep valley, through which
+        flows the Iris River. … Within this circuit are both the palaces and
+        monuments of the kings.
+      supports: [polity]
+    - source: strabo
+      locator: '12.3.30'
+      quote: >-
+        It was at Cabeira that the palace of Mithridates was built, and also
+        the water-mill
+      supports: [polity]
+    - source: appian
+      locator: 'Mithr. 10'
+      quote: >-
+        At any rate a king of Pontus, the Mithridates surnamed Euergetes (the
+        Benefactor), who was the first of them inscribed as a friend of the
+        Roman people, and who even sent some ships and a small force of
+        auxiliaries to aid them against the Carthaginians
+      supports: [polity, relation, from]
+    - source: justin
+      locator: '37.1'
+      quote: >-
+        AFTER Aristonicus was taken prisoner … Rewards were then bestowed on
+        the princes who had given aid against Aristonicus; to Mithridates of
+        Pontus was allotted Greater Phrygia
+      supports: [polity, relation, from]
+    - source: appian
+      locator: 'Mithr. 12'
+      quote: >-
+        Nicomedes returned with large booty and Mithridates sent Pelopidas to
+        the Roman generals and ambassadors. … Mithridates, who is your friend
+        and ally, calls upon you as friends and allies (for so the treaty
+        reads)
+      supports: [relation, to]
+    - source: livy-per
+      locator: '74'
+      quote: >-
+        In Bithynia Nicomedes was restored to the throne and Ariobarzanes in the
+        kingdom of Cappadocia. … Consul Gnaeus Pompeius defeated the Marsians in
+        an open battle.
+      supports: [to]
+    - { source: appian, locator: 'Mithr. 11, 13, 56–57' }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Inner Pontus, with Amaseia and "the palaces and monuments of the kings"
+    (Strabo 12.3.39) and Mithridates' palace at Cabira (12.3.30). As pontus.
+
+- atom: amaseia
+  polity: rome
+  relation: occupied
+  from: 71 BCE
+  to: 69 BCE
+  sources:
+    - source: plutarch
+      locator: 'Lucullus 18.1'
+      quote: >-
+        In capturing Cabira and most of the other strongholds, he found great
+        treasures
+      supports: [polity, relation]
+    - source: kallet-marx-1995
+      locator: 'p. 303'
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Mithridates swiftly relinquished Bithynia and beat a retreat to Cabira
+        in Pontus, where in 71 he was again defeated by Lucullus
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 336'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        With the King’s flight from Pontus in the summer of 71 all opposition
+        to the Romans, except in isolated places, collapsed at once. Cabeira
+        surrendered and the other royal strongholds hastened to follow its
+      supports: [polity, relation, from]
+    - source: kallet-marx-1995
+      locator: 'p. 312'
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Mithridates was able to slip back into his kingdom in 68 with a new
+        army provided by Tigranes
+      supports: [to]
+    - source: cassius-dio
+      locator: '36.10.1'
+      quote: >-
+        Fabius was subsequently shut up and besieged in Cabira, but was rescued
+        by Triarius.
+      supports: [to]
+    - { source: appian, locator: 'Mithr. 78–82' }
+  startedBy: [battle-of-cabira]
+  endedBy: [mithridates-return-to-pontus]
+  confidence: probable
+  review: draft
+  note: >-
+    After Cabira Mithridates fled by Comana to Tigranes, and Lucullus took
+    "Cabira and most of the other strongholds" (Plut. Luc. 18.1). Kallet-Marx
+    (303) and Magie (334–336) both put Cabira in 71, Magie's flight "in the
+    summer of 71"; no readable text gives 72, "the older chronology".
+    Mithridates came back in 68 (Kallet-Marx 312), beat the legate Fabius and
+    besieged him in Cabira (Dio 36.9–10).
+
+- atom: amaseia
+  polity: galatia-province
+  relation: province
+  from: 3 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-amaseia]
+  confidence: certain
+  review: draft
+  note: >-
+    "Amaseia was also given to kings, though it is now a province" (Strabo 12.3.39);
+    Caranitis was taken on Ateporix's death (12.3.37). Both counted their years
+    from 3/2 BCE.
+  sources:
+    - source: strabo
+      locator: 12.3.39
+      quote: >-
+        Amaseia was also given to kings, though it is now a province.
+      supports: [polity, relation, to]
+    - source: strabo
+      locator: 12.3.37
+      quote: >-
+        now that Ateporix has died, this portion, which is not large, is subject
+        to the Romans, being called a province
+      supports: [polity, relation]
+    - source: magie-1950
+      locator: vol. II, p. 1329
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        showed that it was reckoned from 3/2 b.c.
+      supports: [from]
+
+- atom: phazemonitis
+  polity: bithynia-pontus
+  relation: province
+  from: 63 BCE
+  to: 37 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.1'
+      quote: >-
+        this country was comprised within these boundaries when Pompey took it
+        over, upon his overthrow of Mithridates. … the remaining parts he divided
+        into eleven states and added them to Bithynia, so that out of both there
+        was formed a single province.
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '37.10.4'
+      quote: >-
+        when Marcus Cicero had become consul with Gaius Antonius, and Mithridates
+        no longer caused any injury to the Romans, but had destroyed himself
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 434'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In 37/6 b.c. Castor, ruler of Galatia and Paphlagonia, died or was
+        deposed from his throne. … Polemo, however, was provided with other
+        dominions, namely that portion of Pontus which lay east of the river
+        Iris, and he also received the title of King.
+      supports: [to]
+    - source: magie-1950
+      locator: 'vol. I, p. 435'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Nevertheless, he did not receive all of the province which Pompey had
+        formed out of the former Pontic kingdom.
+      supports: [polity, relation]
+    - { source: hojte-2009 }
+  startedBy: [pontus-made-a-province]
+  confidence: probable
+  review: draft
+  note: >-
+    The row is pontus's. Pompey's settlement: he took the kingdom over on the
+    fall of Mithridates and joined it to Bithynia as one province (Strabo
+    12.3.1), in the year Cicero and Antonius were consuls, 63 (Dio 37.10.4).
+    Divided among kings and priests when Polemon was given Pontus east of the
+    Iris in 37/36 (Magie I 434–435). Darius, king "in Pontus" from 39, held
+    Phazimonitis to the west (Magie I 434); how much else of this ground was his
+    in 39–37 is not known, so the province is drawn to 37.
+
+- atom: phazemonitis
+  polity: pontus-regnum
+  relation: independent
+  from: 88 BCE
+  to: 66 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.1'
+      quote: >-
+        As for Pontus, Mithridates Eupator established himself as king of it; and
+        he held the country bounded by the Halys River as far as the Tibarani
+        and Armenia
+      supports: [polity]
+    - source: strabo
+      locator: '12.3.30'
+      quote: >-
+        It was at Cabeira that the palace of Mithridates was built, and also the
+        water-mill
+      supports: [polity]
+    - source: appian
+      locator: 'Mithr. 22'
+      quote: >-
+        As soon as his outbreak and invasion of Asia were known at Rome they
+        declared war against him … When the consuls cast lots, the government of
+        Asia and the Mithridatic war fell to Cornelius Sulla.
+      supports: [relation, from]
+    - source: eutropius
+      locator: '5.4'
+      quote: >-
+        the first civil war began at Rome; and in the same year also the
+        Mithridatic war. … for when Sulla. the consul, was sent to conduct the war
+        against Mithridates
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '36.50.1'
+      quote: Failing, therefore, of the expected refuge, he turned aside into Colchis
+      supports: [to]
+    - source: cassius-dio
+      locator: '37.1.1'
+      quote: >-
+        The year following these exploits, in the consulship of Lucius Cotta and
+        Lucius Torquatus, Pompey engaged in warfare with both the Albanians and
+        the Iberians.
+      supports: [to]
+    - { source: appian, locator: 'Mithr. 17–21, 55–58, 88–89, 99–100' }
+    - { source: cassius-dio, locator: '36.9–12' }
+  startedBy: [first-mithridatic-war]
+  confidence: probable
+  review: draft
+  note: >-
+    The row is pontus's. Mithridates' own country, with his palace at Cabeira
+    (Strabo 12.3.30). At war with Rome from 89; Rome declared war in Sulla's
+    consulship, 88 (App. Mithr. 22; Eutr. 5.4). The kingdom went on while
+    Lucullus held it in 71–69 (the occupation is its own row); Mithridates
+    slipped back in 68, won back "almost all his domain" (Dio 36.17.1) and lost
+    it to Pompey in 66, the year before Cotta and Torquatus' consulship
+    (36.50.1, 37.1.1).
+
+- atom: phazemonitis
+  polity: bosporus
+  relation: occupied
+  from: 48 BCE
+  to: 47 BCE
+  startedBy: [battle-of-nicopolis]
+  endedBy: [battle-of-zela]
+  sources:
+    - source: cassius-dio
+      locator: '42.45.2'
+      quote: This king was a son of Mithridates and ruled the Cimmerian Bosporus
+      supports: [polity]
+    - source: magie-1950
+      locator: 'vol. I, p. 409'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In the autumn of 48, nearly four months after the battle of Pharsalus,
+        Calvinus with his somewhat makeshift army set out from Comana against
+        Pharnaces. … This victory made Pharnaces master of Pontus. Following up
+        his success, he overran the kingdom of his ancestors
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '42.46.3'
+      quote: after acquiring all the rest of Pontus, captured Amisus also
+      supports: [relation]
+    - source: magie-1950
+      locator: 'vol. I, p. 410'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        he hastened northward to recover Rome’s lost possessions. … Here he
+        arrived about the ist of July 47
+      supports: [to]
+    - source: cassius-dio
+      locator: '42.48.3'
+      quote: >-
+        Next he recovered all the territory belonging to the Romans and those
+        under treaty with them which Pharnaces had taken
+      supports: [to]
+    - { source: bellum-alexandrinum, locator: '34–41, 65–77' }
+  confidence: certain
+  review: draft
+  note: >-
+    The row is pontus's. Pharnaces II overran Lesser Armenia and Pontus after
+    Pompey's defeat, in the autumn of 48 (Magie I 409), until Caesar, who
+    reached Tarsus in 47 (Magie I 410), broke him at Zela in August 47.
+
+- atom: phazemonitis
+  polity: pontus-regnum
+  relation: allied
+  from: before 133 BCE
+  to: 89 BCE
+  sources:
+    - source: strabo
+      locator: '12.3.39'
+      quote: >-
+        My city [Amaseia] is situated in a large deep valley, through which
+        flows the Iris River. … Within this circuit are both the palaces and
+        monuments of the kings.
+      supports: [polity]
+    - source: strabo
+      locator: '12.3.30'
+      quote: >-
+        It was at Cabeira that the palace of Mithridates was built, and also
+        the water-mill
+      supports: [polity]
+    - source: appian
+      locator: 'Mithr. 10'
+      quote: >-
+        At any rate a king of Pontus, the Mithridates surnamed Euergetes (the
+        Benefactor), who was the first of them inscribed as a friend of the
+        Roman people, and who even sent some ships and a small force of
+        auxiliaries to aid them against the Carthaginians
+      supports: [polity, relation, from]
+    - source: justin
+      locator: '37.1'
+      quote: >-
+        AFTER Aristonicus was taken prisoner … Rewards were then bestowed on
+        the princes who had given aid against Aristonicus; to Mithridates of
+        Pontus was allotted Greater Phrygia
+      supports: [polity, relation, from]
+    - source: appian
+      locator: 'Mithr. 12'
+      quote: >-
+        Nicomedes returned with large booty and Mithridates sent Pelopidas to
+        the Roman generals and ambassadors. … Mithridates, who is your friend
+        and ally, calls upon you as friends and allies (for so the treaty
+        reads)
+      supports: [relation, to]
+    - source: livy-per
+      locator: '74'
+      quote: >-
+        In Bithynia Nicomedes was restored to the throne and Ariobarzanes in the
+        kingdom of Cappadocia. … Consul Gnaeus Pompeius defeated the Marsians in
+        an open battle.
+      supports: [to]
+    - { source: appian, locator: 'Mithr. 11, 13, 56–57' }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Inner Pontus, with Amaseia and "the palaces and monuments of the kings"
+    (Strabo 12.3.39) and Mithridates' palace at Cabira (12.3.30). As pontus.
+
+- atom: phazemonitis
+  polity: rome
+  relation: occupied
+  from: 71 BCE
+  to: 69 BCE
+  sources:
+    - source: plutarch
+      locator: 'Lucullus 18.1'
+      quote: >-
+        In capturing Cabira and most of the other strongholds, he found great
+        treasures
+      supports: [polity, relation]
+    - source: kallet-marx-1995
+      locator: 'p. 303'
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Mithridates swiftly relinquished Bithynia and beat a retreat to Cabira
+        in Pontus, where in 71 he was again defeated by Lucullus
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 336'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        With the King’s flight from Pontus in the summer of 71 all opposition
+        to the Romans, except in isolated places, collapsed at once. Cabeira
+        surrendered and the other royal strongholds hastened to follow its
+      supports: [polity, relation, from]
+    - source: kallet-marx-1995
+      locator: 'p. 312'
+      url: http://ark.cdlib.org/ark:/13030/ft1x0nb0dk/
+      quote: >-
+        Mithridates was able to slip back into his kingdom in 68 with a new
+        army provided by Tigranes
+      supports: [to]
+    - source: cassius-dio
+      locator: '36.10.1'
+      quote: >-
+        Fabius was subsequently shut up and besieged in Cabira, but was rescued
+        by Triarius.
+      supports: [to]
+    - { source: appian, locator: 'Mithr. 78–82' }
+  startedBy: [battle-of-cabira]
+  endedBy: [mithridates-return-to-pontus]
+  confidence: probable
+  review: draft
+  note: >-
+    After Cabira Mithridates fled by Comana to Tigranes, and Lucullus took
+    "Cabira and most of the other strongholds" (Plut. Luc. 18.1). Kallet-Marx
+    (303) and Magie (334–336) both put Cabira in 71, Magie's flight "in the
+    summer of 71"; no readable text gives 72, "the older chronology".
+    Mithridates came back in 68 (Kallet-Marx 312), beat the legate Fabius and
+    besieged him in Cabira (Dio 36.9–10).
+
+- atom: phazemonitis
+  polity: paphlagonia
+  relation: client
+  from: 36 BCE
+  to: 7 BCE
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Phazemonitis with Neapolis: Deiotarus Philadelphus, "perhaps later, received
+    additional territory in Phazimonitis" (Magie I 434). When is not known; drawn
+    from 36 with the rest of his kingdom.
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 434
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        territory in Phazimonitis, east of the Halys, including the city of Neapolis.
+      supports: [polity, relation, from]
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire.
+      supports: [to]
+
+- atom: phazemonitis
+  polity: galatia-province
+  relation: province
+  from: 6 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-paphlagonia]
+  confidence: probable
+  review: draft
+  note: >-
+    Annexed with inner Paphlagonia in 6/5 BCE, the year from which its cities
+    counted (Magie I 465); the Romans held it when Strabo wrote (12.3.41).
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire.
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: 12.3.41
+      quote: >-
+        the family of kings having died out, it is now in possession of the Romans
+      supports: [to]
 
 - atom: comana-pontica
   polity: rome
