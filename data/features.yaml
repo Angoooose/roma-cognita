@@ -362,7 +362,7 @@
         sovereign power had been conferred upon him by his country for life, and
         he had become the arbiter of peace and war, he divided the whole empire
         into two parts
-      supports: [to]
+      supports: []
     - { source: mapterhorn, locator: z10 terrain }
     - { source: hydrorivers, locator: 'Karkheh, Dez, Karun, DIS_AV_CMS ≥ 50' }
     - source: pliny-nh

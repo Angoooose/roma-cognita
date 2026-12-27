@@ -15530,7 +15530,7 @@
       locator: 'p. 370'
       url: https://grbs.library.duke.edu/index.php/grbs/article/download/2041/3231/12181
       quote: In 39 B.C. Antony made Polemo king
-      supports: [from]
+      supports: []
     - source: magie-1950
       locator: 'vol. I, p. 433'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -15649,13 +15649,13 @@
         He lost, moreover, the territory which had been given to him in Armenia
         Minor. This was presented to Artavasdes, the former king of Media
         Atropatene
-      supports: [polity, relation]
+      supports: [polity, relation, from]
     - source: cassius-dio
       locator: '51.16.2'
       quote: >-
         Of his own accord he restored Iotape to the Median king, who had found
         an asylum with him after his defeat
-      supports: [from]
+      supports: []
     - source: velleius
       locator: '2.87.1'
       quote: >-
@@ -21140,7 +21140,7 @@
       quote: >-
         The Peraea of the Rhodians begins with Daedala, a place in the Rhodian
         territory, but ends with Mt. Phoenix … then to Caunus
-      supports: [polity]
+      supports: []
     - source: strabo
       locator: '14.2.3'
       quote: >-
