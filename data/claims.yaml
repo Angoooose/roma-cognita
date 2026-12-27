@@ -2686,7 +2686,7 @@
   polity: illyricum
   relation: province
   from: before 59 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: suetonius-iul
       locator: '22'
@@ -2706,6 +2706,12 @@
       quote: >-
         Africa, Numidia, Asia, Greece with Epirus, the Dalmatian and Macedonian
         districts … were held to belong to the people and the senate
+      supports: [polity, relation]
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
       supports: [polity, relation, to]
     - { source: dzino-2010, locator: 'pp. 80–98' }
   confidence: uncertain
@@ -2725,7 +2731,7 @@
   polity: macedonia
   relation: province
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 135 B.C., p. 489'
@@ -2745,23 +2751,32 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: strabo
       locator: '17.3.25'
       quote: >-
         the fifth and sixth Illyria, districts near Epirus, and Macedonia
+      supports: [polity, relation]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
       supports: [polity, relation, to]
     - { source: livy-per, locator: '56, 63, 65, 70, 82–83, 91–92, 95, 97' }
   confidence: certain
   review: draft
   note: >-
-    In force in 133: M. Cosconius, praetor in 135, held command in Macedonia
-    and probably stayed until 133 or 132 (MRR); in 27 the Macedonian districts
-    went to the people (Dio 53.12.4; Strabo 17.3.25). A province from 146. Its governors fought the Scordisci, Dardani and
-    Thracians on its northern edge throughout 133–68 (Livy Per. 56, 63,
-    65, 70, 82–83, 91–92, 95, 97), but no gain of ground beyond this outline is
-    dated before Augustus except Didius' in the Chersonese
-    (chersonesus-thracica). Mithridates' son overran it in 87 (the
+    In force in 133: M. Cosconius, praetor in 135, held command in Macedonia and
+    probably stayed until 133 or 132 (MRR). In 27 the Macedonian districts went
+    to the people (Dio 53.12.4; Strabo 17.3.25), and in 15 CE Macedonia passed
+    from a proconsul to the emperor for a time (Tac. Ann. 1.76), so it was the
+    people's province to the end. A province from 146. Its governors fought the
+    Scordisci, Dardani and Thracians on its northern edge throughout 133–68
+    (Livy Per. 56, 63, 65, 70, 82–83, 91–92, 95, 97), but no gain of ground
+    beyond this outline is dated before Augustus except Didius' in the
+    Chersonese (chersonesus-thracica). Mithridates' son overran it in 87 (the
     occupation row below).
 
 - atom: achaea
@@ -2931,7 +2946,7 @@
   polity: thracia-odrysae
   relation: client
   from: 31 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cicero-verr
       locator: '2.1.63'
@@ -2968,19 +2983,33 @@
       quote: >-
         In Thrace somewhat earlier Marcus Lollius, while aiding Rhoemetalces,
         the uncle and guardian of the sons of Cotys, had subjugated the Bessi
-      supports: [polity, relation, to]
+      supports: [polity, relation]
+    - source: tacitus-ann
+      locator: '2.61'
+      quote: >-
+        That whole country had been held by Rhoemetalces I , his brother, after
+        whose death Augustus had conferred half of it on Rhescuporis II, and the
+        other half on Rhoemetalces ’ son, Cotys VIII.
+      supports: [polity, relation]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Thrace was held by Rhoemetalces II and the sons of Cotys VIII
+      supports: [polity, to]
     - { source: sullivan-1990 }
   confidence: uncertain
   review: needs-check
   note: >-
-    Odrysian authority over the inland tribes was intermittent. In force at
-    27: Crassus spared the Odrysae and gave them land in 29–28 (Dio
-    51.25.4–5), and Lollius was aiding their king's house against the Bessi
-    before 16 (Dio 54.20.3). Antony's "subject kings" at Actium included
-    Sadalas of Thrace (Plut. Ant. 61.1). The start is the first year a text
-    has the king Rome's subject, 31, not the beginning of the tie; before it
-    the kings are drawn as allied (the row before). Verres' embassy to king
-    Sadala (Cic. Verr. 2.1.63) says nothing of his standing.
+    Odrysian authority over the inland tribes was intermittent. Crassus spared
+    the Odrysae and gave them land in 29–28 (Dio 51.25.4–5), and Lollius aided
+    their king's house against the Bessi before 16 (Dio 54.20.3). Antony's
+    "subject kings" at Actium included Sadalas of Thrace (Plut. Ant. 61.1). The
+    start is the first year a text has the king Rome's subject, 31, not the
+    beginning of the tie; before it the kings are drawn as allied (the row
+    before). Verres' embassy to king Sadala (Cic. Verr. 2.1.63) says nothing of
+    his standing. Augustus divided the country between Rhoemetalces' brother and
+    son (Tac. Ann. 2.61), and in 23 CE it was still in the kings' hands (4.5).
+    Their two halves are not drawn apart: Tacitus gives no line between them.
 
 # The Thracian Chersonese, taken by T. Didius c. 100, and Mithridates' armies in
 # Greece and Macedonia, 88–86. Occupation
@@ -2990,7 +3019,7 @@
   polity: macedonia
   relation: province
   from: c. 100 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: sumner-1978
       locator: 'p. 218'
@@ -3020,21 +3049,30 @@
       quote: >-
         he had inherited most of Agrippa's property, including the Chersonese
         on the Hellespont
-      supports: [to]
+      supports: []
+    - source: dalla-rosa-propriete
+      url: https://halshs.archives-ouvertes.fr/halshs-01686482v1/file/Dalla%20Rosa-%20Propri%C3%A9t%C3%A9%20familiale,%20pouvoir%20imp%C3%A9rial.pdf
+      quote: >-
+        Une portion considérable de la Chersonèse de Thrace était devenue propriété
+        d’Agrippa et était ensuite passée à Auguste après sa mort en 12 a.C. Elle
+        était une regio procuratorienne au début du II
+      supports: [polity, relation, to]
     - { source: lex-provinciis-praetoriis, locator: 'Knidos IV 6–11; Delphi B 27–29' }
     - { source: cicero-pis, locator: '61' }
   startedBy: [didius-caenic-chersonese-101]
   confidence: probable
   review: needs-check
   note: >-
-    Didius, praetor in 101 and governor of Macedonia in 100 (Sumner), took
-    the Chersonese and the Caenic land in war, and the law of 101/100 (late
-    100 or early 99 in Sumner) sends the governor of Macedonia straight
-    there; Didius triumphed from Macedonia (Cic. Pis. 61). Unclaimed before: see the atom.
-    From here the row is macedonia's. Still Roman in 27: the Chersonese was in
-    Piso's province in 57–55, where he sold its corn (Cic. Pis. 86), and by 12
-    it was Agrippa's property, inherited by Augustus (Dio 54.29.5); nothing
-    between says it left Roman hands.
+    Didius, praetor in 101 and governor of Macedonia in 100 (Sumner), took the
+    Chersonese and the Caenic land in war, and the law of 101/100 (late 100 or
+    early 99 in Sumner) sends the governor of Macedonia straight there; Didius
+    triumphed from Macedonia (Cic. Pis. 61). Unclaimed before: see the atom.
+    From here the row is macedonia's. Still Roman in 57–55, when it was in
+    Piso's province and he sold its corn (Cic. Pis. 86). Much of it was
+    Agrippa's property and passed to Augustus in 12 (Dio 54.29.5), and it was
+    still an emperor's estate under a procurator in the second century (Dalla
+    Rosa), so it is drawn Roman to the end. Which governor it then answered to
+    is not stated.
 
 - atom: macedonia
   polity: pontus-regnum
@@ -9173,7 +9211,7 @@
   polity: pontic-cities
   relation: independent
   from: 43 BCE
-  to: after 27 BCE
+  to: 30 BCE
   sources:
     - source: strabo
       locator: '7.3.11'
@@ -9187,11 +9225,55 @@
         a small town, Ister, founded by the Milesians; then, at a distance of two
         hundred and fifty stadia, to a second small town, Tomis
       supports: [polity]
+    - source: nawotka-1990
+      locator: 'summary and p. 1'
+      url: https://pressto.amu.edu.pl/index.php/bp/article/download/52692/44530/140030
+      quote: >-
+        Miasta te dwukrotnie, w latach 71 i 31 - 27 p.n.e., przyjmowały
+        zwierzchnictwo rzymskie. Podporządkowane były początkowo prefektowi orae
+        maritimae i namiestni
+      supports: [to]
   confidence: uncertain
   review: draft
   note: >-
-    Free again when Burebista's kingdom broke up (Strabo 7.3.11). No text read
-    states the cities' standing after him, or after 27.
+    Free again when Burebista's kingdom broke up (Strabo 7.3.11). Rome's
+    rule over them again dates from 31–27 (the row after).
+
+- atom: pontic-cities
+  polity: pontic-cities
+  relation: client
+  from: { earliest: 31 BCE, latest: 27 BCE }
+  to: after 14 CE
+  sources:
+    - source: nawotka-1990
+      locator: 'summary and p. 1'
+      url: https://pressto.amu.edu.pl/index.php/bp/article/download/52692/44530/140030
+      quote: >-
+        Miasta te dwukrotnie, w latach 71 i 31 - 27 p.n.e., przyjmowały
+        zwierzchnictwo rzymskie. Podporządkowane były początkowo prefektowi orae
+        maritimae i namiestni
+      supports: [polity, relation, from]
+    - source: ovid-tristia
+      locator: '2.199–200'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia2.shtml
+      quote: >-
+        Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
+        tui.
+      supports: [polity, relation, to]
+    - source: strabo
+      locator: '7.6.1'
+      quote: >-
+        a small town, Ister , founded by the Milesians ; then, at a distance of two
+        hundred and fifty stadia, to a second small town, Tomis
+      supports: [polity]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Nawotka has the cities accept Roman rule in 31–27, under a prefect of the
+    coast and the governor of Macedonia. Ovid, at Tomis from 8 CE, calls it the
+    last land under Roman law, barely holding to the edge of the empire
+    (Tristia 2.199–200). Some scholars put the coast under the Thracian kings
+    for part of these years.
 
 - atom: noricum
   polity: noricum
@@ -10524,7 +10606,7 @@
   polity: achaea
   relation: province
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: bowersock-1965
       locator: 'p. 287'
@@ -10545,13 +10627,20 @@
         at present it is that established by Augustus Caesar … in his first
         organization of (the Empire) … the seventh Achaia, extending to
         Thessaly
-      supports: [polity, relation, from, to]
+      supports: [polity, relation, from]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship and read the following
         address
       supports: [from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [polity, relation, to]
   startedBy: [settlement-of-27]
   confidence: uncertain
   review: needs-check
@@ -10625,14 +10714,14 @@
   polity: achaea
   relation: province
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
       quote: >-
         Greece with Epirus, the Dalmatian and Macedonian districts … were held
         to belong to the people and the senate
-      supports: [polity, relation, from, to]
+      supports: [polity, relation, from]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
@@ -10653,6 +10742,13 @@
         und gewissen Inseln … Unter Augustus waren alle diese Orte, wie auch
         Thessalien, Teile der Provinz Achaia gewesen.
       supports: [polity]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [polity, relation, to]
   startedBy: [settlement-of-27]
   confidence: uncertain
   review: needs-check
@@ -10666,14 +10762,14 @@
   polity: achaea
   relation: province
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
       quote: >-
         Greece with Epirus, the Dalmatian and Macedonian districts … were held
         to belong to the people and the senate
-      supports: [polity, relation, from, to]
+      supports: [polity, relation, from]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
@@ -10685,7 +10781,14 @@
       quote: >-
         at present it is that established by Augustus Caesar … in his first
         organization of (the Empire) … the seventh Achaia
-      supports: [polity, relation, from, to]
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [polity, relation, to]
   startedBy: [settlement-of-27]
   confidence: probable
   review: draft
@@ -10768,7 +10871,7 @@
   polity: illyricum
   relation: province
   from: 35 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Ill. 21'
@@ -10804,18 +10907,24 @@
         Formerly the Iapodes were numerous, inhabiting either side of the
         mountain, and were notorious for their predatory habits, but they have
         been entirely reduced and brought to subjection by Augustus Caesar.
-      supports: [relation, to]
+      supports: [relation]
     - source: cassius-dio
       locator: '51.21.5'
       quote: >-
         As for the triumph, Caesar celebrated on the first day his victories
         over the Pannonians and Dalmatians, the Iapydes and their neighbours
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.12.4'
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
+      supports: [polity, relation]
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
       supports: [polity, relation, to]
     - { source: dzino-2010 }
   startedBy: [siege-of-metulum]
@@ -10836,7 +10945,7 @@
   polity: illyricum
   relation: province
   from: 33 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Ill. 27'
@@ -10878,6 +10987,12 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
+      supports: [polity, relation]
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
       supports: [polity, relation, to]
     - { source: cassius-dio, locator: '49.38.3–4' }
     - { source: dzino-2010 }

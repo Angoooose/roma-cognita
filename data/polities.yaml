@@ -767,7 +767,7 @@
   names:
     - { text: Macedonia, lang: la, preferred: true }
   from: { earliest: 167 BCE, latest: 148 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '54'
@@ -785,7 +785,7 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - source: livy-per
       locator: '45'
       url: https://www.thelatinlibrary.com/livy/liv.per45.shtml
@@ -806,6 +806,13 @@
         Recaptured Macedonia from the pretender Andriscus, and secured the
         person of the pretender himself from the Thracian prince Byzes
       supports: [from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -1468,9 +1475,22 @@
 - id: illyricum
   kind: province
   names:
-    - { text: Illyricum, lang: la, preferred: true }
+    - text: Illyricum
+      lang: la
+      preferred: true
+      to: 8 CE
+    - { text: Illyricum, lang: la, from: 9 CE }
+    - text: Dalmatia
+      lang: la
+      preferred: true
+      from: 9 CE
+      sources:
+        - source: velleius
+          locator: '2.116.2'
+          quote: the governor of Dalmatia , Vibius Postumus the consular
+          supports: [from]
   from: before 59 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.17'
@@ -1491,7 +1511,7 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - source: eutropius
       locator: '6.4–5'
       quote: >-
@@ -1506,6 +1526,12 @@
         Proconsul in Illyricum, where he occupied portions of the Dalmatian
         coast, and captured Salonae after two years of campaigning
       supports: []
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
+      supports: [kind, to]
     - { source: dzino-2010, locator: 'pp. 80–98' }
   confidence: probable
   review: draft
@@ -2311,11 +2337,13 @@
   names:
     - { text: Thracia, lang: la, preferred: true }
   from: before 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Cotys, fl. c. 90; Sadala, fl. c. 80; Cotys, fl. 57–55; Sadalas (d. by
-    43/42); the Sapaean brothers Rhascupolis and Rhascus, 42; Sadalas at
-    Actium, 31
+    43/42); the Sapaean brothers Rhascupolis and Rhascus, 42; Sadalas at Actium,
+    31; Rhoemetalces, guardian of Cotys' sons, before 16; Rhascyporis son of
+    Cotys, killed by Vologaeses c. 11; Rhoemetalces I to c. 12 CE; then his
+    brother Rhescuporis II and his son Cotys VIII, each with half
   sources:
     - source: kallet-marx-1995
       locator: 'pp. 36–37'
@@ -2372,7 +2400,25 @@
       quote: >-
         In Thrace somewhat earlier Marcus Lollius, while aiding Rhoemetalces,
         the uncle and guardian of the sons of Cotys, had subjugated the Bessi
-      supports: [kind, to]
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '2.61'
+      quote: >-
+        That whole country had been held by Rhoemetalces I , his brother, after
+        whose death Augustus had conferred half of it on Rhescuporis II, and the
+        other half on Rhoemetalces ’ son, Cotys VIII.
+      supports: [kind, ruler]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Thrace was held by Rhoemetalces II and the sons of Cotys VIII
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.34.5'
+      quote: >-
+        He conquered and killed Rhascyporis , the son of Cotys , and afterwards … he
+        stripped Rhoemetalces , the victim's uncle, of his forces
+      supports: [ruler]
     - { source: sullivan-1990 }
   confidence: probable
   review: needs-check
@@ -2397,9 +2443,11 @@
     Sentius' governorship, "around 90" in Kallet-Marx (Diod. 37.5a), hence
     the open start at 90. Diegylis, "king of Thrace" while an Attalus ruled
     Pergamum (Diod. 33.14–15), is tied by no readable text to these kings,
-    so his reign doesn't carry the kingdom across 133. Still ruled by its kings
-    after 27: Lollius was aiding Rhoemetalces, guardian of Cotys' sons,
-    before 16 (Dio 54.20.3).
+    so his reign doesn't carry the kingdom across 133.
+    Lollius was aiding Rhoemetalces, guardian of Cotys' sons, before 16 (Dio
+    54.20.3). Rhoemetalces I held the whole country until his death, when
+    Augustus gave half to his brother Rhescuporis and half to his son Cotys
+    (Tac. Ann. 2.61).
 
 - id: galatia
   kind: kingdom
@@ -4810,7 +4858,7 @@
   names:
     - { text: Pontic Greek cities, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '7.6.1'
@@ -4822,20 +4870,27 @@
         two hundred and eighty stadia, to a city Callatis , a colony of the
         Heracleotae ; then, at one thousand three hundred stadia, to Apollonia ,
         a colony of the Milesians .
-      supports: [from, to]
+      supports: [from]
     - source: eutropius
       locator: '6.10'
       quote: >-
         He then besieged several cities lying above Pontus , where he destroyed
         Apollonia , Calatis, Parthenopolis , Tomi , Histros , and Burziaone
-      supports: [from, to]
+      supports: [from]
     - source: appian
       locator: 'Ill. 30'
       quote: >-
         arrived at the river outlets where six Grecian cities lie adjacent to the
         Mysian [Moesian] territory, namely, Istrus , Dionysopolis , Odessus ,
         Mesembria , Callatis , and Apollonia
-      supports: [from, to]
+      supports: [from]
+    - source: ovid-tristia
+      locator: '2.199–200'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia2.shtml
+      quote: >-
+        Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
+        tui.
+      supports: [to]
     - { source: mihailov-igbulg, locator: 'I² 13' }
   confidence: certain
   review: draft
@@ -5514,7 +5569,7 @@
     - { text: Achaia, lang: la, preferred: true }
     - { text: Achaea, lang: la }
   from: { earliest: 46 BCE, latest: 27 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -5547,6 +5602,13 @@
         at present it is that established by Augustus Caesar … the seventh
         Achaia, extending to Thessaly, the Aetolians, Acarnanians, and the
         Epirotic nations who border upon Macedonia
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
       supports: [kind, to]
     - { source: bowersock-1965, locator: '284–285' }
   confidence: uncertain
@@ -7305,7 +7367,7 @@
   names:
     - { text: Pannonii, lang: la, preferred: true }
   from: before 35 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '49.36.1'
@@ -7316,7 +7378,13 @@
       locator: '30'
       quote: >-
         The Pannonian peoples, whom the army of the Roman people never approached before I was the leading citizen, were conquered through the agency of Tiberius Nero
-      supports: [to]
+      supports: []
+    - source: strabo
+      locator: '7.5.3'
+      quote: >-
+        The tribes of the Pannonii are: the Breuci , the Andisetii , the Ditiones ,
+        the Peirustae , the Mazaei , and the Daesitiatae , whose leader is Bato
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-

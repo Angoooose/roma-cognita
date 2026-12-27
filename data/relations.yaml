@@ -333,7 +333,7 @@
   type: province-of
   of: rome
   from: { earliest: 167 BCE, latest: 148 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '54'
@@ -351,7 +351,7 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [type, to]
+      supports: [type]
     - source: livy-per
       locator: '45'
       url: https://www.thelatinlibrary.com/livy/liv.per45.shtml
@@ -364,6 +364,13 @@
       quote: >-
         Recaptured Macedonia from the pretender Andriscus
       supports: [from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [type, of, to]
   confidence: probable
   review: draft
   note: >-
@@ -830,7 +837,7 @@
   type: province-of
   of: rome
   from: before 59 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.17'
@@ -851,6 +858,12 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
+      supports: [type, of]
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
       supports: [type, of, to]
   confidence: probable
   review: draft
@@ -1509,7 +1522,7 @@
   type: client-of
   of: rome
   from: 31 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cicero-verr
       locator: '2.1.63'
@@ -1540,7 +1553,19 @@
       quote: >-
         In Thrace somewhat earlier Marcus Lollius, while aiding Rhoemetalces,
         the uncle and guardian of the sons of Cotys, had subjugated the Bessi
-      supports: [type, of, to]
+      supports: [type, of]
+    - source: tacitus-ann
+      locator: '2.61'
+      quote: >-
+        That whole country had been held by Rhoemetalces I , his brother, after
+        whose death Augustus had conferred half of it on Rhescuporis II, and the
+        other half on Rhoemetalces ’ son, Cotys VIII.
+      supports: [type, of]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Thrace was held by Rhoemetalces II and the sons of Cotys VIII
+      supports: [to]
     - { source: sullivan-1990 }
   confidence: uncertain
   review: needs-check
@@ -1549,6 +1574,33 @@
     61.1); Sadala, whom Verres was sent to c. 80 (Cic. Verr. 2.1.63), is a king
     in touch with Rome, nothing more. It read c. 80 until the check. See the
     claim.
+
+- polity: pontic-cities
+  type: client-of
+  of: rome
+  from: { earliest: 31 BCE, latest: 27 BCE }
+  to: after 14 CE
+  sources:
+    - source: nawotka-1990
+      locator: 'summary and p. 1'
+      url: https://pressto.amu.edu.pl/index.php/bp/article/download/52692/44530/140030
+      quote: >-
+        Miasta te dwukrotnie, w latach 71 i 31 - 27 p.n.e., przyjmowały
+        zwierzchnictwo rzymskie. Podporządkowane były początkowo prefektowi orae
+        maritimae i namiestni
+      supports: [type, of, from]
+    - source: ovid-tristia
+      locator: '2.199–200'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia2.shtml
+      quote: >-
+        Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
+        tui.
+      supports: [type, of, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Rome's rule over the western Pontic cities (Nawotka); what tie each city
+    had by treaty is not told apart here.
 
 - polity: galatia
   type: allied-to
@@ -3033,19 +3085,26 @@
   type: province-of
   of: rome
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
       quote: >-
         Africa, Numidia, Asia, Greece with Epirus, the Dalmatian and Macedonian
         districts … were held to belong to the people and the senate
-      supports: [type, of, to]
+      supports: [type, of]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship
       supports: [from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [type, of, to]
   confidence: probable
   review: draft
   note: >-
