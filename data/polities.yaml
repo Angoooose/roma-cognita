@@ -837,7 +837,7 @@
         Once Africa Nova is created beside it, until the two are one province,
         by 27 at the latest (see africa-nova).
   from: 146 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: velleius
       locator: '1.12.5'
@@ -868,6 +868,16 @@
     - { source: broughton-mrr }
     - { source: cassius-dio, locator: '48.21–23' }
     - { source: cassius-dio, locator: '49.14.6' }
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        the whole of Africa in possession of the Romans, excepting that part which was under the authority, first of Juba, but now of his son Ptolemy
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '1.53'
+      quote: >-
+        by Lucius Asprenas, the proconsul of Africa
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -1961,6 +1971,49 @@
     Numidia in 41 (Bridoux ¶103, an inference: "se serait emparé") and Bogud's
     kingdom in 38 (Dio 48.45.1–3), and at his death in 33 his kingdom went to
     Rome (Dio 49.43.7; see mauretania-roman).
+
+- id: mauretania-juba
+  kind: kingdom
+  names:
+    - { text: Mauretania, lang: la, preferred: true }
+  from: 25 BCE
+  to: after 14 CE
+  ruler: Juba II, 25 BCE to 23/24 CE, with Cleopatra Selene as queen
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [kind, from, ruler]
+    - source: strabo
+      locator: '17.3.7'
+      quote: >-
+        after their death, Juba succeeded to the kingdom, having received it from Augustus Caesar, in addition to his paternal dominions. … Juba died lately, and was succeeded by his son Ptolemy
+      supports: [kind, ruler, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [kind, to]
+    - source: cassius-dio
+      locator: '51.15.6'
+      quote: >-
+        Cleopatra was married to Juba, the son of Juba
+      supports: [ruler]
+  confidence: certain
+  review: draft
+  note: >-
+    A new house on the old Mauretanian throne: Juba II, son of the Numidian
+    king, brought up in Italy, was given Bocchus' and Bogud's lands and part of
+    Gaetulia in 25 BCE (Dio 53.26.2). Still king in 23 CE (Tac. Ann. 4.5), he
+    had died shortly before Strabo wrote 17.3.7. Coins show Cleopatra Selene as
+    queen until about 5 CE (Coltelloni-Trannoy, ¶22, ¶25). Augustus' colonies
+    on his coast stood outside his authority (Pliny 5.2).
 
 - id: aegyptus
   kind: kingdom
@@ -4680,8 +4733,10 @@
   names:
     - { text: Aethiopia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
-  ruler: the kings and queens of Meroë
+  to: after 14 CE
+  ruler: >-
+    the kings and queens of Meroë: Teriteqas and the kandake Amanirenas c. 25 BCE,
+    then the kandake Amanishakheto into the early first century CE
   sources:
     - source: sai-mission
       locator: 'Powerful Nubian kingdoms'
@@ -4702,6 +4757,18 @@
       supports: [ruler]
     - { source: torok-1997, locator: 'chs. 4–5' }
     - { source: pliny-nh, locator: '5.59, 6.177–197' }
+    - source: eller-2025
+      locator: 'p. 68 n. 40'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        it identi fi es Teriteqas as qore (king), Amanirenas as kandake
+      supports: [ruler]
+    - source: eller-2025
+      locator: 'p. 70 n. 60'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        Amanishakheto is believed to have ruled from around that time into the early fi rst century
+      supports: [ruler]
   confidence: certain
   review: draft
   note: >-
@@ -4710,14 +4777,16 @@
     stele has the king taken "in tutelam", under protection, the Greek calls
     him a public friend (proxenos). Neither makes Kush a client, and no Roman
     ever held its ground; Lower Nubia went to Gallus' buffer ruler (see
-    triakontaschoinos). No Meroitic ruler is securely named for 43–29.
+    triakontaschoinos). No Meroitic ruler is securely named for 43–29. It warred with Rome from 25
+    and made peace at Samos in 21/20; the reigns after that are dated only
+    roughly.
 
 - id: garamantes
   kind: people
   names:
     - { text: Garamantes, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pliny-nh
       locator: '5.36'
@@ -4749,8 +4818,41 @@
       supports: [to]
     - { source: pliny-nh, locator: '5.35, 5.37–38' }
     - { source: mattingly-2003 }
+    - source: tacitus-ann
+      locator: '4.23'
+      quote: >-
+        The king of the Garamantes acted as partner in Tacfarinas
+      supports: [kind, to]
   confidence: certain
   review: draft
+
+- id: gaetuli
+  kind: people
+  names:
+    - { text: Gaetuli, lang: la, preferred: true }
+  from: before 25 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '17.3.9'
+      quote: >-
+        some of which are inhabited and occupied by Gaetuli extending to the Syrtes
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.28.3–4'
+      quote: >-
+        The Gaetulians, also, were discontented with their king, Juba
+      supports: [from]
+    - source: strabo
+      locator: '17.3.9'
+      quote: >-
+        inhabited and occupied by Gaetuli
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    The peoples along the southern edge of the African kingdoms and province.
+    Named for events only: no source gives their bounds, so nothing is drawn.
 
 - id: dacia
   kind: kingdom
@@ -5637,7 +5739,7 @@
   names:
     - { text: Mauretania, lang: la, preferred: true }
   from: 33 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.43.6–7'
@@ -5679,7 +5781,7 @@
   names:
     - { text: Aegyptus, lang: la, preferred: true }
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '51.17.1'
@@ -5718,6 +5820,11 @@
         by Caesar, son of the divine Caesar
       supports: [kind]
     - { source: cah-x, locator: 'ch. 14b' }
+    - source: strabo
+      locator: '17.1.12'
+      quote: >-
+        At present Egypt is a (Roman) province, pays considerable tribute
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
@@ -5911,7 +6018,7 @@
   names:
     - { text: Creta et Cyrenae, lang: la, preferred: true }
   from: before 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -5932,13 +6039,19 @@
         Crete, with Cyrenaea
       supports: [kind, to]
     - { source: rpc-i, locator: '914–917' }
+    - source: tacitus-ann
+      locator: '3.38'
+      quote: >-
+        Caesius Cordus, the proconsul of Crete and Cyrene
+      supports: [kind, to]
   confidence: probable
   review: needs-check
   note: >-
     Crete and Cyrene as one province of the people, first attested in the
     settlement of 27 (Dio 53.12.4, "Crete and the Cyrenaic portion of Libya"),
-    though Dio says his list follows later arrangements (53.12.8) and Strabo's
-    joint listing (17.3.25) is Tiberian. An Antonian officer struck coin at
+    though Dio says his list follows later arrangements (53.12.8). Strabo (17.3.25),
+    writing under Tiberius, and a proconsul of 21 CE (Tac. Ann. 3.38) show it
+    still one province then. An Antonian officer struck coin at
     Cnossus and Cyrene alike (RPC I 914–917), so a joint command is likely
     earlier. The ground passes to it at 27. RPC's online entries name the
     province and the magistrate but give no year, and no other open text
@@ -5951,7 +6064,7 @@
     - { text: Triacontaschoenus, lang: la, preferred: true }
     - { text: Triakontaschoinos, lang: grc-Latn }
   from: 29 BCE
-  to: after 27 BCE
+  to: 26 BCE
   ruler: a ruler set up by Cornelius Gallus, name unknown
   sources:
     - source: philae-stele
@@ -6022,8 +6135,9 @@
     Cataract and set a ruler (tyrannus) over the Triacontaschoenus, the Nile
     valley from Syene to the Second Cataract, as a buffer between Egypt and
     Meroë (the Philae stele; Hoffmann, Minas-Nerpel and Pfeiffer's "vassal
-    buffer zone"). By 25/24 Strabo calls Pselchis there "an Aethiopian city"
-    (17.1.54), so the arrangement did not last. It rests on one inscription.
+    buffer zone"). When the Meroites came back in 25 (Eller)
+    the arrangement ended; Strabo calls Pselchis there "an Aethiopian city"
+    (17.1.54). It rests on one inscription.
 
 - id: pontus-polemon
   kind: kingdom

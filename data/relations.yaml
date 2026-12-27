@@ -375,7 +375,7 @@
   type: province-of
   of: rome
   from: 146 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 146 B.C., p. 467'
@@ -404,6 +404,16 @@
         Africa, Numidia, Asia, Greece with Epirus … were held to belong to the
         people and the senate
       supports: [type, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        the whole of Africa in possession of the Romans, excepting that part which was under the authority, first of Juba, but now of his son Ptolemy
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '1.53'
+      quote: >-
+        by Lucius Asprenas, the proconsul of Africa
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -3116,7 +3126,7 @@
   type: province-of
   of: rome
   from: 33 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.43.6–7'
@@ -3141,11 +3151,44 @@
   review: needs-check
   note: See the polity; formal provincial status is doubted.
 
+- polity: mauretania-juba
+  type: client-of
+  of: rome
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [type, of, from]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [type, of, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        Juba II devint roi d’un État nominalement indépendant, mais où l’installation massive de Romains, doublée de la proximité des provinces de l’Afrique et de la Bétique, limitait bien sûr toute liberté d’action.
+      supports: [type]
+  confidence: probable
+  review: draft
+  note: >-
+    Friend and ally in form, but a king Augustus set up, on land Rome gave
+    and could take back, with Roman colonies outside his authority.
+
 - polity: aegyptus-province
   type: province-of
   of: rome
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '51.17.1'
@@ -3177,6 +3220,11 @@
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
       supports: [type, to]
+    - source: strabo
+      locator: '17.1.12'
+      quote: >-
+        At present Egypt is a (Roman) province, pays considerable tribute
+      supports: [type, of, to]
   confidence: certain
   review: draft
   note: Held by Octavian through a prefect of equestrian rank (Dio 51.17.1, 53.13.2).
@@ -3265,7 +3313,7 @@
   type: province-of
   of: rome
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -3285,6 +3333,11 @@
         at present it is that established by Augustus Caesar … the eighth Crete,
         with Cyrenaea
       supports: [type, to]
+    - source: tacitus-ann
+      locator: '3.38'
+      quote: >-
+        Caesius Cordus, the proconsul of Crete and Cyrene
+      supports: [type, to]
   confidence: probable
   review: draft
 
@@ -3292,7 +3345,7 @@
   type: client-of
   of: rome
   from: 29 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: philae-stele
       locator: 'Latin version'

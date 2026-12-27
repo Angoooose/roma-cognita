@@ -42,17 +42,27 @@
   names:
     - { text: Alexandria, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status:
     - { value: royal seat, from: before 133 BCE, to: 31 BCE }
     - value: provincial seat
       from: 30 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: The prefect of Egypt's seat once the kingdom fell (Dio 51.17.1).
   labelSide: s
   sources:
     - { source: pleiades, locator: places/727070 }
+    - source: strabo
+      locator: '17.1.13'
+      quote: >-
+        by means of which everything is easily transported and collected together into this city, which is the greatest mart in the habitable world
+      supports: [to]
+    - source: strabo
+      locator: '17.1.12'
+      quote: >-
+        At present Egypt is a (Roman) province, pays considerable tribute
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -292,10 +302,15 @@
   names:
     - { text: Ruspina, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   sources:
     - { source: pleiades, locator: places/324803 }
+    - source: pliny-nh
+      locator: '5.25'
+      quote: >-
+        Here are the free towns of Leptis, Adrumetum, Ruspina, and Thapsus
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -397,7 +412,7 @@
   names:
     - { text: Carthago, preferred: true }
   from: 44 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status: colonia
   labelSide: s
@@ -435,6 +450,16 @@
       quote: >-
         reprPoint: [10.323056, 36.853056]
       supports: [location]
+    - source: cassius-dio
+      locator: '52.43.1'
+      quote: >-
+        Caesar also settled Carthage anew
+      supports: [status]
+    - source: strabo
+      locator: '17.3.15'
+      quote: >-
+        At present it is the most populous city in Africa.
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -556,12 +581,18 @@
   names:
     - { text: Utica, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
-  status: provincial seat
+  status:
+    - { value: provincial seat, from: before 133 BCE, to: after 27 BCE }
   labelSide: n
   sources:
     - { source: pleiades, locator: places/315248 }
+    - source: strabo
+      locator: '17.3.13'
+      quote: >-
+        Ityca is next to Carthage in extent and importance.
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -699,12 +730,12 @@
   names:
     - { text: Gortyn, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: provincial seat
       from: 27 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         The capital of Creta et Cyrenae (Pleiades), the joint province first
         attested in the settlement of 27 (Dio 53.12.4). No open text says where
@@ -749,6 +780,16 @@
         wall, he proceeded with it only about eighty stadia
       supports: [from, to]
     - { source: velleius, locator: '2.38.6' }
+    - source: strabo
+      locator: '10.4.7'
+      quote: >-
+        the greatest and most famous are three: Cnossus, Gortyna and Cydonia
+      supports: [to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        the eighth Crete, with Cyrenaea
+      supports: [to]
   confidence: probable
   review: draft
 
@@ -759,7 +800,7 @@
   names:
     - { text: Cyrene, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: s
   sources:
@@ -784,6 +825,11 @@
         Cyrene
       supports: []
     - { source: plutarch, locator: 'Lucullus 2.3–2.4' }
+    - source: strabo
+      locator: '17.3.21'
+      quote: >-
+        In the neighbourhood of Cyrene are Apollonia, Barca, Taucheira, Berenice
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -2169,11 +2215,16 @@
   names:
     - { text: Memphis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: s
   sources:
     - { source: pleiades, locator: places/736963 }
+    - source: strabo
+      locator: '17.1.31'
+      quote: >-
+        Memphis itself also, the residence of the kings of Egypt, is near
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2199,7 +2250,7 @@
   names:
     - { text: Leptis Magna, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: s
   sources:
@@ -2232,6 +2283,11 @@
         Close by is Neapolis , which is also called Leptis .
       supports: [to]
     - { source: sallust-jug, locator: '77.2–3' }
+    - source: pliny-nh
+      locator: '5.27'
+      quote: >-
+        On it are found the city of Oea … and the second, surnamed the Greater, Leptis.
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -3092,11 +3148,16 @@
   names:
     - { text: Hadrumetum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/324716 }
+    - source: pliny-nh
+      locator: '5.25'
+      quote: >-
+        Here are the free towns of Leptis, Adrumetum, Ruspina, and Thapsus
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3107,11 +3168,16 @@
   names:
     - { text: Thapsus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/324827 }
+    - source: pliny-nh
+      locator: '5.25'
+      quote: >-
+        Here are the free towns of Leptis, Adrumetum, Ruspina, and Thapsus
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3123,13 +3189,46 @@
     - { text: Zama, preferred: true }
     - { text: Zama Regia }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/315267 }
+    - source: pliny-nh
+      locator: '5.30'
+      quote: >-
+        a second Vaga, Visa, and Zama
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: ammaedara
+  pleiades: '324665'
+  kind: fort
+  location: [8.4558, 35.5653]
+  names:
+    - { text: Ammaedara, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/324665'
+      url: https://pleiades.stoa.org/places/324665/json
+      quote: >-
+        reprPoint: [8.455780822856436, 35.56530426004397]
+      supports: [location]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶30'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        l’ouverture de la route Ammaedara (Haïdra) -Capsa (Gafsa) -Tacape (Gabès) qui avait eu lieu en 14
+      supports: [from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    Where the road the legion III Augusta built in 14 CE to Tacape began, its
+    winter camp by the usual reading.
 
 - id: cirta
   pleiades: '305064'
@@ -3138,7 +3237,7 @@
   names:
     - { text: Cirta, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: royal seat
@@ -3196,6 +3295,11 @@
       supports: [to]
     - { source: appian, locator: 'BC 4.54' }
     - { source: sallust-jug, locator: '21–26, 102.1' }
+    - source: pliny-nh
+      locator: '5.22'
+      quote: >-
+        the colony of Cirta, surnamed
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -3209,11 +3313,16 @@
   names:
     - { text: Hippo Regius, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/305090 }
+    - source: strabo
+      locator: '17.3.13'
+      quote: >-
+        the two cities Hippo, one of which is situated near Ityca, the other further off near Tretum
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3224,11 +3333,16 @@
   names:
     - { text: Sabratha, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/344282 }
+    - source: pliny-nh
+      locator: '5.25'
+      quote: >-
+        Sabrata which touches on the Lesser Syrtis
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3239,11 +3353,47 @@
   names:
     - { text: Oea, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/344456 }
+    - source: pliny-nh
+      locator: '5.27'
+      quote: >-
+        On it are found the city of Oea … and the second, surnamed the Greater, Leptis.
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: garama
+  pleiades: '354115'
+  kind: settlement
+  location: [13.0633, 26.5447]
+  names:
+    - { text: Garama, preferred: true }
+  from: before 19 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - { value: royal seat, from: before 19 BCE, to: after 14 CE }
+  sources:
+    - source: pleiades
+      locator: 'places/354115'
+      url: https://pleiades.stoa.org/places/354115/json
+      quote: >-
+        reprPoint: [13.063260707364593, 26.544708029156432]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.36'
+      quote: >-
+        Garama too, that most famous capital of the Garamantes; all which places have been subdued by the Roman arms
+      supports: [from, to, status]
+    - source: tacitus-ann
+      locator: '4.23'
+      quote: >-
+        The king of the Garamantes acted as partner
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3254,11 +3404,16 @@
   names:
     - { text: Ptolemais, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/373879 }
+    - source: pliny-nh
+      locator: '5.32'
+      quote: >-
+        we come to Ptolemais, the ancient name of which was Barce
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3269,11 +3424,16 @@
   names:
     - { text: Berenice, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/373757 }
+    - source: strabo
+      locator: '17.3.21'
+      quote: >-
+        In the neighbourhood of Cyrene are Apollonia, Barca, Taucheira, Berenice
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3284,11 +3444,168 @@
   names:
     - { text: Tingi, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/275736 }
+    - source: pliny-nh
+      locator: '5.2'
+      quote: >-
+        we only find that of Tingi
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: zilil
+  pleiades: '275744'
+  kind: settlement
+  location: [-5.9156, 35.5223]
+  names:
+    - { text: Zilil, preferred: true }
+    - { text: Zilis }
+    - { text: Iulia Constantia Zilis }
+  from: { earliest: 30 BCE, latest: 25 BCE }
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 30 BCE, latest: 25 BCE }
+      to: after 14 CE
+      note: 'A colony of Augustus outside the kings of Mauretania, under Baetica (Pliny 5.2).'
+  sources:
+    - source: pleiades
+      locator: 'places/275744'
+      url: https://pleiades.stoa.org/places/275744/json
+      quote: >-
+        reprPoint: [-5.91557325, 35.52228785]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.2'
+      quote: >-
+        we come to Julia Constantia Zilis, a colony of Augustus. This place is exempt from all subjection to the kings of Mauritania
+      supports: [status, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        la fondation de colonies de vétérans à date précoce au Maroc (mais pas avant les démobilisations de 30)
+      supports: [from, status]
+  confidence: probable
+  review: draft
+
+- id: banasa
+  pleiades: '275599'
+  kind: settlement
+  location: [-6.1153, 34.6019]
+  names:
+    - { text: Banasa, preferred: true }
+    - { text: Valentia }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 30 BCE, latest: 25 BCE }
+      to: after 14 CE
+      note: A colony of Augustus (Pliny 5.5).
+  sources:
+    - source: pleiades
+      locator: 'places/275599'
+      url: https://pleiades.stoa.org/places/275599/json
+      quote: >-
+        reprPoint: [-6.115293843505939, 34.601894731191074]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.5'
+      quote: >-
+        a third, called Banasa, with the surname of Valentia
+      supports: [from, to, status]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        la fondation de colonies de vétérans à date précoce au Maroc (mais pas avant les démobilisations de 30)
+      supports: [from, status]
+  confidence: probable
+  review: draft
+
+- id: volubilis
+  pleiades: '275740'
+  kind: settlement
+  location: [-5.5549, 34.0729]
+  names:
+    - { text: Volubilis, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/275740'
+      url: https://pleiades.stoa.org/places/275740/json
+      quote: >-
+        reprPoint: [-5.554868564966925, 34.07287467394213]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.5'
+      quote: >-
+        At a distance of thirty-five miles from this last is the town of Volubilis
+      supports: [to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶28'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        la dernière cité maure avant le domaine des nomades
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: lixus
+  pleiades: '275666'
+  kind: settlement
+  location: [-6.11, 35.2002]
+  names:
+    - { text: Lixus, preferred: true }
+    - { text: Lixos }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/275666'
+      url: https://pleiades.stoa.org/places/275666/json
+      quote: >-
+        reprPoint: [-6.109951512805376, 35.2002398463664]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.2'
+      quote: >-
+        Thirty-two miles distant from Julia Constantia is Lixos
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: sala
+  pleiades: '275696'
+  kind: settlement
+  location: [-6.8215, 34.0068]
+  names:
+    - { text: Sala, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/275696'
+      url: https://pleiades.stoa.org/places/275696/json
+      quote: >-
+        reprPoint: [-6.821498, 34.006821]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.5'
+      quote: >-
+        At the same distance from it is the city of Sala
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3297,10 +3614,11 @@
   kind: settlement
   location: [2.1918, 36.6071]
   names:
-    - { text: Iol, preferred: true }
+    - { text: Iol, preferred: true, from: before 133 BCE, to: 26 BCE }
+    - { text: Caesarea, preferred: true, from: 25 BCE, to: after 14 CE }
     - { text: Iol Caesarea }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: royal seat
@@ -3313,6 +3631,13 @@
         capital, "sans doute" (ch. 2 ¶28). Before 49 Iol lay in Micipsa's kingdom (his inscription
         from Cherchell, Bridoux ¶123) and, as drawn here, in Numidia until
         Gauda's death c. 88; where Sosus reigned from is not known.
+    - value: royal seat
+      from: 25 BCE
+      to: after 14 CE
+      note: >-
+        Juba II's capital, which he rebuilt and renamed Caesarea for Augustus
+        (Strabo 17.3.12; Coltelloni-Trannoy ¶33). The year of the new name is
+        not given; it is drawn from his accession.
   labelSide: n
   sources:
     - source: pleiades
@@ -3377,8 +3702,326 @@
         le règne de Micipsa est mentionné dans deux autres inscriptions,
         découvertes à Cherchell et Thigibba
       supports: []
+    - source: coltelloni-2003
+      locator: 'Juba, ¶33'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        Pour capitale, le roi choisit Iol (Cherchel), l’ancienne capitale de Micipsa, au cœur de la Maurétanie, la rebaptisant du nom de Caesarea
+      supports: [status]
+    - source: strabo
+      locator: '17.3.12'
+      quote: >-
+        Juba, the father of Ptolemy, rebuilt and changed its name to Caesarea.
+      supports: [status]
   confidence: certain
   review: draft
+
+- id: cartenna
+  pleiades: '295240'
+  kind: settlement
+  location: [1.311, 36.51]
+  names:
+    - { text: Cartenna, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: A colony founded by Augustus (Pliny 5.20–21).
+  sources:
+    - source: pleiades
+      locator: 'places/295240'
+      url: https://pleiades.stoa.org/places/295240/json
+      quote: >-
+        reprPoint: [1.310964, 36.510044]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.20'
+      quote: >-
+        We then come to Cartenna, a colony founded under Augustus by the second legion
+      supports: [status, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        contrairement aux colonies orientales, nommées Iulia Augusta
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A veteran colony of Augustus on Juba's coast, outside the king's authority.
+    The year is not known.
+
+- id: gunugu
+  pleiades: '295268'
+  kind: settlement
+  location: [1.8653, 36.563]
+  names:
+    - { text: Gunugu, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: A colony founded by Augustus (Pliny 5.20–21).
+  sources:
+    - source: pleiades
+      locator: 'places/295268'
+      url: https://pleiades.stoa.org/places/295268/json
+      quote: >-
+        reprPoint: [1.865316461003813, 36.562977733055725]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.20'
+      quote: >-
+        and Gunugum, another colony founded by the same emperor
+      supports: [status, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        contrairement aux colonies orientales, nommées Iulia Augusta
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A veteran colony of Augustus on Juba's coast, outside the king's authority.
+    The year is not known.
+
+- id: rusguniae
+  pleiades: '295331'
+  kind: settlement
+  location: [3.2379, 36.7991]
+  names:
+    - { text: Rusguniae, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: A colony founded by Augustus (Pliny 5.20–21).
+  sources:
+    - source: pleiades
+      locator: 'places/295331'
+      url: https://pleiades.stoa.org/places/295331/json
+      quote: >-
+        reprPoint: [3.2378935, 36.799094499999995]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.20'
+      quote: >-
+        Rusconiae [Rusguniae], a colony founded by Augustus
+      supports: [status, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        contrairement aux colonies orientales, nommées Iulia Augusta
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A veteran colony of Augustus on Juba's coast, outside the king's authority.
+    The year is not known.
+
+- id: rusazu
+  pleiades: '305138'
+  kind: settlement
+  location: [4.4204, 36.8931]
+  names:
+    - { text: Rusazu, preferred: true }
+    - { text: Ruzacus }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: A colony founded by Augustus (Pliny 5.20–21).
+  sources:
+    - source: pleiades
+      locator: 'places/305138'
+      url: https://pleiades.stoa.org/places/305138/json
+      quote: >-
+        reprPoint: [4.4203917, 36.8930725]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.20'
+      quote: >-
+        a colony founded by Augustus; Saldae, another colony founded by the same emperor
+      supports: [status, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        contrairement aux colonies orientales, nommées Iulia Augusta
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A veteran colony of Augustus on Juba's coast, outside the king's authority.
+    The year is not known.
+
+- id: saldae
+  pleiades: '305142'
+  kind: settlement
+  location: [5.058, 36.7409]
+  names:
+    - { text: Saldae, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: A colony founded by Augustus (Pliny 5.20–21).
+  sources:
+    - source: pleiades
+      locator: 'places/305142'
+      url: https://pleiades.stoa.org/places/305142/json
+      quote: >-
+        reprPoint: [5.057964999999999, 36.740851]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.20'
+      quote: >-
+        Saldae, another colony founded by the same emperor
+      supports: [status, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        contrairement aux colonies orientales, nommées Iulia Augusta
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A veteran colony of Augustus on Juba's coast, outside the king's authority.
+    The year is not known.
+
+- id: igilgili
+  pleiades: '305095'
+  kind: settlement
+  location: [5.7662, 36.8213]
+  names:
+    - { text: Igilgili, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: A colony founded by Augustus (Pliny 5.20–21).
+  sources:
+    - source: pleiades
+      locator: 'places/305095'
+      url: https://pleiades.stoa.org/places/305095/json
+      quote: >-
+        reprPoint: [5.766168, 36.8212995]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.20'
+      quote: >-
+        Saldae, another colony founded by the same emperor; Igilgili, another
+      supports: [status, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        contrairement aux colonies orientales, nommées Iulia Augusta
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A veteran colony of Augustus on Juba's coast, outside the king's authority.
+    The year is not known.
+
+- id: tubusuctu
+  pleiades: '305171'
+  kind: settlement
+  location: [4.8385, 36.6558]
+  names:
+    - { text: Tubusuctu, preferred: true }
+    - { text: Tupusuctu }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: A colony of Augustus inland of Saldae (Coltelloni-Trannoy ¶26).
+  sources:
+    - source: pleiades
+      locator: 'places/305171'
+      url: https://pleiades.stoa.org/places/305171/json
+      quote: >-
+        reprPoint: [4.838546736291058, 36.655811269838026]
+      supports: [location]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        contrairement aux colonies orientales, nommées Iulia Augusta
+      supports: [status]
+    - source: pliny-nh
+      locator: '5.21'
+      quote: >-
+        In the interior are the colony of Augusti Aquae, also called Succabar, Tubusuptus
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A veteran colony of Augustus on Juba's ground, outside the king's authority.
+    The year is not known.
+
+- id: zucchabar
+  pleiades: '295374'
+  kind: settlement
+  location: [2.2262, 36.3048]
+  names:
+    - { text: Zucchabar, preferred: true }
+    - { text: Succhabar }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+      note: A colony founded by Augustus (Pliny 5.20–21).
+  sources:
+    - source: pleiades
+      locator: 'places/295374'
+      url: https://pleiades.stoa.org/places/295374/json
+      quote: >-
+        reprPoint: [2.22619, 36.304782]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.21'
+      quote: >-
+        the colony of Augusti Aquae, also called Succabar
+      supports: [status, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        contrairement aux colonies orientales, nommées Iulia Augusta
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A veteran colony of Augustus on Juba's coast, outside the king's authority.
+    The year is not known.
 
 - id: amphipolis
   pleiades: '501347'
@@ -3554,11 +4197,33 @@
     - { text: Cnossus, preferred: true }
     - { text: Knosos }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
+  status:
+    - value: colonia
+      from: { earliest: 36 BCE, latest: 27 BCE }
+      to: after 14 CE
+      note: >-
+        Land at Cnossus went to Capua in 36 (Dio 49.14.5), and Strabo knows a
+        Roman colony there. No passage read gives the colony's year.
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/589872 }
+    - source: strabo
+      locator: '10.4.7'
+      quote: >-
+        the greatest and most famous are three: Cnossus, Gortyna and Cydonia
+      supports: [to]
+    - source: strabo
+      locator: '10.4.9'
+      quote: >-
+        And at the present time Cnossus has even a colony of Romans.
+      supports: [status, to]
+    - source: cassius-dio
+      locator: '49.14.5'
+      quote: >-
+        He gave the Capuans the water-supply called the Aqua Iulia … and the Gnosian territory
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -3570,11 +4235,26 @@
     - { text: Cydonia, preferred: true }
     - { text: Kydonia }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
+  status:
+    - value: civitas libera
+      from: 30 BCE
+      to: after 27 BCE
+      note: Freed by Octavian after Actium (Dio 51.2.3).
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/589886 }
+    - source: strabo
+      locator: '10.4.7'
+      quote: >-
+        the greatest and most famous are three: Cnossus, Gortyna and Cydonia
+      supports: [to]
+    - source: cassius-dio
+      locator: '51.2.3'
+      quote: >-
+        He gave the people of Cydonia and Lampe their liberty
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -4110,13 +4790,218 @@
   names:
     - { text: Pelusium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/727192 }
+    - source: strabo
+      locator: '17.1.21'
+      quote: >-
+        at its extremity is situated Pelusium
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: babylon-in-egypt
+  pleiades: '727082'
+  kind: fort
+  location: [31.2301, 30.0058]
+  names:
+    - { text: Babylon, preferred: true }
+  from: before 24 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/727082'
+      url: https://pleiades.stoa.org/places/727082/json
+      quote: >-
+        reprPoint: [31.230107500000003, 30.005783]
+      supports: [location]
+    - source: strabo
+      locator: '17.1.30'
+      quote: >-
+        we meet with Babylon, a strong fortress … At present it is an encampment for one of the three legions which garrison Egypt
+      supports: [from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    One of the legions' camps in Egypt when Strabo knew it.
+
+- id: coptos
+  pleiades: '786010'
+  kind: settlement
+  location: [32.8159, 25.9964]
+  names:
+    - { text: Coptos, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - { value: emporium, from: before 24 BCE, to: after 14 CE }
+  sources:
+    - source: pleiades
+      locator: 'places/786010'
+      url: https://pleiades.stoa.org/places/786010/json
+      quote: >-
+        reprPoint: [32.815910366666664, 25.996398966666664]
+      supports: [location]
+    - source: strabo
+      locator: '17.1.45'
+      quote: >-
+        is carried to Coptos, which is the mart for such commodities
+      supports: [from, to, status]
+  confidence: certain
+  review: draft
+
+- id: myos-hormos
+  pleiades: '786069'
+  kind: settlement
+  location: [34.244, 26.1566]
+  names:
+    - { text: Myos Hormos, preferred: true }
+  from: before 24 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/786069'
+      url: https://pleiades.stoa.org/places/786069/json
+      quote: >-
+        reprPoint: [34.24401, 26.156611]
+      supports: [location]
+    - source: strabo
+      locator: '2.5.12'
+      quote: >-
+        about one hundred and twenty ships sail from Myos-hormos to India
+      supports: [from]
+    - source: strabo
+      locator: '17.1.45'
+      quote: >-
+        at present Coptos and Myos Hormus are in repute, and they are frequented
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Pleiades marks the site with a question.
+
+- id: berenice-troglodytica
+  pleiades: '785986'
+  kind: settlement
+  location: [35.4748, 23.9106]
+  names:
+    - { text: Berenice Troglodytica, preferred: true }
+  from: before 24 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/785986'
+      url: https://pleiades.stoa.org/places/785986/json
+      quote: >-
+        reprPoint: [35.474818850000005, 23.91062525]
+      supports: [location]
+    - source: strabo
+      locator: '17.1.45'
+      quote: >-
+        the isthmus, extending to the Red Sea near Berenice, which has no harbour, but good landing-places
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: syene
+  pleiades: '786123'
+  kind: settlement
+  location: [32.9015, 24.0886]
+  names:
+    - { text: Syene, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/786123'
+      url: https://pleiades.stoa.org/places/786123/json
+      quote: >-
+        reprPoint: [32.901491, 24.0885745]
+      supports: [location]
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        near Syene; surprised and took Syene, Elephantine, and Philae
+      supports: [from]
+    - source: strabo
+      locator: '17.1.12'
+      quote: >-
+        three on the borders of Ethiopia in Syene, as a guard to that tract
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: philae
+  pleiades: '786089'
+  kind: settlement
+  location: [32.8841, 24.0253]
+  names:
+    - { text: Philae, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/786089'
+      url: https://pleiades.stoa.org/places/786089/json
+      quote: >-
+        reprPoint: [32.88414092882277, 24.0252586030107]
+      supports: [location]
+    - source: strabo
+      locator: '17.1.49'
+      quote: >-
+        A little above the cataract is Philae, a common settlement, like Elephantine, of Ethiopians and Egyptians
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: primis
+  pleiades: '795845'
+  kind: settlement
+  location: [31.9928, 22.6496]
+  names:
+    - { text: Primis, preferred: true }
+    - { text: Premnis }
+    - { text: Qasr Ibrim }
+  from: before 25 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/795845'
+      url: https://pleiades.stoa.org/places/795845/json
+      quote: >-
+        reprPoint: [31.992770097829343, 22.64964847993656]
+      supports: [location]
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        From Pselchis Petronius went to Premnis, a strong city
+      supports: [from]
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        and having placed a garrison there, with two years' provisions for four hundred men
+      supports: [to]
+    - source: pliny-nh
+      locator: '6.181'
+      quote: >-
+        Pselcis, Primis, Abuncis
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Petronius left 400 men here in 25/24; they held it against Candace and left
+    after the peace of 21/20. It went on as a Meroitic town and place of
+    pilgrimage (Eller).
 
 - id: paphos
   pleiades: '707586'
