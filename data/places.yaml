@@ -4728,7 +4728,7 @@
       locator: 'places/383579'
       url: https://pleiades.stoa.org/places/383579/json
       quote: >-
-        reprPoint: [7.316171, 45.737444]
+        reprPoint: [7.3161705, 45.737443999999996]
       supports: [location]
     - source: cassius-dio
       locator: '53.25.5'
@@ -4812,7 +4812,7 @@
       locator: 'places/157834'
       url: https://pleiades.stoa.org/places/157834/json
       quote: >-
-        reprPoint: [7.27583, 43.719472]
+        reprPoint: [7.2758295, 43.719472499999995]
       supports: [location]
     - source: pliny-nh
       locator: '3.47'
@@ -4918,7 +4918,7 @@
       locator: 'places/197365'
       url: https://pleiades.stoa.org/places/197365/json
       quote: >-
-        reprPoint: [14.429609, 46.724573]
+        reprPoint: [14.4296085, 46.724573]
       supports: [location]
     - source: kneissl-1979
       locator: 'p. 272'
@@ -4946,7 +4946,7 @@
       locator: 'places/108867'
       url: https://pleiades.stoa.org/places/108867/json
       quote: >-
-        reprPoint: [6.469807, 51.644379]
+        reprPoint: [6.46980705, 51.644379]
       supports: [location]
     - source: pleiades
       locator: 'places/108867'
@@ -5005,7 +5005,7 @@
       locator: 'places/108751'
       url: https://pleiades.stoa.org/places/108751/json
       quote: >-
-        reprPoint: [6.959907, 50.940662]
+        reprPoint: [6.959906500000001, 50.940662]
       supports: [location]
     - source: tacitus-ann
       locator: '1.57'
@@ -5070,7 +5070,7 @@
       locator: 'places/109029'
       url: https://pleiades.stoa.org/places/109029/json
       quote: >-
-        reprPoint: [7.169241, 51.740083]
+        reprPoint: [7.169241349973799, 51.74008305466715]
       supports: [location]
     - source: cassius-dio
       locator: '54.33.4'
