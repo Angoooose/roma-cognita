@@ -409,10 +409,10 @@ questions by region. `npm run data:validate` prints every record still to check.
   given to the Mede in 33 is not drawn.
 - _Armenia under Augustus_: the years of the reigns between Tigranes III and
   Vonones are not recorded. The Parthian spell is drawn 1 BCE – 1 CE, though the
-  revolt may begin as early as 6 BCE; 10–14 is drawn independent, against
+  revolt may begin as early as 6 BCE; 12–14 is drawn independent, against
   Strabo's "subject to Caesar and the Romans".
 - _Atropatene from 20 BCE_: neither Rome's gift of Ariobarzanes (RG 33) nor
-  Artabanus' Median kingdom is dated; the change is put at 10 CE.
+  Artabanus' Median kingdom is dated; the change is put at c. 12 CE.
 - _Iberia and Albania_ are drawn Rome's allies from 65; after 36 the tie rests on
   RG 31 and Tacitus (Ann. 4.5).
 - _Osroene_: its start rests on the Chronicle of Edessa's first entry
