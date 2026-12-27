@@ -44,7 +44,7 @@ import {
 import { excavatedHouses, OUTSIDE, profileAt, TRANSTIBERIM, type Profile } from './areas.ts'
 import { cragRings, noise, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
 import { unread } from '../load.ts'
-import { digBasin, raiseGround, endedAt, outside } from './dug.ts'
+import { basinBank, digBasin, raiseGround, endedAt, outside } from './dug.ts'
 import { layFurniture } from './furniture.ts'
 import { COMPITUM_APART_M, layShrines, renewed, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
@@ -1325,6 +1325,13 @@ const QUARTERS: {
 ]
 /** The largest building across the river with a flat terrace for a roof, m²: a guess. */
 const TERRACE_M2 = 60
+/**
+ * The grove round a basin, beyond the rows on its quay: a tree in each square `step` across,
+ * as many as `share` of them at the quay and fewer to none `reach` metres out. The Naumachia
+ * "was soon surrounded by the nemus Caesarum" (Digital Augustan Rome); how far it reached, how
+ * thick it was and its trees are guesses.
+ */
+const BASIN_GROVE = { step: 8, reach: 75, share: 0.8, seed: 2023 }
 /** The roads out of the quarter across the river, whose houses are roofed as it is. */
 const ACROSS_RIVER = new Set(['via-aurelia', 'via-campana'])
 /** How far a quarter's outline wanders, metres, and how far in from it some buildings are missing. */
@@ -2998,6 +3005,19 @@ export function bakeModel(m: ModelInput) {
     40,
   )
   const insideMonument = (p: Pt) => early.some((mo) => inside(p, mo))
+  /**
+   * The ground a basin with banks of its own takes (`pool.bank`), and its height there once
+   * it is dug: no farm, track or tomb is laid on it, and a tree is planted again at its level.
+   */
+  const banked = monuments.filter((mo) => mo.design?.d.pool?.bank)
+  const dugTo = ([x, y]: Pt) => {
+    for (const mo of banked) {
+      const { d, centre, size, axis } = mo.design!
+      const out = outside([x, y], centre, size, axis)
+      const z = basinBank(d.pool!, d.level as number, out, at(x, y))
+      if (z !== undefined) return { z, out, walk: d.pool!.walk, from: yearsOf(mo.id)[0] }
+    }
+  }
   /** The last year a house at `p` stands: the year before a later monument took its site. */
   // A garden laid out within the window (Lucullus', Maecenas') takes the houses on
   // its ground when it comes, as a monument does.
@@ -3044,9 +3064,13 @@ export function bakeModel(m: ModelInput) {
     (yearsOf(mo.id)[0] <= WINDOW[0] || mo.design.d.open === true) &&
     (distToRing(mo.design.centre, [...pts, pts[0]]) < Math.max(...mo.design.size) / 2 + 1 ||
       inRing(mo.design.centre, pts))
-  const until = (pts: Pt[], own?: RecordedGround) =>
+  const until = (pts: Pt[], own?: RecordedGround, banks = true) =>
     Math.min(
       100000,
+      ...(banks ? pts : []).flatMap((q) => {
+        const dug = dugTo(q)
+        return dug ? [dug.from - 1] : []
+      }),
       ...spread.filter((s) => pts.some((q) => inRing(q, s.ring))).map((s) => s.from - 1),
       ...late
         .filter((mo) => pts.some((q) => inside(q, mo)) || streetShrineIn(mo, pts))
@@ -3069,6 +3093,8 @@ export function bakeModel(m: ModelInput) {
         [x, y - r],
       ],
       own,
+      // Planted again on a basin's banks, below.
+      false,
     )
   /**
    * The first year a house at `pts` stands (DESIGN.md §7.7, "The city growing"). The
@@ -4213,7 +4239,7 @@ export function bakeModel(m: ModelInput) {
             const corners = rect(c[0], c[1], w + 1, d + 1, angle)
             if (!reachOk(c) || !corners.every((q) => allowed(q, true)) || !allowed(c, true))
               continue
-            if (onAnyRoad([c, ...corners])) continue
+            if (onAnyRoad([c, ...corners]) || corners.some(dugTo)) continue
             // Across the river the houses line the roads, and the tombs begin where they end.
             if (quarters.some((q) => q.green && inRing(c, q.pts))) continue
             const rr = Math.hypot(w, d) / 2
@@ -4315,6 +4341,11 @@ export function bakeModel(m: ModelInput) {
     if (!spots.every((p) => onFarmland(p) && allowed(p, true) && !placed.near(p, 3)))
       return false
     if (!clearOfRoads(whole)) return false
+    const out = wayOut(c)
+    const onWay = [0, 0.25, 0.5, 0.75, 1].map((t): Pt =>
+      out ? [c[0] + (out[0] - c[0]) * t, c[1] + (out[1] - c[1]) * t] : c,
+    )
+    if ([...spots, ...onWay].some(dugTo)) return false
     const levels = [...whole, ...spots.slice(0, house)].map((p) => at(p[0], p[1]))
     const under = whole.map((p) => at(p[0], p[1]))
     if (Math.max(...levels) - Math.min(...levels) > farm.fall) return false
@@ -4358,7 +4389,6 @@ export function bakeModel(m: ModelInput) {
       earth.push(trodden([u, v], [d + 0.5, d + 0.5], 3, 16))
     }
     // The track out to the nearest lane, from the edge of the trodden ground.
-    const out = wayOut(c)
     if (out && kind !== 'hut') {
       const L = Math.hypot(out[0] - c[0], out[1] - c[1])
       const [dx, dy] = [(out[0] - c[0]) / L, (out[1] - c[1]) / L]
@@ -4728,6 +4758,51 @@ export function bakeModel(m: ModelInput) {
     years,
   } of courtyardTrees)
     tree(x, y, 2.5 + rand() * 1.5, TREE.mixed, years)
+  // Those on its banks were felled for the digging, and stand again on the new ground; none on its quay.
+  for (let i = 0, n = trees.length; i < n; i += TREE_STRIDE) {
+    const [x, y, r, z, kind, first, last] = trees.slice(i, i + TREE_STRIDE)
+    const dug = dugTo([x, y])
+    if (!dug || last < dug.from || first >= dug.from) continue
+    if (dug.out >= dug.walk + 1 && Math.abs(dug.z - z) < 0.1) continue
+    trees[i + 6] = dug.from - 1
+    if (dug.out >= dug.walk + 1) trees.push(x, y, r, round(dug.z), kind, dug.from, last)
+  }
+  // The grove round it, thinning out into the fields (`BASIN_GROVE`): its first rows are the
+  // basin's own (engine basin.ts), and it keeps to the basin's side of the road on its north.
+  const sown = mulberry32(BASIN_GROVE.seed)
+  for (const mo of banked) {
+    const { d, centre, size, axis } = mo.design!
+    if (!('grove' in d) || !d.grove) continue
+    const { from } = d.grove as { from: number }
+    const { step, reach, share } = BASIN_GROVE
+    const { walk } = d.pool!
+    const [U, V] = [size[0] / 2 + walk + reach, size[1] / 2 + walk + reach]
+    for (let v = -V; v < size[1] / 2 + walk; v += step)
+      for (let u = -U; u < U; u += step) {
+        const [du, dv, roll, big, sort] = [sown(), sown(), sown(), sown(), sown()]
+        const [a, b] = [u + (du - 0.5) * step, v + (dv - 0.5) * step]
+        const p: Pt = [
+          centre[0] + axis[1] * a + axis[0] * b,
+          centre[1] - axis[0] * a + axis[1] * b,
+        ]
+        const off = outside(p, centre, size, axis) - walk
+        if (off < 1 || off > reach || roll > share * (1 - off / reach) ** 0.7) continue
+        const r = 2.1 + big * 1.6
+        if (
+          streetGrid.nearest(p).d < 9 ||
+          monumentGrid.nearest(p).d < 6 ||
+          insideMonument(p) ||
+          lots.near(p, r) ||
+          placed.near(p, r) ||
+          toPath(p) < 4 ||
+          m.fields.toLane(p) < 3
+        )
+          continue
+        const kind = sort < 0.3 ? TREE.pine : sort < 0.75 ? TREE.oak : TREE.mixed
+        const z = dugTo(p)?.z ?? at(p[0], p[1])
+        trees.push(round(p[0]), round(p[1]), round(r), round(z), kind, from, 100000)
+      }
+  }
   const tre = new Float32Array(trees)
   // Where the bridges land on the Tiber Island, so its embankment opens for them: each
   // bridge end on its shore, the way onto the island, and half the deck's width, from

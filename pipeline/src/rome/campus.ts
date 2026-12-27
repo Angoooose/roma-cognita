@@ -242,6 +242,31 @@ export const COURSES: Course[] = [
     ],
   },
   {
+    // To the steps in the middle of its north side.
+    kind: 'path',
+    id: 'naumachia-augusti',
+    half: 2.2,
+    fades: [0, 0],
+    doors: [false, true],
+    points: [
+      { at: [12.47232, 41.88938], what: 'the Via Aurelia' },
+      { at: [12.47222, 41.88906], what: "the basin's quay: a guess" },
+    ],
+  },
+  {
+    // To the island's bridge, which starts from the middle of its east side.
+    kind: 'path',
+    id: 'naumachia-augusti',
+    half: 2.2,
+    fades: [0, 0],
+    doors: [false, true],
+    points: [
+      { at: [12.47555, 41.88606], what: 'the Via Campana' },
+      { at: [12.4751, 41.8862], what: 'between the gardens: a guess' },
+      { at: [12.47412, 41.88655], what: "the basin's quay: a guess" },
+    ],
+  },
+  {
     // The works on the Mausoleum begin in 31 BCE on the map.
     kind: 'path',
     from: -30,

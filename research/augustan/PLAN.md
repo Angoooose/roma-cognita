@@ -122,8 +122,7 @@ an arch (B); Maecenas' "auditorium" (A plan); tombs of Eurysaces (A), the Casa T
 Paetus (A/B); Farnesina villa (B); Naumachia (B size, C site).
 
 Drawn, with these limits: the Casa Tonda's height and facing follow Paetus' tomb; the villa's lost north
-half mirrors its south; the Naumachia lies some 80 m from Taylor's place, clear of the quarter by the
-river; Quirinus stands on level ground near the find of the porticus, its place approximate.
+half mirrors its south; the Naumachia lies where DAR maps it after Taylor, to within some 15 m; Quirinus stands on level ground near the find of the porticus, its place approximate.
 
 ### 6. The city between
 
@@ -158,7 +157,7 @@ and an independent check by [CHECKING.md](../CHECKING.md).
 | Augustus' house: the excavators or Wiseman | Keep the House of Livia as the block, and the temple of Apollo facing south-west |
 | Pons Agrippae: the four piers or the Ponte Sisto | The piers, as Digital Augustan Rome, "with some reservations" |
 | Porticus Vipsania: north or south of the Virgo | North, in the park, on Dio and Martial; the south site is in its record |
-| Naumachia: Taylor's site or Coarelli's | Taylor's, marked uncertain, moved to clear the Trastevere quarter |
+| Naumachia: Taylor's site or Coarelli's | Taylor's, as DAR maps it, marked uncertain |
 | Basilica Julia fire: 12 or 9 BCE | 12 *g*, the range in the note |
 
 ## Left out

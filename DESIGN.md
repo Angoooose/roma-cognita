@@ -1812,7 +1812,10 @@ What is known and what is generated are kept apart in the data too:
   - **The villa under the Farnesina** (`wings.ts`) stands on the bank as Lanciani drew it, its lost half
     a mirror of the half that was dug.
   - **The Naumachia** is a basin like Agrippa's lake (`basin.ts`), of the size Augustus gives. Its ships
-    are out in 2 BCE only. Its site is disputed, and the record says so.
+    are out in 2 BCE only. Its site is disputed, and the record says so. It lies where Digital
+    Augustan Rome maps it, between the Via Aurelia and the Via Campana; its banks climb or fall at one
+    gentle slope until they meet the old ground (`bank`, `dug.ts`), no house, farm or tomb is laid on
+    them, and its grove thins out into the fields (`BASIN_GROVE`, the pipeline's `model.ts`).
   - **Apollo's temple on the Palatine rises over Octavian's buried house** (`palatinus.ts`), a
     state for each year from 35 BCE. The house is cut down and filled in behind retaining
     walls; the podium's walls of cut stone go up and concrete is cast between them, over

@@ -228,11 +228,11 @@ export const DESIGNS_HILLS: Record<string, Design> = {
   'naumachia-augusti': {
     model: 'basin',
     ownWorks: 'stagnum-agrippae',
-    at: [12.471466, 41.886069],
+    at: [12.47191, 41.88664],
     size: [355, 533],
-    bearing: 35,
-    level: 11.6,
-    pool: { depth: 1.5, quay: 0.9, walk: 26 },
+    bearing: 4.7,
+    level: 13,
+    pool: { depth: 1.5, quay: 0.9, walk: 22, bank: 0.28 },
     path: 8,
     grove: { from: 5 },
     wall: { h: 1.4, thick: 1 },
@@ -240,6 +240,6 @@ export const DESIGNS_HILLS: Record<string, Design> = {
     island: { w: 46, l: 70 },
     bridge: { w: 6 },
     fleet: { years: [-1, -1], large: 30, small: 24 },
-    why: 'Augustus gives "1,800 feet long and 1,200 broad" (Res Gestae 23), which is 533 by 355 m, with "a possible average depth of 1.5 m", an island and a bridge (DAR, Naumachia). Where it lay is disputed. It is drawn in the low ground DAR\'s map gives it after Taylor, moved some 80 m so that it lies clear of the houses by the Tiber and off the rise behind; Coarelli and Coleman put it elsewhere, Coleman as an ellipse. Guessed: its level, wall, steps and quay, the island\'s and the bridge\'s size and place, the grove\'s trees, and how the "thirty beaked triremes or biremes and still more smaller vessels" of 2 BCE were built and drawn up.',
+    why: 'Augustus gives "1,800 feet long and 1,200 broad" (Res Gestae 23), which is 533 by 355 m, with "a possible average depth of 1.5 m", an island and a bridge (DAR, Naumachia). Where it lay is disputed. It is drawn where DAR\'s map has it after Taylor, "delimited to the N by the Via Aurelia and at its SE corner by the Church of S. Francesco a Ripa", within some 15 m; Coarelli and Coleman put it further south, Coleman as an ellipse. Guessed: its level, which cuts its banks into the rise on the west and raises them over the low ground on the east; the slope of the banks; its wall, steps and quay, the island\'s and the bridge\'s size and place, the grove\'s trees, and how the "thirty beaked triremes or biremes and still more smaller vessels" of 2 BCE were built and drawn up.',
   },
 }

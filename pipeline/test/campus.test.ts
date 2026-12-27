@@ -32,6 +32,7 @@ const places = new Map([
   ['silvae-mausolei-augusti', record(-27, -26)],
   ['ara-pacis', record(-12, 14)],
   ['pons-agrippae', record(-21, 14)],
+  ['naumachia-augusti', record(-4, 14)],
   ['porticus-vipsania', record(-9, 14)],
 ])
 const far = () => 1e6

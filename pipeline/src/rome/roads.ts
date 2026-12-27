@@ -328,8 +328,13 @@ export const ROADS: Road[] = [
           what: 'the right-bank end of the Pons Aemilius: it "led from the pons Aemilius across the low ground on the right bank of the Tiber" (Platner & Ashby, Via Aurelia, p. 561)',
         },
         {
-          at: [12.4735, 41.8891],
+          at: [12.4735, 41.88929],
+          next: 'straight',
           what: '"two arches of a viaduct belonging to it were found near S. Crisogono" (Platner & Ashby)',
+        },
+        {
+          at: [12.47, 41.88948],
+          what: 'by S. Maria in Trastevere, about where the map of Digital Augustan Rome has it, along the north side of the Naumachia',
         },
         {
           at: [12.4615, 41.8884],
@@ -370,6 +375,14 @@ export const ROADS: Road[] = [
         {
           at: [12.476172, 41.887322],
           what: 'clear of the east end of the house under S. Cecilia (SITAR 27527), whose floors reach some 24 m east of its atrium: that the road passed on this side of it is a guess',
+        },
+        {
+          at: [12.47471, 41.88463],
+          what: 'clear of the low ground by S. Francesco a Ripa, about where the map of Digital Augustan Rome has it',
+        },
+        {
+          at: [12.47257, 41.88315],
+          what: 'the same: by the later Porta Portuensis',
         },
         {
           sitar: 11922,

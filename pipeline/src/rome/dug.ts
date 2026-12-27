@@ -31,6 +31,35 @@ export interface Basin {
   quay: number
   /** How wide the quay is round it. */
   walk: number
+  /**
+   * The slope of its banks, metres up a metre along: past the quay they climb, or fall, at
+   * this until they meet the ground as it was. Without it the ground eases back over `EASE_M`.
+   */
+  bank?: number
+}
+/** The most its banks may spread, metres. */
+const BANK_M = 60
+
+/** The ground `out` metres outside a basin's wall, where it `was`; undefined where it is as it was. */
+export function basinBank(
+  { quay, walk, bank }: Basin,
+  level: number,
+  out: number,
+  was: number,
+) {
+  const foot = level + quay - CLEAR_M
+  if (out <= walk) return foot
+  const [d, over] = [out - walk, was - foot]
+  if (bank === undefined) {
+    if (d > EASE_M) return undefined
+    const t = d / EASE_M
+    return foot + over * t * t * (3 - 2 * t)
+  }
+  // At one slope, rounded off where it meets the old ground at its brow.
+  const run = (Math.abs(over) / bank) * 1.35
+  if (d >= Math.min(run, BANK_M)) return undefined
+  const t = d / Math.min(run, BANK_M)
+  return foot + over * (1 - (1 - t) ** 1.7)
 }
 /** How far past the wall its floor runs, and how far the ground takes to ease back, metres. */
 const UNDER_M = 6.5
@@ -76,22 +105,20 @@ export function digBasin(
   kept: (p: Pt) => boolean,
 ): GroundChange {
   const { centre, size, axis, level, basin } = site
-  const reach = Math.hypot(size[0], size[1]) / 2 + basin.walk + EASE_M + g.texel
+  const reach =
+    Math.hypot(size[0], size[1]) / 2 + basin.walk + (basin.bank ? BANK_M : EASE_M) + g.texel
   const col = Math.max(0, Math.floor((centre[0] - reach - g.x0) / g.texel))
   const row = Math.max(0, Math.floor((g.y1 - centre[1] - reach) / g.texel))
   const width = Math.min(g.width - col, Math.ceil((2 * reach) / g.texel) + 1)
   const height = Math.min(g.height - row, Math.ceil((2 * reach) / g.texel) + 1)
-  const quay = level + basin.quay - CLEAR_M
   const cm = new Array<number>(width * height).fill(0)
   for (let r = 0; r < height; r++)
     for (let c = 0; c < width; c++) {
       const p: Pt = [g.x0 + (col + c + 0.5) * g.texel, g.y1 - (row + r + 0.5) * g.texel]
       const out = outside(p, centre, size, axis)
-      if (out > basin.walk + EASE_M || kept(p)) continue
       const was = ground[(row + r) * g.width + col + c]
-      const t = Math.max(0, (out - basin.walk) / EASE_M)
-      const z =
-        out <= UNDER_M ? level - basin.depth : quay + (was - quay) * t * t * (3 - 2 * t)
+      const z = out <= UNDER_M ? level - basin.depth : basinBank(basin, level, out, was)
+      if (z === undefined || kept(p)) continue
       cm[r * width + c] = Math.round(z * 100)
     }
   return { id: site.id, years: site.years, col, row, width, height, cm }
