@@ -1,3 +1,4 @@
+import { eachMoved } from './dug.ts'
 import type { Ground } from './PlanLayer.ts'
 
 /** A block's side, metres. */
@@ -41,6 +42,14 @@ export class Ceiling {
           for (let u = i0; u <= i1; u++)
             this.ground[k] = Math.max(this.ground[k], g.heights[v * g.width + u])
       }
+    // And as high as it comes in any year, a texel either way taking in the block beside it.
+    for (const c of g.changes)
+      eachMoved(c, g.width, (k, z) => {
+        const x = g.x0 + ((k % g.width) + 0.5) * g.texel
+        const y = g.y1 - (Math.floor(k / g.width) + 0.5) * g.texel
+        for (const dx of [-g.texel, g.texel])
+          for (const dy of [-g.texel, g.texel]) this.raise(x + dx, y + dy, z)
+      })
   }
 
   /** Takes in a building raised from a level that may be over the ground at a point of it. */

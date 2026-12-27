@@ -108,6 +108,8 @@ interface Brook {
   times: number
   /** How far from its water, metres, a step off the point drawn is: negative in it. */
   shore: (step: V2) => F
+  /** How much of the river's ripple it has, where it does not run: a share. */
+  still?: number
 }
 
 /** The river's signed distance at `at`, metres from the plate's corner: negative in the water. */
@@ -214,7 +216,7 @@ export function riverWater(at: V2, river: F, mpp: F, flow?: Flow, brook?: Brook)
       ),
     )
   }
-  slope.mulAssign(rough)
+  slope.mulAssign(rough.mul(brook?.still ?? 1))
   // From the current's own axes to the map's.
   const tilt = vec2(
     slope.x.mul(way.x).sub(slope.y.mul(way.y)),
@@ -485,13 +487,15 @@ export const REEDS_M_PX = 1.4
 /** The blades of a clump, how tall one its size stands, and how broad each is, metres. */
 const BLADES = 22
 const BLADE = { tall: 2.3, wide: 0.13 }
+/** A clump's numbers (`reedMesh`'s `at`). */
+export const REED_FLOATS = 6
 const REED_FOOT = rgb('#5F6A3A')
 const REED = rgb('#8C9455')
 const REED_TIP = rgb('#B5AC76')
 
 /**
  * The reeds along the water: a tuft of blades, copied to each clump (`at`: x, y round the
- * origin, its ground and its size), turned and shaded its own way.
+ * origin, its ground, its size, and the first and last years it grows), turned and shaded its own way.
  */
 export function reedMesh(at: Float32Array, [ox, oy]: [number, number]) {
   const rand = mulberry32(53)
@@ -507,10 +511,12 @@ export function reedMesh(at: Float32Array, [ox, oy]: [number, number]) {
     position.push(x - wx, y - wy, -0.3, x + wx, y + wy, -0.3)
     position.push(x + Math.cos(a) * lean, y + Math.sin(a) * lean, tall)
   }
+  const clumps = new THREE.InstancedInterleavedBuffer(at, REED_FLOATS)
   const g = new THREE.InstancedBufferGeometry()
   g.setAttribute('position', new THREE.Float32BufferAttribute(position, 3))
-  g.setAttribute('clump', new THREE.InstancedBufferAttribute(at, 4))
-  g.instanceCount = at.length / 4
+  g.setAttribute('clump', new THREE.InterleavedBufferAttribute(clumps, 4, 0))
+  g.setAttribute('grows', new THREE.InterleavedBufferAttribute(clumps, 2, 4))
+  g.instanceCount = at.length / REED_FLOATS
 
   const mat = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide })
   const clump = attribute<'vec4'>('clump', 'vec4')
@@ -519,10 +525,15 @@ export function reedMesh(at: Float32Array, [ox, oy]: [number, number]) {
   const [c, s] = [cos(turn), sin(turn)]
   const p = positionGeometry
   // They come up with the fields (fields.ts `reveal`).
-  const up = p.z.mul(clump.w).mul(fieldUniforms.reveal)
+  const grows = attribute<'vec2'>('grows', 'vec2')
+  const y = planUniforms.year
+  const there = y.greaterThanEqual(grows.x).and(y.lessThanEqual(grows.y))
+  // Of no size in the years it does not grow.
+  const size = select(there, clump.w, 0)
+  const up = p.z.mul(size).mul(fieldUniforms.reveal)
   mat.positionNode = vec3(
-    clump.x.add(p.x.mul(c).sub(p.y.mul(s)).mul(clump.w)),
-    clump.y.add(p.x.mul(s).add(p.y.mul(c)).mul(clump.w)),
+    clump.x.add(p.x.mul(c).sub(p.y.mul(s)).mul(size)),
+    clump.y.add(p.x.mul(s).add(p.y.mul(c)).mul(size)),
     clump.z.mul(terrainUniforms.verticalExaggeration).add(up),
   )
   const high = clamp(p.z.div(BLADE.tall), 0, 1)

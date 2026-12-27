@@ -33,7 +33,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import polygonClipping, { type Polygon } from 'polygon-clipping'
 import sharp from 'sharp'
-import { projection } from '@roma-cognita/world'
+import { projection, WINDOW } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { servianCourse } from './servian.ts'
 import {
@@ -72,7 +72,6 @@ import {
   marketGround,
   RIVER_LOW_M,
   writeGround,
-  WINDOW,
 } from './model.ts'
 import { CACHE_DIR } from '../load.ts'
 import { cityName } from '../names.ts'
@@ -454,7 +453,8 @@ export async function bakePlate(
   // The designed buildings with a size of their own keep the streets off them too
   // (designs.ts), and the plate reaches round them.
   const designed = designFootprints(places).filter(
-    (d) => places.get(d.id)!.kind !== 'bridge',
+    // Not a basin's, whose ground was the country's before it.
+    (d) => places.get(d.id)!.kind !== 'bridge' && !DESIGNS[d.id]?.pool,
   )
   const monumentRings = [
     ...outlines.flatMap((o) => o.polys.map((poly) => poly[0])),
@@ -982,6 +982,8 @@ export async function bakePlate(
       paving: model.square.paving,
     },
     cityClamp: CITY_CLAMP_M,
+    /** The ground dug or filled inside the map's years (dug.ts), the earliest first. */
+    changes: model.changes.sort((a, b) => a.years[0] - b.years[0]),
     reachClamp: REACH_CLAMP_M,
     riverClamp: RIVER_CLAMP_M,
     fields: {

@@ -17,7 +17,7 @@ export type SourceKind = 'ancient' | 'modern' | 'dataset'
 export type Builds = 'people' | 'rome' | 'roads'
 
 export interface SourcesIndex {
-  /** The window the coverage arrays run over, inclusive: 133 BCE to 27 BCE. */
+  /** The window the coverage arrays run over, inclusive: the map's (world years.ts). */
   first: Year
   last: Year
   totals: {

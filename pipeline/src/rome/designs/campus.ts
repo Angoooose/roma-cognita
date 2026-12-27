@@ -522,6 +522,20 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     ],
     why: 'Large and open, its "borders … never rigorously defined", with no stands or barrier found (DAR, Circus Flaminius), on the river side of the porticoes between the Theatre of Marcellus and the temple of Mars (Gatti 1960). Drawn between the fronts that face it, the Porticus Metelli and the temple of Castor and Pollux, about 70 m apart on Albers\'s plan (2015, Abb. 1), and from the theatre\'s curve about 250 m along. Paved only under Augustus, so drawn as trodden earth. The stalls stand for the market days Cicero saw there (Att. 1.14.1), their look and places guessed.',
   },
+  'stagnum-agrippae': {
+    model: 'basin',
+    ownWorks: 'stagnum-agrippae',
+    at: [12.475257, 41.89719],
+    size: [240, 190],
+    bearing: 356.5,
+    // The water's surface: the quay round it a middle height of the ground there, which
+    // falls from about 17.5 m on the south to 15.6 on the north.
+    level: 15.1,
+    pool: { depth: 1.6, quay: 1.2, walk: 8 },
+    wall: { h: 1.9, thick: 0.9 },
+    steps: { n: 3, w: 24 },
+    why: 'A basin of "c. 240 x 190 m", "oriented on a N–S axis in accordance with the neighboring Agrippan buildings", so on the Saepta\'s bearing, with "a low wall which rose at least 1.5 m above the water level on the N side", of peperino, and a "flight of three marble steps" in the middle of the north side, the topmost at the highest the water could reach (DAR, Stagnum Agrippae). The water\'s height over the sea, its depth, the wall\'s thickness, the width of the steps and the gravelled quay (Tacitus\' crepidines, Ann. 15.37) are guesses; the ground there is dug by dug.ts, and its works and water are the engine\'s basin.ts.',
+  },
   // The voting ground before the Saepta: the same ground, unbuilt.
   ovile: {
     model: 'square',

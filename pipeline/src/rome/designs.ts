@@ -13,6 +13,7 @@
  * them; where they do not, the note says what is typical and why.
  */
 import { type Crag, cragRings } from './crag.ts'
+import type { Basin } from './dug.ts'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { DESIGNS_CAMPUS } from './designs/campus.ts'
@@ -98,6 +99,11 @@ interface Placing {
    * to the ground outside over `bank`, metres (model.ts).
    */
   pit?: { r: number; v: number; bank: number }
+  /**
+   * A basin dug in the ground within the map's years, its water at its `level` (a height):
+   * the ground there is another in its years than before them (dug.ts).
+   */
+  pool?: Basin
   /** The monument it stands on, by id: at its level, on no site of its own (an arch over a precinct's road). */
   on?: string
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */

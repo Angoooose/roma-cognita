@@ -4,6 +4,7 @@
  * are set from then on.
  */
 import type { SourceEntry, SourceKind, SourcesIndex } from '@roma-cognita/schema'
+import { formatSpan } from '@/lib/year.ts'
 
 export type Source = SourceEntry
 export type Kind = SourceKind
@@ -24,6 +25,9 @@ export const KINDS: Kind[] = ['ancient', 'modern', 'dataset']
 export function era(y: number): string {
   return y <= 0 ? `${1 - y} BCE` : `${y} CE`
 }
+
+/** The years the map covers, as the page says them. */
+export const mapYears = () => formatSpan([DATA.first, DATA.last])
 
 /** An ancient work's title without its author: "Caesar, De Bello Gallico" → "De Bello Gallico". */
 export function title(s: Source): string {

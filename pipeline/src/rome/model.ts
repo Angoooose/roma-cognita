@@ -29,7 +29,7 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import polygonClipping from 'polygon-clipping'
 import sharp from 'sharp'
-import { EXAGGERATION, projection } from '@roma-cognita/world'
+import { EXAGGERATION, projection, WINDOW } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { excavatedPieces, type StreetLine } from './streets.ts'
 import {
@@ -43,6 +43,8 @@ import {
 } from './city.ts'
 import { excavatedHouses, OUTSIDE, profileAt, TRANSTIBERIM, type Profile } from './areas.ts'
 import { cragRings, noise, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
+import { unread } from '../load.ts'
+import { digBasin, endedAt, outside } from './dug.ts'
 import { layFurniture } from './furniture.ts'
 import { layShrines, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
@@ -635,8 +637,6 @@ const OLD_SHRINES: { at: [number, number]; form: number }[] = [
   { at: [12.49747, 41.89535], form: SHRINE.altar },
   { at: [12.4877, 41.89936], form: SHRINE.chapel },
 ]
-/** The atlas's window, astronomical: 133 to 27 BCE. */
-export const WINDOW = [-132, -26]
 /**
  * The suburb beyond the wall: houses along the roads out of the gates, as far as
  * `reach` metres from the wall and within `road` of the road, and a few against the
@@ -1632,8 +1632,9 @@ export function bakeModel(m: ModelInput) {
       podium: 0,
       approx: !outlined.has(id) || own.some((mo) => mo.approx),
       design: { d, centre, size, bearing, axis, drop: wet ? 0 : level - low },
-      // The island keeps no houses off: its embankment is round its shore.
-      clear: kind !== 'island',
+      // The island keeps no houses off: its embankment is round its shore. A basin takes
+      // no ground from what was there in the years before it.
+      clear: kind !== 'island' && !d.pool,
       extra: {
         // The island's level top, and the river round it, over its base, for its
         // embankment.
@@ -4259,10 +4260,31 @@ export function bakeModel(m: ModelInput) {
       !inCircuit(p[0], p[1]) &&
       toPath(p) >= 3,
   )
+  // None in a basin, or on its quay, once it is begun.
+  const basins = monuments.filter((mo) => mo.design?.d.pool)
+  /** A stream ends at the quay of a basin it ran into, once that is begun. */
+  const endedAtBasins = (r: Ribbon) =>
+    r.kind !== 'stream'
+      ? [r]
+      : basins.reduce(
+          (runs, mo) => {
+            const { d, centre, size, axis } = mo.design!
+            const within = ([x, y]: Ribbon['pts'][number]) =>
+              outside([x, y], centre, size, axis) < d.pool!.walk
+            return runs.flatMap((run) => endedAt(run, within, yearsOf(mo.id)[0]))
+          },
+          [r],
+        )
+  for (const t of wet)
+    for (const mo of basins) {
+      const { d, centre, size, axis } = mo.design!
+      if (outside([t.x, t.y], centre, size, axis) < d.pool!.walk + 2)
+        t.years = [t.years[0], Math.min(t.years[1], yearsOf(mo.id)[0] - 1)]
+    }
   for (const t of wet)
     trees.push(
       ...[t.x, t.y, t.r, t.z ?? at(t.x, t.y)].map((v) => round(v)),
-      ...[t.kind, -100000, 100000],
+      ...[t.kind, ...t.years],
     )
   console.log(
     `model: ${wet.length} reeds and willows in the marsh, the hollows and along the streams`,
@@ -4411,7 +4433,7 @@ export function bakeModel(m: ModelInput) {
       treeCount: tre.length / TREE_STRIDE,
       river: m.riverRings.map((r) => r.map(([x, y]) => [round(x), round(y)])),
       riverCourse: m.riverCourse.map(([x, y]) => [round(x), round(y)]),
-      ribbons: ribbons.map((r) => ({
+      ribbons: ribbons.flatMap(endedAtBasins).map((r) => ({
         ...r,
         pts: r.pts.map(([x, y, ...q]) => [
           round(x),
@@ -4466,7 +4488,12 @@ export function bakeModel(m: ModelInput) {
         id: course.id,
         size: course.size,
         channels: course.channels.map((ch) => {
-          const { burnt: _burnt, spans: _spans, ...d } = dates(m.places.get(ch.id))
+          const {
+            burnt: _burnt,
+            spans: _spans,
+            held: _held,
+            ...d
+          } = dates(m.places.get(ch.id))
           const from = Math.max(d.years[0], ch.from ?? -Infinity)
           return { id: ch.id, h: ch.h, years: [from, d.years[1]], unfinished: d.unfinished }
         }),
@@ -4555,6 +4582,19 @@ export function bakeModel(m: ModelInput) {
     paving: FORUM_PAVING,
     axis: [Math.cos(length), Math.sin(length)] as Pt,
   }
+  // The ground dug inside the map's years, over the rest, now that is done (dug.ts).
+  const changes = monuments.flatMap((mo) => {
+    const { d, centre, size, axis } = mo.design ?? {}
+    if (!d?.pool) return []
+    if (typeof d.level !== 'number')
+      throw new Error(`designs.ts: ${mo.id}'s basin needs a level`)
+    const years = yearsOf(mo.id) as [number, number]
+    const others = sites.filter((o) => yearsOf(o.id)[1] >= years[0])
+    const kept = (p: Pt) =>
+      others.some((o) => inRing(p, o.rings[0]) || distToRing(p, o.rings[0]) < g.texel)
+    const site = { id: mo.id, years, centre, size, axis, level: d.level, basin: d.pool }
+    return [digBasin(g, ground, site as Parameters<typeof digBasin>[2], kept)]
+  })
   // The river's bed, drawn under the water's own surface (engine river.ts), which lies
   // clear of it out to the end of the level strand. Everything above stands on `ground`,
   // at the water's level there.
@@ -4572,7 +4612,16 @@ export function bakeModel(m: ModelInput) {
     png[i * 4 + 3] = 255
   }
 
-  return { png, waterLevel, shadow: soft, drawn, mains: city.mains, covered, square }
+  return {
+    png,
+    changes,
+    waterLevel,
+    shadow: soft,
+    drawn,
+    mains: city.mains,
+    covered,
+    square,
+  }
 }
 
 /** ground.png: heights in centimetres, high byte red, low byte green. */
@@ -4600,6 +4649,8 @@ function dates(p: Place | undefined) {
   const weak = p.condition.filter((c) => c.value !== 'standing')
   return {
     years: [p.from.year, p.to.year],
+    // Works still going on where the sources have been read to: they stay as they were.
+    held: weak.find((c) => c.value !== 'burnt' && unread(c.to))?.to.year,
     unfinished: weak.length
       ? [Math.min(...weak.map((c) => c.from.year)), Math.max(...weak.map((c) => c.to.year))]
       : null,

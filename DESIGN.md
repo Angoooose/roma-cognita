@@ -33,7 +33,7 @@ bar for what it may _claim_.
 
 | Decision    | Now                                                                                                                           | Grows to                              |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Time window | **133–27 BCE**, the Gracchi to Augustus's settlement                                                                          | any year; schema is open              |
+| Time window | **133–27 BCE**, the Gracchi to Augustus's settlement; the city of Rome to 14 CE, his death                                    | any year; schema is open              |
 | Frame       | **10°W–50°E, 22°N–58°N**: Ireland/Portugal to the Persian Gulf, Upper Egypt to Scotland; data carries a few degrees of margin | wider by config                       |
 | Zoom        | continental → **regional** (towns, roads, villas, ~50 m/px)                                                                   | city-plan level is a separate product |
 | Neighbours  | Parthia, Germania, Dacia, Britannia, Arabia: named, roughly bounded, not curated town by town                                 | curated as needed                     |
@@ -1515,6 +1515,16 @@ What is known and what is generated are kept apart in the data too:
       is generated. In its middle the She-goat's Marsh, sedge, reeds, mud and shallow pools
       with no hard edge, round the basin Agrippa made of it (Digital Augustan Rome,
       Stagnum Agrippae); no source says what grew there.
+    - **Agrippa's lake** (`basin.ts`) takes the marsh's place: dug from 25 BCE, full from 19,
+      when the Aqua Virgo thought to have fed it first ran (Frontinus 1.10). Both years are
+      inferred. Its bounds, its low wall and the marble steps on its north are Digital
+      Augustan Rome's (Stagnum Agrippae); its depth, its quay and how it was dug are guesses.
+      The marsh, its reeds and its outlet go when the digging begins.
+    - **Ground that changes** within the map's years, as here, is a patch of new heights over
+      the one baked ground, for its own years (`dug.ts`, in the pipeline and the engine). The
+      terrain, what stands on it and what is picked on it read the one set of heights, so
+      they change together; the terrain's triangles are chosen to suit the ground of every
+      year. What stands beside a change keeps its own level.
     - **How wet it lies** is baked for each spot (plate-2, `wetness` in the pipeline's
       `campus.ts`) and read by the turf and the grass alike, so the damp ground is greener
       and its grass thicker and taller. **Old channels**, shallow dips with water standing

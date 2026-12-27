@@ -20,14 +20,13 @@ import type {
   SourceKind,
   SourcesIndex,
 } from '@roma-cognita/schema'
+import { WINDOW } from '@roma-cognita/world'
 import { loadDataset, ROOT_DIR } from '../load.ts'
 import { passageUrl, workUrl } from '../passages/passage.ts'
 
 const OUT = join(ROOT_DIR, 'build/sources')
 
-/** The window, astronomical: 133 BCE to 27 BCE. */
-const FIRST = -132
-const LAST = -26
+const [FIRST, LAST] = WINDOW
 /** History records: the ones with a holder, a standing and a date. */
 const HISTORY = new Set(['claim', 'polity', 'relation'])
 

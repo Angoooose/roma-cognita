@@ -103,6 +103,8 @@ interface Surface {
   lie: Float32Array
   /** A stream's: its direction, and how it bends. A path's: its years, and 1 for a walk. */
   more: Float32Array
+  /** The first and last years it is there. */
+  years: Float32Array
   index: Uint32Array
 }
 
@@ -118,6 +120,7 @@ function sheet(
   const position: number[] = []
   const lie: number[] = []
   const more: number[] = []
+  const years: number[] = []
   const index: number[] = []
   for (const r of lines) {
     let along = 0
@@ -130,6 +133,7 @@ function sheet(
         position.push(x + nx * off - ox, y + ny * off - oy, z(off))
         lie.push(along, off, half, shown)
         more.push(...own)
+        years.push(...r.years)
       }
       if (!i) return
       const n = offs.length
@@ -144,6 +148,7 @@ function sheet(
     position: new Float32Array(position),
     lie: new Float32Array(lie),
     more: new Float32Array(more),
+    years: new Float32Array(years),
     index: new Uint32Array(index),
   }
 }
@@ -221,6 +226,7 @@ function meshOf(s: Surface, mat: THREE.MeshBasicNodeMaterial, origin: [number, n
   g.setAttribute('position', new THREE.BufferAttribute(s.position, 3))
   g.setAttribute('lie', new THREE.BufferAttribute(s.lie, 4))
   g.setAttribute('more', new THREE.BufferAttribute(s.more, 3))
+  g.setAttribute('years', new THREE.BufferAttribute(s.years, 2))
   g.setIndex(new THREE.BufferAttribute(s.index, 1))
   const mesh = new THREE.Mesh(g, mat)
   mesh.position.set(origin[0], origin[1], 0)
@@ -229,7 +235,7 @@ function meshOf(s: Surface, mat: THREE.MeshBasicNodeMaterial, origin: [number, n
 }
 
 /** A see-through material laid `over` metres over its own heights. */
-function laid(over: number) {
+export function laid(over: number) {
   const mat = new THREE.MeshBasicNodeMaterial({ transparent: true })
   mat.depthWrite = false
   // The terrain's cells are coarser than its heights here, so it stands a little nearer
@@ -248,10 +254,11 @@ function laid(over: number) {
 const lie = attribute<'vec4'>('lie', 'vec4')
 const more = attribute<'vec3'>('more', 'vec3')
 const at = positionGeometry.xy as unknown as V2
-const metresPerPixel = () => max(sqrt(length(dFdx(at)).mul(length(dFdy(at)))), 1e-4) as F
+export const metresPerPixel = () =>
+  max(sqrt(length(dFdx(at)).mul(length(dFdy(at)))), 1e-4) as F
 const noiseAt = (pxM: F) => (scale: number, seed: number) =>
   seededNoise(at.div(scale), seed).mul(float(1).sub(smoothstep(scale * 0.3, scale, pxM)))
-const shadedBy = (colour: THREE.Node<'vec3'>, share: number) =>
+export const shadedBy = (colour: THREE.Node<'vec3'>, share: number) =>
   mix(
     colour,
     vec3(SHADE.r, SHADE.g, SHADE.b),
@@ -263,6 +270,13 @@ const shadedBy = (colour: THREE.Node<'vec3'>, share: number) =>
   )
 /** The way of the light across the ground, as the river's and the map's relief have it. */
 const LIGHT = vec2(-0.707, 0.707)
+
+/** 1 in the years a stream is there, 0 in the rest. */
+const standing = () => {
+  const years = attribute<'vec2'>('years', 'vec2')
+  const y = planUniforms.year
+  return select(y.greaterThanEqual(years.x).and(y.lessThanEqual(years.y)), float(1), 0)
+}
 
 /** The streams' water and banks as a mesh. */
 export function streamMesh(ribbons: Ribbon[], ground: Ground, origin: [number, number]) {
@@ -319,7 +333,10 @@ export function streamMesh(ribbons: Ribbon[], ground: Ground, origin: [number, n
     )
     return vec4(
       shadedBy(mix(bank, water, wet), 0.75),
-      out.mul(smoothstep(0, 0.7, lie.w)).mul(fieldUniforms.reveal),
+      out
+        .mul(smoothstep(0, 0.7, lie.w))
+        .mul(fieldUniforms.reveal)
+        .mul(standing()),
     )
   })()
   return meshOf(streamSurface(ribbons, ground, origin), mat, origin)

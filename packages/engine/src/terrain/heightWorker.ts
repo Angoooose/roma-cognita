@@ -31,6 +31,7 @@ import {
   projection,
   tileRect,
   type TileAddress,
+  WINDOW,
 } from '@roma-cognita/world'
 import { toHalf } from './half.ts'
 import { alignDistance } from '../politics/field.ts'
@@ -808,7 +809,7 @@ async function politicsField(job: TileJob): Promise<Uint16Array> {
  * "always there" to a map that starts in 133.
  */
 export function packRoad(year: number, cls: number, certainty: number) {
-  return (Math.max(-300, Math.min(-26, year)) + 300) * 6 + cls * 3 + certainty
+  return (Math.max(-300, Math.min(WINDOW[1], year)) + 300) * 6 + cls * 3 + certainty
 }
 
 interface RoadIndex {

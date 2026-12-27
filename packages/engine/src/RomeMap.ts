@@ -188,6 +188,7 @@ export class RomeMap {
     map.paper = new PaperLayer()
     map.scene.add(map.paper.mesh)
     map.labels.setYear(map.politics.year, false)
+    map.plan.setYear(map.politics.year)
     map.model.setYear(map.politics.year)
     map.renderer.setAnimationLoop(() => map.tick())
     return map
@@ -586,6 +587,7 @@ export class RomeMap {
     const before = this.politics.year
     this.politics.setYear(year, opts)
     roadUniforms.year.value = this.politics.year
+    if (this.plan.setYear(this.politics.year)) this.places.invalidate()
     this.model.setYear(this.politics.year)
     if (this.politics.year !== before)
       this.labels.setYear(this.politics.year, !!opts.animate)

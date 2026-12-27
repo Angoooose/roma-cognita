@@ -29,7 +29,7 @@ import {
   type FormPart,
 } from '@roma-cognita/schema'
 import { contains as geometryContains, overlapArea, ringProblems } from './geo.ts'
-import { sourcedRecords, type Dataset, type Issue } from './load.ts'
+import { inCity, sourcedRecords, unread, type Dataset, type Issue } from './load.ts'
 import { DESIGNS } from './rome/designs.ts'
 import { namesSeveral, passageUrl } from './passages/passage.ts'
 import { WORKS } from './passages/works.ts'
@@ -849,6 +849,12 @@ export interface Doubt {
 export interface DoubtReport {
   needsCheck: Doubt[]
   uncertain: Doubt[]
+  /**
+   * Records of the city whose sources have not been read past 27 BCE: drawn on to the
+   * map's end as they stood then (load.ts `carryOn`), each until someone reads what became
+   * of it. Those building or burnt in 27 first, since those are the likeliest to be wrong.
+   */
+  unreadEnds: Doubt[]
   /** Rules DESIGN §5.6 asks for that this validator cannot yet check, said out loud. */
   notChecked: string[]
   counts: Record<string, number>
@@ -872,6 +878,18 @@ const reason = (note?: string) => {
   if (!note) return undefined
   const i = note.indexOf('Migration review:')
   return firstSentence(i >= 0 ? note.slice(i) : note)
+}
+
+function unreadEnds(ds: Dataset): Doubt[] {
+  const open = ds.places
+    .filter((p) => inCity(p) && [p, ...p.condition].some((r) => unread(r.to)))
+    .map((p) => ({
+      where: ds.origin.get(p) ?? p.id,
+      now: p.condition.find((c) => unread(c.to) && c.value !== 'standing')?.value,
+    }))
+  return [...open.filter((o) => o.now), ...open.filter((o) => !o.now)].map((o) => ({
+    where: o.now ? `${o.where}: ${o.now} in 27 BCE` : o.where,
+  }))
 }
 
 export function doubts(ds: Dataset): DoubtReport {
@@ -900,6 +918,7 @@ export function doubts(ds: Dataset): DoubtReport {
     uncertain: reviewed
       .filter((r) => r.confidence === 'uncertain')
       .map((r) => ({ where: where(r), why: reason(r.note) })),
+    unreadEnds: unreadEnds(ds),
     notChecked: [
       'atom geometry against its construction: that data/geometry/atoms.geojson is what npm run atoms -w pipeline builds from atoms.yaml is not re-checked here; rebuild after editing an outline',
       'vertex places: that a vertex naming a Pleiades place stands near it is checked by npm run atoms, not here',

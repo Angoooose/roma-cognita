@@ -1,4 +1,4 @@
-import { EXAGGERATION } from '@roma-cognita/world'
+import { EXAGGERATION, WINDOW } from '@roma-cognita/world'
 import { type Mesh, RAW, SKIN } from './builder.ts'
 
 /**
@@ -25,8 +25,7 @@ const MESH_TILE_M = 300
 export const WHOLE_M = 5e4
 
 /** The map's years; outside them a tile is drawn as in the nearest. */
-export const FIRST = -132
-export const LAST = -26
+export const [FIRST, LAST] = WINDOW
 const YEARS = LAST - FIRST + 1
 
 /**

@@ -486,7 +486,7 @@ function Years({ s }: { s: Source }) {
   const step = W / (s.coverage.length - 1)
   const y = (v: number) => H - (v / max) * (H - 8)
   const pts = s.coverage.map((v, i) => `${(i * step).toFixed(1)},${y(v).toFixed(1)}`)
-  const ticks = [-132, -100, -70, -44, -26]
+  const ticks = [DATA.first, -99, -69, -43, DATA.last]
   return (
     <>
       <svg
@@ -539,7 +539,7 @@ function Years({ s }: { s: Source }) {
             <text
               x={(t - DATA.first) * step}
               y={H + 17}
-              textAnchor={t === -132 ? 'start' : t === -26 ? 'end' : 'middle'}
+              textAnchor={t === DATA.first ? 'start' : t === DATA.last ? 'end' : 'middle'}
               className="figures fill-muted-foreground text-[11px]"
             >
               {era(t)}

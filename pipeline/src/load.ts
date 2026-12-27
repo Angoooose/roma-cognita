@@ -36,6 +36,7 @@ import {
   type AreaGeometry,
   type Atom,
   type Claim,
+  type Endpoint,
   type Faction,
   type Feature,
   type HistoricalEvent,
@@ -55,6 +56,7 @@ import {
   RoadCorrectionSchema,
   RouteSchema,
 } from '@roma-cognita/schema'
+import { UNREAD_FROM, WINDOW } from '@roma-cognita/world'
 
 /** The repository root. */
 export const ROOT_DIR = resolve(import.meta.dirname, '../..')
@@ -441,5 +443,31 @@ export function loadDataset(dir: string = DATA_DIR): Dataset {
     if (errors.length > 20) lines.push(`  … and ${errors.length - 20} more`)
     throw new Error(`data/ does not load — run npm run data:validate\n${lines.join('\n')}`)
   }
+  const city = new Set(dataset.places.filter(inCity).map((p) => p.id))
+  for (const p of dataset.places) if (city.has(p.id)) carryOn(p)
+  for (const n of dataset.names)
+    if (n.target.kind === 'place' && city.has(n.target.id)) n.to = toTheEnd(n.to)
   return dataset
 }
+
+/** Rome, and what stood in it: what the model of the city draws. */
+export const inCity = (p: Place) => p.id === 'roma' || p.within === 'roma'
+
+/** Whether an end is open only because nobody has read the sources past it (`UNREAD_FROM`). */
+export const unread = (e: Endpoint) => e.open === 'after' && e.year === UNREAD_FROM
+
+/**
+ * Draws a record of the city whose sources have not been read past 27 BCE as it stood
+ * then, to the map's last year, or the city would empty the year after. The validator
+ * lists every such record (rules.ts `unreadEnds`). Works still going on then are the
+ * exception: how far a building had got is a share of its works' years (engine works.ts),
+ * so theirs keep their end, and the model holds them there (rome/model.ts `held`).
+ */
+function carryOn(p: Place) {
+  p.to = toTheEnd(p.to)
+  for (const d of [...p.status, ...p.prominence]) d.to = toTheEnd(d.to)
+  for (const c of p.condition) if (!WORKS.has(c.value)) c.to = toTheEnd(c.to)
+  for (const f of p.form ?? []) if (f.to) f.to = toTheEnd(f.to)
+}
+const WORKS = new Set(['under construction', 'being finished'])
+const toTheEnd = (e: Endpoint): Endpoint => (unread(e) ? { ...e, year: WINDOW[1] } : e)

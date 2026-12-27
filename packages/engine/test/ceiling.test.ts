@@ -13,6 +13,7 @@ it('meets what a ray stepped along whole would, passing over what it clears', ()
     x0: 0,
     y1: n * texel,
     texel,
+    changes: [],
   }
   const ground = (x: number, y: number) => {
     const fx = x / texel - 0.5

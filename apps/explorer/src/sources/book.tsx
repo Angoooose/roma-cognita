@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react'
 import { cn } from '@/lib/utils'
 import type { Builds } from '@roma-cognita/schema'
-import { type Kind, type Source, title } from './data.ts'
+import { type Kind, mapYears, type Source, title } from './data.ts'
 
 /**
  * The book's type, shared by the index of sources and each source's entry: how a work
@@ -26,7 +26,7 @@ export function RunningHead({ left, right }: { left?: ReactNode; right: ReactNod
         )}
       </span>
       <span className="font-sans text-xs tracking-normal normal-case italic">
-        the Roman world, 133–27 BCE
+        the Roman world, {mapYears()}
       </span>
       <span className="truncate text-right">{right}</span>
     </div>

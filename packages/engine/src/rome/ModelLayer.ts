@@ -42,6 +42,7 @@ import {
   vec3,
   vec4,
 } from 'three/tsl'
+import { poolMesh } from './basin.ts'
 import { pathMesh, type Ribbon, streamMesh } from './campus.ts'
 import { Grass } from './grass.ts'
 import { TILE_DROP, terrainUniforms } from '../terrain/material.ts'
@@ -407,6 +408,8 @@ export class ModelLayer {
   private river?: THREE.Mesh
   private reeds?: THREE.Mesh
   private ribbonLines: Ribbon[] = []
+  /** The water of its basins, each shown in its years (basin.ts). */
+  private pools: THREE.Mesh[] = []
   /** The streams and the paths over the Campus (campus.ts), and its grass (grass.ts). */
   private ribbons: THREE.Mesh[] = []
   private grass = new Grass()
@@ -552,6 +555,8 @@ export class ModelLayer {
     this.waterLevel = built.waterLevel
     this.course = built.riverCourse
     this.ribbonLines = built.ribbons
+    this.pools = built.pools.map(poolMesh)
+    this.group.add(...this.pools)
     this.reeds = reedMesh(built.reeds, this.origin)
     this.group.add(this.reeds)
     // Its buildings, and its ground (`buildGround`) round its extent.
@@ -1101,6 +1106,7 @@ export class ModelLayer {
         c !== this.street &&
         c !== this.river &&
         !this.ribbons.includes(c as THREE.Mesh) &&
+        (!this.pools.includes(c as THREE.Mesh) || this.filled(c)) &&
         c !== this.grass.mesh &&
         c !== this.reeds &&
         c !== this.litGroup
@@ -1181,6 +1187,12 @@ export class ModelLayer {
     if (!this.ground || !this.occlusion) return null
     const top = this.occlusion.topNear(x, y, 0) * modelUniforms.grow.value
     return this.levelAt(x, y) * terrainUniforms.verticalExaggeration.value + top
+  }
+
+  /** Whether a pool holds water in the year shown. */
+  private filled({ userData: { years } }: THREE.Object3D) {
+    const year = modelUniforms.year.value
+    return years[0] <= year && year <= years[1]
   }
 
   /** How far on from `p`, going `d`, nothing of the model or its ground can be met. */
@@ -1355,7 +1367,7 @@ export class ModelLayer {
         c === this.trees ||
         c === this.capitals
       )
-        c.visible = seen
+        c.visible = seen && (!this.pools.includes(c as THREE.Mesh) || this.filled(c))
     // Metres a pixel covers, a metre from the eye.
     const scale = (2 * Math.tan((camera.fov * Math.PI) / 360)) / Math.max(1, heightPx)
     if (!seen) return

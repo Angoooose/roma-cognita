@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { base, basilica, type Building, frame, staging } from './basilica.ts'
+import { basin, type BasinDesign, basinWorks } from './basin.ts'
 import { aemilia } from './aemilia.ts'
 import { type Bridge, deckOf, floodOf, risen, timberBridge, toe } from './bridge.ts'
 import { cestius, corbels, fabricius, sublicius } from './bridgeworks.ts'
@@ -180,6 +181,7 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'pons-fabricius': fabricius,
   'pons-cestius': cestius,
   'pons-sublicius': sublicius,
+  'stagnum-agrippae': (F, d: Design & BasinDesign, w, l) => basinWorks(F, d, w, l),
 }
 
 /** The types whose builders stage their own works (works.ts); any other rises whole (`rising`). */
@@ -5050,4 +5052,5 @@ const BUILD: Record<string, Build<never>> = {
   enclosure,
   regia,
   prison,
+  basin: (F, d: Design & BasinDesign, w, l) => basin(F, d, w, l),
 }

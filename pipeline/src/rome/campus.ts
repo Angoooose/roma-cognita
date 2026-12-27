@@ -441,8 +441,13 @@ export function wetPlants(
   free: (p: Pt) => boolean,
 ): WetPlant[] {
   const plants: WetPlant[] = []
-  const put = (p: Pt, r: number, kind: number = TREE.reeds, z?: number) =>
-    free(p) && plants.push({ x: p[0], y: p[1], r, kind, years: ALWAYS, z })
+  const put = (
+    p: Pt,
+    r: number,
+    kind: number = TREE.reeds,
+    z?: number,
+    years: [number, number] = ALWAYS,
+  ) => free(p) && plants.push({ x: p[0], y: p[1], r, kind, years, z })
   for (const gr of grounds) {
     if (gr.kind !== 'marsh' || gr.of !== undefined) continue
     const xs = gr.ring.map((q) => q[0])
@@ -456,7 +461,8 @@ export function wetPlants(
         const bed =
           noise(p[0] / 34, p[1] / 34, 105) * 0.7 + noise(p[0] / 11, p[1] / 11, 106) * 0.3
         const thick = rise(bed, 0.42, 0.6) * rise(depth, 6, 30)
-        if (hash(i, j, 107) < thick * 0.85) put(p, 0.55 + hash(i, j, 108) * 0.55)
+        if (hash(i, j, 107) < thick * 0.85)
+          put(p, 0.55 + hash(i, j, 108) * 0.55, TREE.reeds, undefined, gr.years)
       }
   }
   ribbons.forEach((r, k) => {
@@ -489,6 +495,7 @@ export function wetPlants(
               0.35 + roll(n, side + 9) * 0.35,
               TREE.reeds,
               level,
+              r.years,
             )
         if (
           roll(5, side) <

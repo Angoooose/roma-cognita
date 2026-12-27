@@ -1,4 +1,5 @@
 import { LAID_TO_M, OWN_FROM_M } from '../rome/lift.ts'
+import { eachMoved, type GroundChange } from '../rome/dug.ts'
 import { gridErrors, gridIndex } from './adaptive.ts'
 
 /**
@@ -17,6 +18,8 @@ export interface PlateFrame {
   height: number
   /** What a full byte of the reach stands for, metres. */
   reachClamp: number
+  /** What of the ground changes inside the map's years. */
+  changes: GroundChange[]
 }
 
 export type MeshJob =
@@ -51,6 +54,8 @@ export interface MeshResult {
 interface Plate extends PlateFrame {
   /** The smoothed ground's heights, centimetres, and the reach's bytes. */
   ground: Uint16Array
+  /** The same with every change laid over it; null where there is none. */
+  changed: Uint16Array | null
   reach: Uint8Array
 }
 
@@ -98,7 +103,12 @@ async function loadPlate(frame: PlateFrame): Promise<Plate | null> {
   if (p?.length !== n * 4) return null
   const reach = new Uint8Array(n)
   for (let i = 0; i < n; i++) reach[i] = p[i * 4 + 2]
-  return { ...frame, ground, reach }
+  // A mesh has to follow the ground of every year, so one ground with all its changes
+  // stands for the years that have any.
+  const changed = frame.changes.length ? ground.slice() : null
+  for (const c of frame.changes)
+    eachMoved(c, frame.width, (k, z) => (changed![k] = Math.round(z * 100)))
+  return { ...frame, ground, changed, reach }
 }
 
 /** A field of the plate's at a point, as the GPU's own sampler takes it. */
@@ -112,6 +122,17 @@ function sample(field: ArrayLike<number>, p: PlateFrame, x: number, y: number) {
   return (
     (field[k] * (1 - u) + field[k + 1] * u) * (1 - v) +
     (field[k + p.width] * (1 - u) + field[k + p.width + 1] * u) * v
+  )
+}
+
+/** Whether a change of the ground lies on a tile. */
+function meets(t: MeshJob & { do: 'tile' }, p: PlateFrame, c: GroundChange) {
+  const [x, y] = [p.x0 + c.col * p.texel, p.y1 - c.row * p.texel]
+  return (
+    x < t.x0 + t.side &&
+    x + c.width * p.texel > t.x0 &&
+    y > t.y0 &&
+    y - c.height * p.texel < t.y0 + t.side
   )
 }
 
@@ -131,9 +152,9 @@ async function addTile(job: MeshJob & { do: 'tile' }) {
         (heights[k + texels] * (1 - u) + heights[k + texels + 1] * u) * v
     }
   const p = job.laid ? await plate : null
-  let laid: Float32Array | null = null
-  if (p) {
-    laid = new Float32Array(size * size)
+  /** The tile's ground under Rome, over one of the plate's. */
+  const lay = (p: Plate, ground: Uint16Array) => {
+    const laid = new Float32Array(size * size)
     for (let r = 0; r < size; r++)
       for (let c = 0; c < size; c++) {
         const k = r * size + c
@@ -143,14 +164,20 @@ async function addTile(job: MeshJob & { do: 'tile' }) {
         const reach = ((sample(p.reach, p, x, y) - 128) / 127) * p.reachClamp
         const t = Math.min(1, Math.max(0, (reach - LAID_TO_M) / (OWN_FROM_M - LAID_TO_M)))
         const weight = 1 - t * t * (3 - 2 * t)
-        const under = sample(p.ground, p, x, y) / 100 - 1
+        const under = sample(ground, p, x, y) / 100 - 1
         laid[k] = own[k] * (1 - weight) + under * weight
       }
+    return gridErrors(laid, size)
+  }
+  const laid = p && lay(p, p.ground)
+  if (laid && p.changed && p.changes.some((c) => meets(job, p, c))) {
+    const later = lay(p, p.changed)
+    for (let k = 0; k < laid.length; k++) laid[k] = Math.max(laid[k], later[k])
   }
   tiles.set(job.key, {
     size,
     own: gridErrors(own, size),
-    laid: laid && gridErrors(laid, size),
+    laid,
     whole: !job.laid || !!laid,
   })
 }

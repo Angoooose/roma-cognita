@@ -2354,6 +2354,12 @@
     Kline's pages are not numbered by line: a citation's url is the book's page,
     its locator the conventional lines.
 
+- id: ovid-ponto
+  kind: ancient
+  citation: Ovid, Epistulae ex Ponto
+  edition: the Latin text, on The Latin Library, one page per book
+  url: https://www.thelatinlibrary.com/ovid/ovid.ponto1.shtml
+
 - id: tacitus-ann
   kind: ancient
   citation: Tacitus, Annales

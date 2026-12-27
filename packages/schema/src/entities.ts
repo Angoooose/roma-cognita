@@ -397,6 +397,8 @@ export const PlaceSchema = z
       'grove',
       'cemetery',
       'marsh',
+      // A basin of still water made in a city.
+      'pool',
       // A hill or quarter of a city, lettered on its plan and never outlined.
       'hill',
       'district',

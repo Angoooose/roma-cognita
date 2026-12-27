@@ -97,7 +97,8 @@ at ingest and the validator asserts it. A consumer that wants the other conventi
 ## Scope
 
 The data covers 133–27 BCE: from Tiberius Gracchus' tribunate and Attalus'
-bequest to the settlement of January 27. Every citation was checked against its
+bequest to the settlement of January 27. The city of Rome (records `within: roma`)
+goes on to 14 CE, the death of Augustus (`WINDOW`, packages/world/src/years.ts). Every citation was checked against its
 text independently of the research that made it; what the checks left open is in
 DOUBTS.md. Nothing reaches back before 133 yet.
 
@@ -113,6 +114,12 @@ confirming.
    open end as a question. An open end inside the window is one the sources
    bound no further: the Kushite hold on Lower Nubia reads `before 68 BCE`,
    because nothing dates it earlier.
+
+   In the city, `after 27 BCE` also says that the record's sources have not been read
+   for the years after it. Such a record is carried on as it was to 14 CE
+   (`loadDataset`, pipeline/src/load.ts), works still going on then staying as they
+   were, and `npm run data:validate` lists it under UNREAD PAST 27 BCE. One that has
+   been read, and stood to the end, reads `after 14 CE`.
 
 2. **Where the true start is known but the atom is not the polity, the claim stays
    open.** Sicilia the province dates from 241 BCE (on the polity), but the atom is

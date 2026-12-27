@@ -748,6 +748,7 @@
           supports: [known]
         - source: middleton-1892-1
           locator: 'p. 141'
+          url: https://archive.org/download/remainsofancient01midd/remainsofancient01midd_djvu.txt
           quote: >-
             The workmanship is much more careful … than in the agger wall, the jointing
             is very neat and accurate, and a thin stratum of pure lime mortar is laid on
@@ -10407,7 +10408,7 @@
     - { text: Palus Caprae, lang: la, preferred: true }
     - { text: She-goat's Marsh, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: 26 BCE
   prominence: 5
   sources:
     - source: ovid-fasti
@@ -10451,8 +10452,7 @@
   review: draft
   note: >-
     The marsh in the middle of the Campus Martius where Romulus was said to have
-    vanished. Agrippa later turned it into a basin, probably just after our period,
-    whose bounds are fairly well known, and the marsh is drawn round those. How far the
+    vanished. Agrippa turned it into a basin, the Stagnum Agrippae, whose bounds are fairly well known, and the marsh is drawn round those. How far the
     wet ground really reached isn’t recorded. Its reeds and pools are illustrative, and
     so is the line of the stream that drained it to the Tiber.
   reasoning: >-
@@ -10464,9 +10464,122 @@
     and the temple under Via delle Botteghe Oscure found no trace of it, so it stopped
     short of them. No source describes what grew in it: its reeds are those Ovid gives
     the Velabrum's wet ground (Fasti 6.405–406). The basin belongs to Agrippa's works in
-    the Campus, whose baths were fed from 19 BCE, after the window; the texts cited
-    don't give the basin's own year. It had an outlet to the Tiber, "forse" by the Ponte
+    the Campus, of 25 to 19 BCE; no text gives its own year, so the marsh is ended when
+    those works are first told of (see stagnum-agrippae). It had an outlet to the Tiber, "forse" by the Ponte
     Vittorio Emanuele (Facchin); the way between is a guess.
+
+- id: stagnum-agrippae
+  kind: pool
+  within: roma
+  location: [12.475257, 41.89719]
+  names:
+    - { text: Stagnum Agrippae, lang: la, preferred: true }
+    - { text: Agrippa’s Lake, lang: en }
+  from: 25 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: 25 BCE, to: 20 BCE }
+    - { value: standing, from: 19 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        How deep it was. Tacitus has a banquet afloat on it, so it held a raft and the boats
+        that towed it. How it was dug is a guess too.
+      sources:
+        - source: tacitus-ann
+          locator: '15.37'
+          quote: >-
+            A raft was constructed on Agrippa’s Pool
+          supports: [guessed]
+    - part: walls
+      known: >-
+        A low wall of grey volcanic stone round it, standing at least 1.5 m over the water
+        on the north, and three marble steps there down to the water.
+      guessed: >-
+        How wide the steps were, and that the wall was the same all the way round.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Stagnum Agrippae'
+          url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
+          quote: >-
+            A flight of three marble steps and a portion of a peperino wall unearthed in
+            Piazza di S. Eustachio
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Stagnum Agrippae'
+          url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
+          quote: >-
+            the basin was enclosed by a low wall which rose at least 1.5 m above the water
+            level on the N side
+          supports: [known]
+    - part: court
+      guessed: >-
+        The gravelled quay round it: its width, height and surface. That it had quays is
+        from Tacitus.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Stagnum Agrippae'
+          url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
+          quote: >-
+            there was also sufficient room on the Stagnum quays
+          supports: [guessed]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Stagnum Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
+      quote: >-
+        A large artificial basin filled with still water created by M. Agrippa in a
+        natural, marshy depression
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Stagnum Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
+      quote: >-
+        These data suggest a basin of considerable size
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Stagnum Agrippae'
+      url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
+      quote: >-
+        Most believe the Stagnum received its water from the *Aqua Virgo
+      supports: [condition]
+    - source: frontinus
+      locator: '1.10'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
+      quote: >-
+        We learn that June 9 was the day that it first began to flow in the City.
+      supports: [condition]
+    - source: cassius-dio
+      locator: '53.27.1'
+      quote: >-
+        Meanwhile Agrippa beautified the city at his own expense.
+      supports: [from]
+    - source: ovid-ponto
+      locator: '1.8.38'
+      quote: >-
+        stagnaque et euripi Virgineusque liquor
+      supports: [to]
+    - source: tacitus-ann
+      locator: '15.37'
+      quote: >-
+        A raft was constructed on Agrippa’s Pool
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The lake Agrippa made of the She-goat’s Marsh, beside his baths. Its bounds are fairly
+    well known, its dates are not. It is drawn being dug from 25 BCE, when he was building
+    round it, and full from 19, when the aqueduct thought to have fed it reached the city.
+  reasoning: >-
+    About 240 by 190 m, between the modern Via di Torre Argentina, Corso del Rinascimento,
+    Piazza di S. Eustachio and the Hecatostylum (Digital Augustan Rome). No text gives the
+    year it was made. Dio (53.27.1) puts Agrippa's works in the Campus under 25 BCE, and
+    "most believe" the Aqua Virgo filled it, which first ran on 9 June in the consulship of
+    Gaius Sentius and Quintus Lucretius, 19 BCE (Frontinus 1.10); Lloyd thought it filled
+    by the baths' own water. So both the first year of its works and the year it was full
+    are inferred. Ovid sees its water among the sights of the Campus from Tomis, and it was
+    there under Nero (Tacitus), so it stood through 14 CE.
 
 - id: petronia-amnis
   kind: river
@@ -12623,6 +12736,7 @@
           supports: [known]
         - source: delbrueck-1903
           locator: 'p. 22'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
           quote: >-
             Die Capitelle bestehn aus Abacus, straffem schulterlosen Echinus ohne
             Riemchen
@@ -12745,6 +12859,7 @@
           supports: [known, guessed]
         - source: delbrueck-1903
           locator: 'p. 9'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
           quote: >-
             dreizehn Stufen hätten von der … Area des Forums zur Peristasis
             hinaufgeführt
@@ -12783,6 +12898,7 @@
           supports: [known]
         - source: delbrueck-1903
           locator: 'p. 21'
+          url: https://archive.org/download/diedreitempelam00delbgoog/diedreitempelam00delbgoog_djvu.txt
           quote: >-
             in der Vorhalle zwei Querreihen von je vier Säulen, jede Reihe mit einem
             drei Intercolumnien breiten freien Raum in der Mitte

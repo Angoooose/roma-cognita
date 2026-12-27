@@ -1,4 +1,5 @@
 import type { Ribbon } from './campus.ts'
+import type { Pool } from './basin.ts'
 import * as THREE from 'three/webgpu'
 import {
   ALWAYS,
@@ -88,8 +89,10 @@ export interface BuiltModel {
   riverCourse: [number, number][]
   /** The streams, paths and walks of the Campus Martius (campus.ts). */
   ribbons: Ribbon[]
-  /** The clumps of reeds on its banks, by the stream and in the marsh: x, y round `origin`, the ground, and their size. */
+  /** The clumps of reeds on its banks, by the stream and in the marsh: x, y round `origin`, the ground, their size and their years. */
   reeds: Float32Array
+  /** The water of its basins (basin.ts). */
+  pools: Pool[]
   /** The detail of its streets, drawn close in (street.ts). */
   street: StreetDetail
   /** Its columns' capitals, whose carving is drawn close in (capitals.ts). */
@@ -116,6 +119,11 @@ interface Monument {
    * rebuilding it, what they kept of it (pipeline model.ts `dates`).
    */
   spans?: { kind: 'burnt' | 'works' | 'finishing'; years: [number, number]; kept?: Kept }[]
+  /**
+   * The last year on record of works nobody has read the end of (pipeline load.ts
+   * `carryOn`): it stands as it was then to the end of its years.
+   */
+  held?: number
   /** The point it faces: a temple's front is the end nearer it. */
   faces: Pt
   /** What it was faced with, from the year given; stucco when not recorded. */
@@ -149,7 +157,11 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     to: number
     base?: number
   }[] = []
-  for (const m of meta.monuments as Monument[]) {
+  for (const whole of meta.monuments as Monument[]) {
+    const m = whole.held
+      ? { ...whole, years: [whole.years[0], whole.held] as [number, number] }
+      : whole
+    b.held = whole.held ? { from: whole.held, to: whole.years[1] } : null
     const stones = stonesOf(m.stone)
     const cuts = [
       ...new Set([
@@ -183,6 +195,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       })
     })
     b.mergeForms(start)
+    b.held = null
     known.push({
       id: m.id,
       start: top,
@@ -537,7 +550,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       nF * FABRIC_STRIDE + (i + 1) * TREE_STRIDE,
     )
     if (kind === TREE.reeds) {
-      reeds.push(x - ox, y - oy, ground, r)
+      reeds.push(x - ox, y - oy, ground, r, from, to)
       continue
     }
     b.dates = [from, to, 1, 0]
@@ -605,6 +618,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     riverCourse: meta.riverCourse ?? [],
     ribbons: meta.ribbons ?? [],
     reeds: new Float32Array(reeds),
+    pools: poolsOf(meta.monuments),
     street: street.done(),
     capitals: gather(b.capitals, ox, oy, COURSE),
     trees,
@@ -691,6 +705,23 @@ export function raise(
   b.finish(start, burnt ? left : (reached(m, phase, 0.4) ?? 0.4), burnt)
 }
 
+/** The water of each basin, from the year after its works. */
+function poolsOf(monuments: Monument[]): Pool[] {
+  return monuments
+    .filter((m) => m.design?.model === 'basin')
+    .map(({ design, base, years, spans }) => {
+      const { centre, size, bearing } = design!
+      const dug = (spans ?? []).filter((s) => s.kind === 'works').map((s) => s.years[1] + 1)
+      return {
+        centre: centre as Pt,
+        size: size as Pt,
+        bearing: bearing as number,
+        level: base,
+        years: [Math.max(years[0], ...dug), years[1]],
+      }
+    })
+}
+
 /** How far its works had got: its design's `progress`, or its phase's; `none` if neither says. */
 function reached(m: Monument, phase: number, none = 1) {
   const now: Record<string, unknown>[] = [
@@ -730,11 +761,11 @@ function guessedIn(d: Design | undefined, year: number) {
 
 /**
  * The types of building whose heights are the ground's: a bridge's from its river to its
- * banks, the island's from the water to its shore. So are those of a
+ * banks, the island's from the water to its shore, a basin's from its floor to its quay. So are those of a
  * tomb whose front was the rock itself (`form: 'rock'`); one built against a cliff stands
  * at its own height, and the design gives the cliff's.
  */
-const SPANS_GROUND = new Set(['bridge', 'island'])
+const SPANS_GROUND = new Set(['bridge', 'island', 'basin'])
 const spansGround = ({ design }: Monument) =>
   !!design &&
   (SPANS_GROUND.has(design.model) || (design as { form?: string }).form === 'rock')

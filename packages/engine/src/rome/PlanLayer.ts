@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu'
 import { planTextures, planUniforms } from './shading.ts'
 import { fieldUniforms, GROUND } from './fields.ts'
 import type { Evidence } from './evidence.ts'
+import { DatedGround, type GroundChange } from './dug.ts'
 import type { PlateFrame } from '../terrain/meshWorker.ts'
 
 /**
@@ -21,7 +22,7 @@ interface Outline {
   box: [number, number, number, number]
 }
 
-/** The smoothed ground in metres on the plate's grid, row 0 the north edge. */
+/** The smoothed ground in metres on the plate's grid as it is in the year shown (dug.ts), row 0 the north edge. */
 export interface Ground {
   heights: Float32Array
   width: number
@@ -30,6 +31,8 @@ export interface Ground {
   x0: number
   y1: number
   texel: number
+  /** What of it changes inside the map's years. */
+  changes: GroundChange[]
 }
 
 /** Below this scale (m per CSS px) a click inside a monument's outline picks it. */
@@ -47,6 +50,8 @@ export class PlanLayer {
   private hull: Pt[] = []
   /** The smoothed ground, for the model's own ground mesh (ModelLayer). */
   ground: Ground | null = null
+  /** The same, by year, over the texture the shaders read. */
+  private dated: DatedGround | null = null
 
   async load() {
     const meta = await fetch('/rome/plan.json')
@@ -68,7 +73,9 @@ export class PlanLayer {
       x0: pl.x0,
       y1: pl.y0 + pl.height * pl.texel,
       texel: pl.texel,
+      changes: pl.changes ?? [],
     }
+    this.dated = new DatedGround(ground.heights, pl.width, this.ground.changes)
     this.frame = {
       x0: pl.x0,
       y1: pl.y0 + pl.height * pl.texel,
@@ -76,6 +83,7 @@ export class PlanLayer {
       width: pl.width,
       height: pl.height,
       reachClamp: pl.reachClamp,
+      changes: this.ground.changes,
     }
     planUniforms.plateOrigin.value.set(pl.x0, pl.y0 + pl.height * pl.texel)
     planUniforms.plateSize.value.set(pl.width * pl.texel, pl.height * pl.texel)
@@ -137,6 +145,17 @@ export class PlanLayer {
       this.outlines.filter((o) => !grounds.has(o.id)).flatMap((o) => o.rings.flat(2)),
     )
     planUniforms.loaded.value = 1
+  }
+
+  /** Lays the ground of a year; true if it is not the last one's. */
+  setYear(year: number) {
+    const texture = planTextures.ground.value as THREE.DataTexture
+    const half = texture.image.data as unknown as Uint16Array
+    const moved = this.dated?.show(year, (k, metres) => {
+      half[k] = THREE.DataUtils.toHalfFloat(metres)
+    })
+    if (moved) texture.needsUpdate = true
+    return !!moved
   }
 
   /**

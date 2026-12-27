@@ -328,7 +328,19 @@ export class Builder {
   private base = f32(1 << 14)
   private years = f32(1 << 16)
   /** The years of what is being built now: from, to, and a span part-built (from > to for none). */
-  dates = ALWAYS
+  get dates() {
+    return this.when
+  }
+  set dates(d: number[]) {
+    const h = this.held
+    this.when = h && d[1] === h.from ? [d[0], h.to, ...d.slice(2)] : d
+  }
+  private when = ALWAYS
+  /**
+   * While building works nobody has read the end of: what stands in their last year on
+   * record (`from`) goes on standing as it was to the map's (`to`).
+   */
+  held: { from: number; to: number } | null = null
   /** How what is being built now is known (evidence.ts `LEVEL`), a triangle's in `levels`. */
   level = LEVEL.known
   private levels = f32(1 << 14)
