@@ -126,9 +126,9 @@ function readFloodplains(): Ring[] {
 /**
  * `remove-water` and `add-water` records from data/landscape-changes.yaml that apply to
  * the map's window, with geometry from data/geometry/landscape-changes.geojson. Read
- * directly, like the floodplains. v1 bakes one landscape for 133–27 BCE, so every
- * correction that applies at any point in the window is applied; per-year variants
- * come when a correction ends inside it (the Latmian Gulf silting, for one).
+ * directly, like the floodplains. v1 bakes one landscape for all the map's years, so
+ * every correction that applies in any of them is applied; per-year variants come
+ * when a correction ends inside them (the Latmian Gulf silting, for one).
  */
 function readLandscapeChanges() {
   const recordsFile = join(DATA_DIR, 'landscape-changes.yaml')
