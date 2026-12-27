@@ -46,7 +46,7 @@ import { cragRings, noise, onPlane, type Patch, sculpt, scrubOn, uncut } from '.
 import { unread } from '../load.ts'
 import { digBasin, raiseGround, endedAt, outside } from './dug.ts'
 import { layFurniture } from './furniture.ts'
-import { layShrines, SHRINE, type Wall } from './shrines.ts'
+import { COMPITUM_APART_M, layShrines, renewed, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
 import { ARCH_HALF_M, BREACHES, type Course, type CourseGate, STEP_M } from './servian.ts'
@@ -823,7 +823,7 @@ const HORREA = { cell: 26, deep: 30, street: 6 }
  */
 type Curve = [number, number][]
 /**
- * The suburb as it grew, 133–27 BCE (DESIGN.md §7.7, "The city growing"; the research
+ * The suburb as it grew, 133 BCE – 14 CE (DESIGN.md §7.7, "The city growing"; the research
  * behind it is summarised there). The texts that describe a suburb running on without
  * a break from the city (Dionysius 4.13.3–5; Strabo 5.3.7–8; Livy 1.44.4) are
  * Augustan; the one Republican witness, the law of about 45 BCE, regulates streets
@@ -832,7 +832,9 @@ type Curve = [number, number][]
  * the suburb was "less evenly distributed" than a ring round the wall (Digital
  * Augustan Rome, Continentia): built up along the Appia, in the Emporium and by the
  * bridges, thin elsewhere, with the Campus, the Caelian beyond the wall, the Vatican
- * plain and the Janiculum left to fields and tombs. Every share and reach is
+ * plain and the Janiculum left to fields and tombs. After 27 BCE only the ground where SITAR
+ * has houses or stores beginning by 14 CE fills further; along the Appia it has none, so
+ * the shares there stay. Every share and reach is
  * inferred; what they rest on is said for each.
  */
 const GROWN: {
@@ -962,6 +964,8 @@ const GROWN: {
           [-132, 0.06],
           [-59, 0.16],
           [-26, 0.22],
+          // Warehouses south of the quarter from about then (SITAR 6025, 6027, 4425).
+          [13, 0.32],
         ],
       ],
     ],
@@ -1008,6 +1012,42 @@ const GROWN: {
         [-59, 0.5],
       ],
     },
+    // Some 450 m beyond that gate, by the later Via Merulana's far end: a house "edificata in
+    // età augustea" was the first on its ground (SITAR 2945), and rooms of others in
+    // net-faced concrete stood by it (2966, 7246).
+    {
+      id: 'merulana',
+      kind: 'house',
+      deep: true,
+      ring: [
+        [12.5052, 41.8908],
+        [12.5085, 41.8908],
+        [12.509, 41.8882],
+        [12.5052, 41.8878],
+      ],
+      curve: [
+        [-27, 0],
+        [13, 0.5],
+      ],
+    },
+    // The Caelian by the later Lateran, on ground of tombs and fields: a great house there
+    // "presenta fasi dall'epoca augustea" (SITAR 3877), with net-faced walls partly of that
+    // age (3876). None is known before.
+    {
+      id: 'caelian-outer',
+      kind: 'house',
+      deep: true,
+      ring: [
+        [12.4998, 41.8885],
+        [12.5032, 41.8878],
+        [12.5036, 41.8852],
+        [12.5002, 41.8855],
+      ],
+      curve: [
+        [-27, 0],
+        [13, 0.35],
+      ],
+    },
     // The valley between the Quirinal and the Pincian: a house of the late 2nd century
     // with fine floors (SITAR 2091, 2040), about 250 m from the wall and from any road
     // that is known.
@@ -1021,9 +1061,12 @@ const GROWN: {
         [12.4885, 41.906],
         [12.483, 41.906],
       ],
+      // Walls and a fountain-house from about 27 BCE on (SITAR 1989).
       curve: [
         [-132, 0.3],
         [-79, 0.4],
+        [-26, 0.4],
+        [13, 0.5],
       ],
     },
   ],
@@ -1066,6 +1109,7 @@ const GROWN: {
       [-132, 0.1],
       [-59, 0.25],
       [-29, 0.45],
+      [-6, 0.6],
     ],
   },
   // The Caelian beyond the wall was tombs, the Campus Martialis and fields; its houses
@@ -1082,6 +1126,23 @@ const GROWN: {
     [-26, 1],
   ],
 }
+
+/**
+ * The tombs of 26 BCE to 14 CE, set in the gaps the older ones left: `share` of the older
+ * ones' tries. SITAR has 93 funerary finds that begin in 30 BCE – 14 CE to 137 in 80–31 BCE,
+ * within about 5 km: about two for every three.
+ */
+const LATE_TOMBS = { share: 0.42, years: [-25, 14] }
+
+/**
+ * The aqueducts' neighbours until the senate had them cleared. In 11 BCE its decree found the
+ * routes "encumbered with tombs and edifices and planted with trees", and ordered that
+ * "there shall be kept clear a space of fifteen feet on each side of the springs, arches, and
+ * walls", the trees "taken out by the roots" (Frontinus 2.127). So trees stand by them, `out`
+ * metres off, until then; which and how many are guesses. Houses and tombs keep 5 m off in
+ * every year, which is more than the fifteen feet.
+ */
+const ENCROACHING = { step: 9, share: 0.34, out: [2.6, 4.3], until: -11 }
 
 /** How far inside an area of `GROWN` its houses thin out to its edge, metres. */
 const GROWN_EDGE = 80
@@ -1238,6 +1299,28 @@ const QUARTERS: {
       ],
     ],
     green: true,
+  },
+  // The neighbourhood of the vicus Aescleti by the river, which its shrine "firmly anchors",
+  // on a street from north-west to south-east (Digital Augustan Rome, Compitum: Vicus
+  // Aesc(u)leti). It had officials of its own by 7 BCE, by their count. No house of it has been
+  // found: that there were some, how many and since when are guesses, as are its bounds.
+  {
+    id: 'vicus-aescleti',
+    ring: [
+      [12.4738, 41.8927],
+      [12.4747, 41.8929],
+      [12.4757, 41.8924],
+      [12.4763, 41.8917],
+      [12.4757, 41.8914],
+      [12.4747, 41.8917],
+      [12.4739, 41.8922],
+    ],
+    from: [12.47485, 41.89218],
+    curve: [
+      [-27, 0],
+      [-6, 0.4],
+      [13, 0.5],
+    ],
   },
 ]
 /** The largest building across the river with a flat terrace for a roof, m²: a guess. */
@@ -1929,7 +2012,13 @@ export function bakeModel(m: ModelInput) {
   const cuts: { id: string; base: number; years: number[]; line: Held[] }[] = []
   const sites = monuments
     .filter(
-      (mo) => mo.design && !mo.design.d.on && mo.clear !== false && mo.kind !== 'bridge',
+      (mo) =>
+        mo.design &&
+        !mo.design.d.on &&
+        mo.clear !== false &&
+        mo.kind !== 'bridge' &&
+        // A crossroads shrine stands on the street as it slopes.
+        mo.design.d.model !== 'compitum',
     )
     .sort((a, b) => Math.abs(ringArea(b.rings[0])) - Math.abs(ringArea(a.rings[0])))
   for (const mo of sites) {
@@ -2894,8 +2983,10 @@ export function bakeModel(m: ModelInput) {
   // later ones take their site from the houses in the year they were begun.
   const clearing = monuments.filter((mo) => mo.clear !== false)
   // So do those whose design says their site was open ground before them (`open`).
+  // A crossroads shrine stands in the street, so the streets are not laid out round it.
   const keptOpen = (mo: (typeof monuments)[number]) =>
-    yearsOf(mo.id)[0] <= WINDOW[0] || mo.design?.d.open === true
+    mo.design?.d.model !== 'compitum' &&
+    (yearsOf(mo.id)[0] <= WINDOW[0] || mo.design?.d.open === true)
   const early = clearing.filter(keptOpen)
   const late = clearing.filter((mo) => !keptOpen(mo))
   const inside = (p: Pt, mo: (typeof monuments)[number]) =>
@@ -2946,12 +3037,19 @@ export function bakeModel(m: ModelInput) {
       -100000,
       ...freed.filter((f) => overlaps(f.ring, pts.slice(0, 4))).map((f) => f.from),
     )
+  // An old crossroads shrine stood in the open street, as did one whose design says so
+  // (`open`), so no house stands over or against it.
+  const streetShrineIn = (mo: (typeof monuments)[number], pts: Pt[]) =>
+    mo.design?.d.model === 'compitum' &&
+    (yearsOf(mo.id)[0] <= WINDOW[0] || mo.design.d.open === true) &&
+    (distToRing(mo.design.centre, [...pts, pts[0]]) < Math.max(...mo.design.size) / 2 + 1 ||
+      inRing(mo.design.centre, pts))
   const until = (pts: Pt[], own?: RecordedGround) =>
     Math.min(
       100000,
       ...spread.filter((s) => pts.some((q) => inRing(q, s.ring))).map((s) => s.from - 1),
       ...late
-        .filter((mo) => pts.some((q) => inside(q, mo)))
+        .filter((mo) => pts.some((q) => inside(q, mo)) || streetShrineIn(mo, pts))
         .map((mo) => yearsOf(mo.id)[0] - 1),
       ...laidOut
         .filter((gr) => gr !== own && pts.some((q) => inRing(q, gr.ring)))
@@ -3286,7 +3384,8 @@ export function bakeModel(m: ModelInput) {
   const city = layCity({
     circuit: m.circuit,
     gates: m.course.gates,
-    streets: m.streets,
+    // The street of the vicus Aescleti lies out by the river, so none in the city grows from it.
+    streets: m.streets.filter((l) => l.id !== 'road-vicus-aescleti'),
     pieces: excavatedPieces(),
     forum: forumCore,
     squares: open,
@@ -3504,7 +3603,7 @@ export function bakeModel(m: ModelInput) {
     [-30, 0, 30].flatMap((dx) =>
       [-30, 0, 30].flatMap((dy) => walls.get(cellKey(x + dx, y + dy)) ?? []),
     )
-  const shrines = layShrines(
+  const laidShrines = layShrines(
     wide,
     lanes,
     OLD_SHRINES.map(({ at: q, form }) => ({ at: projection.forward(...q) as Pt, form })),
@@ -3518,6 +3617,17 @@ export function bakeModel(m: ModelInput) {
     (p) => at(p[0], p[1]),
     furniture.basins.map((b): Pt => [b[0], b[1]]),
     mulberry32(2657),
+  )
+  // Those near one with a record of its own give way to it.
+  const recorded = monuments.filter((mo) => mo.design?.d.model === 'compitum')
+  const shrines = renewed(
+    laidShrines.filter((s) =>
+      recorded.every(
+        ({ design }) =>
+          Math.hypot(design!.centre[0] - s[0], design!.centre[1] - s[1]) > COMPITUM_APART_M,
+      ),
+    ),
+    mulberry32(2658),
   )
 
   // Outside it the suburb (`GROWN`), built on the country's own plots (fields.ts): a
@@ -4071,52 +4181,60 @@ export function bakeModel(m: ModelInput) {
       )
     )
   }
+  // Once for the tombs of `GROWN.tombs`, and again for the later ones between them.
+  const later = mulberry32(2059)
   // (None is attested along the southern Campus' roads of earth.)
-  for (const l of m.streets.filter((s) => s.road && !s.earth)) {
-    for (let k = 0; k + 1 < l.pts.length; k++) {
-      const [a, b] = [l.pts[k], l.pts[k + 1]]
-      const L = Math.hypot(b[0] - a[0], b[1] - a[1])
-      const [ux, uy] = [(b[0] - a[0]) / (L || 1), (b[1] - a[1]) / (L || 1)]
-      for (let t = 0; t < L; t += TOMBS.step)
-        for (const side of [-1, 1]) {
-          const on: Pt = [a[0] + ux * t, a[1] + uy * t]
-          const fromWall = distToRing(on, m.circuit)
-          if (inCircuit(on[0], on[1]) || fromWall < TOMBS.from || fromWall > TOMBS.reach)
-            continue
-          // The tombs stood thickest at the end of the window (`GROWN.tombs`): the most
-          // there were, a fifth more than the curve's ×1.0 of about 45 BCE.
-          if (toss() > 1.2 * TOMBS.density * Math.exp(-fromWall / TOMBS.fall)) continue
-          const from = builtFrom(GROWN.tombs, toss()) ?? -26
-          const { w, l: d, h, ...as } = tombOf(from, toss)
-          const back = TOMBS.roadHalf + TOMBS.gap + d / 2 + toss() * TOMBS.stagger
-          const c: Pt = [on[0] - uy * side * back, on[1] + ux * side * back]
-          // Its front to the road: across it, towards the road's line.
-          const angle = Math.atan2(uy, ux)
-          const corners = rect(c[0], c[1], w + 1, d + 1, angle)
-          if (!reachOk(c) || !corners.every((q) => allowed(q, true)) || !allowed(c, true))
-            continue
-          if (onAnyRoad([c, ...corners])) continue
-          // Across the river the houses line the roads, and the tombs begin where they end.
-          if (quarters.some((q) => q.green && inRing(c, q.pts))) continue
-          const rr = Math.hypot(w, d) / 2
-          if (placed.near(c, rr + 1.5)) continue
-          placed.add(c, rr)
-          roadTombs.push({
-            model: 'roadTomb',
-            ...as,
-            roll: round(as.roll, 100),
-            h: round(h),
-            centre: [round(c[0]), round(c[1])],
-            size: [round(w), round(d)],
-            // Radians clockwise from north, as designs.ts has it.
-            bearing: round(Math.atan2(uy * side, -ux * side), 1000),
-            base: round(Math.min(...corners.map((q) => at(q[0], q[1])))),
-            // The first year it stands.
-            from,
-          })
-        }
+  for (const late of [false, true])
+    for (const l of m.streets.filter((s) => s.road && !s.earth)) {
+      for (let k = 0; k + 1 < l.pts.length; k++) {
+        const [a, b] = [l.pts[k], l.pts[k + 1]]
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+        const [ux, uy] = [(b[0] - a[0]) / (L || 1), (b[1] - a[1]) / (L || 1)]
+        for (let t = 0; t < L; t += TOMBS.step)
+          for (const side of [-1, 1]) {
+            const on: Pt = [a[0] + ux * t, a[1] + uy * t]
+            const fromWall = distToRing(on, m.circuit)
+            if (inCircuit(on[0], on[1]) || fromWall < TOMBS.from || fromWall > TOMBS.reach)
+              continue
+            // The tombs stood thickest at the end of the window (`GROWN.tombs`): the most
+            // there were, a fifth more than the curve's ×1.0 of about 45 BCE.
+            const draw = late ? later : toss
+            const chance = 1.2 * TOMBS.density * Math.exp(-fromWall / TOMBS.fall)
+            if (draw() > chance * (late ? LATE_TOMBS.share : 1)) continue
+            const [y0, y1] = LATE_TOMBS.years
+            const from = late
+              ? y0 + Math.floor(draw() * (y1 - y0 + 1))
+              : (builtFrom(GROWN.tombs, draw()) ?? -26)
+            const { w, l: d, h, ...as } = tombOf(from, draw)
+            const back = TOMBS.roadHalf + TOMBS.gap + d / 2 + draw() * TOMBS.stagger
+            const c: Pt = [on[0] - uy * side * back, on[1] + ux * side * back]
+            // Its front to the road: across it, towards the road's line.
+            const angle = Math.atan2(uy, ux)
+            const corners = rect(c[0], c[1], w + 1, d + 1, angle)
+            if (!reachOk(c) || !corners.every((q) => allowed(q, true)) || !allowed(c, true))
+              continue
+            if (onAnyRoad([c, ...corners])) continue
+            // Across the river the houses line the roads, and the tombs begin where they end.
+            if (quarters.some((q) => q.green && inRing(c, q.pts))) continue
+            const rr = Math.hypot(w, d) / 2
+            if (placed.near(c, rr + 1.5)) continue
+            placed.add(c, rr)
+            roadTombs.push({
+              model: 'roadTomb',
+              ...as,
+              roll: round(as.roll, 100),
+              h: round(h),
+              centre: [round(c[0]), round(c[1])],
+              size: [round(w), round(d)],
+              // Radians clockwise from north, as designs.ts has it.
+              bearing: round(Math.atan2(uy * side, -ux * side), 1000),
+              base: round(Math.min(...corners.map((q) => at(q[0], q[1])))),
+              // The first year it stands.
+              from,
+            })
+          }
+      }
     }
-  }
 
   // --- farms ---------------------------------------------------------------------------
   // Out in the farmland, farms of the kinds excavated (farms.ts), on the ground the farm
@@ -4410,6 +4528,45 @@ export function bakeModel(m: ModelInput) {
       t.years[0],
       Math.min(t.years[1], crownUntil([t.x, t.y], t.r, t.ground)),
     ])
+  // Those by the aqueducts, until they were rooted out (`ENCROACHING`).
+  const beside = mulberry32(1127)
+  for (const { course, runs } of aqueducts) {
+    if (yearsOf(course.channels[0].id)[0] > ENCROACHING.until) continue
+    for (const run of runs) {
+      if (run.kind === 'shafts') continue
+      for (let i = 0; i + 1 < run.pts.length; i++) {
+        const [a, b] = [run.pts[i], run.pts[i + 1]]
+        const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+        const [ux, uy] = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]
+        for (let t = beside() * ENCROACHING.step; t < L; t += ENCROACHING.step)
+          for (const side of [-1, 1]) {
+            const [roll, far, size, sort] = [beside(), beside(), beside(), beside()]
+            if (roll > ENCROACHING.share) continue
+            const [o0, o1] = ENCROACHING.out
+            const off = course.size.width / 2 + o0 + (o1 - o0) * far
+            const p: Pt = [a[0] + ux * t - uy * side * off, a[1] + uy * t + ux * side * off]
+            const r = 1.1 + size * 0.9
+            if (
+              m.reach[idx(p[0], p[1])] > MODEL_REACH_M ||
+              inCircuit(p[0], p[1]) ||
+              onWall(p) ||
+              insideMonument(p) ||
+              lots.near(p, 1) ||
+              placed.near(p, 4) ||
+              streetGrid.nearest(p).d < 7 ||
+              monumentGrid.nearest(p).d < 8 ||
+              toStream(p) < 6 ||
+              toPath(p) < 3
+            )
+              continue
+            tree(p[0], p[1], r, sort < 0.6 ? TREE.oak : TREE.olive, [
+              -100000,
+              Math.min(ENCROACHING.until, crownUntil(p, r)),
+            ])
+          }
+      }
+    }
+  }
   // The banks: no trees on open ground, which is the Campus' meadow and the river port's.
   const docks = m.wharves.map((w) => bandBehind(w, -4, WHARF_CLEAR_M))
   const bank = bankPlants(g, m.water, (p, isTree) => {

@@ -9,15 +9,17 @@
  * 5 km of the city, read through its WFS, also give the mix. Of 89 that begin before
  * 80 BCE, 16 are described as built of blocks, 14 as walled plots and 4 as tombs for urns
  * (columbaria); of 84 that begin in 80–28 BCE, 36 are such tombs for urns, 31 are in
- * net-faced concrete and 20 have boundary stones. Many finds are too broken to
+ * net-faced concrete and 20 have boundary stones. Of 93 that begin in 30 BCE – 14 CE, 39 are
+ * tombs for urns, 26 in net-faced concrete and 5 of blocks: the great ones "were almost
+ * exclusively constructed under Augustus" (Mayer, AJA, on Borbonus 2014). Many finds are too broken to
  * tell, and a tomb of poor stuff is found less often than one of great blocks, so the
  * shares lean on these counts and are not taken from them.
  */
 export type TombStone = 'peperino' | 'tufa' | 'aniene' | 'travertine' | 'reticulate'
 
 export interface TombType {
-  /** Its share of the tombs built before 80 BCE, in 80–51 and from 50. */
-  share: [number, number, number]
+  /** Its share of the tombs built before 80 BCE, in 80–51, in 50–27 and from 26. */
+  share: [number, number, number, number]
   /** Metres along the road, back from it (null: as wide), and high: the least and the most. */
   w: [number, number]
   l: [number, number] | null
@@ -37,7 +39,7 @@ export const TOMB_TYPES: Record<string, TombType> = {
    * has a Doric frieze (Parco Archeologico dell'Appia Antica; rebuilt by Canina).
    */
   dado: {
-    share: [0.4, 0.27, 0.12],
+    share: [0.4, 0.27, 0.12, 0.07],
     w: [3.2, 6],
     l: [3, 5.2],
     h: [3, 4.6],
@@ -54,7 +56,7 @@ export const TOMB_TYPES: Record<string, TombType> = {
    * "tipico dell'età repubblicana", so a few are older.
    */
   ara: {
-    share: [0.06, 0.22, 0.14],
+    share: [0.06, 0.22, 0.14, 0.13],
     w: [2.7, 4.2],
     l: [2.3, 3.6],
     h: [3, 4.3],
@@ -70,7 +72,7 @@ export const TOMB_TYPES: Record<string, TombType> = {
    * cut over it (Sovrintendenza Capitolina, Sepolcri repubblicani di via Statilia).
    */
   chamber: {
-    share: [0.24, 0.13, 0.05],
+    share: [0.24, 0.13, 0.05, 0.03],
     w: [3.6, 5],
     l: [3.4, 4.8],
     h: [3, 3.9],
@@ -85,7 +87,7 @@ export const TOMB_TYPES: Record<string, TombType> = {
    * (the same page and its photographs).
    */
   pair: {
-    share: [0.04, 0.11, 0.07],
+    share: [0.04, 0.11, 0.07, 0.03],
     w: [6, 7.4],
     l: [3.6, 4.8],
     h: [3.7, 4.3],
@@ -98,7 +100,7 @@ export const TOMB_TYPES: Record<string, TombType> = {
    * 2.30 m high, 0.56 by 0.48 m, that held the ashes, of about 50 BCE on (PA 18166).
    */
   plot: {
-    share: [0.26, 0.17, 0.1],
+    share: [0.26, 0.17, 0.1, 0.1],
     w: [6, 9.5],
     l: [5, 7.5],
     h: [1.6, 2.2],
@@ -115,7 +117,7 @@ export const TOMB_TYPES: Record<string, TombType> = {
    * moulding on top, of the 2nd or 1st century, stood on the Salaria (PA 18009).
    */
   aedicula: {
-    share: [0, 0.1, 0.1],
+    share: [0, 0.1, 0.1, 0.08],
     w: [2.7, 3.7],
     l: [2.8, 3.6],
     h: [6.2, 7.8],
@@ -131,7 +133,7 @@ export const TOMB_TYPES: Record<string, TombType> = {
    * also favours the mound). The generated ones keep to the smaller sizes.
    */
   drum: {
-    share: [0, 0, 0.09],
+    share: [0, 0, 0.09, 0.06],
     w: [9, 16],
     l: null,
     h: [2.8, 4.2],
@@ -144,7 +146,7 @@ export const TOMB_TYPES: Record<string, TombType> = {
    * height and how the vault showed are guessed.
    */
   columbarium: {
-    share: [0, 0, 0.33],
+    share: [0, 0, 0.33, 0.5],
     w: [3.8, 5.4],
     l: [3.8, 5.4],
     h: [2.9, 3.6],
@@ -156,21 +158,26 @@ export const TOMB_TYPES: Record<string, TombType> = {
 /** The share of the tombs of a type found with boundary stones that have them, from 80 BCE: illustrative. */
 const MARKED = 0.6
 
+/** Of the tombs for urns from 26 BCE, the share that show only a low entrance: a guess. */
+const SUNK = 0.45
+
 /** A tomb's type, size and stone for the year it was built. */
 export function tombOf(from: number, rand: () => number) {
-  const age = from < -79 ? 0 : from < -49 ? 1 : 2
+  const age = from < -79 ? 0 : from < -49 ? 1 : from < -25 ? 2 : 3
   const between = ([a, b]: [number, number]) => a + (b - a) * rand()
   let left = rand()
   const types = Object.entries(TOMB_TYPES)
   const [kind, t] =
     types.find(([, { share }]) => (left -= share[age]) < 0) ?? types[types.length - 1]
   const w = between(t.w)
-  const stones = t.stone[age === 2 ? 1 : 0]
+  // Many of the later tombs for urns lay mostly underground, with little to see over it.
+  const sunk = kind === 'columbarium' && age === 3 && rand() < SUNK
+  const stones = t.stone[age >= 2 ? 1 : 0]
   return {
     kind,
     w,
     l: t.l ? between(t.l) : w,
-    h: between(t.h),
+    h: sunk ? 2.45 : between(t.h),
     stone: stones[Math.floor(rand() * stones.length)],
     roll: rand(),
     cippi: !!t.marked && age > 0 && rand() < MARKED,

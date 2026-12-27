@@ -1,4 +1,6 @@
 import * as THREE from 'three/webgpu'
+import { beam, lag, SITE_COLOURS, scaffold } from './works.ts'
+import { clutter, COL, cubes, dirt, heap, pit, yearly } from './worksite.ts'
 import { Frame, PART } from './architecture.ts'
 import { BARE_TUFA, C, type Pt, STONE } from './builder.ts'
 import { bust, effigy } from './statues.ts'
@@ -721,4 +723,72 @@ export function galbasTomb(F: Frame, w: number, l: number, h: number) {
   block(F, w, l, 0, -F.deep, top, TOMB_STONE.tufa, false)
   crown(F, w, l, top, 0.42, TOMB_STONE.peperino, 0.28)
   tabula(F, 0, l / 2, w * 0.6, h * 0.42, h * 0.72, C.travertine)
+}
+
+/** Its two years of works: the rooms' walls rising between the trenches, then up to their vaults' wooden forms. */
+export function urnHousesWorks(F: Frame, w: number, l: number, h: number, [n, rows]: Pt) {
+  const [cw, cl] = [w / n, l / rows]
+  const deep = cl - (rows > 1 ? 1.4 : 0)
+  yearly(F, 2, (S, i) => {
+    dirt(S, [-w / 2 - 4, w / 2 + 4, -l / 2 - 3.5, l / 2 + 4.5], 4)
+    for (let a = 0; a < n; a++)
+      for (let k = 0; k < rows; k++) {
+        const G = S.sub(-w / 2 + (a + 0.5) * cw, -l / 2 + (k + 0.5) * cl)
+        // Not every wall is at the same height.
+        const top = i ? h - 0.35 : 0.5 + lag(a + k * n) * 0.9
+        const [u, v, t] = [(cw - 0.3) / 2, deep / 2, 0.45]
+        const wall = (u0: number, u1: number, v0: number, v1: number, z: number) =>
+          G.box(u0, u1, v0, v1, -G.deep, z, TOMB_STONE.reticulate, CONCRETE)
+        wall(-u, u, -v, -v + t, top)
+        wall(-u, -u + t, -v + t, v, top)
+        wall(u - t, u, -v + t, v, top)
+        wall(-u + t, -0.45, v - t, v, top)
+        wall(0.45, u - t, v - t, v, top)
+        if (!i) continue
+        // The ribs its vault will be cast on.
+        for (let r = 0; r <= 3; r++) {
+          const y = -v + t + ((deep - 2 * t) * (r + 0.5)) / 4
+          const at = (q: number): number[] => {
+            const g = (Math.PI * q) / 6
+            return [-Math.cos(g) * (u - t), y, top + Math.sin(g) * cw * 0.16]
+          }
+          for (let q = 0; q < 6; q++) beam(G, at(q), at(q + 1), 0.12, SITE_COLOURS.pole)
+        }
+      }
+    clutter(S, () => {
+      heap(S.sub(-w / 2 - 2.4, l / 2 + 1), 1.2, 0.8, COL.rubble, 3)
+      cubes(S.sub(w / 2 + 2.2, l / 2 + 1.4, 0.3), 3)
+      if (!i) pit(S.sub(w / 2 + 2, -l / 2 - 0.5))
+      else {
+        const v = l / 2 + 1.1
+        const faces = [
+          { a: [-w / 2, v] as Pt, b: [w / 2, v] as Pt, inward: [0, -1] as Pt, reach: 0.8 },
+        ]
+        scaffold(S, faces, 0, h + 0.6)
+      }
+    })
+  })
+}
+
+/**
+ * Houses for urns side by side, `n` across and `rows` deep over w × l (pipeline
+ * designs/city.ts): the columbaria that have a record, each room a `columbarium`.
+ */
+export function urnHouses(F: Frame, w: number, l: number, h: number, [n, rows]: Pt) {
+  const [cw, cl] = [w / n, l / rows]
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < rows; j++)
+      columbarium(
+        F.sub(-w / 2 + (i + 0.5) * cw, -l / 2 + (j + 0.5) * cl),
+        cw - 0.3,
+        cl - (rows > 1 ? 1.4 : 0),
+        {
+          kind: 'columbarium',
+          stone: 'reticulate',
+          h: h - ((i + j) % 2) * 0.35,
+          roll: ((i * 3 + j * 5) % 10) / 10,
+          cippi: false,
+        } as RoadTomb,
+        TOMB_STONE.reticulate,
+      )
 }

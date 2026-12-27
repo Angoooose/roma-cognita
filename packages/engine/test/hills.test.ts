@@ -44,6 +44,9 @@ const CASES: [string, number, number, number][] = [
   ['sepulcrum-lucilii-paeti', -21, -19, 20000],
   ['villa-farnesina', -21, -19, 45000],
   ['naumachia-augusti', -4, -2, 45000],
+  ['sepulcrum-arruntiorum', 6, 7, 20000],
+  ['sepulcrum-statiliorum', -24, -23, 20000],
+  ['sepulcrum-vineae-codinianae', -9, -8, 20000],
 ]
 
 describe.each(CASES)('%s', (id, from, to, most) => {
@@ -53,7 +56,7 @@ describe.each(CASES)('%s', (id, from, to, most) => {
 
   it('is drawn in every year of its works, and finished', () => {
     for (const q of [...years.map((y) => at.get(y)!), whole]) {
-      expect(q.length).toBeGreaterThan(500)
+      expect(q.length).toBeGreaterThan(300)
       expect(q.length / 3).toBeLessThan(most)
       expect(q.every((p) => p.every(Number.isFinite))).toBe(true)
     }

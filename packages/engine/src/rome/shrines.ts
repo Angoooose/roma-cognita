@@ -1,9 +1,13 @@
 import * as THREE from 'three/webgpu'
 import { Frame, PART } from './architecture.ts'
-import { type Builder, C, STONE } from './builder.ts'
+import { ALWAYS, type Builder, C, STONE } from './builder.ts'
+import { athlete } from './statues.ts'
 
-/** Each: x, y, bearing it faces, form and ground, as the pipeline lays them (shrines.ts `SHRINE`). */
-export type Shrine = [number, number, number, number, number]
+/**
+ * Each: x, y, bearing it faces, form and ground, and the year it is made anew in marble if it
+ * is, as the pipeline lays them (shrines.ts `SHRINE`, `renewed`).
+ */
+export type Shrine = [number, number, number, number, number, number?]
 const FORM = { painted: 0, niche: 1, altar: 2, chapel: 3 }
 
 const WHITE = new THREE.Color('#E9E2D2')
@@ -17,7 +21,7 @@ const ASH = new THREE.Color('#6C645B')
 
 /**
  * The shrines of the crossroads, the Lares Compitales' (DESIGN.md §7.7). What is left of
- * those of these years is plain, and Augustus' marble altars, from 7 BCE, are later:
+ * those before Augustus is plain:
  *
  * - against a wall, a plastered masonry altar, and over it a painting of the two Lares
  *   and two snakes, or a niche: the "painted façades and/or masonry altars" of Pompeii,
@@ -27,16 +31,30 @@ const ASH = new THREE.Color('#6C645B')
  *   neighbourhood put up at Ostia at the end of the Republic (Bakker 1994, 124);
  * - a chapel, the Compitum Acilium's in size and plan: a podium of 2.38 by 2.80 m, 1.40 m
  *   high, four steps, two columns and a cella behind them (Bakker 1994, 125). That is
- *   of 5 BCE and faced in travertine and marble; here it is stuccoed tufa.
+ *   of 5 BCE and faced in travertine and marble; the older ones are stuccoed tufa.
+ *
+ * From its year of renewal (pipeline `renewed`) a shrine is marble: the chapel faced as the
+ * Compitum Acilium was, the altar a marble one on travertine paving, as the vicus Aescleti's
+ * (Digital Augustan Rome). The laurels carved on it are guessed for each.
  */
-export function shrine(b: Builder, [x, y, bearing, form, ground]: Shrine) {
+export function shrine(b: Builder, [x, y, bearing, form, ground, renewed]: Shrine) {
   const F = new Frame(b, x, y, bearing, ground)
-  if (form === FORM.chapel) return chapel(F)
-  if (form === FORM.altar) return standing(F)
+  if (renewed === undefined) return built(F, form, false)
+  b.dates = [ALWAYS[0], renewed - 1, 1, 0]
+  built(F, form, false)
+  b.dates = [renewed, ALWAYS[1], 1, 0]
+  built(F, form, true)
+  b.dates = ALWAYS
+}
+
+function built(F: Frame, form: number, marble: boolean) {
+  if (form === FORM.chapel) return chapel(F, marble ? 'marble' : 'stucco')
+  if (form === FORM.altar) return marble ? marbleAltar(F, 1.3) : standing(F)
   // Against its wall, which is at v = 0.
   const niche = form === FORM.niche
-  altar(F, 0, 0.36, 0.92, 0.62, 0.95, WHITE)
-  F.box(-0.47, 0.47, 0.66, 0.69, 0.18, 0.62, RED, null)
+  altar(F, 0, 0.36, 0.92, 0.62, 0.95, marble ? STONE.marble.face : WHITE)
+  if (marble) laurel(F, 0, 0.675, 0.2, 0.52)
+  else F.box(-0.47, 0.47, 0.66, 0.69, 0.18, 0.62, RED, null)
   if (niche) {
     // A shallow niche in a stuccoed frame, its little gable, and the Lares in it.
     F.box(-0.62, 0.62, -0.05, 0.05, 1.25, 2.55, WHITE)
@@ -285,8 +303,72 @@ function standing(F: Frame) {
   F.column(-1, -1, 0.34, 0.9, 2.35, 'tuscan', face)
 }
 
-function chapel(F: Frame) {
-  const { face, shade } = STONE.stucco
+/** A twig of laurel carved on an altar's face at `v`, from z up `h`. */
+function laurel(F: Frame, u: number, v: number, z: number, h: number) {
+  const col = STONE.marble.shade
+  F.box(u - 0.012, u + 0.012, v, v + 0.02, z, z + h, col, null)
+  for (let k = 0; k < 5; k++)
+    for (const s of [-1, 1]) {
+      const y = z + h * (0.12 + k * 0.17)
+      flat(
+        F,
+        [
+          [u, y],
+          [u + s * 0.1, y + 0.03],
+          [u + s * 0.17, y + 0.12],
+          [u + s * 0.06, y + 0.09],
+        ],
+        v + 0.018,
+        col,
+      )
+    }
+}
+
+/** A marble altar on a square of travertine paving, `half` to a side, laurel carved on its front. */
+function marbleAltar(F: Frame, half: number) {
+  const { face, shade } = STONE.travertine
+  F.box(-half, half, -half, half, -1, 0.12, face, shade)
+  F.box(-0.78, 0.78, -0.66, 0.66, 0.12, 0.3, STONE.marble.shade)
+  altar(F.sub(0, 0, 0, 0.3), 0, 0, 1.1, 0.86, 1.08, STONE.marble.face)
+  for (const s of [-1, 1]) laurel(F, s * 0.26, 0.435, 0.56, 0.56)
+}
+
+/** A shrine with a record of its own (pipeline designs/city.ts). */
+export interface Compitum {
+  form: 'chapel' | 'altar' | 'mercury' | 'old'
+}
+
+/**
+ * - `chapel`: the Compitum Acilium.
+ * - `altar`: the vicus Aescleti's, its altar on its paving before a small chapel.
+ * - `mercury`: by S. Martino ai Monti, a podium faced in marble; behind it the base of a statue
+ *   of Mercury; and behind that the old altar of travertine, `old` alone before.
+ */
+export function compitum(F: Frame, d: Compitum) {
+  if (d.form === 'chapel') return chapel(F, 'marble')
+  if (d.form === 'altar') {
+    marbleAltar(F.sub(0, 1.5), 1.45)
+    return chapel(F.sub(0, -1.7), 'marble')
+  }
+  const { face, shade } = STONE.travertine
+  const back = F.sub(0, -3.1)
+  back.box(-0.95, 0.95, -0.95, 0.95, -1, 0.12, shade)
+  altar(back.sub(0, 0, 0, 0.12), 0, 0, 1.25, 1.25, 1.05, face)
+  if (d.form === 'old') return
+  const { face: white, shade: grey } = STONE.marble
+  // The podium, 4 by 5 m, with a step round it.
+  F.box(-2.2, 2.2, -0.7, 4.2, -1, 0.18, shade)
+  F.box(-2, 2, -0.5, 4, 0.18, 1, white, grey)
+  F.box(-2.08, 2.08, -0.58, 4.08, 0.86, 1, white, grey, true)
+  // Mercury on his base, looking out over it.
+  F.box(-0.52, 0.52, -1.85, -0.95, -1, 0.2, grey)
+  F.box(-0.42, 0.42, -1.75, -1.05, 0.2, 1.7, white, grey)
+  F.box(-0.5, 0.5, -1.83, -0.97, 1.7, 1.84, white, grey, true)
+  athlete(F, 0, -1.4, 1.84, 1.75, white, 0)
+}
+
+function chapel(F: Frame, stone: 'stucco' | 'marble' = 'stucco') {
+  const { face, shade } = STONE[stone]
   const [w, d, h] = [2.38 / 2, 2.8, 1.4]
   // From the back of the podium at v0 to its front at v1; the steps before it, between two cheeks.
   const [v0, v1] = [-2, -2 + d]

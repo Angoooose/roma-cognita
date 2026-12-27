@@ -5115,7 +5115,7 @@
   names:
     - { text: Area of the Magna Mater, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -9194,7 +9194,7 @@
     - { text: Vicus Cuprius, lang: la, preferred: true }
     - { text: Vicus Ciprius, lang: la }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'vici#Cuprius, s.v. Vicus Cuprius' }
@@ -9858,7 +9858,7 @@
   names:
     - { text: Via Tiburtina, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Tiburtina, pp. 568–569' }
@@ -10841,7 +10841,7 @@
   names:
     - { text: Velabrum, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10878,6 +10878,12 @@
         Late-Republican and Augustan writers preserve an image of the ancient Velabrum
       supports: [to]
     - { source: pleiades, locator: places/432833118 }
+    - source: ovid-fasti
+      locator: '6.405–406'
+      url: 'https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php'
+      quote: >-
+        Where processions file through the Velabrum to the Circus
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -11343,6 +11349,56 @@
     the 1st century CE, so it has none here. Drawn as trodden earth: its surface is not
     known, and the censors of 174 BCE paved the streets in the city but gravelled the
     roads outside it (Livy 41.27).
+
+- id: road-vicus-aescleti
+  kind: road
+  within: roma
+  location: [12.47486, 41.8922]
+  names:
+    - { text: Vicus Aesculeti, lang: la, preferred: true }
+    - { text: Oak Grove Street, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Compitum: Vicus Aesc(u)leti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
+      quote: >-
+        the shrine faced an ancient NW-SE thoroughfare
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Porticus: Vicus Aesc(u)leti'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-vicus-aesculeti/'
+      quote: >-
+        parallel to an ancient thoroughfare, which has plausibly been addressed as the
+        main avenue
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Porticus: Vicus Aesc(u)leti'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-vicus-aesculeti/'
+      quote: >-
+        the building techniques suggest a 2nd-c. B.C. date
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Compitum: Vicus Aesc(u)leti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
+      quote: >-
+        during late-19th c. construction work in Via Arenula
+      supports: [location, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A street near the river, probably named after an oak grove. A long portico ran beside
+    it from the 2nd century BCE, and under Augustus the neighborhood’s shrine stood on it.
+    Only a short stretch is known, so the rest of its line is a guess. No houses have been
+    found here, but a neighborhood with its own officials must have had some.
+  reasoning: >-
+    The street is taken to be as old as the portico it ran beside. That portico, seen
+    under the Via Arenula, is not drawn: its length is not known. Lanciani and later
+    scholars take the street for the one that gave the neighborhood its name, which is
+    likely but not certain. It is drawn as trodden earth, since the only paving reported
+    is the shrine's own.
 
 - id: road-largo-argentina
   kind: road
@@ -12249,7 +12305,7 @@
   names:
     - { text: Carinae, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -13108,7 +13164,7 @@
     - { text: Aedes Semonis Sanci Dii Fidii, lang: la, preferred: true }
     - { text: Temple of Semo Sancus Dius Fidius, lang: en, preferred: true }
   from: 466 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -13160,6 +13216,12 @@
         whom the Romans call Sancus
       supports: [to]
     - { source: pleiades, locator: places/504705904 }
+    - source: ovid-fasti
+      locator: '6.213–218'
+      url: 'https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php'
+      quote: >-
+        The Sabines of old granted him a shrine accordingly
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -13493,7 +13555,7 @@
     - { text: Aedes Victoriae, lang: la, preferred: true }
     - { text: Temple of Victoria, lang: en, preferred: true }
   from: 294 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -13649,8 +13711,7 @@
     outline of the Magna Mater's podium to within about a metre. Its tufa temple was
     restored "during the third quarter of the 1st c. B.C." with a Corinthian order in
     travertine on the same plan (Digital Augustan Rome, after Pensabene): the same page
-    also says "perhaps in the wake of the fire of A.D. 3", after the period. The map
-    takes the change as about 40 BCE and draws the older columns Tuscan, their order not
+    also says "perhaps in the wake of the fire of A.D. 3". The map takes the change as about 40 BCE and draws the older columns Tuscan, their order not
     recorded.
 
 - id: aedicula-victoriae-virginis
@@ -17888,7 +17949,7 @@
     - { text: Aedes Fortunae, lang: la, preferred: true }
     - { text: Temple of Fortuna at S. Omobono, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -17986,7 +18047,7 @@
     - { text: Aedes Matris Matutae, lang: la, preferred: true }
     - { text: Temple of Mater Matuta, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -18403,7 +18464,7 @@
   names:
     - { text: Embankment of the Forum Boarium, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -18510,7 +18571,7 @@
     - { text: Portus Tiberinus, lang: la, preferred: true }
     - { text: River Harbour, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -18610,7 +18671,7 @@
   names:
     - { text: the street to the Pons Aemilius, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: digital-augustan-rome
@@ -25057,6 +25118,460 @@
     the houses by the river. The three years of digging are a guess. The trees of the
     grove are drawn from 5 CE, after both grandsons had died, which is also a guess.
 
+# --- the ordinary city: crossroads shrines and tombs for urns
+
+- id: compitum-acili
+  kind: altar
+  within: roma
+  location: [12.49056, 41.89121]
+  names:
+    - { text: Compitum Acili, lang: la, preferred: true }
+    - { text: Crossroads Shrine of Acilius, lang: en, preferred: true }
+  from: 5 BCE
+  to: after 14 CE
+  condition:
+    - { value: standing, from: 5 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A square base about 3 m across, with four steps up to it.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Compitum Acili'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-acili/'
+          quote: >-
+            consisted of a small distyle shrine atop a square podium
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Compitum Acili'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-acili/'
+          quote: >-
+            reached by a short flight of 4 steps
+          supports: [known]
+    - part: columns
+      known: >-
+        Two columns stood in front.
+      guessed: >-
+        How tall they were.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Compitum Acili'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-acili/'
+          quote: >-
+            consisted of a small distyle shrine atop a square podium
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A small gable.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Compitum Acili'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-acili/'
+      quote: >-
+        Inscriptions date the monument to 5 B.C.
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Compitum Acili'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-acili/'
+      quote: >-
+        marking the intersection of the *Sacra Via with a street running N–S
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Compitum Acili'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-acili/'
+      quote: >-
+        Its well-preserved remains were excavated by Colini in 1932
+      supports: [to, location]
+  confidence: certain
+  review: draft
+  note: >-
+    Each Roman neighborhood had a shrine where its streets met. The people living there
+    honored the Lares, the gods who watched over the crossroads. This one is the best
+    preserved in Rome. It turned up in 1932, when Mussolini’s road to the Colosseum was
+    being dug.
+  reasoning: >-
+    Which way it faced is a guess.
+    Any shrine that stood here before 5 BCE is not known. No source read says how long
+    it stood; that it lasted past 14 CE is inferred from how much of it was left to
+    find.
+
+- id: compitum-ad-s-martini
+  kind: altar
+  within: roma
+  location: [12.49747, 41.89535]
+  names:
+    - { text: Compitum ad S. Martini, lang: la, preferred: true }
+    - { text: Crossroads Shrine of Mercury, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  condition:
+    - { value: standing, from: before 133 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        An old travertine altar stood in the street. It was kept when the shrine was
+        redone.
+      guessed: >-
+        Its size and shape.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Compitum: S. Martino ai Monti'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
+          quote: >-
+            an older, altar-like structure of travertine behind the statue base was
+            carefully preserved
+          supports: [known]
+    - part: base
+      known: >-
+        From 10 BCE there was a marble-faced platform of about 4 by 5 m in front of it.
+      guessed: >-
+        How high it was, and that it was open on top. It may have held a small chapel.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Compitum: S. Martino ai Monti'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
+          quote: >-
+            was refurbished in 10 B.C. with an inscribed marble statue base for Mercury
+            behind a marble-revetted podium
+          supports: [known]
+    - part: sculpture
+      known: >-
+        A statue of Mercury stood on a marble base with an inscription.
+      guessed: >-
+        What the statue looked like.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Compitum: S. Martino ai Monti'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
+          quote: >-
+            was refurbished in 10 B.C. with an inscribed marble statue base for Mercury
+            behind a marble-revetted podium
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Compitum: S. Martino ai Monti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
+      quote: >-
+        an older, altar-like structure of travertine behind the statue base was
+        carefully preserved
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Compitum: S. Martino ai Monti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
+      quote: >-
+        was refurbished in 10 B.C.
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Compitum: S. Martino ai Monti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
+      quote: >-
+        An isolated structure surrounded by street pavement
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Compitum: S. Martino ai Monti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
+      quote: >-
+        discovered in 1888
+      supports: [location, to]
+    - source: suetonius-aug
+      locator: '57.1'
+      quote: >-
+        With this sum he bought and dedicated in each of the city wards costly statues
+        of the gods
+      supports: [condition]
+  confidence: probable
+  review: draft
+  note: >-
+    On New Year’s Day, Romans gave Augustus small gifts of money, even when he was away.
+    He spent it on statues of the gods for the city’s neighborhoods. This Mercury was
+    one of them, set up in 10 BCE. The old altar behind it was left in place.
+  reasoning: >-
+    How old the travertine altar is, no source says; that it already stood in 133 BCE is
+    a guess. The Latin name is made up from the church nearby, since the neighborhood's
+    own name is not known.
+
+- id: compitum-vici-aesculeti
+  kind: altar
+  within: roma
+  location: [12.474797, 41.892138]
+  names:
+    - { text: Compitum Vici Aesculeti, lang: la, preferred: true }
+    - { text: Shrine of the Oak Grove Quarter, lang: en, preferred: true }
+  from: c. 2 CE
+  to: after 14 CE
+  condition:
+    - { value: standing, from: c. 2 CE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A marble altar on travertine paving. Both name the officials of the
+        neighborhood.
+      guessed: >-
+        Its size and its carving.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Compitum: Vicus Aesc(u)leti'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
+          quote: >-
+            whose marble altar and travertine pavement were found
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Compitum: Vicus Aesc(u)leti'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
+          quote: >-
+            Both the altar and its pavement carry dedicatory inscriptions
+          supports: [known]
+    - part: roof
+      known: >-
+        A small chapel stood with it.
+      guessed: >-
+        Its shape, which copies the shrine of Acilius.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Compitum: Vicus Aesc(u)leti'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
+          quote: >-
+            remains of which are also preserved
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Compitum: Vicus Aesc(u)leti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
+      quote: >-
+        of the 9th year
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Compitum: Vicus Aesc(u)leti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
+      quote: >-
+        during late-19th c. construction work in Via Arenula
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Compitum: Vicus Aesc(u)leti'
+      url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
+      quote: >-
+        seems to have been restored under Domitian
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    In 7 BCE Augustus divided Rome into fourteen regions and many small neighborhoods.
+    Each neighborhood chose its own officials, who looked after its crossroads shrine.
+    The officials of this one set up a marble altar in their ninth year. The place was
+    named after an oak grove.
+  reasoning: >-
+    Its altar faced a street running from north-west to south-east. Which side of the
+    street it was on is a guess.
+    The ninth year is counted from 7 BCE, which gives about 2 CE; one scholar cited by
+    Digital Augustan Rome disagrees on the count.
+
+- id: sepulcrum-arruntiorum
+  kind: tomb
+  within: roma
+  location: [12.513062, 41.892455]
+  names:
+    - { text: Sepulcrum Arruntiorum, lang: la, preferred: true }
+    - { text: Tomb of the Household of Arruntius, lang: en, preferred: true }
+  from: c. 6 CE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 6 CE, to: c. 7 CE }
+    - { value: standing, from: c. 8 CE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        Three rooms with walls faced in a net of small stones.
+      guessed: >-
+        How big they were, and that they stood in a row.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Arruntii'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-arruntii/'
+          quote: >-
+            it consisted of three rooms in
+          supports: [known]
+    - part: roof
+      known: >-
+        Vaults, covered in stucco.
+      guessed: >-
+        How high they rose.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Arruntii'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-arruntii/'
+          quote: >-
+            with a vaulted stuccoed roof (Mancioli)
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Arruntii'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-arruntii/'
+      quote: >-
+        records that it was constructed by L. Arruntius
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Arruntii'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-arruntii/'
+      quote: >-
+        this complex was built, or at least begun, before A.D. 14
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Arruntii'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-arruntii/'
+      quote: >-
+        lay N of the *”Via Labicana-Praenestina” and W of the Porta Maggiore
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Arruntii'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-arruntii/'
+      quote: >-
+        Discovered in 1733 and demolished
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Rich families built tombs like this for their slaves and freed slaves. The walls
+    inside were full of small niches for urns, like the holes in a dovecote, so they’re
+    called columbaria. Lucius Arruntius, consul in 6 CE, built this one. Piranesi drew
+    it before it was pulled down around 1900.
+  reasoning: >-
+    Its two years of building are a guess.
+    The year of building is not known. Arruntius was consul in 6 CE, and that year is
+    taken as a guess. Drawings of its plan from the 18th century survive but were not
+    consulted.
+
+- id: sepulcrum-statiliorum
+  kind: tomb
+  within: roma
+  location: [12.513883, 41.892104]
+  names:
+    - { text: Sepulcrum Statiliorum Taurorum, lang: la, preferred: true }
+    - { text: Tombs of the Household of Statilius Taurus, lang: en, preferred: true }
+  from: c. 25 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 25 BCE, to: c. 24 BCE }
+    - { value: standing, from: c. 23 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        Urn-houses packed close together. Several had walls faced in a net of small
+        stones.
+      guessed: >-
+        How many are drawn, their sizes and where each stood.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Statilii'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-statilii/'
+          quote: >-
+            -tombs of the Statilii Tauri, their freedmen and slaves
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Low vaults.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Statilii'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-statilii/'
+      quote: >-
+        of the Statilii Tauri, in use from the time of Augustus to Claudius
+      supports: [from, condition, to]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Statilii'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-statilii/'
+      quote: >-
+        formed the core of a large necropolis N of the *”Via Labicana-Praenestina”
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    Statilius Taurus was one of Augustus’s generals. His family’s slaves and freed slaves
+    were buried together here, just outside the city, in crowded little buildings full of
+    niches for urns. Digs in the 1870s turned up a great many of their epitaphs.
+  reasoning: >-
+    Its two years of building are a guess.
+    The main tomb was in use from the time of Augustus; the year 25 BCE is a guess
+    within that. A few tombs nearby are older. The plan printed in the Corpus
+    Inscriptionum Latinarum was not consulted, so the drawing is only a cluster of the
+    right kind.
+
+- id: sepulcrum-vineae-codinianae
+  kind: tomb
+  within: roma
+  location: [12.501574, 41.874376]
+  names:
+    - { text: Columbarium Vineae Codinianae, lang: la, preferred: true }
+    - { text: Columbarium of Vigna Codini, lang: en, preferred: true }
+  from: c. 10 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 10 BCE, to: c. 9 BCE }
+    - { value: standing, from: c. 8 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A room about 6 by 5 m, going down 7 m, with walls faced in a net of small
+        stones. It has over 300 niches.
+      guessed: >-
+        How much of it showed above ground.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Via Appia'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-via-appia/'
+          quote: >-
+            A well-preserved reticulate
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Via Appia'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-via-appia/'
+          quote: >-
+            was excavated near the *Via Appia in 1847
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A low vault.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Via Appia'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-via-appia/'
+      quote: >-
+        confirm that it was opened under Augustus
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Via Appia'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-via-appia/'
+      quote: >-
+        An inscription dated to A.D. 10
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Via Appia'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-via-appia/'
+      quote: >-
+        the tomb continued to receive burials through the Julio-Claudian period
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Via Appia'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-via-appia/'
+      quote: >-
+        was excavated near the *Via Appia in 1847
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    Most of this tomb is underground. Its walls are lined with niches, each made to hold ashes. Many of them had been slaves or freed slaves of the
+    emperor’s household. It’s still there, along with two bigger ones dug beside it
+    after Augustus died.
+  reasoning: >-
+    Its two years of building are a guess.
+    It was opened under Augustus and in use by 10 CE; the year 10 BCE is a guess between
+    those limits.
+
 # --- aqueducts ------------------------------------------------------------------
 # The aqueducts that ran into Rome in the window. Only the Marcia's arcade stood
 # above ground near the city, and from 33 BCE it carried the Tepula and the Julia
@@ -25732,7 +26247,7 @@
     - { text: Horti Maecenatis, lang: la, preferred: true }
     - { text: Gardens of Maecenas, lang: en, preferred: true }
   from: { earliest: 43 BCE, latest: 35 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Horti Maecenatis, p. 269' }
@@ -25788,7 +26303,8 @@
     bank and the burial ground beside it. They were made some time between 43 BCE and
     about 35, when Horace describes the ground as newly made healthy and open for
     walking. Scholars disagree on which side of the gate they lay, and the west and
-    south edges are a guess.
+    south edges are a guess. After Maecenas died they went to the emperor’s family, and
+    Tiberius lived there from 2 CE.
   reasoning: >-
     Maecenas' gardens on the Esquiline, laid out over the old wall's earth rampart
     and the burial ground beside it, which Horace, about 35 BCE, describes as newly

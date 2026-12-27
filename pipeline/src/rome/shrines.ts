@@ -19,8 +19,34 @@ export const SHRINE = {
   chapel: 3,
 } as const
 
-/** Each shrine: x, y, the bearing it faces, radians clockwise from north, its form and its ground. */
-export type Shrine = [number, number, number, number, number]
+/**
+ * Each shrine: x, y, the bearing it faces, radians clockwise from north, its form and its
+ * ground; and the year its marble one is set up, astronomical, if it has one.
+ */
+export type Shrine = [number, number, number, number, number, number?]
+/** No generated shrine stands so near one that has a record of its own, metres. */
+export const COMPITUM_APART_M = 70
+
+/**
+ * The marble shrines of Augustus' neighbourhoods. In 7 BCE he put the wards under "magistri
+ * elected by the inhabitants of the respective neighbourhoods" (Suetonius, Aug. 30). The dated
+ * shrines begin with one refurbished in marble in 10 BCE and run on through 5 BCE and about 2
+ * CE (Digital Augustan Rome, Compitum: S. Martino ai Monti; Compitum Acili; Compitum: Vicus
+ * Aesc(u)leti). So each generated one, by chance, is made anew in marble in one of the years
+ * 7 BCE – 3 CE, or is left as it was. Which, and what share, are guesses.
+ */
+const RENEWED = { free: 0.8, wall: 0.4, years: [-6, 3] }
+export function renewed(shrines: Shrine[], rand: () => number): Shrine[] {
+  const [y0, y1] = RENEWED.years
+  return shrines.map((s) => {
+    const [roll, when] = [rand(), rand()]
+    const share =
+      s[3] === SHRINE.altar || s[3] === SHRINE.chapel ? RENEWED.free : RENEWED.wall
+    if (roll >= share) return s
+    // Most in the first years, fewer after.
+    return [s[0], s[1], s[2], s[3], s[4], y0 + Math.floor(when * when * (y1 - y0 + 1))]
+  })
+}
 
 /** The closest two shrines stand, metres: about one to a neighbourhood. */
 const APART_M = 125

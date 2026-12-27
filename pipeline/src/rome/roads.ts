@@ -454,6 +454,29 @@ export const ROADS: Road[] = [
     ],
   },
   {
+    id: 'road-vicus-aescleti',
+    known: false,
+    earth: true,
+    lines: [
+      [
+        {
+          at: [12.47385, 41.89278],
+          next: 'straight',
+          what: 'short of the fields of the Campus, a guess: how far it ran is not known, so it is lost in the grass',
+        },
+        {
+          at: [12.47486, 41.8922],
+          next: 'straight',
+          what: 'before the shrine of the vicus Aescleti, which "faced an ancient NW-SE thoroughfare" (Digital Augustan Rome, Compitum: Vicus Aesc(u)leti), with a portico probably of the 2nd century BCE across it (Porticus: Vicus Aesc(u)leti)',
+        },
+        {
+          at: [12.476, 41.89158],
+          what: 'its line carried on towards the river below the Circus, a guess',
+        },
+      ],
+    ],
+  },
+  {
     id: 'road-largo-argentina',
     known: false,
     earth: true,

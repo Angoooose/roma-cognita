@@ -105,7 +105,8 @@ import { quay } from './harbour.ts'
 import { type Basin, type Frays, frayedPaving, mixtilinearBasin } from './paving.ts'
 import { pompeianaBurnt } from './pompeiana.ts'
 import { semproniiTomb } from './sempronii.ts'
-import { galbasTomb } from './tombs.ts'
+import { compitum, type Compitum } from './shrines.ts'
+import { galbasTomb, urnHouses, urnHousesWorks } from './tombs.ts'
 import {
   beam,
   CURIA_WORKS,
@@ -224,6 +225,7 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'basilica-gai-et-lucii': iuliaAugusti,
   'arcus-parthicus': (F, d: Design & Parthicus, w, l, face) =>
     parthicusWorks(F, d, w, l, face),
+  urns: urnWorks,
   'aedes-saturni': saturni,
   'divus-iulius': divusWorks,
   'saepta-iulia': (F, d: Design & Saepta & { voting: Voting }, w, l, face, shade) =>
@@ -3478,8 +3480,10 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
 
 /** A known tomb: a façade against a cliff (`semproniiTomb`), a square block (Galba's), or a front cut into a hillside (`scipiosTomb`). */
 interface Tomb {
-  form: 'facade' | 'block' | 'rock'
+  form: 'facade' | 'block' | 'rock' | 'urns'
   h: number
+  /** Houses for urns: how many stand in a row, and how many rows. */
+  rooms?: [number, number]
   order?: Order
   /** A façade's doorstep: this high above the road. */
   sill?: number
@@ -3605,8 +3609,13 @@ const scipiosTomb = (
   F.quad([-hw, back, top], [-hw, f - 0.3, top], [hw, f - 0.3, top], [hw, back, top], trim)
 }
 
+function urnWorks(F: Frame, d: Design & Tomb, w: number, l: number) {
+  urnHousesWorks(F, w, l, d.h, d.rooms ?? [1, 1])
+}
+
 const tomb: Build<Design & Tomb> = (F, d, w, l, face) => {
   if (d.form === 'block') return galbasTomb(F, w, l, d.h)
+  if (d.form === 'urns') return urnHouses(F, w, l, d.h, d.rooms ?? [1, 1])
   if (d.form === 'rock') return scipiosTomb(F, d, w, l, face)
   semproniiTomb(F, w, l / 2, d.sill ?? 0, -l / 2)
 }
@@ -5266,6 +5275,7 @@ const BUILD: Record<string, Build<never>> = {
   livia: (F, d: Design & Livia, w, l, face) => livia(F, d, w, l, face),
   porta: (F, d: Design & Porta, _w, l, face) => porta(F, d, l, face),
   pistor: (F, d: Design & Pistor, _w, _l, face) => pistor(F, d, face),
+  compitum: (F, d: Design & Compitum) => compitum(F, d),
   rotunda: (F, d: Design & Rotunda, _w, _l, face) => rotunda(F, d, face),
   sunken: (F, d: Design & Sunken, w, l) => sunken(F, d, w, l),
   farnesina: (F, d: Design & Farnesina, _w, _l, face) => farnesina(F, d, face),

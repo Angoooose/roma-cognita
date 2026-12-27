@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { layShrines, SHRINE, type Wall } from '../src/rome/shrines.ts'
+import { layShrines, renewed, type Shrine, SHRINE, type Wall } from '../src/rome/shrines.ts'
 
 type Pt = [number, number]
 /** A street along x, 7 m wide, and a lane north from it at x = 100, 5 m wide. */
@@ -46,5 +46,23 @@ describe('the shrines of the crossroads', () => {
     const [s] = lay(1.5, 16)
     expect([SHRINE.altar, SHRINE.chapel]).toContain(s[3])
     expect(Math.abs(s[1])).toBeGreaterThan(3.5 + 1.2)
+  })
+})
+
+describe('the marble shrines of Augustus', () => {
+  const old = Array.from({ length: 200 }, (_, i): Shrine => [i, 0, 0, i % 4, 20])
+  let n = 0
+  const made = renewed(old, () => ((n = (n * 137 + 29) % 997), n / 997))
+
+  it('stand where the old ones did, in their form', () => {
+    expect(made.map((s) => s.slice(0, 5))).toEqual(old)
+  })
+
+  it('come from 7 BCE to 3 CE, and leave some as they were', () => {
+    const years = made.flatMap((s) => (s[5] === undefined ? [] : [s[5]]))
+    expect(Math.min(...years)).toBeGreaterThanOrEqual(-6)
+    expect(Math.max(...years)).toBeLessThanOrEqual(3)
+    expect(years.length).toBeGreaterThan(60)
+    expect(years.length).toBeLessThan(180)
   })
 })

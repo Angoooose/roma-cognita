@@ -19,6 +19,7 @@ import type { Place } from '@roma-cognita/schema'
 import { DESIGNS_CAMPUS } from './designs/campus.ts'
 import { DESIGNS_CAPITOL } from './designs/capitol.ts'
 import { DESIGNS_FORUM } from './designs/forum.ts'
+import { DESIGNS_CITY } from './designs/city.ts'
 import { DESIGNS_HILLS } from './designs/hills.ts'
 import { DESIGNS_SOUTH } from './designs/south.ts'
 
@@ -331,6 +332,7 @@ export interface OtherDesign {
     | 'rotunda'
     | 'sunken'
     | 'farnesina'
+    | 'compitum'
   [k: string]: unknown
 }
 
@@ -346,6 +348,7 @@ export const DESIGNS: Record<string, Design> = {
   ...DESIGNS_CAMPUS,
   ...DESIGNS_SOUTH,
   ...DESIGNS_HILLS,
+  ...DESIGNS_CITY,
 }
 
 /**

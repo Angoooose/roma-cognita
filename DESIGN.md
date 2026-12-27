@@ -1229,8 +1229,15 @@ What is known and what is generated are kept apart in the data too:
       **None blocks a way:** those standing free keep off the main streets' carriageway and
       the lanes, 2.6 m from any shop front and out of the gates; an altar on a wall leaves 2.4 m of its lane
       clear.
-    - Left out: the marble altars of the neighbourhoods, which follow Augustus' reform
-      of 7 BCE; small squares, for which there is no evidence to place any; baths on
+    - **The marble shrines of Augustus' neighbourhoods** (`renewed` in shrines.ts): four in
+      five of those standing free and two in five of those on a wall are made anew in marble in
+      a year between 7 BCE, when he gave the wards officers of their own (Suetonius, _Aug._ 30),
+      and 3 CE: which and when are guesses. Three have records and stand where they were found
+      (`compitum` in the engine's shrines.ts): the Compitum Acilii of 5 BCE, the statue of Mercury
+      of 10 BCE by S. Martino ai Monti with the old altar kept behind it, and the vicus
+      Aescleti's altar of about 2 CE. They stand in the street, so the streets are not laid out
+      round them and the ground under them is not levelled.
+    - Left out: small squares, for which there is no evidence to place any; baths on
       a grand scale, before Agrippa's; and the woollen dolls hung at the shrines, which
       were for the festival only.
     - A tree stands only in a great house's garden or open ground of 150 m² or
@@ -1395,7 +1402,22 @@ What is known and what is generated are kept apart in the data too:
       two in five, clear of the gardens; houses against the
       wall's outer face by the gates, late. The Campus west of the Flaminia is
       left open to the road's edge (Caesar's plan to build over it came to nothing: Cicero, Letters
-      to Atticus 13.33a.1), and so is the Caelian beyond the wall.
+      to Atticus 13.33a.1), and so is the Caelian beyond the wall by its gate. From 27 BCE to 14
+      CE it fills only where SITAR has houses or stores that begin then: south-east of the Porta
+      Esquilina, where a house "edificata in età augustea" was the first on its ground (2945);
+      under the later Lateran (3877); in the valley by the Pincian (1989); and along the Campana,
+      where the warehouses start (6025, 6027). SITAR has none on the Appia or by the Porta Collina,
+      so the shares there stay.
+    - **The vicus Aescleti** (`vicus-aescleti` in `QUARTERS`), by the river west of the Circus
+      Flaminius, had officers and a shrine, and a street the shrine faced (Digital Augustan
+      Rome). The street is drawn as trodden earth for some 200 m, and a few dozen houses along it
+      from 27 BCE. No house has been found: that there were any there is inferred, and how many
+      and from when are guesses. The portico of the 2nd century BCE across the street is not
+      drawn, its length being unknown.
+    - **Beside the aqueducts** small trees stand close to the arches until 11 BCE, when the
+      senate found the routes "encumbered with tombs and edifices and planted with trees" and had
+      fifteen feet cleared on each side (Frontinus 2.127). Which and how many are guesses.
+      Houses and tombs keep 5 m off in every year.
     - **Across the Tiber** the ground was half rural and thinly lived in until Augustus,
       with building picking up in the late Republic (De Cristofaro, Di Mento and Rossi
       2017, pp. 4–6), and the quarter by the bridge "rather modest" (Digital Augustan
@@ -1416,7 +1438,9 @@ What is known and what is generated are kept apart in the data too:
       Trastevere is known for are the empire's, and are not drawn.
     - **The tombs** along the roads thicken, ×0.4 of the most in 133, ×0.6 by
       80, ×1.0 by 45, as SITAR's dated tombs within 4 km do (17 before 133, 45 in
-      133–81, 58 in 80–28).
+      133–81, 58 in 80–28). Those of 26 BCE to 14 CE (`LATE_TOMBS`) fill gaps between the older
+      ones, about two for every five of theirs tried, half of them houses for urns, some showing
+      only a low vaulted entrance over a room underground.
     - **The types of tomb** (pipeline `tombs.ts`, drawn by the engine's `tombs.ts`) are
       ones found along these roads, in the sizes and stones they were found in, and from
       the years they were built: squared blocks of peperino, some with limestone pillars

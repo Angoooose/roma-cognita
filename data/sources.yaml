@@ -2536,13 +2536,16 @@
   citation: Frontinus, De Aquaeductu Urbis Romae
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html
   usedBy: >-
-    pipeline/src/rome/aqueducts.ts, packages/engine/src/rome/virgo.ts
+    pipeline/src/rome/aqueducts.ts, pipeline/src/rome/model.ts,
+    packages/engine/src/rome/virgo.ts
   note: >-
     Book 1: each aqueduct's builders and date, its length in paces with how much
     runs underground, on substructures and on arches (1 pace = 1.485 m), where it
     enters the city, the order of their levels (1.18), and the Marcia, Tepula and
     Julia on one arcade, Julia topmost (1.19). Bennett's Loeb translation on
-    LacusCurtius; the Latin is on the same site.
+    LacusCurtius; the Latin is on the same site. Book 2, 125–129: the senate's decrees
+    of 11 BCE and the law of 9 BCE that kept fifteen feet clear on each side of them
+    (2.127, on the page Bennett/2*.html).
 
 - id: ashby-1935
   kind: modern

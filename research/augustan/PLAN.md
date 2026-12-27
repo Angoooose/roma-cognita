@@ -124,16 +124,25 @@ Paetus (A/B); Farnesina villa (B); Naumachia (B size, C site).
 Drawn, with these limits: the Casa Tonda's height and facing follow Paetus' tomb; the villa's lost north
 half mirrors its south; the Naumachia lies some 80 m from Taylor's place, clear of the quarter by the
 river; Quirinus stands on level ground near the find of the porticus, its place approximate.
-Left for step 6: the Lacus Orphei and the Aqua Alsietina, which has no known course in the city.
 
 ### 6. The city between
 
-- Suburbs grow a little further along the Appia, outside the Esquiline, by the Porta Collina
-  and across the Tiber. The rate is inferred. Building heights stay: no source dates a change.
-- Shrines at the generated crossroads from 7 BCE, after the Compitum Acili (5 BCE).
-- A clear strip of 15 feet along the aqueducts from 11 BCE.
-- Low columbaria and net-faced urn-houses among the roadside tombs.
+- Suburbs grow where SITAR has houses or stores beginning by 14 CE: south-east of the Porta
+  Esquilina, under the later Lateran, by the Pincian, and along the Campana. It has none on the
+  Appia or by the Porta Collina, so nothing grows there. Building heights stay: no source dates a
+  change.
+- Shrines at the generated crossroads made anew in marble from 7 BCE *g*; with records, the Compitum
+  Acilii (A), S. Martino ai Monti's Mercury (A) and the vicus Aescleti's altar (B), with its street and
+  a small quarter *g*.
+- The aqueducts' neighbouring trees rooted out in 11 BCE (A; which trees *g*).
+- Urn-houses among the roadside tombs; with records, the tombs of the Arruntii (B), the Statilii (B, plan *g*)
+  and the Vigna Codini (B).
 - Marble on public buildings only. Ordinary houses stay plastered.
+
+Left out: the Lacus Orphei (Augustan only by one scholar's link to the repair of the Anio Vetus, its form
+three circles on the Marble Plan and a line of Martial) and the Aqua Alsietina, which has no known course
+in the city. Still read only to 27 BCE: the Clivus Victoriae, Neptune by the Circus, the shrine of Victoria
+Virgo, the arches of Scipio and Stertinius, and Pompey's gardens.
 
 Each step ends with the area's open ends reviewed, `data:validate`, before and after shots,
 and an independent check by [CHECKING.md](../CHECKING.md).
