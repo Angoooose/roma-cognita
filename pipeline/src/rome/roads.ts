@@ -176,8 +176,12 @@ export const ROADS: Road[] = [
           what: 'basalt paving with a travertine kerb (SITAR 3582), by the later Porta Maggiore',
         },
         {
-          at: [12.5151, 41.89127],
+          at: [12.51492, 41.89138],
           what: 'the fork at the tomb of Eurysaces the baker, "which stood in the fork": the two roads "did not bifurcate until about three-quarters of a mile further on" (Ashby 1927, p. 128), "just before the Porta Praenestina" (Platner & Ashby)',
+        },
+        {
+          at: [12.5154, 41.89159],
+          what: "past the tomb's north side, which stood between the two roads (Platner & Ashby, Sepulcrum Eurysacis, p. 479)",
         },
         {
           itinere: 'Rome-Praeneste',
@@ -194,8 +198,12 @@ export const ROADS: Road[] = [
       [
         {
           onto: 'via-praenestina',
-          at: [12.5151, 41.89127],
+          at: [12.51492, 41.89138],
           what: 'the fork at the tomb of Eurysaces, where it left the Praenestina (Ashby 1927, p. 128; Platner & Ashby, Via Labicana, pp. 563–564)',
+        },
+        {
+          at: [12.51538, 41.8912],
+          what: "past the tomb's south side",
         },
         {
           itinere: 'Rome-Ad Bivium',
@@ -215,8 +223,16 @@ export const ROADS: Road[] = [
           what: 'the Porta Esquilina, which it "probably" left by (Platner & Ashby, Via Tiburtina, pp. 568–569), "the most probable" start (Ashby 1906, p. 86); others have it leave by the Porta Viminalis',
         },
         {
-          at: [12.5103, 41.8975],
+          at: [12.51012, 41.897436],
+          what: "squarely up to the arch, which stood across the road's line",
+        },
+        {
+          at: [12.51029, 41.89742],
           what: "the later Porta Tiburtina, the arch that carried Augustus' aqueducts over it, with its paving just outside at Via Tiburtina Antica 26 (SITAR 21288)",
+        },
+        {
+          at: [12.51046, 41.897404],
+          what: 'and squarely out of it',
         },
         {
           itinere: 'Rome-Tibur',

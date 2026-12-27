@@ -104,6 +104,25 @@ const BANKED: {
     ],
     level: 12,
   },
+  // Before the villa under the Farnesina, whose garden the river has since cut away: the bank
+  // where Lanciani drew it (Forma Urbis Romae, sheet 20), about 28 m out from the villa's bow.
+  {
+    ring: [
+      [12.465999, 41.895411],
+      [12.466411, 41.895354],
+      [12.467374, 41.894929],
+      [12.467433, 41.894592],
+      [12.467162, 41.894441],
+      [12.465865, 41.895117],
+    ],
+    front: [
+      [12.466411, 41.895354],
+      [12.467374, 41.894929],
+      [12.467463, 41.895035],
+      [12.4665, 41.89546],
+    ],
+    level: 12,
+  },
 ]
 /** Holes in the river's outline smaller than this, m², are not islands (the Tiber Island is 28,000). */
 const MIN_ISLET_M2 = 2000

@@ -1322,6 +1322,37 @@
     the main features" (p. 12).
   usedBy: pipeline/src/rome/designs/forum.ts
 
+- id: lanciani-forma-urbis
+  kind: modern
+  citation: R. Lanciani, Forma Urbis Romae (Milan, 1893–1901), 46 sheets at 1:1000
+  url: https://commons.wikimedia.org/wiki/Category:Forma_Urbis_Romae_(Lanciani)
+  usedBy: >-
+    pipeline/src/rome/designs/hills.ts, pipeline/src/rome/plate.ts,
+    packages/engine/src/rome/livia.ts, packages/engine/src/rome/wings.ts
+  note: >-
+    Read on Wikimedia Commons' scans of sheets 20, 23 and 24 ("Rodolfo Lanciani - Forma
+    Urbis Romae - Tavola 20.jpg" and so on), tied to coordinates by buildings on them that
+    still stand, to within about 5 m. Locators are its sheets; a quote is a label on one.
+
+- id: wikipedia-eurysaces
+  kind: modern
+  citation: Wikipedia, "Tomb of Eurysaces the Baker" (consulted 26 December 2026)
+  url: https://en.wikipedia.org/wiki/Tomb_of_Eurysaces_the_Baker
+  usedBy: pipeline/src/rome/designs/hills.ts, packages/engine/src/rome/pistor.ts
+  note: >-
+    For its height, its tufa base and its lost roof, which Platner & Ashby do not give.
+    Locators are its headings. How its parts divide its height is judged from the photograph
+    "Sepolcro di Eurisace, Roma.jpg" on Wikimedia Commons.
+
+- id: wikipedia-lucilio-peto
+  kind: modern
+  citation: Wikipedia, in Italian, "Mausoleo di Lucilio Peto" (consulted 26 December 2026)
+  url: https://it.wikipedia.org/wiki/Mausoleo_di_Lucilio_Peto
+  usedBy: pipeline/src/rome/designs/hills.ts, packages/engine/src/rome/rotunda.ts
+  note: >-
+    For the courses of its facing. Its marble panel is seen in the photograph "Lucilio peto 1
+    hq.jpg" on Wikimedia Commons. Locators are its headings.
+
 - id: digital-augustan-rome
   kind: modern
   citation: >-

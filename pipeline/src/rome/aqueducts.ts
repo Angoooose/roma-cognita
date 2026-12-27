@@ -30,6 +30,8 @@ export interface Course {
    * lon/lat, the level of the underside of the lowest channel (metres a.s.l.; NaN to
    * interpolate between its neighbours by distance), and the evidence for the point.
    */
+  /** Bays another arch took the place of: the bay with its middle here, and the last year it stood. */
+  replaced?: { at: Pt; half: number; until: number }[]
   pts: { at: Pt; level: number; what: string; across?: boolean }[]
   /** Its works are drawn year by year, and it ends at a tank (the engine's virgo.ts). */
   staged?: boolean
@@ -103,6 +105,8 @@ export const COURSES: Course[] = [
       { id: 'aqua-iulia', h: 1.8 },
     ],
     size: MARCIA_ARCADE,
+    // Augustus's arch of 5 BCE took the place of the bay over the Via Tiburtina.
+    replaced: [{ at: [12.51029, 41.89742], half: 5, until: -5 }],
     pts: [
       // Capannelle, by the seventh milestone of the Via Latina: from here "528 paces on
       // substructures, and the remaining 6,472 paces on arches" (Frontinus 1.7). The
@@ -158,8 +162,16 @@ export const COURSES: Course[] = [
         level: 55.77 - BED_M,
         what: "just outside the Porta Maggiore, the pier carrying all three channels in Aurelian's wall; level 55.77 m (Ashby p. 141)",
       },
+      // Turned here to cross the road squarely, which "resulted in a pronounced kink in the
+      // course" (Digital Augustan Rome, Porta Tiburtina, Augustan Arch).
       {
-        at: [12.51029, 41.89747],
+        at: [12.510288, 41.897367],
+        level: NaN,
+        across: true,
+        what: "the south pier of Augustus's arch over the Via Tiburtina",
+      },
+      {
+        at: [12.510292, 41.897473],
         level: 54.146 - BED_M,
         what: 'the Porta Tiburtina (OSM way 345548487), carrying the three channels; level 54.146 m (Ashby p. 147)',
       },

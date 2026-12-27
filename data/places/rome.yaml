@@ -5868,7 +5868,7 @@
   names:
     - { text: House under Santa Cecilia, lang: en, preferred: true }
   from: { earliest: 124 BCE, latest: 101 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: walls
@@ -7873,7 +7873,7 @@
     - { text: Emporium, lang: la, preferred: true }
     - { text: River port, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -8056,7 +8056,7 @@
     - { text: Sepulcrum Bibuli, lang: la, preferred: true }
     - { text: Tomb of Bibulus, lang: en, preferred: true }
   from: { earliest: 200 BCE, latest: 101 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -8378,7 +8378,7 @@
     - { text: Sepulcrum Semproniorum, lang: la, preferred: true }
     - { text: Tomb of the Sempronii, lang: en, preferred: true }
   from: { earliest: 50 BCE, latest: 27 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -8874,7 +8874,7 @@
   names:
     - { text: Clivus Palatinus, lang: la, preferred: true }
   from: before 78 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'cliva#Palatinus, pp. 122–126' }
@@ -9011,7 +9011,7 @@
   names:
     - { text: Alta Semita, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Alta Semita, p. 4' }
@@ -9067,7 +9067,7 @@
   names:
     - { text: Vicus Patricius, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'vici#Patricius, s.v. Vicus Patricius' }
@@ -9120,7 +9120,7 @@
   names:
     - { text: Clivus Suburanus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'cliva#Suburanus, pp. 122–126' }
@@ -9307,7 +9307,7 @@
   names:
     - { text: Vicus Longus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'vici#Longus, p. 575' }
@@ -9414,7 +9414,7 @@
   names:
     - { text: the street from the Porta Capena, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: sitar, locator: '16624, 16983' }
@@ -9591,7 +9591,7 @@
   names:
     - { text: Via Latina, lang: la, preferred: true }
   from: before 334 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Latina, pp. 564–565' }
@@ -9730,7 +9730,7 @@
     - { text: Via Praenestina, lang: la, preferred: true }
     - { text: Via Gabina, lang: la }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Praenestina, pp. 566–567' }
@@ -9793,7 +9793,7 @@
   names:
     - { text: Via Labicana, lang: la, preferred: true }
   from: before 423 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Labicana, pp. 563–564' }
@@ -9917,7 +9917,7 @@
   names:
     - { text: Via Salaria, lang: la, preferred: true }
   from: before 361 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Salaria, pp. 567–568' }
@@ -9977,7 +9977,7 @@
     - { text: Via Nomentana, lang: la, preferred: true }
     - { text: Via Ficulensis, lang: la }
   from: before 449 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Nomentana, p. 565' }
@@ -10033,7 +10033,7 @@
   names:
     - { text: Via Aurelia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10102,7 +10102,7 @@
   names:
     - { text: Via Campana, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10422,7 +10422,7 @@
     - { text: Caelius, lang: la, preferred: true }
     - { text: Caelian Hill, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10457,7 +10457,7 @@
     - { text: Esquiliae, lang: la, preferred: true }
     - { text: Esquiline Hill, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10485,8 +10485,8 @@
   review: draft
   note: >-
     In our period this was the name of two hills together, the Oppius and the Cispius, so
-    it stands where they meet, inside the wall. Augustus later gave it to a district
-    outside the wall, which took in none of the old Esquiliae.
+    it stands where they meet, inside the wall. Augustus gave the name to a district of
+    the city, most of it outside the wall.
   reasoning: >-
     Set at Pleiades' point, by the root of the two spurs. The tableland outside the agger
     was "afterwards known as the mons Esquilinus" (Platner & Ashby), a name found once in
@@ -10502,7 +10502,7 @@
     - { text: Oppius, lang: la, preferred: true }
     - { text: Oppian Hill, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10538,7 +10538,7 @@
   names:
     - { text: Cispius, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10575,7 +10575,7 @@
     - { text: Viminalis, lang: la, preferred: true }
     - { text: Viminal Hill, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10610,7 +10610,7 @@
     - { text: Quirinalis, lang: la, preferred: true }
     - { text: Quirinal Hill, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10646,7 +10646,7 @@
   names:
     - { text: Velia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10693,7 +10693,7 @@
     - { text: Ianiculum, lang: la, preferred: true }
     - { text: Janiculum, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10890,7 +10890,7 @@
     - { text: Campus Martius, lang: la, preferred: true }
     - { text: Field of Mars, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -11253,7 +11253,7 @@
     - { text: Sepulcrum A. Hirtii, lang: la, preferred: true }
     - { text: Tomb of Hirtius, lang: en, preferred: true }
   from: 43 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: digital-augustan-rome
@@ -12210,7 +12210,7 @@
   names:
     - { text: Subura, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -12930,12 +12930,51 @@
     - { text: Aedes Quirini, lang: la, preferred: true }
     - { text: Temple of Quirinus, lang: en, preferred: true }
   from: 293 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: 293 BCE, to: 50 BCE }
     - { value: burnt, from: 49 BCE, to: 46 BCE }
-    - { value: standing, from: 45 BCE, to: after 27 BCE }
+    - { value: standing, from: 45 BCE, to: c. 23 BCE }
+    - { value: under construction, from: c. 22 BCE, to: c. 17 BCE }
+    - { value: standing, from: 16 BCE, to: after 14 CE }
   prominence: 5
+  form:
+    - part: columns
+      from: c. 22 BCE
+      known: >-
+        Augustus’s temple had seventy-six columns, in two rings.
+      guessed: >-
+        That they were Doric, with eight across the front, as Vitruvius says of a temple of
+        Quirinus. Their size is a guess too.
+      sources:
+        - source: cassius-dio
+          locator: '54.19.4'
+          quote: >-
+            he adorned it with seventy-six columns
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Quirinus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/quirinus-aedes/'
+          quote: >-
+            it must have been dipteral like its predecessor
+          supports: [known, guessed]
+    - part: court
+      from: c. 22 BCE
+      known: >-
+        A portico enclosed the precinct.
+      guessed: >-
+        Its size and its columns.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Quirinus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/quirinus-aedes/'
+          quote: >-
+            The temple precinct was enclosed by a portico known as the
+          supports: [known]
+    - part: walls
+      guessed: >-
+        Nobody knows what the temple before Augustus’s looked like, so it’s a plain shape,
+        the same for every temple like it.
   sources:
     - source: platner-ashby
       locator: 'Quirinus, aedes, p. 439'
@@ -12988,16 +13027,26 @@
       quote: >-
         describes the temple as dipteral, octastyle and Doric
       supports: []
+    - source: cassius-dio
+      locator: '54.19.4'
+      quote: >-
+        Before setting out he dedicated the temple of Quirinus , which he had rebuilt
+      supports: [condition]
   confidence: probable
   review: draft
   note: >-
-    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
-    same for every temple like it. It was dedicated in 293 BCE by the son of the man
-    who vowed it. Two myrtles grew in front, one called the patricians’ and the other
-    the people’s. It burned in 49 BCE and was repaired by 45, when the senate set up a
-    statue of Caesar in it. Vitruvius describes a much bigger temple, with eight Doric
-    columns across the front, but that may be Augustus’s rebuilding of 16 BCE. It
-    stood on the north side of the Alta Semita. Its place is approximate.
+    Quirinus was the god Romulus was said to have become. His temple was dedicated in 293
+    BCE by the son of the man who vowed it. Two myrtles grew in front, one called the
+    patricians’ and the other the people’s. It burned in 49 BCE and was repaired by 45,
+    when the senate set up a statue of Caesar in it. Augustus rebuilt it much larger and
+    dedicated it in 16 BCE. It had seventy-six columns, and people later noticed that he
+    lived seventy-six years. Its place is approximate.
+  reasoning: >-
+    Eight columns across and fifteen down, in two rings, make forty-two and thirty-four:
+    Dio's seventy-six. Vitruvius's "dipteral, octastyle and Doric" temple may be the one
+    restored by 45, but Digital Augustan Rome takes the Augustan one to have had the same
+    plan. The six years of works before 16 BCE are a guess.
+
 - id: aedes-salutis
   kind: temple
   within: roma
@@ -13007,7 +13056,7 @@
     - { text: Aedes Salutis, lang: la, preferred: true }
     - { text: Temple of Salus, lang: en, preferred: true }
   from: 303 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -13711,7 +13760,7 @@
     - { text: Aedes Iunonis Lucinae, lang: la, preferred: true }
     - { text: Temple of Juno Lucina, lang: en, preferred: true }
   from: 375 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: walls
@@ -13791,7 +13840,7 @@
     - { text: Aedes Telluris, lang: la, preferred: true }
     - { text: Temple of Tellus, lang: en, preferred: true }
   from: 268 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Tellus, aedes, p. 511' }
@@ -24076,6 +24125,938 @@
     trade with Rome grew up in his reign (Digital Augustan Rome). The start, drawn at
     about 20 BCE, and the growth after it are guesses. Its ancient name is not known.
 
+# --- the hills, gates, tombs and right bank under Augustus ------------------------
+
+- id: porticus-liviae
+  kind: portico
+  within: roma
+  location: [12.496519, 41.894139]
+  names:
+    - { text: Porticus Liviae, lang: la, preferred: true }
+    - { text: Portico of Livia, lang: en, preferred: true }
+  from: 15 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: 15 BCE, to: 8 BCE }
+    - { value: standing, from: 7 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: columns
+      known: >-
+        Two rows of columns ran all the way round inside the outer wall.
+      guessed: >-
+        Their order, their height and how far apart they stood.
+      sources:
+        - source: platner-ashby
+          locator: 'Porticus Liviae, p. 423'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Liviae.html'
+          quote: >-
+            an outer wall and double row of columns within
+          supports: [known]
+    - part: walls
+      known: >-
+        Three niches opened in each long side, the middle one square and the others
+        half-round. There was a half-round apse at the south end.
+      guessed: >-
+        How high the walls were and what they were made of.
+      sources:
+        - source: platner-ashby
+          locator: 'Porticus Liviae, p. 423'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Liviae.html'
+          quote: >-
+            In each of the long sides were three niches, the central one square, the
+            others semi-circular. There was also a semi-circular apse on the south side
+          supports: [known]
+    - part: court
+      known: >-
+        Something stood in the middle: a fountain, or Livia’s shrine of Concord. One
+        great vine shaded the open walks.
+      guessed: >-
+        The shrine’s walls and altar, and where the vine ran. The four small basins come
+        from Lanciani’s drawing.
+      sources:
+        - source: platner-ashby
+          locator: 'Porticus Liviae, p. 423'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Liviae.html'
+          quote: >-
+            In the centre of the area was something that appears to have been a
+            fountain, but may possibly be the Aedes Concordiae
+          supports: [known, guessed]
+        - source: pliny-nh
+          locator: '14.2.3'
+          url: 'https://topostext.org/work/148'
+          quote: >-
+            a single vine in the colonnades of Livia at Rome protects the open walks
+            with its shady trellises
+          supports: [known]
+    - part: gates
+      known: >-
+        A stair 20 m wide led down to the street on the north.
+      guessed: >-
+        How far down it went.
+      sources:
+        - source: platner-ashby
+          locator: 'Porticus Liviae, p. 423'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Liviae.html'
+          quote: >-
+            a flight of steps, 20 metres wide, led down to the clivus Suburanus
+          supports: [known]
+  sources:
+    - source: cassius-dio
+      locator: '54.23.6'
+      quote: >-
+        Augustus razed Pollio ’s house to the ground … he built a colonnade, inscribing
+        on it the name, not of Pollio , but of Livia
+      supports: [from, condition]
+    - source: platner-ashby
+      locator: 'Porticus Liviae, p. 423'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Liviae.html'
+      quote: >-
+        in 15 B.C., and finished and dedicated to Livia in 7 B.C.
+      supports: [from, condition]
+    - source: cassius-dio
+      locator: '55.8.2'
+      quote: >-
+        in company with his mother dedicated the precinct called the precinct of Livia
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Porticus Liviae'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-liviae/'
+      quote: >-
+        shown as an enclosed quadriportico within an open courtyard, in which stood a
+        central rectangular feature
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Porticus Liviae'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-liviae/'
+      quote: >-
+        it lay on the steep N slopes of the *Oppian, with steps leading down to the
+        shops of the *Clivus Suburanus
+      supports: [location]
+    - source: platner-ashby
+      locator: 'Porticus Liviae, p. 423'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Liviae.html'
+      quote: >-
+        It is still mentioned in Not. (Reg. III), but no remains of it have ever come to
+        light
+      supports: [to]
+    - source: ovid-fasti
+      locator: '6.637–640'
+      url: 'https://www.poetryintranslation.com/PITBR/Latin/OvidFastiBkSix.php'
+      quote: >-
+        Livia , this day dedicated a magnificent shrine to you, Concordia , that she
+        offered to her dear husband
+      supports: []
+    - source: lanciani-forma-urbis
+      locator: 'sheet 23'
+      quote: >-
+        PORTICVS LIVIAE
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    Vedius Pollio was rich and notoriously cruel. He had a huge house here, and left it to
+    Augustus when he died. Augustus had it pulled down in 15 BCE and built a public portico
+    in its place. He put Livia’s name on it instead of Pollio’s. She and Tiberius dedicated
+    it in 7 BCE. No remains have been found, but its plan is carved on the Marble Plan of
+    Rome.
+  reasoning: >-
+    Laid on Lanciani's drawing of three pieces of the Marble Plan, which gives 79 by 118
+    m where Platner & Ashby give 75 by 115. The Marble Plan was carved some two hundred
+    years later, so it is assumed the plan had not changed. How much stood in each year
+    from 15 to 8 BCE is a guess.
+
+- id: porta-esquilina-augusti
+  kind: arch
+  within: roma
+  location: [12.501417, 41.895776]
+  names:
+    - { text: Porta Esquilina, lang: la, preferred: true }
+    - { text: Esquiline Gate, lang: en, preferred: true }
+  from: c. 12 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 12 BCE, to: c. 11 BCE }
+    - { value: standing, from: c. 10 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A travertine arch 8.8 m high and 7.3 m wide. A lower arch stood on each side of
+        it.
+      guessed: >-
+        How high the side arches were.
+      sources:
+        - source: platner-ashby
+          locator: 'Arcus Gallieni, p. 39'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            The existing single arch is of travertine, 8.80 metres high, 7.30 wide, and
+            3.50 deep
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porta Esquilina'
+          url: 'https://www.digitalaugustanrome.org/records/porta-esquilina/'
+          quote: >-
+            was rebuilt in the Augustan period as a broad, triple-bay arch
+          supports: [known]
+    - part: columns
+      known: >-
+        Flat pilasters with Corinthian capitals stand at its corners, under an
+        entablature 2 m high.
+      sources:
+        - source: platner-ashby
+          locator: 'Arcus Gallieni, p. 39'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            outside of them are two pilasters of the same depth, with Corinthian
+            capitals
+          supports: [known]
+    - part: gates
+      guessed: >-
+        How the old wall was joined to the arch.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Porta Esquilina'
+      url: 'https://www.digitalaugustanrome.org/records/porta-esquilina/'
+      quote: >-
+        is generally accepted as Augustan
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Porta Esquilina'
+      url: 'https://www.digitalaugustanrome.org/records/porta-esquilina/'
+      quote: >-
+        was rededicated in A.D. 262 by Gallienus
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Porta Esquilina'
+      url: 'https://www.digitalaugustanrome.org/records/porta-esquilina/'
+      quote: >-
+        The central arch (L. 10.1 m, W. 3.38 m) survives next to the Church of S. Vito
+      supports: [location]
+    - source: osm-rome
+      locator: 'way/81741050'
+      quote: >-
+        Arco di Gallieno
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    The old gate in the city wall was rebuilt under Augustus as three arches. The middle
+    one still stands by the church of San Vito. It’s called the Arch of Gallienus,
+    because it was rededicated to that emperor in 262. The side arches were probably
+    pulled down in 1477, when the church was built.
+  reasoning: >-
+    No source gives the year. Digital Augustan Rome dates it only to the Augustan
+    period, and a few scholars prefer a somewhat later date. The years 12 to 10 BCE are
+    a guess. It is drawn on the line of the wall as the model lays it, a few metres from
+    the standing arch.
+
+- id: arcus-viae-tiburtinae
+  kind: arch
+  within: roma
+  location: [12.51029, 41.89742]
+  names:
+    - { text: Arcus Viae Tiburtinae, lang: la, preferred: true }
+    - { text: Aqueduct Arch on the Via Tiburtina, lang: en, preferred: true }
+  from: c. 7 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 7 BCE, to: c. 6 BCE }
+    - { value: standing, from: 5 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        One travertine arch over the road, with a bull’s head on its keystone.
+      guessed: >-
+        Its width and the size of its piers.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Porta Tiburtina (Augustan Arch)'
+          url: 'https://www.digitalaugustanrome.org/records/porta-tiburtina-augustan-arch/'
+          quote: >-
+            It was a single travertine arch that still survives intact
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Porta Tiburtina, p. 417'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porta_Tiburtina.html'
+          quote: >-
+            the bull’s head on the keystone of the arch
+          supports: [known]
+    - part: roof
+      known: >-
+        The tall top part carried the channels of the Marcia, the Tepula and the Julia
+        across the road.
+      guessed: >-
+        The mouldings between the channels.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Porta Tiburtina (Augustan Arch)'
+          url: 'https://www.digitalaugustanrome.org/records/porta-tiburtina-augustan-arch/'
+          quote: >-
+            carried the three canals of the *Aqua Iulia, *Aqua Marcia and *Aqua Tepula
+            over the *Via Tiburtina in its high attics
+          supports: [known]
+  sources:
+    - source: platner-ashby
+      locator: 'Porta Tiburtina, p. 417'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porta_Tiburtina.html'
+      quote: >-
+        This was rebuilt by Augustus in 5 B.C.
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Porta Tiburtina (Augustan Arch)'
+      url: 'https://www.digitalaugustanrome.org/records/porta-tiburtina-augustan-arch/'
+      quote: >-
+        incorporated into the Porta Tiburtina of the Aurelian Wall
+      supports: [to, location]
+    - source: osm-rome
+      locator: 'way/345548487'
+      quote: >-
+        Porta San Lorenzo
+      supports: [location]
+  confidence: certain
+  review: draft
+  note: >-
+    Three aqueducts crossed the road to Tibur here, one on top of another. When Augustus
+    repaired Rome’s aqueducts, he had this arch built to carry them. His name is still
+    on it. Much later it became a gate in the city wall, and people called it the Bull
+    Gate because of the bulls’ heads.
+  reasoning: >-
+    The inscription is of 5 BCE. The two years of works before it are a guess. The road
+    under it is drawn about 4 m below today's ground, after the rise of 9 to 13 feet
+    that Platner & Ashby report from Lanciani.
+
+- id: arcus-dolabellae-et-silani
+  kind: arch
+  within: roma
+  location: [12.495225, 41.885618]
+  names:
+    - { text: Arcus Dolabellae et Silani, lang: la, preferred: true }
+    - { text: Arch of Dolabella, lang: en, preferred: true }
+  from: c. 8 CE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 8 CE, to: c. 9 CE }
+    - { value: standing, from: 10 CE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        One plain travertine arch, 4 m wide and 6.56 m high, with two cornices.
+      guessed: >-
+        How thick it was, how wide its piers were and how high it went above the arch.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Arcus Dolabellae et Silani'
+          url: 'https://www.digitalaugustanrome.org/records/arcus-dolabellae-et-silani/'
+          quote: >-
+            a single bay travertine arch (W. 4 m, H. 6.56 m), stands on the summit of
+            the *Caelian
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Arcus Dolabellae et Silani, p. 38'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            It is of travertine without ornamentation
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Arcus Dolabellae et Silani'
+      url: 'https://www.digitalaugustanrome.org/records/arcus-dolabellae-et-silani/'
+      quote: >-
+        an inscription dates it to A.D. 10
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Arcus Dolabellae et Silani'
+      url: 'https://www.digitalaugustanrome.org/records/arcus-dolabellae-et-silani/'
+      quote: >-
+        Now, Colini’s hypothesis that the arch replaced the
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Arcus Dolabellae et Silani'
+      url: 'https://www.digitalaugustanrome.org/records/arcus-dolabellae-et-silani/'
+      quote: >-
+        Under Nero, the Arch of Dolabella and Silanus was incorporated into the
+      supports: [to]
+    - source: osm-rome
+      locator: 'way/135618677'
+      quote: >-
+        Porta Caelimontana
+      supports: [location]
+  confidence: certain
+  review: draft
+  note: >-
+    The consuls of 10 CE, Dolabella and Silanus, put up this arch by order of the
+    senate, and their names are still on it. It probably replaced an old gate in the
+    city wall, the Porta Caelimontana. It’s still standing on the Caelian, and a street
+    runs through it.
+  reasoning: >-
+    That it took the gate's place is Colini's suggestion, which Digital Augustan Rome
+    calls widely accepted. The two years of works before 10 CE are a guess. It is drawn
+    square to the wall as the model lays it, though the arch itself faces further east.
+
+- id: auditorium-maecenatis
+  kind: house
+  within: roma
+  location: [12.50133, 41.893941]
+  names:
+    - { text: Auditorium Maecenatis, lang: la, preferred: true }
+    - { text: Auditorium of Maecenas, lang: en, preferred: true }
+  from: c. 40 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 40 BCE, to: c. 39 BCE }
+    - { value: standing, from: c. 38 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A hall 24.1 m long and 10.6 m wide with a half-round west end, faced in a net
+        pattern of small stones. The floor was 7 m underground, and the walls rose 6 m
+        above the ground.
+      guessed: >-
+        The windows.
+      sources:
+        - source: platner-ashby
+          locator: 'Auditorium Maecenatis, p. 61'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Auditorium_Maecenatis.html'
+          quote: >-
+            a rectangular hall with a semi-circular apse at the west end, the total
+            length being 24.10 metres and the width 10.60
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Auditorium Maecenatis, p. 61'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Auditorium_Maecenatis.html'
+          quote: >-
+            constructed of opus reticulatum of the time of Augustus
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Auditorium Maecenatis, p. 61'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Auditorium_Maecenatis.html'
+          quote: >-
+            Since the floor is 7 metres below the ancient level of the ground, the hall
+            had to be entered by an inclined plane. The walls reach 6 metres above the
+            ancient ground level
+          supports: [known]
+    - part: roof
+      guessed: >-
+        It’s drawn with a tiled roof. Whether there was a vault or timber under it is
+        disputed.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Auditorium Maecenatis'
+          url: 'https://www.digitalaugustanrome.org/records/auditorium-maecenatis/'
+          quote: >-
+            we may perhaps assume a wooden roof
+          supports: [guessed]
+        - source: platner-ashby
+          locator: 'Auditorium Maecenatis, p. 61'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Auditorium_Maecenatis.html'
+          quote: >-
+            the roof was probably vaulted
+          supports: [guessed]
+    - part: gates
+      known: >-
+        A ramp led down into it.
+      guessed: >-
+        The covered entrance at the top of the ramp.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Auditorium Maecenatis'
+          url: 'https://www.digitalaugustanrome.org/records/auditorium-maecenatis/'
+          quote: >-
+            the sunken apsidal room accessed by a ramp built into the *Servian Wall
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Auditorium Maecenatis'
+      url: 'https://www.digitalaugustanrome.org/records/auditorium-maecenatis/'
+      quote: >-
+        it is dated to the late Republic (Rizzo), perhaps
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Auditorium Maecenatis'
+      url: 'https://www.digitalaugustanrome.org/records/auditorium-maecenatis/'
+      quote: >-
+        This work was perhaps undertaken by Tiberius who took up residence here in A.D.
+        2
+      supports: [to]
+    - source: platner-ashby
+      locator: 'Auditorium Maecenatis, p. 61'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Auditorium_Maecenatis.html'
+      quote: >-
+        in the angle between the via Merulana and the via Leopardi
+      supports: [location]
+    - { source: lanciani-forma-urbis, locator: sheet 23 }
+  confidence: probable
+  review: draft
+  note: >-
+    This sunken hall stood in the gardens of Maecenas, Augustus’s friend and the patron
+    of poets. It was cut right through the old city wall. Seven curved steps at one end
+    look like seats, so it was named an auditorium. It may really have been a cool
+    dining room for summer. Its walls were painted with gardens.
+  reasoning: >-
+    The link to Maecenas rests on where it lies and on water pipes with a later owner's
+    name. The years 40 and 39 BCE for the works follow the "perhaps c. 40 B.C." of
+    Digital Augustan Rome and are a guess.
+
+- id: sepulcrum-eurysacis
+  kind: tomb
+  within: roma
+  location: [12.515285, 41.891412]
+  names:
+    - { text: Sepulcrum M. Vergilii Eurysacis, lang: la, preferred: true }
+    - { text: Tomb of Eurysaces the Baker, lang: en, preferred: true }
+  from: c. 26 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 26 BCE, to: c. 25 BCE }
+    - { value: standing, from: c. 24 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        It stands on tufa.
+      sources:
+        - source: wikipedia-eurysaces
+          locator: 'Monument'
+          quote: >-
+            Of concrete faced with travertine on a tufa base
+          supports: [known]
+    - part: walls
+      known: >-
+        A lopsided four-sided block about 7 m high, of concrete faced in travertine.
+        Rows of upright and level cylinders cover it, and his inscription runs round it.
+      guessed: >-
+        The east side, which is lost.
+      sources:
+        - source: platner-ashby
+          locator: 'Sepulcrum Eurysacis, p. 479'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Sepulcrum_Eurysacis.html'
+          quote: >-
+            It is trapezoidal, measuring 8.75, 6.85, 5.80 and 4.05 metres on its sides
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Sepulcrum Eurysacis, p. 479'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Sepulcrum_Eurysacis.html'
+          quote: >-
+            horizontal and vertical cylinders in rows
+          supports: [known]
+        - source: wikipedia-eurysaces
+          locator: 'Monument'
+          quote: >-
+            rises to a height of about 7 meters
+          supports: [known]
+    - part: sculpture
+      known: >-
+        A band of carvings under the cornice shows bread being made.
+      guessed: >-
+        The figures are drawn too small to follow.
+      sources:
+        - source: platner-ashby
+          locator: 'Sepulcrum Eurysacis, p. 479'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Sepulcrum_Eurysacis.html'
+          quote: >-
+            a frieze covered with reliefs representing the various operations of
+            breadmaking
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A low pyramid. The real roof is lost.
+      sources:
+        - source: wikipedia-eurysaces
+          locator: 'Monument'
+          quote: >-
+            Reconstructions imagine a gently rising roof above this, now lost
+          supports: [guessed]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: M. Vergilius Eurysaces'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-m-vergilius-eurysaces/'
+      quote: >-
+        It is dated to the decade 30-20 B.C.
+      supports: [from, condition]
+    - source: platner-ashby
+      locator: 'Sepulcrum Eurysacis, p. 479'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Sepulcrum_Eurysacis.html'
+      quote: >-
+        in the angle formed by the bifurcation of the via Praenestina and the via
+        Labicana
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: M. Vergilius Eurysaces'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-m-vergilius-eurysaces/'
+      quote: >-
+        In the 3rd c. A.D. it was enclosed within one of the semicircular towers
+      supports: [to]
+    - source: osm-rome
+      locator: 'way/585473524'
+      quote: >-
+        Sepolcro del fornaio Eurisace
+      supports: [location]
+  confidence: certain
+  review: draft
+  note: >-
+    Marcus Vergilius Eurysaces was a baker, and probably a freed slave. He made a
+    fortune and built himself this strange tomb where two busy roads split. The round
+    holes may be mixing bowls or grain measures. The carvings show his bakery at work,
+    from grinding the flour to weighing the loaves. The tomb still stands.
+  reasoning: >-
+    The years 26 and 25 BCE for the works are a guess inside the decade Digital Augustan
+    Rome gives; others allow any time from about 50 to 20 BCE. The parts' heights are
+    judged from a photograph.
+
+- id: sepulcrum-casa-tonda
+  kind: tomb
+  within: roma
+  location: [12.505388, 41.894223]
+  names:
+    - { text: Casa Tonda, lang: it, preferred: true }
+    - { text: Round House Tomb, lang: en, preferred: true }
+  from: c. 10 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 10 BCE, to: c. 8 BCE }
+    - { value: standing, from: c. 7 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A square base 24 m wide.
+      guessed: >-
+        How high it was, and its stone.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Casa Tonda'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-casa-tonda/'
+          quote: >-
+            mounted on a square base (24 m)
+          supports: [known]
+    - part: walls
+      known: >-
+        A round drum 20 m across.
+      guessed: >-
+        Its height, stone, cornice and door. They follow the tomb of Lucilius Paetus.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Casa Tonda'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-casa-tonda/'
+          quote: >-
+            It consists of a cylinder (diam. 20 m)
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A mound of earth, as on other round tombs of the time.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Casa Tonda'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-casa-tonda/'
+      quote: >-
+        is universally dated to the late 1st c. B.C.
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: Casa Tonda'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-casa-tonda/'
+      quote: >-
+        was located on the *Via Labicana-Praenestina 360 m outside the *Porta Esquilina,
+        now beneath Piazza Vittorio Emanuele
+      supports: [location]
+    - source: lanciani-forma-urbis
+      locator: 'sheet 23'
+      quote: >-
+        CASA TONDA
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    This big round tomb stood outside the Esquiline Gate, near the gardens of Maecenas.
+    Nobody knows whose it was. Some think it was Maecenas’s own, because he was buried
+    at the edge of the Esquiline, with the poet Horace next to him. Its nickname means
+    Round House.
+  reasoning: >-
+    The end date rests on how such tombs lasted: nothing read says when it fell. The
+    years 10 to 8 BCE are a guess inside the late first century BCE; Maecenas died in 8
+    BCE.
+
+- id: sepulcrum-lucilii-paeti
+  kind: tomb
+  within: roma
+  location: [12.496585, 41.914985]
+  names:
+    - { text: Sepulcrum M. Lucilii Paeti, lang: la, preferred: true }
+    - { text: Tomb of Lucilius Paetus, lang: en, preferred: true }
+  from: c. 22 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 22 BCE, to: c. 20 BCE }
+    - { value: standing, from: c. 19 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A ring of travertine 34.9 m across: two plain courses and a moulded one, then
+        four of smooth blocks, then a cornice with a row of small teeth.
+      guessed: >-
+        How high each course was.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: M. Lucilius Paetus'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-m-lucilius-paetus/'
+          quote: >-
+            A ring of travertine ashlar masonry (diam. 34.9 m) and a burial chamber
+            survive
+          supports: [known]
+        - source: wikipedia-lucilio-peto
+          locator: 'Descrizione'
+          url: 'https://it.wikipedia.org/wiki/Mausoleo_di_Lucilio_Peto'
+          quote: >-
+            due filari lisci e uno modanato
+          supports: [known]
+    - part: roof
+      known: >-
+        A cone of earth, which may have reached 16 m.
+      guessed: >-
+        What grew on it.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Mausoleo di Lucilio Peto'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_lucilio_peto'
+          quote: >-
+            un tumulo di terra conico che poteva raggiungere un’altezza di 16 metri
+          supports: [known]
+    - part: sculpture
+      known: >-
+        A marble panel in the middle of the front has the names of Paetus and his
+        sister.
+      guessed: >-
+        The panel’s size.
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Mausoleo di Lucilio Peto'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_lucilio_peto'
+          quote: >-
+            Al centro del fronte principale, incisa su una lastra marmorea, è una
+            iscrizione
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: M. Lucilius Paetus'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-m-lucilius-paetus/'
+      quote: >-
+        for himself and his sister in
+      supports: [from, condition]
+    - source: sovrintendenza-capitolina
+      locator: 'Mausoleo di Lucilio Peto'
+      url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_lucilio_peto'
+      quote: >-
+        Costruita sul lato sinistro della Via Salaria
+      supports: [location]
+    - source: osm-rome
+      locator: 'way/204040113'
+      quote: >-
+        Mausoleo di Lucilio Peto
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: M. Lucilius Paetus'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-m-lucilius-paetus/'
+      quote: >-
+        survive; originally the tomb was crowned by an earthen tumulus
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Marcus Lucilius Paetus was an army officer under Augustus. He built this for himself
+    and his sister, Lucilia Polla. It was a ring of stone with a mound of earth on top,
+    like a small copy of the Mausoleum Augustus had just built. It was the biggest tomb
+    on this road, and its ring still stands.
+  reasoning: >-
+    The three years of works are a guess around the "c. 20 B.C." of Digital Augustan
+    Rome.
+
+- id: villa-farnesina
+  kind: villa
+  within: roma
+  location: [12.466726, 41.894945]
+  names:
+    - { text: Villa della Farnesina, lang: it, preferred: true }
+    - { text: Villa under the Farnesina, lang: en, preferred: true }
+  from: c. 22 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 22 BCE, to: c. 20 BCE }
+    - { value: standing, from: c. 19 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A half-round bow faced the river, between two matching wings.
+      guessed: >-
+        All the heights. The northern half was lost to the river, and is drawn as a
+        mirror of the southern.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Villa Farnesina'
+          url: 'https://www.digitalaugustanrome.org/records/villa-farnesina/'
+          quote: >-
+            was symmetrically planned with a hemispherical extension
+          supports: [known]
+    - part: court
+      known: >-
+        Terraces and gardens stepped down to the Tiber.
+      guessed: >-
+        The planting, the landing stairs and how the terraces ran.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Villa Farnesina'
+          url: 'https://www.digitalaugustanrome.org/records/villa-farnesina/'
+          quote: >-
+            a set of terraces and gardens cascading toward the Tiber
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Tiled roofs, as on other villas.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Villa Farnesina'
+      url: 'https://www.digitalaugustanrome.org/records/villa-farnesina/'
+      quote: >-
+        which the most recent art-historical scholarship assigns to the early part of
+        the Augustan period
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Villa Farnesina'
+      url: 'https://www.digitalaugustanrome.org/records/villa-farnesina/'
+      quote: >-
+        on the W bank of the *Tiber, excavated in the gardens of Villa Farnesina during
+        the construction of the Tiber embankments in 1879
+      supports: [location]
+    - source: lanciani-forma-urbis
+      locator: 'sheet 20'
+      quote: >-
+        CRYPTOPORTICVS
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    Workers building the river walls in 1879 dug into this villa and found its painted
+    rooms. It may have belonged to Agrippa and Julia, the daughter of Augustus. His new
+    bridge crossed the river close by. But there’s no proof.
+  reasoning: >-
+    The building is dated by its technique to 35–25 BCE and by its paintings to about
+    20, or between 20 and 10 (Digital Augustan Rome). The works of 22 to 20 are a guess
+    between them. Nothing read says when it was given up. The bank is drawn where
+    Lanciani has it; the river has since moved.
+
+- id: naumachia-augusti
+  kind: pool
+  within: roma
+  location: [12.471466, 41.886069]
+  names:
+    - { text: Naumachia Augusti, lang: la, preferred: true }
+    - { text: Naumachia of Augustus, lang: en, preferred: true }
+  from: c. 5 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 5 BCE, to: c. 3 BCE }
+    - { value: standing, from: 2 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: court
+      known: >-
+        A basin 1,800 Roman feet long and 1,200 wide, which is 533 by 355 m, with an
+        island in the middle.
+      guessed: >-
+        How deep it was, the wall and quay round it, and the size of the island.
+      sources:
+        - source: res-gestae
+          locator: '23'
+          quote: >-
+            a site 1,800 feet long and 1,200 broad was excavated
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Naumachia'
+          url: 'https://www.digitalaugustanrome.org/records/naumachia/'
+          quote: >-
+            There was ‘an island in the middle’ of the basin, probably for distinguished
+            spectators
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Naumachia'
+          url: 'https://www.digitalaugustanrome.org/records/naumachia/'
+          quote: >-
+            a possible average depth of 1.5 m
+          supports: [guessed]
+    - part: gates
+      known: >-
+        A long bridge led out to the island.
+      guessed: >-
+        Its timbers, and which bank it came from.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Naumachia'
+          url: 'https://www.digitalaugustanrome.org/records/naumachia/'
+          quote: >-
+            the island was connected to the bank by a bridge of notable span
+          supports: [known]
+    - part: base
+      guessed: >-
+        Where it was. Scholars disagree about both the place and the shape, and it’s
+        drawn near the spot one of them argues for.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Naumachia'
+          url: 'https://www.digitalaugustanrome.org/records/naumachia/'
+          quote: >-
+            Our map follows this convincing suggestion by Taylor
+          supports: [guessed]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Naumachia'
+      url: 'https://www.digitalaugustanrome.org/records/naumachia/'
+      quote: >-
+        dedicated in 2 B.C. to stage mock naval battles and aquatic displays for the
+        Roman people
+      supports: [from, condition]
+    - source: res-gestae
+      locator: '23'
+      quote: >-
+        at the place across the Tiber now occupied by the grove of the Caesars
+      supports: [location]
+    - source: res-gestae
+      locator: '23'
+      quote: >-
+        There thirty beaked triremes or biremes and still more smaller vessels were
+        joined in battle
+      supports: [condition]
+    - source: cassius-dio
+      locator: '55.10.7'
+      quote: >-
+        a naval battle between the “Persians” and the “ Athenians ” was given on the
+        spot where even today some relics of it are still pointed out
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Naumachia'
+      url: 'https://www.digitalaugustanrome.org/records/naumachia/'
+      quote: >-
+        The useful life of the basin reached into the time of Titus
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus had this lake dug so that people could watch a sea battle in Rome. In 2
+    BCE, thirty warships and many smaller boats fought here, with about 3,000 men
+    besides the rowers. One side played the Persians and the other the Athenians, and
+    the Athenians won. Later a grove around it was named for his grandsons, Gaius and
+    Lucius.
+  reasoning: >-
+    The size is Augustus's own. Taylor puts it in the low ground south of the Via
+    Aurelia; Coarelli and Coleman put it further south, Coleman as an ellipse (Digital
+    Augustan Rome). It is drawn some 80 m from Taylor's place, on level ground clear of
+    the houses by the river. The three years of digging are a guess. The trees of the
+    grove are drawn from 5 CE, after both grandsons had died, which is also a guess.
+
 # --- aqueducts ------------------------------------------------------------------
 # The aqueducts that ran into Rome in the window. Only the Marcia's arcade stood
 # above ground near the city, and from 33 BCE it carried the Tepula and the Julia
@@ -24090,10 +25071,10 @@
   names:
     - { text: Aqua Marcia, lang: la, preferred: true }
   from: 144 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: 144 BCE, to: 141 BCE }
-    - { value: standing, from: 140 BCE, to: after 27 BCE }
+    - { value: standing, from: 140 BCE, to: after 14 CE }
   prominence: 5
   sources:
     - { source: frontinus, locator: '1.7' }
@@ -24140,12 +25121,18 @@
         From Tor Fiscale to Porta Furba, 1,350 m., the Marcia continues to carry the
         Acqua Felice.
       supports: [location]
+    - source: res-gestae
+      locator: '20'
+      quote: >-
+        I brought water from a new spring into the aqueduct called Marcia , doubling the supply
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
     The great aqueduct begun by the praetor Q. Marcius Rex in 144 BCE, which reached
     the Capitol in 140. It was 91 km long, and near Rome it ran on arches for about
     9.6 km. Agrippa repaired it in 33.
+    Augustus repaired it again between 11 and 4 BCE and doubled its water from a new spring.
   reasoning: >-
     Built by the praetor Q. Marcius Rex from 144 BCE, his praetorship "extended for
     a second year" (Frontinus 1.7), and brought to the Capitol in 140. Of its 91 km,
@@ -24162,7 +25149,7 @@
   names:
     - { text: Aqua Tepula, lang: la, preferred: true }
   from: 125 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: frontinus, locator: '1.8' }
@@ -24188,6 +25175,11 @@
         seventh milestone on the Latin Way … Three of these, Julia, Marcia, and Tepula,
         are carried by the same arches from the catch-basins onward.
       supports: [location]
+    - source: res-gestae
+      locator: '20'
+      quote: >-
+        I restored the channels of the aqueducts, which in several places were falling into disrepair through age
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -24211,7 +25203,7 @@
     - { text: Aqua Iulia, lang: la, preferred: true }
     - { text: Aqua Julia, lang: en, preferred: true }
   from: 33 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: frontinus, locator: '1.9' }
@@ -24250,12 +25242,19 @@
         A fine Arch was built by Augustus, in 5 b.c., over Via Tiburtina … The
         dedicatory inscription of Augustus is on the exterior of the Iulia’s specus
       supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Aqua Iulia'
+      url: 'https://www.digitalaugustanrome.org/records/aqua-iulia/'
+      quote: >-
+        It was repaired by Augustus between 11 and 4 B.C.
+      supports: [to]
   confidence: uncertain
   review: draft
   note: >-
     The aqueduct Agrippa built in 33 BCE, carried on top of the Aqua Marcia’s arches.
     That’s the date Frontinus gives, who wrote the book on Rome’s aqueducts. Cassius
-    Dio puts it in 40 instead, so the date is uncertain.
+    Dio puts it in 40 instead, so the date is uncertain. Augustus
+    repaired it between 11 and 4 BCE.
   reasoning: >-
     Built by Agrippa as aedile in 33 BCE (Frontinus 1.9, in Augustus' second
     consulship) and carried topmost on the Marcia's arches (Frontinus 1.19). Dio
@@ -24361,7 +25360,7 @@
     - { text: Horti Luculliani, lang: la, preferred: true }
     - { text: Gardens of Lucullus, lang: en, preferred: true }
   from: { earliest: 63 BCE, latest: 57 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Horti Luculliani, pp. 268–269' }
@@ -24486,7 +25485,7 @@
     - { text: Horti Caesaris, lang: la, preferred: true }
     - { text: Gardens of Caesar, lang: en, preferred: true }
   from: before 44 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Horti Caesaris, pp. 265–266' }
@@ -24550,7 +25549,7 @@
     - { text: Horti Sallustiani, lang: la, preferred: true }
     - { text: Gardens of Sallust, lang: en, preferred: true }
   from: { earliest: 46 BCE, latest: 35 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Horti Sallustiani, pp. 271–272' }
@@ -24809,7 +25808,7 @@
     - { text: Lucus Furrinae, lang: la, preferred: true }
     - { text: Grove of Furrina, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Lucus Furrinae, pp. 317–318' }

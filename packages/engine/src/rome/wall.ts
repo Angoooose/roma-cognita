@@ -59,6 +59,8 @@ export interface Gate {
   openings: number
   bronze: boolean
   half: number
+  /** The last year it stood, where an arch took its place. */
+  until?: number
 }
 
 export interface Tower {
@@ -255,6 +257,7 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
   // The battlements, one every bay along the parapet; where the engines' openings come,
   // only until they do.
   const bays = Math.floor(L / W.bay)
+  const dates = b.dates
   const start = (L - bays * W.bay) / 2
   for (let k = 0; k < bays; k++) {
     const p = spot(start + (k + 0.5) * W.bay)
@@ -262,9 +265,9 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
     const givesWay = has.engines.bays.some(
       (e) => Math.hypot(e.at[0] - p.x, e.at[1] - p.y) < (has.engines.bay + W.merlon) / 2,
     )
-    if (givesWay) b.dates = [ALWAYS[0], has.engines.from - 1, 1, 0]
+    if (givesWay) b.dates = [dates[0], has.engines.from - 1, 1, 0]
     merlon(F, 0, half - PARAPET_THICK_M / 2, 0, W.merlon, p.wOut, W)
-    b.dates = ALWAYS
+    b.dates = dates
   }
   // The agger's buttresses, evenly between one tower or gatehouse and the next.
   if (has.agger) {
@@ -580,6 +583,18 @@ function leaf(
   L.box(-0.07, 0.07, -wide, 0, 0.05, high, face)
   for (const z of [0.35, high * 0.5, high - 0.45])
     L.box(-0.11, 0.11, -wide + 0.05, -0.05, z, z + (bronze ? 0.24 : 0.14), band)
+}
+
+/** The cut end of a run at its point `e`, where the wall was later broken through: its blocks, racked. */
+export function cutEnd(b: Builder, pts: WallPt[], e: number, W: WallBuild) {
+  const p = pts[e]
+  const q = pts[e ? e - 1 : 1]
+  // Facing into the gap, its back against the wall that is left.
+  const F = new Frame(b, p[0], p[1], Math.atan2(q[0] - p[0], q[1] - p[1]), p[2])
+  const h = walkOver(p, p[2])
+  const half = W.thick / 2 - 0.02
+  for (let k = 0; k < 4; k++)
+    coursedBox(F, -half, half, -0.5, 0.2 + k * 0.55, -FOOT_M, h * (1 - k * 0.24), 0.3 + k)
 }
 
 /**

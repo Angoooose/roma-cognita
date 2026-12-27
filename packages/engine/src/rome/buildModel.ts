@@ -37,6 +37,7 @@ import { footOf, tileTrees, TREE, treeForm, type Trees } from './trees.ts'
 import { COURSE, type Kept, Works } from './works.ts'
 import {
   curtain,
+  cutEnd,
   engineBay,
   type Engines,
   type Gate,
@@ -313,6 +314,12 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
         const u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L]
         const base = Math.min(p[2], q[2])
         b.dates = dated(first)
+        // The bay over a road, until an arch of its own took its place.
+        const gone = aq.replaced?.find(
+          (x) =>
+            Math.hypot((p[0] + q[0]) / 2 - x.at[0], (p[1] + q[1]) / 2 - x.at[1]) < x.half,
+        )
+        if (gone) b.dates = [b.dates[0], gone.until, b.dates[2], b.dates[3]]
         if (run.kind === 'arcade') {
           b.pier(p, u, aq.size, p[3])
           if (i + 2 === pts.length) b.pier(q, u, aq.size, q[3])
@@ -378,14 +385,26 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   const W = meta.wallBuild as WallBuild
   const towers = (meta.towers ?? []) as Tower[]
   const engines = meta.engines as Engines
-  for (const [k, w] of (meta.wall as { pts: number[][]; agger: boolean }[]).entries())
+  for (const [k, w] of (
+    meta.wall as { pts: number[][]; agger: boolean; until?: number }[]
+  ).entries()) {
+    if (w.until !== undefined) b.dates = [ALWAYS[0], w.until, 1, 0]
     curtain(b, w.pts, W, k * 97.3, { agger: w.agger, towers, engines })
+    if (w.until === undefined) continue
+    // Once it was cut through, the ends it left.
+    b.dates = [w.until + 1, ALWAYS[1], 1, 0]
+    for (const e of [0, w.pts.length - 1]) cutEnd(b, w.pts, e, W)
+    b.dates = ALWAYS
+  }
   for (const [k, t] of towers.entries())
     tower(b, t, nearestOn(meta.wall, t.at), W, k * 0.37)
   const ons = engines.bays.map((e) => nearestOn(meta.wall, e.at))
   for (const k of ons.keys()) engineBay(b, engines, k, ons, W, k * 0.23)
-  for (const [k, g] of ((meta.gates ?? []) as Gate[]).entries())
+  for (const [k, g] of ((meta.gates ?? []) as Gate[]).entries()) {
+    if (g.until !== undefined) b.dates = [ALWAYS[0], g.until, 1, 0]
     gatehouse(b, g, nearestOn(meta.wall, g.at), W, k * 0.61)
+    b.dates = ALWAYS
+  }
 
   // The generated city (pipeline city.ts): stucco in a narrow range, or bare rubble
   // (finish.ts), under one terracotta, varied a little lot by lot. A building on the site of a later

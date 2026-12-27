@@ -79,6 +79,8 @@ export const GATES: {
   bronze?: boolean
   /** Where the road out of it ran, lon/lat from the gate on, where a source says. */
   way?: [number, number][]
+  /** The last year it stood as the gate of the old wall, before an arch took its place. */
+  until?: number
   what: string
 }[] = [
   {
@@ -134,11 +136,13 @@ export const GATES: {
   {
     name: 'Porta Esquilina',
     sitar: 14123,
+    until: -12,
     what: 'the remains surveyed at the Arch of Gallienus, at the south end of the agger',
   },
   {
     name: 'Porta Caelimontana',
     sitar: 19673,
+    until: 7,
     what: 'the blocks of Grotta Oscura tufa built into the Arch of Dolabella',
   },
   {
@@ -171,6 +175,22 @@ export const GATES: {
 ]
 
 /**
+ * Where the wall was cut through inside the map's years: the last year it stood there, the
+ * place, lon/lat, and how far to each side, metres. Its two arches took a gate's place each
+ * (`until`), and what they stand in is the arch's own (the engine's porta.ts).
+ */
+export const BREACHES: { at: Pt; half: number; until: number; what: string }[] = [
+  {
+    at: [12.50133, 41.893941],
+    half: 13,
+    until: -40,
+    what: 'the hall of Maecenas\'s gardens, which "stands obliquely across the line of the Servian wall" (Platner & Ashby, Auditorium Maecenatis, p. 60)',
+  },
+]
+/** How far to each side of a gate an arch took the place of the wall with it. */
+export const ARCH_HALF_M = 11
+
+/**
  * Where the drawn course would cut a building that stands, it is bent past it: the
  * point it is bent at, lon/lat, how far (east, north) and over what reach, metres.
  */
@@ -196,6 +216,7 @@ export interface CourseGate {
   inner: Pt
   outer: Pt
   openings: number
+  until?: number
   bronze: boolean
   /** Where the road out of it ran, from the gate on (`GATES`). */
   way?: Pt[]
@@ -359,6 +380,7 @@ export function servianCourse(): Course {
       out,
       inner: along(-(onAgger ? RUN.aggerIn : RUN.in)),
       outer: along(onAgger ? RUN.aggerOut : RUN.out),
+      until: g.until,
       openings: g.openings ?? 1,
       bronze: g.bronze ?? false,
       way: g.way?.map((q) => projection.forward(...q)),

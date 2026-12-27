@@ -87,6 +87,18 @@ import {
   victory,
 } from './statues.ts'
 import { diribitorium, diribitoriumWorks, spareBeam } from './diribitorium.ts'
+import {
+  farnesina,
+  type Farnesina,
+  farnesinaWorks,
+  type Sunken,
+  sunken,
+  sunkenWorks,
+} from './wings.ts'
+import { livia, type Livia, liviaWorks } from './livia.ts'
+import { pistor, type Pistor, pistorWorks } from './pistor.ts'
+import { porta, type Porta, portaWorks } from './porta.ts'
+import { rotunda, type Rotunda, rotundaWorks } from './rotunda.ts'
 import { pantheon, pantheonWorks } from './pantheon.ts'
 import { thermae, thermaeWorks } from './thermae.ts'
 import { quay } from './harbour.ts'
@@ -248,6 +260,12 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'pons-agrippae': agrippae,
   'stagnum-agrippae': (F, d: Design & BasinDesign, w, l) => basinWorks(F, d, w, l),
   pantheon: pantheonWorks,
+  livia: (F, d: Design & Livia, w, l, face) => liviaWorks(F, d, w, l, face),
+  porta: (F, d: Design & Porta, _w, l, face) => portaWorks(F, d, l, face),
+  pistor: (F, d: Design & Pistor, _w, _l, face) => pistorWorks(F, d, face),
+  rotunda: (F, d: Design & Rotunda, _w, _l, face) => rotundaWorks(F, d, face),
+  sunken: (F, d: Design & Sunken, w, l) => sunkenWorks(F, d, w, l),
+  farnesina: (F, d: Design & Farnesina, _w, _l, face) => farnesinaWorks(F, d, face),
   'thermae-agrippae': thermaeWorks,
   diribitorium: diribitoriumWorks,
   'ara-pacis': (F, d: Design & AraPacis, w, l) => araPacisWorks(F, d, w, l),
@@ -5245,6 +5263,12 @@ const BUILD: Record<string, Build<never>> = {
   prison,
   basin: (F, d: Design & BasinDesign, w, l) => basin(F, d, w, l),
   pantheon,
+  livia: (F, d: Design & Livia, w, l, face) => livia(F, d, w, l, face),
+  porta: (F, d: Design & Porta, _w, l, face) => porta(F, d, l, face),
+  pistor: (F, d: Design & Pistor, _w, _l, face) => pistor(F, d, face),
+  rotunda: (F, d: Design & Rotunda, _w, _l, face) => rotunda(F, d, face),
+  sunken: (F, d: Design & Sunken, w, l) => sunken(F, d, w, l),
+  farnesina: (F, d: Design & Farnesina, _w, _l, face) => farnesina(F, d, face),
   thermae,
   diribitorium,
   'ara-pacis': (F, d: Design & AraPacis, w, l) => araPacis(F, d, w, l),

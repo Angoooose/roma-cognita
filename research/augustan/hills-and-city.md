@@ -345,7 +345,7 @@ Also no Augustan change found for Flora on the Quirinal (the Flora that Augustus
 2. Quirinus: exact site and size; which temple Vitruvius describes.
 3. Porta Esquilina arch: year, and what DAR's "L." measures.
 4. Macellum Liviae: whether it existed by 14.
-5. Measured dimensions not read: Tiburtina arch, Eurysaces' height, the Farnesina villa, Virgo arches, Tiber cippi.
+5. Measured dimensions not read: Tiburtina arch, the Farnesina villa's heights, Virgo arches, Tiber cippi. Eurysaces' tomb is about 7 m high (Wikipedia, "Tomb of Eurysaces the Baker").
 6. Which stretches of the Servian Wall were gone under houses by 14.
 7. Whether Maecenas' tower belongs on the model.
 

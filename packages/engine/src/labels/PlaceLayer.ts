@@ -181,6 +181,12 @@ const LANDMARKS = [
   'sepulcrum-cestii',
   'obeliscus-circi-maximi',
   'horrea-agrippiana',
+  'porticus-liviae',
+  'naumachia-augusti',
+  'sepulcrum-eurysacis',
+  'auditorium-maecenatis',
+  'villa-farnesina',
+  'aedes-quirini',
   'aedes-minervae-aventinensis',
   'emporium',
 ]

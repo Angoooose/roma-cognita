@@ -279,6 +279,8 @@ export interface Aqueduct {
   size: ArcadeSize
   /** Whether its works are drawn year by year (virgo.ts), and it ends at a tank above ground. */
   staged?: boolean
+  /** Bays another arch took the place of, and the last year each stood. */
+  replaced?: { at: [number, number]; half: number; until: number }[]
   channels: {
     id: string
     h: number

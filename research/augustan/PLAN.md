@@ -121,6 +121,11 @@ Porticus Liviae (A plan); Quirinus (B); Tiburtina arch (A); arch of Dolabella (A
 an arch (B); Maecenas' "auditorium" (A plan); tombs of Eurysaces (A), the Casa Tonda (B) and Lucilius
 Paetus (A/B); Farnesina villa (B); Naumachia (B size, C site).
 
+Drawn, with these limits: the Casa Tonda's height and facing follow Paetus' tomb; the villa's lost north
+half mirrors its south; the Naumachia lies some 80 m from Taylor's place, clear of the quarter by the
+river; Quirinus stands on level ground near the find of the porticus, its place approximate.
+Left for step 6: the Lacus Orphei and the Aqua Alsietina, which has no known course in the city.
+
 ### 6. The city between
 
 - Suburbs grow a little further along the Appia, outside the Esquiline, by the Porta Collina
@@ -133,14 +138,6 @@ Paetus (A/B); Farnesina villa (B); Naumachia (B size, C site).
 Each step ends with the area's open ends reviewed, `data:validate`, before and after shots,
 and an independent check by [CHECKING.md](../CHECKING.md).
 
-## Existing records to correct
-
-These concern the present window, or its last years.
-
-| Record | Matter |
-|---|---|
-| `esquiliae` | Its note on the Augustan district conflicts with Digital Augustan Rome on the Lacus Orphei |
-
 ## Decisions, with what the plan assumes
 
 | Question | Assumed |
@@ -152,7 +149,7 @@ These concern the present window, or its last years.
 | Augustus' house: the excavators or Wiseman | Keep the House of Livia as the block, and the temple of Apollo facing south-west |
 | Pons Agrippae: the four piers or the Ponte Sisto | The piers, as Digital Augustan Rome, "with some reservations" |
 | Porticus Vipsania: north or south of the Virgo | North, in the park, on Dio and Martial; the south site is in its record |
-| Naumachia: Taylor's site or Coarelli's | Taylor's, marked disputed; confirm on the plan that it clears the Trastevere quarter |
+| Naumachia: Taylor's site or Coarelli's | Taylor's, marked uncertain, moved to clear the Trastevere quarter |
 | Basilica Julia fire: 12 or 9 BCE | 12 *g*, the range in the note |
 
 ## Left out
@@ -168,7 +165,7 @@ These concern the present window, or its last years.
 
 ## Still to research
 
-- Dimensions: Tiburtina arch, Eurysaces' height, Virgo arches, Farnesina villa, Diribitorium.
+- Dimensions: the Tiburtina arch, the height of the Farnesina villa, Virgo arches, Diribitorium.
 - The flanks and column height of Mars Ultor: the sources read disagree.
 - Excavated houses in Digital Augustan Rome that no area file covers, chiefly on the
   Palatine, Velia, Caelian and Viminal, and the sanctuary of Isis on the Oppian. Many may

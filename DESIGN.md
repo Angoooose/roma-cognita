@@ -1771,6 +1771,23 @@ What is known and what is generated are kept apart in the data too:
     the turning posts stand evenly either side of it.
   - **Monte Testaccio** (`testaccio.ts`) grows by a terrace or a few metres every five years from
     about 20 BCE. Nothing so old has been dug there, so its start and every size are guesses.
+  - **The Porticus Liviae** (`livia.ts`) is drawn from the Marble Plan, a state for each year from
+    15 to 8 BCE: Vedius Pollio's house pulled down, the outer wall and its niches, two rows of
+    columns, the roof, then Livia's shrine of Concord and the one vine Pliny saw over the walks.
+    The years' states, the shrine's form and the planting are guesses.
+  - **Quirinus** goes up again by 16 BCE in Diana's plan (`cornificia.ts`), whose two rings of columns
+    make Dio's seventy-six.
+  - **Three arches of Augustus's time** (`porta.ts`) stand at old openings. Two take the place of
+    gatehouses in the Servian wall, which has its gates and breaches dated for it (`servian.ts`); the
+    third replaces one bay of the Marcia's arches over the Via Tiburtina (`Aqueduct.replaced`).
+  - **Maecenas's sunken hall** (`wings.ts`) goes through a gap cut in the old wall, whose ends are left
+    stepped. The timber roof is a choice between two published views.
+  - **Three tombs**: the baker's, in the fork of its two roads (`pistor.ts`), and two round ones
+    (`rotunda.ts`), of which the Casa Tonda's height and facing are taken from the other.
+  - **The villa under the Farnesina** (`wings.ts`) stands on the bank as Lanciani drew it, its lost half
+    a mirror of the half that was dug.
+  - **The Naumachia** is a basin like Agrippa's lake (`basin.ts`), of the size Augustus gives. Its ships
+    are out in 2 BCE only. Its site is disputed, and the record says so.
   - **Apollo's temple on the Palatine rises over Octavian's buried house** (`palatinus.ts`), a
     state for each year from 35 BCE. The house is cut down and filled in behind retaining
     walls; the podium's walls of cut stone go up and concrete is cast between them, over

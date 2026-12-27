@@ -19,6 +19,7 @@ import type { Place } from '@roma-cognita/schema'
 import { DESIGNS_CAMPUS } from './designs/campus.ts'
 import { DESIGNS_CAPITOL } from './designs/capitol.ts'
 import { DESIGNS_FORUM } from './designs/forum.ts'
+import { DESIGNS_HILLS } from './designs/hills.ts'
 import { DESIGNS_SOUTH } from './designs/south.ts'
 
 export type Order = 'tuscan' | 'doric' | 'ionic' | 'corinthian'
@@ -116,6 +117,8 @@ interface Placing {
    * edge on, the stream is gone, and a path that crossed it ends there (model.ts).
    */
   drains?: boolean
+  /** It stood in the line of the old wall, where that was cut through for it: not moved in off it. */
+  inWall?: boolean
   /** The monument it stands on, by id: at its level, on no site of its own (an arch over a precinct's road). */
   on?: string
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
@@ -322,6 +325,12 @@ export interface OtherDesign {
     | 'pyramid'
     | 'testaccio'
     | 'plain'
+    | 'livia'
+    | 'porta'
+    | 'pistor'
+    | 'rotunda'
+    | 'sunken'
+    | 'farnesina'
   [k: string]: unknown
 }
 
@@ -336,6 +345,7 @@ export const DESIGNS: Record<string, Design> = {
   ...DESIGNS_CAPITOL,
   ...DESIGNS_CAMPUS,
   ...DESIGNS_SOUTH,
+  ...DESIGNS_HILLS,
 }
 
 /**

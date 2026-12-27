@@ -49,7 +49,7 @@ import { layFurniture } from './furniture.ts'
 import { layShrines, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
 import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
-import { type Course, type CourseGate, STEP_M } from './servian.ts'
+import { ARCH_HALF_M, BREACHES, type Course, type CourseGate, STEP_M } from './servian.ts'
 import {
   type Fields,
   fieldTrees,
@@ -1831,7 +1831,7 @@ export function bakeModel(m: ModelInput) {
   // A building placed only roughly (by its record's point, or a disputed site) that
   // would stand on the wall is moved in off it, the wall being the better known.
   for (const mo of monuments) {
-    if (!mo.approx || mo.clear === false) continue
+    if (!mo.approx || mo.clear === false || mo.design?.d.inWall) continue
     const r0 = mo.rings[0]
     const hits = ring.map((q, i) => (inRing(q, r0) ? i : -1)).filter((i) => i >= 0)
     if (!hits.length) continue
@@ -2695,28 +2695,63 @@ export function bakeModel(m: ModelInput) {
       return d < gateHalf(gt.openings) + more
     })
   // The curtain in runs between the gatehouses.
-  const wall: { pts: number[][]; agger: boolean }[] = []
+  const wall: { pts: number[][]; agger: boolean; until?: number }[] = []
   {
     const start = m.course.gates[0].i
     let run: number[][] = []
     let runAgger = false
+    // Where it was cut through later, those stretches are runs of their own.
+    const cuts = [
+      ...BREACHES.map((q) => ({ ...q, at: projection.forward(...q.at) as Pt })),
+      ...m.course.gates.flatMap((gt) =>
+        gt.until === undefined
+          ? []
+          : [{ at: gateMiddle(gt), half: ARCH_HALF_M, until: gt.until }],
+      ),
+    ]
+    const untilAt = (p: Pt) =>
+      cuts.find((q) => Math.hypot(p[0] - q.at[0], p[1] - q.at[1]) < q.half)?.until
+    let runUntil: number | undefined
+    const put = () => {
+      if (run.length > 1)
+        wall.push({
+          pts: run,
+          agger: runAgger,
+          ...(runUntil !== undefined && { until: runUntil }),
+        })
+    }
     for (let k = 0; k <= N; k++) {
       const i = (start + k) % N
       if (nearGate(i, -INTO_BASTION_M) || k === N) {
-        if (run.length > 1) wall.push({ pts: run, agger: runAgger })
+        put()
         run = []
         runAgger = false
         continue
       }
       const p = ring[i]
-      run.push([
+      const until = untilAt(p)
+      if (!run.length) runUntil = until
+      else if (runUntil === undefined && until !== undefined) {
+        // One cut through later begins at the last point of the wall that is left.
+        put()
+        run = [run[run.length - 1]]
+        runUntil = until
+      }
+      const pt = [
         round(p[0]),
         round(p[1]),
         round(sides[i].out),
         round(sides[i].in),
         round(walk[i]),
-      ])
+      ]
+      run.push(pt)
       runAgger ||= i >= a0 && i <= a1
+      if (until !== runUntil) {
+        // The point where one ends is where the next begins.
+        put()
+        run = [pt]
+        runUntil = until
+      }
     }
   }
   const gates = m.course.gates.map((gt) => ({
@@ -2729,6 +2764,7 @@ export function bakeModel(m: ModelInput) {
     ground: round(sides[gt.i % N].mid),
     walk: round(walk[gt.i % N]),
     surveyed: gt.surveyed,
+    ...(gt.until !== undefined && { until: gt.until }),
   }))
   // The arched openings for engines on the Aventine, a bay each along the course.
   const engines: { at: number[]; out: number[]; ground: number; walk: number }[] = []
@@ -4449,6 +4485,14 @@ export function bakeModel(m: ModelInput) {
   )
   console.log(`model: ${bank.length} trees and clumps of reeds on the river's banks`)
   const TREE_STRIDE = 7
+  // Those that stood where a basin was dug went with the digging.
+  for (const mo of basins) {
+    const { d, centre, size, axis } = mo.design!
+    if (!d.pool) continue
+    for (let i = 0; i < trees.length; i += TREE_STRIDE)
+      if (outside([trees[i], trees[i + 1]], centre, size, axis) < clearOf(mo) + 1)
+        trees[i + 6] = Math.min(trees[i + 6], yearsOf(mo.id)[0] - 1)
+  }
 
   // --- shadows on the board ------------------------------------------------------------------
   // Each footprint swept away from the sun by its height, filled on the plate's grid
@@ -4646,6 +4690,12 @@ export function bakeModel(m: ModelInput) {
         id: course.id,
         size: course.size,
         ...(course.staged && { staged: true }),
+        ...(course.replaced && {
+          replaced: course.replaced.map((q) => ({
+            ...q,
+            at: projection.forward(...q.at).map((v) => round(v)),
+          })),
+        }),
         channels: course.channels.map((ch) => {
           const {
             burnt: _burnt,

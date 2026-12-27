@@ -7,6 +7,7 @@ import { laid, metresPerPixel, shadedBy } from './campus.ts'
 import { riverWater } from './river.ts'
 import { css } from './shading.ts'
 import { COL, flat, heap, stack } from './stuffs.ts'
+import { beam, lag, SITE_COLOURS as SITE } from './works.ts'
 
 /**
  * A basin of still water dug in the ground (Agrippa's Stagnum): a low wall round it, a
@@ -19,6 +20,12 @@ import { COL, flat, heap, stack } from './stuffs.ts'
  * step at the highest the water can have come; and quays, from Tacitus' _crepidines_
  * (Ann. 15.37). How wide the quays were and what they were paved with is not known, nor
  * how deep the water was, only that it floated a barge; nor how it was dug.
+ *
+ * Augustus's Naumachia is the same kind of thing at three times the size, 1,800 by 1,200 feet
+ * (Res Gestae 23), with an island and a bridge (Digital Augustan Rome, Naumachia). Guessed:
+ * their size and place, the timber bridge, the wall, and how the ships of 2 BCE were built and
+ * drawn up; that there were "thirty beaked triremes or biremes and still more smaller vessels"
+ * is his own count.
  */
 export interface BasinDesign {
   pool: { depth: number; quay: number; walk: number }
@@ -26,6 +33,14 @@ export interface BasinDesign {
   wall: { h: number; thick: number }
   /** The steps on its north side: how many, and how wide the flight is. */
   steps: { n: number; w: number }
+  /** An island in its middle, and the timber bridge out to it from its right side. */
+  island?: { w: number; l: number }
+  bridge?: { w: number }
+  /** How wide the gravel is round it, where trees were planted on the rest of its walk (`grove`). */
+  path?: number
+  grove?: { from: number }
+  /** The ships on it, in the years of a show: how many large, how many small. */
+  fleet?: { years: [number, number]; large: number; small: number }
 }
 
 /** Its wall's stone, peperino, and the coping's. */
@@ -51,7 +66,11 @@ function round(
 }
 
 export function basin(F: Frame, d: BasinDesign, w: number, l: number) {
-  const { depth, quay, walk } = d.pool
+  const { depth, quay } = d.pool
+  const walk = d.path ?? d.pool.walk
+  islandOf(F, d, w)
+  groveOf(F, d, w, l)
+  fleetOf(F, d, w, l)
   const { h, thick } = d.wall
   const half = d.steps.w / 2
   const [u, v] = [w / 2, l / 2]
@@ -90,6 +109,194 @@ export function basin(F: Frame, d: BasinDesign, w: number, l: number) {
     F.box(-half, half, v - tread * i, v, -depth, 0.06 - rise * i, PART.statue)
 }
 
+/** The island, walled like the basin, and its bridge on piles. */
+function islandOf(F: Frame, d: BasinDesign, w: number) {
+  if (!d.island) return
+  const { depth, quay } = d.pool
+  const [a, b] = [d.island.w / 2, d.island.l / 2]
+  F.box(-a, a, -b, b, -depth - 0.4, quay - 0.25, PEPERINO, COL.earth)
+  F.box(-a - 0.4, a + 0.4, -b - 0.4, b + 0.4, quay - 0.3, quay - 0.24, COPING, null)
+  round(d.island.w, d.island.l, -1, 0.1, (u0, u1, v0, v1) =>
+    F.box(u0, u1, v0, v1, quay - 0.4, quay, COPING, COPING),
+  )
+  // Its floor, and low benches down both long sides for those who watched.
+  F.box(-a + 1, a - 1, -b + 1, b - 1, quay - 0.3, quay - 0.05, COPING, GRAVEL)
+  for (const s of [-1, 1])
+    for (let k = 0; k < 4; k++) {
+      const [p, q] = [a - 9 + k * 1.1, a - 9 + (k + 1) * 1.1]
+      const z = quay + 0.45 * (4 - k)
+      for (const [v0, v1] of [
+        [-b + 6, -5],
+        [5, b - 6],
+      ])
+        F.box(s > 0 ? p : -q, s > 0 ? q : -p, v0, v1, quay - 0.1, z, COPING)
+    }
+  if (!d.bridge) return
+  const half = d.bridge.w / 2
+  const [u0, u1] = [a - 0.5, w / 2 + d.wall.thick + 0.5]
+  const n = Math.round((u1 - u0) / 9)
+  // It rises to its middle, so that ships' boats could pass under it.
+  const z = (t: number) => quay + 2.6 * Math.sin(Math.PI * t)
+  for (let k = 0; k <= n; k++) {
+    const t = k / n
+    const u = u0 + (u1 - u0) * t
+    for (const v of [-half + 0.3, half - 0.3])
+      beam(F, [u, v, -depth - 0.4], [u, v, z(t)], 0.4, SITE.timber)
+    beam(F, [u, -half - 0.2, z(t) - 0.25], [u, half + 0.2, z(t) - 0.25], 0.4, SITE.timber)
+    if (k === n) continue
+    const [t1, p] = [(k + 1) / n, u0 + (u1 - u0) * ((k + 1) / n)]
+    F.quad(
+      [u, -half, z(t)],
+      [p, -half, z(t1)],
+      [p, half, z(t1)],
+      [u, half, z(t)],
+      SITE.timber,
+    )
+    for (const v of [-half, half]) {
+      beam(F, [u, v, z(t) - 0.15], [p, v, z(t1) - 0.15], 0.36, SITE.timber)
+      beam(F, [u, v, z(t)], [u, v, z(t) + 1.05], 0.12, SITE.pole)
+      beam(F, [u, v, z(t) + 1.05], [p, v, z(t1) + 1.05], 0.1, SITE.pole)
+    }
+  }
+}
+
+/** Trees round it, past the gravel, two deep, open before its steps and its bridge. */
+function groveOf(F: Frame, d: BasinDesign, w: number, l: number) {
+  if (!d.grove || d.path === undefined) return
+  const b = F.b
+  const was = b.dates
+  b.dates = [Math.max(was[0], d.grove.from), was[1], 1, 0]
+  const [near, far] = [d.path + 3.5, d.pool.walk - 3.5]
+  for (const [j, off] of [near, (near + far) / 2, far].entries()) {
+    const [u, v] = [w / 2 + off, l / 2 + off]
+    const side = (len: number, at: (s: number) => [number, number]) => {
+      const n = Math.round(len / 9)
+      for (let k = 0; k < n; k++) {
+        const s = -len / 2 + ((k + 0.5 + (j % 2) * 0.4) * len) / n
+        const [x, y] = at(s)
+        const t = lag(k * 7 + j * 31 + len)
+        if (t < 0.12) continue
+        F.tree(
+          x + (t - 0.5) * 3,
+          y + (lag(k + j) - 0.5) * 3,
+          2.1 + t * 1.3,
+          j === 1 ? 'pine' : 'oak',
+          d.pool.quay - 0.3,
+        )
+      }
+    }
+    side(2 * v, (s) => [-u, s])
+    side(2 * v, (s) => [u, Math.abs(s) < 9 ? 9 * Math.sign(s || 1) : s])
+    side(2 * u, (s) => [s, -v])
+    side(2 * u, (s) => [
+      Math.abs(s) < d.steps.w / 2 + 3 ? (d.steps.w / 2 + 4) * Math.sign(s || 1) : s,
+      v,
+    ])
+  }
+  b.dates = was
+}
+
+/** Two fleets drawn up either side of the island: galleys, and small craft between them. */
+function fleetOf(F: Frame, d: BasinDesign, w: number, l: number) {
+  if (!d.fleet || !d.island) return
+  const b = F.b
+  const was = b.dates
+  const [a, z] = d.fleet.years
+  b.dates = [Math.max(was[0], a), Math.min(was[1], z), 1, 0]
+  if (b.dates[0] <= b.dates[1]) {
+    const { large, small } = d.fleet
+    for (let k = 0; k < large; k++) {
+      const s = k % 2 ? 1 : -1
+      const j = Math.floor(k / 2)
+      const per = Math.ceil(large / 2)
+      const u = -w * 0.44 + (w * 0.88 * (j + 0.5)) / per + (lag(k) - 0.5) * 6
+      const v = s * (d.island.l / 2 + l * (0.12 + 0.13 * lag(k + 50)))
+      galley(
+        F.sub(u, v, (s > 0 ? Math.PI : 0) + (lag(k + 9) - 0.5) * 0.5),
+        k % 3 ? 33 : 26,
+        k,
+      )
+    }
+    for (let k = 0; k < small; k++) {
+      const s = k % 2 ? 1 : -1
+      const u = (lag(k + 100) - 0.5) * w * 0.86
+      const v = s * (d.island.l / 2 + l * (0.27 + 0.08 * lag(k + 140)))
+      galley(F.sub(u, v, (s > 0 ? Math.PI : 0) + (lag(k + 70) - 0.5)), 11, k)
+    }
+  }
+  b.dates = was
+}
+
+const HULLS = ['#6E4F36', '#7A4A35', '#5D5A48'].map((c) => new THREE.Color(c))
+
+/** A galley `len` long afloat, its beak to +v, its oars out. */
+function galley(F: Frame, len: number, seed: number) {
+  const beamW = len > 15 ? len * 0.145 : len * 0.2
+  const col = HULLS[seed % 3]
+  const deck = SITE.timber
+  const N = 7
+  const side = Array.from({ length: N + 1 }, (_, k) => {
+    const t = k / N
+    const half = (beamW / 2) * Math.sin(Math.PI * (0.07 + t * 0.9)) ** 0.55
+    const lift = len * 0.045 + len * 0.055 * (2 * t - 1) ** 4
+    return [half, -len / 2 + len * t, lift] as const
+  })
+  for (let k = 0; k < N; k++) {
+    const [p, q] = [side[k], side[k + 1]]
+    for (const s of [-1, 1])
+      F.quad(
+        [s * p[0] * 0.75, p[1], -0.15],
+        [s * q[0] * 0.75, q[1], -0.15],
+        [s * q[0], q[1], q[2]],
+        [s * p[0], p[1], p[2]],
+        col,
+      )
+    F.quad(
+      [-p[0], p[1], p[2] - 0.3],
+      [p[0], p[1], p[2] - 0.3],
+      [q[0], q[1], q[2] - 0.3],
+      [-q[0], q[1], q[2] - 0.3],
+      deck,
+    )
+  }
+  const [bow, stern] = [side[N], side[0]]
+  // The curled stern, and the bronze beak at the water.
+  beam(
+    F,
+    [0, stern[1], stern[2] - 0.2],
+    [0, stern[1] - len * 0.03, stern[2] + len * 0.07],
+    len * 0.014,
+    col,
+  )
+  beam(
+    F,
+    [0, stern[1] - len * 0.03, stern[2] + len * 0.07],
+    [0, stern[1] + len * 0.03, stern[2] + len * 0.1],
+    len * 0.011,
+    col,
+  )
+  if (len > 15)
+    beam(
+      F,
+      [0, bow[1] - 0.6, 0.3],
+      [0, bow[1] + len * 0.055, 0.2],
+      len * 0.018,
+      PART.bronze,
+    )
+  const oars = len > 15 ? 13 : 4
+  for (let k = 0; k < oars; k++) {
+    const v = -len * 0.34 + (len * 0.66 * k) / (oars - 1)
+    for (const s of [-1, 1])
+      F.quad(
+        [s * beamW * 0.46, v, len * 0.035],
+        [s * beamW * 0.46, v + 0.16, len * 0.035],
+        [s * (beamW * 0.46 + len * 0.1), v - 0.5, 0.05],
+        [s * (beamW * 0.46 + len * 0.1), v - 0.75, 0.05],
+        deck,
+      )
+  }
+}
+
 /**
  * The basin while it is dug and walled, year by year. No source describes the works: the
  * order, dug first and walled from the south round, and what lies about are inferred from
@@ -108,6 +315,7 @@ export function basinWorks(F: Frame, d: BasinDesign, w: number, l: number) {
   for (let y = W.first; y <= Math.min(W.last, W.to); y++) {
     b.dates = [y, y, 1, 0]
     const t = (y - W.from) / Math.max(1, W.years - 1)
+    if (t > 0.4) islandOf(F, t < 1 ? { ...d, bridge: undefined } : d, w)
     flat(
       F,
       [
