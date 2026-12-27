@@ -34,7 +34,7 @@ which exits non-zero on any error and prints what the data itself is unsure of.
 | `road-corrections.yaml`              | corrections to Itiner-e's dating of its roads: a line the source leaves undated, or dates by a later paving, dated from when the sources show the road in use; applied by `npm run roads -w pipeline`                                                                                                                                                                                            |
 | `geometry/rome-levels.geojson`       | heights (m above the sea) SITAR records on ground walked on, floors, paving and streets, in a phase between 400 BCE and 150 CE, and those the corrections of Rome's valley floors cite (pipeline/src/rome/ground.ts); CC BY-SA 4.0; fetched by `npm run rome:sitar -w pipeline`, never edited by hand                                                                                            |
 | `known-world.yaml`                   | how far Roman geography reached, as one coarse ring: where the map's colour stops; baked by `npm run known -w pipeline`                                                                                                                                                                                                                                                                          |
-| `landscape-changes.yaml`             | dated corrections to the modern coast, lakes and canals (DESIGN §6.1): where the landscape of 133–27 BCE differed from today's, how, and on whose authority; applied by the coast build                                                                                                                                                                                                          |
+| `landscape-changes.yaml`             | dated corrections to the modern coast, lakes and canals (DESIGN §6.1): where the landscape of 133 BCE – 14 CE differed from today's, how, and on whose authority; applied by the coast build                                                                                                                                                                                                     |
 | `geometry/landscape-changes.geojson` | their shapes, lon/lat, keyed by id; written by the generators in `pipeline/src/landscape` (`npm run derive-coasts -w pipeline`), never edited by hand                                                                                                                                                                                                                                            |
 | `dprr-provinces.yaml`                | how DPRR's provinces line up with our polities, so a province can show who governed it; names DPRR's provinces and nothing else of DPRR's (see People)                                                                                                                                                                                                                                           |
 | `passages.json`                      | the passages each ancient text's English page has an anchor for, so a citation can link to the passage; written by `npm run passages:fetch -w pipeline`, never edited by hand                                                                                                                                                                                                                    |
@@ -48,7 +48,7 @@ Any of these may be split into `<entity>/*.yaml` once it grows; the loader reads
 converts to astronomical years (1 BCE = 0). Intervals are inclusive at both ends.
 
 **Open ends.** `from: before 68 BCE` means _in force in 68 BCE, and started no later
-than that_; `to: after 27 BCE` means _in force in 27 BCE, and ended no earlier_.
+than that_; `to: after 14 CE` means _in force in 14 CE, and ended no earlier_.
 `before` is only ever a start and `after` only ever an end. An open end is a bound,
 not a guess: it says strictly less than an exact year would.
 
@@ -96,10 +96,15 @@ at ingest and the validator asserts it. A consumer that wants the other conventi
 
 ## Scope
 
-The data covers 133–27 BCE: from Tiberius Gracchus' tribunate and Attalus'
-bequest to the settlement of January 27. Every citation was checked against its
+The data covers 133 BCE – 14 CE: from Tiberius Gracchus' tribunate and Attalus'
+bequest to the death of Augustus. Every citation was checked against its
 text independently of the research that made it; what the checks left open is in
 DOUBTS.md. Nothing reaches back before 133 yet.
+
+A record of the city of Rome (`places/rome.yaml`) that reads `to: after 27 BCE` has
+been read no further than 27: the map draws it on to 14 CE as it stood in 27, and
+`npm run data:validate` lists it as unread. A record of the world that read so would
+not be drawn after 27 at all.
 
 ## Decisions
 
@@ -107,7 +112,7 @@ Modelling choices DESIGN.md does not settle, with the reasoning. Each wants
 confirming.
 
 1. **Window edges are open ends.** A row in force at the window's start reads
-   `before 133 BCE` and one still in force at its end reads `after 27 BCE`: in force
+   `before 133 BCE` and one still in force at its end reads `after 14 CE`: in force
    at that year, extent beyond it not stated. Rows starting or ending inside the
    window carry their exact year. Anyone extending the window should treat every
    open end as a question. An open end inside the window is one the sources
@@ -244,10 +249,11 @@ confirming.
     before the split draw as the parent. A child that leaves its parent standing
     does not use `splitFrom`, which means the parent is gone.
 
-21. **Disputed creations of 27 are not drawn.** Lusitania and Baetica, and the
-    three Gauls, are dated by Dio to 27 and by most modern work to 16–13; the two
-    Spains and Gallia Comata are kept whole to 27, and the dispute is in their notes.
-    Mauretania after Bocchus (33) is drawn as a province, uncertain, because Dio's "enrolled among the provinces" (49.43.7) is the one
+21. **A creation Dio puts in 27 and modern work later is drawn at the later date.**
+    Lusitania and Baetica, and the three Gauls, are dated by Dio (53.12) to 27 and by
+    most modern work to Augustus' stay in the West in 16–13. Further Spain and Gallia
+    Comata are kept whole until then; the new provinces start `{16–13 BCE}`,
+    `uncertain`, with the dispute in their notes. Mauretania after Bocchus (33) is drawn as a province, uncertain, because Dio's "enrolled among the provinces" (49.43.7) is the one
     explicit statement.
 
 22. **Italy before the Social War is three polities.** Before

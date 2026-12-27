@@ -6,7 +6,7 @@
 # (holding vs occupation, see packages/schema), and the validator fails if
 # they do.
 #
-# The window is 133–27 BCE, so every `before 133 BCE` / `after 27 BCE` below is
+# The window is 133 BCE – 14 CE, so every `before 133 BCE` / `after 14 CE` below is
 # where that window cuts the row off: in force at that year, extent beyond it
 # not stated. Only rows that start or end *inside* the window carry a real
 # event date.

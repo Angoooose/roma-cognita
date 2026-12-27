@@ -33,7 +33,7 @@ bar for what it may _claim_.
 
 | Decision    | Now                                                                                                                           | Grows to                              |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Time window | **133–27 BCE**, the Gracchi to Augustus's settlement                                                                          | any year; schema is open              |
+| Time window | **133 BCE – 14 CE**, the Gracchi to Augustus's death                                                                          | any year; schema is open              |
 | Frame       | **10°W–50°E, 22°N–58°N**: Ireland/Portugal to the Persian Gulf, Upper Egypt to Scotland; data carries a few degrees of margin | wider by config                       |
 | Zoom        | continental → **regional** (towns, roads, villas, ~50 m/px)                                                                   | city-plan level is a separate product |
 | Neighbours  | Parthia, Germania, Dacia, Britannia, Arabia: named, roughly bounded, not curated town by town                                 | curated as needed                     |
