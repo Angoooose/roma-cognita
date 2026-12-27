@@ -2304,6 +2304,12 @@
       quote: >-
         Augustodunum
       supports: [to]
+    - source: pleiades
+      locator: places/177460
+      url: https://pleiades.stoa.org/places/177460/json
+      quote: >-
+        Augustodunum was an Augustan foundation
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -4233,12 +4239,19 @@
       locator: '3.28'
       quote: >-
         the magnificent city of Asturica
-      supports: [from, to]
+      supports: [to]
+    - source: pleiades
+      locator: places/236352
+      url: https://pleiades.stoa.org/places/236352/json
+      quote: >-
+        An Augustan colony was established in 14 B.C.
+      supports: [from]
   confidence: uncertain
   review: draft
   note: >-
-    The chief town of the Asturians (Pliny 3.28), named for Augustus; no
-    text read gives its founding.
+    The chief town of the Asturians (Pliny 3.28), named for Augustus.
+    Pleiades puts an Augustan colony there in 14 BCE; no ancient text read
+    gives the founding.
 
 - id: lucus-augusti
   pleiades: '236525'
@@ -4260,7 +4273,7 @@
       locator: '3.18'
       quote: >-
         of Clunia, of Asturica, of Lucus, and of the Bracari
-      supports: [from, to]
+      supports: [to]
   confidence: uncertain
   review: draft
   note: >-
@@ -4288,11 +4301,18 @@
       quote: >-
         Augusta, a town of the Bracari
       supports: [from, to]
+    - source: pleiades
+      locator: places/236377
+      url: https://pleiades.stoa.org/places/236377/json
+      quote: >-
+        Bracara Augusta (modern Braga in Portugal) was established as a civitas in 20 BCE.
+      supports: [from]
   confidence: uncertain
   review: draft
   note: >-
-    The town of the Bracari (Pliny 4.112), named for Augustus; no text
-    read gives its founding.
+    The town of the Bracari (Pliny 4.112), named for Augustus.
+    Pleiades dates the civitas to 20 BCE; no ancient text read gives the
+    founding.
 
 - id: aquae-sextiae
   pleiades: '148053'
