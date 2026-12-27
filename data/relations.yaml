@@ -2585,11 +2585,136 @@
     after; no text read carries it to 56, the year before Burebista's
     conquest as conventionally dated.
 
+- polity: cottii
+  type: client-of
+  of: rome
+  from: before 7 BCE
+  to: after 14 CE
+  sources:
+    - source: pliny-nh
+      locator: '3.138'
+      quote: >-
+        The twelve states of the Cottiani were not included in the list, as they had shown no hostility
+      supports: [polity, type, of, from]
+    - source: cassius-dio
+      locator: '60.24.4'
+      quote: >-
+        Marcus Julius Cottius received an addition to his ancestral domain, which lay in that part of the Alps that bears his family name, and he was now for the first time called king.
+      supports: [polity, type, of, to]
+  confidence: probable
+  review: needs-check
+
+- polity: alpes-maritimae
+  type: province-of
+  of: rome
+  from: 14 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.24.1–3'
+      quote: >-
+        The next year Marcus Crassus and Gnaeus Cornelius were consuls … the Maritime Alps , inhabited by the Ligurians who were called Cometi , and were still free even then, were reduced to slavery.
+      supports: [polity, type, of, from]
+    - source: tacitus-ann
+      locator: '15.32'
+      quote: >-
+        Nero granted the tribes in the Maritime Alps the Latin privilege
+      supports: [polity, type, of, to]
+  confidence: uncertain
+  review: needs-check
+
+- polity: raetia-vindelicia
+  type: province-of
+  of: rome
+  from: 15 BCE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.95.1–2'
+      quote: >-
+        The two brothers attacked the Raeti and Vindelici from different directions, 2 and after storming many towns and strongholds … they thoroughly subdued these races
+      supports: [polity, type, of, from]
+    - source: velleius
+      locator: '2.39.3'
+      quote: >-
+        He also added to our empire as new provinces Raetia , Vindelicia, Noricum , Pannonia , and the Scordisci .
+      supports: [polity, type, of]
+    - source: tacitus-ann
+      locator: '1.44'
+      quote: >-
+        posted to Raetia , on the pretext of defending the province from invasion by the Suevi
+      supports: [polity, type, of, to]
+  confidence: uncertain
+  review: needs-check
+
+- polity: germania
+  type: province-of
+  of: rome
+  from: 7 BCE
+  to: 8 CE
+  sources:
+    - source: velleius
+      locator: '2.97.4'
+      quote: >-
+        he so subdued the country as to reduce it almost to the status of a tributary province.
+      supports: [polity, type, of, from]
+    - source: cassius-dio
+      locator: '56.18.3'
+      quote: >-
+        when Quintilius Varus became governor of the province of Germania
+      supports: [polity, type, of, to]
+    - source: velleius
+      locator: '2.117.1'
+      quote: >-
+        dispatches from Germania brought the baleful news of the death of Varus , and of the slaughter of three legions
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+
+- polity: frisii
+  type: client-of
+  of: rome
+  from: 12 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        He sailed down the Rhine to the ocean, won over the Frisians
+      supports: [polity, type, of, from]
+    - source: tacitus-ann
+      locator: '4.72'
+      quote: >-
+        the Frisian tribe, on the far bank of the Rhine , broke the peace, due more to our greed than their resistance to obedience. Given their limited resources, Drusus had levied a modest tribute
+      supports: [polity, type, of, to]
+  confidence: probable
+  review: needs-check
+
+- polity: chauci
+  type: client-of
+  of: rome
+  from: 5 CE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.106.1'
+      quote: >-
+        the tribes of the Cauchi were again subjugated.
+      supports: [polity, type, of, from]
+    - source: tacitus-ann
+      locator: '1.38'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ann1.shtml
+      quote: >-
+        At in Chaucis coeptavere seditionem praesidium agitantes vexillarii discordium legionum
+      supports: [polity, type, of, to]
+  confidence: uncertain
+  review: needs-check
+
 - polity: noricum
   type: allied-to
   of: rome
   from: 113 BCE
-  to: after 27 BCE
+  to: 17 BCE
   sources:
     - source: appian
       locator: 'Celt. 13'
@@ -2605,19 +2730,40 @@
         about three hundred horse from the king of Noricum
       supports: [type, of]
     - source: cassius-dio
-      locator: '54.19.1–20.2'
+      locator: '54.20.2'
       quote: >-
-        during the consulship of Lucius Domitius and Publius Scipio … The
-        Pannonians in company with the Norici overran Istria; but the former,
-        upon being discomfited by Silius and his lieutenants, both came to terms
-        again themselves and caused the Norici to be subjected to the same
-        slavery.
+        caused the Norici to be subjected to the same slavery.
       supports: [to]
   confidence: probable
   review: needs-check
   note: >-
     "Foreign friends of the Romans" in 113 (App. Celt. 13), its first
     attestation.
+
+- polity: noricum
+  type: client-of
+  of: rome
+  from: 16 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.20.2'
+      quote: >-
+        caused the Norici to be subjected to the same slavery.
+      supports: [polity, type, of, from]
+    - source: kneissl-1979
+      locator: 'p. 273'
+      url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+      quote: >-
+        war es in der Zeit vor Claudius Provinz. Die norische Stammes- föderation gehört vielmehr in jene Reihe der sog. Klientelstaaten, die politisch und wirtschaftlich von Rom kontrolliert wurden
+      supports: [polity, type, of, to]
+    - source: strabo
+      locator: '4.6.9'
+      quote: >-
+        Tiberius and his brother Drusus in one summer put a stop to their lawless incursions, so that now for three and thirty years they have lived quietly and paid their tribute regularly.
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
 
 - polity: aedui
   type: allied-to

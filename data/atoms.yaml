@@ -6606,3 +6606,338 @@
     million sesterces (Suetonius Iul. 25): Gaul between the Ocean, the Rhine and
     the Pyrenees, with Aquitania and the Helvetii. Formal organisation waited for
     Augustus. Takes its southern edge from gallia-transalpina.
+
+- id: salassi
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - at: [6.8, 45.85]
+          note: Mont Blanc and the Little St Bernard
+        - at: [7.17, 45.89]
+          note: the Great St Bernard
+        - at: [7.87, 45.94]
+          note: Monte Rosa
+        - [7.9, 45.62]
+        - at: [7.8, 45.56]
+          note: the mouth of the valley below Pont-Saint-Martin
+        - [7.4, 45.5]
+        - at: [7.0, 45.5]
+          note: the Graian crest
+  sources:
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        A great part of the country of the Salassi lies in a deep valley, formed by a chain of mountains which encloses the district on either side
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The valley of the Dora Baltea, the country of the Salassi, independent until
+    Varro beat them in 25. The edge follows the crests round the valley,
+    roughly.
+
+- id: alpes-cottiae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [6.85, 45.25]
+          note: the Mont Cenis
+        - [7.35, 45.17]
+        - at: [7.4, 45.06]
+          note: the mouth of the Susa valley above Ocelum
+        - [7.05, 44.75]
+        - [6.65, 44.65]
+        - [6.4, 44.95]
+        - [6.6, 45.15]
+  sources:
+    - source: strabo
+      locator: '4.6.6'
+      quote: >-
+        What is called the land of Ideonnus and Cottius belongs to these Ligurians .
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The realm of Cottius round Segusio and the passes to the Durance. No text
+    read gives its bounds; the outline is the Susa valley and the Briançon
+    country.
+
+- id: alpes-maritimae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [6.65, 44.65]
+        - [7.05, 44.75]
+        - [7.4, 44.35]
+        - [7.7, 44.15]
+        - at: [7.55, 43.76]
+          note: the coast below La Turbie
+        - [7.2, 43.62]
+        - [6.9, 43.8]
+        - [6.45, 44.1]
+        - [6.3, 44.45]
+  sources:
+    - source: cassius-dio
+      locator: '54.24.1–3'
+      quote: >-
+        The next year Marcus Crassus and Gnaeus Cornelius were consuls … the Maritime Alps , inhabited by the Ligurians who were called Cometi , and were still free even then, were reduced to slavery.
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The mountains behind the coast between Gaul and Liguria, where the Ligurians
+    stayed free until 14. The bounds are not stated; the outline is a
+    convention.
+
+- id: alpes-italicae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [8.45, 46.55]
+          note: the Gotthard
+        - [9.3, 46.5]
+        - [10.1, 46.6]
+        - [10.5, 46.85]
+        - at: [11.5, 46.98]
+          note: the Brenner
+        - [12.2, 47.07]
+        - [12.6, 46.7]
+        - [12.2, 46.4]
+        - [11.3, 45.9]
+        - [10.2, 45.8]
+        - [9.3, 45.9]
+        - [8.6, 45.95]
+        - [8.1, 46.2]
+        - [7.87, 45.94]
+  sources:
+    - source: pliny-nh
+      locator: '3.134'
+      quote: >-
+        Among these are the Triumpilini , a people who were sold with their territory; and then the Camuni , and several similar tribes, each of them in the jurisdiction of its neighbouring municipal town.
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The southern valleys of the central Alps (the Ossola, the Ticino, the
+    Camuni, Trent) between the Po plain and the main crest, joined to the towns
+    of Italy. Where Italy ended and Raetia began is not stated by any text read;
+    the crest is a convention.
+
+- id: vallis-poenina
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - at: [6.86, 46.4]
+          note: the Rhône at Lake Geneva
+        - at: [7.3, 46.6]
+          note: the front of the Bernese Alps
+        - at: [8.4, 46.65]
+          note: the source of the Rhône
+        - [8.45, 46.55]
+        - at: [7.87, 45.94]
+          note: the Pennine crest
+        - [7.17, 45.89]
+        - [6.9, 46.05]
+  sources:
+    - source: pliny-nh
+      locator: '3.137'
+      quote: >-
+        the Lepontii , the Uberi , the Nantuates , the Seduni , the Varagri , the Salassi
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    The upper Rhône, the country of the Uberi, Seduni, Veragri and Nantuates.
+
+- id: raetia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [8.45, 46.55]
+          note: the Gotthard
+        - [8.4, 46.65]
+        - [7.3, 46.6]
+        - [8.2, 46.8]
+        - [9.0, 47.1]
+        - at: [9.5, 47.45]
+          note: the south shore of the Lacus Brigantinus
+        - [9.2, 47.72]
+        - at: [8.7, 47.95]
+          note: the sources of the Danube
+        - [9.2, 48.08]
+        - at: [10.0, 48.4]
+          note: the Danube
+        - [11.4, 48.77]
+        - [12.1, 49.02]
+        - at: [13.45, 48.57]
+          note: the Inn at the Danube
+        - [13.0, 48.2]
+        - at: [12.2, 47.6]
+          note: Noricum
+        - [12.2, 47.1]
+        - [12.2, 47.07]
+        - at: [11.5, 46.98]
+          note: the Brenner
+        - [10.5, 46.85]
+        - [10.1, 46.6]
+        - [9.3, 46.5]
+  sources:
+    - source: strabo
+      locator: '4.6.8'
+      quote: >-
+        Beyond, both the eastern parts of the mountains, and those likewise inclining to the south, are possessed by the Rhaeti and Vindelici , who adjoin the Helvetii and Boii
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Raetia and the country of the Vindelici: the Alps east of the Rhône and the
+    foreland up to the Danube and the Inn. The Danube is where Roman authority
+    faded out rather than a fortified line under Augustus.
+
+- id: frisii
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [4.4, 52.2]
+          note: the northern mouth of the Rhine
+        - [5.1, 52.05]
+        - [6.1, 51.95]
+        - [6.6, 52.6]
+        - [7.2, 53.0]
+        - at: [7.2, 53.35]
+          note: the Ems
+        - [6.0, 53.55]
+        - [4.7, 53.1]
+  sources:
+    - source: pliny-nh
+      locator: '4.101'
+      quote: >-
+        as also other islands of the Frisii , the Chauci
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The coast north of the Rhine to the Ems, where the Frisians lived. Inland
+    bounds are a convention.
+
+- id: chauci
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [7.2, 53.35]
+          note: the Ems
+        - [7.0, 53.75]
+        - [8.5, 53.95]
+        - at: [9.0, 53.9]
+          note: the mouth of the Elbe
+        - [9.6, 53.55]
+        - [9.0, 53.15]
+        - [8.0, 53.0]
+        - [7.2, 53.0]
+  sources:
+    - source: tacitus-germania
+      locator: '35'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+      quote: >-
+        Chaucorum gens, quamquam incipiat a Frisiis ac partem litoris occupet
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The coast from the Ems to the Elbe, the country of the Chauci. Inland bounds
+    are a convention.
+
+- id: germania
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [8.27, 50.0]
+          note: the Rhine at Mogontiacum
+        - [7.0, 50.4]
+        - [5.5, 51.9]
+        - [6.1, 52.0]
+        - [6.6, 52.6]
+        - [7.2, 53.0]
+        - [8.0, 53.0]
+        - [9.0, 53.15]
+        - at: [9.7, 53.55]
+          note: the Elbe
+        - [10.6, 53.37]
+        - [11.5, 53.05]
+        - [12.0, 52.5]
+        - at: [11.65, 52.13]
+          note: up the Elbe to the Saale
+        - [11.95, 51.95]
+        - [11.95, 51.45]
+        - [11.65, 50.95]
+        - [11.7, 50.4]
+        - at: [10.5, 50.5]
+          note: the Thuringian Forest
+        - [9.5, 50.15]
+        - at: [8.7, 50.05]
+          note: the Main
+  sources:
+    - source: velleius
+      locator: '2.106.2'
+      quote: >-
+        a Roman army with its standards was led four hundred miles beyond the Rhine as far as the river Elbe , which flows past the territories of the Semnones and the Hermunduri
+      supports: [construction]
+    - source: res-gestae
+      locator: '26'
+      quote: >-
+        I brought peace to the Gallic and Spanish provinces as well as to Germania , throughout the area bordering on the Ocean from Cadiz to the mouth of the Elbe .
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The country between the Rhine and the Elbe that Rome held in part, its west
+    edge the Rhine, its south the Main and the hills to the Saale. The southern
+    line is a convention: no text says how far authority reached.
+
+- id: boiohaemum
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - [12.1, 50.3]
+        - [13.0, 50.5]
+        - [14.3, 50.95]
+        - [15.0, 51.0]
+        - [16.0, 50.65]
+        - [16.9, 50.1]
+        - [16.0, 49.4]
+        - [15.0, 49.0]
+        - [14.0, 48.6]
+        - [13.2, 49.1]
+        - [12.45, 49.75]
+  sources:
+    - source: strabo
+      locator: '7.1.3'
+      quote: >-
+        Here, too, is the Hercynian Forest , and also the tribes of the Suevi , some of which dwell inside the forest, as, for instance, the tribes of the Coldui , in whose territory is Boihaemum, the domain of Marabodus
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Bohemia, the basin ringed by the Bohemian Forest, the Ore Mountains and the
+    Sudetes, where Maroboduus settled the Marcomanni. The outline follows the
+    ring of hills roughly.
