@@ -13,7 +13,7 @@ import { curiaIulia, type CuriaIulia } from './curiaiulia.ts'
 import { hostilia, hostiliaBurnt } from './hostilia.ts'
 import { octavian, type Octavian } from './octavian.ts'
 import { portuni, type Portuni } from './portuni.ts'
-import { saepta, type Saepta } from './saepta.ts'
+import { adorned, saepta, saeptaAdorning, type Saepta } from './saepta.ts'
 import { divus, divusWorks } from './divus.ts'
 import { saturni } from './saturni.ts'
 import { genetrix, iulium } from './iulium.ts'
@@ -58,6 +58,9 @@ import {
   trophy,
   victory,
 } from './statues.ts'
+import { diribitorium, diribitoriumWorks, spareBeam } from './diribitorium.ts'
+import { pantheon, pantheonWorks } from './pantheon.ts'
+import { thermae, thermaeWorks } from './thermae.ts'
 import { quay } from './harbour.ts'
 import { type Basin, type Frays, frayedPaving, mixtilinearBasin } from './paving.ts'
 import { pompeianaBurnt } from './pompeiana.ts'
@@ -167,7 +170,9 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'aedes-saturni': saturni,
   'divus-iulius': divusWorks,
   'saepta-iulia': (F, d: Design & Saepta & { voting: Voting }, w, l, face, shade) =>
-    saepta(F, d, w, l, face, shade, (S) => voting(S, d.voting)),
+    F.b.works?.finishing
+      ? saeptaAdorning(F, d, w, l)
+      : saepta(F, d, w, l, face, shade, (S) => voting(S, d.voting)),
   'curia-hostilia': hostilia,
   'domus-augusti': (F, d: Design & Domus & Octavian, w, l, face, shade) =>
     octavian(F, d, w, l, face, (S) => domus(S, d, w, l, face, shade)),
@@ -182,6 +187,9 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'pons-cestius': cestius,
   'pons-sublicius': sublicius,
   'stagnum-agrippae': (F, d: Design & BasinDesign, w, l) => basinWorks(F, d, w, l),
+  pantheon: pantheonWorks,
+  'thermae-agrippae': thermaeWorks,
+  diribitorium: diribitoriumWorks,
 }
 
 /** The types whose builders stage their own works (works.ts); any other rises whole (`rising`). */
@@ -500,6 +508,10 @@ interface Porticus {
   closed?: boolean
   /** Its court set out for an assembly to vote in. */
   voting?: Voting
+  /** Agrippa's marble and pictures on its walls, and the groups in its court (saepta.ts). */
+  adorned?: { argonauts?: boolean }
+  /** The great beam left over from the Diribitorium's roof, on show. */
+  beam?: boolean
   depth: number
   h: number
   order: Order
@@ -1100,6 +1112,9 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
   if (d.niches) flankNiches(F, w, -l / 2, l / 2, porticoWall(d.h, d.depth), shade)
   if (d.horsemen) troop(F, d.horsemen, C.travertine)
   if (d.voting) voting(F, d.voting)
+  if (d.adorned) adorned(F, d, w, l)
+  // Laid along the back of its east walk.
+  if (d.beam) spareBeam(F.sub(w / 2 - 2.2, -l / 2 + 62))
   for (const s of d.statues ?? []) standing(F, s, 0.25, face)
   if (d.gallery) {
     stage(P.upper)
@@ -5053,4 +5068,7 @@ const BUILD: Record<string, Build<never>> = {
   regia,
   prison,
   basin: (F, d: Design & BasinDesign, w, l) => basin(F, d, w, l),
+  pantheon,
+  thermae,
+  diribitorium,
 }

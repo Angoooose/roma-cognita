@@ -14,6 +14,8 @@ export interface ArcadeSize {
   pier: number
   width: number
   band: number
+  /** The Virgo's stones, not the Marcia's (the engine's `ArcadeSize`). */
+  dressed?: boolean
 }
 
 export interface Course {
@@ -28,7 +30,9 @@ export interface Course {
    * lon/lat, the level of the underside of the lowest channel (metres a.s.l.; NaN to
    * interpolate between its neighbours by distance), and the evidence for the point.
    */
-  pts: { at: Pt; level: number; what: string }[]
+  pts: { at: Pt; level: number; what: string; across?: boolean }[]
+  /** Its works are drawn year by year, and it ends at a tank (the engine's virgo.ts). */
+  staged?: boolean
 }
 
 /**
@@ -50,13 +54,26 @@ const CLEAR = { wall: 1, under: 0.3 }
 const MARCIA_ARCADE: ArcadeSize = { span: 5.4, pier: 2.4, width: 3.25, band: 1.3 }
 
 /**
+ * The Virgo's, as Ashby gives the arches found in the Palazzo Sciarra: "The span of each arch
+ * was 3·15 m. and the total width of the aqueduct was 3·60 m.", and two piers by the Via delle
+ * Vergini "2·50 m. wide" (1935, pp. 176–177). The masonry over the crown is a guess.
+ */
+const VIRGO_ARCADE: ArcadeSize = {
+  span: 3.15,
+  pier: 2.5,
+  width: 3.6,
+  band: 1.1,
+  dressed: true,
+}
+
+/**
  * The channel floor stands this far above the underside of the conduit: its bed of
  * masonry. Ashby's levels are of the floor.
  */
 const BED_M = 0.3
 
 /**
- * The courses drawn. Only the Marcia's stood above ground near Rome: the Appia and
+ * The courses drawn. Of those before the Virgo only the Marcia's stood above ground near Rome: the Appia and
  * the Anio Vetus ran underground all the way into the city (Frontinus 1.5, 1.6; the
  * Appia's "sixty paces" of arches near the Porta Capena Ashby thinks a mistake,
  * p. 53), so they are not drawn.
@@ -164,6 +181,74 @@ export const COURSES: Course[] = [
       },
     ],
   },
+  /**
+   * The Virgo's arches in the city: "The arches of Virgo begin under the Lucullan Gardens,
+   * and end on the Campus Martius in front of the Voting Porticoes" (Frontinus 1.22), 700
+   * paces of them. Its line is Ashby's, from find to find (1935, pp. 175–182). No level of
+   * its channel in the city is published there, so the heights are a guess, set over the
+   * map's ground to leave a cart room under it. That ground is today's, metres above the
+   * ancient one there, so they are too high over the sea: the springs lie at 24 m (p. 51).
+   * The arches found are taken as Agrippa's in form, though Claudius rebuilt some of them
+   * in 46 CE.
+   */
+  {
+    id: 'aqua-virgo',
+    staged: true,
+    channels: [{ id: 'aqua-virgo', h: 1.7 }],
+    size: VIRGO_ARCADE,
+    pts: [
+      {
+        at: [12.4851, 41.9036],
+        level: 26.8,
+        what: '"about half-way to Via Due Macelli" from the Via di S. Giuseppe, where the arches began (p. 175); level a guess',
+      },
+      {
+        at: [12.4838, 41.9025],
+        level: NaN,
+        what: 'the arch in the court of Via del Nazareno 14 (p. 175)',
+      },
+      {
+        at: [12.48375, 41.9021],
+        level: NaN,
+        what: 'the corner of the Via della Stamperia and the Via del Tritone (p. 176)',
+      },
+      {
+        at: [12.4832, 41.9014],
+        level: NaN,
+        what: 'the Palazzo Poli, in Piazza Poli (p. 176)',
+      },
+      { at: [12.4832, 41.9008], level: NaN, what: 'by the Fontana di Trevi (p. 176)' },
+      {
+        at: [12.4829, 41.9005],
+        level: NaN,
+        what: 'over the Via delle Muratte, where it turned (p. 176)',
+      },
+      { at: [12.4823, 41.9], level: NaN, what: 'west of the Via delle Vergini (p. 176)' },
+      { at: [12.48198, 41.8998], level: NaN, what: 'the Galleria Sciarra (p. 176)' },
+      {
+        at: [12.4814, 41.8995],
+        level: NaN,
+        what: 'the court of the Palazzo Sciarra (p. 177)',
+      },
+      {
+        at: [12.48118, 41.89942],
+        level: NaN,
+        across: true,
+        what: 'over the Via Lata by one wide arch, "probably … from the first" (p. 177)',
+      },
+      { at: [12.48105, 41.89938], level: NaN, what: "the Via Lata's west side" },
+      {
+        at: [12.4803, 41.89926],
+        level: NaN,
+        what: 'the Via di Caravita, east of S. Ignazio (p. 180)',
+      },
+      {
+        at: [12.47907, 41.89918],
+        level: 24.6,
+        what: 'before S. Macuto, where the last arches were found (p. 181); level a guess',
+      },
+    ],
+  },
 ]
 
 export interface Run {
@@ -177,6 +262,7 @@ export function layCourse(c: Course, at: (x: number, y: number) => number): Run[
   const plane = c.pts.map((p) => ({
     xy: projection.forward(...p.at) as Pt,
     level: p.level,
+    across: p.across,
   }))
   // Levels not given are interpolated by distance along the course.
   const chain = [0]
@@ -203,7 +289,8 @@ export function layCourse(c: Course, at: (x: number, y: number) => number): Run[
   for (let k = 0; k + 1 < plane.length; k++) {
     const [a, b] = [plane[k], plane[k + 1]]
     const L = Math.hypot(b.xy[0] - a.xy[0], b.xy[1] - a.xy[1])
-    const n = Math.max(1, Math.round(L / bay))
+    // Over a road, one arch as wide as it needs.
+    const n = a.across ? 1 : Math.max(1, Math.round(L / bay))
     for (let i = k === 0 ? 0 : 1; i <= n; i++) {
       const f = i / n
       const xy: Pt = [a.xy[0] + (b.xy[0] - a.xy[0]) * f, a.xy[1] + (b.xy[1] - a.xy[1]) * f]

@@ -1045,7 +1045,7 @@ What is known and what is generated are kept apart in the data too:
       `data/places/rome.yaml`: among them the Pantheon (begun in 27, finished in
       25), the Amphitheatre of Statilius Taurus and the Porticus Octavia of 168
       BCE (sites unknown), the Actian arch (doubted).
-  - **The aqueducts** (`aqueducts.ts`). Only the Marcia's arcade stood above
+  - **The aqueducts** (`aqueducts.ts`). Before the Virgo only the Marcia's arcade stood above
     ground near Rome: the Appia and the Anio Vetus ran underground into the city
     (Frontinus 1.5–1.6), and are recorded but not drawn. The Marcia is drawn for
     about 9 km, as Frontinus gives it, from Capannelle by the seventh milestone
@@ -1066,6 +1066,12 @@ What is known and what is generated are kept apart in the data too:
       Julia on it, "Julia topmost; next below is Tepula; then Marcia" (Frontinus
       1.19), so their channels are stacked on the Marcia's from that year. Where
       the Tepula ran before is unknown, so it is not drawn earlier.
+    - The Virgo's arches cross the Campus from the Pincian's foot to the front of the Saepta
+      (Frontinus 1.22), along the piers found (Ashby 1935, pp. 175–182) and to the size of
+      four of them: arches of 3.15 m, piers 2.5 m wide, tufa with travertine keystones over
+      peperino piers. Some of what was found may be Claudius' repair. No level is published
+      there, so its height is set over the map's ground, which is today's and too high; the
+      tank at its end is a guess. Its works are drawn year by year (`virgo.ts`).
   - **The Servian Wall** (`servian.ts`, model.ts `WALL`, `wall.ts`), on SITAR's
     reconstruction of its whole course (codice PA 19694, from the surveyed
     remains, archive plans, historic maps and studies of the terrain): the middle
@@ -1519,7 +1525,14 @@ What is known and what is generated are kept apart in the data too:
       when the Aqua Virgo thought to have fed it first ran (Frontinus 1.10). Both years are
       inferred. Its bounds, its low wall and the marble steps on its north are Digital
       Augustan Rome's (Stagnum Agrippae); its depth, its quay and how it was dug are guesses.
-      The marsh, its reeds and its outlet go when the digging begins.
+      The marsh, its reeds and its outlet go when the digging begins. Its long side runs
+      north to south.
+    - **The Euripus** (`euripus.ts`) carries its water to the river from 19 BCE, straight and
+      between two walls, through the places its channel was found (Kontokosta 2019, n. 81).
+      That the channel is Agrippa's, and its years, are disputed or inferred.
+    - **Streams built over** (`drains`, designs.ts) end at the building's edge from the year it
+      is begun, as if led into a drain: the Petronia at Agrippa's baths and then at the
+      Diribitorium.
     - **Ground that changes** within the map's years, as here, is a patch of new heights over
       the one baked ground, for its own years (`dug.ts`, in the pipeline and the engine). The
       terrain, what stands on it and what is picked on it read the one set of heights, so
@@ -1728,7 +1741,16 @@ What is known and what is generated are kept apart in the data too:
     (`walk.ts`), without the marble that Agrippa added (Dio 53.23.2). Its south wall is left
     open for a gateway and two small doors: the later building opened on that side, in a way
     not known (Digital Augustan Rome). No source dates any step, so the years are guesses
-    too, and the record says so.
+    too, and the record says so. From 26 its walks have Agrippa's marble and pictures, the
+    west one the Argonauts (Dio 53.23.2, 53.27.1): that there were such pictures is known,
+    and how they looked is not.
+  - **Agrippa's quarter goes up beside it.** The Pantheon (`pantheon.ts`) in 28–26 BCE: a porch
+    on a foundation found under Hadrian's, and behind it a round court open to the sky, one of
+    several restorations. The baths (`thermae.ts`), a round sweating room and an exercise court
+    from 25, with the rest raised round them in 22–20 as the aqueduct came; their plan is a
+    guess. The Diribitorium (`diribitorium.ts`), slowly from about 20 and unroofed at Agrippa's
+    death in 12 (Dio 55.8.4), then under its larch beams 100 Roman feet long. Only the years
+    they were finished are recorded, and the records say so.
   - **Portunus's temple goes up on an older one** (`portuni.ts`), a state for each year from
     80 to 76 BCE: the old platform cut down, travertine slabs clamped round tufa and rammed
     earth, tufa walls between travertine columns, white stucco last (Adam 1994, pp. 6, 45–49,

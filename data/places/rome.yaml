@@ -10471,7 +10471,7 @@
 - id: stagnum-agrippae
   kind: pool
   within: roma
-  location: [12.475257, 41.89719]
+  location: [12.47521, 41.897156]
   names:
     - { text: Stagnum Agrippae, lang: la, preferred: true }
     - { text: Agrippa’s Lake, lang: en }
@@ -10572,14 +10572,85 @@
     well known, its dates are not. It is drawn being dug from 25 BCE, when he was building
     round it, and full from 19, when the aqueduct thought to have fed it reached the city.
   reasoning: >-
-    About 240 by 190 m, between the modern Via di Torre Argentina, Corso del Rinascimento,
-    Piazza di S. Eustachio and the Hecatostylum (Digital Augustan Rome). No text gives the
+    About 240 by 190 m, its long side north to south, between the modern Via di Torre
+    Argentina, Corso del Rinascimento, Piazza di S. Eustachio and the Hecatostylum (Digital
+    Augustan Rome). Kontokosta (2019, p. 57) makes it about 210 by 90 m. No text gives the
     year it was made. Dio (53.27.1) puts Agrippa's works in the Campus under 25 BCE, and
     "most believe" the Aqua Virgo filled it, which first ran on 9 June in the consulship of
     Gaius Sentius and Quintus Lucretius, 19 BCE (Frontinus 1.10); Lloyd thought it filled
     by the baths' own water. So both the first year of its works and the year it was full
     are inferred. Ovid sees its water among the sights of the Campus from Tomis, and it was
     there under Nero (Tacitus), so it stood through 14 CE.
+
+- id: euripus
+  kind: river
+  within: roma
+  location: [12.4699, 41.8974]
+  names:
+    - { text: Euripus, lang: la, preferred: true }
+    - { text: Agrippa’s Canal, lang: en }
+  from: c. 21 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 21 BCE, to: 20 BCE }
+    - { value: standing, from: 19 BCE, to: after 14 CE }
+  prominence: 5
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Euripus'
+      url: 'https://www.digitalaugustanrome.org/records/euripus/'
+      quote: >-
+        in order to drain the *Stagnum Agrippae into the *Tiber
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Euripus'
+      url: 'https://www.digitalaugustanrome.org/records/euripus/'
+      quote: >-
+        was flanked by two parallel walls in
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Euripus'
+      url: 'https://www.digitalaugustanrome.org/records/euripus/'
+      quote: >-
+        Fed by the *Aqua Virgo with clear running water
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Euripus'
+      url: 'https://www.digitalaugustanrome.org/records/euripus/'
+      quote: >-
+        archaeological evidence allows its course to be plotted with relative accuracy
+      supports: [location]
+    - source: kontokosta-2019
+      locator: 'p. 56'
+      url: 'https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf'
+      quote: >-
+        a semicircular channel 3.35 m wide and ca. 1.73 m deep
+      supports: []
+    - source: kontokosta-2019
+      locator: 'p. 55'
+      url: 'https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf'
+      quote: >-
+        in 19 B.C.E. Agrippa also added two large water features to the nemus
+      supports: [from, condition]
+    - source: ovid-ponto
+      locator: '1.8.38'
+      quote: >-
+        stagnaque et euripi Virgineusque liquor
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A canal between two walls that carried the water of Agrippa’s lake to the Tiber.
+    Pieces of it have been found along the way drawn here. Its date is inferred from the
+    aqueduct that fed it, in 19 BCE. Not everyone agrees that this channel is Agrippa’s.
+  reasoning: >-
+    The course is drawn through the find-spots Kontokosta lists (n. 81), each known here
+    only by the name of its street or building, and out to the river where the marsh’s
+    own stream is put. Digital Augustan Rome gives a half-round channel 1.73 m across;
+    Kontokosta makes that its depth and has it 3.35 m wide, which is drawn. Romanelli,
+    Shipley and Blake give the remains to Nero (in Digital Augustan Rome), and Lloyd
+    puts Agrippa’s canal farther south, above his bridge. The walls’ height and the two
+    years of works are guesses.
 
 - id: petronia-amnis
   kind: river
@@ -10589,7 +10660,7 @@
     - { text: Petronia Amnis, lang: la, preferred: true }
     - { text: Petronia stream, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10636,7 +10707,7 @@
     A brook from a spring on the Quirinal. Magistrates took the auspices before they
     crossed it to hold an assembly in the Campus. It ran by today's Piazza Venezia and
     Via del Plebiscito, but where it went after that is disputed: the map takes it into
-    the marsh. Its width, banks and bends are guesses.
+    the marsh, and underground once the Diribitorium was built over it. Its width, banks and bends are guesses.
   reasoning: >-
     Festus, a late epitome of the Augustan scholar Verrius Flaccus, says it flowed into
     the Tiber and that magistrates crossed it with auspices taken when they had business
@@ -10651,7 +10722,8 @@
     spring's place is disputed too: the courtyard of the Quirinal palace, or farther
     south (Coarelli, in Digital Augustan Rome), so the drawn stream fades in at the
     hill's foot. It is broken where the Via Flaminia crosses, as if by a culvert, which
-    no source records. Digital Augustan Rome's own page for the stream is empty.
+    no source records. Agrippa's baths and the Diribitorium were built on the line drawn, so
+    from their works on it ends at their walls, as if led into a drain: also a guess. Digital Augustan Rome's own page for the stream is empty.
 
 - id: aqua-sallustiana
   kind: river
@@ -10660,7 +10732,7 @@
   names:
     - { text: Aqua Sallustiana, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10693,7 +10765,7 @@
     A stream from the valley between the Quirinal and the Pincian that probably fed the
     She-goat's Marsh. It now runs underground, its ancient name is lost and this one is
     modern. The line is drawn through the few places it is put; its bends, width and banks
-    are guesses.
+    are guesses. From 25 BCE it ends at the lake Agrippa made of the marsh.
   reasoning: >-
     Facchin names two main streams feeding the marsh, this and the Petronia. Digital
     Augustan Rome agrees that it "probably" did before Agrippa drained the marsh, and
@@ -19210,10 +19282,12 @@
     - { text: Saepta Iulia, lang: la, preferred: true }
     - { text: Saepta Julia, lang: en, preferred: true }
   from: c. 43 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: c. 43 BCE, to: c. 40 BCE }
-    - { value: standing, from: c. 39 BCE, to: after 27 BCE }
+    - { value: standing, from: c. 39 BCE, to: 29 BCE }
+    - { value: being finished, from: c. 28 BCE, to: 27 BCE }
+    - { value: standing, from: 26 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -19254,8 +19328,8 @@
       guessed: >-
         The outer walls, the plain one across the south and the way in from the north.
         The gateway and two small doors in the south wall: the later building opened on
-        that side, but how is not known. What the walls were built of, before Agrippa
-        added marble in 26 BCE.
+        that side, but how is not known. What the walls were built of.
+      to: 27 BCE
       sources:
         - source: digital-augustan-rome
           locator: 'Saepta Iulia'
@@ -19274,6 +19348,62 @@
           quote: >-
             Agrippa had adorned with marble tablets and paintings this edifice
           supports: [guessed]
+    - part: walls
+      known: >-
+        Agrippa faced it with marble tablets and hung it with paintings. One, in the
+        walk on the west, showed the Argonauts.
+      guessed: >-
+        How the marble and the pictures were arranged, and what the other pictures
+        showed. That the west walk was the Stoa of Poseidon, where the Argonauts were:
+        others put that building behind the Pantheon.
+      from: 26 BCE
+      sources:
+        - source: cassius-dio
+          locator: '53.23.1–2'
+          quote: >-
+            Agrippa had adorned with marble tablets and paintings this edifice in the
+            Campus Martius
+          supports: [known]
+        - source: cassius-dio
+          locator: '53.27.1'
+          quote: >-
+            lent it added brilliance by the painting representing the Argonauts
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Stoa of Poseidon'
+          url: 'https://www.digitalaugustanrome.org/records/stoa-of-poseidon/'
+          quote: >-
+            ancient literary sources establish the Stoa of Poseidon as the W portico of
+            the Saepta
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Stoa of Poseidon'
+          url: 'https://www.digitalaugustanrome.org/records/stoa-of-poseidon/'
+          quote: >-
+            Exactly where this stoa stood and what architectural form it took are
+            heavily debated questions
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Two famous groups stood in it: Olympus with Pan, and Chiron with Achilles. No
+        one knew who had carved them. A larch beam 100 Roman feet long, left over from
+        the Diribitorium’s roof, was kept in its walks.
+      guessed: >-
+        Where the groups stood and how they looked, and where the beam lay.
+      from: 26 BCE
+      sources:
+        - source: pliny-nh
+          locator: '36.29'
+          quote: >-
+            the makers of the Olympus and Pan and the Chiron With Achilles in the Voting
+            Enclosure
+          supports: [known]
+        - source: pliny-nh
+          locator: '16.76.3'
+          quote: >-
+            an equally marvellous tree left by Marcus Agrippa in the porticos of the
+            Voting-booths , left over from the timber used for the ballot office
+          supports: [known]
     - part: roof
       guessed: >-
         Its shape and its tiles.
@@ -19310,6 +19440,16 @@
         around it for the meetings of the comitia tributa
       supports: [from, to]
     - source: cassius-dio
+      locator: '55.8.5'
+      quote: >-
+        they were held in the Saepta both as an honour to Agrippa
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.23.1'
+      quote: >-
+        Agrippa dedicated the structure called the Saepta
+      supports: [condition]
+    - source: cassius-dio
       locator: '49.12.4'
       quote: >-
         As a result Lepidus was shorn of all authority and could not even live in
@@ -19333,7 +19473,7 @@
   note: >-
     The voting enclosure Caesar planned in 54 BCE to replace the old one, to be of
     marble with a high portico round it. Lepidus built it, before his fall in 36,
-    and Agrippa dedicated it in 26. Which years he built it in isn’t known: the map
+    and Agrippa dedicated it in 26, with marble and paintings. Which years he built it in isn’t known: the map
     shows the work from 43 to 40, while Lepidus was in Rome or near it. It was a
     court of about 305 by 122 m, east of where the Pantheon stands. Its plan is
     known only from the later building, so the map assumes that Lepidus’s was the
@@ -19348,7 +19488,476 @@
     the Diribitorium, was finished only in 7 BCE. The building years are a guess:
     Digital Augustan Rome has Lepidus continue it "after Caesar's death", and he
     left for his province of Africa in 40 (Dio 48.20.4), so the works are drawn from
-    43 to 40. Its marble was Agrippa's (Dio 53.23.2), so none is drawn on the site.
+    43 to 40. Its marble was Agrippa's (Dio 53.23.2), so none is drawn on the
+    first site; the two years drawn for it before the dedication are a guess. In 7 BCE the
+    funeral games for Agrippa were held in it (Dio 55.8.5).
+
+- id: pantheon
+  kind: temple
+  within: roma
+  location: [12.476815, 41.898497]
+  names:
+    - { text: Pantheum, lang: la, preferred: true }
+    - { text: Pantheon, lang: en, preferred: true }
+  from: c. 28 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 28 BCE, to: 26 BCE }
+    - { value: standing, from: 25 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A block of about 44 by 20 m under the porch, faced on the north with ten piers
+        of travertine. Before it a platform ran 7.75 m farther north, with a flight of
+        stairs at each corner.
+      guessed: >-
+        How high it stood, and that the platform was as wide as the porch.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            its N wall, composed of 10 travertine piers and rubble infill
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            extending 7.75 m before the N edge of the Agrippan foundations, with a
+            flight of stairs at each corner
+          supports: [known]
+    - part: columns
+      known: >-
+        The porch faced north, with columns as thick and as far apart as the ones there
+        now.
+      guessed: >-
+        That there were ten across the front: some scholars restore eight. Their height,
+        the rows behind them, and the columns round the court.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            had columns of the same diameter and inter-axial spacing as the Hadrianic
+            temple
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            La Rocca follows Chédanne and restores a decastyle façade
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        Of Syracusan bronze.
+      guessed: >-
+        Their shape, drawn as Corinthian. Pliny does not say which columns had them:
+        they are drawn on the porch.
+      sources:
+        - source: pliny-nh
+          locator: '34.13'
+          quote: >-
+            The capitals of the pillars in the Pantheon which were put up by Marcus …
+            Agrippa are of Syracusan metal
+          supports: [known]
+    - part: walls
+      known: >-
+        A piece of curved wall 0.61 m thick was found, on the curve of the later
+        rotunda.
+      guessed: >-
+        That it closed a round court, its height, and how the court joined the porch.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            it has the same degree of curvature as the Hadrianic Pantheon
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            linked, perhaps via a S projection, to a marble-paved, enclosed circular
+            component
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        A gabled roof on the porch, and a covered walk round a court open to the sky.
+        Others restore only a low wall round the court. Dio, 200 years later, writes of
+        a vaulted roof, but he knew Hadrian’s building.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            the most recent reconstructions suggest a round courtyard, open to the sky
+            and of a diameter equal to the Hadrianic rotunda
+          supports: [guessed]
+        - source: cassius-dio
+          locator: '53.27.1–2'
+          quote: >-
+            because of its vaulted roof, it resembles the heavens
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Diogenes of Athens made its caryatids and the figures at the corners of its
+        gable. A statue of Julius Caesar stood inside with those of the gods, Mars and
+        Venus among them, and statues of Augustus and Agrippa stood in the porch.
+      guessed: >-
+        Where the caryatids stood: over the court’s columns, after one scholar. What the
+        gable’s figures were, and how all the statues were posed.
+      sources:
+        - source: pliny-nh
+          locator: '36.38'
+          quote: >-
+            there are Caryatids that are almost in a class of their own, and the same is
+            true of the figures on the angles of the pediment
+          supports: [known]
+        - source: cassius-dio
+          locator: '53.27.3'
+          quote: >-
+            he placed in the temple itself a statue of the former Caesar and in the
+            ante-room statues of Augustus and himself
+          supports: [known]
+        - source: cassius-dio
+          locator: '53.27.1–2'
+          quote: >-
+            the statues of many gods, including Mars and Venus
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            which perhaps formed the attic order of the ambulatory, masking the vaults
+            (La Rocca)
+          supports: [guessed]
+    - part: court
+      known: >-
+        It was paved in marble slabs.
+      guessed: >-
+        The colours of the marble and the pattern.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            Traces of two levels of marble paving slabs were located below the rotunda’s
+            floor, one plausibly attributed to the Agrippan monument
+          supports: [known]
+  sources:
+    - source: cassius-dio
+      locator: '53.27.1–2'
+      quote: >-
+        Also he completed the building called the Pantheon
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Pantheon, pp. 382–386'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pantheon.html'
+      quote: >-
+        the temple was built in 27 B.C., but Cassius Dio states that it was finished in
+        25
+      supports: [from, condition]
+    - source: platner-ashby
+      locator: 'Pantheon, pp. 382–386'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pantheon.html'
+      quote: >-
+        The Pantheon of Agrippa was burned in 80 A.D.
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Pantheum'
+      url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+      quote: >-
+        Under the façade of the Hadrianic Pantheon, 19th-
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    Agrippa’s Pantheon, not the domed one there today, which Hadrian built over it.
+    Agrippa finished it in 25 BCE. Its porch is fairly well known from digging under the
+    later one. What stood behind is disputed: the map draws a round court open to the
+    sky.
+  reasoning: >-
+    Dio puts its completion under 25 BCE; the inscription Hadrian repeated on his own
+    building gives Agrippa’s third consulship, 27. When it was begun is not recorded:
+    the works are drawn from 28, a guess, to leave three years for them. It burnt in 80
+    CE, so it stood through 14. The digging of the 1990s before the porch found the
+    stairs on the north, which settles the way it faced against the older view (Platner
+    & Ashby among them) of a front to the south. The part behind the porch is drawn
+    after the restorations Digital Augustan Rome calls the most recent, Loerke’s and La
+    Rocca’s; Tortorici has a parapet in place of the covered walk.
+
+- id: thermae-agrippae
+  kind: baths
+  within: roma
+  location: [12.476856, 41.896811]
+  names:
+    - { text: Thermae Agrippae, lang: la, preferred: true }
+    - { text: Baths of Agrippa, lang: en, preferred: true }
+  from: c. 27 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 27 BCE, to: 26 BCE }
+    - { value: standing, from: 25 BCE, to: 23 BCE }
+    - { value: being finished, from: c. 22 BCE, to: 20 BCE }
+    - { value: standing, from: 19 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        Its outline. The later baths covered about 100–120 by 80–100 m. The map leaves
+        it less width, between the voting enclosure and the lake.
+      sources:
+        - source: platner-ashby
+          locator: 'Thermae Agrippae, pp. 518–520'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Thermae_Agrippae.html'
+          quote: >-
+            covered an area measuring about 100‑120 metres north and south and 80‑100
+            east and west
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        Every room but the kinds Dio names: a round sweating room and an exercise ground
+        first, then a full set of cold, warm and hot rooms once the aqueduct came. The
+        plan known is that of later rebuildings.
+      sources:
+        - source: platner-ashby
+          locator: 'Thermae Agrippae, pp. 518–520'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Thermae_Agrippae.html'
+          quote: >-
+            the caldarium was probably directly west of the circular hall
+          supports: [guessed]
+        - source: kontokosta-2019
+          locator: 'p. 53'
+          url: 'https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf'
+          quote: >-
+            Only a small portion of first-century B.C.E. masonry (in opus quadratum and
+            opus reticulatum) survives
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        The covered walks round the exercise court.
+    - part: roof
+      guessed: >-
+        Vaults on the hot rooms and tiles on the rest. The sweating room’s dome, with a
+        bronze disc in its crown to let out the heat, follows Vitruvius’ rule for such
+        rooms. No source describes this one.
+      sources:
+        - source: vitruvius
+          locator: '5.10.5'
+          url: 'https://www.gutenberg.org/cache/epub/20239/pg20239.txt'
+          quote: >-
+            Let an aperture be left in the middle of the dome with a bronze disc hanging
+            from it by chains
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Lysippus’ bronze of a man scraping himself clean stood in front of the baths.
+      guessed: >-
+        Where in front, and its base.
+      sources:
+        - source: pliny-nh
+          locator: '34.62'
+          quote: >-
+            the Man using a Body-scraper which Marcus Agrippa gave to be set up in front
+            of his Warm Baths
+          supports: [known]
+    - part: court
+      guessed: >-
+        The exercise court’s place, size and trees.
+      sources:
+        - source: cassius-dio
+          locator: '53.27.1'
+          quote: >-
+            He gave the name “ Laconian ” to the gymnasium
+          supports: [guessed]
+  sources:
+    - source: cassius-dio
+      locator: '53.27.1'
+      quote: >-
+        Next he constructed the Laconian sudatorium
+      supports: [from, condition]
+    - source: platner-ashby
+      locator: 'Thermae Agrippae, pp. 518–520'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Thermae_Agrippae.html'
+      quote: >-
+        it is probable that the laconicum was the original part of what afterwards
+        became a complete establishment for bathing
+      supports: [condition]
+    - source: frontinus
+      locator: '1.10'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
+      quote: >-
+        We learn that June 9 was the day that it first began to flow in the City.
+      supports: [condition]
+    - source: cassius-dio
+      locator: '54.29.4'
+      quote: >-
+        even at his death he left them gardens and the baths named after him, so that
+        they might bathe free of cost
+      supports: [to]
+    - source: platner-ashby
+      locator: 'Thermae Agrippae, pp. 518–520'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Thermae_Agrippae.html'
+      quote: >-
+        The thermae were burned in 80 A.D.
+      supports: [to]
+    - source: platner-ashby
+      locator: 'Thermae Agrippae, pp. 518–520'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Thermae_Agrippae.html'
+      quote: >-
+        extending from the modern Via di Tor Argentina on the west to the east side of
+        the Via dei Cestari
+      supports: [location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The first of Rome’s great public baths. Agrippa built a sweating room and an
+    exercise ground here by 25 BCE. The full baths probably came with the Aqua Virgo in
+    19. He left them to the people in his will, to use for free. Little of his building
+    survives, so its plan here is a guess.
+  reasoning: >-
+    Dio names a Laconian sudatorium and a gymnasium in 25 BCE, and "baths" at Agrippa’s
+    death in 12 (54.29.4). Platner & Ashby infer that the first grew into the second
+    when the aqueduct came, in 19 (Frontinus 1.10); so the sweating room is drawn
+    standing from 25 and the rest being built in the three years before the water, a
+    guess. The round hall still seen in the Via dell’Arco della Ciambella is of the
+    third century or later, and is not drawn. The later baths’ western edge, at the Via
+    di Torre Argentina, is the line Digital Augustan Rome gives the lake’s east side.
+
+- id: diribitorium
+  kind: curia
+  within: roma
+  location: [12.478166, 41.89605]
+  names:
+    - { text: Diribitorium, lang: la, preferred: true }
+    - { text: Counting Hall, lang: en }
+  from: c. 20 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 20 BCE, to: 8 BCE }
+    - { value: standing, from: 7 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A floor of travertine slabs.
+      guessed: >-
+        How long it was, about 128 m, from a map of the city carved over 200 years
+        later. That map shows it running farther east than the voting enclosure.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Diribitorium'
+          url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+          quote: >-
+            were associated with slabs of a travertine pavement
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Diribitorium'
+          url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+          quote: >-
+            it extended further to the E and was slightly tapered at its NE corner
+          supports: [guessed]
+    - part: walls
+      known: >-
+        Walls of squared stone, found on the south and the north. A long corridor ran
+        between the hall and the voting enclosure.
+      guessed: >-
+        Their height, their windows and pilasters, and the kind of stone. The row of
+        great piers across the west front is on the later map; how many there were is a
+        guess.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Diribitorium'
+          url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+          quote: >-
+            walls found date to the Augustan period
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Diribitorium'
+          url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+          quote: >-
+            ran a long corridor (Torelli)
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Diribitorium'
+          url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+          quote: >-
+            comprised of a row of large piers that opened onto the
+          supports: [guessed]
+    - part: roof
+      known: >-
+        The largest single roof the Romans had built, on larch beams 100 Roman feet long
+        and a foot and a half thick.
+      guessed: >-
+        Its slope and gables, how the beams were framed, and its tiles.
+      sources:
+        - source: cassius-dio
+          locator: '55.8.3–4'
+          quote: >-
+            The Diribitorium was the largest building under a single roof ever
+            constructed
+          supports: [known]
+        - source: pliny-nh
+          locator: '16.76.3'
+          quote: >-
+            this was twenty feet shorter than the one previously mentioned, and 18
+            inches in thickness
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Diribitorium'
+          url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+          quote: >-
+            with wooden roof beams 100 Roman feet long
+          supports: [known]
+  sources:
+    - source: cassius-dio
+      locator: '55.8.3–4'
+      quote: >-
+        Agrippa had left it still in process of construction, and it was completed at
+        this time
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Diribitorium'
+      url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+      quote: >-
+        probably in the 20s along with his other building projects in the Campus Martius
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Diribitorium'
+      url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+      quote: >-
+        only completed by Augustus in 7 B.C.
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Diribitorium, p. 151'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Diribitorium.html'
+      quote: >-
+        this building was burned in the great fire of 80 A.D.
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Diribitorium'
+      url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
+      quote: >-
+        uncovered in late-19th c. excavations under Corso Vittorio Emanuele II near
+        Piazza del Gesù
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    The hall where votes cast next door in the Saepta were sorted and counted. Agrippa
+    left it unfinished when he died in 12 BCE, and Augustus opened it in 7. Its roof was
+    the widest in Rome. When it was begun isn’t recorded: the map starts it about 20.
+  reasoning: >-
+    Its first year is a guess inside Digital Augustan Rome’s "probably in the 20s": it
+    is put at their end, since the building was still unroofed or unfinished at
+    Agrippa’s death, eight years on. What stood in each year is a guess but for that.
+    The place comes from its south wall under the Corso Vittorio Emanuele and its north
+    under SS. Stimmate, with its west end in line with the Saepta’s. Platner & Ashby,
+    following Hülsen, had thought it an upper storey of the Saepta, and that no trace
+    had been found; the walls and the Marble Plan have settled that. The stream drawn
+    through this ground, the Petronia, is taken to have been led underground when the
+    hall was begun.
 
 - id: theatrum-marcelli
   kind: theatre
@@ -19672,6 +20281,88 @@
     the arches (from Agrippa's works of 33) follows. Placed at the Porta
     Tiburtina, where its channel, with the Tepula's and the Marcia's, crossed the
     road (Ashby p. 145).
+
+- id: aqua-virgo
+  kind: aqueduct
+  within: roma
+  location: [12.4814, 41.8995]
+  names:
+    - { text: Aqua Virgo, lang: la, preferred: true }
+  from: c. 22 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 22 BCE, to: 20 BCE }
+    - { value: standing, from: 19 BCE, to: after 14 CE }
+  prominence: 5
+  sources:
+    - source: frontinus
+      locator: '1.10'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
+      quote: >-
+        in the consulship of Gaius Sentius and Quintus Lucretius
+      supports: [condition]
+    - source: frontinus
+      locator: '1.10'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
+      quote: >-
+        We learn that June 9 was the day that it first began to flow in the City.
+      supports: [condition]
+    - source: frontinus
+      locator: '1.22'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
+      quote: >-
+        The arches of Virgo begin under the Lucullan Gardens
+      supports: [location]
+    - source: frontinus
+      locator: '1.4'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
+      quote: >-
+        But there now run into the City: the Appian aqueduct, Old Anio, Marcia, Tepula,
+        Julia, Virgo
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.11.7'
+      quote: >-
+        At his own expense he brought into the city the water-supply known as the Aqua
+        Virgo
+      supports: [condition]
+    - source: ashby-1935
+      locator: 'p. 177'
+      url: 'https://archive.org/download/1935TheAqueductsOfAncientRomeThomasAshby/1935%20-%20The%20aqueducts%20of%20Ancient%20Rome%20%28Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        four very fine arches of tufa, with travertine keystones
+      supports: [location]
+    - source: ashby-1935
+      locator: 'p. 181'
+      url: 'https://archive.org/download/1935TheAqueductsOfAncientRomeThomasAshby/1935%20-%20The%20aqueducts%20of%20Ancient%20Rome%20%28Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        other aqueduct-arches were found in the piazza in front of the little church of
+        S. Macuto
+      supports: [location]
+    - source: ashby-1935
+      locator: 'p. 181'
+      url: 'https://archive.org/download/1935TheAqueductsOfAncientRomeThomasAshby/1935%20-%20The%20aqueducts%20of%20Ancient%20Rome%20%28Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        the exact point4 where the aqueduct ended has not been found
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The aqueduct Agrippa built for his baths. The water first ran on 9 June, 19 BCE. It
+    came underground to the foot of the Pincian and crossed the plain on arches to the
+    front of the voting enclosure. When the arches were begun isn’t recorded: the map
+    gives them three years.
+  reasoning: >-
+    The line is Ashby’s, from the arches found between the Via del Nazareno and S.
+    Macuto (1935, pp. 175–182), good to a few tens of metres. Their size is that of the
+    four found in the Palazzo Sciarra, 3.15 m in span and 3.60 m wide, on piers 2.50 m
+    wide. Claudius rebuilt part of them in 46 CE, so what is measured may be his; they
+    are taken as Agrippa’s in form. No level of the channel in the city is published
+    there, so its height is a guess, and so are the three years of works and the tank at
+    the end, of which nothing is known to remain. Pliny (36.121) puts the aqueduct in
+    Agrippa’s aedileship, 33 BCE; Frontinus, who was in charge of the aqueducts, gives
+    the consuls and the day. Its underground branches to the lake, the baths and across
+    the river are not drawn.
 
 # --- gardens, groves and the burial ground outside the wall (DESIGN.md §7.7) ------
 # Their outlines (data/geometry/rome.geojson) are approximate: drawn from the bounds

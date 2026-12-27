@@ -115,14 +115,14 @@ Quote: "he had also had small paintings let into the marble even in the warmest 
 ### Aqua Virgo in the Campus (`aqua-virgo`, aqueduct)
 - Brought in 9 June 19 (Frontinus 10; Dio 54.11.7).
 - Course: arches from under the gardens of Lucullus (near Via Capo le Case) to the front of the Saepta, ending by S. Ignazio where its distribution tank stood (P&A); about 700 paces on arches (P&A). Crossed the Via Lata. A buried branch went on to the Stagnum, Euripus and across the river.
-- The standing arch in Via del Nazareno is Claudius' restoration of 46 CE: form, not Augustan fabric. Arch height, span and stone: UNREAD.
+- The standing arch in Via del Nazareno is Claudius' restoration of 46 CE: form, not Augustan fabric. Four arches in the Palazzo Sciarra: span 3.15 m, width 3.60 m, tufa with travertine keystones; piers near by 2.50 m wide, tufa or peperino (Ashby 1935, pp. 176–177). No level of the channel in the city read.
 - Grade A course, B elevation. High: a long arcade across the open ground.
 
 Quote: "Arcus Virginis initium habent sub" / "hortis Lucullanis, finiuntur in Campo Martio secundum frontem Saeptorum." (line break after "sub") (Frontinus 1.22, https://www.thelatinlibrary.com/frontinus/aqua1.shtml)
 
 ### Stagnum Agrippae (`stagnum-agrippae`, pool), replacing most of `palus-caprae`
 - No dedication year. Fed by the Virgo in most accounts (Lloyd: by the baths' run-off), so by c. 19 (inferred); existing by 12 at the latest if part of Agrippa's works (he died then). Suggest marsh to c. 26, works 25-20, water from 19.
-- Site: [12.475257, 41.897190]. About 240 x 190 m (DAR); bounds: Pantheon-baths line on the east (Via di Torre Argentina), Corso del Rinascimento on the west, three marble steps and a peperino wall at Piazza S. Eustachio on the north, the Hecatostylum on the south. Enclosure wall at least 1.5 m above water on the north.
+- Site: centre [12.47521, 41.897156], from the bounds. About 240 x 190 m, the long side north to south (DAR, "oriented on a N–S axis"); Kontokosta 2019, p. 57, has ca. 210 x 90 m; bounds: Pantheon-baths line on the east (Via di Torre Argentina), Corso del Rinascimento on the west, three marble steps and a peperino wall at Piazza S. Eustachio on the north, the Hecatostylum on the south. Enclosure wall at least 1.5 m above water on the north.
 - Grade B. High. Tacitus' barges and brothels are of 64 CE.
 
 ### Euripus (`euripus`, channel)

@@ -41,6 +41,8 @@ import { groundShade, SHADE } from './sun.ts'
  */
 export interface Ribbon {
   kind: 'stream' | 'hollow' | 'path' | 'walk'
+  /** A canal between two walls (euripus.ts): the first year of its works. */
+  walled?: { from: number }
   /** The first and last years it is there. */
   years: [number, number]
   /**

@@ -14,11 +14,19 @@
  * § 7). Guessed: its walls of squared tufa under plaster, its plain columns, how much stood in
  * each year, that the work went from the city's end north, and the yard, its cranes and
  * scaffolds.
+ *
+ * Agrippa "adorned with marble tablets and paintings this edifice" and dedicated it in 26
+ * (Dio 53.23.1–2); the west walk is taken as his Stoa of Poseidon, with "the painting
+ * representing the Argonauts" (53.27.1; Digital Augustan Rome, Stoa of Poseidon). In the
+ * enclosure stood groups of Olympus and Pan and of Chiron and Achilles (Pliny, NH 36.29).
+ * Guessed: how the marble and the pictures were set out, what most of them showed, two years
+ * of work on them, and where the groups stood and how they were posed.
  */
-import type * as THREE from 'three/webgpu'
+import * as THREE from 'three/webgpu'
 import {
   Frame,
   type Order,
+  PART,
   wallPieces,
   porticoWall,
   surrounds,
@@ -27,6 +35,7 @@ import {
 import { C, type Pt, RAW } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { drumDown } from './sosianus.ts'
+import { athlete, god, horse, seated } from './statues.ts'
 import { raiseWalk, type Walk } from './walk.ts'
 import { hoist, lag, scaffold, SITE_COLOURS as SITE } from './works.ts'
 import {
@@ -341,3 +350,222 @@ function yard(S: Site, d: Saepta, w: number, l: number, face: THREE.Color, i: nu
     )
   }
 }
+
+// --- Agrippa's marble and pictures ------------------------------------------------------------
+
+const [GIALLO, PORPHYRY, PAVONAZZETTO] = ['#D3AC62', '#7C4A44', '#D3C6CB'].map(
+  (c) => new THREE.Color(c),
+)
+const [SKY, SEA, LAND, SAIL, HULL] = [
+  '#A9BDBE',
+  '#54787F',
+  '#9C8B5E',
+  '#E2D3B0',
+  '#5E4231',
+].map((c) => new THREE.Color(c))
+/** One bay of the wall's facing: a tablet of marble, or every other one a picture. */
+const BAY = 7.6
+
+/** The walks' back walls faced from one end as far as `share`, west, east and north. */
+function facings(
+  F: Frame,
+  d: Saepta,
+  w: number,
+  l: number,
+  share: [number, number, number],
+  argonauts: boolean,
+) {
+  const walks: [Frame, number, number][] = [
+    [F.sub(-w / 2, 0, Math.PI / 2), l - 6, 0],
+    [F.sub(w / 2, 0, -Math.PI / 2), l - 6, 0],
+    [F.sub(0, l / 2, Math.PI), w - 6, (d.gate?.w ?? 0) / 2 + 1],
+  ]
+  for (const [k, [S, len, way]] of walks.entries()) {
+    const n = Math.floor(len / BAY)
+    for (let j = 0; j < Math.round(n * share[k]); j++) {
+      const u = -len / 2 + (j + 0.5) * (len / n)
+      if (Math.abs(u) < way + BAY / 2) continue
+      bay(S, u, len / n / 2, d.h, j, k === 0 && argonauts)
+    }
+  }
+}
+
+function bay(S: Frame, u: number, half: number, h: number, j: number, sea: boolean) {
+  const m = PART.statue
+  S.box(u - half, u + half, 0, 0.08, 0.4, 1.5, PAVONAZZETTO)
+  S.box(u - half, u + half, 0, 0.14, 1.5, 1.68, m)
+  S.box(u - half, u + half, 0, 0.14, h - 1.3, h - 1.1, m)
+  S.box(u - half, u - half + 0.55, 0, 0.13, 1.68, h - 1.3, GIALLO)
+  const [a, b, z0, z1] = [u - half + 0.95, u + half - 0.4, 2, h - 1.6]
+  S.box(a, b, 0, 0.1, z0, z1, m)
+  if (j % 2) {
+    // A tablet: a slab of coloured marble in a border of white.
+    S.box(a + 0.3, b - 0.3, 0.1, 0.13, z0 + 0.3, z1 - 0.3, j % 4 === 1 ? PORPHYRY : GIALLO)
+    return
+  }
+  const face = (p: Pt[], col: THREE.Color) => {
+    const q = p.map(([x, z]) => [x, 0.12, z])
+    if (q.length === 3) S.tri(q[0], q[1], q[2], col)
+    else S.quad(q[0], q[1], q[2], q[3], col)
+  }
+  const [x0, x1, y0, y1] = [a + 0.22, b - 0.22, z0 + 0.22, z1 - 0.22]
+  const line = y0 + (y1 - y0) * 0.42
+  face(
+    [
+      [x0, line],
+      [x1, line],
+      [x1, y1],
+      [x0, y1],
+    ],
+    SKY,
+  )
+  face(
+    [
+      [x0, y0],
+      [x1, y0],
+      [x1, line],
+      [x0, line],
+    ],
+    sea ? SEA : LAND,
+  )
+  const at = (f: number, g: number): Pt => [x0 + (x1 - x0) * f, y0 + (y1 - y0) * g]
+  const over = (p: Pt[], col: THREE.Color) => {
+    const q = p.map(([f, g]) => {
+      const [x, z] = at(f, g)
+      return [x, 0.135, z]
+    })
+    if (q.length === 3) S.tri(q[0], q[1], q[2], col)
+    else S.quad(q[0], q[1], q[2], q[3], col)
+  }
+  if (sea) {
+    // The Argo under sail, off a headland.
+    over(
+      [
+        [0.78, 0.42],
+        [1, 0.42],
+        [1, 0.72],
+      ],
+      LAND,
+    )
+    over(
+      [
+        [0.2, 0.3],
+        [0.62, 0.3],
+        [0.72, 0.44],
+        [0.12, 0.44],
+      ],
+      HULL,
+    )
+    over(
+      [
+        [0.26, 0.5],
+        [0.56, 0.5],
+        [0.59, 0.86],
+        [0.23, 0.86],
+      ],
+      SAIL,
+    )
+  } else {
+    over(
+      [
+        [0, 0.42],
+        [0.45, 0.42],
+        [0.16, 0.74],
+      ],
+      HULL,
+    )
+    for (const f of [0.52, 0.66, 0.82]) {
+      over(
+        [
+          [f - 0.035, 0.16],
+          [f + 0.035, 0.16],
+          [f + 0.045, 0.52],
+          [f - 0.045, 0.52],
+        ],
+        f > 0.6 && f < 0.7 ? PORPHYRY : SAIL,
+      )
+      over(
+        [
+          [f - 0.025, 0.53],
+          [f + 0.025, 0.53],
+          [f + 0.02, 0.62],
+          [f - 0.02, 0.62],
+        ],
+        HULL,
+      )
+    }
+  }
+}
+
+export function adorned(
+  F: Frame,
+  d: Saepta & { adorned?: { argonauts?: boolean } },
+  w: number,
+  l: number,
+) {
+  facings(F, d, w, l, [1, 1, 1], !!d.adorned?.argonauts)
+  // The two groups, on bases either side of the way in.
+  const m = PART.statue
+  for (const s of [-1, 1]) {
+    const S = F.sub(s * 15, l / 2 - d.depth - 9, 0)
+    S.box(-1.9, 1.9, -1.5, 1.5, -0.3, 1.5, C.travertine)
+    S.box(-2.05, 2.05, -1.65, 1.65, 1.3, 1.55, m)
+    if (s < 0) {
+      // Olympus seated, the young Pan standing at his knee.
+      seated(S, -0.5, -0.2, 1.55, 1.9, m, 'hercules')
+      athlete(S, 0.85, 0.1, 1.55, 1.75, m, 1)
+    } else {
+      // Chiron, a man to the waist on a horse's body, and the boy Achilles before him.
+      const Q = S.sub(-0.5, -0.1, Math.PI / 2)
+      horse(Q, 1.55, 1.35, m, 'standing', false, false)
+      god(Q, 0, 0.55, 1.55, 2.5, m, 'apollo')
+      athlete(S, 1.3, 0.3, 1.55, 1.5, m, 0)
+    }
+  }
+}
+
+/** The two years before the dedication: slabs brought in and set along the walks, under trestles. */
+export function saeptaAdorning(F: Frame, d: Saepta, w: number, l: number) {
+  yearly(F, 2, (S, i) => {
+    facings(S, d, w, l, i ? [0.85, 0.7, 0.4] : [0.4, 0.25, 0], false)
+    clutter(S, () => {
+      const inner = w / 2 - d.depth
+      for (const e of [-1, 1]) {
+        const f = -l / 2 + l * (i ? 0.75 : 0.35)
+        for (let k = 0; k < 5; k++) {
+          stack(
+            S.sub(e * (inner - 4), f + k * 6, 0.07 * k),
+            k % 2 ? PORPHYRY : PART.statue,
+            4,
+            1,
+            k + i,
+          )
+          // Thin slabs leaning on a trestle, sawn and waiting.
+          const Q = S.sub(e * (inner - 9), f + 2 + k * 6, 0.1 * k)
+          for (let j = 0; j < 4; j++)
+            Q.box(
+              -1.1,
+              1.1,
+              j * 0.22 - 0.4,
+              j * 0.22 - 0.3,
+              0,
+              1.5 - j * 0.05,
+              j % 2 ? GIALLO : PAVONAZZETTO,
+            )
+        }
+        cart(S.sub(e * (inner - 14), f + 8, 0.2 * e), true, k0(e, i))
+        const x = e * (w / 2 - 1.8)
+        scaffold(
+          S,
+          [{ a: [x, f - 12], b: [x, f + 24], inward: [e, 0], reach: 1.2 }],
+          0,
+          d.h - 1,
+        )
+      }
+      shed(S.sub(-8, l / 2 - 34, 0.1))
+      timbers(S.sub(10, l / 2 - 36, 0.3), 7, i)
+    })
+  })
+}
+
+const k0 = (e: number, i: number) => e + 2 * i + 2

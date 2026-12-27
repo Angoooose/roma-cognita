@@ -19,6 +19,16 @@ const places = new Map([
   ['petronia-amnis', record(-132, -26)],
   ['aqua-sallustiana', record(-132, -26)],
   ['palus-caprae', record(-132, -26)],
+  [
+    'euripus',
+    {
+      ...record(-20, 14),
+      condition: [
+        { value: 'under construction', from: { year: -20 }, to: { year: -19 } },
+        { value: 'standing', from: { year: -18 }, to: { year: 14 } },
+      ],
+    } as unknown as Place,
+  ],
   ['silvae-mausolei-augusti', record(-27, -26)],
 ])
 const far = () => 1e6
@@ -44,6 +54,13 @@ it('takes the years of its record, and leaves out a course with none', () => {
     -27, -27,
   ])
   expect(() => layRibbons(new Map(), far, far)).toThrow('petronia-amnis')
+})
+
+it('fills a walled canal once it stands, to one width, and keeps when it was begun', () => {
+  const canal = ribbons.find((r) => r.id === 'euripus')!
+  expect(canal.years).toEqual([-18, 14])
+  expect(canal.walled).toEqual({ from: -20 })
+  expect(new Set(canal.pts.map((q) => q[3])).size).toBe(1)
 })
 
 it('comes in at the hill, and breaks under a paved road and short of the river', () => {
@@ -73,7 +90,8 @@ it('grows reeds in the marsh, by the streams and in the hollows, and none where 
   expect(inMarsh.length).toBeGreaterThan(200)
   expect(inMarsh.every((t) => t.kind === TREE.reeds)).toBe(true)
   for (const t of reeds)
-    if (!inMarsh.includes(t)) expect(toStream([t.x, t.y])).toBeLessThan(9)
+    // From the middle of a wide pool, 4.5 m, to a willow set back from its bank, 5.2 m.
+    if (!inMarsh.includes(t)) expect(toStream([t.x, t.y])).toBeLessThan(9.7)
   expect(wetPlants([marsh], ribbons, () => false)).toEqual([])
 })
 

@@ -30,12 +30,36 @@ interface Course {
   from?: number
   /** Half its width, metres. */
   half: number
+  /** A canal between walls: dug straight and to one width, its water in once its record says it stands. */
+  walled?: boolean
   /** Over how far it comes in at its start and is lost at its end, metres. */
   fades: [number, number]
   /** Whether its start or its end is at a door or a yard, where it is trodden wide. */
   doors?: [boolean, boolean]
   points: { at: [number, number]; what: string }[]
 }
+
+/**
+ * The Euripus from find to find of its channel (Kontokosta 2019, n. 81), all but the first
+ * known only by the name of a street or a building, so each is good to some 30 m. The marsh's
+ * own outlet is drawn along the same line before it: that Agrippa dug his canal along the
+ * stream is a guess, as the stream's line is.
+ */
+const EURIPUS: Course['points'] = [
+  {
+    at: [12.47265, 41.8964],
+    what: "near the Farnesina ai Baullari and Sant'Andrea della Valle",
+  },
+  { at: [12.47155, 41.89675], what: 'near the Palazzo della Cancelleria' },
+  { at: [12.4699, 41.8974], what: 'the Via del Pellegrino' },
+  { at: [12.4683, 41.8981], what: 'the Vicolo del Pavone' },
+  { at: [12.4669, 41.8993], what: 'on the way north-west' },
+  { at: [12.4658, 41.9006], what: 'the Via Paola' },
+  {
+    at: [12.46465, 41.9012],
+    what: 'the Tiber, "forse all\'altezza del moderno ponte Vittorio" (Facchin, p. 9)',
+  },
+]
 
 export const COURSES: Course[] = [
   {
@@ -87,6 +111,7 @@ export const COURSES: Course[] = [
       { at: [12.4774, 41.9004], what: '"then turned southward to the Pantheon"' },
       { at: [12.4767, 41.8995], what: 'the same' },
       { at: [12.4761, 41.8987], what: "the marsh's wet ground" },
+      { at: [12.47562, 41.89803], what: 'the same: the lake, once it was dug' },
     ],
   },
   {
@@ -95,16 +120,21 @@ export const COURSES: Course[] = [
     id: 'palus-caprae',
     half: 1.7,
     fades: [25, 0],
+    points: [{ at: [12.4746, 41.8971], what: "the marsh's wet ground" }, ...EURIPUS],
+  },
+  {
+    // Agrippa's canal, from the lake's quay.
+    kind: 'stream',
+    id: 'euripus',
+    half: 1.68,
+    walled: true,
+    fades: [0, 0],
     points: [
-      { at: [12.4741, 41.8979], what: "the marsh's wet ground" },
-      { at: [12.4728, 41.8983], what: 'a guess' },
-      { at: [12.471, 41.8987], what: 'a guess' },
-      { at: [12.469, 41.8998], what: 'a guess' },
-      { at: [12.4668, 41.9004], what: 'a guess' },
       {
-        at: [12.4646, 41.9011],
-        what: 'the Tiber, "forse all\'altezza del moderno ponte Vittorio" (Facchin, p. 9)',
+        at: [12.474148, 41.89625],
+        what: 'the lake "near its SW corner" (Digital Augustan Rome, Nemus: Agrippa)',
       },
+      ...EURIPUS,
     ],
   },
   {
@@ -235,6 +265,8 @@ export interface Ribbon {
   kind: Course['kind']
   id?: string
   years: [number, number]
+  /** A canal between walls: the first year of its works. */
+  walled?: { from: number }
   /**
    * x, y in plane metres; how much of it shows there, 0 to 1; half its width; and for a
    * stream its water's level, metres over the sea (`setLevels`), otherwise 0.
@@ -255,6 +287,12 @@ const DOOR = { wider: 3, reach: 24 }
 /** How much wider a stream runs where a path fords it, and how far either side, metres. */
 const FORD = { wider: 1, reach: 7 }
 
+/** The first year a record's works are over. */
+function stands(p: Place) {
+  const c = Array.isArray(p.condition) ? p.condition : []
+  return c.find((s) => s.value === 'standing')?.from?.year ?? p.from.year
+}
+
 /**
  * The ribbons, smoothed and in even steps. `water` is how far a point is from the river;
  * `road` how far from the middle of a paved one, which the stream passes under and the
@@ -272,12 +310,13 @@ export function layRibbons(
     // The walks were laid out, so they run straight; what wore or ran its way bends.
     const line = even(c.kind === 'walk' ? points : curve(points), STEP_M)
     const L = (line.length - 1) * STEP_M
-    const [far, long] = STRAY[c.kind]
+    const [far, long] = c.walled ? STRAY.walk : STRAY[c.kind]
     return {
       kind: c.kind,
       id: c.id,
+      ...(c.walled && record && { walled: { from: record.from.year } }),
       years: record
-        ? [record.from.year, record.to.year]
+        ? [c.walled ? stands(record) : record.from.year, record.to.year]
         : ([c.from ?? -100000, 100000] as [number, number]),
       pts: line.map(([x, y], i) => {
         const s = i * STEP_M
@@ -321,6 +360,7 @@ export function layRibbons(
 
 /** Half a course's width `s` metres along it: a stream's pools and narrows, a path's doors. */
 function widthAt(c: Course, k: number, s: number, L: number) {
+  if (c.walled) return c.half
   if (c.kind === 'stream') {
     const pool = noise(s / 21, k * 5.7, 121) * 0.65 + noise(s / 7, k * 9.1, 122) * 0.35
     return c.half * (0.55 + rise(pool, 0.3, 0.75) * 1.15)
@@ -466,7 +506,7 @@ export function wetPlants(
       }
   }
   ribbons.forEach((r, k) => {
-    if (r.kind !== 'stream' && r.kind !== 'hollow') return
+    if ((r.kind !== 'stream' && r.kind !== 'hollow') || r.walled) return
     r.pts.forEach(([x, y, shown, half, level], i) => {
       const [a, b] = [r.pts[Math.max(0, i - 1)], r.pts[Math.min(r.pts.length - 1, i + 1)]]
       const l = Math.hypot(b[0] - a[0], b[1] - a[1])
@@ -505,6 +545,8 @@ export function wetPlants(
             beside(side * (half + 3.2 + roll(6, side) * 2)),
             2.4 + roll(7, side) * 1.8,
             TREE.willow,
+            undefined,
+            r.years,
           )
       }
     })

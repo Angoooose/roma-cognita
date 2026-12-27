@@ -47,6 +47,8 @@ import {
   type WallBuild,
 } from './wall.ts'
 import { bath } from './bath.ts'
+import { castellum, virgoWorks } from './virgo.ts'
+import { canal } from './euripus.ts'
 import { FINISH, finishOf } from './finish.ts'
 import { type Shrine, shrine } from './shrines.ts'
 
@@ -253,11 +255,17 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   b.level = LEVEL.known
   for (const aq of (meta.aqueducts ?? []) as Aqueduct[]) {
     const [first, ...above] = aq.channels
-    const dated = (c: Aqueduct['channels'][number]) => [
-      c.years[0],
-      c.years[1],
-      ...(c.unfinished ?? [1, 0]),
-    ]
+    // One whose works are drawn year by year stands from the year after them.
+    const built = aq.staged && first.unfinished ? first.unfinished[1] + 1 : null
+    const dated = (c: Aqueduct['channels'][number]) =>
+      built !== null
+        ? [built, c.years[1], 1, 0]
+        : [c.years[0], c.years[1], ...(c.unfinished ?? [1, 0])]
+    if (aq.staged) {
+      b.dates = dated(first)
+      castellum(b, aq)
+      if (first.unfinished) virgoWorks(b, aq, first.unfinished)
+    }
     for (const [r, run] of aq.runs.entries()) {
       const pts = run.pts
       const meetsGround = (k: number) => !aq.runs[k] || aq.runs[k].kind === 'shafts'
@@ -274,6 +282,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
         const stackH = aq.channels.reduce((h, c) => h + c.h + 0.25, 0)
         for (const [end, next] of ends) {
           if (!next) continue
+          // It ends at its tank, not in the ground.
+          if (aq.staged && r === aq.runs.length - 1 && end === pts[pts.length - 1]) continue
           b.dates = dated(first)
           b.bank(end, next, aq.size.width + 1, end[3] - end[2] + stackH)
         }
@@ -343,6 +353,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       }
     }
   }
+  b.dates = ALWAYS
+  for (const r of (meta.ribbons ?? []) as Ribbon[]) if (r.walled) canal(b, r)
   b.dates = ALWAYS
 
   // Retaining walls where a levelled site is cut into rising ground (pipeline

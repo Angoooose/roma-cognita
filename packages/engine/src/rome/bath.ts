@@ -279,7 +279,7 @@ function vaulted(b: Builder, q: Pt[], h: number, ground: number, wall: THREE.Col
 }
 
 /** A dome (or part of one, from angle a0 to a1) of radius r and `rise`, cut off round an eye. */
-function dome(
+export function dome(
   F: Frame,
   u: number,
   v: number,

@@ -1322,7 +1322,11 @@
     Archaeological Mapping Lab), the successor to L. Haselberger, D. G. Romano and
     E. A. Dumser (eds.), Mapping Augustan Rome, JRA Supplement 50 (2002)
   url: https://www.digitalaugustanrome.org/
-  usedBy: packages/engine/src/rome/octavian.ts
+  usedBy: >-
+    packages/engine/src/rome/octavian.ts, packages/engine/src/rome/pantheon.ts,
+    packages/engine/src/rome/diribitorium.ts, packages/engine/src/rome/thermae.ts,
+    packages/engine/src/rome/euripus.ts, packages/engine/src/rome/saepta.ts,
+    pipeline/src/rome/designs/campus.ts
   note: >-
     A plan of the city in 14 CE, its streets "attested / hypothetical", with an
     entry for each. Read as a scholarly source for which streets there were and
@@ -2417,7 +2421,8 @@
     packages/engine/src/rome/harbour.ts, packages/engine/src/rome/bath.ts,
     pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/works.ts,
     packages/engine/src/rome/mausoleum.ts, packages/engine/src/rome/marcellus.ts,
-    packages/engine/src/rome/capitolinus.ts, packages/engine/src/rome/bridgeworks.ts
+    packages/engine/src/rome/capitolinus.ts, packages/engine/src/rome/bridgeworks.ts,
+    packages/engine/src/rome/thermae.ts
   note: >-
     3.4.2: soft ground dug out and set with oak piles "driven down by machinery", the
     foundations laid on them. 5.10: the small baths' hot and warm rooms side by side on one furnace, a third as
@@ -2455,7 +2460,8 @@
   kind: ancient
   citation: Frontinus, De Aquaeductu Urbis Romae
   url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html
-  usedBy: pipeline/src/rome/aqueducts.ts
+  usedBy: >-
+    pipeline/src/rome/aqueducts.ts, packages/engine/src/rome/virgo.ts
   note: >-
     Book 1: each aqueduct's builders and date, its length in paces with how much
     runs underground, on substructures and on arches (1 pace = 1.485 m), where it
@@ -2467,7 +2473,9 @@
   kind: modern
   citation: T. Ashby, The Aqueducts of Ancient Rome (Oxford, 1935)
   url: https://archive.org/details/1935TheAqueductsOfAncientRomeThomasAshby
-  usedBy: pipeline/src/rome/aqueducts.ts
+  usedBy: >-
+    pipeline/src/rome/aqueducts.ts, packages/engine/src/rome/virgo.ts,
+    packages/engine/src/rome/builder.ts
   note: >-
     The courses near Rome from the remains, the construction and measurements of
     the Republican arcades (piers of tufa, voussoirs of peperino, spans of about
@@ -3616,7 +3624,9 @@
     A. H. Kontokosta, "Building the Thermae Agrippae: Private Life, Public Space, and the
     Politics of Bathing in Early Imperial Rome", American Journal of Archaeology 123 (2019) 45–77
   url: https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf
-  usedBy: pipeline/src/rome/city.ts, packages/engine/src/rome/bath.ts
+  usedBy: >-
+    pipeline/src/rome/city.ts, packages/engine/src/rome/bath.ts,
+    packages/engine/src/rome/thermae.ts, pipeline/src/rome/campus.ts
   note: >-
     Pp. 48–50: public baths were ordinary at Rome by Plautus' day, but "we cannot point to the
     remains or plans of any"; the 170 of 33 BCE were mostly small and dark. She gives

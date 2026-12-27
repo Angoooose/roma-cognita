@@ -423,6 +423,8 @@ export class Frame {
     order: Order,
     col: THREE.Color,
     engaged = false,
+    /** Its capital's stuff, where that is not its shaft's: bronze. */
+    crown = col,
   ) {
     const r = d / 2
     // Engaged, the arc of it that stands out of the wall, its edges just inside.
@@ -439,8 +441,8 @@ export class Frame {
     const under = top - d * cap.abacus
     const s1 =
       order === 'tuscan' || order === 'doric' ? under - (d * cap.h) / 3 : top - d * cap.h
-    const round = (r0: number, r1: number, a: number, b: number) =>
-      this.drum(u, v, r0, r1, a, b, sides, col, null, a0, a1, true)
+    const round = (r0: number, r1: number, a: number, b: number, c = col) =>
+      this.drum(u, v, r0, r1, a, b, sides, c, null, a0, a1, true)
     if (baseH > 0) {
       this.box(
         u - r * 1.3,
@@ -466,20 +468,20 @@ export class Frame {
     // The capital's plain form; its carving is laid over it close in (capitals.ts).
     const half = d * cap.half
     if (order === 'corinthian') {
-      round(d * 0.42, d * 0.45, s1, under)
+      round(d * 0.42, d * 0.45, s1, under, crown)
       const ring = hollowAbacus(half).map(([x, y]): Pt => [u + x, v + y])
-      this.prism(ring, under, top, col)
+      this.prism(ring, under, top, crown)
       const mid = [u, v, under]
       ring.forEach((p, i) => {
         const q = ring[(i + 1) % ring.length]
-        this.tri(mid, [p[0], p[1], under], [q[0], q[1], under], col)
+        this.tri(mid, [p[0], p[1], under], [q[0], q[1], under], crown)
       })
     } else {
       if (order === 'ionic') {
         const [ex, ez] = CAPITAL.ionic.eye
         const R = d * CAPITAL.ionic.scroll * 0.88
         const [v0, v1] = [v - half + d * 0.09, v + half - d * 0.09]
-        round(d * 0.42, d * 0.48, s1, under)
+        round(d * 0.42, d * 0.48, s1, under, crown)
         for (const s of [-1, 1]) {
           // The scrolls, a six-sided bolster from front to back.
           const at = (k: number, vv: number) => {
@@ -487,14 +489,22 @@ export class Frame {
             return [u + s * d * ex + Math.cos(g) * R, vv, top - d * ez + Math.sin(g) * R]
           }
           for (let k = 0; k < 6; k++)
-            this.quad(at(k, v0), at(k + 1, v0), at(k + 1, v1), at(k, v1), col)
+            this.quad(at(k, v0), at(k + 1, v0), at(k + 1, v1), at(k, v1), crown)
           for (const vv of [v0, v1])
-            for (const k of [1, 2, 3, 4]) this.tri(at(0, vv), at(k, vv), at(k + 1, vv), col)
+            for (const k of [1, 2, 3, 4])
+              this.tri(at(0, vv), at(k, vv), at(k + 1, vv), crown)
         }
-      } else round(d * 0.42, half * 0.94, s1, under)
-      this.box(u - half, u + half, v - half, v + half, under, top, col, col, true)
+      } else round(d * 0.42, half * 0.94, s1, under, crown)
+      this.box(u - half, u + half, v - half, v + half, under, top, crown, crown, true)
     }
-    this.b.capital(order, this.p(u, v), top, this.base, [this.r[0] * d, this.r[1] * d], col)
+    this.b.capital(
+      order,
+      this.p(u, v),
+      top,
+      this.base,
+      [this.r[0] * d, this.r[1] * d],
+      crown,
+    )
   }
 
   /** A column's lower diameter for its height and order. */

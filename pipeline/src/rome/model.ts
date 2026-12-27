@@ -167,6 +167,27 @@ const STONE_OF: Record<
   string,
   { from: number; stone: 'stucco' | 'marble' | 'travertine'; why: string }[]
 > = {
+  pantheon: [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: 'a guess from its bronze capitals (Pliny, NH 34.13) and the marble floor found under the later one (DAR, Pantheum)',
+    },
+  ],
+  'saepta-iulia': [
+    {
+      from: -25,
+      stone: 'marble',
+      why: 'dedicated by Agrippa in 26 BCE, "adorned with marble tablets" (Dio 53.23.1–2)',
+    },
+  ],
+  diribitorium: [
+    {
+      from: -100000,
+      stone: 'travertine',
+      why: 'a guess: squared stone, of a kind not said, with a travertine floor (DAR, Diribitorium)',
+    },
+  ],
   'pons-fabricius': [
     {
       from: -100000,
@@ -4261,24 +4282,33 @@ export function bakeModel(m: ModelInput) {
       toPath(p) >= 3,
   )
   // None in a basin, or on its quay, once it is begun.
-  const basins = monuments.filter((mo) => mo.design?.d.pool)
-  /** A stream ends at the quay of a basin it ran into, once that is begun. */
+  const basins = monuments.filter((mo) => mo.design?.d.pool || mo.design?.d.drains)
+  const clearOf = (mo: (typeof basins)[number]) => mo.design!.d.pool?.walk ?? 1.5
+  /**
+   * A stream ends at the quay of a basin it ran into, once that is begun, and at the edge of
+   * a building it was led under; a path ends at such a building.
+   */
   const endedAtBasins = (r: Ribbon) =>
-    r.kind !== 'stream'
+    r.kind !== 'stream' && r.kind !== 'path'
       ? [r]
       : basins.reduce(
           (runs, mo) => {
             const { d, centre, size, axis } = mo.design!
-            const within = ([x, y]: Ribbon['pts'][number]) =>
-              outside([x, y], centre, size, axis) < d.pool!.walk
+            const on = ([x, y]: Ribbon['pts'][number]) =>
+              outside([x, y], centre, size, axis) < clearOf(mo)
+            if (r.kind === 'path' && !d.drains) return runs
+            // Below a building it was led under, it is gone from there on.
+            const first = d.drains ? r.pts.find(on) : undefined
+            const past = new Set(first ? r.pts.slice(r.pts.indexOf(first)) : [])
+            const within = d.drains ? (p: Ribbon['pts'][number]) => past.has(p) : on
             return runs.flatMap((run) => endedAt(run, within, yearsOf(mo.id)[0]))
           },
           [r],
         )
   for (const t of wet)
     for (const mo of basins) {
-      const { d, centre, size, axis } = mo.design!
-      if (outside([t.x, t.y], centre, size, axis) < d.pool!.walk + 2)
+      const { centre, size, axis } = mo.design!
+      if (outside([t.x, t.y], centre, size, axis) < clearOf(mo) + 2)
         t.years = [t.years[0], Math.min(t.years[1], yearsOf(mo.id)[0] - 1)]
     }
   for (const t of wet)
@@ -4487,6 +4517,7 @@ export function bakeModel(m: ModelInput) {
       aqueducts: aqueducts.map(({ course, runs }) => ({
         id: course.id,
         size: course.size,
+        ...(course.staged && { staged: true }),
         channels: course.channels.map((ch) => {
           const {
             burnt: _burnt,

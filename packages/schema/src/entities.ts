@@ -386,6 +386,7 @@ export const PlaceSchema = z
       'rostra',
       'arch',
       'comitium',
+      'baths',
       'warehouse',
       'street',
       'road',

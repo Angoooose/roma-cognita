@@ -104,6 +104,11 @@ interface Placing {
    * the ground there is another in its years than before them (dug.ts).
    */
   pool?: Basin
+  /**
+   * A stream ran over its ground, and was led off underground when it was begun: from its
+   * edge on, the stream is gone, and a path that crossed it ends there (model.ts).
+   */
+  drains?: boolean
   /** The monument it stands on, by id: at its level, on no site of its own (an arch over a precinct's road). */
   on?: string
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
@@ -275,6 +280,9 @@ export interface OtherDesign {
     | 'horrea'
     | 'ara'
     | 'bull'
+    | 'pantheon'
+    | 'thermae'
+    | 'diribitorium'
     | 'plain'
   [k: string]: unknown
 }
