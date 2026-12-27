@@ -722,7 +722,7 @@
         Carthage , after standing for six hundred and seventy-two years, was
         destroyed in the consulship of Gnaeus Cornelius Lentulus and Lucius
         Mummius
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '43.50.3–4'
       quote: >-
@@ -5312,11 +5312,6 @@
       supports: [to]
     - { source: appian, locator: 'BC 4.54' }
     - { source: sallust-jug, locator: '21–26, 102.1' }
-    - source: pliny-nh
-      locator: '5.22'
-      quote: >-
-        the colony of Cirta, surnamed
-      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -5411,6 +5406,11 @@
       quote: >-
         The king of the Garamantes acted as partner
       supports: [to]
+    - source: fasti-triumphales
+      locator: '19 BCE'
+      quote: >-
+        L. Cornelius P.f. Balbus, proconsul, from Africa
+      supports: [from, status]
   confidence: certain
   review: draft
 
