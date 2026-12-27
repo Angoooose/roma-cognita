@@ -1447,6 +1447,12 @@
         stationed a fleet at Misenum and another at Ravenna , to defend the
         Upper and Lower seas
       supports: [to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Italy was defended, in eastern and western waters, by the fleets
+        based at Misenum and Ravenna
+      supports: [to]
   confidence: certain
   review: draft
   note: Augustus stationed one of his two fleets here (Suet. Aug. 49).
@@ -8289,6 +8295,12 @@
         stationed a fleet at Misenum and another at Ravenna , to defend the
         Upper and Lower seas
       supports: [to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Italy was defended, in eastern and western waters, by the fleets
+        based at Misenum and Ravenna
+      supports: [to]
   confidence: certain
   review: draft
   note: Augustus stationed one of his two fleets here (Suet. Aug. 49).
@@ -8313,6 +8325,11 @@
       locator: '55.10.14'
       quote: >-
         Julia was banished to the island of Pandateria , lying off Campania
+      supports: []
+    - source: tacitus-ann
+      locator: '14.63'
+      quote: >-
+        he then confined her to the island of Pandateria
       supports: [to]
   confidence: certain
   review: draft
@@ -10353,6 +10370,11 @@
       locator: '55.32.2'
       quote: >-
         he himself was put ashore on Planasia , the island near Corsica
+      supports: []
+    - source: pliny-nh
+      locator: '3.80'
+      quote: >-
+        Planaria, so called from its appearance
       supports: [to]
   confidence: certain
   review: draft
