@@ -63,7 +63,7 @@
   names:
     - { text: Antiochia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status:
     - value: royal seat
@@ -77,9 +77,20 @@
       from: 69 BCE
       to: 65 BCE
       note: Antiochus XIII's, restored by Lucullus (App. Syr. 49).
-    - { value: provincial seat, from: 64 BCE, to: after 27 BCE }
+    - { value: provincial seat, from: 64 BCE, to: after 14 CE }
   sources:
     - { source: pleiades, locator: places/658381 }
+    - source: pliny-nh
+      locator: '5.79'
+      quote: >-
+        In the interior is the free city of Antiochia itself, surnamed Epi
+        Daphnes
+      supports: [to]
+    - source: tacitus-ann
+      locator: '2.83'
+      quote: >-
+        There was to be a sepulchre in Antioch , where he had been cremated
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -819,7 +830,7 @@
   names:
     - { text: Tarsus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: provincial seat
@@ -830,11 +841,16 @@
         (claims.yaml, cilicia-campestris).
     - value: civitas libera
       from: 41 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: Made free by Antony in 41 (App. BC 5.7), once Cilicia had lapsed as a province.
   labelSide: n
   sources:
     - { source: pleiades, locator: places/648789 }
+    - source: pliny-nh
+      locator: '5.92'
+      quote: >-
+        runs through the free city of Tarsus
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -2341,7 +2357,7 @@
   names:
     - { text: Damascus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: royal seat
@@ -2354,6 +2370,11 @@
   labelSide: e
   sources:
     - { source: pleiades, locator: places/678106 }
+    - source: pliny-nh
+      locator: '5.74'
+      quote: >-
+        Most of them, however, agree in speaking of Damascus as one
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2364,13 +2385,13 @@
   names:
     - { text: Tyrus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: civitas libera
       from: 126 BCE
-      to: after 27 BCE
-      note: Free from 126/125, its era; a free city still in 36 (Josephus AJ 15.95).
+      to: 21 BCE
+      note: Free from 126/125, its era; a free city still in 36 (Josephus AJ 15.95), until Augustus took its freedom in 20 (Dio 54.7.6). Strabo calls it free in his own day (16.2.23).
   labelSide: w
   sources:
     - source: pleiades
@@ -2385,7 +2406,7 @@
         Next to Sidon is Tyre , the largest and most ancient city of the
         Phoenicians … Both however were formerly, and are at present,
         distinguished and illustrious cities
-      supports: [from, to]
+      supports: [from]
     - source: schurer-1910
       locator: 'p. 60'
       url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
@@ -2400,7 +2421,7 @@
         Their independence was secured to them at a small expense to
         themselves, not only by the kings of Syria , but also by the Romans,
         who confirmed what the former had conceded.
-      supports: [status, to]
+      supports: [status]
     - source: josephus-aj
       locator: '15.95'
       quote: >-
@@ -2414,6 +2435,11 @@
         on account of their factious quarrelling.
       supports: [status]
     - { source: cng-tyre-shekel }
+    - source: pliny-nh
+      locator: '5.76'
+      quote: >-
+        We next come to the city of Tyre, formerly an island
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2424,13 +2450,13 @@
   names:
     - { text: Sidon, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: civitas libera
       from: 111 BCE
-      to: after 27 BCE
-      note: Free from 111, its era; a free city still in 36 (Josephus AJ 15.95).
+      to: 21 BCE
+      note: Free from 111, its era; a free city still in 36 (Josephus AJ 15.95), until Augustus took its freedom in 20 (Dio 54.7.6). Strabo calls it free in his own day (16.2.23).
   labelSide: w
   sources:
     - source: pleiades
@@ -2446,7 +2472,7 @@
         Phoenicians . This city is the rival of Sidon in magnitude, fame, and
         antiquity … Both however were formerly, and are at present,
         distinguished and illustrious cities
-      supports: [from, to]
+      supports: [from]
     - source: schurer-1910
       locator: 'p. 60'
       url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
@@ -2468,6 +2494,12 @@
         on account of their factious quarrelling.
       supports: [status]
     - { source: livius-sidon }
+    - source: strabo
+      locator: '16.2.22'
+      quote: >-
+        Both however were formerly, and are at present, distinguished and
+        illustrious cities
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2478,18 +2510,29 @@
   names:
     - { text: Hierosolyma, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: royal seat
       from: 104 BCE
-      to: after 27 BCE
+      to: 5 CE
       note: >-
         From Aristobulus I, the first Hasmonean to put on the diadem (Josephus
         AJ 13.301); before him the high priests ruled from it as ethnarchs.
   labelSide: e
   sources:
     - { source: pleiades, locator: places/687928 }
+    - source: josephus-aj
+      locator: '18.29'
+      quote: >-
+        some of the Samaritans came privately into Jerusalem
+      supports: [to]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -2500,13 +2543,18 @@
   names:
     - { text: Petra, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
-    - { value: royal seat, from: before 133 BCE, to: after 27 BCE }
+    - { value: royal seat, from: before 133 BCE, to: after 14 CE }
   labelSide: s
   sources:
     - { source: pleiades, locator: places/697725 }
+    - source: strabo
+      locator: '16.4.21'
+      quote: >-
+        The capital of the Nabataeans is called Petra .
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -2517,11 +2565,16 @@
   names:
     - { text: Palmyra, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: e
   sources:
     - { source: pleiades, locator: places/668331 }
+    - source: pliny-nh
+      locator: '5.88'
+      quote: >-
+        Palmyra is a city famous for the beauty of its site
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2532,13 +2585,19 @@
   names:
     - { text: Samosata, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
-    - { value: royal seat, from: before 133 BCE, to: after 27 BCE }
+    - { value: royal seat, from: before 133 BCE, to: after 14 CE }
   labelSide: e
   sources:
     - { source: pleiades, locator: places/658587 }
+    - source: pliny-nh
+      locator: '5.85'
+      quote: >-
+        at a distance of forty miles from thence, is Samosata, the capital
+        of Commagene.
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -4888,11 +4947,16 @@
   names:
     - { text: Seleucia Pieria, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/658483 }
+    - source: pliny-nh
+      locator: '5.79'
+      quote: >-
+        On the promontory is Seleucia Pieria , a free city.
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -4903,11 +4967,16 @@
   names:
     - { text: Apamea, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/668335 }
+    - source: pliny-nh
+      locator: '5.81'
+      quote: >-
+        Coele Syria has the town of Apamea, divided by the river Marsyas
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -4918,16 +4987,29 @@
   names:
     - { text: Emesa, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: royal seat
       from: 69 BCE
       to: 31 BCE
       note: No king from Alexander's deposition to Iamblichus II's restoration in 20 (Dio 51.2.2, 54.9.2).
+    - value: royal seat
+      from: 20 BCE
+      to: after 14 CE
   labelSide: e
   sources:
     - { source: pleiades, locator: places/668261 }
+    - source: josephus-aj
+      locator: '18.135'
+      quote: >-
+        Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [status, to]
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Iamblichus, the son of Iamblichus, his ancestral dominion
+      supports: [status]
   confidence: certain
   review: needs-check
   note: >-
@@ -4941,11 +5023,34 @@
   names:
     - { text: Berytus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
+  status:
+    - value: colonia
+      from: 15 BCE
+      to: after 14 CE
+      note: Agrippa settled the veterans of two legions here (Strabo 16.2.19).
   labelSide: w
   sources:
     - { source: pleiades, locator: places/678060 }
+    - source: strabo
+      locator: '16.2.19'
+      quote: >-
+        but now the Romans have restored it, and two legions were stationed
+        there by Agrippa
+      supports: [status]
+    - source: pliny-nh
+      locator: '5.78'
+      quote: >-
+        the colony of Berytus, which bears the name of Felix Julia
+      supports: [status, to]
+    - source: schurer-1891
+      locator: 'p. 460'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Eusebius gives the year of Abraham 2001, or b.c. 15, as the date of
+        the founding of the colony of Berytus
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -4956,11 +5061,23 @@
   names:
     - { text: Ptolemais, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/678010 }
+    - source: josephus-aj
+      locator: '17.287'
+      quote: >-
+        He also gave order that all that were sent out for this expedition,
+        should make haste to Ptolemais.
+      supports: [to]
+    - source: pliny-nh
+      locator: '5.75'
+      quote: >-
+        Close to this river is Ptolemais, formerly called Ace, a colony of
+        Claudius Caesar
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -4971,12 +5088,12 @@
   names:
     - { text: Ascalon, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: civitas libera
       from: 104 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         Free from 104/103, the first year of its era (Schürer: "in the year 104
         B.C. to attain to independence"; Gitler and Master: year 55 is 50/49);
@@ -5009,7 +5126,7 @@
       url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
       quote: >-
         made use of even in the times of the Roman Empire
-      supports: [to, status]
+      supports: [status]
     - source: schurer-1910
       locator: 'p. 60'
       url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
@@ -5025,6 +5142,11 @@
         during the first century BCE are presented. … so far only four issues
         of year 55 (50/49 BCE)
       supports: [status]
+    - source: pliny-nh
+      locator: '5.68'
+      quote: >-
+        Ascalon , a free town
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -5035,7 +5157,7 @@
   names:
     - { text: Gaza, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
@@ -5058,7 +5180,7 @@
       quote: >-
         In the year 30 B.C. Gaza … came under the authority of Herod the Great
         … After his death it was again added to the province of Syria
-      supports: [to]
+      supports: []
     - source: josephus-aj
       locator: '13.364'
       quote: >-
@@ -5080,6 +5202,17 @@
         When Pompey conquered Syria, Gaza also — so far as its existence can be
         then spoken of — obtained its freedom
       supports: []
+    - source: josephus-bj
+      locator: '2.97'
+      quote: >-
+        but as to the Grecian cities, Gaza , and Gadara , and Hippos , he
+        cut them off from the kingdom
+      supports: [to]
+    - source: pliny-nh
+      locator: '5.68'
+      quote: >-
+        in the interior, Rhaphea , Gaza
+      supports: [to]
   confidence: certain
   review: needs-check
   note: >-
@@ -5098,11 +5231,17 @@
   names:
     - { text: Zeugma, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/658636 }
+    - source: pliny-nh
+      locator: '5.86'
+      quote: >-
+        also Zeugma, seventy-two miles distant from Samosata, famous for the
+        passage there across the Euphrates.
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -8491,7 +8630,7 @@
   names:
     - { text: Hierapolis-Castabala, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pleiades
       locator: places/658481
@@ -8508,8 +8647,13 @@
       quote: >-
         Not far from this city are Castabala and Cybistra, towns still nearer
         to the mountain. At Castabala is the sanctuary of the Perasian Artemis
-      supports: [to]
+      supports: []
     - { source: sullivan-1990 }
+    - source: pliny-nh
+      locator: '5.93'
+      quote: >-
+        Augusta, Castabala, Epiphania
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -8524,7 +8668,7 @@
   names:
     - { text: Chalcis sub Libano, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pleiades
       locator: places/678086
@@ -8551,8 +8695,14 @@
     - source: josephus-aj
       locator: '19.338'
       quote: Herod his brother, who was king of Chalcis
-      supports: [to]
+      supports: []
     - { source: sullivan-1990 }
+    - source: strabo
+      locator: '16.2.10'
+      quote: >-
+        At no great distance were Heliopolis and Chalcis, which were subject
+        to Ptolemy, son of Mennaeus
+      supports: []
   confidence: uncertain
   review: needs-check
   note: >-
@@ -8561,6 +8711,573 @@
     southern Beqaa is also proposed. The weakest position in the dataset. No
     ancient text read names the town before 49 (Josephus): the open start
     rests on Pleiades' dating (330 BC – AD 300).
+
+- id: caesarea-maritima
+  pleiades: '678401'
+  kind: settlement
+  location: [34.8924, 32.5018]
+  names:
+    - { text: Caesarea, preferred: true }
+  from: 10 BCE
+  to: after 14 CE
+  prominence: 2
+  status:
+    - value: provincial seat
+      from: 6 CE
+      to: after 14 CE
+      note: The governors of Judaea had their army here (Josephus AJ 18.55).
+  labelSide: w
+  sources:
+    - source: pleiades
+      locator: 'places/678401'
+      url: https://pleiades.stoa.org/places/678401/json
+      quote: >-
+        "reprPoint": [ 34.8924472, 32.5018388 ]
+      supports: [location]
+    - source: josephus-aj
+      locator: '16.136'
+      quote: >-
+        Caesarea Sebaste , which he had built, was finished.
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.55'
+      quote: >-
+        Pilate, the procurator of Judea, removed the army from Caesarea to
+        Jerusalem
+      supports: [status, to]
+  confidence: certain
+  review: draft
+  note: >-
+    Herod's harbour city on the site of Strato's Tower, dedicated in his
+    twenty-eighth year.
+
+- id: sebaste
+  pleiades: '678370'
+  kind: settlement
+  location: [35.1901, 32.2764]
+  names:
+    - { text: Sebaste, preferred: true }
+  from: { earliest: 27 BCE, latest: 25 BCE }
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/678370'
+      url: https://pleiades.stoa.org/places/678370/json
+      quote: >-
+        "reprPoint": [ 35.19008143859431, 32.27644536250876 ]
+      supports: [location]
+    - source: josephus-aj
+      locator: '15.292'
+      quote: >-
+        he contrived to make Samaria a fortress for himself also against all
+        the people, and called it Sebaste
+      supports: [from]
+    - source: pliny-nh
+      locator: '5.69'
+      quote: >-
+        Sebaste, situate on a mountain
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Samaria, refounded by Herod with a veteran settlement and named for
+    Augustus.
+
+- id: caesarea-paneas
+  pleiades: '678324'
+  kind: settlement
+  location: [35.6935, 33.2475]
+  names:
+    - { text: Caesarea, preferred: true }
+    - { text: Paneas, preferred: false }
+  from: before 20 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/678324'
+      url: https://pleiades.stoa.org/places/678324/json
+      quote: >-
+        "reprPoint": [ 35.6934605, 33.247525499999995 ]
+      supports: [location]
+    - source: josephus-aj
+      locator: '15.360'
+      quote: >-
+        contained Ulatha, and Paneas , and the country round about.
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.28'
+      quote: >-
+        When Philip also had built Paneas, a city at the fountains of
+        Jordan, he named it Caesarea.
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Paneas, at the source of the Jordan, which Philip built up as Caesarea
+    in the first years of his tetrarchy.
+
+- id: sepphoris
+  pleiades: '678387'
+  kind: settlement
+  location: [35.2789, 32.7532]
+  names:
+    - { text: Sepphoris, preferred: true }
+  from: before 57 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/678387'
+      url: https://pleiades.stoa.org/places/678387/json
+      quote: >-
+        "reprPoint": [ 35.278874563732046, 32.75315485604963 ]
+      supports: [location]
+    - source: josephus-aj
+      locator: '14.91'
+      quote: >-
+        the second at Gadara, the third at Amathus, the fourth at Jericho,
+        and the fifth at Sepphoris in Galilee.
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.27'
+      quote: >-
+        Herod also built a wall about Sepphoris, (which is the security of
+        all Galilee,) and made it the metropolis of the country.
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Burnt in the rising of 4 BCE (AJ 17.289), then rebuilt by Antipas as the
+    chief city of Galilee.
+
+- id: jericho
+  pleiades: '687917'
+  kind: settlement
+  location: [35.4441, 31.871]
+  names:
+    - { text: Hiericho, preferred: true }
+  from: before 57 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/687917'
+      url: https://pleiades.stoa.org/places/687917/json
+      quote: >-
+        "reprPoint": [ 35.44414173292347, 31.871016814381463 ]
+      supports: [location]
+    - source: josephus-aj
+      locator: '14.91'
+      quote: >-
+        the second at Gadara, the third at Amathus, the fourth at Jericho,
+        and the fifth at Sepphoris in Galilee.
+      supports: [from]
+    - source: pliny-nh
+      locator: '5.70'
+      quote: >-
+        That of Hiericus, covered with groves of palm-trees
+      supports: [to]
+    - source: josephus-aj
+      locator: '17.340'
+      quote: >-
+        He also magnificently rebuilt the royal palace that had been at
+        Jericho
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: ioppe
+  pleiades: '687931'
+  kind: settlement
+  location: [34.7499, 32.0531]
+  names:
+    - { text: Ioppe, preferred: true }
+  from: before 63 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/687931'
+      url: https://pleiades.stoa.org/places/687931/json
+      quote: >-
+        "reprPoint": [ 34.7499295, 32.053079 ]
+      supports: [location]
+    - source: josephus-bj
+      locator: '2.97'
+      quote: >-
+        the following cities, viz. Strato's Tower , and Sebaste , and Joppa
+        , and Jerusalem
+      supports: [to]
+    - source: pliny-nh
+      locator: '5.69'
+      quote: >-
+        and Joppe, a city of the Phoenicians
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: iamnia
+  pleiades: '687925'
+  kind: settlement
+  location: [34.7384, 31.8765]
+  names:
+    - { text: Iamnia, preferred: true }
+  from: before 4 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/687925'
+      url: https://pleiades.stoa.org/places/687925/json
+      quote: >-
+        "reprPoint": [ 34.738424499999994, 31.876461499999998 ]
+      supports: [location]
+    - source: josephus-bj
+      locator: '2.98'
+      quote: >-
+        was now made mistress of Jamnia , and Ashdod , and Phasaelis
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.167'
+      quote: >-
+        she bequeathed to Julia , the wife of Augustus , both her toparchy,
+        and Iamneia
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: heliopolis
+  pleiades: '678179'
+  kind: settlement
+  location: [36.2039, 34.0064]
+  names:
+    - { text: Heliopolis, preferred: true }
+  from: before 15 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/678179'
+      url: https://pleiades.stoa.org/places/678179/json
+      quote: >-
+        "reprPoint": [ 36.2038547330563, 34.0063794317348 ]
+      supports: [location]
+    - source: strabo
+      locator: '16.2.10'
+      quote: >-
+        At no great distance were Heliopolis and Chalcis, which were subject
+        to Ptolemy, son of Mennaeus
+      supports: [from]
+    - source: schurer-1890
+      locator: 'App. I, p. 340'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        The city of Heliopolis cannot have belonged to this kingdom of
+        Soemus, since it was from the time of Augustus a Roman colony
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    In the territory of the colony of Berytus from about 15 BCE.
+
+- id: gerasa
+  pleiades: '678158'
+  kind: settlement
+  location: [35.8911, 32.2801]
+  names:
+    - { text: Gerasa, preferred: true }
+  from: before 63 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/678158'
+      url: https://pleiades.stoa.org/places/678158/json
+      quote: >-
+        "reprPoint": [ 35.89109060524448, 32.28008716697475 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.74'
+      quote: >-
+        Dion, Pella, rich with its waters; Garasa, and Canatha.
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: philadelphia-arabiae
+  pleiades: '697728'
+  kind: settlement
+  location: [35.9346, 31.955]
+  names:
+    - { text: Philadelphia, preferred: true }
+  from: before 31 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/697728'
+      url: https://pleiades.stoa.org/places/697728/json
+      quote: >-
+        "reprPoint": [ 35.93462393874847, 31.95495106390856 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.74'
+      quote: >-
+        Philadelphia, and Rhaphana, all which cities fall back towards
+        Arabia
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: scythopolis
+  pleiades: '678378'
+  kind: settlement
+  location: [35.5031, 32.5037]
+  names:
+    - { text: Scythopolis, preferred: true }
+  from: before 63 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/678378'
+      url: https://pleiades.stoa.org/places/678378/json
+      quote: >-
+        "reprPoint": [ 35.503091633333334, 32.5036976 ]
+      supports: [location]
+    - source: josephus-aj
+      locator: '14.75'
+      quote: >-
+        Moreover, he rebuilt Gadara, which had been demolished a little
+        before, to gratify Demetrius of Gadara, who was his freedman, and
+        restored the rest of the cities, Hippos, and Scythopolis, and Pella
+      supports: [from]
+    - source: pliny-nh
+      locator: '5.74'
+      quote: >-
+        Scythopolis (formerly called Nysa
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: gadara
+  pleiades: '678142'
+  kind: settlement
+  location: [35.6773, 32.6561]
+  names:
+    - { text: Gadara, preferred: true }
+  from: before 63 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/678142'
+      url: https://pleiades.stoa.org/places/678142/json
+      quote: >-
+        "reprPoint": [ 35.67726253763694, 32.6560803258831 ]
+      supports: [location]
+    - source: josephus-aj
+      locator: '14.75'
+      quote: >-
+        Moreover, he rebuilt Gadara, which had been demolished a little
+        before, to gratify Demetrius of Gadara, who was his freedman, and
+        restored the rest of the cities, Hippos, and Scythopolis, and Pella
+      supports: [from]
+    - source: pliny-nh
+      locator: '5.74'
+      quote: >-
+        Gadara, before which the river Hieromix flows
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: hippos
+  pleiades: '678185'
+  kind: settlement
+  location: [35.6598, 32.7786]
+  names:
+    - { text: Hippos, preferred: true }
+  from: before 63 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/678185'
+      url: https://pleiades.stoa.org/places/678185/json
+      quote: >-
+        "reprPoint": [ 35.65981717403465, 32.77855807105689 ]
+      supports: [location]
+    - source: josephus-aj
+      locator: '14.75'
+      quote: >-
+        Moreover, he rebuilt Gadara, which had been demolished a little
+        before, to gratify Demetrius of Gadara, who was his freedman, and
+        restored the rest of the cities, Hippos, and Scythopolis, and Pella
+      supports: [from]
+    - source: pliny-nh
+      locator: '5.74'
+      quote: >-
+        Hippo, which has been previously mentioned
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: aila
+  pleiades: '746700'
+  kind: settlement
+  location: [35.0, 29.5306]
+  names:
+    - { text: Aila, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/746700'
+      url: https://pleiades.stoa.org/places/746700/json
+      quote: >-
+        "reprPoint": [ 34.999966316991475, 29.530634564186784 ]
+      supports: [location]
+    - source: strabo
+      locator: '16.2.30'
+      quote: >-
+        to the city Aila ( Aelana ), situated on the innermost recess of the
+        Arabian Gulf
+      supports: [from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The port on the gulf in Nabataean country, known from Strabo, who wrote
+    under Augustus and Tiberius.
+
+- id: machaerus
+  pleiades: '697700'
+  kind: fort
+  location: [35.6241, 31.5674]
+  names:
+    - { text: Machaerus, preferred: true }
+  from: before 76 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/697700'
+      url: https://pleiades.stoa.org/places/697700/json
+      quote: >-
+        "reprPoint": [ 35.62410889660019, 31.56736512973356 ]
+      supports: [location]
+    - source: josephus-bj
+      locator: '7.171'
+      quote: >-
+        Alexander [Janneus], the king of the Jews, observed the nature of
+        this place, he was the first who built a citadel here
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.119'
+      quote: >-
+        he was sent a prisoner, out of Herod's suspicious temper, to
+        Macherus, the castle I before mentioned
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: cyrrhus
+  pleiades: '658446'
+  kind: settlement
+  location: [36.9597, 36.7451]
+  names:
+    - { text: Cyrrhus, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/658446'
+      url: https://pleiades.stoa.org/places/658446/json
+      quote: >-
+        "reprPoint": [ 36.959713206543235, 36.74506858426986 ]
+      supports: [location]
+    - source: pliny-nh
+      locator: '5.81'
+      quote: >-
+        We here find also Cyrrhestice, with Cyrrhum
+      supports: [from, to]
+    - source: tacitus-ann
+      locator: '2.57'
+      quote: >-
+        He and Germanicus finally met at Cyrrhus , the winter-quarters of
+        the Tenth legion
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Winter quarters of the Tenth legion in 18; when it came there is not
+    recorded.
+
+- id: laodicea-ad-mare
+  pleiades: '668290'
+  kind: settlement
+  location: [35.7766, 35.5189]
+  names:
+    - { text: Laodicea, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 3
+  labelSide: w
+  sources:
+    - source: pleiades
+      locator: 'places/668290'
+      url: https://pleiades.stoa.org/places/668290/json
+      quote: >-
+        "reprPoint": [ 35.7766297, 35.51892275 ]
+      supports: [location]
+    - source: strabo
+      locator: '16.2.9'
+      quote: >-
+        Then follows Laodiceia, situated on the sea; it is a very well-built
+        city, with a good harbour
+      supports: [from]
+    - source: pliny-nh
+      locator: '5.79'
+      quote: >-
+        upon which is situate the free town of Laodicea
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: anazarbus
+  pleiades: '658378'
+  kind: settlement
+  location: [35.8984, 37.256]
+  names:
+    - { text: Caesarea, preferred: true }
+    - { text: Anazarbus, preferred: false }
+  from: before 19 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/658378'
+      url: https://pleiades.stoa.org/places/658378/json
+      quote: >-
+        "reprPoint": [ 35.898447000000004, 37.256021000000004 ]
+      supports: [location]
+    - source: magie-1950
+      locator: 'vol. I, p. 473'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        stay in Cilicia while on his way to Syria in 19 b.c., when Anazarbus
+        assumed the name of Caesareia
+      supports: [from]
+    - source: pliny-nh
+      locator: '5.93'
+      quote: >-
+        Anazarbus, now called Caesarea
+      supports: [to]
+  confidence: probable
+  review: draft
 
 # --- Italy and the islands, 133–68 ---------------------------------------------
 # Places the years 133–68 need: colonies founded and a city destroyed, the

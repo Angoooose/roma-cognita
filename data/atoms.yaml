@@ -1399,6 +1399,31 @@
     River and Joppa. Takes its
     inland edge from samaria.
 
+- id: palaestina-jamnia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [34.6, 31.93]
+        - at: [34.84, 31.93]
+          note: the southern edge of the territory of Joppa
+        - [34.92, 31.85]
+        - [34.85, 31.72]
+        - at: [34.55, 31.72]
+          note: north of Ascalon
+        - [34.3, 31.75]
+  sources:
+    - source: josephus-bj
+      locator: '2.98'
+      quote: >-
+        Salome also, besides what the king had left her in his testaments, was now made mistress of Jamnia , and Ashdod , and Phasaelis
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Jamnia and Azotus, which Herod left to his sister Salome: the two towns with the coast between Joppa and Ascalon. Their territories have no recorded bounds.
+
 - id: palaestina-coast
   evidence: schematic
   construction:
@@ -1550,6 +1575,65 @@
     round the whole of Pompey's district, from Raphia to Carmel; those atoms
     come before it in this file and are cut out of it. Takes
     Judaea's edges from judaea.
+
+- id: paneas
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [35.55, 33.3]
+        - at: [35.69, 33.3]
+          note: Paneas, under Hermon
+        - [35.9, 33.25]
+        - [36.0, 33.05]
+        - [36.0, 32.75]
+        - [35.85, 32.7]
+        - at: [35.62, 32.85]
+          note: the east shore of the Sea of Galilee
+        - at: [35.55, 33.0]
+          note: Ulatha, the Huleh valley
+  sources:
+    - source: josephus-aj
+      locator: '15.360'
+      quote: >-
+        so Caesar bestowed his country, which was no small one, upon Herod ; it lay between Trachon and Galilee , and contained Ulatha, and Paneas , and the country round about.
+      supports: [construction]
+    - source: josephus-aj
+      locator: '17.189'
+      quote: >-
+        He also gave Gaulonitis, and Trachonitis, and Paneas to Philip
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Zenodorus' country between Trachonitis and Galilee, with Ulatha and Paneas, and Gaulanitis, which went with it to Philip. Schematic: no line of it is described.
+
+- id: massyas
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [35.75, 33.75]
+          note: the southern limit, by convention
+        - [35.82, 34.0]
+        - [36.0, 34.35]
+        - at: [36.4, 34.4]
+          note: the sources of the Orontes
+        - [36.5, 34.15]
+        - [36.25, 33.85]
+        - [36.0, 33.75]
+  sources:
+    - source: strabo
+      locator: '16.2.19'
+      quote: >-
+        two legions were stationed there by Agrippa , who also added to it a large portion of the territory of Massyas , as far as the sources of the Orontes .
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The part of the Massyas (the Beqaa) given to the colony of Berytus, with Heliopolis. Strabo gives its northern end; the southern line is a convention.
 
 - id: ituraea
   evidence: schematic
@@ -1878,6 +1962,37 @@
     of Tyre and Carmel in the south. Cleopatra's from Antony's grant (AJ
     15.95; Plut. Antony 36.2). Two pieces, one atom. Takes its inland edges from ituraea and judaea.
 
+- id: batanaea
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [36.0, 33.05]
+        - [36.2, 33.25]
+        - [36.5, 33.35]
+        - [36.62, 33.35]
+        - [36.45, 33.1]
+        - [36.25, 32.75]
+        - [36.2, 32.6]
+        - at: [36.0, 32.6]
+          note: the Yarmuk headwaters
+  sources:
+    - source: josephus-aj
+      locator: '15.343'
+      quote: >-
+        he bestowed on him Trachon , and Batanea , and Auranitis
+      supports: [construction]
+    - source: josephus-bj
+      locator: '2.95'
+      quote: >-
+        but Batanea , and Trachonitis , and Auranitis , and certain parts of Zeno 's house about Jamnia , with a revenue of a hundred talents, were made subject to Philip
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Trachonitis, Batanaea and the western Auranitis, as far as the province's desert edge (the syria atom's). The bounds are schematic.
+
 - id: syria
   evidence: schematic
   construction:
@@ -1961,6 +2076,30 @@
     bank, the Phoenician coast, the Damascene and the Greek cities east of the
     Jordan. Commagene, the Amanus, Emesa, Ituraea, Judaea and Nabataea, drawn
     above, are cut out of it. The desert edge is a convention.
+
+- id: auranitis
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [36.0, 33.3]
+        - [36.65, 33.35]
+        - [36.85, 33.0]
+        - [36.85, 32.6]
+        - at: [36.5, 32.58]
+          note: north of Bostra, which stayed Nabataean
+        - [36.0, 32.6]
+  sources:
+    - source: josephus-aj
+      locator: '15.343'
+      quote: >-
+        he bestowed on him Trachon , and Batanea , and Auranitis
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Hauran beyond the desert edge of the syria atom, with Canatha: ground no earlier record claims. The bounds are schematic.
 
 - id: cyprus
   evidence: surveyed
