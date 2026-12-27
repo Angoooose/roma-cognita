@@ -1641,7 +1641,7 @@
   prominence: 3
   status:
     - value: colonia
-      from: { earliest: 58 BCE, latest: 52 BCE }
+      from: before 51 BCE
       to: after 14 CE
       note: >-
         Pleiades has it a colony under Caesar, before 52 BCE; Pliny lists the colony (3.127) without a year.
