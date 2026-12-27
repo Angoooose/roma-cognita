@@ -1693,7 +1693,7 @@
       quote: >-
         from Egypt ’s north-eastern boundary to the Euphrates , four legions
         covered the immense extent of those lands
-      supports: [kind, to]
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -4047,6 +4047,14 @@
         deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
       supports: [kind, to]
     - source: schurer-1890
+      locator: 'App. I, p. 338'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        The evangelist Luke is thoroughly correct when he assumes (Luke
+        iii. 1) that in the fifteenth year of Tiberius there was a
+        Lysanias tetrarch of Abilene.
+      supports: [ruler, to]
+    - source: schurer-1890
       locator: 'App. I, p. 339'
       url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
       quote: >-
@@ -4136,6 +4144,11 @@
       locator: '18.135'
       quote: >-
         Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [kind, to]
+    - source: josephus-aj
+      locator: '19.338'
+      quote: >-
+        Sampsigeratnus, king of Emesa
       supports: [kind, to]
   confidence: probable
   review: needs-check

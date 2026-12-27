@@ -19794,6 +19794,14 @@
         Judaea , and Ituraea were attached to the province of Syria , on the
         deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
       supports: [polity, relation, to]
+    - source: schurer-1890
+      locator: 'App. I, p. 338'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        The evangelist Luke is thoroughly correct when he assumes (Luke
+        iii. 1) that in the fifteenth year of Tiberius there was a
+        Lysanias tetrarch of Abilene.
+      supports: [to]
   startedBy: [death-of-cleopatra]
   confidence: uncertain
   review: needs-check
@@ -24568,6 +24576,11 @@
       locator: '18.135'
       quote: >-
         Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [polity, to]
+    - source: josephus-aj
+      locator: '19.338'
+      quote: >-
+        Sampsigeratnus, king of Emesa
       supports: [polity, to]
   startedBy: [augustus-settles-the-east]
   confidence: probable
