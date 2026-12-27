@@ -197,9 +197,14 @@
         It seems that the Cantabri who had been captured alive in the war and
         sold, had killed their masters
       supports: [parties]
+    - source: cassius-dio
+      locator: '54.10.1'
+      quote: >-
+        The consul that year was Gaius Sentius
+      supports: [from]
   confidence: certain
   review: draft
-  note: Dio tells it under 19.
+  note: Dio tells it under the consulship of Sentius, 19 BCE.
 
 - id: further-spain-divided
   kind: decree

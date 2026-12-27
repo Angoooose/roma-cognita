@@ -264,12 +264,53 @@
   names:
     - { text: Ilerda, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   sources:
     - { source: pleiades, locator: places/246431 }
+    - source: strabo
+      locator: '3.4.10'
+      quote: >-
+        reaches to the districts around Ilerda and Osca
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: caesaraugusta
+  pleiades: '246344'
+  kind: settlement
+  location: [-0.8773, 41.6542]
+  names:
+    - { text: Caesaraugusta, preferred: true }
+  from: { earliest: 27 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 2
+  status:
+    - value: colonia
+      from: { earliest: 27 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/246344
+      url: https://pleiades.stoa.org/places/246344/json
+      quote: >-
+        reprPoint: [-0.8772685, 41.6541855]
+      supports: [location]
+    - source: strabo
+      locator: '3.4.10'
+      quote: >-
+        Situated on the Ebro is the city of Caesar Augusta
+      supports: [from, to]
+    - source: pliny-nh
+      locator: '3.24'
+      quote: >-
+        Caesar Augusta, a free colony
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    Named for Augustus, so founded from 27; Strabo knows it (3.4.10). No
+    text read gives the year.
 
 - id: zela
   pleiades: '857382'
@@ -332,12 +373,17 @@
   names:
     - { text: Massilia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status: civitas foederata
   labelSide: n
   sources:
     - { source: pleiades, locator: places/148127 }
+    - source: pliny-nh
+      locator: '3.34'
+      quote: >-
+        Massilia, a colony of Phocaean Greeks, and a federate city
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -364,12 +410,17 @@
   names:
     - { text: Gades, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status: civitas foederata
   labelSide: s
   sources:
     - { source: pleiades, locator: places/256177 }
+    - source: strabo
+      locator: '3.1.5'
+      quote: >-
+        having himself passed thirty days at Gades
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -508,9 +559,18 @@
   names:
     - { text: Lugdunum, preferred: true }
   from: { earliest: 44 BCE, latest: 43 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
-  status: colonia
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 43 BCE }
+      to: { earliest: 17 BCE, latest: 14 BCE }
+    - value: provincial seat
+      from: { earliest: 16 BCE, latest: 13 BCE }
+      to: after 14 CE
+      note: >-
+        Capital of Lugdunensis, and still a colony: the altar of the
+        Three Gauls stood by it (Strabo 4.3.2).
   sources:
     - source: broughton-mrr
       locator: 'vol. II, 43 B.C., p. 348'
@@ -542,6 +602,17 @@
       quote: >-
         reprPoint: [4.8194815, 45.758866]
       supports: [location]
+    - source: strabo
+      locator: '4.3.2'
+      quote: >-
+        It is the most populous city after Narbonne.
+      supports: [to]
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the one extending to the upper districts of the Rhine he made
+        dependent upon Lugdunum
+      supports: [status]
   confidence: probable
   review: draft
   note: >-
@@ -572,13 +643,50 @@
   names:
     - { text: Corduba, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: provincial seat
   sources:
     - { source: pleiades, locator: places/256128 }
+    - source: strabo
+      locator: '3.2.1'
+      quote: >-
+        Corduba, founded by Marcellus, and the city of the Gaditanians
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: astigi
+  pleiades: '255996'
+  kind: settlement
+  location: [-5.0799, 37.5409]
+  names:
+    - { text: Astigi, preferred: true }
+    - { text: Augusta Firma }
+  from: { earliest: 44 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/255996
+      url: https://pleiades.stoa.org/places/255996/json
+      quote: >-
+        reprPoint: [-5.079949, 37.540932]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.12'
+      quote: >-
+        the colony of Astigi, surnamed Augusta Firma
+      supports: [from, status, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A colony and the seat of an assize district (Pliny 3.7, 3.12); the
+    year of founding is not given.
 
 - id: tarraco
   pleiades: '246349'
@@ -587,11 +695,16 @@
   names:
     - { text: Tarraco, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: provincial seat
   sources:
     - { source: pleiades, locator: places/246349 }
+    - source: strabo
+      locator: '3.4.7'
+      quote: >-
+        near to where the Trophies of Pompey are erected, is Tarraco
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -604,7 +717,7 @@
     - { text: Narbo Martius }
     - { text: Col. Narbo Martius }
   from: 118 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: colonia
   labelSide: s
@@ -640,6 +753,12 @@
         emporium of all Gaul, as it far surpasses every other in the multitude
         of those who resort to it
       supports: [to]
+    - source: strabo
+      locator: '4.1.12'
+      quote: >-
+        Their naval station is Narbonne, which may justly be called
+        the emporium of all Gaul
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -649,6 +768,33 @@
     a few kilometres north, and is not drawn. It is not marked a provincial
     seat: no open text makes it the governor's seat, so its status is the
     colony the texts name.
+
+- id: nemausus
+  pleiades: '148142'
+  kind: settlement
+  location: [4.3542, 43.8431]
+  names:
+    - { text: Nemausus, preferred: true }
+  from: before 27 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/148142
+      url: https://pleiades.stoa.org/places/148142/json
+      quote: >-
+        reprPoint: [4.354169410377151, 43.84311581199949]
+      supports: [location]
+    - source: strabo
+      locator: '4.1.12'
+      quote: >-
+        Nemausus is the metropolis of the Arecomisci
+      supports: [from, to]
+  confidence: certain
+  review: draft
+  note: >-
+    Metropolis of the Volcae Arecomici, with Latin rights and twenty-four
+    dependent villages (Strabo 4.1.12).
 
 - id: thessalonica
   pleiades: '491741'
@@ -1409,14 +1555,50 @@
   names:
     - { text: Carthago Nova, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: conventus
   labelSide: s
   sources:
     - { source: pleiades, locator: places/265849 }
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        in [the city of] Carthage, or Tarraco
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: acci
+  pleiades: '265765'
+  kind: settlement
+  location: [-3.1346, 37.3003]
+  names:
+    - { text: Acci, preferred: true }
+    - { text: Iulia Gemella }
+  from: { earliest: 44 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/265765
+      url: https://pleiades.stoa.org/places/265765/json
+      quote: >-
+        reprPoint: [-3.134636, 37.300309]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.25'
+      quote: >-
+        Of the Accitana colony
+      supports: [from, status, to]
+  confidence: probable
+  review: draft
+  note: >-
+    Pliny's "Accitana colony"; the year is not given.
 
 - id: hispalis
   pleiades: '256210'
@@ -1425,14 +1607,87 @@
   names:
     - { text: Hispalis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: conventus
   labelSide: n
   sources:
     - { source: pleiades, locator: places/256210 }
+    - source: strabo
+      locator: '3.2.1'
+      quote: >-
+        Hispalis is the most noted
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: italica
+  pleiades: '256231'
+  kind: settlement
+  location: [-6.0439, 37.4419]
+  names:
+    - { text: Italica, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/256231
+      url: https://pleiades.stoa.org/places/256231/json
+      quote: >-
+        reprPoint: [-6.043911570235585, 37.44186015310173]
+      supports: [location]
+    - source: appian
+      locator: 'Hisp. 38'
+      quote: >-
+        in a town which he named Italica after Italy
+      supports: [from]
+    - source: strabo
+      locator: '3.2.2'
+      quote: >-
+        After these are Italica, and Ilipa, situated on the Baetis
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Scipio's settlement of wounded soldiers, on the Baetis.
+
+- id: urso
+  pleiades: '256503'
+  kind: settlement
+  location: [-5.0993, 37.2466]
+  names:
+    - { text: Urso, preferred: true }
+    - { text: Genetiva Urbanorum }
+  from: before 45 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/256503
+      url: https://pleiades.stoa.org/places/256503/json
+      quote: >-
+        reprPoint: [-5.099275, 37.246621]
+      supports: [location]
+    - source: strabo
+      locator: '3.2.2'
+      quote: >-
+        Munda, Ategua, Urso, Tukkis, Julia, and Aegua
+      supports: [from, to]
+    - source: pliny-nh
+      locator: '3.12'
+      quote: >-
+        Urso or Genetiva Urbanorum
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    Where the sons of Pompey were fought (Strabo 3.2.2); later a colony
+    (Pliny 3.12).
 
 - id: emporiae
   pleiades: '246382'
@@ -1441,13 +1696,50 @@
   names:
     - { text: Emporiae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: e
   sources:
     - { source: pleiades, locator: places/246382 }
+    - source: strabo
+      locator: '3.4.8'
+      quote: >-
+        Emporium was founded by the people of Marseilles
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: barcino
+  pleiades: '246343'
+  kind: settlement
+  location: [2.1699, 41.3879]
+  names:
+    - { text: Barcino, preferred: true }
+    - { text: Faventia }
+  from: { earliest: 44 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/246343
+      url: https://pleiades.stoa.org/places/246343/json
+      quote: >-
+        reprPoint: [2.169911, 41.387911]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.22'
+      quote: >-
+        the colony of Barcino, surnamed Faventia
+      supports: [from, status, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A colony in Pliny's list, of Caesar's or Augustus' founding; no text
+    read gives the year.
 
 - id: olisipo
   pleiades: '256338'
@@ -1456,13 +1748,59 @@
   names:
     - { text: Olisipo, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: s
   sources:
     - { source: pleiades, locator: places/256338 }
+    - source: pliny-nh
+      locator: '4.113'
+      quote: >-
+        the Promontory of Olisipo, from the city near it
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: emerita-augusta
+  pleiades: '256155'
+  kind: settlement
+  location: [-6.341, 38.9177]
+  names:
+    - { text: Augusta Emerita, preferred: true }
+    - { text: Emerita }
+  from: 25 BCE
+  to: after 14 CE
+  prominence: 2
+  status:
+    - value: colonia
+      from: 25 BCE
+      to: { earliest: 17 BCE, latest: 14 BCE }
+    - value: provincial seat
+      from: { earliest: 16 BCE, latest: 13 BCE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/256155
+      url: https://pleiades.stoa.org/places/256155/json
+      quote: >-
+        reprPoint: [-6.341032686481391, 38.917656206964345]
+      supports: [location]
+    - source: cassius-dio
+      locator: '53.26.1'
+      quote: >-
+        allowed them to found a city in Lusitania, called Augusta
+        Emerita
+      supports: [from, status]
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        Here is [the city of] Augusta Emerita
+      supports: [status, to]
+  confidence: certain
+  review: draft
+  note: >-
+    Founded in 25 for veterans of the Cantabrian war (Dio 53.26.1), and
+    Lusitania's capital (Strabo 3.4.20).
 
 - id: tolosa
   pleiades: '246694'
@@ -1471,11 +1809,16 @@
   names:
     - { text: Tolosa, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: s
   sources:
     - { source: pleiades, locator: places/246694 }
+    - source: strabo
+      locator: '4.1.14'
+      quote: >-
+        Tolosa is situated upon the narrowest part of the isthmus
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -1486,7 +1829,7 @@
   names:
     - { text: Bibracte, preferred: true }
   from: before 100 BCE
-  to: after 27 BCE
+  to: { earliest: 16 BCE, latest: 14 CE }
   prominence: 2
   labelSide: n
   sources:
@@ -1532,6 +1875,38 @@
     not a royal seat: the Aedui were governed by an annual vergobret, not a king
     (BG 1.16).
 
+- id: augustodunum
+  pleiades: '177460'
+  kind: settlement
+  location: [4.2992, 46.9472]
+  names:
+    - { text: Augustodunum, preferred: true }
+  from: { earliest: 27 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/177460
+      url: https://pleiades.stoa.org/places/177460/json
+      quote: >-
+        reprPoint: [4.2991775, 46.947239999999994]
+      supports: [location]
+    - source: bibracte-site
+      locator: 'Bibracte'
+      quote: >-
+        abandon au profit d’ Augustodunum (Autun).
+      supports: [from]
+    - source: tacitus-ann
+      locator: '3.43'
+      quote: >-
+        Augustodunum
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The Aedui's new town, which took Bibracte's people round the turn of
+    the era.
+
 - id: alesia
   pleiades: '177434'
   kind: settlement
@@ -1539,11 +1914,16 @@
   names:
     - { text: Alesia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: n
   sources:
     - { source: pleiades, locator: places/177434 }
+    - source: strabo
+      locator: '4.2.3'
+      quote: >-
+        near to Alesia, a city of the Mandubii
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -1554,7 +1934,7 @@
   names:
     - { text: Uxellodunum, preferred: true }
   from: 51 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   sources:
     - { source: pleiades, locator: places/562348631 }
@@ -1576,7 +1956,7 @@
   names:
     - { text: Gergovia, preferred: true }
   from: { earliest: 69 BCE, latest: 60 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: w
   sources:
@@ -2677,13 +3057,48 @@
   names:
     - { text: Saguntum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/266021 }
+    - source: pliny-nh
+      locator: '3.20'
+      quote: >-
+        Saguntum at the same distance, a town of Roman citizens
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: ilici
+  pleiades: '265922'
+  kind: settlement
+  location: [-0.6953, 38.2396]
+  names:
+    - { text: Ilici, preferred: true }
+  from: { earliest: 44 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/265922
+      url: https://pleiades.stoa.org/places/265922/json
+      quote: >-
+        reprPoint: [-0.6953, 38.2396]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.19'
+      quote: >-
+        the free colony of Ilici
+      supports: [from, status, to]
+  confidence: probable
+  review: draft
+  note: >-
+    Pliny's colony on the Tader coast; the year is not given.
 
 # The foundations of 123–75 in Spain and Gaul.
 
@@ -2694,7 +3109,7 @@
   names:
     - { text: Palma, preferred: true }
   from: { earliest: 123 BCE, latest: 121 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   sources:
     - source: pleiades
@@ -2739,6 +3154,11 @@
         It has the following towns; Palma and Pollentia , enjoying the rights
         of Roman citizens
       supports: [to]
+    - source: strabo
+      locator: '3.5.1'
+      quote: >-
+        contains two cities, Palma, and Polentia
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -2757,7 +3177,7 @@
     - { text: Pollentia, preferred: true }
     - { text: Polentia }
   from: { earliest: 123 BCE, latest: 121 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   sources:
     - source: pleiades
@@ -2802,6 +3222,11 @@
         It has the following towns; Palma and Pollentia , enjoying the rights
         of Roman citizens
       supports: [to]
+    - source: strabo
+      locator: '3.5.1'
+      quote: >-
+        contains two cities, Palma, and Polentia
+      supports: [to]
   confidence: certain
   review: draft
   note: As Palma.
@@ -2814,7 +3239,7 @@
     - { text: Pompaelo, preferred: true }
     - { text: Pompelo }
   from: before 48 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   sources:
     - source: pleiades
@@ -2842,6 +3267,11 @@
         the Libienses, the Pompelonenses, and the Segienses
       supports: [to]
     - { source: sallust-hist, locator: '2.93 M' }
+    - source: strabo
+      locator: '3.4.10'
+      quote: >-
+        near Pompelon and the city of Oeaso
+      supports: [to]
   confidence: probable
   review: needs-check
   note: >-
@@ -2852,6 +3282,87 @@
     M), before his winter of 75/74; but no readable text puts the town's
     founding then, and Sallust does not name it.
 
+- id: asturica-augusta
+  pleiades: '236352'
+  kind: settlement
+  location: [-6.0635, 42.4588]
+  names:
+    - { text: Asturica Augusta, preferred: true }
+  from: { earliest: 27 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/236352
+      url: https://pleiades.stoa.org/places/236352/json
+      quote: >-
+        reprPoint: [-6.063532, 42.458776]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.28'
+      quote: >-
+        the magnificent city of Asturica
+      supports: [from, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The chief town of the Asturians (Pliny 3.28), named for Augustus; no
+    text read gives its founding.
+
+- id: lucus-augusti
+  pleiades: '236525'
+  kind: settlement
+  location: [-7.557, 43.0106]
+  names:
+    - { text: Lucus Augusti, preferred: true }
+  from: { earliest: 27 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/236525
+      url: https://pleiades.stoa.org/places/236525/json
+      quote: >-
+        reprPoint: [-7.5570105000000005, 43.0106145]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.18'
+      quote: >-
+        of Clunia, of Asturica, of Lucus, and of the Bracari
+      supports: [from, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Seat of an assize district (Pliny 3.18), named for Augustus; no text
+    read gives its founding.
+
+- id: bracara-augusta
+  pleiades: '236377'
+  kind: settlement
+  location: [-8.4272, 41.5477]
+  names:
+    - { text: Bracara Augusta, preferred: true }
+  from: { earliest: 27 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/236377
+      url: https://pleiades.stoa.org/places/236377/json
+      quote: >-
+        reprPoint: [-8.427227736193487, 41.54768458986333]
+      supports: [location]
+    - source: pliny-nh
+      locator: '4.112'
+      quote: >-
+        Augusta, a town of the Bracari
+      supports: [from, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The town of the Bracari (Pliny 4.112), named for Augustus; no text
+    read gives its founding.
+
 - id: aquae-sextiae
   pleiades: '148053'
   kind: settlement
@@ -2859,7 +3370,7 @@
   names:
     - { text: Aquae Sextiae, preferred: true }
   from: 122 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   sources:
     - source: pleiades
@@ -2897,6 +3408,11 @@
         The towns that enjoy Latin rights are Aquae Sextiae in the territory of
         the Saluvii
       supports: [to]
+    - source: pliny-nh
+      locator: '3.36'
+      quote: >-
+        Aquae Sextiae in the territory of the Saluvii
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -2909,6 +3425,43 @@
     likelier reading, and it is not drawn as one. Pliny (3.36) lists it among
     the towns with Latin rights.
 
+- id: forum-iulii
+  pleiades: '157836'
+  kind: settlement
+  location: [6.736, 43.4328]
+  names:
+    - { text: Forum Iulii, preferred: true }
+  from: before 29 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/157836
+      url: https://pleiades.stoa.org/places/157836/json
+      quote: >-
+        reprPoint: [6.736034500000001, 43.4328295]
+      supports: [location]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        captured by Augustus (Octavian) at the battle of Actium, and
+        transferred with a full complement of oarsmen to Forum Julii
+      supports: [from, to]
+    - source: pliny-nh
+      locator: '3.35'
+      quote: >-
+        Forum Julii Octavanorum, a colony
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A colony of the eighth legion's veterans (Pliny 3.35), where Augustus
+    stationed the ships taken at Actium (Tac. Ann. 4.5).
+
 - id: vienna
   pleiades: '167719'
   kind: settlement
@@ -2917,11 +3470,16 @@
     - { text: Vienna, preferred: true }
     - { text: Col. Vienna }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/167719 }
+    - source: strabo
+      locator: '4.1.11'
+      quote: >-
+        Vienne, the metropolis of the Allobroges
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2934,12 +3492,12 @@
     - { text: Col. Arelate }
     - { text: Theline }
   from: before 49 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: colonia
       from: 46 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         Founded by Ti. Claudius Nero, "sent to conduct colonies to Gaul, among them
         Narbo and Arelate" (Suet. Tib. 4.1), in 46 (Broughton). Pliny lists "Arelate Sextanorum"
@@ -2988,12 +3546,54 @@
       quote: >-
         The colonies in the interior are Arelate Sextanorum
       supports: [to, status]
+    - source: strabo
+      locator: '4.1.6'
+      quote: >-
+        On the Rhone is Arelate, a city and emporium of considerable
+        traffic
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
     First attested in 49, when Caesar had twelve warships built at Arles for
     the siege of Massilia (Caes. BC 1.36). No readable text names the town
     before Caesar.
+
+- id: arausio
+  pleiades: '148054'
+  kind: settlement
+  location: [4.8079, 44.1368]
+  names:
+    - { text: Arausio, preferred: true }
+  from: before 27 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/148054
+      url: https://pleiades.stoa.org/places/148054/json
+      quote: >-
+        reprPoint: [4.8079175, 44.1367875]
+      supports: [location]
+    - source: strabo
+      locator: '4.1.11'
+      quote: >-
+        Between these are the cities of Avenio, Arausio, and Aeria
+      supports: [from, to]
+    - source: pliny-nh
+      locator: '3.36'
+      quote: >-
+        Arausio Secundanorum
+      supports: [status]
+  confidence: probable
+  review: draft
+  note: >-
+    A colony of veterans of the second legion (Pliny 3.36); the year is
+    not given by a text read.
 
 - id: avaricum
   pleiades: '138207'
@@ -3002,7 +3602,7 @@
   names:
     - { text: Avaricum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
@@ -3017,11 +3617,17 @@
   names:
     - { text: Lutetia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/109126 }
+    - source: strabo
+      locator: '4.3.5'
+      quote: >-
+        The Parisii dwell along the river Seine, and inhabit an island
+        formed by the river; their city is Lucotocia.
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3032,11 +3638,30 @@
   names:
     - { text: Durocortorum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
+  status:
+    - value: provincial seat
+      from: { earliest: 16 BCE, latest: 13 BCE }
+      to: after 14 CE
+      note: >-
+        Seat of the Roman governors (Strabo 4.3.5), Belgica's once the
+        three Gauls were made.
   sources:
     - { source: pleiades, locator: places/108945 }
+    - source: strabo
+      locator: '4.3.5'
+      quote: >-
+        Duricortora, their metropolis, is well populated, and is the
+        residence of the Roman prefects.
+      supports: [to]
+    - source: strabo
+      locator: '4.3.5'
+      quote: >-
+        Duricortora, their metropolis, is well populated, and is the
+        residence of the Roman prefects.
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -3047,11 +3672,17 @@
   names:
     - { text: Cenabum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/138281 }
+    - source: strabo
+      locator: '4.2.3'
+      quote: >-
+        This river having flowed past Cenabum, an emporium of the
+        Carnutes
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3062,7 +3693,7 @@
   names:
     - { text: Vesontio, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
@@ -3077,13 +3708,45 @@
   names:
     - { text: Genava, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/177528 }
   confidence: certain
   review: draft
+
+- id: augusta-raurica
+  pleiades: '177494'
+  kind: settlement
+  location: [7.7221, 47.5332]
+  names:
+    - { text: Augusta Raurica, preferred: true }
+    - { text: Rauriaca }
+  from: { earliest: 44 BCE, latest: 14 CE }
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: { earliest: 44 BCE, latest: 14 CE }
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/177494
+      url: https://pleiades.stoa.org/places/177494/json
+      quote: >-
+        reprPoint: [7.722118000000001, 47.533241]
+      supports: [location]
+    - source: pliny-nh
+      locator: '4.106'
+      quote: >-
+        The Roman colonies are Equestris and Rauriaca.
+      supports: [from, status, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The colony among the Raurici (Pliny 4.106). Its founding is usually
+    put under Plancus in 44–43; no text read says so.
 
 - id: hadrumetum
   pleiades: '324716'
