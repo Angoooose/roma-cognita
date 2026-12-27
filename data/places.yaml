@@ -7600,7 +7600,7 @@
       locator: places/658481
       url: https://pleiades.stoa.org/places/658481/json
       quote: 'Settlement; 330 BC - AD 640'
-      supports: [from]
+      supports: [from, to]
     - source: strabo
       locator: '12.2.7'
       quote: >-
@@ -7638,7 +7638,7 @@
       locator: places/678086
       url: https://pleiades.stoa.org/places/678086/json
       quote: 'Unknown; 330 BC - AD 300'
-      supports: [from]
+      supports: [from, to]
     - source: josephus-aj
       locator: '14.126'
       quote: >-
