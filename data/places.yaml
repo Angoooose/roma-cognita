@@ -111,13 +111,13 @@
   names:
     - { text: Athenae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status:
     - { value: civitas libera, from: before 133 BCE, to: 89 BCE }
     - value: civitas libera
       from: 86 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         In 88 Athens went over to Mithridates and Aristion made himself its
         master (App. Mithr. 28); Sulla took it on the Kalends of March 86
@@ -563,7 +563,7 @@
   names:
     - { text: Corinthus, preferred: true }
   from: before 44 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: colonia
   labelSide: w
@@ -603,6 +603,12 @@
       quote: >-
         reprPoint: [22.878614390874485, 37.90564164345828]
       supports: [location]
+    - source: strabo
+      locator: '8.6.23'
+      quote: >-
+        it was restored again, because of its favorable position, by the deified
+        Caesar , who colonized it
+      supports: [status, to]
   confidence: probable
   review: draft
   note:
@@ -869,12 +875,17 @@
   names:
     - { text: Thessalonica, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: provincial seat
   labelSide: n
   sources:
     - { source: pleiades, locator: places/491741 }
+    - source: pliny-nh
+      locator: '4.36'
+      quote: >-
+        Thessalonica , a free city
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2081,11 +2092,24 @@
   names:
     - { text: Dyrrachium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: w
+  status:
+    - { value: colonia, from: 30 BCE, to: after 14 CE }
   sources:
     - { source: pleiades, locator: places/481818 }
+    - source: pliny-nh
+      locator: '3.145'
+      quote: >-
+        the colony of Epidamnum , which, on account of its inauspicious name, was by
+        the Romans called Dyrrhachium
+      supports: [to]
+    - source: cassius-dio
+      locator: '51.4.6'
+      quote: >-
+        by turning out of their homes the communities in
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -2096,11 +2120,16 @@
   names:
     - { text: Apollonia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: w
   sources:
     - { source: pleiades, locator: places/481728 }
+    - source: strabo
+      locator: '7.5.8'
+      quote: >-
+        Apollonia , an exceedingly well-governed city
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2111,11 +2140,18 @@
   names:
     - { text: Patrae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: w
+  status:
+    - { value: colonia, from: 30 BCE, to: after 14 CE }
   sources:
     - { source: pleiades, locator: places/570567 }
+    - source: strabo
+      locator: '8.7.5'
+      quote: >-
+        it is exceptionally populous at present, since it is a Roman colony
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -2126,12 +2162,18 @@
   names:
     - { text: Sparta, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: civitas libera
   labelSide: s
   sources:
     - { source: pleiades, locator: places/570685 }
+    - source: strabo
+      locator: '8.5.5'
+      quote: >-
+        they were held in particular honor, and remained free, contributing to Rome
+        nothing else but friendly services
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -2142,11 +2184,17 @@
   names:
     - { text: Delphi, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: w
   sources:
     - { source: pleiades, locator: places/540726 }
+    - source: strabo
+      locator: '9.3.1'
+      quote: >-
+        the places which lie in the interior and contiguous to them near Parnassus —
+        I mean Delphi
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2157,11 +2205,16 @@
   names:
     - { text: Pella, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: n
   sources:
     - { source: pleiades, locator: places/491687 }
+    - source: pliny-nh
+      locator: '4.34'
+      quote: >-
+        the colony of Pella
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2172,12 +2225,17 @@
   names:
     - { text: Byzantium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: civitas libera
   labelSide: n
   sources:
     - { source: pleiades, locator: places/520985 }
+    - source: pliny-nh
+      locator: '4.46'
+      quote: >-
+        the town of Byzantium , a free state
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -2338,10 +2396,10 @@
   names:
     - { text: Delos, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence:
     - { value: 2, from: before 133 BCE, to: 89 BCE }
-    - { value: 3, from: 88 BCE, to: after 27 BCE }
+    - { value: 3, from: 88 BCE, to: after 14 CE }
   status:
     - value: emporium
       from: before 133 BCE
@@ -2388,6 +2446,11 @@
         but was defeated in several naval battles, and retired. Archelaus , the
         deputy of the king, went to Greece with an army
       supports: [status]
+    - source: strabo
+      locator: '10.5.4'
+      quote: >-
+        remained in an impoverished condition
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3147,7 +3210,7 @@
     - { text: Salonae, preferred: true }
     - { text: Salona }
   from: before 119 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: conventus
@@ -3206,6 +3269,11 @@
       quote: >-
         Then comes the seaboard of the Dalmatians , and also their sea-port,
         Salona .
+      supports: [to]
+    - source: pliny-nh
+      locator: '3.141'
+      quote: >-
+        Salona , a colony
       supports: [to]
   confidence: certain
   review: draft
@@ -5542,11 +5610,16 @@
   names:
     - { text: Amphipolis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/501347 }
+    - source: pliny-nh
+      locator: '4.38'
+      quote: >-
+        Amphipolis , a free town
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5557,11 +5630,23 @@
   names:
     - { text: Philippi, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
+  status:
+    - { value: colonia, from: 30 BCE, to: after 14 CE }
   sources:
     - { source: pleiades, locator: places/501482 }
+    - source: pliny-nh
+      locator: '4.42'
+      quote: >-
+        the colony of Philippi
+      supports: [to]
+    - source: cassius-dio
+      locator: '51.4.6'
+      quote: >-
+        by turning out of their homes the communities in
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -5573,11 +5658,17 @@
     - { text: Larisa, preferred: true }
     - { text: Larissa }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/540905 }
+    - source: strabo
+      locator: '9.5.3'
+      quote: >-
+        only a few of the cities preserve their ancient dignity, but Larisa most of
+        all
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5588,11 +5679,16 @@
   names:
     - { text: Pharsalus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/541042 }
+    - source: strabo
+      locator: '9.5.3'
+      quote: >-
+        widen out as far as Pharsalus and the Thessalian plains
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5603,11 +5699,16 @@
   names:
     - { text: Argos, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/570106 }
+    - source: pliny-nh
+      locator: '4.17'
+      quote: >-
+        Argos , surnamed Hippium
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5618,11 +5719,16 @@
   names:
     - { text: Thebae, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/541138 }
+    - source: strabo
+      locator: '9.2.5'
+      quote: >-
+        Thebes today does not preserve the character even of a respectable village
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5633,11 +5739,16 @@
   names:
     - { text: Chalcis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/540703 }
+    - source: strabo
+      locator: '10.1.2'
+      quote: >-
+        It approaches closest to the mainland at Chalcis
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5648,11 +5759,16 @@
   names:
     - { text: Megara, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/570468 }
+    - source: strabo
+      locator: '9.1.4'
+      quote: >-
+        the road from the Isthmus to Megara and Attica passes above them
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5663,11 +5779,16 @@
   names:
     - { text: Buthrotum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/530824 }
+    - source: strabo
+      locator: '7.7.5'
+      quote: >-
+        and also Buthrotum … and has alien settlers consisting of Romans
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5678,11 +5799,16 @@
   names:
     - { text: Ambracia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/530794 }
+    - source: strabo
+      locator: '7.7.6'
+      quote: >-
+        Ambracia lies only a short distance above the recess
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -5693,11 +5819,16 @@
   names:
     - { text: Actium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/530771 }
+    - source: pliny-nh
+      locator: '4.5'
+      quote: >-
+        Actium , a colony founded by Augustus
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -6998,11 +7129,16 @@
   names:
     - { text: Iader, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/197312 }
+    - source: pliny-nh
+      locator: '3.140'
+      quote: >-
+        there is the colony of Iadera
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -7013,11 +7149,16 @@
   names:
     - { text: Narona, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/197400 }
+    - source: pliny-nh
+      locator: '3.142'
+      quote: >-
+        with the colony of Narona , the seat of the third jurisdiction
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -7028,13 +7169,177 @@
   names:
     - { text: Scodra, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/481986 }
+    - source: pliny-nh
+      locator: '3.144'
+      quote: >-
+        Scodra , a town with the rights of Roman citizens
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: nicopolis
+  pleiades: '531013'
+  kind: settlement
+  location: [20.736, 39.0157]
+  names:
+    - { text: Nicopolis, preferred: true }
+  from: { earliest: 30 BCE, latest: 29 BCE }
+  to: after 14 CE
+  prominence: 2
+  status:
+    - { value: civitas libera, from: { earliest: 30 BCE, latest: 29 BCE }, to: after 14 CE }
+  labelSide: w
+  sources:
+    - { source: pleiades, locator: places/531013 }
+    - source: strabo
+      locator: '7.7.6'
+      quote: >-
+        Augustus , seeing that the cities had utterly failed, settled what
+        inhabitants were left in one city together the city on this gulf which was
+        called by him Nicopolis
+      supports: [from]
+    - source: pliny-nh
+      locator: '4.5'
+      quote: >-
+        its famous temple of Apollo and the free city of Nicopolis
+      supports: [to]
+  confidence: certain
+  review: needs-check
+  note: >-
+    Founded by Augustus after his victory at Actium, which the cities round the
+    gulf were moved into.
+
+- id: siscia
+  pleiades: '197504'
+  kind: settlement
+  location: [16.3714, 45.4832]
+  names:
+    - { text: Siscia, preferred: true }
+    - { text: Segestica }
+  from: before 35 BCE
+  to: after 14 CE
+  prominence: 2
+  labelSide: e
+  sources:
+    - { source: pleiades, locator: places/197504 }
+    - source: cassius-dio
+      locator: '55.30.4'
+      quote: >-
+        Tiberius and Messallinus were tarrying in Siscia
+      supports: [from]
+    - source: pliny-nh
+      locator: '3.147'
+      quote: >-
+        In it are the colonies of Aemona and Siscia
+      supports: [to]
+  confidence: certain
+  review: needs-check
+
+- id: sirmium
+  pleiades: '207447'
+  kind: settlement
+  location: [19.6098, 44.9731]
+  names:
+    - { text: Sirmium, preferred: true }
+  from: before 6 CE
+  to: after 14 CE
+  prominence: 3
+  labelSide: e
+  sources:
+    - { source: pleiades, locator: places/207447 }
+    - source: cassius-dio
+      locator: '55.29.3'
+      quote: >-
+        marched against Sirmium and the Romans in that town
+      supports: [from]
+    - source: pliny-nh
+      locator: '3.148'
+      quote: >-
+        the river Bacuntius , which flows into the Savus at the town of Sirmium
+      supports: [to]
+  confidence: certain
+  review: needs-check
+
+- id: emona
+  pleiades: '197258'
+  kind: settlement
+  location: [14.506, 46.0514]
+  names:
+    - { text: Emona, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 3
+  labelSide: w
+  sources:
+    - { source: pleiades, locator: places/197258 }
+    - source: sasel-kos-emona
+      url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
+      quote: >-
+        a terminus ad quem must be sought most probably in the last years of
+        Octavian’s rule
+      supports: [from]
+    - source: pliny-nh
+      locator: '3.147'
+      quote: >-
+        In it are the colonies of Aemona and Siscia
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    A Roman colony, Julia Emona, by the end of Augustus' reign; a town of Italy,
+    not of Pannonia.
+
+- id: nauportus
+  pleiades: '197401'
+  kind: settlement
+  location: [14.3008, 45.968]
+  names:
+    - { text: Nauportus, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 4
+  labelSide: w
+  sources:
+    - { source: pleiades, locator: places/197401 }
+    - source: tacitus-ann
+      locator: '1.20'
+      quote: >-
+        ravaged the neighbouring villages and Nauportus itself, virtually a town
+      supports: [from, to]
+  confidence: certain
+  review: needs-check
+
+- id: carnuntum
+  pleiades: '128376'
+  kind: fort
+  location: [16.8679, 48.1133]
+  names:
+    - { text: Carnuntum, preferred: true }
+  from: before 6 CE
+  to: after 14 CE
+  prominence: 3
+  labelSide: n
+  sources:
+    - { source: pleiades, locator: places/128376 }
+    - source: velleius
+      locator: '2.109.5'
+      quote: >-
+        from Carnuntum , the nearest point of Noricum in this direction
+      supports: [from]
+    - source: pliny-nh
+      locator: '4.80'
+      quote: >-
+        the winter quarters of Pannonia at Carnuntum
+      supports: [to]
+  confidence: certain
+  review: needs-check
+  note: >-
+    Tiberius' base against Maroboduus in 6.
 
 - id: tomis
   pleiades: '217016'
@@ -7043,13 +7348,63 @@
   names:
     - { text: Tomis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/217016 }
+    - source: ovid-tristia
+      locator: '2.199–200'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia2.shtml
+      quote: >-
+        Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
+        tui.
+      supports: [to]
   confidence: certain
   review: draft
+
+- id: aegyssus
+  pleiades: '216694'
+  kind: fort
+  location: [28.8064, 45.1798]
+  names:
+    - { text: Aegyssus, preferred: true }
+  from: before 12 CE
+  to: after 14 CE
+  prominence: 4
+  labelSide: n
+  sources:
+    - { source: pleiades, locator: places/216694 }
+    - source: ovid-pont
+      locator: '4.7.21'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+      quote: >-
+        Non negat Aegisos, quae te subeunte recepta sensit in ingenio nil opis esse
+        loci.
+      supports: [from, to]
+  confidence: certain
+  review: needs-check
+
+- id: philippopolis
+  pleiades: '216927'
+  kind: settlement
+  location: [24.7495, 42.1456]
+  names:
+    - { text: Philippopolis, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  labelSide: n
+  sources:
+    - { source: pleiades, locator: places/216927 }
+    - source: tacitus-ann
+      locator: '3.38'
+      quote: >-
+        besieged the king in the town of Philippopolis , re-founded by Philip II of
+        Macedon
+      supports: [from, to]
+  confidence: certain
+  review: needs-check
 
 - id: istros
   pleiades: '216839'
@@ -7058,11 +7413,16 @@
   names:
     - { text: Istros, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
     - { source: pleiades, locator: places/216839 }
+    - source: strabo
+      locator: '7.6.1'
+      quote: >-
+        a small town, Ister , founded by the Milesians
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -7073,11 +7433,16 @@
   names:
     - { text: Olbia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
     - { source: pleiades, locator: places/226546 }
+    - source: strabo
+      locator: '7.3.17'
+      quote: >-
+        the same city is also called Olbia; it is a great trading center
+      supports: [to]
   confidence: certain
   review: draft
 

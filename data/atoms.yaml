@@ -5896,6 +5896,158 @@
     in friendship with Rome; Voccio sent Caesar horsemen in 49 (BC 1.18). The
     extent is Alföldy's kingdom drawn as a convention.
 
+# --- The Sava, the Drava and the middle Danube -------------------------------
+
+- id: pannonia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [16.35, 48.3]
+          note: the Danube below the Vienna Woods, Noricum's end of Pannonia
+        - at: [20.46, 44.83]
+          via: river
+          note: down the Danube to the mouth of the Sava
+        - at: [19.9, 44.65]
+        - at: [19.35, 44.75]
+          note: the lower Drina
+        - at: [18.6, 44.7]
+          note: a line south of the Sava, where the provincial border later ran
+        - [17.8, 44.75]
+        - [17.0, 44.85]
+        - [16.2, 45.0]
+        - [15.8, 45.1]
+        - [15.2, 45.3]
+        - [14.6, 45.45]
+        - at: [14.85, 45.9]
+          note: east of Emona's country, which was Italy's
+        - at: [14.9, 46.45]
+          note: the Karawanks, Noricum's line
+        - [15.95, 46.5]
+        - [15.9, 47.6]
+  sources:
+    - source: res-gestae
+      locator: '30'
+      quote: >-
+        extended the frontier of Illyricum to the banks of the Danube
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.147'
+      quote: >-
+        Pannonia stretches away towards the north, and has the Danube for its
+        extreme boundary. In it are the colonies of Aemona and Siscia
+      supports: [construction]
+    - source: strabo
+      locator: '7.5.10'
+      quote: >-
+        on the north they end at the Ister , while on the east they border on
+        the country of the Scordisci
+      supports: [construction]
+    - { source: barrington, locator: 'maps 20–21' }
+    - { source: hydrorivers }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The ground Augustus says he took up to the Danube (RG 30). Its north and
+    east are the river; its south is a line below the Sava near the later
+    border with Dalmatia, which no Augustan text gives; its west is Noricum,
+    and it stops short of Emona, a town of Italy (Šašel Kos). The strip of Noricum's side between the Alps and the
+    Danube above Vienna is not in it.
+
+- id: illyricum-interior
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [15.8, 45.1]
+        - [16.2, 45.0]
+        - [17.0, 44.85]
+        - [17.8, 44.75]
+        - at: [18.6, 44.7]
+          note: Pannonia's southern line
+        - at: [19.35, 44.75]
+          note: the Drina
+        - [19.15, 44.2]
+        - [18.9, 43.6]
+        - [19.3, 42.8]
+        - [19.7, 42.3]
+        - [19.3, 42.2]
+        - [18.35, 42.65]
+        - [17.4, 43.1]
+        - [16.0, 43.85]
+        - [15.7, 44.1]
+        - [15.6, 44.5]
+  sources:
+    - source: strabo
+      locator: '7.5.3'
+      quote: >-
+        The tribes of the Pannonii are: the Breuci , the Andisetii , the
+        Ditiones , the Peirustae , the Mazaei , and the Daesitiatae , whose
+        leader is Bato
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.142'
+      quote: >-
+        To this place resort for legal purposes … the Dalmatae , forming 342
+        decuries, the Deurici 22, the Ditiones 239, the Mazaei 269, and the
+        Sardiates 52.
+      supports: [construction]
+    - { source: barrington, locator: 'map 20' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The mountain country behind the Dalmatian coast, of the Mazaei,
+    Daesitiatae and their neighbours. Its edges are Pannonia's line, the Drina
+    taken as a convention, and the coastal ground already drawn.
+
+- id: moesia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [20.46, 44.83]
+          note: the mouth of the Sava, where Pliny has Moesia begin
+        - at: [25.4, 43.62]
+          via: river
+          note: down the Danube to about Novae; below it the bank is not drawn
+        - at: [25.3, 42.8]
+          note: the Haemus
+        - at: [24.0, 42.75]
+          via: crest
+          note: the crest of the Haemus, the Thracian kingdom's line
+        - at: [22.7, 43.3]
+          note: along the Balkan range, leaving Serdica's basin out
+        - [22.6, 42.4]
+        - [22.3, 41.72]
+        - [21.2, 41.85]
+        - [20.6, 41.95]
+        - [20.2, 42.05]
+        - [19.7, 42.3]
+        - [19.3, 42.8]
+        - [18.9, 43.6]
+        - [19.15, 44.2]
+        - at: [19.35, 44.75]
+          note: the Drina
+        - [19.9, 44.65]
+  sources:
+    - source: pliny-nh
+      locator: '3.149'
+      quote: >-
+        Joining up to Pannonia is the province called Moesia , which runs, with
+        the course of the Danube , as far as the Euxine . It commences at the
+        confluence previously mentioned. In it are the Dardani , the Celegeri ,
+        the Triballi , the Timachi , the Moesi
+      supports: [construction]
+    - { source: barrington, locator: 'maps 21–22' }
+    - { source: hydrorivers }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Moesia along the right bank from the Sava, with the Dardani and Triballi
+    (Pliny 3.149, of his own day, when it reached the Black Sea). Under
+    Augustus its east end is unknown: the lower bank and the Dobrudja are
+    often given to the Thracian kings, so they are left blank.
+
 - id: sicilia
   evidence: surveyed
   construction:

@@ -1005,7 +1005,7 @@
   names:
     - { text: Macedonia, lang: la, preferred: true }
   from: { earliest: 167 BCE, latest: 148 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '54'
@@ -1023,7 +1023,7 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - source: livy-per
       locator: '45'
       url: https://www.thelatinlibrary.com/livy/liv.per45.shtml
@@ -1044,6 +1044,13 @@
         Recaptured Macedonia from the pretender Andriscus, and secured the
         person of the pretender himself from the Thracian prince Byzes
       supports: [from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -1986,9 +1993,22 @@
 - id: illyricum
   kind: province
   names:
-    - { text: Illyricum, lang: la, preferred: true }
+    - text: Illyricum
+      lang: la
+      preferred: true
+      to: 8 CE
+    - { text: Illyricum, lang: la, from: 9 CE }
+    - text: Dalmatia
+      lang: la
+      preferred: true
+      from: 9 CE
+      sources:
+        - source: velleius
+          locator: '2.116.2'
+          quote: the governor of Dalmatia , Vibius Postumus the consular
+          supports: [from]
   from: before 59 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.17'
@@ -2009,7 +2029,7 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - source: eutropius
       locator: '6.4–5'
       quote: >-
@@ -2024,6 +2044,12 @@
         Proconsul in Illyricum, where he occupied portions of the Dalmatian
         coast, and captured Salonae after two years of campaigning
       supports: []
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
+      supports: [kind, to]
     - { source: dzino-2010, locator: 'pp. 80–98' }
   confidence: probable
   review: draft
@@ -2036,6 +2062,111 @@
     Culleolus may have governed it before 59 (MRR). Whether it was held
     without a break from then is not recorded, so the start is left open: in
     force in 59, begun no later.
+
+- id: pannonia
+  kind: province
+  names:
+    - { text: Pannonia, lang: la, preferred: true }
+  from: 9 CE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.114.4'
+      quote: >-
+        The winter brought the reward of our efforts in the termination of the war,
+        though it was not until the following summer that all Pannonia sought peace,
+        the remnants of the war as a whole being confined to Dalmatia
+      supports: []
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        the banks of the Danube by two legions in Pannonia and two in Moesia , with
+        two more located in Dalmatia
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '1.16'
+      quote: >-
+        Three legions, stationed in summer quarters, were commanded by Junius
+        Blaesus , who, hearing of Augustus ’ death
+      supports: [to]
+    - source: sasic-beca-2023
+      locator: 'p. 95'
+      url: https://hrcak.srce.hr/file/443309
+      quote: >-
+        This question still remains open. We should bear in mind that there are
+        different methodological approaches to solving this issue.
+      supports: []
+    - source: velleius
+      locator: '2.116.2'
+      quote: >-
+        the governor of Dalmatia , Vibius Postumus the consular
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    When Illyricum was split into two commands is disputed: during or just after
+    the revolt of 6–9 (the older view), or under Tiberius (Džino, Kovács), the
+    whole still counting as Illyricum (Šačić Beća). Velleius has a governor of
+    Dalmatia in 9 and, at Augustus' death, a Pannonian army and a separate
+    command on the coast (2.116, 2.125), so the two are drawn from 9.
+
+- id: moesia
+  kind: province
+  names:
+    - { text: Moesia, lang: la, preferred: true }
+  from: before 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.29.3'
+      quote: >-
+        Caecina Severus , the governor of the neighbouring province of Moesia
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '1.80'
+      quote: >-
+        Poppaeus Sabinus ’ governorship of Moesia was extended
+      supports: [kind, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    First attested with a governor in 6 CE.
+
+- id: illyrian-rebels
+  kind: league
+  names:
+    - { text: Rebels of Illyricum, preferred: true }
+  from: 6 CE
+  to: 9 CE
+  sources:
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        all Pannonia , grown arrogant through the blessings of a long peace and now
+        at the maturity of her power, suddenly took up arms, bringing Dalmatia and
+        all the races of that region into her alliance
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: velleius
+      locator: '2.110.4'
+      quote: >-
+        The chief authority rested with the two Batones and Pinnes as generals
+      supports: [kind]
+    - source: cassius-dio
+      locator: '56.16.2'
+      quote: >-
+        he came by night to Tiberius ' camp and on the following day was led before
+        him as he sat on a tribunal
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The Pannonians and Dalmatians in arms under Bato the Daesitiate, Bato the
+    Breucian and Pinnes. The name is ours.
 
 - id: africa-nova
   kind: province
@@ -2930,11 +3061,13 @@
   names:
     - { text: Thracia, lang: la, preferred: true }
   from: before 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Cotys, fl. c. 90; Sadala, fl. c. 80; Cotys, fl. 57–55; Sadalas (d. by
-    43/42); the Sapaean brothers Rhascupolis and Rhascus, 42; Sadalas at
-    Actium, 31
+    43/42); the Sapaean brothers Rhascupolis and Rhascus, 42; Sadalas at Actium,
+    31; Rhoemetalces, guardian of Cotys' sons, before 16; Rhascyporis son of
+    Cotys, killed by Vologaeses c. 11; Rhoemetalces I to c. 12 CE; then his
+    brother Rhescuporis II and his son Cotys VIII, each with half
   sources:
     - source: kallet-marx-1995
       locator: 'pp. 36–37'
@@ -2991,7 +3124,25 @@
       quote: >-
         In Thrace somewhat earlier Marcus Lollius, while aiding Rhoemetalces,
         the uncle and guardian of the sons of Cotys, had subjugated the Bessi
-      supports: [kind, to]
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '2.61'
+      quote: >-
+        That whole country had been held by Rhoemetalces I , his brother, after
+        whose death Augustus had conferred half of it on Rhescuporis II, and the
+        other half on Rhoemetalces ’ son, Cotys VIII.
+      supports: [kind, ruler]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Thrace was held by Rhoemetalces II and the sons of Cotys VIII
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.34.5'
+      quote: >-
+        He conquered and killed Rhascyporis , the son of Cotys , and afterwards … he
+        stripped Rhoemetalces , the victim's uncle, of his forces
+      supports: [ruler]
     - { source: sullivan-1990 }
   confidence: probable
   review: needs-check
@@ -3016,9 +3167,11 @@
     Sentius' governorship, "around 90" in Kallet-Marx (Diod. 37.5a), hence
     the open start at 90. Diegylis, "king of Thrace" while an Attalus ruled
     Pergamum (Diod. 33.14–15), is tied by no readable text to these kings,
-    so his reign doesn't carry the kingdom across 133. Still ruled by its kings
-    after 27: Lollius was aiding Rhoemetalces, guardian of Cotys' sons,
-    before 16 (Dio 54.20.3).
+    so his reign doesn't carry the kingdom across 133.
+    Lollius was aiding Rhoemetalces, guardian of Cotys' sons, before 16 (Dio
+    54.20.3). Rhoemetalces I held the whole country until his death, when
+    Augustus gave half to his brother Rhescuporis and half to his son Cotys
+    (Tac. Ann. 2.61).
 
 - id: galatia
   kind: kingdom
@@ -5898,7 +6051,7 @@
   names:
     - { text: Pontic Greek cities, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '7.6.1'
@@ -5910,20 +6063,27 @@
         two hundred and eighty stadia, to a city Callatis , a colony of the
         Heracleotae ; then, at one thousand three hundred stadia, to Apollonia ,
         a colony of the Milesians .
-      supports: [from, to]
+      supports: [from]
     - source: eutropius
       locator: '6.10'
       quote: >-
         He then besieged several cities lying above Pontus , where he destroyed
         Apollonia , Calatis, Parthenopolis , Tomi , Histros , and Burziaone
-      supports: [from, to]
+      supports: [from]
     - source: appian
       locator: 'Ill. 30'
       quote: >-
         arrived at the river outlets where six Grecian cities lie adjacent to the
         Mysian [Moesian] territory, namely, Istrus , Dionysopolis , Odessus ,
         Mesembria , Callatis , and Apollonia
-      supports: [from, to]
+      supports: [from]
+    - source: ovid-tristia
+      locator: '2.199–200'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia2.shtml
+      quote: >-
+        Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
+        tui.
+      supports: [to]
     - { source: mihailov-igbulg, locator: 'I² 13' }
   confidence: certain
   review: draft
@@ -6676,7 +6836,7 @@
     - { text: Achaia, lang: la, preferred: true }
     - { text: Achaea, lang: la }
   from: { earliest: 46 BCE, latest: 27 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -6709,6 +6869,13 @@
         at present it is that established by Augustus Caesar … the seventh
         Achaia, extending to Thessaly, the Aetolians, Acarnanians, and the
         Epirotic nations who border upon Macedonia
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
       supports: [kind, to]
     - { source: bowersock-1965, locator: '284–285' }
   confidence: uncertain
@@ -8864,18 +9031,49 @@
   names:
     - { text: Getae, lang: la, preferred: true }
   from: before 29 BCE
-  to: after 29 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '51.26.6'
       quote: >-
         These were his achievements among the Getae
-      supports: [kind, from, to]
+      supports: [kind, from]
+    - source: strabo
+      locator: '7.3.13'
+      quote: >-
+        The language of the Daci is the same as that of the Getae . Among the
+        Greeks, however, the Getae are better known because the migrations they make
+        to either side of the Ister are continuous
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
     The Getan kings north and south of the lower Danube whom Crassus met, Roles, Dapyx and
     Zyraxes, each ruling a tribe of his own. Burebista's kingdom is told as Dacia.
+
+- id: daci
+  kind: people
+  names:
+    - { text: Daci, lang: la, preferred: true }
+  from: before 29 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '51.23.2'
+      quote: >-
+        carried on war with the Dacians and Bastarnae
+      supports: [kind, from]
+    - source: strabo
+      locator: '7.3.13'
+      quote: >-
+        they have come close to the point of yielding obedience to the Romans,
+        though as yet they are not absolutely submissive
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The Dacians beyond the Danube after Burebista's kingdom broke up. Strabo,
+    writing under Tiberius, has them not yet submissive (7.3.13).
 
 - id: moesi
   kind: people
@@ -8916,7 +9114,7 @@
   names:
     - { text: Pannonii, lang: la, preferred: true }
   from: before 35 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '49.36.1'
@@ -8927,7 +9125,13 @@
       locator: '30'
       quote: >-
         The Pannonian peoples, whom the army of the Roman people never approached before I was the leading citizen, were conquered through the agency of Tiberius Nero
-      supports: [to]
+      supports: []
+    - source: strabo
+      locator: '7.5.3'
+      quote: >-
+        The tribes of the Pannonii are: the Breuci , the Andisetii , the Ditiones ,
+        the Peirustae , the Mazaei , and the Daesitiatae , whose leader is Bato
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -8956,13 +9160,18 @@
   names:
     - { text: Bessi, lang: la, preferred: true }
   from: before 72 BCE
-  to: after 72 BCE
+  to: after 11 BCE
   sources:
     - source: eutropius
       locator: '6.10'
       quote: >-
         was the first of the Romans that made war upon the Bessi , defeating them in a great battle on Mount Haemus
-      supports: [kind, from, to]
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '54.34.6'
+      quote: >-
+        The Bessi , now, when they heard that he was drawing near, retired homeward
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
