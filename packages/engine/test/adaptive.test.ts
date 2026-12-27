@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { gridErrors, gridIndex } from '../src/terrain/adaptive.ts'
+import { edgeOf, gridErrors, gridIndex, gridPatches } from '../src/terrain/adaptive.ts'
 
 const size = 65
 const heights = Float32Array.from({ length: size * size }, (_, k) => {
@@ -75,4 +75,25 @@ it('leaves out no height that stands off the mesh by more than the limit', () =>
   }
   // Each split is judged against its own triangle, so what is left can add up a little.
   expect(worst).toBeLessThan(limit * 3)
+})
+
+it('bounds consecutive triangles including the skirt without omitting any indices', () => {
+  const ring = edgeOf(size)
+  const index = gridIndex(gridErrors(heights, size), size, 0)
+  const patches = gridPatches(index, size)
+  expect(patches.length).toBeGreaterThan(1)
+  let next = 0
+  for (const { start, end, x0, y0, x1, y1 } of patches) {
+    expect(start).toBe(next)
+    expect(end % 3).toBe(0)
+    const covered = index.subarray(start, end).every((k) => {
+      const vertex = k < size * size ? k : ring[k - size * size]
+      const x = (vertex % size) / (size - 1)
+      const y = Math.floor(vertex / size) / (size - 1)
+      return x >= x0 && x <= x1 && y >= y0 && y <= y1
+    })
+    expect(covered).toBe(true)
+    next = end
+  }
+  expect(next).toBe(index.length)
 })

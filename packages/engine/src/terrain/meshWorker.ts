@@ -1,6 +1,6 @@
 import { LAID_TO_M, OWN_FROM_M } from '../rome/lift.ts'
 import { eachMoved, type GroundChange } from '../rome/dug.ts'
-import { gridErrors, gridIndex } from './adaptive.ts'
+import { gridErrors, gridIndex, gridPatches } from './adaptive.ts'
 
 /**
  * Works out each tile's mesh (adaptive.ts), off the main thread: how far every vertex of
@@ -45,6 +45,7 @@ export type MeshJob =
 export type Ground = 'own' | 'laid' | 'between'
 
 export interface MeshResult {
+  patches?: ReturnType<typeof gridPatches>
   key: string
   id: number
   /** Null where it could not be worked out: the plate would not load. */
@@ -206,6 +207,9 @@ self.onmessage = (e: MessageEvent<MeshJob>) => {
     else {
       const index = meshOf(job)
       const result: MeshResult = { key: job.key, id: job.id, index }
+      // On small meshes the extra draw calls cost more than the triangles saved.
+      if (index && index.length > 50_000 * 3)
+        result.patches = gridPatches(index, tiles.get(job.key)!.size)
       self.postMessage(result, { transfer: index ? [index.buffer] : [] })
     }
   })

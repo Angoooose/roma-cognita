@@ -433,6 +433,9 @@ export class ModelLayer {
   private portraitScene = new THREE.Scene()
   private portraitCamera = new THREE.OrthographicCamera()
   private viewProjection = new THREE.Matrix4()
+  /** The view that sets the sun's camera and the rise of its casters. */
+  private shadowView = new THREE.Vector4()
+  private shadowDirty = true
   /** The shadow map's two sides, as the sun sees them (`fit`). */
   private sunAcross = new THREE.Vector3()
   private sunAlong = new THREE.Vector3()
@@ -542,6 +545,14 @@ export class ModelLayer {
     this.buildStreet(built.street, this.occlusion, [ox, oy])
     this.buildCapitals(built.capitals, this.occlusion, [ox, oy])
     this.buildTrees(built.trees, this.occlusion, [ox, oy])
+    // These tiles stay fixed in plane space in both the scene and the portrait.
+    for (const group of [this.city, this.street, this.trees, this.capitals]) {
+      group.updateMatrixWorld(true)
+      for (const mesh of group.children) {
+        mesh.matrixAutoUpdate = false
+        mesh.matrixWorldAutoUpdate = false
+      }
+    }
     setLanes(built.lanes)
     this.known = finder(built.footprints)
     this.shapes = built.shapes
@@ -695,8 +706,11 @@ export class ModelLayer {
         g.setAttribute(name, new THREE.InstancedBufferAttribute(a, size))
       }
       g.instanceCount = t.count
-      // Heights are the terrain's, exaggerated: the sphere is made to hold any of them.
-      g.boundingSphere = new THREE.Sphere(new THREE.Vector3(t.x, t.y, 60), t.r + 150)
+      // The tile's radius is horizontal. Allow 150 m vertically for the exaggerated ground.
+      g.boundingSphere = new THREE.Sphere(
+        new THREE.Vector3(t.x, t.y, 60),
+        Math.hypot(t.r, 150),
+      )
       const mesh = new THREE.Mesh(g, mat)
       mesh.position.set(ox, oy, 0)
       mesh.renderOrder = BEFORE_GROUND
@@ -867,11 +881,18 @@ export class ModelLayer {
         ? at < CAPITAL_MPP[0]
         : at >= CAPITAL_MPP[0] && at < CAPITAL_MPP[1]
     }
+    // Only a change within the sun's view can alter an otherwise stationary shadow.
+    const show = (mesh: THREE.Mesh, visible: boolean) => {
+      if (visible === mesh.visible) return
+      mesh.visible = visible
+      if (!this.shadowDirty && sun.shadow.getFrustum().intersectsObject(mesh))
+        this.shadowDirty = true
+    }
     for (const { far, parts } of this.treeTiles) {
-      far.visible = mpp(far) > TREE_MPP[1]
+      show(far, mpp(far) > TREE_MPP[1])
       for (const [near, mid] of parts) {
-        near.visible = !far.visible && mpp(near) < TREE_MPP[0]
-        mid.visible = !far.visible && !near.visible
+        show(near, !far.visible && mpp(near) < TREE_MPP[0])
+        show(mid, !far.visible && !near.visible)
       }
     }
   }
@@ -1102,6 +1123,7 @@ export class ModelLayer {
     this.group.visible = true
     this.painting = true
     this.paintCity()
+    this.shadowDirty = true
     sun.shadow.autoUpdate = true
     for (const c of this.group.children)
       c.visible =
@@ -1224,6 +1246,7 @@ export class ModelLayer {
    * them is built again for it, a moment after the year stops changing.
    */
   setYear(year: number) {
+    this.shadowDirty = true
     modelUniforms.year.value = year
     this.drawYear(year)
     planUniforms.year.value = year
@@ -1277,6 +1300,7 @@ export class ModelLayer {
 
   /** From now on each tile is drawn in the lightest of them, their shaders being built. */
   useAll() {
+    this.shadowDirty = true
     this.cityBuilt = true
     this.paintCity()
   }
@@ -1287,6 +1311,7 @@ export class ModelLayer {
    */
   setBeyond(beyond: (x: number, y: number) => number) {
     if (!this.cityMaterials) return
+    this.shadowDirty = true
     const [ox, oy] = this.origin
     // The distance from something convex is greatest at a corner.
     for (const r of this.cityRuns) {
@@ -1323,6 +1348,20 @@ export class ModelLayer {
   fit(target: THREE.Vector3, viewM: number, mpp: number) {
     this.grass.follow(target.x, target.y, mpp)
     this.viewM.value = viewM
+    // A turn or a hover can leave every caster and the sun in exactly the same
+    // place. Keep the request pending until three actually draws a shadow pass.
+    const v = this.shadowView
+    if (
+      this.shadowDirty ||
+      v.x !== target.x ||
+      v.y !== target.y ||
+      v.z !== viewM ||
+      v.w !== mpp
+    ) {
+      sun.shadow.needsUpdate = true
+      this.shadowDirty = false
+      v.set(target.x, target.y, viewM, mpp)
+    }
     const half = Math.min(3200, Math.max(250, viewM * 0.75))
     const cam = sun.shadow.camera
     cam.left = cam.bottom = -half
@@ -1362,6 +1401,7 @@ export class ModelLayer {
     this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.viewProjection)
     const seen = this.frustum.intersectsBox(this.box)
+    if (this.city.visible !== seen) this.shadowDirty = true
     for (const c of this.group.children)
       if (
         (c as THREE.Mesh).isMesh ||
@@ -1411,8 +1451,10 @@ export class ModelLayer {
     this.occlusionBuilt = false
     modelUniforms.grow.value = grow
     this.group.visible = grow > 0.001
-    // The terrain reads the shadow map wherever it is: drawn again only for a model shown.
-    sun.shadow.autoUpdate = this.group.visible
+    if (!this.group.visible) {
+      this.shadowDirty = true
+      sun.shadow.needsUpdate = false
+    }
     const [none, whole] = STREET_MPP
     modelUniforms.street.value = Math.min(1, Math.max(0, (none - mpp) / (none - whole)))
     this.street.visible = modelUniforms.street.value > 0
@@ -2723,7 +2765,9 @@ function treeMaterial(
     const own = float(0.86).add(leaf.z.mul(0.28))
     green = green.mul(mix(float(0.62), sprite.r.mul(0.75).add(0.5).mul(own), onSprig))
   }
-  mat.maskNode = mask
+  // Hidden trees collapse to a point in the vertex shader. Only the leaves
+  // need a fragment mask for the holes in their sprites.
+  if (leaves) mat.maskNode = mask
   const open = occlusion.at(positionWorld.x, positionWorld.y, height)
   mat.aoNode = open
   const wash = mix(float(1), reliefWash(positionWorld.x, positionWorld.y), 0.5)

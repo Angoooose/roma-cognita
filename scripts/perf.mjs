@@ -22,6 +22,7 @@
 //   --year <year>     for views that don't set one
 //   --passes          time the GPU's passes, each frame alone: `frame` is then slower than
 //                     without, where the page works on the next as the GPU draws the last
+//   --turn            turn the camera about a fixed point without sliding it
 //   --flights         fly the camera through FLIGHTS in real time instead, and report how
 //                     many frames came late: what a reader feels as a stutter
 //   --webgl           the WebGL2 fallback rather than WebGPU
@@ -73,6 +74,7 @@ const { values: opts, positionals } = parseArgs({
     scale: { type: 'string', default: '2' },
     year: { type: 'string' },
     passes: { type: 'boolean', default: false },
+    turn: { type: 'boolean', default: false },
     flights: { type: 'boolean', default: false },
     webgl: { type: 'boolean', default: false },
     json: { type: 'string' },
@@ -263,15 +265,17 @@ async function settleAt(query) {
  * several drawn in one would leave most of the work out). With `alone`, each is waited
  * for before the next, so a pass's time is its own and not its wait for the frame before.
  */
-async function sway([frames, alone]) {
+async function sway([frames, alone, turn]) {
   const { view, renderer } = map
   const home = { ...view.state }
   const queue = renderer.backend.device?.queue
   const step = (i) => {
     const a = Math.sin((i / frames) * Math.PI * 2)
     view.state.heading = home.heading + a * 3
-    view.state.x = home.x + a * home.distance * 0.03
-    view.state.y = home.y + a * home.distance * 0.02
+    if (!turn) {
+      view.state.x = home.x + a * home.distance * 0.03
+      view.state.y = home.y + a * home.distance * 0.02
+    }
     view.apply()
     map.tick()
   }
@@ -324,7 +328,7 @@ async function measure(sides) {
     for (let r = 0; r < rounds; r++)
       // Turn about, and the other first each time.
       for (const s of r % 2 ? sides.toReversed() : sides)
-        runs[s.name].push(await s.page.evaluate(sway, [frames, opts.passes]))
+        runs[s.name].push(await s.page.evaluate(sway, [frames, opts.passes, opts.turn]))
     results[name] = {}
     for (const [side, all] of Object.entries(runs)) {
       const of = (k) => median(all.map((r) => r[k]))

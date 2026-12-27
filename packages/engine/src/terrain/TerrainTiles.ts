@@ -12,7 +12,7 @@ import { portraitUniforms } from '../rome/portrait.ts'
 import { planUniforms } from '../rome/shading.ts'
 import type { TileJob, TileResult } from './heightWorker.ts'
 import type { MeshJob, MeshResult, PlateFrame } from './meshWorker.ts'
-import { edgeOf } from './adaptive.ts'
+import { edgeOf, PATCH_INDICES } from './adaptive.ts'
 import { fromHalf } from './half.ts'
 
 /**
@@ -66,6 +66,7 @@ type State = 'idle' | 'loading' | 'ready'
 
 /** A tile's own mesh. */
 interface TileMesh {
+  patches?: MeshResult['patches']
   node: Node
   /** Its grid's vertices a side. */
   size: number
@@ -259,7 +260,12 @@ export class TerrainTiles {
     for (const node of draw) {
       node.mesh!.visible = true
       node.mesh!.geometry = this.geometryFor(node)
-      node.mesh!.material = this.materialFor(node).material
+      const material = this.materialFor(node).material
+      const patches = this.meshes.get(node.key)?.patches
+      if (patches && this.isFine(node)) {
+        this.drawPatches(node, patches)
+        node.mesh!.material = [material]
+      } else node.mesh!.material = material
       node.lastUsed = this.frame
       maxLevelDrawn = Math.max(maxLevelDrawn, node.level)
     }
@@ -401,7 +407,7 @@ export class TerrainTiles {
     return fine ? (this.fineAtFirst ??= createGridGeometry(FINE_AT_FIRST)) : this.geometry
   }
 
-  private onMesh({ key, id, index }: MeshResult) {
+  private onMesh({ key, id, index, patches }: MeshResult) {
     const m = this.meshes.get(key)
     if (!m || m.asked !== id) return
     m.asked = 0
@@ -429,7 +435,32 @@ export class TerrainTiles {
       roomy.set(index)
       m.geometry.setIndex(new THREE.BufferAttribute(roomy, 1))
     }
+    m.patches = patches
     m.geometry.setDrawRange(0, index.length)
+  }
+
+  /** Combine adjacent visible patches into one draw. Include the full skirt depth
+   * and every height the plate can encode, including ground altered by year. */
+  private drawPatches(node: Node, patches: NonNullable<MeshResult['patches']>) {
+    const { x0, y0, size } = node
+    const geometry = node.mesh!.geometry
+    geometry.clearGroups()
+    const low = Math.min(0, node.minHeight * 1.5) - size * 0.04 - 10
+    const high = Math.max(ROME_TOP_M, node.maxHeight * 1.5 + 10)
+    let start = -1
+    let end = 0
+    for (const p of patches) {
+      this.box.min.set(x0 + p.x0 * size - 1, y0 + p.y0 * size - 1, low)
+      this.box.max.set(x0 + p.x1 * size + 1, y0 + p.y1 * size + 1, high)
+      if (!this.frustum.intersectsBox(this.box)) continue
+      // Draw through short gaps to avoid another draw call for a patch or two.
+      if (start < 0 || p.start - end > 2 * PATCH_INDICES) {
+        if (start >= 0) geometry.addGroup(start, end - start, 0)
+        start = p.start
+      }
+      end = p.end
+    }
+    if (start >= 0) geometry.addGroup(start, end - start, 0)
   }
 
   private select(node: Node, eye: THREE.Vector3, focalPx: number, out: Node[]) {

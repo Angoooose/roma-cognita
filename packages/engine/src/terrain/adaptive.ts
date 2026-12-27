@@ -142,3 +142,34 @@ export function edgeOf(size: number) {
   for (let r = side; r > 0; r--) ring.push(r * size)
   return ring
 }
+
+/** Indices per patch, in whole triangles. */
+export const PATCH_INDICES = 1024 * 3
+
+/** The index follows the split tree, so consecutive triangles cover a small patch.
+ * Keep the original triangles and their order, including the skirt at the end. */
+export function gridPatches(index: Uint16Array | Uint32Array, size: number) {
+  const patches = []
+  const ring = edgeOf(size)
+  const n = size * size
+  const side = size - 1
+  for (let start = 0; start < index.length;) {
+    const end = Math.min(start + PATCH_INDICES, index.length)
+    let x0 = side,
+      y0 = side,
+      x1 = 0,
+      y1 = 0
+    for (let i = start; i < end; i++) {
+      const v = index[i] < n ? index[i] : ring[index[i] - n]
+      const x = v % size
+      const y = Math.floor(v / size)
+      x0 = Math.min(x0, x)
+      x1 = Math.max(x1, x)
+      y0 = Math.min(y0, y)
+      y1 = Math.max(y1, y)
+    }
+    patches.push({ start, end, x0: x0 / side, y0: y0 / side, x1: x1 / side, y1: y1 / side })
+    start = end
+  }
+  return patches
+}
