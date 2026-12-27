@@ -87,7 +87,7 @@
 
 - id: herod-archelaus
   names:
-    - { text: "Archelaus, son of Herod", preferred: true }
+    - { text: 'Archelaus, son of Herod', preferred: true }
   sources:
     - source: josephus-aj
       locator: '17.188'
@@ -116,7 +116,7 @@
 
 - id: herod-philip
   names:
-    - { text: "Philip, son of Herod", preferred: true }
+    - { text: 'Philip, son of Herod', preferred: true }
   sources:
     - source: josephus-aj
       locator: '17.189'
