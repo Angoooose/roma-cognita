@@ -2853,14 +2853,13 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Inner Pontus east of the Halys: Amaseia, Phanaroea with Diospolis
-    (Cabira), Zela, Megalopolis (Sebasteia) and eastern Phazemonitis with
-    Neapolis. Its own atom because Antony gave it to
-    kings while the coast stayed in the province: Amaseia "was also given to
-    kings" (Strabo 12.3.39), and Polemon took the land east of the Iris, and
-    very probably Amaseia (Magie I 434–435). The Zela temple state and
-    Ateporix's principality lay inside it and cannot be separated. The line
-    behind the coast is a convention. Takes Comana's ground from comana-pontica.
+    Inner Pontus east of the Halys: Phanaroea with Diospolis (Cabira), Zela and
+    Megalopolis (Sebasteia). Its own atom because Antony gave it to kings while
+    the coast stayed in the province: Polemon took the land east of the Iris (Magie
+    I 434–435), and Pythodoris held it after him (Strabo 12.3.37). Amaseia and Phazemonitis,
+    which passed to Galatia, are cut out of it. The Zela temple state lies inside
+    it and cannot be separated. The line behind the coast is a convention. Takes
+    Comana's ground from comana-pontica.
 
 - id: amnias
   evidence: schematic
@@ -2948,16 +2947,13 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Pompey's Pontus: not a coastal strip but "a continuum of city state
-    territories" (Højte) — Amastris, Sinope and Amisus on the coast, and
-    Pompeiopolis, Neapolis, Amaseia, Diospolis, Zela and Megalopolis inland
-    (Strabo 12.3.1). The country towards Armenia and Colchis went to allied
-    dynasts. Comana, a temple state, lies inside this outline. Takes the
-    Parthenius from bithynia. Inner Pontus east of the Halys is its own atom
-    (pontus-inner), cut out of this one; what is left is
-    the coast from the Parthenius to Themiscyra and the Amnias basin with
-    Pompeiopolis, which went to the kings of Paphlagonia at a date not known
-    (Magie I 434).
+    Pompey's Pontus: not a coastal strip but "a continuum of city state territories"
+    (Højte) — Amastris, Sinope and Amisus on the coast and cities inland (Strabo
+    12.3.1). The country towards Armenia and Colchis went to allied dynasts. Comana,
+    a temple state, lies inside this outline. Takes the Parthenius from bithynia.
+    Inner Pontus east of the Halys (pontus-inner) and the Amnias basin with Pompeiopolis
+    (amnias) are their own atoms, cut out of this one; what is left is the coast
+    from the Parthenius to Themiscyra.
 
 - id: cilicia-campestris
   evidence: derived
@@ -3724,12 +3720,11 @@
   confidence: probable
   review: needs-check
   note: >-
-    Rough Cilicia west of Olba: Coracesium, Hamaxia, Laertes, Selinus,
-    Anemurium and Celenderis (Strabo 14.5.2–3), the cedar coast Antony gave
-    Cleopatra "since it was suited to the building of her fleets" (14.5.3).
-    Strabo's grant ran over "the whole
-    of Cilicia Tracheia except Seleuceia" (14.5.6), which would take in Olba's
-    coast by Corycus and Elaeussa too; that is left with olba (see its note).
+    Rough Cilicia west of Olba: Coracesium, Hamaxia, Laertes, Selinus, Anemurium
+    and Celenderis (Strabo 14.5.2–3), the cedar coast Antony gave Cleopatra "since
+    it was suited to the building of her fleets" (14.5.3). Strabo's grant ran over
+    "the whole of Cilicia Tracheia except Seleuceia" (14.5.6); its eastern coast
+    by Corycus and Elaeussa is its own atom (elaeussa), and Olba's inland is olba.
     Takes every landward edge from its neighbours.
 
 # === The Balkans ===============================================================
