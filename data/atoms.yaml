@@ -5956,6 +5956,55 @@
     Sertorius' mainstay in the 70s (Plut. Sert. 10–12), and Caesar had to
     conquer the Herminius afresh.
 
+- id: lusitania-south
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - [-4.0, 39.5]
+        - at: [-3.55, 39.05]
+          note: the upper Anas, on the line with Citerior
+        - at: [-6.34, 38.92]
+          via: river
+          note: down the Anas to Emerita
+        - at: [-7.0, 38.85]
+          via: river
+        - at: [-7.41, 37.19]
+          via: river
+          note: the mouth of the Anas
+        - [-7.6, 36.7]
+        - [-9.5, 36.7]
+        - [-9.6, 39.0]
+        - [-7.5, 40.5]
+        - [-7.05, 41.05]
+        - at: [-5.746, 41.503]
+          via: river
+          note: Ocelum Duri, up the Durius
+        - [-5.35, 41.25]
+        - [-4.95, 40.85]
+        - [-4.5, 40.5]
+  sources:
+    - source: pliny-nh
+      locator: '3.6'
+      quote: >-
+        The Farther Spain is divided lengthwise into two provinces,
+        Lusitania and Baetica, the former stretching along the
+        northern side of the latter, and being divided from it by the
+        river Ana.
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.112–113'
+      quote: >-
+        After passing the Durius, Lusitania begins.
+      supports: [construction]
+    - { source: hydrorivers }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Southern Lusitania and the Vettones: the part of the further province
+    north of the Anas, up to the Durius. What stays in hispania-ulterior
+    is Baetica. Takes its other edges from the further province.
+
 - id: hispania-ulterior
   evidence: derived
   construction:
@@ -6539,6 +6588,126 @@
     The Arverni of the Allier and the volcanic uplands, with Gergovia, walled
     off from the Province by the Cebenna (BG 7.8). Takes the Cévennes from
     gallia-transalpina.
+
+- id: aquitania
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - at: [-2.5, 47.25]
+          note: off the mouth of the Liger
+        - at: [-2.15, 47.28]
+          note: the mouth of the Liger
+        - at: [-1.55, 47.21]
+          note: up the Liger
+        - at: [0.69, 47.39]
+          via: river
+        - at: [1.9, 47.9]
+          via: river
+        - at: [3.05, 47.1]
+          via: river
+          note: Noviodunum, on the Liger
+        - [3.5, 46.35]
+        - [4.05, 45.95]
+        - [3.9, 44.95]
+        - [3.5, 44.2]
+        - [3.8, 44.0]
+        - [2.5, 43.7]
+        - [1.4, 43.4]
+        - [0.9, 43.2]
+        - at: [0.65, 42.72]
+          via: crest
+        - at: [-1.78, 43.37]
+          via: crest
+          note: the western end of the Pyrenees
+        - [-1.8, 43.5]
+        - [-2.0, 46.5]
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire
+      supports: [construction]
+    - source: strabo
+      locator: '4.2.2'
+      quote: >-
+        This district, however, being too small, they added to it the
+        territory between the Garonne and the Loire.
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Augustus' Aquitania: from the Pyrenees to the Loire, less the Arverni
+    drawn apart and the ground of the Province. The eastern edge is
+    schematic.
+
+- id: belgica
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - [-0.2, 49.45]
+        - at: [0.15, 49.44]
+          note: the mouth of the Sequana
+        - at: [1.1, 49.44]
+          note: up the Sequana
+        - at: [2.35, 48.85]
+          via: river
+          note: Lutetia
+        - at: [2.42, 48.81]
+          via: river
+        - at: [4.36, 48.96]
+          via: river
+          note: up the Matrona (Marne)
+        - at: [5.33, 47.9]
+          via: river
+          note: the springs of the Matrona
+        - [5.25, 47.4]
+        - [6.0, 46.35]
+        - [6.144, 46.202]
+        - [6.9, 46.4]
+        - [7.3, 46.6]
+        - [8.2, 46.8]
+        - [9.0, 47.1]
+        - [9.5, 47.45]
+        - [8.748, 47.69]
+        - at: [4.152, 51.96]
+          via: river
+          note: down the Rhine to the ocean
+        - [3.5, 52.3]
+        - [1.5, 51.2]
+        - [1.0, 50.3]
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the one extending to the upper districts of the Rhine he made
+        dependent upon Lugdunum, the other [he assigned] to the Belgae
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.105'
+      quote: >-
+        From the Scaldis to the Sequana it is Belgic Gaul
+      supports: [construction]
+    - source: caesar-bg
+      locator: '1.1'
+      quote: >-
+        from the Belgae by the Marne and the Seine
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Belgica: north of the Seine and the Marne to the Rhine. The line from
+    the Marne's springs to the Jura is schematic; the Sequani and Helvetii
+    are drawn apart. Pliny's Belgica begins at the Scaldis in one place
+    and takes in the Belgic peoples south of it (4.106), so the Seine is
+    kept.
 
 - id: gallia-comata
   evidence: derived

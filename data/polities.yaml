@@ -672,8 +672,18 @@
   kind: province
   names:
     - { text: Hispania Citerior, lang: la, preferred: true }
+    - text: Hispania Tarraconensis
+      lang: la
+      note: >-
+        Pliny's "Nearer, or Tarraconensian Spain" (3.6), after its chief city;
+        Dio's "district of Tarraco" (53.12.5).
+      sources:
+        - source: pliny-nh
+          locator: '3.6'
+          quote: >-
+            the Nearer, or Tarraconensian Spain
   from: 197 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy
       locator: '32.28'
@@ -699,29 +709,49 @@
     - { source: perea-yebenes-2017 }
     - { source: appian, locator: 'Hisp. 98–100' }
     - { source: strabo, locator: '3.5.1' }
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        What remains, which is [indeed] the greater part of Iberia, is
+        governed by the consul
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        three legions held the recently-subdued
+      supports: [to]
+    - source: strabo
+      locator: '3.3.8'
+      quote: >-
+        Tiberius, who succeeded Augustus Caesar, carried out his
+        intention of placing a military force of three legions in
+        these parts
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Lepidus' in 43 (App. BC 4.2); Octavian's after Philippi on Dio (48.1.3),
-    though Appian calls "Gaul and Spain" Antony's in 40 (BC 5.51); Octavian's
-    from 40 in any case. The triumphs "ex Hispania" of 36–26 (Calvinus,
-    Norbanus, Philippus, Pulcher, Calvisius, Appuleius) name no province and,
-    but for Calvinus' Cerretani, no enemy (Perea Yébenes 2017), so they move no
-    frontier. Caesar's in 27 (Dio 53.12.5). Whether Tarraconensis, Baetica and
-    Lusitania were created in 27, as Dio's list has it, or in 16–13 is disputed;
-    the two Spains are kept to 27 (see hispania-ulterior). Before 68: the
-    Arevaci are its from the fall of Numantia in 133 (App. Hisp. 98), the
-    Baliares from Metellus' conquest of 123 (Strabo 3.5.1); the Celtiberian
-    risings put down by T. Didius and C. Valerius Flaccus in 98–92 (Hisp.
-    99–100) moved no frontier. In 77–73 most of it was Sertorius' (the polity
-    sertorius).
+    Lepidus' in 43 (App. BC 4.2); Octavian's after Philippi on Dio
+    (48.1.3), though Appian calls "Gaul and Spain" Antony's in 40 (BC
+    5.51); Octavian's from 40 in any case. The triumphs "ex Hispania" of
+    36–26 name no province and, but for Calvinus' Cerretani, no enemy
+    (Perea Yébenes 2017), so they move no frontier. Caesar's in 27 (Dio
+    53.12.5), and under Augustus and Tiberius the consular province, with
+    three legions (Strabo 3.4.20, 3.3.8). It gained the Cantabri in the
+    war of 26–19, and in 16–13 the Asturians and Callaeci of the
+    short-lived Transduriana. Before 68: the Arevaci are its from the fall
+    of Numantia in 133 (App. Hisp. 98), the Baliares from Metellus'
+    conquest of 123 (Strabo 3.5.1); the Celtiberian risings put down by T.
+    Didius and C. Valerius Flaccus in 98–92 (Hisp. 99–100) moved no
+    frontier. In 77–73 most of it was Sertorius' (the polity sertorius).
+    Pliny's transfer of the Castulo upland to it from Baetica is not dated
+    by a text read and is not drawn.
 
 - id: hispania-ulterior
   kind: province
   names:
     - { text: Hispania Ulterior, lang: la, preferred: true }
   from: 197 BCE
-  to: after 27 BCE
+  to: { earliest: 17 BCE, latest: 14 BCE }
   sources:
     - source: livy
       locator: '32.28'
@@ -742,25 +772,233 @@
       locator: '53.12.4'
       quote: >-
         Sardinia and Baetica were held to belong to the people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - source: cassius-dio
       locator: '53.12.5'
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [kind, to]
+      supports: [kind]
     - { source: villanueva-acuna-2011, locator: '70–73' }
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [to]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [to]
+    - source: gonzalez-2017
+      locator: '261'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56147/50810
+      quote: >-
+        Aunque no tengamos una fecha precisa, todos los datos apuntan
+        al 15/13 a.C.
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Kept whole to the end of the data. Dio lists Baetica for the people and
-    Lusitania for Caesar at the settlement of January 27 (53.12.4–5), and
-    Albertini (1923) dated the division so; but Dio warns that his list uses
-    later arrangements (53.12.8), and Alföldy (1969), Villanueva Acuña (2011,
-    2016) and López Barja (2017) put Lusitania's creation later, in 16–13, with
-    a separate province north of the Duero before it. Carisius governed "la PH
-    Ulterior tal como existió durante el periodo anterior republicano" from 27
-    (Villanueva Acuña 2011).
+    Dio lists Baetica for the people and Lusitania for Caesar at the
+    settlement of January 27 (53.12.4–5), and Albertini (1923) dated the
+    division so; but Dio warns that his list uses later arrangements
+    (53.12.8). Syme, Alföldy, López Barja (2017), Villanueva Acuña (2011)
+    and González Fernández (2017) put it later, in 16–13, when Augustus
+    was in the West (Dio 54.19–25), with the province north of the Duero
+    beside it (the polity transduriana). Drawn so, and ended at that
+    range. Carisius governed Further Spain as it had stood under the
+    Republic from 27 (Villanueva Acuña 2011).
+
+- id: hispania-baetica
+  kind: province
+  names:
+    - { text: Hispania Baetica, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        Baetica appertains to the people, and a praetor has been sent
+        into the country
+      supports: [kind, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        Iberia Ulterior (Further Spain) about the river Baetis and
+        Celtica Narbonensis (composed the two first).
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '3.6'
+      quote: >-
+        The Farther Spain is divided lengthwise into two provinces,
+        Lusitania and Baetica, the former stretching along the
+        northern side of the latter, and being divided from it by the
+        river Ana.
+      supports: [kind]
+    - source: cassius-dio
+      locator: '53.12.4'
+      quote: >-
+        Sardinia and Baetica were held to belong to the people and the
+        senate
+      supports: [kind]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from, kind]
+    - source: gonzalez-2017
+      locator: '261'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56147/50810
+      quote: >-
+        Aunque no tengamos una fecha precisa, todos los datos apuntan
+        al 15/13 a.C.
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The southern half of Further Spain, divided from Lusitania at the Anas
+    and given to the people's proconsuls. Dio lists it at 27 (53.12.4), in
+    what he warns are later arrangements (53.12.8); modern work puts the
+    division in 16–13 or 15/13, which is drawn.
+
+- id: lusitania
+  kind: province
+  names:
+    - { text: Lusitania, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        The praetor with a lieutenant administers justice amongst the
+        Lusitanians, who are situated next Baetica, and extend as far
+        as the outlets of the river Douro, for at the present time
+        this district is called Lusitania by the inhabitants.
+      supports: [kind, to]
+    - source: cassius-dio
+      locator: '53.12.5'
+      quote: >-
+        to Caesar belonged the remainder of Spain, — that is, the
+        district of Tarraco and Lusitania
+      supports: [kind]
+    - source: pliny-nh
+      locator: '3.6'
+      quote: >-
+        The Farther Spain is divided lengthwise into two provinces,
+        Lusitania and Baetica
+      supports: [kind]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from, kind]
+    - source: gonzalez-2017
+      locator: '261'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56147/50810
+      quote: >-
+        Aunque no tengamos una fecha precisa, todos los datos apuntan
+        al 15/13 a.C.
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' own province north of the Anas as far as the Durius, with
+    Emerita its capital (Strabo 3.4.20). Dio lists it at 27 (53.12.5);
+    modern work puts its creation in 16–13, which is drawn. Some hold that
+    Asturia and Gallaecia were in it for a time (González Fernández 2017
+    reports the view and rejects it); López Barja denies it.
+
+- id: transduriana
+  kind: province
+  names:
+    - { text: Provincia Transduriana, lang: la, preferred: true }
+  from: { earliest: 25 BCE, latest: 22 BCE }
+  to: { earliest: 16 BCE, latest: 14 BCE }
+  sources:
+    - source: bembibre-edict
+      locator: 'll. 6–9 (translation)'
+      url: https://www.ucm.es/archivoepigraficohispania/bronce-de-bembibre
+      quote: >-
+        todos mis legados que presidieron la provincia Transduriana
+      supports: [kind]
+    - source: bembibre-edict
+      locator: 'll. 24–27 (translation)'
+      url: https://www.ucm.es/archivoepigraficohispania/bronce-de-bembibre
+      quote: >-
+        antes de kalendas de marzo … (15 a. C.)
+      supports: [to]
+    - source: villanueva-acuna-2011
+      locator: '67'
+      url: https://dialnet.unirioja.es/descarga/articulo/4087395.pdf
+      quote: >-
+        La creación de la provincia Transduriana se debió producir en
+        el año 25 a.C.
+      supports: [from]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from, to, kind]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The province beyond the Durius that Augustus' edict of 15 BCE names,
+    with L. Sestius Quirinalis among its legates (the bronze of Bembibre).
+    No ancient writer has it. Villanueva Acuña dates its creation to 25
+    and López Barja to 22; drawn between. It ended by 13, its ground
+    passing to Hither Spain. Its extent is disputed: Asturians and
+    Callaeci are drawn; the Cantabri, whom Villanueva includes and López
+    Barja excludes, stay with Hither Spain.
 
 - id: macedonia
   kind: province
@@ -949,15 +1187,31 @@
 - id: gallia-transalpina
   kind: province
   names:
-    - { text: Gallia Transalpina, lang: la, preferred: true }
+    - text: Gallia Transalpina
+      lang: la
+      preferred: true
+      to: 23 BCE
     - text: Gallia Narbonensis
       lang: la
+      preferred: true
+      from: 22 BCE
+      sources:
+        - source: cassius-dio
+          locator: '54.4.1'
+          quote: >-
+            he restored to the people both Cyprus and Gallia Narbonensis
+        - source: pliny-nh
+          locator: '3.31'
+          quote: >-
+            is called the province of [Gallia] Narbonensis, having formerly borne
+            the name of Braccata
       note: >-
-        The later name (Pliny 3.31, "Bracata antea dicta"; Strabo 4.1.1). Dio uses
-        it for 43 and 27 (46.50.4, 53.12.5), but in the names of his own day; when
-        it became official is not known, so it is not the preferred name here.
+        Pliny 3.31; Strabo 17.3.25 "Celtica Narbonensis". Dio uses it for 43 and
+        27 too (46.50.4, 53.12.5), in the names of his own day. When it became
+        official is not known; it is preferred from 22, when the province
+        returned to the people.
   from: { earliest: 121 BCE, latest: 120 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '61'
@@ -1014,6 +1268,24 @@
     - { source: cicero-font, locator: '12, 16' }
     - { source: amela-valverde-2019, locator: '39' }
     - { source: ebel-1976 }
+    - source: cassius-dio
+      locator: '54.4.1'
+      quote: >-
+        he restored to the people both Cyprus and Gallia Narbonensis
+        as districts no longer needing the presence of his armies; and
+        thus proconsuls began to be sent to those provinces also.
+      supports: [kind, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        Iberia Ulterior (Further Spain) about the river Baetis and
+        Celtica Narbonensis (composed the two first).
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '3.31'
+      quote: >-
+        is called the province of [Gallia] Narbonensis
+      supports: [kind, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -1032,7 +1304,9 @@
     surrender of the Allobroges in Fabius' consulship (Per. 61), no later than
     Domitius' proconsulship of 120, in which Broughton has him organise the
     province (MRR I 524). A range of 121–78, for the dispute, would leave the
-    ground blank to about 100, so the later dates stay in this note. The
+    ground blank to about 100, so the later dates stay in this note. Augustus
+    gave it back to the people in 22 (Dio 54.4.1), and proconsuls governed it
+    (Strabo 17.3.25). The
     Cimbri and Teutones crossed it in 109–102 (Arausio, 105; Aquae Sextiae,
     102) without holding it (Per. 65–68); the Salluvii rose in 90 (Per. 73);
     and in the 70s peoples of the Province fought Fonteius himself while
@@ -1419,7 +1693,7 @@
   names:
     - { text: Gallia Comata, lang: la, preferred: true }
   from: 51 BCE
-  to: after 27 BCE
+  to: { earliest: 17 BCE, latest: 14 BCE }
   sources:
     - source: suetonius-iul
       locator: '25'
@@ -1445,25 +1719,235 @@
       quote: >-
         to Caesar belonged … all the Gauls, — that is, Gallia Narbonensis,
         Gallia Lugdunensis, Aquitania, and Belgica
-      supports: [kind, to]
+      supports: [kind]
     - { source: caesar-bg }
     - { source: cah-ix, locator: ch. 9 }
     - { source: goudineau-1990, locator: '161' }
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [to]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
     Conquered progressively 58–50 and held under Caesar's command, but not
-    formally organised as a province until Augustus. Dated from 51, after Alesia
-    and the final campaigns; the single date stands in for eight years of
-    conquest and is the weakest claim in the dataset. Plancus', then Antony's,
-    in 43; Antony's through Calenus to 40, then Octavian's (App. BC 4.2, 5.51).
-    None of the fighting of 43–27 moved the ground: Agrippa against the Aquitani
-    in 38 (App. BC 5.92), Nonius Gallus against the Treveri and Carrinas against
-    the Morini in 30–29 (Dio 51.20.5, 51.21.6), Messalla against the Aquitani in
-    28–27. Augustus took a census of the Gauls in 27 (Dio 53.22.5). Its division
-    into Aquitania, Lugdunensis and Belgica is dated to 27 (Dio 53.12.5) or to
-    16–13; Goudineau (1990) calls the question open, and the province is kept
-    whole to 27.
+    formally organised as a province until Augustus. Dated from 51, after
+    Alesia and the final campaigns; the single date stands in for eight
+    years of conquest and is the weakest claim in the dataset. Plancus',
+    then Antony's, in 43; Antony's through Calenus to 40, then Octavian's
+    (App. BC 4.2, 5.51). None of the fighting of 43–27 moved the ground:
+    Agrippa against the Aquitani in 38 (App. BC 5.92), Nonius Gallus
+    against the Treveri and Carrinas against the Morini in 30–29 (Dio
+    51.20.5, 51.21.6), Messalla against the Aquitani in 28–27. Augustus
+    took a census of the Gauls in 27 (Dio 53.22.5). Its division into
+    Aquitania, Lugdunensis and Belgica (Strabo 4.1.1) is dated to 27 by
+    Dio (53.12.5) and to 16–13 by
+    modern work (Arbabe 2013); Goudineau (1990) calls the question open. Drawn at 16–13,
+    Augustus' second stay in the West (Dio 54.19–25).
+
+- id: gallia-aquitania
+  kind: province
+  names:
+    - { text: Aquitania, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [kind, from, to]
+    - source: pliny-nh
+      locator: '4.108'
+      quote: >-
+        In Aquitanica are
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.12.5'
+      quote: >-
+        Gallia Narbonensis, Gallia Lugdunensis, Aquitania, and Belgica
+      supports: [kind]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Caesar's Aquitani with the fourteen peoples between the Garonne and
+    the Loire that Augustus added (Strabo 4.1.1, 4.2.2). Dated by Dio to
+    27 (53.12.5) and by modern work to 16–13, which is drawn. In 14 CE
+    Germanicus was taking the census of the Gallic provinces (Tac. Ann.
+    1.33).
+
+- id: gallia-lugdunensis
+  kind: province
+  names:
+    - { text: Gallia Lugdunensis, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [kind, from, to]
+    - source: pliny-nh
+      locator: '4.107'
+      quote: >-
+        That part of Gaul which is known as Lugdunensis
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.12.5'
+      quote: >-
+        Gallia Narbonensis, Gallia Lugdunensis, Aquitania, and Belgica
+      supports: [kind]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The middle of Gallia Comata, between the Seine and the Garonne less
+    what went to Aquitania, governed with Lugdunum (Strabo 4.1.1; Pliny
+    4.107). Dated by Dio to 27 and by modern work to 16–13, which is
+    drawn.
+
+- id: gallia-belgica
+  kind: province
+  names:
+    - { text: Gallia Belgica, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [kind, from, to]
+    - source: pliny-nh
+      locator: '4.105'
+      quote: >-
+        From the Scaldis to the Sequana it is Belgic Gaul
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.34'
+      quote: >-
+        He administered the oath of allegiance to his subordinates and
+        the Belgic cities
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.12.5'
+      quote: >-
+        Gallia Narbonensis, Gallia Lugdunensis, Aquitania, and Belgica
+      supports: [kind]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Northern and eastern Gaul to the Rhine, with the Sequani and Helvetii
+    (Pliny 4.106). Dated by Dio to 27 and by modern work to 16–13, which
+    is drawn. The armies on the Rhine stood on its eastern edge under
+    their own commanders.
 
 - id: illyricum
   kind: province
@@ -4941,7 +5425,7 @@
   names:
     - { text: Massilia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '4.1.5'
@@ -4972,6 +5456,16 @@
       supports: [kind, to]
     - { source: strabo, locator: '4.1.4, 4.1.6–9' }
     - { source: caesar-bc, locator: '1.35' }
+    - source: tacitus-ann
+      locator: '4.43'
+      quote: >-
+        a petition from Massilia was considered
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '3.34'
+      quote: >-
+        Massilia, a colony of Phocaean Greeks, and a federate city
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
@@ -5268,7 +5762,7 @@
   names:
     - { text: Astures, lang: la, preferred: true }
   from: before 29 BCE
-  to: after 27 BCE
+  to: 22 BCE
   sources:
     - source: florus
       locator: '2.33.46'
@@ -5291,21 +5785,42 @@
     - { source: curchin-1991 }
     - { source: suetonius-aug, locator: '26.3' }
     - { source: florus, locator: '2.33.47–48' }
+    - source: cassius-dio
+      locator: '53.25.5'
+      quote: >-
+        Augustus himself waged war upon the Astures and upon the
+        Cantabri at one and the same time.
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.25.7–8'
+      quote: >-
+        Titus Carisius took Lancia, the principal fortress of the
+        Astures, after it had been abandoned, and also won over many
+        other places.
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.5.1'
+      quote: >-
+        the Cantabri and the Astures broke out into war again, the
+        Astures on account of the luxurious ways and cruelty of
+        Carisius
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
-    Free of Roman rule to the end of the data: Statilius Taurus' campaign of c.
-    29 (Dio 51.20.5) did not end it, and Augustus' war against them began in 26
-    (Suet. Aug. 26.3; Flor. 2.33.46–48; Dio 53.25). Lancia fell only in 25 (Dio
-    53.25.8). The first text with them is Dio's for 29, the year their claim
-    starts from.
+    Free of Roman rule until Augustus' war of 26–25 (Suet. Aug. 26.3;
+    Flor. 2.33.46–59; Dio 53.25), which took Lancia in 25 (Dio 53.25.8)
+    and ended with the founding of Emerita (53.26.1). The risings of 24,
+    22 and 19 are revolts of conquered people. The first text with them is
+    Dio's for 29, the year their claim starts from. The people is kept to
+    that last rising; their ground is Roman from 25.
 
 - id: cantabri
   kind: people
   names:
     - { text: Cantabri, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: 19 BCE
   sources:
     - source: appian
       locator: 'Hisp. 80'
@@ -5331,20 +5846,40 @@
     - { source: curchin-1991 }
     - { source: suetonius-aug, locator: '26.3' }
     - { source: florus, locator: '2.33.46–48' }
+    - source: cassius-dio
+      locator: '53.25.5'
+      quote: >-
+        Augustus himself waged war upon the Astures and upon the
+        Cantabri at one and the same time.
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.26.1'
+      quote: >-
+        Upon the conclusion of this war Augustus discharged the more
+        aged of his soldiers
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.11.2'
+      quote: >-
+        It seems that the Cantabri who had been captured alive in the
+        war and sold, had killed their masters
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
-    Free of Roman rule to the end of the data: Statilius Taurus' campaign of c.
-    29 (Dio 51.20.5) did not end it, and Augustus' war against them began in 26
-    (Suet. Aug. 26.3; Flor. 2.33.46–48; Dio 53.25). Lancia fell only in 25 (Dio
-    53.25.8).
+    Free of Roman rule until Augustus' war, begun in 26 (Suet. Aug. 26.3;
+    Flor. 2.33.46–59; Dio 53.25) and counted concluded in 25 (Dio
+    53.26.1). They rose again in 24 and 22 and were not finally put down
+    until Agrippa's campaign of 19 (Dio 53.29, 54.5, 54.11), which are
+    drawn as revolts against Rome. The people is kept to that last war;
+    their ground is Roman from 25.
 
 - id: callaeci
   kind: people
   names:
     - { text: Callaeci, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: livy-per
       locator: '56'
@@ -5378,15 +5913,31 @@
     - { source: strabo, locator: '3.3–4' }
     - { source: curchin-1991 }
     - { source: appian, locator: 'Hisp. 72' }
+    - source: orosius
+      locator: '6.21.6'
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        Antistius et Firmius legati magnis grauibusque bellis
+        perdomuerunt.
+      supports: [to]
+    - source: orosius
+      locator: '6.21.7'
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        Medullium montem Minio flumini inminentem, in quo se magna
+        multitudo hominum tuebatur
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    D. Brutus raided them to the Lethe and the Nimis in 137 (App. Hisp. 72; Livy
-    Per. 56), but conquered nothing. No source
-    records either their conquest or their independence in 43–27.
-    Villanueva Acuña (2011, 2016) holds that the Cantabrian wars touched their
-    lands only at the margin, and reads the caetra coins of 27–25 from the Braga
-    and Lugo country as signs of a pacified rear.
+    D. Brutus raided them to the Lethe and the Nimis in 137 (App. Hisp.
+    72; Livy Per. 56), and Caesar reached Brigantium by sea, but neither
+    conquered them. Augustus' legates subdued the further parts of
+    Gallaecia in the Cantabrian war and besieged them on Mons Medullius
+    (Oros. 6.21.6–7; Flor. 2.33.50), so they are drawn free to 26.
+    Strabo's northern district "now called Gallicians" is the consul's
+    (3.4.20). Villanueva Acuña holds that the war touched them only at the
+    margin.
 
 - id: creta-koinon
   kind: league
@@ -7162,7 +7713,7 @@
   names:
     - { text: Britanni, lang: la, preferred: true }
   from: before 55 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: caesar-bg
       locator: '4.21'
@@ -7174,10 +7725,34 @@
       quote: >-
         the Britons seemed likely to make terms with him
       supports: [kind, to]
+    - source: strabo
+      locator: '4.5.3'
+      quote: >-
+        At the present time, however, some of the princes there have,
+        by their embassies and solicitations, obtained the friendship
+        of Augustus Caesar
+      supports: [kind, to]
+    - source: res-gestae
+      locator: '32'
+      quote: >-
+        Dumnobellaunus and Tincommius, Kings of the Britons
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '12.32'
+      quote: >-
+        the army was led against the Deceangi
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
-    The peoples of Britain, taken together as Caesar takes them; his war there was with Cassivellaunus and the states that had given him the command (BG 5.11).
+    The peoples of Britain, taken together as Caesar takes them; his war
+    there was with Cassivellaunus and the states that had given him the
+    command (BG 5.11). Augustus planned expeditions that he did not make
+    (Dio 53.22.5, 53.25.2); two British kings, Dumnobellaunus and
+    Tincommius, came to him as suppliants (RG 32), in years not given, and
+    in Strabo's day princes sought his friendship while the island paid
+    duties and held no garrison (4.5.3). Rome's war there was still to
+    come in 43 CE and after (Tac. Ann. 12).
 
 - id: mandubii
   kind: people

@@ -263,7 +263,7 @@
   type: province-of
   of: rome
   from: 197 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 197 B.C., p. 333'
@@ -286,6 +286,12 @@
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
       supports: [type, to]
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        What remains, which is [indeed] the greater part of Iberia, is
+        governed by the consul
+      supports: [type, of, to]
   confidence: certain
   review: draft
   note: >-
@@ -297,7 +303,7 @@
   type: province-of
   of: rome
   from: 197 BCE
-  to: after 27 BCE
+  to: { earliest: 17 BCE, latest: 14 BCE }
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 197 B.C., p. 333'
@@ -318,16 +324,117 @@
       locator: '53.12.4'
       quote: >-
         Sardinia and Baetica were held to belong to the people and the senate
-      supports: [type, to]
+      supports: [type]
     - source: cassius-dio
       locator: '53.12.5'
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [type, to]
+      supports: [type]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [to]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [to]
   confidence: certain
   review: draft
   note: As hispania-citerior; in 27 split by Dio into Baetica and Lusitania.
+
+- polity: hispania-baetica
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        Baetica appertains to the people, and a praetor has been sent
+        into the country
+      supports: [type, of, to]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The people's province, from the division of Further Spain.
+
+- polity: lusitania
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        The praetor with a lieutenant administers justice amongst the
+        Lusitanians, who are situated next Baetica, and extend as far
+        as the outlets of the river Douro, for at the present time
+        this district is called Lusitania by the inhabitants.
+      supports: [type, of, to]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' province, from the division of Further Spain.
+
+- polity: transduriana
+  type: province-of
+  of: rome
+  from: { earliest: 25 BCE, latest: 22 BCE }
+  to: { earliest: 16 BCE, latest: 14 BCE }
+  sources:
+    - source: bembibre-edict
+      locator: 'll. 6–9 (translation)'
+      url: https://www.ucm.es/archivoepigraficohispania/bronce-de-bembibre
+      quote: >-
+        todos mis legados que presidieron la provincia Transduriana
+      supports: [type, of]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Governed by Augustus' legates.
 
 - polity: macedonia
   type: province-of
@@ -451,7 +558,7 @@
   type: province-of
   of: rome
   from: { earliest: 121 BCE, latest: 120 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '61'
@@ -489,6 +596,17 @@
         and all the Gauls, — that is, Gallia Narbonensis, Gallia Lugdunensis,
         Aquitania, and Belgica
       supports: [type, to]
+    - source: cassius-dio
+      locator: '54.4.1'
+      quote: >-
+        he restored to the people both Cyprus and Gallia Narbonensis
+      supports: [type, of, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        Iberia Ulterior (Further Spain) about the river Baetis and
+        Celtica Narbonensis (composed the two first).
+      supports: [type, of, to]
   confidence: probable
   review: draft
   note: >-
@@ -794,7 +912,7 @@
   type: province-of
   of: rome
   from: 51 BCE
-  to: after 27 BCE
+  to: { earliest: 17 BCE, latest: 14 BCE }
   sources:
     - source: suetonius-iul
       locator: '25'
@@ -819,12 +937,135 @@
       quote: >-
         to Caesar belonged … all the Gauls, — that is, Gallia Narbonensis,
         Gallia Lugdunensis, Aquitania, and Belgica
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: caesar-bg }
     - { source: cah-ix, locator: ch. 9 }
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: [to]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: Not formally a province until Augustus; see the polity.
+
+- polity: gallia-aquitania
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [type, of, to]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' province, under his legates, from the division of Gallia
+    Comata.
+
+- polity: gallia-lugdunensis
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [type, of, to]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' province, under his legates, from the division of Gallia
+    Comata.
+
+- polity: gallia-belgica
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [type, of, to]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' province, under his legates, from the division of Gallia
+    Comata.
 
 - polity: illyricum
   type: province-of
@@ -2236,7 +2477,7 @@
   type: allied-to
   of: rome
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '47'
@@ -2272,6 +2513,16 @@
         he at that time deprived them of their arms, ships, and money, and later
         of everything else except the name of freedom.
       supports: []
+    - source: pliny-nh
+      locator: '3.34'
+      quote: >-
+        Massilia, a colony of Phocaean Greeks, and a federate city
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '4.43'
+      quote: >-
+        a petition from Massilia was considered
+      supports: [to]
   confidence: uncertain
   review: draft
   note: >-
