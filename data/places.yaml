@@ -148,18 +148,24 @@
   names:
     - { text: Ephesus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status:
     - value: provincial seat
       from: 129 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         From Aquillius' organisation of the province. No source names a capital
-        before Cicero's day: governors spent their time chiefly at Ephesus and
-        Pergamum (Kallet-Marx 1995, 114–115).
+        before Cicero's day: governors spent their time chiefly at Ephesus and Pergamum
+        (Kallet-Marx 1995, 114–115).
   sources:
     - { source: pleiades, locator: places/599612 }
+    - source: cassius-dio
+      locator: 51.20.6
+      quote: >-
+        These cities had at that time attained chief place in Asia and in Bithynia
+        respectively.
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -170,7 +176,7 @@
   names:
     - { text: Pergamum, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status:
     - value: conventus
@@ -184,11 +190,18 @@
       from: 88 BCE
       to: 86 BCE
       note: >-
-        Mithridates' seat in Asia: "Mithridates, who was staying at Pergamum"
-        (Plut. Sulla 11.1); Fimbria drove him out in 85 (App. Mithr. 52).
-    - { value: conventus, from: 85 BCE, to: after 27 BCE }
+        Mithridates' seat in Asia: "Mithridates, who was staying at Pergamum" (Plut.
+        Sulla 11.1); Fimbria drove him out in 85 (App. Mithr. 52).
+    - value: conventus
+      from: 85 BCE
+      to: after 14 CE
   sources:
     - { source: pleiades, locator: places/550812 }
+    - source: pliny-nh
+      locator: '5.126'
+      quote: >-
+        The jurisdiction of this district is called that of Pergamus
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -201,7 +214,7 @@
     - { text: Stratonicaea }
     - { text: Hadrianopolis }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 4
   sources:
     - source: pleiades
@@ -278,7 +291,7 @@
   names:
     - { text: Zela, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   sources:
     - { source: pleiades, locator: places/857382 }
@@ -306,7 +319,7 @@
   names:
     - { text: Nicopolis, preferred: true }
   from: 66 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   sources:
     - { source: pleiades, locator: places/857248 }
@@ -381,12 +394,23 @@
     - { text: Rhodus, preferred: true }
     - { text: Rhodos }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 1
   status: civitas libera
   labelSide: s
   sources:
     - { source: pleiades, locator: places/590030 }
+    - source: strabo
+      locator: 14.2.5
+      quote: >-
+        it not only has remained autonomous
+      supports: [status, to]
+    - source: cassius-dio
+      locator: 60.24.4
+      quote: >-
+        The Rhodians were deprived of their liberty because they had impaled some
+        Romans
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -800,7 +824,7 @@
   names:
     - { text: Nicomedia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: royal seat
@@ -1722,18 +1746,24 @@
   names:
     - { text: Smyrna, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: conventus
       from: 129 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
-        When the assize districts were first drawn is not recorded; dated from
-        Aquillius' organisation of the province.
+        When the assize districts were first drawn is not recorded; dated from Aquillius'
+        organisation of the province.
   labelSide: w
   sources:
     - { source: pleiades, locator: places/550893 }
+    - source: pliny-nh
+      locator: '5.120'
+      quote: >-
+        A great part also of Aeolia, of which we shall have presently to speak, has
+        recourse to the jurisdiction of Smyrna
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -1745,18 +1775,23 @@
     - { text: Sardes, preferred: true }
     - { text: Sardis }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: conventus
       from: 129 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
-        When the assize districts were first drawn is not recorded; dated from
-        Aquillius' organisation of the province.
+        When the assize districts were first drawn is not recorded; dated from Aquillius'
+        organisation of the province.
   labelSide: n
   sources:
     - { source: pleiades, locator: places/550867 }
+    - source: pliny-nh
+      locator: '5.111'
+      quote: >-
+        This jurisdiction is now called that of Sardes
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -1767,11 +1802,39 @@
   names:
     - { text: Miletus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: e
   sources:
     - { source: pleiades, locator: places/599799 }
+  confidence: certain
+  review: draft
+
+- id: tralles
+  pleiades: '599987'
+  kind: settlement
+  location: [27.8346, 37.8598]
+  names:
+    - text: Tralles
+      preferred: true
+    - text: Caesarea
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/599987
+    - source: strabo
+      locator: 14.1.42
+      quote: >-
+        And it is as well peopled as any other city in Asia by people of means
+      supports: [to]
+    - source: magie-1950
+      locator: vol. I, p. 469
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        in gratitude assumed the name Caesareia
+      supports: []
   confidence: certain
   review: draft
 
@@ -1783,18 +1846,46 @@
     - { text: Laodicea, preferred: true }
     - { text: Laodicea ad Lycum }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: conventus
       from: c. 82 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
-        The seat of the Cibyratic assize district, which could only be Asia's
-        once Murena had put down Cibyra's tyranny (Strabo 13.4.17).
+        The seat of the Cibyratic assize district, which could only be Asia's once
+        Murena had put down Cibyra's tyranny (Strabo 13.4.17).
   labelSide: e
   sources:
     - { source: pleiades, locator: places/638955 }
+    - source: strabo
+      locator: 13.4.17
+      quote: >-
+        none the less the jurisdiction of Cibyra is rated among the greatest in Asia
+      supports: [status]
+  confidence: certain
+  review: draft
+
+- id: apamea-phrygiae
+  pleiades: '638751'
+  kind: settlement
+  location: [30.1716, 38.0701]
+  names:
+    - text: Apamea
+      preferred: true
+    - text: Celaenae
+    - text: Apamea Cibotus
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/638751
+    - source: strabo
+      locator: 12.8.15
+      quote: >-
+        Apameia is a great emporium of Asia
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -1865,7 +1956,7 @@
   names:
     - { text: Mytilene, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: e
   sources:
@@ -1880,7 +1971,7 @@
   names:
     - { text: Sinope, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: royal seat
@@ -1890,9 +1981,25 @@
         Eupator "was both born and reared at Sinopê; and he accorded it special
         honour and treated it as the metropolis of his kingdom" (Strabo 12.3.11).
         Lucullus took it in 70 and made it free (App. Mithr. 83).
+    - value: colonia
+      from: before 27 BCE
+      to: after 14 CE
+      note: >-
+        A Roman colony, Caesar's.
   labelSide: n
   sources:
     - { source: pleiades, locator: places/857321 }
+    - source: strabo
+      locator: 12.3.11
+      quote: >-
+        at present it has received also a colony of Romans
+      supports: [status, to]
+    - source: magie-1950
+      locator: vol. I, p. 459
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        by founding colonies at Sinope, Apameia and probably Parium
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -1903,18 +2010,29 @@
   names:
     - { text: Ancyra, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status:
     - value: royal seat
       from: 63 BCE
-      to: after 27 BCE
+      to: 26 BCE
       note: >-
-        From Pompey's confirmation of Deiotarus; before him the Galatians were
-        ruled by tetrarchs, and Ancyra was the Tectosages' town.
+        From Pompey's confirmation of Deiotarus; before him the Galatians were ruled
+        by tetrarchs, and Ancyra was the Tectosages' town.
+    - value: provincial seat
+      from: 25 BCE
+      to: after 14 CE
+      note: >-
+        Chief town of the province of Galatia made on Amyntas' death.
   labelSide: n
   sources:
     - { source: pleiades, locator: places/619103 }
+    - source: magie-1950
+      locator: vol. I, p. 455
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        became the administrative centre of the new province
+      supports: [status]
   confidence: certain
   review: needs-check
   note: >-
@@ -1926,16 +2044,95 @@
   kind: settlement
   location: [35.4744, 38.7264]
   names:
-    - { text: Mazaca, preferred: true }
-    - { text: Mazaka }
-    - { text: Eusebeia, note: 'called "Eusebeia" with "near the Argaeus" (Strabo 12.2.7)' }
+    - text: Mazaca
+      preferred: true
+    - text: Mazaka
+    - text: Eusebeia
+      note: called "Eusebeia" with "near the Argaeus" (Strabo 12.2.7)
+    - text: Caesarea
+      from:
+        earliest: 25 BCE
+        latest: 14 CE
+      note: Archelaus renamed Mazaca for Augustus (Magie I 493); the year is not
+        known.
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: royal seat
   labelSide: e
   sources:
     - { source: pleiades, locator: places/629035 }
+    - source: strabo
+      locator: 12.2.7
+      quote: >-
+        Mazaca, the metropolis of the tribe
+      supports: [status, to]
+    - source: magie-1950
+      locator: vol. I, p. 493
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        calling it, in honour of his patron, Caesareia
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: elaeussa-sebaste
+  pleiades: '648628'
+  kind: settlement
+  location: [34.1744, 36.4822]
+  names:
+    - text: Elaeussa
+      preferred: true
+    - text: Sebaste
+  from:
+    earliest: 25 BCE
+    latest: 12 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: royal seat
+      from:
+        earliest: 25 BCE
+        latest: 12 BCE
+      to: after 14 CE
+      note: >-
+        Archelaus' residence on the Cilician coast.
+  sources:
+    - source: pleiades
+      locator: places/648628
+    - source: strabo
+      locator: 14.5.6
+      quote: >-
+        Elaeussa, an island lying close to the mainland, which Archelaus settled,
+        making it a royal residence
+      supports: [status, from, to]
+    - source: josephus-aj
+      locator: '16.131'
+      quote: >-
+        the island] Eleusa, which hath now changed its name for Sebaste, he met
+        with Archelaus, king of Cappadocia
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: tyana
+  pleiades: '648801'
+  kind: settlement
+  location: [34.5722, 37.8232]
+  names:
+    - text: Tyana
+      preferred: true
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/648801
+    - source: strabo
+      locator: 12.2.7
+      quote: >-
+        in the prefecture Tyanitis, one of the ten above mentioned is Tyana
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -1946,11 +2143,218 @@
   names:
     - { text: Iconium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: s
   sources:
     - { source: pleiades, locator: places/648647 }
+  confidence: certain
+  review: draft
+
+- id: perge
+  pleiades: '639048'
+  kind: settlement
+  location: [30.8533, 36.9645]
+  names:
+    - text: Perge
+      preferred: true
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/639048
+  confidence: certain
+  review: draft
+
+- id: antiochia-pisidiae
+  pleiades: '609307'
+  kind: settlement
+  location: [31.1899, 38.3054]
+  names:
+    - text: Antiochia
+      preferred: true
+    - text: Antioch near Pisidia
+    - text: Colonia Caesarea
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 2
+  status:
+    - value: colonia
+      from:
+        earliest: 25 BCE
+        latest: 6 BCE
+      to: after 14 CE
+      note: >-
+        Colonia Caesarea, probably soon after 25.
+  sources:
+    - source: pleiades
+      locator: places/609307
+    - source: strabo
+      locator: 12.8.14
+      quote: >-
+        the Antiocheia near Pisidia, as it is called, the former lying wholly
+        in a plain, whereas the latter is on a hill and has a colony of Romans
+      supports: [status, to]
+    - source: magie-1950
+      locator: vol. I, p. 459
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        probably soon after the annexation of the province
+      supports: [status]
+    - source: res-gestae
+      locator: '28'
+      quote: >-
+        I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
+        provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
+      supports: [status]
+  confidence: certain
+  review: draft
+
+- id: cremna
+  pleiades: '638814'
+  kind: settlement
+  location: [30.689, 37.4988]
+  names:
+    - text: Cremna
+      preferred: true
+    - text: Colonia Iulia Augusta Felix Cremna
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from:
+        earliest: 25 BCE
+        latest: 6 BCE
+      to: after 14 CE
+      note: >-
+        Founded by Augustus in the two decades after 25; the Via Sebaste among
+        the colonies was finished in 6.
+  sources:
+    - source: pleiades
+      locator: places/638814
+    - source: strabo
+      locator: 12.6.5
+      quote: >-
+        Now Cremna is occupied by Roman colonists
+      supports: [status, to]
+    - source: res-gestae
+      locator: '28'
+      quote: >-
+        I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
+        provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
+      supports: [status]
+  confidence: certain
+  review: draft
+
+- id: comama
+  pleiades: '638812'
+  kind: settlement
+  location: [30.3143, 37.3221]
+  names:
+    - text: Comama
+      preferred: true
+    - text: Colonia Iulia Augusta Prima Fida Comama
+  from:
+    earliest: 25 BCE
+    latest: 6 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from:
+        earliest: 25 BCE
+        latest: 6 BCE
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/638812
+    - source: magie-1950
+      locator: vol. I, p. 462
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Under its new name it appeared as Colonia Julia Augusta Prima
+      supports: [status]
+    - source: res-gestae
+      locator: '28'
+      quote: >-
+        I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
+        provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
+      supports: [status]
+  confidence: certain
+  review: draft
+
+- id: olbasa
+  pleiades: '639015'
+  kind: settlement
+  location: [30.0093, 37.3075]
+  names:
+    - text: Olbasa
+      preferred: true
+    - text: Colonia Iulia Augusta Olbasa
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from:
+        earliest: 25 BCE
+        latest: 6 BCE
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/639015
+    - source: magie-1950
+      locator: vol. I, p. 462
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        At Cremna and Olbasa (and presumably at Comama also) the colonists had
+        the full liberty enjoyed by Roman citizens.
+      supports: [status]
+    - source: res-gestae
+      locator: '28'
+      quote: >-
+        I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
+        provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
+      supports: [status]
+  confidence: certain
+  review: draft
+
+- id: lystra
+  pleiades: '648699'
+  kind: settlement
+  location: [32.3445, 37.5883]
+  names:
+    - text: Lystra
+      preferred: true
+    - text: Colonia Iulia Felix Gemina Lustra
+  from:
+    earliest: 25 BCE
+    latest: 6 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from:
+        earliest: 25 BCE
+        latest: 6 BCE
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/648699
+    - source: magie-1950
+      locator: vol. I, p. 463
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        named Julia Felix Gemina Lustra
+      supports: [status]
+    - source: res-gestae
+      locator: '28'
+      quote: >-
+        I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
+        provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -2184,7 +2588,7 @@
   names:
     - { text: Salamis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   labelSide: e
   sources:
@@ -3585,7 +3989,7 @@
   names:
     - { text: Halicarnassus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
@@ -3600,7 +4004,7 @@
   names:
     - { text: Cnidus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
@@ -3615,7 +4019,7 @@
   names:
     - { text: Cos, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
@@ -3630,7 +4034,7 @@
   names:
     - { text: Chios, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
@@ -3645,11 +4049,29 @@
   names:
     - { text: Samos, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
+  status:
+    - value: civitas libera
+      from:
+        earliest: 20 BCE
+        latest: 19 BCE
+      to: after 14 CE
+      note: >-
+        Augustus freed the islanders after wintering among them.
   sources:
     - { source: pleiades, locator: places/599925 }
+    - source: cassius-dio
+      locator: 54.9.7
+      quote: >-
+        In recognition of his stay he gave the islanders their freedom
+      supports: [status]
+    - source: pliny-nh
+      locator: '5.135'
+      quote: >-
+        There is Samos also, a free island
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -3660,12 +4082,138 @@
   names:
     - { text: Cyzicus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
-  status: civitas libera
+  status:
+    - value: civitas libera
+      from: before 133 BCE
+      to: 21 BCE
+    - value: civitas libera
+      from: 15 BCE
+      to: after 14 CE
+      note: >-
+        Augustus took away its freedom in 20 after Romans were put to death in a
+        riot, and gave it back in 15; Tiberius took it again in 25.
   labelSide: n
   sources:
     - { source: pleiades, locator: places/511218 }
+    - source: cassius-dio
+      locator: 54.7.6
+      quote: >-
+        He reduced the people of Cyzicus to slavery because during a factious quarrel
+        they had flogged and put to death some Romans.
+      supports: [status]
+    - source: cassius-dio
+      locator: 54.23.7
+      quote: >-
+        restored to the people of Cyzicus their freedom
+      supports: [status]
+  confidence: certain
+  review: draft
+
+- id: apamea-myrlea
+  pleiades: '511194'
+  kind: settlement
+  location: [28.8827, 40.3756]
+  names:
+    - text: Apamea
+      preferred: true
+    - text: Myrlea
+    - text: Colonia Iulia Concordia
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from: before 27 BCE
+      to: after 14 CE
+      note: >-
+        Caesar's colony.
+  sources:
+    - source: pleiades
+      locator: places/511194
+    - source: pliny-nh
+      locator: '5.149'
+      quote: >-
+        In the interior of Bithynia are the colony of Apamea
+      supports: [status, to]
+    - source: magie-1950
+      locator: vol. I, p. 459
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        by founding colonies at Sinope, Apameia and probably Parium
+      supports: [status]
+  confidence: certain
+  review: draft
+
+- id: parium
+  pleiades: '511354'
+  kind: settlement
+  location: [27.0703, 40.4237]
+  names:
+    - text: Parium
+      preferred: true
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: before 27 BCE
+      to: after 14 CE
+      note: >-
+        Probably Caesar's colony.
+  sources:
+    - source: pleiades
+      locator: places/511354
+    - source: pliny-nh
+      locator: '5.141'
+      quote: >-
+        the colony of Parium
+      supports: [status, to]
+    - source: magie-1950
+      locator: vol. I, p. 459
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        by founding colonies at Sinope, Apameia and probably Parium
+      supports: [status]
+  confidence: certain
+  review: draft
+
+- id: alexandria-troas
+  pleiades: '550434'
+  kind: settlement
+  location: [26.1576, 39.7517]
+  names:
+    - text: Alexandria Troas
+      preferred: true
+    - text: Antigonia Troas
+    - text: Colonia Augusta Troadensium
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 2
+  status:
+    - value: colonia
+      from:
+        earliest: 27 BCE
+        latest: 14 CE
+      to: after 14 CE
+      note: >-
+        Augustus' colony; the year is not known.
+  sources:
+    - source: pleiades
+      locator: places/550434
+    - source: strabo
+      locator: 13.1.26
+      quote: >-
+        at present it not only has received a colony of Romans but is one of the
+        notable cities of the world
+      supports: [status, to]
+    - source: magie-1950
+      locator: vol. I, p. 472
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        he established a colony at Alexandria Troas
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -3676,7 +4224,7 @@
   names:
     - { text: Nicaea, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
@@ -3692,7 +4240,7 @@
     - { text: Heraclea Pontica, preferred: true }
     - { text: Heraclea }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
@@ -3707,7 +4255,7 @@
   names:
     - { text: Amisus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
@@ -3722,11 +4270,138 @@
   names:
     - { text: Amasia, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/857018 }
+  confidence: certain
+  review: draft
+
+- id: sebastopolis-pontus
+  pleiades: '629076'
+  kind: settlement
+  location: [36.0834, 39.9974]
+  names:
+    - text: Sebastopolis
+      preferred: true
+    - text: Carana
+  from: before 3 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: places/629076
+    - source: strabo
+      locator: 12.3.37
+      quote: >-
+        the people having incorporated Carana into it
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: sebasteia
+  pleiades: '629075'
+  kind: settlement
+  location: [37.0166, 39.749]
+  names:
+    - text: Sebasteia
+      preferred: true
+    - text: Megalopolis
+  from: 63 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: places/629075
+    - source: strabo
+      locator: 12.3.37
+      quote: >-
+        Pompey added many provinces to the boundaries of Zelitis, and named Zela,
+        as he did Megalopolis, a city
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Pompey's Megalopolis, renamed Sebasteia for Augustus.
+
+- id: cabira
+  pleiades: '857177'
+  kind: settlement
+  location: [37.0201, 40.5892]
+  names:
+    - text: Cabira
+      preferred: true
+    - text: Diospolis
+    - text: Sebaste
+    - text: Neocaesarea
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: royal seat
+      from: before 14 CE
+      to: after 14 CE
+      note: >-
+        Pythodoris renamed it Sebaste and lived there.
+  sources:
+    - source: pleiades
+      locator: places/857177
+    - source: strabo
+      locator: 12.3.31
+      quote: >-
+        Pythodoris further adorned it and changed its name to Sebaste; and she
+        uses the city as a royal residence.
+      supports: [status, to]
+  confidence: certain
+  review: draft
+
+- id: pompeiopolis
+  pleiades: '845041'
+  kind: settlement
+  location: [34.2141, 41.5184]
+  names:
+    - text: Pompeiopolis
+      preferred: true
+  from: 63 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: places/845041
+    - source: strabo
+      locator: 12.3.40
+      quote: >-
+        here, too, a place was proclaimed a city, I mean Pompeiupolis
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: gangra
+  pleiades: '844926'
+  kind: settlement
+  location: [33.6134, 40.6013]
+  names:
+    - text: Gangra
+      preferred: true
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: royal seat
+      from: 36 BCE
+      to: 7 BCE
+      note: >-
+        The seat of the last king of Paphlagonia.
+  sources:
+    - source: pleiades
+      locator: places/844926
+    - source: strabo
+      locator: 12.3.41
+      quote: >-
+        Deiotarus, the son of Castor, surnamed Philadelphus, who possessed Gangra,
+        the royal residence of Morzeus
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -3737,7 +4412,7 @@
   names:
     - { text: Trapezus, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: n
   sources:
@@ -3753,11 +4428,64 @@
     - { text: Pessinus, preferred: true }
     - { text: Pessinous }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/609500 }
+  confidence: certain
+  review: draft
+
+- id: tavium
+  pleiades: '154948553'
+  kind: settlement
+  location: [34.5071, 39.8582]
+  names:
+    - text: Tavium
+      preferred: true
+    - text: Tavia
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: places/154948553
+    - source: strabo
+      locator: 12.5.2
+      quote: >-
+        Tavium, the emporium of the people in that part of the country
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: germa
+  pleiades: '609351'
+  kind: settlement
+  location: [31.6285, 39.5329]
+  names:
+    - text: Germa
+      preferred: true
+    - text: Colonia Iulia Augusta Felix Germena
+  from:
+    earliest: 25 BCE
+    latest: 6 BCE
+  to: after 14 CE
+  prominence: 4
+  status:
+    - value: colonia
+      from:
+        earliest: 25 BCE
+        latest: 6 BCE
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: places/609351
+    - source: magie-1950
+      locator: vol. I, p. 464
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Julia Augusta Felix Germenorum was established
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -3768,7 +4496,7 @@
   names:
     - { text: Side, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
@@ -3784,7 +4512,7 @@
     - { text: Attalia, preferred: true }
     - { text: Attalea }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
@@ -3800,7 +4528,7 @@
     - { text: Xanthus, preferred: true }
     - { text: Xanthos }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
@@ -3815,11 +4543,32 @@
   names:
     - { text: Patara, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
     - { source: pleiades, locator: places/639042 }
+  confidence: certain
+  review: draft
+
+- id: limyra
+  pleiades: '638961'
+  kind: settlement
+  location: [30.1701, 36.3418]
+  names:
+    - text: Limyra
+      preferred: true
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: places/638961
+    - source: velleius
+      locator: 2.102.3
+      quote: >-
+        he died in a city of Lycia which they call Limyra
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3832,7 +4581,7 @@
     - { text: Komana }
     - { text: Comana Pontica }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
@@ -4123,13 +4872,24 @@
   kind: settlement
   location: [32.4066, 34.7572]
   names:
-    - { text: Paphos, preferred: true }
+    - text: Paphos
+      preferred: true
+    - text: Augusta
+      from: 15 BCE
+      note: The name the senate let the Paphians give their city after an earthquake
+        (Dio 54.23.7).
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
     - { source: pleiades, locator: places/707586 }
+    - source: cassius-dio
+      locator: 54.23.7
+      quote: >-
+        gave money to the Paphians, who had suffered from an earthquake, besides allowing
+        them, by a decree, to call their city Augusta
+      supports: []
   confidence: certain
   review: draft
 
@@ -4140,7 +4900,7 @@
   names:
     - { text: Citium, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
