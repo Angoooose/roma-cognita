@@ -1,25 +1,25 @@
 # Corrections to Itiner-e's dating of its roads (DESIGN.md §7.4). The map draws only
-# the roads Itiner-e dates to 27 BCE or earlier (pipeline/src/roads/dating.ts); some
-# of the oldest roads out of Rome it leaves undated, or dates by a later paving. A
+# the roads Itiner-e dates to 14 CE or earlier (pipeline/src/roads/dating.ts); it
+# leaves some roads in use by then undated, or dates them by a later paving. A
 # record here dates every segment of one Itiner-e line, by its name, from the year
 # the sources show the road in use, and the roads build applies it and says so.
 #
-# Only a road the sources show in use in the window is corrected. Left undated, and
+# Only a road the sources show in use by 14 CE is corrected. Left undated, and
 # why: Rome-Portus (the Via Portuensis, built for Claudius' harbour; its first stretch
 # was the older Via Campana, which the model of Rome draws), Rome-Ardea (the Via
-# Ardeatina, not attested in the window, and where it began is disputed: Platner &
+# Ardeatina, not attested in these years, and where it began is disputed: Platner &
 # Ashby, Via Ardeatina, pp. 560–561), Rome-Veii (the Via Triumphalis, which no bridge
 # reached from the city before Nero's: Platner & Ashby, Via Triumphalis, p. 569).
 #
 # Livy often names a road as his own day knew it, so an early event on one shows at
-# least that the road ran in his lifetime, within the window; where Livy is the only
+# least that the road ran in his lifetime, under Augustus; where Livy is the only
 # witness the record says so.
 
 - id: salaria
   itinere: Rome-Reate
   name: Via Salaria
   from: before 361 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy
       locator: '7.9.6'
@@ -56,7 +56,7 @@
   itinere: Rome-Nomentum
   name: Via Nomentana
   from: before 449 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy
       locator: '3.52.3'
@@ -85,7 +85,7 @@
   itinere: Rome-Ad Bivium
   name: Via Labicana
   from: before 418 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy
       locator: '4.41.8'
@@ -108,7 +108,7 @@
     In 418 BCE "the consul had reached the Labican road and was at the chapel of
     Quies" (Livy 4.41.8). It left the city with the Praenestina by the Porta
     Esquilina and parted from it at the tomb of Eurysaces, "which stood in the fork"
-    (Ashby 1927). Strabo, writing a few years after the window, gives its course on
+    (Ashby 1927). Strabo, writing under Augustus and Tiberius, gives its course on
     to where it meets the Latina, which is where Itiner-e's line ends (Ad Bivium).
     Probable for the whole line.
 
@@ -116,7 +116,7 @@
   itinere: Rome-Tusculum
   name: Via Latina
   from: before 334 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: platner-ashby
       locator: 'Via Latina, pp. 564–565'
@@ -148,7 +148,7 @@
   itinere: Rome-Ostia
   name: Via Ostiensis
   from: before 201 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: platner-ashby
       locator: 'Via Ostiensis, pp. 565–566'
@@ -197,7 +197,7 @@
   itinere: Rome-Praeneste
   name: Via Praenestina
   from: before 100 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: platner-ashby
       locator: 'Via Praenestina, pp. 566–567'
@@ -229,3 +229,663 @@
     century BCE (CIL I² 833) dates it as a road of Rome's; a cippus "of the end of
     the Republic" stood by it at the first kilometre (Ashby 1902). Probable for the
     whole line to Praeneste, where Gabii's road ran on.
+
+# --- the Via Augusta in Spain --------------------------------------------------
+
+- id: augusta-castulo
+  itinere: Corduba-Castulo
+  name: Via Augusta
+  from: 2 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        imp. Caesar divi f. | Augustus cos. XIII, trib. | potest. XXI, pontif.
+        max.,
+      supports: [from]
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        Baete et lano August. | ad Oceanum.
+      supports: [from]
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        through which runs the road to Corduba and Gades , the two greatest
+        emporia [of Iberia ].
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The milestone of Augustus' thirteenth consulship (2 BCE) at Corduba measures the
+    road from the Baetis and the arch of Janus to the Ocean (ILS 102 = CIL II 4701),
+    and Strabo has the road run to Corduba and Gades. The road is older than the
+    stone. That this Itiner-e line carries that road is read from its course.
+
+- id: augusta-astigi
+  itinere: Corduba-Astigi
+  name: Via Augusta
+  from: 2 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        imp. Caesar divi f. | Augustus cos. XIII, trib. | potest. XXI, pontif.
+        max.,
+      supports: [from]
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        Baete et lano August. | ad Oceanum.
+      supports: [from]
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        through which runs the road to Corduba and Gades , the two greatest
+        emporia [of Iberia ].
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The milestone of Augustus' thirteenth consulship (2 BCE) at Corduba measures the
+    road from the Baetis and the arch of Janus to the Ocean (ILS 102 = CIL II 4701),
+    and Strabo has the road run to Corduba and Gades. The road is older than the
+    stone. That this Itiner-e line carries that road is read from its course.
+
+- id: augusta-hispalis
+  itinere: Hispalis-Astigi
+  name: Via Augusta
+  from: 2 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        imp. Caesar divi f. | Augustus cos. XIII, trib. | potest. XXI, pontif.
+        max.,
+      supports: [from]
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        Baete et lano August. | ad Oceanum.
+      supports: [from]
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        through which runs the road to Corduba and Gades , the two greatest
+        emporia [of Iberia ].
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The milestone of Augustus' thirteenth consulship (2 BCE) at Corduba measures the
+    road from the Baetis and the arch of Janus to the Ocean (ILS 102 = CIL II 4701),
+    and Strabo has the road run to Corduba and Gades. The road is older than the
+    stone. That this Itiner-e line carries that road is read from its course.
+
+- id: augusta-urgia
+  itinere: Hispalis-Urgia
+  name: Via Augusta
+  from: 2 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        imp. Caesar divi f. | Augustus cos. XIII, trib. | potest. XXI, pontif.
+        max.,
+      supports: [from]
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        Baete et lano August. | ad Oceanum.
+      supports: [from]
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        through which runs the road to Corduba and Gades , the two greatest
+        emporia [of Iberia ].
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The milestone of Augustus' thirteenth consulship (2 BCE) at Corduba measures the
+    road from the Baetis and the arch of Janus to the Ocean (ILS 102 = CIL II 4701),
+    and Strabo has the road run to Corduba and Gades. The road is older than the
+    stone. That this Itiner-e line carries that road is read from its course.
+
+- id: augusta-gades
+  itinere: Urgia-Gades
+  name: Via Augusta
+  from: 2 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        imp. Caesar divi f. | Augustus cos. XIII, trib. | potest. XXI, pontif.
+        max.,
+      supports: [from]
+    - source: dessau-ils-1
+      locator: '102'
+      quote: >-
+        Baete et lano August. | ad Oceanum.
+      supports: [from]
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        through which runs the road to Corduba and Gades , the two greatest
+        emporia [of Iberia ].
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The milestone of Augustus' thirteenth consulship (2 BCE) at Corduba measures the
+    road from the Baetis and the arch of Janus to the Ocean (ILS 102 = CIL II 4701),
+    and Strabo has the road run to Corduba and Gades. The road is older than the
+    stone. That this Itiner-e line carries that road is read from its course.
+
+- id: augusta-pyrenees
+  itinere: Iuncaria-Summum Pyrenaeum
+  name: Via Augusta
+  from: before 14 CE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        From the Trophies of Pompey it leads to Tarraco , through the Iugarium
+        Plain
+      supports: [from, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Strabo, writing under Augustus and Tiberius, describes the road from the
+    Pyrenees by Tarraco, Dertosa and Saguntum. No passage read gives the year it was
+    made, so it is drawn only at the map's end, though it is certainly older.
+
+- id: augusta-gerunda
+  itinere: Gerunda-Iuncaria
+  name: Via Augusta
+  from: before 14 CE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        From the Trophies of Pompey it leads to Tarraco , through the Iugarium
+        Plain
+      supports: [from, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Strabo, writing under Augustus and Tiberius, describes the road from the
+    Pyrenees by Tarraco, Dertosa and Saguntum. No passage read gives the year it was
+    made, so it is drawn only at the map's end, though it is certainly older.
+
+- id: augusta-seterrae
+  itinere: Gerunda-Seterrae
+  name: Via Augusta
+  from: before 14 CE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        From the Trophies of Pompey it leads to Tarraco , through the Iugarium
+        Plain
+      supports: [from, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Strabo, writing under Augustus and Tiberius, describes the road from the
+    Pyrenees by Tarraco, Dertosa and Saguntum. No passage read gives the year it was
+    made, so it is drawn only at the map's end, though it is certainly older.
+
+- id: augusta-barcino
+  itinere: Barcino-Seterrae
+  name: Via Augusta
+  from: before 14 CE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        From the Trophies of Pompey it leads to Tarraco , through the Iugarium
+        Plain
+      supports: [from, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Strabo, writing under Augustus and Tiberius, describes the road from the
+    Pyrenees by Tarraco, Dertosa and Saguntum. No passage read gives the year it was
+    made, so it is drawn only at the map's end, though it is certainly older.
+
+- id: augusta-tarraco
+  itinere: Tarraco-Semproniana
+  name: Via Augusta
+  from: before 14 CE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        From the Trophies of Pompey it leads to Tarraco , through the Iugarium
+        Plain
+      supports: [from, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Strabo, writing under Augustus and Tiberius, describes the road from the
+    Pyrenees by Tarraco, Dertosa and Saguntum. No passage read gives the year it was
+    made, so it is drawn only at the map's end, though it is certainly older.
+
+- id: augusta-dertosa
+  itinere: Tarraco-Dertosa
+  name: Via Augusta
+  from: before 14 CE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        From Tarraco [the road runs] towards the passage of the Ebro at the city
+        of Dertossa ; from thence having traversed the city of Saguntum , and
+        Setabis
+      supports: [from, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Strabo, writing under Augustus and Tiberius, describes the road from the
+    Pyrenees by Tarraco, Dertosa and Saguntum. No passage read gives the year it was
+    made, so it is drawn only at the map's end, though it is certainly older.
+
+- id: augusta-valentia
+  itinere: Valentia-Dertosa
+  name: Via Augusta
+  from: before 14 CE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.9'
+      quote: >-
+        From Tarraco [the road runs] towards the passage of the Ebro at the city
+        of Dertossa ; from thence having traversed the city of Saguntum , and
+        Setabis
+      supports: [from, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Strabo, writing under Augustus and Tiberius, describes the road from the
+    Pyrenees by Tarraco, Dertosa and Saguntum. No passage read gives the year it was
+    made, so it is drawn only at the map's end, though it is certainly older.
+
+# --- Agrippa's roads from Lugdunum ---------------------------------------------
+
+- id: agrippa-saone
+  itinere: Cabilonnum-Lugdunum
+  name: Agrippa's road to the Rhine and the Ocean
+  from: 12 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.6.11'
+      quote: >-
+        It was on this account that Agrippa cut all the roads from this [as a
+        centre]
+      supports: [from, to]
+    - source: strabo
+      locator: '4.6.11'
+      quote: >-
+        another towards the Rhine ; a third towards the ocean by the country of
+        the Bellovaci and Ambiani
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.28.2'
+      quote: >-
+        this was the year in which Marcus Valerius and Publius Sulpicius were
+        the consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.29.1'
+      quote: >-
+        Such was the end of Agrippa
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Agrippa's roads started from Lugdunum (Strabo 4.6.11). Strabo gives no year;
+    Agrippa died in 12 BCE, so they were made by then. Itiner-e's date is a later
+    paving or milestone. The northern roads are taken to leave by the Saône.
+
+- id: agrippa-vienna
+  itinere: Vienna-Lugdunum
+  name: Agrippa's road to the Narbonensis
+  from: 12 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.6.11'
+      quote: >-
+        It was on this account that Agrippa cut all the roads from this [as a
+        centre]
+      supports: [from, to]
+    - source: strabo
+      locator: '4.6.11'
+      quote: >-
+        and a fourth towards the Narbonnaise and the coast of Marseilles
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.28.2'
+      quote: >-
+        this was the year in which Marcus Valerius and Publius Sulpicius were
+        the consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.29.1'
+      quote: >-
+        Such was the end of Agrippa
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Agrippa's roads started from Lugdunum (Strabo 4.6.11). Strabo gives no year;
+    Agrippa died in 12 BCE, so they were made by then. Itiner-e's date is a later
+    paving or milestone. The road down the Rhône is taken to be the one towards
+    Narbonensis and Marseilles.
+
+- id: agrippa-valentia
+  itinere: Valentia-Vienna
+  name: Agrippa's road to the Narbonensis
+  from: 12 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.6.11'
+      quote: >-
+        It was on this account that Agrippa cut all the roads from this [as a
+        centre]
+      supports: [from, to]
+    - source: strabo
+      locator: '4.6.11'
+      quote: >-
+        and a fourth towards the Narbonnaise and the coast of Marseilles
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.28.2'
+      quote: >-
+        this was the year in which Marcus Valerius and Publius Sulpicius were
+        the consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.29.1'
+      quote: >-
+        Such was the end of Agrippa
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Agrippa's roads started from Lugdunum (Strabo 4.6.11). Strabo gives no year;
+    Agrippa died in 12 BCE, so they were made by then. Itiner-e's date is a later
+    paving or milestone. The road down the Rhône is taken to be the one towards
+    Narbonensis and Marseilles.
+
+- id: agrippa-arelate
+  itinere: Valentia-Arelate
+  name: Agrippa's road to the Narbonensis
+  from: 12 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.6.11'
+      quote: >-
+        It was on this account that Agrippa cut all the roads from this [as a
+        centre]
+      supports: [from, to]
+    - source: strabo
+      locator: '4.6.11'
+      quote: >-
+        and a fourth towards the Narbonnaise and the coast of Marseilles
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.28.2'
+      quote: >-
+        this was the year in which Marcus Valerius and Publius Sulpicius were
+        the consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.29.1'
+      quote: >-
+        Such was the end of Agrippa
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Agrippa's roads started from Lugdunum (Strabo 4.6.11). Strabo gives no year;
+    Agrippa died in 12 BCE, so they were made by then. Itiner-e's date is a later
+    paving or milestone. The road down the Rhône is taken to be the one towards
+    Narbonensis and Marseilles.
+
+# --- the Alps ------------------------------------------------------------------
+
+- id: salassi-valley
+  itinere: Augusta Praetoria-Eporedia
+  name: The road through the Salassi's valley
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        The route of those who are desirous of passing from Italy over these
+        mountains, lies through the aforesaid valley.
+      supports: [from, to]
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus , who was now consul for the ninth time, with Marcus Silanus as
+        colleague, sent Terentius Varro against the Salassi
+      supports: [from]
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        Three thousand Romans sent out by Augustus founded the city of Augusta
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The pass roads of the Salassi, in use when Augustus conquered them in 25 BCE and
+    founded Augusta Praetoria; Strabo has the Pennine way too steep and narrow for
+    carriages. Older tracks: the year is that of the conquest.
+
+- id: pennine-south
+  itinere: Augusta Praetoria-Bourg Saint Pierre
+  name: The road over the Pennine pass
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        The one which passes through the mountain peaks, known as the Pennine
+        Alps , cannot be traversed by carriages
+      supports: [from, to]
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus , who was now consul for the ninth time, with Marcus Silanus as
+        colleague, sent Terentius Varro against the Salassi
+      supports: [from]
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        Three thousand Romans sent out by Augustus founded the city of Augusta
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The pass roads of the Salassi, in use when Augustus conquered them in 25 BCE and
+    founded Augusta Praetoria; Strabo has the Pennine way too steep and narrow for
+    carriages. Older tracks: the year is that of the conquest.
+
+- id: pennine-north
+  itinere: Bourg Saint Pierre-Vallensium
+  name: The road over the Pennine pass
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        The one which passes through the mountain peaks, known as the Pennine
+        Alps , cannot be traversed by carriages
+      supports: [from, to]
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus , who was now consul for the ninth time, with Marcus Silanus as
+        colleague, sent Terentius Varro against the Salassi
+      supports: [from]
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        Three thousand Romans sent out by Augustus founded the city of Augusta
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The pass roads of the Salassi, in use when Augustus conquered them in 25 BCE and
+    founded Augusta Praetoria; Strabo has the Pennine way too steep and narrow for
+    carriages. Older tracks: the year is that of the conquest.
+
+- id: claudia-augusta-alps
+  itinere: Pons Drusi-Foetes
+  name: Via Claudia Augusta
+  from: 9 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '208'
+      quote: >-
+        viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
+        derex[e]rat\ munit
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Claudius' milestones say he built the Via Claudia Augusta, which his father
+    Drusus had laid out when war opened the Alps (ILS 208). Drusus died in 9 BCE.
+    What he laid out was a line of march, paved two generations later; which
+    Itiner-e lines follow it is read from their course.
+
+- id: claudia-augusta-foetes
+  itinere: Abodiacum-Foetes
+  name: Via Claudia Augusta
+  from: 9 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '208'
+      quote: >-
+        viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
+        derex[e]rat\ munit
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Claudius' milestones say he built the Via Claudia Augusta, which his father
+    Drusus had laid out when war opened the Alps (ILS 208). Drusus died in 9 BCE.
+    What he laid out was a line of march, paved two generations later; which
+    Itiner-e lines follow it is read from their course.
+
+- id: claudia-augusta-abodiacum
+  itinere: Augusta Vindelicum-Abodiacum
+  name: Via Claudia Augusta
+  from: 9 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '208'
+      quote: >-
+        viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
+        derex[e]rat\ munit
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Claudius' milestones say he built the Via Claudia Augusta, which his father
+    Drusus had laid out when war opened the Alps (ILS 208). Drusus died in 9 BCE.
+    What he laid out was a line of march, paved two generations later; which
+    Itiner-e lines follow it is read from their course.
+
+- id: claudia-augusta-danube
+  itinere: Summuntorium-Augusta Vindelicum
+  name: Via Claudia Augusta
+  from: 9 BCE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '208'
+      quote: >-
+        viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
+        derex[e]rat\ munit
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Claudius' milestones say he built the Via Claudia Augusta, which his father
+    Drusus had laid out when war opened the Alps (ILS 208). Drusus died in 9 BCE.
+    What he laid out was a line of march, paved two generations later; which
+    Itiner-e lines follow it is read from their course.
+
+# --- Africa --------------------------------------------------------------------
+
+- id: asprenas-capsa
+  itinere: Capsa-Aquae Tacapitanae
+  name: Asprenas' road to Tacape
+  from: 14 CE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '151'
+      quote: >-
+        viam ex cast. | hibernis Tacapes | mu- niendam curavit.
+      supports: [from, to]
+    - source: dessau-ils-1
+      locator: '151'
+      quote: >-
+        In Africa inter Tacapen (hodie Gabes) et Capsam, lapis miliarius
+      supports: [from]
+  confidence: certain
+  review: needs-check
+  note: >-
+    The milestones of L. Nonius Asprenas, proconsul in 14 CE, set up after Augustus'
+    death: a road from the legion's winter camp to Tacape (ILS 151). They stood
+    between Tacape and Capsa; where the camp was they do not say, so only that
+    stretch is dated.
+
+- id: asprenas-tacape
+  itinere: Tacape-Aquae Tacapitanae
+  name: Asprenas' road to Tacape
+  from: 14 CE
+  to: after 14 CE
+  sources:
+    - source: dessau-ils-1
+      locator: '151'
+      quote: >-
+        viam ex cast. | hibernis Tacapes | mu- niendam curavit.
+      supports: [from, to]
+    - source: dessau-ils-1
+      locator: '151'
+      quote: >-
+        In Africa inter Tacapen (hodie Gabes) et Capsam, lapis miliarius
+      supports: [from]
+  confidence: certain
+  review: needs-check
+  note: >-
+    The milestones of L. Nonius Asprenas, proconsul in 14 CE, set up after Augustus'
+    death: a road from the legion's winter camp to Tacape (ILS 151). They stood
+    between Tacape and Capsa; where the camp was they do not say, so only that
+    stretch is dated.
