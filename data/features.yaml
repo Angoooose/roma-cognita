@@ -825,7 +825,7 @@
       locator: '4.103'
       quote: >-
         scattered in the German Sea, are those known as the Glaesariae
-      supports:[to]
+      supports: [to]
     - { source: barrington }
   confidence: probable
   review: needs-check
