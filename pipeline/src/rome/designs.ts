@@ -13,7 +13,7 @@
  * them; where they do not, the note says what is typical and why.
  */
 import { type Crag, cragRings } from './crag.ts'
-import type { Basin } from './dug.ts'
+import type { Basin, Fill } from './dug.ts'
 import { projection } from '@roma-cognita/world'
 import type { Place } from '@roma-cognita/schema'
 import { DESIGNS_CAMPUS } from './designs/campus.ts'
@@ -104,6 +104,8 @@ interface Placing {
    * the ground there is another in its years than before them (dug.ts).
    */
   pool?: Basin
+  /** The ground round it raised within the map's years, once it had begun (dug.ts). */
+  fill?: Fill
   /**
    * A stream ran over its ground, and was led off underground when it was begun: from its
    * edge on, the stream is gone, and a path that crossed it ends there (model.ts).
@@ -256,7 +258,10 @@ export interface OtherDesign {
     | 'forum'
     | 'porticus'
     | 'theatre'
-    | 'theatre-footing'
+    | 'stone-theatre'
+    | 'octaviae'
+    | 'crypta'
+    | 'hecatostylum'
     | 'sosianus'
     | 'circus'
     | 'mausoleum'

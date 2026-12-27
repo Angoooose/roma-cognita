@@ -67,7 +67,7 @@
     - { text: Insula Tiberina, lang: la, preferred: true }
     - { text: Tiber Island, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -179,7 +179,7 @@
     - { text: Pons Aemilius, lang: la, preferred: true }
     - { text: Ponte Rotto, lang: it }
   from: 179 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -265,12 +265,21 @@
         reprPoint: [12.479372767819696, 41.88933725410385]
       supports: [location]
     - { source: osm-rome, locator: relation/6384861 }
+    - source: digital-augustan-rome
+      locator: 'Pons Aemilius'
+      url: 'https://www.digitalaugustanrome.org/records/pons-aemilius/'
+      quote: >-
+        A restoration of the Pons Aemilius by, or under, Augustus based on the
+        inscription … remains uncertain and is not maintained any more
+      supports: []
   confidence: certain
   review: draft
   note: >-
     Rome's first stone bridge. The censors of 179 BCE set its piers, carrying a
     wooden deck; the censors of 142 BCE vaulted it in stone. One arch stands, the
-    Ponte Rotto; the outline is what is left of it.
+    Ponte Rotto; the outline is what is left of it. An inscription found nearby was once
+    read as Augustus rebuilding the bridge, but the scholars who proposed it have given
+    that up, so no rebuilding is drawn.
 
 - id: pons-ligneus-insulae
   kind: bridge
@@ -357,10 +366,12 @@
   names:
     - { text: Pons Fabricius, lang: la, preferred: true }
   from: 62 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: 62 BCE, to: 62 BCE }
-    - { value: standing, from: 61 BCE, to: after 27 BCE }
+    - { value: standing, from: 61 BCE, to: 22 BCE }
+    - { value: being finished, from: 21 BCE, to: 21 BCE }
+    - { value: standing, from: 20 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -497,7 +508,14 @@
       url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Pons_Fabricius.html
       quote: >-
         a restoration in 21 B.C. after the flood of 23 B.C.
-      supports: [to]
+      supports: [to, condition]
+    - source: digital-augustan-rome
+      locator: 'Pons Fabricius'
+      url: 'https://www.digitalaugustanrome.org/records/pons-fabricius/'
+      quote: >-
+        building inscriptions indicate that the bridge was at least partly restored by
+        the consuls Q. Lepidus and M. Lollius in 21 B.C.
+      supports: [condition]
     - source: cassius-dio
       locator: '37.45.3'
       quote: >-
@@ -518,7 +536,8 @@
     use today. His name is carved on both arches, and the inscription says he both
     ordered the work and approved it, so the map shows it being built in that one
     year: one arch closed, the other half laid on its timber frame. It took the place
-    of a wooden bridge.
+    of a wooden bridge. The consuls repaired it in 21, probably after floods had damaged
+    it. What they mended isn’t known, so the scaffold of that year is a guess.
   reasoning: >-
     Built by L. Fabricius, curator of roads in 62 BCE, whose name is inscribed on
     both arches, and still in use: the outline is the bridge itself. The
@@ -540,10 +559,10 @@
   names:
     - { text: Pons Cestius, lang: la, preferred: true }
   from: { earliest: 49 BCE, latest: 43 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: 46 BCE, to: 46 BCE }
-    - { value: standing, from: 45 BCE, to: after 27 BCE }
+    - { value: standing, from: 45 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -6292,10 +6311,10 @@
     - { text: Theatrum Pompei, lang: la, preferred: true }
     - { text: Theatre of Pompey, lang: en, preferred: true }
   from: { earliest: 62 BCE, latest: 57 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: { earliest: 62 BCE, latest: 57 BCE }, to: 56 BCE }
-    - { value: standing, from: 55 BCE, to: after 27 BCE }
+    - { value: standing, from: 55 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -6490,13 +6509,20 @@
       supports: [condition]
     - { source: pliny-nh, locator: '8.20' }
     - { source: gellius, locator: '10.1.7' }
+    - source: res-gestae
+      locator: '20'
+      quote: >-
+        I restored the Capitol and the theatre of Pompey, both works at great expense
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
     Rome’s first permanent theatre, built in stone by Pompey and dedicated in 55 BCE,
     with a temple of Venus at the top of its seats. He had the theatre at Mytilene
     drawn as a model on his way home in 62. The work began some time between then and
-    57. Its curve can still be seen in the streets east of the Campo de’ Fiori.
+    57. Augustus restored it at great expense, but
+    no one says when or how it changed. Its curve can still be seen in the streets east of
+    the Campo de’ Fiori.
   reasoning: >-
     Rome's first permanent theatre, built in stone by Pompey in his second consulship
     and dedicated in 55 BCE. Its curve survives in the street plan east of the Campo de'
@@ -6867,10 +6893,11 @@
     - { text: Apollo Medicus, lang: la }
     - { text: Temple of Apollo, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 35 BCE }
-    - { value: under construction, from: 34 BCE, to: after 27 BCE }
+    - { value: under construction, from: 34 BCE, to: c. 25 BCE }
+    - { value: standing, from: c. 24 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -7037,7 +7064,7 @@
       known: >-
         Tufa, plastered at the end like the half-columns.
       guessed: >-
-        How far they had risen, and that the plaster was begun by 27.
+        How far they had risen in each year, and when they were plastered.
       from: 34 BCE
       sources:
         - source: grawehr-2022
@@ -7053,8 +7080,8 @@
           supports: [known]
     - part: roof
       guessed: >-
-        Its timbers in 28 and part of its tiles in 27, and the sculpture of its gable
-        already in place.
+        Its shape. Its timbers in 28, its tiles from 27 to 25, and the sculpture of its
+        gable in place from 27.
       from: 34 BCE
   sources:
     - { source: platner-ashby, locator: 'Aedes Apollinis in Campo Martio, pp. 15–16' }
@@ -7121,9 +7148,9 @@
     Rome’s first temple of Apollo, vowed in 433 BCE after a plague and dedicated two
     years later. It stood just outside the sacred boundary of the city, and the senate
     often met here. C. Sosius rebuilt it, probably after his triumph of 34,
-    so the map shows the old temple until 35 and the new one rising from 34. Only the porch
+    so the map shows the old temple until 35 and the new one rising from 34 to 25. Only the porch
     was marble; the rest was tufa and travertine, plastered to look like it. It was
-    finished after our period. The sculpture of its gable was Greek work already
+    probably finished about 25. The sculpture of its gable was Greek work already
     centuries old, and pieces of it survive in the Centrale Montemartini.
   reasoning: >-
     Rome's first temple of Apollo, also called Apollo Medicus, vowed in 433 BCE
@@ -7133,7 +7160,7 @@
     the ground, probably after his triumph of 34 BCE: a podium of 40 by
     21.3 m and 5.5 m high, six Corinthian columns across a deep porch and half-
     columns down the cella, reached by stairs at the sides; it was finished under
-    Augustus, after the window (Digital Augustan Rome). So until 35 BCE the model
+    Augustus (Digital Augustan Rome). So until 35 BCE the model
     shows the Republican temple, of four columns, on a podium 21.45 m wide, 25.05 m
     long and 7.10 m high (Vitti 2010), and from 34 the new one rising, a state for each year. What it was built of and how
     its footings were laid is known (Grawehr 2022; Zink 2012); how far it had got in any
@@ -9468,7 +9495,7 @@
     - { text: Tiberis, lang: la, preferred: true }
     - { text: Tiber, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -9541,6 +9568,12 @@
         source: osm-rome,
         locator: 'relation/17258409, way/22747533, way/22797948, relation/5071, way/23353973, way/23353974, relation/15909049, way/23354406, way/23354527, way/23354547',
       }
+    - source: suetonius-aug
+      locator: '30'
+      quote: >-
+        to control the floods he widened and cleared out the channel of the Tiber, which
+        had for some time been filled with rubbish and narrowed by jutting buildings
+      supports: []
   confidence: probable
   review: draft
   note: >-
@@ -9548,7 +9581,9 @@
     built from 1876 to 1926. They made it narrower and straighter: the ancient banks
     were lower and less regular. Its course through Rome is the same. The poets call
     the Tiber yellow, for the silt it carries, and put reeds, willows and poplars by
-    it. Where each stands here, and how strong the water's colour is, are guesses.
+    it. Where each stands here, and how strong the water's colour is, are guesses. In 8 and
+    7 BCE the consuls and then Augustus marked the public banks with a line of stones,
+    too small to draw here.
   reasoning: >-
     The river through the city, drawn from OpenStreetMap's outline of its water
     between the modern embankments (the Lungotevere walls of 1876–1926), which
@@ -10078,7 +10113,7 @@
     - { text: Forum Holitorium, lang: la, preferred: true }
     - { text: Vegetable Market, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10297,7 +10332,7 @@
   names:
     - { text: Pallacinae, lang: la, preferred: true }
   from: before 81 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: cicero-rosc-am
@@ -10353,7 +10388,7 @@
   names:
     - { text: Porticus Minucia, lang: la, preferred: true }
   from: { earliest: 110 BCE, latest: 101 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: digital-augustan-rome
@@ -10556,7 +10591,7 @@
   names:
     - { text: Road by the Circus Flaminius, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: vitti-2010
@@ -10615,7 +10650,7 @@
   names:
     - { text: Road behind the Largo Argentina temples, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: de-caprariis-1992
@@ -10664,7 +10699,7 @@
   names:
     - { text: Road east of the Largo Argentina temples, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: de-stefano-largo-argentina, locator: 'pp. 544–545, n. 35' }
@@ -12999,7 +13034,7 @@
     - { text: Aedes Iani, lang: la, preferred: true }
     - { text: Temple of Janus in the Forum Holitorium, lang: en, preferred: true }
   from: c. 260 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -13127,6 +13162,11 @@
         temple, but the project was only completed by Tiberius who rededicated the
         temple in A.D. 17
       supports: [from, to]
+    - source: tacitus-ann
+      locator: '2.49'
+      quote: >-
+        a shrine of Janus, in the Forum Holitorium, built by Gaius Duilius
+      supports: [from, to]
   confidence: probable
   review: draft
   note: >-
@@ -13134,7 +13174,9 @@
     Mylae. It’s probably the northern of the three temples under the church of S.
     Nicola in Carcere. The remains, with six Ionic columns across the front, are
     usually dated to a rebuilding early in the 1st century BCE. What stood before
-    isn’t known, so the map shows the rebuilt temple throughout.
+    isn’t known, so the map shows the rebuilt temple throughout. Augustus began to
+    restore it, and Tiberius dedicated it anew in 17 CE; when the work began isn’t known,
+    so it isn’t drawn.
   reasoning: >-
     Built by C. Duilius after Mylae, "soon after 260 B.C." (Digital Augustan Rome), so
     about 260 (no text states the year exactly);
@@ -13154,11 +13196,11 @@
     - { text: Aedes Spei, lang: la, preferred: true }
     - { text: Temple of Spes, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 32 BCE }
     - { value: burnt, from: 31 BCE, to: 31 BCE }
-    - { value: standing, from: 30 BCE, to: after 27 BCE }
+    - { value: standing, from: 30 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -13281,21 +13323,28 @@
       quote: >-
         it seems unlikely that Augustus left the temple in ruins for very long
       supports: [condition]
+    - source: tacitus-ann
+      locator: '2.49'
+      quote: >-
+        The temple of Hope, was re-dedicated by Germanicus
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
     The temple of Hope, built by A. Atilius Calatinus during the First Punic War. It’s
     probably the southern and smallest of the three temples under the church of S.
     Nicola in Carcere. The remains are of a rebuilding early in the 1st century BCE.
-    It burned in 31. When it was repaired isn’t recorded, so the map shows it standing
-    again from the next year.
+    It burned in 31, and Augustus began to restore it. When isn’t recorded, so the map
+    shows it standing again from the next year. Germanicus dedicated it anew in 17 CE.
   reasoning: >-
     Built by A. Atilius Calatinus in the First Punic War; "burned again in 31", and
     probably repaired by Augustus (when is not recorded, so the map shows it standing
     again from the next year). The southern and smallest, Doric, of the three temples
     under S. Nicola in Carcere, as Coarelli, Crozzoli Aite and the Sovrintendenza
     identify them; Platner & Ashby took it for the middle one. Its standing remains are
-    of a rebuilding early in the 1st century BCE.
+    of a rebuilding early in the 1st century BCE. It was dedicated anew only in 17 CE
+    (Tacitus, Annals 2.49), so work may have gone on, or begun, late in Augustus' reign;
+    Digital Augustan Rome thinks it unlikely he left it in ruins for long.
 
 - id: aedes-iunonis-sospitae
   kind: temple
@@ -13305,7 +13354,7 @@
     - { text: Aedes Iunonis Sospitae, lang: la, preferred: true }
     - { text: Temple of Juno Sospita, lang: en, preferred: true }
   from: 194 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -13556,7 +13605,7 @@
     - { text: Aedes Iovis Statoris, lang: la, preferred: true }
     - { text: Temple of Jupiter Stator in the Porticus Metelli, lang: en, preferred: true }
   from: { earliest: 146 BCE, latest: 131 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -13576,6 +13625,7 @@
         Six columns front and back and eleven down each side, on moulded bases.
       guessed: >-
         Their height and thickness.
+      to: 28 BCE
       sources:
         - source: vitruvius
           locator: '3.2.5'
@@ -13597,6 +13647,27 @@
             on the moulded bases of the columns there are still in existence carvings of
             a lizard and a frog
           supports: [known]
+    - part: columns
+      known: >-
+        Six columns across the front.
+      guessed: >-
+        That it lost the row across its back when the new portico’s rooms were built
+        behind it, leaving nine down each side. One scholar reads it so from a plan
+        carved two centuries later.
+      from: 27 BCE
+      sources:
+        - source: vitruvius
+          locator: '3.2.5'
+          quote: >-
+            A temple will be peripteral that has six columns in front and six in the
+            rear
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus Octaviae'
+          url: 'https://www.digitalaugustanrome.org/records/porticus-octaviae/'
+          quote: >-
+            the Temple of Iuppiter Stator lost its postern
+          supports: [guessed]
     - part: capitals
       guessed: >-
         Drawn Ionic.
@@ -13675,7 +13746,7 @@
     - { text: Aedes Iunonis Reginae, lang: la, preferred: true }
     - { text: Temple of Juno Regina in the Porticus Metelli, lang: en, preferred: true }
   from: { earliest: 179 BCE, latest: 146 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -13775,7 +13846,7 @@
     - { text: Aedes Herculis Musarum, lang: la, preferred: true }
     - { text: Temple of Hercules of the Muses, lang: en, preferred: true }
   from: c. 187 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -15765,7 +15836,7 @@
     - { text: Aedes Aesculapii, lang: la, preferred: true }
     - { text: Temple of Aesculapius, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Aesculapius, aedes, pp. 2–3' }
@@ -15827,7 +15898,7 @@
     - { text: Aedes Iovis in Insula, lang: la, preferred: true }
     - { text: Temple of Jupiter on the Island, lang: en, preferred: true }
   from: 194 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: livy
@@ -15881,7 +15952,7 @@
     - { text: Aedes Fauni, lang: la, preferred: true }
     - { text: Temple of Faunus, lang: en, preferred: true }
   from: { earliest: 196 BCE, latest: 194 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: livy, locator: '33.42.10; 34.53.4' }
@@ -15942,13 +16013,15 @@
   names:
     - { text: Pons Sublicius, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 61 BCE }
     - { value: under construction, from: 60 BCE, to: 60 BCE }
     - { value: standing, from: 59 BCE, to: 33 BCE }
     - { value: under construction, from: 32 BCE, to: 32 BCE }
-    - { value: standing, from: 31 BCE, to: after 27 BCE }
+    - { value: standing, from: 31 BCE, to: 24 BCE }
+    - { value: under construction, from: 23 BCE, to: 23 BCE }
+    - { value: standing, from: 22 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -16052,19 +16125,27 @@
         Aventine fell, a statue of Victory fell from the back wall of the theatre,
         and the wooden bridge was utterly demolished.
       supports: [condition]
+    - source: cassius-dio
+      locator: '53.33.5'
+      quote: >-
+        the Tiber, rising, carried away the wooden bridge and made the city navigable
+        for boats during three days
+      supports: [condition]
   confidence: uncertain
   review: draft
   note: >-
     Rome’s oldest bridge, built of timber with no metal at all, for religious reasons.
-    Storms destroyed it in 60 and again in 32 BCE, and each time it was rebuilt, so in
+    Storms destroyed it in 60 and 32 BCE and a flood in 23, and each time it was rebuilt, so in
     those years the map shows it broken and going up again. It stood just downstream of the Pons Aemilius. Its exact line is a
     scholarly guess, and what it looked like isn’t known.
   reasoning: >-
     Rome's oldest bridge, of timber "without metal of any sort", kept so by religious
     scruple, "just below the later pons Aemilius". A storm in 60 BCE left it
     "destroyed" (Dio 37.58.3, at the end of that year's events), and one in 32 "utterly
-    demolished" it (50.8.3). Nothing says how soon it was rebuilt; the map gives each
-    rebuilding the year of its storm. Its line here, from the Round Temple on the left bank, is
+    demolished" it (50.8.3). In 23 the Tiber "carried away the wooden bridge" (53.33.5).
+    Nothing says how soon it was rebuilt; the map gives each rebuilding the year of its
+    loss. Dio has the Tiber carry off "the bridge" again in 5 CE (55.22.3), but does not say
+    which, so that is not drawn. Its line here, from the Round Temple on the left bank, is
     Le Gall's and Coarelli's; its form is not known.
 
 - id: porticus-aemilia
@@ -17616,10 +17697,10 @@
     - { text: Porticus Pompeiana, lang: la, preferred: true }
     - { text: Portico of Pompey, lang: en, preferred: true }
   from: { earliest: 62 BCE, latest: 57 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: { earliest: 62 BCE, latest: 57 BCE }, to: 56 BCE }
-    - { value: standing, from: 55 BCE, to: after 27 BCE }
+    - { value: standing, from: 55 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -17777,11 +17858,11 @@
     - { text: Curia Pompeia, lang: la, preferred: true }
     - { text: Curia of Pompey, lang: en, preferred: true }
   from: { earliest: 62 BCE, latest: 57 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: { earliest: 62 BCE, latest: 57 BCE }, to: 56 BCE }
     - { value: standing, from: 55 BCE, to: 45 BCE }
-    - { value: burnt, from: 44 BCE, to: after 27 BCE }
+    - { value: burnt, from: 44 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -17856,9 +17937,10 @@
         Pompey’s statue stood in the hall, and outlived the fire: Augustus moved it to a
         marble arch by the theatre.
       guessed: >-
-        When it was moved. It is drawn in the ruin to the end of the map. Its place in
-        the hall, its size, its dress and its stone.
+        When it was moved, drawn about 20 BCE. Its place in the hall, its size, its dress
+        and its stone.
       from: 44 BCE
+      to: c. 21 BCE
       sources:
         - source: plutarch
           locator: 'Caesar 66.1'
@@ -17960,7 +18042,7 @@
     - { text: Temple A of the Largo Argentina, lang: en, preferred: true }
     - { text: Tempio A, lang: it }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -18180,7 +18262,7 @@
     - { text: Aedes Fortunae Huiusce Diei, lang: la, preferred: true }
     - { text: Temple B of the Largo Argentina, lang: en, preferred: true }
   from: { earliest: 101 BCE, latest: 87 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -18323,7 +18405,7 @@
     - { text: Temple C of the Largo Argentina, lang: en, preferred: true }
     - { text: Tempio C, lang: it }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -18481,7 +18563,7 @@
     - { text: Temple D of the Largo Argentina, lang: en, preferred: true }
     - { text: Tempio D, lang: it }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -18490,6 +18572,7 @@
       guessed: >-
         Its size before about 100 BCE, when it was smaller; drawn 23.5 by 37 m
         throughout. Its height, facing and steps.
+      to: c. 11 BCE
       sources:
         - source: sovrintendenza-capitolina
           locator: 'I templi repubblicani'
@@ -18504,6 +18587,27 @@
           quote: >-
             a larger cement podium (23.5 x 37 m) was built
           supports: [guessed]
+    - part: base
+      known: >-
+        A platform of concrete faced in travertine, 23.5 by 37 m. A fountain of
+        travertine stood on each side of its steps.
+      guessed: >-
+        When it was faced, drawn from 10 BCE: the source says only the end of the
+        century. Its height, and the fountains’ shape.
+      from: c. 10 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'I templi repubblicani'
+          url: 'https://www.sovraintendenzaroma.it/content/i-templi-repubblicani-0'
+          quote: >-
+            alla fine del I secolo a.C. il tempio fu completamente rinnovato
+          supports: [known, guessed]
+        - source: digital-augustan-rome
+          locator: '"Area Sacra": Temple D'
+          url: 'https://www.digitalaugustanrome.org/records/area-sacra-temple-d/'
+          quote: >-
+            a larger cement podium (23.5 x 37 m) was built
+          supports: [known]
     - part: columns
       guessed: >-
         Probably six across the front. Their style, height and spacing.
@@ -18569,10 +18673,12 @@
   confidence: probable
   review: draft
   note: >-
-    The largest of the four: built c. 200–150 BCE and large by the late 2nd century at
-    the latest. Its travertine facing and the fountains by its stair are of a complete renewal at the
-    end of the 1st century BCE (Sovrintendenza), its brick cella Domitianic, so it is
-    drawn stuccoed. Coarelli's Lares Permarini, Zevi's Nymphs; not identified.
+    The largest of the four, built about 200–150 BCE and large by the late 2nd century
+    at the latest. It was completely renewed at the end of the 1st century BCE, with
+    travertine on its platform and a fountain on each side of its steps. The year isn’t
+    known, so the map shows it from about 10. The brick walls seen today are of
+    Domitian’s time. Whose temple it was is disputed: perhaps the Lares Permarini,
+    perhaps the Nymphs.
 
 - id: area-sacra-largo-argentina
   kind: sanctuary
@@ -18582,7 +18688,7 @@
     - { text: Area Sacra of Largo Argentina, lang: en, preferred: true }
     - { text: Area sacra di Largo Argentina, lang: it }
   from: c. 110 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: court
@@ -18740,7 +18846,7 @@
     - { text: Aedes Nympharum, lang: la }
     - { text: Aedes Larum Permarinum, lang: la }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -18868,7 +18974,7 @@
     - { text: Aedes Martis in Circo, lang: la, preferred: true }
     - { text: Temple of Mars in the Circus Flaminius, lang: en, preferred: true }
   from: { earliest: 138 BCE, latest: 130 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -19017,7 +19123,7 @@
     - { text: Aedes Bellonae, lang: la, preferred: true }
     - { text: Temple of Bellona, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: walls
@@ -19144,7 +19250,7 @@
     until 32 BCE it’s drawn as a plain shape. Appius Claudius Caecus vowed it during a
     battle in 296 BCE. The senate met here to decide who should be given a triumph.
     Another Appius Claudius probably rebuilt it in 33 or 32, so the new temple is
-    shown from 32, but its carving may be from after our period. Its remains were
+    shown from 32, but its carving may be as late as 1 to 20 CE. Its remains were
     found in 1932–33 beside the temple of Apollo.
   reasoning: >-
     Nobody knows what the first temple looked like, so until 32 BCE it’s drawn as a
@@ -19153,8 +19259,8 @@
     Coarelli from the Marble Plan (Platner & Ashby, before that, put it north-east of
     the Circus Flaminius). Rebuilt, probably by Ap. Claudius Pulcher in 33 or 32 BCE,
     so the new temple is shown from 32; its carving has also been dated to the first
-    two decades CE (De Nuccio, in Bianchini 2010, n. 31), which would make it later
-    than the map.
+    two decades CE (De Nuccio, in Bianchini 2010, n. 31), which would put it at the
+    end of the map or after it.
 
 - id: porticus-metelli
   kind: portico
@@ -19164,7 +19270,7 @@
     - { text: Porticus Metelli, lang: la, preferred: true }
     - { text: Portico of Metellus, lang: en, preferred: true }
   from: { earliest: 147 BCE, latest: 146 BCE }
-  to: after 27 BCE
+  to: 28 BCE
   prominence: 5
   form:
     - part: base
@@ -19357,9 +19463,9 @@
   review: draft
   note: >-
     The portico of Q. Caecilius Metellus Macedonicus, looking onto the Circus
-    Flaminius. He built it in 147 or 146 BCE. Just after our period Augustus pulled it
-    down and rebuilt it as the Porticus Octaviae, a little larger. The entrance whose
-    ruin stands today belongs to the later building.
+    Flaminius. He built it in 147 or 146 BCE. From about 27 Augustus pulled it down and
+    built the Porticus Octaviae in its place, a little larger. The entrance whose ruin
+    stands today belongs to the later building.
   reasoning: >-
     Q. Caecilius Metellus Macedonicus's portico, looking onto the Circus Flaminius:
     built in 147 BCE (Platner & Ashby) or 146, after his triumph (Digital Augustan
@@ -19377,7 +19483,7 @@
     - { text: Porticus Philippi, lang: la, preferred: true }
     - { text: Portico of Philippus, lang: en, preferred: true }
   from: { earliest: 33 BCE, latest: 29 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -19641,7 +19747,7 @@
   names:
     - { text: Circus Flaminius, lang: la, preferred: true }
   from: 221 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -19650,6 +19756,7 @@
       guessed: >-
         Its edges, never clearly defined. Drawn about 250 m by 70 as bare earth, since
         it was paved only under Augustus.
+      to: 21 BCE
       sources:
         - source: digital-augustan-rome
           locator: 'Circus Flaminius'
@@ -19671,6 +19778,28 @@
           quote: >-
             In the Augustan period the Circus Flaminius was paved
           supports: [guessed]
+    - part: base
+      known: >-
+        A large open space, paved under Augustus. No remains of stands or of a barrier
+        have been found.
+      guessed: >-
+        When it was paved, drawn from 20 BCE, and the stone, drawn as travertine. Its
+        edges, never clearly defined.
+      from: 20 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Circus Flaminius'
+          url: 'https://www.digitalaugustanrome.org/records/circus-flaminius/'
+          quote: >-
+            In the Augustan period the Circus Flaminius was paved and its large open
+            area was used only on specific occasions
+          supports: [known, guessed]
+        - source: digital-augustan-rome
+          locator: 'Circus Flaminius'
+          url: 'https://www.digitalaugustanrome.org/records/circus-flaminius/'
+          quote: >-
+            It seems the borders were never rigorously defined
+          supports: [known, guessed]
     - part: court
       known: >-
         Markets were held here.
@@ -19700,6 +19829,12 @@
         der 220/219 v. Chr. durch den zweifachen Konsul C. Flaminius … im südlichen
         Marsfeld geschaffen worden war
       supports: []
+    - source: cassius-dio
+      locator: '55.10.8'
+      quote: >-
+        water was let into the Circus Flaminius and thirty-six crocodiles were there
+        slaughtered
+      supports: [to]
     - source: digital-augustan-rome
       locator: 'Circus Flaminius'
       url: 'https://www.digitalaugustanrome.org/records/circus-flaminius/'
@@ -19735,7 +19870,7 @@
         preferred: true,
       }
   from: { earliest: 71 BCE, latest: 46 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -20918,8 +21053,10 @@
     - { text: Theatrum Marcelli, lang: la, preferred: true }
     - { text: Theatre of Marcellus, lang: en, preferred: true }
   from: 44 BCE
-  to: after 27 BCE
-  condition: under construction
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: 44 BCE, to: 14 BCE }
+    - { value: standing, from: 13 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -20928,7 +21065,7 @@
         bed of concrete, set on oak piles beneath its outer edge.
       guessed: >-
         How thick it is. How much of that was Caesar's and which end was left undone,
-        that no one worked on it from 43 to 27 BCE, and how it looked as it lay. Only
+        that no one worked on it from 43 to 23 BCE, and how it looked as it lay. Only
         the slab's top 2 m are drawn, over a shallower pit, and the piles further apart
         than they were.
       sources:
@@ -20973,6 +21110,156 @@
             set with piles made of charred alder or olive wood or oak, and these must be
             driven down by machinery, very closely together like bridge-piles
           supports: [guessed]
+    - part: columns
+      known: >-
+        Half-columns between its arches, Doric below and Ionic above, all of travertine.
+        Four large marble columns from the house of Scaurus stood in it.
+      guessed: >-
+        Their thickness and height. That the four stood by the stage’s middle door: they
+        may have been in a hall at its side.
+      from: 22 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Theatrum Marcelli, p. 515'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Theatrum_Marcelli.html'
+          quote: >-
+            Between the arches of the lowest arcade are half-columns of the Doric order,
+            and above them is a Doric entablature with triglyphs and an attic, 1.20
+            metre high
+          supports: [known]
+        - source: asconius-scaur
+          locator: '45'
+          url: 'https://www.thelatinlibrary.com/asconius.html'
+          quote: >-
+            quattuor columnae marmoreae insigni magnitudine quae nunc esse in regia
+            theatri Marcelli dicuntur
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Theatrum Marcelli, p. 513'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Theatrum_Marcelli.html'
+          quote: >-
+            whether this was the middle door in the scaena, as was probably the case in
+            the theatre of Pompeius … or one of the halls at the ends of the scaena
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        Doric on the first storey and Ionic on the second.
+      guessed: >-
+        The Corinthian ones of the third, which is lost. Two Corinthian capitals were
+        found; whether they came from a walk at the top of the seats, as drawn, is
+        argued over.
+      from: 22 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Teatro di Marcello'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/teatro_di_marcello'
+          quote: >-
+            i due inferiori ad arcate su pilastri con semicolonne doriche e ioniche,
+            mentre il superiore era a parete piena con paraste corinzie
+          supports: [known, guessed]
+    - part: walls
+      known: >-
+        A curved front of travertine with 41 arches to a storey, about 130 m across.
+        Behind it, ring walls and radiating walls of tufa, concrete and brick held up
+        the seats.
+      guessed: >-
+        The closed third storey and its windows, and the whole height, drawn 32.6 m. The
+        stage building and its three storeys of columns. How much stood in each year of
+        the works, though part of the games of 17 BCE were held inside.
+      from: 22 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Teatro di Marcello'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/teatro_di_marcello'
+          quote: >-
+            All'esterno era concluso dalla facciata ricurva in travertino a triplice
+            ordine di cui si conservano per la maggior parte i due inferiori
+          supports: [known]
+        - source: sovrintendenza-capitolina
+          locator: 'Teatro di Marcello'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/teatro_di_marcello'
+          quote: >-
+            muri semianulari e radiali in blocchi di tufo, in opera reticolata e in
+            laterizio, formavano l'intelaiatura sulla quale si appoggiavano le gradinate
+            in marmo bianco
+          supports: [known]
+        - source: passos-2021
+          locator: 'p. 193'
+          url: 'https://revistas.usp.br/revmae/article/download/163784/174945'
+          quote: >-
+            restringiram o diâmetro do teatro a 129,80 metros
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Theatrum Marcelli, p. 513'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Theatrum_Marcelli.html'
+          quote: >-
+            In 17 B.C. the work of construction was so far advanced that part of the
+            celebration of the ludi saeculares took place within the theatre
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Huge marble theatre masks on the keystones of its arches.
+      guessed: >-
+        Their faces and size, and that every arch had one.
+      from: 15 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Teatro di Marcello'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/teatro_di_marcello'
+          quote: >-
+            Le chiavi d'arco dei due piani inferiori erano decorati da maschere
+            colossali marmoree riferentesi a tragedia, commedia e dramma satiresco
+          supports: [known]
+    - part: court
+      known: >-
+        White marble seats in three tiers. A hall stood at each end of the stage. Behind
+        the stage was a half-round walled space with two small square buildings in it.
+        Outside, travertine paving ran round the curve.
+      guessed: >-
+        The halls’ look, and the height of the wall behind the stage. What the two small
+        buildings were: two temples, some think. When the ground round the theatre was
+        raised, drawn in 18 BCE.
+      from: 18 BCE
+      sources:
+        - source: sovrintendenza-capitolina
+          locator: 'Teatro di Marcello'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/teatro_di_marcello'
+          quote: >-
+            La cavea, non scavata, era suddivisa radialmente in sei zone,
+            orizzontalmente in tre, oltre la proedria in basso
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Theatrum Marcelli'
+          url: 'https://www.digitalaugustanrome.org/records/theatrum-marcelli/'
+          quote: >-
+            Two symmetrically-placed halls of basilical plan were located on either side
+            of the stage building
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Theatrum Marcelli'
+          url: 'https://www.digitalaugustanrome.org/records/theatrum-marcelli/'
+          quote: >-
+            with a pair of centrally-placed, small square features is a matter of debate
+          supports: [known, guessed]
+        - source: passos-2021
+          locator: 'p. 207'
+          url: 'https://revistas.usp.br/revmae/article/download/163784/174945'
+          quote: >-
+            Um amplo pavimento de travertino originalmente cercava a fachada
+            semicircular do Teatro de Marcelo
+          supports: [known]
+        - source: vitti-2010
+          locator: '§ 13'
+          url: 'https://journals.openedition.org/mefra/315'
+          quote: >-
+            non manterrà le caratteristiche di una strada ma assumerà la connotazione di
+            un'ampia piazza lastricata
+          supports: [known]
+    - part: roof
+      guessed: >-
+        The roof of the stage building, of the halls and of the walk over the seats. The
+        awning over the seats is not drawn.
+      from: 16 BCE
   sources:
     - { source: cassius-dio, locator: '43.49.2–3' }
     - source: suetonius-iul
@@ -21025,24 +21312,667 @@
         Even though the construction was not complete, part of the celebrations of
         the … in 17 B.C. took place in the theater
       supports: [condition]
+    - source: cassius-dio
+      locator: '54.26.1'
+      url: 'https://topostext.org/work/219'
+      quote: >-
+        He next dedicated the Theatre named after Marcellus.
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Theatrum Marcelli, p. 513'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Theatrum_Marcelli.html'
+      quote: >-
+        but the dedication did not occur until 13 … or less probably 11
+      supports: [condition]
   confidence: certain
   review: draft
   note: >-
-    Caesar cleared the site in 44 BCE, pulling down houses and the temple of Pietas,
-    but got no further than the foundations. Augustus finished it and dedicated it in
-    13 or 11, after our period.
+    Caesar cleared the site in 44 BCE, pulling down houses and the temple of Pietas, but
+    got no further than the foundations. They lay bare for some twenty years. Augustus
+    built the theatre on them and named it after his nephew Marcellus, who had died in
+    23. Games were held in it in 17 while it was still unfinished, and it was dedicated
+    in 13 or 11. The lower two storeys of its curved front still stand, with houses
+    built on top of them.
   reasoning: >-
-    Caesar cleared the site in 44 BCE, pulling down houses and the temple of Pietas, and
-    "laid the foundations, but did not finish it" (Dio 43.49); Augustus bought more
-    ground and dedicated it in 13 or 11 BCE. Dio still has only the "foundations" there
-    when Marcellus died in 23 (53.30.5), so nothing is drawn standing on them. The
-    foundations are those of the theatre that stands, from the section in Ciancio Rossetto
-    and Buonfiglio 2010 (Passos 2021, fig. 11). Caesar may have meant a larger theatre
-    (Digital Augustan Rome), and Augustus's builders may have relaid or added to what he
-    left; no source read tells the two apart. In 44 it is drawn at work: Dio's burning of
-    the wooden statues, the houses pulled down, piles going in by Vitruvius's method, and
-    the concrete cast from the north-west round. From 43 it is drawn abandoned and going
-    to grass, since Dio's "did not finish it" is the last heard of it before 23.
+    Caesar cleared the site in 44 BCE and "laid the foundations, but did not finish it"
+    (Dio 43.49); Augustus bought more ground. Dio still has only the "foundations" there
+    when Marcellus died in 23 (53.30.5), so nothing is drawn standing on them before 22.
+    No source gives the year work began again: 22 is a guess, from the size of the
+    building and its use in 17, for the Secular Games. It is drawn standing from 13,
+    Dio's year for the dedication; Pliny's is 11. The foundations are those of the
+    theatre that stands, from the section in Ciancio Rossetto and Buonfiglio 2010
+    (Passos 2021, fig. 11). Caesar may have meant a larger theatre (Digital Augustan
+    Rome), and Augustus's builders may have relaid or added to what he left; no source
+    read tells the two apart. In 44 it is drawn at work: Dio's burning of the wooden
+    statues, the houses pulled down, piles going in by Vitruvius's method, and the
+    concrete cast from the north-west round. From 43 it is drawn abandoned and going to
+    grass. The outline of the arches that stand fits a circle 59 m in radius, and 60 is
+    drawn, where Passos gives a diameter of 129.8 m; Platner & Ashby's 150 is an old
+    estimate. The columns' heights follow from eight diameters for the Doric and nine
+    for the Ionic. Vespasian rebuilt the stage (Suetonius, Vespasian 19), so nothing of
+    the Augustan one is known but that it was shallow and richly columned
+    (Sovrintendenza).
+
+- id: theatrum-balbi
+  kind: theatre
+  within: roma
+  location: [12.478278, 41.894436]
+  names:
+    - { text: Theatrum Balbi, lang: la, preferred: true }
+    - { text: Theatre of Balbus, lang: en, preferred: true }
+  from: c. 18 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 18 BCE, to: 14 BCE }
+    - { value: standing, from: 13 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        It was 90 m across, on a frame of travertine and tufa blocks with walls of
+        concrete faced in small stones set like a net.
+      guessed: >-
+        Everything seen from outside: its three storeys, arches and height are drawn
+        after the Theatre of Marcellus, smaller. The stage building and the halls beside
+        it. How much stood in each year of the works.
+      sources:
+        - source: facchin-2011
+          locator: 'p. 41'
+          url: 'https://arcadia.sba.uniroma3.it/bitstream/2307/3900/1/Archeologia%20e%20Storia%20di%20un%20paesaggio%20urbano.pdf'
+          quote: >-
+            misurava 90 metri di diametro ed era costruito con un’ossatura in opera
+            quadrata di travertino e tufo e murature cementizie rivestite in opus
+            reticulatum
+          supports: [known]
+    - part: columns
+      known: >-
+        Four small columns stood in the theatre and were much talked about. They were of
+        onyx, then a rare stone.
+      guessed: >-
+        Where they stood, drawn by the stage’s middle door, and their size. All the
+        other columns.
+      sources:
+        - source: pliny-nh
+          locator: '36.60'
+          url: 'https://topostext.org/work/148'
+          quote: >-
+            the four small columns placed by Cornelius Balbus in his theatre caused a
+            sensation
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Doric, Ionic and Corinthian, storey over storey.
+    - part: court
+      known: >-
+        The seats faced east, towards the stage and the portico behind it.
+      guessed: >-
+        The orchestra’s size and the seats’ stone.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Theatrum: Balbus'
+          url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
+          quote: >-
+            the … of the Theater of Balbus was oriented to face E
+          supports: [known]
+    - part: roof
+      guessed: >-
+        The roof of the stage building, the halls and the walk over the seats.
+  sources:
+    - source: cassius-dio
+      locator: '54.25.2'
+      url: 'https://topostext.org/work/219'
+      quote: >-
+        Cornelius Balbus was celebrating with spectacles the dedication of the theatre
+        which is even today called by his name
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Theatrum: Balbus'
+      url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
+      quote: >-
+        by L. Cornelius Balbus (minor), probably after his triumph in 19 B.C.
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Theatrum: Balbus'
+      url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
+      quote: >-
+        It was dedicated in 13 B.C. during a flood of the Tiber
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Theatrum: Balbus'
+      url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
+      quote: >-
+        have been preserved beneath Palazzo Mattei di Paganica
+      supports: [location]
+    - source: forma-urbis-stanford
+      locator: 'Fragment 30abc'
+      url: 'https://formaurbis.stanford.edu/fragment_30abc.html'
+      quote: >-
+        reposition this fragment to the lower right corner of slab V-11
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    The smallest of Rome’s three stone theatres. L. Cornelius Balbus, who came from
+    Cádiz, paid for it after his triumph over a people of the Sahara in 19 BCE. He
+    dedicated it in 13, when the Tiber was in flood and he could only get in by boat.
+    Nobody knows what its outside looked like. Its walls lie under a block of palaces
+    that still keeps the shape of the site.
+  reasoning: >-
+    Its place was settled when Guglielmo Gatti moved the Marble Plan's fragments of it
+    (Stanford, fr. 30abc) from Monte Cenci, where Platner & Ashby have it, to the ground
+    south of the Via delle Botteghe Oscure. It is laid here on the block of Palazzo
+    Mattei di Paganica. The first year of its works is not recorded: 18 BCE is a guess,
+    the year after Balbus's triumph. Dio and Digital Augustan Rome have it dedicated in
+    13. Facchin gives 90 m for its breadth, after Manacorda; others about 95. Pliny's
+    onyx columns are the only fitting any ancient writer describes, and he does not say
+    where in the theatre they stood.
+
+- id: porticus-octaviae
+  kind: portico
+  within: roma
+  location: [12.4789, 41.893]
+  names:
+    - { text: Porticus Octaviae, lang: la, preferred: true }
+    - { text: Portico of Octavia, lang: en, preferred: true }
+  from: c. 27 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 27 BCE, to: 24 BCE }
+    - { value: standing, from: 23 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        It kept the old portico’s level and lines, but reached further back and nearer
+        the Circus. Its front was 114 m long. The entrance stood on a base of 18.8 by
+        13.6 m.
+      guessed: >-
+        How deep the whole was, drawn 125 m. The steps and the court’s paving. How much
+        stood in each year of the works.
+      sources:
+        - source: ciancio-rossetto-2022
+          locator: '§ 6'
+          quote: >-
+            ne ripresero, nelle linee fondamentali, la quota di calpestio e la
+            planimetria
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: '§ 6'
+          quote: >-
+            il nuovo edificio fu ampliato nella zona posteriore e in quella anteriore
+            verso il Circo Flaminio
+          supports: [known, guessed]
+        - source: ciancio-rossetto-2022
+          locator: '§ 17'
+          quote: >-
+            La fronte lunga m 114
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: 'n. 36'
+          quote: >-
+            Il basamento augusteo (18,80 x 13,60 m) era una struttura rettangolare con
+            muri in cementizio
+          supports: [known]
+    - part: columns
+      known: >-
+        A double row of columns along the front and two rows down each side. The
+        entrance’s columns are 9 m high and about 1 m thick, with 24 flutes. Five of
+        them still stand, reused in a later rebuilding.
+      guessed: >-
+        All the other columns’ height, number and spacing. The row before the rooms at
+        the back.
+      sources:
+        - source: ciancio-rossetto-2022
+          locator: '§ 7'
+          quote: >-
+            il porticato frontale era costituito da una doppia fila di colonne
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: '§ 37'
+          quote: >-
+            si trattava, come appare sulla Pianta Marmorea, di due colonnati
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: '§ 20'
+          quote: >-
+            Le colonne, le cinque attualmente in situ, sono quelle augustee riutilizzate
+            e restaurate
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: 'n. 41'
+          quote: >-
+            Le colonne sono alte m 9, hanno diametro all’imoscapo m 1,05
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian, as the capitals of the later rebuilding are.
+    - part: walls
+      known: >-
+        The side walls were of tufa blocks, with travertine at the end. Behind the
+        temples were a library and a hall where the senate could meet.
+      guessed: >-
+        The rooms’ sizes, heights and order along the back; the largest is drawn as the
+        senate’s. The side walls’ niches, drawn all the way along. The entrance’s side
+        walls.
+      sources:
+        - source: ciancio-rossetto-2022
+          locator: '§ 37'
+          quote: >-
+            in opera quadrata di blocchi di tufo dell’Aniene e di travertino nella
+            testata
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: '§ 49'
+          quote: >-
+            quale sede della curia parrebbe più idonea l’aula centrale che si è
+            ricostruita di dimensioni notevoli
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Porticus Octaviae'
+          url: 'https://www.digitalaugustanrome.org/records/porticus-octaviae/'
+          quote: >-
+            a member of the imperial family restored the portico and added a library to
+            the complex
+          supports: [known]
+        - source: cassius-dio
+          locator: '55.8.1'
+          quote: >-
+            convened the senate in the Curia Octaviae, because it was outside the
+            pomerium
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus Octaviae'
+          url: 'https://www.digitalaugustanrome.org/records/porticus-octaviae/'
+          quote: >-
+            these niches extended along the entire exterior of the
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        All of it: the tiled roofs, and the entrance’s two gables.
+    - part: sculpture
+      known: >-
+        Lysippus’ bronze horsemen still faced the temples. The seated statue of
+        Cornelia, mother of the Gracchi, stood here too.
+      guessed: >-
+        How many horsemen, drawn as 26, and how they were set out. Where Cornelia’s
+        statue stood.
+      sources:
+        - source: velleius
+          locator: '1.11.3'
+          quote: >-
+            brought from Macedonia the group of equestrian statues which stand facing
+            the temples
+          supports: [known]
+        - source: ciancio-rossetto-2022
+          locator: '§ 3'
+          quote: >-
+            il complesso bronzeo, opera di Lisippo, in cui era raffigurato Alessandro
+            Magno e 25 etairoi
+          supports: [guessed]
+        - source: pliny-nh
+          locator: '34.31'
+          quote: >-
+            it stood in the public colonnade of Metellus, but is now in Octavia’s works
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Porticus Octaviae'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-octaviae/'
+      quote: >-
+        Between 27 and 23 B.C. a member of the imperial family restored the portico and
+        added a library to the complex
+      supports: [from, condition]
+    - source: platner-ashby
+      locator: 'Porticus Octaviae, p. 427'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Porticus_Octaviae.html'
+      quote: >-
+        at some time after 27 B.C.
+      supports: [from]
+    - source: plutarch
+      locator: 'Marcellus 30.6'
+      url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Marcellus*.html
+      quote: >-
+        In his honour and to his memory Octavia his mother dedicated the library, and
+        Caesar the theatre, which bear his name.
+      supports: [condition]
+    - source: cassius-dio
+      locator: '55.8.1'
+      quote: >-
+        convened the senate in the Curia Octaviae
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Porticus Octaviae'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-octaviae/'
+      quote: >-
+        Name for the Augustan renovation of the Republican … which was located in the
+        area of the *Circus Flaminius
+      supports: [location]
+    - source: ciancio-rossetto-2022
+      locator: '§ 13'
+      quote: >-
+        si trovava ad appena 2,40 m dalla cavea del teatro di Marcello
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    Augustus pulled down the old Portico of Metellus and built this in the name of his
+    sister Octavia. It stood round the same two temples. When her son Marcellus died in
+    23 BCE, she gave a library here in his memory. The gateway whose ruin stands today
+    is a later rebuilding, but five of its columns come from this one.
+  reasoning: >-
+    Digital Augustan Rome puts the work between 27 and 23 BCE, Platner & Ashby at some
+    time after 27; no ancient writer gives a year. The map begins it in 27 and has it
+    stand from 23, the year Marcellus died, though his mother may have added the library
+    a little later. Dio also has a portico of Octavia built in 33 BCE (49.43.8), usually
+    taken as a mistake for the Porticus Octavia of Cn. Octavius. Who paid is disputed:
+    Suetonius has Augustus, Festus Octavia herself. The Augustan building is known from
+    its base, its side walls and the reused columns, and the rest from the Marble Plan,
+    which shows it as rebuilt under Severus (Ciancio Rossetto 2022).
+
+- id: crypta-balbi
+  kind: portico
+  within: roma
+  location: [12.479014, 41.894436]
+  names:
+    - { text: Crypta Balbi, lang: la, preferred: true }
+    - { text: Portico of Balbus, lang: en, preferred: true }
+  from: c. 18 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 18 BCE, to: 14 BCE }
+    - { value: standing, from: 13 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        Three covered walks round a court behind the theatre’s stage, 93.6 m long in
+        all.
+      guessed: >-
+        Its breadth, drawn 86 m, and the court’s ground.
+      sources:
+        - source: facchin-2011
+          locator: 'p. 41'
+          quote: >-
+            è una porticus a tre bracci, lunga complessivamente 93.60 m circa (316
+            piedi)
+          supports: [known]
+    - part: walls
+      known: >-
+        The north wall was of tufa blocks about 7.7 m high, with a course of travertine
+        near its top, and a wall faced in brick over it. Niches ran along its middle,
+        facing in and out by turns, with flat piers outside. The walks opened to the
+        court through arches. At the east end was a half-round recess.
+      guessed: >-
+        The other two walls, drawn like the north one. The arches’ width and height. How
+        much stood in each year of the works.
+      sources:
+        - source: facchin-2011
+          locator: 'n. 95'
+          quote: >-
+            era formato da undici assise di blocchi di tufo giallo di Grotta Oscura, da
+            una dodicesima in travertino e da una tredicesima in tufo rosso lionato
+          supports: [known]
+        - source: facchin-2011
+          locator: 'n. 95'
+          quote: >-
+            tutto era alto circa 7.70 m (26 piedi)
+          supports: [known]
+        - source: facchin-2011
+          locator: 'n. 95'
+          quote: >-
+            un inconsueto profilo a greca formato dall’alternanza di nicchie a pianta
+            rettangolare (quattro verso l’esterno, tre verso l’interno)
+          supports: [known]
+        - source: forma-urbis-stanford
+          locator: 'Fragment 30abc'
+          url: 'https://formaurbis.stanford.edu/fragment_30abc.html'
+          quote: >-
+            the walkways were arcaded (as shown in this fragment) rather than colonnaded
+          supports: [known]
+    - part: columns
+      known: >-
+        Six columns stood in the half-round recess.
+      guessed: >-
+        Their size, style and stone.
+      sources:
+        - source: forma-urbis-stanford
+          locator: 'Fragment 30abc'
+          url: 'https://formaurbis.stanford.edu/fragment_30abc.html'
+          quote: >-
+            A semicircular exedra with six internal columns abuts the back wall of the
+            portico
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Its tiles, sloping to the court.
+    - part: court
+      known: >-
+        A rectangular building stood in the middle of the court.
+      guessed: >-
+        Everything about it but its place: it has not been dug, and nobody knows what it
+        was.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Theatrum: Balbus'
+          url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
+          quote: >-
+            a large rectangular structure of uncertain interpretation, which also seems
+            to have been built by Balbus
+          supports: [known, guessed]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Theatrum: Balbus'
+      url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
+      quote: >-
+        earlier residential buildings were destroyed to make room for the portico
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Theatrum: Balbus'
+      url: 'https://www.digitalaugustanrome.org/records/theatrum-balbus/'
+      quote: >-
+        by L. Cornelius Balbus (minor), probably after his triumph in 19 B.C.
+      supports: [from, condition]
+    - source: forma-urbis-stanford
+      locator: 'Fragment 30abc'
+      url: 'https://formaurbis.stanford.edu/fragment_30abc.html'
+      quote: >-
+        the precise centrality of the monument within the crypta indicates rather that
+        it was contemporary with the construction of the theater complex
+      supports: []
+    - source: facchin-2011
+      locator: 'p. 41'
+      quote: >-
+        è una porticus a tre bracci
+      supports: [location]
+    - source: forma-urbis-stanford
+      locator: 'Fragment 30abc'
+      url: 'https://formaurbis.stanford.edu/fragment_30abc.html'
+      quote: >-
+        A semicircular exedra with six internal columns abuts the back wall of the
+        portico
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    The covered walks behind the stage of Balbus’s theatre, where people could stroll or
+    get out of the rain. It was built with the theatre, and houses were pulled down to
+    make room. A museum now stands in part of it. The name Crypta Balbi is only recorded
+    in the 4th century.
+  reasoning: >-
+    No ancient writer dates it. It is drawn going up with the theatre, from 18 to 14
+    BCE, and standing from the theatre’s dedication in 13. The first year is a guess.
+    Its north wall and its half-round have been dug; the rest of the plan is from the
+    Marble Plan (Stanford, fr. 30abc). It is laid here on the modern block between the
+    Via delle Botteghe Oscure and S. Caterina dei Funari. The latrine in the half-round
+    is Hadrianic, so it is left out.
+
+- id: hecatostylum
+  kind: portico
+  within: roma
+  location: [12.475483, 41.896031]
+  names:
+    - { text: Hecatostylum, lang: la, preferred: true }
+    - { text: Hundred-Columned Portico, lang: en, preferred: true }
+  from: c. 50 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A long, narrow walk beside Pompey’s portico, from the theatre’s seats to the far
+        side of the Largo Argentina.
+      guessed: >-
+        Its width, drawn 10 m, and its floor.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Hecatostylum'
+          url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+          quote: >-
+            as far as Via S. Nicola de’ Cesarini, the E limit of the
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Hecatostylum'
+          url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+          quote: >-
+            Just N of Pompey’s Portico was a long structure
+          supports: [known]
+    - part: columns
+      known: >-
+        Two rows of columns, more of them on the south.
+      guessed: >-
+        That there were a hundred, as its later name says, drawn as 56 and 44. Their
+        height and thickness.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Hecatostylum'
+          url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+          quote: >-
+            which shows columns divided into two rows (more numerous on the S row)
+            separated by a continuous line
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Hecatostylum'
+          url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+          quote: >-
+            Its Latinized Greek name corresponds well with Martial’s
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic, like Pompey’s portico here.
+    - part: walls
+      known: >-
+        A wall between the two rows, all the way along.
+      guessed: >-
+        Its height and what it was built of.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Hecatostylum'
+          url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+          quote: >-
+            separated by a continuous line
+          supports: [known]
+    - part: roof
+      known: >-
+        It was roofed.
+      guessed: >-
+        A ridge along the wall, and tiles.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Hecatostylum'
+          url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+          quote: >-
+            as a long roofed colonnade is consistent with the Marble Plan
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Hecatostylum'
+      url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+      quote: >-
+        identifies the Hecatostylum with the 1st-c. B.C.
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Hecatostylum'
+      url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+      quote: >-
+        this structure followed the present Via del Sudario
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Hecatostylum'
+      url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
+      quote: >-
+        The E end of the Hecatostylum has been excavated by Marchetti-Longhi; plans of
+        this excavated portion form the basis for our map.
+      supports: [location, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A roofed walk with a row of columns on each side of a long wall. The name, “the
+    hundred columns”, comes from the poet Martial, about a century later. Nobody knows
+    who built it or when. Some scholars think it was a portico of the Lentulus family,
+    from the 1st century BCE.
+  reasoning: >-
+    It is known from the Severan Marble Plan and a dig at its east end. The map has it
+    stand from about 50 BCE, soon after Pompey’s theatre, whose portico it touches: that
+    is a guess from Coarelli’s view that it is the porticus Lentulorum. If he is wrong
+    it could be later than Augustus, though Digital Augustan Rome draws it on its map of
+    14 CE.
+
+- id: ianus-statuae-pompei
+  kind: arch
+  within: roma
+  location: [12.474072, 41.895239]
+  names:
+    - { text: Ianus Marmoreus, lang: la, preferred: true }
+    - { text: Arch of Pompey’s Statue, lang: en, preferred: true }
+  from: c. 20 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A marble arch.
+      guessed: >-
+        Its shape and size.
+      sources:
+        - source: suetonius-aug
+          locator: '31'
+          quote: >-
+            moved the statue of Pompeius from the hall in which Gaius Caesar had been
+            slain and placed it on a marble arch opposite the grand door of Pompeius’
+            theater
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Pompey’s statue stood on it, moved here from the burnt hall where Caesar was
+        killed.
+      guessed: >-
+        The statue’s size and dress.
+      sources:
+        - source: suetonius-aug
+          locator: '31'
+          quote: >-
+            moved the statue of Pompeius from the hall in which Gaius Caesar had been
+            slain and placed it on a marble arch opposite the grand door of Pompeius’
+            theater
+          supports: [known]
+  sources:
+    - source: suetonius-aug
+      locator: '31'
+      quote: >-
+        moved the statue of Pompeius from the hall in which Gaius Caesar had been slain
+        and placed it on a marble arch opposite the grand door of Pompeius’ theater
+      supports: [location, from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Caesar was killed at the foot of Pompey’s statue in 44 BCE. The hall burned, and the
+    statue stayed behind its walled-up door. Augustus had it moved to the top of this
+    arch, opposite the main door of Pompey’s theatre.
+  reasoning: >-
+    Suetonius says Augustus moved the statue but not when; about 20 BCE is a guess. He
+    puts the arch opposite the theatre’s royal door, the middle one of its stage. It is
+    drawn on the garden side of the stage building, at the end of the path that leads to
+    the hall the statue came from. Nothing of it has been found, so its form is a guess.
 
 # --- aqueducts ------------------------------------------------------------------
 # The aqueducts that ran into Rome in the window. Only the Marcia's arcade stood

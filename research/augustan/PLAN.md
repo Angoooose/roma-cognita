@@ -94,7 +94,9 @@ until the world map goes on too.
 Theatre of Marcellus finished (A); Porticus Octaviae (B); Theatre and Crypta of Balbus (B); the raised
 square (B); Apollo Sosianus finished (A); Temple D refaced (B); Pompey's statue moved to an arch,
 year *g*; Hecatostylum (B), which stood through the present window too and has no record;
-Pons Fabricius and Pons Sublicius repairs; bank stones of 8 and 7 BCE.
+Pons Fabricius and Pons Sublicius repairs; the Circus Flaminius paved, year *g*. The bank stones of
+8 and 7 BCE are in the river's record, too small to draw. Left out: the round monument before
+Apollo and the crossroads shrine of the vicus Aesculeti (both small, the first of doubtful date).
 
 ### 3. The Forum, the Forum of Augustus and the Capitol
 
@@ -135,8 +137,6 @@ These concern the present window, or its last years.
 |---|---|
 | `lacus-curtius` | Travertine drawn from 46 BCE; the Digitales Forum Romanum dates it 12–9 BCE |
 | `domus-publica` | Says Augustus gave it to the Vestals; Dio (54.27.3) names the house of the *rex sacrificulus* |
-| `aedes-spei-foro-holitorio` | Standing from 30 BCE, as its note admits without evidence; Tacitus has the restoration rededicated in 17 CE |
-| `aedes-iani-foro-holitorio` | Remains dated c. 90 BCE; others date them Augustan |
 | `esquiliae` | Its note on the Augustan district conflicts with Digital Augustan Rome on the Lacus Orphei |
 
 ## Decisions, with what the plan assumes

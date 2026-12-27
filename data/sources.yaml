@@ -649,6 +649,13 @@
   edition: A. C. Clark's Latin text (Oxford, 1907), on attalus.org
   note: Cited by the pages of A. C. Clark's edition (Oxford, 1907).
 
+- id: asconius-scaur
+  kind: ancient
+  citation: Asconius, Commentary on Cicero's Pro Scauro
+  url: https://www.thelatinlibrary.com/asconius.html
+  edition: The Latin text on thelatinlibrary.com
+  note: Cited by the sections of Cicero's speech that it comments on.
+
 - id: cicero-balb
   kind: ancient
   citation: Cicero, Pro Balbo

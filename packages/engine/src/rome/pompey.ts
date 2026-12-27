@@ -123,35 +123,65 @@ export function walled(
 
 // --- the theatre --------------------------------------------------------------------------
 
-interface Theatre {
+export interface Theatre {
   radius: number
   orchestra: number
   h: number
+  /** How high the seats go, metres; to under its top storey's floor, without. */
+  seats?: number
   storeys: Storey[]
   scaena: number
   stage?: number
   temple?: { size: [number, number]; behind?: number; down?: number; column: number }
 }
 
-/** The gallery behind the arches, metres deep, and the arches round the curve. */
-const GALLERY = 5
-const BAYS = 40
-/** Where the ring walls stand that divide the vaults under the seats, metres out. */
-const RINGS = [34, 50, 62] as const
 /** From the seats down to the crown of the vault under them, and the vault's rise. */
 const [BED, RISE] = [0.7, 1.7]
 /** How deep the stage is, before its building. */
-const STAGE = 7
-
-/** An angle a share `t` of the way round the curve, from its north end. */
-const round = (t: number) => Math.PI * (1 + t)
+export const STAGE = 7
 
 /**
- * How far the work had got in each year: shares of the way round the curve, from the north,
- * or heights in metres.
+ * How a theatre on vaults goes up: how it is laid out, what of, and how far the work had got
+ * in each year, as shares of the way round the curve from its north end, or heights in metres.
  */
-const THEATRE = {
+export interface Rising {
+  /** The arches round the curve, and the gallery behind them, metres deep. */
+  bays: number
+  gallery: number
+  /** Where the ring walls stand that divide the vaults under the seats, metres out. */
+  rings: readonly [number, number, number]
+  /** The stone its arches are built of, and what their columns and trim are. */
+  stone: THREE.Color
+  trim: THREE.Color
+  /** Whether its front is plastered over at the last. */
+  plaster: boolean
   /** The storeys' arches closed, and their piers up, by storey. */
+  arches: number[][]
+  piers: number[][]
+  /** The walls under the seats: how high, at the north end and at the south. */
+  walls: number[][]
+  /** The vaults in their three rings, from the orchestra out. */
+  vaults: number[][]
+  /** The seats laid, in the same rings and the lowest of them on its solid bed. */
+  seats: number[][]
+  /** The stage building's walls, and the halls at its ends. */
+  scaena: number[]
+  halls: number[]
+  /** How far along its stage's boards and the columns before its wall had got. */
+  stage: number[]
+  columns: number[]
+}
+
+/** An angle a share `t` of the way round the curve, from its north end. */
+export const round = (t: number) => Math.PI * (1 + t)
+
+const THEATRE: Rising & { under: number[] } = {
+  bays: 40,
+  gallery: 5,
+  rings: [34, 50, 62],
+  stone: PEPERINO,
+  trim: TRAVERTINE,
+  plaster: true,
   arches: [
     [0, 0, 0],
     [0.56, 0, 0],
@@ -164,30 +194,29 @@ const THEATRE = {
     [1, 0.86, 0],
     [1, 1, 0.95],
   ],
-  /** The walls under the seats: how high, at the north end and at the south. */
   walls: [
     [4.6, -3],
     [13.2, 5.5],
     [25, 16],
     [40, 34],
   ],
-  /** The vaults in their three rings, from the orchestra out. */
   vaults: [
     [0, 0, 0],
     [0.46, 0, 0],
     [1, 0.6, 0],
     [1, 1, 0.72],
   ],
-  /** The seats laid, in the same rings and the lowest of them on its solid bed. */
   seats: [
     [0, 0, 0, 0],
     [0, 0, 0, 0],
     [1, 0.4, 0, 0],
     [1, 1, 0.56, 0],
   ],
-  /** The stage building's walls, the halls at its ends, and the walls behind for the temple. */
   scaena: [0.6, 6.5, 20, 34.5],
   halls: [0.5, 4, 13.5, 24.6],
+  stage: [0, 0, 0.56, 1],
+  columns: [0, 0, 0, 0.62],
+  /** The walls behind for the temple. */
   under: [1.6, 9.5, 21.5, 40],
 }
 
@@ -196,23 +225,25 @@ export function pompeyTheatre(F: Frame, d: Theatre, _w: number, l: number) {
   const face = F.b.face
   yearly(O, YEARS, (S, i) => {
     footings(S, d, i)
-    substructure(S, d, i)
-    seating(S, d, i)
-    curve(S, d, i, face)
-    stageBuilding(S, d, i, face)
+    substructure(S, d, THEATRE, i)
+    seating(S, d, THEATRE, i)
+    curve(S, d, THEATRE, i, face)
+    stageBuilding(S, d, THEATRE, i, face)
     clutter(S, () => around(S, d, i))
     if (d.temple) venus(S, d, d.temple, i)
   })
 }
 
 /** How high the seats stand at a radius. */
-const slopeOf = (d: Theatre) => {
-  const run = d.radius - GALLERY - d.orchestra
-  return (r: number) => 1.2 + ((d.h - 4.7) * (r - d.orchestra)) / run
+export const slopeOf = (d: Theatre, gallery = THEATRE.gallery) => {
+  const run = d.radius - gallery - d.orchestra
+  const top = d.seats ?? d.h - 3.5
+  return (r: number) => 1.2 + ((top - 1.2) * (r - d.orchestra)) / run
 }
 
 /** The ground worn, and in the first year the footings cast in it and the last not yet dug. */
 function footings(S: Site, d: Theatre, i: number) {
+  const { bays: BAYS, gallery: GALLERY, rings: RINGS } = THEATRE
   const R = d.radius
   const back = STAGE + d.scaena
   const half = (d.stage ?? 0) / 2
@@ -313,10 +344,11 @@ function footings(S: Site, d: Theatre, i: number) {
 }
 
 /** The walls under the seats and the raking vaults over them. */
-function substructure(S: Site, d: Theatre, i: number) {
-  const slope = slopeOf(d)
+export function substructure(S: Site, d: Theatre, T: Rising, i: number) {
+  const { bays: BAYS, gallery: GALLERY, rings: RINGS } = T
+  const slope = slopeOf(d, GALLERY)
   const outer = d.radius - GALLERY
-  const [north, south] = THEATRE.walls[i]
+  const [north, south] = T.walls[i]
   const level = (t: number, k: number) => {
     const z = north + (south - north) * t
     return z + (lag(k * 5 + i) - 0.5) * 1.6
@@ -328,7 +360,7 @@ function substructure(S: Site, d: Theatre, i: number) {
     const r0: number = k % 2 ? RINGS[1] : RINGS[0]
     const n = Math.round((outer - r0) / 4)
     const Q = S.sub(0, 0, Math.PI / 2 - a)
-    const T = 0.62
+    const thick = 0.62
     const under = (r: number) => slope(r) - BED - RISE
     // Stretches cut off level where they are still going up, or finished at the slope.
     let from = r0
@@ -341,7 +373,7 @@ function substructure(S: Site, d: Theatre, i: number) {
       const [z0, z1] = cut ? [Math.min(z, under(from)), z] : [under(from), under(r1)]
       if (z1 > 0.3) {
         as(Q, RAW.reticulate, () => {
-          for (const e of [-T, T])
+          for (const e of [-thick, thick])
             Q.skinQuad(
               [e, from, 0, from, 0, 0],
               [e, r1, 0, r1, 0, 0],
@@ -354,19 +386,19 @@ function substructure(S: Site, d: Theatre, i: number) {
             [r1, z1],
           ])
             Q.skinQuad(
-              [-T, r, 0, -T, 0, 0],
-              [T, r, 0, T, 0, 0],
-              [T, r, z, T, z, 0],
-              [-T, r, z, -T, z, 0],
+              [-thick, r, 0, -thick, 0, 0],
+              [thick, r, 0, thick, 0, 0],
+              [thick, r, z, thick, z, 0],
+              [-thick, r, z, -thick, z, 0],
               TUFA,
             )
         })
         as(Q, RAW.concrete, () =>
           Q.skinQuad(
-            [-T, from, z0, -T, from, 0],
-            [T, from, z0, T, from, 0],
-            [T, r1, z1, T, r1, 0],
-            [-T, r1, z1, -T, r1, 0],
+            [-thick, from, z0, -thick, from, 0],
+            [thick, from, z0, thick, from, 0],
+            [thick, r1, z1, thick, r1, 0],
+            [-thick, r1, z1, -thick, r1, 0],
             SITE.core,
           ),
         )
@@ -375,9 +407,9 @@ function substructure(S: Site, d: Theatre, i: number) {
     }
     // The pier of squared stone at its outer end.
     const z = Math.min(level(t, k) + 0.6, d.h - 4)
-    if (z > 0.5) ashlar(Q, [-0.85, 0.85, outer - 1.7, outer + 0.05], 0, z, 0.6, PEPERINO)
+    if (z > 0.5) ashlar(Q, [-0.85, 0.85, outer - 1.7, outer + 0.05], 0, z, 0.6, T.stone)
   }
-  if (!i) return
+  if (!T.vaults[i][0]) return
   // The lowest seats' bed, solid.
   const bed = (r: number, dz = BED) => slope(r) - dz
   const line = (r: number, z: number, n = BAYS) =>
@@ -419,11 +451,11 @@ function substructure(S: Site, d: Theatre, i: number) {
   const edges = [...RINGS, outer]
   for (let ring = 0; ring < 3; ring++) {
     const wide = ring ? 1 : 2
-    const done = THEATRE.vaults[i][ring] * BAYS
+    const done = T.vaults[i][ring] * BAYS
     for (let k = 0; k < BAYS; k += wide) {
       const boards = k >= done && k < done + (done ? 5 : 0)
       if (k >= done && !boards) continue
-      vault(S, slope, edges[ring], edges[ring + 1], k / BAYS, (k + wide) / BAYS, boards)
+      vault(S, slope, edges[ring], edges[ring + 1], k / BAYS, (k + wide) / BAYS, k, boards)
     }
   }
 }
@@ -436,6 +468,7 @@ function vault(
   r1: number,
   t0: number,
   t1: number,
+  seed: number,
   boards: boolean,
 ) {
   const n = 6
@@ -453,7 +486,7 @@ function vault(
         p(r0, j + 1, thick),
         p(r1, j + 1, thick),
         p(r1, j, thick),
-        COL.plank[(j + Math.round(t0 * BAYS)) % 3],
+        COL.plank[(j + seed) % 3],
       )
     // The ribs they lie on, and the props under them.
     for (const r of [r0 + 0.4, r1 - 0.3]) {
@@ -488,8 +521,9 @@ function vault(
 }
 
 /** The rows of seats laid so far, on beds of mortar over the vaults. */
-function seating(S: Site, d: Theatre, i: number) {
-  const slope = slopeOf(d)
+export function seating(S: Site, d: Theatre, T: Rising, i: number) {
+  const { bays: BAYS, gallery: GALLERY, rings: RINGS } = T
+  const slope = slopeOf(d, GALLERY)
   const edges = [d.orchestra, ...RINGS, d.radius - GALLERY]
   const riser = C.seating.clone().multiplyScalar(0.8)
   const total = Math.round((d.radius - GALLERY - d.orchestra) / 1.6)
@@ -498,7 +532,7 @@ function seating(S: Site, d: Theatre, i: number) {
     const [r0, r1] = [d.orchestra + j * step, d.orchestra + (j + 1) * step]
     const ring = edges.findIndex((e, k) => r1 > e && r1 <= edges[k + 1] + 0.01)
     // Each row a little behind the one under it.
-    const reach = THEATRE.seats[i][ring] ?? 0
+    const reach = T.seats[i][ring] ?? 0
     const upto = reach >= 1 ? BAYS : Math.floor(reach * BAYS - (r0 - edges[ring]) * 0.5)
     const [z0, z1] = [slope(r0), slope(r1)]
     for (let k = 0; k < upto; k++) {
@@ -517,7 +551,7 @@ function seating(S: Site, d: Theatre, i: number) {
   for (let s = 1; s < 14; s++) {
     const t = s / 14
     let last = 0
-    for (let e = 0; e < 4; e++) if (t < THEATRE.seats[i][e] - 0.14) last = e + 1
+    for (let e = 0; e < 4; e++) if (t < T.seats[i][e] - 0.14) last = e + 1
     if (!last) continue
     const [r0, r1] = [d.orchestra, edges[last]]
     const a = round(t)
@@ -538,12 +572,13 @@ function seating(S: Site, d: Theatre, i: number) {
 }
 
 /** The arcade round the curve, storey by storey, and the gallery's floors behind it. */
-function curve(S: Site, d: Theatre, i: number, face: THREE.Color) {
+export function curve(S: Site, d: Theatre, T: Rising, i: number, face: THREE.Color) {
+  const { bays: BAYS, gallery: GALLERY } = T
   const R = d.radius
   let z = 0
   for (const [s, st] of d.storeys.entries()) {
-    const arches = THEATRE.arches[i][s] * BAYS
-    const piers = THEATRE.piers[i][s] * BAYS
+    const arches = T.arches[i][s] * BAYS
+    const piers = T.piers[i][s] * BAYS
     for (let k = 0; k <= BAYS; k++) {
       if (k > piers && k >= arches) break
       const t = (k + 0.5) / BAYS
@@ -557,13 +592,13 @@ function curve(S: Site, d: Theatre, i: number, face: THREE.Color) {
       )
       // Racked down toward its end while the storey is going up.
       const left = Math.max(0, Math.min(1, (piers - k) / 7))
-      const plastered = i === 3 && t < 0.3
-      bay(Q, chord, z, st, k < Math.floor(arches), left, k, plastered ? face : null)
+      const plastered = T.plaster && i === T.arches.length - 1 && t < 0.3
+      bay(Q, chord, z, st, k < Math.floor(arches), left, k, T, plastered ? face : null)
     }
     z += st.h
   }
   // The colonnade round the top, begun.
-  if (i < 3) return
+  if (T !== THEATRE || i < 3) return
   for (let k = 0; k <= 9; k++) {
     const a = round(k / 40)
     const r = R - GALLERY - 1
@@ -592,13 +627,14 @@ function bay(
   closed: boolean,
   left: number,
   k: number,
+  { stone: STONE, trim: TRIM, gallery: GALLERY }: Rising,
   plaster: THREE.Color | null,
 ) {
   const pier = Math.min(wide * 0.36, 2.6)
   const ent = Math.min(1.6, st.h * 0.13)
   const top = z + st.h
   const under = top - ent
-  const [stone, trim] = [plaster ?? PEPERINO, plaster ?? TRAVERTINE]
+  const [stone, trim] = [plaster ?? STONE, plaster ?? TRIM]
   const u0 = -wide / 2
   const deep = GALLERY
   const up = closed ? under : z + (under - z) * left * (0.94 + lag(k) * 0.1)
@@ -608,21 +644,7 @@ function bay(
     const order = st.order ?? 'tuscan'
     const D = Math.min(pier * 0.7, Frame.diameter(st.h - ent, order) * 1.1)
     if (closed) Q.column(u0, -D * 0.1, D, z, st.h - ent, order, trim, true)
-    else
-      Q.drum(
-        u0,
-        -D * 0.1,
-        D / 2,
-        D / 2,
-        z,
-        z + h,
-        8,
-        TRAVERTINE,
-        TRAVERTINE,
-        0,
-        Math.PI * 2,
-        true,
-      )
+    else Q.drum(u0, -D * 0.1, D / 2, D / 2, z, z + h, 8, TRIM, TRIM, 0, Math.PI * 2, true)
   }
   const rect: Rect = [u0 - pier / 2, u0 + pier / 2, 0, deep]
   if (plaster) Q.box(...rect, z, up, stone)
@@ -631,6 +653,14 @@ function bay(
   const [sa, sb] = [u0 + pier / 2, u0 + wide - pier / 2]
   const crown = under - 0.35
   const spring = Math.max(z + 0.8, crown - (sb - sa) / 2)
+  if (!st.open) {
+    // A wall between its pilasters, no arch.
+    if (closed) {
+      ashlar(Q, [sa, sb, 0.25, deep], z, under, 0.6, stone)
+      Q.entablature(u0 - 0.1, u0 + wide + 0.1, -0.1, deep, under, ent, trim, 0.25)
+    }
+    return
+  }
   if (!closed) {
     // The next arches to be turned have their centering up.
     if (up > spring && k % 2 === 0) centering(Q, sa, sb, 0, 3.4, spring, crown)
@@ -650,11 +680,10 @@ function bay(
       ]
     }
     for (let j = 0; j < n; j++) {
-      const shade = TRAVERTINE.clone().multiplyScalar(0.9 + lag(k * 9 + j) * 0.12)
+      const shade = TRIM.clone().multiplyScalar(0.9 + lag(k * 9 + j) * 0.12)
       Q.quad(p(j, 0), p(j + 1, 0), p(j + 1, 0.55), p(j, 0.55), shade)
     }
-    for (const u of [sa, sb])
-      Q.box(u - 0.14, u + 0.14, -0.1, 1, spring - 0.3, spring, TRAVERTINE)
+    for (const u of [sa, sb]) Q.box(u - 0.14, u + 0.14, -0.1, 1, spring - 0.3, spring, TRIM)
   }
   // The dark of the gallery, and the entablature with its floor behind.
   Q.quad([sa, deep, z], [sb, deep, z], [sb, deep, under], [sa, deep, under], DARK)
@@ -662,20 +691,27 @@ function bay(
 }
 
 /** The stage building: its long walls and those across, and the halls at either end. */
-function stageBuilding(S: Site, d: Theatre, i: number, face: THREE.Color) {
+export function stageBuilding(
+  S: Site,
+  d: Theatre,
+  T: Rising,
+  i: number,
+  face: THREE.Color,
+) {
+  const last = i === T.scaena.length - 1
   const half = (d.stage ?? d.radius * 1.8) / 2
   const [v0, v1] = [STAGE, STAGE + d.scaena]
-  const high = THEATRE.scaena[i]
-  if (!i) return
+  const high = T.scaena[i]
+  if (high < 1) return
   const ragged = (seed: number, lean: number) => (t: number) =>
     Math.min(
       d.h + 2,
-      high - (i < 3 ? t * lean + (lag(seed + Math.round(t * 40)) - 0.5) * 1.4 : t * 2.2),
+      high - (!last ? t * lean + (lag(seed + Math.round(t * 40)) - 0.5) * 1.4 : t * 2.2),
     )
-  const T = 1.5
+  const thick = 1.5
   const doors = [0, -half * 0.5 - 1, half * 0.5 + 1]
   // The long walls, left open at the doors and the wall over each on its lintel.
-  for (const [k, v] of [v0, v1 - T].entries()) {
+  for (const [k, v] of [v0, v1 - thick].entries()) {
     const top = ragged(k * 7 + i, 3)
     let from = -half
     const gaps = k ? doors : [0, -0.42 * half, 0.42 * half]
@@ -684,23 +720,31 @@ function stageBuilding(S: Site, d: Theatre, i: number, face: THREE.Color) {
       const to = Math.min(half, c - w)
       const at = (a: number, b: number) => (t: number) =>
         top((a + (b - a) * t + half) / (2 * half))
-      walled(S, [from, to, v, v + T], 0, at(from, to))
+      walled(S, [from, to, v, v + thick], 0, at(from, to))
       if (c < half && high > h + 2) {
-        walled(S, [c - w, c + w, v, v + T], h, at(c - w, c + w))
-        S.box(c - w - 0.5, c + w + 0.5, v - 0.1, v + T + 0.1, h - 0.1, h + 0.7, TRAVERTINE)
+        walled(S, [c - w, c + w, v, v + thick], h, at(c - w, c + w))
+        S.box(
+          c - w - 0.5,
+          c + w + 0.5,
+          v - 0.1,
+          v + thick + 0.1,
+          h - 0.1,
+          h + 0.7,
+          TRAVERTINE,
+        )
       }
       from = c + w
     }
   }
   for (let k = 0; k <= 8; k++) {
-    const u = -half + T / 2 + ((2 * half - T) * k) / 8
+    const u = -half + thick / 2 + ((2 * half - thick) * k) / 8
     if (k === 4) continue
-    walled(S, [u - 0.6, u + 0.6, v0 + T, v1 - T], 0, () =>
+    walled(S, [u - 0.6, u + 0.6, v0 + thick, v1 - thick], 0, () =>
       Math.max(0.6, ragged(k + 20, 3)(k / 8) - 1),
     )
   }
   // In the last year its first coat of plaster, on the court's side, down from the top.
-  if (i === 3) {
+  if (last && T.plaster) {
     const n = 12
     for (let k = 0; k < n; k++) {
       const [a, c] = [half - (half * 1.1 * (k + 1)) / n, half - (half * 1.1 * k) / n]
@@ -716,10 +760,10 @@ function stageBuilding(S: Site, d: Theatre, i: number, face: THREE.Color) {
     }
   }
   // The stage's front wall and its boards on joists, once the walls are clear of them.
-  if (i > 1) {
+  if (T.stage[i]) {
     const reach = d.orchestra + 12
     ashlar(S, [-reach, reach, -0.6, 0], 0, 1.4, 0.5, TRAVERTINE)
-    const to = i === 3 ? reach : 4
+    const to = -reach + 2 * reach * T.stage[i]
     for (let k = 0; k * 2.4 < 2 * reach; k++)
       beam(S, [-reach + k * 2.4, 0, 1.3], [-reach + k * 2.4, v0, 1.3], 0.22, SITE.timber)
     for (let k = 0; k < 7; k++)
@@ -732,18 +776,26 @@ function stageBuilding(S: Site, d: Theatre, i: number, face: THREE.Color) {
       )
   }
   // The columns before it, set from one end.
-  if (i === 3) {
+  if (T.columns[i]) {
     const n = Math.round((2 * half) / 4.2)
     const h = (d.h - 1.5) * 0.36
-    for (let k = 0; k <= n * 0.62; k++) {
+    for (let k = 0; k <= n * T.columns[i]; k++) {
       const u = -half + 1 + ((2 * half - 2) * k) / n
       if ([0, -0.42, 0.42].some((q) => Math.abs(u - q * half) < 3.4)) continue
       S.column(u, v0 - 1.1, 1.1 * (h / 9), 1.5, h - 0.8, 'corinthian', face)
     }
-    S.box(-half, -half * 0.3, v0 - 1.8, v0, 1.5 + h - 0.8, 1.5 + h, face)
+    S.box(
+      -half,
+      -half + 2 * half * (T.columns[i] - 0.27),
+      v0 - 1.8,
+      v0,
+      1.5 + h - 0.8,
+      1.5 + h,
+      face,
+    )
   }
   // The halls.
-  const low = THEATRE.halls[i]
+  const low = T.halls[i]
   for (const s of [-1, 1]) {
     const [u0, u1] = s < 0 ? [-d.radius, -half] : [half, d.radius]
     const top = (k: number) => (t: number) =>
@@ -754,7 +806,7 @@ function stageBuilding(S: Site, d: Theatre, i: number, face: THREE.Color) {
     walled(S, [u0, u1, 0, 1.3], 0, top(1))
     walled(S, [u0, u1, v1 - 1.3, v1], 0, top(2))
     walled(S, [s < 0 ? u0 : u1 - 1.3, s < 0 ? u0 + 1.3 : u1, 1.3, v1 - 1.3], 0, top(3))
-    if (i === 3 && s < 0) rafters(S, u0, u1, -0.4, v1 + 0.4, low + 1, low + 5, 'u')
+    if (last && s < 0) rafters(S, u0, u1, -0.4, v1 + 0.4, low + 1, low + 5, 'u')
   }
 }
 

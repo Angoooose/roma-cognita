@@ -140,7 +140,7 @@ The pallacinae record says the same.
 ## Ground level, streets and the square between Apollo, Bellona and the theatre (fabric)
 
 Vitti 2010 (https://journals.openedition.org/mefra/315):
-- "l’area fu soggetta ad un innalzamento medio di circa 2,50 m" filled with yellow clay, inside the new buildings and in the open, around the theatre of Marcellus and the temples. About 1 m of difference remained between front and back of the temples; a vaulted passage under the portico behind them took up the step.
+- The ground raised by about 2.5 m on average (reported of §49; the wording could not be confirmed, so do not quote it), filled with yellow clay, inside the new buildings and in the open, around the theatre of Marcellus and the temples. About 1 m of difference remained between front and back of the temples; a vaulted passage under the portico behind them took up the step.
 - "In epoca augustea l’area compresa tra i templi di Apollo e Bellona e il teatro non manterrà le caratteristiche di una strada ma assumerà la connotazione di un’ampia piazza lastricata". Travertine slabs about 1.2-1.4 by 0.6-0.7 m, 0.3 thick, following the curve beside the theatre and square to the temples between them; drains to a ring sewer round the theatre.
 - The passages left were about 2.5 m (theatre to Porticus Octaviae) and just over 2 m (to the Apollo temple), so the triumph can no longer have gone round outside; Vitti takes it through the theatre. DAR reports the same as a possibility only.
 - The L-shaped portico round the Apollo and Bellona precinct: DAR calls it peperino; Vitti found the remains do not match the Severan plan. The basalt street with travertine piers east of Bellona is imperial and probably late: do not draw its paving as Augustan.
@@ -193,8 +193,8 @@ Augustan period on the basis of their architectural decoration"), Coarelli again
 
 **Spes** (`aedes-spei-foro-holitorio`). Burned 31; dedicated anew 17 CE. "the date the
 restoration work began, and how much was completed by A.D. 14, cannot be known" (DAR).
-**The record shows it standing from 30, which the evidence does not support**: burnt, then
-rebuilding, is as well founded. Any year chosen is a guess.
+The record keeps it standing from 30, on Digital Augustan Rome's view that Augustus is unlikely to
+have left it in ruins for long; burnt, then rebuilding, is as well founded.
 
 **Juno Sospita** (`aedes-iunonis-sospitae`). Nothing found for 27 BCE-14 CE. Vitti's "three
 temples" implies some Julio-Claudian work.
@@ -220,8 +220,7 @@ the record. Burned 21 or 22 CE, after the period. Importance medium (no visible 
 
 **Statue on an arch** (`ianus-statuae-pompei`, new; arch, Latin "Ianus marmoreus").
 - "He also moved the statue of Pompeius from the hall in which Gaius Caesar had been slain and placed it on a marble arch opposite the grand door of Pompeius' theater." Suetonius, Aug. 31.
-Year not given: under Augustus. **The curia-pompei record draws the statue in the ruin to the
-end**; it should move at a chosen (guessed) year. Site: opposite the central stage door. DAR
+Year not given: under Augustus. The records move it about 20 BCE, a guess. Site: opposite the central stage door. DAR
 (porticus record) says a Marble Plan arch at the W end of the portico "may be" it. Size and
 form unknown. Grade B/C, importance medium.
 
@@ -235,13 +234,13 @@ peoples (Servius, Aen. 8.721, via P&A p. 426, UNREAD). "Its location is unknown,
 connected in some way … with the theatre of PoMPErus" (P&A). Coarelli places it near the Largo
 (via Facchin). Grade C: omit.
 
-## Hecatostylum (no record)
+## Hecatostylum (`hecatostylum`)
 
 Long two-row colonnade along the north side of Pompey's portico, from the theatre to the Largo
 (DAR, from the Severan plan; east end excavated). Coarelli identifies it with a 1st-century BCE
 porticus Lentulorum, which would make it standing throughout. It "burned in 247 A.D." (P&A).
 No change found in the period. Column size and order unknown. DAR 41.895797, 12.476179.
-Grade B; importance medium (it is a visible length of colonnade that the model lacks).
+Grade B; importance medium (a long visible colonnade).
 
 ## Porticus Philippi and Hercules of the Muses (existing)
 
@@ -397,3 +396,10 @@ BCE, standing, DAR; no Augustan change).
 - Museo Nazionale Romano page on the Crypta Balbi (address did not resolve); Sovrintendenza page on the Porticus Octaviae (empty).
 - Festus, Servius, Asconius, Ovid Fasti and Ars: not opened.
 - Pages of Facchin, P&A, Passos given "about" or "area" above need the page checked before being cited in a record.
+
+## Measurements and layout for the models
+
+- **Theatre of Marcellus.** The standing arcade (OpenStreetMap way 86217821) fits a circle of 59 m radius within 0.2 m, so 60 m is drawn against the 129.8 m diameter of the literature. Doric columns are eight diameters high, Ionic nine, the Ionic as thick below as the Doric above (https://chestofbooks.com/architecture/Cyclopedia-Carpentry-Building-7-10/Roman-Intercolumniation.html). A Doric entablature "and an attic, 1.20 metre high" (P&A p. 514–515). Four columns of Scaurus' house "nunc esse in regia theatri Marcelli dicuntur" (Asconius on Scaur. 45, https://www.thelatinlibrary.com/asconius.html). Two Corinthian capitals found; whether they are of a portico over the seats is disputed (Passos p. 198). Year-by-year states are guesses.
+- **Its ground.** Vitti's road levels are 14.60 to 14.98 m; the map has the temples of Apollo and Bellona at about 22. Lower both to about 17.8, the top of the theatre's foundation slab, and raise the ground round the theatre to that from 18 BCE as a dated patch (dug.ts).
+- **Porticus Octaviae** (Ciancio Rossetto 2022, by paragraph; quotes read through an agent, so check them before citing). Front 114 m (§17), a double row of free columns with long forward platforms (§7; also her 2018 abstract, https://en.lerma.it/libro/9788891316776/toc/2964). Entrance base 18.80 by 13.60 m (n. 36), its forward platform about 20 Roman feet deep and 6 high (§18). The five standing columns are Augustan, reused: 9 m high, 1.05 m thick, 24 flutes, Luna marble (§20, nn. 40, 41). Flank walls Augustan, tufa with travertine (§37). Behind the temples five rooms, the middle one large and likelier the curia than the apses drawn behind the temples (§45–50). The theatre stood 2.40 m from its south-east corner (§13).
+- **Crypta Balbi.** North wall: eleven courses of yellow Grotta Oscura tufa, one of travertine, one of red tufa, about 7.70 m in all, vaults springing at 6.60 m (Facchin n. 95). Only one pier of a middle row is attested (n. 98). Fitted to the block: orchestra of the theatre 12.478278, 41.894436; centre of the Crypta 12.479014, 41.894436, about 94 by 86 m, facing 92 degrees.

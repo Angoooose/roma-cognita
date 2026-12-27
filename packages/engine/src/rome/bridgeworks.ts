@@ -1,7 +1,8 @@
 /**
- * Rome's bridges being built: the Fabrician in 62 BCE, the Cestian in 46, Agrippa's from 22,
- * and the old bridge of piles going up again after the storms of 60 and 32. No ancient writer
- * describes the building of any of them, so each is drawn at one moment of each year.
+ * Rome's bridges being built: the Fabrician in 62 BCE, and its repair in 21; the Cestian in
+ * 46; Agrippa's from 22; and the old bridge of piles going up again after 60, 32 and 23. No
+ * ancient writer describes the building of any of them, so each is drawn at one moment of
+ * each year.
  *
  * What is known of how they were built:
  * - A pier was founded inside a dam: "a cofferdam with double sides, composed of charred
@@ -14,7 +15,8 @@
  * - The Fabrician bridge has a core of concrete, wholly cased in big blocks, travertine
  *   outside and grey Gabine stone in its piers and under its arches (the same).
  * - The bridge of piles was timber without metal (Dionysius 3.45), on footings of masonry
- *   (Lanciani 1897, p. 16), and twice destroyed by storm in our years (Dio 37.58.3, 50.8.3).
+ *   (Lanciani 1897, p. 16), and carried away three times by storm or flood (Dio 37.58.3,
+ *   50.8.3, 53.33.5).
  *
  * Guessed: how far each had got, in what order; the dams' plan and height; the shape of the
  * timber frames; the cranes, boats, raft and yards; and all of the Cestian bridge's own form.
@@ -691,10 +693,55 @@ const backs =
   }
 
 /**
+ * The Pons Fabricius standing, and men at work on it: of the consuls' repair of 21 BCE only
+ * its year is known. Poles round the pier in the river, where a flood does its harm, new
+ * travertine on the road, and a crane over the parapet, all guessed.
+ */
+function mending(F: Frame, d: Span, w: number, l: number) {
+  yearly(F, 1, (G) => {
+    const S = G.sub(0, 0, Math.PI / 2)
+    const wl = d.water ?? 2
+    const { deck } = deckOf(d, l, wl)
+    const [pa, pb] = setting(d).piers[0]
+    clutter(G, () => {
+      const m = (pa + pb) / 2
+      for (const s of [-1, 1]) {
+        const v = s * (w / 2 + 1.3)
+        const top = deck(m) + 1.6
+        for (let u = pa - 3; u <= pb + 3.01; u += (pb - pa + 6) / 6) {
+          beam(S, [u, v, -1.5], [u, v, top], 0.17, SITE.timber)
+          for (const z of [wl + 1.4, wl + 4.4, deck(m) - 0.6])
+            beam(S, [u, v, z], [u, s * (w / 2), z], 0.12, SITE.timber)
+        }
+        for (const z of [wl + 1.4, wl + 4.4, deck(m) - 0.6]) {
+          beam(S, [pa - 3.3, v, z], [pb + 3.3, v, z], 0.14, SITE.timber)
+          S.box(pa - 3, pb + 3, v - 0.65, v + 0.65, z, z + 0.08, SITE.timber)
+        }
+      }
+      for (let k = 0; k < 4; k++) {
+        const u = m - 9 + k * 5.4
+        plain(S, u, -1.1, deck(u), 0.05, (P) => stack(P, STONE.face, 2, 2, k))
+      }
+      plain(S, m, 0, deck(m), 0, (P) =>
+        hoist(
+          P,
+          { foot: [2.5, 0], spread: [1, 0], head: [0, w / 2 + 1.8, 8] },
+          STONE.face,
+          0,
+          3,
+          0.4,
+        ),
+      )
+    })
+  })
+}
+
+/**
  * The Fabrician bridge in 62 BCE: its pier up inside the dam it was founded in, one arch closed
  * and its walls going up over it, the other's stones climbing their frame from both ends.
  */
 export function fabricius(F: Frame, d: Span, w: number, l: number) {
+  if (F.b.works?.finishing) return mending(F, d, w, l)
   yearly(F, 1, (G) => {
     const S = G.sub(0, 0, Math.PI / 2)
     const wl = d.water ?? 2

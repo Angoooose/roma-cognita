@@ -48,7 +48,9 @@ export interface Sosianus {
 
 type Rect = [number, number, number, number]
 
-const YEARS = 8
+/** Its works, 34 to 25 BCE; and the state it stands finished in after them. */
+const YEARS = 10
+const DONE = YEARS
 /**
  * Its columns: how thick (the Palatine temple's "lower columnar diameter of 152 ± 2 cm", and
  * "identical" here: Zink 2012), how far in from the podium's edge, and how many across and
@@ -146,14 +148,22 @@ export function sosianus(
     marble,
     platform: d.platform,
   }
+  const stands = (i: number) => {
+    base(F, site, i)
+    cella(F, site, i)
+    porch(F, site, i)
+    crown(F, site, i)
+  }
+  if (!W) {
+    stands(DONE)
+    b.fluted = false
+    return
+  }
   for (let i = 0; i < YEARS; i++)
     during(i, i, () => {
-      base(F, site, i)
-      cella(F, site, i)
-      porch(F, site, i)
-      crown(F, site, i)
+      stands(i)
       b.occludes = false
-      about(F, site, i)
+      about(F, site, Math.min(i, 7))
       b.occludes = true
     })
   b.works = works
@@ -184,7 +194,7 @@ function base(F: Site, L: Lines, i: number) {
   const { P, half, back, front, U, V, door } = L
   const c = P / LOW
   const deep = -F.deep
-  const n = YEAR.podium[i]
+  const n = YEAR.podium[Math.min(i, 7)]
   const inner = half - THICK
   if (i < 2) old(F, L, i)
   // The south face under ground, bare over the theatre's pit: a pier of squared stone under
@@ -227,9 +237,9 @@ function base(F: Site, L: Lines, i: number) {
     for (const [r] of walls) ashlar(F, r, 0, P, c, TUFA, false)
     if (i > 5) dressed(F, L, i)
   } else for (const [k, [r, m]] of walls.entries()) rising(F, r, 0, m, LOW, c, TUFA, k * 9)
-  if (i === 7) flights(F, L)
-  const full = YEAR.fill[i] >= LOW
-  const level = (YEAR.fill[i] / LOW) * P
+  if (i >= 7) flights(F, L)
+  const full = YEAR.fill[Math.min(i, 7)] >= LOW
+  const level = (YEAR.fill[Math.min(i, 7)] / LOW) * P
   // The footings of the porch's columns, and the wall under the cella's front.
   if (!full) {
     const top = Math.min(LOW, n + 1) * c
@@ -435,7 +445,7 @@ export function shaft(
 
 /** The cella's walls with their half-columns, coursed up together. */
 function cella(F: Site, L: Lines, i: number) {
-  const n = YEAR.cella[i]
+  const n = YEAR.cella[Math.min(i, 7)]
   if (!n) return
   const { P, H, door, rear, side, U, V, s } = L
   const c = H / HIGH
@@ -452,19 +462,19 @@ function cella(F: Site, L: Lines, i: number) {
   for (const [k, [r, m]] of sides.entries())
     rising(F, r, P, done ? HIGH : m, HIGH, c, TUFA, k * 11 + 2)
   if (done) ashlar(F, [-doorW / 2, doorW / 2, door - WALL, door], P + doorH, P + H, c, TUFA)
-  if (i === 7) {
+  if (i >= 7) {
     F.door(0, door, doorW, P, doorH, L.marble)
   }
-  // Up to this line from the back it is plastered, in the last year.
-  const white = i === 7 ? V[7] : -Infinity
-  if (i === 7) {
+  // Up to this line from the back it is plastered, in the last years.
+  const white = i >= 9 ? door : i >= 7 ? V[14 - i] : -Infinity
+  if (i >= 7) {
     const t = 0.05
     F.box(-side - t, side + t, rear - t, rear, P, P + H, STUCCO, null)
     for (const e of [-1, 1]) {
       const [a, b] = e < 0 ? [-side - t, -side] : [side, side + t]
       F.box(a, b, rear, white, P, P + H, STUCCO, null)
       // From the top down.
-      F.box(a, b, white, white + s, P + H * 0.45, P + H, STUCCO, null)
+      if (i < 9) F.box(a, b, white, white + s, P + H * 0.45, P + H, STUCCO, null)
     }
   }
   // The half-columns of travertine: down each side, and across the back.
@@ -491,14 +501,14 @@ function cella(F: Site, L: Lines, i: number) {
       else each(R, e * v, 0, false, j * 3 + e, v < white + 0.1)
     }
   }
-  for (let k = 1; k < ACROSS - 1; k++) each(F, U[k], rear, false, k * 5, i === 7)
+  for (let k = 1; k < ACROSS - 1; k++) each(F, U[k], rear, false, k * 5, i >= 7)
 }
 
 /** The porch's columns of marble, the back row first. */
 function porch(F: Site, L: Lines, i: number) {
   const { P, H, U, V, marble } = L
   for (let j = 0; j < PORCH; j++) {
-    const n = YEAR.porch[i][PORCH - 1 - j]
+    const n = YEAR.porch[Math.min(i, 7)][PORCH - 1 - j]
     if (i < 3) continue
     for (const [k, u] of U.entries()) {
       if (n >= HIGH) {
@@ -617,7 +627,7 @@ function crown(F: Site, L: Lines, i: number) {
     [eb + 0.1, false],
   ] as const) {
     const [v0, v1] = [v, v + 0.6]
-    const col = front ? marble.clone().multiplyScalar(i === 7 ? 0.62 : 0.94) : TRAVERTINE
+    const col = front ? marble.clone().multiplyScalar(i >= 7 ? 0.62 : 0.94) : TRAVERTINE
     if (front || !steps) {
       const g = eu + 0.3
       const h = g * PITCH
@@ -663,8 +673,10 @@ function crown(F: Site, L: Lines, i: number) {
     H,
     face: marble,
   })
-  covering(F, run, -6, ef - 0.75, top + 0.02, rise, C.roofTemple)
-  covering(F, run, -11.4, -6, top - 0.02, rise, null)
+  const end = eb - over * 0.8
+  const tiled = i >= 9 ? end : -6 - (i - 7) * 6
+  covering(F, run, tiled, ef - 0.75, top + 0.02, rise, C.roofTemple)
+  if (i < 9) covering(F, run, Math.max(end, tiled - 5.4), tiled, top - 0.02, rise, null)
 }
 
 /** The roof's two slopes over v0–v1: tiled, or the boards the tiles are laid on. */
@@ -761,7 +773,7 @@ function about(F: Site, L: Lines, i: number) {
     heap(on(16.4, 1.6), 1.9, 1.1, COL.rubble, 8)
     heap(on(-15.2, -2.6), 2, 1.1, COL.rubble, 14)
   }
-  if (i === 7) {
+  if (i >= 7) {
     // Marble dust and lime for the plaster.
     pit(on(23.2, 10.2))
     heap(on(20.4, 4.6), 1.6, 0.8, COL.white, 6)
@@ -826,7 +838,7 @@ function about(F: Site, L: Lines, i: number) {
   const out = half + 1.5
   if (i > 2) {
     const top = P + [0, 0, 0, 6.4, 11.6, 15.4, 18, 14.6][i]
-    const [from, to] = i === 7 ? [-11, door + 1] : [back - 1.2, door + (i > 4 ? 10 : 0)]
+    const [from, to] = i >= 7 ? [-11, door + 1] : [back - 1.2, door + (i > 4 ? 10 : 0)]
     // The portico's wall leaves no room for poles by the north-west corner.
     const west = Math.max(from, -14)
     scaffold(

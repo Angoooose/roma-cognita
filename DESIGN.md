@@ -1033,7 +1033,7 @@ What is known and what is generated are kept apart in the data too:
     over after the fire of 111, its older podia standing lower from then, and its
     Temple A enclosed in a ring of columns from 100;
     Caesar's rostra, curia and forum; Apollo's temple on the Palatine; the
-    Theatre of Marcellus's foundations and the Mausoleum rising from 31. A
+    Theatre of Marcellus and the Mausoleum rising from 31. A
     building may be part-built more than once (Jupiter's: burnt, then rising), so
     each spell of its `condition` is shown as itself (model.ts `dates`,
     buildModel.ts).
@@ -1665,21 +1665,29 @@ What is known and what is generated are kept apart in the data too:
     marks (pp. 26–30): courses of 0.60 m, the concrete with the stone or behind boards,
     vaults over boarded centring. How far each year had got, the cranes, the scaffold and
     the yards are guesses, as is everything over the gallery, and its record says so.
-  - **The Theatre of Marcellus is only its foundations** (`marcellus.ts`): Caesar "laid
-    the foundations, but did not finish it" in 44 BCE (Dio 43.49.2), and no more is heard
-    of it until 23. So it is at work in 44, and from 43 left lying, the grass further over
-    it in each of three stages. The rings of concrete and the oak piles are on the section
-    in Passos 2021 (fig. 11, p. 203). Its pit is dug into the terrain by the pipeline (a
-    design's `pit`), shallower than the real one's 7.5 m, as the ground is one for every
-    year, so only the top 2 m of the concrete show. How far Caesar got, and that nobody worked on it afterwards, are
-    guesses, and its record says so.
-  - **Sosius's temple of Apollo is only ever going up** (`sosianus.ts`), a state for each
-    year from 34 to 27 BCE, so what the finished temple hid can be seen: the old temple's
+  - **The Theatre of Marcellus lies as foundations for twenty years, then goes up** (`marcellus.ts`,
+    `theatres.ts`): Caesar "laid the foundations, but did not finish it" in 44 BCE (Dio
+    43.49.2), and no more is heard of it until 23. So it is at work in 44, and from 43 left
+    lying, the grass further over it in each of three stages. The rings of concrete and the oak
+    piles are on the section in Passos 2021 (fig. 11, p. 203). Its pit is dug into the terrain by
+    the pipeline (a design's `pit`), shallower than the real one's 7.5 m, so only the top 2 m of
+    the concrete show. It rises from 22 to 14, a state for each year, its seats usable by the
+    games of 17 (P&A p. 513). From 18 the ground round it is raised to the temples' feet and
+    paved (Vitti 2010, § 13), a dated patch like Agrippa's lake (a design's `fill`, `dug.ts`).
+    The Theatre of Balbus is built by the same code on a smaller plan, from 18 to 14; nothing is
+    known of its outside. How far each had got in any year is a guess, and the records say so.
+  - **Octavia's portico replaces Metellus's** (`octaviae.ts`) from 27 to 24 BCE, round the same
+    two temples. Its front, entrance and side walls are known from their remains (Ciancio
+    Rossetto 2022); the rooms' sizes, most of the columns, the roofs and the years are guesses.
+    The portico behind Balbus's stage (`crypta.ts`) goes up with his theatre: its north wall is
+    known course by course (Facchin 2011, n. 95), the rest from the Marble Plan.
+  - **Sosius's temple of Apollo goes up in ten years** (`sosianus.ts`), a state for each
+    year from 34 to 25 BCE, so what the finished temple hides can be seen: the old temple's
     core shut inside the new podium (Soprintendenza Speciale di Roma, project 34), a pier
     of squared stone under each column with concrete between (Zink 2012, n. 1, after
     Colini), and tufa walls and travertine half-columns under the plaster that made them
-    match the marble porch (Grawehr 2022, p. 168). How far each year had got, the cranes,
-    the scaffold and the yards are guesses, and its record says so.
+    match the marble porch (Grawehr 2022, p. 168, who ends the works about 25). How far each
+    year had got, the cranes, the scaffold and the yards are guesses, and its record says so.
   - **Pompey's theatre, portico and senate house go up together** (`pompey.ts`), a state
     for each year from 59 to 56 BCE; from their dedication in 55 the finished models stand
     (a design's `ownWorks` names the builder of its works). They show what the finished
@@ -1757,7 +1765,8 @@ What is known and what is generated are kept apart in the data too:
   - **Pompey's senate house is left a burnt shell** (`pompeiana.ts`), from Caesar's funeral in 44
     BCE to the end of the map: its concrete walls broken under their stone skin, the roof's timbers
     and tiles on the floor, its doorway walled up from 42 (Suetonius, _Iul._ 88). Pompey's statue
-    still stands in it, since Augustus moved it from there (_Aug._ 31). How much stood, and the
+    stands in it until about 20, when it goes onto a marble arch before the theatre's stage:
+    Augustus moved it there (_Aug._ 31), in a year nobody gives. How much stood, and the
     statue's place and look, are guesses, and the record says so.
   - **The Saepta rises from its south end** (`saepta.ts`), a state for each year from 43 to
     40 BCE, on footings dug round the old voting lanes. Its long walks go up side by side
@@ -1792,8 +1801,9 @@ What is known and what is generated are kept apart in the data too:
   - **Four bridges are building sites** (`bridgeworks.ts`), each drawn at one moment of
     each year: the Fabrician in 62 BCE with one arch closed and the other half laid; the
     Cestian in 46, a guessed year, with its piers being founded; the old bridge of piles in
-    60 and 32, broken by storm (Dio 37.58.3, 50.8.3) and going up again; and Agrippa's from 22
-    to 20, pier by pier from the city's bank. The dams of stakes
+    60, 32 and 23, broken by storm or flood (Dio 37.58.3, 50.8.3, 53.33.5) and going up again;
+    and Agrippa's from 22 to 20, pier by pier from the city's bank. The Fabrician has a scaffold
+    in 21, when the consuls repaired it. The dams of stakes
     and clay, and the screw and wheel that empty them, are Vitruvius's (5.12.5–6). The
     stones that carried the Fabrician bridge's timber frames still stand out from its pier
     (Camardo and Rossetto). The frames themselves, how far each had got, the boats, rafts,

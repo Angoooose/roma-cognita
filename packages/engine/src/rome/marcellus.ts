@@ -1,5 +1,6 @@
 /**
- * The foundations of the Theatre of Marcellus, all of it there was in the model's years.
+ * The foundations of the Theatre of Marcellus, which lay for twenty years before it was built
+ * on them (theatres.ts).
  *
  * Caesar "laid the foundations, but did not finish it" in 44 BCE, and was blamed "for
  * tearing down the dwellings and temples on the site, and likewise because he burned up the
@@ -55,7 +56,7 @@ const STATES: { from: number; to: number; grown: number }[] = [
   { from: -43, to: -43, grown: 0 },
   { from: -42, to: -40, grown: 0.3 },
   { from: -39, to: -34, grown: 0.6 },
-  { from: -33, to: -26, grown: 0.85 },
+  { from: -33, to: -22, grown: 0.85 },
 ]
 
 export interface TheatreFooting {
@@ -123,16 +124,19 @@ const round = (t: number) => Math.PI * (1 + t)
  */
 function cast(band: number, bay: number) {
   if (bay < 0 || bay >= BAYS || band < 0 || band > 2) return 0
-  const reached = 18.5 - band * 1.4 + (lag(band * 5 + 3) - 0.5)
-  return Math.max(0, Math.min(LIFTS, Math.ceil((reached - bay) * 1.15)))
+  const got = 18.5 - band * 1.4 + (lag(band * 5 + 3) - 0.5)
+  return Math.max(0, Math.min(LIFTS, Math.ceil((got - bay) * 1.15)))
 }
 /** The height a bay stands to: no two were struck off quite alike. */
-const level = (band: number, bay: number) => {
+const reached = (band: number, bay: number) => {
   const n = cast(band, bay)
   return n ? n * POUR + (lag(band * 31 + bay * 7) - 0.5) * 0.12 : 0
 }
 
-function slab(O: Frame) {
+/** The slab, as far as it was `cast`; or, `whole`, with what Augustus' men added to it. */
+function slab(O: Frame, whole = false) {
+  const level = (band: number, bay: number) =>
+    whole ? (bay < 0 || bay >= BAYS || band < 0 || band > 2 ? 0 : TOP) : reached(band, bay)
   const tint = (k: number) => COL.concrete.clone().multiplyScalar(0.93 + lag(k) * 0.13)
   for (let j = 0; j < 3; j++) {
     const [r0, r1] = [BANDS[j], BANDS[j + 1]]
@@ -151,9 +155,8 @@ function slab(O: Frame) {
       side([outer[0], inner[0]], level(j, i - 1))
       side([inner[2], outer[3]], level(j, i + 1))
       // Boards still up along the edge of an unfinished bay.
-      const n = cast(j, i)
-      const next = cast(j, i + 1)
-      if (next < n && n > 1)
+      const [n, next] = [cast(j, i), cast(j, i + 1)]
+      if (!whole && next < n && n > 1)
         planks(
           O,
           [at(r1 - 0.3, a1 + 0.004), at(r0 + 0.3, a1 + 0.006)],
@@ -164,6 +167,18 @@ function slab(O: Frame) {
     }
   }
 }
+
+/**
+ * The slab in the years the theatre goes up on it (theatres.ts), all of it cast now; its pit
+ * open round it for the first `FILLED` of them, until the ground there is raised.
+ */
+export function theatreSlab(F: Frame, d: TheatreFooting, i: number) {
+  const O = F.sub(0, d.pit.v)
+  slab(O, true)
+  middle(O)
+  if (i < FILLED) dug(F, d, 0)
+}
+const FILLED = 4
 
 /** The earth left between the footings, and the footing round the orchestra. */
 function middle(O: Frame) {
@@ -482,7 +497,7 @@ function left(O: Frame, grown: number, state: number) {
     const bay = Math.floor(t * BAYS)
     const r = 26.5 + lag(k * 3 + 2) ** 0.8 * 31
     const band = r < BANDS[1] ? 0 : r < BANDS[2] ? 1 : 2
-    const z = level(band, bay)
+    const z = reached(band, bay)
     if (z < TOP - 0.2) continue
     // Clear of the steps between one bay and the next.
     const edge = Math.min(...BANDS.map((e) => Math.abs(e - r)))

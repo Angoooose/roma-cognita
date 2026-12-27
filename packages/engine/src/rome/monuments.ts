@@ -4,7 +4,7 @@ import { basin, type BasinDesign, basinWorks } from './basin.ts'
 import { aemilia } from './aemilia.ts'
 import { type Bridge, deckOf, floodOf, risen, timberBridge, toe } from './bridge.ts'
 import { agrippae, cestius, corbels, fabricius, sublicius } from './bridgeworks.ts'
-import { theatreFooting } from './marcellus.ts'
+import { balbus, marcellus, stoneTheatre } from './theatres.ts'
 import { capitolinus } from './capitolinus.ts'
 import { ceresBurnt } from './ceres.ts'
 import { forum } from './forum.ts'
@@ -17,6 +17,8 @@ import { adorned, saepta, saeptaAdorning, type Saepta } from './saepta.ts'
 import { divus, divusWorks } from './divus.ts'
 import { saturni } from './saturni.ts'
 import { genetrix, iulium } from './iulium.ts'
+import { type Crypta, crypta, cryptaWorks } from './crypta.ts'
+import { type Octaviae, octaviae, octaviaeWorks } from './octaviae.ts'
 import { palatinus } from './palatinus.ts'
 import { pompeyCuria, pompeyPortico, pompeyTheatre } from './pompey.ts'
 import { sosianus } from './sosianus.ts'
@@ -166,7 +168,16 @@ const OWN_RUINS: Record<string, Build<never>> = {
 /** Buildings whose works are drawn year by year from their own evidence, by their design's `ownWorks`. */
 const OWN_WORKS: Record<string, Build<never>> = {
   'pompey-theatre': pompeyTheatre,
+  'theatrum-marcelli': marcellus,
+  'theatrum-balbi': balbus,
   'pompey-portico': pompeyPortico,
+  sosianus,
+  'porticus-octaviae': (F, d: Design & Octaviae & Adorned, w, l, face) => {
+    octaviaeWorks(F, d, w, l, face)
+    kept(F, d, face)
+  },
+  'crypta-balbi': (F, d: Design & Crypta, w, l, face, shade) =>
+    cryptaWorks(F, d, w, l, face, shade),
   'pompey-curia': pompeyCuria,
   'jupiter-capitolinus': capitolinus,
   'basilica-aemilia': aemilia,
@@ -211,7 +222,6 @@ const STAGED_TYPES = new Set([
   'porticus',
   'mausoleum',
   'tabularium',
-  'theatre-footing',
   'sosianus',
 ])
 
@@ -2601,6 +2611,8 @@ interface Arch {
   /** Two gilded horses on its attic, before the statues, and two marble basins before its front. */
   horses?: boolean
   basins?: boolean
+  /** A marble man in a toga on its attic, this high, metres. */
+  figure?: number
 }
 
 const arch: Build<Design & Arch> = (F, d, w, l, face, shade) => {
@@ -2651,6 +2663,11 @@ const arch: Build<Design & Arch> = (F, d, w, l, face, shade) => {
       if (n > 3 && k % 2) togatus(F, u, v, z + 0.25, 1.9, PART.gilt)
       else draped(F, u, v, z + 0.25, 1.9, PART.gilt, middle ? 'sceptre' : 'plain')
     }
+  }
+  if (d.figure) {
+    const z = d.h + 0.8 + attic
+    F.box(-0.9, 0.9, -0.9, 0.9, z, z + 0.7, face)
+    togatus(F, 0, 0, z + 0.7, d.figure, PART.statue)
   }
   if (d.horses)
     for (const s of [-1, 1])
@@ -3921,8 +3938,10 @@ const square: Build<
   }
 > = (F, d, w, l) => {
   // Down to the ground below it, where that falls away under its edge.
-  if (d.paving === 'tufa' || d.paving === 'travertine')
-    F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.12, C[d.paving])
+  if (d.paving === 'tufa' || d.paving === 'travertine') {
+    F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.1, C[d.paving])
+    F.paved(-w / 2, w / 2, -l / 2, l / 2, 0.12, C[d.paving])
+  }
   if (d.voting) voting(F, d.voting)
   d.booths?.forEach((row, r) => {
     for (let k = 0; k < row.n; k++) {
@@ -5037,6 +5056,78 @@ const bull: Build<Design & { h: number }> = (F, d, w, l) => {
   standingBull(F, 1.62, d.h, PART.bronze)
 }
 
+/** The statues that outlasted Metellus' portico, in Octavia's. */
+type Adorned = Pick<Porticus, 'horsemen' | 'statues'>
+const kept = (F: Frame, d: Adorned, face: THREE.Color) => {
+  const b = F.b
+  const W = b.works
+  if (W) {
+    b.works = null
+    b.rise = null
+    b.dates = [W.first, Math.min(W.last, W.to), 1, 0]
+  }
+  if (d.horsemen) troop(F, d.horsemen, C.travertine)
+  for (const s of d.statues ?? []) standing(F, s, 0.25, face)
+  b.works = W
+}
+
+/** A small basin of travertine either side of a temple's steps, water falling in it from a spout. */
+const stairFountains = (F: Frame, w: number, l: number) => {
+  for (const s of [-1, 1]) {
+    const [u, v] = [s * (w / 2 - 1.5), l / 2 + 0.4]
+    F.box(u - 1.5, u + 1.5, v - 1.6, v + 1.6, -F.deep, 0.7, C.travertine)
+    F.box(u - 1.2, u + 1.2, v - 0.2, v + 1.3, 0.7, 0.71, PART.water)
+    F.box(u - 1.5, u + 1.5, v - 1.6, v - 0.5, 0.7, 2.1, C.travertine)
+    F.box(u - 1.6, u + 1.6, v - 1.7, v - 0.4, 2.1, 2.35, C.travertine)
+    for (const e of [-1, 1])
+      F.box(
+        u + e * 1.35 - 0.15,
+        u + e * 1.35 + 0.15,
+        v - 0.5,
+        v + 1.6,
+        0.7,
+        1,
+        C.travertine,
+      )
+    F.box(u - 1.2, u + 1.2, v + 1.3, v + 1.6, 0.7, 1, C.travertine)
+    F.box(u - 0.09, u + 0.09, v - 0.48, v + 0.1, 1.25, 1.36, PART.bronze)
+    F.box(u - 0.05, u + 0.05, v + 0.04, v + 0.1, 0.72, 1.28, PART.water)
+  }
+}
+
+/**
+ * The Hecatostylum: a wall down the middle of a long floor, a row of columns facing out on
+ * either side of it, and one roof over both (DAR, Hecatostylum).
+ */
+const hecatostylum: Build<Design & { h: number; order: Order; rows: Pt }> = (
+  F,
+  d,
+  w,
+  l,
+  face,
+  shade,
+) => {
+  const floor = 0.45
+  const D = Frame.diameter(d.h, d.order)
+  const E = porticoEaves(d.h)
+  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, floor - 0.15, PART.tufa)
+  F.box(-w / 2, w / 2, -l / 2, l / 2, floor - 0.15, floor, C.travertine)
+  F.box(-w / 2 + 0.5, w / 2 - 0.5, -0.35, 0.35, floor, floor + d.h + E + 1.1, shade)
+  for (const [k, n] of d.rows.entries()) {
+    const v = (k ? -1 : 1) * (l / 2 - D)
+    for (let i = 0; i < n; i++)
+      F.column(-w / 2 + D + ((w - 2 * D) * i) / (n - 1), v, D, floor, d.h, d.order, face)
+    F.entablature(-w / 2, w / 2, v - D * 0.6, v + D * 0.6, floor + d.h, E, face, 0.15)
+  }
+  F.roof(-w / 2 - 0.3, w / 2 + 0.3, -l / 2 - 0.5, l / 2 + 0.5, floor + d.h + E, {
+    along: 'u',
+    tiles: C.roofTemple,
+    pitch: 0.34,
+    gable: shade,
+    acroteria: false,
+  })
+}
+
 const BUILD: Record<string, Build<never>> = {
   square,
   terrace,
@@ -5049,7 +5140,10 @@ const BUILD: Record<string, Build<never>> = {
   bull,
   horrea: domus,
   atriumHouse,
-  temple: (F, d, w, l, face, shade) => temple(F, d as Temple, w, l, face, shade),
+  temple: (F, d: Design & { fountains?: boolean }, w, l, face, shade) => {
+    temple(F, d as unknown as Temple, w, l, face, shade)
+    if (d.fountains) stairFountains(F, w, l)
+  },
   tholos: (F, d, w, _l, face, shade) => tholos(F, d as Tholos, w / 2, face, shade),
   unknownTemple,
   'divus-iulius': divus,
@@ -5063,7 +5157,13 @@ const BUILD: Record<string, Build<never>> = {
   bridge,
   arch,
   tabularium,
-  'theatre-footing': theatreFooting,
+  'stone-theatre': stoneTheatre,
+  octaviae: (F, d: Design & Octaviae & Adorned, w, l, face) => {
+    octaviae(F, d, w, l, face)
+    kept(F, d, face)
+  },
+  crypta: (F, d: Design & Crypta, w, l, face, shade) => crypta(F, d, w, l, face, shade),
+  hecatostylum,
   sosianus,
   domus,
   courtHouse,

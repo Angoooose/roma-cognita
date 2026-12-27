@@ -38,6 +38,20 @@ const EASE_M = 20
 /** How far under the quay's paving the ground lies, or it would come through. */
 const CLEAR_M = 0.25
 
+/**
+ * Ground raised round a building with a curved back (designs.ts `fill`), from the year
+ * `from`, to `level`, metres over the sea: out to `reach` past it, easing over `ease` to
+ * what it was. The curve is a half-round of radius `r` behind the line `v` along its site.
+ */
+export interface Fill {
+  from: number
+  level: number
+  r: number
+  v: number
+  reach: number
+  ease: number
+}
+
 interface Grid {
   x0: number
   y1: number
@@ -81,6 +95,38 @@ export function digBasin(
       cm[r * width + c] = Math.round(z * 100)
     }
   return { id: site.id, years: site.years, col, row, width, height, cm }
+}
+
+export function raiseGround(
+  g: Grid,
+  ground: ArrayLike<number>,
+  site: { id: string; until: number; centre: Pt; size: Pt; axis: Pt; fill: Fill },
+  /** Whether the ground at a point is another building's, or its walk. */
+  kept: (p: Pt) => boolean,
+): GroundChange {
+  const { centre, size, axis, fill } = site
+  const far = fill.r + size[1] / 2 + fill.reach + fill.ease + g.texel
+  const col = Math.max(0, Math.floor((centre[0] - far - g.x0) / g.texel))
+  const row = Math.max(0, Math.floor((g.y1 - centre[1] - far) / g.texel))
+  const width = Math.min(g.width - col, Math.ceil((2 * far) / g.texel) + 1)
+  const height = Math.min(g.height - row, Math.ceil((2 * far) / g.texel) + 1)
+  const cm = new Array<number>(width * height).fill(0)
+  for (let r = 0; r < height; r++)
+    for (let c = 0; c < width; c++) {
+      const p: Pt = [g.x0 + (col + c + 0.5) * g.texel, g.y1 - (row + r + 0.5) * g.texel]
+      const [dx, dy] = [p[0] - centre[0], p[1] - centre[1]]
+      const u = dx * axis[1] - dy * axis[0]
+      const v = dx * axis[0] + dy * axis[1]
+      const round = v < fill.v ? Math.hypot(u, v - fill.v) : Math.abs(u)
+      const out = Math.max(round - fill.r, v - size[1] / 2)
+      if (out > fill.reach + fill.ease || kept(p)) continue
+      const was = ground[(row + r) * g.width + col + c]
+      const t = Math.max(0, (out - fill.reach) / fill.ease)
+      const z = fill.level + (was - fill.level) * t * t * (3 - 2 * t)
+      // Raised only: what stood higher beyond it was not taken down.
+      if (z > was + 0.005 || out <= 0) cm[r * width + c] = Math.round(z * 100)
+    }
+  return { id: site.id, years: [fill.from, site.until], col, row, width, height, cm }
 }
 
 /** How far a point is outside a rectangle on `axis`, metres; negative within it. */

@@ -44,7 +44,7 @@ import {
 import { excavatedHouses, OUTSIDE, profileAt, TRANSTIBERIM, type Profile } from './areas.ts'
 import { cragRings, noise, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
 import { unread } from '../load.ts'
-import { digBasin, endedAt, outside } from './dug.ts'
+import { digBasin, raiseGround, endedAt, outside } from './dug.ts'
 import { layFurniture } from './furniture.ts'
 import { layShrines, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
@@ -257,6 +257,16 @@ const STONE_OF: Record<
       stone: 'marble',
       why: 'Metellus was "the first to build a temple in Rome entirely of marble" (Iuppiter Stator, p. 304)',
     },
+  ],
+  'porticus-octaviae': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: 'its entrance\'s columns "tre rocchi di marmo lunense" (Ciancio Rossetto 2022, n. 40), and marble possible on the front\'s too (§ 37)',
+    },
+  ],
+  'ianus-statuae-pompei': [
+    { from: -100000, stone: 'marble', why: '"a marble arch" (Suetonius, Augustus 31)' },
   ],
   'aedes-divi-iulii': [
     {
@@ -4637,13 +4647,17 @@ export function bakeModel(m: ModelInput) {
   // The ground dug inside the map's years, over the rest, now that is done (dug.ts).
   const changes = monuments.flatMap((mo) => {
     const { d, centre, size, axis } = mo.design ?? {}
-    if (!d?.pool) return []
+    if (!d?.pool && !d?.fill) return []
     if (typeof d.level !== 'number')
       throw new Error(`designs.ts: ${mo.id}'s basin needs a level`)
     const years = yearsOf(mo.id) as [number, number]
     const others = sites.filter((o) => yearsOf(o.id)[1] >= years[0])
     const kept = (p: Pt) =>
       others.some((o) => inRing(p, o.rings[0]) || distToRing(p, o.rings[0]) < g.texel)
+    if (d.fill) {
+      const site = { id: mo.id, until: years[1], centre, size, axis, fill: d.fill }
+      return [raiseGround(g, ground, site as Parameters<typeof raiseGround>[2], kept)]
+    }
     const site = { id: mo.id, years, centre, size, axis, level: d.level, basin: d.pool }
     return [digBasin(g, ground, site as Parameters<typeof digBasin>[2], kept)]
   })

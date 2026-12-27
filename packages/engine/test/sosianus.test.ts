@@ -5,13 +5,13 @@ import { Builder } from '../src/rome/builder.ts'
 import { sosianus } from '../src/rome/sosianus.ts'
 import { Works } from '../src/rome/works.ts'
 
-const YEARS = Array.from({ length: 8 }, (_, i) => -33 + i)
+const YEARS = Array.from({ length: 10 }, (_, i) => -33 + i)
 
 /** Every corner it draws, by the year it is drawn for. */
 const by = new Map<number, number[][]>()
 {
   const b = new Builder(0, 0)
-  b.works = new Works(-33, -26, -33, -26)
+  b.works = new Works(-33, -24, -33, -24)
   const tri = b.tri.bind(b)
   b.tri = (...t: Parameters<Builder['tri']>) => {
     for (let y = b.dates[0]; y <= b.dates[1]; y++)
@@ -39,7 +39,7 @@ function over(y: number, u: number, v: number) {
 }
 
 describe("Sosius's temple of Apollo going up", () => {
-  it('stands in every year from 34 to 27 BCE', () => {
+  it('stands in every year from 34 to 25 BCE', () => {
     expect([...by.keys()].sort((a, b) => a - b)).toEqual(YEARS)
     for (const at of by.values()) expect(at.flat().every(Number.isFinite)).toBe(true)
   })
@@ -65,8 +65,8 @@ describe("Sosius's temple of Apollo going up", () => {
   })
 
   it('keeps to its budget of triangles in every year', () => {
-    // In 27 the Greeks and Amazons of its gable stand on it, 18,000 of them their own.
+    // From 27 the Greeks and Amazons of its gable stand on it, 18,000 of them their own.
     for (const y of YEARS)
-      expect(by.get(y)!.length / 3, `${1 - y} BCE`).toBeLessThan(y === -26 ? 27000 : 18000)
+      expect(by.get(y)!.length / 3, `${1 - y} BCE`).toBeLessThan(y >= -26 ? 28000 : 18000)
   })
 })
