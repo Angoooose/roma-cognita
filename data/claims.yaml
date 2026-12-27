@@ -9998,6 +9998,13 @@
         He reduced the Lycians to servitude because they had revolted and slain some
         Romans, and he incorporated them in the prefecture of Pamphylia
       supports: [to]
+    - source: polybius
+      locator: '30.5.12'
+      url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/30*.html
+      quote: >-
+        the senate issued a consultum setting free all the parts of Caria and
+        Lycia which they had assigned to Rhodes
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
@@ -10055,6 +10062,11 @@
         The Rhodians were deprived of their liberty because they had impaled some
         Romans
       supports: [to]
+    - source: livy-per
+      locator: '46'
+      quote: >-
+        At their request, an alliance was concluded with the Rhodians .
+      supports: [polity, relation, from]
   confidence: certain
   review: draft
   note: >-
@@ -20861,6 +20873,13 @@
         at present it is that established by Augustus Caesar … and Asia within the
         Halys and Taurus
       supports: [to]
+    - source: magie-1950
+      locator: 'vol. I, p. 376'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        the three judiciary "dioceses" of which Phrygia consisted —
+        Cibyra-Laodiceia, Apameia and Synnada
+      supports: [polity]
   confidence: probable
   review: draft
   note: >-
@@ -21492,7 +21511,7 @@
       quote: >-
         at the present time the Romans possess both this country and the whole
         of the country that became subject to Amyntas
-      supports: [polity]
+      supports: [polity, to]
 
 - atom: cilicia-campestris
   polity: seleucid
@@ -22035,6 +22054,16 @@
       quote: >-
         the tenth Bithynia, with the Propontis and some parts of Pontus
       supports: []
+    - source: magie-1950
+      locator: 'vol. I, p. 434'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        In 37/6 b.c. Castor, ruler of Galatia and Paphlagonia, died or was
+        deposed from his throne. His dominions in Paphlagonia, including the
+        capital, Gangra, and, in the northern part of the district, the basin
+        of the river Amnias with the city of Pompeiopolis, were inherited by
+        his son
+      supports: [to]
   startedBy: [pontus-made-a-province]
   confidence: probable
   review: draft
@@ -22587,6 +22616,13 @@
         In this same year Polemon, the king of Pontus, was enrolled among the
         friends and allies of the Roman people
       supports: []
+    - source: magie-1950
+      locator: 'vol. II, p. 1329'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        For the era of Amaseia see Dessau … showed that it was reckoned from
+        3/2 b.c.
+      supports: [to]
   startedBy: [antony-grants-kingdoms-36]
   confidence: uncertain
   review: needs-check
@@ -22731,8 +22767,17 @@
       locator: vol. II, p. 1329
       url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
       quote: >-
-        showed that it was reckoned from 3/2 b.c.
+        For the era of Amaseia see Dessau … showed that it was reckoned from
+        3/2 b.c.
       supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 465'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        a further addition was made to the Galatian province . 49 This was the
+        region, south of Phazimonitis and east of Galatia proper, which in-
+        cluded Amaseia
+      supports: [polity, relation]
 
 - atom: phazemonitis
   polity: bithynia-pontus
