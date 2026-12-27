@@ -16,7 +16,8 @@
  *
  *   npm run atoms -w pipeline
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import pc, { type MultiPolygon, type Polygon } from 'polygon-clipping'
 import type { Atom } from '@roma-cognita/schema'
@@ -32,6 +33,26 @@ const PLEIADES = join(CACHE_DIR, 'pleiades/pleiades-places-latest.csv')
 const MIN_PIECE = 1e-5
 /** A vertex that names a Pleiades place should stand within this of it. */
 const PLEIADES_KM = 6
+
+/** Outlines already resolved, each kept by what made it: its legs and the code that resolves them. */
+const RESOLVED = join(CACHE_DIR, 'atoms')
+const CODE = ['build.ts', 'legs.ts', '../lib/dem.ts', '../lib/grid.ts', '../lib/shp.ts']
+  .map((f) => readFileSync(join(import.meta.dirname, f), 'utf8'))
+  .join('')
+
+/**
+ * An atom's outline before land and its neighbours cut it. Following rivers and crests is
+ * nearly all of a build's time, and an edit leaves most atoms as they were.
+ */
+async function resolved(atom: Atom): Promise<MultiPolygon> {
+  const key = createHash('sha256').update(CODE + JSON.stringify(atom.construction))
+  const path = join(RESOLVED, `${key.digest('hex')}.json`)
+  if (existsSync(path)) return JSON.parse(readFileSync(path, 'utf8')) as MultiPolygon
+  const shape = await shapeOf(atom)
+  mkdirSync(RESOLVED, { recursive: true })
+  writeFileSync(path, JSON.stringify(shape))
+  return shape
+}
 
 async function shapeOf(atom: Atom): Promise<MultiPolygon> {
   const parts: Polygon[] = []
@@ -141,7 +162,7 @@ async function main() {
   if (!pleiades) console.warn('no Pleiades dump in .cache; vertex places not checked')
 
   const shapes: { atom: Atom; raw: MultiPolygon }[] = []
-  for (const atom of dataset.atoms) shapes.push({ atom, raw: await shapeOf(atom) })
+  for (const atom of dataset.atoms) shapes.push({ atom, raw: await resolved(atom) })
 
   const all = shapes.map((s) => boundsOf(s.raw))
   const bounds = {
