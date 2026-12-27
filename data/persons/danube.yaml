@@ -1,0 +1,79 @@
+- id: m-primus
+  names:
+    - { text: M. Primus, preferred: true }
+  sources:
+    - { source: cassius-dio, locator: '54.3.2' }
+  confidence: certain
+  review: draft
+
+- id: vologaeses-bessus
+  names:
+    - { text: Vologaeses the Bessian, preferred: true }
+  sources:
+    - { source: cassius-dio, locator: '54.34.5' }
+  confidence: certain
+  review: draft
+
+- id: l-piso-pontifex
+  names:
+    - { text: L. Calpurnius Piso, preferred: true }
+  sources:
+    - { source: velleius, locator: '2.98.1' }
+  confidence: certain
+  review: draft
+
+- id: cn-lentulus-augur
+  names:
+    - { text: Cn. Cornelius Lentulus, preferred: true }
+  sources:
+    - { source: tacitus-ann, locator: '4.44' }
+  confidence: certain
+  review: draft
+
+- id: bato-daesitiates
+  names:
+    - { text: Bato the Daesitiate, preferred: true }
+  sources:
+    - { source: cassius-dio, locator: '55.29.1' }
+  confidence: certain
+  review: draft
+
+- id: bato-breucus
+  names:
+    - { text: Bato the Breucian, preferred: true }
+  sources:
+    - { source: cassius-dio, locator: '55.29.3' }
+  confidence: certain
+  review: draft
+
+- id: a-caecina-severus
+  names:
+    - { text: A. Caecina Severus, preferred: true }
+  sources:
+    - { source: cassius-dio, locator: '55.29.3' }
+  confidence: certain
+  review: draft
+
+- id: p-vitellius
+  names:
+    - { text: P. Vitellius, preferred: true }
+  sources:
+    - { source: ovid-pont, locator: '4.7.27' }
+  confidence: certain
+  review: draft
+
+- id: rhescuporis-ii
+  names:
+    - { text: Rhescuporis II, preferred: true }
+  sources:
+    - { source: tacitus-ann, locator: '2.61' }
+  confidence: certain
+  review: draft
+
+- id: cotys-viii
+  names:
+    - { text: Cotys VIII, preferred: true }
+  sources:
+    - { source: tacitus-ann, locator: '2.61' }
+  confidence: certain
+  review: draft

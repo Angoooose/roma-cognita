@@ -1545,6 +1545,111 @@
     without a break from then is not recorded, so the start is left open: in
     force in 59, begun no later.
 
+- id: pannonia
+  kind: province
+  names:
+    - { text: Pannonia, lang: la, preferred: true }
+  from: 9 CE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.114.4'
+      quote: >-
+        The winter brought the reward of our efforts in the termination of the war,
+        though it was not until the following summer that all Pannonia sought peace,
+        the remnants of the war as a whole being confined to Dalmatia
+      supports: []
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        the banks of the Danube by two legions in Pannonia and two in Moesia , with
+        two more located in Dalmatia
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '1.16'
+      quote: >-
+        Three legions, stationed in summer quarters, were commanded by Junius
+        Blaesus , who, hearing of Augustus ’ death
+      supports: [to]
+    - source: sasic-beca-2023
+      locator: 'p. 95'
+      url: https://hrcak.srce.hr/file/443309
+      quote: >-
+        This question still remains open. We should bear in mind that there are
+        different methodological approaches to solving this issue.
+      supports: []
+    - source: velleius
+      locator: '2.116.2'
+      quote: >-
+        the governor of Dalmatia , Vibius Postumus the consular
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    When Illyricum was split into two commands is disputed: during or just after
+    the revolt of 6–9 (the older view), or under Tiberius (Džino, Kovács), the
+    whole still counting as Illyricum (Šačić Beća). Velleius has a governor of
+    Dalmatia in 9 and, at Augustus' death, a Pannonian army and a separate
+    command on the coast (2.116, 2.125), so the two are drawn from 9.
+
+- id: moesia
+  kind: province
+  names:
+    - { text: Moesia, lang: la, preferred: true }
+  from: before 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.29.3'
+      quote: >-
+        Caecina Severus , the governor of the neighbouring province of Moesia
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '1.80'
+      quote: >-
+        Poppaeus Sabinus ’ governorship of Moesia was extended
+      supports: [kind, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    First attested with a governor in 6 CE.
+
+- id: illyrian-rebels
+  kind: league
+  names:
+    - { text: Rebels of Illyricum, preferred: true }
+  from: 6 CE
+  to: 9 CE
+  sources:
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        all Pannonia , grown arrogant through the blessings of a long peace and now
+        at the maturity of her power, suddenly took up arms, bringing Dalmatia and
+        all the races of that region into her alliance
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: velleius
+      locator: '2.110.4'
+      quote: >-
+        The chief authority rested with the two Batones and Pinnes as generals
+      supports: [kind]
+    - source: cassius-dio
+      locator: '56.16.2'
+      quote: >-
+        he came by night to Tiberius ' camp and on the following day was led before
+        him as he sat on a tribunal
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The Pannonians and Dalmatians in arms under Bato the Daesitiate, Bato the
+    Breucian and Pinnes. The name is ours.
+
 - id: africa-nova
   kind: province
   names:
@@ -7315,18 +7420,49 @@
   names:
     - { text: Getae, lang: la, preferred: true }
   from: before 29 BCE
-  to: after 29 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '51.26.6'
       quote: >-
         These were his achievements among the Getae
-      supports: [kind, from, to]
+      supports: [kind, from]
+    - source: strabo
+      locator: '7.3.13'
+      quote: >-
+        The language of the Daci is the same as that of the Getae . Among the
+        Greeks, however, the Getae are better known because the migrations they make
+        to either side of the Ister are continuous
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
     The Getan kings north and south of the lower Danube whom Crassus met, Roles, Dapyx and
     Zyraxes, each ruling a tribe of his own. Burebista's kingdom is told as Dacia.
+
+- id: daci
+  kind: people
+  names:
+    - { text: Daci, lang: la, preferred: true }
+  from: before 29 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '51.23.2'
+      quote: >-
+        carried on war with the Dacians and Bastarnae
+      supports: [kind, from]
+    - source: strabo
+      locator: '7.3.13'
+      quote: >-
+        they have come close to the point of yielding obedience to the Romans,
+        though as yet they are not absolutely submissive
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The Dacians beyond the Danube after Burebista's kingdom broke up. Strabo,
+    writing under Tiberius, has them not yet submissive (7.3.13).
 
 - id: moesi
   kind: people
@@ -7413,13 +7549,18 @@
   names:
     - { text: Bessi, lang: la, preferred: true }
   from: before 72 BCE
-  to: after 72 BCE
+  to: after 11 BCE
   sources:
     - source: eutropius
       locator: '6.10'
       quote: >-
         was the first of the Romans that made war upon the Bessi , defeating them in a great battle on Mount Haemus
-      supports: [kind, from, to]
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '54.34.6'
+      quote: >-
+        The Bessi , now, when they heard that he was drawing near, retired homeward
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-

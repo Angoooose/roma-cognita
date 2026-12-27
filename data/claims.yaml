@@ -11010,6 +11010,247 @@
     governed as a province of its own from some time between 32 and 27 (Džino,
     as reviewed in BMCR 2010.08.44).
 
+- atom: pannonia
+  polity: illyricum
+  relation: province
+  from: 9 BCE
+  to: 8 CE
+  sources:
+    - source: res-gestae
+      locator: '30'
+      quote: >-
+        The Pannonian peoples, whom the army of the Roman people never approached
+        before I was the leading citizen, were conquered through the agency of
+        Tiberius Nero , who was then my stepson and legate; I brought them into the
+        empire of the Roman people, and extended the frontier of Illyricum to the
+        banks of the Danube
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '55.2.4'
+      quote: >-
+        Tiberius , while Drusus was yet alive, had overcome the Dalmatians and
+        Pannonians
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '55.1.1'
+      quote: >-
+        In the following year Drusus became consul
+      supports: [from]
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        all Pannonia , grown arrogant through the blessings of a long peace and now
+        at the maturity of her power, suddenly took up arms, bringing Dalmatia and
+        all the races of that region into her alliance
+      supports: []
+  startedBy: [pannonian-war-12-9]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Taken in Tiberius' war of 12–9, which Augustus sums up as carrying
+    Illyricum's frontier to the Danube (RG 30). The war is not over before
+    Drusus' last year, 9. Before it Pannonia is left blank.
+
+- atom: pannonia
+  polity: pannonia
+  relation: province
+  from: 9 CE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        the banks of the Danube by two legions in Pannonia and two in Moesia , with
+        two more located in Dalmatia
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '1.16'
+      quote: >-
+        Three legions, stationed in summer quarters, were commanded by Junius
+        Blaesus , who, hearing of Augustus ’ death
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    When Illyricum was split into two commands is disputed: during or just after
+    the revolt of 6–9 (the older view), or under Tiberius (Džino, Kovács), the
+    whole still counting as Illyricum (Šačić Beća). Velleius has a governor of
+    Dalmatia in 9 and, at Augustus' death, a Pannonian army and a separate
+    command on the coast (2.116, 2.125), so the two are drawn from 9.
+
+- atom: pannonia
+  polity: illyrian-rebels
+  relation: occupied
+  from: 6 CE
+  to: 7 CE
+  sources:
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        all Pannonia , grown arrogant through the blessings of a long peace and now
+        at the maturity of her power, suddenly took up arms, bringing Dalmatia and
+        all the races of that region into her alliance
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: velleius
+      locator: '2.114.4'
+      quote: >-
+        The winter brought the reward of our efforts in the termination of the war,
+        though it was not until the following summer that all Pannonia sought peace,
+        the remnants of the war as a whole being confined to Dalmatia
+      supports: [to]
+  startedBy: [great-illyrian-revolt]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The revolt of 6–9. Velleius has all Pannonia in arms, and at peace only in
+    the summer of 8; Siscia and Sirmium held for Rome, so the rebels' hold on
+    the ground is no more exact than this.
+
+- atom: illyricum-interior
+  polity: illyricum
+  relation: province
+  from: 9 BCE
+  to: after 14 CE
+  sources:
+    - source: res-gestae
+      locator: '30'
+      quote: >-
+        The Pannonian peoples, whom the army of the Roman people never approached
+        before I was the leading citizen, were conquered through the agency of
+        Tiberius Nero , who was then my stepson and legate; I brought them into the
+        empire of the Roman people, and extended the frontier of Illyricum to the
+        banks of the Danube
+      supports: [polity]
+    - source: cassius-dio
+      locator: '55.2.4'
+      quote: >-
+        Tiberius , while Drusus was yet alive, had overcome the Dalmatians and
+        Pannonians
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '55.1.1'
+      quote: >-
+        In the following year Drusus became consul
+      supports: [from]
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        the banks of the Danube by two legions in Pannonia and two in Moesia , with
+        two more located in Dalmatia
+      supports: [to]
+  startedBy: [pannonian-war-12-9]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The inland peoples of Dalmatia, subdued with the Pannonians in Tiberius' war
+    of 12–9. Drawn as Roman from its end; the tie before is not mapped.
+
+- atom: illyricum-interior
+  polity: illyrian-rebels
+  relation: occupied
+  from: 6 CE
+  to: 8 CE
+  sources:
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        all Pannonia , grown arrogant through the blessings of a long peace and now
+        at the maturity of her power, suddenly took up arms, bringing Dalmatia and
+        all the races of that region into her alliance
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: cassius-dio
+      locator: '56.16.2'
+      quote: >-
+        he came by night to Tiberius ' camp and on the following day was led before
+        him as he sat on a tribunal
+      supports: [to]
+  startedBy: [great-illyrian-revolt]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The revolt of 6–9. The Dalmatians rose with Pannonia and Bato gave himself
+    up in 9. Salona and the coast towns held for Rome; how much of the hills the
+    rebels held in each year is not recorded.
+
+- atom: delmatae
+  polity: illyrian-rebels
+  relation: occupied
+  from: 6 CE
+  to: 8 CE
+  sources:
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        all Pannonia , grown arrogant through the blessings of a long peace and now
+        at the maturity of her power, suddenly took up arms, bringing Dalmatia and
+        all the races of that region into her alliance
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: cassius-dio
+      locator: '56.16.2'
+      quote: >-
+        he came by night to Tiberius ' camp and on the following day was led before
+        him as he sat on a tribunal
+      supports: [to]
+  startedBy: [great-illyrian-revolt]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The revolt of 6–9. The Dalmatians rose with Pannonia and Bato gave himself
+    up in 9. Salona and the coast towns held for Rome; how much of the hills the
+    rebels held in each year is not recorded.
+
+- atom: moesia
+  polity: moesia
+  relation: province
+  from: before 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.29.3'
+      quote: >-
+        Caecina Severus , the governor of the neighbouring province of Moesia
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '1.80'
+      quote: >-
+        Poppaeus Sabinus ’ governorship of Moesia was extended, Achaia and Macedonia
+        being added
+      supports: [polity, relation, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        the banks of the Danube by two legions in Pannonia and two in Moesia , with
+        two more located in Dalmatia
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    First attested with a governor in 6 CE (Dio 55.29.3). Appian says the
+    Moesians paid no tribute before Tiberius (Ill. 30), and whether it was a
+    province or an army command before then is not known. Crassus had beaten the
+    Moesians in 29–28.
+
 # The Bosporus: Asander recognised
 
 - atom: bosporus
