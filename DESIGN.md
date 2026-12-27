@@ -1775,7 +1775,8 @@ What is known and what is generated are kept apart in the data too:
   - **The Forum of Augustus goes up inside its firewall** (`augustum.ts`), over twenty years from
     25 to 6 BCE and open for business before its temple (Suetonius, _Aug._ 29), which is
     dedicated in 2. The kinked back wall and the four half-round halls are from its published
-    plans; its stages hold for a year or two each and are guesses.
+    plans; the halls' upper order and their roofs, one slope down to the gutter in front, from
+    Dal Monte's section after Bauer. Its stages hold for a year or two each and are guesses.
   - **The Parthian arch** (`arcus.ts`) goes up south of the deified Julius in 19 and 18 BCE, three bays
     with the middle one higher, after Vinicius's coin and the pieces found (Gorski and Packer
     2015, pp. 305–307).

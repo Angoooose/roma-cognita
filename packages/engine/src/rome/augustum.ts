@@ -6,16 +6,22 @@
  * (Ungaro 2025, fig. 1); the porticoes' order of yellow marble, 8.62 m high at 3.68 m from
  * column to column, the attic of caryatids and shields over it, and their gabled roof, whose
  * beams left their holes in the end wall (Dal Monte 2021, pp. 239-242, 265); the wall of
- * squared stone behind it all, standing to 33 m.
+ * squared stone behind it all, standing to 33 m, with two string courses round its outside
+ * (Platner & Ashby, p. 222; they show in photographs of it from the Via Tor de' Conti); the
+ * travertine cornice and gutter along the top of the side walls, at 25.1 m (Dal Monte, p. 253).
  *
- * Guessed: the roofs of the half-round halls and the room beside the temple, the height of
- * the side and front walls, the doorways through the front one, the chariot's place in the
- * square, and how much stood in each year: the ground, the walls and the footings first, to
+ * Worked out from what stands: the halls' second order, and their roofs, of one slope that
+ * falls to the gutter over their fronts, from a wall raised round behind to 29.7 m (Dal Monte,
+ * pp. 253-261, his first proposal, after Bauer). Ungaro's falls the other way.
+ *
+ * Guessed: whether the front pair of halls matched the pair that stands, the roof of the room
+ * beside the temple, the height of the front wall, the doorways through it, the chariot's
+ * place in the square, and how much stood in each year: the ground, the walls and the footings first, to
  * about 20 BCE, and the marble after (Dal Monte 2021, pp. 401-405).
  */
 import type * as THREE from 'three/webgpu'
 import { Frame, type Order, PART } from './architecture.ts'
-import { C, type Pt, RAW, STONE } from './builder.ts'
+import { C, type Pt, RAW, SKIN, STONE } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { covering, drumDown, shaft } from './sosianus.ts'
 import { quadriga, togatus } from './statues.ts'
@@ -165,8 +171,8 @@ const racked = (share: number, full: number, k: number, seed: number) => {
   return Math.min(full, Math.max(1, c) * COURSE)
 }
 
-/** Three string courses of travertine round a wall, as far up as it stands. */
-const STRINGS = [9.6, 18.6, 27.6]
+/** The two string courses of travertine round the wall's outside, dividing it in three. */
+const STRINGS = [FLOOR + 15.2, FLOOR + 24.45]
 
 /** The walls of squared stone: behind the temple, down the sides, round the halls, along the front. */
 function walls(S: Site, d: Augustum, g: Stage) {
@@ -188,13 +194,14 @@ function walls(S: Site, d: Augustum, g: Stage) {
   ]
   between(S, inn, out, deep, back, GREY)
   // From the wall behind it to the room beside the left-hand portico.
+  const round: Pt[] = [
+    ...line([16, -45.6], [17.6, -37.4], 1),
+    ...line([17.6, -37.4], [27.5, -31.4], 3).slice(1),
+  ]
   between(
     S,
     [...line([14.4, -44], [16, -36.6], 1), ...line([16, -36.6], [27.5, BACK], 3).slice(1)],
-    [
-      ...line([16, -45.6], [17.6, -37.4], 1),
-      ...line([17.6, -37.4], [27.5, -31.4], 3).slice(1),
-    ],
+    round,
     deep,
     (k) => back(k + 20),
     GREY,
@@ -217,6 +224,8 @@ function walls(S: Site, d: Augustum, g: Stage) {
         (j) => racked(share, H.side, j + k * 5, g.seed + e),
         GREY,
       )
+      rail(S, at(a, WALL + THICK), at(b, WALL + THICK), STRINGS[0], share)
+      if (share >= 1) cornice(S, e, a, b, H.side)
     }
     for (const [i, [v, r]] of HALLS.entries()) {
       const n = 18
@@ -229,8 +238,12 @@ function walls(S: Site, d: Augustum, g: Stage) {
   }
   // Behind the temple, its string courses.
   for (const z of STRINGS)
-    for (let k = 0; k + 1 < out.length; k++)
-      if (back(k) > z + 0.5) rail(S, out[k], out[k + 1], z)
+    for (const [p, from] of [
+      [out, 0],
+      [round, 20],
+    ] as [Pt[], number][])
+      for (let k = 0; k + 1 < p.length; k++)
+        if (back(k + from) > z + 0.6) rail(S, p[k], p[k + 1], z)
   // The front, against the back of Caesar's: with a doorway to each portico and to the square.
   const t = racked(g.late, H.front, 3, g.seed)
   if (t > 0) {
@@ -260,12 +273,25 @@ function walls(S: Site, d: Augustum, g: Stage) {
   }
 }
 
-/** A band of travertine standing out of a wall's outer face from a to b. */
-function rail(S: Site, a: Pt, b: Pt, z: number) {
+/** The cornice along the top of a side wall, on brackets, over the porticoes' roofs. */
+function cornice(S: Site, e: number, a: number, b: number, top: number) {
+  const out = (d: number): Pt => [e * (WALL - d), e * WALL].sort((x, y) => x - y) as Pt
+  const n = Math.max(2, Math.round((b - a) / 1.2))
+  for (let k = 0; k < n; k++) {
+    const v = a + ((k + 0.5) * (b - a)) / n
+    S.box(...out(0.5), v - 0.22, v + 0.22, top - 1.9, top - 1.25, C.travertine, null, true)
+  }
+  S.box(...out(0.8), a, b, top - 1.25, top - 0.65, C.travertine, C.travertine, true)
+  S.box(...out(0.3), a, b, top - 0.65, top, C.travertine, C.travertine)
+}
+
+/** A band of travertine standing out of a wall's outer face from a to b, once that is up. */
+function rail(S: Site, a: Pt, b: Pt, z: number, share = 1, from: Pt = [0, 19]) {
+  if (share < 1) return
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
   const n: Pt = [(-(b[1] - a[1]) / L) * 0.14, ((b[0] - a[0]) / L) * 0.14]
-  // Out of the wall is away from the middle of the site.
-  const s = n[0] * a[0] + n[1] * (a[1] - 19) > 0 ? 1 : -1
+  // Out of the wall is away from the middle of what it goes round.
+  const s = n[0] * (a[0] - from[0]) + n[1] * (a[1] - from[1]) > 0 ? 1 : -1
   const o = (p: Pt, zz: number) => [p[0] + s * n[0], p[1] + s * n[1], zz]
   const i = (p: Pt, zz: number) => [p[0], p[1], zz]
   S.quad(o(a, z), o(b, z), o(b, z + 0.5), o(a, z + 0.5), C.travertine)
@@ -284,7 +310,8 @@ function strings(
 ) {
   const p = arc(e, v, r, inside, n)
   for (const z of STRINGS)
-    for (let k = 0; k < n; k++) if (high(k) > z + 0.6) rail(S, p[k], p[k + 1], z)
+    for (let k = 0; k < n; k++)
+      if (high(k) > z + 0.6) rail(S, p[k], p[k + 1], z, 1, [e * HALL_U, v])
 }
 
 /** One portico, on side `e`, as far along from the temple's end as each of its parts has got. */
@@ -495,34 +522,62 @@ function hall(
   if (g.piers < 1) return
   S.box(p - 0.06, q + 0.06, v - reach, v + reach, z1, z1 + 1.96, face, face, true)
   if (!g.upper) return
-  // The order over them, of dark red-veined marble, and the light between its columns.
-  const z2 = z1 + 1.96 + 1.1
+  // The order over them, of dark red-veined marble, let into a wall for two thirds of its
+  // height, and the light between its columns over that.
+  const z2 = z1 + 1.96 + 1.9
+  const z3 = z2 + 7.65
   S.box(p, q, v - reach, v + reach, z1 + 1.96, z2, face)
   for (let k = 0; k <= n; k++)
-    S.drum((p + q) / 2, at(k), 0.42, 0.35, z2, z2 + 6.7, 8, AFRICANO, face, 0, 6.2832, true)
+    S.column((p + q) / 2, at(k), 0.85, z2, 7.65, d.order, AFRICANO, false, face)
   const m = (p + q) / 2 + e * 0.3
-  S.box(m - 0.08, m + 0.08, v - reach, v + reach, z2, z2 + 6.7, DIM)
-  const top = z2 + 6.7
-  S.box(p, q, v - reach, v + reach, top, top + 1.5, face, face, true)
+  S.box(m - 0.12, m + 0.12, v - reach, v + reach, z2, z2 + 5.1, face, face)
+  S.box(m - 0.08, m + 0.08, v - reach, v + reach, z2 + 5.1, z3, DIM)
+  S.box(p, q, v - reach, v + reach, z3, z3 + 1.2, face)
+  S.box(p - 0.3, q + 0.3, v - reach, v + reach, z3 + 1.2, z3 + 1.6, face, face, true)
+  // The wall over its cornice, set back from its face, that takes the beams and the gutter.
+  const eave = d.walls.side
+  const [f0, f1] = [e * (WALL + 0.55), e * (WALL + 1.2)].sort((x, y) => x - y)
+  S.box(f0, f1, v - reach, v + reach, z3 + 1.6, eave - 0.65, GREY)
+  S.box(
+    f0 - 0.15,
+    f1 + 0.15,
+    v - reach,
+    v + reach,
+    eave - 0.65,
+    eave,
+    C.travertine,
+    C.travertine,
+    true,
+  )
   if (!g.roof) return
-  // A half-cone of tiles from its wall up to the middle of its straight side.
+  // One slope, from the curved wall behind down to that gutter.
   const m2 = 14
-  const rim = arc(e, v, r - 0.1, r, m2)
-  const apex = [e * (WALL + 0.4), v, top + 1.5 + r * 0.27]
-  const eave = top + 1.5
+  const rim = arc(e, v, r - 0.02, r, m2)
+  const front = WALL + 0.6
+  const back = HALL_U + r
+  const rise = d.walls.round - 0.6 - eave
+  const long = Math.hypot(back - front, rise)
+  /** A point of the slope, with how far it is along the eave and down from the top. */
+  const on = (u: number, w: number) => {
+    const t = Math.max(0, (Math.abs(u) - front) / (back - front))
+    return [u, w, eave + 0.1 + rise * t, w - v + r, long * (1 - t), long]
+  }
   if (g.roof === 1) {
-    for (const [k, c] of rim.entries())
-      if (k % 1 === 0) beam(S, [...c, eave], apex, 0.26, SITE.timber)
+    const N = 12
+    for (let k = 1; k < N; k++) {
+      const w = v - reach + (2 * reach * k) / N
+      const u = e * (HALL_U + Math.sqrt(Math.max(4, r * r - (w - v) ** 2)))
+      beam(S, on(u, w).slice(0, 3), on(e * front, w).slice(0, 3), 0.28, SITE.timber)
+    }
     return
   }
   const look = S.b.look
-  S.b.look = 0
-  for (let k = 0; k < m2; k++)
-    S.tri([...rim[k], eave], [...rim[k + 1], eave], apex, C.roofTemple)
+  S.b.look = SKIN.roof * 10 + 0.45
+  for (let k = 0; k < m2; k++) {
+    const [a, b] = [rim[k], rim[k + 1]]
+    S.skinQuad(on(e * front, a[1]), on(e * front, b[1]), on(...b), on(...a), C.roofTemple)
+  }
   S.b.look = look
-  // The gable it makes on that side.
-  const [a, b] = [rim[0], rim[m2]]
-  S.tri([e * (WALL + 0.35), a[1], eave], [e * (WALL + 0.35), b[1], eave], apex, GREY)
 }
 const CIPOLLINO = STONE.marble.face.clone().lerp(C.garden, 0.4)
 const AFRICANO = PART.dark.clone().lerp(PART.terracotta, 0.35)

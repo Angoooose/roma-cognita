@@ -23074,11 +23074,14 @@
     - part: walls
       known: >-
         A wall of grey peperino stood round it, to shut out fire and the poor quarter
-        behind. At the back it still stands 33 m high. Behind the porticoes were four
-        great half-round halls, two on each side.
+        behind. At the back it still stands 33 m high. Two bands of white travertine
+        ran round its outside. Along the sides it ended in a cornice and gutter, about
+        25 m up. Behind the porticoes were four great half-round halls, two on each
+        side. One still stands 26 m high.
       guessed: >-
-        How high the wall was along the sides and towards Caesar’s forum. How far the
-        porticoes’ end wall was pierced.
+        How high the wall was towards Caesar’s forum. How far the porticoes’ end wall
+        was pierced. That the halls’ curved walls rose to about 30 m, which their roofs
+        would need, and that the pair by Caesar’s forum matched the pair that stands.
       sources:
         - source: platner-ashby
           locator: 'Forum Augustum, p. 222'
@@ -23086,6 +23089,31 @@
           quote: >-
             originally nearly 36 metres high, and was built of large blocks of peperino
           supports: [known]
+        - source: platner-ashby
+          locator: 'Forum Augustum, p. 222'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+          quote: >-
+            On the outside two courses of travertine divided it into three sections
+          supports: [known]
+        - source: dal-monte-2021
+          locator: 'p. 253'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            alle cornici segue un ulteriore filare di blocchi in travertino (quota m 24,45
+            – 25,10 ca.)
+          supports: [known]
+        - source: dal-monte-2021
+          locator: 'p. 25'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            si conserva per circa m. 26,27 in altezza
+          supports: [known]
+        - source: dal-monte-2021
+          locator: 'p. 256'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            l’innalzamento del muro di fondo dell’esedra di m 4 ca.
+          supports: [guessed]
         - source: dal-monte-2021
           locator: 'p. 403'
           url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
@@ -23102,7 +23130,31 @@
     - part: roof
       guessed: >-
         The gabled roofs of the porticoes, set by the holes their beams left in the end
-        wall. The roofs over the half-round halls and the room beside the temple.
+        wall. The roofs of the half-round halls: one slope, falling from the curved wall
+        to the gutter in front. The gutter favors that, but some scholars have them fall
+        the other way. The roof of the room beside the temple.
+      sources:
+        - source: dal-monte-2021
+          locator: 'p. 254'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            non può che essere funzionale al deflusso dell’acqua proveniente dal tetto
+            degli emicicli
+          supports: [guessed]
+        - source: dal-monte-2021
+          locator: 'p. 256'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            un tetto ad unico spiovente inclinato verso la fronte dell’esedra come
+            previsto da Bauer
+          supports: [guessed]
+        - source: dal-monte-2021
+          locator: 'p. 255'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            nella ricostruzione di Ungaro il tetto viene ricostruito ad unico spiovente
+            inclinato verso l’interno delle esedre
+          supports: [guessed]
     - part: sculpture
       known: >-
         Over the porticoes stood a row of marble women, copied from the Erechtheum in

@@ -369,11 +369,11 @@ export const DESIGNS_FORUM: Record<string, Design> = {
     diameter: 0.96,
     spacing: 3.68,
     order: 'corinthian',
-    walls: { back: 33, side: 21.5, round: 27, front: 18 },
+    walls: { back: 33, side: 25.55, round: 30.15, front: 18 },
     yellow: '#D9B25F',
     // Its works are drawn year by year (packages/engine/src/rome/augustum.ts).
     ownWorks: 'forum-augustum',
-    why: 'Its outline is measured from the plan in Ungaro 2025 (p. 53, fig. 1) at its scale, and laid on the temple\'s podium and the back wall, which still stand (OpenStreetMap). A portico down each side of the square and two half-round halls behind each. The porticoes\' columns "in giallo antico alte m 8,62 ca.", 0.95–0.96 m thick and "m 3,68 ca." apart (Dal Monte 2021, p. 265); caryatids "in asse coi sostegni verticali" with shields between them (pp. 113–114); three marble steps "alti circa m. 0, 45" (p. 17); a gabled roof, its beams about 14 m up, sloping 21° (pp. 239–242). The back wall stands to 33 m (p. 403) and the southern half-round to about 26.27 m (p. 25). Guessed: the height of the wall down the sides and towards Caesar\'s forum, the roofs of the halls, and the doorways there; no third portico is drawn on that side, since DAR leaves it out as hypothetical.',
+    why: 'Its outline is measured from the plan in Ungaro 2025 (p. 53, fig. 1) at its scale, and laid on the temple\'s podium and the back wall, which still stand (OpenStreetMap). A portico down each side of the square and two half-round halls behind each. The porticoes\' columns "in giallo antico alte m 8,62 ca.", 0.95–0.96 m thick and "m 3,68 ca." apart (Dal Monte 2021, p. 265); caryatids "in asse coi sostegni verticali" with shields between them (pp. 113–114); three marble steps "alti circa m. 0, 45" (p. 17); a gabled roof, its beams about 14 m up, sloping 21° (pp. 239–242). The back wall stands to 33 m (p. 403) and the southern half-round to about 26.27 m (p. 25). The side walls end in a travertine cornice and gutter at "m 24,45 – 25,10 ca." (p. 253). The halls after his proposal 1a (fig. II.122), which follows Bauer: a second order 7.65 m high on a course of 1.90 m (p. 280), a roof "ad unico spiovente inclinato verso la fronte" (p. 256) and the curved wall raised about 4 m over what stands, to 29.7 m by the drawing. Two string courses outside (P&A, p. 222), at 15.2 and 24.45 m as Bauer\'s section has them (fig. II.120). Heights are from the walks\' floor, 0.45 m over the square. Guessed: the front pair of halls, alike to those that stand; the height of the wall towards Caesar\'s forum and the doorways there; no third portico is drawn on that side, since DAR leaves it out as hypothetical.',
   },
   'aedes-martis-ultoris': {
     model: 'temple',
