@@ -1,0 +1,19 @@
+# Sources of the Alps, Raetia, Noricum and Germany, 27 BCE - 14 CE.
+
+- id: kneissl-1979
+  kind: modern
+  citation: >-
+    P. Kneissl, "Zur Entstehung der Provinz Noricum", Chiron 9 (1979) 261-274
+  url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+
+- id: tacitus-germania
+  kind: ancient
+  citation: Tacitus, Germania
+  edition: the Latin text on The Latin Library
+  url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+
+- id: hirt-hls-raetia
+  kind: modern
+  citation: >-
+    A. Hirt, "Raetia", Historisches Lexikon der Schweiz (version of 2007)
+  url: https://hls-dhs-dss.ch/de/articles/008418/

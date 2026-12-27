@@ -1,0 +1,695 @@
+# The Alps and Germany under Augustus.
+
+- id: salassi-war
+  kind: war
+  names:
+    - { text: War with the Salassi, lang: en, preferred: true }
+  summary: >-
+    Varro Murena crushed the Salassi of the Aosta valley and sold their fighting
+    men; a colony, Augusta Praetoria, was planted in their land.
+  from: 25 BCE
+  where: { near: augusta-praetoria, confidence: certain }
+  parties:
+    - people: [terentius-varro-murena]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '53.25.3'
+          quote: >-
+            sent Terentius Varro against the Salassi … and he conquered them very easily
+          supports: [people, polity, role, outcome]
+    - polity: salassi
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '53.25.3'
+          quote: >-
+            he arrested those who were of military age and sold them
+          supports: [polity, role, outcome]
+  sources:
+    - source: cassius-dio
+      locator: '53.25.1–5'
+      quote: >-
+        For these reasons Augustus , who was now consul for the ninth time, with Marcus Silanus as colleague, sent Terentius Varro against the Salassi
+      supports: [from, where]
+  confidence: certain
+  review: draft
+
+- id: alpine-campaign-of-silius
+  kind: war
+  names:
+    - { text: Alpine campaign of Silius Nerva, lang: en, preferred: true }
+  summary: >-
+    Publius Silius subdued the Camunni and Vennii; the Norici, who had raided
+    Istria with the Pannonians, were subjected.
+  from: 16 BCE
+  where:
+    at: [10.3, 45.97]
+    confidence: uncertain
+    note: The Val Camonica, the country of the Camunni.
+  parties:
+    - people: [p-silius-nerva]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '54.20.1–2'
+          quote: >-
+            were conquered and subdued by Publius Silius
+          supports: [people, polity, role, outcome]
+    - polity: noricum
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '54.20.2'
+          quote: >-
+            caused the Norici to be subjected to the same slavery.
+          supports: [polity, role, outcome]
+  sources:
+    - source: cassius-dio
+      locator: '54.20.1–2'
+      quote: >-
+        There were many other disturbances, too, during that period. The Camunni and Vennii, Alpine tribes, took up arms against the Romans
+      supports: [from, where]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio tells it under the consuls of 16.
+
+- id: clades-lolliana
+  kind: battle
+  names:
+    - { text: Defeat of Lollius, lang: en, preferred: true }
+  summary: >-
+    The Sugambri, Usipetes and Tencteri crossed the Rhine, ambushed the Roman
+    cavalry and beat Lollius, taking the eagle of the Fifth legion.
+  from: 16 BCE
+  where:
+    at: [6.5, 51.4]
+    confidence: uncertain
+    note: West of the lower Rhine; no place is named.
+  parties:
+    - people: [m-lollius]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '54.20.5'
+          quote: >-
+            they fell in unexpectedly with Lollius , the governor of the province, and conquered him also.
+          supports: [people, polity, role, outcome]
+    - people: [maelo]
+      polity: sugambri
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '54.20.4–5'
+          quote: >-
+            the Sugambri , Usipetes , and Tencteri … crossed the Rhine and plundered Germania and Gaul
+          supports: [polity, role, outcome]
+        - source: strabo
+          locator: '7.1.4'
+          quote: >-
+            It was the Sugambri , who live near the Rhenus , that began the war, Melo being their leader
+          supports: [people]
+  sources:
+    - source: velleius
+      locator: '2.97.1'
+      quote: >-
+        a disaster received in Germania under Marcus Lollius the legate
+      supports: [where]
+    - source: cassius-dio
+      locator: '54.20.4–5'
+      quote: >-
+        The greatest, however, of the wars which at that time fell to the lot of the Romans, and the one presumably which drew Augustus away from the city, was that against the Germans.
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells it under 16; some date the defeat to 17.
+
+- id: raetian-war
+  kind: war
+  names:
+    - { text: Raetian War, lang: en, preferred: true }
+  summary: >-
+    Drusus and Tiberius invaded the lands of the Raeti and Vindelici from
+    several sides, beat them, and carried off their men of fighting age.
+  from: 15 BCE
+  where:
+    at: [9.6, 47.55]
+    confidence: probable
+    note: The Lacus Brigantinus, which Tiberius crossed with ships.
+  parties:
+    - people: [tiberius, drusus-the-elder]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.95.1–2'
+          quote: >-
+            The two brothers attacked the Raeti and Vindelici from different directions, 2 and after storming many towns and strongholds … they thoroughly subdued these races
+          supports: [people, polity, role, outcome]
+        - source: suetonius-aug
+          locator: '21'
+          quote: >-
+            Raetia and the Vindelici and Salassi , which are Alpine tribes
+          supports: [polity]
+    - polity: raeti
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '54.22.5'
+          quote: >-
+            they deported most of the strongest men of military age
+          supports: [polity, role, outcome]
+  sources:
+    - source: cassius-dio
+      locator: '54.22.1–4'
+      quote: >-
+        Drusus and Tiberius in the meantime were engaged in the following exploits. The Rhaetians
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.22.3–4'
+      quote: >-
+        Tiberius even crossed the lake with ships.
+      supports: [where]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio tells it under 15.
+
+- id: conquest-of-the-maritime-alps
+  kind: war
+  names:
+    - { text: Conquest of the Maritime Alps, lang: en, preferred: true }
+  summary: >-
+    The Ligurians of the Maritime Alps, still free, were subdued.
+  from: 14 BCE
+  where:
+    at: [6.9, 44.0]
+    confidence: uncertain
+    note: The mountains behind Nice; no place is named.
+  parties:
+    - polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '54.24.3'
+          quote: >-
+            the Maritime Alps … were reduced to slavery.
+          supports: [polity, role, outcome]
+  sources:
+    - source: cassius-dio
+      locator: '54.24.1–3'
+      quote: >-
+        The next year Marcus Crassus and Gnaeus Cornelius were consuls … the Maritime Alps , inhabited by the Ligurians who were called Cometi , and were still free even then, were reduced to slavery.
+      supports: [from, where, parties]
+  confidence: certain
+  review: draft
+
+- id: drusus-campaigns-in-germany
+  kind: war
+  names:
+    - { text: German campaigns of Drusus, lang: en, preferred: true }
+  summary: >-
+    Drusus crossed the Rhine year after year, won the coast peoples, built forts
+    and reached the Elbe, where he turned back and died.
+  from: 12 BCE
+  to: 9 BCE
+  where: { near: aliso, confidence: uncertain }
+  parties:
+    - people: [drusus-the-elder]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.97.3'
+          quote: >-
+            after accomplishing to a great extent the subjection of Germania
+          supports: [people, polity, role, outcome]
+    - polity: sugambri
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '54.33.1'
+          quote: >-
+            invaded the country of the Sugambri
+          supports: [polity, role]
+        - source: cassius-dio
+          locator: '54.32.1–2'
+          quote: >-
+            where he devastated much country.
+          supports: [outcome]
+    - polity: chatti
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '54.36.3'
+          quote: >-
+            The Germans, particularly the Chatti , were either harassed or subjugated by Drusus .
+          supports: [polity, role, outcome]
+  sources:
+    - source: cassius-dio
+      locator: '54.32.1–2'
+      quote: >-
+        The Sugambri and their allies had resorted to war … Next he crossed over to the country of the Usipetes
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.33.4'
+      quote: >-
+        fortified a stronghold against them at the point where the Lupia and the Eliso unite
+      supports: [where]
+    - source: cassius-dio
+      locator: '55.1.1–3'
+      quote: >-
+        Drusus became consul with Titus Crispinus
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: death-of-drusus
+  kind: death
+  names:
+    - { text: Death of Drusus, lang: en, preferred: true }
+  summary: >-
+    Drusus, on his way back from the Elbe, died before reaching the Rhine;
+    Tiberius took his body to Rome.
+  from: 9 BCE
+  partOf: [drusus-campaigns-in-germany]
+  where:
+    at: [10.0, 50.6]
+    confidence: uncertain
+    note: Between the Saale and the Rhine; no site is named.
+  parties:
+    - people: [drusus-the-elder]
+      polity: rome
+      role: victim
+      sources:
+        - source: cassius-dio
+          locator: '55.1.4'
+          quote: >-
+            as he was returning in haste, died on the way of some disease before reaching the Rhine
+          supports: [people, polity, role]
+  sources:
+    - source: strabo
+      locator: '7.1.3'
+      quote: >-
+        it was between the Salas and the Rhenus that Drusus Germanicus , while he was successfully carrying on the war, came to his end.
+      supports: [where]
+    - source: cassius-dio
+      locator: '55.1.1–5'
+      quote: >-
+        Drusus became consul with Titus Crispinus
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: tiberius-german-campaign
+  kind: war
+  names:
+    - { text: German campaigns of Tiberius, lang: en, preferred: true }
+  summary: >-
+    Tiberius took over the war after Drusus, crossed all Germany, and moved
+    forty thousand prisoners, many of them Sugambri, over the Rhine.
+  from: 8 BCE
+  to: 7 BCE
+  where: { near: aliso, confidence: uncertain }
+  parties:
+    - people: [tiberius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.97.4'
+          quote: >-
+            he so subdued the country as to reduce it almost to the status of a tributary province.
+          supports: [people, polity, role, outcome]
+    - polity: sugambri
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '55.6.1–3'
+          quote: >-
+            The Sugambri were thereupon quiet for a time
+          supports: [polity, role, outcome]
+  sources:
+    - source: cassius-dio
+      locator: '55.6.1'
+      quote: >-
+        he made a campaign against the Germans. He himself remained behind in Roman territory, while Tiberius crossed the Rhine
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.8.3'
+      quote: >-
+        A little later, when there was some disturbance in the province of Germania , he took the field.
+      supports: [to]
+    - source: suetonius-tib
+      locator: '9'
+      url: https://topostext.org/work/202
+      quote: >-
+        in the third he brought forty thousand prisoners of war over into Gaul and assigned them homes near the bank of the Rhine
+      supports: [where]
+  confidence: probable
+  review: draft
+
+- id: tiberius-campaigns-in-germany
+  kind: war
+  names:
+    - { text: 'Tiberius in Germany, 4-5 CE', lang: en, preferred: true }
+  summary: >-
+    Adopted and sent back to Germany, Tiberius subdued the Bructeri, Chauci and
+    Langobardi, and led an army to the Elbe while a fleet sailed up it.
+  from: 4 CE
+  to: 5 CE
+  where:
+    at: [11.6, 52.1]
+    confidence: uncertain
+    note: The Elbe.
+  parties:
+    - people: [tiberius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.106.2'
+          quote: >-
+            a Roman army with its standards was led four hundred miles beyond the Rhine as far as the river Elbe
+          supports: [people, polity, role, outcome]
+    - polity: chauci
+      role: defender
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.106.1'
+          quote: >-
+            the tribes of the Cauchi were again subjugated.
+          supports: [polity, role, outcome]
+    - polity: langobardi
+      role: defender
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.106.2'
+          quote: >-
+            The power of the Langobardi was broken
+          supports: [polity, role, outcome]
+    - polity: bructeri
+      role: defender
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.105.1'
+          quote: >-
+            The Canninefates , the Attuarii , and Bructeri were subdued
+          supports: [polity, role, outcome]
+  sources:
+    - source: velleius
+      locator: '2.104.2'
+      quote: >-
+        forthwith dispatched him to Germania , where, three years before, an extensive war had broken out
+      supports: [from]
+    - source: velleius
+      locator: '2.106.2'
+      quote: >-
+        as far as the river Elbe
+      supports: [where]
+    - source: velleius
+      locator: '2.107.3'
+      quote: >-
+        Caesar led his legions back to winter quarters, and sought the city with the same haste as in the previous year.
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Tiberius was adopted in 4 CE (Vell. 2.103) and the second summer is 5 CE.
+
+- id: marcomannic-campaign
+  kind: march
+  names:
+    - { text: Campaign against Maroboduus, lang: en, preferred: true }
+  summary: >-
+    Two armies closed on Maroboduus in Bohemia; when Pannonia and Dalmatia rose,
+    Tiberius gave up the attack and made terms.
+  from: 6 CE
+  where:
+    at: [16.87, 48.11]
+    confidence: probable
+    note: Carnuntum, where Tiberius army was to start from.
+  parties:
+    - people: [tiberius]
+      polity: rome
+      role: commander
+      outcome: indecisive
+      sources:
+        - source: velleius
+          locator: '2.110.1–3'
+          quote: >-
+            it did not seem to Tiberius a safe course to keep his army buried in the interior of the country
+          supports: [people, polity, role, outcome]
+    - people: [c-sentius-saturninus]
+      polity: rome
+      role: commander
+      sources:
+        - source: velleius
+          locator: '2.109.5'
+          quote: >-
+            Sentius Saturninus had instructions to lead his legions through the country of the Catti into Boiohaemum
+          supports: [people, polity, role]
+    - people: [maroboduus]
+      polity: marcomanni
+      role: defender
+      outcome: indecisive
+      sources:
+        - source: tacitus-ann
+          locator: '2.46'
+          quote: >-
+            had been attacked by twelve legions under Tiberius , he had maintained the glory of Germania unimpaired, and the two sides had soon parted on equal terms
+          supports: [people, polity, role, outcome]
+  sources:
+    - source: velleius
+      locator: '2.109.5'
+      quote: >-
+        from Carnuntum , the nearest point of Noricum in this direction
+      supports: [where]
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        when all Pannonia , grown arrogant through the blessings of a long peace
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    The year is that of the Pannonian rising, 6 CE (Dio 55.29).
+
+- id: clades-variana
+  kind: battle
+  names:
+    - { text: Battle of the Teutoburg Forest, lang: en, preferred: true }
+  summary: >-
+    Arminius led an ambush that destroyed Varus and three legions in forest and
+    marsh; Rome lost its hold beyond the Rhine.
+  from: 9 CE
+  where:
+    at: [8.13, 52.41]
+    confidence: probable
+    note: Kalkriese, where the field is usually put; the texts name only the Teutoburg forest.
+  parties:
+    - people: [varus]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.117.1'
+          quote: >-
+            the death of Varus , and of the slaughter of three legions
+          supports: [people, polity, role, outcome]
+    - people: [arminius]
+      polity: cherusci
+      role: attacker
+      outcome: won
+      sources:
+        - source: tacitus-ann
+          locator: '1.59'
+          quote: >-
+            Three legions, three generals had fallen to his sword
+          supports: [people, outcome]
+        - source: strabo
+          locator: '7.1.4'
+          quote: >-
+            the Cherusci and their subjects, in whose country three Roman legions, with their general Quintilius Varus , were destroyed by ambush
+          supports: [polity, role]
+    - people: [segestes]
+      polity: cherusci
+      role: agent
+      sources:
+        - source: velleius
+          locator: '2.118.4'
+          quote: >-
+            This was disclosed to Varus through Segestes , a loyal man of that race
+          supports: [people, polity, role]
+  sources:
+    - source: tacitus-ann
+      locator: '1.60'
+      quote: >-
+        not far from the Teutoberg Forest, in which it was said the remains of Varus and his legions lay unburied.
+      supports: [where]
+    - source: suetonius-tib
+      locator: '17'
+      url: https://topostext.org/work/202
+      quote: >-
+        for it was at just about that time that Quintilius Varus perished with three legions in Germania
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio 56.18-22 tells it under 9 CE.
+
+- id: germanicus-raid-on-the-marsi
+  kind: march
+  names:
+    - { text: Raid on the Marsi, lang: en, preferred: true }
+  summary: >-
+    After the mutiny Germanicus bridged the Rhine and laid waste the country of
+    the Marsi during a festival.
+  from: 14 CE
+  where:
+    at: [7.8, 51.6]
+    confidence: uncertain
+    note: The Marsian villages, somewhere between Lippe and Ruhr.
+  parties:
+    - people: [germanicus]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: tacitus-ann
+          locator: '1.49–51'
+          quote: >-
+            Germanicus , harnessing this ardour of his troops, bridged the Rhine and sent twelve thousand legionaries across
+          supports: [people, polity, role]
+        - source: tacitus-ann
+          locator: '1.51'
+          quote: >-
+            Our troops escaped without a wound
+          supports: [outcome]
+    - polity: marsi-germaniae
+      role: defender
+      outcome: lost
+      sources:
+        - source: tacitus-ann
+          locator: '1.50–51'
+          quote: >-
+            they reached the Marsian villages which they surrounded with pickets
+          supports: [polity, role, outcome]
+  sources:
+    - source: tacitus-ann
+      locator: '1.50'
+      quote: >-
+        caused initially by the mourning for Augustus
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.50'
+      quote: >-
+        they reached the Marsian villages
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: domitius-crosses-the-albis
+  kind: march
+  names:
+    - { text: Ahenobarbus beyond the Elbe, lang: en, preferred: true }
+  summary: >-
+    Domitius Ahenobarbus settled wandering Hermunduri among the Marcomanni,
+    crossed the Elbe unopposed and set up an altar to Augustus on its bank.
+  from: { earliest: 3 BCE, latest: 1 BCE }
+  where:
+    at: [11.9, 52.0]
+    confidence: uncertain
+    note: The Elbe; the crossing is not placed.
+  parties:
+    - people: [l-domitius-ahenobarbus-cos-16]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '55.10a'
+          quote: >-
+            then he had crossed the Albis , meeting with no opposition
+          supports: [people, polity, role, outcome]
+    - polity: hermunduri
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '55.10a'
+          quote: >-
+            had intercepted the Hermunduri
+          supports: [polity, role]
+  sources:
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        Somewhat earlier Domitius , while still governing the districts along the Ister , had intercepted the Hermunduri
+      supports: [from]
+    - source: tacitus-ann
+      locator: '4.44'
+      quote: >-
+        after crossing the Elbe with his army penetrated deeper into Germania than anyone before him
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells it before the events of 1 BCE without a year.
+
+- id: german-war-of-vinicius
+  kind: war
+  names:
+    - { text: German war of 1-3 CE, lang: en, preferred: true }
+  summary: >-
+    A great war broke out in Germany under M. Vinicius, who held his ground
+    until Tiberius returned.
+  from: 1 CE
+  to: 3 CE
+  where:
+    at: [9.0, 52.0]
+    confidence: uncertain
+    note: Germany; no place is named.
+  parties:
+    - people: [m-vinicius]
+      polity: rome
+      role: commander
+      sources:
+        - source: velleius
+          locator: '2.104.2'
+          quote: >-
+            in the governorship of that illustrious man, Marcus Vinicius , your grandfather. Vinicius had carried on this war with success in some quarters
+          supports: [people, polity, role]
+  sources:
+    - source: velleius
+      locator: '2.104.2'
+      quote: >-
+        where, three years before, an extensive war had broken out
+      supports: [from, to, where, parties]
+  confidence: probable
+  review: draft
+  note: >-
+    Velleius dates the outbreak three years before Tiberius return in 4 CE.

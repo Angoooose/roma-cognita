@@ -9842,11 +9842,244 @@
     Free again when Burebista's kingdom broke up (Strabo 7.3.11). No text read
     states the cities' standing after him, or after 27.
 
+- atom: salassi
+  polity: italia
+  relation: citizen-territory
+  from: 25 BCE
+  to: after 14 CE
+  startedBy: [salassi-war]
+  sources:
+    - source: cassius-dio
+      locator: '53.25.5'
+      quote: >-
+        The best of their land was given to some of the Pretorians, and later on received the city called Augusta Praetoria .
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        Three thousand Romans sent out by Augustus founded the city of Augusta , on the spot where Varro had encamped, and now the whole surrounding country, even to the summits of the mountains, is at peace.
+      supports: [polity, relation, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Its people sold, its land settled and counted in Italy (Pliny 3.123).
+
+- atom: alpes-italicae
+  polity: italia
+  relation: citizen-territory
+  from: 15 BCE
+  to: after 14 CE
+  startedBy: [alpine-campaign-of-silius]
+  sources:
+    - source: cassius-dio
+      locator: '54.20.1'
+      quote: >-
+        The Camunni and Vennii, Alpine tribes, took up arms against the Romans, but were conquered and subdued by Publius Silius .
+      supports: [from]
+    - source: pliny-nh
+      locator: '3.134'
+      quote: >-
+        Among these are the Triumpilini , a people who were sold with their territory; and then the Camuni , and several similar tribes, each of them in the jurisdiction of its neighbouring municipal town.
+      supports: [polity, relation, to]
+    - source: pliny-nh
+      locator: '3.130'
+      quote: >-
+        There are also the towns of the Feltrini , the Tridentini , and the Beruenses , belonging to the Rhaeti
+      supports: [polity, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Subdued in 16 and 15 and joined to the towns of Italy; when each valley was
+    joined is not stated.
+
+- atom: alpes-cottiae
+  polity: cottii
+  relation: client
+  from: before 7 BCE
+  to: after 14 CE
+  sources:
+    - source: pliny-nh
+      locator: '3.138'
+      quote: >-
+        The twelve states of the Cottiani were not included in the list, as they had shown no hostility
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '60.24.4'
+      quote: >-
+        Marcus Julius Cottius received an addition to his ancestral domain, which lay in that part of the Alps that bears his family name, and he was now for the first time called king.
+      supports: [polity, relation, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Pliny gives the trophy of 7-6 BCE, which leaves the twelve states of Cottius
+    out.
+
+- atom: alpes-maritimae
+  polity: alpes-maritimae
+  relation: province
+  from: 14 BCE
+  to: after 14 CE
+  startedBy: [conquest-of-the-maritime-alps]
+  sources:
+    - source: cassius-dio
+      locator: '54.24.1–3'
+      quote: >-
+        The next year Marcus Crassus and Gnaeus Cornelius were consuls … the Maritime Alps , inhabited by the Ligurians who were called Cometi , and were still free even then, were reduced to slavery.
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '15.32'
+      quote: >-
+        Nero granted the tribes in the Maritime Alps the Latin privilege
+      supports: [polity, relation, to]
+  confidence: uncertain
+  review: needs-check
+
+- atom: vallis-poenina
+  polity: raetia-vindelicia
+  relation: province
+  from: 15 BCE
+  to: after 14 CE
+  startedBy: [raetian-war]
+  sources:
+    - source: pliny-nh
+      locator: '3.137'
+      quote: >-
+        the Lepontii , the Uberi , the Nantuates , the Seduni , the Varagri , the Salassi
+      supports: [polity]
+    - source: hirt-hls-raetia
+      locator: 'Raetia'
+      quote: >-
+        Diese wurden zunächst noch zusammen mit dem Wallis ( Vallis Poenina ) der administrativen Aufsicht eines praefectus unterstellt.
+      supports: [polity, relation, from, to]
+  confidence: uncertain
+  review: needs-check
+
+- atom: raetia
+  polity: raetia-vindelicia
+  relation: province
+  from: 15 BCE
+  to: after 14 CE
+  startedBy: [raetian-war]
+  sources:
+    - source: velleius
+      locator: '2.95.1–2'
+      quote: >-
+        The two brothers attacked the Raeti and Vindelici from different directions, 2 and after storming many towns and strongholds … they thoroughly subdued these races
+      supports: [polity, relation, from]
+    - source: velleius
+      locator: '2.39.3'
+      quote: >-
+        He also added to our empire as new provinces Raetia , Vindelicia, Noricum , Pannonia , and the Scordisci .
+      supports: [polity, relation]
+    - source: tacitus-ann
+      locator: '1.44'
+      quote: >-
+        posted to Raetia , on the pretext of defending the province from invasion by the Suevi
+      supports: [polity, relation, to]
+  confidence: uncertain
+  review: needs-check
+
+- atom: germania
+  polity: germania
+  relation: province
+  from: 7 BCE
+  to: 8 CE
+  startedBy: [tiberius-german-campaign]
+  endedBy: [clades-variana]
+  sources:
+    - source: velleius
+      locator: '2.97.4'
+      quote: >-
+        he so subdued the country as to reduce it almost to the status of a tributary province.
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '56.18.1'
+      quote: >-
+        The Romans were holding portions of it — not entire regions, but merely such districts as happened to have been subdued
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '56.18.3'
+      quote: >-
+        when Quintilius Varus became governor of the province of Germania
+      supports: [polity, relation, to]
+    - source: velleius
+      locator: '2.117.1'
+      quote: >-
+        dispatches from Germania brought the baleful news of the death of Varus , and of the slaughter of three legions
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Held in part; see the polity.
+
+- atom: frisii
+  polity: frisii
+  relation: client
+  from: 12 BCE
+  to: after 14 CE
+  startedBy: [drusus-campaigns-in-germany]
+  sources:
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        He sailed down the Rhine to the ocean, won over the Frisians
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '4.72'
+      quote: >-
+        the Frisian tribe, on the far bank of the Rhine , broke the peace, due more to our greed than their resistance to obedience. Given their limited resources, Drusus had levied a modest tribute
+      supports: [polity, relation, to]
+  confidence: probable
+  review: needs-check
+
+- atom: chauci
+  polity: chauci
+  relation: client
+  from: 5 CE
+  to: after 14 CE
+  startedBy: [tiberius-campaigns-in-germany]
+  sources:
+    - source: velleius
+      locator: '2.106.1'
+      quote: >-
+        the tribes of the Cauchi were again subjugated.
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '1.38'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ann1.shtml
+      quote: >-
+        At in Chaucis coeptavere seditionem praesidium agitantes vexillarii discordium legionum
+      supports: [polity, relation, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Won and lost more than once; drawn from the subjugation of 5, the garrison
+    of 14 CE showing Rome still there.
+
+- atom: boiohaemum
+  polity: marcomanni
+  relation: independent
+  from: before 6 CE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.109.5'
+      quote: >-
+        Sentius Saturninus had instructions to lead his legions through the country of the Catti into Boiohaemum, for that is the name of the region occupied by Maroboduus
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '2.46'
+      quote: >-
+        he fell back upon the Marcomani , while sending a deputation to Tiberius seeking help.
+      supports: [polity, relation, to]
+  confidence: probable
+  review: needs-check
+
 - atom: noricum
   polity: noricum
   relation: allied
   from: 113 BCE
-  to: after 27 BCE
+  to: 17 BCE
   sources:
     - source: appian
       locator: 'Celt. 13'
@@ -9868,13 +10101,9 @@
         about three hundred horse from the king of Noricum
       supports: [polity, relation]
     - source: cassius-dio
-      locator: '54.19.1–20.2'
+      locator: '54.20.2'
       quote: >-
-        during the consulship of Lucius Domitius and Publius Scipio … The
-        Pannonians in company with the Norici overran Istria; but the former,
-        upon being discomfited by Silius and his lieutenants, both came to terms
-        again themselves and caused the Norici to be subjected to the same
-        slavery.
+        caused the Norici to be subjected to the same slavery.
       supports: [to]
   startedBy: [carbo-defeat-noreia]
   confidence: uncertain
@@ -9889,6 +10118,40 @@
     54.19.1–20.2). The start is the first attestation, not the beginning of the
     friendship, which Alföldy traces further back; before it the kingdom is
     left unclaimed.
+
+- atom: noricum
+  polity: noricum
+  relation: client
+  from: 16 BCE
+  to: after 14 CE
+  startedBy: [alpine-campaign-of-silius]
+  sources:
+    - source: cassius-dio
+      locator: '54.20.2'
+      quote: >-
+        caused the Norici to be subjected to the same slavery.
+      supports: [polity, relation, from]
+    - source: kneissl-1979
+      locator: 'p. 273'
+      url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+      quote: >-
+        war es in der Zeit vor Claudius Provinz. Die norische Stammes- föderation gehört vielmehr in jene Reihe der sog. Klientelstaaten, die politisch und wirtschaftlich von Rom kontrolliert wurden
+      supports: [polity, relation, to]
+    - source: strabo
+      locator: '4.6.9'
+      quote: >-
+        Tiberius and his brother Drusus in one summer put a stop to their lawless incursions, so that now for three and thirty years they have lived quietly and paid their tribute regularly.
+      supports: [to]
+    - source: velleius
+      locator: '2.39.3'
+      quote: >-
+        He also added to our empire as new provinces Raetia , Vindelicia, Noricum , Pannonia , and the Scordisci .
+      supports: []
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Rome's from 16; whether as a kingdom it controlled or as ground it had taken
+    over is disputed (see the polity). Claudius made it a province.
 
 - atom: delmatae
   polity: delmatae

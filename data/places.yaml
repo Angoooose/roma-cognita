@@ -3701,6 +3701,384 @@
   confidence: certain
   review: draft
 
+- id: augusta-praetoria
+  pleiades: '383579'
+  kind: settlement
+  location: [7.3162, 45.7374]
+  names:
+    - { text: Augusta Praetoria, preferred: true }
+  from: 25 BCE
+  to: after 14 CE
+  prominence: 3
+  status:
+    - value: colonia
+      from: 25 BCE
+      to: after 14 CE
+  sources:
+    - source: pleiades
+      locator: 'places/383579'
+      url: https://pleiades.stoa.org/places/383579/json
+      quote: >-
+        reprPoint: [7.316171, 45.737444]
+      supports: [location]
+    - source: cassius-dio
+      locator: '53.25.5'
+      quote: >-
+        later on received the city called Augusta Praetoria
+      supports: [from, status]
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        Three thousand Romans sent out by Augustus founded the city of Augusta
+      supports: [from, status]
+    - source: pliny-nh
+      locator: '3.123'
+      quote: >-
+        Augusta Praetoria of the Salassi , near the two passes of the Alps
+      supports: [to]
+  confidence: certain
+  review: draft
+
+- id: segusio
+  pleiades: '167919'
+  kind: settlement
+  location: [7.0484, 45.1383]
+  names:
+    - { text: Segusio, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/167919'
+      url: https://pleiades.stoa.org/places/167919/json
+      quote: >-
+        reprPoint: [7.048364, 45.138348]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.123'
+      quote: >-
+        The towns are Forum Vibi and Segusio
+      supports: [from, to]
+  confidence: certain
+  review: draft
+  note: >-
+    The seat of Cottius.
+
+- id: octodurus
+  pleiades: '167859'
+  kind: settlement
+  location: [7.0739, 46.1008]
+  names:
+    - { text: Octodurus, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/167859'
+      url: https://pleiades.stoa.org/places/167859/json
+      quote: >-
+        reprPoint: [7.073918, 46.100848]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.135'
+      quote: >-
+        who have received Latin rights , such as the Octodurenses
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: cemenelum
+  pleiades: '157834'
+  kind: settlement
+  location: [7.2758, 43.7195]
+  names:
+    - { text: Cemenelum, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/157834'
+      url: https://pleiades.stoa.org/places/157834/json
+      quote: >-
+        reprPoint: [7.27583, 43.719472]
+      supports: [location]
+    - source: pliny-nh
+      locator: '3.47'
+      quote: >-
+        Cemenelio , a town of the state of the Vediantii
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: augusta-vindelicum
+  pleiades: '118580'
+  kind: settlement
+  location: [10.8948, 48.3655]
+  names:
+    - { text: Augusta Vindelicum, preferred: true }
+  from: 15 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/118580'
+      url: https://pleiades.stoa.org/places/118580/json
+      quote: >-
+        reprPoint: [10.894765, 48.365463]
+      supports: [location]
+    - source: pleiades
+      locator: 'places/118580'
+      url: https://pleiades.stoa.org/places/118580/json
+      quote: >-
+        The city was established in 15 BC by Drusus and Tiberius.
+      supports: [from]
+    - source: tacitus-germania
+      locator: '41'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+      quote: >-
+        splendidissima Raetiae provinciae colonia
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Augsburg. The first Roman post was a military one; the town came to be the
+    capital of Raetia.
+
+- id: cambodunum
+  pleiades: '187335'
+  kind: settlement
+  location: [10.3266, 47.7275]
+  names:
+    - { text: Cambodunum, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/187335'
+      url: https://pleiades.stoa.org/places/187335/json
+      quote: >-
+        reprPoint: [10.326578, 47.727498]
+      supports: [location]
+    - source: strabo
+      locator: '4.6.8'
+      quote: >-
+        Both the Estiones and Brigantii belong to the Vindelici ; their cities are Brigantium , Cambodunum , and Damasia
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: brigantium
+  pleiades: '187325'
+  kind: settlement
+  location: [9.7471, 47.503]
+  names:
+    - { text: Brigantium, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/187325'
+      url: https://pleiades.stoa.org/places/187325/json
+      quote: >-
+        reprPoint: [9.747061, 47.503041]
+      supports: [location]
+    - source: strabo
+      locator: '4.6.8'
+      quote: >-
+        Both the Estiones and Brigantii belong to the Vindelici ; their cities are Brigantium , Cambodunum , and Damasia
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: magdalensberg
+  pleiades: '197365'
+  kind: settlement
+  location: [14.4296, 46.7246]
+  names:
+    - { text: Magdalensberg, preferred: true }
+  from: before 27 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/197365'
+      url: https://pleiades.stoa.org/places/197365/json
+      quote: >-
+        reprPoint: [14.429609, 46.724573]
+      supports: [location]
+    - source: kneissl-1979
+      locator: 'p. 272'
+      url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+      quote: >-
+        Der Grabungsbefund selbst zwingt keineswegs zu den genannten Interpretationen
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    The great settlement and trading place of Noricum on the Magdalensberg; its
+    ancient name is not certain. Virunum replaced it under Claudius.
+
+- id: vetera
+  pleiades: '108867'
+  kind: settlement
+  location: [6.4698, 51.6444]
+  names:
+    - { text: Vetera, preferred: true }
+  from: 15 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/108867'
+      url: https://pleiades.stoa.org/places/108867/json
+      quote: >-
+        reprPoint: [6.469807, 51.644379]
+      supports: [location]
+    - source: pleiades
+      locator: 'places/108867'
+      url: https://pleiades.stoa.org/places/108867/json
+      quote: >-
+        Castra Vetera was established as a Roman fort ca. 15 B.C.
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.45'
+      quote: >-
+        wintering sixty miles away at the place known as Vetera
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Legionary base on the Rhine, by Xanten.
+
+- id: novaesium
+  pleiades: '109215'
+  kind: settlement
+  location: [6.7219, 51.1839]
+  names:
+    - { text: Novaesium, preferred: true }
+  from: 16 BCE
+  to: after 14 CE
+  prominence: 4
+  sources:
+    - source: pleiades
+      locator: 'places/109215'
+      url: https://pleiades.stoa.org/places/109215/json
+      quote: >-
+        reprPoint: [6.721944, 51.183889]
+      supports: [location]
+    - source: pleiades
+      locator: 'places/109215'
+      url: https://pleiades.stoa.org/places/109215/json
+      quote: >-
+        was a Roman castrum along the German frontier (limes) founded ca. 16 B.C.
+      supports: [from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    Army base on the Rhine, at Neuss.
+
+- id: ara-ubiorum
+  pleiades: '108751'
+  kind: settlement
+  location: [6.9599, 50.9407]
+  names:
+    - { text: Ara Ubiorum, preferred: true }
+  from: before 9 CE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/108751'
+      url: https://pleiades.stoa.org/places/108751/json
+      quote: >-
+        reprPoint: [6.959907, 50.940662]
+      supports: [location]
+    - source: tacitus-ann
+      locator: '1.57'
+      quote: >-
+        he was a priest consecrated at the Altar in Cologne
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.37'
+      quote: >-
+        led the First and Twentieth legions back to Cologne
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    The town of the Ubii at Cologne, with the altar of Augustus and a legionary
+    camp; a colony from 50 CE.
+
+- id: mogontiacum
+  pleiades: '109169'
+  kind: settlement
+  location: [8.2739, 49.9989]
+  names:
+    - { text: Mogontiacum, preferred: true }
+  from: 12 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/109169'
+      url: https://pleiades.stoa.org/places/109169/json
+      quote: >-
+        reprPoint: [8.273869, 49.998912]
+      supports: [location]
+    - source: pleiades
+      locator: 'places/109169'
+      url: https://pleiades.stoa.org/places/109169/json
+      quote: >-
+        was established by Drusus ca. 13/12 BC.
+      supports: [from]
+    - source: pleiades
+      locator: 'places/109169'
+      url: https://pleiades.stoa.org/places/109169/json
+      quote: >-
+        The settlement became an important military center throughout Roman times
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Legionary base at Mainz. Drusus monument stands there.
+
+- id: aliso
+  pleiades: '109029'
+  kind: settlement
+  location: [7.1692, 51.7401]
+  names:
+    - { text: Aliso, preferred: true }
+  from: 11 BCE
+  to: after 14 CE
+  prominence: 3
+  sources:
+    - source: pleiades
+      locator: 'places/109029'
+      url: https://pleiades.stoa.org/places/109029/json
+      quote: >-
+        reprPoint: [7.169241, 51.740083]
+      supports: [location]
+    - source: cassius-dio
+      locator: '54.33.4'
+      quote: >-
+        fortified a stronghold against them at the point where the Lupia and the Eliso unite
+      supports: [from]
+    - source: tacitus-ann
+      locator: '2.7'
+      quote: >-
+        the whole tract of country between the fort, Aliso and the Rhine , was strongly fortified
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The fort on the Lippe, held through the disaster of 9 CE. Its site is not
+    certain; it is placed at Haltern, where the Romans had a long-lived base.
+
 - id: genava
   pleiades: '177528'
   kind: settlement
