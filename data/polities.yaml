@@ -2201,11 +2201,13 @@
   names:
     - { text: Bosporus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Paerisades V, the last Spartocid, under Mithridates' protection from c.
-    110, killed 107; Machares, son of Mithridates VI, c. 80–65; Pharnaces II,
-    63–47; Asander (archon, then king), from 47; Dynamis his wife
+    110, killed 107; Machares, son of Mithridates VI, c. 80–65; Pharnaces
+    II, 63–47; Asander (archon, then king), from 47; Dynamis, his widow, by
+    17; Scribonius, 14; Polemon I, from 14, killed c. 8; then Dynamis (on
+    Rostovtzeff's reading) and Aspurgus
   sources:
     - source: minns-1913
       locator: 'p. 582'
@@ -2295,16 +2297,50 @@
         Asander's wife, named Dynamis
       supports: [to]
     - { source: diophantus-decree }
+    - source: cassius-dio
+      locator: '54.24.4–6'
+      quote: >-
+        one Scribonius, who claimed to be a grandson of Mithridates …
+        Agrippa, upon learning of this, sent against him Polemon … Then
+        they laid down their arms and were delivered up to Polemon; and
+        the woman Dynamis became his wife
+      supports: [ruler]
+    - source: strabo
+      locator: '12.3.29'
+      quote: >-
+        when he died in the country of the Aspurgiani, as they are
+        called, one of the barbarian tribes round Sindice, she
+        succeeded to the rulership.
+      supports: [ruler]
+    - source: rostovtzeff-1922
+      locator: 'p. 152'
+      url: https://archive.org/download/in.ernet.dli.2015.280370/2015.280370.Iranians-And_djvu.txt
+      quote: >-
+        Numismatical and epigraphical evidence, which I have studied in
+        a special memoir, proves that Dynamis not only survived
+        Polemon’s marriage, but deprived him of his kingdom.
+      supports: [ruler]
+    - source: minns-1913
+      locator: 'p. 596'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        a servi mamauissio from Phanagoria tells us that he was
+        reigning in a.b. 3r3=A.D. 17
+      supports: [ruler, to]
   confidence: probable
   review: draft
   note: >-
     The Spartocid kingdom until Paerisades V gave it to Mithridates (Strabo
-    7.4.4); the king's own ground from c. 108 to the revolt of the 80s, with no
-    polity of its own (claims.yaml); a kingdom again under Machares, whom his
-    father made king c. 80 and who killed himself when Mithridates came in 65
-    (App. Mithr. 67, 102). Pharnaces II confirmed by Pompey in 63; killed after
-    Zela. Minns has Paerisades under Mithridates' protection from the winter
-    of 110 and killed in the autumn of 107.
+    7.4.4); the king's own ground from c. 108 to the revolt of the 80s,
+    with no polity of its own (claims.yaml); a kingdom again under
+    Machares, whom his father made king c. 80 and who killed himself when
+    Mithridates came in 65 (App. Mithr. 67, 102). Pharnaces II confirmed by
+    Pompey in 63; killed after Zela. Minns has Paerisades under
+    Mithridates' protection from the winter of 110 and killed in the autumn
+    of 107. Still Rome's vassal kingdom in 14 CE: Aspurgus, called Caesar's
+    and Rome's friend, was reigning by 17 CE (Minns p. 596). Who reigned
+    between Polemon's death and Aspurgus is read from monograms on the
+    gold, and not agreed (Minns p. 595; Rostovtzeff p. 152).
 
 - id: thracia-odrysae
   kind: kingdom
@@ -3112,7 +3148,7 @@
   names:
     - { text: Osroene, lang: la, preferred: true }
   from: { earliest: 136 BCE, latest: 132 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Orhoi son of Hevia, the first king; Abgar, in Pompey's time and in 53
   sources:
@@ -3166,18 +3202,19 @@
   confidence: probable
   review: needs-check
   note: >-
-    The kings of Edessa east of the Euphrates, "the boundaries of the Parthian
-    empire" (Strabo 16.1.28). The start is the Chronicle of Edessa's first
-    entry, "In the year 180 kings began to rule in Edessa" (Seleucid year 180,
-    133/132). The translator's note gives Dionysius' date for the first king,
-    the year of Abraham 1880, B.C. 136, and Assemani's reckoning of year 180 as
-    B.C. 129, which the Seleucid era does not bear out. So the start is the
-    range between Dionysius' year and the Chronicle's, drawn at 134. Segal
-    gives an Edessene king-list whose early dates he says are to be treated
-    with caution; Segal is not open, so the ruler keeps only the kings a
-    readable text names: Dionysius' first king (in the Chronicle's note) and
-    Dio's Abgarus of 53. Its standing with Rome after the 60s is not known
-    (see relations.yaml). Still a kingdom in 27: Abgarus of Osroene fought
+    The kings of Edessa east of the Euphrates, "the boundaries of the
+    Parthian empire" (Strabo 16.1.28). The start is the Chronicle of
+    Edessa's first entry, "In the year 180 kings began to rule in Edessa"
+    (Seleucid year 180, 133/132). The translator's note gives Dionysius'
+    date for the first king, the year of Abraham 1880, B.C. 136, and
+    Assemani's reckoning of year 180 as B.C. 129, which the Seleucid era
+    does not bear out. So the start is the range between Dionysius' year
+    and the Chronicle's, drawn at 134. Segal gives an Edessene king-list
+    whose early dates he says are to be treated with caution; Segal is not
+    open, so the ruler keeps only the kings a readable text names:
+    Dionysius' first king (in the Chronicle's note) and Dio's Abgarus of
+    53. Its standing with Rome after the 60s is not known (see
+    relations.yaml). A kingdom throughout: Abgarus of Osroene fought
     Crassus in 53 (Dio 40.20.1), Acbarus held Edessa in 49 CE (Tacitus Ann.
     12.12), and the Chronicle has its kings from year 180 to Abgar's
     mausoleum in year 400 (89 CE), with nothing between to suggest a break.
@@ -3359,10 +3396,13 @@
   names:
     - { text: Armenia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
-    Artavasdes I; Tigranes II, from 95; Artavasdes II, his successor by 54, to
-    34; Artaxias II, from 34 (back in Armenia by 30)
+    Artavasdes I; Tigranes II, from 95; Artavasdes II, his successor by 54,
+    to 34; Artaxias II, from 34 (back in Armenia by 30), killed 20;
+    Tigranes III, from 20; Tigranes IV and Erato; Artavasdes III, expelled
+    by 1 BCE; Ariobarzanes of Media, from 2 CE; his son Artavasdes;
+    Tigranes, sent by Augustus; Erato again; Vonones, from c. 12 to 15/16
   sources:
     - source: strabo
       locator: '11.14.15'
@@ -3411,31 +3451,63 @@
       supports: [ruler]
     - { source: plutarch, locator: 'Pompey 33' }
     - { source: sherwin-white-1984, locator: 'chs. 8–12' }
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        I preferred, following the model set by our ancestors, to hand
+        over that kingdom to Tigranes, son of King Artavasdes and
+        grandson of King Tigranes … handed them over to be ruled by
+        King Ariobarzanes, son of Artabazus, King of the Medes, and
+        after his death to his son Artavasdes. When he was killed, I
+        sent Tigranes, a scion of the royal Armenian house, to that
+        kingdom.
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.3'
+      quote: >-
+        Tigranes’ rule was short; as was that of his son ( Tigranes IV)
+        and daughter ( Erato ) joined, in the oriental manner, in
+        matrimony as well as government.
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.4'
+      quote: >-
+        after experiencing government by the woman called Erato, who
+        was shortly expelled, the weak and wavering people, masterless
+        rather than free, accepted Vonones the fugitive as their king.
+      supports: [ruler, to]
   confidence: certain
   review: draft
   note: >-
-    Tigranes submitted to Pompey in 66 and kept Armenia as a friend and ally of
-    Rome. Canidius made Armenia an ally again in 37/36; Artavasdes II deserted
-    Antony in Media in 36, and in 34 Antony seized him and occupied the country
-    (Dio 49.39–40), which he promised to Alexander Helios. Artavasdes' son
-    Artaxias, proclaimed king by the Armenians, fled to Parthia and came back
-    with its help when Antony withdrew, killing the Romans left behind (Tac.
-    Ann. 2.3; Dio 51.16.2). The rulers were dated Tigranes 95–55, Artavasdes
-    55–34 and Artaxias back in Armenia 32–30; no text read gives 55 or 32.
-    Magie (II 1252 n. 60) has Artavasdes succeed "before 54", and Dio 51.16.2,
-    among Octavian's acts at Alexandria in 30, has Artaxias already back.
+    Tigranes submitted to Pompey in 66 and kept Armenia as a friend and
+    ally of Rome. Canidius made Armenia an ally again in 37/36; Artavasdes
+    II deserted Antony in Media in 36, and in 34 Antony seized him and
+    occupied the country (Dio 49.39–40), which he promised to Alexander
+    Helios. Artavasdes' son Artaxias, proclaimed king by the Armenians,
+    fled to Parthia and came back with its help when Antony withdrew,
+    killing the Romans left behind (Tac. Ann. 2.3; Dio 51.16.2). The rulers
+    were dated Tigranes 95–55, Artavasdes 55–34 and Artaxias back in
+    Armenia 32–30; no text read gives 55 or 32. Magie (II 1252 n. 60) has
+    Artavasdes succeed "before 54", and Dio 51.16.2, among Octavian's acts
+    at Alexandria in 30, has Artaxias already back. Under Augustus the
+    kingdom went on with kings set up from Rome or against it (Res Gestae
+    27; Tac. Ann. 2.3–4; see claims.yaml). The order and years of the short
+    reigns after Tigranes III are not all recorded.
 
 - id: parthia
   kind: kingdom
   names:
     - { text: Parthia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Phraates II, to c. 128; Artabanus I, c. 128–124/23; Mithridates II, c.
-    123–88/87; Gotarzes I, Orodes I and Sinatruces in the years after; Phraates
-    III, 70/69–58/57; Mithridates III, 58/57–55; Orodes II, c. 57–37/36;
-    Phraates IV from c. 38 (the usurper Tiridates II c. 31–30)
+    123–88/87; Gotarzes I, Orodes I and Sinatruces in the years after;
+    Phraates III, 70/69–58/57; Mithridates III, 58/57–55; Orodes II, c.
+    57–37/36; Phraates IV, c. 38–2 BCE (the usurper Tiridates II, c.
+    30–25); Phraataces with his mother Musa, 2 BCE – c. 4 CE; Orodes III,
+    to c. 6; Vonones I, c. 7–12; Artabanus II, from c. 12 (from c. 10 as
+    Vonones' rival)
   sources:
     - source: debevoise-1938
       locator: 'p. 270'
@@ -3477,26 +3549,62 @@
       supports: [ruler]
     - { source: sherwin-white-1984, locator: 'chs. 10–12' }
     - { source: cassius-dio, locator: '51.18.2–3' }
+    - source: josephus-aj
+      locator: '18.39'
+      quote: >-
+        About this time died Phraates, king of the Parthians, by the
+        treachery of Phraataces his son
+      supports: [ruler]
+    - source: josephus-aj
+      locator: '18.42'
+      quote: >-
+        they sent ambassadors, and called Orodes [to take the crown]
+      supports: [ruler]
+    - source: res-gestae
+      locator: '33'
+      quote: >-
+        The Parthian and Median peoples sent to me ambassadors of their
+        nobility who sought and received kings from me, for the
+        Parthians Vonones, son of King Phraates
+      supports: [ruler]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        The victor entered Ctesiphon and was proclaimed king about a.p.
+        12.
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.58'
+      quote: >-
+        ambassadors had arrived from Artabanus III of Parthia. They had
+        been sent to revive the friendship and treaty between the
+        nations
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Pacorus and Labienus overran Syria and Asia in 40 (the occupation rows);
-    Pacorus fell at Gindarus in 38. Orodes gave up the throne to Phraates IV,
-    who "came into power shortly before 37 B.C." (Debevoise 121). Antony's
-    campaign of 36 went through Armenia to Phraaspa in Media and failed. The
-    usurper Tiridates drove Phraates out c. 31 and fled to Syria in 30/29 (Dio
-    51.18.2–3); he struck coins again in 26–25. Not drawn: nothing divides the
-    ground. The Euphrates stayed the frontier (Strabo 16.1.28).
+    Pacorus and Labienus overran Syria and Asia in 40 (the occupation
+    rows); Pacorus fell at Gindarus in 38. Orodes gave up the throne to
+    Phraates IV, who "came into power shortly before 37 B.C." (Debevoise
+    121). Antony's campaign of 36 went through Armenia to Phraaspa in Media
+    and failed. The usurper Tiridates rose against Phraates and drove him
+    out for a time (Dio 51.18.2–3; he struck coins again in 26–25).
+    Phraates sent back the standards in 20 and four sons to Rome c. 10.
+    Rival kings are not drawn: nothing divides the ground between them. The
+    Euphrates stayed the frontier (Strabo 16.1.28). Tacitus calls Artabanus
+    the Third; he is the Second or Third by modern counts.
 
 - id: atropatene
   kind: kingdom
   names:
     - { text: Media Atropatene, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
-    Mithridates, Tigranes' son-in-law (Dio 36.14.2), in the 60s; Artavasdes I,
-    to c. 31 (in exile with Octavian from 30)
+    Mithridates, Tigranes' son-in-law (Dio 36.14.2), in the 60s; Artavasdes
+    I, to c. 31 (in exile with Octavian from 30); Ariobarzanes, given by
+    Augustus; Artabanus, king of Media before he took Parthia c. 12
   sources:
     - source: strabo
       locator: '11.13.1'
@@ -3539,6 +3647,18 @@
     - { source: schottky-1989 }
     - { source: plutarch, locator: 'Antony 38' }
     - { source: cassius-dio, locator: '49.33.1–2' }
+    - source: res-gestae
+      locator: '33'
+      quote: >-
+        and for the Medes, Ariobarzanes, son of King Artavasdes,
+        grandson of King Ariobarzanes.
+      supports: [ruler]
+    - source: josephus-aj
+      locator: '18.48'
+      quote: >-
+        So they presently invited Artabanus, king of Media, to be their
+        king
+      supports: [ruler]
   confidence: probable
   review: needs-check
   note: >-
@@ -3556,7 +3676,7 @@
   names:
     - { text: Iberia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: Artoces (65); Pharnabazus by 36
   sources:
     - source: cassius-dio
@@ -3595,6 +3715,18 @@
         There are also four castes among the inhabitants of Iberia. One, and
         the first of all, is that from which they appoint their kings
       supports: [kind, to]
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -3611,7 +3743,7 @@
   names:
     - { text: Albania, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: Oroeses (65); Zober by 36
   sources:
     - source: cassius-dio
@@ -3653,6 +3785,18 @@
         invaded Albania, the adjoining country, and, after overcoming the
         inhabitants and their king Zober, conciliated them likewise
       supports: [ruler]
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -3667,7 +3811,7 @@
   names:
     - { text: Colchis, lang: la, preferred: true }
   from: { earliest: 64 BCE, latest: 62 BCE }
-  to: after 27 BCE
+  to: { earliest: 47 BCE, latest: 8 BCE }
   ruler: Aristarchus, from Pompey's settlement (64–62)
   sources:
     - source: magie-1950
@@ -3706,16 +3850,23 @@
         been in power, being queen, not only of the Colchians
       supports: [kind, to]
     - { source: braund-1994, locator: 'pp. 152–170' }
+    - source: strabo
+      locator: '11.2.18'
+      quote: >-
+        At last Polemon got Colchis; and since his death his wife
+        Pythodoris has been in power
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    "At last Polemon got Colchis" (Strabo 11.2.18), at a date not given — from
-    Antony, from Augustus after Actium, or c. 14 — so it is not moved to his
-    Pontus here. Nothing is known of its rulers after Aristarchus. It was dated
-    63; no text read dates Aristarchus' recognition within Pompey's
-    arrangements, which Magie (I 360, 368) has begun in the winter of 65–64,
-    announced at Amisus in the spring of 64 and finished there in the winter
-    of 63–62, so the start is 64–62 (drawn at its midpoint, 63).
+    "At last Polemon got Colchis" (Strabo 11.2.18), at a date not given, by
+    his death c. 8 BCE at the latest; from then the ground is his and
+    Pythodoris' Pontus, not a kingdom of its own. Nothing is known of
+    rulers of Colchis after Aristarchus, and his years after 47 are blank
+    on the map. Pompey's recognition of Aristarchus is dated by no text
+    read; Magie (I 360, 368) has Pompey's arrangements begin in the winter
+    of 65–64 and end in the winter of 63–62, so the start is 64–62 (drawn
+    at 63).
 
 - id: seleucid
   kind: kingdom
@@ -4452,7 +4603,7 @@
   names:
     - { text: Chersonesus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '7.4.2'
@@ -4475,14 +4626,25 @@
         (day) of the month Dionysios, when Agelas the son of Lagorinos was the
         king, and Menis the son of Heraklios was proaisymnetes
       supports: [kind]
+    - source: minns-1913
+      locator: 'p. 526'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        That something remarkable happened at Chersonese in 25/24 B.C.
+        we can deduce from the fact that the Era of the city is
+        reckoned from that date.
+      supports: []
   confidence: certain
   review: draft
   note: >-
     The Dorian city on the Heracleian peninsula, "at first self-governing"
     (Strabo 7.4.3). It kept its council, assembly and yearly eponym (the
     decree for Diophantus is dated by them) under Mithridates and the
-    Bosporan kings, so the polity runs on; it holds its own ground only until
-    it took the king as protector c. 110 (claims.yaml).
+    Bosporan kings, so the polity runs on; it holds its own ground only
+    until it took the king as protector c. 110 (claims.yaml). Its own era
+    began in 25/24 BCE (Minns), perhaps with a grant of freedom; the city
+    went on under its own name through Augustus' reign, subject to the
+    Bosporan kings on Strabo's account (7.4.3).
 
 - id: mauretania-bogud
   kind: kingdom
