@@ -14,9 +14,9 @@
 # their lines by pipeline/src/rivers/fetch.ts, and drawn in place of HydroRIVERS'
 # coarser modern channel along them.
 #
-# Every record here is "always" within the window: before 133 BCE to after 27 BCE.
-# Change over the window (the Fayum lake falling, the Pelusiac silting, the Gulf
-# coast advancing) is not attempted. The floodplains stop at the coast the map
+# Every record here holds for the whole map: before 133 BCE to after 14 CE.
+# Change within those years (the Fayum lake falling, the Pelusiac silting, the Gulf
+# coast advancing) is not drawn. The floodplains stop at the coast the map
 # draws: today's, with the landscape corrections (landscape-changes.yaml) applied.
 
 # --- floodplains ---------------------------------------------------------------
@@ -26,7 +26,7 @@
   names:
     - { text: Nile valley, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - {
         source: butzer-1976,
@@ -91,7 +91,7 @@
     - { text: Delta, lang: grc-Latn, preferred: true }
     - { text: Nile delta, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.15'
@@ -193,7 +193,7 @@
       }
     - { text: Fayum, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.149'
@@ -257,7 +257,7 @@
     canals: Soknopaiou Nesos stood on it) and the Wadi Rayan depression (modern
     drainage lakes). About 1,500 km², inside the 1,200–1,800 km² range usually
     cited for Ptolemaic cultivation (not checked against a work). Uncertain because
-    the lake level moved during the window and both bounds are single numbers; the
+    the lake level moved between 133 BCE and 14 CE and both bounds are single numbers; the
     edge villages (Karanis, Bakchias, Philadelpheia, Theadelpheia, Dionysias,
     Narmouthis) all fall inside or on the edge, which is the check.
 
@@ -272,7 +272,7 @@
       }
     - { text: Mesopotamian alluvium, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - { source: adams-1981 }
     - source: herodotus
@@ -340,7 +340,7 @@
     - { text: Susiana, lang: la, preferred: true }
     - { text: Khuzestan plain, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '15.3.10'
@@ -365,6 +365,11 @@
       supports: [to]
     - { source: mapterhorn, locator: z10 terrain }
     - { source: hydrorivers, locator: 'Karkheh, Dez, Karun, DIS_AV_CMS ≥ 50' }
+    - source: pliny-nh
+      locator: '6.135'
+      quote: >-
+        Susiane is separated from Elymais by the river Eulaeus , which rises in Media
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -386,10 +391,15 @@
   names:
     - { text: Euphrates valley, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - { source: mapterhorn, locator: z10 terrain }
     - { source: hydrorivers, locator: 'Euphrates, DIS_AV_CMS ≥ 100' }
+    - source: pliny-nh
+      locator: '5.89'
+      quote: >-
+        From this place it is ten days' sail to Seleucia , and nearly as many to Babylon .
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -421,7 +431,7 @@
     - { text: Ostium Canopicum, lang: la, preferred: true }
     - { text: Kanobikon stoma, lang: grc-Latn }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.17'
@@ -478,7 +488,7 @@
     - { text: Ostium Bolbitinum, lang: la, preferred: true }
     - { text: Bolbitinon stoma, lang: grc-Latn }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.17'
@@ -527,7 +537,7 @@
     - { text: Ostium Sebennyticum, lang: la, preferred: true }
     - { text: Sebennytikon stoma, lang: grc-Latn }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.17'
@@ -543,7 +553,11 @@
         Next to the Canobic mouth is the Bolbitine , then the Sebennytic, and the
         Phatnitic
       supports: [to]
-    - { source: pliny-nh, locator: '5.64' }
+    - source: pliny-nh
+      locator: '5.64'
+      quote: >-
+        the seven more famous ones, the Canopic Mouth , next to Alexandria , those of Bolbitine , Sebennys , Phatnis, Mendes , Tanis , and, last of all, Pelusium
+      supports: [to]
     - { source: toussoun-1922 }
     - { source: pleiades, locator: 'places/727142, 727078, 727227' }
   confidence: uncertain
@@ -555,7 +569,7 @@
     where its mouth is usually placed; trimmed at the lagoon shore. The upper
     course is reasonably placed; the lower course is not. Display discharge 500 m³/s.
     Herodotus (5th century) and Strabo (under Augustus) both name the mouth, which
-    brackets the window.
+    brackets the map's years.
 
 - id: nile-phatnitic-branch
   kind: river
@@ -564,7 +578,7 @@
     - { text: Phatnitikon stoma, lang: grc-Latn }
     - { text: Boukolikon stoma, lang: grc-Latn, note: Herodotus' Bucolic mouth }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.17'
@@ -585,7 +599,11 @@
         two, which form the boundaries of the Delta. For it branches off into the
         interior, not far from the vertex of the Delta.
       supports: [to]
-    - { source: pliny-nh, locator: '5.64' }
+    - source: pliny-nh
+      locator: '5.64'
+      quote: >-
+        the seven more famous ones, the Canopic Mouth , next to Alexandria , those of Bolbitine , Sebennys , Phatnis, Mendes , Tanis , and, last of all, Pelusium
+      supports: [to]
     - { source: pleiades, locator: 'places/727235, 727198' }
   confidence: probable
   review: draft
@@ -594,7 +612,7 @@
     point) and Tamiathis/Damietta (727235) to the Phatnitikon Stoma (727198), traced
     along the channel in the DEM. Pleiades has the mouth but no river record.
     Display discharge 350 m³/s. Herodotus' Bucolic mouth is Strabo's Phatnitic
-    (Wilkinson), so the two bracket the window.
+    (Wilkinson), so the two cover the map's years.
 
 - id: nile-mendesian-branch
   kind: river
@@ -603,7 +621,7 @@
     - { text: Ostium Mendesium, lang: la, preferred: true }
     - { text: Mendesion stoma, lang: grc-Latn }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.17'
@@ -617,7 +635,11 @@
       quote: >-
         The Mendesian is very near the Phatnitic mouth
       supports: [to]
-    - { source: pliny-nh, locator: '5.64' }
+    - source: pliny-nh
+      locator: '5.64'
+      quote: >-
+        the seven more famous ones, the Canopic Mouth , next to Alexandria , those of Bolbitine , Sebennys , Phatnis, Mendes , Tanis , and, last of all, Pelusium
+      supports: [to]
     - { source: pleiades, locator: 'places/727078, 727146, 727156, 727157' }
   confidence: uncertain
   review: draft
@@ -636,7 +658,7 @@
     - { text: Tanitikon stoma, lang: grc-Latn }
     - { text: Saitikon stoma, lang: grc-Latn, note: Herodotus 2.17 }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.17'
@@ -651,7 +673,11 @@
         Tanite Nome, and in it Tanis a large city.
       supports: [to]
     - { source: strabo, locator: '17.1.18' }
-    - { source: pliny-nh, locator: '5.64' }
+    - source: pliny-nh
+      locator: '5.64'
+      quote: >-
+        the seven more famous ones, the Canopic Mouth , next to Alexandria , those of Bolbitine , Sebennys , Phatnis, Mendes , Tanis , and, last of all, Pelusium
+      supports: [to]
     - { source: bietak-1975 }
     - { source: pleiades, locator: 'places/727196, 727236' }
   confidence: uncertain
@@ -662,7 +688,7 @@
     Mendesian), past Pharbaithos (727196) and Tanis (727236) to a mouth near the
     Manzala outlet at el-Gamil, where it is usually put; trimmed ~2 km at the
     lagoon shore. Display discharge 250 m³/s. Herodotus' Saitic mouth is
-    Strabo's Tanitic (17.1.20), so the two bracket the window.
+    Strabo's Tanitic (17.1.20), so the two cover the map's years.
 
 - id: nile-pelusiac-branch
   kind: river
@@ -670,7 +696,7 @@
     - { text: Ostium Pelusiacum, lang: la, preferred: true }
     - { text: Pelousiakon stoma, lang: grc-Latn }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.17'
@@ -684,7 +710,11 @@
       quote: >-
         next is the Tanitic , and lastly the Pelusiac mouth.
       supports: [to]
-    - { source: pliny-nh, locator: '5.64' }
+    - source: pliny-nh
+      locator: '5.64'
+      quote: >-
+        the seven more famous ones, the Canopic Mouth , next to Alexandria , those of Bolbitine , Sebennys , Phatnis, Mendes , Tanis , and, last of all, Pelusium
+      supports: [to]
     - { source: bietak-1975 }
     - {
         source: pleiades,
@@ -697,7 +727,7 @@
     Avaris/Pi-Ramesses (727080, placed on the Pelusiac by Bietak 1975) and "Daphnae
     of Pelusium" (727103; Herodotus 2.30) to Pelusium (727192) and its mouth
     (727191). The course is well attested by its sites; between them it is a spline.
-    It was still the eastern outlet in the window and silted later. Display
+    It was still the eastern outlet under Augustus and silted later. Display
     discharge 600 m³/s.
 
 # --- rivers surveyed from OpenStreetMap ---------------------------------------------
@@ -709,10 +739,15 @@
     - { text: Tiberis, lang: la, preferred: true }
     - { text: Tiber, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - { source: osm-waterways, locator: way/547426106 }
     - { source: hydrorivers, locator: 'main stem, DIS_AV_CMS 190–228' }
+    - source: pliny-nh
+      locator: '3.53'
+      quote: >-
+        The Tiber or Tiberis, formerly called Thybris , and previously Albula , flows down from nearly the central part of the chain of the Apennines
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -731,19 +766,19 @@
 # Water names, in Latin (DESIGN §8.2). A sea's shape in geometry/features.geojson
 # is the course its name is lettered along, hand-placed in
 # pipeline/src/labels/seas.ts — not its extent, which no source draws as a line.
-# The names are Pliny's; he wrote after our window, but he is the fullest Latin
+# The names are Pliny's; he wrote after the map's last year, but he is the fullest Latin
 # survey of the seas, and these are the forms the Barrington Atlas prints.
 # Pliny's locators are to the book only; the paragraphs want checking (review:
 # needs-check). Each sea's dates rest on a writer before 133 (Herodotus,
 # Polybius, or Pytheas as Pliny reports him) and on Strabo, writing under
-# Augustus, both describing it: the two bracket the window.
+# Augustus and Tiberius, and on Pliny, under Vespasian: they bracket 14 CE.
 
 - id: oceanus-atlanticus
   kind: sea
   names:
     - { text: Oceanus Atlanticus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '1.203'
@@ -756,7 +791,11 @@
         on the south, as far as the Pillars , by Our Sea; and thence to the
         northern extremity of the Pyrenees by the Atlantic
       supports: [to]
-    - { source: pliny-nh, locator: book 3 }
+    - source: pliny-nh
+      locator: '3.3'
+      quote: >-
+        the Atlantic ocean, bursting in, is poured forth into the inland seas
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -766,7 +805,7 @@
   names:
     - { text: Oceanus Germanicus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pliny-nh
       locator: '37.35'
@@ -786,7 +825,7 @@
       locator: '4.103'
       quote: >-
         scattered in the German Sea, are those known as the Glaesariae
-      supports: []
+      supports:[to]
     - { source: barrington }
   confidence: probable
   review: needs-check
@@ -800,7 +839,7 @@
   names:
     - { text: Mare Balearicum, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '3.37.10'
@@ -834,7 +873,7 @@
   names:
     - { text: Mare Sardoum, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '1.10.5'
@@ -848,7 +887,11 @@
       quote: >-
         the Iberian , the Ligurian , and the Sardinian Seas
       supports: [to]
-    - { source: pliny-nh, locator: book 3 }
+    - source: pliny-nh
+      locator: '3.75'
+      quote: >-
+        the name of the Sardoan Sea; thence to Sicily , the Tyrrhenian sea
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -859,7 +902,7 @@
     - { text: Mare Tyrrhenum, lang: la, preferred: true }
     - { text: Mare Inferum, lang: la }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '1.10.5'
@@ -873,7 +916,11 @@
       quote: >-
         the remaining portion as far as Sicily is named the Tyrrhenian sea
       supports: [to]
-    - { source: pliny-nh, locator: book 3 }
+    - source: pliny-nh
+      locator: '3.75'
+      quote: >-
+        it is called the Tuscan sea , the same which is called by some of the Greeks the Notian, by others the Tyrrhenian sea , while many of our people call it the Lower Sea
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -884,7 +931,7 @@
     - { text: Mare Hadriaticum, lang: la, preferred: true }
     - { text: Mare Superum, lang: la }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '2.14.4'
@@ -899,7 +946,11 @@
       quote: >-
         The Adriatic stretches north and west; it is long and narrow
       supports: [to]
-    - { source: pliny-nh, locator: book 3 }
+    - source: pliny-nh
+      locator: '3.118'
+      quote: >-
+        conveying altogether as many as thirty streams into the Adriatic Sea
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -909,7 +960,7 @@
   names:
     - { text: Mare Ionium, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '5.110.2'
@@ -922,7 +973,11 @@
       quote: >-
         the Iapygian Promontory , the mouth of the Ionian Sea
       supports: [to]
-    - { source: pliny-nh, locator: book 4 }
+    - source: pliny-nh
+      locator: '3.152'
+      quote: >-
+        In the Ionian Sea , at a distance of twelve miles from Oricum , is Sasonis
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -932,7 +987,7 @@
   names:
     - { text: Mare Aegaeum, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '3.2.8'
@@ -945,7 +1000,11 @@
       quote: >-
         Adjacent to these are the Aegean Sea
       supports: [to]
-    - { source: pliny-nh, locator: book 4 }
+    - source: pliny-nh
+      locator: '4.42'
+      quote: >-
+        by the Euxine , and the Propontis on the east, and by the Aegean Sea on the south
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -955,7 +1014,7 @@
   names:
     - { text: Mare Libycum, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '1.42.6'
@@ -969,7 +1028,11 @@
         The sea opposite to the Syrtes and the Cyrenaic is called the Libyan Sea;
         it extends as far as the Sea of Egypt
       supports: [to]
-    - { source: pliny-nh, locator: book 5 }
+    - source: pliny-nh
+      locator: '5.1'
+      quote: >-
+        have called the sea that lies in front of it the Libyan Sea
+      supports: [to]
     - { source: barrington }
   confidence: probable
   review: needs-check
@@ -979,7 +1042,7 @@
   names:
     - { text: Mare Aegyptium, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.113'
@@ -993,7 +1056,11 @@
         The Island of Cyprus is situated in the Gulfs of Issos and Pamphylia ,
         close to the Sea of Egypt
       supports: [to]
-    - { source: pliny-nh, locator: book 5 }
+    - source: pliny-nh
+      locator: '5.62'
+      quote: >-
+        built by Alexander the Great on the shores of the Egyptian Sea
+      supports: [to]
     - { source: barrington }
   confidence: probable
   review: needs-check
@@ -1003,7 +1070,7 @@
   names:
     - { text: Pontus Euxinus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '4.39.1'
@@ -1018,7 +1085,11 @@
         another sea to the north, named the Propontis , and this again with
         another called the Euxine
       supports: [to]
-    - { source: pliny-nh, locator: book 4 }
+    - source: pliny-nh
+      locator: '4.75'
+      quote: >-
+        in order that the several portions of the Euxine and its coasts may be the better known
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -1028,7 +1099,7 @@
   names:
     - { text: Propontis, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '4.39.1'
@@ -1043,7 +1114,11 @@
         The length of the Propontis from the Troad to Byzantium is stated to be
         1500 stadia.
       supports: [to]
-    - { source: pliny-nh, locator: book 4 }
+    - source: pliny-nh
+      locator: '4.76'
+      quote: >-
+        The wider part is known as the Propontis
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -1053,7 +1128,7 @@
   names:
     - { text: Palus Maeotis, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '4.39.1'
@@ -1068,7 +1143,11 @@
         To the north of the eastern Gulf of the Pontus , is the Lake Maeotis ,
         whose perimeter is 9000 stadia or rather more.
       supports: [to]
-    - { source: pliny-nh, locator: book 4 }
+    - source: pliny-nh
+      locator: '4.78'
+      quote: >-
+        Lake Maeotis , which receives the river Tanais as it flows from the Riphaean Mountains
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -1082,7 +1161,7 @@
     - { text: Mare Hyrcanium, lang: la, preferred: true }
     - { text: Mare Caspium, lang: la }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '5.44.5'
@@ -1096,7 +1175,11 @@
       quote: >-
         The northern, called the Caspian , by others designated the Hyrcanian Sea
       supports: [to]
-    - { source: pliny-nh, locator: book 6 }
+    - source: pliny-nh
+      locator: '6.15'
+      quote: >-
+        the other towards the Caspian and the Hyrcanian sea
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -1106,7 +1189,7 @@
   names:
     - { text: Sinus Arabicus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.159'
@@ -1119,7 +1202,11 @@
       quote: >-
         the Persian and Arabian Gulf s, formed by the [Southern] Sea
       supports: [to]
-    - { source: pliny-nh, locator: book 6 }
+    - source: pliny-nh
+      locator: '2.168'
+      quote: >-
+        as far as the Arabian Gulf ; in which, when Augustus 's son Gaius Caesar was operating there
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
@@ -1130,7 +1217,7 @@
   names:
     - { text: Sinus Persicus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: polybius
       locator: '5.46.7'
@@ -1143,7 +1230,11 @@
       quote: >-
         the Persian and Arabian Gulf s, formed by the [Southern] Sea
       supports: [to]
-    - { source: pliny-nh, locator: book 6 }
+    - source: pliny-nh
+      locator: '6.108'
+      quote: >-
+        The one which lies to the east is called the Persian Gulf
+      supports: [to]
     - { source: barrington }
   confidence: certain
   review: needs-check
