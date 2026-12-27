@@ -2850,6 +2850,77 @@
     rests only on Strabo's naming the town (12.3.32), and its size is a
     convention.
 
+- id: phazemonitis
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [34.95, 40.9]
+          note: the Halys
+        - at: [35.25, 41.2]
+          note: behind the coastal range
+        - [35.9, 41.1]
+        - at: [36.0, 40.95]
+          note: the lake Stephane (Ladik), towards Phanaroea
+        - [35.6, 40.85]
+        - [35.1, 40.85]
+  sources:
+    - source: strabo
+      locator: 12.3.38
+      quote: >-
+        The northern side of this country is bounded by Gazelonitis and the country
+        of the Amisenians; the western by the Halys River; the eastern by Phanaroea;
+        and the remaining side by my country, that of the Amaseians
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Phazemonitis, with Pompey's city of Neapolis (Strabo 12.3.38), which went
+    to the kings of Paphlagonia and with them into the province of Galatia in
+    6/5 BCE (Magie I 465). The lines are approximate. Cut out of pontus-inner.
+
+- id: amaseia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [34.95, 40.9]
+          note: the Halys
+        - [35.1, 40.85]
+        - [35.6, 40.85]
+        - [36.0, 40.93]
+        - at: [36.1, 40.6]
+          note: towards Phanaroea
+        - [35.7, 40.42]
+        - at: [35.65, 40.22]
+          note: west of Zela
+        - [36.25, 40.08]
+        - at: [36.25, 39.92]
+          note: Sebastopolis (Carana) inside
+        - [36.1, 39.95]
+        - at: [35.6, 40.15]
+          note: south of Zela
+        - [35.1, 40.45]
+  sources:
+    - source: strabo
+      locator: 12.3.39
+      quote: >-
+        the breadth from the north to the south extends, not only to Zelitis,
+        but also to Greater Cappadocia, as far as the Trocmi
+      supports: [construction]
+    - source: magie-1950
+      locator: vol. I, p. 466
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        the basin of
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The country of Amaseia down to the Trocmi (Strabo 12.3.39) and the Scylax
+    valley with Carana, added to the province of Galatia in 3/2 BCE (Magie I 465–466).
+    Zela stayed with Pontus. The lines are approximate. Cut out of pontus-inner.
+
 - id: pontus-inner
   evidence: schematic
   construction:
@@ -2921,14 +2992,40 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Inner Pontus east of the Halys: Amaseia, Phanaroea with Diospolis
-    (Cabira), Zela, Megalopolis (Sebasteia) and eastern Phazemonitis with
-    Neapolis. Its own atom because Antony gave it to
-    kings while the coast stayed in the province: Amaseia "was also given to
-    kings" (Strabo 12.3.39), and Polemon took the land east of the Iris, and
-    very probably Amaseia (Magie I 434–435). The Zela temple state and
-    Ateporix's principality lay inside it and cannot be separated. The line
-    behind the coast is a convention. Takes Comana's ground from comana-pontica.
+    Inner Pontus east of the Halys: Phanaroea with Diospolis (Cabira), Zela and
+    Megalopolis (Sebasteia). Its own atom because Antony gave it to kings while
+    the coast stayed in the province: Polemon took the land east of the Iris (Magie
+    I 434–435), and Pythodoris held it after him (Strabo 12.3.37). Amaseia and Phazemonitis,
+    which passed to Galatia, are cut out of it. The Zela temple state lies inside
+    it and cannot be separated. The line behind the coast is a convention. Takes
+    Comana's ground from comana-pontica.
+
+- id: amnias
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [33.3, 41.2]
+        - [34.2, 41.08]
+        - [34.95, 40.9]
+        - [35.0, 41.3]
+        - [34.6, 41.55]
+        - at: [33.9, 41.68]
+          note: the range between the Amnias and the sea
+        - [33.3, 41.58]
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 434
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        the basin of the river Amnias with the city of Pompeiopolis
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The basin of the Amnias (Gök Irmak) with Pompeiopolis, which the kings of
+    Paphlagonia had by 37/36 (Magie I 434) and which went with their lands to
+    Galatia in 6/5 BCE. The lines are approximate. Cut out of pontus.
 
 - id: pontus
   evidence: schematic
@@ -2989,16 +3086,13 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Pompey's Pontus: not a coastal strip but "a continuum of city state
-    territories" (Højte) — Amastris, Sinope and Amisus on the coast, and
-    Pompeiopolis, Neapolis, Amaseia, Diospolis, Zela and Megalopolis inland
-    (Strabo 12.3.1). The country towards Armenia and Colchis went to allied
-    dynasts. Comana, a temple state, lies inside this outline. Takes the
-    Parthenius from bithynia. Inner Pontus east of the Halys is its own atom
-    (pontus-inner), cut out of this one; what is left is
-    the coast from the Parthenius to Themiscyra and the Amnias basin with
-    Pompeiopolis, which went to the kings of Paphlagonia at a date not known
-    (Magie I 434).
+    Pompey's Pontus: not a coastal strip but "a continuum of city state territories"
+    (Højte) — Amastris, Sinope and Amisus on the coast and cities inland (Strabo
+    12.3.1). The country towards Armenia and Colchis went to allied dynasts. Comana,
+    a temple state, lies inside this outline. Takes the Parthenius from bithynia.
+    Inner Pontus east of the Halys (pontus-inner) and the Amnias basin with Pompeiopolis
+    (amnias) are their own atoms, cut out of this one; what is left is the coast
+    from the Parthenius to Themiscyra.
 
 - id: cilicia-campestris
   evidence: derived
@@ -3613,6 +3707,37 @@
     (Strabo 14.2.2–4). Takes its edges from asia and lycia. Caunus is its own
     atom (caunus), cut out of this one.
 
+- id: elaeussa
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [34.05, 36.3]
+          note: off the mouth of the Calycadnus, east of Seleucia, which was left
+            out
+        - at: [34.03, 36.42]
+          note: behind the coast
+        - at: [34.12, 36.55]
+          note: behind Corycus
+        - at: [34.25, 36.62]
+          note: the Lamus
+        - [34.4, 36.5]
+        - [34.3, 36.3]
+  sources:
+    - source: strabo
+      locator: 14.5.6
+      quote: >-
+        the boundary of the latter, the river Lamus and the village of the same
+        name … lies between Soli and Elaeussa
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The coast of Corycus and Elaeussa, from the Calycadnus to the Lamus, which
+    Archelaus of Cappadocia had with Rough Cilicia "except Seleuceia" and made
+    his residence (Strabo 14.5.6, 12.2.7). The inland line behind the coast is
+    a convention. Cut out of olba.
+
 - id: olba
   evidence: schematic
   construction:
@@ -3734,12 +3859,11 @@
   confidence: probable
   review: needs-check
   note: >-
-    Rough Cilicia west of Olba: Coracesium, Hamaxia, Laertes, Selinus,
-    Anemurium and Celenderis (Strabo 14.5.2–3), the cedar coast Antony gave
-    Cleopatra "since it was suited to the building of her fleets" (14.5.3).
-    Strabo's grant ran over "the whole
-    of Cilicia Tracheia except Seleuceia" (14.5.6), which would take in Olba's
-    coast by Corycus and Elaeussa too; that is left with olba (see its note).
+    Rough Cilicia west of Olba: Coracesium, Hamaxia, Laertes, Selinus, Anemurium
+    and Celenderis (Strabo 14.5.2–3), the cedar coast Antony gave Cleopatra "since
+    it was suited to the building of her fleets" (14.5.3). Strabo's grant ran over
+    "the whole of Cilicia Tracheia except Seleuceia" (14.5.6); its eastern coast
+    by Corycus and Elaeussa is its own atom (elaeussa), and Olba's inland is olba.
     Takes every landward edge from its neighbours.
 
 # === The Balkans ===============================================================

@@ -1120,7 +1120,7 @@
   names:
     - { text: Asia, lang: la, preferred: true }
   from: 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '13.4.2'
@@ -1161,11 +1161,17 @@
       quote: >-
         Africa, Numidia , Asia , Greece with Epirus … were held to belong to the
         people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - { source: broughton-mrr }
     - { source: livy-per, locator: '58–59' }
     - { source: kallet-marx-1995, locator: 'pp. 112–115' }
     - { source: magie-1950, locator: 'vol. I, 427–446' }
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        at present it is that established by Augustus Caesar … and Asia within the
+        Halys and Taurus
+      supports: [to]
   confidence: probable
   review: needs-check
   note: >-
@@ -1646,15 +1652,9 @@
   kind: province
   names:
     - { text: Bithynia, lang: la, preferred: true, from: 74 BCE, to: 64 BCE }
-    - {
-        text: Bithynia et Pontus,
-        lang: la,
-        preferred: true,
-        from: 63 BCE,
-        to: after 27 BCE,
-      }
+    - { text: Bithynia et Pontus, lang: la, preferred: true, from: 63 BCE, to: after 14 CE }
   from: 74 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.6'
@@ -1685,9 +1685,19 @@
       quote: >-
         Bithynia with Pontus which adjoined it, Sardinia and Baetica were held
         to belong to the people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - { source: magie-1950, locator: 'vol. I, 433–436' }
     - { source: broughton-mrr, locator: vol. II }
+    - source: tacitus-ann
+      locator: '1.74'
+      quote: >-
+        Granius Marcellus, the governor of Bithynia, was charged with treason
+      supports: [to]
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        the tenth Bithynia, with the Propontis and some parts of Pontus
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -2926,10 +2936,9 @@
   names:
     - { text: Galatia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
-  ruler: >-
-    the twelve tetrarchs of the three peoples, to 64; three tetrarchs, one to
-    each people (Deiotarus of the Tolistobogii), from 63; Deiotarus alone, from
+  to: 26 BCE
+  ruler: the twelve tetrarchs of the three peoples, to 64; three tetrarchs, one
+    to each people (Deiotarus of the Tolistobogii), from 63; Deiotarus alone, from
     after 44 to 40; Castor, 40–37/36; Amyntas, 36–25
   sources:
     - source: polybius
@@ -3032,20 +3041,20 @@
       quote: >-
         He deprived all the princes and kings except Amyntas and Archelaus of
         the lands which they had received from Antony
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.25.3'
       quote: >-
         Augustus , who was now consul for the ninth time, with Marcus Silanus
         as colleague
-      supports: [to, ruler]
+      supports: [ruler]
     - source: cassius-dio
       locator: '53.26.3'
       quote: >-
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory. Thus Galatia
         together with Lycaonia obtained a Roman governor
-      supports: [to, ruler]
+      supports: [ruler]
     - { source: cicero-deiotaro }
     - { source: appian, locator: 'Mithr. 17, 46, 75' }
     - { source: livy-per, locator: '94.2' }
@@ -3053,6 +3062,13 @@
     - { source: cassius-dio, locator: '49.32.3' }
     - { source: strabo, locator: '12.5.1' }
     - { source: magie-1950, locator: 'vol. I, 433–434, 443' }
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of the
+        deceased, but made it a part of the subject territory. Thus Galatia together
+        with Lycaonia obtained a Roman governor
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -3077,17 +3093,53 @@
     in 25, when it became a province (Dio 53.26.3). The Pontic lands went to
     Darius in 39.
 
+- id: galatia-province
+  kind: province
+  names:
+    - text: Galatia
+      lang: la
+      preferred: true
+  from: 25 BCE
+  to: after 14 CE
+  confidence: certain
+  review: draft
+  note: >-
+    Amyntas' kingdom, made a province on his death in 25 with Lycaonia (Dio 53.26.3):
+    central Anatolia, Lycaonia and Pisidia, to which inner Paphlagonia was added
+    in 6/5 BCE and Amaseia and Caranitis in 3/2. An imperial province under a
+    legate, with Ancyra its chief town (Magie I 453–466).
+  sources:
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of
+        the deceased, but made it a part of the subject territory. Thus Galatia
+        together with Lycaonia obtained a Roman governor
+      supports: [kind, from]
+    - source: strabo
+      locator: 12.5.1
+      quote: >-
+        at the present time the Romans possess both this country and the whole
+        of the country that became subject to Amyntas
+      supports: [kind, to]
+    - source: magie-1950
+      locator: vol. I, p. 453
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        this step a new province was created which contained not only the district
+        of Galatia
+      supports: [kind, from]
+
 - id: cappadocia
   kind: kingdom
   names:
     - { text: Cappadocia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
-  ruler: >-
-    Ariarathes V, to 130; Ariarathes VI, 130–c. 116; Ariarathes VII, c. 116–c.
-    100; Ariarathes IX (Mithridates' son), c. 100–c. 96; Ariobarzanes I, c.
-    96/95–64/62; Ariobarzanes II, 64/62–c. 54/51; Ariobarzanes III, c.
-    54/51–43/42; Ariarathes X, 43/42–36; Archelaus (Sisines), from 36
+  to: after 14 CE
+  ruler: Ariarathes V, to 130; Ariarathes VI, 130–c. 116; Ariarathes VII, c. 116–c.
+    100; Ariarathes IX (Mithridates' son), c. 100–c. 96; Ariobarzanes I, c. 96/95–64/62;
+    Ariobarzanes II, 64/62–c. 54/51; Ariobarzanes III, c. 54/51–43/42; Ariarathes
+    X, 43/42–36; Archelaus (Sisines), 36 BCE–17 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, 202'
@@ -3205,7 +3257,7 @@
         … Assuming the ancestral name Archelaus, … this young man took the
         throne of Cappadocia, which he held for a half-century, enjoying the
         favour not only of Antony but also of Augustus
-      supports: [kind, to, ruler]
+      supports: [kind, ruler]
     - source: cassius-dio
       locator: '49.32.3'
       quote: >-
@@ -3222,7 +3274,7 @@
       quote: >-
         He deprived all the princes and kings except Amyntas and Archelaus of
         the lands which they had received from Antony
-      supports: [to]
+      supports: []
     - source: strabo
       locator: '12.2.11'
       quote: >-
@@ -3239,6 +3291,12 @@
     - { source: kallet-marx-1995, locator: 'pp. 295, 356–359' }
     - { source: cicero-fam, locator: XV }
     - { source: luke-2025 }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        King Archelaus had held power in Cappadocia for over fifty years … he lured
+        Archelaus out of Cappadocia with a letter from Livia
+      supports: [ruler, to]
   confidence: probable
   review: draft
   note: >-
@@ -4692,8 +4750,9 @@
   names:
     - { text: Paphlagonia, lang: la, preferred: true }
   from: { earliest: 64 BCE, latest: 62 BCE }
-  to: after 27 BCE
-  ruler: Attalus, to 40; Castor, 40–37/36; Deiotarus Philadelphus, from 37/36
+  to: 7 BCE
+  ruler: Attalus, to 40; Castor, 40–37/36; Deiotarus Philadelphus, from 37/36 to
+    6/5
   sources:
     - source: magie-1950
       locator: 'vol. I, 372'
@@ -4782,6 +4841,18 @@
         On his death (or that of his heir) in 6/5 b.c., his dominions, like
         those of Amyntas, were annexed to Rome’s Empire. Not only eastern
         Paphlagonia, including Gangra, the capital
+      supports: []
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire.
+      supports: [to]
+    - source: strabo
+      locator: 12.3.41
+      quote: >-
+        the family of kings having died out, it is now in possession of the Romans
       supports: [to]
   confidence: probable
   review: needs-check
@@ -4803,7 +4874,7 @@
   names:
     - { text: Comana, lang: la, preferred: true }
   from: 63 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: 'the priests of Ma: Archelaus, then Lycomedes from 47; Cleon, 31/30; Dyteutus, from c. 29'
   sources:
     - source: strabo
@@ -4884,13 +4955,18 @@
         now deprived of his office … the older, Dyteutus, a youth of outstanding
         ability, apparently, and of great strength of character, was afterward
         made priest-ruler of Comana.
-      supports: [ruler, to]
+      supports: [ruler]
     - source: strabo
       locator: '12.3.35'
       quote: >-
         but now that he has been deposed, the office is held by Dyteutus , son
         of Adiatorix , who is thought to have obtained the honor from Augustus
         Caesar
+      supports: [ruler]
+    - source: strabo
+      locator: 12.3.37
+      quote: >-
+        whereas the rest is held by Pythodoris and Dyteutus
       supports: [ruler, to]
   confidence: probable
   review: draft
@@ -4907,8 +4983,10 @@
   names:
     - { text: Olba, lang: la, preferred: true }
   from: 67 BCE
-  to: after 27 BCE
-  ruler: the Teucrid priest-dynasts; Aba, by Antony's and Cleopatra's favour, then her descendants
+  to: after 14 CE
+  ruler: the Teucrid priest-dynasts; Aba, by Antony's and Cleopatra's favour, then
+    her descendants; Aias son of Teucer, high priest and toparch, in the last years
+    of Augustus
   sources:
     - source: strabo
       locator: '14.5.10'
@@ -4922,7 +5000,7 @@
         by marriage and herself took possession of the empire … But later both
         Antony and Cleopatra conferred it upon her as a favor … And then she was
         overthrown, but the empire remained with her descendants.
-      supports: [kind, from, to, ruler]
+      supports: [kind, from, ruler]
     - source: cassius-dio
       locator: '36.12.1'
       quote: >-
@@ -4943,7 +5021,14 @@
         chieftain Zenophanes … This woman, by courting the favour of Antony and
         Cleopatra, succeeded in retaining her power, and under Augustus her
         descendants continued to rule this mountain-region.
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
+    - source: magie-1950
+      locator: vol. I, p. 494
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        shortly before the death of Augustus, the position of Chief Priest of Zeus
+        was held by a young man named Aias, son of Teucer
+      supports: [ruler, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -5028,7 +5113,7 @@
   names:
     - { text: Lycia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.3.2'
@@ -5048,7 +5133,7 @@
         not do so, since these matters necessarily lie in the power of the
         Romans … they remained ever free under the Romans, thus retaining their
         ancestral usages
-      supports: [kind, to]
+      supports: [kind]
     - source: polybius
       locator: '30.5.12'
       url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/30*.html
@@ -5069,8 +5154,14 @@
         [this oath] was accomplished on the 9th day before the Kalends of
         Sextilis {24 July 46 B.C.} according to the law of Caesar in the comitium
         [by the Romans] and Lycians
-      supports: [to]
+      supports: []
     - { source: behrwald-2000 }
+    - source: cassius-dio
+      locator: 60.17.3
+      quote: >-
+        He reduced the Lycians to servitude because they had revolted and slain some
+        Romans, and he incorporated them in the prefecture of Pamphylia
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -5085,7 +5176,7 @@
   names:
     - { text: Rhodus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.2.5'
@@ -5095,7 +5186,7 @@
         the administration of affairs of state in general … and became a friend
         to the Romans and to all kings who favoured both the Romans and the
         Greeks. Consequently it not only has remained autonomous.
-      supports: [kind, to]
+      supports: [kind]
     - source: livy-per
       locator: '46'
       quote: >-
@@ -5111,6 +5202,17 @@
     - { source: fraser-bean-1954 }
     - { source: appian, locator: 'BC 4.65–74' }
     - { source: appian, locator: 'BC 5.7' }
+    - source: strabo
+      locator: 14.2.5
+      quote: >-
+        it not only has remained autonomous
+      supports: [to]
+    - source: cassius-dio
+      locator: 60.24.4
+      quote: >-
+        The Rhodians were deprived of their liberty because they had impaled some
+        Romans
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -6826,8 +6928,9 @@
   names:
     - { text: Pontus, lang: la, preferred: true }
   from: 39 BCE
-  to: after 27 BCE
-  ruler: Darius son of Pharnaces, 39–37; Polemon I, from 37/36
+  to: after 14 CE
+  ruler: Darius son of Pharnaces, 39–37; Polemon I, 37/36 to c. 8 BCE; Pythodoris,
+    his widow, from c. 8 BCE
   sources:
     - source: appian
       locator: 'BC 5.75'
@@ -6874,22 +6977,39 @@
         of Cappadocia and Pontus. Polemo, indeed, was punished by a delay in
         confirming his position, for it was not until four years later — in 26
         b.c. — that he was formally declared a “friend and ally” of Rome.
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.25.1'
       quote: >-
         In this same year Polemon, the king of Pontus, was enrolled among the
         friends and allies of the Roman people
-      supports: [to]
+      supports: []
     - { source: cassius-dio, locator: '49.44.3' }
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        She herself married Archelaus and remained with him to the end; but she is
+        living in widowhood now, and is in possession not only of the places above
+        mentioned
+      supports: [ruler, to]
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        She became the wife of Polemon and reigned along with him for a time, and
+        then, when he died in the country of the Aspurgiani … she succeeded to the
+        rulership
+      supports: [ruler]
   confidence: probable
   review: draft
   note: >-
-    The kingdom Antony made in Pontus in 39 for Darius, Mithridates' grandson,
-    "on condition of their paying a prescribed tribute" (App. BC 5.75), and
-    passed to Polemon of Laodicea in 37/36. Polemon lost Lesser Armenia after
-    Actium but kept Pontus, and was declared friend and ally in 26 (Magie I
-    443). Not Mithridates' kingdom (pontus-regnum), which ends in 63.
+    The kingdom Antony made in Pontus in 39 for Darius, Mithridates' grandson, "on
+    condition of their paying a prescribed tribute" (App. BC 5.75), passed to Polemon
+    of Laodicea in 37/36. Polemon lost Lesser Armenia after Actium but kept Pontus,
+    and was declared friend and ally in 26 (Magie I 443). He died fighting the Aspurgiani
+    and his widow Pythodoris succeeded him; she married Archelaus of Cappadocia
+    and was still ruling after his death in 17 (Strabo 12.3.29). The year of Polemon's
+    death, c. 8 BCE, is a modern reckoning. Not Mithridates' kingdom (pontus-regnum),
+    which ends in 63.
 
 - id: pisidia-amyntas
   kind: kingdom
@@ -6998,8 +7118,8 @@
   names:
     - { text: Armenia Minor, lang: la, preferred: true }
   from: 30 BCE
-  to: after 27 BCE
-  ruler: Artavasdes, once king of Media Atropatene, to c. 20
+  to: 21 BCE
+  ruler: Artavasdes, once king of Media Atropatene
   sources:
     - source: cassius-dio
       locator: '54.9.2'
@@ -7023,20 +7143,26 @@
       quote: >-
         a son of that Artavasdes who had once been made ruler of Lesser Armenia
         by Augustus and had died shortly before 20 b.c.
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
+    - source: cassius-dio
+      locator: 54.9.2
+      quote: >-
+        because the Mede, who previously had ruled them, was dead
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
-    Lesser Armenia under the Median king Artavasdes, who had fled to Octavian
-    when Phraates took his own kingdom (Dio 51.16.2; see atropatene), until
-    his death c. 20 (Dio 54.9.2). The year it was given is not recorded.
+    Lesser Armenia under the Median king Artavasdes, who had fled to Octavian when
+    Phraates took his own kingdom (Dio 51.16.2; see atropatene), until his death:
+    in 20 Augustus gave the country to Archelaus, the Mede being dead (Dio 54.9.2).
+    The year it was given to Artavasdes is not recorded.
 
 - id: cyprus
   kind: province
   names:
     - { text: Cyprus, lang: la, preferred: true }
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.6.6'
@@ -7065,20 +7191,25 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [kind, to]
+      supports: [kind]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship and read the following
         address
-      supports: [to]
+      supports: []
     - { source: cassius-dio, locator: '54.4.1' }
+    - source: strabo
+      locator: 14.6.6
+      quote: >-
+        From that time the island became a province, just as it is now
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    Cyprus after Cleopatra: Caesar's in 27 (Dio 53.12.7), the people's from 22
-    (54.4.1). Before 30 it was hers, with the Cyprus of 58–48 part of Cicero's
-    Cilicia (cilicia).
+    Cyprus after Cleopatra: Caesar's in 27 (Dio 53.12.7), the people's from 22 (54.4.1),
+    and still a province when Strabo wrote (14.6.6). Before 30 it was hers, with
+    the Cyprus of 58–48 part of Cicero's Cilicia (cilicia).
 
 - id: judaea-antigonus
   kind: kingdom

@@ -707,7 +707,7 @@
 - id: ephesus-coast
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - {
         source: stock-2013,
