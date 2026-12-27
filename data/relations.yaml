@@ -3633,12 +3633,6 @@
         made a campaign against the Iberians in Asia, conquered in battle their
         king Pharnabazus and brought them to make an alliance
       supports: [type, of, to]
-    - source: res-gestae
-      locator: '31'
-      quote: >-
-        and the kings of the Albanians and the Iberians and the Medes sent
-        embassies to seek our friendship
-      supports: []
     - { source: cassius-dio, locator: '37.2' }
     - source: res-gestae
       locator: '31'
@@ -3680,12 +3674,6 @@
         overcoming the inhabitants and their king Zober, conciliated them
         likewise
       supports: [type, of, to]
-    - source: res-gestae
-      locator: '31'
-      quote: >-
-        and the kings of the Albanians and the Iberians and the Medes sent
-        embassies to seek our friendship
-      supports: []
     - source: cassius-dio
       locator: '37.5.1'
       quote: >-

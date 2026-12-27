@@ -9377,7 +9377,7 @@
         At last Polemon got Colchis; and since his death his wife
         Pythodoris has been in power, being queen, not only of the
         Colchians
-      supports: [polity, relation, from, to]
+      supports: [polity, to]
     - source: minns-1913
       locator: 'p. 594'
       url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
@@ -9385,13 +9385,28 @@
         Towards the end of his life he reigned over most of the
         countries that formed the kingdom of Mithridates. He subdued
         Colchis
+      supports: []
+    - source: cassius-dio
+      locator: '54.24.5'
+      quote: >-
+        Agrippa, upon learning of this, sent against him Polemon, the king of
+        that part of Pontus bordering on Cappadocia
+      supports: [relation]
+    - source: magie-1950
+      locator: 'vol. II, 1340 n. 32'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        Polemo’s death is usually placed in 8 b.c.
       supports: [from]
   confidence: uncertain
   review: needs-check
   note: >-
-    Polemon had Colchis before his death, about 8 BCE, and Pythodoris after
-    him (Strabo 11.2.18); when he got it is not said, so the row is drawn
-    from 8 and the years from 47 are blank.
+    Polemon had Colchis before his death, and Pythodoris after him (Strabo
+    11.2.18); when he got it is not said, so the row is drawn from his death
+    and the years from 47 are blank. The death "is usually placed in 8
+    b.c.", which Magie (II 1340 n. 32) calls somewhat uncertain. That
+    Polemon was Rome's client rests on his acting at Agrippa's order (Dio
+    54.24.5).
 
 - atom: iberia-caucasia
   polity: iberia-caucasia
@@ -9418,12 +9433,6 @@
         made a campaign against the Iberians in Asia, conquered in battle their
         king Pharnabazus and brought them to make an alliance
       supports: [polity, relation, to]
-    - source: res-gestae
-      locator: '31'
-      quote: >-
-        and the kings of the Albanians and the Iberians and the Medes sent
-        embassies to seek our friendship
-      supports: []
     - { source: cassius-dio, locator: '37.1–2' }
     - source: res-gestae
       locator: '31'
@@ -9484,12 +9493,6 @@
         overcoming the inhabitants and their king Zober, conciliated them
         likewise
       supports: [polity, relation, to]
-    - source: res-gestae
-      locator: '31'
-      quote: >-
-        and the kings of the Albanians and the Iberians and the Medes sent
-        embassies to seek our friendship
-      supports: []
     - { source: plutarch, locator: 'Pompey 35' }
     - { source: cassius-dio, locator: '37.3–5' }
     - source: res-gestae
@@ -13637,7 +13640,7 @@
         of Asander as archon were issued at the earliest in 44/43 BC then his
         last coins (the 29th year) should be dated from 16/15 BC at the
         earliest.
-      supports: [relation, from, to]
+      supports: [relation, from]
     - source: vnukov-kovalenko-2007
       locator: 'p. 20'
       quote: >-
@@ -13701,7 +13704,7 @@
         And often the rulers of the Bosporians held possession of the region as
         far as the Tanais, and particularly the latest rulers, Pharnaces,
         Asander, and Polemon.
-      supports: [polity, to]
+      supports: [polity]
     - source: strabo
       locator: '7.4.4'
       quote: >-
@@ -13714,12 +13717,12 @@
         Thus, if the first staters with the name of Asander as archon were
         issued at the earliest in 44/43 BC then his last coins (the 29th year)
         should be dated from 16/15 BC at the earliest.
-      supports: [from, to]
+      supports: [from]
     - source: vnukov-kovalenko-2007
       locator: 'p. 19'
       quote: >-
         ΒΑΣΙΛΕΩΣ ΑΣΑΝ∆ΡΟΥ, together with the year' indication from 4 to 29
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.24.6'
       quote: >-
@@ -13733,6 +13736,13 @@
       quote: >-
         a servi mamauissio from Phanagoria tells us that he was
         reigning in a.b. 3r3=A.D. 17
+      supports: [polity, to]
+    - source: minns-1913
+      locator: 'p. 596'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        we know that he ruled over the whole Bosporan kingdom and right up to
+        Tanais
       supports: [polity, to]
   confidence: uncertain
   review: needs-check

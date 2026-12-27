@@ -3040,14 +3040,14 @@
       quote: >-
         He lived sixty-eight or sixty-nine years, and of these he reigned
         fifty-seven
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '37.10.4'
       quote: >-
         when Marcus Cicero had become consul with Gaius Antonius, and
         Mithridates no longer caused any injury to the Romans, but had destroyed
         himself
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.24.1–4'
       quote: >-
@@ -3055,7 +3055,7 @@
         Scribonius, who claimed to be a grandson of Mithridates and to have
         received the kingdom from Augustus after the death of Asander, married
         Asander's wife, named Dynamis
-      supports: [to]
+      supports: []
     - { source: diophantus-decree }
     - source: cassius-dio
       locator: '54.24.4–6'
