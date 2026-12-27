@@ -1315,7 +1315,7 @@
   names:
     - { text: Syria, lang: la, preferred: true }
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: plutarch
       locator: 'Pompey 39.2'
@@ -1336,9 +1336,21 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [kind, to]
+      supports: [kind]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        from Egypt ’s north-eastern boundary to the Euphrates , four legions
+        covered the immense extent of those lands
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
@@ -1353,6 +1365,8 @@
     The promise of "Syria" to Ptolemy Philadelphus at the Donations of 34 (Dio
     49.41.3) was never carried out: Didius governed it in 31–30 (Dio 51.7).
     Caesar's in 27 (Dio 53.12.7).
+    Quirinius governed it in 6 (AJ 18.1) and Varus in 4 BCE (AJ 17.286);
+    four legions held it and its neighbours in 23.
 
 - id: bithynia-pontus
   kind: province
@@ -2064,10 +2078,11 @@
   names:
     - { text: Nabataea, lang: la, preferred: true }
   from: before 96 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
-    Aretas II, in 96; Obodas I, c. 90; Aretas III, from c. 85, still king in 62;
-    then Malichus I, still king in 30; Obodas, from c. 28
+    Aretas II, in 96; Obodas I, c. 90; Aretas III, from c. 85, still king in
+    62; then Malichus I, still king in 30; Obodas, from c. 28; Aretas IV,
+    from 9 BCE
   sources:
     - source: josephus-aj
       locator: '13.360'
@@ -2115,13 +2130,13 @@
       quote: >-
         The capital of the Nabataeans is called Petra . … It is always governed
         by a king of the royal race.
-      supports: [kind, to]
+      supports: [kind]
     - source: strabo
       locator: '16.4.24'
       quote: >-
         Another cause of the failure of the expedition was the fact of king
         Obodas not paying much attention to public affairs
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
     - source: schurer-1890
       locator: 'p. 350'
       url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
@@ -2170,6 +2185,22 @@
       supports: [ruler]
     - { source: sullivan-1990 }
     - { source: bowersock-1983 }
+    - source: josephus-aj
+      locator: '16.294'
+      quote: >-
+        Now it came to pass that Obodas was dead; and Aeneas, whose name was
+        afterward changed to Aretas, took the government
+      supports: [ruler]
+    - source: josephus-aj
+      locator: '16.355'
+      quote: >-
+        he accepted of his presents, and confirmed him in his government.
+      supports: [kind, ruler]
+    - source: josephus-aj
+      locator: '18.109'
+      quote: >-
+        Aretas (the king of Arabia Petres) and Herod had a quarrel
+      supports: [kind, ruler, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -2195,6 +2226,11 @@
     Josephus has Malichus still king in 30, at Hyrcanus' plot (AJ 15.165),
     and Schürer has him reign to 28 and Obodas king by 28–29, so the ruler
     follows Schürer.
+    Aretas IV took the throne without asking Augustus, who thought of giving
+    the kingdom to Herod and then confirmed him (AJ 16.355). Strabo calls
+    the Nabataeans subject to Rome (16.4.21). Bowersock argues that Augustus
+    annexed the kingdom for a few years about 3 BCE; no text read says so,
+    and it is not drawn.
 
 - id: bosporus
   kind: kingdom
@@ -2758,8 +2794,10 @@
   names:
     - { text: Commagene, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
-  ruler: Antiochus I, by 69 to 38 or later; Mithridates II by 31
+  to: after 14 CE
+  ruler: >-
+    Antiochus I, by 69 to 38 or later; Mithridates II by 31; Mithridates
+    III, a boy, from 20; Antiochus III, to 17 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 376'
@@ -2808,7 +2846,7 @@
       quote: >-
         In Commagene, on the other hand, King Mithradates II, even though he
         had fought on Antony’s side, was retained in power.
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
     - source: cassius-dio
       locator: '54.7.4–9.3'
       quote: >-
@@ -2816,10 +2854,22 @@
         consuls, he went on into Asia … to one Mithridates, though still a mere
         boy, he gave Commagene, inasmuch as its king had put the boy's father
         to death.
-      supports: [kind, to]
+      supports: [kind]
     - { source: sullivan-1990 }
     - { source: facella-2006 }
     - { source: cassius-dio, locator: '49.22.1–2' }
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        to one Mithridates, though still a mere boy, he gave Commagene,
+        inasmuch as its king had put the boy's father to death.
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Around that time (in AD17), the deaths of two kings, Antiochus II of
+        Commagene and Philopator II of Cilicia , troubled their nations
+      supports: [kind, ruler, to]
   confidence: probable
   review: draft
   note: >-
@@ -2833,19 +2883,22 @@
     The ruler reads only what readable texts give: Antiochus king in
     Hortensius' consulship (69, Dio 36.1.1–2.5) and at the siege of Samosata
     after Pacorus fell (38, Plut. Antony 34.1); Mithridates II at Actium.
+    In 20 Augustus gave Commagene to a boy Mithridates, whose father its
+    king had killed (Dio 54.9.3). The kingdom lasted to the death of its
+    king Antiochus in 17 (Tacitus, Annals 2.42).
 
 - id: judaea
   kind: kingdom
   names:
     - { text: Iudaea, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: 5 CE
   ruler: >-
     John Hyrcanus I, 134–104 (or 135–105); Aristobulus I, 104–103 (or
     105–104), the first to take the diadem (AJ 13.301); Alexander Jannaeus,
     103–76 (or 104–78); Salome Alexandra, 76–67 (or 78–69); Aristobulus II,
     67–63 (or 69–63); Hyrcanus II, 63–40; Herod, king from 40, in Jerusalem
-    from 37
+    from 37, to 4 BCE; Archelaus, ethnarch, 4 BCE–6 CE
   sources:
     - source: schurer-1891
       locator: 'p. 275'
@@ -2929,10 +2982,23 @@
         having reigned, since he had procured Antigonus to be slain,
         thirty-four years; but since he had been declared king by the Romans,
         thirty-seven
-      supports: [kind, to]
+      supports: [kind]
     - { source: josephus-aj, locator: '14.54–79' }
     - { source: josephus-bj, locator: '1.141–158' }
     - { source: kokkinos-1998 }
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [to]
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [ruler]
   confidence: probable
   review: draft
   note: >-
@@ -2953,14 +3019,141 @@
     Jannaeus twenty-seven, Aristobulus I one, Hyrcanus thirty-one) gives the
     first dates in ruler; his consuls of 69 for the start of the brothers' war
     (AJ 14.4), which Schürer follows, give those in brackets.
+    Herod died in 4 BCE. Augustus divided the kingdom: Archelaus had Judaea,
+    Idumaea and Samaria as ethnarch, without the title of king, until he was
+    banished in 6 (AJ 17.317–344).
+
+- id: judaea-province
+  kind: province
+  names:
+    - { text: Iudaea, lang: la, preferred: true }
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [kind, from]
+    - source: josephus-aj
+      locator: '18.2'
+      quote: >-
+        Cyrenius came himself into Judea, which was now added to the
+        province of Syria
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [to]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Archelaus' ethnarchy, made a province on his banishment in 6: a Roman of
+    equestrian rank governed it (Coponius, then Ambivius and Annius Rufus),
+    attached to the province of Syria, whose governor Quirinius took the
+    census. The governor sat at Caesarea.
+
+- id: tetrarchy-antipas
+  kind: kingdom
+  names:
+    - { text: Tetrarchia Antipae, lang: la, preferred: true }
+  from: 4 BCE
+  to: after 14 CE
+  ruler: >-
+    Herod Antipas, tetrarch
+  sources:
+    - source: josephus-aj
+      locator: '17.188'
+      quote: >-
+        he appointed Antipas, to whom he had before left the kingdom, to be
+        tetrarch of Galilee and Peraea, and granted the kingdom to
+        Archelaus.
+      supports: [kind, from, ruler]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [to, ruler]
+  confidence: certain
+  review: draft
+  note: >-
+    Galilee and Peraea, Antipas' share of Herod's kingdom, which he held
+    until 39.
+
+- id: tetrarchy-philip
+  kind: kingdom
+  names:
+    - { text: Tetrarchia Philippi, lang: la, preferred: true }
+  from: 4 BCE
+  to: after 14 CE
+  ruler: >-
+    Philip, tetrarch
+  sources:
+    - source: josephus-aj
+      locator: '17.189'
+      quote: >-
+        He also gave Gaulonitis, and Trachonitis, and Paneas to Philip
+      supports: [kind, from, ruler]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [to, ruler]
+    - source: josephus-aj
+      locator: '18.106'
+      quote: >-
+        after he had been tetrarch of Trachonitis and Gaulanitis, and of the
+        nation of the Bataneans also, thirty-seven years.
+      supports: [kind, from, to, ruler]
+  confidence: certain
+  review: draft
+  note: >-
+    Batanaea, Trachonitis, Auranitis, Gaulanitis and Paneas, Philip's share
+    of Herod's kingdom, which he held until his death in 34.
 
 - id: ituraea
   kind: kingdom
   names:
     - { text: Ituraea, lang: la, preferred: true }
   from: c. 85 BCE
-  to: after 27 BCE
-  ruler: Ptolemy son of Mennaeus, to 40; Lysanias, 40–36; Zenodorus (lessee), by 30
+  to: after 14 CE
+  ruler: >-
+    Ptolemy son of Mennaeus, to 40; Lysanias, 40–36; Zenodorus (lessee), by
+    30 to 20; later several princes, among them a Lysanias, tetrarch of
+    Abila under Tiberius
   sources:
     - { source: sullivan-1990 }
     - { source: myers-2010 }
@@ -3016,7 +3209,20 @@
         About the year 23 B.C. … Josephus tells of a certain Zenodorus who had
         taken on lease the possessions that previously belonged to Lysanias …
         Three years later, in B.C. 20, Zeno- dorus died
-      supports: [to]
+      supports: []
+    - source: tacitus-ann
+      locator: '12.23'
+      quote: >-
+        Judaea , and Ituraea were attached to the province of Syria , on the
+        deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
+      supports: [kind, to]
+    - source: schurer-1890
+      locator: 'App. I, p. 339'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        In the time of Quirinius, his subordinate general, Q. Aemilius
+        Secundus, undertook a warlike expedition against the Itureans proper
+      supports: [kind]
   confidence: probable
   review: needs-check
   note: >-
@@ -3026,16 +3232,19 @@
     49.32.5). By 30 Zenodorus "had hired what was called the house of
     Lysanias" (AJ 15.344). Myers (2010) holds that only the southern Beqaa can
     be placed securely; the atom is wider.
+    After Zenodorus' death in 20 part went to Herod and part to the colony
+    of Berytus; the rest stayed with native princes until Claudius added the
+    Ituraeans to Syria in 49.
 
 - id: emesa
   kind: kingdom
   names:
     - { text: Emesa, lang: la, preferred: true }
   from: 69 BCE
-  to: 31 BCE
+  to: after 14 CE
   ruler: >-
     Sampsiceramus I, by 65/64; Iamblichus I, his son, by 51 to 31;
-    Alexander, Iamblichus' brother, 31
+    Alexander, Iamblichus' brother, 31; Iamblichus II, from 20
   sources:
     - source: strabo
       locator: '16.2.10'
@@ -3078,15 +3287,26 @@
         Valerius Messalla, who had once been proscribed by them, became consul
         with Caesar. … For this reason he tortured and put to death, among
         others, Iamblichus, king of a tribe of the Arabians
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
     - source: cassius-dio
       locator: '51.2.2'
       quote: >-
         Alexander, the brother of Iamblichus. The last-named, because he had
         secured his realm as a reward for accusing Caesar, he led in his
         triumphal procession and afterwards put to death.
-      supports: [ruler, to]
+      supports: [ruler]
     - { source: sullivan-1990 }
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Iamblichus, the son of Iamblichus, his ancestral dominion over
+        the Arabians
+      supports: [kind, ruler]
+    - source: josephus-aj
+      locator: '18.135'
+      quote: >-
+        Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [kind, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -3106,6 +3326,8 @@
     and 65. Like its first claim row, it starts at the earlier bound, 69,
     next to Tigranes' years, rather than leave a gap. No readable text has it
     standing in 69 and earlier.
+    There was no king from 31 to 20, when the claim on its ground is the
+    province's.
 
 - id: osroene
   kind: kingdom
@@ -3187,8 +3409,10 @@
   names:
     - { text: Amanus, lang: la, preferred: true }
   from: 64 BCE
-  to: 31 BCE
-  ruler: Tarcondimotus I, to 31; Philopator, 31
+  to: after 14 CE
+  ruler: >-
+    Tarcondimotus I, to 31; Philopator, 31; Tarcondimotus II, from 20;
+    Philopator II, to 17 CE
   sources:
     - source: strabo
       locator: '14.5.18'
@@ -3217,28 +3441,40 @@
       quote: >-
         he not only gained nothing from the victory, but perished, together
         with Tarcondimotus
-      supports: [ruler, to]
+      supports: [ruler]
     - source: cassius-dio
       locator: '50.10.1'
       quote: >-
         Valerius Messalla, who had once been proscribed by them, became consul
         with Caesar.
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '51.2.2'
       quote: >-
         he also deposed from their thrones Philopator, the son of
         Tarcondimotus
-      supports: [ruler, to]
+      supports: [ruler]
     - source: magie-1950
       locator: 'vol. I, p. 445'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
       quote: >-
         Philopator was not permitted to succeed to his father’s power, and the
         kingship of this region was for a time suspended.
-      supports: [to]
+      supports: []
     - { source: sullivan-1990 }
     - { source: magie-1950, locator: 'vol. I, 434' }
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Tarcondimotus, the son of Tarcondimotus, the kingdom of Cilicia,
+        which his father had held, except for a few places on the coast
+      supports: [kind, ruler]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        the deaths of two kings, Antiochus II of Commagene and Philopator II
+        of Cilicia , troubled their nations
+      supports: [kind, ruler, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -3251,6 +3487,8 @@
     region was for a time suspended" (Magie I 445) until Tarcondimotus II was
     given it in 20 (Dio 54.9.2). Who held the ground in 30–20 is not known;
     Dmitriev suggests Amyntas, then Archelaus. It is left unclaimed.
+    Restored in 20 without some places on the coast, which went to Archelaus
+    of Cappadocia; a king Philopator died in 17.
 
 # --- the neighbours of Rome --------------------------------------------------
 

@@ -704,7 +704,7 @@
   type: province-of
   of: rome
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: plutarch
       locator: 'Pompey 39.2'
@@ -725,9 +725,15 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, type, to]
   confidence: certain
   review: draft
   note: >-
@@ -1187,7 +1193,7 @@
   type: client-of
   of: rome
   from: 62 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. II, 62 B.C., p. 175'
@@ -1219,8 +1225,23 @@
         Obodas IL, about B.C. 28-9, was king during the campaign of Aeiius
         Gallus against the southern Arabians, B.C. 25-24, in which campaign a
         thousand Nabatean auxiliary troops took part.
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: sullivan-1990 }
+    - source: strabo
+      locator: '16.4.21'
+      quote: >-
+        at present both they and the Syrians are subject to the Romans.
+      supports: [type]
+    - source: josephus-aj
+      locator: '16.355'
+      quote: >-
+        he accepted of his presents, and confirmed him in his government.
+      supports: [polity, type]
+    - source: josephus-aj
+      locator: '18.109'
+      quote: >-
+        Aretas (the king of Arabia Petres) and Herod had a quarrel
+      supports: [polity, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -1767,7 +1788,7 @@
   type: client-of
   of: rome
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 377'
@@ -1796,7 +1817,7 @@
       quote: >-
         In Commagene, on the other hand, King Mithradates II, even though he
         had fought on Antony’s side, was retained in power.
-      supports: [type, to]
+      supports: [type]
     - source: cassius-dio
       locator: '54.7.4–9.3'
       quote: >-
@@ -1804,9 +1825,20 @@
         consuls, he went on into Asia … to one Mithridates, though still a mere
         boy, he gave Commagene, inasmuch as its king had put the boy's father
         to death.
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: sullivan-1990 }
     - { source: appian, locator: 'Mithr. 114' }
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        to one Mithridates, though still a mere boy, he gave Commagene
+      supports: [type]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        the deaths of two kings, Antiochus II of Commagene and Philopator II
+        of Cilicia , troubled their nations
+      supports: [polity, to]
   confidence: probable
   review: draft
   note: From Pompey's war with Antiochus I and the friendship that ended it.
@@ -1815,7 +1847,7 @@
   type: client-of
   of: rome
   from: 63 BCE
-  to: after 27 BCE
+  to: 5 CE
   sources:
     - source: josephus-aj
       locator: '14.74–76'
@@ -1848,13 +1880,117 @@
         having reigned, since he had procured Antigonus to be slain,
         thirty-four years; but since he had been declared king by the Romans,
         thirty-seven
-      supports: [type, of, to]
+      supports: [type, of]
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [type]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
     From Pompey's capture of Jerusalem in 63. Before that the Hasmoneans were
     friends of Rome by treaty, not clients; their ground is claimed as
     independent (claims.yaml).
+
+- polity: judaea-province
+  type: province-of
+  of: rome
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, type, from]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [to]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
+  confidence: certain
+  review: draft
+
+- polity: tetrarchy-antipas
+  type: client-of
+  of: rome
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he divided it into two tetrarchies, and gave them to two other sons
+        of Herod
+      supports: [type, from]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  confidence: certain
+  review: draft
+
+- polity: tetrarchy-philip
+  type: client-of
+  of: rome
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he divided it into two tetrarchies, and gave them to two other sons
+        of Herod
+      supports: [type, from]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  confidence: certain
+  review: draft
 
 - polity: ituraea
   type: client-of
@@ -1993,6 +2129,26 @@
     stated: after 47, when Iamblichus helped Caesar as a friend (AJ 14.129),
     and by 31.
 
+- polity: emesa
+  type: client-of
+  of: rome
+  from: 20 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        gave away certain principalities — to Iamblichus, the son of
+        Iamblichus, his ancestral dominion over the Arabians
+      supports: [polity, type, from]
+    - source: josephus-aj
+      locator: '18.135'
+      quote: >-
+        Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [polity, to]
+  confidence: probable
+  review: draft
+
 - polity: osroene
   type: allied-to
   of: rome
@@ -2116,6 +2272,27 @@
     Tarcondimotus to rule it (Magie I 377, 397). Ends with his death at
     Actium, in the consulship of Caesar and Messalla (31), and Octavian's
     deposing of his son Philopator (Dio 50.14.2, 50.10.1, 51.2.2).
+
+- polity: amanus
+  type: client-of
+  of: rome
+  from: 20 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Tarcondimotus, the son of Tarcondimotus, the kingdom of Cilicia,
+        which his father had held
+      supports: [polity, type, from]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        the deaths of two kings, Antiochus II of Commagene and Philopator II
+        of Cilicia , troubled their nations
+      supports: [polity, to]
+  confidence: probable
+  review: draft
 
 # --- the neighbours of Rome --------------------------------------------------
 
@@ -3585,7 +3762,7 @@
   type: client-of
   of: rome
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: schurer-1890
       locator: 'App. I, p. 333'
@@ -3603,7 +3780,20 @@
         About the year 23 B.C. … Josephus tells of a certain Zenodorus who had
         taken on lease the possessions that previously belonged to Lysanias …
         Three years later, in B.C. 20, Zeno- dorus died
-      supports: [to]
+      supports: []
+    - source: schurer-1890
+      locator: 'App. I, p. 339'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        In the time of Quirinius, his subordinate general, Q. Aemilius
+        Secundus, undertook a warlike expedition against the Itureans proper
+      supports: [polity]
+    - source: tacitus-ann
+      locator: '12.23'
+      quote: >-
+        Judaea , and Ituraea were attached to the province of Syria , on the
+        deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
+      supports: [polity, type, to]
   confidence: probable
   review: needs-check
   note: Zenodorus' lease of the house of Lysanias.

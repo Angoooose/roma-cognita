@@ -4472,11 +4472,11 @@
 
 # --- the Levant ----------------------------------------------------------------
 
-- atom: syria
+- atom: batanaea
   polity: syria
   relation: province
   from: 64 BCE
-  to: after 27 BCE
+  to: 24 BCE
   sources:
     - source: plutarch
       locator: 'Pompey 39.2'
@@ -4497,9 +4497,384 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity]
+    - source: schurer-1891
+      locator: 'p. 453'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        in B.C. 23, at the time when Herod sent his sons Alexander and
+        Aristobulus for their education to Kome, he received the districts
+        of Trachonitis, Batanea, and Auranitis
+      supports: [to]
+    - source: josephus-aj
+      locator: '15.343'
+      quote: >-
+        he bestowed on him Trachon , and Batanea , and Auranitis
+      supports: [to]
+  startedBy: [pompey-makes-syria-a-province]
+  confidence: certain
+  review: draft
+  note: >-
+    Pompey's annexation. Plutarch has him declare Syria a province when he came
+    down into it, and Dio has him in Syria in the consulship of L. Caesar and
+    Figulus (64).
+
+- atom: batanaea
+  polity: parthia
+  relation: occupied
+  from: 40 BCE
+  to: 40 BCE
+  sources:
+    - source: cassius-dio
+      locator: '48.26.1'
+      quote: >-
+        After the death of Saxa, Pacorus made himself master of Syria and
+        subjugated all of it except Tyre
+      supports: [polity, relation]
+    - source: josephus-aj
+      locator: '14.330'
+      quote: >-
+        Now, in the second year, Pacorus, the king of Parthia's son, and
+        Barzapharnes, a commander of the Parthians, possessed themselves of
+        Syria.
+      supports: [polity, relation]
+    - source: josephus-aj
+      locator: '14.384–389'
+      quote: >-
+        taken the government from the Parthians. … And thus did this man
+        receive the kingdom, having obtained it in the hundred and
+        eighty-fourth Olympiad, when Caius Domitius Calvinus was consul the
+        second time, and Caius Asinius Pollio
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.34.1'
+      quote: >-
+        the next year, when Lucius Marcius and Gaius Sabinus held the
+        consulship
+      supports: [to]
+    - source: cassius-dio
+      locator: '48.41.4'
+      quote: >-
+        In this way he took over Syria without a battle, now that it was
+        deserted by the Parthians, with the exception of the Aradii
+      supports: [to]
+    - source: cassius-dio
+      locator: '48.43.1'
+      quote: >-
+        This is what happened at that time. But in the consulship of Appius
+        Claudius and Gaius Norbanus
+      supports: [to]
+    - { source: debevoise-1938, locator: 'pp. 109–116' }
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
+  confidence: certain
+  review: draft
+  note: >-
+    Pacorus and Labienus crossed the Euphrates "in the spring of 40 B.C."
+    (Debevoise 109, not read), and Pacorus "made himself master of Syria and
+    subjugated all of it except Tyre" (Dio 48.26.1); the Parthians held it
+    when Herod was made king at Rome in the consulship of Calvinus and Pollio,
+    40 (AJ 14.330, 14.389). Ventidius "took over Syria without a battle, now
+    that it was deserted by the Parthians, with the exception of the Aradii"
+    (48.41.4) in the year of Marcius and Sabinus, 39 (48.34.1, 48.43.1), which
+    belongs to the province again. The province went on underneath.
+
+- atom: batanaea
+  polity: seleucid
+  relation: independent
+  from: before 133 BCE
+  to: 84 BCE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 177'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Antiochus VII. Sidetes, b.c. 138-128. So long as Demetrius was the
+        prisoner of the Parthians, Antiochus VII. held undisturbed sway in
+        Syria.
+      supports: [polity, relation, from]
+    - source: appian
+      locator: 'Syr. 69'
+      quote: >-
+        After Seleucus, Grypus became king … made war on him, drove him out of
+        the kingdom, and became king of Syria in his stead.
+      supports: [polity, relation]
+    - source: schurer-1891
+      locator: 'p. 182'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        The result of these contendings was that Tigranes, king of Armenia,
+        took possession for himself of the kingdom of Syria. His reign over
+        Syria lasted for fourteen years, from B.C. 83 to B.C. 69.
+      supports: [to]
+    - source: appian
+      locator: 'Syr. 48'
+      quote: >-
+        Tigranes conquered all of the Syrian peoples this side of the Euphrates
+        as far as Egypt. He took Cilicia at the same time (for this was also
+        subject to the Seleucidae) and put his general, Magadates, in command
+        of all these conquests for fourteen years.
+      supports: [to]
+    - source: justin
+      locator: '40.1'
+      quote: >-
+        Tigranes, accordingly, being invited to the throne of Syria, enjoyed a
+        most tranquil reign over it for eighteen years
+      supports: []
+    - { source: josephus-aj, locator: '13.365–371, 13.387–392' }
+    - { source: ehling-2008 }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Antiochus VII Sidetes to his death fighting the Parthians (128, Schürer;
+    Justin 38.10), then Demetrius II again, Alexander Zabinas, and from 113 the war of
+    Antiochus VIII Grypus and Antiochus IX Cyzicenus, each of whom held Antioch
+    in turn (App. Syr. 69; Justin 39.3); then their sons, Seleucus VI and
+    Antiochus X (Syr. 69), Philip I and Demetrius III at Damascus, and
+    Antiochus XII (AJ 13.365–371, 13.387–391). Drawn as one kingdom:
+    who held which town in which year is argued from coins (Ehling) and not
+    drawn. Damascus fell to Aretas III of Nabataea c. 85 (Josephus AJ 13.392)
+    and is not split out. Ends with Tigranes' conquest: his fourteen years in
+    Syria (App. Syr. 48, 70) ended with his defeat by Lucullus in 69, so began
+    in 83 (Schürer). The translation of Justin read here gives him eighteen
+    (40.1), which would start them c. 87; Schürer takes fourteen as Justin's
+    correct reading, so the years are kept and the variant is noted.
+
+- atom: batanaea
+  polity: armenia
+  relation: independent
+  from: 83 BCE
+  to: 70 BCE
+  sources:
+    - source: appian
+      locator: 'Syr. 48'
+      quote: >-
+        Tigranes conquered all of the Syrian peoples this side of the Euphrates
+        as far as Egypt. He took Cilicia at the same time (for this was also
+        subject to the Seleucidae) and put his general, Magadates, in command
+        of all these conquests for fourteen years.
+      supports: [polity, relation]
+    - source: strabo
+      locator: '11.14.15'
+      quote: >-
+        crossed the Euphrates and by main strength took Syria itself and
+        Phoenicia … and he drove Tigranes out of both Syria and Phoenicia.
+      supports: [polity, relation, to]
+    - source: schurer-1891
+      locator: 'p. 182'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        The result of these contendings was that Tigranes, king of Armenia,
+        took possession for himself of the kingdom of Syria. His reign over
+        Syria lasted for fourteen years, from B.C. 83 to B.C. 69.
+      supports: [polity, relation, from, to]
+    - source: schurer-1891
+      locator: 'p. 183'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        This much is known regarding the period of Tigranes : that according
+        to Appian. Syr. 48,70, and Justin, xl. 1-2 (according to the correct
+        reading), he reigned over Syria fourteen years. The end of his reign,
+        however, — that is, his defeat by Lucullus, — occurred, as is well
+        known from the Ponian history, in B.c. 69.
+      supports: [from, to]
+    - source: appian
+      locator: 'Syr. 49'
+      quote: >-
+        When the Roman general, Lucullus, was pursuing Mithridates, who had
+        taken refuge in the territory of Tigranes, Magadates went with his army
+        to Tigranes' assistance. Thereupon Antiochus, the son of Antiochus
+        Pius, entered Syria clandestinely and assumed the government
+      supports: [to]
+    - source: cassius-dio
+      locator: '36.1.1'
+      quote: >-
+        When the consuls drew lots, Hortensius obtained the war against the
+        Cretans. … Lucius Lucullus at this time had defeated in battle the
+        lords of Asia, Mithridates and Tigranes the Armenian
+      supports: [to]
+    - source: justin
+      locator: '40.1'
+      quote: >-
+        Tigranes, accordingly, being invited to the throne of Syria, enjoyed a
+        most tranquil reign over it for eighteen years
+      supports: [polity]
+  startedBy: [tigranes-conquers-syria]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Syrians, worn out by the kings' wars, called in Tigranes (Justin 40.1),
+    who "took Cilicia at the same time" and put Magadates over his conquests for
+    fourteen years (App. Syr. 48): 83 on Appian's count, as the Cilician plain
+    (cilicia-campestris), and Schürer's "from B.C. 83 to B.C. 69". The
+    translation of Justin read here has eighteen years, which would put it c.
+    87; Schürer reads Justin as fourteen. Some modern work puts it later (c.
+    74). Queen Selene still held Ptolemais into the
+    70s (Josephus AJ 13.420), and Damascus was Aretas' until c. 72; neither is
+    drawn at this grain. After Tigranocerta (69) Lucullus "wrested his newly
+    acquired territory from him" (Syr. 49).
+
+- atom: batanaea
+  polity: seleucid
+  relation: independent
+  from: 69 BCE
+  to: 65 BCE
+  sources:
+    - source: appian
+      locator: 'Syr. 49'
+      quote: >-
+        Thereupon Antiochus, the son of Antiochus Pius, entered Syria
+        clandestinely and assumed the government with the consent of the
+        people. Nor did Lucullus, who first made war on Tigranes and wrested his
+        newly acquired territory from him, object to Antiochus exercising his
+        ancestral authority. But Pompey, the successor of Lucullus, when he had
+        overthrown Mithridates, allowed Tigranes to reign in Armenia and
+        expelled Antiochus from the government of Syria
+      supports: [polity, relation, from, to]
+    - source: justin
+      locator: '40.2'
+      quote: >-
+        After Tigranes was conquered by Lucullus, Antiochus, the son of
+        Cyzicenus, was made king of Syria by his authority. But what Lucullus
+        gave, Pompey soon after took away
+      supports: [polity, relation, from, to]
+    - source: schurer-1891
+      locator: 'p. 183'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Lucullus assigned it to a son of Antiochus Eusebes, who reigned from
+        B.C. 69 to B.c. 65 under the title of Antiochus … It was Pompey who, on
+        his victorious march through Asia, first made a complete end of the
+        Seleucid dynasty, in B.c. 65
+      supports: [polity, relation, from, to]
+    - source: cassius-dio
+      locator: '37.6.4–7.1'
+      quote: >-
+        This was in the consulship of Lucius Caesar and Gaius Figulus. … when
+        Tigranes invoked the assistance of Pompey, who was in Syria
+      supports: [to]
+    - { source: appian, locator: 'Syr. 70' }
+  startedBy: [antiochus-xiii-restored]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Antiochus XIII, whom Lucullus let into Syria in 69 (Justin 40.2; App. Syr.
+    49); his writ hardly ran beyond Antioch. Schürer has him reign 69–65, and
+    Pompey in Syria himself in the consulship of L. Caesar and Figulus (64,
+    Dio), when the province begins. Appian says he "reigned only one year,
+    while Pompey was busy elsewhere" (Syr. 70).
+
+- atom: batanaea
+  polity: judaea
+  relation: client
+  from: 23 BCE
+  to: 5 BCE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 453'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        in B.C. 23, at the time when Herod sent his sons Alexander and
+        Aristobulus for their education to Kome, he received the districts
+        of Trachonitis, Batanea, and Auranitis
+      supports: [polity, from]
+    - source: josephus-aj
+      locator: '15.343'
+      quote: >-
+        he bestowed on him Trachon , and Batanea , and Auranitis
+      supports: [polity, relation]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [to]
+  startedBy: [augustus-grants-trachonitis]
+  confidence: probable
+  review: draft
+  note: >-
+    Given to Herod to end the raiding from Trachonitis, which Zenodorus had
+    shared in (AJ 15.343–348; BJ 1.398–399); Schürer's year, 23.
+
+- atom: batanaea
+  polity: tetrarchy-philip
+  relation: client
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.95'
+      quote: >-
+        but Batanea , and Trachonitis , and Auranitis , and certain parts of
+        Zeno 's house about Jamnia , with a revenue of a hundred talents,
+        were made subject to Philip
+      supports: [polity, relation]
+    - source: josephus-aj
+      locator: '17.319'
+      quote: >-
+        Batanea, with Trachonitis, as well as Auranitis, with a certain part
+        of what was called the House of Zenodorus, paid the tribute of one
+        hundred talents to Philip
+      supports: [polity, relation]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  startedBy: [augustus-divides-herods-kingdom]
+  confidence: probable
+  review: draft
+
+- atom: syria
+  polity: syria
+  relation: province
+  from: 64 BCE
+  to: after 14 CE
+  sources:
+    - source: plutarch
+      locator: 'Pompey 39.2'
+      quote: >-
+        he himself went down into Syria, and since this country had no
+        legitimate kings, he declared it to be a province and possession of the
+        Roman people
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '37.6.4–7.1'
+      quote: >-
+        This was in the consulship of Lucius Caesar and Gaius Figulus. … when
+        Tigranes invoked the assistance of Pompey, who was in Syria
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.12.7'
+      quote: >-
+        These provinces, then, together with Coele-Syria, as it is called,
+        Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
+        share
+      supports: [polity, relation]
+    - { source: appian, locator: 'Syr. 49' }
+    - { source: velleius, locator: '2.38.6' }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
   startedBy: [pompey-makes-syria-a-province]
   confidence: certain
   review: draft
@@ -4512,7 +4887,7 @@
   polity: syria
   relation: province
   from: 63 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: josephus-aj
       locator: '14.74–76'
@@ -4542,6 +4917,12 @@
       quote: >-
         together with Coele-Syria, as it is called, Phoenicia, Cilicia, Cyprus
         and Egypt, fell at that time to Caesar's share
+      supports: [polity]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
       supports: [polity, to]
   startedBy: [pompey-cuts-down-judaea]
   confidence: probable
@@ -12811,7 +13192,7 @@
   polity: syria
   relation: province
   from: 38 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '49.22.2'
@@ -12839,14 +13220,21 @@
         even if official sources refer to it only in 38 BC . This situation
         lasted at least until Augustus’ reorganization of the provinces in 27
         BC or, according to some scholars, persisted even longer
-      supports: [from, to]
+      supports: [from]
     - source: cassius-dio
       locator: '53.12.7'
       quote: >-
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [relation, to]
+      supports: [relation]
+    - source: magie-1950
+      locator: 'vol. I, p. 509'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        since the neighbouring district of Cilicia Campestris was attached
+        to Syria, the governor of which had an army at his disposal
+      supports: [polity, to]
   confidence: probable
   review: draft
   note: >-
@@ -13421,6 +13809,375 @@
     49.33.1), "the cities that were within the river Eleutherus, as far as
     Egypt" (AJ 15.95), which Josephus tells with the events of 34.
 
+- atom: palaestina-jamnia
+  polity: syria
+  relation: province
+  from: 63 BCE
+  to: 37 BCE
+  sources:
+    - source: josephus-aj
+      locator: '14.74–76'
+      quote: >-
+        as also Marissa, and Azotos, and Iamnia, and Arethusa, to their own
+        inhabitants … and Dora and Strato's Tower … All these Pompey left in a
+        state of freedom, and joined them to the province of Syria.
+      supports: [polity, relation]
+    - source: josephus-aj
+      locator: '14.66'
+      quote: >-
+        the city was taken on the third month, on the day of the fast, upon the
+        hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
+        Tullius Cicero were consuls
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.155–157'
+      quote: >-
+        He also took away from the nation all those cities that they had
+        formerly taken, and that belonged to Coele Syria, and made them subject
+        to him that was at that time appointed to be the Roman president there
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '49.32.5'
+      quote: >-
+        and also extensive portions of Phoenicia and Palestine
+      supports: [to]
+    - source: cassius-dio
+      locator: '49.33.1'
+      quote: >-
+        These were his acts at that time; the following year, when Pompeius
+        and Cornificius were consuls
+      supports: [to]
+    - source: josephus-aj
+      locator: '15.95'
+      quote: >-
+        Thus he gave her the cities that were within the river Eleutherus, as
+        far as Egypt, excepting Tyre and Sidon
+      supports: []
+  startedBy: [pompey-cuts-down-judaea]
+  confidence: probable
+  review: draft
+  note: >-
+    The row is syria-palaestina's. Taken from the Jews by Pompey and put under
+    the governor of Syria, after he took Jerusalem in the consulship of Antonius
+    and Cicero (63): Dora, Azotus and Iamnia are named; Ascalon, free since 104,
+    is not. Antony gave Cleopatra "extensive portions of Phoenicia and
+    Palestine" in the year before Pompeius and Cornificius, 36 (Dio 49.32.5,
+    49.33.1), "the cities that were within the river Eleutherus, as far as
+    Egypt" (AJ 15.95), which Josephus tells with the events of 34.
+
+- atom: palaestina-jamnia
+  polity: parthia
+  relation: occupied
+  from: 40 BCE
+  to: 40 BCE
+  sources:
+    - source: josephus-aj
+      locator: '14.333'
+      quote: >-
+        Pacorus went along the maritime parts, but the commander Barzapharnes
+        through the midland.
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '48.26.2'
+      quote: >-
+        Pacorus secured all the rest of Syria. He then invaded Palestine
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '37.16.5'
+      quote: >-
+        Palestine; for this is the name that has been given from of old to the
+        whole country extending from Phoenicia to Egypt along the inner sea
+      supports: [polity]
+    - source: schurer-1891
+      locator: 'p. 389'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        In tlie year b.c. 40, … the great invasion of the Parthians occurred,
+        who overran all Further Asia with their wild hordes
+      supports: [from]
+    - source: schurer-1891
+      locator: 'p. 393'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        The Parthians were indeed driven out of Syria in b.c. 39 by Ventidius,
+        the legate of Antony
+      supports: [to]
+  startedBy: [parthians-overrun-syria]
+  endedBy: [ventidius-drives-out-labienus]
+  confidence: probable
+  review: draft
+  note: >-
+    Pacorus "went along the maritime parts" towards Judaea (AJ 14.333) and
+    "invaded Palestine" (Dio 48.26.2), which for Dio is the whole coast from
+    Phoenicia to Egypt (37.16.5). In 40, gone in 39 (Schürer 389, 393).
+
+- atom: palaestina-jamnia
+  polity: aegyptus
+  relation: client
+  from: 36 BCE
+  to: 31 BCE
+  sources:
+    - source: josephus-aj
+      locator: '15.95'
+      quote: >-
+        he took some parts of each of those countries away from their former
+        governors, and gave them to her. Thus he gave her the cities that were
+        within the river Eleutherus, as far as Egypt, excepting Tyre and Sidon
+      supports: [polity, relation]
+    - source: schurer-1910
+      locator: 'p. 62'
+      url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+      quote: >-
+        bestowed upon Cleopatra the entire Philistinian and Phoenician coast,
+        from the borders of Egypt to Eleutherus, with the sole exception of Tyre
+        and Sidon
+      supports: [polity]
+    - source: cassius-dio
+      locator: '49.32.5'
+      quote: >-
+        because he had presented them with extensive portions of Arabia, … and
+        also extensive portions of Phoenicia and Palestine
+      supports: [polity]
+    - source: cassius-dio
+      locator: '49.33.1'
+      quote: >-
+        These were his acts at that time; the following year, when Pompeius and
+        Cornificius were consuls
+      supports: [from]
+    - source: schurer-1891
+      locator: 'p. 402, n. 5'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Both writers assign these proceedings to the year B.c. 36. … According
+        to Josephus, on the other hand, the presentation of portions of Arabia,
+        Judea, and Phoenicia took place in B.c. 34
+      supports: [from]
+    - source: schurer-1891
+      locator: 'p. 428'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        After Augustus in Egypt had done with Antony, who, as well as Cleopatra,
+        had committed suicide in August b.c. 30, … Augustus now gave him back,
+        not only the district of Jericho, but also Gadara, Hippos, Samaria,
+        Gaza, Anthedon, Joppa, and Straton's Tower
+      supports: [to]
+  startedBy: [antony-gifts-to-cleopatra]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Within the Eleutherus-to-Egypt clause (AJ 15.95), "the entire Philistinian
+    and Phoenician coast" (Schürer II 62); Ascalon, free since 104, is not
+    named among the exceptions but may have been one. Dio dates the grant to
+    36 (49.32.5–33.1). Dio and Plutarch date the grant to 36, Josephus (as
+    Schürer reads him, and follows him) to 34 (Schürer 402, n. 5): drawn from
+    36, the bound next to the rows before, so no year is left blank.
+
+- atom: palaestina-jamnia
+  polity: seleucid
+  relation: independent
+  from: before 133 BCE
+  to: 104 BCE
+  sources:
+    - source: schurer-1910
+      locator: 'p. 60'
+      url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+      quote: >-
+        a multitude of independent communities were founded in the border lands
+        of the empire. … Thus Tyre had an era dating from the year 126 B.C.;
+        Sidon a similar one from the year 111; Ascalon from 104. … Zoilus in
+        Straton's Tower and Dora
+      supports: [polity, relation, to]
+    - source: schurer-1910
+      locator: 'p. 89'
+      url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+      quote: >-
+        Eighty years afterwards (139-138 B.C.) Trypho was here besieged by
+        Antiochus Sidetes with a large army … Some decades afterwards we find it
+        in the possession of the tyrant Zoilus
+      supports: [polity, from, to]
+    - source: schurer-1910
+      locator: 'p. 69'
+      url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
+      quote: >-
+        Twenty years later Coelesyria came permanently under the dominion of the
+        Seleucidae through the victory of Antiochus the Great at Panias (198
+        B.C.).
+      supports: [polity, from]
+    - source: josephus-aj
+      locator: '13.324'
+      quote: >-
+        Strato's Tower and Dora, which were held by the tyrant Zoilus. Now while
+        Antiochus Philometor, and Antiochus who was called Cyzicenus, were
+        making war one against another … Zoilus, who possessed Strato's Tower
+        and Dora and maintained a legion of soldiers, and, on occasion of the
+        contest between the kings, affected tyranny himself
+      supports: [to]
+    - source: schurer-1891
+      locator: 'p. 180'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        After a reign of eleven years, in b.c. 113, Antiochus VIII. Grypos was
+        driven from the throne by Antiochus IX.
+      supports: [to]
+    - source: schurer-1891
+      locator: 'p. 297'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        ALEXANDER JANNÄUS, B.C. 104-78
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The end is not stated: Zoilus took power in the war between Grypus and
+    Cyzicenus, from 113, and Jannaeus' war on the coast came in 103 (AJ
+    13.324). A range, 114–104, would be drawn at 109 and leave the coast blank
+    to the Judaean row, so the row ends at 104, the bound next to it.
+    As strato-tower; Dora was Zoilus' too, and Ascalon was free from 104
+    (Schürer 1891, 306).
+
+- atom: palaestina-jamnia
+  polity: judaea
+  relation: independent
+  from: 103 BCE
+  to: 64 BCE
+  sources:
+    - source: josephus-aj
+      locator: '13.324'
+      quote: >-
+        for of the maritime cities there remained only Ptolemais and Gaza to be
+        conquered, besides Strato's Tower and Dora, which were held by the
+        tyrant Zoilus
+      supports: [polity, from]
+    - source: bennett-ptolemies
+      locator: 'Ptolemy IX, n. 14'
+      url: https://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_ix.htm
+      quote: >-
+        The Judean-Syrian-Egyptian Confict of 103-101 B.C.
+      supports: [from]
+    - source: josephus-aj
+      locator: '13.395'
+      quote: >-
+        At the sea-side, Strato's Tower, Apollonia, Joppa, Iamneia, Azotos
+      supports: [polity]
+    - source: schurer-1891
+      locator: 'p. 306, n.'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        But Dora also must have belonged to the domain of Alexander; for
+        Straton's Tower and Dora had previously belonged to a tyrant Zoilus, who
+        had been subdued by Alexander
+      supports: [polity]
+    - source: schurer-1891
+      locator: 'pp. 282–283'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        from the death of Antiochus Sidetes, in B.c. 128, Judea had been able to
+        keep itself … absolutely independent of Syria.
+      supports: [relation]
+    - source: josephus-aj
+      locator: '14.74–76'
+      quote: >-
+        as also Marissa, and Azotos, and Iamnia, and Arethusa, to their own
+        inhabitants … of the maritime cities, Gaza, and Joppa, and Dora and
+        Strato's Tower … All these Pompey left in a state of freedom
+      supports: [to]
+    - source: josephus-aj
+      locator: '14.66'
+      quote: >-
+        the city was taken on the third month, on the day of the fast, upon the
+        hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
+        Tullius Cicero were consuls
+      supports: [to]
+    - { source: gitler-master-2010 }
+  startedBy: [war-over-ptolemais]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Drawn from 103, Jannaeus' first campaign. Dora with Zoilus' country (see
+    strato-tower); Iamnia and Azotus are on the list of the Jews' cities (AJ
+    13.395). The atom's two pieces differ: in Jannaeus' first year "of the
+    maritime cities there remained only Ptolemais and Gaza to be conquered,
+    besides Strato's Tower and Dora" (AJ 13.324), so Iamnia and Azotus were
+    already Jewish by 103, from a date not recorded, and the southern piece is
+    drawn too late. Ascalon, in that piece, was never Hasmonean: it was free
+    from 104/103 (its era). The atom is drawn Judaean for its other towns.
+
+- atom: palaestina-jamnia
+  polity: judaea
+  relation: client
+  from: 30 BCE
+  to: 5 CE
+  sources:
+    - source: josephus-bj
+      locator: '2.98'
+      quote: >-
+        Salome also, besides what the king had left her in his testaments,
+        was now made mistress of Jamnia , and Ashdod
+      supports: [polity]
+    - source: josephus-bj
+      locator: '2.98'
+      quote: >-
+        he put her house under the ethnarchy of Archelaus
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [to]
+    - source: josephus-aj
+      locator: '15.217'
+      quote: >-
+        He also added to his kingdom Gadara, Hippos, and Samaria; and,
+        besides those, the maritime cities, Gaza
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Herod left Jamnia and Azotus to his sister Salome, within Archelaus'
+    ethnarchy, so they were his by 4 BCE; no text says when he got them.
+    Drawn his from 30, when Augustus gave him the other coast cities.
+
+- atom: palaestina-jamnia
+  polity: judaea-province
+  relation: province
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, relation, from]
+    - source: josephus-bj
+      locator: '2.167'
+      quote: >-
+        when Salome died, she bequeathed to Julia , the wife of Augustus ,
+        both her toparchy, and Iamneia
+      supports: [polity]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [to]
+  startedBy: [archelaus-deposed]
+  confidence: probable
+  review: draft
+  note: >-
+    Salome's until her death, under Coponius' successor Ambivius, when she
+    left it to Livia (AJ 18.31; BJ 2.167).
+
 - atom: palaestina-coast
   polity: syria
   relation: province
@@ -13536,7 +14293,7 @@
   polity: syria
   relation: province
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: plutarch
       locator: 'Pompey 39.2'
@@ -13570,15 +14327,21 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship and read the following
         address
-      supports: [to]
+      supports: []
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
   startedBy: [pompey-makes-syria-a-province]
   confidence: certain
   review: draft
@@ -13594,7 +14357,7 @@
   polity: syria
   relation: province
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: plutarch
       locator: 'Pompey 39.2'
@@ -13628,15 +14391,21 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship and read the following
         address
-      supports: [to]
+      supports: []
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
   startedBy: [pompey-makes-syria-a-province]
   confidence: certain
   review: draft
@@ -14083,7 +14852,7 @@
   polity: judaea
   relation: client
   from: 37 BCE
-  to: after 27 BCE
+  to: 5 CE
   sources:
     - source: josephus-aj
       locator: '14.487'
@@ -14120,8 +14889,21 @@
       quote: >-
         having reigned, since he had procured Antigonus to be slain, thirty-four
         years; but since he had been declared king by the Romans, thirty-seven
-      supports: [to]
+      supports: []
     - { source: schurer-vermes, locator: 'vol. I' }
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [polity]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [to]
   startedBy: [siege-of-jerusalem-37]
   confidence: probable
   review: draft
@@ -14283,7 +15065,7 @@
   polity: judaea
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 5 CE
   sources:
     - source: josephus-aj
       locator: '15.217'
@@ -14312,6 +15094,19 @@
       locator: '17.317–320'
       quote: >-
         Idumea, and Judea, and the country of Samaria paid tribute to Archelaus
+      supports: []
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [polity]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
       supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
@@ -14477,7 +15272,7 @@
   polity: judaea
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 5 CE
   sources:
     - source: josephus-aj
       locator: '15.217'
@@ -14513,6 +15308,19 @@
         Strato's Tower and Sebaste, with Joppa and Jerusalem; for as to Gaza,
         and Gadara, and Hippos, they were Grecian cities, which Caesar separated
         from his government, and added them to the province of Syria
+      supports: []
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [polity]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
       supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
@@ -14607,7 +15415,7 @@
   polity: syria
   relation: province
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: schurer-1910
       locator: 'p. 62'
@@ -14637,13 +15445,19 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '53.12.8'
       quote: >-
         in the beginning and for a long period thereafter they were administered
         two and three together
       supports: [polity]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
   startedBy: [death-of-cleopatra]
   confidence: probable
   review: draft
@@ -14719,7 +15533,7 @@
   polity: syria
   relation: province
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: schurer-1910
       locator: 'p. 62'
@@ -14744,7 +15558,7 @@
         it was under direct Eoman government, and therefore never belonged to
         Herod (whose dominions on the coast extended no farther northward than
         Caesarea)
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: schurer-1910
       locator: 'p. 76'
       url: https://archive.org/download/p2historyofjewishp01schuoft/p2historyofjewishp01schuoft_djvu.txt
@@ -14766,6 +15580,12 @@
         Augustus bestowed upon Herod all the coast towns from Gaza to Straton's
         Tower, with the exception of Ascalon
       supports: []
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
   startedBy: [death-of-cleopatra]
   confidence: uncertain
   review: needs-check
@@ -14841,7 +15661,7 @@
   polity: judaea
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 5 CE
   sources:
     - source: josephus-aj
       locator: '15.217'
@@ -14877,6 +15697,19 @@
         Strato's Tower and Sebaste, with Joppa and Jerusalem; for as to Gaza,
         and Gadara, and Hippos, they were Grecian cities, which Caesar separated
         from his government, and added them to the province of Syria
+      supports: []
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [polity]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
       supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
@@ -14948,7 +15781,7 @@
   polity: judaea
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 5 BCE
   sources:
     - source: josephus-aj
       locator: '15.217'
@@ -14984,6 +15817,12 @@
         Strato's Tower and Sebaste, with Joppa and Jerusalem; for as to Gaza,
         and Gadara, and Hippos, they were Grecian cities, which Caesar separated
         from his government, and added them to the province of Syria
+      supports: []
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
       supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
@@ -14996,7 +15835,7 @@
   polity: judaea
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 5 CE
   sources:
     - source: josephus-aj
       locator: '15.217'
@@ -15025,6 +15864,19 @@
       locator: '17.317–320'
       quote: >-
         Idumea, and Judea, and the country of Samaria paid tribute to Archelaus
+      supports: []
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [polity]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
       supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
@@ -15039,7 +15891,7 @@
   polity: judaea
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 5 BCE
   sources:
     - source: josephus-aj
       locator: '15.217'
@@ -15070,6 +15922,12 @@
         for as to Gaza, and Gadara, and Hippos, they were Grecian cities, which
         Caesar separated from his government, and added them to the province of
         Syria
+      supports: []
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
       supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: certain
@@ -15080,6 +15938,695 @@
     [them] from his government" and added them to Syria (AJ 17.320).
 
 # The kingdoms of the Lebanon and the desert
+
+- atom: paneas
+  polity: aegyptus
+  relation: client
+  from: 36 BCE
+  to: 31 BCE
+  sources:
+    - source: cassius-dio
+      locator: '49.32.5'
+      quote: >-
+        he had presented them with extensive portions of Arabia, in the
+        districts both of Malchus and of the Ituraeans (for he executed
+        Lysanias, whom he himself had made king over them, on the charge that he
+        had favoured Pacorus)
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '49.33.1'
+      quote: >-
+        These were his acts at that time; the following year, when Pompeius and
+        Cornificius were consuls
+      supports: [from]
+    - source: josephus-aj
+      locator: '15.92'
+      quote: >-
+        so he slew Lysanias, the son of Ptolemy, accusing him of his bringing
+        the Parthians upon those countries
+      supports: []
+    - source: schurer-1890
+      locator: 'App. I, p. 332'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        At the instigation of Cleopatra, Antony caused Lysanias to be executed
+        in B.C. 36 … and gifted a large portion of his territory to Cleopatra
+      supports: [polity, relation, from]
+    - source: schurer-1890
+      locator: 'App. I, p. 333'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        It seems therefore that Zenodorus, after the death of Lysanias, had
+        received on rent a portion of his territory from Cleopatra, and that
+        aftei Cleopatra's death this "rented" domain, subject to tribute, was
+        continued to him
+      supports: [to]
+    - source: schurer-1891
+      locator: 'p. 428'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Antony, who, as well as Cleopatra, had committed suicide in August b.c.
+        30
+      supports: [to]
+    - { source: bingen-2007 }
+  startedBy: [antony-gifts-to-cleopatra]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Antony executed Lysanias, "whom he himself had made king", for favouring
+    Pacorus, and gave "extensive portions" of the Ituraeans' districts to
+    Cleopatra's house (Dio 49.32.5; AJ 15.92); her second count of years was
+    as queen of Chalcis (Porphyry, as Bingen reports). Dio puts it the year
+    before Pompeius and Cornificius were consuls (35), so in 36, as Schürer
+    does; her hold ended with her
+    death in 30, when Zenodorus' lease was continued to him (Schürer, App. I).
+    Dio says portions, not all, hence uncertain.
+
+- atom: paneas
+  polity: ituraea
+  relation: client
+  from: 30 BCE
+  to: 21 BCE
+  sources:
+    - source: schurer-1890
+      locator: 'App. I, p. 333'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        It seems therefore that Zenodorus, after the death of Lysanias, had
+        received on rent a portion of his territory from Cleopatra, and that
+        aftei Cleopatra's death this "rented" domain, subject to tribute, was
+        continued to him with the title of tetrarch.
+      supports: [polity, relation, from]
+    - source: schurer-1890
+      locator: 'App. I, p. 334'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        It may be taken as certain that the coins with the superscription …
+        belong to our Zenodorus … aera Seleuc. or B.C. 32, 30, and 25, which
+        precisely fit our hypothesis
+      supports: []
+    - source: schurer-1891
+      locator: 'p. 428'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Antony, who, as well as Cleopatra, had committed suicide in August b.c.
+        30
+      supports: [from]
+    - source: josephus-aj
+      locator: '15.344'
+      quote: >-
+        One Zenodorus had hired what was called the house of Lysanias
+      supports: [polity]
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        To Herod he entrusted the tetrarchy of a certain Zenodorus
+      supports: [relation]
+    - { source: josephus-bj, locator: '1.398' }
+    - source: schurer-1890
+      locator: 'App. I, p. 339'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        In the time of Quirinius, his subordinate general, Q. Aemilius
+        Secundus, undertook a warlike expedition against the Itureans proper
+      supports: [polity]
+    - source: tacitus-ann
+      locator: '12.23'
+      quote: >-
+        Judaea , and Ituraea were attached to the province of Syria , on the
+        deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        To Herod he entrusted the tetrarchy of a certain Zenodorus
+      supports: [to]
+    - source: schurer-1891
+      locator: 'p. 453'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        When some years later, in b.c. 20, Augustus visited Syria, he
+        bestowed upon Herod the tetrarchy of Zenodorus, the districts of
+        Ulatha aud Panias
+      supports: [to]
+  startedBy: [death-of-cleopatra]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Zenodorus' until his death in 20, when Augustus gave Herod the country
+    between Trachonitis and Galilee (paneas). The rest of the Iturean lands
+    stayed with native princes: Ituraeans held a fort on Mount Lebanon when
+    Quirinius sent against them, a Lysanias was tetrarch of Abila under
+    Tiberius (Schürer 338), and a king Sohaemus of the Ituraeans died in 49,
+    when they were added to Syria. Which prince held what between 20 BCE and
+    14 CE is not recorded.
+
+- atom: paneas
+  polity: seleucid
+  relation: independent
+  from: before 133 BCE
+  to: 86 BCE
+  sources:
+    - source: schurer-1890
+      locator: 'App. I, p. 330'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        Ptolemy, son of Mennaus, reigned from about B.C. 85 to about B.C. 40.
+      supports: [to]
+    - source: schurer-1890
+      locator: 'App. I, p. 330'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        Indeed in the time of the Jewish king Aristobulus I., the kingdom of
+        the Itureans seems to have embraced even Galilee
+      supports: []
+    - source: josephus-aj
+      locator: '13.318'
+      quote: >-
+        made war against Iturea, and added a great part of it to Judea
+      supports: []
+    - { source: appian, locator: 'Syr. 68–70' }
+    - { source: myers-2010 }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Beqaa, with Chalcis and Heliopolis, under the kings in name. The
+    Ituraean mountain tribes were never much governed by them. No text read
+    says the kings held the Beqaa in these years, so the holder and the start
+    are unbacked; the end is the year before Ptolemy son of Mennaeus is first
+    seen (Schürer). Aristobulus I's war on the Ituraeans in 104/103 (AJ
+    13.318), when Schürer thinks their kingdom "seems to have embraced even
+    Galilee", may mean they were their own masters well before 85.
+
+- atom: paneas
+  polity: ituraea
+  relation: independent
+  from: c. 85 BCE
+  to: 64 BCE
+  sources:
+    - source: schurer-1890
+      locator: 'App. I, p. 330'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        We have therefore before us a State constructed precisely in the same
+        fashion as was the Jewish State of that time, only that Ptolemy, son of
+        Mennaus, was in point of civilisation a good way in advance of
+        Alexander Jannaus. Ptolemy, son of Mennaus, reigned from about B.C. 85
+        to about B.C. 40. About B.C. 85, from fear of him, the Damascenes
+        called in the aid of Aretas, king of the Arabians
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '13.392'
+      quote: >-
+        After him Aretas reigned over Coele Syria, being called to the
+        government by those that held Damascus, by reason of the hatred they
+        bore to Ptolemy Menneus.
+      supports: [polity, relation]
+    - source: strabo
+      locator: '16.2.10'
+      quote: >-
+        Heliopolis and Chalcis, which were subject to Ptolemy, son of Mennaeus,
+        who possessed the Massyas and the mountainous country of the Ituraeans.
+      supports: [polity]
+    - source: josephus-aj
+      locator: '14.39'
+      quote: >-
+        took cognizance of the country of Ptolemy Menneus, a wicked man, and
+        not less so than Dionysius of Tripoli, who had been beheaded, who was
+        also his relation by marriage; yet did he buy off the punishment of his
+        crimes for a thousand talents
+      supports: [to]
+    - source: josephus-aj
+      locator: '14.66'
+      quote: >-
+        the city was taken on the third month, on the day of the fast, upon the
+        hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
+        Tullius Cicero were consuls
+      supports: [to]
+    - { source: josephus-aj, locator: '13.418' }
+    - { source: myers-2010 }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Ptolemy son of Mennaeus, whom the Damascenes so hated that they called in
+    Aretas, about 85 (AJ 13.392; Schürer); Aristobulus marched on Damascus
+    against him under Salome Alexandra (13.418). Whether he acknowledged
+    Tigranes is not recorded. He bought off Pompey on the march to Damascus
+    in the spring of the year Jerusalem fell, in the consulship of Antonius
+    and Cicero (63; AJ 14.39, 14.66).
+
+- atom: paneas
+  polity: ituraea
+  relation: client
+  from: 63 BCE
+  to: 37 BCE
+  sources:
+    - source: josephus-aj
+      locator: '14.39'
+      quote: >-
+        took cognizance of the country of Ptolemy Menneus, a wicked man, and
+        not less so than Dionysius of Tripoli, who had been beheaded, who was
+        also his relation by marriage; yet did he buy off the punishment of his
+        crimes for a thousand talents
+      supports: [polity, relation]
+    - source: josephus-aj
+      locator: '14.66'
+      quote: >-
+        the city was taken on the third month, on the day of the fast, upon the
+        hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
+        Tullius Cicero were consuls
+      supports: [from]
+    - source: appian
+      locator: 'Mithr. 106'
+      quote: >-
+        brought under Roman rule without fighting, … also Idumea and Ituraea
+      supports: [relation]
+    - source: schurer-1890
+      locator: 'App. I, pp. 330–331'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        When Pompey arrived, … Ptolemy purchased immunity from him by the
+        payment of a thousand talents
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '49.32.5'
+      quote: >-
+        for he executed Lysanias, whom he himself had made king over them, on
+        the charge that he had favoured Pacorus
+      supports: [polity, relation, to]
+    - source: schurer-1890
+      locator: 'App. I, p. 332'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        At the instigation of Cleopatra, Antony caused Lysanias to be executed
+        in B.C. 36
+      supports: [to]
+    - source: josephus-bj
+      locator: '1.248'
+      quote: >-
+        Lysanias had already succeeded upon the death of his father Ptolemy, the
+        son of Menneus, in the government
+      supports: [polity]
+    - { source: strabo, locator: '16.2.10, 16.2.18' }
+    - { source: sullivan-1990 }
+  startedBy: [pompey-at-damascus]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Ptolemy son of Mennaeus bought off Pompey for a thousand talents in 63
+    (AJ 14.39); his son Lysanias succeeded him c. 40 (BJ 1.248) and was king
+    by Antony's appointment until Antony executed him in 36 (Dio 49.32.5;
+    Schürer), when the ground passes to Cleopatra (aegyptus).
+
+- atom: paneas
+  polity: judaea
+  relation: client
+  from: 20 BCE
+  to: 5 BCE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 453'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        When some years later, in b.c. 20, Augustus visited Syria, he
+        bestowed upon Herod the tetrarchy of Zenodorus, the districts of
+        Ulatha aud Panias
+      supports: [polity, from]
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        To Herod he entrusted the tetrarchy of a certain Zenodorus
+      supports: [polity, relation]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [to]
+  startedBy: [augustus-settles-the-east]
+  confidence: probable
+  review: draft
+
+- atom: paneas
+  polity: tetrarchy-philip
+  relation: client
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-aj
+      locator: '17.189'
+      quote: >-
+        He also gave Gaulonitis, and Trachonitis, and Paneas to Philip
+      supports: [polity, from]
+    - source: josephus-aj
+      locator: '17.319'
+      quote: >-
+        Batanea, with Trachonitis, as well as Auranitis, with a certain part
+        of what was called the House of Zenodorus, paid the tribute of one
+        hundred talents to Philip
+      supports: [polity, relation]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  startedBy: [augustus-divides-herods-kingdom]
+  confidence: probable
+  review: draft
+
+- atom: massyas
+  polity: aegyptus
+  relation: client
+  from: 36 BCE
+  to: 31 BCE
+  sources:
+    - source: cassius-dio
+      locator: '49.32.5'
+      quote: >-
+        he had presented them with extensive portions of Arabia, in the
+        districts both of Malchus and of the Ituraeans (for he executed
+        Lysanias, whom he himself had made king over them, on the charge that he
+        had favoured Pacorus)
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '49.33.1'
+      quote: >-
+        These were his acts at that time; the following year, when Pompeius and
+        Cornificius were consuls
+      supports: [from]
+    - source: josephus-aj
+      locator: '15.92'
+      quote: >-
+        so he slew Lysanias, the son of Ptolemy, accusing him of his bringing
+        the Parthians upon those countries
+      supports: []
+    - source: schurer-1890
+      locator: 'App. I, p. 332'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        At the instigation of Cleopatra, Antony caused Lysanias to be executed
+        in B.C. 36 … and gifted a large portion of his territory to Cleopatra
+      supports: [polity, relation, from]
+    - source: schurer-1890
+      locator: 'App. I, p. 333'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        It seems therefore that Zenodorus, after the death of Lysanias, had
+        received on rent a portion of his territory from Cleopatra, and that
+        aftei Cleopatra's death this "rented" domain, subject to tribute, was
+        continued to him
+      supports: [to]
+    - source: schurer-1891
+      locator: 'p. 428'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Antony, who, as well as Cleopatra, had committed suicide in August b.c.
+        30
+      supports: [to]
+    - { source: bingen-2007 }
+  startedBy: [antony-gifts-to-cleopatra]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Antony executed Lysanias, "whom he himself had made king", for favouring
+    Pacorus, and gave "extensive portions" of the Ituraeans' districts to
+    Cleopatra's house (Dio 49.32.5; AJ 15.92); her second count of years was
+    as queen of Chalcis (Porphyry, as Bingen reports). Dio puts it the year
+    before Pompeius and Cornificius were consuls (35), so in 36, as Schürer
+    does; her hold ended with her
+    death in 30, when Zenodorus' lease was continued to him (Schürer, App. I).
+    Dio says portions, not all, hence uncertain.
+
+- atom: massyas
+  polity: ituraea
+  relation: client
+  from: 30 BCE
+  to: 16 BCE
+  sources:
+    - source: schurer-1890
+      locator: 'App. I, p. 333'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        It seems therefore that Zenodorus, after the death of Lysanias, had
+        received on rent a portion of his territory from Cleopatra, and that
+        aftei Cleopatra's death this "rented" domain, subject to tribute, was
+        continued to him with the title of tetrarch.
+      supports: [polity, relation, from]
+    - source: schurer-1890
+      locator: 'App. I, p. 334'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        It may be taken as certain that the coins with the superscription …
+        belong to our Zenodorus … aera Seleuc. or B.C. 32, 30, and 25, which
+        precisely fit our hypothesis
+      supports: []
+    - source: schurer-1891
+      locator: 'p. 428'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Antony, who, as well as Cleopatra, had committed suicide in August b.c.
+        30
+      supports: [from]
+    - source: josephus-aj
+      locator: '15.344'
+      quote: >-
+        One Zenodorus had hired what was called the house of Lysanias
+      supports: [polity]
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        To Herod he entrusted the tetrarchy of a certain Zenodorus
+      supports: [relation]
+    - { source: josephus-bj, locator: '1.398' }
+    - source: schurer-1890
+      locator: 'App. I, p. 339'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        In the time of Quirinius, his subordinate general, Q. Aemilius
+        Secundus, undertook a warlike expedition against the Itureans proper
+      supports: [polity]
+    - source: tacitus-ann
+      locator: '12.23'
+      quote: >-
+        Judaea , and Ituraea were attached to the province of Syria , on the
+        deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
+      supports: [polity, relation]
+    - source: schurer-1891
+      locator: 'p. 460'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Eusebius gives the year of Abraham 2001, or b.c. 15, as the date of
+        the founding of the colony of Berytus
+      supports: [to]
+  startedBy: [death-of-cleopatra]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Zenodorus' until his death in 20, when Augustus gave Herod the country
+    between Trachonitis and Galilee (paneas). The rest of the Iturean lands
+    stayed with native princes: Ituraeans held a fort on Mount Lebanon when
+    Quirinius sent against them, a Lysanias was tetrarch of Abila under
+    Tiberius (Schürer 338), and a king Sohaemus of the Ituraeans died in 49,
+    when they were added to Syria. Which prince held what between 20 BCE and
+    14 CE is not recorded.
+
+- atom: massyas
+  polity: seleucid
+  relation: independent
+  from: before 133 BCE
+  to: 86 BCE
+  sources:
+    - source: schurer-1890
+      locator: 'App. I, p. 330'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        Ptolemy, son of Mennaus, reigned from about B.C. 85 to about B.C. 40.
+      supports: [to]
+    - source: schurer-1890
+      locator: 'App. I, p. 330'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        Indeed in the time of the Jewish king Aristobulus I., the kingdom of
+        the Itureans seems to have embraced even Galilee
+      supports: []
+    - source: josephus-aj
+      locator: '13.318'
+      quote: >-
+        made war against Iturea, and added a great part of it to Judea
+      supports: []
+    - { source: appian, locator: 'Syr. 68–70' }
+    - { source: myers-2010 }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Beqaa, with Chalcis and Heliopolis, under the kings in name. The
+    Ituraean mountain tribes were never much governed by them. No text read
+    says the kings held the Beqaa in these years, so the holder and the start
+    are unbacked; the end is the year before Ptolemy son of Mennaeus is first
+    seen (Schürer). Aristobulus I's war on the Ituraeans in 104/103 (AJ
+    13.318), when Schürer thinks their kingdom "seems to have embraced even
+    Galilee", may mean they were their own masters well before 85.
+
+- atom: massyas
+  polity: ituraea
+  relation: independent
+  from: c. 85 BCE
+  to: 64 BCE
+  sources:
+    - source: schurer-1890
+      locator: 'App. I, p. 330'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        We have therefore before us a State constructed precisely in the same
+        fashion as was the Jewish State of that time, only that Ptolemy, son of
+        Mennaus, was in point of civilisation a good way in advance of
+        Alexander Jannaus. Ptolemy, son of Mennaus, reigned from about B.C. 85
+        to about B.C. 40. About B.C. 85, from fear of him, the Damascenes
+        called in the aid of Aretas, king of the Arabians
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '13.392'
+      quote: >-
+        After him Aretas reigned over Coele Syria, being called to the
+        government by those that held Damascus, by reason of the hatred they
+        bore to Ptolemy Menneus.
+      supports: [polity, relation]
+    - source: strabo
+      locator: '16.2.10'
+      quote: >-
+        Heliopolis and Chalcis, which were subject to Ptolemy, son of Mennaeus,
+        who possessed the Massyas and the mountainous country of the Ituraeans.
+      supports: [polity]
+    - source: josephus-aj
+      locator: '14.39'
+      quote: >-
+        took cognizance of the country of Ptolemy Menneus, a wicked man, and
+        not less so than Dionysius of Tripoli, who had been beheaded, who was
+        also his relation by marriage; yet did he buy off the punishment of his
+        crimes for a thousand talents
+      supports: [to]
+    - source: josephus-aj
+      locator: '14.66'
+      quote: >-
+        the city was taken on the third month, on the day of the fast, upon the
+        hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
+        Tullius Cicero were consuls
+      supports: [to]
+    - { source: josephus-aj, locator: '13.418' }
+    - { source: myers-2010 }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Ptolemy son of Mennaeus, whom the Damascenes so hated that they called in
+    Aretas, about 85 (AJ 13.392; Schürer); Aristobulus marched on Damascus
+    against him under Salome Alexandra (13.418). Whether he acknowledged
+    Tigranes is not recorded. He bought off Pompey on the march to Damascus
+    in the spring of the year Jerusalem fell, in the consulship of Antonius
+    and Cicero (63; AJ 14.39, 14.66).
+
+- atom: massyas
+  polity: ituraea
+  relation: client
+  from: 63 BCE
+  to: 37 BCE
+  sources:
+    - source: josephus-aj
+      locator: '14.39'
+      quote: >-
+        took cognizance of the country of Ptolemy Menneus, a wicked man, and
+        not less so than Dionysius of Tripoli, who had been beheaded, who was
+        also his relation by marriage; yet did he buy off the punishment of his
+        crimes for a thousand talents
+      supports: [polity, relation]
+    - source: josephus-aj
+      locator: '14.66'
+      quote: >-
+        the city was taken on the third month, on the day of the fast, upon the
+        hundred and seventy-ninth Olympiad, when Caius Antonius and Marcus
+        Tullius Cicero were consuls
+      supports: [from]
+    - source: appian
+      locator: 'Mithr. 106'
+      quote: >-
+        brought under Roman rule without fighting, … also Idumea and Ituraea
+      supports: [relation]
+    - source: schurer-1890
+      locator: 'App. I, pp. 330–331'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        When Pompey arrived, … Ptolemy purchased immunity from him by the
+        payment of a thousand talents
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '49.32.5'
+      quote: >-
+        for he executed Lysanias, whom he himself had made king over them, on
+        the charge that he had favoured Pacorus
+      supports: [polity, relation, to]
+    - source: schurer-1890
+      locator: 'App. I, p. 332'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        At the instigation of Cleopatra, Antony caused Lysanias to be executed
+        in B.C. 36
+      supports: [to]
+    - source: josephus-bj
+      locator: '1.248'
+      quote: >-
+        Lysanias had already succeeded upon the death of his father Ptolemy, the
+        son of Menneus, in the government
+      supports: [polity]
+    - { source: strabo, locator: '16.2.10, 16.2.18' }
+    - { source: sullivan-1990 }
+  startedBy: [pompey-at-damascus]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Ptolemy son of Mennaeus bought off Pompey for a thousand talents in 63
+    (AJ 14.39); his son Lysanias succeeded him c. 40 (BJ 1.248) and was king
+    by Antony's appointment until Antony executed him in 36 (Dio 49.32.5;
+    Schürer), when the ground passes to Cleopatra (aegyptus).
+
+- atom: massyas
+  polity: syria
+  relation: province
+  from: 15 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '16.2.19'
+      quote: >-
+        two legions were stationed there by Agrippa , who also added to it a
+        large portion of the territory of Massyas , as far as the sources of
+        the Orontes .
+      supports: [polity, relation]
+    - source: schurer-1891
+      locator: 'p. 460'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Eusebius gives the year of Abraham 2001, or b.c. 15, as the date of
+        the founding of the colony of Berytus
+      supports: [from]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
+  startedBy: [colony-of-berytus]
+  confidence: probable
+  review: draft
+  note: >-
+    Agrippa's veteran colony at Berytus took in much of the Massyas,
+    Heliopolis with it (Strabo 16.2.19).
 
 - atom: ituraea
   polity: aegyptus
@@ -15148,7 +16695,7 @@
   polity: ituraea
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: schurer-1890
       locator: 'App. I, p. 333'
@@ -15166,7 +16713,7 @@
         It may be taken as certain that the coins with the superscription …
         belong to our Zenodorus … aera Seleuc. or B.C. 32, 30, and 25, which
         precisely fit our hypothesis
-      supports: [to]
+      supports: []
     - source: schurer-1891
       locator: 'p. 428'
       url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
@@ -15185,20 +16732,36 @@
         To Herod he entrusted the tetrarchy of a certain Zenodorus
       supports: [relation]
     - { source: josephus-bj, locator: '1.398' }
+    - source: schurer-1890
+      locator: 'App. I, p. 339'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        In the time of Quirinius, his subordinate general, Q. Aemilius
+        Secundus, undertook a warlike expedition against the Itureans proper
+      supports: [polity]
+    - source: tacitus-ann
+      locator: '12.23'
+      quote: >-
+        Judaea , and Ituraea were attached to the province of Syria , on the
+        deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
+      supports: [polity, relation, to]
   startedBy: [death-of-cleopatra]
-  confidence: probable
+  confidence: uncertain
   review: needs-check
   note: >-
-    Zenodorus "had hired what was called the house of Lysanias" (AJ 15.344);
-    Schürer has him renting it from Cleopatra and keeping it as tetrarch, under
-    tribute, after her death in 30, with coins of his dated 30 and 25; he died
-    in 20, when Augustus gave his tetrarchy to Herod (Dio 54.9.3).
+    Zenodorus' until his death in 20, when Augustus gave Herod the country
+    between Trachonitis and Galilee (paneas). The rest of the Iturean lands
+    stayed with native princes: Ituraeans held a fort on Mount Lebanon when
+    Quirinius sent against them, a Lysanias was tetrarch of Abila under
+    Tiberius (Schürer 338), and a king Sohaemus of the Ituraeans died in 49,
+    when they were added to Syria. Which prince held what between 20 BCE and
+    14 CE is not recorded.
 
 - atom: emesa
   polity: syria
   relation: province
   from: 30 BCE
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: cassius-dio
       locator: '51.2.2'
@@ -15212,14 +16775,20 @@
       quote: >-
         in the spring of the year when Marcus Apuleius and Publius Silius were
         consuls, he went on into Asia
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.9.2'
       quote: >-
         actually gave away certain principalities — to Iamblichus, the son of
         Iamblichus, his ancestral dominion over the Arabians
-      supports: [to]
+      supports: []
     - { source: josephus-bj, locator: '1.393' }
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        gave away certain principalities — to Iamblichus, the son of
+        Iamblichus, his ancestral dominion over the Arabians
+      supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: uncertain
   review: needs-check
@@ -18643,6 +20212,27 @@
     dependent one is not stated, so the row begins between 46, after Iamblichus
     helped Caesar as a friend (AJ 14.129), and 31.
 
+- atom: emesa
+  polity: emesa
+  relation: client
+  from: 20 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        gave away certain principalities — to Iamblichus, the son of
+        Iamblichus, his ancestral dominion over the Arabians
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '18.135'
+      quote: >-
+        Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [polity, to]
+  startedBy: [augustus-settles-the-east]
+  confidence: probable
+  review: draft
+
 - atom: ituraea
   polity: seleucid
   relation: independent
@@ -18869,7 +20459,7 @@
   polity: commagene
   relation: client
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Mithr. 106'
@@ -18910,7 +20500,7 @@
       quote: >-
         In Commagene, on the other hand, King Mithradates II, even though he
         had fought on Antony’s side, was retained in power.
-      supports: [relation, to]
+      supports: [relation]
     - source: cassius-dio
       locator: '54.7.4–9.3'
       quote: >-
@@ -18918,8 +20508,19 @@
         consuls, he went on into Asia … to one Mithridates, though still a mere
         boy, he gave Commagene, inasmuch as its king had put the boy's father
         to death.
-      supports: [relation, to]
+      supports: [relation]
     - { source: facella-2006 }
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        to one Mithridates, though still a mere boy, he gave Commagene
+      supports: [polity, relation]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Around that time (in AD17), the deaths of two kings, Antiochus II of
+        Commagene and Philopator II of Cilicia , troubled their nations
+      supports: [polity, to]
   startedBy: [pompey-subdues-commagene]
   confidence: probable
   review: draft
@@ -19007,6 +20608,28 @@
     consulship of Caesar and Messalla (31, Dio 50.14.2), and Octavian did not
     let his son succeed (Dio 51.2.2). Unclaimed before: the Amanus was
     robbers' country under the last Seleucids.
+
+- atom: amanus
+  polity: amanus
+  relation: client
+  from: 20 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Tarcondimotus, the son of Tarcondimotus, the kingdom of Cilicia,
+        which his father had held, except for a few places on the coast
+      supports: [polity, relation, from]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        the deaths of two kings, Antiochus II of Commagene and Philopator II
+        of Cilicia , troubled their nations
+      supports: [polity, to]
+  startedBy: [augustus-settles-the-east]
+  confidence: probable
+  review: draft
 
 # The Hasmoneans
 
@@ -19150,6 +20773,39 @@
     Schürer in 128, which would start the row a year later. Ends when Pompey
     took Jerusalem in the consulship of Antonius and Cicero (63; AJ 14.66).
 
+- atom: judaea
+  polity: judaea-province
+  relation: province
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [polity, to]
+  startedBy: [archelaus-deposed]
+  confidence: certain
+  review: draft
+  note: >-
+    Archelaus' ethnarchy made a province in 6, under a Roman of equestrian
+    rank and attached to Syria (Josephus AJ 18.2; BJ 2.117).
+
 - atom: judaea-jericho
   polity: judaea
   relation: client
@@ -19254,6 +20910,39 @@
   note: >-
     As judaea: Porphyry puts Antiochus VII's death in 129/128, Schürer in 128.
     The brothers' war of 69 was fought at Jericho (AJ 14.4).
+
+- atom: judaea-jericho
+  polity: judaea-province
+  relation: province
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [polity, to]
+  startedBy: [archelaus-deposed]
+  confidence: probable
+  review: draft
+  note: >-
+    Archelaus' ethnarchy made a province in 6, under a Roman of equestrian
+    rank and attached to Syria (Josephus AJ 18.2; BJ 2.117).
 
 - atom: judaea-joppa
   polity: judaea
@@ -19370,6 +21059,39 @@
     (Gutschmid) or 128 (Schürer 1891, 177–178); drawn from 129, with judaea.
     Joppa is among the Jews' cities under Jannaeus (AJ 13.395) and was taken
     from them by Pompey in 63 (14.74–76).
+
+- atom: judaea-joppa
+  polity: judaea-province
+  relation: province
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [polity, to]
+  startedBy: [archelaus-deposed]
+  confidence: probable
+  review: draft
+  note: >-
+    Archelaus' ethnarchy made a province in 6, under a Roman of equestrian
+    rank and attached to Syria (Josephus AJ 18.2; BJ 2.117).
 
 - atom: judaea-peraea
   polity: seleucid
@@ -19597,7 +21319,7 @@
   polity: judaea
   relation: client
   from: 37 BCE
-  to: after 27 BCE
+  to: 5 BCE
   sources:
     - source: josephus-aj
       locator: '14.487'
@@ -19634,12 +21356,18 @@
       locator: '17.317–320'
       quote: >-
         Now to him it was that Peres and Galilee paid their tribute
-      supports: [polity, to]
+      supports: [polity]
     - source: josephus-aj
       locator: '17.191'
       quote: >-
         having reigned, since he had procured Antigonus to be slain, thirty-four
         years; but since he had been declared king by the Romans, thirty-seven
+      supports: []
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
       supports: [to]
   startedBy: [siege-of-jerusalem-37]
   confidence: probable
@@ -19647,6 +21375,41 @@
   note: >-
     As judaea (the row is judaea's). Peraea was still Herod's at his death,
     when it went with Galilee to Antipas (AJ 17.188, 17.317–320).
+
+- atom: judaea-peraea
+  polity: tetrarchy-antipas
+  relation: client
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-aj
+      locator: '17.188'
+      quote: >-
+        he appointed Antipas, to whom he had before left the kingdom, to be
+        tetrarch of Galilee and Peraea, and granted the kingdom to
+        Archelaus.
+      supports: [polity, from]
+    - source: josephus-aj
+      locator: '17.318'
+      quote: >-
+        Now to him it was that Peres and Galilee paid their tribute
+      supports: [polity, relation]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  startedBy: [augustus-divides-herods-kingdom]
+  confidence: probable
+  review: draft
 
 - atom: judaea-idumaea
   polity: seleucid
@@ -19865,7 +21628,7 @@
   polity: judaea
   relation: client
   from: 38 BCE
-  to: after 27 BCE
+  to: 5 CE
   sources:
     - source: josephus-bj
       locator: '1.303'
@@ -19898,18 +21661,64 @@
       locator: '17.317–320'
       quote: >-
         Idumea, and Judea, and the country of Samaria paid tribute to Archelaus
-      supports: [polity, to]
+      supports: [polity]
     - source: josephus-aj
       locator: '17.191'
       quote: >-
         having reigned, since he had procured Antigonus to be slain, thirty-four
         years; but since he had been declared king by the Romans, thirty-seven
+      supports: []
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [polity]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
       supports: [to]
   confidence: probable
   review: draft
   note: >-
     Herod's from the winter of 39/38 (BJ 1.303), drawn from 38. Still Herod's at
     his death, when it went to Archelaus (AJ 17.317–320).
+
+- atom: judaea-idumaea
+  polity: judaea-province
+  relation: province
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [polity, to]
+  startedBy: [archelaus-deposed]
+  confidence: probable
+  review: draft
+  note: >-
+    Archelaus' ethnarchy made a province in 6, under a Roman of equestrian
+    rank and attached to Syria (Josephus AJ 18.2; BJ 2.117).
 
 - atom: judaea-galilee
   polity: seleucid
@@ -20116,7 +21925,7 @@
   polity: judaea
   relation: client
   from: 39 BCE
-  to: after 27 BCE
+  to: 5 BCE
   sources:
     - source: josephus-aj
       locator: '14.394–395'
@@ -20160,13 +21969,13 @@
       locator: '17.317–320'
       quote: >-
         Now to him it was that Peres and Galilee paid their tribute
-      supports: [polity, to]
+      supports: [polity]
     - source: josephus-aj
       locator: '17.191'
       quote: >-
         having reigned, since he had procured Antigonus to be slain, thirty-four
         years; but since he had been declared king by the Romans, thirty-seven
-      supports: [to]
+      supports: []
     - source: schurer-1891
       locator: 'p. 395'
       url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
@@ -20174,6 +21983,12 @@
         the Galileans had seized the opportunity to rise again against Herod
         … Galilee was without difficulty reconquered.
       supports: []
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [to]
   startedBy: [herod-takes-galilee-and-joppa]
   confidence: probable
   review: draft
@@ -20182,6 +21997,41 @@
     against him in 38 while he was with Antony at Samosata, and he took it
     back "without difficulty" (Schürer 395). Still Herod's at his death, when it
     went to Antipas (AJ 17.188, 17.317–320).
+
+- atom: judaea-galilee
+  polity: tetrarchy-antipas
+  relation: client
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-aj
+      locator: '17.188'
+      quote: >-
+        he appointed Antipas, to whom he had before left the kingdom, to be
+        tetrarch of Galilee and Peraea, and granted the kingdom to
+        Archelaus.
+      supports: [polity, from]
+    - source: josephus-aj
+      locator: '17.318'
+      quote: >-
+        Now to him it was that Peres and Galilee paid their tribute
+      supports: [polity, relation]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  startedBy: [augustus-divides-herods-kingdom]
+  confidence: probable
+  review: draft
 
 - atom: samaria
   polity: seleucid
@@ -20291,6 +22141,39 @@
     for a year, took it and "demolished it entirely" (13.275–281), which
     Schürer (1891, 283–284) puts between 111 and 107, "probably not long
     before" 107. It is drawn from 111, the earliest year.
+
+- atom: samaria
+  polity: judaea-province
+  relation: province
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [polity, to]
+  startedBy: [archelaus-deposed]
+  confidence: probable
+  review: draft
+  note: >-
+    Archelaus' ethnarchy made a province in 6, under a Roman of equestrian
+    rank and attached to Syria (Josephus AJ 18.2; BJ 2.117).
 
 - atom: syria-palaestina
   polity: seleucid
@@ -20515,6 +22398,34 @@
     is in the list of the Jews' cities at his death (13.395). Hippos is not in
     that list, but Pompey took it from them (AJ 14.75).
 
+- atom: gadara-hippos
+  polity: syria
+  relation: province
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: josephus-bj
+      locator: '2.97'
+      quote: >-
+        but as to the Grecian cities, Gaza , and Gadara , and Hippos , he
+        cut them off from the kingdom, and added them to Syria .
+      supports: [polity, relation]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
+  startedBy: [augustus-divides-herods-kingdom]
+  confidence: probable
+  review: draft
+
 - atom: strato-tower
   polity: seleucid
   relation: independent
@@ -20646,6 +22557,39 @@
     is the first city on the list of the Jews' possessions after his three
     years' war of 84–81 (13.395). When it passed is not stated: the range is
     103 to that list. Drawn from 103, the earliest year.
+
+- atom: strato-tower
+  polity: judaea-province
+  relation: province
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, relation, from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [polity, to]
+  startedBy: [archelaus-deposed]
+  confidence: probable
+  review: draft
+  note: >-
+    Archelaus' ethnarchy made a province in 6, under a Roman of equestrian
+    rank and attached to Syria (Josephus AJ 18.2; BJ 2.117).
 
 - atom: palaestina-coast
   polity: seleucid
@@ -20879,6 +22823,34 @@
     usual reckoning. The atom's eastern corner holds Marisa, which Hyrcanus I
     had taken with Idumaea (13.257); at this grain it follows Gaza.
 
+- atom: gaza
+  polity: syria
+  relation: province
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: josephus-bj
+      locator: '2.97'
+      quote: >-
+        but as to the Grecian cities, Gaza , and Gadara , and Hippos , he
+        cut them off from the kingdom, and added them to Syria .
+      supports: [polity, relation]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
+  startedBy: [augustus-divides-herods-kingdom]
+  confidence: probable
+  review: draft
+
 - atom: nabataea-moab
   polity: judaea
   relation: independent
@@ -21103,7 +23075,7 @@
   polity: nabataea
   relation: client
   from: 62 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: josephus-aj
       locator: '14.80'
@@ -21142,8 +23114,23 @@
         Obodas IL, about B.C. 28-9, was king during the campaign of Aeiius
         Gallus against the southern Arabians, B.C. 25-24, in which campaign a
         thousand Nabatean auxiliary troops took part.
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - { source: sullivan-1990 }
+    - source: strabo
+      locator: '16.4.21'
+      quote: >-
+        at present both they and the Syrians are subject to the Romans.
+      supports: [relation]
+    - source: josephus-aj
+      locator: '16.355'
+      quote: >-
+        he accepted of his presents, and confirmed him in his government.
+      supports: [polity, relation]
+    - source: josephus-aj
+      locator: '18.109'
+      quote: >-
+        Aretas (the king of Arabia Petres) and Herod had a quarrel
+      supports: [polity, to]
   startedBy: [scaurus-against-aretas]
   confidence: uncertain
   review: needs-check
@@ -21968,3 +23955,72 @@
     38.10), Characene's independence under Hyspaosines, and
     Tigranes' conquest of northern Mesopotamia and Adiabene (Strabo 11.14.15),
     none of which has a line the sources give at this grain.
+
+- atom: auranitis
+  polity: judaea
+  relation: client
+  from: 23 BCE
+  to: 5 BCE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 453'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        in B.C. 23, at the time when Herod sent his sons Alexander and
+        Aristobulus for their education to Kome, he received the districts
+        of Trachonitis, Batanea, and Auranitis
+      supports: [polity, from]
+    - source: josephus-aj
+      locator: '15.343'
+      quote: >-
+        he bestowed on him Trachon , and Batanea , and Auranitis
+      supports: [polity, relation]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [to]
+  startedBy: [augustus-grants-trachonitis]
+  confidence: probable
+  review: draft
+  note: >-
+    Given to Herod to end the raiding from Trachonitis, which Zenodorus had
+    shared in (AJ 15.343–348; BJ 1.398–399); Schürer's year, 23.
+
+- atom: auranitis
+  polity: tetrarchy-philip
+  relation: client
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.95'
+      quote: >-
+        but Batanea , and Trachonitis , and Auranitis , and certain parts of
+        Zeno 's house about Jamnia , with a revenue of a hundred talents,
+        were made subject to Philip
+      supports: [polity, relation]
+    - source: josephus-aj
+      locator: '17.319'
+      quote: >-
+        Batanea, with Trachonitis, as well as Auranitis, with a certain part
+        of what was called the House of Zenodorus, paid the tribute of one
+        hundred talents to Philip
+      supports: [polity, relation]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  startedBy: [augustus-divides-herods-kingdom]
+  confidence: probable
+  review: draft
