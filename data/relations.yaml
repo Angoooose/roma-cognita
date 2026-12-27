@@ -3482,7 +3482,7 @@
   type: allied-to
   of: rome
   from: 65 BCE
-  to: after 36 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '37.2.7'
@@ -3510,23 +3510,37 @@
         embassies to seek our friendship
       supports: []
     - { source: cassius-dio, locator: '37.2' }
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [type, of, to]
   confidence: uncertain
   review: needs-check
   note: >-
     Submitted to Pompey after his invasion of 65. Last attested in 36, when
     Canidius beat Pharnabazus and brought the Iberians into alliance (Dio
-    49.24.1); the relation ends open there, as the claim does. Augustus records
-    their kings' embassies seeking his friendship (Res Gestae 31) without a
-    date. Allied, not client: the
-    texts have Artoces send his children and conclude a treaty (Dio 37.2.7) and
-    the Iberians make an alliance (49.24.1); none has Rome set up, depose or
-    call its king subject.
+    49.24.1); the relation ends open there, as the claim does. Augustus
+    records their kings' embassies seeking his friendship (Res Gestae 31)
+    without a date. Allied, not client: the texts have Artoces send his
+    children and conclude a treaty (Dio 37.2.7) and the Iberians make an
+    alliance (49.24.1); none has Rome set up, depose or call its king
+    subject. Rome's friends still under Augustus, who had embassies from
+    their kings (Res Gestae 31), and under Rome's protection in 23 CE (Tac.
+    Ann. 4.5).
 
 - polity: albania
   type: allied-to
   of: rome
   from: 65 BCE
-  to: after 36 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '49.24.1'
@@ -3562,18 +3576,32 @@
         the Iberians.
       supports: [from]
     - { source: plutarch, locator: 'Pompey 35' }
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [type, of, to]
   confidence: uncertain
   review: needs-check
   note: >-
-    Oroeses sued for peace after Pompey's campaign of 65. Last attested in 36,
-    when Canidius, in the year of Gellius and Nerva, beat Zober and
+    Oroeses sued for peace after Pompey's campaign of 65. Last attested in
+    36, when Canidius, in the year of Gellius and Nerva, beat Zober and
     "conciliated" the Albanians as he had the Iberians (Dio 49.24.1); the
-    relation ends open there, as the claim does. Augustus records their kings'
-    embassies seeking his friendship (Res Gestae 31) without a date. Allied,
-    not client: Pompey "granted peace"
-    (Dio 37.5.1) and "made a formal treaty" with the prince (Magie I 359), and
-    Canidius "conciliated" them (49.24.1); none has Rome set up, depose or call
-    its king subject.
+    relation ends open there, as the claim does. Augustus records their
+    kings' embassies seeking his friendship (Res Gestae 31) without a date.
+    Allied, not client: Pompey "granted peace" (Dio 37.5.1) and "made a
+    formal treaty" with the prince (Magie I 359), and Canidius
+    "conciliated" them (49.24.1); none has Rome set up, depose or call its
+    king subject. Rome's friends still under Augustus, who had embassies
+    from their kings (Res Gestae 31), and under Rome's protection in 23 CE
+    (Tac. Ann. 4.5).
 
 - polity: armenia
   type: client-of
@@ -3717,7 +3745,7 @@
   type: client-of
   of: rome
   from: c. 41 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: rostovtzeff-1922
       locator: 'p. 151'
@@ -3760,18 +3788,34 @@
         But since the time of Mithridates the kingdom has been subject to the
         Romans.
       supports: [type, of, to]
+    - source: cassius-dio
+      locator: '54.24.6'
+      quote: >-
+        they laid down their arms and were delivered up to Polemon; and
+        the woman Dynamis became his wife, naturally not without the
+        sanction of Augustus.
+      supports: [type, of]
+    - source: minns-1913
+      locator: 'p. 596'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        a servi mamauissio from Phanagoria tells us that he was
+        reigning in a.b. 3r3=A.D. 17
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
     Asander's recognition as king. Rostovtzeff has it from Antony after
-    Caesar's death, "as archon and later as king"; on Vnukov and Kovalenko's
-    dating of the coins (archon years 1–4 from 44/43 at the earliest, king
-    from year 4) the royal title comes in 41/40 at the earliest, and the row
-    starts there. Ps.-Lucian has him "proclaimed king of Bosporus by the
-    divine Augustus", and Magie the recognition "probably from Augustus",
-    which would put it later, perhaps after Actium; hence uncertain. Strabo
-    has the kingdom "subject to the Romans" in his own day. See the claim on
-    bosporus.
+    Caesar's death, "as archon and later as king"; on Vnukov and
+    Kovalenko's dating of the coins (archon years 1–4 from 44/43 at the
+    earliest, king from year 4) the royal title comes in 41/40 at the
+    earliest, and the row starts there. Ps.-Lucian has him "proclaimed king
+    of Bosporus by the divine Augustus", and Magie the recognition
+    "probably from Augustus", which would put it later, perhaps after
+    Actium; hence uncertain. Strabo has the kingdom "subject to the Romans"
+    in his own day. See the claim on bosporus. Agrippa gave the kingdom to
+    Polemon in 14 (Dio 54.24); Aspurgus, reigning by 17 CE, styled himself
+    friend of Caesar and of the Romans (Minns p. 596).
 
 - polity: mauretania-roman
   type: province-of
@@ -4303,7 +4347,7 @@
   type: allied-to
   of: parthia
   from: { earliest: 32 BCE, latest: 30 BCE }
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: cassius-dio
       locator: '49.44.3–4'
@@ -4376,6 +4420,94 @@
     held his crown by their strength, an ally by the closest type the texts
     describe, as the claims on armenia and sophene say.
 
+- polity: armenia
+  type: client-of
+  of: rome
+  from: 20 BCE
+  to: 2 BCE
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        I preferred, following the model set by our ancestors, to hand
+        over that kingdom to Tigranes … Tiberius Nero, who was then my
+        stepson, carried this out.
+      supports: [type, of]
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: [from]
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The Parthian, breaking away from his alliance with us, laid
+        hold of Armenia
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    As the claim on armenia.
+
+- polity: armenia
+  type: allied-to
+  of: parthia
+  from: 1 BCE
+  to: 1 CE
+  sources:
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The Parthian, breaking away from his alliance with us, laid
+        hold of Armenia
+      supports: [type, of]
+    - source: cassius-dio
+      locator: '55.10.18'
+      quote: >-
+        When the Armenians revolted and the Parthians joined with them
+      supports: [of, from]
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        This was in the following year, when Publius Vinicius and
+        Publius Varus were consuls [2 CE].
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    As the claim on armenia.
+
+- polity: armenia
+  type: client-of
+  of: rome
+  from: 2 CE
+  to: 9 CE
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        When the same people later rebelled and went to war, I subdued
+        them through the agency of my son Gaius and handed them over to
+        be ruled by King Ariobarzanes
+      supports: [type, of]
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        This was in the following year, when Publius Vinicius and
+        Publius Varus were consuls [2 CE].
+      supports: [from]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        was proclaimed king about a.p. 12.
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    As the claim on armenia.
+
 - polity: atropatene
   type: allied-to
   of: rome
@@ -4418,7 +4550,7 @@
   type: client-of
   of: parthia
   from: { earliest: 32 BCE, latest: 30 BCE }
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: cassius-dio
       locator: '49.44.4'
@@ -4446,6 +4578,78 @@
     Mede was deposed by the Parthians and Artaxes, and Media "lost" with
     Armenia (Dio 49.44.4); in Strabo's day the Atropatenians were "paying
     court to the Parthians" (11.13.2). No text names a king Parthia set up.
+
+- polity: atropatene
+  type: allied-to
+  of: rome
+  from: 20 BCE
+  to: 9 CE
+  sources:
+    - source: strabo
+      locator: '11.13.2'
+      quote: >-
+        they themselves have attained to friendship with Caesar. But
+        they are also paying court to the Parthians at the same time.
+      supports: [type, of]
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [type, of]
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: [from]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On his first attempt to secure the throne, in 4.D. 9/10,
+        Artabanus was badly defeated
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Augustus gave the Medes their king Ariobarzanes at their asking (Res
+    Gestae 33), and Strabo has them Caesar's friends while courting the
+    Parthians (11.13.2). Neither is dated: drawn from the settlement of the
+    east in 20 to the year Artabanus, then king of Media, is first found
+    fighting for the Parthian throne.
+
+- polity: atropatene
+  type: client-of
+  of: parthia
+  from: 10 CE
+  to: after 14 CE
+  sources:
+    - source: josephus-aj
+      locator: '18.48'
+      quote: >-
+        So they presently invited Artabanus, king of Media, to be their
+        king
+      supports: [type, of]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On his first attempt to secure the throne, in 4.D. 9/10,
+        Artabanus was badly defeated
+      supports: [from]
+    - source: strabo
+      locator: '11.13.1'
+      quote: >-
+        and his succession of descendants is preserved to this day
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Artabanus, an Arsacid, was king of Media when the Parthians called him
+    (Josephus AJ 18.48), and took Parthia about 12. No text says how Media
+    Atropatene stood once he had; it is drawn with Parthia from his first
+    attempt, 9/10.
 
 # --- from 133 BCE: Anatolia --------------------------------------------------
 

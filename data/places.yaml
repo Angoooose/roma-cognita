@@ -3163,12 +3163,18 @@
   location: [36.4686, 45.351]
   names:
     - { text: Panticapaeum, preferred: true }
+    - { text: Caesarea }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 2
   status: royal seat
   labelSide: e
   sources:
+    - source: strabo
+      locator: '11.2.10'
+      quote: >-
+        Panticapaion is the metropolis of the European Bosporians
+      supports: [to, status]
     - source: pleiades
       locator: places/854719
       url: https://pleiades.stoa.org/places/854719/json
@@ -3193,10 +3199,12 @@
   confidence: certain
   review: draft
   note: >-
-    "The metropolis of the Bosporians" (Strabo 7.4.4): the Spartocids' seat to
-    c. 108, and later Machares', and Mithridates' own, who died there in 63
-    (App. Mithr. 107–111). Kept a royal seat through the years the Bosporus was
-    the king's ground (c. 108–86), when a son of his held it (Plut. Sulla 11.2).
+    "The metropolis of the Bosporians" (Strabo 7.4.4): the Spartocids' seat
+    to c. 108, and later Machares', and Mithridates' own, who died there in
+    63 (App. Mithr. 107–111). Kept a royal seat through the years the
+    Bosporus was the king's ground (c. 108–86), when a son of his held it
+    (Plut. Sulla 11.2). Augustus' Bosporan rulers gave it the name Caesarea
+    (Rostovtzeff).
 
 - id: beneventum
   pleiades: '432721'
@@ -6001,18 +6009,23 @@
   names:
     - { text: Edessa, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: royal seat
       from: c. 132 BCE
-      to: after 27 BCE
+      to: after 14 CE
       note: >-
         From the Chronicle of Edessa's first entry, "In the year 180 kings began
         to rule in Edessa" (133/132); the first king of the Edessene list is
         Aryu (Segal 1970).
   labelSide: n
   sources:
+    - source: tacitus-ann
+      locator: '12.12'
+      quote: >-
+        being detained by him, day after day, in the town of Edessa
+      supports: [to]
     - { source: pleiades, locator: places/658457 }
   confidence: certain
   review: draft
@@ -6024,10 +6037,15 @@
   names:
     - { text: Nisibis, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
+    - source: josephus-aj
+      locator: '18.313'
+      quote: >-
+        There was also the city Nisibis
+      supports: [to]
     - { source: pleiades, locator: places/874623 }
   confidence: certain
   review: draft
@@ -6186,10 +6204,17 @@
     - { text: Chersonesus, preferred: true }
     - { text: Chersonesos }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: w
   sources:
+    - source: strabo
+      locator: '7.4.3'
+      quote: >-
+        So from that time on down to the present the city of the
+        Chersonesites has been subject to the potentates of the
+        Bosporus.
+      supports: [to]
     - { source: pleiades, locator: places/226564 }
   confidence: certain
   review: draft
@@ -6200,14 +6225,31 @@
   location: [36.9597, 45.2763]
   names:
     - { text: Phanagoria, preferred: true }
+    - { text: Agrippia }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: s
   sources:
+    - source: strabo
+      locator: '11.2.10'
+      quote: >-
+        while Phanagoreium (for the name of the city is also spelled
+        thus) is the metropolis of the Asiatic Bosporians.
+      supports: [to]
+    - source: rostovtzeff-1922
+      locator: 'p. 157'
+      url: https://archive.org/download/in.ernet.dli.2015.280370/2015.280370.Iranians-And_djvu.txt
+      quote: >-
+        Agrippea and Caesarea, the new names imposed by Augustus, as
+        Or&hmkov has seen, on the two capitals of Queen Dynamis’
+      supports: []
     - { source: pleiades, locator: places/854724 }
   confidence: certain
   review: draft
+  note: >-
+    "The metropolis of the Asiatic Bosporians" (Strabo 11.2.10), called
+    Agrippia under Augustus.
 
 - id: dioscurias
   pleiades: '857107'
@@ -6216,11 +6258,97 @@
   names:
     - { text: Dioscurias, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   labelSide: e
   sources:
+    - source: strabo
+      locator: '11.2.18'
+      quote: >-
+        And near Dioscurias flows the Chares River.
+      supports: [to]
     - { source: pleiades, locator: places/857107 }
+  confidence: certain
+  review: draft
+
+- id: tanais
+  pleiades: '825397'
+  kind: settlement
+  location: [39.3357, 47.2687]
+  names:
+    - { text: Tanais, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  labelSide: e
+  sources:
+    - source: pleiades
+      locator: places/825397
+      url: https://pleiades.stoa.org/places/825397/json
+      quote: >-
+        reprPoint: [39.33567056699745, 47.26868779057921]
+      supports: [location]
+    - source: strabo
+      locator: '11.2.3'
+      quote: >-
+        inhabited city bearing the same name, Tanais; it was founded by
+        the Greeks who held the Bosporus
+      supports: [from, to]
+  confidence: certain
+  review: draft
+  note: >-
+    The Bosporans' town at the mouth of the Don, sacked by Polemon "because
+    it would not obey him" (Strabo 11.2.3) and lived in again.
+
+- id: gorgippia
+  pleiades: '825265'
+  kind: settlement
+  location: [37.31, 44.8941]
+  names:
+    - { text: Gorgippia, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  labelSide: s
+  sources:
+    - source: pleiades
+      locator: places/825265
+      url: https://pleiades.stoa.org/places/825265/json
+      quote: >-
+        reprPoint: [37.3100281, 44.89409175]
+      supports: [location]
+    - source: strabo
+      locator: '11.2.10'
+      quote: >-
+        There is also a place called Gorgipia in the Syndic territory,
+        the royal residence of the Sindi
+      supports: [from, to]
+  confidence: certain
+  review: draft
+
+- id: theodosia
+  pleiades: '854743'
+  kind: settlement
+  location: [35.3788, 45.0461]
+  names:
+    - { text: Theodosia, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  labelSide: s
+  sources:
+    - source: pleiades
+      locator: places/854743
+      url: https://pleiades.stoa.org/places/854743/json
+      quote: >-
+        reprPoint: [35.378768, 45.04609]
+      supports: [location]
+    - source: strabo
+      locator: '7.4.4'
+      quote: >-
+        the city Theodosia. It is situated in a fertile plain and has a
+        harbor that can accommodate as many as a hundred ships
+      supports: [from, to]
   confidence: certain
   review: draft
 
@@ -6231,12 +6359,17 @@
   names:
     - { text: Artaxata, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
-    - { value: royal seat, from: before 133 BCE, to: after 27 BCE }
+    - { value: royal seat, from: before 133 BCE, to: after 14 CE }
   labelSide: e
   sources:
+    - source: tacitus-ann
+      locator: '2.56'
+      quote: >-
+        a gathered multitude, in the city of Artaxata
+      supports: [to, status]
     - { source: pleiades, locator: places/874361 }
   confidence: certain
   review: draft
@@ -6249,7 +6382,7 @@
     - { text: Tigranocerta, preferred: true }
     - { text: Cholimma }
   from: before 77 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 3
   status:
     - value: royal seat
@@ -6262,6 +6395,13 @@
         12.2.9; App. Mithr. 67, 84–86).
   labelSide: e
   sources:
+    - source: pliny-nh
+      locator: '6.26'
+      quote: >-
+        in the Greater Arsamosata, which lies near the Euphrates,
+        Carcathiocerta upon the Tigris, Tigranocerta which stands on an
+        elevated site
+      supports: [to]
     - source: pleiades
       locator: places/874774
       url: https://pleiades.stoa.org/places/874774/json
@@ -6322,6 +6462,127 @@
     Barrington map 89 D3; Silvan (Martyropolis) and other sites have been
     proposed. Broughton's running head for 69 reads "09 B.C." in the scan.
     Strabo, writing under Augustus, has Lucullus leave it "a small village".
+
+- id: seleucia-on-the-tigris
+  pleiades: '894084'
+  kind: settlement
+  location: [44.5238, 33.0979]
+  names:
+    - { text: Seleucia on the Tigris, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 2
+  labelSide: e
+  sources:
+    - source: pleiades
+      locator: places/894084
+      url: https://pleiades.stoa.org/places/894084/json
+      quote: >-
+        reprPoint: [44.523773, 33.097897999999994]
+      supports: [location]
+    - source: pliny-nh
+      locator: '6.122'
+      quote: >-
+        Seleucia, however, still bears the surname of Babylonia: it is
+        a free and independent city
+      supports: [to]
+    - source: tacitus-ann
+      locator: '6.42'
+      quote: >-
+        the powerful city-state of Seleucia on the Tigris, defended by
+        walls
+      supports: [from, to]
+  confidence: certain
+  review: draft
+  note: >-
+    The great Greek city of Babylonia, with its own council under the
+    Parthians (Tac. Ann. 6.42; Pliny 6.122). Vonones fled to it when
+    Artabanus beat him (Josephus AJ 18.50).
+
+- id: ctesiphon
+  pleiades: '893976'
+  kind: settlement
+  location: [44.5812, 33.0947]
+  names:
+    - { text: Ctesiphon, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 2
+  status: royal seat
+  labelSide: w
+  sources:
+    - source: pleiades
+      locator: places/893976
+      url: https://pleiades.stoa.org/places/893976/json
+      quote: >-
+        reprPoint: [44.58122266666666, 33.094703]
+      supports: [location]
+    - source: strabo
+      locator: '16.1.16'
+      quote: >-
+        The kings usually passed the winter there
+      supports: [status, from, to]
+  confidence: certain
+  review: draft
+  note: >-
+    The Parthian kings' winter residence across the Tigris from Seleucia
+    (Strabo 16.1.16); Artabanus was proclaimed there about 12 CE.
+
+- id: ecbatana
+  pleiades: '903021'
+  kind: settlement
+  location: [48.5164, 34.8055]
+  names:
+    - { text: Ecbatana, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  status: royal seat
+  labelSide: e
+  sources:
+    - source: pleiades
+      locator: places/903021
+      url: https://pleiades.stoa.org/places/903021/json
+      quote: >-
+        reprPoint: [48.516405750000004, 34.80555515]
+      supports: [location]
+    - source: strabo
+      locator: '11.13.1'
+      quote: >-
+        the Parthians continue to use this as a royal residence even
+        now
+      supports: [status, from, to]
+  confidence: certain
+  review: draft
+  note: >-
+    The old capital of Media, where the Parthian kings spent the summer
+    (Strabo 11.13.1).
+
+- id: susa
+  pleiades: '912936'
+  kind: settlement
+  location: [48.2535, 32.1899]
+  names:
+    - { text: Susa, preferred: true }
+    - { text: Seleucia on the Eulaeus }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 3
+  labelSide: e
+  sources:
+    - source: pleiades
+      locator: places/912936
+      url: https://pleiades.stoa.org/places/912936/json
+      quote: >-
+        reprPoint: [48.253537054323495, 32.189934471571]
+      supports: [location]
+    - source: strabo
+      locator: '15.3.2'
+      quote: >-
+        and has a very considerable city, Susa.
+      supports: [from, to]
+  confidence: certain
+  review: draft
 
 - id: arpinum
   pleiades: '432700'
