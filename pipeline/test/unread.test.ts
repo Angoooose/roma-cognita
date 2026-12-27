@@ -9,7 +9,7 @@ describe('the city past the year its sources are read to', () => {
     d.places.find((p) => p.id === id) as (typeof loaded.places)[number]
 
   it('carries what still stood on to the last year', () => {
-    const [was, now] = [raw, loaded].map((d) => find(d as never, 'via-appia'))
+    const [was, now] = [raw, loaded].map((d) => find(d as never, 'clivus-victoriae'))
     expect(unread(was.to)).toBe(true)
     expect(now.to.year).toBe(WINDOW[1])
   })

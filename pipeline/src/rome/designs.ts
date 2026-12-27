@@ -317,6 +317,10 @@ export interface OtherDesign {
     | 'fallen-lion'
     | 'parthicus'
     | 'miliarium'
+    | 'cornificia'
+    | 'horreum'
+    | 'pyramid'
+    | 'testaccio'
     | 'plain'
   [k: string]: unknown
 }

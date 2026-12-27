@@ -124,7 +124,7 @@ The data ends `domus-augusti` at 36 and draws the House of Livia as his. For 27 
 - Proposed `horrea-agrippiana` (warehouse, Horrea Agrippiana / Warehouses of Agrippa). DAR coordinates 41.89066, 12.48503. Between the vicus Tuscus and the foot of the Palatine; same orientation as the later Domus Tiberiana (P&A).
 - Dates: not attested. Agrippa's, so inferred 33–12.
 - Form: court ringed by rooms of ashlar, engaged Corinthian columns of Augustan date, more than one storey (upper storeys in brick are later), opus spicatum floor. No dimensions read.
-- Dispute: plan trapezoidal (P&A) or rectangular (DAR, after Bauer). Carandini takes it for the later Horrea Germaniciana et Agrippiniana; the altar to the Genius of the Horrea Agrippiana in the court is the case against (DAR). Marble Plan fragments once assigned to it are no longer accepted (DAR).
+- Size: 52.5 m across between outer walls (OpenStreetMap relation 13426221); a rough square with about 30 shops (University of Tübingen). Dispute: plan trapezoidal (P&A) or rectangular (DAR, after Bauer). Carandini takes it for the later Horrea Germaniciana et Agrippiniana; the altar to the Genius of the Horrea Agrippiana in the court is the case against (DAR). Marble Plan fragments once assigned to it are no longer accepted (DAR).
 - Quote: P&A: "The excavated portion consists of a trapezoidal court" (archive.org full text).
 - Grade B. Importance: medium–high: the one large Augustan building known in the Velabrum.
 
@@ -172,7 +172,7 @@ No damage or rebuilding found for Portunus, the round temple by the river, Fortu
 
 ### Diana (`aedes-dianae-aventinensis`)
 - Rebuilt by L. Cornificius (Suet. Aug. 29). No year read. His triumph from Africa in 33 is the usual starting point (UNREAD), which would put the works in the 20s.
-- Form: the Marble Plan (3rd century) shows an octastyle temple with a double colonnade round it, in a portico (DAR, P&A); presumably Cornificius'. Dimensions not read. Site: the fragment's position is disputed by about 300 m (Vendittelli); traditional place midway between S. Sabina and S. Prisca.
+- Form: the Marble Plan (3rd century) shows an octastyle temple with a double colonnade round it, in a portico (DAR, P&A); presumably Cornificius'. Measured on Stanford's photographs of fragment 22 against Minerva's 22 × 45 m: about 30 m across and 60–70 long. Site: the fragment's position is disputed by about 300 m (Vendittelli); traditional place midway between S. Sabina and S. Prisca.
 - Quote: P&A: "drawn as octostyle and dipteral, surrounded by a double colonnade" (archive.org full text).
 - Grade B. Importance: high: it would be the largest temple on the hill. The data holds it as a plain shape with no rebuilding; a year has to be chosen and marked as a guess.
 
@@ -219,7 +219,8 @@ Nothing found. No dated change to houses on the Aventine. S. Sabina colonnades o
 ### Pyramid of Cestius
 - Proposed `sepulcrum-cestii` (tomb, Sepulcrum C. Cestii / Pyramid of Cestius). Built after 18 (the sumptuary law) and before Agrippa's death in 12. Show one building year then standing, the year being a guess (the inscription's 330 days: UNREAD).
 - DAR 41.87616, 12.48099, between the via Ostiensis and the street round the Aventine; the standing monument is the Augustan one.
-- Form (P&A): brick-faced concrete under white marble, 27 m high, about 22 m square, on travertine; inscriptions on east and west faces; two statue bases before the west side. Chamber 5.95 × 4.10 × 4.80 m. It stood free: the wall round it is 3rd century.
+- Size: 29.50 m square and 36.40 m high, built in 330 days (Soprintendenza Speciale di Roma, https://soprintendenzaspecialeroma.it/luoghi/piramide-di-caio-cestio/); the standing outline agrees (OpenStreetMap way 432946457). P&A's 27 m by 22 are wrong.
+- Form (P&A): brick-faced concrete under white marble, on travertine; inscriptions on east and west faces; two statue bases before the west side. Chamber 5.95 × 4.10 × 4.80 m. The city wall that runs into it is 3rd century; a wall of tufa blocks of its own ran round it, with four columns at its corners (Turismo Roma).
 - Quote: P&A: "It is of brick-faced concrete covered with slabs of white \nmarble, is 27 metres high and about 22 square"
 - Grade A. Importance: high.
 

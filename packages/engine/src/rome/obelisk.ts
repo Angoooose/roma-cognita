@@ -1,5 +1,7 @@
 /**
- * Augustus' obelisk in the Campus Martius, its noon line, and the works of raising it.
+ * Augustus' two obelisks: that in the Campus Martius, with its noon line, and that in the
+ * Circus, 23.70 m high (Platner & Ashby, Obeliscus Augusti in Circo Maximo), which had the same
+ * inscription on its base; and the works of raising them. What follows is of the first.
  *
  * The shaft is of red granite, 21.79 m high and covered with hieroglyphs (Platner & Ashby,
  * Obeliscus Augusti). On its granite base and with the gilt ball Novius Facundus put on its
@@ -31,6 +33,7 @@ import {
   pit,
   planks,
   shed,
+  dirt,
   type Site,
   stack,
   trodden,
@@ -45,11 +48,14 @@ export interface Obelisk {
   /** Its shaft with its point, its thickness at foot and head, and the whole height, metres. */
   shaft: { h: number; foot: number; head: number; point: number }
   whole: number
-  /** The strip of paving: its width, and how far it runs past the longest shadow. */
-  strip: { w: number; past: number }
+  /** The strip of paving: its width, and how far it runs past the longest shadow. Without it, no ball. */
+  strip?: { w: number; past: number }
   /** The latitude it stands at, degrees. */
   latitude: number
+  /** How far under its site's level it stands, metres: in the Circus, on the sunk arena. */
+  sunk?: number
 }
+type Gnomon = Obelisk & { strip: { w: number; past: number } }
 
 const GRANITE = new THREE.Color('#C2A597')
 const CUT = new THREE.Color('#97776B')
@@ -76,10 +82,11 @@ interface Lie {
 const UPRIGHT = (z: number): Lie => ({ at: [0, 0, z], up: [0, 0, 1], across: [1, 0, 0] })
 
 export function obelisk(F: Frame, d: Obelisk) {
-  noonLine(F.sub(0, d.foot), d)
-  const S = F.sub(0, d.foot, d.turn)
+  const S = F.sub(0, d.foot, d.turn, -(d.sunk ?? 0))
   base(S)
   shaft(S, d, UPRIGHT(BASE.top))
+  if (!d.strip) return
+  noonLine(F.sub(0, d.foot), d as Gnomon)
   ball(S, d)
 }
 
@@ -204,7 +211,7 @@ function ball(F: Frame, d: Obelisk) {
 }
 
 /** The strip of paving north from it, and the bronze let into it. */
-function noonLine(F: Frame, d: Obelisk, from = 4, to = Infinity) {
+function noonLine(F: Frame, d: Gnomon, from = 4, to = Infinity) {
   const z = 0.14
   const half = d.strip.w / 2
   const longest = noonShadow(d.whole, d.latitude, -Math.PI / 2)
@@ -235,8 +242,10 @@ function noonLine(F: Frame, d: Obelisk, from = 4, to = Infinity) {
 
 export function obeliskWorks(F: Frame, d: Obelisk) {
   yearly(F, YEARS, (S0, i) => {
-    const S = S0.sub(0, d.foot, d.turn)
-    trodden(S, [-34, 34, -34, 34], 4, (u, v) => Math.hypot(u, v) - 22, 9)
+    const S = S0.sub(0, d.foot, d.turn, -(d.sunk ?? 0))
+    // On the arena's sand no grass is worn away round it.
+    if (d.sunk) dirt(S, [-17, 17, -17, 17], 3)
+    else trodden(S, [-34, 34, -34, 34], 4, (u, v) => Math.hypot(u, v) - 22, 9)
     if (i === 0) founding(S, d)
     else raising(S, d)
   })
@@ -341,7 +350,7 @@ function raising(S: Site, d: Obelisk) {
   // Guys from its head, to hold it as it comes upright.
   const head = on(0.95)
   for (const e of [-1, 1]) beam(S, head, [e * 13, 24, 0.4], 0.1, SITE.rope)
-  noonLine(S.sub(0, 0, -d.turn), d, 6, 20)
+  if (d.strip) noonLine(S.sub(0, 0, -d.turn), d as Gnomon, 6, 20)
   clutter(S, () => {
     for (let j = 0; j < 4; j++)
       stack(S.sub(-18 + (j % 2) * 5, 14 + Math.floor(j / 2) * 3), TRAVERTINE, 3, 2, j * 7)

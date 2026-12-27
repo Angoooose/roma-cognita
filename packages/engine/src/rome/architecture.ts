@@ -1367,6 +1367,8 @@ export interface Temple {
   fullPorch?: boolean
   order: Order
   column: number
+  /** A second ring of columns within the first, all round the cella. */
+  dipteral?: boolean
   /** Its columns' lower diameter, where it is known; otherwise by their height and order. */
   diameter?: number
   /**
@@ -1719,9 +1721,16 @@ export function temple(
       cols.push([us[0], vv], [us[nF - 1], vv])
     }
     if (t.plan === 'peripteral') for (const u of us.slice(1, -1)) cols.push([u, colBack])
+    if (t.dipteral) {
+      for (let j = 1; j < nL - 1; j++)
+        for (const u of [us[1], us[nF - 2]]) cols.push([u, colFront - sl * j])
+      for (const j of [1, nL - 2])
+        for (const u of us.slice(2, -2)) cols.push([u, colFront - sl * j])
+    }
     // The pronaos: a third of the colonnade's length, or two bays, or the porch's rows.
     cellaFront =
       colFront - Math.max(2 * sl, (colFront - colBack) * 0.3, s * (rows - 1) + D * 1.2)
+    if (t.dipteral) cellaFront = colFront - sl * 3
     if (t.plan === 'sine-postico') colBack = back
     if (t.engaged) cellaFront = colFront - sl * rows + D * 0.5
   } else {
@@ -1751,7 +1760,7 @@ export function temple(
   // On its columns' lines, its door one bay behind its antae.
   const antae = t.inner ? colFront - s * (t.inner + 1) : 0
   if (t.inner) cellaFront = antae - s
-  if (known !== null) cellaFront = known
+  if (known !== null) cellaFront = peri ? known + colBack - back + s * 0.55 : known
   // Its walls on the very lines of its columns, half of each standing out of them.
   const onLines = t.plan === 'pseudoperipteral' && t.margin !== undefined
   const cw =
@@ -1759,7 +1768,7 @@ export function temple(
     (t.engaged || t.inner
       ? iw - s * 2
       : peri
-        ? iw - s * 1.1
+        ? iw - s * (t.dipteral ? 3.1 : 1.1)
         : t.plan === 'sine-postico'
           ? iw - s * 0.9
           : onLines
@@ -1769,7 +1778,7 @@ export function temple(
     t.engaged || (t.inner && peri)
       ? colBack + s
       : peri
-        ? colBack + s * 0.55
+        ? colBack + s * (t.dipteral ? 1.55 : 0.55)
         : onLines
           ? back + margin
           : back + 0.3

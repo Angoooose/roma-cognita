@@ -111,6 +111,9 @@ Feretrius on the Capitol, the Penates and the Janus Geminus (sites or forms not 
 Circus obelisk (A); Pyramid of Cestius (A); Horrea Agrippiana (B); Magna Mater burnt and rebuilt;
 Augustus' house as a block, burnt in 3 CE; Diana as Cornificius' great temple (B, year *g*); Minerva (B);
 Ceres kept a ruin, then a building site, to the end; a low first Monte Testaccio *g*.
+Left out: the portico on the west of the Great Mother's precinct (its year is not known), Augustus'
+own pulvinar in the Circus (year and form not known; the wooden box stays), and any fire at the
+temple of Victory in 3 CE (disputed).
 
 ### 5. Hills, gates, tombs and the right bank
 

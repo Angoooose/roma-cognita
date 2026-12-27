@@ -178,6 +178,10 @@ const LANDMARKS = [
   'villa-publica',
   'ovile',
   'aedes-dianae-aventinensis',
+  'sepulcrum-cestii',
+  'obeliscus-circi-maximi',
+  'horrea-agrippiana',
+  'aedes-minervae-aventinensis',
   'emporium',
 ]
 const landmark = new Map(LANDMARKS.map((id, i) => [id, i]))

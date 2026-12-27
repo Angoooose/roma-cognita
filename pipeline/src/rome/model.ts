@@ -314,6 +314,26 @@ const STONE_OF: Record<
       why: '"entirely covered with marble" (Concordia, p. 140)',
     },
   ],
+  'sepulcrum-cestii': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: 'cased in slabs of Luna marble (Soprintendenza Speciale di Roma)',
+    },
+  ],
+  'aedes-dianae-aventinensis': [
+    {
+      from: -25,
+      stone: 'marble',
+      why: 'a guess: no stone of it is known, and marble was the rule for a great temple under Augustus',
+    },
+  ],
+  'aedes-minervae-aventinensis': [
+    { from: -15, stone: 'marble', why: 'a guess, as Diana beside it' },
+  ],
+  'aedes-cereris-liberi-liberae': [
+    { from: 8, stone: 'marble', why: 'a guess, as the other temples Augustus rebuilt' },
+  ],
   'aedes-iovis-tonantis': [
     {
       from: -100000,

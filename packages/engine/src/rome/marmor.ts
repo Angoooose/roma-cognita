@@ -1,7 +1,8 @@
 /**
- * Augustus's marble temples going up, year by year: Mars the Avenger, Castor, Concord and
- * Jupiter the Thunderer. Each finished temple is `temple` (architecture.ts); what is drawn
- * here stands on its very lines.
+ * Augustus's marble temples going up, year by year: Mars the Avenger, Castor, Concord,
+ * Jupiter the Thunderer, and Diana and Minerva on the Aventine; the Great Mother's on her
+ * old podium after the fire of 3 CE; and Ceres's begun again over its ruin. Each finished
+ * temple is `temple` (architecture.ts); what is drawn here stands on its very lines.
  *
  * Known of how they were built: Castor's podium, "a concrete core enclosed in tufa walls,
  * from which projected short spur walls", with travertine under the columns, and all of it
@@ -154,12 +155,26 @@ function lines(
       for (const u of U.slice(1, -1)) columns.push({ u, v: colBack, at: 'flank', far: 1 })
       rear = colBack + s
     }
-    for (let j = 1; j <= t.inner!; j++)
+    for (let j = 1; j <= (t.inner ?? 0); j++)
       for (const u of [U[1], U[t.front - 2]])
         columns.push({ u, v: colFront - s * j, at: 'inner', far: 0 })
-    door = colFront - s * (t.inner! + 2)
+    door = colFront - s * ((t.inner ?? 0) + 2)
     side = (iw - 2 * s) / 2
     antae = s
+    if (!t.inner) {
+      // Its cella free within its ring, or within two of them.
+      const two = t.dipteral ? 1 : 0
+      if (two) {
+        const at = (u: number, j: number) =>
+          columns.push({ u, v: colFront - sl * j, at: 'inner', far: j / (n - 1) })
+        for (let j = 1; j < n - 1; j++) for (const u of [U[1], U[t.front - 2]]) at(u, j)
+        for (const j of [1, n - 2]) for (const u of U.slice(2, -2)) at(u, j)
+      }
+      rear = colBack + s * (two + 0.55)
+      side = (iw - s * (two * 2 + 1.1)) / 2
+      door = known !== null ? known + colBack - back + s * 0.55 : colFront - sl * (2 + two)
+      antae = 0
+    }
   } else {
     const rows = t.porch ?? 2
     const gap =
@@ -668,6 +683,73 @@ export const tonansWorks: Works = (F, t, w, l, face) =>
       { years: 1, base: 9, cella: 11, inner: 3, front: 2 },
       { years: 1, base: 9, ...COLS, crown: 'ring' },
       { years: 1, base: 9, faced: 0.6, ...COLS, crown: 'tiles', tiled: 0.6 },
+    ],
+  })
+
+/** From 26 to 21 BCE, Cornificius's Diana in her two rings of columns. */
+export const dianaWorks: Works = (F, t, w, l, face) =>
+  works(F, t, w, l, face, {
+    stone: SITE.tufa,
+    wall: C.travertine,
+    yard: 7,
+    beside: 3,
+    stages: [
+      { years: 1, base: 3 },
+      { years: 1, base: 9, cella: 7, inner: 2 },
+      { years: 1, base: 9, cella: 20, inner: 15, flank: 8, front: 3 },
+      { years: 1, base: 9, ...COLS, crown: 'beams' },
+      { years: 1, base: 9, faced: 0.3, ...COLS, crown: 'timbers' },
+      { years: 1, base: 9, faced: 1, steps: true, ...COLS, crown: 'tiles', tiled: 0.7 },
+    ],
+  })
+
+/** From 16 to 13 BCE, Minerva's. */
+export const minervaWorks: Works = (F, t, w, l, face) =>
+  works(F, t, w, l, face, {
+    stone: SITE.tufa,
+    wall: C.travertine,
+    yard: 6,
+    beside: 2.6,
+    stages: [
+      { years: 1, base: 6 },
+      { years: 1, base: 9, cella: 15, flank: 10, front: 4 },
+      { years: 1, base: 9, ...COLS, crown: 'ring' },
+      { years: 1, base: 9, faced: 0.7, steps: true, ...COLS, crown: 'tiles', tiled: 0.6 },
+    ],
+  })
+
+/** From 4 to 8 CE, on Metellus's podium, which the fire left. */
+export const matrisWorks: Works = (F, t, w, l, face) =>
+  works(F, t, w, l, face, {
+    stone: SITE.core,
+    wall: C.peperino,
+    yard: 7,
+    beside: 2,
+    stages: [
+      { years: 1, base: 9, steps: true, cella: 3 },
+      { years: 1, base: 9, steps: true, cella: 13, inner: 6, front: 3 },
+      { years: 1, base: 9, steps: true, ...COLS, crown: 'beams' },
+      { years: 1, base: 9, steps: true, ...COLS, crown: 'timbers' },
+      { years: 1, base: 9, steps: true, ...COLS, crown: 'tiles', tiled: 0.7 },
+    ],
+  })
+
+/** From 8 CE and not done by 14: dedicated only in 17 (Tacitus, Annals 2.49). */
+export const ceresWorks: Works = (F, t, w, l, face) =>
+  works(F, t, w, l, face, {
+    stone: SITE.tufa,
+    wall: C.travertine,
+    yard: 6,
+    beside: 2.4,
+    old: remains,
+    stages: [
+      { years: 1, old: 1, base: 0 },
+      { years: 1, old: 0.45, base: 3 },
+      { years: 1, base: 6 },
+      { years: 1, base: 9, cella: 4 },
+      { years: 1, base: 9, cella: 10, inner: 3 },
+      { years: 1, base: 9, cella: 17, inner: 11, front: 5 },
+      { years: 1, base: 9, cella: 24, inner: 20, front: 14 },
     ],
   })
 

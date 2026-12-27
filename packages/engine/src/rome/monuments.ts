@@ -27,7 +27,19 @@ import { saturni } from './saturni.ts'
 import { genetrix, iulium } from './iulium.ts'
 import { type Crypta, crypta, cryptaWorks } from './crypta.ts'
 import { type Augustum, augustum, augustumWorks } from './augustum.ts'
-import { castorWorks, concordWorks, marsWorks, tonansWorks } from './marmor.ts'
+import {
+  castorWorks,
+  ceresWorks,
+  concordWorks,
+  marsWorks,
+  matrisWorks,
+  minervaWorks,
+  tonansWorks,
+} from './marmor.ts'
+import { type Cornificia, cornificia, cornificiaWorks } from './cornificia.ts'
+import { type Horreum, horreum, horreumWorks } from './horreum.ts'
+import { type Pyramid, pyramid, pyramidWorks } from './pyramid.ts'
+import { type Testaccio, testaccio } from './testaccio.ts'
 import { type Octaviae, octaviae, octaviaeWorks } from './octaviae.ts'
 import { palatinus } from './palatinus.ts'
 import { pompeyCuria, pompeyPortico, pompeyTheatre } from './pompey.ts'
@@ -220,6 +232,14 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'castor-tiberii': castorWorks,
   'concordia-augusta': concordWorks,
   'iuppiter-tonans': tonansWorks,
+  'diana-cornificia': (F, d: Design & Cornificia, w, l, face, shade) =>
+    cornificiaWorks(F, d, w, l, face, shade),
+  'minerva-aventina': minervaWorks,
+  'magna-mater': matrisWorks,
+  'aedes-cereris': ceresWorks,
+  'horrea-agrippiana': (F, d: Design & Horreum, w, l, face) =>
+    horreumWorks(F, d, w, l, face),
+  'sepulcrum-cestii': (F, d: Design & Pyramid, _w, _l, face) => pyramidWorks(F, d, face),
   'venus-genetrix': genetrix,
   'apollo-palatinus': palatinus,
   'pons-fabricius': fabricius,
@@ -1608,6 +1628,10 @@ interface Circus {
   eggs?: number
   /** How far apart the turning posts stand, metres. */
   metae: number
+  /** Where midway between them lies along it, metres. */
+  middle: number
+  /** Whether Augustus's obelisk stands in the middle. */
+  obelisk?: boolean
 }
 
 /**
@@ -2066,11 +2090,12 @@ const circus: Build<Design & Circus> = (F, d, w, l, face, shade) => {
 
   // Down the axis, on the sand: the turning posts, and what stood between them.
   const S = F.sub(0, 0, 0, A)
-  const middle = (gates + 8 + cv) / 2
-  const [m0, m1] = [middle - d.metae / 2, middle + d.metae / 2]
+  const [m0, m1] = [d.middle - d.metae / 2, d.middle + d.metae / 2]
   meta(S, m0, -1)
   meta(S, m1, 1)
   const along = (t: number) => m0 + (m1 - m0) * t
+  // Where the goddesses' columns stand, off the middle once the obelisk has it.
+  const three = along(d.obelisk ? 0.6 : 0.5)
   if (d.eggs) lapCounter(S, m0 + 14, 'eggs', face)
   if ((d.eggs ?? 0) > 1) lapCounter(S, along(0.8), 'eggs', face)
   if (d.dolphins) lapCounter(S, along(0.7), 'dolphins', face)
@@ -2083,7 +2108,7 @@ const circus: Build<Design & Circus> = (F, d, w, l, face, shade) => {
     draped(S, 0, v, 1.15 + h, 2.9, col, held)
   }
   for (const [k, held] of (['plain', 'wreath', 'plain'] as const).entries()) {
-    const v = along(0.5) + (k - 1) * 9
+    const v = three + (k - 1) * 9
     statue(v, 6.4, PART.bronze, held)
     S.box(3.2, 4.4, v - 0.7, v + 0.7, -0.6, 0.25, C.travertine)
     S.box(3.32, 4.28, v - 0.58, v + 0.58, 0.25, 1.05, C.travertine)
@@ -5224,6 +5249,11 @@ const BUILD: Record<string, Build<never>> = {
   diribitorium,
   'ara-pacis': (F, d: Design & AraPacis, w, l) => araPacis(F, d, w, l),
   obelisk: (F, d: Design & Obelisk) => obelisk(F, d),
+  cornificia: (F, d: Design & Cornificia, w, l, face, shade) =>
+    cornificia(F, d, w, l, face, shade),
+  horreum: (F, d: Design & Horreum, w, l, face) => horreum(F, d, w, l, face),
+  pyramid: (F, d: Design & Pyramid, _w, _l, face) => pyramid(F, d, face),
+  testaccio: (F, d: Design & Testaccio) => testaccio(F, d),
   vipsania: (F, d: Design & Vipsania, w, l, face, shade) =>
     vipsania(F, d, w, l, face, shade),
   'fallen-lion': (F, _d, w, l) => fallenLion(F, w, l),

@@ -825,7 +825,7 @@
     - { text: Murus Servii Tullii, lang: la, preferred: true }
     - { text: Servian Wall, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -4906,11 +4906,14 @@
     - { text: Aedes Magnae Matris, lang: la, preferred: true }
     - { text: Temple of the Great Mother, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 112 BCE }
     - { value: burnt, from: 111 BCE, to: 111 BCE }
-    - { value: standing, from: 110 BCE, to: after 27 BCE }
+    - { value: standing, from: 110 BCE, to: 2 CE }
+    - { value: burnt, from: 3 CE, to: 3 CE }
+    - { value: under construction, from: 4 CE, to: c. 8 CE, kept: podium }
+    - { value: standing, from: c. 9 CE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -4982,6 +4985,7 @@
     - part: capitals
       guessed: >-
         Drawn Corinthian, as in the temple Augustus rebuilt.
+      to: 3 CE
       sources:
         - source: digital-augustan-rome
           locator: 'Magna Mater, Aedes'
@@ -4995,6 +4999,29 @@
     - part: roof
       guessed: >-
         Its shape and its tiles.
+    - part: capitals
+      known: >-
+        Corinthian.
+      from: 4 CE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Magna Mater, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/magna-mater-aedes/'
+          quote: >-
+            a prostyle, hexastyle superstructure in the Corinthian order
+          supports: [known]
+    - part: sculpture
+      guessed: >-
+        The gable of the temple Augustus rebuilt was carved. A relief shows it, but it
+        is not drawn.
+      from: 4 CE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Magna Mater, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/magna-mater-aedes/'
+          quote: >-
+            with a sculpted pediment
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Aedes Matris Deum#3, p. 324'
@@ -5032,14 +5059,38 @@
         Begun in 204 and dedicated in 191 B.C.
       supports: [from]
     - { source: nash-1961, locator: 'Magna Mater' }
+    - source: res-gestae
+      locator: '19.2'
+      quote: >-
+        the temple of the Great Mother on the Palatine
+      supports: [condition]
+    - source: valerius-maximus
+      locator: '1.8.11'
+      url: 'https://www.thelatinlibrary.com/valmax1.html'
+      quote: >-
+        bis ea aede incendio consumpta
+      supports: [condition]
+    - source: valerius-maximus
+      locator: '1.8.11'
+      url: 'https://www.thelatinlibrary.com/valmax1.html'
+      quote: >-
+        M. Seruilio L. Lamia consulibus, in sua basi flammis intacta stetit
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Magna Mater, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/magna-mater-aedes/'
+      quote: >-
+        restored by Augustus after the second fire of A.D. 3
+      supports: [condition, to]
   confidence: probable
   review: draft
   note: >-
     The temple of Cybele, the Great Mother, on the Palatine. It was begun after her
     sacred stone was brought from Pessinus in 204 BCE and dedicated in 191. It burned
     in 111 and was rebuilt by a Metellus, probably the consul of 109. How long the
-    work took isn’t recorded, so the map shows it standing again from 110. The podium
-    seen today carried the temple Augustus rebuilt.
+    work took isn’t recorded, so the map shows it standing again from 110. It burned
+    again in 3 CE, and Augustus rebuilt it on the same podium, which can still be seen. A
+    statue of Claudia Quinta in the porch came through both fires.
   reasoning: >-
     The temple of Cybele on the south-west corner of the Palatine, begun after the
     goddess's stone was brought from Pessinus in 204 BCE and dedicated in 191, on a
@@ -5048,6 +5099,10 @@
     probably Q. Metellus Numidicus, consul in 109 (Platner & Ashby's "consul of 110" is
     a slip: no Metellus held it). When the works began and how long they took is not
     recorded, so the map shows the fire of 111 and the temple standing again from 110.
+    The second fire was in the consulship of M. Servilius and L. Lamia, 3 CE (Valerius
+    Maximus); no source says when Augustus had finished. The works are drawn from 4 to 8,
+    a guess, and so is what stood in each year. A portico on the precinct's west side, its
+    walls Augustan by their masonry, is not drawn.
     The outline is of the podium. Its
     concrete is Republican and was used again by Augustus (Digital Augustan Rome, after
     Pensabene's excavations); Platner & Ashby (p. 325) thought it Augustan. That the first
@@ -5417,10 +5472,10 @@
     - { text: Aedes Apollinis Palatini, lang: la, preferred: true }
     - { text: Temple of Palatine Apollo, lang: en, preferred: true }
   from: { earliest: 36 BCE, latest: 35 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: { earliest: 36 BCE, latest: 35 BCE }, to: 29 BCE }
-    - { value: standing, from: 28 BCE, to: after 27 BCE }
+    - { value: standing, from: 28 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -5654,7 +5709,12 @@
     - { text: Domus Liviae, lang: la, preferred: true }
     - { text: House of Livia, lang: en, preferred: true }
   from: before 36 BCE
-  to: after 27 BCE
+  to: after 14 CE
+  condition:
+    - { value: standing, from: before 36 BCE, to: 2 CE }
+    - { value: burnt, from: 3 CE, to: 3 CE }
+    - { value: under construction, from: 4 CE, to: c. 5 CE, kept: walls }
+    - { value: standing, from: c. 6 CE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -5763,6 +5823,21 @@
         reprPoint: [12.485755337632595, 41.88920211469008]
       supports: [location]
     - { source: osm-rome, locator: relation/1860919 }
+    - source: cassius-dio
+      locator: '55.12.4'
+      quote: >-
+        a fire destroyed the palace
+      supports: [condition]
+    - source: suetonius-aug
+      locator: '57.2'
+      quote: >-
+        To rebuild his house on the Palatine , which had been destroyed by fire
+      supports: [condition]
+    - source: cassius-dio
+      locator: '54.27.3'
+      quote: >-
+        he made a part of his own house public property
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
@@ -5770,14 +5845,19 @@
     Livia. It may be the house where Augustus lived, which had belonged to Hortensius.
     Part of that house was struck by lightning and given up for the temple of Apollo.
     Whether this is the same house is uncertain, because it depends on which ruins
-    next to it are the temple’s.
+    next to it are the temple’s. His house burned down in 3 CE. People all over the city
+    offered money to rebuild it, and he took a coin from each.
   reasoning: >-
     The house on the Palatine known as the House of Livia, with fine
     second-style wall paintings. Platner & Ashby take it to be the house of
     Hortensius where Augustus lived; part of that house was struck by lightning
     and given up for the temple of Apollo, vowed in 36 BCE, and by January 27 BCE
     the enlarged house was ready. That identification rests on placing the
-    temple on the podium next to it, so it is uncertain.
+    temple on the podium next to it, so it is uncertain. Augustus's house burned in 3 CE
+    (Dio 55.12.4; Suetonius, Aug. 57); no trace of that fire is reported here, and the map
+    shows it only because this house stands for his. The works after it, in 4 and 5, are a
+    guess. When he became high priest in 12 BCE he made part of his house public, and Vesta
+    had a shrine in it. Where that was is not known, and it is not drawn.
 
 # --- across the Tiber ------------------------------------------------------------
 
@@ -6547,11 +6627,11 @@
   names:
     - { text: Circus Maximus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 32 BCE }
     - { value: burnt, from: 31 BCE, to: 31 BCE }
-    - { value: standing, from: 30 BCE, to: after 27 BCE }
+    - { value: standing, from: 30 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -6871,6 +6951,16 @@
     - { source: livy, locator: '1.35.8; 8.20.1; 39.7.8–9; 40.2.2; 41.27.6' }
     - { source: suetonius-iul, locator: '39.2' }
     - { source: humphrey-1986, locator: 'pp. 68–72, 136–137, 292–293' }
+    - source: cassius-dio
+      locator: '56.27.4'
+      quote: >-
+        the Tiber had overflowed the Circus
+      supports: [to, condition]
+    - source: res-gestae
+      locator: '19.1'
+      quote: >-
+        a pulvinar at the Circus Maximus
+      supports: []
   confidence: probable
   review: draft
   note: >-
@@ -6878,7 +6968,8 @@
     had timber stands along only parts of its long sides. In 46 BCE he lengthened it,
     dug a moat round the arena and built stands of stone below and timber above.
     Agrippa added seven dolphins to count the laps in 33. A fire destroyed much of it
-    in 31, but which part isn’t recorded. The outline is of the later, larger circus,
+    in 31, but which part isn’t recorded. Augustus rebuilt the gods’ box and set up
+    an obelisk in the middle. The outline is of the later, larger circus,
     and how far Caesar’s reached isn’t known.
   reasoning: >-
     In use from the kings; the censors of 174 BCE rebuilt its starting gates. Caesar
@@ -6898,7 +6989,9 @@
     on columns stood down its axis. The turning posts were of wood and the gates of tufa
     until Claudius. Where along the axis the statues, altars and lap counters stood, and
     where the gods' box was in the seats, is not known. How far Caesar lengthened it is
-    not recorded, so the model keeps the arena's length.
+    not recorded, so the model keeps the arena's length. The turning posts are set
+    either side of the obelisk's place, as Digital Augustan Rome has them. Augustus's box
+    for the gods has no year and no known form (Res Gestae 19), and the wooden one is kept.
 
 - id: theatrum-pompei
   kind: theatre
@@ -8124,7 +8217,7 @@
     - { text: Sepulcrum Scipionum, lang: la, preferred: true }
     - { text: Tomb of the Scipios, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -9271,7 +9364,7 @@
   names:
     - { text: Clivus Publicius, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'cliva#Publicius, p. 124' }
@@ -9442,7 +9535,7 @@
     - { text: Via Appia, lang: la, preferred: true }
     - { text: Appian Way, lang: en, preferred: true }
   from: 312 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Appia, pp. 559–560' }
@@ -9548,7 +9641,7 @@
   names:
     - { text: Via Ostiensis, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Via Ostiensis, pp. 565–566' }
@@ -10254,7 +10347,7 @@
     - { text: Palatium, lang: la, preferred: true }
     - { text: Palatine Hill, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10295,7 +10388,7 @@
     - { text: Aventinus, lang: la, preferred: true }
     - { text: Aventine Hill, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10685,7 +10778,7 @@
     - { text: Forum Boarium, lang: la, preferred: true }
     - { text: Cattle Market, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -12200,15 +12293,80 @@
 - id: aedes-dianae-aventinensis
   kind: temple
   within: roma
-  location: [12.4822, 41.8837]
+  location: [12.481735, 41.883763]
   names:
     - { text: Aedes Dianae, lang: la, preferred: true }
     - { text: Temple of Diana on the Aventine, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
-    - { value: standing, from: before 133 BCE, to: after 27 BCE }
+    - { value: standing, from: before 133 BCE, to: 27 BCE }
+    - { value: under construction, from: c. 26 BCE, to: c. 21 BCE }
+    - { value: standing, from: c. 20 BCE, to: after 14 CE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        A podium temple with steps across the front.
+      guessed: >-
+        Its size, about 30 by 65 m, measured on photographs of the Marble Plan against
+        the temple of Minerva beside it. Its height.
+      from: c. 26 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Diana Aventina, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/diana-aventina-aedes/'
+          quote: >-
+            The footprint of the octostyle podium temple shown on the 3rd-c. A.D.
+            fragment is presumably still that of Cornificius’ building
+          supports: [known]
+    - part: columns
+      known: >-
+        Eight across the front, and two rows of them all the way round.
+      guessed: >-
+        Sixteen down each side. Their height and stone.
+      from: c. 26 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Diana, aedes, p. 150'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            octostyle and dipteral, surrounded by a double colonnade
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic.
+      from: c. 26 BCE
+    - part: walls
+      guessed: >-
+        One closed room. Its size and height.
+      from: c. 26 BCE
+    - part: roof
+      guessed: >-
+        A gabled roof of tiles.
+      from: c. 26 BCE
+    - part: court
+      known: >-
+        A colonnade two columns deep ran along one side.
+      guessed: >-
+        The same on the other side and behind. Its roof and its height. The marks on the
+        plan might even be two lines of trees.
+      from: c. 26 BCE
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Diana Aventina, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/diana-aventina-aedes/'
+          quote: >-
+            it is surrounded by a precinct with a double-colonnaded portico (or,
+            perhaps, a double line of trees: Richardson 108) along its flank
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Diana Aventina, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/diana-aventina-aedes/'
+          quote: >-
+            its likely twin, as well as a portico along the rear side, are tentatively
+            depicted on our map
+          supports: [guessed]
   sources:
     - source: digital-augustan-rome
       locator: 'Diana Aventina, Aedes'
@@ -12260,13 +12418,20 @@
   confidence: probable
   review: draft
   note: >-
-    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
-    same for every temple like it. It was the oldest and most important temple on the
-    Aventine, said to have been founded by King Servius Tullius for all the Latin
-    towns. Followers of Gaius Gracchus fortified themselves in it in 121 BCE. L.
-    Cornificius rebuilt it under Augustus with eight columns across the front and a
-    double row all round, but no text gives the year, so that temple is not shown. It
-    is placed midway between S. Sabina and S. Prisca: approximate.
+    The oldest and most important temple on the Aventine, said to have been founded by
+    King Servius Tullius for all the Latin towns. Followers of Gaius Gracchus fortified
+    themselves in it in 121 BCE. Nobody knows what that temple looked like, so it’s
+    drawn as a plain shape. Lucius Cornificius rebuilt it under Augustus. His is drawn
+    from a marble map of the city carved over 200 years later. Nothing of it has been
+    found.
+  reasoning: >-
+    Placed where Digital Augustan Rome puts it, midway between S. Sabina and S. Prisca;
+    one scholar would move the fragment that shows it about 300 m. No source gives the
+    year Cornificius rebuilt it. Suetonius names him among the leading men Augustus
+    urged to adorn the city, and the works are drawn from 26 to 21 BCE, a guess, as
+    is what stood in each year. The Marble Plan (fragment 22) dates from 203 to 211
+    CE; that it still shows his temple is likely, not certain. The way it faced is
+    measured on the fragment, laid as Digital Augustan Rome lays it.
 
 - id: aedes-cereris-liberi-liberae
   kind: temple
@@ -12277,10 +12442,11 @@
     - { text: Aedes Cereris Liberi Liberaeque, lang: la, preferred: true }
     - { text: 'Temple of Ceres, Liber and Libera', lang: en, preferred: true }
   from: 493 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: 493 BCE, to: 32 BCE }
-    - { value: burnt, from: 31 BCE, to: after 27 BCE }
+    - { value: burnt, from: 31 BCE, to: c. 7 CE }
+    - { value: under construction, from: c. 8 CE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -12288,6 +12454,7 @@
         On the slope of the Aventine, just above the starting gates of the Circus.
       guessed: >-
         Its size, about 20 by 24 m, its height and which way it faced.
+      to: c. 7 CE
       sources:
         - source: platner-ashby
           locator: 'Ceres Liber Liberaque, aedes, p. 109'
@@ -12308,6 +12475,7 @@
         Plain Tuscan ones, set wide apart.
       guessed: >-
         Four in front, and their height; how many still stood after the fire.
+      to: c. 7 CE
       sources:
         - source: platner-ashby
           locator: 'Ceres Liber Liberaque, aedes, p. 109'
@@ -12320,6 +12488,7 @@
         Tuscan.
       guessed: >-
         Their exact shape.
+      to: c. 7 CE
       sources:
         - source: platner-ashby
           locator: 'Ceres Liber Liberaque, aedes, p. 109'
@@ -12334,6 +12503,7 @@
       guessed: >-
         Three rooms side by side, one for each god. How much of them the fire left,
         and what lay among them.
+      to: c. 7 CE
       sources:
         - source: platner-ashby
           locator: 'Ceres Liber Liberaque, aedes, p. 110'
@@ -12347,6 +12517,7 @@
         Low and wide, on wooden beams.
       guessed: >-
         Its slope and its clay tiles.
+      to: c. 7 CE
       sources:
         - source: vitruvius
           locator: '3.3.5'
@@ -12365,6 +12536,7 @@
         Statues of clay or gilded bronze stood on the gable.
       guessed: >-
         Which gods they were, and how many, drawn as three of clay.
+      to: c. 7 CE
       sources:
         - source: vitruvius
           locator: '3.3.5'
@@ -12374,6 +12546,34 @@
             terra-cotta or gilt bronze: for example, near the Circus Maximus, the temple
             of Ceres
           supports: [known]
+    - part: base
+      known: >-
+        Rebuilt in the same place.
+      guessed: >-
+        Its size and height, kept from the temple before.
+      from: c. 8 CE
+      sources:
+        - source: tacitus-ann
+          locator: '2.49'
+          quote: >-
+            that of Liber , Libera and Ceres , close to the Circus Maximus
+          supports: [known]
+    - part: columns
+      guessed: >-
+        Four in front again. What the new temple looked like isn’t recorded.
+      from: c. 8 CE
+    - part: walls
+      guessed: >-
+        How high they stood in each year.
+      from: c. 8 CE
+    - part: capitals
+      guessed: >-
+        Drawn Tuscan, as before.
+      from: c. 8 CE
+    - part: roof
+      guessed: >-
+        None yet by 14 CE.
+      from: c. 8 CE
   sources:
     - source: platner-ashby
       locator: 'Ceres Liber Liberaque, aedes, p. 110'
@@ -12409,11 +12609,25 @@
         their pediments are adorned in the Tuscan fashion with statues of terra-cotta or
         gilt bronze: for example, near the Circus Maximus, the temple of Ceres
       supports: []
+    - source: tacitus-ann
+      locator: '2.49'
+      quote: >-
+        he re-dedicated certain temples destroyed by time or fire, whose restoration
+        Augustus had initiated
+      supports: [condition, to]
+    - source: digital-augustan-rome
+      locator: 'Ceres, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/ceres-aedes/'
+      quote: >-
+        this important sanctuary remained both a ruin and a construction site throughout
+        the Augustan period
+      supports: [condition]
   confidence: probable
   review: draft
   note: >-
     The temple of Ceres, Liber and Libera, the plebeians’ own temple, dedicated in 493
-    BCE. It burned down in 31, and Tiberius dedicated its rebuilding in 17 CE. Its
+    BCE. It burned down in 31. Augustus began to rebuild it, but no one says when, and
+    it wasn’t finished until Tiberius dedicated it in 17 CE. Its
     place is approximate. Vitruvius mentions the statues on its gable, of terracotta
     or gilt bronze, but not whom they showed, so the three on the map are a guess.
   reasoning: >-
@@ -12423,7 +12637,10 @@
     "perhaps near the junction of the modern Vicolo di S. Sabina and Via S. Maria in
     Cosmedin" (Platner & Ashby): approximate. Vitruvius names it for the statues of
     terracotta or gilt bronze on its gable (3.3.5), but not whom they showed or how many
-    they were: the three drawn, in terracotta, are a guess.
+    they were: the three drawn, in terracotta, are a guess. For all of Augustus's reign it was a ruin
+    or a building site. When the one became the other is not recorded: the works are drawn
+    from 8 CE, a guess, so that they take ten years to the dedication, and what stood in
+    each year is a guess too.
 
 - id: aedes-iunonis-reginae-aventinensis
   kind: temple
@@ -12433,7 +12650,7 @@
     - { text: Aedes Iunonis Reginae, lang: la, preferred: true }
     - { text: Temple of Juno Regina on the Aventine, lang: en, preferred: true }
   from: 392 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -12486,13 +12703,62 @@
 - id: aedes-minervae-aventinensis
   kind: temple
   within: roma
-  location: [12.4827, 41.88395]
+  location: [12.481641, 41.884368]
   names:
     - { text: Aedes Minervae, lang: la, preferred: true }
     - { text: Temple of Minerva on the Aventine, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
+  condition:
+    - { value: standing, from: before 133 BCE, to: 17 BCE }
+    - { value: under construction, from: c. 16 BCE, to: c. 13 BCE }
+    - { value: standing, from: c. 12 BCE, to: after 14 CE }
   prominence: 5
+  form:
+    - part: base
+      known: >-
+        About 22 by 45 m.
+      guessed: >-
+        Its height, and steps across the front only.
+      from: c. 16 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Minerva, aedes, p. 342'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            about 22 metres wide and 45 long, with thirteen columns on each side
+          supports: [known]
+    - part: columns
+      known: >-
+        Six across the front and thirteen down each side, all the way round.
+      guessed: >-
+        Their height and stone.
+      from: c. 16 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Minerva, aedes, p. 342'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            peripteral hexastyle
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Minerva, aedes, p. 342'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            with thirteen columns on each side
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian.
+      from: c. 16 BCE
+    - part: walls
+      guessed: >-
+        One closed room. Its height.
+      from: c. 16 BCE
+    - part: roof
+      guessed: >-
+        A gabled roof of tiles.
+      from: c. 16 BCE
   sources:
     - source: platner-ashby
       locator: 'Minerva, aedes, p. 342'
@@ -12524,15 +12790,32 @@
       quote: >-
         The temple was rebuilt by Augustus
       supports: []
+    - source: platner-ashby
+      locator: 'Minerva, aedes, p. 342'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        was standing in the fourth century
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Minerva, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/minerva-aedes/'
+      quote: >-
+        had not changed since the Augustan period
+      supports: [condition]
   confidence: probable
   review: draft
   note: >-
-    Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
-    same for every temple like it. Augustus rebuilt it. A map of the city carved over
-    200 years after our period shows a big temple here, about 22 by 45 m, with six
-    columns across the front and thirteen down each side, but that is the later
-    building. Scribes and actors had their headquarters here in the war against
-    Hannibal. It stood between the temples of Diana and Luna: approximate.
+    Scribes and actors had their headquarters here in the war against Hannibal. Nobody
+    knows what that temple looked like, so it’s drawn as a plain shape. Augustus rebuilt
+    it. His is drawn from a marble map of the city carved over 200 years later, which
+    names it. Nothing of it has been found.
+  reasoning: >-
+    Placed where Digital Augustan Rome puts it, "at that place" with "due caution".
+    Augustus lists it among the temples he built (Res Gestae 19) but gives no year: the
+    works are drawn from 16 to 13 BCE, a guess, as is what stood in each year. The
+    Marble Plan dates from 203 to 211 CE; that the size had not changed since Augustus
+    is Digital Augustan Rome's assumption. The way it faced is measured on the fragment,
+    laid as there.
 
 - id: aedes-lunae
   kind: temple
@@ -12542,7 +12825,7 @@
     - { text: Aedes Lunae, lang: la, preferred: true }
     - { text: Temple of Luna, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -12600,7 +12883,7 @@
     - { text: Aedes Mercurii, lang: la, preferred: true }
     - { text: Temple of Mercury, lang: en, preferred: true }
   from: 495 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -13560,7 +13843,7 @@
     - { text: Aedes Honoris et Virtutis, lang: la, preferred: true }
     - { text: Temple of Honour and Virtue, lang: en, preferred: true }
   from: 234 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -16322,11 +16605,13 @@
     - { text: Casa Romuli, lang: la, preferred: true }
     - { text: Hut of Romulus, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 39 BCE }
     - { value: burnt, from: 38 BCE, to: 38 BCE }
-    - { value: standing, from: 37 BCE, to: after 27 BCE }
+    - { value: standing, from: 37 BCE, to: 13 BCE }
+    - { value: burnt, from: 12 BCE, to: 12 BCE }
+    - { value: standing, from: 11 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -16422,18 +16707,32 @@
         the house of Romulus on the south-west corner of the Palatine hill, near the
         top of the Scalae Caci
       supports: [location]
+    - source: cassius-dio
+      locator: '54.29.8'
+      quote: >-
+        the hut of Romulus , which was set ablaze by crows which dropped upon it burning
+        meat from some altar
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Casa Romuli (Palatium)'
+      url: 'https://www.digitalaugustanrome.org/records/casa-romuli-palatium/'
+      quote: >-
+        the hut stood through the 4th c. A.D.
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
     A thatched hut kept up as the home of Romulus and rebuilt in the same style whenever
     it was damaged. It burned in 38 BCE during a ritual the priests were performing in
-    it. When it was rebuilt isn’t recorded, so the map has it back the next year. It’s
+    it. It burned again in 12, when crows dropped burning meat from an altar on it. When it was
+    rebuilt isn’t recorded either time, so the map has it back the next year. It’s
     drawn like the Iron Age huts found nearby, about 5 by 4 m. Its exact spot isn’t
     known.
   reasoning: >-
     The thatched hut at the top of the Scalae Caci, kept up as Romulus's and rebuilt in
     the same style whenever it was damaged; it burnt in 38 BCE "as a result of some
-    ritual which the pontifices were performing in it" (Dio). When it was put back is
+    ritual which the pontifices were performing in it" (Dio), and
+    again in 12 (Dio 54.29.8). When it was put back is
     not said, so that it stood again the next year is a guess. Drawn as the Iron Age
     huts found beside it, about 5 by 4 m. Those were covered by the Magna Mater's
     platform, so this one "must have stood elsewhere in the vicinity" (Digital Augustan
@@ -16773,7 +17072,7 @@
     - { text: Porticus Aemilia, lang: la, preferred: true }
     - { text: the great hall of the Emporium, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -16908,7 +17207,7 @@
   names:
     - { text: Horrea Galbana, lang: la, preferred: true }
   from: c. 100 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: walls
@@ -17024,7 +17323,7 @@
     - { text: Sepulcrum Ser. Sulpicii Galbae, lang: la, preferred: true }
     - { text: Tomb of Servius Sulpicius Galba, lang: en, preferred: true }
   from: c. 100 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: walls
@@ -17111,11 +17410,11 @@
     - { text: Aedes Portuni, lang: la, preferred: true }
     - { text: Temple of Portunus, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 81 BCE }
     - { value: under construction, from: 80 BCE, to: 76 BCE }
-    - { value: standing, from: 75 BCE, to: after 27 BCE }
+    - { value: standing, from: 75 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -17337,7 +17636,7 @@
     - { text: Round Temple by the Tiber, lang: en, preferred: true }
     - { text: Aedes Herculis Olivarii, lang: la }
   from: { earliest: 100 BCE, latest: 51 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -17729,7 +18028,7 @@
     - { text: Ara Maxima Herculis, lang: la, preferred: true }
     - { text: Great Altar of Hercules, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -17841,7 +18140,7 @@
     - { text: Aedes Herculis, lang: la, preferred: true }
     - { text: Round Temple of Hercules, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -17948,7 +18247,7 @@
     - { text: Bos Aereus, lang: la, preferred: true }
     - { text: Bronze Bull, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -23336,6 +23635,447 @@
     and the shaft given to it are drawn as Gorski & Packer restore them. Nothing shows
     that distances to cities were written on it.
 
+- id: obeliscus-circi-maximi
+  kind: obelisk
+  within: roma
+  location: [12.486099, 41.885664]
+  names:
+    - { text: Obeliscus Circi Maximi, lang: la, preferred: true }
+    - { text: Obelisk of the Circus Maximus, lang: en, preferred: true }
+  from: c. 12 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 12 BCE, to: 11 BCE }
+    - { value: standing, from: 10 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A base about 3 m square. It has the same dedication to the Sun as the obelisk in
+        the Campus.
+      guessed: >-
+        Its height and steps, drawn like the other obelisk’s.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Obeliscus: Circus Maximus'
+          url: 'https://www.digitalaugustanrome.org/records/obeliscus-circus-maximus/'
+          quote: >-
+            3 m square (D’Onofrio fig. 2); these dimensions provide the basis for our reconstruction on the map
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Obeliscus Augusti in Circo Maximo, p. 367'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            This is shown by the identical inscriptions on the bases of the two
+          supports: [known]
+    - part: sculpture
+      known: >-
+        An Egyptian obelisk 23.70 m high, carved with hieroglyphs for two pharaohs, Seti
+        I and Ramesses II.
+      guessed: >-
+        How thick it was. The hieroglyphs are drawn as rows of marks, not read.
+      sources:
+        - source: platner-ashby
+          locator: 'Obeliscus Augusti in Circo Maximo, p. 367'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            The height of the obelisk is 23.70 metres
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Obeliscus Augusti in Circo Maximo, p. 367'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            The hieroglyphics on the shaft were cut partly by Seti I and partly by
+            Rameses
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Obeliscus: Circus Maximus'
+      url: 'https://www.digitalaugustanrome.org/records/obeliscus-circus-maximus/'
+      quote: >-
+        An Egyptian obelisk erected in the
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Obeliscus: Circus Maximus'
+      url: 'https://www.digitalaugustanrome.org/records/obeliscus-circus-maximus/'
+      quote: >-
+        by Augustus in 10 B.C.
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Obeliscus: Circus Maximus'
+      url: 'https://www.digitalaugustanrome.org/records/obeliscus-circus-maximus/'
+      quote: >-
+        erected at the mid-point between the two
+      supports: [location]
+    - source: pliny-nh
+      locator: '36.71'
+      quote: >-
+        The obelisk placed by Augustus of revered memory in the Circus Maximus
+      supports: []
+    - source: platner-ashby
+      locator: 'Obeliscus Augusti in Circo Maximo, p. 367'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        Nothing is known of the history of the obelisk after the fourth century until
+        the sixteenth
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Augustus shipped this obelisk from Heliopolis in Egypt and set it up in the middle
+    of the racetrack in 10 BCE. It was a gift to the Sun, and a reminder that he had
+    conquered Egypt. It was found broken in three in 1587 and now stands in the Piazza
+    del Popolo.
+  reasoning: >-
+    Digital Augustan Rome dates it to 10 BCE, with its twin in the Campus Martius
+    (`obeliscus-campi-martii`), and puts it midway between the turning posts; its point
+    is moved 2 m on to the middle line of the track. No source tells of its works. They
+    are drawn as its twin's are, in 12 and 11. Pliny gives it as 85 feet and 9 inches
+    "apart from its base".
+
+- id: sepulcrum-cestii
+  kind: tomb
+  within: roma
+  location: [12.480869, 41.876464]
+  names:
+    - { text: Sepulcrum C. Cestii, lang: la, preferred: true }
+    - { text: Pyramid of Cestius, lang: en, preferred: true }
+  from: c. 16 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 16 BCE, to: c. 15 BCE }
+    - { value: standing, from: c. 14 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        It stands on travertine. A wall of tufa blocks ran round it, with four columns
+        at the corners of the pyramid.
+      guessed: >-
+        The wall’s line and height, and the columns’ size and style.
+      sources:
+        - source: platner-ashby
+          locator: 'Sep. C. Cestii, p. 479'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            stands on a foundation of travertine
+          supports: [known]
+        - source: turismo-roma
+          locator: 'Piramide Cestia'
+          url: 'https://www.turismoroma.it/it/luoghi/piramide-cestia'
+          quote: >-
+            La tomba era circondata da un recinto costruito con blocchi di tufo e da
+            quattro colonne in corrispondenza dei quattro angoli della Piramide
+          supports: [known]
+    - part: walls
+      known: >-
+        A pyramid 29.5 m square and 36.4 m high, of concrete and brick under slabs of
+        white marble. Cestius’s name and offices are carved halfway up on the east and
+        west.
+      guessed: >-
+        The inscriptions are drawn as rows of marks.
+      sources:
+        - source: soprintendenza-cestio
+          locator: 'Piramide di Caio Cestio'
+          quote: >-
+            alta 36,40 metri con una base quadrata di 29,50 metri di lato, è composta da
+            un nucleo di opera cementizia con cortina di mattoni
+          supports: [known]
+        - source: soprintendenza-cestio
+          locator: 'Piramide di Caio Cestio'
+          quote: >-
+            il rivestimento esterno è costituito da lastre in marmo lunense
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Sep. C. Cestii, p. 479'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            On the east and west sides, about halfway up, is the inscription recording
+            the names and titles of Cestius
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Bronze statues of Cestius stood outside. Two of their bases were found by the
+        west side.
+      guessed: >-
+        What the statues looked like, and how big they were.
+      sources:
+        - source: platner-ashby
+          locator: 'Sep. C. Cestii, p. 479'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            In front of the west side two bases of statues were found in 1660
+          supports: [known]
+        - source: mic-cestio
+          locator: 'Il restauro della Piramide di Caio Cestio'
+          quote: >-
+            si sono perdute anche le statue di bronzo che ritraevano Caio Cestio,
+            collocate all’esterno
+          supports: [known]
+  sources:
+    - source: soprintendenza-cestio
+      locator: 'Piramide di Caio Cestio'
+      quote: >-
+        avvenisse in 330 giorni
+      supports: [condition]
+    - source: soprintendenza-cestio
+      locator: 'Piramide di Caio Cestio'
+      quote: >-
+        nel periodo tra il 18 e il 12 a.C.
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: C. Cestius'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-c-cestius/'
+      quote: >-
+        it survives almost in its original state after being incorporated into the
+        3rd-c. A.D. Aurelian Wall
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Sepulcrum: C. Cestius'
+      url: 'https://www.digitalaugustanrome.org/records/sepulcrum-c-cestius/'
+      quote: >-
+        cannot provide a more precise date of construction
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Sep. C. Cestii, p. 479'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        standing in the angle between the Via Ostiensis and the street which skirted the
+        south-west side of the Aventine
+      supports: [location]
+    - source: osm-rome
+      locator: 'way/432946457'
+      quote: >-
+        Piramide Cestia
+      supports: [location]
+  confidence: certain
+  review: draft
+  note: >-
+    Gaius Cestius was a praetor and one of the priests who ran the sacred banquets.
+    After the conquest of Egypt, he wanted a pyramid for a tomb. His will gave his heirs
+    330 days to build it. It still stands, because the city wall was later built right
+    through it.
+  reasoning: >-
+    The law of 18 BCE against luxury kept Cestius's heirs from burying his tapestries
+    with him, and Agrippa, who died in 12, was among them (Soprintendenza; Digital
+    Augustan Rome). The year between is not known. The 330 days are drawn over 16 and 15
+    BCE, a guess, and so is how high it stood in each. Platner & Ashby give it "27
+    metres high and about 22 square"; the Soprintendenza's 36.40 and 29.50 m agree with
+    the outline mapped today, and are used.
+
+- id: horrea-agrippiana
+  kind: warehouse
+  within: roma
+  location: [12.484993, 41.890811]
+  names:
+    - { text: Horrea Agrippiana, lang: la, preferred: true }
+    - { text: Warehouses of Agrippa, lang: en, preferred: true }
+  from: c. 25 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 25 BCE, to: c. 22 BCE }
+    - { value: standing, from: c. 21 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: court
+      known: >-
+        A square court with about 30 shops round it, paved with small bricks in a
+        herringbone.
+      guessed: >-
+        The court’s size, measured from the walls on a modern map. The herringbone is
+        too fine to draw.
+      sources:
+        - source: tuebingen-horrea
+          locator: 'The Horrea Agrippiana in Rome: A new study'
+          quote: >-
+            consist of a rough square surrounded by a Corinthian Portico and ca. 30
+            Tabernae
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Horrea Agrippiana'
+          url: 'https://www.digitalaugustanrome.org/records/horrea-agrippiana/'
+          quote: >-
+            the Horrea Agrippiana also had a pavement in
+          supports: [known]
+        - source: osm-rome
+          locator: 'relation/13426221'
+          quote: >-
+            Horrea Agrippiana
+          supports: [guessed]
+    - part: columns
+      known: >-
+        A travertine arcade ran in front of the shops, with half-columns.
+      guessed: >-
+        Its height and depth, and one arch for each shop.
+      sources:
+        - source: nash-horrea-stanford
+          locator: 'fig. 588'
+          quote: >-
+            tabernae on the north-east side with remains of the travertine arcade
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Horrea Agrippiana, p. 260'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            decorated with engaged columns of the Corinthian order of Augustan date
+          supports: [known]
+    - part: capitals
+      known: >-
+        Corinthian.
+      sources:
+        - source: platner-ashby
+          locator: 'Horrea Agrippiana, p. 260'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            engaged columns of the Corinthian order of Augustan date
+          supports: [known]
+    - part: walls
+      known: >-
+        The shops were of squared blocks of tufa. There was at least one more floor.
+      guessed: >-
+        One floor above, plastered, with small windows. The upper floors that survive
+        are later brickwork.
+      sources:
+        - source: nash-horrea-stanford
+          locator: 'fig. 588'
+          quote: >-
+            tabernae in opera quadrata di tufo
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Horrea Agrippiana'
+          url: 'https://www.digitalaugustanrome.org/records/horrea-agrippiana/'
+          quote: >-
+            its shape was rectangular, not trapezoidal, and that it was multi-storeyed
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Horrea Agrippiana, p. 260'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            above which are later upper stories of brickwork
+          supports: [guessed]
+    - part: gates
+      guessed: >-
+        One way in, from the Vicus Tuscus.
+    - part: roof
+      guessed: >-
+        Its shape and its tiles.
+  sources:
+    - source: platner-ashby
+      locator: 'Horrea Agrippiana, p. 260'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        warehouses, presumably built by Agrippa
+      supports: [from]
+    - source: tuebingen-horrea
+      locator: 'The Horrea Agrippiana in Rome: A new study'
+      quote: >-
+        They were most likely commissioned by Agrippa in early or high Augustan times
+      supports: [from, condition]
+    - source: platner-ashby
+      locator: 'Horrea Agrippiana, p. 260'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        between the clivus Victoriae and the vicus Tuscus
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Horrea Agrippiana'
+      url: 'https://www.digitalaugustanrome.org/records/horrea-agrippiana/'
+      quote: >-
+        A massive warehouse built by Agrippa on the NW slope of the
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Horrea Agrippiana'
+      url: 'https://www.digitalaugustanrome.org/records/horrea-agrippiana/'
+      quote: >-
+        found in the center of the courtyard secures the traditional identification
+      supports: [location]
+    - source: platner-ashby
+      locator: 'Horrea Agrippiana, p. 260'
+      url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+      quote: >-
+        was reconstructed in brickwork by Domitian
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    A big warehouse with shops, just off the Forum, built by Agrippa. Inscriptions suggest it mostly handled clothing. It’s the oldest grand warehouse known in Rome. Its tufa rooms
+    can still be seen below the Palatine.
+  reasoning: >-
+    An altar to the Genius of the Horrea Agrippiana, found in place in the court, names
+    it (Platner & Ashby); one scholar gives it to a later warehouse all the same. No
+    year is recorded. Agrippa could have built it between 33 BCE and his death in 12;
+    the works are drawn from 25 to 22, a guess, as is what stood in each year. Platner &
+    Ashby call the court a trapezium; the later study in Digital Augustan Rome has it
+    rectangular. That it handled clothing comes from inscriptions (University of Tübingen).
+
+- id: monte-testaccio
+  kind: mound
+  within: roma
+  location: [12.475014, 41.875871]
+  names:
+    - { text: Monte Testaccio, lang: en, preferred: true }
+  from: c. 20 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A mound of broken oil jars, piled up in terraces.
+      guessed: >-
+        Its size in every year. The lowest layers have not been dug. The ramp and the
+        lime strewn on top are guesses too.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Monte Testaccio'
+          url: 'https://www.digitalaugustanrome.org/records/monte-testaccio/'
+          quote: >-
+            The hill was created by the systematic deposition of amphora sherds to form
+            a terraced pyramidal structure
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Monte Testaccio'
+          url: 'https://www.digitalaugustanrome.org/records/monte-testaccio/'
+          quote: >-
+            the topography of the artificial hill in A.D. 14 remains conjectural
+          supports: [guessed]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Monte Testaccio'
+      url: 'https://www.digitalaugustanrome.org/records/monte-testaccio/'
+      quote: >-
+        beginning early in the Augustan era and continuing until its abandonment in A.D.
+        257
+      supports: [from, to]
+    - source: digital-augustan-rome
+      locator: 'Monte Testaccio'
+      url: 'https://www.digitalaugustanrome.org/records/monte-testaccio/'
+      quote: >-
+        have not yet found sherds pre-dating A.D. 144
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Monte Testaccio'
+      url: 'https://www.digitalaugustanrome.org/records/monte-testaccio/'
+      quote: >-
+        the first pyramidal terrace within the main core of the mound to the E was
+        formed between the Augustan era and the end of the 1st c. A.D.
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Emporium'
+      url: 'https://www.digitalaugustanrome.org/records/emporium/'
+      quote: >-
+        This artificial hill must have been a minor feature in the Emporium cityscape
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    A rubbish heap of oil jars from the river port. Empty jars were broken up and stacked here. Today it’s a hill 36 m
+    high. Under Augustus it was only starting, if it had started at all.
+  reasoning: >-
+    Nothing dug up so far is older than 144 CE. That dumping began under Augustus is
+    inferred, because most of the jars are for oil from Baetica in southern Spain, whose
+    trade with Rome grew up in his reign (Digital Augustan Rome). The start, drawn at
+    about 20 BCE, and the growth after it are guesses. Its ancient name is not known.
+
 # --- aqueducts ------------------------------------------------------------------
 # The aqueducts that ran into Rome in the window. Only the Marcia's arcade stood
 # above ground near the city, and from 33 BCE it carried the Tepula and the Julia
@@ -24131,7 +24871,7 @@
     - { text: Lucus Camenarum, lang: la, preferred: true }
     - { text: Grove of the Camenae, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Camenae, pp. 89–90' }

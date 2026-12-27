@@ -69,6 +69,14 @@ export const ROUTES: Route[] = [
           what: 'the south end of its mapped stretch, between the Basilica Iulia and the temple of Castor (OSM way/998877106)',
         },
         {
+          at: [12.484925, 41.891185],
+          what: 'the north corner of the Horrea Agrippiana (OSM relation/13426221), which stood "between the clivus Victoriae and the vicus Tuscus" (Platner & Ashby, Horrea Agrippiana, p. 260)',
+        },
+        {
+          at: [12.484455, 41.890815],
+          what: 'their west corner',
+        },
+        {
           at: [12.4821, 41.8875],
           what: 'the forum Boarium, by the north-west end of the Circus Maximus: it ran "south along the west side of the Palatine" to "the forum Boarium and circus Maximus" (Platner & Ashby, Vicus Tuscus, pp. 579–580)',
         },

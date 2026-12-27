@@ -3825,3 +3825,42 @@
     In Portuguese, open access. Locators are pages of the PDF. Its measurements are
     Ungaro's and Meneghini's, read here at second hand; its fig. 7 is the relief in the
     Villa Medici that shows the temple's gable.
+
+- id: soprintendenza-cestio
+  kind: modern
+  citation: >-
+    Soprintendenza Speciale Archeologia Belle Arti e Paesaggio di Roma, "Piramide di
+    Caio Cestio"
+  url: https://soprintendenzaspecialeroma.it/luoghi/piramide-di-caio-cestio/
+  usedBy: packages/engine/src/rome/pyramid.ts
+  note: >-
+    The office that looks after the pyramid, on its size, its make, its 330 days and its
+    years. In Italian.
+
+- id: mic-cestio
+  kind: modern
+  citation: >-
+    Ministero della Cultura, "Il restauro della Piramide di Caio Cestio" (press release)
+  url: https://cultura.gov.it/comunicato/il-restauro-della-piramide-di-caio-cestio
+  note: >-
+    On the lost bronze statues of Cestius that stood outside it. In Italian.
+
+- id: tuebingen-horrea
+  kind: modern
+  citation: >-
+    University of Tübingen, "The Horrea Agrippiana in Rome: A new study" (project page)
+  url: https://uni-tuebingen.de/en/66435
+  usedBy: packages/engine/src/rome/horreum.ts
+  note: >-
+    A summary of a project to record the remains; no plan or dimensions.
+
+- id: nash-horrea-stanford
+  kind: modern
+  citation: >-
+    E. Nash, photograph of the Horrea Agrippiana (1955), Stanford Digital Repository;
+    Pictorial Dictionary of Ancient Rome 1, p. 480, fig. 588
+  url: https://purl.stanford.edu/rg656vr5168
+  usedBy: packages/engine/src/rome/horreum.ts
+  note: >-
+    Only the photograph's caption is cited, on what the shops and the arcade before them
+    are built of.

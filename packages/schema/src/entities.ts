@@ -401,6 +401,8 @@ export const PlaceSchema = z
       'marsh',
       // A basin of still water made in a city.
       'pool',
+      // A heap raised by people: a tip.
+      'mound',
       // A hill or quarter of a city, lettered on its plan and never outlined.
       'hill',
       'district',

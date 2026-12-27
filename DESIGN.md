@@ -1755,6 +1755,22 @@ What is known and what is generated are kept apart in the data too:
   - **The Parthian arch** (`arcus.ts`) goes up south of the deified Julius in 19 and 18 BCE, three bays
     with the middle one higher, after Vinicius's coin and the pieces found (Gorski and Packer
     2015, pp. 305–307).
+  - **Diana and Minerva on the Aventine are drawn from the Marble Plan** (`cornificia.ts`,
+    `marmor.ts`). Diana's eight columns across, in two rings, stand in a colonnade two rows deep.
+    The plan was carved some 220 years later and no source dates either rebuilding, so both
+    temples are plain shapes until their guessed years, 26 and 16 BCE.
+  - **The Great Mother's temple burns in 3 CE and goes up again on its podium** (`marmor.ts`).
+    Ceres's stays the ruin of 31 BCE until 8 CE, a guess, and is still being built when the map
+    ends: Tiberius dedicated it in 17 (Tacitus, _Ann._ 2.49).
+  - **Agrippa's warehouses** (`horreum.ts`) go up from their tufa shops to an arcade of
+    travertine and a second storey, on the walls as they are mapped today. The heights, the upper
+    storey and the years, 25 to 22 BCE, are guesses.
+  - **The pyramid of Cestius** (`pyramid.ts`) takes two of the map's years for its 330 days:
+    concrete and brick first, the marble close behind.
+  - **The Circus's obelisk** goes up as its twin does (`obelisk.ts`), on the arena's floor, and
+    the turning posts stand evenly either side of it.
+  - **Monte Testaccio** (`testaccio.ts`) grows by a terrace or a few metres every five years from
+    about 20 BCE. Nothing so old has been dug there, so its start and every size are guesses.
   - **Apollo's temple on the Palatine rises over Octavian's buried house** (`palatinus.ts`), a
     state for each year from 35 BCE. The house is cut down and filled in behind retaining
     walls; the podium's walls of cut stone go up and concrete is cast between them, over
