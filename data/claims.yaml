@@ -1893,6 +1893,36 @@
 
 # --- the islands ---------------------------------------------------------------
 
+- atom: italia-histria
+  polity: italia
+  relation: citizen-territory
+  from: { earliest: 18 BCE, latest: 14 CE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '7.5.3'
+      quote: >-
+        it is for this reason that the present Roman rulers have advanced the
+        boundary of Italy as far as Pola , an Istrian city
+      supports: [polity, relation]
+    - source: zaccaria-2023
+      locator: 'p. 5'
+      url: https://storicamente.org/sites/default/images/articles/media/2263/zaccaria_confini_orientali_italia_romana.pdf
+      quote: >-
+        tra il 18 e il 12 a.C. o nel periodo 13-14 d.C.
+      supports: [from]
+    - source: pliny-nh
+      locator: '3.129'
+      quote: >-
+        the river Arsia , now the boundary of Italy
+      supports: [polity, relation, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Augustus moved Italy's boundary from the Formio to the Arsia. The year is
+    not recorded: Zaccaria gives 18-12 BCE or 13-14 CE as the two views, so the
+    range covers both. Who held the peninsula before is not drawn.
+
 - atom: sicilia
   polity: sicilia
   relation: province
