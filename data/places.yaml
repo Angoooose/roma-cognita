@@ -489,6 +489,12 @@
       quote: >-
         making Roman colonies of Syracuse and certain other cities
       supports: [status]
+    - source: strabo
+      locator: '6.2.6'
+      quote: >-
+        The inhabitants of Catana and Tauromenium and also several other
+        peoples suffered this same fate
+      supports: [from]
   confidence: probable
   review: draft
 
@@ -523,6 +529,12 @@
       quote: >-
         making Roman colonies of Syracuse and certain other cities
       supports: [status]
+    - source: strabo
+      locator: '6.2.6'
+      quote: >-
+        The inhabitants of Catana and Tauromenium and also several other
+        peoples suffered this same fate
+      supports: [from]
   confidence: probable
   review: draft
 
@@ -557,6 +569,12 @@
       quote: >-
         making Roman colonies of Syracuse and certain other cities
       supports: [status]
+    - source: cicero-verr
+      locator: '2.2.86'
+      quote: >-
+        those citizens whom the disasters of the war had spared had settled
+        at Thermae
+      supports: [from]
   confidence: probable
   review: draft
 
@@ -591,6 +609,11 @@
       quote: >-
         making Roman colonies of Syracuse and certain other cities
       supports: [status]
+    - source: diodorus
+      locator: '14.78.6'
+      quote: >-
+        The Messenians named their city Tyndaris
+      supports: [from]
   confidence: probable
   review: draft
 
