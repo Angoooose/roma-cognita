@@ -3329,9 +3329,10 @@
   sources:
     - { source: pleiades, locator: places/687928 }
     - source: josephus-aj
-      locator: '18.29'
+      locator: '18.55'
       quote: >-
-        some of the Samaritans came privately into Jerusalem
+        Pilate , the procurator of Judea , removed the army from
+        Caesarea to Jerusalem
       supports: [to]
     - source: cassius-dio
       locator: '55.27.6'
@@ -3361,6 +3362,11 @@
       quote: >-
         The capital of the Nabataeans is called Petra .
       supports: [status, to]
+    - source: pliny-nh
+      locator: '6.144'
+      quote: >-
+        Next after them are the Nabataei , who have a city called Petra
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -6895,6 +6901,11 @@
       locator: '18.135'
       quote: >-
         Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [status, to]
+    - source: josephus-aj
+      locator: '19.338'
+      quote: >-
+        Sampsigeratnus, king of Emesa
       supports: [status, to]
     - source: cassius-dio
       locator: '54.9.2'
@@ -11700,11 +11711,11 @@
       quote: >-
         contained Ulatha, and Paneas , and the country round about.
       supports: [from]
-    - source: josephus-aj
-      locator: '18.28'
+    - source: josephus-bj
+      locator: '2.168'
       quote: >-
-        When Philip also had built Paneas, a city at the fountains of
-        Jordan, he named it Caesarea.
+        the latter of them built the city Caesarea , at the fountains of
+        Jordan , and in the region of Paneas
       supports: [to]
   confidence: certain
   review: draft
@@ -11739,6 +11750,12 @@
       quote: >-
         Herod also built a wall about Sepphoris, (which is the security of
         all Galilee,) and made it the metropolis of the country.
+      supports: [to]
+    - source: pleiades
+      locator: 'places/678387'
+      url: https://pleiades.stoa.org/places/678387/json
+      quote: >-
+        Settlement; 30 BC - AD 640
       supports: [to]
   confidence: certain
   review: draft
@@ -11838,6 +11855,12 @@
       quote: >-
         she bequeathed to Julia , the wife of Augustus , both her toparchy,
         and Iamneia
+      supports: []
+    - source: pliny-nh
+      locator: '5.68'
+      quote: >-
+        Ascalon , a free town, Azotus , the two Iamniae , one of them in
+        the interior
       supports: [to]
   confidence: certain
   review: draft
@@ -11871,6 +11894,12 @@
         The city of Heliopolis cannot have belonged to this kingdom of
         Soemus, since it was from the time of Augustus a Roman colony
       supports: [to]
+    - source: pleiades
+      locator: 'places/678179'
+      url: https://pleiades.stoa.org/places/678179/json
+      quote: >-
+        Settlement; 330 BC - AD 640
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -11896,7 +11925,12 @@
       locator: '5.74'
       quote: >-
         Dion, Pella, rich with its waters; Garasa, and Canatha.
-      supports: [from, to]
+      supports: [to]
+    - source: josephus-bj
+      locator: '1.104'
+      quote: >-
+        Alexander , when he had taken Pella , marched to Gerasa again
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -11921,7 +11955,12 @@
       quote: >-
         Philadelphia, and Rhaphana, all which cities fall back towards
         Arabia
-      supports: [from, to]
+      supports: [to]
+    - source: josephus-bj
+      locator: '1.380'
+      quote: >-
+        pitched his camp about Philadelphia , near the enemy
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -12040,6 +12079,11 @@
         to the city Aila ( Aelana ), situated on the innermost recess of the
         Arabian Gulf
       supports: [from, to]
+    - source: pliny-nh
+      locator: '5.65'
+      quote: >-
+        Between the two towns of Aelana
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -12097,7 +12141,13 @@
       locator: '5.81'
       quote: >-
         We here find also Cyrrhestice, with Cyrrhum
-      supports: [from, to]
+      supports: [to]
+    - source: pleiades
+      locator: 'places/658446'
+      url: https://pleiades.stoa.org/places/658446/json
+      quote: >-
+        Archaeological-site, Settlement; 330 BC - AD 640
+      supports: [from]
     - source: tacitus-ann
       locator: '2.57'
       quote: >-
