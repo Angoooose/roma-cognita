@@ -10501,7 +10501,7 @@
 - atom: alpes-italicae
   polity: italia
   relation: citizen-territory
-  from: 16 BCE–15 BCE
+  from: { earliest: 16 BCE, latest: 15 BCE }
   to: after 14 CE
   startedBy: [alpine-campaign-of-silius]
   sources:
