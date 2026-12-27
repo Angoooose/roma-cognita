@@ -187,6 +187,12 @@
         These cities had at that time attained chief place in Asia and in Bithynia
         respectively.
       supports: [status]
+    - source: strabo
+      locator: '14.1.24'
+      quote: >-
+        the city, because of its advantageous situation in other respects,
+        grows daily, and is the largest emporium in Asia this side the Taurus
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -2719,6 +2725,12 @@
       quote: >-
         none the less the jurisdiction of Cibyra is rated among the greatest in Asia
       supports: [status]
+    - source: strabo
+      locator: '12.8.16'
+      quote: >-
+        Laodiceia, though formerly small, grew large in our time and in that
+        of our fathers
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3216,6 +3228,11 @@
         I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
         provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
       supports: [status]
+    - source: pliny-nh
+      locator: '5.147'
+      quote: >-
+        the best known among the peoples of this region are … the Lystreni
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -6447,6 +6464,12 @@
       quote: >-
         restored to the people of Cyzicus their freedom
       supports: [status]
+    - source: tacitus-ann
+      locator: '4.36'
+      quote: >-
+        the community of Cyzicus was charged … As a result they lost the
+        freedom they had earned in the war with Mithidrates
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -6713,6 +6736,12 @@
       quote: >-
         here, too, a place was proclaimed a city, I mean Pompeiupolis
       supports: [from]
+    - source: strabo
+      locator: '12.3.40'
+      quote: >-
+        here, too, a place was proclaimed a city, I mean Pompeiupolis and in
+        this city are the sandarake
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -6907,6 +6936,11 @@
       locator: 2.102.3
       quote: >-
         he died in a city of Lycia which they call Limyra
+      supports: [to]
+    - source: pliny-nh
+      locator: '5.100'
+      quote: >-
+        Near the sea is Limyra with a river of like name
       supports: [to]
   confidence: certain
   review: draft
@@ -7529,6 +7563,11 @@
         gave money to the Paphians, who had suffered from an earthquake, besides allowing
         them, by a decree, to call their city Augusta
       supports: []
+    - source: pliny-nh
+      locator: '5.130'
+      quote: >-
+        Its towns are fifteen in number, Nea Paphos
+      supports: [to]
   confidence: certain
   review: draft
 

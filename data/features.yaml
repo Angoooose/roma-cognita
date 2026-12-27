@@ -362,7 +362,7 @@
         sovereign power had been conferred upon him by his country for life, and
         he had become the arbiter of peace and war, he divided the whole empire
         into two parts
-      supports: [to]
+      supports: []
     - { source: mapterhorn, locator: z10 terrain }
     - { source: hydrorivers, locator: 'Karkheh, Dez, Karun, DIS_AV_CMS ≥ 50' }
     - source: pliny-nh
@@ -400,6 +400,12 @@
       quote: >-
         From this place it is ten days' sail to Seleucia , and nearly as many to Babylon .
       supports: [to]
+    - source: herodotus
+      locator: '1.194'
+      quote: >-
+        Their boats, those I mean which go down the river to Babylon, are
+        round and all of leather
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -748,6 +754,13 @@
       quote: >-
         The Tiber or Tiberis, formerly called Thybris , and previously Albula , flows down from nearly the central part of the chain of the Apennines
       supports: [to]
+    - source: polybius
+      locator: '6.55.1'
+      url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/6*.html
+      quote: >-
+        at the far end of the bridge over the Tiber that lies in the front of
+        the town
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
