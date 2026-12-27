@@ -2146,7 +2146,7 @@
       locator: '2.116.2'
       quote: >-
         the governor of Dalmatia , Vibius Postumus the consular
-      supports: [from]
+      supports: []
   confidence: uncertain
   review: needs-check
   note: >-
@@ -2154,7 +2154,7 @@
     the revolt of 6–9 (the older view), or under Tiberius (Džino, Kovács), the
     whole still counting as Illyricum (Šačić Beća). Velleius has a governor of
     Dalmatia in 9 and, at Augustus' death, a Pannonian army and a separate
-    command on the coast (2.116, 2.125), so the two are drawn from 9.
+    command on the coast (2.116, 2.125), so the two are drawn from 9. No text read states that year of Pannonia.
 
 - id: moesia
   kind: province
@@ -2207,6 +2207,11 @@
       quote: >-
         he came by night to Tiberius ' camp and on the following day was led before
         him as he sat on a tribunal
+      supports: [to]
+    - source: velleius
+      locator: '2.117.1'
+      quote: >-
+        Scarcely had Caesar put the finishing touch upon the Pannonian and Dalmatian war
       supports: [to]
   confidence: probable
   review: needs-check
@@ -6129,8 +6134,14 @@
       quote: >-
         Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
         tui.
-      supports: [to]
+      supports: []
     - { source: mihailov-igbulg, locator: 'I² 13' }
+    - source: ovid-pont
+      locator: '4.9.97–104'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+      quote: >-
+        Hoc facit ut misero faueant adsintque Tomitae
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -8711,6 +8722,11 @@
       quote: >-
         Marcus Julius Cottius received an addition to his ancestral domain, which lay in that part of the Alps that bears his family name, and he was now for the first time called king.
       supports: [kind, to]
+    - source: pliny-nh
+      locator: '3.136'
+      quote: >-
+        in the seventeenth year of his holding the tribunitial authority
+      supports: [from]
   confidence: probable
   review: needs-check
   note: >-
@@ -8735,12 +8751,18 @@
       quote: >-
         Nero granted the tribes in the Maritime Alps the Latin privilege
       supports: [to]
+    - source: tacitus-hist
+      locator: '2.12'
+      url: https://www.thelatinlibrary.com/tacitus/tac.hist2.shtml
+      quote: >-
+        maritimas tum Alpis tenebat procurator Marius Maturus.
+      supports: [kind, to]
   confidence: uncertain
   review: needs-check
   note: >-
     The Maritime Alps, reduced in 14 (Dio 54.24.3) and governed by an officer of
     equestrian rank. No text read says what its governor was called under
-    Augustus; it is drawn as a province.
+    Augustus; it is drawn as a province. In 69 it had a procurator (Hist. 2.12).
 
 - id: raetia-vindelicia
   kind: province
@@ -9043,6 +9065,12 @@
       locator: '4.6.9'
       quote: >-
         now for three and thirty years they have lived quietly and paid their tribute regularly.
+      supports: [to]
+    - source: tacitus-germania
+      locator: '1'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+      quote: >-
+        Germania omnis a Gallis Raetisque et Pannoniis Rheno et Danuvio fluminibus
       supports: [to]
   confidence: certain
   review: draft
