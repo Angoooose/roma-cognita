@@ -12223,6 +12223,13 @@
         parece preferible suponer que Carisio tiene el mando de la PH
         Ulterior
       supports: [polity]
+    - source: villanueva-acuna-2011
+      locator: '67'
+      url: https://dialnet.unirioja.es/descarga/articulo/4087395.pdf
+      quote: >-
+        La creación de la provincia Transduriana se debió producir en
+        el año 25 a.C.
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -12502,6 +12509,13 @@
         parece preferible suponer que Carisio tiene el mando de la PH
         Ulterior
       supports: [polity]
+    - source: villanueva-acuna-2011
+      locator: '67'
+      url: https://dialnet.unirioja.es/descarga/articulo/4087395.pdf
+      quote: >-
+        La creación de la provincia Transduriana se debió producir en
+        el año 25 a.C.
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
