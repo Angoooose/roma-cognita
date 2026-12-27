@@ -47,9 +47,9 @@ it('sorts triangles into tiles, keeping each one whole and inside its tile’s b
       })
     }
   // Every year's runs are within their tile and hold all of it that stands, once.
-  for (let y = -132; y <= -26; y++)
+  for (let y = -132; y <= 14; y++)
     for (const t of tiles) {
-      const runs = [runIn(t, y), passingIn(t, y)].filter(([, count]) => count > 0)
+      const runs = [runIn(t, y), ...passingIn(t, y)].filter(([, count]) => count > 0)
       for (const [start, count] of runs) {
         expect(start).toBeGreaterThanOrEqual(t.start)
         expect(start + count).toBeLessThanOrEqual(t.start + t.count)
@@ -79,4 +79,20 @@ it("keeps a house's shops whole and clear of its door", () => {
       some += shops.length
     }
   expect(some).toBeGreaterThan(50)
+})
+
+it('skips long spans of expired work between active structures through 14 CE', () => {
+  const passing = [
+    { start: 0, end: 30, from: -40, to: 10 },
+    { start: 30, end: 9000, from: -35, to: -27 },
+    { start: 9000, end: 9090, from: -26, to: 13 },
+  ]
+  const tile = { passing } as Parameters<typeof passingIn>[0]
+  expect(passingIn(tile, -27)).toEqual([[0, 9000]])
+  expect(passingIn(tile, -26)).toEqual([
+    [0, 30],
+    [9000, 90],
+  ])
+  expect(passingIn(tile, 13)).toEqual([[9000, 90]])
+  expect(passingIn(tile, 14)).toEqual([])
 })

@@ -4,8 +4,8 @@ import { type Mesh, RAW, SKIN } from './builder.ts'
 /**
  * A run of the mesh's index, and the box its triangles lie in: local plane metres,
  * heights as built. `starts` is where the triangles of each slot of its order begin
- * (`slotOf`), and last where they end; `passing` where, in each year, what passes and
- * stands in it starts and ends. `runIn` and `passingIn` read them.
+ * (`slotOf`), and last where they end. `passing` lists the spans with both a first
+ * and a last year inside the map. `runIn` and `passingIn` read them.
  */
 export interface MeshTile {
   start: number
@@ -13,7 +13,7 @@ export interface MeshTile {
   min: [number, number, number]
   max: [number, number, number]
   starts: Uint32Array
-  passing: Uint32Array
+  passing: { start: number; end: number; from: number; to: number }[]
   /** 1 in each year something in it is cut off: part-built, or a site's ground at its edge (`cutOffIn`). */
   works: Uint8Array
 }
@@ -70,7 +70,7 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
         min: [Infinity, Infinity, Infinity],
         max: [-Infinity, -Infinity, -Infinity],
         starts: new Uint32Array(YEARS * 3 + 1),
-        passing: new Uint32Array(YEARS * 2),
+        passing: [],
         works: new Uint8Array(YEARS),
       })
     }
@@ -113,13 +113,17 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
     const at = next[of[t]][slot[t]]
     for (let c = 0; c < 3; c++) index[at + c] = old[t * 3 + c]
     next[of[t]][slot[t]] += 3
-    if (slot[t] >= YEARS) continue
-    const { passing } = tiles[of[t]]
-    const to = years[old[t * 3] * 4 + 1] - FIRST
-    for (let y = slot[t]; y <= to; y++) {
-      const none = passing[y * 2 + 1] === 0
-      passing[y * 2] = none ? at : Math.min(passing[y * 2], at)
-      passing[y * 2 + 1] = Math.max(passing[y * 2 + 1], at + 3)
+  }
+  // Scaffolds and successive forms of a building can share a first year but
+  // disappear decades apart. Keep contiguous faces with the same dates together.
+  for (const { start, starts, passing } of tiles) {
+    for (let i = start; i < starts[YEARS]; i += 3) {
+      const k = index[i] * 4
+      const from = years[k]
+      const to = years[k + 1]
+      const last = passing[passing.length - 1]
+      if (last && last.from === from && last.to === to) last.end = i + 3
+      else passing.push({ start: i, end: i + 3, from, to })
     }
   }
   return tiles
@@ -143,8 +147,17 @@ export function cutOffIn({ works }: MeshTile, year: number) {
   return works[Math.floor(y)] > 0 || works[Math.ceil(y)] > 0
 }
 
-/** The run with all of a tile that stands in `year` and both comes and goes on the map. */
-export function passingIn({ passing }: MeshTile, year: number): [number, number] {
-  const y = Math.round(onMap(year))
-  return [passing[y * 2], passing[y * 2 + 1] - passing[y * 2]]
+/** The spans of temporary structures standing in this year, in drawing order.
+ * Draw through small gaps where a separate draw costs more than the hidden faces. */
+export function passingIn({ passing }: MeshTile, year: number): [number, number][] {
+  const y = FIRST + Math.round(onMap(year))
+  const runs: [number, number][] = []
+  for (const { start, end, from, to } of passing) {
+    if (from > y) break
+    if (to < y) continue
+    const last = runs[runs.length - 1]
+    if (last && start - (last[0] + last[1]) <= 2000 * 3) last[1] = end - last[0]
+    else runs.push([start, end - start])
+  }
+  return runs
 }

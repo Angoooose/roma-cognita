@@ -181,12 +181,10 @@ const BEFORE_GROUND = -1
 /** A step of the plate's reach (pipeline plate.ts), as fine as it says where a point is, metres. */
 const REACH_STEP_M = 12
 
-/** A tile of the city's mesh, or of what passes in it. */
+/** A tile of the city's mesh. */
 interface CityRun {
   mesh: THREE.Mesh
   tile: MeshTile
-  /** What of it is drawn in a year: its start and count (tiles.ts). */
-  run: (tile: MeshTile, year: number) => [number, number]
   /** Whether all of it lies where the plan does not fade out. */
   inside: boolean
   /** Whether a pixel covers over `FAR_PX_M` metres of all of it. */
@@ -442,8 +440,8 @@ export class ModelLayer {
   /** The buildings, trees and walls: the mesh `release` lets go of the data of. */
   private buildings: THREE.BufferGeometry | null = null
   /**
-   * Those as they are drawn: a mesh a tile, each only while it is in view, and a second
-   * where some pass within the map's years. Each draws its `run` of the index in a year.
+   * Those as they are drawn: a mesh a tile, each only while it is in view, with
+   * the runs of its index for the year shown.
    */
   private city = new THREE.Group()
   private cityRuns: CityRun[] = []
@@ -522,22 +520,19 @@ export class ModelLayer {
         new THREE.Vector3(t.min[0], t.min[1], t.min[2]),
         new THREE.Vector3(t.max[0], t.max[1], t.max[2]),
       )
-      const passes = t.passing.some((at) => at > 0)
-      for (const run of passes ? [runIn, passingIn] : [runIn]) {
-        // One set of vertices, and each tile's runs of the index.
-        const g = new THREE.BufferGeometry()
-        for (const [name, a] of Object.entries(geometry.attributes)) g.setAttribute(name, a)
-        g.setIndex(geometry.index)
-        g.boundingBox = box
-        g.boundingSphere = box.getBoundingSphere(new THREE.Sphere())
-        const mesh = new THREE.Mesh(g, this.cityMaterials.cut)
-        mesh.position.set(ox, oy, 0)
-        mesh.renderOrder = BEFORE_GROUND
-        mesh.castShadow = true
-        mesh.receiveShadow = true
-        this.city.add(mesh)
-        this.cityRuns.push({ mesh, tile: t, run, inside: false, far: false })
-      }
+      // One set of vertices, and each tile's runs of the index.
+      const g = new THREE.BufferGeometry()
+      for (const [name, a] of Object.entries(geometry.attributes)) g.setAttribute(name, a)
+      g.setIndex(geometry.index)
+      g.boundingBox = box
+      g.boundingSphere = box.getBoundingSphere(new THREE.Sphere())
+      const mesh = new THREE.Mesh(g, this.cityMaterials.cut)
+      mesh.position.set(ox, oy, 0)
+      mesh.renderOrder = BEFORE_GROUND
+      mesh.castShadow = true
+      mesh.receiveShadow = true
+      this.city.add(mesh)
+      this.cityRuns.push({ mesh, tile: t, inside: false, far: false })
     }
     this.drawYear(modelUniforms.year.value)
     this.group.add(this.city)
@@ -1262,10 +1257,19 @@ export class ModelLayer {
 
   /** Draws of the buildings only the runs that hold what stands in `year` (tiles.ts). */
   private drawYear(year: number) {
-    for (const { mesh, tile, run } of this.cityRuns) {
-      const [start, count] = run(tile, year)
-      mesh.geometry.setDrawRange(start, count)
-      mesh.visible = count > 0
+    for (const { mesh, tile } of this.cityRuns) {
+      const [start, count] = runIn(tile, year)
+      const spans = passingIn(tile, year)
+      const g = mesh.geometry
+      g.clearGroups()
+      mesh.visible = count > 0 || spans.length > 0
+      if (!spans.length) {
+        g.setDrawRange(start, count)
+        continue
+      }
+      g.setDrawRange(tile.start, tile.count)
+      if (count) g.addGroup(start, count, 0)
+      for (const [at, length] of spans) g.addGroup(at, length, 0)
     }
     this.paintCity()
   }
@@ -1275,27 +1279,50 @@ export class ModelLayer {
     if (!this.cityMaterials) return
     const { cut, whole, far } = this.cityMaterials
     const year = modelUniforms.year.value
-    for (const r of this.cityRuns)
-      r.mesh.material =
+    for (const r of this.cityRuns) {
+      const material =
         !this.cityBuilt || this.painting || !r.inside || cutOffIn(r.tile, year)
           ? cut
           : r.far
             ? far
             : whole
+      r.mesh.material = r.mesh.geometry.groups.length ? [material] : material
+    }
   }
 
-  /** One of the city's tiles in each material but `cut`, and lit, for their shaders to be built. */
+  /** A sample of each material the first view may miss, for the shader compiler. */
   citySamples(): THREE.Object3D[] {
     const run = this.cityRuns[0]
     if (!run || !this.cityMaterials) return []
     const { whole, far } = this.cityMaterials
-    return [whole, far, ...this.lit.map((l) => l.material as THREE.Material)].map((m) => {
+    const samples: THREE.Object3D[] = [
+      whole,
+      far,
+      ...this.lit.map((l) => l.material as THREE.Material),
+    ].map((m) => {
       const mesh = new THREE.Mesh(run.mesh.geometry, m)
       mesh.position.copy(run.mesh.position)
       mesh.castShadow = mesh.receiveShadow = true
       mesh.frustumCulled = false
       return mesh
     })
+    // Zooming in brings these into view for the first time. Their materials
+    // need the attributes of their own geometry, including the per-instance ones.
+    const near = this.treeTiles.find((t) => t.parts.length)?.parts[0][0]
+    for (const source of [
+      this.street.children[0],
+      this.capitals.children[0],
+      near,
+      this.grass.mesh,
+      this.reeds,
+    ]) {
+      if (!source) continue
+      const mesh = source.clone(false)
+      mesh.visible = true
+      mesh.frustumCulled = false
+      samples.push(mesh)
+    }
+    return samples
   }
 
   /** From now on each tile is drawn in the lightest of them, their shaders being built. */
