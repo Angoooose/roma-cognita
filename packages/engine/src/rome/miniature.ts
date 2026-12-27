@@ -34,6 +34,13 @@ const OUTLINE = {
   line: { colour: new THREE.Color('#FFC637'), reach: 2, strength: 1 },
   edge: { colour: new THREE.Color('#3A2408'), reach: 3.25, strength: 0.5 },
 }
+/**
+ * The light on the building pointed at: how much brighter its red, green and blue are, its
+ * outline marking it. It brightens what is there, so that soot stays black. It is laid on
+ * the finished frame, once a pixel: drawn over the building's own faces it would double, as
+ * lines, wherever two of them meet.
+ */
+const GLOW = [1.14, 1.11, 1.05] as const
 /** How many ways round a pixel a lit building is looked for. */
 const WAYS = 12
 /**
@@ -100,6 +107,9 @@ export class Miniature {
       If(this.lit.greaterThan(0.5), () => {
         const own = colour.sample(screenUV).a.toVar()
         const lettered = letteredBy(own).toVar()
+        // The one pointed at alone: one open in the app is lit half as far (`FRAME`).
+        const pointedAt = clamp(litBy(own).mul(2).sub(1), 0, 1)
+        out.mulAssign(mix(vec3(1), vec3(...GLOW), pointedAt))
         // Between two sides of the building: a chink in it, not its edge.
         const chink = float(0).toVar()
         for (let i = 0; i < WAYS / 2; i++)

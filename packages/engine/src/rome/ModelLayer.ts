@@ -2963,12 +2963,9 @@ function raised() {
   }
 }
 
-/** The light over the building pointed at: faint, its outline (miniature.ts) marking it. */
-const GLOW = { colour: new THREE.Color('#FFDFA0'), strength: 0.08 }
-
 /**
  * Marks a lit building's surfaces, just where the city shows them, in the alpha of the
- * frame (`FRAME`) for its outline; the one pointed at has its glow too.
+ * frame (`FRAME`), for its outline and its glow (miniature.ts).
  */
 function litMaterial(which: 'hovered' | 'open') {
   const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })
@@ -2980,16 +2977,7 @@ function litMaterial(which: 'hovered' | 'open') {
   const { position, built, cut, stands } = raised()
   mat.positionNode = position
   mat.maskNode = built.lessThanEqual(cut).and(stands)
-  if (which === 'open') {
-    alphaOnly(mat, FRAME.open)
-    return mat
-  }
-  mat.colorNode = vec4(GLOW.colour.r, GLOW.colour.g, GLOW.colour.b, GLOW.strength)
-  mat.blending = THREE.CustomBlending
-  mat.blendSrc = THREE.SrcAlphaFactor
-  mat.blendDst = THREE.OneMinusSrcAlphaFactor
-  // Its alpha, `FRAME.hovered`, is nothing.
-  mat.blendSrcAlpha = mat.blendDstAlpha = THREE.ZeroFactor
+  alphaOnly(mat, FRAME[which])
   return mat
 }
 
