@@ -3851,7 +3851,7 @@
         Une portion considérable de la Chersonèse de Thrace était devenue propriété
         d’Agrippa et était ensuite passée à Auguste après sa mort en 12 a.C. Elle
         était une regio procuratorienne au début du II
-      supports: [polity, relation, to]
+      supports: [to]
     - { source: lex-provinciis-praetoriis, locator: 'Knidos IV 6–11; Delphi B 27–29' }
     - { source: cicero-pis, locator: '61' }
   startedBy: [didius-caenic-chersonese-101]
@@ -10804,13 +10804,19 @@
       quote: >-
         Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
         tui.
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: strabo
       locator: '7.6.1'
       quote: >-
         a small town, Ister , founded by the Milesians ; then, at a distance of two
         hundred and fifty stadia, to a second small town, Tomis
       supports: [polity]
+    - source: ovid-pont
+      locator: '4.9.75–80'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+      quote: >-
+        Praefuit his, Graecine, locis modo Flaccus
+      supports: [polity, relation, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -10818,7 +10824,8 @@
     coast and the governor of Macedonia. Ovid, at Tomis from 8 CE, calls it the
     last land under Roman law, barely holding to the edge of the empire
     (Tristia 2.199–200). Some scholars put the coast under the Thracian kings
-    for part of these years.
+    for part of these years. In 16 CE Ovid has Flaccus, commander in Moesia,
+    lately in charge of this shore (Pont. 4.9.75–80).
 
 - atom: salassi
   polity: italia
@@ -10837,6 +10844,11 @@
       quote: >-
         Three thousand Romans sent out by Augustus founded the city of Augusta , on the spot where Varro had encamped, and now the whole surrounding country, even to the summits of the mountains, is at peace.
       supports: [polity, relation, to]
+    - source: pliny-nh
+      locator: '3.43'
+      quote: >-
+        if we measure from the foot of the Alps at Praetoria Augusta
+      supports: [polity]
   confidence: probable
   review: needs-check
   note: >-
@@ -10886,6 +10898,11 @@
       quote: >-
         Marcus Julius Cottius received an addition to his ancestral domain, which lay in that part of the Alps that bears his family name, and he was now for the first time called king.
       supports: [polity, relation, to]
+    - source: pliny-nh
+      locator: '3.136'
+      quote: >-
+        in the seventeenth year of his holding the tribunitial authority
+      supports: [from]
   confidence: probable
   review: needs-check
   note: >-
@@ -10908,6 +10925,12 @@
       locator: '15.32'
       quote: >-
         Nero granted the tribes in the Maritime Alps the Latin privilege
+      supports: [polity, to]
+    - source: tacitus-hist
+      locator: '2.12'
+      url: https://www.thelatinlibrary.com/tacitus/tac.hist2.shtml
+      quote: >-
+        maritimas tum Alpis tenebat procurator Marius Maturus.
       supports: [polity, relation, to]
   confidence: uncertain
   review: needs-check
@@ -10954,6 +10977,11 @@
       quote: >-
         posted to Raetia , on the pretext of defending the province from invasion by the Suevi
       supports: [polity, relation, to]
+    - source: hirt-hls-raetia
+      locator: 'Raetia'
+      quote: >-
+        Im Rahmen des Alpenfeldzugs des Drusus und Tiberius (15 v.Chr.) unterwarf Rom die Stammesgebiete der Räter und der Vindeliker.
+      supports: [from]
   confidence: uncertain
   review: needs-check
 

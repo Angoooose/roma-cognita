@@ -4792,6 +4792,11 @@
       quote: >-
         The towns are Forum Vibi and Segusio
       supports: [from, to]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        we shall follow the arrangement of the late Emperor Augustus , and adopt the division which he made of the whole of Italy into eleven districts
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
@@ -4817,7 +4822,12 @@
       locator: '3.135'
       quote: >-
         who have received Latin rights , such as the Octodurenses
-      supports: [from, to]
+      supports: [to]
+    - source: caesar-bg
+      locator: '3.1'
+      quote: >-
+        in a hamlet of the Veragri called Octodurus
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -4842,6 +4852,11 @@
       quote: >-
         Cemenelio , a town of the state of the Vediantii
       supports: [from, to]
+    - source: pliny-nh
+      locator: '3.46'
+      quote: >-
+        we shall follow the arrangement of the late Emperor Augustus , and adopt the division which he made of the whole of Italy into eleven districts
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -4851,7 +4866,7 @@
   location: [10.8948, 48.3655]
   names:
     - { text: Augusta Vindelicum, preferred: true }
-  from: 15 BCE
+  from: { earliest: 15 BCE, latest: 10 CE }
   to: after 14 CE
   prominence: 3
   sources:
@@ -4873,11 +4888,17 @@
       quote: >-
         splendidissima Raetiae provinciae colonia
       supports: [to]
-  confidence: probable
-  review: draft
+    - source: leiza-augsburg
+      quote: >-
+        It existed from the 10s AD onwards and was apparently occupied by legionaries
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
   note: >-
-    Augsburg. The first Roman post was a military one; the town came to be the
-    capital of Raetia.
+    Augsburg. Pleiades has Drusus and Tiberius found the city in 15 BC; the
+    fort under the old city is dated from the 10s AD (LEIZA), with a further
+    military site at Oberhausen, so the start is drawn as a range. The town
+    came to be the capital of Raetia.
 
 - id: cambodunum
   pleiades: '187335'
@@ -4949,11 +4970,18 @@
       quote: >-
         Der Grabungsbefund selbst zwingt keineswegs zu den genannten Interpretationen
       supports: []
-  confidence: certain
-  review: draft
+    - source: kneissl-1979
+      locator: 'p. 266'
+      url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+      quote: >-
+        Italische negotiatores unterhielten auf dem Magdalensberg spätestens seit der Mitte des 1. Jahrhunderts v. Chr. ständige Niederlassungen.
+      supports: [from]
+  confidence: probable
+  review: needs-check
   note: >-
     The great settlement and trading place of Noricum on the Magdalensberg; its
-    ancient name is not certain. Virunum replaced it under Claudius.
+    ancient name is not certain. Virunum replaced it under Claudius; no text read
+    states that, or how long the settlement lasted past 14.
 
 - id: vetera
   pleiades: '108867'
@@ -4961,7 +4989,7 @@
   location: [6.4698, 51.6444]
   names:
     - { text: Vetera, preferred: true }
-  from: 15 BCE
+  from: c. 15 BCE
   to: after 14 CE
   prominence: 3
   sources:
@@ -4993,7 +5021,7 @@
   location: [6.7219, 51.1839]
   names:
     - { text: Novaesium, preferred: true }
-  from: 16 BCE
+  from: c. 16 BCE
   to: after 14 CE
   prominence: 4
   sources:
@@ -5008,7 +5036,13 @@
       url: https://pleiades.stoa.org/places/109215/json
       quote: >-
         was a Roman castrum along the German frontier (limes) founded ca. 16 B.C.
-      supports: [from, to]
+      supports: [from]
+    - source: tacitus-hist
+      locator: '4.26'
+      url: https://www.thelatinlibrary.com/tacitus/tac.hist4.shtml
+      quote: >-
+        Ingressis Novaesium sexta decima legio coniungitur.
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -5052,7 +5086,7 @@
   location: [8.2739, 49.9989]
   names:
     - { text: Mogontiacum, preferred: true }
-  from: 12 BCE
+  from: c. 12 BCE
   to: after 14 CE
   prominence: 3
   sources:
@@ -7692,9 +7726,9 @@
   sources:
     - { source: pleiades, locator: places/197504 }
     - source: cassius-dio
-      locator: '55.30.4'
+      locator: '49.37.1'
       quote: >-
-        Tiberius and Messallinus were tarrying in Siscia
+        they harassed him as he advanced to Siscia
       supports: [from]
     - source: pliny-nh
       locator: '3.147'
@@ -7817,12 +7851,11 @@
   labelSide: e
   sources:
     - { source: pleiades, locator: places/217016 }
-    - source: ovid-tristia
-      locator: '2.199–200'
-      url: https://www.thelatinlibrary.com/ovid/ovid.tristia2.shtml
+    - source: ovid-pont
+      locator: '4.9.97–104'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
       quote: >-
-        Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
-        tui.
+        Hoc facit ut misero faueant adsintque Tomitae
       supports: [to]
   confidence: certain
   review: draft

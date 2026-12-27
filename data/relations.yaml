@@ -1951,6 +1951,12 @@
       quote: >-
         Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
         tui.
+      supports: [type, of]
+    - source: ovid-pont
+      locator: '4.9.75–80'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+      quote: >-
+        Praefuit his, Graecine, locis modo Flaccus
       supports: [type, of, to]
   confidence: uncertain
   review: needs-check
@@ -3251,6 +3257,11 @@
       quote: >-
         Marcus Julius Cottius received an addition to his ancestral domain, which lay in that part of the Alps that bears his family name, and he was now for the first time called king.
       supports: [polity, type, of, to]
+    - source: pliny-nh
+      locator: '3.136'
+      quote: >-
+        in the seventeenth year of his holding the tribunitial authority
+      supports: [from]
   confidence: probable
   review: needs-check
 
@@ -3269,7 +3280,13 @@
       locator: '15.32'
       quote: >-
         Nero granted the tribes in the Maritime Alps the Latin privilege
-      supports: [polity, type, of, to]
+      supports: [polity, to]
+    - source: tacitus-hist
+      locator: '2.12'
+      url: https://www.thelatinlibrary.com/tacitus/tac.hist2.shtml
+      quote: >-
+        maritimas tum Alpis tenebat procurator Marius Maturus.
+      supports: [type, of, to]
   confidence: uncertain
   review: needs-check
 
@@ -3294,6 +3311,11 @@
       quote: >-
         posted to Raetia , on the pretext of defending the province from invasion by the Suevi
       supports: [polity, type, of, to]
+    - source: hirt-hls-raetia
+      locator: 'Raetia'
+      quote: >-
+        Im Rahmen des Alpenfeldzugs des Drusus und Tiberius (15 v.Chr.) unterwarf Rom die Stammesgebiete der Räter und der Vindeliker.
+      supports: [from]
   confidence: uncertain
   review: needs-check
 
