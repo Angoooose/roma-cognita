@@ -235,7 +235,7 @@
 - id: augusta-castulo
   itinere: Corduba-Castulo
   name: Via Augusta
-  from: 2 BCE
+  from: before 2 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -266,7 +266,7 @@
 - id: augusta-astigi
   itinere: Corduba-Astigi
   name: Via Augusta
-  from: 2 BCE
+  from: before 2 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -297,7 +297,7 @@
 - id: augusta-hispalis
   itinere: Hispalis-Astigi
   name: Via Augusta
-  from: 2 BCE
+  from: before 2 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -328,7 +328,7 @@
 - id: augusta-urgia
   itinere: Hispalis-Urgia
   name: Via Augusta
-  from: 2 BCE
+  from: before 2 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -359,7 +359,7 @@
 - id: augusta-gades
   itinere: Urgia-Gades
   name: Via Augusta
-  from: 2 BCE
+  from: before 2 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -527,7 +527,7 @@
 - id: agrippa-saone
   itinere: Cabilonnum-Lugdunum
   name: Agrippa's road to the Rhine and the Ocean
-  from: 12 BCE
+  from: before 12 BCE
   to: after 14 CE
   sources:
     - source: strabo
@@ -563,7 +563,7 @@
 - id: agrippa-vienna
   itinere: Vienna-Lugdunum
   name: Agrippa's road to the Narbonensis
-  from: 12 BCE
+  from: before 12 BCE
   to: after 14 CE
   sources:
     - source: strabo
@@ -599,7 +599,7 @@
 - id: agrippa-valentia
   itinere: Valentia-Vienna
   name: Agrippa's road to the Narbonensis
-  from: 12 BCE
+  from: before 12 BCE
   to: after 14 CE
   sources:
     - source: strabo
@@ -635,7 +635,7 @@
 - id: agrippa-arelate
   itinere: Valentia-Arelate
   name: Agrippa's road to the Narbonensis
-  from: 12 BCE
+  from: before 12 BCE
   to: after 14 CE
   sources:
     - source: strabo
@@ -673,7 +673,7 @@
 - id: salassi-valley
   itinere: Augusta Praetoria-Eporedia
   name: The road through the Salassi's valley
-  from: 25 BCE
+  from: before 25 BCE
   to: after 14 CE
   sources:
     - source: strabo
@@ -703,7 +703,7 @@
 - id: pennine-south
   itinere: Augusta Praetoria-Bourg Saint Pierre
   name: The road over the Pennine pass
-  from: 25 BCE
+  from: before 25 BCE
   to: after 14 CE
   sources:
     - source: strabo
@@ -733,7 +733,7 @@
 - id: pennine-north
   itinere: Bourg Saint Pierre-Vallensium
   name: The road over the Pennine pass
-  from: 25 BCE
+  from: before 25 BCE
   to: after 14 CE
   sources:
     - source: strabo
@@ -763,7 +763,7 @@
 - id: claudia-augusta-alps
   itinere: Pons Drusi-Foetes
   name: Via Claudia Augusta
-  from: 9 BCE
+  from: before 9 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -771,6 +771,17 @@
       quote: >-
         viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
         derex[e]rat\ munit
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.1.1'
+      quote: >-
+        In the following year Drusus became consul with Titus Crispinus
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.1.4'
+      quote: >-
+        Drusus immediately departed, and as he was returning in haste, died on
+        the way of some disease before reaching the Rhine
       supports: [from]
   confidence: uncertain
   review: needs-check
@@ -783,7 +794,7 @@
 - id: claudia-augusta-foetes
   itinere: Abodiacum-Foetes
   name: Via Claudia Augusta
-  from: 9 BCE
+  from: before 9 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -791,6 +802,17 @@
       quote: >-
         viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
         derex[e]rat\ munit
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.1.1'
+      quote: >-
+        In the following year Drusus became consul with Titus Crispinus
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.1.4'
+      quote: >-
+        Drusus immediately departed, and as he was returning in haste, died on
+        the way of some disease before reaching the Rhine
       supports: [from]
   confidence: uncertain
   review: needs-check
@@ -803,7 +825,7 @@
 - id: claudia-augusta-abodiacum
   itinere: Augusta Vindelicum-Abodiacum
   name: Via Claudia Augusta
-  from: 9 BCE
+  from: before 9 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -811,6 +833,17 @@
       quote: >-
         viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
         derex[e]rat\ munit
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.1.1'
+      quote: >-
+        In the following year Drusus became consul with Titus Crispinus
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.1.4'
+      quote: >-
+        Drusus immediately departed, and as he was returning in haste, died on
+        the way of some disease before reaching the Rhine
       supports: [from]
   confidence: uncertain
   review: needs-check
@@ -823,7 +856,7 @@
 - id: claudia-augusta-danube
   itinere: Summuntorium-Augusta Vindelicum
   name: Via Claudia Augusta
-  from: 9 BCE
+  from: before 9 BCE
   to: after 14 CE
   sources:
     - source: dessau-ils-1
@@ -831,6 +864,17 @@
       quote: >-
         viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
         derex[e]rat\ munit
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.1.1'
+      quote: >-
+        In the following year Drusus became consul with Titus Crispinus
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.1.4'
+      quote: >-
+        Drusus immediately departed, and as he was returning in haste, died on
+        the way of some disease before reaching the Rhine
       supports: [from]
   confidence: uncertain
   review: needs-check
