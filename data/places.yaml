@@ -7109,7 +7109,7 @@
       quote: >-
         but as to the Grecian cities, Gaza , and Gadara , and Hippos , he
         cut them off from the kingdom
-      supports: [to]
+      supports: []
     - source: pliny-nh
       locator: '5.68'
       quote: >-
@@ -11750,7 +11750,7 @@
       quote: >-
         Herod also built a wall about Sepphoris, (which is the security of
         all Galilee,) and made it the metropolis of the country.
-      supports: [to]
+      supports: []
     - source: pleiades
       locator: 'places/678387'
       url: https://pleiades.stoa.org/places/678387/json
@@ -11795,7 +11795,7 @@
       quote: >-
         He also magnificently rebuilt the royal palace that had been at
         Jericho
-      supports: [to]
+      supports: []
   confidence: certain
   review: draft
 
@@ -11820,7 +11820,7 @@
       quote: >-
         the following cities, viz. Strato's Tower , and Sebaste , and Joppa
         , and Jerusalem
-      supports: [to]
+      supports: []
     - source: pliny-nh
       locator: '5.69'
       quote: >-
