@@ -138,6 +138,11 @@
         Cyrenius, a Roman senator, and one who had gone through other
         magistracies
       supports: []
+    - source: tacitus-ann
+      locator: '3.48'
+      quote: >-
+        Quirinius, who hailed from the municipality of Lanuvium
+      supports: []
   confidence: certain
   review: draft
   note: >-
