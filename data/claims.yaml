@@ -3210,7 +3210,7 @@
   polity: asia
   relation: province
   from: 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '13.4.2'
@@ -3244,10 +3244,16 @@
       quote: >-
         Africa, Numidia, Asia, Greece with Epirus … were held to belong to the
         people and the senate
-      supports: [relation, to]
+      supports: [relation]
     - { source: strabo, locator: '14.1.38' }
     - { source: kallet-marx-1995, locator: 'pp. 112–115' }
     - { source: broughton-mrr }
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        at present it is that established by Augustus Caesar … and Asia within the
+        Halys and Taurus
+      supports: [to]
   startedBy: [attalus-iii-bequest]
   confidence: probable
   review: needs-check
@@ -3416,7 +3422,7 @@
   polity: asia
   relation: province
   from: 49 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 402'
@@ -3433,15 +3439,21 @@
       quote: >-
         But none the less the jurisdiction of Cibyra is rated among the greatest
         in Asia.
-      supports: [polity, to]
+      supports: [polity]
     - source: cassius-dio
       locator: '53.12.4'
       quote: >-
         Africa, Numidia, Asia, Greece with Epirus … were held to belong to the
         people and the senate
-      supports: [relation, to]
+      supports: [relation]
     - { source: dmitriev-2000, locator: 'p. 371 and n. 80' }
     - { source: sherk-rdge, locator: 'no. 52' }
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        at present it is that established by Augustus Caesar … and Asia within the
+        Halys and Taurus
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -3454,7 +3466,7 @@
   polity: bithynia-pontus
   relation: province
   from: 74 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.6'
@@ -3480,7 +3492,7 @@
       quote: >-
         Bithynia with Pontus which adjoined it, Sardinia and Baetica were held to
         belong to the people and the senate
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: magie-1950
       locator: 'vol. I, p. 320'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -3499,6 +3511,16 @@
         slight inexactitude on the part of Eutropius, have occurred at the end of
         75.
       supports: []
+    - source: tacitus-ann
+      locator: '1.74'
+      quote: >-
+        Granius Marcellus, the governor of Bithynia, was charged with treason
+      supports: [to]
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        the tenth Bithynia, with the Propontis and some parts of Pontus
+      supports: [to]
   startedBy: [bithynia-bequeathed-to-rome]
   confidence: certain
   review: draft
@@ -3512,7 +3534,7 @@
   polity: bithynia-pontus
   relation: province
   from: 63 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '12.3.1'
@@ -3539,8 +3561,23 @@
       quote: >-
         Bithynia with Pontus which adjoined it, Sardinia and Baetica were held to
         belong to the people and the senate
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - { source: hojte-2009 }
+    - source: strabo
+      locator: 12.3.6
+      quote: >-
+        The city belongs to the Pontic Province which was united with Bithynia
+      supports: [to]
+    - source: tacitus-ann
+      locator: '1.74'
+      quote: >-
+        Granius Marcellus, the governor of Bithynia, was charged with treason
+      supports: [to]
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        the tenth Bithynia, with the Propontis and some parts of Pontus
+      supports: [to]
   startedBy: [pontus-made-a-province]
   confidence: probable
   review: draft
@@ -3759,7 +3796,7 @@
   polity: galatia
   relation: client
   from: 63 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: appian
       locator: 'Mithr. 114'
@@ -3804,16 +3841,23 @@
         of their kingdoms. … These additions to an already extensive kingdom
         made the former secretary of Deiotarus the Galatian the most powerful of
         Rome's client-princes.
-      supports: [relation, to]
+      supports: [relation]
     - source: cassius-dio
       locator: '53.26.3'
       quote: >-
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory. Thus Galatia
         together with Lycaonia obtained a Roman governor
-      supports: [to]
+      supports: []
     - { source: cicero-deiotaro }
     - { source: strabo, locator: '12.5.1' }
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of the
+        deceased, but made it a part of the subject territory. Thus Galatia together
+        with Lycaonia obtained a Roman governor
+      supports: [to]
   startedBy: [pompeys-grants-to-the-kings]
   confidence: probable
   review: needs-check
@@ -3825,6 +3869,33 @@
     (Magie I 365). Antony gave Galatia to Amyntas (Dio 49.32.3), Octavian
     confirmed him after Actium (Magie I 443), and it became a province only at
     his death in 25 (Dio 53.26.3).
+
+- atom: galatia
+  polity: galatia-province
+  relation: province
+  from: 25 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-galatia]
+  confidence: certain
+  review: draft
+  note: >-
+    Amyntas was killed by the Homonadeis in 25 and Augustus made his kingdom a
+    province (Dio 53.26.3); the Romans still held it, as one province, when Strabo
+    wrote (12.5.1).
+  sources:
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of
+        the deceased, but made it a part of the subject territory. Thus Galatia
+        together with Lycaonia obtained a Roman governor
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: 12.5.1
+      quote: >-
+        at the present time the Romans possess both this country and the whole
+        of the country that became subject to Amyntas
+      supports: [polity, relation, to]
 
 - atom: galatia-pontus
   polity: galatia
@@ -4046,7 +4117,7 @@
   polity: cappadocia
   relation: client
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '12.2.11'
@@ -4081,24 +4152,36 @@
         In accordance with this policy of retaining Antony's appointees in their
         positions of power, Archelaus and Polemo were likewise permitted to keep
         their kingdoms of Cappadocia and Pontus.
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: tacitus-ann
       locator: '2.42'
       quote: >-
         King Archelaus had held power in Cappadocia for over fifty years
-      supports: [to]
+      supports: []
     - { source: justin, locator: '38.1–38.2' }
     - { source: sullivan-1990 }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        King Archelaus had held power in Cappadocia for over fifty years … he lured
+        Archelaus out of Cappadocia with a letter from Livia
+      supports: [to]
+    - source: tacitus-ann
+      locator: '2.56'
+      quote: >-
+        Cappadocia, by contrast, was reduced to a province
+      supports: []
   confidence: probable
   review: draft
   note: >-
     The kingdom went on under every king, including the Pontic prince Ariarathes
-    IX; the years Mithridates and Tigranes held it are occupation rows. A
-    friend and ally of Rome since the war with Antiochus (Strabo 12.2.11),
-    whose king fell fighting Aristonicus for Rome (Justin 37.1); from 95 its
-    kings were chosen with Rome's leave and Archelaus was appointed by Antony
-    (Strabo 12.2.11). Octavian kept him (Magie I 443), and he reigned over
-    fifty years (Tac. Ann. 2.42).
+    IX; the years Mithridates and Tigranes held it are occupation rows. A friend
+    and ally of Rome since the war with Antiochus (Strabo 12.2.11), whose king fell
+    fighting Aristonicus for Rome (Justin 37.1); from 95 its kings were chosen with
+    Rome's leave and Archelaus was appointed by Antony (Strabo 12.2.11). Octavian
+    kept him (Magie I 443). He reigned over fifty years, until Tiberius called him
+    to Rome, where he died; the kingdom was made a province in 17 (Tac. Ann. 2.42,
+    2.56).
 
 - atom: cyprus
   polity: aegyptus
@@ -7929,7 +8012,7 @@
   polity: comana-pontica
   relation: client
   from: 63 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Mithr. 114'
@@ -7950,7 +8033,7 @@
         but now that he has been deposed, the office is held by Dyteutus, son of
         Adiatorix, who is thought to have obtained the honor from Augustus
         Caesar
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '37.10.4'
       quote: >-
@@ -7967,6 +8050,11 @@
         in completing the plans for the future of the conquered lands.
       supports: [from]
     - { source: strabo, locator: '12.3.34' }
+    - source: strabo
+      locator: 12.3.37
+      quote: >-
+        whereas the rest is held by Pythodoris and Dyteutus
+      supports: [to]
   startedBy: [pompeys-grants-to-the-kings]
   confidence: probable
   review: draft
@@ -8236,7 +8324,7 @@
   polity: paphlagonia
   relation: client
   from: 63 BCE
-  to: after 27 BCE
+  to: 7 BCE
   sources:
     - source: strabo
       locator: '12.3.1'
@@ -8289,6 +8377,13 @@
         Philadelphus, the old monarch’s great-grandson. … On his death (or that
         of his heir) in 6/5 b.c., his dominions, like those of Amyntas, were
         annexed to Rome’s Empire. Not only eastern Paphlagonia, including Gangra
+      supports: []
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire.
       supports: [to]
   startedBy: [pompeys-grants-to-the-kings]
   confidence: uncertain
@@ -8351,7 +8446,7 @@
   polity: olba
   relation: client
   from: 39 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.5.10'
@@ -8384,7 +8479,19 @@
         temple-state of Olba was ruled by Aba … This woman, by courting the
         favour of Antony and Cleopatra, succeeded in retaining her power, and
         under Augustus her descendants continued to rule this mountain-region.
-      supports: [polity, relation, from, to]
+      supports: [polity, relation, from]
+    - source: magie-1950
+      locator: vol. I, p. 494
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        shortly before the death of Augustus, the position of Chief Priest of Zeus
+        was held by a young man named Aias, son of Teucer
+      supports: [polity, to]
+    - source: strabo
+      locator: 14.5.10
+      quote: >-
+        she was overthrown, but the empire remained with her descendants
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -8447,7 +8554,7 @@
   polity: lycia
   relation: allied
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.3.3'
@@ -8456,7 +8563,7 @@
         alliances, but now they naturally do not do so, since these matters
         necessarily lie in the power of the Romans … they remained ever free
         under the Romans, thus retaining their ancestral usages
-      supports: [polity, relation, from, to]
+      supports: [polity, relation, from]
     - source: appian
       locator: 'Mithr. 24'
       quote: >-
@@ -8474,22 +8581,28 @@
     - { source: strabo, locator: '14.3.9' }
     - { source: strabo, locator: '14.5.7' }
     - { source: mitchell-2005 }
+    - source: cassius-dio
+      locator: 60.17.3
+      quote: >-
+        He reduced the Lycians to servitude because they had revolted and slain some
+        Romans, and he incorporated them in the prefecture of Pamphylia
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Free since Rome took Lycia from Rhodes in 167, the Lycians "remained ever
-    free under the Romans" (Strabo 14.3.3). They held out against Mithridates,
-    who besieged Patara, and helped Rhodes (App. Mithr. 21, 24, 27); Sulla
-    confirmed their freedom (61). Phaselis, Lycian but outside the League
-    (14.3.9), and Olympus and Corycus were the pirate Zenicetus' until P.
-    Servilius took them in the 70s (14.5.7); not drawn, as the atom cannot be
-    cut at that grain.
+    Free since Rome took Lycia from Rhodes in 167, the Lycians "remained ever free
+    under the Romans" (Strabo 14.3.3), until Claudius joined them to Pamphylia in
+    43 (Dio 60.17.3). They held out against Mithridates, who besieged Patara, and
+    helped Rhodes (App. Mithr. 21, 24, 27); Sulla confirmed their freedom (61).
+    Phaselis, Lycian but outside the League (14.3.9), and Olympus and Corycus were
+    the pirate Zenicetus' until P. Servilius took them in the 70s (14.5.7); not
+    drawn, as the atom cannot be cut at that grain.
 
 - atom: rhodian-peraea
   polity: rhodus
   relation: allied
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.2.2'
@@ -8497,7 +8610,7 @@
         The Peraea of the Rhodians begins with Daedala, a place in the Rhodian
         territory, but ends with Mt. Phoenix, as it is called, which is also in
         the Rhodian territory.
-      supports: [polity, to]
+      supports: [polity]
     - source: strabo
       locator: '14.2.5'
       quote: >-
@@ -8505,7 +8618,7 @@
         business of piracy, and became a friend to the Romans and to all kings
         who favoured both the Romans and the Greeks. Consequently it not only
         has remained autonomous
-      supports: [polity, relation, from, to]
+      supports: [polity, relation, from]
     - source: appian
       locator: 'Mithr. 24'
       quote: >-
@@ -8520,6 +8633,17 @@
         Rhodes, Magnesia, and some others … and inscribed them as friends of the
         Roman people.
       supports: [relation]
+    - source: strabo
+      locator: 14.2.5
+      quote: >-
+        it not only has remained autonomous
+      supports: [to]
+    - source: cassius-dio
+      locator: 60.24.4
+      quote: >-
+        The Rhodians were deprived of their liberty because they had impaled some
+        Romans
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -12210,7 +12334,7 @@
   polity: pontus-polemon
   relation: client
   from: 36 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 433'
@@ -12266,32 +12390,46 @@
         Cappadocia and Pontus. Polemo, indeed, was punished by a delay in
         confirming his position, for it was not until four years later — in 26
         b.c. — that he was formally declared a “friend and ally” of Rome.
-      supports: [relation, to]
+      supports: [relation]
     - source: cassius-dio
       locator: '53.25.1'
       quote: >-
         In this same year Polemon, the king of Pontus, was enrolled among the
         friends and allies of the Roman people
+      supports: []
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        She herself married Archelaus and remained with him to the end; but she is
+        living in widowhood now, and is in possession not only of the places above
+        mentioned
+      supports: [to]
+    - source: strabo
+      locator: 12.3.37
+      quote: >-
+        The whole of the country around is held by Pythodoris, to whom belong, not
+        only Phanaroea, but also Zelitis and Megalopolitis
       supports: [to]
   startedBy: [antony-grants-kingdoms-36]
   confidence: uncertain
   review: needs-check
   note: >-
     Polemon was given "that portion of Pontus which lay east of the river Iris"
-    in 37/36 and very probably Amaseia (Magie I 434–435); Amaseia "was also
-    given to kings" (Strabo 12.3.39). He was "king of Pontus" in Antony's
-    campaign of the year Gellius and Nerva were consuls, 36 (Dio 49.24.1,
-    49.25.4). Kept his kingdom after Actium, and was enrolled a friend and ally
-    in 26 (Magie I 443; Dio 53.25.1). Inside this ground Zela was a temple state
-    again and Ateporix had a small principality (Strabo 12.3.37), neither of
-    which can be drawn apart. What Darius held of it in 39–37 is not known, so
-    the province is drawn to 37.
+    in 37/36 and very probably Amaseia (Magie I 434–435). He was "king of Pontus"
+    in Antony's campaign of 36 (Dio 49.24.1, 49.25.4), kept his kingdom after Actium
+    and was enrolled a friend and ally in 26 (Dio 53.25.1). His widow Pythodoris
+    held Phanaroea, Zelitis and Megalopolitis when Strabo wrote (12.3.37). Amaseia,
+    Phazemonitis and Ateporix's Caranitis passed to the province and are their own
+    atoms. Magie (I 486) has Sebasteia (Megalopolis) annexed too, about the time
+    of Gaius' mission to the East, but Strabo still has Megalopolitis Pythodoris's,
+    so it stays here. What Darius held of it in 39–37 is not known, so the province
+    is drawn to 37.
 
 - atom: galatia-pontus
   polity: pontus-polemon
   relation: client
   from: 39 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 5.75'
@@ -12333,13 +12471,25 @@
       quote: >-
         Archelaus and Polemo were likewise per- mitted to keep their kingdoms of
         Cappadocia and Pontus.
-      supports: [to]
+      supports: []
     - source: strabo
       locator: '12.3.29'
       quote: >-
         Pharnacia and Trapezus are ruled by Pythodoris … She became the wife of
         Polemon and reigned along with him for a time
-      supports: [polity, to]
+      supports: [polity]
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        Pharnacia and Trapezus are ruled by Pythodoris
+      supports: [to]
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        She herself married Archelaus and remained with him to the end; but she is
+        living in widowhood now, and is in possession not only of the places above
+        mentioned
+      supports: [to]
   startedBy: [antony-sets-up-kings]
   confidence: probable
   review: draft
@@ -12409,7 +12559,7 @@
   polity: armenia-minor-artavasdes
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 443'
@@ -12436,13 +12586,19 @@
       quote: >-
         in the spring of the year when Marcus Apuleius and Publius Silius were
         consuls, he went on into Asia
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '54.9.2'
       quote: >-
         These latter together with Lesser Armenia he granted to Archelaus,
         because the Mede, who previously had ruled them, was dead.
-      supports: [polity, relation, to]
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: 54.9.2
+      quote: >-
+        These latter together with Lesser Armenia he granted to Archelaus, because
+        the Mede, who previously had ruled them, was dead.
+      supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: uncertain
   review: needs-check
@@ -12456,6 +12612,38 @@
     allow and the year after Polemon's row ends, rather than from the range's
     middle, which would leave the ground blank; that it was his by 27 is not
     attested.
+
+- atom: armenia-minor
+  polity: cappadocia
+  relation: client
+  from: 20 BCE
+  to: after 14 CE
+  startedBy: [lesser-armenia-to-archelaus]
+  confidence: probable
+  review: draft
+  note: >-
+    Augustus gave Lesser Armenia to Archelaus in 20, the Median king being dead
+    (Dio 54.9.2); it was Archelaus' in the end (Strabo 12.3.29), and he lived
+    until after Tiberius' accession (Tac. Ann. 2.42).
+  sources:
+    - source: cassius-dio
+      locator: 54.9.2
+      quote: >-
+        These latter together with Lesser Armenia he granted to Archelaus, because
+        the Mede, who previously had ruled them, was dead.
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        Lesser Armenia, it was ruled by different persons at different times,
+        according to the will of the Romans, and finally by Archelaus
+      supports: [polity, to]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        King Archelaus had held power in Cappadocia for over fifty years … he
+        lured Archelaus out of Cappadocia with a letter from Livia
+      supports: [to]
 
 - atom: lycaonia
   polity: lycaonia-polemon
@@ -12527,7 +12715,7 @@
   polity: galatia
   relation: client
   from: 36 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.32.3'
@@ -12560,28 +12748,35 @@
         Amyntas who controlled Galatia and Lycaonia up to the Taurus. After the
         death of Amyntas in 25, his whole king- dom, including Lycaonia, was
         transformed into the province of Galatia
-      supports: [polity, from, to]
+      supports: [polity, from]
     - source: magie-1950
       locator: 'vol. I, p. 443'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
       quote: >-
         both Amyntas and Deiotarus Philadelphus were confirmed in the possession
         of their kingdoms
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.25.3'
       quote: >-
         Augustus, who was now consul for the ninth time, with Marcus Silanus as
         colleague
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.26.3'
       quote: >-
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory. Thus Galatia
         together with Lycaonia obtained a Roman governor
-      supports: [polity, to]
+      supports: [polity]
     - { source: strabo, locator: '12.6.3' }
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of the
+        deceased, but made it a part of the subject territory. Thus Galatia together
+        with Lycaonia obtained a Roman governor
+      supports: [to]
   startedBy: [antony-grants-kingdoms-36]
   confidence: probable
   review: draft
@@ -12594,6 +12789,32 @@
     "received Isaura from the Romans" and built a palace there (Strabo 12.6.3),
     perhaps only after Actium (Magie I 443); Isauria is drawn with Lycaonia
     from 36.
+
+- atom: lycaonia
+  polity: galatia-province
+  relation: province
+  from: 25 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-galatia]
+  confidence: probable
+  review: draft
+  note: >-
+    Galatia "together with Lycaonia obtained a Roman governor" (Dio 53.26.3).
+    Isauria is drawn with it.
+  sources:
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of
+        the deceased, but made it a part of the subject territory. Thus Galatia
+        together with Lycaonia obtained a Roman governor
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: 12.5.1
+      quote: >-
+        at the present time the Romans possess both this country and the whole
+        of the country that became subject to Amyntas
+      supports: [polity, relation, to]
 
 - atom: pisidia
   polity: pisidia-amyntas
@@ -12656,7 +12877,7 @@
   polity: galatia
   relation: client
   from: 36 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.32.3'
@@ -12700,18 +12921,25 @@
       quote: >-
         both Amyntas and Deiotarus Philadelphus were confirmed in the
         possession of their kingdoms.
-      supports: [relation, to]
+      supports: [relation]
     - source: cassius-dio
       locator: '53.25.3'
       quote: >-
         Augustus, who was now consul for the ninth time, with Marcus Silanus
         as colleague
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.26.3'
       quote: >-
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory.
+      supports: []
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of the
+        deceased, but made it a part of the subject territory. Thus Galatia together
+        with Lycaonia obtained a Roman governor
       supports: [to]
   startedBy: [antony-grants-kingdoms-36]
   confidence: probable
@@ -12722,6 +12950,39 @@
     Magie I 434, 37/36). He held "the Antiocheia near Pisidia" and took
     Cremna (Strabo 12.6.4), was confirmed by Octavian after Actium (Magie I
     443), and ruled until his death in 25 (Dio 53.25.3, 53.26.3).
+
+- atom: pisidia
+  polity: galatia-province
+  relation: province
+  from: 25 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-galatia]
+  confidence: probable
+  review: draft
+  note: >-
+    Amyntas' Pisidia went into the new province (Magie I 453); those who came
+    to take up Amyntas' inheritance put down the priesthood of Men by Antioch
+    (Strabo 12.8.14), and Augustus founded colonies in Pisidia (Res Gestae 28).
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 453
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        this step a new province was created which contained not only the district
+        of Galatia
+      supports: [polity, from]
+    - source: strabo
+      locator: 12.8.14
+      quote: >-
+        the priesthood was destroyed after the death of Amyntas by those who were
+        sent thither as his inheritors
+      supports: [from]
+    - source: strabo
+      locator: 12.5.1
+      quote: >-
+        at the present time the Romans possess both this country and the whole
+        of the country that became subject to Amyntas
+      supports: [polity, relation, to]
 
 - atom: cilicia
   polity: asia
@@ -13055,7 +13316,7 @@
   polity: galatia
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: strabo
       locator: '14.5.6'
@@ -13085,12 +13346,19 @@
       quote: >-
         Augustus, who was now consul for the ninth time, with Marcus Silanus
         as colleague
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.26.3'
       quote: >-
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory.
+      supports: []
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of the
+        deceased, but made it a part of the subject territory. Thus Galatia together
+        with Lycaonia obtained a Roman governor
       supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: probable
@@ -13102,11 +13370,49 @@
     Amyntas and still earlier by Cleopatra" (14.5.6). Amyntas held it until
     his death in 25 (Dio 53.25.3, 53.26.3); Archelaus had it later.
 
+- atom: cilicia-tracheia
+  polity: cappadocia
+  relation: client
+  from: 25 BCE
+  to: after 14 CE
+  confidence: probable
+  review: draft
+  note: >-
+    Archelaus of Cappadocia received the Tracheia after Amyntas (Strabo 14.5.6,
+    12.1.4), "either at this time or shortly afterward" (Magie I 453); Dio has
+    Augustus give him places on the Cilician coast in 20 (54.9.2). Drawn from
+    25, next to Amyntas' row, so that no year is blank; the range is 25–20.
+  sources:
+    - source: strabo
+      locator: 14.5.6
+      quote: >-
+        Thus Archelaus received, in addition to Cappadocia, Cilicia Tracheia
+      supports: [polity, relation]
+    - source: magie-1950
+      locator: vol. I, p. 453
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        was given either at this time or shortly afterward to King Archelaus of
+        Cappadocia
+      supports: [polity, from]
+    - source: cassius-dio
+      locator: 54.9.2
+      quote: >-
+        except for a few places on the coast. These latter together with Lesser
+        Armenia he granted to Archelaus
+      supports: [from]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        King Archelaus had held power in Cappadocia for over fifty years … he
+        lured Archelaus out of Cappadocia with a letter from Livia
+      supports: [to]
+
 - atom: derbe
   polity: galatia
   relation: client
   from: 30 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: strabo
       locator: '12.6.3'
@@ -13131,12 +13437,19 @@
       quote: >-
         Augustus, who was now consul for the ninth time, with Marcus Silanus
         as colleague
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.26.3'
       quote: >-
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory.
+      supports: []
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of the
+        deceased, but made it a part of the subject territory. Thus Galatia together
+        with Lycaonia obtained a Roman governor
       supports: [to]
   startedBy: [settlement-of-the-eastern-kings]
   confidence: uncertain
@@ -13147,11 +13460,38 @@
     four years before 26 (I 443), is drawn. Amyntas held it until his death in
     25 (Dio 53.25.3, 53.26.3).
 
+- atom: derbe
+  polity: galatia-province
+  relation: province
+  from: 25 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-galatia]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Derbe and Laranda, Amyntas' at his death, are taken with Lycaonia into the
+    province (Dio 53.26.3). Magie (I 494) thinks they may instead have gone with
+    Rough Cilicia to Archelaus, whose son still held that in 37.
+  sources:
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of
+        the deceased, but made it a part of the subject territory. Thus Galatia
+        together with Lycaonia obtained a Roman governor
+      supports: [polity, relation, from]
+    - source: strabo
+      locator: 12.5.1
+      quote: >-
+        at the present time the Romans possess both this country and the whole
+        of the country that became subject to Amyntas
+      supports: [polity, to]
+
 - atom: cyprus
   polity: cyprus
   relation: province
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.6.6'
@@ -13180,24 +13520,33 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [polity, relation, to]
+      supports: [polity, relation]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship and read the following
         address
+      supports: []
+    - source: strabo
+      locator: 14.6.6
+      quote: >-
+        From that time the island became a province, just as it is now
       supports: [to]
+    - source: cassius-dio
+      locator: 54.4.1
+      quote: >-
+        he restored to the people both Cyprus and Gallia Narbonensis
+      supports: []
   startedBy: [annexation-of-egypt]
   confidence: probable
   review: draft
   note: >-
-    Roman again when Antony fell, "his whole organization was overthrown with
-    him", and "a praetorian province" as in Strabo's day (14.6.6): Actium was
-    fought in the consulship of Caesar and Messalla (31) and Antony died "the
-    following year" (Vell. 2.84.1, 2.87.1), so the province is drawn from 30.
-    Caesar's in the settlement of his seventh consulship, 27 (Dio 53.2.7,
-    53.12.7), given to the people in 22 (54.4.1). Whether it was governed with
-    Cilicia or Syria before then is not recorded.
+    Roman again when Antony fell, "his whole organization was overthrown with him",
+    and "a praetorian province" as in Strabo's day (14.6.6): Actium was fought in
+    the consulship of Caesar and Messalla (31) and Antony died "the following year"
+    (Vell. 2.84.1, 2.87.1), so the province is drawn from 30. Caesar's in the settlement
+    of 27 (Dio 53.2.7, 53.12.7), given to the people in 22 (54.4.1). Whether it
+    was governed with Cilicia or Syria before then is not recorded.
 
 # The Levant, Parthia, Armenia and the Caucasus
 
@@ -15983,7 +16332,7 @@
   polity: asia
   relation: province
   from: 49 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 402'
@@ -16008,14 +16357,25 @@
       quote: >-
         But none the less the jurisdiction of Cibyra is rated among the greatest
         in Asia.
-      supports: [polity, to]
+      supports: [polity]
     - source: cassius-dio
       locator: '53.12.4'
       quote: >-
         Africa, Numidia, Asia, Greece with Epirus … were held to belong to the
         people and the senate
-      supports: [relation, to]
+      supports: [relation]
     - { source: sherk-rdge, locator: 'no. 52' }
+    - source: strabo
+      locator: 13.4.17
+      quote: >-
+        none the less the jurisdiction of Cibyra is rated among the greatest in Asia
+      supports: [to]
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        at present it is that established by Augustus Caesar … and Asia within the
+        Halys and Taurus
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -16079,7 +16439,7 @@
   polity: lycia
   relation: allied
   from: c. 82 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '13.4.17'
@@ -16122,18 +16482,23 @@
       quote: >-
         for it was not until the time of the Emperor Claudius that it became a
         part of Rome’s empire in the East.
-      supports: [relation, to]
+      supports: [relation]
     - { source: mitchell-2005 }
+    - source: cassius-dio
+      locator: 60.17.3
+      quote: >-
+        He reduced the Lycians to servitude because they had revolted and slain some
+        Romans, and he incorporated them in the prefecture of Pamphylia
+      supports: [to]
   startedBy: [murena-overthrows-cibyra]
   confidence: uncertain
   review: needs-check
   note: >-
-    Murena "included Balbura and Bubon within the territory of the Lycians"
-    (Strabo 13.4.17), in 84 (Magie I 516) or 83 (Kallet-Marx 114; c. 82 in
-    Sherwin-White n. 6), so c. 82. Oenoanda's passing to the Lycians is
-    stated by Magie, not by Strabo. Lycia, a free friend of Rome after Sulla
-    (App. Mithr. 61), became part of the empire only under Claudius (Magie I
-    515).
+    Murena "included Balbura and Bubon within the territory of the Lycians" (Strabo
+    13.4.17), in 84 (Magie I 516) or 83 (Kallet-Marx 114; c. 82 in Sherwin-White
+    n. 6), so c. 82. Oenoanda's passing to the Lycians is stated by Magie, not by
+    Strabo. Lycia, a free friend of Rome after Sulla (App. Mithr. 61), became part
+    of a province under Claudius (Dio 60.17.3).
 
 - atom: caunus
   polity: asia
@@ -16256,7 +16621,7 @@
   polity: rhodus
   relation: allied
   from: 84 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cicero-qfr
       locator: '1.1.33'
@@ -16290,21 +16655,28 @@
       quote: >-
         The Peraea of the Rhodians begins with Daedala, a place in the Rhodian
         territory, but ends with Mt. Phoenix … then to Caunus
-      supports: [polity, to]
+      supports: [polity]
     - source: strabo
       locator: '14.2.3'
       quote: >-
         The Caunians once revolted from the Rhodians, but by a judicial
         decision of the Romans they were restored to them.
-      supports: [polity, to]
+      supports: [polity]
+    - source: strabo
+      locator: 14.2.3
+      quote: >-
+        by a judicial decision of the Romans they were restored to them
+      supports: [to]
   startedBy: [sulla-settles-asia]
   confidence: probable
   review: needs-check
   note: >-
-    "Caunii … quae erant a Sulla Rhodiis attributae" (Cicero, Q. fr. 1.1.33):
-    given to Rhodes in Sulla's settlement of 85/84. "The Caunians once revolted
-    from the Rhodians, but by a judicial decision of the Romans they were
-    restored to them" (Strabo 14.2.3). From here the row is rhodian-peraea's.
+    "Caunii … quae erant a Sulla Rhodiis attributae" (Cicero, Q. fr. 1.1.33): given
+    to Rhodes in Sulla's settlement of 85/84. "The Caunians once revolted from the
+    Rhodians, but by a judicial decision of the Romans they were restored to them"
+    (Strabo 14.2.3, written under Augustus and Tiberius). From here the row is rhodian-peraea's.
+    Pliny lists a "free town of Caunos" (5.104), perhaps from Augustan registers
+    (Magie I 473); when Caunus left Rhodes is not known.
 
 # Lycaonia, Pamphylia and the Cilician plain
 
@@ -16591,6 +16963,51 @@
     Mithridates "subjugated Lycia, Pamphylia, and the rest as far as Ionia"
     (App. Mithr. 20) — though Lycia held out (21, 27). Dated as asia: from the
     invasion of 88 to the peace of 85, when he gave up what he had seized.
+
+- atom: cilicia
+  polity: galatia-province
+  relation: province
+  from: 25 BCE
+  to: after 14 CE
+  startedBy: [annexation-of-galatia]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Pamphylia and southern Pisidia. "The portions of Pamphylia formerly assigned
+    to Amyntas were restored to their own district" (Dio 53.26.3), which may mean
+    a government of their own; L. Piso was in charge of Pamphylia c. 11 BCE (Dio
+    54.34.6). Whether it belonged to Galatia at first is not certain (Magie I
+    453; Syme holds that it did). Selge and Sagalassus went into the province
+    (Magie I 457), and M. Plautius Silvanus, consul in 2 BCE, was honoured at
+    Attaleia as an imperial governor (Magie II 1305). Termessus, a free city,
+    is not cut out.
+  sources:
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of
+        the deceased, but made it a part of the subject territory. Thus Galatia
+        together with Lycaonia obtained a Roman governor
+      supports: [from]
+    - source: magie-1950
+      locator: vol. I, p. 453
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        on the coast of Pamphylia were incorporated in the new province or organized
+        as a separate administrative unit
+      supports: []
+    - source: magie-1950
+      locator: vol. II, p. 1305
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        an inscription found at Attaleia honours M. Plautius Silvanus
+      supports: [polity, relation, to]
+    - source: strabo
+      locator: 12.5.1
+      quote: >-
+        at the present time the Romans possess both this country and the whole
+        of the country that became subject to Amyntas
+      supports: [polity]
 
 - atom: cilicia-campestris
   polity: seleucid
