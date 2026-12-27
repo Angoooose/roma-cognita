@@ -5,8 +5,8 @@
   names:
     - { text: 'Return of the Roman standards', lang: en, preferred: true }
   summary: >-
-    Phraates IV gave back the standards and captives taken from Crassus and
-    Antony, which Augustus counted as a victory won without fighting.
+    Phraates IV gave back the captured Roman standards and the captives,
+    which Augustus counted as a victory won without fighting.
   from: 20 BCE
   parties:
     - people: [phraates-iv]
@@ -64,7 +64,6 @@
     Artaxes was killed by the Armenians as Tiberius came with an army, and
     Tiberius set Tigranes III, brought up at Rome, on the throne.
   from: 20 BCE
-  where: { place: artaxata, confidence: uncertain }
   parties:
     - people: [tiberius]
       polity: rome
@@ -110,9 +109,12 @@
       quote: >-
         I preferred, following the model set by our ancestors, to hand
         over that kingdom to Tigranes
-      supports: [where]
+      supports: []
   confidence: certain
   review: draft
+  note: >-
+    Velleius (2.94.4) names the king Tiberius set up Artavasdes; the Res
+    Gestae (27) and Tacitus (Ann. 2.3) have Tigranes.
 
 - id: armenia-goes-over-to-parthia
   kind: revolt
@@ -150,6 +152,19 @@
         The whole world felt the departure of Nero from his position as
         protector of the city. The Parthian, breaking away from his
         alliance with us, laid hold of Armenia
+      supports: []
+    - source: magie-1950
+      locator: 'vol. I, 481'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        perhaps about 6 b.c., by the death of Tigranes II, whom Tiberius had
+        enthroned as king
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
       supports: [from]
   confidence: uncertain
   review: draft
@@ -193,14 +208,14 @@
     - source: cassius-dio
       locator: '55.10a'
       quote: >-
-        This was in the following year, when Publius Vinicius and
-        Publius Varus were consuls [2 CE].
+        hearing that Gaius was in Syria, acting as consul … by coming to terms
+        with the Romans
       supports: [from]
   confidence: probable
   review: draft
   note: >-
-    Dio puts the Armenian war that followed the terms in "the following
-    year", 2 CE, so the agreement is of 1 CE.
+    Dio has the terms made while Gaius was consul in Syria, 1 CE, and dates
+    the Armenian war that followed to "the following year", 2 CE.
 
 - id: war-of-gaius-in-armenia
   kind: war
@@ -254,6 +269,12 @@
       quote: >-
         near Artagera, to which he rashly entrusted his person, he was
         seriously wounded
+      supports: []
+    - source: debevoise-1938
+      locator: 'p. 149'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On September g, A.D. 3, in the course of a parley
       supports: [to]
   confidence: probable
   review: draft

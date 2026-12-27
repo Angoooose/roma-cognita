@@ -4624,6 +4624,19 @@
       quote: >-
         The Parthian, breaking away from his alliance with us, laid
         hold of Armenia
+      supports: []
+    - source: cassius-dio
+      locator: '54.9.4'
+      quote: >-
+        Armenians had preferred charges against Artaxes and had summoned his
+        brother Tigranes, who was in Rome, the emperor sent Tiberius to drive
+        Artaxes out of the kingdom and to reinstate Tigranes
+      supports: [polity, type, of]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
       supports: [to]
   confidence: probable
   review: draft
@@ -4646,12 +4659,18 @@
       locator: '55.10.18'
       quote: >-
         When the Armenians revolted and the Parthians joined with them
-      supports: [of, from]
+      supports: [of]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
+      supports: [from]
     - source: cassius-dio
       locator: '55.10a'
       quote: >-
-        This was in the following year, when Publius Vinicius and
-        Publius Varus were consuls [2 CE].
+        coming to terms with the Romans, on condition that he himself should
+        renounce Armenia
       supports: [to]
   confidence: uncertain
   review: draft
@@ -4662,7 +4681,7 @@
   type: client-of
   of: rome
   from: 2 CE
-  to: 9 CE
+  to: 11 CE
   sources:
     - source: res-gestae
       locator: '27'
@@ -4763,7 +4782,7 @@
   type: allied-to
   of: rome
   from: 20 BCE
-  to: 9 CE
+  to: 11 CE
   sources:
     - source: strabo
       locator: '11.13.2'
@@ -4782,7 +4801,7 @@
       quote: >-
         in the spring of the year when Marcus Apuleius and Publius
         Silius were consuls, he went on into Asia
-      supports: [from]
+      supports: []
     - source: debevoise-1938
       locator: 'p. 152'
       url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
@@ -4802,7 +4821,7 @@
 - polity: atropatene
   type: client-of
   of: parthia
-  from: 10 CE
+  from: c. 12 CE
   to: after 14 CE
   sources:
     - source: josephus-aj

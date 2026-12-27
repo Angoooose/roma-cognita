@@ -20046,6 +20046,19 @@
       quote: >-
         The Parthian, breaking away from his alliance with us, laid
         hold of Armenia
+      supports: []
+    - source: cassius-dio
+      locator: '54.9.4'
+      quote: >-
+        Armenians had preferred charges against Artaxes and had summoned his
+        brother Tigranes, who was in Rome, the emperor sent Tiberius to drive
+        Artaxes out of the kingdom and to reinstate Tigranes
+      supports: [polity, relation]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
       supports: [to]
   confidence: probable
   review: draft
@@ -20075,26 +20088,34 @@
       locator: '55.10.18'
       quote: >-
         When the Armenians revolted and the Parthians joined with them
-      supports: [relation, from]
+      supports: [relation]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
+      supports: [from]
     - source: cassius-dio
       locator: '55.10a'
       quote: >-
-        This was in the following year, when Publius Vinicius and
-        Publius Varus were consuls [2 CE].
+        coming to terms with the Romans, on condition that he himself should
+        renounce Armenia
       supports: [to]
   confidence: uncertain
   review: draft
   note: >-
     Tigranes IV and Erato with Parthian help against Rome, until Phraataces
-    gave up Armenia in his terms with Gaius (Dio 55.10a). When the revolt
-    began is between 6 and 1 BCE; drawn from 1 BCE.
+    gave up Armenia in his terms with Gaius, made while Gaius was consul, 1
+    CE (Dio 55.10a). When the revolt began is between about 6 and 1 BCE
+    (Velleius 2.100.1; Magie I 481); it is drawn from 1 BCE, the year of
+    Gaius' command, sent out to meet it (Dio 55.10.18; Magie I 480).
   startedBy: [armenia-goes-over-to-parthia]
 
 - atom: armenia
   polity: armenia
   relation: client
   from: 2 CE
-  to: 9 CE
+  to: 11 CE
   sources:
     - source: res-gestae
       locator: '27'
@@ -20120,15 +20141,15 @@
   note: >-
     Ariobarzanes of Media, then his son Artavasdes, then a Tigranes, each
     from Rome (Res Gestae 27; Tac. Ann. 2.4), and Erato again for a short
-    time. No year is recorded for the last of these; the row ends where
-    Artabanus' struggle for Parthia begins, after which Armenia had no king
-    of Rome's.
-  startedBy: [meeting-on-the-euphrates]
+    time. No year is recorded for the last of these; the row runs to the
+    year before Vonones fled to Armenia, "then without a king", about 12
+    (Debevoise 152).
+  startedBy: [war-of-gaius-in-armenia]
 
 - atom: armenia
   polity: armenia
   relation: independent
-  from: 10 CE
+  from: c. 12 CE
   to: after 14 CE
   sources:
     - source: tacitus-ann
@@ -20154,9 +20175,9 @@
   note: >-
     "Masterless rather than free", Armenia took the Parthian fugitive
     Vonones as king (Tac. Ann. 2.4), and Rome would not back him (Josephus
-    AJ 18.52). The year he was taken is about 12; the row starts in 10,
-    when Artabanus' war with him began, so that no year is left blank.
-    Strabo still calls the country subject to Rome (11.14.15).
+    AJ 18.52). He fled there about 12, when Artabanus took Parthia
+    (Debevoise 152). Strabo still calls the country subject to Rome
+    (11.14.15).
   startedBy: [artabanus-takes-parthia]
 
 - atom: atropatene
@@ -20263,7 +20284,7 @@
   polity: atropatene
   relation: allied
   from: 20 BCE
-  to: 9 CE
+  to: 11 CE
   sources:
     - source: strabo
       locator: '11.13.2'
@@ -20288,7 +20309,7 @@
       quote: >-
         in the spring of the year when Marcus Apuleius and Publius
         Silius were consuls, he went on into Asia
-      supports: [from]
+      supports: []
     - source: debevoise-1938
       locator: 'p. 152'
       url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
@@ -20301,14 +20322,15 @@
   note: >-
     Augustus gave the Medes their king Ariobarzanes at their asking (Res
     Gestae 33), and Strabo has them Caesar's friends while courting the
-    Parthians (11.13.2). Neither is dated: drawn from the settlement of the
-    east in 20 to the year Artabanus, then king of Media, is first found
-    fighting for the Parthian throne.
+    Parthians (11.13.2). Neither is dated, and no text read gives the year
+    the friendship began: the row is drawn from the settlement of the east
+    in 20. It runs to the year before Artabanus, king of Media, took the
+    Parthian throne, about 12 (Debevoise 152).
 
 - atom: atropatene
   polity: atropatene
   relation: client
-  from: 10 CE
+  from: c. 12 CE
   to: after 14 CE
   sources:
     - source: josephus-aj
@@ -20333,9 +20355,9 @@
   review: needs-check
   note: >-
     Artabanus, an Arsacid, was king of Media when the Parthians called him
-    (Josephus AJ 18.48), and took Parthia about 12. No text says how Media
-    Atropatene stood once he had; it is drawn with Parthia from his first
-    attempt, 9/10.
+    (Josephus AJ 18.48), and took Parthia about 12 (Debevoise 152), after a
+    first attempt beaten in 9/10. No text says how Media Atropatene stood
+    once he had; it is drawn under Parthia because its king was Parthia's.
   startedBy: [artabanus-takes-parthia]
 
 # --- from 133 BCE: Anatolia --------------------------------------------------
@@ -27908,6 +27930,19 @@
       quote: >-
         The Parthian, breaking away from his alliance with us, laid
         hold of Armenia
+      supports: []
+    - source: cassius-dio
+      locator: '54.9.4'
+      quote: >-
+        Armenians had preferred charges against Artaxes and had summoned his
+        brother Tigranes, who was in Rome, the emperor sent Tiberius to drive
+        Artaxes out of the kingdom and to reinstate Tigranes
+      supports: [polity, relation]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
       supports: [to]
   confidence: probable
   review: draft
@@ -27937,26 +27972,34 @@
       locator: '55.10.18'
       quote: >-
         When the Armenians revolted and the Parthians joined with them
-      supports: [relation, from]
+      supports: [relation]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
+      supports: [from]
     - source: cassius-dio
       locator: '55.10a'
       quote: >-
-        This was in the following year, when Publius Vinicius and
-        Publius Varus were consuls [2 CE].
+        coming to terms with the Romans, on condition that he himself should
+        renounce Armenia
       supports: [to]
   confidence: uncertain
   review: draft
   note: >-
     Tigranes IV and Erato with Parthian help against Rome, until Phraataces
-    gave up Armenia in his terms with Gaius (Dio 55.10a). When the revolt
-    began is between 6 and 1 BCE; drawn from 1 BCE.
+    gave up Armenia in his terms with Gaius, made while Gaius was consul, 1
+    CE (Dio 55.10a). When the revolt began is between about 6 and 1 BCE
+    (Velleius 2.100.1; Magie I 481); it is drawn from 1 BCE, the year of
+    Gaius' command, sent out to meet it (Dio 55.10.18; Magie I 480).
   startedBy: [armenia-goes-over-to-parthia]
 
 - atom: sophene
   polity: armenia
   relation: client
   from: 2 CE
-  to: 9 CE
+  to: 11 CE
   sources:
     - source: res-gestae
       locator: '27'
@@ -27982,15 +28025,15 @@
   note: >-
     Ariobarzanes of Media, then his son Artavasdes, then a Tigranes, each
     from Rome (Res Gestae 27; Tac. Ann. 2.4), and Erato again for a short
-    time. No year is recorded for the last of these; the row ends where
-    Artabanus' struggle for Parthia begins, after which Armenia had no king
-    of Rome's.
-  startedBy: [meeting-on-the-euphrates]
+    time. No year is recorded for the last of these; the row runs to the
+    year before Vonones fled to Armenia, "then without a king", about 12
+    (Debevoise 152).
+  startedBy: [war-of-gaius-in-armenia]
 
 - atom: sophene
   polity: armenia
   relation: independent
-  from: 10 CE
+  from: c. 12 CE
   to: after 14 CE
   sources:
     - source: tacitus-ann
@@ -28016,9 +28059,9 @@
   note: >-
     "Masterless rather than free", Armenia took the Parthian fugitive
     Vonones as king (Tac. Ann. 2.4), and Rome would not back him (Josephus
-    AJ 18.52). The year he was taken is about 12; the row starts in 10,
-    when Artabanus' war with him began, so that no year is left blank.
-    Strabo still calls the country subject to Rome (11.14.15).
+    AJ 18.52). He fled there about 12, when Artabanus took Parthia
+    (Debevoise 152). Strabo still calls the country subject to Rome
+    (11.14.15).
   startedBy: [artabanus-takes-parthia]
 
 - atom: atropatene
