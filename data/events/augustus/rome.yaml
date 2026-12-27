@@ -656,7 +656,7 @@
     - { text: 'Tiberius given equal power', lang: en, preferred: true }
   summary: >-
     At Augustus' request Tiberius received a power equal to his own over all the provinces and armies.
-  from: 13 CE
+  from: { earliest: 12 CE, latest: 13 CE }
   parties:
     - people: [tiberius]
       role: recipient
@@ -681,11 +681,26 @@
       locator: '2.121.1'
       quote: >-
         the senate and Roman people so decreed
+      supports: []
+    - source: suetonius-tib
+      locator: '20'
+      url: https://topostext.org/work/202
+      quote: >-
+        After two years he returned to the city from Germania and celebrated
+        the triumph which he had postponed
+      supports: [from]
+    - source: suetonius-tib
+      locator: '21'
+      url: https://topostext.org/work/202
+      quote: >-
+        Since the consuls caused a law to be passed soon after this that he
+        should govern the provinces jointly with Augustus and hold the
+        census with him
       supports: [from]
   confidence: probable
-  review: draft
+  review: needs-check
   note: >-
-    Velleius gives no year; it followed the campaigns in Germany and is put in 13.
+    No passage read gives the year. Suetonius puts the law soon after Tiberius' triumph and before the census of 14 CE; Velleius tells the grant before the triumph.
 
 - id: death-of-augustus
   kind: death
