@@ -7,10 +7,6 @@
   summary: >-
     Augustus gave Juba, son of the last Numidian king, the lands of Bocchus and Bogud and part of Gaetulia, in exchange for his father's kingdom.
   from: 25 BCE
-  where:
-    place: iol
-    confidence: uncertain
-    note: Where the gift was made is not said; Iol became Juba's capital.
   parties:
     - polity: rome
       people: [octavian]
@@ -117,8 +113,10 @@
   confidence: probable
   review: draft
   note: >-
-    Strabo tells it as one war ending in the embassy to Samos. Dio puts it all under
-    22 BCE; Eller puts the Meroite advance in 25 and the siege of Primis in 22.
+    Strabo tells it as one war ending in the embassy to Samos. Dio puts it
+    all under 22 BCE; Eller puts the Meroite advance in 25 and the siege of
+    Primis in 22. Eller finds the Meroites far from decisively beaten, and
+    the Roman claim to have reached Napata improbable.
 
 - id: treaty-of-samos
   kind: treaty
@@ -252,7 +250,18 @@
           url: https://journals.openedition.org/encyclopedieberbere/1520
           quote: >-
             la présence des armées de Juba II est attestée pour la première fois aux côtés des légions de Cn. Cornelius Lentulus Cossus, en 6
-          supports: [people, polity, role, outcome]
+          supports: [people, polity]
+        - source: cassius-dio
+          locator: '55.28.3–4'
+          quote: >-
+            The Gaetulians, also, were discontented with their king, Juba … rose
+            against him
+          supports: [role]
+        - source: cassius-dio
+          locator: '55.28.3–4'
+          quote: >-
+            Cornelius Cossus, who subjugated them, received triumphal honours
+          supports: [outcome]
     - polity: gaetuli
       role: attacker
       outcome: lost

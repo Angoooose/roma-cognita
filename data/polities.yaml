@@ -5934,7 +5934,7 @@
       quote: >-
         gave audience to ambassadors from the king of the Aethiopians at Philae,
         received the same king under his protection
-      supports: [kind, ruler]
+      supports: [kind]
     - source: strabo
       locator: '17.1.54'
       quote: >-
@@ -5954,6 +5954,19 @@
       quote: >-
         Amanishakheto is believed to have ruled from around that time into the early fi rst century
       supports: [ruler]
+    - source: eller-2025
+      locator: 'p. 66'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        The kingdom of Meroe, not yet active locally, maintained a distant
+      supports: [kind, from]
+    - source: eller-2025
+      locator: 'p. 69'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        the southern two-thirds of Lower Nubia were left to the Meroites, a
+        situation that would last until the end of the third century
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -6027,12 +6040,17 @@
       locator: '55.28.3–4'
       quote: >-
         The Gaetulians, also, were discontented with their king, Juba
-      supports: [from]
+      supports: []
     - source: strabo
       locator: '17.3.9'
       quote: >-
         inhabited and occupied by Gaetuli
       supports: [to]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia
+      supports: [kind, from]
   confidence: certain
   review: draft
   note: >-

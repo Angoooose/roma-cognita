@@ -14354,13 +14354,13 @@
       url: https://journals.openedition.org/encyclopedieberbere/1520
       quote: >-
         la fraction occidentale du domaine de Massinissa II avait été placée sous le contrôle du puissant roi maure, Bocchus II, maître désormais d’un fief énorme s’étendant de l’Océan à l’ Ampsaga (oued el- Kebir)
-      supports: [polity, relation]
+      supports: [polity]
     - source: coltelloni-2003
       locator: 'Juba, ¶27'
       url: https://journals.openedition.org/encyclopedieberbere/1520
       quote: >-
         très certainement un territoire peuplé de Gétules … de lieux proches de l’Ampsaga , jadis englobés dans la petite vassalité de Massinissa II
-      supports: [polity, relation]
+      supports: [polity]
   startedBy: [juba-given-mauretania]
   confidence: uncertain
   review: needs-check
@@ -14433,7 +14433,7 @@
       url: https://journals.openedition.org/encyclopedieberbere/1520
       quote: >-
         la fraction occidentale du domaine de Massinissa II avait été placée sous le contrôle du puissant roi maure, Bocchus II, maître désormais d’un fief énorme s’étendant de l’Océan à l’ Ampsaga (oued el- Kebir)
-      supports: [polity, relation]
+      supports: [polity]
     - source: pliny-nh
       locator: '5.21'
       quote: >-
@@ -15105,7 +15105,7 @@
       locator: '17.1.54'
       quote: >-
         Petronius, marching with less than 10,000 infantry and 800 horse against an army of 30,000 men, first compelled them to retreat to Pselchis
-      supports: [to]
+      supports: []
   startedBy: [kushite-war]
   confidence: probable
   review: draft
@@ -15123,7 +15123,7 @@
       locator: '17.1.54'
       quote: >-
         He then attacked Pselchis and took it.
-      supports: [polity, from]
+      supports: [polity]
     - source: eller-2025
       locator: 'p. 69'
       url: https://apcz.umk.pl/ET/article/download/67302/44446
