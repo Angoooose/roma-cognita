@@ -10,6 +10,7 @@ import {
   kneeling,
   quadriga,
   reclining,
+  matron,
   seated,
   spearman,
   winged,
@@ -67,7 +68,7 @@ export interface Storey {
 /** A column's height in lower diameters, by order. */
 const DIAMETERS: Record<Order, number> = { tuscan: 7, doric: 7.5, ionic: 9, corinthian: 10 }
 /** An entablature's height as a share of its column's. */
-const ENTABLATURE = 0.24
+export const ENTABLATURE = 0.24
 /** A pediment's slope: its height a ninth of its width (Vitruvius 3.5.12). */
 const PEDIMENT = 2 / 9
 /** A step: its rise and its tread, metres. */
@@ -79,7 +80,16 @@ const COUNTED_TREAD_M = 0.3
 const ENGAGED_IN = 0.25
 
 /** What stands in and on a temple's front gable (`Temple.sculpture`). */
-export type Sculpture = 'shields' | 'jupiter' | 'amazons' | 'angles' | 'star' | 'tuscan'
+export type Sculpture =
+  | 'shields'
+  | 'jupiter'
+  | 'amazons'
+  | 'angles'
+  | 'star'
+  | 'tuscan'
+  | 'mars'
+  | 'concordia'
+  | 'bells'
 
 /** What a roof is covered with. Catulus' Capitol had gilded bronze tiles (Pliny, NH 33.57). */
 export type Covering = 'tile' | 'gilt'
@@ -1421,6 +1431,8 @@ export interface Temple {
   /** Its cella's depth, metres, from its back wall to its door's, where that is known. */
   cellaDepth?: number
   apse?: boolean
+  /** Windows in a crosswise cella's front, one each side of the porch: how wide, how high. */
+  windows?: [number, number]
   covering?: Covering
   /** A chariot group on the apex of the pediment (the Capitol's). */
   quadriga?: boolean
@@ -1430,7 +1442,8 @@ export interface Temple {
    * of horses at each corner, and ornaments hung between the four middle columns (the
    * Capitol's, on the denarii of Petillius); the battle of the Greeks and the `amazons`
    * in marble (Sosius's temple of Apollo); marble statues at its `angles` (the Palatine
-   * Apollo's); a gilt `star` (the deified Julius's); or `tuscan` figures of terracotta
+   * Apollo's); `mars` between gods and Rome's founder, with a Victory at each corner (the
+   * Avenger's); a gilt `star` (the deified Julius's); or `tuscan` figures of terracotta
    * standing on its peak and corners (Ceres').
    */
   sculpture?: Sculpture
@@ -1841,6 +1854,27 @@ export function temple(
   for (const [uc, dw] of doors) {
     F.door(uc, cellaFront, dw, P, H * DOOR_H, face)
   }
+  if (t.windows && across !== null) {
+    const [ww, wh] = t.windows
+    const z0 = P + H * 0.3
+    for (const e of [-1, 1]) {
+      const u = (e * (iw / 2 + D + cw / 2)) / 2
+      const pane = (r: number, v: number, col: THREE.Color) =>
+        F.quad(
+          [u - ww / 2 - r, v, z0 - r],
+          [u + ww / 2 + r, v, z0 - r],
+          [u + ww / 2 + r, v, z0 + wh + r],
+          [u - ww / 2 - r, v, z0 + wh + r],
+          col,
+        )
+      pane(0.45, cellaFront + 0.04, face)
+      pane(0, cellaFront + 0.08, PART.dark)
+      for (let k = 1; k < 4; k++) {
+        const x = u - ww / 2 + (ww * k) / 4
+        F.box(x - 0.06, x + 0.06, cellaFront, cellaFront + 0.14, z0, z0 + wh, PART.bronze)
+      }
+    }
+  }
   // Entablature round the columns, and the roof.
   const ext = D * 0.65
   const [eu, ef] = [
@@ -1929,7 +1963,20 @@ export function temple(
     quadriga(F.sub(0, ef - 2.1 * k), apex + 0.15, q, PART.bronze)
   }
   if (t.sculpture)
-    pediment(F, t.sculpture, { eu, ef, z, apex, us, colFront, D, top: P + H, H, face })
+    pediment(F, t.sculpture, {
+      eu,
+      ef,
+      z,
+      apex,
+      us,
+      colFront,
+      D,
+      top: P + H,
+      H,
+      face,
+      wing: across === null ? undefined : [cw / 2, cellaFront],
+      stair: [wf / 2 - 0.9, (podFront + front) / 2, P - 0.45],
+    })
   stage(S.facing)
   if (t.pillar) {
     pillar(F, t.pillar, front)
@@ -2096,6 +2143,9 @@ export function pediment(
     top: number
     H: number
     face: THREE.Color
+    /** A crosswise cella's front corner, and the block at a flight's side: across, along, high. */
+    wing?: [number, number]
+    stair?: [number, number, number]
   },
 ) {
   const { eu, ef, z, apex, us, colFront, D, top, H, face } = at
@@ -2150,6 +2200,65 @@ export function pediment(
       const base = s ? z + 0.7 : apex + 0.35
       F.box(u - 0.45, u + 0.45, ef - 0.55, ef + 0.35, s ? z - 0.1 : apex - 0.5, base, face)
       draped(F, u, ef - 0.1, base, s ? tall : tall * 1.15, col, 'plain')
+    }
+    return
+  }
+  if (kind === 'bells') {
+    // Hung along the gable's edges.
+    const n = 6
+    for (const e of [-1, 1])
+      for (let k = 0; k < n; k++) {
+        const u = e * eu * (0.08 + (0.86 * k) / (n - 1))
+        const h = z + rise * (1 - Math.abs(u) / (eu + 0.45)) - 0.5
+        F.drum(u, ef + 0.55, 0.05, 0.05, h, h + 0.3, 6, PART.bronze, null)
+        F.drum(u, ef + 0.55, 0.24, 0.1, h - 0.42, h, 8, PART.bronze)
+      }
+    return
+  }
+  if (kind === 'concordia') {
+    const col = PART.gilt
+    const stand = (u: number, h: number, foot: number) =>
+      F.box(u - 0.55, u + 0.55, ef - 1.1, ef + 0.15, foot - 1, h, face)
+    // Concord on the peak between Tiberius and Drusus, and each again on the slopes.
+    F.box(-2.1, 2.1, ef - 1.2, ef + 0.15, apex - 0.6, apex + 0.4, face)
+    draped(F, 0, ef - 0.5, apex + 0.4, 2.7, col, 'plain')
+    for (const e of [-1, 1] as const) {
+      spearman(F, e * 1.3, ef - 0.5, apex + 0.4, 2.6, col, e > 0)
+      const u = e * eu * 0.55
+      const h = z + rise * (1 - Math.abs(u) / (eu + 0.45)) + 0.6
+      stand(u, h, h - 0.4)
+      spearman(F, u, ef - 0.5, h, 2.6, col, e < 0)
+      if (at.wing) {
+        const [x, v1] = [e * (at.wing[0] - 0.6), at.wing[1] - 0.5]
+        F.box(x - 0.7, x + 0.7, v1 - 0.8, v1 + 0.5, z - 0.1, z + 1, face)
+        winged(F, x, v1 - 0.1, z + 1, 3, col)
+      }
+      if (at.stair) {
+        // Mercury on one side of the steps and Hercules on the other.
+        const [x, v1, h1] = at.stair
+        F.box(e * x - 0.8, e * x + 0.8, v1 - 0.8, v1 + 0.8, h1, h1 + 1, face)
+        spearman(F, e * x, v1, h1 + 1, 3, PART.bronze, e > 0)
+      }
+    }
+    return
+  }
+  if (kind === 'mars') {
+    // Mars in the middle, leaning on his spear; on his right Venus, Romulus as a herdsman
+    // seated on a stone and the Palatine; on his left Fortune, Roma seated and the Tiber.
+    const col = PART.statue
+    const room = (u: number) => rise * (1 - Math.abs(u) / (eu + 0.45)) - 0.25
+    const on = (f: number) => f * eu
+    spearman(F, 0, v, z, room(0) * 0.86, col, false)
+    draped(F, on(0.17), v, z, room(on(0.2)) * 0.9, col, 'sceptre')
+    draped(F, on(-0.17), v, z, room(on(0.2)) * 0.9, col, 'plain')
+    seated(F, on(0.36), v - 0.1, z, room(on(0.4)) * 0.92, col, 'hercules')
+    matron(F, on(-0.36), v - 0.1, z, room(on(0.4)) * 0.92, col)
+    for (const s of [-1, 1] as const) {
+      reclining(F, on(0.62 * s), v, z, room(on(0.55)) * 1.7, -s as 1 | -1, col)
+      // The Victories, on square blocks over the corners.
+      const u = s * (eu - 0.5)
+      F.box(u - 0.6, u + 0.6, ef - 0.9, ef + 0.35, z - 0.1, z + 1.1, face)
+      winged(F, u, ef - 0.3, z + 1.1, 3, PART.gilt)
     }
     return
   }

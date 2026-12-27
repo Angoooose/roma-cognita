@@ -103,7 +103,8 @@ Apollo and the crossroads shrine of the vicus Aesculeti (both small, the first o
 Forum of Augustus with Mars Ultor (A plan, B elevation; four exedrae); Basilica Julia burnt and
 rebuilt; Basilica Paulli rebuilt with the portico of Gaius and Lucius; Castor; Concord; Vesta;
 Parthian arch south of Divus Julius; Jupiter Tonans (B site, C form); Golden Milestone;
-the Forum's paving with its bronze inscription; Lacus Iuturnae.
+the Forum's paving with its bronze inscription; Lacus Iuturnae. Left out: Ops and Jupiter
+Feretrius on the Capitol, the Penates and the Janus Geminus (sites or forms not known).
 
 ### 4. Palatine, Circus and Aventine
 
@@ -135,8 +136,6 @@ These concern the present window, or its last years.
 
 | Record | Matter |
 |---|---|
-| `lacus-curtius` | Travertine drawn from 46 BCE; the Digitales Forum Romanum dates it 12–9 BCE |
-| `domus-publica` | Says Augustus gave it to the Vestals; Dio (54.27.3) names the house of the *rex sacrificulus* |
 | `esquiliae` | Its note on the Augustan district conflicts with Digital Augustan Rome on the Lacus Orphei |
 
 ## Decisions, with what the plan assumes

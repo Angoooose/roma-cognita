@@ -55,7 +55,9 @@ const STATUES: Statue[] = [
     from: -49,
   })),
   // Other men of rank, their number not known.
-  ...[-28, -24, -14, -10].map((u) => man(u, 46)),
+  man(-10, 46),
+  // Till Jupiter the Thunderer's temple needs the room.
+  ...[-28, -24, -14].map((u): Statue => ({ ...man(u, 46), to: -26 })),
   ...[10, 14, 36, 40].map((v) => man(-51.5, v, 90)),
 ]
 
@@ -126,6 +128,25 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     statues: statuesIn(-1e4),
     phases: CHANGES.map((from) => ({ from, statues: statuesIn(from) })),
     why: 'The platform round the temple, "something more than one hectare", reaching "about 35 metres" east of it, "not more than 30" west and 40–45 in front, with only a narrow strip behind; porticoes along the inside of its wall from 159 BCE (Velleius 2.1.2), its gate in the middle of the south-east side (P&A, Area Capitolina, pp. 47–50). Drawn as a terrace on the summit, its walls down the slopes in squared stone ("the lower parts of the Capitol also were built of hewn stone" in 388 BCE, Livy 6.4). The way up to the gate has left no trace: it is drawn as P&A think probable (Clivus Capitolinus, p. 123), the clivus reaching the platform\'s substructures on the north-east, turning, and climbing along its south-east side to the gate; its slope, about 1 in 7, comes from the ground, where they give "perhaps 1:15", and its width is a guess. The statues are those the sources name in the open court, but where each stood is not known, except the kings, "at the door close by" the temple (Appian, BC 1.16): the kings and Brutus, and Caesar beside them (Dio 43.45.3–4); the colossal Jupiter of Carvilius with Carvilius at its feet (Pliny, NH 34.43); a Jupiter on a pillar, melted by lightning in 65 BCE (Dio 37.9.1) and replaced in 63 by a larger one looking to the east (Dio 37.34.3; Cicero, Cat. 3.20); the great Hercules of 305 (Livy 9.44); Lysippus\'s Hercules from Tarentum, with Fabius on horseback near it (Plutarch, Fabius 22), drawn sitting without his weapons, as it is said to have been seen later in Constantinople, a guess, since no source for that has been read; the Apollo Marcus Lucullus took from Apollonia, "45 ft. high" (Pliny, NH 34.39; Strabo 7.6.1), drawn from 71 BCE, when he came home; Marius\'s trophies, which Sulla threw down and Caesar put back as aedile in 65 (Suetonius, Iul. 11; Plutarch, Caesar 6), drawn as two; and the gilded horsemen of Metellus Scipio, there by 50 BCE (Cicero, Att. 6.1.17), drawn as three. Only the Apollo\'s height is recorded. The other men in togas stand for the many whose statues so filled the court that Augustus moved some out (Suetonius, Cal. 34). Not drawn, since where they stood is not known: the temple of Ops and the smaller temples and shrines, and the bronze tablets of laws and treaties.',
+  },
+  'aedes-iovis-tonantis': {
+    model: 'temple',
+    // Just inside the precinct's gate, on the right, facing the way in.
+    at: [12.482519, 41.892029],
+    on: 'area-capitolina',
+    size: [13, 20],
+    bearing: 243,
+    plan: 'prostyle',
+    front: 6,
+    porch: 2,
+    order: 'corinthian',
+    column: 8.6,
+    podium: 2.4,
+    stairs: 'front',
+    // Its works are drawn year by year (packages/engine/src/rome/marmor.ts).
+    ownWorks: 'iuppiter-tonans',
+    sculpture: 'bells',
+    why: "On the north side of the entrance to the Area Capitolina, beside the road up, as DAR (Iuppiter Tonans, Aedes) thinks likely; others put it south of the road. Six columns across on Augustus's coins (P&A, p. 306); its walls of solid blocks of marble (Pliny, NH 36.50); bells hung along its gable (Suetonius, Aug. 91). Its size, order, height and the way it faced are guesses, taken small to fit between the road and the precinct's wall.",
   },
   'fornix-scipionis': {
     model: 'arch',

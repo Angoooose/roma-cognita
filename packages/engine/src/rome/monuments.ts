@@ -1,14 +1,22 @@
 import * as THREE from 'three/webgpu'
-import { base, basilica, type Building, frame, staging } from './basilica.ts'
+import { base, type Basilica, basilica, type Building, frame, staging } from './basilica.ts'
 import { basin, type BasinDesign, basinWorks } from './basin.ts'
-import { aemilia } from './aemilia.ts'
+import { aemilia, aemiliaAugusti } from './aemilia.ts'
+import {
+  miliarium,
+  type Miliarium,
+  type Parthicus,
+  parthicus,
+  parthicusWorks,
+} from './arcus.ts'
+import { basilicaBurnt } from './basilicae.ts'
 import { type Bridge, deckOf, floodOf, risen, timberBridge, toe } from './bridge.ts'
 import { agrippae, cestius, corbels, fabricius, sublicius } from './bridgeworks.ts'
 import { balbus, marcellus, stoneTheatre } from './theatres.ts'
 import { capitolinus } from './capitolinus.ts'
 import { ceresBurnt } from './ceres.ts'
 import { forum } from './forum.ts'
-import { iulia } from './iulia.ts'
+import { iulia, iuliaAugusti } from './iulia.ts'
 import { curiaIulia, type CuriaIulia } from './curiaiulia.ts'
 import { hostilia, hostiliaBurnt } from './hostilia.ts'
 import { octavian, type Octavian } from './octavian.ts'
@@ -18,6 +26,8 @@ import { divus, divusWorks } from './divus.ts'
 import { saturni } from './saturni.ts'
 import { genetrix, iulium } from './iulium.ts'
 import { type Crypta, crypta, cryptaWorks } from './crypta.ts'
+import { type Augustum, augustum, augustumWorks } from './augustum.ts'
+import { castorWorks, concordWorks, marsWorks, tonansWorks } from './marmor.ts'
 import { type Octaviae, octaviae, octaviaeWorks } from './octaviae.ts'
 import { palatinus } from './palatinus.ts'
 import { pompeyCuria, pompeyPortico, pompeyTheatre } from './pompey.ts'
@@ -163,6 +173,10 @@ const OWN_RUINS: Record<string, Build<never>> = {
   'curia-hostilia': hostiliaBurnt,
   'aedes-cereris': ceresBurnt,
   'pompey-curia': pompeianaBurnt,
+  'basilica-aemilia': (F, d: Design & Basilica, w, l, face) =>
+    basilicaBurnt(F, d, w, l, face),
+  'basilica-iulia': (F, d: Design & Basilica, w, l, face) =>
+    basilicaBurnt(F, d, w, l, face),
 }
 
 /** Buildings whose works are drawn year by year from their own evidence, by their design's `ownWorks`. */
@@ -182,6 +196,10 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'jupiter-capitolinus': capitolinus,
   'basilica-aemilia': aemilia,
   'basilica-iulia': iulia,
+  'basilica-paulli': aemiliaAugusti,
+  'basilica-gai-et-lucii': iuliaAugusti,
+  'arcus-parthicus': (F, d: Design & Parthicus, w, l, face) =>
+    parthicusWorks(F, d, w, l, face),
   'aedes-saturni': saturni,
   'divus-iulius': divusWorks,
   'saepta-iulia': (F, d: Design & Saepta & { voting: Voting }, w, l, face, shade) =>
@@ -196,6 +214,12 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'curia-iulia': (F, d: Design & Curia & CuriaIulia & Building, w, l, face, shade) =>
     curiaIulia(F, d, w, l, face, (S) => curia(S, d, w, l, face, shade)),
   'forum-iulium': iulium,
+  'forum-augustum': (F, d: Design & Augustum, w, l, face) =>
+    augustumWorks(F, d, w, l, face),
+  'mars-ultor': marsWorks,
+  'castor-tiberii': castorWorks,
+  'concordia-augusta': concordWorks,
+  'iuppiter-tonans': tonansWorks,
   'venus-genetrix': genetrix,
   'apollo-palatinus': palatinus,
   'pons-fabricius': fabricius,
@@ -222,6 +246,7 @@ const STAGED_TYPES = new Set([
   'porticus',
   'mausoleum',
   'tabularium',
+  'augustum',
   'sosianus',
 ])
 
@@ -3300,6 +3325,8 @@ interface Shrine {
   relaid?: boolean
   /** Whether Castor and Pollux stand in the basin beside their horses. */
   dioscuri?: boolean
+  /** How far across a marble basin's water is, metres, a ledge round it out to its kerb. */
+  inner?: number
 }
 
 const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
@@ -3337,7 +3364,8 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
       draped(F, (k - 0.5) * r * 0.85, 0, 0.4, 1.75, face, 'plain')
   } else if (d.form === 'basin') {
     const B = d.turn ? F.sub(0, 0, (d.turn * Math.PI) / 180) : F
-    const [kerb, top] = [0.55, 0.45]
+    const [kerb, top] = [d.inner ? 0.35 : 0.55, 0.45]
+    const marble = STONE.marble.face
     B.box(-w / 2 - 0.9, w / 2 + 0.9, -l / 2 - 0.9, l / 2 + 0.9, -1, 0.12, C.tufa)
     for (const [u0, u1, v0, v1] of [
       [-w / 2, w / 2, -l / 2, -l / 2 + kerb],
@@ -3345,8 +3373,19 @@ const shrine: Build<Design & Shrine> = (F, d, w, l, face) => {
       [-w / 2, -w / 2 + kerb, -l / 2 + kerb, l / 2 - kerb],
       [w / 2 - kerb, w / 2, -l / 2 + kerb, l / 2 - kerb],
     ])
-      B.box(u0, u1, v0, v1, -1, top, PART.tufaGrey, C.travertine)
+      B.box(u0, u1, v0, v1, -1, top, d.inner ? marble : PART.tufaGrey, C.travertine)
     const [iu, iv] = [w / 2 - kerb, l / 2 - kerb]
+    if (d.inner) {
+      // The ledge of marble round the water.
+      const i = d.inner / 2
+      for (const [u0, u1, v0, v1] of [
+        [-iu, iu, -iv, -i],
+        [-iu, iu, i, iv],
+        [-iu, -i, -i, i],
+        [i, iu, -i, i],
+      ])
+        B.box(u0, u1, v0, v1, -1, 0.36, marble)
+    }
     B.box(-iu, iu, -iv, iv, 0.12, 0.2, PART.water)
     if (d.dioscuri) {
       // Their base just clear of the water; the horses side by side, reaching down over
@@ -5129,6 +5168,8 @@ const hecatostylum: Build<Design & { h: number; order: Order; rows: Pt }> = (
 }
 
 const BUILD: Record<string, Build<never>> = {
+  parthicus,
+  miliarium: (F, d: Design & Miliarium, w, l, face) => miliarium(F, d, w, l, face),
   square,
   terrace,
   villa,
@@ -5164,6 +5205,7 @@ const BUILD: Record<string, Build<never>> = {
   },
   crypta: (F, d: Design & Crypta, w, l, face, shade) => crypta(F, d, w, l, face, shade),
   hecatostylum,
+  augustum: (F, d: Design & Augustum, w, l, face) => augustum(F, d, w, l, face),
   sosianus,
   domus,
   courtHouse,

@@ -5,6 +5,7 @@
 import * as THREE from 'three/webgpu'
 import { Frame, PART, type Storey } from './architecture.ts'
 import { C, SKIN } from './builder.ts'
+import { parthian } from './statues.ts'
 import type { Build, Design } from './monuments.ts'
 import {
   BASILICA_WORKS,
@@ -57,9 +58,11 @@ export interface Tabernae {
   /**
    * What covers the row and its portico: timber balconies standing out beyond the
    * columns, with a railing (the maeniana); a terrace behind a stone parapet; or tiles.
-   * `bare`, only the floor over them, with a storey still to be built on it.
+   * `bare`, only the floor over them, with a storey still to be built on it; `attic`, a
+   * terrace behind a high attic, a Parthian of coloured marble before it over each pier and
+   * two portrait shields in each bay, and a row of piers at the terrace's back.
    */
-  top: 'maeniana' | 'terrace' | 'tiles' | 'bare'
+  top: 'maeniana' | 'terrace' | 'tiles' | 'bare' | 'attic'
   /** Portrait shields on the columns, between the storeys. */
   shields?: boolean
   /** The bay with a painted shield hung over it for a sign. */
@@ -174,6 +177,62 @@ function shield(F: Frame, u: number, v: number, z: number, r: number) {
     z - r * 0.1,
     PART.silver,
   )
+}
+
+/** The attic's height, and the coloured marbles its Parthians are of. */
+export const ATTIC = 3.9
+const [PAVONAZZETTO, GIALLO, AFRICANO] = ['#CFC3C6', '#D8B468', '#7B655F'].map(
+  (c) => new THREE.Color(c),
+)
+const PARTHIANS = [PAVONAZZETTO, GIALLO, PAVONAZZETTO, AFRICANO]
+
+/**
+ * The attic over a one-storeyed front from its bay `from` on, with its statues up from bay
+ * `peopled` on; whole, with the row of piers behind the terrace.
+ */
+export function attic(
+  F: Frame,
+  w: number,
+  l: number,
+  hall: number,
+  z: number,
+  bays: number,
+  face: THREE.Color,
+  from = 0,
+  peopled = from,
+) {
+  const B = w / bays
+  const u0 = -w / 2 + from * B
+  const [v0, v1, top] = [l / 2 - 1.15, l / 2 - 0.4, z + ATTIC]
+  F.box(u0, w / 2, v0, v1, z, top - 0.3, face)
+  F.box(u0 - 0.1, w / 2 + 0.15, v0 - 0.15, v1 + 0.3, top - 0.3, top, face, face, true)
+  for (let k = from; k <= bays; k++) {
+    const u = Math.min(Math.max(-w / 2 + k * B, -w / 2 + 0.6), w / 2 - 0.6)
+    F.box(u - 0.6, u + 0.6, v1, v1 + 0.16, z, top - 0.3, face)
+    F.box(u - 0.6, u + 0.6, v1, l / 2 + 0.72, z - 0.1, z + 0.5, face)
+    if (k >= peopled) parthian(F, u, l / 2 + 0.2, z + 0.5, 3, PARTHIANS[k % 4], PART.statue)
+    if (k < bays)
+      for (const e of [-1, 1])
+        shield(F, -w / 2 + (k + 0.5) * B + e * B * 0.17, v1 + 0.02, z + 2, 0.72)
+  }
+  if (from) return
+  for (const e of [-1, 1])
+    F.box(
+      e * (w / 2 - 0.35) - 0.35,
+      e * (w / 2 - 0.35) + 0.35,
+      hall,
+      v0,
+      z,
+      top - 0.3,
+      face,
+    )
+  // The row of piers before the hall's wall.
+  const [h, v] = [4.4, hall + 1.7]
+  for (let k = 0; k <= bays * 2; k++) {
+    const u = -w / 2 + 1.1 + ((w - 2.2) * k) / (bays * 2)
+    F.box(u - 0.3, u + 0.3, v - 0.3, v + 0.3, z, z + h, face)
+  }
+  F.box(-w / 2 + 0.7, w / 2 - 0.7, hall, v + 0.45, z + h, z + h + 0.7, face, null, true)
 }
 
 /** How a part of the row of shops is dated while it is being built. */
@@ -408,6 +467,7 @@ export function tabernae(
         top + 1.2,
         R.top === 'terrace' ? face : shade,
       )
+  if (R.top === 'attic') attic(F, w, l, hall, top, bays, face)
   if (R.shields) {
     // Low panels between the upper columns, and a shield on the face of each.
     F.box(-w / 2, w / 2, l / 2 - 0.5, l / 2 - 0.35, P + h0, P + h0 + 0.85, face)

@@ -3790,3 +3790,38 @@
     Open access. Locators are its printed pages. Pp. 33–45 set out the evidence for the
     Pons Agrippae and the openings between its piers (after Le Gall and Galliazzo), and
     doubt that the piers are its.
+
+- id: dal-monte-2021
+  kind: modern
+  citation: >-
+    L. Dal Monte, Il Foro di Augusto. Architettura e decorazione architettonica dei
+    portici e delle esedre (PhD thesis, Università degli Studi di Milano, 2020–2021)
+  url: https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf
+  usedBy: packages/engine/src/rome/augustum.ts, pipeline/src/rome/designs/forum.ts
+  note: >-
+    In Italian, open access. Locators are its printed pages. The Forum of Augustus's
+    porticoes and half-round halls measured block by block; the porticoes' roof
+    (pp. 239–242); the order of the works and their likely years (pp. 401–405).
+
+- id: ungaro-2025
+  kind: modern
+  citation: >-
+    L. Ungaro, "Marbles and Metals in the Forum of Augustus in Rome: a Unitary Project and
+    its Polychromy", in S. Zink et al. (eds.), Colour & Space: Interfaces of Ancient
+    Architecture and Sculpture (Deutsches Archäologisches Institut, 2025), pp. 51 ff.
+  url: https://doi.org/10.34780/74y1qh43
+  usedBy: packages/engine/src/rome/augustum.ts, pipeline/src/rome/designs/forum.ts
+  note: >-
+    Free to read; nothing is copied. Fig. 1 (p. 53), a plan of the forum with its four
+    half-round halls, is what its outline is measured from.
+
+- id: cunha-2021
+  kind: modern
+  citation: >-
+    M. de C. B. Cunha, "O templo de Mars Vltor no fórum de Augusto: o deus da guerra
+    utilizado como símbolo da paz", Classica 34.2 (2021)
+  url: https://www.redalyc.org/journal/6017/601768090007/601768090007.pdf
+  note: >-
+    In Portuguese, open access. Locators are pages of the PDF. Its measurements are
+    Ungaro's and Meneghini's, read here at second hand; its fig. 7 is the relief in the
+    Villa Medici that shows the temple's gable.

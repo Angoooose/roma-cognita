@@ -35,6 +35,11 @@ interface Placing {
   /** The building's own extent where it is smaller than its site (its site is `size`). */
   extent?: [number, number]
   /**
+   * Its outline where it is not a rectangle, by points across and along from its centre,
+   * metres: what houses keep clear of and the ground is levelled for.
+   */
+  shape?: [number, number][]
+  /**
    * The level its site is cut and filled to (model.ts): the mean of the ground under
    * it (the default, cut and fill balanced); the lowest, where it was cut into a slope;
    * the highest, where it was built out as a terrace, its foundations running down;
@@ -203,7 +208,18 @@ export interface TempleDesign {
   covering?: 'tile' | 'gilt'
   quadriga?: boolean
   /** What stood in and on its pediment (the engine's `Temple.sculpture`). */
-  sculpture?: 'shields' | 'jupiter' | 'amazons' | 'angles' | 'star' | 'tuscan'
+  /** Windows in a crosswise cella's front, one each side of the porch: how wide, how high. */
+  windows?: [number, number]
+  sculpture?:
+    | 'shields'
+    | 'jupiter'
+    | 'amazons'
+    | 'angles'
+    | 'star'
+    | 'tuscan'
+    | 'mars'
+    | 'concordia'
+    | 'bells'
   precinct?: [number, number]
   grove?: [number, number]
   terrace?: [number, number, number, number, number]
@@ -260,6 +276,7 @@ export interface OtherDesign {
     | 'theatre'
     | 'stone-theatre'
     | 'octaviae'
+    | 'augustum'
     | 'crypta'
     | 'hecatostylum'
     | 'sosianus'
@@ -298,6 +315,8 @@ export interface OtherDesign {
     | 'obelisk'
     | 'vipsania'
     | 'fallen-lion'
+    | 'parthicus'
+    | 'miliarium'
     | 'plain'
   [k: string]: unknown
 }

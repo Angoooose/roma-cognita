@@ -1782,3 +1782,99 @@ export function bust(
       { n: 6, flat: true },
     )
 }
+
+/**
+ * A Parthian `h` high in the dress of his country: trousers, a belted tunic, a cloak and a
+ * pointed cap. He stands with his arms crossed before him; or, `armed`, with a bow in his
+ * right hand and a standard in his left. His head and hands may be of another stone.
+ */
+export function parthian(
+  F: Frame,
+  u: number,
+  v: number,
+  z: number,
+  h: number,
+  col: THREE.Color,
+  flesh: THREE.Color = col,
+  armed = false,
+) {
+  const carve = carver(F, u, v, z, h, col)
+  const bare = carver(F, u, v, z, h, flesh)
+  for (const e of [-1, 1]) {
+    carve(
+      [
+        [e * 0.06, 0, 0.03, 0.036, 0.04, 0.06],
+        [e * 0.062, 0.01, 0.2, 0.05, 0.052, 0.08],
+        [e * 0.055, 0, 0.42, 0.06, 0.062],
+      ],
+      { n: 7, folds: 3 },
+    )
+    foot(bare, e * 0.06, 0)
+  }
+  carve(
+    [
+      [0, 0, 0.34, 0.135, 0.105, 0.1],
+      [0, 0, 0.5, 0.115, 0.088, 0.06],
+      [0, 0, 0.57, 0.1, 0.075],
+      [0, 0, 0.7, 0.122, 0.082, 0.02],
+      [0, 0, 0.79, 0.12, 0.062],
+      [0, 0, 0.83, 0.045, 0.042],
+    ],
+    { n: 14, folds: 6, flat: true },
+  )
+  // The cloak down his back.
+  carve(
+    [
+      [0, -0.05, 0.81, 0.1, 0.03, 0.05],
+      [0, -0.085, 0.55, 0.14, 0.032, 0.12],
+      [0, -0.1, 0.22, 0.15, 0.034, 0.16],
+    ],
+    { n: 12, folds: 5, flat: true },
+  )
+  if (armed) {
+    arm(carve, [-0.12, 0, 0.77], [-0.19, 0.02, 0.6], [-0.2, 0.12, 0.62], 1.15)
+    arm(carve, [0.12, 0, 0.77], [0.2, 0.02, 0.64], [0.19, 0.11, 0.74], 1.15)
+    const bow = [-0.36, -0.18, 0, 0.18, 0.36].map((k): Drawn => [
+      -0.21,
+      0.13 + 0.1 * Math.cos(k * 4.2),
+      0.62 + k * 0.8,
+      0.01,
+      0.01,
+    ])
+    carve(bow, { n: 5 })
+    carve(
+      [
+        [0.19, 0.12, 0, 0.011, 0.011],
+        [0.19, 0.12, 1.2, 0.011, 0.011],
+      ],
+      { n: 5 },
+    )
+    carve(
+      [
+        [0.19, 0.12, 1.2, 0.06, 0.03],
+        [0.19, 0.12, 1.26, 0.06, 0.03],
+      ],
+      { n: 8, flat: true },
+    )
+  } else {
+    arm(carve, [-0.12, 0, 0.77], [-0.16, 0.05, 0.6], [0.02, 0.12, 0.57], 1.15)
+    arm(carve, [0.12, 0, 0.77], [0.16, 0.05, 0.58], [-0.02, 0.12, 0.53], 1.15)
+  }
+  bare(
+    [
+      [0, 0, 0.82, 0.04, 0.04],
+      [0, 0.012, 0.87, 0.042, 0.048],
+      [0, 0.008, 0.92, 0.046, 0.054],
+    ],
+    { n: 9 },
+  )
+  // The cap, its point falling forward, over his hair.
+  carve(
+    [
+      [0, -0.004, 0.915, 0.056, 0.062],
+      [0, -0.002, 0.96, 0.044, 0.048],
+      [0, 0.02, 1, 0.016, 0.018],
+    ],
+    { n: 9 },
+  )
+}

@@ -1,6 +1,7 @@
 /**
- * Paullus's rebuilding of the basilica on the Forum's north side, year by year from 55 to
- * 35 BCE; his son dedicated it in 34. The finished building is basilica.ts's `basilica`,
+ * The rebuildings of the basilica on the Forum's north side: Paullus's, year by year from 55
+ * to 35 BCE, which his son dedicated in 34, and Augustus's after the fire of 14 BCE
+ * (`aemiliaAugusti`). What follows is of the first. The finished building is basilica.ts's `basilica`,
  * whose lines these follow.
  *
  * What is known of it, or argued from what is left:
@@ -24,9 +25,19 @@
  */
 import * as THREE from 'three/webgpu'
 import { Frame, PART, type Storey } from './architecture.ts'
-import { type Basilica, hall, hallLines, staging, tabernae } from './basilica.ts'
+import {
+  ATTIC,
+  attic,
+  type Basilica,
+  hall,
+  hallLines,
+  staging,
+  tabernae,
+} from './basilica.ts'
+import { tileStacks, wreck } from './basilicae.ts'
 import { C, type Pt, RAW, SKIN } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
+import { SOOT } from './hostilia.ts'
 import { covering, drumDown } from './sosianus.ts'
 import {
   BASILICA_WORKS,
@@ -63,6 +74,10 @@ const YEARS = 21
 const ANIO = new THREE.Color('#B59079')
 const TUFA = SITE.tufa
 const STONE = C.travertine
+const MARBLE = new THREE.Color('#F1EEE6')
+/** The Augustan hall's columns, of dark africano, and its Parthians' veined pavonazzetto. */
+const AFRICANO = new THREE.Color('#7B655F')
+const PURPLE = new THREE.Color('#CFC3C6')
 
 /** The old front, as Lepidus left it (the design's phase from 78 BCE), which stands at first. */
 const OLD = {
@@ -150,21 +165,14 @@ interface Lines {
 const bay = (L: Lines, k: number) => -L.w / 2 + k * L.B
 const entablature = (s: Storey) => Math.min(1.6, s.h * 0.13)
 
-export function aemilia(
-  F0: Frame,
-  d: Basilica,
-  w: number,
-  l: number,
-  face: THREE.Color,
-  shade: THREE.Color,
-) {
+function linesOf(d: Basilica, w: number, l: number): Lines {
   const row = d.tabernae!
   const { back, front, mid, hallH } = hallLines(d, l)
   const P = d.platform ?? 1
   const bays = row.n + row.passages.length
   const B = w / bays
   const [s0, s1] = d.storeys
-  const L: Lines = {
+  return {
     w,
     P,
     back,
@@ -182,8 +190,22 @@ export function aemilia(
     deep: s0.deep ?? 1.7,
     storeys: d.storeys,
     floor: P + s0.h,
-    top: P + s0.h + s1.h,
+    top: P + s0.h + (s1?.h ?? 0),
   }
+}
+
+export function aemilia(
+  F0: Frame,
+  d: Basilica,
+  w: number,
+  l: number,
+  face: THREE.Color,
+  shade: THREE.Color,
+) {
+  const row = d.tabernae!
+  const L = linesOf(d, w, l)
+  const { back, hall: front, P } = L
+  const [s0] = d.storeys
   const at = (a: number, z: number, build: (S: Site) => void) =>
     during(F0, YEARS, a, z, build)
   const each = (a: number, z: number, build: (S: Site, i: number) => void) => {
@@ -237,6 +259,235 @@ export function aemilia(
   each(0, 12, (S, i) => clutter(S, () => works(S, L, i)))
   at(FLED, RESUMED - 1, (S) => clutter(S, () => works(S, L, FLED)))
   each(RESUMED, YEARS - 1, (S, i) => clutter(S, () => works(S, L, i)))
+}
+
+// --- Augustus's rebuilding ---------------------------------------------------------------------
+
+/**
+ * The rebuilding after the fire of 14 BCE, "really by Augustus and the friends of Paulus"
+ * (Dio 54.24.3), year by year from 13 to 3 BCE, before the inscriptions of 2 BCE at its
+ * corner. The finished building is basilica.ts's, its front one storey of arches under an
+ * attic (Gorski and Packer 2015, ch. 5).
+ *
+ * Guessed: how long it took, that the hall went before the front as in Paullus's works, and
+ * what stood in each year.
+ */
+const AUGUSTAN = 11
+/** The year of Paullus's works each year's front is as far on as, from the third. */
+const FRONT = [3, 4, 5, 6, 7]
+
+export function aemiliaAugusti(
+  F0: Frame,
+  d: Basilica,
+  w: number,
+  l: number,
+  face: THREE.Color,
+  shade: THREE.Color,
+) {
+  const row = d.tabernae!
+  const L = linesOf(d, w, l)
+  const z = L.floor
+  for (let y = 0; y < AUGUSTAN; y++)
+    during(F0, AUGUSTAN, y, y, (S) => {
+      if (y < 2) {
+        wreck(S, d, w, l, face, y ? 0.18 : 0.5)
+        return clutter(S, () => cleared(S, L, y))
+      }
+      // The hall.
+      if (y < 5) hallRising(S, L, y - 2)
+      else if (y === 5) roofing(S, L, face, shade)
+      else {
+        S.box(-w / 2, w / 2, L.back, L.hall, -S.deep, L.P, face)
+        hall(S, d, w, l, face, shade, staging(S, BASILICA_WORKS))
+      }
+      // The front.
+      const i = FRONT[y - 2]
+      if (i !== undefined) {
+        footing(S, L, i, face)
+        shops(S, L, i, row.passages)
+        lower(S, L, i, face, shade)
+      } else {
+        platform(S, L, face)
+        steps(S, L, y > 7 ? 1 : 0.4, face)
+        const top = y < 10 ? 'bare' : 'attic'
+        tabernae(S, d, { ...row, top }, w, l, L.P, d.depth ?? 5, L.hall, face, shade, NOW)
+        // The attic from the Comitium's end, its Parthians set up behind the masons.
+        if (y < 10)
+          attic(
+            S,
+            w,
+            l,
+            L.hall,
+            z,
+            L.bays,
+            face,
+            [9, 4, 0][y - 7],
+            [L.bays + 1, 11, 4][y - 7],
+          )
+      }
+      clutter(S, () => labour(S, L, y, face))
+    })
+}
+
+/** The hall in its first three years: its walls, its two orders of columns, the wall over them. */
+function hallRising(F: Site, L: Lines, k: number) {
+  const { w, back, hall: front, mid, hv, hu, walls, P } = L
+  F.box(-w / 2, w / 2, back, front, -F.deep, P - 0.02, TUFA)
+  F.paved(-w / 2, w / 2, back, front, P, STONE)
+  const [n, full, t] = [[7, 19, 31][k], 31, 1.1]
+  const c = (walls - P) / full
+  rising(F, [-w / 2, w / 2, front - t, front], P, n + 2, full, c, TUFA, 11)
+  rising(F, [-w / 2, w / 2, back, back + t], P, n, full, c, TUFA, 3)
+  rising(F, [w / 2 - t, w / 2, back + t, front - t], P, n + 1, full, c, TUFA, 21)
+  rising(F, [-w / 2, -w / 2 + t, back + t, front - t], P, n - 1, full, c, TUFA, 44)
+  // The nave's columns from the Comitium's end, the upper order on the lower.
+  const second = P + ORDER + BEAM
+  for (const e of [-1, 1]) {
+    const v = mid + e * hv
+    const lower = [3, 12, COLUMNS][k] - (e > 0 && k < 2 ? 2 : 0)
+    const upper = [0, 0, 9][k] - (e > 0 ? 2 : 0)
+    for (let j = 0; j < COLUMNS; j++) {
+      const u = hu - (2 * hu * j) / (COLUMNS - 1)
+      if (j >= lower) {
+        flat(F, square(u, v, 1.2), P + 0.02, RAW.concrete, COL.concrete)
+        continue
+      }
+      F.column(u, v, THICK, P, ORDER, 'ionic', AFRICANO)
+      if (j < upper) F.column(u, v, THICK * 0.7, second, UPPER, 'corinthian', AFRICANO)
+    }
+    const beams = k > 1 ? COLUMNS : lower - 3
+    if (k && beams > 1) {
+      const u = hu - (2 * hu * (beams - 1)) / (COLUMNS - 1)
+      F.box(u, hu + 0.5, v - 0.45, v + 0.45, P + ORDER, second, MARBLE, MARBLE, true)
+    }
+  }
+}
+
+/** The burnt stone let down and stacked, and carted off. */
+function cleared(F: Site, L: Lines, y: number) {
+  const v0 = L.front + Frame.flight(L.P) + 3
+  hoist(
+    F,
+    {
+      foot: [y ? -18 : 20, L.mid],
+      spread: [0, 1],
+      head: [y ? -10 : 12, L.mid - L.hv + 1, 14],
+    },
+    STONE,
+    L.P,
+    5,
+    0.35,
+  )
+  for (let k = 0; k < 7; k++)
+    stack(
+      F.sub(26 - k * 9.4, v0 + (k % 2) * 2.2, lag(k) * 0.2),
+      k % 3 ? STONE : SOOT,
+      3,
+      1 + (k % 2),
+      k,
+    )
+  for (let k = 0; k < 3; k++)
+    drumDown(F.on(20 - k * 17, v0 + 5, 0, lag(k) * 0.2), THICK / 2, 4 + lag(k) * 2, TUFA)
+  cart(F.sub(y ? -30 : 6, v0 + 5.6, 0.4), true, y + 2)
+}
+
+/** The men at work on it, and their yard. */
+function labour(F: Site, L: Lines, y: number, face: THREE.Color) {
+  const { w, P, back, mid, hv, hu, walls, eaves, floor, front, hall: v1 } = L
+  const v0 = front + 1
+  if (y < 5) {
+    scaffold(
+      F,
+      ringFaces([-w / 2, w / 2, back, v1 - 2], 1.2, [true, y > 2, false, y > 2]),
+      0,
+      [6, 13, walls + 1][y - 2],
+    )
+    const u = [30, 4, -16][y - 2]
+    hoist(
+      F,
+      {
+        foot: [u, mid],
+        spread: [0, 1],
+        head: [u - 8, mid - hv + 0.6, [13, 15, 21][y - 2]],
+      },
+      y < 4 ? AFRICANO : MARBLE,
+      P,
+      4,
+      0.3,
+    )
+  }
+  if (y === 5)
+    hoist(
+      F,
+      { foot: [-21, mid], spread: [0, 1], head: [-31, mid, eaves + 5] },
+      SITE.timber,
+      P,
+      7,
+      0.3,
+    )
+  if (y === 6)
+    scaffold(
+      F,
+      [{ a: [-hu, mid + hv + 1], b: [4, mid + hv + 1], inward: [0, -1], reach: 0.9 }],
+      walls + 1,
+      eaves + 0.6,
+    )
+  const poles = (a: number, b: number, z: number) =>
+    scaffold(
+      F,
+      [{ a: [a, front + 1.9], b: [b, front + 1.9], inward: [0, -1], reach: 1 }],
+      0,
+      z,
+    )
+  if (y === 5) poles(bay(L, 0) - 1, bay(L, 15) + 1, floor + 1)
+  if (y === 6) poles(bay(L, 0) - 1, bay(L, 8) + 1, floor + 1)
+  if (y === 7) poles(bay(L, 5), bay(L, 15) + 1, floor + ATTIC + 1)
+  if (y === 8) poles(bay(L, 0) - 1, bay(L, 9), floor + ATTIC + 1)
+  if (y === 9) poles(bay(L, 0) - 1, bay(L, 4), floor + ATTIC + 1)
+  if (y > 2 && y < 10) {
+    const u = [0, 0, 0, 28, 20, 8, -2, 14, -12, -26][y]
+    const z = y < 5 ? P + 9 : y < 7 ? floor + 4 : floor + ATTIC + 5
+    hoist(
+      F,
+      { foot: [u, front + 9], spread: [1, 0], head: [u, front - 0.4, z] },
+      y > 7 ? PURPLE : face,
+      0,
+      3.4,
+      0.4,
+    )
+  }
+  if (y > 2 && y < 7) ramp(F, -30, front, P)
+  // Marble, white and coloured, and what the concrete is made of.
+  const at = (u: number, v: number, turn = 0) => F.sub(u, v0 + v, turn)
+  const many = [0, 0, 6, 8, 8, 7, 6, 5, 4, 3, 1][y]
+  for (let k = 0; k < many; k++) {
+    const u = 27 - k * 7.1 + (lag(k * 3 + y) - 0.5) * 1.6
+    if (Math.abs(u + 30) < 4) continue
+    const col = y < 6 && k % 3 === 2 ? ANIO : k % 4 === 1 ? PURPLE : face
+    stack(
+      at(u, 4.6 + (k % 2) * 4, (lag(k + 9) - 0.5) * 0.2),
+      col,
+      3 + (k % 2),
+      1 + Math.floor(lag(k * 5 + y) * 2.4),
+      k + y,
+    )
+  }
+  if (y < 5)
+    for (let k = 0; k < 4 - (y - 2); k++)
+      drumDown(F.on(14 - k * 10, v0 + 7 + (k % 2) * 1.4, 0.1), THICK / 2, ORDER, AFRICANO)
+  if (y < 7) {
+    pit(at(-39, 9.6))
+    heap(at(-20, 10.4), 2.1, 1.3, COL.pozzolana, y)
+    heap(at(-14.5, 10.6), 1.9, 1, COL.rubble, y + 3)
+    cubes(at(33, 9.4), y)
+  }
+  if (y === 4 || y === 5) timbers(at(4, 10.4, Math.PI / 2), 10, y)
+  if (y === 5) tileStacks(at(-16, 3.4), 6)
+  if (y < 10) {
+    shed(at(-42, 5, Math.PI))
+    cart(at(22 - (y % 4) * 9, 9.2, 0.3 + (y % 3)), y % 2 === 0, y)
+  }
+  if (y > 7) heap(at(-36, 4), 1.6, 0.9, COL.chips, y)
 }
 
 /** The shops drawn as they stand, no part of them dated by itself. */
@@ -838,15 +1089,15 @@ function yard(F: Site, i: number, v0: number, idle: boolean) {
     timbers(at(-22, 7, Math.PI / 2), 9, 8)
   }
   if (i < 2) {
-    tiles(at(-34, 3), 3 + i * 3)
+    tileStacks(at(-34, 3), 3 + i * 3)
     pit(at(-36, 7.5))
     heap(at(26, 5), 1.9, 1.1, i ? COL.pozzolana : COL.rubble, 4)
   }
   if (i === 1) {
     timbers(at(4, 4, Math.PI / 2), 10, 2)
     timbers(at(4, 7, Math.PI / 2), 10, 5)
-    tiles(at(-16, 3), 6)
-    tiles(at(-16, 5.6), 5)
+    tileStacks(at(-16, 3), 6)
+    tileStacks(at(-16, 5.6), 5)
   }
   // Travertine and tufa for the front, and the lime and sand for its concrete.
   const many =
@@ -874,10 +1125,4 @@ function yard(F: Site, i: number, v0: number, idle: boolean) {
   if (i > 1 && i < YEARS - 1) shed(at(-42, idle ? 4 : 5, Math.PI))
   if (!idle && i < YEARS - 1) cart(at(22 - (i % 4) * 9, 9.2, 0.3 + (i % 3)), i % 2 === 0, i)
   if (i === YEARS - 1) heap(at(-36, 3), 1.6, 0.9, COL.chips, 7)
-}
-
-/** Roof tiles stacked on edge in rows. */
-function tiles(F: Site, n: number) {
-  for (let k = 0; k < n; k++)
-    F.box(-2.4 + k * 0.85, -1.7 + k * 0.85, -0.9, 0.9, 0, 0.62, C.roofTemple)
 }

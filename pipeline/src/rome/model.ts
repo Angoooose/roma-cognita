@@ -244,6 +244,83 @@ const STONE_OF: Record<
       why: "fragments of its porticoes' order, of the moment when, the Luna quarries open, 'l'uso del tradizionale tufo o travertino stuccato fu rimpiazzato da quello del marmo' (Mercati di Traiano, Sezione del Foro di Cesare)",
     },
   ],
+  'forum-augustum': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: "its square and temple of white Luna marble (Ungaro 2025, p. 53), its porticoes' columns yellow (Dal Monte 2021, p. 265)",
+    },
+  ],
+  'aedes-martis-ultoris': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: 'its columns "are of white marble" and its cella lined with it (Forum Augustum, p. 222)',
+    },
+  ],
+  'basilica-aemilia': [
+    {
+      from: -12,
+      stone: 'marble',
+      why: 'its front and its steps of white marble (Gorski & Packer 2015, p. 105; Basilica Aemilia, p. 74)',
+    },
+  ],
+  'basilica-iulia': [
+    {
+      from: -9,
+      stone: 'marble',
+      why: '"the entire outside of the building was constructed originally of white marble" (Basilica Julia, pp. 79–80)',
+    },
+  ],
+  'arcus-augusti-parthicus': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: 'its piers of Proconnesian marble, the rest of Luna marble (Gorski & Packer 2015, pp. 305–306)',
+    },
+  ],
+  'porticus-gai-et-lucii': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: 'the blocks of the porch at that corner are of white marble (Basilica Aemilia, p. 74)',
+    },
+  ],
+  'miliarium-aureum': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: 'its base "a round, white marble podium" (Gorski & Packer 2015, p. 159)',
+    },
+  ],
+  'aedes-vestae': [
+    {
+      from: -12,
+      stone: 'marble',
+      why: 'a guess, with the other temples rebuilt in the Forum in those years; its podium is Augustan (DAR, Vesta, Aedes)',
+    },
+  ],
+  'aedes-castoris': [
+    {
+      from: -6,
+      stone: 'marble',
+      why: 'its podium "covered with marble", its columns and entablature of Luna marble (Aedes Castoris, p. 104; Gorski & Packer 2015, p. 294)',
+    },
+  ],
+  'aedes-concordiae': [
+    {
+      from: -6,
+      stone: 'marble',
+      why: '"entirely covered with marble" (Concordia, p. 140)',
+    },
+  ],
+  'aedes-iovis-tonantis': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: 'its walls of solid blocks of marble (Pliny, NH 36.50)',
+    },
+  ],
   'aedes-veneris-genetricis': [
     {
       from: -100000,
@@ -4873,6 +4950,11 @@ function footprint(d: Design, centre: Pt, size: Pt, axis: Pt) {
     centre[1] + right[1] * du + axis[1] * dv,
   ]
   let ring = rect(mid[0], mid[1], w, l, Math.atan2(axis[1], axis[0]) - Math.PI / 2)
+  if (d.shape)
+    ring = [...d.shape, d.shape[0]].map(([u, v]): Pt => [
+      centre[0] + right[0] * u + axis[0] * v,
+      centre[1] + right[1] * u + axis[1] * v,
+    ])
   const ramp = (d as { ramp?: Ramp; propylon?: { w: number } }).ramp
   if (ramp) {
     // The road up along its front, from its left corner to past its gate.

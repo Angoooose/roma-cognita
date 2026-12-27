@@ -1028,11 +1028,11 @@
     - { text: Aedes Saturni, lang: la, preferred: true }
     - { text: Temple of Saturn, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 43 BCE }
     - { value: under construction, from: 42 BCE, to: 30 BCE, kept: footings }
-    - { value: standing, from: 29 BCE, to: after 27 BCE }
+    - { value: standing, from: 29 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -1284,11 +1284,13 @@
     - { text: Aedes Castoris, lang: la, preferred: true }
     - { text: Temple of Castor, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 118 BCE }
     - { value: under construction, from: 117 BCE, to: 115 BCE }
-    - { value: standing, from: 114 BCE, to: after 27 BCE }
+    - { value: standing, from: 114 BCE, to: c. 8 BCE }
+    - { value: under construction, from: c. 7 BCE, to: 5 CE }
+    - { value: standing, from: 6 CE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -1366,6 +1368,7 @@
         the speakers’ platform a long front stair as well. In 58 BCE Clodius tore out
         its steps; when they were put back is not known.
       from: 117 BCE
+      to: 8 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Dioskurentempel'
@@ -1408,6 +1411,7 @@
       guessed: >-
         Nine down each side, their height, and whether any stood at the back.
       from: 117 BCE
+      to: 8 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Dioskurentempel'
@@ -1451,6 +1455,7 @@
       guessed: >-
         Drawn Corinthian. They may have been Ionic.
       from: 117 BCE
+      to: 8 BCE
       sources:
         - source: gorski-packer-2015
           locator: 'p. 293'
@@ -1464,6 +1469,7 @@
       guessed: >-
         Their height and stonework.
       from: 117 BCE
+      to: 8 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Dioskurentempel'
@@ -1482,6 +1488,96 @@
       guessed: >-
         Its shape and its tiles.
       from: 117 BCE
+      to: 8 BCE
+    - part: base
+      known: >-
+        A podium about 7 m high, faced in marble, with small rooms in its sides. Two
+        narrow side stairs led to a speakers’ platform 3.66 m high, and a wider flight
+        on to the porch.
+      guessed: >-
+        The rooms’ doors are left out.
+      from: 7 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Aedes Castoris#in_Foro_Romano, p. 104'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Castoris.html'
+          quote: >-
+            The floor was about 7 metres above the Sacra via
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Aedes Castoris#in_Foro_Romano, p. 104'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Castoris.html'
+          quote: >-
+            led down to a wide platform, 3.66 metres above the area in front
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Aedes Castoris#in_Foro_Romano, p. 104'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Castoris.html'
+          quote: >-
+            Leading from this platform to the ground were two narrow staircases, at the
+            ends and not in front
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'pp. 293–294'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            Barrel vaults between them roofed square rooms
+          supports: [known]
+    - part: columns
+      known: >-
+        Eight across and eleven down each side, all the way round. They were of white
+        marble, 14.82 m high and about 1.48 m thick. Three still stand.
+      from: 7 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Aedes Castoris#in_Foro_Romano, p. 104'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Castoris.html'
+          quote: >-
+            octastyle and peripteral, with eleven columns on each side, and a double row
+            on each side of the pronaos
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 294'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            They are 14.82 m (50 Roman feet) high
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 294'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            the external colonnade extended around the back of the building
+          supports: [known]
+    - part: capitals
+      known: >-
+        Corinthian, richly carved, their inner scrolls twined together.
+      guessed: >-
+        The twining is too fine to draw.
+      from: 7 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 294'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            Acanthus leaves embellish the volutes, and the helices are intertwined
+          supports: [known]
+    - part: walls
+      known: >-
+        One inner room of 16 by 19.7 m behind a porch.
+      guessed: >-
+        Their height, and the door.
+      from: 7 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Aedes Castoris#in_Foro_Romano, p. 104'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Castoris.html'
+          quote: >-
+            This pronaos was 9.90 metres by 15.80, the cella 16 by 19.70
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A gabled roof of marble tiles.
+      from: 7 BCE
   sources:
     - source: platner-ashby
       locator: 'Aedes Castoris#in_Foro_Romano, p. 102'
@@ -1497,6 +1593,23 @@
         This temple was restored in 117 B.C. by L. Caecilius Metellus … the temple
         was completely rebuilt by Tiberius in 6 A.D.
       supports: [condition, to]
+    - source: cassius-dio
+      locator: '55.27.4'
+      quote: >-
+        the dedication by Tiberius of the temple of Castor and Pollux
+      supports: [condition]
+    - source: gorski-packer-2015
+      locator: 'p. 289'
+      url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+      quote: >-
+        when he finally dedicated the new building on January 27, 6 CE
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Castor, Aedes (Forum)'
+      url: 'https://www.digitalaugustanrome.org/records/castor-aedes-forum/'
+      quote: >-
+        The Metellan temple may have burned in the fire of either 14 or 9 B.C.
+      supports: [condition]
     - source: pleiades
       locator: places/157276290
       url: https://pleiades.stoa.org/places/157276290/json
@@ -1525,15 +1638,15 @@
   note: >-
     The temple of Castor and Pollux, vowed in 499 BCE after the battle of Lake Regillus
     and dedicated in 484. L. Caecilius Metellus began rebuilding it in 117. The work
-    took several years; how many isn’t recorded, and the map shows three. His temple
-    stood through the rest of our period. The ruins seen today, and the outline on the
-    map, are of a larger one by Tiberius, dedicated in 6 CE. Metellus’s is drawn from a
-    tentative modern plan.
+    took several years; how many isn’t recorded, and the map shows three. His is
+    drawn from a tentative modern plan. Tiberius replaced it with a larger marble one,
+    dedicated in 6 CE in his own name and his dead brother’s, and three of its columns
+    still stand. Why it was rebuilt and when work began isn’t recorded.
   reasoning: >-
     Vowed in 499 BCE after Lake Regillus and dedicated in 484; restored in 117 BCE by L.
     Caecilius Metellus. The remains, and so the outline, are of Tiberius' rebuilding
     (dedicated 6 CE) on the same site. The outline is the Augustan podium of 6 CE; the
-    Metellan temple of 117 BCE that stood through the window was smaller (six-sevenths
+    Metellan temple of 117 BCE was smaller (six-sevenths
     its scale, by Nielsen and Poulsen), and is drawn on Gorski's tentative plan of it
     (Gorski & Packer 2015, fig. 18.4). Until 117 the archaic temple of 484 stood, 27.5
     by 37–40 m on a podium of cappellaccio 3–5 m high, three cellae behind a deep porch
@@ -1541,7 +1654,10 @@
     del Colosseo summarises them). By our years its front had been rebuilt with six
     columns in one row (Digitales Forum Romanum). Metellus's rebuilding is dated to 117
     and took "several years" (Gorski & Packer 2015, p. 293): the map shows three, a
-    guess, with the temple standing again from 114.
+    guess, with the temple standing again from 114. Tiberius's rebuilding was
+    dedicated on 27 January, 6 CE. It may have followed a fire, in 14, 12 or 9 BCE; the
+    works are drawn from 7 BCE, when he undertook Concord too, which is a guess, and so is
+    how much stood in each year.
 - id: aedes-vestae
   kind: temple
   within: roma
@@ -1551,7 +1667,12 @@
     - { text: Aedes Vestae, lang: la, preferred: true }
     - { text: Temple of Vesta, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
+  condition:
+    - { value: standing, from: before 133 BCE, to: 15 BCE }
+    - { value: burnt, from: 14 BCE, to: 14 BCE }
+    - { value: under construction, from: 13 BCE, to: c. 12 BCE }
+    - { value: standing, from: c. 11 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -1667,6 +1788,19 @@
         In 210 it was saved from burning by the devotion of thirteen slaves … in 14
         it was threatened and the sacra removed
       supports: [from, to]
+    - source: cassius-dio
+      locator: '54.24.2'
+      quote: >-
+        The Basilica of Paulus was burned and the flames spread from it to the temple of
+        Vesta
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Vesta, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/vesta-aedes/'
+      quote: >-
+        Most scholars agree that, while the existing superstructure is Severan, the
+        podium is Augustan
+      supports: [condition]
     - source: pleiades
       locator: places/55302071
       url: https://pleiades.stoa.org/places/55302071/json
@@ -1709,13 +1843,17 @@
   review: draft
   note: >-
     The round shrine that held the city’s sacred fire, burned and rebuilt many times
-    on the same plan. The remains seen today are of a rebuilding under Septimius
-    Severus. At some time its roof was covered in bronze, but nothing shows this had
+    on the same plan. In 14 BCE fire spread to it from
+    the Basilica Aemilia, and the Vestals carried the sacred things to the Palatine. The
+    base that survives is Augustan, but most of the rest is of a rebuilding under
+    Septimius Severus. At some time its roof was covered in bronze, but nothing shows this had
     happened by our period, so the map gives it tiles.
   reasoning: >-
     The round shrine of the city's hearth, burned and rebuilt many times on the same
     plan; the surviving remains are of the rebuilding under Septimius Severus. When
-    it was put up is not known, and the map shows it throughout. The roof was at
+    it was put up is not known, and the map shows it throughout. Dio
+    has the fire of 14 BCE reach it (54.24.2), and its podium is Augustan, so it is drawn
+    burnt that year and rebuilt in the next two, a guess: no source gives the works. The roof was at
     some time covered in Syracusan bronze. Pliny gives no date for it, and it is
     first certain in Ovid's Fasti, early in the 1st century CE, after the fire of 14
     BCE; the map shows tiles. The hearth burned inside, so there must have been
@@ -1730,7 +1868,7 @@
   names:
     - { text: Regia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: walls
@@ -1902,11 +2040,14 @@
   names:
     - { text: Basilica Aemilia, lang: la, preferred: true }
   from: 179 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: 179 BCE, to: 56 BCE }
     - { value: under construction, from: 55 BCE, to: 35 BCE }
-    - { value: standing, from: 34 BCE, to: after 27 BCE }
+    - { value: standing, from: 34 BCE, to: 15 BCE }
+    - { value: burnt, from: 14 BCE, to: 14 BCE }
+    - { value: under construction, from: 13 BCE, to: c. 3 BCE }
+    - { value: standing, from: c. 2 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -2095,6 +2236,7 @@
         How much shorter, which is not drawn. Its exact size and its steps. Another
         study, followed here, has its front come 3 m further out than the first one’s.
       from: 55 BCE
+      to: 14 BCE
       sources:
         - source: digital-augustan-rome
           locator: 'Basilica Paulli'
@@ -2120,6 +2262,7 @@
         Fifteen arches, as counted in the later building. The piers’ depth. That the old
         columns stood inside. That the front went up last.
       from: 55 BCE
+      to: 14 BCE
       sources:
         - source: cicero-att
           locator: '4.16.8'
@@ -2152,6 +2295,7 @@
         Drawn Doric below and Ionic above, after the later front. A newer study says
         the outer ones were Ionic.
       from: 55 BCE
+      to: 14 BCE
       sources:
         - source: platner-ashby
           locator: 'Basilica Aemilia, p. 75'
@@ -2174,6 +2318,7 @@
         two studies differ. Twelve rooms, three doors and the windows, after the later
         building. That the old shops stayed open until the hall was done.
       from: 55 BCE
+      to: 14 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Basilica Fulvia, Basilica Paulli, Phase 2'
@@ -2205,6 +2350,7 @@
         The raised middle roof, as in the later building. How much stood in every
         other year, and that work stopped from 43 to 38.
       from: 55 BCE
+      to: 14 BCE
       sources:
         - source: cicero-att
           locator: '4.16.8'
@@ -2244,6 +2390,134 @@
           quote: >-
             It was lighted by a clerestory
           supports: [guessed]
+    - part: base
+      known: >-
+        Rebuilt on the same plan. Steps ran along its front.
+      guessed: >-
+        Its platform’s height.
+      from: 13 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 73'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+          quote: >-
+            little change was made in the extent and plan of the basilica in the
+            rebuildings of 14 B.C. and 22 A.D.
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 105'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            a continuous white marble stair led from the Forum into the arcade
+          supports: [known]
+    - part: columns
+      known: >-
+        Fifteen marble arches with fluted half-columns along the front. Two rows of dark
+        africano marble columns inside, one above the other.
+      guessed: >-
+        Drawn as one storey under a high attic, after the newest study. Others make it
+        two storeys.
+      from: 13 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+          quote: >-
+            the main arcade, which had fifteen arches
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+          quote: >-
+            two orders of columns of africano marble
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus Gai et Luci'
+          url: 'https://www.digitalaugustanrome.org/records/porticus-gai-et-luci/'
+          quote: >-
+            a two-storey arcaded portico
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        Doric along the front.
+      guessed: >-
+        The carving, with ox skulls and small shields, is too fine to draw.
+      from: 13 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 75'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+          quote: >-
+            The massive main order was Doric, with bucrania and paterae alternating on
+            the metopes
+          supports: [known]
+    - part: walls
+      known: >-
+        A row of shops in squared tufa before the hall, with three doors through it.
+      guessed: >-
+        Twelve shops. The attic’s height, and the row of piers behind the terrace.
+      from: 13 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+          quote: >-
+            were built of opus quadratum of tufa even in the reconstruction of 14 B.C.
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+          quote: >-
+            In three of them (one in the centre and one near each end) were doors into
+            the nave
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 107'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            creating a flat terrace above the shops
+          supports: [guessed]
+    - part: roof
+      known: >-
+        The middle was raised, with pairs of windows.
+      guessed: >-
+        Its height and tiles.
+      from: 13 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+          quote: >-
+            some pilasters of white marble, with beautiful acanthus decoration, which
+            stood between the double windows
+          supports: [known]
+    - part: sculpture
+      known: >-
+        Statues of Parthian prisoners about 3.5 m high stood above the half-columns.
+        They were of coloured marble, with white heads.
+      guessed: >-
+        Their poses, and which stone stood where. The pairs of round portraits between
+        them.
+      from: 13 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 107'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            stood decorated bases with colossal statues of Parthian prisoners
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 107'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            About 3.50 m high
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 107'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            The separate heads, at least in the surviving examples, were of white marble
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Basilica Aemilia, p. 72'
@@ -2280,6 +2554,23 @@
         Also Aemilius Lepidus Paulus constructed at his own expense the Basilica of
         Paulus, as it was called, and dedicated it in his consulship
       supports: [condition]
+    - source: cassius-dio
+      locator: '54.24.2'
+      quote: >-
+        The Basilica of Paulus was burned and the flames spread from it to the temple of
+        Vesta
+      supports: [condition]
+    - source: cassius-dio
+      locator: '54.24.3'
+      quote: >-
+        The basilica was afterwards rebuilt, nominally by Aemilius … but really by
+        Augustus and the friends of Paulus
+      supports: [condition]
+    - source: pliny-nh
+      locator: '36.102'
+      quote: >-
+        so remarkable for its columns from Phrygia
+      supports: []
     - source: pleiades
       locator: places/417632343
       url: https://pleiades.stoa.org/places/417632343/json
@@ -2384,8 +2675,9 @@
     ancestors’ portraits. The map takes its second storey to be his work, but that’s
     an inference from a coin. L. Aemilius Paullus began rebuilding it in 55, and
     Cicero saw it nearly roofed the next summer. Caesar gave him a fortune for it about
-    50, but in 43 he was outlawed and fled. His son dedicated it in 34. The outline is
-    of a later rebuilding, which seems to have changed the plan very little.
+    50, but in 43 he was outlawed and fled. His son dedicated it in 34. It burnt in 14
+    BCE, and Augustus and Paullus’ friends paid to rebuild it in marble. Pliny ranked it
+    among the three most beautiful buildings in the world.
   reasoning: >-
     Built by the censors of 179 BCE behind the New Shops, the Tabernae Novae,
     bankers' shops leased by the state; "in the early years of the 1st century B.C."
@@ -2409,7 +2701,9 @@
     Platner & Ashby (p. 72) reject a second contract for this one. Which remains are
     of 55–34 and which of the rebuilding after 14 BCE is often not clear (DFR). It burned in 14 BCE and was rebuilt, but
     Platner & Ashby find little change in its extent and plan, so the surviving
-    outline stands for the whole period. That outline is the hall alone. The
+    outline stands for the whole period. No source says when that rebuilding ended:
+    it is drawn done by 2 BCE, the date of the inscriptions at its corner, and what
+    stood in each year is a guess. That outline is the hall alone. The
     building of 179 "behind the new bankers' houses" (Livy 40.51) and its shops were
     one complex.
 - id: basilica-iulia
@@ -2420,11 +2714,14 @@
   names:
     - { text: Basilica Iulia, lang: la, preferred: true }
   from: c. 54 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: c. 54 BCE, to: 47 BCE }
     - { value: being finished, from: 46 BCE, to: 30 BCE }
-    - { value: standing, from: 29 BCE, to: after 27 BCE }
+    - { value: standing, from: 29 BCE, to: 13 BCE }
+    - { value: burnt, from: c. 12 BCE, to: 11 BCE }
+    - { value: under construction, from: 10 BCE, to: 11 CE }
+    - { value: standing, from: 12 CE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -2434,6 +2731,7 @@
       guessed: >-
         Its outline and steps are the later building’s. It was smaller, and may
         have stopped short of the Forum, behind the old shops.
+      to: 11 BCE
       sources:
         - source: galli-ismaelli-2022
           locator: 'p. 260'
@@ -2486,6 +2784,7 @@
         Two storeys of arches with half-columns, after the later building. That had 18
         piers on a long side and 8 on a short one; 19 and 10 are drawn, so that every
         arch is as wide.
+      to: 11 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Basilica Sempronia, Basilica Iulia'
@@ -2505,6 +2804,7 @@
     - part: capitals
       guessed: >-
         Drawn Tuscan, after the later building. An older study says Doric.
+      to: 11 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Basilica Sempronia, Basilica Iulia'
@@ -2523,6 +2823,7 @@
     - part: walls
       guessed: >-
         The raised middle and its windows, after the later building. Drawn plastered: the later one was marble, and none of Caesar’s walls survive.
+      to: 11 BCE
       sources:
         - source: galli-ismaelli-2022
           locator: 'p. 268'
@@ -2548,6 +2849,7 @@
     - part: roof
       guessed: >-
         Flat terraces over the aisles and tiles over the middle, after the later building.
+      to: 11 BCE
       sources:
         - source: huelsen-1909
           locator: 'p. 69'
@@ -2555,6 +2857,115 @@
           quote: >-
             aisles of the basilica had flat roofs with terraces
           supports: [guessed]
+    - part: base
+      known: >-
+        Rebuilt larger, about 101 by 49 m with streets on every side. The ground rises,
+        so it had seven steps at the east end and one at the west.
+      guessed: >-
+        Drawn level, with the same steps all along. A newer study makes it 107 by 51 m.
+      from: 10 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Julia, p. 79'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Julia.html'
+          quote: >-
+            occupied a space 101 metres long and 49 wide, bounded on all sides by
+            streets
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Julia, p. 80'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Julia.html'
+          quote: >-
+            there are seven steps at the east end and only one at the west
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 250'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            The Basilica’s dimensions, 107 m × 51 m
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Open arches all round, on travertine piers faced with white marble and
+        half-columns.
+      guessed: >-
+        Drawn in two storeys. The front may have been one storey with a terrace on top.
+        That had 18 piers on a long side and 8 on a short one; 19 and 10 are drawn.
+      from: 10 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 250'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            were of large-scale travertine blocks
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Julia, p. 79–80'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Julia.html'
+          quote: >-
+            The entire outside of the building was constructed originally of white
+            marble
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 257'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            this wing may have been, as Normand showed in 1850, only one story high
+          supports: [guessed]
+    - part: capitals
+      known: >-
+        Plain Tuscan or Doric.
+      guessed: >-
+        Drawn Tuscan. The upper storey’s.
+      from: 10 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Julia, p. 80'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Julia.html'
+          quote: >-
+            on the outer faces of its pillars were engaged columns of the Doric order
+          supports: [known]
+    - part: walls
+      known: >-
+        A long hall of 82 by 16 m, with two aisles all round. The middle rose higher and
+        was lit by windows of its own.
+      guessed: >-
+        The windows. The row of shops along its south side is not drawn.
+      from: 10 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Julia, p. 79'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Julia.html'
+          quote: >-
+            The central court, 82 metres long and 16 wide, was surrounded on all sides
+            by two aisles
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Julia, p. 80'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Julia.html'
+          quote: >-
+            rose above the roof of the side aisles and admitted light through its side
+            windows
+          supports: [known]
+    - part: roof
+      known: >-
+        Wood over the middle. People could stand on the roof over the aisles.
+      guessed: >-
+        Its height and tiles.
+      from: 10 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Julia, p. 80'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Julia.html'
+          quote: >-
+            The central area was covered with a wooden roof
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Basilica Julia, p. 78'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Julia.html'
+          quote: >-
+            From its roof Caligula threw coins among the people
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Basilica Julia, pp. 78–79'
@@ -2593,6 +3004,18 @@
       quote: >-
         coepta profligataque opera a patre meo, perfeci
       supports: [condition]
+    - source: res-gestae
+      locator: '20'
+      quote: >-
+        when that same basilica was destroyed by fire … I began to rebuild it on an
+        enlarged site, to be dedicated in the name of my sons
+      supports: [condition]
+    - source: digitales-forum-romanum
+      locator: 'Basilica Iulia'
+      url: 'https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/basilica-iulia'
+      quote: >-
+        12 oder 9 v. Chr.
+      supports: [condition]
     - source: pleiades
       locator: places/173078007
       url: https://pleiades.stoa.org/places/173078007/json
@@ -2606,13 +3029,15 @@
     Caesar's basilica on the south side of the Forum. Perhaps begun in 54 BCE and
     dedicated unfinished in 46; Augustus says he completed what his father had begun
     and almost finished. No source says when, so it is shown being finished to 30 BCE,
-    with Caesar's forum, which he names beside it: a guess. The outline is of Augustus'
-    enlarged rebuilding after a fire (dedicated 12 CE), so Caesar's building was smaller
-    than drawn. How far it reached is disputed: its excavators think that it stood
+    with Caesar's forum, which he names beside it: a guess. It burnt in 12
+    or 9 BCE: neither year is recorded, and 12 is drawn. Augustus rebuilt it larger in the
+    names of his grandsons Gaius and Lucius, and dedicated it in 12 CE. The outline is of
+    his building, so Caesar's was smaller than drawn. How far it reached is disputed: its excavators think that it stood
     behind the old shops, still there in 45, and never came to the Forum; the Digitales
     Forum Romanum has the shops pulled down for it. While it is being built, the footings
     are drawn as the excavators found one, concrete with its stones set by hand, over the
-    old basilica's; what stood in each year, and the yard and cranes, are guesses.
+    old basilica's; what stood in each year, and the yard and cranes, are guesses, in Augustus' works too;
+    those are drawn from 10 BCE.
 
 - id: forum-iulium
   kind: forum
@@ -2623,11 +3048,11 @@
     - { text: Forum Iulium, lang: la, preferred: true }
     - { text: Forum of Caesar, lang: en, preferred: true }
   from: 54 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: 54 BCE, to: 47 BCE }
     - { value: being finished, from: 46 BCE, to: 30 BCE }
-    - { value: standing, from: 29 BCE, to: after 27 BCE }
+    - { value: standing, from: 29 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: court
@@ -2943,11 +3368,11 @@
     - { text: Venus Genetrix, lang: la, preferred: true }
     - { text: Temple of Venus Genetrix, lang: en, preferred: true }
   from: 48 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: 48 BCE, to: 47 BCE }
     - { value: being finished, from: 46 BCE, to: 44 BCE }
-    - { value: standing, from: 43 BCE, to: after 27 BCE }
+    - { value: standing, from: 43 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -3114,10 +3539,10 @@
   names:
     - { text: Curia Iulia, lang: la, preferred: true }
   from: 44 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: 44 BCE, to: 30 BCE }
-    - { value: standing, from: 29 BCE, to: after 27 BCE }
+    - { value: standing, from: 29 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -3322,10 +3747,10 @@
     - { text: Aedes Divi Iulii, lang: la, preferred: true }
     - { text: Temple of the Deified Julius, lang: en, preferred: true }
   from: 42 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: 42 BCE, to: 30 BCE }
-    - { value: standing, from: 29 BCE, to: after 27 BCE }
+    - { value: standing, from: 29 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -3557,11 +3982,13 @@
     - { text: Aedes Concordiae, lang: la, preferred: true }
     - { text: Temple of Concord, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 122 BCE }
     - { value: under construction, from: 121 BCE, to: 121 BCE }
-    - { value: standing, from: 120 BCE, to: after 27 BCE }
+    - { value: standing, from: 120 BCE, to: 8 BCE }
+    - { value: under construction, from: 7 BCE, to: 9 CE }
+    - { value: standing, from: 10 CE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -3588,6 +4015,7 @@
       guessed: >-
         Its exact height and its steps. An older study thought it was laid out like the later temple.
       from: 121 BCE
+      to: 8 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Concordiatempel'
@@ -3629,6 +4057,7 @@
       guessed: >-
         How many down each side, and their height. One study makes them 1.47 m thick, as drawn, and another base found is only 0.9 m.
       from: 121 BCE
+      to: 8 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Concordiatempel'
@@ -3676,6 +4105,7 @@
       guessed: >-
         How they were carved.
       from: 121 BCE
+      to: 8 BCE
       sources:
         - source: gorski-packer-2015
           locator: 'p. 171'
@@ -3690,6 +4120,7 @@
       guessed: >-
         That the other walls were of the same tufa. Their height and their plaster.
       from: 121 BCE
+      to: 8 BCE
       sources:
         - source: digitales-forum-romanum
           locator: 'Concordiatempel'
@@ -3723,6 +4154,132 @@
       guessed: >-
         Its shape and its tiles.
       from: 121 BCE
+      to: 8 BCE
+    - part: base
+      known: >-
+        Two great blocks of concrete held in by walls of tufa, faced with marble. The
+        larger carried the hall and the smaller the porch, with wide steps down from it.
+      guessed: >-
+        Its height, kept from the temple before.
+      from: 7 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 172'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            The larger (behind the smaller) was the foundation for the cella; the
+            smaller, for the pronaos
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Concordia#5, p. 140'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Concordia.html'
+          quote: >-
+            a very wide flight of steps led down from the pronaos to the area
+          supports: [known]
+    - part: columns
+      known: >-
+        White marble and fluted, about as big as Castor’s.
+      guessed: >-
+        That there were six, as on Tiberius’ coins. Their exact height.
+      from: 7 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 31'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            the exterior orders of both were approximately the same size
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'pp. 175–176'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            the shafts were of white marble … and fluted
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian, as they seem to be on the coins.
+      from: 7 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 176'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            volutes at the corners, we show a Corinthian order
+          supports: [guessed]
+    - part: walls
+      known: >-
+        The hall was set sideways, 45 m wide and 24 m deep. It had a large window on
+        each side of the porch. Its walls were travertine under marble.
+      guessed: >-
+        The windows’ size.
+      from: 7 BCE
+      sources:
+        - source: platner-ashby
+          locator: 'Concordia#5, p. 139'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Concordia.html'
+          quote: >-
+            the cella of the Augustan temple was 45 metres wide and only 24 deep
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 174'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            they were of travertine blocks
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 175'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            a generously proportioned window on each side of the entrance
+          supports: [known]
+    - part: roof
+      guessed: >-
+        Two gabled roofs of the same height, crossing. One scholar makes the hall’s
+        flat.
+      from: 7 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 178'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            Ferroni suggests flat terraces over the wings of the cella
+          supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 178'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            two intersecting, gabled roofs of the same height
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Coins show Mercury and Hercules beside the steps and a Victory at each corner of
+        the hall. Tiberius and his brother Drusus stood on the gable’s slopes, with
+        three more figures at its peak.
+      guessed: >-
+        Who the three were, drawn as Concord between the two brothers. The statues’ size
+        and metal.
+      from: 7 BCE
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 178'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            The two on the podium projections framing the stair are Mercury and Hercules
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 178'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            Those in the middle of the pediment’s sides are Tiberius and his brother
+            Drusus
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 178'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            the group may represent additional statues of Tiberius and Drusus with
+            Concord
+          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Concordia#5, p. 138'
@@ -3738,7 +4295,17 @@
       quote: >-
         In 7 B.C. Tiberius undertook to restore the temple with his spoils from
         Germany
-      supports: [to]
+      supports: [condition]
+    - source: cassius-dio
+      locator: '55.8.2'
+      quote: >-
+        After assigning to himself the duty of repairing the temple of Concord
+      supports: [condition]
+    - source: cassius-dio
+      locator: '56.25.1'
+      quote: >-
+        the temple of Concord was dedicated by Tiberius
+      supports: [condition]
     - source: pleiades
       locator: places/694134032
       url: https://pleiades.stoa.org/places/694134032/json
@@ -3761,8 +4328,9 @@
     Gracchus was killed, the senate had L. Opimius rebuild it, and it often met here
     afterwards. The bigger temple took the place of a small bronze shrine of Concord
     and an old meeting place of the senate. No source says when it was finished: the
-    map shows the work in 121 and the new temple from 120. The outline of the ruins
-    there today is from a later rebuilding, by Tiberius.
+    map shows the work in 121 and the new temple from 120. Tiberius rebuilt it
+    far larger with spoils from Germany, from 7 BCE to 10 CE. He filled it with famous
+    Greek statues, like a museum. The ruins there today are his.
   reasoning: >-
     Nobody knows what the older temple looked like, so until 121 BCE it’s drawn as a
     plain shape. The temple of Concord at the north-west corner of the forum, below
@@ -3773,7 +4341,8 @@
     shrine of Concord on the Graecostasis (304 BCE) and the old Senaculum (Platner &
     Ashby, pp. 138, 470). No source gives the year it was finished: the map shows 121,
     the year of the senate's order (Appian, BC 1.26), as building, and the temple as
-    standing from 120.
+    standing from 120. Tiberius took on its repair in 7 BCE (Dio 55.8.2) and dedicated it
+    on 16 January, 10 CE; Suetonius implies 12. How much stood in each year is a guess.
 
 - id: atrium-vestae
   kind: house
@@ -3784,7 +4353,7 @@
     - { text: Atrium Vestae, lang: la, preferred: true }
     - { text: House of the Vestals, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: walls
@@ -3914,7 +4483,7 @@
     - { text: Lacus Iuturnae, lang: la, preferred: true }
     - { text: Spring of Juturna, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -3946,6 +4515,7 @@
         Drawn 7.5 m across and turned in 117 BCE, the usual view. Its depth, kerb
         and water.
       from: 117 BCE
+      to: 5 CE
       sources:
         - source: platner-ashby
           locator: 'Forum Romanum, p. 232'
@@ -3973,6 +4543,33 @@
           quote: >-
             which probably supported marble statues of the Dioscuri with their
             horses
+          supports: [guessed]
+    - part: base
+      known: >-
+        A basin about 5 m square and 2 m deep, lined with marble. A ledge ran round it,
+        and it was about 10 m square at the top.
+      guessed: >-
+        That it was remade with the temple of Castor beside it, the usual view.
+      from: 6 CE
+      sources:
+        - source: platner-ashby
+          locator: 'Lacus Juturnae, p. 312'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Lacus_Juturnae.html'
+          quote: >-
+            the bottom of which measures 5.13 by 5.04 metres
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Lacus Juturnae, p. 312'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Lacus_Juturnae.html'
+          quote: >-
+            The whole inner surface of the basin was lined with marble
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Lacus Iuturnae'
+          url: 'https://www.digitalaugustanrome.org/records/lacus-iuturnae/'
+          quote: >-
+            a reworking normally associated with Tiberius’ rebuilding of the Temple of
+            Castor in A.D. 6
           supports: [guessed]
   sources:
     - source: platner-ashby
@@ -4024,7 +4621,7 @@
     - { text: Tullianum, lang: la }
     - { text: State Prison, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -4159,7 +4756,7 @@
     - { text: Rostra, lang: la, preferred: true }
     - { text: Speakers' Platform, lang: en }
   from: 44 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -4645,7 +5242,7 @@
     - { text: Lacus Curtius, lang: la, preferred: true }
     - { text: Pool of Curtius, lang: en }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -4654,8 +5251,8 @@
         laid over it in the 1st century BCE.
       guessed: >-
         Its outline, about 10 by 9 m, stone top, kerb, well-head and railing. Accounts
-        date these differently. The year the travertine was laid, drawn as 46 BCE, when
-        Caesar was changing the Forum.
+        date these differently. The year the travertine was laid, drawn as 12 BCE. An older
+        study puts it under Caesar.
       sources:
         - source: digital-augustan-rome
           locator: 'Lacus Curtius'
@@ -4730,7 +5327,8 @@
     Curtius, one of them a consul of 445 BCE. By Augustus's time it was dry ground into
     which Romans threw coins. The outline is of the paved field of about 10 by 9 metres:
     tufa paving of the 2nd century BCE under travertine of the 1st (Giuliani and
-    Verduchi, in Digital Augustan Rome), restored during Caesar's changes to the forum.
+    Verduchi, in Digital Augustan Rome), which DFR dates between 12 and 9 BCE, with the Forum's new paving,
+    and P&A to Caesar's changes. The later date is drawn.
 
 - id: sacrum-cloacinae
   kind: sanctuary
@@ -4741,7 +5339,7 @@
     - { text: Sacrum Cloacinae, lang: la, preferred: true }
     - { text: Shrine of Venus Cloacina, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -5285,14 +5883,14 @@
     - { text: Capitolium, lang: la }
     - { text: Temple of Jupiter Optimus Maximus, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: before 133 BCE, to: 84 BCE }
     - { value: burnt, from: 83 BCE, to: 82 BCE }
     - { value: under construction, from: 81 BCE, to: 70 BCE, kept: podium }
     - { value: standing, from: 69 BCE, to: 69 BCE }
     - { value: being finished, from: 68 BCE, to: 62 BCE }
-    - { value: standing, from: 61 BCE, to: after 27 BCE }
+    - { value: standing, from: 61 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -5707,10 +6305,10 @@
   names:
     - { text: Tabularium, lang: la, preferred: true }
   from: 78 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: under construction, from: 78 BCE, to: 66 BCE }
-    - { value: standing, from: 65 BCE, to: after 27 BCE }
+    - { value: standing, from: 65 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -7842,7 +8440,7 @@
     - { text: Sacra Via, lang: la, preferred: true }
     - { text: Sacred Way, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Sacra Via, pp. 456–459' }
@@ -7904,7 +8502,7 @@
   names:
     - { text: Clivus Capitolinus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Clivus Capitolinus, pp. 122–123' }
@@ -7942,7 +8540,7 @@
   names:
     - { text: Vicus Tuscus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Vicus Tuscus, pp. 579–580' }
@@ -8003,7 +8601,7 @@
   names:
     - { text: Vicus Iugarius, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Vicus Jugarius, pp. 574–575' }
@@ -8077,7 +8675,7 @@
   names:
     - { text: Argiletum, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Argiletum, pp. 53–54' }
@@ -8139,7 +8737,7 @@
   names:
     - { text: Nova Via, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Nova Via, pp. 361–362' }
@@ -8559,7 +9157,7 @@
     - { text: Clivus Argentarius, lang: la, preferred: true }
     - { text: Lautumiae, lang: la }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - { source: platner-ashby, locator: 'Clivus Argentarius, pp. 121–122' }
@@ -9614,7 +10212,7 @@
     - { text: Capitolium, lang: la, preferred: true }
     - { text: Capitoline Hill, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10039,7 +10637,7 @@
     - { text: Forum Romanum, lang: la, preferred: true }
     - { text: Roman Forum, lang: en, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -10063,10 +10661,20 @@
         the forum, transformed by Augustus, who continued and carried out the
         designs of Julius Caesar, has come down to us much as he left it
       supports: [to]
+    - source: gorski-packer-2015
+      locator: 'p. 36'
+      url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+      quote: >-
+        Augustus paved the Forum with rectangular slabs of travertine, an amenity
+        commemorated by a largescale inscription in bronze letters
+      supports: []
     - { source: pleiades, locator: places/502866838 }
   confidence: certain
   review: draft
-  note: Lettered across the open square, between the Basilica Aemilia and the Basilica Iulia.
+  note: Lettered across the open square, between the Basilica Aemilia and the
+    Basilica Iulia. Augustus paved it anew in travertine, perhaps in 12 BCE. A line of great
+    bronze letters in the paving, not drawn, named the praetor in charge, Lucius Naevius
+    Surdinus.
 
 - id: forum-boarium
   kind: district
@@ -12247,7 +12855,7 @@
     - { text: Aedes Iunonis Monetae, lang: la, preferred: true }
     - { text: Temple of Juno Moneta, lang: en, preferred: true }
   from: 344 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -12294,11 +12902,11 @@
     - { text: Aedes Fidei, lang: la, preferred: true }
     - { text: Temple of Fides, lang: en, preferred: true }
   from: { earliest: 258 BCE, latest: 247 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: { earliest: 258 BCE, latest: 247 BCE }, to: 116 BCE }
     - { value: under construction, from: 115 BCE, to: 110 BCE }
-    - { value: standing, from: 109 BCE, to: after 27 BCE }
+    - { value: standing, from: 109 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: walls
@@ -12435,7 +13043,7 @@
     - { text: Aedes Veiovis, lang: la, preferred: true }
     - { text: Temple of Veiovis, lang: en, preferred: true }
   from: 192 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -14874,7 +15482,7 @@
   names:
     - { text: Domus Publica, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -14986,6 +15594,12 @@
         on assuming that office in 12 B.C. , transferred it to the Palatine … and
         presented the domus Publica to the Vestals
       supports: [to]
+    - source: cassius-dio
+      locator: '54.27.3'
+      quote: >-
+        The house of the rex sacrificulus, however, he gave to the Vestal Virgins ,
+        because it was separated merely by a wall from their apartments.
+      supports: [to]
     - source: suetonius-iul
       locator: '46'
       quote: >-
@@ -15023,13 +15637,16 @@
   review: draft
   note: >-
     The official house of the chief priest, beside the Vestals’. Caesar lived here
-    from 63 BCE until his death, and Augustus gave it to the Vestals in 12. How far
-    east it reached is disputed, because the rooms further along the street may belong
-    to another house.
+    from 63 BCE until his death. Augustus is said to have given it to the Vestals in
+    12 BCE, though Dio, who tells the story, names the house of another priest, the
+    rex sacrificulus. How far east it reached is disputed, because the rooms further
+    along the street may belong to another house.
   reasoning: >-
     The house of the pontifex maximus beside the Vestals', between the Sacra Via and
-    the Nova Via; Caesar lived here from 63 BCE until his death. Augustus gave it to
-    the Vestals in 12 BCE. How far east it ran is disputed: the rooms further along
+    the Nova Via; Caesar lived here from 63 BCE until his death. That Augustus gave it
+    to the Vestals in 12 BCE is Platner and Ashby's reading of Dio 54.27.3, whose words
+    are "the house of the rex sacrificulus", next to theirs by a shared wall. No source
+    read says it was changed or pulled down after. How far east it ran is disputed: the rooms further along
     the street that OpenStreetMap maps as the Domus Publica (relation 13402598) Van
     Deman thought "more probable" to be another house's (1909, p. 13).
 - id: fornix-fabianus
@@ -15040,11 +15657,11 @@
     - { text: Fornix Fabianus, lang: la, preferred: true }
     - { text: Arch of Fabius, lang: en, preferred: true }
   from: 121 BCE
-  to: after 27 BCE
+  to: after 14 CE
   condition:
     - { value: standing, from: 121 BCE, to: 58 BCE }
     - { value: under construction, from: 57 BCE, to: 57 BCE, kept: footings }
-    - { value: standing, from: 56 BCE, to: after 27 BCE }
+    - { value: standing, from: 56 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: base
@@ -15226,7 +15843,7 @@
   names:
     - { text: Area Capitolina, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   prominence: 5
   form:
     - part: base
@@ -21973,6 +22590,751 @@
     puts the arch opposite the theatre’s royal door, the middle one of its stage. It is
     drawn on the garden side of the stage building, at the end of the path that leads to
     the hall the statue came from. Nothing of it has been found, so its form is a guess.
+
+- id: forum-augustum
+  kind: forum
+  within: roma
+  location: [12.486346, 41.893884]
+  names:
+    - { text: Forum Augustum, lang: la, preferred: true }
+    - { text: Forum of Augustus, lang: en, preferred: true }
+  from: c. 25 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 25 BCE, to: c. 6 BCE }
+    - { value: standing, from: c. 5 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: court
+      known: >-
+        A paved open square with the temple at its head, about 125 m long and 90 m wide.
+        Three marble steps, 45 cm high in all, led up to the porticoes.
+      guessed: >-
+        The square’s end towards Caesar’s forum, which has not been dug: drawn as a wall
+        with doorways and no portico.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Forum Augusti'
+          url: 'https://www.digitalaugustanrome.org/records/forum-augusti/'
+          quote: >-
+            a paved, open square (125 x 90 m), flanked by marble colonnades
+          supports: [known]
+        - source: dal-monte-2021
+          locator: 'p. 17'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            tre gradini composti da blocchi di marmo lunense, alti circa m. 0, 45
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Forum Augusti'
+          url: 'https://www.digitalaugustanrome.org/records/forum-augusti/'
+          quote: >-
+            these hypothetical features have not been depicted on our rendering
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Each long side had a portico with columns of yellow Numidian marble. They were
+        8.62 m high and stood 3.68 m apart.
+      guessed: >-
+        How many there were.
+      sources:
+        - source: dal-monte-2021
+          locator: 'p. 265'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            l’ordine libero dei portici si compone di colonne in giallo antico alte m
+            8,62 ca.
+          supports: [known]
+        - source: dal-monte-2021
+          locator: 'p. 265'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            l’interasse è pari a m 3,68 ca.
+          supports: [known]
+    - part: capitals
+      known: >-
+        Corinthian, a half-size version of the temple’s.
+      sources:
+        - source: dal-monte-2021
+          locator: 'p. 406'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            i capitelli di colonna dei portici sono identificabili essenzialmente come
+            una versione “dimezzata” degli esemplari del Tempio
+          supports: [known]
+    - part: walls
+      known: >-
+        A wall of grey peperino stood round it, to shut out fire and the poor quarter
+        behind. At the back it still stands 33 m high. Behind the porticoes were four
+        great half-round halls, two on each side.
+      guessed: >-
+        How high the wall was along the sides and towards Caesar’s forum. How far the
+        porticoes’ end wall was pierced.
+      sources:
+        - source: platner-ashby
+          locator: 'Forum Augustum, p. 222'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+          quote: >-
+            originally nearly 36 metres high, and was built of large blocks of peperino
+          supports: [known]
+        - source: dal-monte-2021
+          locator: 'p. 403'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            ancora parzialmente conservato per un’altezza di m 33 nel settore
+            nord-orientale
+          supports: [known]
+        - source: cunha-2021
+          locator: 'p. 5 of the PDF'
+          url: 'https://www.redalyc.org/journal/6017/601768090007/601768090007.pdf'
+          quote: >-
+            o Fórum de Augusto contava com quatro êxedras simetricamente dispostas
+          supports: [known]
+    - part: roof
+      guessed: >-
+        The gabled roofs of the porticoes, set by the holes their beams left in the end
+        wall. The roofs over the half-round halls and the room beside the temple.
+    - part: sculpture
+      known: >-
+        Over the porticoes stood a row of marble women, copied from the Erechtheum in
+        Athens, with shields between them. Below were statues of great Romans, and in
+        the square a four-horse chariot in Augustus’ honor.
+      guessed: >-
+        Where in the square the chariot stood. Which statue stood where.
+      sources:
+        - source: dal-monte-2021
+          locator: 'p. 113'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            la nota decorazione scultorea composta dalla serie alternata di Cariatidi e
+            clipei
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Forum Augustum, p. 221'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+          quote: >-
+            Augustus placed in the forum bronze statues of all the Roman triumphatores
+            from Aeneas down
+          supports: [known]
+        - source: dal-monte-2021
+          locator: 'p. 403'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            Cariatidi e i capitelli, ovvero gli elementi verosimilmente copiati e
+            riproposti nel Foro di Augusto
+          supports: [known]
+        - source: res-gestae
+          locator: '35'
+          quote: >-
+            in the Forum Augustum below the chariot which had been set there in my honor
+            by decree of the senate
+          supports: [known]
+  sources:
+    - source: res-gestae
+      locator: '21'
+      quote: >-
+        I built the temple of Mars the Avenger and the Forum Augustum on private ground
+        from the proceeds of booty
+      supports: [location]
+    - source: suetonius-aug
+      locator: '56'
+      quote: >-
+        He made his forum narrower than he had planned, because he did not venture to
+        eject the owners of the neighbouring houses
+      supports: [location]
+    - source: dal-monte-2021
+      locator: 'p. 402'
+      url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+      quote: >-
+        Intorno al 27 a.C., può dunque essere effettivamente collocato l’inizio delle
+        procedure di acquisizione delle proprietà private
+      supports: [from, condition]
+    - source: dal-monte-2021
+      locator: 'p. 404'
+      url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+      quote: >-
+        la costruzione degli elevati marmorei fosse già stata intrapresa intorno al 20
+        a.C.
+      supports: [condition]
+    - source: suetonius-aug
+      locator: '29'
+      quote: >-
+        it was opened to the public with some haste, before the temple of Mars was
+        finished
+      supports: [condition]
+    - source: dal-monte-2021
+      locator: 'p. 405'
+      url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+      quote: >-
+        ovvero il 6 e soprattutto il 5 a.C., anno del dodicesimo consolato di Augusto
+      supports: [condition]
+  confidence: certain
+  review: draft
+  note: >-
+    Rome’s second new forum, which Augustus paid for with the spoils of war. He built it
+    on land he had bought, and made it narrower than planned because some neighbors
+    would not sell. It opened in a hurry, before its temple was finished, because the
+    courts needed room.
+  reasoning: >-
+    The site is certain: the back wall, two of the half-round halls and the temple’s
+    podium still stand. No ancient writer says when work began. Dal Monte puts the
+    buying of the land around 27 BCE, the walls and footings down to about 20 and the
+    marble after that, so the site is drawn from 25. The opening, before the temple’s in
+    2 BCE, is put by some scholars in 6 or 5 BCE. How much stood in each year is a
+    guess.
+
+- id: aedes-martis-ultoris
+  kind: temple
+  within: roma
+  location: [12.486724, 41.894215]
+  names:
+    - { text: Aedes Martis Ultoris, lang: la, preferred: true }
+    - { text: Temple of Mars the Avenger, lang: en, preferred: true }
+  from: c. 25 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 25 BCE, to: 3 BCE }
+    - { value: standing, from: 2 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A podium 3.55 m high with a flight of steps across the front. Their concrete
+        core is still there.
+      guessed: >-
+        The altar set into the middle of the steps. How much stood in each year of the
+        works.
+      sources:
+        - source: cunha-2021
+          locator: 'p. 7 of the PDF'
+          url: 'https://www.redalyc.org/journal/6017/601768090007/601768090007.pdf'
+          quote: >-
+            O templo estava sobre um alto pódio de 3,55 m de altura
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Forum Augustum, p. 223'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+          quote: >-
+            The concrete base of the steps (Ill. 26) is well preserved
+          supports: [known]
+    - part: columns
+      known: >-
+        Eight across the front and more down both sides, with none behind, where it
+        backed onto the great wall. They were of white marble, over 17 m high, 1.76 m
+        thick and 4.34 m apart. Three still stand.
+      guessed: >-
+        How many stood down each side, drawn as eight.
+      sources:
+        - source: platner-ashby
+          locator: 'Forum Augustum, p. 222'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+          quote: >-
+            The temple was octostyle, and peripteral except at the north-east end, where
+            it joined the forum wall
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Forum Augustum, p. 222'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+          quote: >-
+            They are of white marble, fluted, 15.30 metres high and 1.76 in diameter,
+            with Corinthian capitals
+          supports: [known]
+        - source: cunha-2021
+          locator: 'p. 7 of the PDF'
+          url: 'https://www.redalyc.org/journal/6017/601768090007/601768090007.pdf'
+          quote: >-
+            suas colunas tinham mais de 17 metros de altura
+          supports: [known]
+        - source: dal-monte-2021
+          locator: 'p. 274'
+          url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+          quote: >-
+            caratterizzato sulla fronte da un interasse di m 4,34 e da un intercolunnio
+            di m 2,65
+          supports: [known]
+    - part: capitals
+      known: >-
+        Corinthian.
+      sources:
+        - source: platner-ashby
+          locator: 'Forum Augustum, p. 222'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+          quote: >-
+            with Corinthian capitals
+          supports: [known]
+    - part: walls
+      known: >-
+        The hall was of peperino faced with marble, and ended in a round apse.
+      guessed: >-
+        The size of the apse and of the door.
+      sources:
+        - source: platner-ashby
+          locator: 'Forum Augustum, p. 222'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+          quote: >-
+            The cella wall is of peperino, lined with … Greek marble
+          supports: [known]
+        - source: ungaro-2025
+          locator: 'p. 53, n. 10'
+          url: 'https://doi.org/10.34780/74y1qh43'
+          quote: >-
+            46 × 38 m excluding the apse
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A gabled roof of marble tiles.
+    - part: sculpture
+      known: >-
+        Mars stood in the middle of the gable, with Venus and Fortune beside him. Next
+        to them sat Romulus and Roma, and in the corners lay the Palatine hill and the
+        Tiber. A winged Victory stood at each corner of the roof.
+      guessed: >-
+        The figures’ size and poses beyond what a small Roman relief shows.
+      sources:
+        - source: cunha-2021
+          locator: 'p. 14 of the PDF'
+          url: 'https://www.redalyc.org/journal/6017/601768090007/601768090007.pdf'
+          quote: >-
+            no centro do frontão estava a figura de Marte, com elmo e manto, segurando
+            uma lança
+          supports: [known]
+        - source: cunha-2021
+          locator: 'p. 15 of the PDF'
+          url: 'https://www.redalyc.org/journal/6017/601768090007/601768090007.pdf'
+          quote: >-
+            duas estátuas de Vitórias aladas sobre uma base quadrada
+          supports: [known]
+        - source: ungaro-2025
+          locator: 'p. 55'
+          url: 'https://doi.org/10.34780/74y1qh43'
+          quote: >-
+            The statue group is only known from the temple’s representation
+          supports: [known]
+  sources:
+    - source: suetonius-aug
+      locator: '29'
+      quote: >-
+        He had made a vow to build the temple of Mars in the war of Philippi
+      supports: [from]
+    - source: res-gestae
+      locator: '21'
+      quote: >-
+        I built the temple of Mars the Avenger and the Forum Augustum on private ground
+        from the proceeds of booty
+      supports: [location]
+    - source: dal-monte-2021
+      locator: 'p. 404'
+      url: 'https://air.unimi.it/retrieve/820880d4-b3b9-4d53-bd4f-1824e838e50a/phd_unimi_R12183.pdf'
+      quote: >-
+        è stato dunque avviato l’iter costruttivo legato alla realizzazione del muro
+        perimetrale, del podio del tempio e delle fondazioni dei portici
+      supports: [from, condition]
+    - source: velleius
+      locator: '2.100.2'
+      quote: >-
+        on the occasion of the dedication of the temple of Mars
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Forum Augustum, p. 220'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Augustum.html'
+      quote: >-
+        its actual dedication is said to have taken place on 1st August, 2 B.C.
+      supports: [condition]
+  confidence: certain
+  review: draft
+  note: >-
+    Octavian promised Mars this temple before the battle of Philippi in 42 BCE, where he
+    fought Caesar’s killers. Forty years passed before it was dedicated, in 2 BCE. The
+    standards won back from the Parthians were kept inside.
+  reasoning: >-
+    Its podium, steps and three columns still stand. The dedication in 2 BCE is dated by
+    several ancient writers. When building began is not recorded: it is drawn with the
+    forum round it from about 25 BCE, since Dal Monte argues that the two were built
+    together, the podium first. How much stood in each year is a guess.
+
+- id: aedes-iovis-tonantis
+  kind: temple
+  within: roma
+  location: [12.482519, 41.892029]
+  names:
+    - { text: Aedes Iovis Tonantis, lang: la, preferred: true }
+    - { text: Temple of Jupiter the Thunderer, lang: en, preferred: true }
+  from: 26 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: 26 BCE, to: 23 BCE }
+    - { value: standing, from: 22 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        All of it. Nothing of the temple has been found.
+    - part: columns
+      known: >-
+        Six across the front, as on Augustus’ coins.
+      guessed: >-
+        Their order and height.
+      sources:
+        - source: platner-ashby
+          locator: 'Aedes Jovis Tonantis, p. 306'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Jovis_Tonantis.html'
+          quote: >-
+            as hexastyle, with a statue of the god standing erect
+          supports: [known]
+    - part: capitals
+      guessed: >-
+        Drawn Corinthian.
+    - part: walls
+      known: >-
+        Of solid blocks of marble.
+      guessed: >-
+        Their length and height.
+      sources:
+        - source: pliny-nh
+          locator: '36.50'
+          quote: >-
+            the walls of the temple of Jupiter the Thunderer on the Capitol
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A gabled roof of marble tiles.
+    - part: sculpture
+      known: >-
+        Augustus hung bells along its gable.
+      guessed: >-
+        How many, and their size. The bronze Jupiter inside is not drawn.
+      sources:
+        - source: suetonius-aug
+          locator: '91'
+          quote: >-
+            he presently festooned the gable of the temple with bells
+          supports: [known]
+  sources:
+    - source: suetonius-aug
+      locator: '29'
+      quote: >-
+        a flash of lightning grazed his litter
+      supports: [from]
+    - source: platner-ashby
+      locator: 'Aedes Jovis Tonantis, p. 305'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Jovis_Tonantis.html'
+      quote: >-
+        vowed by Augustus in 26 B.C. because of his narrow escape from being struck by
+        lightning during his Cantabrian campaign, and dedicated 1st September, 22 B.C.
+      supports: [from, condition]
+    - source: cassius-dio
+      locator: '54.4.2'
+      quote: >-
+        He also dedicated the temple of Jupiter Tonans
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Iuppiter Tonans, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/iuppiter-tonans-aedes/'
+      quote: >-
+        it is likely that the Temple of Iuppiter Tonans stood on the N side of the
+        entrance of the Area Capitolina
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    Lightning just missed Augustus in Spain in 26 BCE and killed the slave lighting his
+    way. He thanked Jupiter with this marble temple at the gate of the Capitol. He later
+    dreamed that the great Jupiter up the hill was jealous, so he hung bells on it and
+    called this one his doorkeeper.
+  reasoning: >-
+    It stood by the entrance to the precinct on the Capitol, and most scholars put it
+    north of the road up, as here; some put it south. Nothing of it has been found. The
+    vow and the dedication are dated, but not when building began, drawn from the year
+    of the vow.
+
+- id: arcus-augusti-parthicus
+  kind: arch
+  within: roma
+  location: [12.486001, 41.891807]
+  names:
+    - { text: Arcus Augusti, lang: la, preferred: true }
+    - { text: Parthian Arch of Augustus, lang: en, preferred: true }
+  from: 19 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: 19 BCE, to: 18 BCE }
+    - { value: standing, from: 17 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A concrete footing of 18 by 6 m. Three ways through, the middle one 4.05 m wide
+        and the side ones 2.55 m.
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 305'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            a space 18 m × 6 m
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Arcus Augusti, p. 34'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Arcus_Augusti.html'
+          quote: >-
+            The width of the central archway was 4.05 metres and that of those at the
+            side arches 2.55
+          supports: [known]
+    - part: columns
+      known: >-
+        Half-columns beside the middle arch, and free ones before the side ways.
+      guessed: >-
+        Their height.
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 307'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            In the two smaller lateral bays of Vinicius’ coin, columns support an
+            entablature and pediment
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 305'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            one of the engaged Corinthian capitals from the central bay
+          supports: [known]
+    - part: capitals
+      known: >-
+        Corinthian in the middle and richly carved Tuscan at the sides.
+      guessed: >-
+        The sides are drawn Doric, close to it.
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 305'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            one of the engaged Corinthian capitals from the central bay, and a
+            reproduction of an elaborate Tuscan capital
+          supports: [known]
+    - part: walls
+      known: >-
+        Marble. The middle arch rose above the sides.
+      guessed: >-
+        The heights. The middle way’s is restored at about one and a half times its
+        width.
+      sources:
+        - source: platner-ashby
+          locator: 'Arcus Augusti, p. 34'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Arcus_Augusti.html'
+          quote: >-
+            represent a triple arch, surmounted with a quadriga in the centre and
+            barbarians on the sides
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 306'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            slightly less than one and a half times as high as its width
+          supports: [guessed]
+    - part: sculpture
+      known: >-
+        Augustus in a four-horse chariot on top. On each side stood a Parthian with a
+        bow, holding up a Roman standard.
+      guessed: >-
+        Their size, and that the chariot was gilded.
+      sources:
+        - source: platner-ashby
+          locator: 'Arcus Augusti, p. 34'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Arcus_Augusti.html'
+          quote: >-
+            represent a triple arch, surmounted with a quadriga in the centre and
+            barbarians on the sides
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 307'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            In his right hand, he holds a bow, and in his left, a standard
+          supports: [known]
+  sources:
+    - source: cassius-dio
+      locator: '54.8.3'
+      quote: >-
+        honoured with a triumphal arch
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Arcus Augusti'
+      url: 'https://www.digitalaugustanrome.org/records/arcus-augusti/'
+      quote: >-
+        was erected in 19 B.C. to commemorate Augustus’ return from the East and the
+        recovery of the standards
+      supports: [from, condition]
+    - source: digitales-forum-romanum
+      locator: 'Partherbogen'
+      url: 'https://www.projekte.hu-berlin.de/de/digitales-forum-romanum/phasen/augusteisch-ii/partherbogen'
+      quote: >-
+        19 v. Chr. - 17. v. Chr.
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Arcus Augusti, p. 34'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Arcus_Augusti.html'
+      quote: >-
+        iuxta aedem divi Iulii
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Arcus Augusti'
+      url: 'https://www.digitalaugustanrome.org/records/arcus-augusti/'
+      quote: >-
+        Excavations on the S side of the temple have revealed the foundations of a
+        triple-bay arch
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    In 20 BCE the Parthians gave back the standards they had taken from Crassus in 53.
+    Augustus called it a victory, and this arch beside Caesar’s temple celebrated it.
+    The lists of Rome’s consuls and triumphs may have been carved on it.
+  reasoning: >-
+    The footing of a three-way arch south of the temple of Divus Julius is usually
+    called this one, from coins of 16 BCE; Coarelli puts it north of the temple and
+    gives this footing to the arch for Actium. Digital Augustan Rome finds too little
+    room there. It was voted after the standards came back in 20 and built from 19 to 17
+    BCE (DFR). It is drawn half built in 19 and 18, a guess. An arch voted for Actium is
+    not drawn: where it stood, and whether it was a separate arch, is disputed.
+
+- id: porticus-gai-et-lucii
+  kind: portico
+  within: roma
+  location: [12.486301, 41.892117]
+  names:
+    - { text: Porticus Gai et Lucii, lang: la, preferred: true }
+    - { text: Portico of Gaius and Lucius, lang: en, preferred: true }
+  from: 2 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A porch stood out from the south corner of the basilica’s front.
+      guessed: >-
+        That an arch joined it to Caesar’s temple. Its width.
+      sources:
+        - source: platner-ashby
+          locator: 'Basilica Aemilia, p. 74'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+          quote: >-
+            shows clearly that here there was a projecting porch of one
+            intercolumniation
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 335'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            the Parthian Arch on the south, the Arch of Lucius Caesar on the north
+          supports: [guessed]
+    - part: walls
+      guessed: >-
+        All of it above ground, drawn as a single marble arch over the street.
+  sources:
+    - source: platner-ashby
+      locator: 'Basilica Aemilia, p. 74'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Basilica_Aemilia.html'
+      quote: >-
+        This porch bore three inscriptions, set up in 2 B.C. in honour of Augustus and
+        his two grandsons by the plebs, the senate, and the equites
+      supports: [from, location]
+    - source: suetonius-aug
+      locator: '29'
+      quote: >-
+        the colonnade and basilica of Gaius and Lucius
+      supports: []
+    - source: digital-augustan-rome
+      locator: 'Porticus Gai et Luci'
+      url: 'https://www.digitalaugustanrome.org/records/porticus-gai-et-luci/'
+      quote: >-
+        The most likely solution is that the arcaded portico in front of the Basilica
+        Paulli was dedicated as the Porticus of Gaius and Lucius
+      supports: [location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus named a portico after Gaius and Lucius, the grandsons he adopted as heirs.
+    It was probably the marble arcade along the front of the Basilica Aemilia. Both died
+    young, in 2 and 4 CE.
+  reasoning: >-
+    Suetonius names the portico and says no more. Three inscriptions of 2 BCE to
+    Augustus, Gaius and Lucius belong to a porch at the south corner of the Basilica
+    Aemilia's front, so most take the arcade there for it; one scholar doubts that it
+    was ever a separate building (DAR). The arcade is drawn with the basilica. What is
+    drawn here is the arch over the street at that corner, as Gorski & Packer restore
+    it; DAR thinks a second great entrance beside the arch of Fabius unlikely.
+
+- id: miliarium-aureum
+  kind: statue
+  within: roma
+  location: [12.484468, 41.892525]
+  names:
+    - { text: Miliarium Aureum, lang: la, preferred: true }
+    - { text: Golden Milestone, lang: en, preferred: true }
+  from: 20 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A round marble base with a carved band, on a round travertine footing.
+      guessed: >-
+        That these pieces are the milestone’s. Its width.
+      sources:
+        - source: gorski-packer-2015
+          locator: 'p. 159'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            a round, white marble podium set on a round travertine foundation
+          supports: [known, guessed]
+    - part: columns
+      known: >-
+        A column, probably covered in gilded bronze.
+      guessed: >-
+        Its height, and what was fixed to it, drawn as plain bands.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Miliarium Aureum'
+          url: 'https://www.digitalaugustanrome.org/records/miliarium-aureum/'
+          quote: >-
+            The milestone, probably sheathed in gilded bronze
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 159'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            together, both suggest a complete shaft covered by a (gilded?) bronze sheath
+          supports: [guessed]
+  sources:
+    - source: cassius-dio
+      locator: '54.8.4'
+      quote: >-
+        set up the golden mile-stone, as it was called
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Miliarium Aureum'
+      url: 'https://www.digitalaugustanrome.org/records/miliarium-aureum/'
+      quote: >-
+        assumed in 20 B.C.
+      supports: [from]
+    - source: gorski-packer-2015
+      locator: 'p. 159'
+      url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+      quote: >-
+        the original position of the Miliarium built into the southwest corner of the
+        Rostra
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    A gilded column marking the point where all the roads of Italy met. Augustus set it
+    up in 20 BCE when he took charge of the roads. Distances were measured from Rome’s
+    gates, not from here.
+  reasoning: >-
+    Ancient writers put it at the head of the Forum below the temple of Saturn (DAR).
+    Kähler found a round footing by the Rostra that may be its own; the pieces of marble
+    and the shaft given to it are drawn as Gorski & Packer restore them. Nothing shows
+    that distances to cities were written on it.
 
 # --- aqueducts ------------------------------------------------------------------
 # The aqueducts that ran into Rome in the window. Only the Marcia's arcade stood

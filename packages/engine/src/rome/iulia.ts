@@ -1,6 +1,7 @@
 /**
- * Caesar's basilica on the south of the Forum going up, year by year from 54 to 47 BCE. It
- * was dedicated "in an unfinished state" in 46 (Platner and Ashby, p. 79).
+ * The basilica on the south of the Forum going up: Caesar's, year by year from 54 to 47 BCE,
+ * and Augustus's after the fire (`iuliaAugusti`), on the same lines. Caesar's was
+ * dedicated "in an unfinished state" in 46 (Platner and Ashby, p. 79).
  *
  * What little is known of it was dug up by Fabbrini in 1960–64 and is published by Galli and
  * Ismaelli (Basilica Iulia I, 2022, pp. 260–268). It is all under the floor:
@@ -23,11 +24,14 @@
  */
 import * as THREE from 'three/webgpu'
 import { Frame, PART, type Storey } from './architecture.ts'
-import { type Basilica, hallLines, tabernae } from './basilica.ts'
+import { type Basilica, hall, hallLines, staging, tabernae } from './basilica.ts'
+import { tileStacks, wreck } from './basilicae.ts'
 import { C, type Pt, RAW } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
+import { SOOT } from './hostilia.ts'
 import { covering, drumDown } from './sosianus.ts'
 import {
+  BASILICA_WORKS,
   beam,
   centering,
   hoist,
@@ -45,6 +49,7 @@ import {
   COL,
   dirt,
   cubes,
+  during,
   flat,
   heap,
   pit,
@@ -107,6 +112,14 @@ const YEAR = {
   over: [0, 0, 0, 0, 0, 0, 0, OVER],
 }
 
+/** What a row of `YEAR` says part way from one of its years to the next. */
+const at = (row: number[], i: number) => {
+  const a = Math.floor(i)
+  return row[a] + ((row[a + 1] ?? row[a]) - row[a]) * (i - a)
+}
+/** The last of them, when the walls are up, the roof goes on and the front is faced. */
+const CLOSING = 6.9
+
 /** Rows of piers inside: along each long side, and how far apart they stand. */
 const [BAYS, INNER] = [14, 1.6]
 /** How deep the outer piers are. */
@@ -127,6 +140,8 @@ interface Lines {
   eaves: number
   bay: number
   flight: number
+  /** What its inner piers are of. */
+  stone: THREE.Color
 }
 
 const corners = ([u0, u1, v0, v1]: Rect): Pt[] => [
@@ -138,17 +153,10 @@ const corners = ([u0, u1, v0, v1]: Rect): Pt[] => [
 const entablature = (s: Storey) => Math.min(1.6, s.h * 0.13)
 const board = (seed: number) => COL.plank[Math.floor(lag(seed) * 3)]
 
-export function iulia(
-  F: Frame,
-  d: Basilica,
-  w: number,
-  l: number,
-  face: THREE.Color,
-  shade: THREE.Color,
-) {
+function linesOf(d: Basilica, w: number, l: number, stone: THREE.Color): Lines {
   const P = d.platform ?? 1
   const [low, high] = d.storeys
-  const L: Lines = {
+  return {
     w,
     l,
     P,
@@ -162,7 +170,19 @@ export function iulia(
     eaves: P + d.naveH,
     bay: d.bay,
     flight: Frame.flight(P),
+    stone,
   }
+}
+
+export function iulia(
+  F: Frame,
+  d: Basilica,
+  w: number,
+  l: number,
+  face: THREE.Color,
+  shade: THREE.Color,
+) {
+  const L = linesOf(d, w, l, TUFA)
   // Dedicated but not finished: the men still at work on it.
   if (F.b.works?.finishing) return finishing(F, L)
   yearly(F, YEARS, (S, i) => {
@@ -175,12 +195,159 @@ export function iulia(
       inside(S, L, i)
       outside(S, L, i, face, shade)
       floors(S, L, i)
-      if (YEAR.over[i]) nave(S, L, face, shade)
+      if (i > CLOSING) nave(S, L, face, shade)
     }
     clutter(S, () => {
       men(S, L, i)
       yard(S, L, i)
     })
+  })
+}
+
+// --- Augustus's rebuilding ----------------------------------------------------------------------
+
+/**
+ * The years of the rebuilding "on an enlarged site" (Res Gestae 20) up to its dedication in
+ * 12 CE, each as a year of `YEAR`, or part way between two. Known of it: piers, inside and
+ * out, "of large-scale travertine blocks", faced with marble (Gorski and Packer 2015,
+ * p. 250). Guessed: when it began, and what stood in each year.
+ */
+const AUGUSTAN = [2, 3, 3.5, 4, 4.3, 4.6, 5, 5.3, 5.6, 6, 6.25, 6.5, 6.75, 7]
+/** Before those, years spent clearing what had burnt; after them, years facing it. */
+const [CLEARING, FACING] = [2, 5]
+
+export function iuliaAugusti(
+  F: Frame,
+  d: Basilica,
+  w: number,
+  l: number,
+  face: THREE.Color,
+  shade: THREE.Color,
+) {
+  const L = linesOf(d, w, l, STONE)
+  const years = CLEARING + AUGUSTAN.length + FACING
+  for (let y = 0; y < years; y++)
+    during(F, years, y, y, (S) => {
+      if (y < CLEARING) {
+        wreck(S, d, w, l, face, y ? 0.2 : 0.55)
+        return clutter(S, () => cleared(S, L, y))
+      }
+      const i = AUGUSTAN[y - CLEARING]
+      if (i === undefined) return faced(S, d, L, face, shade, y - (years - FACING))
+      if (i < 3) trenches(S, L)
+      else {
+        ground(S, L, i, face)
+        inside(S, L, i)
+        outside(S, L, i, face, shade)
+        floors(S, L, i)
+        if (i > CLOSING) nave(S, L, face, shade)
+      }
+      clutter(S, () => {
+        men(S, L, Math.ceil(i))
+        yard(S, L, Math.floor(i))
+      })
+    })
+}
+
+/** The burnt stone let down and carted off. */
+function cleared(F: Site, L: Lines, y: number) {
+  const v0 = L.l / 2 + L.flight + 3.6
+  hoist(
+    F,
+    { foot: [y ? 16 : -20, 2], spread: [0, 1], head: [y ? 24 : -12, 6.8, 14] },
+    STONE,
+    L.P,
+    5,
+    0.35,
+  )
+  if (!y)
+    scaffold(
+      F,
+      ringFaces([-L.w / 2, -4, -L.l / 2, 0], 1.3, [true, false, false, true]),
+      0,
+      9,
+    )
+  for (let k = 0; k < 8; k++)
+    stack(
+      F.sub(-40 + k * 11, v0 + (k % 2) * 2.4, lag(k) * 0.2),
+      k % 3 ? STONE : SOOT,
+      3,
+      1 + (k % 2),
+      k,
+    )
+  for (let k = 0; k < 4; k++)
+    drumDown(F.on(-31 + k * 19, v0 + 5, 0, lag(k) * 0.2), 0.45, 3 + lag(k + 2) * 2, STONE)
+  cart(F.sub(26 - y * 40, v0 + 5.4, 0.4), true, y + 2)
+}
+
+/** Built and roofed: its marble, its floors and statues' feet, till the poles come down. */
+function faced(
+  F: Site,
+  d: Basilica,
+  L: Lines,
+  face: THREE.Color,
+  shade: THREE.Color,
+  y: number,
+) {
+  const { w, l, P } = L
+  const [U, V] = [w / 2, l / 2]
+  F.box(-U, U, -V, V, -F.deep, P, face)
+  F.steps(-U, U, V, V + L.flight, 0, P, '+v', face)
+  hall(F, d, w, l, face, shade, staging(F, BASILICA_WORKS))
+  // The marble goes on from the Capitol's end, the back last.
+  const share = [0.2, 0.45, 0.7, 0.9, 1][y]
+  const sides: [Site, number, number][] = [
+    [F.sub(0, V, Math.PI), w, 0.15],
+    [F.sub(U, 0, -Math.PI / 2), l, -0.2],
+    [F.sub(0, -V, 0), w, -0.3],
+    [F.sub(-U, 0, Math.PI / 2), l, 0.3],
+  ]
+  for (const [S, len, lead] of sides) {
+    const n = Math.round(len / d.bay)
+    const m = share >= 1 ? n : Math.round(n * Math.max(0, Math.min(1, share + lead)))
+    const run = (a: number, b: number, col: THREE.Color) =>
+      b > a &&
+      S.arcade(
+        -len / 2 + (a * len) / n,
+        -len / 2 + (b * len) / n,
+        0,
+        d.depth ?? 5,
+        P,
+        d.storeys,
+        len / n,
+        col,
+        undefined,
+        undefined,
+        0,
+        col,
+        true,
+        true,
+      )
+    run(0, m, face)
+    run(m, n, STONE)
+  }
+  clutter(F, () => {
+    const a = [-U + 14, -U + 38, -U + 60, -U + 84][y]
+    if (a !== undefined) front(F, L, a, Math.min(U, a + 26), L.top + 1)
+    if (y < 3)
+      scaffold(
+        F,
+        ringFaces([-U, U, -V, V], 1.3, [false, y > 0, false, y === 0]),
+        0,
+        L.top + 1,
+      )
+    const v0 = V + L.flight + 3.4
+    for (let k = 0; k < 5 - y; k++)
+      stack(
+        F.sub(-36 + k * 9, v0 + (k % 2) * 2, 0.1 * (k % 3)),
+        MARBLE,
+        3,
+        1 + (k % 2),
+        k + y,
+      )
+    heap(F.sub(40 - y * 6, v0 + 1), 1.7, 0.9, COL.chips, 7 + y)
+    if (y < 4) shed(F.sub(43.5, v0 + 1.6, Math.PI))
+    if (y < 4) cart(F.sub(12 - y * 9, v0 + 5, 0.3), y % 2 === 0, y)
   })
 }
 
@@ -394,7 +561,7 @@ function drain(F: Site, L: Lines) {
 function ground(F: Site, L: Lines, i: number, face: THREE.Color) {
   const { w, l, P, flight, hv } = L
   const edge = i > 3 ? l / 2 : hv + 3
-  F.box(-w / 2, w / 2, -l / 2, edge, -F.deep, P - 0.02, i > 6 ? face : STONE)
+  F.box(-w / 2, w / 2, -l / 2, edge, -F.deep, P - 0.02, i > CLOSING ? face : STONE)
   flat(F, corners([-w / 2, w / 2, -l / 2, edge]), P - 0.01, RAW.concrete, COL.concrete)
   if (i === 3) {
     // The front still a trench, its footing up to the floor from one end.
@@ -407,12 +574,12 @@ function ground(F: Site, L: Lines, i: number, face: THREE.Color) {
     ashlar(F, [-w / 2, -8, l / 2 - 1.9, l / 2 - 0.1], 1.05, P, 0.38, STONE)
     return
   }
-  if (i > 6) {
+  if (i > CLOSING) {
     // Its floor laid in marble from the nave outwards.
     F.paved(-L.hu, L.hu, -hv, hv, P + 0.02, MARBLE)
     F.paved(-L.hu, 12, hv, L.mid, P + 0.02, MARBLE)
   }
-  const steps = i > 6 ? 1 : i > 5 ? 0.45 : 0
+  const steps = i > CLOSING ? 1 : i > 5 ? 0.45 : 0
   if (steps) F.steps(-w / 2, -w / 2 + w * steps, l / 2, l / 2 + flight, 0, P, '+v', face)
 }
 
@@ -454,11 +621,11 @@ function inside(F: Site, L: Lines, i: number) {
           z,
           [st],
           pitch,
-          TUFA,
-          TUFA,
+          L.stone,
+          L.stone,
           undefined,
           0,
-          TUFA,
+          L.stone,
           false,
         )
       for (let k = m ? m + 1 : 0; k <= n; k++) {
@@ -473,15 +640,15 @@ function inside(F: Site, L: Lines, i: number) {
                 Math.min(full, Math.round(courses + lead * 8 + (lag(k + r * 5) - 0.5) * 2)),
               )
         const q = INNER / 2
-        ashlar(S, [u - q, u + q, -q, q], z, z + up * h, h, TUFA)
+        ashlar(S, [u - q, u + q, -q, q], z, z + up * h, h, L.stone)
       }
       // The next ones to be turned, on their centering.
       if (closed > 0 && m < n && r < 4)
         props(S, -len / 2, pitch, m, Math.min(n, m + 3), z, s, INNER, INNER)
     }
   }
-  storey(P, L.low, YEAR.inner[i], LOW, YEAR.innerArches[i])
-  storey(floor, L.high, YEAR.innerHigh[i], HIGH, YEAR.innerHighArches[i])
+  storey(P, L.low, at(YEAR.inner, i), LOW, at(YEAR.innerArches, i))
+  storey(floor, L.high, at(YEAR.innerHigh, i), HIGH, at(YEAR.innerHighArches, i))
 }
 
 /** Centering set up on props in the bays from `a` to `b`. */
@@ -574,7 +741,7 @@ function outside(F: Site, L: Lines, i: number, face: THREE.Color, shade: THREE.C
                 1,
                 Math.min(
                   full,
-                  Math.round(courses + lead * 8 + (lag(k * 3 + r * 7 + i) - 0.5) * 2.4),
+                  Math.round(courses + lead * 8 + (lag(k * 3 + r * 7) - 0.5) * 2.4),
                 ),
               )
         // Where two sides meet, the long one has the pier.
@@ -604,20 +771,20 @@ function outside(F: Site, L: Lines, i: number, face: THREE.Color, shade: THREE.C
     L.low,
     LOW,
     {
-      front: [YEAR.front[i], YEAR.frontArches[i]],
-      back: [YEAR.back[i], YEAR.backArches[i]],
+      front: [at(YEAR.front, i), at(YEAR.frontArches, i)],
+      back: [at(YEAR.back, i), at(YEAR.backArches, i)],
     },
-    i > 6 ? 0.8 : 0,
+    i > CLOSING ? 0.8 : 0,
   )
   storey(
     floor,
     L.high,
     HIGH,
     {
-      front: [YEAR.frontHigh[i], YEAR.frontHighArches[i]],
-      back: [YEAR.backHigh[i], YEAR.backHighArches[i]],
+      front: [at(YEAR.frontHigh, i), at(YEAR.frontHighArches, i)],
+      back: [at(YEAR.backHigh, i), at(YEAR.backHighArches, i)],
     },
-    i > 6 ? 0.5 : 0,
+    i > CLOSING ? 0.5 : 0,
   )
 }
 
@@ -653,8 +820,8 @@ function floors(F: Site, L: Lines, i: number) {
           beam(F, [u, v, z - L.low.h], [u, v, z - thick - 0.1], 0.18, SITE.timber)
     }
   }
-  cast(floor, YEAR.floor[i], COL.concrete, 0.5)
-  cast(top, YEAR.terrace[i], i > 6 ? C.terrace : COL.concrete, 0.5)
+  cast(floor, at(YEAR.floor, i), COL.concrete, 0.5)
+  cast(top, at(YEAR.terrace, i), i > CLOSING ? C.terrace : COL.concrete, 0.5)
 }
 
 /** The wall over the nave with its windows, and its roof: tiled, boarded, and bare timbers. */
@@ -834,8 +1001,8 @@ function yard(F: Site, L: Lines, i: number) {
     }
     timbers(on(34, 1.6, OLD.P, Math.PI / 2), 9, 3)
     timbers(on(24, 2.4, OLD.P, Math.PI / 2), 8, 7)
-    tiles(on(6, 2.6, OLD.P), 7)
-    tiles(on(14, 3.6, OLD.P), 5)
+    tileStacks(on(6, 2.6, OLD.P), 7)
+    tileStacks(on(14, 3.6, OLD.P), 5)
     for (const [k, u] of [-34, -20, 38].entries())
       stack(on(u, -16.4, OLD.P, 0.04), TUFA, 3, 2 + (k % 2), k + 4)
     heap(on(29, -7, OLD.P), 1.7, 0.9, COL.rubble, 5)
@@ -933,8 +1100,8 @@ function yard(F: Site, L: Lines, i: number) {
     timbers(at(1, 7.2, Math.PI / 2), 9, i + 4)
   }
   if (i > 5) {
-    tiles(at(-19, 3.4), 6)
-    tiles(at(-12.6, 3.2), 4)
+    tileStacks(at(-19, 3.4), 6)
+    tileStacks(at(-12.6, 3.2), 4)
   }
   if (i === 7) {
     // Marble for its floor, and what has been sawn off it.
@@ -944,12 +1111,6 @@ function yard(F: Site, L: Lines, i: number) {
     pit(at(-41, 4.6))
   }
   cart(at([0, 0, 0, 22, -14, 6, 26, 6][i], 8, 0.3 + (i % 3)), i % 2 === 0, i)
-}
-
-/** Roof tiles stacked on edge in rows. */
-function tiles(F: Site, n: number) {
-  for (let k = 0; k < n; k++)
-    F.box(-2.4 + k * 0.85, -1.7 + k * 0.85, -0.9, 0.9, 0, 0.62, C.roofTemple)
 }
 
 /** What a dedication left to do: poles still at its Capitol end, a crane on its terrace, and stone lying by. */

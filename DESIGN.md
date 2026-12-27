@@ -1740,6 +1740,21 @@ What is known and what is generated are kept apart in the data too:
     The square is dedicated in 46 with its shops not done, and from 42 Octavian's wider front
     replaces Caesar's (p. 138). The order, each year's state and the yard are guesses, and
     the records say so.
+  - **The fires of 14 and 12 BCE clear the two sides of the Forum** (`basilicae.ts`,
+    `aemilia.ts`, `iulia.ts`). Paullus's basilica burns in 14 (Dio 54.24.2) and is drawn a ruin
+    of burnt walls; it goes up again from 13 to 3, a state for each year, its shops fronted by the
+    portico of Gaius and Lucius. Caesar's burns about 12 and goes up from 10 BCE to 11 CE, its
+    piers first and its marble last. The years within each span are guesses, and the records say so.
+  - **Castor, Concord, Mars the Avenger and Jupiter the Thunderer share one builder of marble
+    temples** (`marmor.ts`): the old temple taken down, footings, podium, cella, columns drum by
+    drum, entablature, roof, then the facing. Concord stands crosswise, wider than it is deep.
+  - **The Forum of Augustus goes up inside its firewall** (`augustum.ts`), over twenty years from
+    25 to 6 BCE and open for business before its temple (Suetonius, _Aug._ 29), which is
+    dedicated in 2. The kinked back wall and the four half-round halls are from its published
+    plans; its stages hold for a year or two each and are guesses.
+  - **The Parthian arch** (`arcus.ts`) goes up south of the deified Julius in 19 and 18 BCE, three bays
+    with the middle one higher, after Vinicius's coin and the pieces found (Gorski and Packer
+    2015, pp. 305–307).
   - **Apollo's temple on the Palatine rises over Octavian's buried house** (`palatinus.ts`), a
     state for each year from 35 BCE. The house is cut down and filled in behind retaining
     walls; the podium's walls of cut stone go up and concrete is cast between them, over

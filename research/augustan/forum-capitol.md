@@ -203,8 +203,8 @@ Set up 20 BCE at the head of the Forum, below the temple of Saturn; probably she
 
 ## Lacus Juturnae, Lacus Curtius, paving and tunnels
 
-- `lacus-iuturnae`: DAR's third phase is a basin of about 5 x 5 m lined with marble, "normally associated" with Tiberius's Castor (6 CE). The record's 7.5 m basin should change then. Grade B.
-- `lacus-curtius`: DFR ties the travertine phase to the Augustan repaving, "between 12 and 9 BCE", with a low parapet. **The record draws the travertine from 46 BCE**; its note says the year is a guess. DFR's date is better supported than 46. Every year each order threw a coin in for Augustus (Suetonius 57).
+- `lacus-iuturnae`: DAR's third phase is a basin of about 5 x 5 m lined with marble, "normally associated" with Tiberius's Castor (6 CE). The record's basin changes then. Grade B.
+- `lacus-curtius`: DFR ties the travertine phase to the Augustan repaving, "between 12 and 9 BCE", with a low parapet. The record draws the travertine from then. Every year each order threw a coin in for Augustus (Suetonius 57).
 - Paving: travertine, dated by the bronze-letter inscription of the praetor L. Naevius Surdinus (P&A, who also notes him as a moneyer of 23 BCE); rises from 12.60 m above sea level before Divus Julius to 14 m before the Rostra. The praetorship's year: UNREAD. Propose a property of `forum-romanum`, from c. 9 BCE (guess). Importance medium: the letters were large (30 cm) and across the open square.
 - Tunnels under the square are assigned to Caesar (P&A); no Augustan change found. Not visible.
 - Awnings over the Forum in 23 BCE for Marcellus's games (Dio 53.31.3): a one-year detail if wanted.
