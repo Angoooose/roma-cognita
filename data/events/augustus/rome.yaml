@@ -534,9 +534,17 @@
       quote: >-
         commanded that three of the ex-praetors, to be chosen by lot, should
         administer it
-      supports: [where]
+      supports: []
+    - source: cassius-dio
+      locator: '55.25.5'
+      quote: >-
+        established the tax of five per cent. on the inheritances and
+        bequests
+      supports: []
   confidence: certain
-  review: draft
+  review: needs-check
+  note: >-
+    Dio does not name the city where the treasury was; Rome is taken for granted.
 
 - id: night-watch-of-rome
   kind: decree
@@ -757,6 +765,13 @@
           locator: '1.6'
           quote: >-
             The first crime of the new principate was the murder of Postumus
+          supports: [people, role]
+        - source: suetonius-tib
+          locator: '22'
+          url: https://topostext.org/work/202
+          quote: >-
+            The latter was slain by a tribune of the soldiers appointed to guard
+            him
           supports: [people, role]
   prominence: 3
   sources:
