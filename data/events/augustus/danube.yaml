@@ -31,6 +31,11 @@
       quote: >-
         Augustus , after arranging various matters in Sicily
       supports: []
+    - source: cassius-dio
+      locator: '54.6.2'
+      quote: >-
+        at the beginning of the year Marcus Lollius alone entered upon office
+      supports: [from]
   confidence: probable
   review: needs-check
   note: >-
@@ -41,8 +46,8 @@
   names:
     - { text: War of Marcus Primus on the Odrysae, lang: en, preferred: true }
   summary: >-
-    Marcus Primus, governor of Macedonia, made war on the Odrysians without
-    leave, and was tried for it at Rome.
+    Marcus Primus was tried at Rome for making war on the Odrysians, without
+    leave, while he governed Macedonia.
   from: { earliest: 24 BCE, latest: 22 BCE }
   parties:
     - people: [m-primus]
@@ -75,7 +80,7 @@
       quote: >-
         Book 54 22-10 BC The following year, in which Marcus Marcellus and Lucius
         Arruntius were consuls
-      supports: []
+      supports: [from]
   confidence: probable
   review: needs-check
   note: >-
@@ -466,6 +471,11 @@
       quote: >-
         the winter in which Quintus Sulpicius and Gaius Sabinus became consuls
       supports: []
+    - source: cassius-dio
+      locator: '55.33.1'
+      quote: >-
+        These were the achievements of that year. In the consulship of Marcus Furius and Sextus Nonius
+      supports: [from]
   confidence: probable
   review: needs-check
   note: >-

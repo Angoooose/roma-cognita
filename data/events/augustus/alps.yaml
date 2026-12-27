@@ -348,6 +348,12 @@
           quote: >-
             The Sugambri were thereupon quiet for a time
           supports: [polity, role, outcome]
+        - source: suetonius-aug
+          locator: '21'
+          quote: >-
+            the Suebi and Sigambri , who submitted to him and were taken into Gaul and
+            settled in lands near the Rhine
+          supports: [polity, outcome]
   sources:
     - source: cassius-dio
       locator: '55.6.1'
@@ -435,6 +441,11 @@
       quote: >-
         Caesar led his legions back to winter quarters, and sought the city with the same haste as in the previous year.
       supports: [to]
+    - source: velleius
+      locator: '2.103.3'
+      quote: >-
+        in the consulship of Aelius Catus and Gaius Sentius
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
