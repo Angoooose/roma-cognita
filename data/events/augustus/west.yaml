@@ -1,0 +1,262 @@
+# The western provinces under Augustus, 27 BCE - 14 CE.
+
+- id: augustus-cantabrian-war
+  kind: war
+  names:
+    - { text: Cantabrian War, lang: en, preferred: true }
+  summary: >-
+    Augustus and then his generals made war on the Cantabrians, Asturians and
+    Gallaecians of northern Spain until Agrippa broke the last rising.
+  from: 26 BCE
+  to: 19 BCE
+  prominence: 2
+  parties:
+    - people: [octavian]
+      role: commander
+      outcome: won
+    - people: [agrippa]
+      role: commander
+      outcome: won
+    - polity: cantabri
+      role: defender
+      outcome: lost
+    - polity: astures
+      role: defender
+      outcome: lost
+    - polity: callaeci
+      role: defender
+      outcome: lost
+  sources:
+    - source: suetonius-aug
+      locator: '20'
+      quote: >-
+        He carried on but two foreign wars in person: in Dalmatia, when he was
+        but a youth, and with the Cantabrians
+      supports: [parties]
+    - source: cassius-dio
+      locator: '53.25.2–3'
+      quote: >-
+        the hostility of the Cantabri and Astures. … Augustus, who was now
+        consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from, parties]
+    - source: cassius-dio
+      locator: '54.11.5'
+      quote: >-
+        But finally Agrippa was successful; after losing many of his soldiers
+      supports: [to, parties]
+    - source: orosius
+      locator: '6.21.6'
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        praeterea ulteriores Gallaeciae partes
+      supports: [parties]
+  confidence: certain
+  review: draft
+  note: >-
+    Orosius gives the war five years (6.21.21); Dio has Augustus' campaign in
+    26–25 and risings in 24, 22 and 19.
+
+- id: fall-of-lancia
+  kind: siege
+  names:
+    - { text: Fall of Lancia, lang: en, preferred: true }
+  summary: >-
+    Carisius took Lancia, the chief stronghold of the Asturians, after its
+    people had left it.
+  from: 25 BCE
+  partOf: [augustus-cantabrian-war]
+  prominence: 4
+  parties:
+    - people: [publius-carisius]
+      role: attacker
+      outcome: won
+    - polity: astures
+      role: defender
+      outcome: lost
+  sources:
+    - source: cassius-dio
+      locator: '53.25.7–8'
+      quote: >-
+        Titus Carisius took Lancia, the principal fortress of the Astures, after
+        it had been abandoned
+      supports: [parties]
+    - source: cassius-dio
+      locator: '53.25.2–3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as
+        colleague
+      supports: [from]
+  confidence: probable
+  review: draft
+
+- id: siege-of-mons-medullius
+  kind: siege
+  names:
+    - { text: Siege of Mons Medullius, lang: en, preferred: true }
+  summary: >-
+    Augustus' legates ringed the Gallaecians on Mount Medullius with a ditch;
+    most of them killed themselves rather than be taken.
+  from: 25 BCE
+  partOf: [augustus-cantabrian-war]
+  prominence: 4
+  parties:
+    - people: [gaius-antistius-vetus, gaius-furnius]
+      role: attacker
+      outcome: won
+    - polity: callaeci
+      role: defender
+      outcome: lost
+  sources:
+    - source: florus
+      locator: '2.33.50'
+      quote: >-
+        The last incident was the siege of Mount Medullus.
+      supports: []
+    - source: orosius
+      locator: '6.21.7'
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        Medullium montem Minio flumini inminentem, in quo se magna multitudo
+        hominum tuebatur
+      supports: [parties]
+    - source: orosius
+      locator: '6.21.6'
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        Antistius et Firmius legati magnis grauibusque bellis perdomuerunt.
+      supports: [parties]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The year is that of Augustus' campaign; neither writer gives it. The hill is
+    not located.
+
+- id: cantabrian-rising-of-22
+  kind: revolt
+  names:
+    - { text: Rising of the Cantabrians and Asturians, lang: en, preferred: true }
+  summary: >-
+    The Asturians rose against Carisius' cruelty and the Cantabrians with them;
+    Furnius and Carisius put them down.
+  from: 22 BCE
+  partOf: [augustus-cantabrian-war]
+  parties:
+    - polity: astures
+      role: attacker
+      outcome: lost
+    - polity: cantabri
+      role: attacker
+      outcome: lost
+    - people: [gaius-furnius, publius-carisius]
+      role: defender
+      outcome: won
+  sources:
+    - source: cassius-dio
+      locator: '54.5.1'
+      quote: >-
+        the Cantabri and the Astures broke out into war again, the Astures on
+        account of the luxurious ways and cruelty of Carisius … they were
+        defeated and reduced to slavery by him, and the Astures likewise, since
+        he also aided Carisius
+      supports: [parties]
+    - source: cassius-dio
+      locator: '54.4.1'
+      quote: >-
+        he restored to the people both Cyprus and Gallia Narbonensis
+      supports: [from]
+  confidence: probable
+  review: draft
+
+- id: agrippa-subdues-the-cantabri
+  kind: war
+  names:
+    - { text: Agrippa's war on the Cantabrians, lang: en, preferred: true }
+  summary: >-
+    Cantabrians who had escaped slavery rose again; Agrippa destroyed most of
+    their fighting men and moved the rest down to the plains.
+  from: 19 BCE
+  partOf: [augustus-cantabrian-war]
+  prominence: 3
+  parties:
+    - people: [agrippa]
+      role: commander
+      outcome: won
+    - polity: cantabri
+      role: defender
+      outcome: lost
+  sources:
+    - source: cassius-dio
+      locator: '54.11.5'
+      quote: >-
+        But finally Agrippa was successful; after losing many of his soldiers …
+        he at length destroyed nearly all of the enemy who were of military age
+      supports: [parties]
+    - source: cassius-dio
+      locator: '54.11.2'
+      quote: >-
+        It seems that the Cantabri who had been captured alive in the war and
+        sold, had killed their masters
+      supports: [parties]
+    - source: cassius-dio
+      locator: '54.10.1'
+      quote: >-
+        The consul that year was Gaius Sentius
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: Dio tells it under the consulship of Sentius, 19 BCE.
+
+- id: further-spain-divided
+  kind: decree
+  names:
+    - { text: Division of Further Spain, lang: en, preferred: true }
+  summary: >-
+    Further Spain was divided into Baetica, the people's province, and
+    Lusitania, Augustus' own.
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  sources:
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        convertidas luego en tres distintas: Bética, Lusitania y Tarraconense,
+        con cesión de la Bética al Senado.
+      supports: [from]
+    - source: gonzalez-2017
+      locator: '261'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56147/50810
+      quote: >-
+        todos los datos apuntan al 15/13 a.C.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Dio lists the two at the settlement of 27 (53.12.4–5) in what he warns are
+    later arrangements (53.12.8).
+
+- id: gaul-divided-in-three
+  kind: decree
+  names:
+    - { text: Division of the Three Gauls, lang: en, preferred: true }
+  summary: >-
+    Augustus divided conquered Gaul into Aquitania, Lugdunensis and Belgica.
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  parties:
+    - people: [octavian]
+      role: proposer
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        Augustus Caesar, when dividing the country into four parts
+      supports: [parties]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Dio has the three at 27 (53.12.5).
