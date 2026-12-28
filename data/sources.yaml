@@ -1085,7 +1085,7 @@
     pipeline/src/rome/furniture.ts, pipeline/src/rome/fields.ts,
     pipeline/src/rome/city.ts, pipeline/src/rome/shrines.ts,
     packages/engine/src/rome/mausoleum.ts, packages/engine/src/rome/capitolinus.ts,
-    packages/engine/src/rome/iulium.ts
+    packages/engine/src/rome/iulium.ts, packages/engine/src/rome/horti.ts
   note: >-
     36.96 (36.21 in J. Bostock and H. T. Riley's translation, Project Gutenberg #62704):
     the architraves of the temple at Ephesus raised up "an inclined plane" of bags of sand.
@@ -3749,7 +3749,8 @@
   url: https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf
   usedBy: >-
     pipeline/src/rome/city.ts, packages/engine/src/rome/bath.ts,
-    packages/engine/src/rome/thermae.ts, pipeline/src/rome/campus.ts
+    packages/engine/src/rome/thermae.ts, pipeline/src/rome/campus.ts,
+    packages/engine/src/rome/horti.ts, pipeline/src/rome/designs/campus.ts
   note: >-
     Pp. 48–50: public baths were ordinary at Rome by Plautus' day, but "we cannot point to the
     remains or plans of any"; the 170 of 33 BCE were mostly small and dark. She gives

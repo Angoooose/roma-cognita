@@ -194,9 +194,16 @@ export function streamSurface(ribbons: Ribbon[], ground: Ground, origin: [number
   )
 }
 
-/** The paths and walks, over the ground and the streams' banks. */
-export function pathSurface(ribbons: Ribbon[], ground: Ground, origin: [number, number]) {
-  const wet = ribbons.filter((r) => r.kind === 'stream').flatMap((r) => r.pts)
+/** The paths and walks, over the ground and the banks of the streams running in `year`. */
+export function pathSurface(
+  ribbons: Ribbon[],
+  ground: Ground,
+  origin: [number, number],
+  year: number,
+) {
+  const wet = ribbons
+    .filter((r) => r.kind === 'stream' && r.years[0] <= year && year <= r.years[1])
+    .flatMap((r) => r.pts)
   const over = (x: number, y: number) => {
     const z = ground(x, y)
     let [best, near] = [Infinity, wet[0]]
@@ -223,14 +230,30 @@ export function pathSurface(ribbons: Ribbon[], ground: Ground, origin: [number, 
   )
 }
 
-function meshOf(s: Surface, mat: THREE.MeshBasicNodeMaterial, origin: [number, number]) {
+function shapeOf(s: Surface) {
   const g = new THREE.BufferGeometry()
   g.setAttribute('position', new THREE.BufferAttribute(s.position, 3))
   g.setAttribute('lie', new THREE.BufferAttribute(s.lie, 4))
   g.setAttribute('more', new THREE.BufferAttribute(s.more, 3))
   g.setAttribute('years', new THREE.BufferAttribute(s.years, 2))
   g.setIndex(new THREE.BufferAttribute(s.index, 1))
-  const mesh = new THREE.Mesh(g, mat)
+  return g
+}
+
+/** Lays the paths again, over the ground as it is in `year` (dug.ts). */
+export function layPaths(
+  mesh: THREE.Mesh,
+  ribbons: Ribbon[],
+  ground: Ground,
+  origin: [number, number],
+  year: number,
+) {
+  mesh.geometry.dispose()
+  mesh.geometry = shapeOf(pathSurface(ribbons, ground, origin, year))
+}
+
+function meshOf(s: Surface, mat: THREE.MeshBasicNodeMaterial, origin: [number, number]) {
+  const mesh = new THREE.Mesh(shapeOf(s), mat)
   mesh.position.set(origin[0], origin[1], 0)
   mesh.frustumCulled = false
   return mesh
@@ -345,7 +368,12 @@ export function streamMesh(ribbons: Ribbon[], ground: Ground, origin: [number, n
 }
 
 /** The paths and walks as a mesh. */
-export function pathMesh(ribbons: Ribbon[], ground: Ground, origin: [number, number]) {
+export function pathMesh(
+  ribbons: Ribbon[],
+  ground: Ground,
+  origin: [number, number],
+  shown: number,
+) {
   const mat = laid(OVER)
   const year = planUniforms.year
   const stands = varying(
@@ -389,7 +417,7 @@ export function pathMesh(ribbons: Ribbon[], ground: Ground, origin: [number, num
         .mul(fieldUniforms.reveal),
     )
   })()
-  const mesh = meshOf(pathSurface(ribbons, ground, origin), mat, origin)
+  const mesh = meshOf(pathSurface(ribbons, ground, origin, shown), mat, origin)
   // Over the streams it fords.
   mesh.renderOrder = 1
   return mesh

@@ -128,6 +128,7 @@ export const COURSES: Course[] = [
   },
   {
     kind: 'stream',
+    // Its record ends with the marsh it fed: led off underground from then on, a guess.
     id: 'aqua-sallustiana',
     half: 1.3,
     fades: [70, 25],
@@ -146,7 +147,7 @@ export const COURSES: Course[] = [
       { at: [12.4774, 41.9004], what: '"then turned southward to the Pantheon"' },
       { at: [12.4767, 41.8995], what: 'the same' },
       { at: [12.4761, 41.8987], what: "the marsh's wet ground" },
-      { at: [12.47562, 41.89803], what: 'the same: the lake, once it was dug' },
+      { at: [12.47562, 41.89803], what: 'the same' },
     ],
   },
   {
@@ -166,7 +167,7 @@ export const COURSES: Course[] = [
     fades: [0, 0],
     points: [
       {
-        at: [12.474148, 41.89625],
+        at: [12.474486, 41.896539],
         what: 'the lake "near its SW corner" (Digital Augustan Rome, Nemus: Agrippa)',
       },
       ...EURIPUS,
@@ -299,6 +300,67 @@ export const COURSES: Course[] = [
       { at: [12.47555, 41.88606], what: 'the Via Campana' },
       { at: [12.4751, 41.8862], what: 'between the gardens: a guess' },
       { at: [12.47412, 41.88655], what: "the basin's quay: a guess" },
+    ],
+  },
+  {
+    // From the lake's steps to the paving before the Pantheon.
+    kind: 'walk',
+    id: 'horti-agrippae',
+    from: -18,
+    half: 2,
+    fades: [0, 0],
+    points: [
+      { at: [12.47521, 41.89839], what: "the lake's quay, by its steps" },
+      { at: [12.47513, 41.89906], what: 'a guess' },
+      { at: [12.47655, 41.89914], what: 'the paving before the Pantheon' },
+    ],
+  },
+  {
+    kind: 'path',
+    id: 'pantheon',
+    from: -24,
+    half: 1.6,
+    fades: [0, 2],
+    doors: [true, false],
+    points: [
+      { at: [12.47698, 41.89921], what: 'the paving before the Pantheon' },
+      { at: [12.4774, 41.89922], what: 'a guess' },
+      { at: [12.4779, 41.8991], what: "the voting ground's north end" },
+    ],
+  },
+  {
+    // Between the lake's quay and the baths on one side and the Hecatostylum on the other.
+    kind: 'walk',
+    id: 'horti-agrippae',
+    from: -18,
+    half: 3,
+    fades: [6, 2],
+    points: [
+      { at: [12.4742, 41.89612], what: "the lake's south-west corner: a guess" },
+      { at: [12.47705, 41.89622], what: 'the south end of the baths: a guess' },
+    ],
+  },
+  {
+    // Through the grove, by the lion.
+    kind: 'walk',
+    id: 'nemus-agrippae',
+    half: 1.7,
+    fades: [0, 8],
+    points: [
+      { at: [12.47424, 41.89742], what: "the lake's quay" },
+      { at: [12.47315, 41.89729], what: "before Lysippus' lion: a guess" },
+      { at: [12.4719, 41.89715], what: 'a guess' },
+    ],
+  },
+  {
+    kind: 'walk',
+    id: 'nemus-agrippae',
+    half: 1.7,
+    fades: [6, 6],
+    points: [
+      { at: [12.47334, 41.8967], what: 'a guess' },
+      { at: [12.47326, 41.89731], what: 'the walk by the lion' },
+      { at: [12.47312, 41.89825], what: 'a guess' },
     ],
   },
   {
@@ -649,7 +711,9 @@ const EDGE_WET = 0.58
  */
 export function wetness(ribbons: Ribbon[], edges: Pt[][]) {
   const toHollow = toRibbons(ribbons, (r) => r.kind === 'hollow')
-  const toStream = toRibbons(ribbons, (r) => r.kind === 'stream')
+  // One lie of the land for every year, so not by a stream that is gone in some.
+  const last = Math.max(...ribbons.map((r) => r.years[1]))
+  const toStream = toRibbons(ribbons, (r) => r.kind === 'stream' && r.years[1] >= last)
   const toPath = toRibbons(ribbons, (r) => r.kind === 'path')
   return (p: Pt) => {
     const lie =

@@ -1671,12 +1671,14 @@ What is known and what is generated are kept apart in the data too:
       is Augustan. The plain was wet, "essenzialmente paludosa" (Facchin, p. 8), and
       grazed, so the turf is greener in hollows and scuffed on rises; which spot is which
       is generated. In its middle the She-goat's Marsh, sedge, reeds, mud and shallow pools
-      with no hard edge, round the basin Agrippa made of it (Digital Augustan Rome,
-      Stagnum Agrippae); no source says what grew there.
+      with no hard edge, round the widest bounds given for the basin
+      Agrippa made of it (Digital Augustan Rome, Stagnum Agrippae); no source says what grew there.
     - **Agrippa's lake** (`basin.ts`) takes the marsh's place: dug from 25 BCE, full from 19,
       when the Aqua Virgo thought to have fed it first ran (Frontinus 1.10). Both years are
-      inferred. Its bounds, its low wall and the marble steps on its north are Digital
-      Augustan Rome's (Stagnum Agrippae); its depth, its quay and how it was dug are guesses.
+      inferred. It is laid on the pieces of its banks that were found, about 91 by 227 m
+      (Kontokosta 2019, fig. 10), and not to Digital Augustan Rome's 240 by 190 m, whose east side is
+      a bound and not a find. Its low wall and the marble steps on its north are from there
+      (Stagnum Agrippae); its depth, its quay and how it was dug are guesses.
       The marsh, its reeds and its outlet go when the digging begins. Its long side runs
       north to south.
     - **The Euripus** (`euripus.ts`) carries its water to the river from 19 BCE, straight and
@@ -1684,7 +1686,14 @@ What is known and what is generated are kept apart in the data too:
       That the channel is Agrippa's, and its years, are disputed or inferred.
     - **Streams built over** (`drains`, designs.ts) end at the building's edge from the year it
       is begun, as if led into a drain: the Petronia at Agrippa's baths and then at the
-      Diribitorium.
+      Diribitorium. The Aqua Sallustiana goes underground with the marsh it fed, and its dry bed, like the marsh's outlet, is filled in (`dry`, model.ts).
+    - **Agrippa's gardens** (`horti.ts`) fill the ground between his baths, the Pantheon, the
+      Saepta and the lake from 19 BCE. That he had gardens near the baths is attested (Dio
+      54.29.4; Platner & Ashby); their bounds and plan are not known. The square plots, the two
+      paved walks, the pool, the statues and the planting are guesses, and so is the portico
+      down the lake's east side, after Scaroina's (Kontokosta 2019, p. 57). Travertine is laid
+      before the Pantheon's porch, a guess too, with no colonnades round it: those are of the
+      3rd century.
     - **Ground that changes** within the map's years, as here, is a patch of new heights over
       the one baked ground, for its own years (`dug.ts`, in the pipeline and the engine). The
       terrain, what stands on it and what is picked on it read the one set of heights, so
@@ -1730,7 +1739,8 @@ What is known and what is generated are kept apart in the data too:
       Digital Augustan Rome carries it; none of those trees is attested.
     - **Agrippa's grove** fills the ground between his lake and his canal from 19 BCE, with
       Lysippus' Fallen Lion in it (`lion.ts`; Strabo 13.1.19). How the lion lay is not
-      recorded. His park across the Via Lata is a recorded garden, planted from 7 BCE.
+      recorded. It was planted, so its trees stand in rows, crossed by straight walks
+      (`IN_ROWS`, fields.ts), all guesses. His park across the Via Lata is a recorded garden, planted from 7 BCE.
     - No tufts stand on ground a building's own model lays round it, its paving or its
       terrace (`covers` in designs.ts), in any year.
     - The Villa Publica and the voting enclosure are points, their

@@ -164,7 +164,7 @@
    "type": "Feature",
    "id": "palus-caprae",
    "properties": {
-    "drawn": "round the basin Agrippa later made of it, whose bounds Digital Augustan Rome gives (Stagnum Agrippae: Via di Torre Argentina, Corso del Rinascimento, Piazza S. Eustachio, the Hecatostylum), let out a little on every side but the south; how far the marsh itself reached is a guess"
+    "drawn": "round the bounds Digital Augustan Rome gives the basin Agrippa later made of it (Stagnum Agrippae: Via di Torre Argentina, Corso del Rinascimento, Piazza S. Eustachio, the Hecatostylum), wider than the basin drawn here, and let out a little on every side but the south; how far the marsh itself reached is a guess"
    },
    "geometry": {
     "type": "Polygon",
@@ -243,13 +243,13 @@
     "type": "Polygon",
     "coordinates": [
      [
-      [12.47402, 41.89652],
-      [12.47395, 41.8981],
-      [12.473, 41.8983],
+      [12.47437, 41.89658],
+      [12.47413, 41.89826],
+      [12.473, 41.8984],
       [12.4719, 41.8978],
       [12.4715, 41.89705],
       [12.47265, 41.89668],
-      [12.47402, 41.89652]
+      [12.47437, 41.89658]
      ]
     ]
    }

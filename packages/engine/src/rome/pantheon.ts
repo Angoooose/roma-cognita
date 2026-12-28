@@ -14,12 +14,14 @@
  * What stood behind the porch is disputed. Drawn is the round court open to the sky, "of a
  * diameter equal to the Hadrianic rotunda", with a covered walk round it and the caryatids
  * over its columns. Guessed: that choice, every height, the order, the porch's inner columns,
- * the figures' subjects and places, and all of the works.
+ * the figures' subjects and places, the paving before it, and all of the works. No pavement of
+ * its years is known there; the colonnaded square's remains are of the 3rd century.
  */
 import * as THREE from 'three/webgpu'
 import { Frame, PART, pediment } from './architecture.ts'
 import { C, type Pt, RAW } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
+import { squarePaving } from './paving.ts'
 import { drumDown, shaft } from './sosianus.ts'
 import { draped, god, matron, togatus } from './statues.ts'
 import { hoist, lag, rafters, roundFaces, scaffold, SITE_COLOURS as SITE } from './works.ts'
@@ -51,6 +53,8 @@ export interface Pantheon {
   platform: number
   neck: number
   columns: { n: number; bay: number; d: number; h: number }
+  /** The paved ground before it: across and along. */
+  forecourt?: { w: number; l: number }
   /** The walk's columns round the court, and the caryatids' storey over them, metres. */
   ring: { n: number; h: number; attic: number }
 }
@@ -143,6 +147,13 @@ export function pantheon(
 ) {
   const F = F0.sub(0, d.round)
   const L = linesOf(d)
+  if (d.forecourt) {
+    // Laid up to the feet of its stairs, and giving out into the turf on its other sides.
+    const { w, l } = d.forecourt
+    const from = L.front + Math.round(L.P / 0.2) * 0.42
+    const to = L.front + d.platform + l
+    squarePaving(F.sub(0, (from + to) / 2), w, to - from, [3, 3, 0.01, 3], TRAVERTINE)
+  }
   podium(F, d, L, face)
   porch(F, d, L, face)
   court(F, d, L, face)

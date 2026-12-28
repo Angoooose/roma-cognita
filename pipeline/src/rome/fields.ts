@@ -526,8 +526,11 @@ export function layFields(f: FieldsInput): Fields {
       // A later ground laid out over an earlier one (Maecenas' gardens on the
       // Esquiline's burial ground) remembers it, for the years before its own: where
       // it was, not across the whole later ground.
-      recorded[i] = recorded[i] ? overlying(k, recorded[i]) : k + 1
-      if (gr.kind === 'marsh' || (gr.kind === 'grove' && !byPlot))
+      const under = recorded[i]
+      recorded[i] = under ? overlying(k, under) : k + 1
+      // A marsh keeps its own under a later grove, whose trees hide the fading there.
+      const marsh = under > 0 && f.grounds[under - 1].kind === 'marsh'
+      if (gr.kind === 'marsh' || (gr.kind === 'grove' && !byPlot && !marsh))
         softDepth[i] = Math.min(SOFT_DEPTH_M, nearestSeg(segs, at(i)).d)
       const c = i % g.width
       for (const j of [i - 1, i + 1, i - g.width, i + g.width]) {
@@ -1044,6 +1047,12 @@ const BURIAL_FRAY_M = 160
  */
 const BURIAL_OUTSIDE_M = 40
 
+/**
+ * Agrippa's grove by his lake was planted, not found, so it is set out in rows: how far apart
+ * its trees are, metres, the share that took, and how many rows to one of cypresses. All guesses.
+ */
+const IN_ROWS = { id: 'nemus-agrippae', step: 7, share: 0.92, cypress: 5 } as const
+
 /** A grove laid out after this year, astronomical, is newly planted on the map: the window's first. */
 const YOUNG_FROM = -132
 
@@ -1137,11 +1146,37 @@ export function fieldTrees(
     if (i < 0 || !f.recorded[i]) return false
     return f.recorded[i] === k + 1 || grounds[f.recorded[i] - 1].of === k
   }
+  /** A grove set out in rows, its trees in fives, a row of cypresses to every few of the rest. */
+  const rows = (gr: RecordedGround, k: number) => {
+    const S = IN_ROWS.step
+    const [ca, sa] = [Math.cos(gr.angle), Math.sin(gr.angle)]
+    const turned = gr.ring.map(([x, y]): Pt => [x * ca + y * sa, -x * sa + y * ca])
+    const [u0, v0, u1, v1] = box(turned)
+    for (let j = 0; v0 + j * S < v1; j++)
+      for (let i = 0; u0 + i * S < u1; i++) {
+        const [u, v] = [
+          u0 + (i + (j % 2) / 2 + (hash(i, j, 31) - 0.5) * 0.14) * S,
+          v0 + (j + 0.5 + (hash(i, j, 32) - 0.5) * 0.14) * S,
+        ]
+        const p: Pt = [u * ca - v * sa, u * sa + v * ca]
+        if (!onGround(p, k) || !free(p, true) || hash(i, j, 33) > IN_ROWS.share) continue
+        const cypress = j % IN_ROWS.cypress === 2
+        trees.push({
+          x: p[0],
+          y: p[1],
+          r: (cypress ? 1.5 : 2) + hash(i, j, 34) * 0.8,
+          kind: cypress ? TREE.cypress : TREE.oak,
+          years: gr.years,
+          ground: gr,
+        })
+      }
+  }
   grounds.forEach((gr, k) => {
     if (gr.kind !== 'grove' || gr.of !== undefined) return
     // A sacred grove: a stand of trees with glades in it, not a wood. One planted within the
     // window (the Mausoleum's, Agrippa's) stands closer, its trees small yet: a guess.
     const young = gr.years[0] > YOUNG_FROM
+    if (gr.id === IN_ROWS.id) return rows(gr, k)
     const S = young ? 7.5 : 10
     const [bx0, by0, bx1, by1] = box(gr.ring)
     for (let y = by0; y < by1; y += S)

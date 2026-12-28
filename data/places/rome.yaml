@@ -11615,13 +11615,15 @@
   review: draft
   note: >-
     The marsh in the middle of the Campus Martius where Romulus was said to have
-    vanished. Agrippa turned it into a basin, the Stagnum Agrippae, whose bounds are fairly well known, and the marsh is drawn round those. How far the
-    wet ground really reached isn’t recorded. Its reeds and pools are illustrative, and
+    vanished. Agrippa turned it into a basin, the Stagnum Agrippae, and the
+    marsh is drawn a good way past it on every side but the south. How far the wet
+    ground really reached isn’t recorded. Its reeds and pools are illustrative, and
     so is the line of the stream that drained it to the Tiber.
   reasoning: >-
     The marsh in the middle of the Campus Martius where Romulus was said to have
-    vanished (Ovid; Livy 1.16). Agrippa later made a basin of it, about 240 by 190 m,
-    whose bounds are fairly well known; the marsh is drawn round it. How far the wet
+    vanished (Ovid; Livy 1.16). Agrippa later made a basin of it. The marsh is drawn round
+    the widest bounds given for that, Digital Augustan Rome's 240 by 190 m, since a basin
+    dug in it need not have filled it. How far the wet
     ground itself reached is not recorded, so it has no hard edge. Facchin thinks it
     likelier to have filled much of the central Campus, but cores at the Crypta Balbi
     and the temple under Via delle Botteghe Oscure found no trace of it, so it stopped
@@ -11634,7 +11636,7 @@
 - id: stagnum-agrippae
   kind: pool
   within: roma
-  location: [12.47521, 41.897156]
+  location: [12.474907, 41.897386]
   names:
     - { text: Stagnum Agrippae, lang: la, preferred: true }
     - { text: Agrippa’s Lake, lang: en }
@@ -11688,6 +11690,12 @@
             there was also sufficient room on the Stagnum quays
           supports: [guessed]
   sources:
+    - source: kontokosta-2019
+      locator: 'p. 57'
+      url: 'https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf'
+      quote: >-
+        suggesting that the feature was an impressive size (ca. 210 x 90 m)
+      supports: [location]
     - source: digital-augustan-rome
       locator: 'Stagnum Agrippae'
       url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
@@ -11731,13 +11739,19 @@
   confidence: probable
   review: draft
   note: >-
-    The lake Agrippa made of the She-goat’s Marsh, beside his baths. Its bounds are fairly
-    well known, its dates are not. It is drawn being dug from 25 BCE, when he was building
+    The lake Agrippa made of the She-goat’s Marsh, beside his baths. Pieces of its east
+    and west banks have been found, and steps near its north-east corner. Its dates are
+    not known. It is drawn being dug from 25 BCE, when he was building
     round it, and full from 19, when the aqueduct thought to have fed it reached the city.
   reasoning: >-
-    About 240 by 190 m, its long side north to south, between the modern Via di Torre
-    Argentina, Corso del Rinascimento, Piazza di S. Eustachio and the Hecatostylum (Digital
-    Augustan Rome). Kontokosta (2019, p. 57) makes it about 210 by 90 m. No text gives the
+    How wide it was is disputed. Digital Augustan Rome gives about 240 by 190 m, out to
+    the modern Via di Torre Argentina on the east. Kontokosta (2019, p. 57) gives about
+    210 by 90 m, and her plan (fig. 10, after Scaroina 2006, which was not read) shows
+    what was found: a long stretch of the west bank by the Corso del Rinascimento, a piece
+    of the east bank between the Via del Teatro Valle and the Via Monterone, and wall and
+    steps at the Piazza di S. Eustachio. The narrower lake is drawn, since the wider one has
+    that east bank out in its water. Measured on her plan it is about 91 by 227 m, a little
+    longer than her text says. No text gives the
     year it was made. Dio (53.27.1) puts Agrippa's works in the Campus under 25 BCE, and
     "most believe" the Aqua Virgo filled it, which first ran on 9 June in the consulship of
     Gaius Sentius and Quintus Lucretius, 19 BCE (Frontinus 1.10); Lloyd thought it filled
@@ -11895,7 +11909,7 @@
   names:
     - { text: Aqua Sallustiana, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 14 CE
+  to: 26 BCE
   prominence: 5
   sources:
     - source: platner-ashby
@@ -11928,7 +11942,8 @@
     A stream from the valley between the Quirinal and the Pincian that probably fed the
     She-goat's Marsh. It now runs underground, its ancient name is lost and this one is
     modern. The line is drawn through the few places it is put; its bends, width and banks
-    are guesses. From 25 BCE it ends at the lake Agrippa made of the marsh.
+    are guesses. It is drawn until Agrippa drained the marsh, and led off underground
+    from then on.
   reasoning: >-
     Facchin names two main streams feeding the marsh, this and the Petronia. Digital
     Augustan Rome agrees that it "probably" did before Agrippa drained the marsh, and
@@ -11936,7 +11951,8 @@
     Montecitorio in 1913. Platner & Ashby take it over the Via Lata near the Piazza Colonna
     and then south to the Pantheon, "according to one view". Richardson has it run on west to
     the Tiber instead, by the Ponte Umberto I (in Digital Augustan Rome). The first is
-    drawn, since the marsh needed feeding and both newer sources prefer it. No source says
+    drawn, since the marsh needed feeding and both newer sources prefer it. When it went
+    underground is not recorded: it is ended with the marsh, in 26 BCE. No source says
     how it passed the Via Flaminia: the map breaks it there, as if by a culvert. Under
     the Republic it ran in the open only by inference, from its feeding a marsh.
 
@@ -12057,6 +12073,105 @@
     drawn there. The same article thinks it "probably quite similar to the landscaped
     groves" of the Mausoleum. The name is first found in 38 CE.
 
+- id: horti-agrippae
+  kind: garden
+  within: roma
+  location: [12.47674, 41.89775]
+  names:
+    - { text: Horti Agrippae, lang: la, preferred: true }
+    - { text: Gardens of Agrippa, lang: en, preferred: true }
+  from: c. 22 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 22 BCE, to: 20 BCE }
+    - { value: standing, from: 19 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: court
+      guessed: >-
+        The walks, beds, hedges, trees and pool. Clipped planting came in at about this
+        time, with a friend of Augustus.
+      sources:
+        - source: pliny-nh
+          locator: '12.13'
+          url: 'https://topostext.org/work/148'
+          quote: >-
+            Clipped arbours were invented within the last 80 years by a member of the
+            Equestrian order named Gaius Matius
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Campus Martius'
+          url: 'https://www.digitalaugustanrome.org/records/campus-martius/'
+          quote: >-
+            an entire urban landscape organized along an orthogonal plan
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        The portico beside the lake. One scholar restores a portico round the lake, but
+        its size, its order and how much of the bank it lined are guesses.
+      sources:
+        - source: kontokosta-2019
+          locator: 'p. 57'
+          url: 'https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf'
+          quote: >-
+            enclosed by a portico and rusticated peperino wall
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        Tiles on the portico.
+    - part: sculpture
+      guessed: >-
+        All of it: what the statues were and where they stood. Agrippa is said to have set
+        up 300 in the Campus.
+      sources:
+        - source: kontokosta-2019
+          locator: 'p. 57'
+          url: 'https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf'
+          quote: >-
+            Pliny records that Agrippa erected a staggering 300 statues in the Campus Martius
+          supports: [guessed]
+  sources:
+    - source: cassius-dio
+      locator: '54.29.4'
+      quote: >-
+        even at his death he left them gardens and the baths named after him, so that
+        they might bathe free of cost
+      supports: [from, to]
+    - source: platner-ashby
+      locator: 'Horti Agrippae, p. 264'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/horti.html'
+      quote: >-
+        gardens in the campus Martius, near the Thermae Agrippae
+      supports: [location]
+    - source: kontokosta-2019
+      locator: 'p. 59'
+      url: 'https://ajaonline.org/wp-content/uploads/2019/07/1231_Kontokosta.pdf'
+      quote: >-
+        they were certainly set in a vast garden and were lavishly adorned with sculpture
+      supports: [location]
+    - source: ovid-ponto
+      locator: '1.8.37'
+      quote: >-
+        gramina nunc Campi pulchros spectantis in hortos
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The gardens Agrippa left to the people of Rome when he died in 12 BCE, with his baths.
+    They lay near the baths, but how far they ran and how they were laid out isn’t known.
+    The map fills the ground between the baths, the Pantheon and the lake with them. Every
+    walk, bed, tree and statue here is a guess.
+  reasoning: >-
+    Dio has Agrippa leave the people gardens and the baths together, and Platner & Ashby put
+    the gardens near the baths. Kontokosta sets the baths in a vast garden with much
+    sculpture. No text or find gives the gardens' bounds; Digital Augustan Rome has gardens
+    of his farther west too, on ground that had been Pompey's and Antony's, and those are not
+    drawn. When they were planted is not recorded. They are drawn being laid out from 22 BCE,
+    while the baths were finished and the lake was dug, and standing from 19, when the Aqua
+    Virgo brought water. The portico by the lake follows Scaroina's reconstruction, known
+    here only through Kontokosta. Ovid, in exile, thinks of the grass of the Campus looking on
+    fine gardens, which may be these.
+
 - id: nemus-agrippae
   kind: grove
   within: roma
@@ -12125,7 +12240,8 @@
     Its year is the lake's, itself inferred from the aqueduct. Digital Augustan Rome
     fills the triangle west of the pool and north of the canal with it, and suggests as
     its farthest edge on the north the older foundations under the Stadium of Domitian.
-    Under Nero it could be seen from boats on the lake (Tacitus). Richardson makes
+    Its trees stand in rows on the map, as in a wood planted by hand, and straight walks
+    cross it: both are guesses. Under Nero it could be seen from boats on the lake (Tacitus). Richardson makes
     Strabo's grove and Tacitus' two; Digital Augustan Rome finds no good reason to. No
     text calls it by Agrippa's name: "Nemus Agrippae" is a description. Its trees are
     drawn young, as if planted for the lake, though Strabo's word can mean an older
@@ -21888,7 +22004,8 @@
       known: >-
         It was paved in marble slabs.
       guessed: >-
-        The colours of the marble and the pattern.
+        The colours of the marble and the pattern. The paving outside, before the porch:
+        none of its years is known there.
       sources:
         - source: digital-augustan-rome
           locator: 'Pantheum'
@@ -21942,7 +22059,7 @@
 - id: thermae-agrippae
   kind: baths
   within: roma
-  location: [12.476856, 41.896811]
+  location: [12.476778, 41.896811]
   names:
     - { text: Thermae Agrippae, lang: la, preferred: true }
     - { text: Baths of Agrippa, lang: en, preferred: true }
@@ -21957,8 +22074,8 @@
   form:
     - part: base
       guessed: >-
-        Its outline. The later baths covered about 100–120 by 80–100 m. The map leaves
-        it less width, between the voting enclosure and the lake.
+        Its outline, drawn 80 by 112 m. The later baths covered about 100–120 m north to
+        south and 80–100 m across.
       sources:
         - source: platner-ashby
           locator: 'Thermae Agrippae, pp. 518–520'

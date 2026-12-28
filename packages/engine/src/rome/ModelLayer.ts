@@ -43,7 +43,7 @@ import {
   vec4,
 } from 'three/tsl'
 import { poolMesh } from './basin.ts'
-import { pathMesh, type Ribbon, streamMesh } from './campus.ts'
+import { layPaths, pathMesh, type Ribbon, streamMesh } from './campus.ts'
 import { Grass } from './grass.ts'
 import { TILE_DROP, terrainUniforms } from '../terrain/material.ts'
 import type { Ground } from './PlanLayer.ts'
@@ -920,6 +920,13 @@ export class ModelLayer {
     }
   }
 
+  /** Lays the paths on the ground as it has become in `year`. */
+  groundMoved(year: number) {
+    const paths = this.ribbons[1]
+    if (paths && this.ground)
+      layPaths(paths, this.ribbonLines, this.ground, this.origin, year)
+  }
+
   /**
    * The model's ground: its heights, and for its portrait (`paint`), drawn with no
    * terrain under it, a mesh over them that draws nothing but the model's shadows. On
@@ -953,9 +960,10 @@ export class ModelLayer {
     this.river.frustumCulled = false
     this.group.add(this.river)
     const ground = this.ground
-    this.ribbons = [streamMesh, pathMesh].map((mesh) =>
-      mesh(this.ribbonLines, ground, this.origin),
-    )
+    this.ribbons = [
+      streamMesh(this.ribbonLines, ground, this.origin),
+      pathMesh(this.ribbonLines, ground, this.origin, modelUniforms.year.value),
+    ]
     this.group.add(...this.ribbons, this.grass.mesh)
     if (this.occlusion) {
       const ceiling = new Ceiling(this.occlusion.bounds, g, this.waterLevel)

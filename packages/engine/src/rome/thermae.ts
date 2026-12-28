@@ -67,13 +67,13 @@ interface Room {
   niche?: 'west' | 'south'
 }
 const ROOMS: Room[] = [
-  { r: [12.5, 31, 1, 16], h: 9.5, along: 'v', order: 0, roof: 'tiles' },
-  { r: [12.5, 31, -18, 1], h: 12, along: 'u', order: 1, roof: 'cross' },
-  { r: [-30, -12.5, -10, 12], h: 11.5, along: 'u', order: 0, roof: 'vault', niche: 'west' },
+  { r: [12.5, 37, 1, 16], h: 9.5, along: 'v', order: 0, roof: 'tiles' },
+  { r: [12.5, 37, -18, 1], h: 12, along: 'u', order: 1, roof: 'cross' },
+  { r: [-35, -12.5, -10, 12], h: 11.5, along: 'u', order: 0, roof: 'vault', niche: 'west' },
   { r: [-12.5, 12.5, -28, -11.5], h: 10, along: 'u', order: 2, roof: 'vault' },
-  { r: [-28, -12.5, -27, -10], h: 8.5, along: 'v', order: 1, roof: 'vault' },
+  { r: [-33, -12.5, -27, -10], h: 8.5, along: 'v', order: 1, roof: 'vault' },
   { r: [-10, 14, -45, -28], h: 9, along: 'u', order: 3, roof: 'vault', niche: 'south' },
-  { r: [14, 31, -40, -18], h: 7.5, along: 'v', order: 2, roof: 'tiles' },
+  { r: [14, 37, -40, -18], h: 7.5, along: 'v', order: 2, roof: 'tiles' },
 ]
 
 export function thermae(
@@ -333,9 +333,9 @@ function service(F: Frame, w: number, l: number) {
   F.box(a, b, c, c + 0.6, -F.deep, 3, STUCCO, C.yardWall)
   F.box(a, a + 0.6, c, -13, -F.deep, 3, STUCCO, C.yardWall)
   F.box(b - 0.6, b, c, -40, -F.deep, 3, STUCCO, C.yardWall)
-  furnace(F.sub(-24.5, -27, Math.PI), 4.4)
-  furnace(F.sub(-16.5, -27, Math.PI), 4.4)
-  furnace(F.sub(-28, -14, -Math.PI / 2), 3.6)
+  furnace(F.sub(-28.5, -27, Math.PI), 4.4)
+  furnace(F.sub(-19, -27, Math.PI), 4.4)
+  furnace(F.sub(-33, -14, -Math.PI / 2), 3.6)
   for (let k = 0; k < 7; k++)
     F.box(
       a + 1.4,
@@ -348,20 +348,20 @@ function service(F: Frame, w: number, l: number) {
       LOGS[(k + 1) % 2],
     )
   // A cistern on arches, filled from the aqueduct's pipe.
-  F.box(17, 31, -53, -43, -F.deep, 5.6, C.tufaYellow, null)
-  F.box(16.8, 31.2, -53.2, -42.8, 5.2, 6.4, STUCCO, null, true)
+  F.box(23, 37, -53, -43, -F.deep, 5.6, C.tufaYellow, null)
+  F.box(22.8, 37.2, -53.2, -42.8, 5.2, 6.4, STUCCO, null, true)
   F.quad(
-    [17.6, -52.4, 6.1],
-    [30.4, -52.4, 6.1],
-    [30.4, -43.6, 6.1],
-    [17.6, -43.6, 6.1],
+    [23.6, -52.4, 6.1],
+    [36.4, -52.4, 6.1],
+    [36.4, -43.6, 6.1],
+    [23.6, -43.6, 6.1],
     PART.water,
   )
   for (const [p, q, r, s] of [
-    [16.8, 17.6, -53.2, -42.8],
-    [30.4, 31.2, -53.2, -42.8],
-    [17.6, 30.4, -53.2, -52.4],
-    [17.6, 30.4, -43.6, -42.8],
+    [22.8, 23.6, -53.2, -42.8],
+    [36.4, 37.2, -53.2, -42.8],
+    [23.6, 36.4, -53.2, -52.4],
+    [23.6, 36.4, -43.6, -42.8],
   ])
     F.box(p, q, r, s, 6, 6.4, STUCCO)
 }
@@ -561,13 +561,13 @@ function rest(F: Frame, w: number, l: number) {
     scaffold(
       S,
       [
-        { a: [-31.6, -26], b: [-31.6, 11], inward: [1, 0], reach: 1.4 },
+        { a: [-36.6, -26], b: [-36.6, 11], inward: [1, 0], reach: 1.4 },
         { a: [-9, -46.5], b: [13, -46.5], inward: [0, 1], reach: 1.4 },
       ],
       0,
       [4, 9, 12][i],
     )
-    ashlar(S, [17, 31, -53, -43], 0, [0.6, 3, 5.6][i], 0.5, SITE.tufa)
+    ashlar(S, [23, 37, -53, -43], 0, [0.6, 3, 5.6][i], 0.5, SITE.tufa)
     clutter(S, () => {
       for (let k = 0; k < 3; k++) pit(S.sub(-24 + k * 6, -49))
       for (let k = 0; k < 4 - i; k++)
