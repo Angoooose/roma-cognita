@@ -21,7 +21,7 @@
  */
 import * as THREE from 'three/webgpu'
 import { type Frame, PART } from './architecture.ts'
-import { type Pt, RAW, STONE } from './builder.ts'
+import { ON_EARTH, type Pt, RAW, STONE } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { beam, hoist, lag, SITE_COLOURS as SITE } from './works.ts'
 import {
@@ -212,13 +212,15 @@ function ball(F: Frame, d: Obelisk) {
 
 /** The strip of paving north from it, and the bronze let into it. */
 function noonLine(F: Frame, d: Gnomon, from = 4, to = Infinity) {
-  const z = 0.14
+  // Level with the plain, and going down with it as it is drawn from afar.
+  const z = 0.08
   const half = d.strip.w / 2
   const longest = noonShadow(d.whole, d.latitude, -Math.PI / 2)
   const shortest = noonShadow(d.whole, d.latitude, Math.PI / 2)
   const end = Math.min(to, longest + d.strip.past)
-  F.box(-half, half, from, end, -F.deep, z - 0.004, TRAVERTINE, null)
-  F.paved(-half, half, from, end, z, TRAVERTINE)
+  const { look } = F.b
+  F.paved(-half, half, from, end, z, TRAVERTINE, true)
+  F.b.look = ON_EARTH
   const strip = (u0: number, u1: number, v0: number, v1: number) =>
     F.quad(
       [u0, v0, z + 0.012],
@@ -227,7 +229,10 @@ function noonLine(F: Frame, d: Gnomon, from = 4, to = Infinity) {
       [u0, v1, z + 0.012],
       BRONZE,
     )
-  if (end < longest) return
+  if (end < longest) {
+    F.b.look = look
+    return
+  }
   strip(-0.05, 0.05, shortest - 0.8, longest + 0.4)
   for (let s = -90; s <= 90; s += 2) {
     const v = noonShadow(d.whole, d.latitude, (s * Math.PI) / 180)
@@ -236,6 +241,7 @@ function noonLine(F: Frame, d: Gnomon, from = 4, to = Infinity) {
     const t = sign ? 0.05 : 0.025
     strip(-w, w, v - t, v + t)
   }
+  F.b.look = look
 }
 
 // --- its works -----------------------------------------------------------------------------

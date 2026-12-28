@@ -93,7 +93,13 @@ import {
 } from './plots.ts'
 import { COMPITUM_APART_M, layShrines, renewed, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
-import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
+import {
+  DEFAULT_TEMPLE,
+  designFootprints,
+  DESIGNS,
+  type Design,
+  planeBearing,
+} from './designs.ts'
 import { ARCH_HALF_M, BREACHES, type Course, type CourseGate, STEP_M } from './servian.ts'
 import {
   type Fields,
@@ -115,6 +121,7 @@ import {
   ribbonRing,
   setLevels,
   toRibbons,
+  parkTrees,
   wetPlants,
 } from './campus.ts'
 import { bandBehind, type Wharf, wharfGround } from './wharf.ts'
@@ -5892,26 +5899,41 @@ export function bakeModel(m: ModelInput) {
     trees.push(round(x), round(y), round(r), round(at(x, y)), kind, years[0], years[1])
   for (const [x, y, r, z] of scrub)
     trees.push(round(x), round(y), round(r), round(z), TREE.oak, -100000, 100000)
-  for (const t of fieldTrees(
+  const treeFree = (p: Pt, inCity?: boolean) =>
+    (inCity || !inCircuit(p[0], p[1])) &&
+    sample(m.water, p[0], p[1], -1) >= RIVERSIDE_M &&
+    !placed.near(p, 8) &&
+    !lots.near(p, 0) &&
+    aqueductGrid.nearest(p).d >= 8 &&
+    streetGrid.nearest(p).d >= 6 &&
+    monumentGrid.nearest(p).d >= 10 &&
+    !insideMonument(p) &&
+    !onWall(p) &&
+    toStream(p) >= 9 &&
+    toPath(p) >= 3.5
+  /** The Mausoleum's pavement and the altar's terrace, which their own models lay. */
+  const laidRound = designFootprints(m.places).flatMap((d) => (d.covers ? [d.covers] : []))
+  const park = m.grounds.find(
+    (gr) => gr.id === 'silvae-mausolei-augusti' && gr.of === undefined,
+  )
+  const planted = fieldTrees(
     m.fields,
     g,
     m.reach,
     MODEL_REACH_M,
     m.grounds,
     m.circuit,
-    (p, inCity) =>
-      (inCity || !inCircuit(p[0], p[1])) &&
-      sample(m.water, p[0], p[1], -1) >= RIVERSIDE_M &&
-      !placed.near(p, 8) &&
-      !lots.near(p, 0) &&
-      aqueductGrid.nearest(p).d >= 8 &&
-      streetGrid.nearest(p).d >= 6 &&
-      monumentGrid.nearest(p).d >= 10 &&
-      !insideMonument(p) &&
-      !onWall(p) &&
-      toStream(p) >= 9 &&
-      toPath(p) >= 3.5,
-  ))
+    treeFree,
+  )
+  if (park)
+    planted.push(
+      ...parkTrees(
+        park,
+        ribbons,
+        (p) => treeFree(p) && !laidRound.some((ring) => inRing(p, ring)),
+      ),
+    )
+  for (const t of planted)
     // Until a monument begun within the window takes its ground, as a house does.
     tree(t.x, t.y, t.r, t.kind, [
       t.years[0],

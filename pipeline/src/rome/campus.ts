@@ -28,8 +28,14 @@ interface Course {
   id?: string
   /** The first year it is worn or laid, astronomical, where it has no record or that is later than its record's. */
   from?: number
+  /** The last year, for one another takes the place of. */
+  to?: number
   /** Half its width, metres. */
   half: number
+  /** How bare it is worn, 0 to 1, where that is less than a way walked every day. */
+  bare?: number
+  /** Worn through in some places and hardly in others, as a way is that nobody keeps to. */
+  patchy?: boolean
   /** A canal between walls: dug straight and to one width, its water in once its record says it stands. */
   walled?: boolean
   /** Over how far it comes in at its start and is lost at its end, metres. */
@@ -60,6 +66,35 @@ const EURIPUS: Course['points'] = [
     what: 'the Tiber, "forse all\'altezza del moderno ponte Vittorio" (Facchin, p. 9)',
   },
 ]
+
+/**
+ * A ring ridden round and round on the open plain, wide enough for "chariot-races and other
+ * feats of horsemanship" (Strabo 5.3.8) and "a meadow for horses" long before (Dionysius
+ * 5.13.2). No track is recorded: where it lies, its shape and its size are guesses. Its middle;
+ * half its length and width, metres; and which way it lies, radians from north.
+ */
+const RIDDEN = { at: [12.47622, 41.90393], half: [92, 30], turn: 2.707 } as const
+/** One line of it, `wider` than that by so many metres and pushed about as `seed` has it. */
+function ridden(wider: number, seed: number): Course['points'] {
+  const [x, y] = projection.forward(...(RIDDEN.at as [number, number]))
+  const [long, wide] = RIDDEN.half
+  const [s, c] = [Math.sin(RIDDEN.turn), Math.cos(RIDDEN.turn)]
+  return Array.from({ length: 17 }, (_, i) => {
+    const t = (i / 16) * Math.PI * 2
+    // Straighter down its sides than an ellipse.
+    const flat = (v: number) => Math.sign(v) * Math.abs(v) ** 0.75
+    // Nobody laid it out, so no two bends are alike.
+    const swell = 1 + (hash(i % 16, seed, 136) - 0.5) * 0.3
+    const [u, v] = [
+      flat(Math.cos(t)) * (long + wider) * swell,
+      flat(Math.sin(t)) * (wide + wider) * swell,
+    ]
+    return {
+      at: projection.inverse(x + u * s + v * c, y + u * c - v * s) as Pt,
+      what: 'a guess',
+    }
+  })
+}
 
 export const COURSES: Course[] = [
   {
@@ -270,6 +305,7 @@ export const COURSES: Course[] = [
     // The works on the Mausoleum begin in 31 BCE on the map.
     kind: 'path',
     from: -30,
+    to: -22,
     half: 1.7,
     fades: [0, 8],
     doors: [false, true],
@@ -279,6 +315,92 @@ export const COURSES: Course[] = [
       // Short of the pavement laid over the yard at the end of the works.
       { at: [12.47716, 41.90561], what: "the edge of the Mausoleum's yard" },
     ],
+  },
+  {
+    // Once the tomb is done, to the pavement before its door.
+    kind: 'path',
+    from: -21,
+    half: 1.7,
+    fades: [0, 3],
+    doors: [false, true],
+    points: [
+      { at: [12.47853, 41.9056], what: 'the Via Flaminia' },
+      { at: [12.4779, 41.90538], what: 'a guess' },
+      { at: [12.4771, 41.90523], what: 'the same' },
+      { at: [12.47648, 41.90547], what: "the pavement before the Mausoleum's door" },
+    ],
+  },
+  {
+    // Over the park to the obelisk. That the two were joined is a guess.
+    kind: 'path',
+    id: 'obeliscus-campi-martii',
+    from: -9,
+    half: 1.5,
+    fades: [1, 1],
+    doors: [true, true],
+    points: [
+      { at: [12.47642, 41.90547], what: "the pavement before the Mausoleum's door" },
+      { at: [12.4768, 41.9048], what: 'a guess' },
+      { at: [12.47745, 41.90385], what: 'the same' },
+      { at: [12.47793, 41.90301], what: "the end of the obelisk's pavement" },
+    ],
+  },
+  {
+    kind: 'path',
+    id: 'ara-pacis',
+    from: -8,
+    half: 1.5,
+    fades: [1, 1],
+    doors: [true, true],
+    points: [
+      { at: [12.47794, 41.90244], what: "the obelisk's foot" },
+      { at: [12.4784, 41.9025], what: 'a guess' },
+      { at: [12.47884, 41.90268], what: "the steps to the altar's west door" },
+    ],
+  },
+  {
+    kind: 'path',
+    id: 'obeliscus-campi-martii',
+    from: -9,
+    half: 1.3,
+    fades: [1, 6],
+    doors: [true, false],
+    points: [
+      { at: [12.47788, 41.90243], what: "the obelisk's foot" },
+      { at: [12.4776, 41.9016], what: 'a guess' },
+      { at: [12.47722, 41.90085], what: 'the same' },
+      { at: [12.4771, 41.9003], what: 'the path from the voting ground to the river' },
+    ],
+  },
+  {
+    // Along the river, near the line of the Via di Ripetta, whose road may be ancient.
+    kind: 'path',
+    half: 1,
+    bare: 0.7,
+    fades: [12, 30],
+    points: [
+      { at: [12.4742, 41.9022], what: 'the path to the river: a guess' },
+      { at: [12.4742, 41.9032], what: 'a guess' },
+      { at: [12.4746, 41.9043], what: 'the same' },
+      { at: [12.4754, 41.9052], what: 'the same' },
+    ],
+  },
+  {
+    kind: 'path',
+    half: 2.6,
+    bare: 0.85,
+    patchy: true,
+    fades: [0, 0],
+    points: ridden(0, 1),
+  },
+  {
+    // A second line round it, where the first was cut up.
+    kind: 'path',
+    half: 1.4,
+    bare: 0.65,
+    patchy: true,
+    fades: [0, 0],
+    points: ridden(4, 2),
   },
   {
     // Paved from the altar's east door to the road (Frischer 2017, 1:24): over its terrace
@@ -392,9 +514,9 @@ export function layRibbons(
       years: record
         ? [
             c.walled ? stands(record) : Math.max(record.from.year, c.from ?? -Infinity),
-            record.to.year,
+            Math.min(record.to.year, c.to ?? Infinity),
           ]
-        : ([c.from ?? -100000, 100000] as [number, number]),
+        : ([c.from ?? -100000, c.to ?? 100000] as [number, number]),
       pts: line.map(([x, y], i) => {
         const s = i * STEP_M
         const [a, b] = [line[Math.max(0, i - 1)], line[Math.min(line.length - 1, i + 1)]]
@@ -412,7 +534,11 @@ export function layRibbons(
           c.kind === 'stream' ? (water(p) + 5) / SOFT_M : (water(p) - BANK_M) / SOFT_M,
           c.kind === 'hollow' ? 1 : (road(p) - ROAD_M) / SOFT_M,
         )
-        return [p[0], p[1], Math.min(1, Math.max(0, shown)), widthAt(c, k, s, L), 0]
+        const thin = c.patchy
+          ? 0.25 + 0.75 * rise(noise(s / 26, k * 2.9, 137), 0.25, 0.7)
+          : 1
+        const bare = (c.bare ?? 1) * thin
+        return [p[0], p[1], Math.min(1, Math.max(0, shown)) * bare, widthAt(c, k, s, L), 0]
       }),
     }
   })
@@ -539,6 +665,68 @@ export function wetness(ribbons: Ribbon[], edges: Pt[][]) {
       0.2 * by(toPath(p), 1, 10)
     return Math.min(1, Math.max(0, wet + (EDGE_WET - wet) * edge))
   }
+}
+
+/**
+ * The park south of the Mausoleum, from its record's first year. Suetonius has groves and walks
+ * all round the tomb (_Aug._ 100.4), and Digital Augustan Rome carries the park "probably" to
+ * the obelisk's pavement. No tree is attested in it: how they stand, close by the tomb and
+ * thinning southwards into the open plain, is a guess. Its outline, lon/lat.
+ */
+const PARK: [number, number][] = [
+  [12.4744, 41.9068],
+  [12.4749, 41.9053],
+  [12.4757, 41.9046],
+  [12.4768, 41.9029],
+  [12.4785, 41.9029],
+  [12.4792, 41.903],
+  [12.4784, 41.9058],
+  [12.4781, 41.9068],
+  [12.4744, 41.9068],
+]
+/** Metres between its trees' places; the share planted beside the tomb and at its south; the latitudes between which it thins. */
+const PARKED = { step: 7.5, share: [0.62, 0.1], lat: [41.9056, 41.903] } as const
+/** How far trees keep off the ridden ring, and off the way from the tomb's door, metres. */
+const PARK_CLEAR = { ridden: 9, way: 6 }
+
+export function parkTrees(
+  ground: RecordedGround,
+  ribbons: Ribbon[],
+  free: (p: Pt) => boolean,
+): Tree[] {
+  const ring = PARK.map((q) => projection.forward(...q) as Pt)
+  const [xs, ys] = [ring.map((q) => q[0]), ring.map((q) => q[1])]
+  const [near, off] = PARKED.lat.map((lat) => projection.forward(12.4765, lat)[1])
+  const track = ridden(4, 1).map((q) => projection.forward(...q.at) as Pt)
+  const toPath = toRibbons(ribbons, (r) => r.kind === 'path' || r.kind === 'walk')
+  const toHollow = toRibbons(ribbons, (r) => r.kind === 'hollow')
+  const trees: Tree[] = []
+  const S = PARKED.step
+  for (let j = Math.floor(Math.min(...ys) / S); j * S < Math.max(...ys); j++)
+    for (let i = Math.floor(Math.min(...xs) / S); i * S < Math.max(...xs); i++) {
+      const p: Pt = [
+        (i + 0.5 + (hash(i, j, 131) - 0.5) * 0.8) * S,
+        (j + 0.5 + (hash(i, j, 132) - 0.5) * 0.8) * S,
+      ]
+      if (inside(p, ring) < 0) continue
+      const [close, open] = PARKED.share
+      const share = close + (open - close) * rise(near - p[1], 0, near - off)
+      // In clumps, with glades between.
+      const clump = rise(noise(p[0] / 38, p[1] / 38, 133), 0.3, 0.62)
+      if (hash(i, j, 134) > share * (0.15 + clump * 0.85)) continue
+      if (inside(p, track) > -PARK_CLEAR.ridden || toPath(p) < PARK_CLEAR.way) continue
+      if (toHollow(p) < 7 || !free(p)) continue
+      const q = hash(i, j, 135)
+      trees.push({
+        x: p[0],
+        y: p[1],
+        r: 1.5 + q * 1.1,
+        kind: q < 0.85 ? TREE.oak : TREE.cypress,
+        years: ground.years,
+        ground,
+      })
+    }
+  return trees
 }
 
 const ALWAYS: [number, number] = [-100000, 100000]

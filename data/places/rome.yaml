@@ -11028,8 +11028,8 @@
     for drilling soldiers. The map draws the north as open turf, with a marsh in the
     middle. The south, round the Circus Flaminius, had filled with grand buildings by
     the 2nd century BCE and is drawn as worn earth. Where the grass stopped is our
-    inference, and so is that it had no trees. The paths and the damp hollows in the grass
-    are illustrative.
+    inference, and so is that it had no trees before Augustus. The paths, the ring ridden
+    into the grass and the damp hollows are illustrative.
   reasoning: >-
     The level ground between the Capitoline, the Quirinal, the Pincian and the Tiber
     (Platner & Ashby). Pleiades' point is approximate; the name is set in the middle of
@@ -11052,8 +11052,10 @@
     d'acqua"; their depth, their bends and the water in them are guesses. The height of
     the grass is illustrative. Of the paths, the way from the Porta Fontinalis into the
     Campus is attested (Livy 35.10.12, of 193 BCE), its line is not; the rest join
-    buildings to the nearest road from the years they stood, or the voting ground to the
-    river, and are guesses. Even the plain was not all empty: the marsh in its middle is
+    buildings to the nearest road, or to each other, from the years they stood, follow the
+    river, or lead to it from the voting ground, and are guesses. So is the ring worn by
+    riding in the north: Strabo has "chariot-races and other feats of horsemanship" on
+    the plain, and Dionysius horses from of old, but no track is recorded. Even the plain was not all empty: the marsh in its middle is
     drawn, the voting enclosure and the Villa Publica are points because their plans are
     not known, and tombs such as Sulla's have no known site.
 
@@ -11967,7 +11969,7 @@
       quote: >-
         This formal public landscape probably encompassed the area from the modern
         Piazza del Popolo up to the pavements of the
-      supports: []
+      supports: [location]
     - source: digital-augustan-rome
       locator: 'Campus Martius'
       url: https://www.digitalaugustanrome.org/records/campus-martius/
@@ -11978,17 +11980,20 @@
   review: draft
   note: >-
     The groves and walks round his tomb that Augustus opened to the public, by Suetonius
-    in 28 BCE. Strabo puts a large grove behind it, so the map draws only that part.
-    Its bounds, its trees and the lines of its walks are guesses, and so is that the
-    trees were young when it opened.
+    in 28 BCE. Strabo puts a large grove behind it. The park probably reached south
+    to the obelisk as well, and is drawn there as scattered trees that thin out into the
+    open plain. Its bounds, its trees and the lines of its walks are guesses, and so is
+    that the trees were young when it opened.
   reasoning: >-
     Suetonius gives Augustus' sixth consulship, 28 BCE. Digital Augustan Rome gives 28 in
     its article on the Mausoleum and 29 in the one on the Campus, citing the same
     passages; the consulship decides it. Suetonius has the groves round the tomb and
-    Strabo a large one behind it: the door was on the south, so behind is north. Only
-    that is drawn, between the Via Flaminia and the river. Digital Augustan Rome thinks
-    the park "probably" also reached south to the obelisk's pavement; no walk or tree of
-    it is attested there, so that ground is left as turf. No source names the trees of the grove (the evergreens
+    Strabo a large one behind it: the door was on the south, so behind is north, and the
+    grove proper is drawn there, between the Via Flaminia and the river. Digital Augustan
+    Rome thinks the park "probably" also reached south to the obelisk's pavement, which
+    agrees with Suetonius. No walk or tree is attested there, and the plain between was
+    still open field, so it is drawn as turf with clumps of trees, thinning from the tomb
+    southwards, all of them guessed. No source names the trees of the grove (the evergreens
     Strabo describes were on the mound). They are drawn small, as if planted for the
     opening, though an older wood may have been taken in. "Silvae Mausolei Augusti" is a
     description from Suetonius' words, not a recorded name.
