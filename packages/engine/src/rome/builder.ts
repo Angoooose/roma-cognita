@@ -87,7 +87,10 @@ export const RAW = { ground: 0, concrete: 1, reticulate: 2, earth: 3, ashlar: 4 
  * terrain is drawn a little under the model (shading.ts `under`), and they go down with it.
  */
 export const ON_EARTH = 9
-/** Added to the look of a plot's ground (`SKIN.beds`) that lies on the open earth, not in a house: it goes down with it. */
+/**
+ * Added to the look of a plot's ground (`SKIN.beds`) or a square's paving (`SKIN.paving`) that
+ * lies on the open earth, not in a house or a court: it goes down with it.
+ */
 export const IN_FIELD = 0.5
 
 /**

@@ -108,6 +108,13 @@ const RIVERSIDE: Profile = {
 const RIVERSIDE_LOW_M = 28
 const RIVERSIDE_REACH_M = 220
 
+/** The strip between the Circus Flaminius and the river (model.ts `QUARTERS`): warehouses, on shorter lots. */
+export const BANKSIDE: Profile = {
+  ...RIVERSIDE,
+  block: { depth: [28, 38], length: [44, 70] },
+  frontage: [18, 34],
+}
+
 /** A quarter outside the wall (model.ts `QUARTERS`): low, on small plots and lanes close together. */
 export const OUTSIDE: Profile = {
   block: { depth: [30, 40], length: [42, 66] },

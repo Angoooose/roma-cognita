@@ -43,6 +43,7 @@ import {
 } from './city.ts'
 import {
   excavatedHouses,
+  BANKSIDE,
   OUTSIDE,
   profileAt,
   SUBURBAN,
@@ -1178,6 +1179,11 @@ const QUARTERS: {
    * first but for a draw that scatters it, and the plots not built on are worked.
    */
   roofed?: Curve
+  /**
+   * How far in from its outline some buildings are missing, where not `QUARTER_EDGE.thin`:
+   * less where streets and buildings bound it and it does not end in open ground.
+   */
+  thin?: number
   /** How much of a building's turn is a draw and not how near `from` it is, where not `SCATTER.draw`. */
   draw?: number
 }[] = [
@@ -1228,6 +1234,90 @@ const QUARTERS: {
         [12.4803, 41.8942],
         [12.48, 41.8937],
       ],
+    ],
+  },
+  // Between the Circus Flaminius and the river, round the temple of Castor and Pollux: the Marble
+  // Plan from the Via Anicia "shows commercial horrea (warehouses) flanking the temple" (Digital
+  // Augustan Rome, Circus Flaminius) along the street by the bank. That plan is imperial; that
+  // warehouses stood here before it, and how many by when, are guesses.
+  {
+    id: 'circus-river',
+    thin: 0,
+    ring: [
+      [12.47583, 41.89282],
+      [12.4784, 41.89179],
+      [12.47822, 41.89167],
+      [12.47769, 41.89177],
+      [12.47717, 41.89187],
+      [12.47666, 41.8919],
+      [12.47598, 41.89188],
+      [12.47563, 41.89208],
+      [12.47562, 41.89254],
+    ],
+    from: [12.4783, 41.89175],
+    curve: [
+      [-132, 0.4],
+      [-49, 0.7],
+      [-19, 1],
+    ],
+    profile: BANKSIDE,
+  },
+  // Along the Capitol's foot, east and north of the porticoes: the ground between the hill,
+  // the Forum Boarium and the Tiber "fu in massima parte urbanizzata in età medio
+  // repubblicana" (LaboratorioRoma, Teatro di Marcello), and an apartment block, undated,
+  // stood near the Piazza Campitelli (Terrenato and others, Internet Archaeology 31). Which
+  // houses stood is a guess.
+  {
+    id: 'campitelli',
+    thin: 0,
+    ring: [
+      [12.47884, 41.89372],
+      [12.47975, 41.89362],
+      [12.4808, 41.89328],
+      [12.48074, 41.89298],
+      [12.48052, 41.8927],
+      [12.48054, 41.89237],
+      [12.48062, 41.89204],
+      [12.48073, 41.89172],
+      [12.48081, 41.89139],
+      [12.48053, 41.89124],
+      [12.48041, 41.8917],
+      [12.48036, 41.89209],
+      [12.48033, 41.89242],
+      [12.48031, 41.89272],
+      [12.48008, 41.89294],
+      [12.47998, 41.89323],
+    ],
+    from: [12.4806, 41.892],
+    curve: [
+      [-132, 0.7],
+      [-19, 1],
+    ],
+  },
+  // North and west of the Porticus Philippi: by the late 1st century BCE the edges of the
+  // porticoes "were already occupied by other structures" (Digital Augustan Rome, Porticus
+  // Octaviae). What they were, and where, is not known: houses here are a guess.
+  {
+    id: 'philippi',
+    thin: 6,
+    ring: [
+      [12.47637, 41.89345],
+      [12.47597, 41.89371],
+      [12.47666, 41.89396],
+      [12.47767, 41.89397],
+      [12.47844, 41.894],
+      [12.47881, 41.89381],
+      [12.47863, 41.89373],
+      [12.47847, 41.89356],
+      [12.47788, 41.89379],
+      [12.47731, 41.89309],
+    ],
+    from: [12.4786, 41.8939],
+    curve: [
+      [-132, 0.2],
+      [-49, 0.5],
+      [-19, 0.9],
+      [13, 1],
     ],
   },
   // Where the Theatre of Marcellus went up: Caesar was blamed "for tearing down the
@@ -4397,7 +4487,8 @@ export function bakeModel(m: ModelInput) {
         [0, 0],
       ) as Pt
       const roll = hash2(tone * 977, tone * 313)
-      if (distToRing(c, closed) < QUARTER_EDGE.thin && roll < QUARTER_EDGE.share) continue
+      const thin = q.thin ?? QUARTER_EDGE.thin
+      if (distToRing(c, closed) < thin && roll < QUARTER_EDGE.share) continue
       const year = builtFrom(
         q.curve,
         Math.min(0.999, (away(c) / reach) * 0.85 + roll * 0.15),

@@ -69,7 +69,7 @@ import {
   type Way,
   wallPieces,
 } from './architecture.ts'
-import { BLOCKS, type Builder, C, type Pt, SKIN, STONE } from './builder.ts'
+import { BLOCKS, type Builder, C, ON_EARTH, type Pt, SKIN, STONE } from './builder.ts'
 import {
   beak,
   draped,
@@ -102,7 +102,13 @@ import { rotunda, type Rotunda, rotundaWorks } from './rotunda.ts'
 import { pantheon, pantheonWorks } from './pantheon.ts'
 import { thermae, thermaeWorks } from './thermae.ts'
 import { quay } from './harbour.ts'
-import { type Basin, type Frays, frayedPaving, mixtilinearBasin } from './paving.ts'
+import {
+  type Basin,
+  type Frays,
+  frayedPaving,
+  mixtilinearBasin,
+  squarePaving,
+} from './paving.ts'
 import { pompeianaBurnt } from './pompeiana.ts'
 import { semproniiTomb } from './sempronii.ts'
 import { compitum, type Compitum } from './shrines.ts'
@@ -601,7 +607,7 @@ interface Porticus {
   order: Order
   sides?: [boolean, boolean, boolean, boolean]
   double?: boolean | 'flanks'
-  paving?: 'travertine' | 'tufa' | 'marble' | 'garden' | 'earth'
+  paving?: 'travertine' | 'tufa' | 'marble' | 'garden' | 'earth' | 'none'
   /**
    * Shops behind the porticoes on the sides named, this deep: `h` high (the
    * portico's wall, if not given).
@@ -1085,7 +1091,7 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
     order: d.order,
     face,
     shade,
-    court: d.frays ? null : court,
+    court: d.frays || d.paving === 'none' ? null : court,
     sides: o
       ? [false, d.sides?.[1] ?? true, d.sides?.[2] ?? true, d.sides?.[3] ?? true]
       : d.sides,
@@ -4018,22 +4024,28 @@ const TRODDEN = new THREE.Color('#BCAB88')
 /**
  * An open square, levelled and kept clear of houses. One of trodden earth is the ground
  * itself, painted as the walled city's is (rome/shading.ts `EARTH`); a paved one is a
- * floor laid on it. On its market days (`booths`) stalls stand in rows along its left
+ * floor laid on it, giving out into the earth where its edges are not known (`edges`: how
+ * far in from its front, right, back and left). On its market days (`booths`) stalls stand in rows along its left
  * side: so many in each row, `at` across, from `from` along.
  */
 const square: Build<
   Design & {
     paving?: 'earth' | 'tufa' | 'travertine'
+    edges?: [number, number, number, number]
     booths?: { at: number; from: number; n: number }[]
     voting?: Voting
   }
 > = (F, d, w, l) => {
   // Down to the ground below it, where that falls away under its edge.
-  if (d.paving === 'tufa' || d.paving === 'travertine') {
+  if (d.edges && d.paving === 'travertine') squarePaving(F, w, l, d.edges, C.travertine)
+  else if (d.paving === 'tufa' || d.paving === 'travertine') {
     F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.1, C[d.paving])
     F.paved(-w / 2, w / 2, -l / 2, l / 2, 0.12, C[d.paving])
   }
   if (d.voting) voting(F, d.voting)
+  // The stalls stand on the ground, paved or not, and go down with it.
+  const { look } = F.b
+  F.b.look = ON_EARTH
   d.booths?.forEach((row, r) => {
     for (let k = 0; k < row.n; k++) {
       const j = r * 17 + k
@@ -4049,6 +4061,7 @@ const square: Build<
       )
     }
   })
+  F.b.look = look
 }
 
 /**

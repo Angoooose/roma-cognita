@@ -41,6 +41,7 @@ import {
   substructure,
   type Theatre,
 } from './pompey.ts'
+import { type CurvedSquare, curvedPaving } from './paving.ts'
 import { drumDown } from './sosianus.ts'
 import { carver } from './statues.ts'
 import { arcFaces, hoist, lag, type Rect, scaffold, SITE_COLOURS as SITE } from './works.ts'
@@ -78,6 +79,8 @@ export interface StoneTheatre extends Theatre {
   halls: { size: [number, number]; apse?: boolean }
   /** The walled space behind its stage: how far out it reaches, and how high its wall is. */
   yard?: { out: number; h: number }
+  /** The paved square before its curve, whose slabs keep to it. */
+  square?: CurvedSquare
 }
 
 const LUNA = new THREE.Color('#EFEBE2')
@@ -452,6 +455,12 @@ function bow(d: StoneTheatre, inset: number, n = 28): Pt[] {
   })
 }
 
+/** The square before its curve, from one end of the seats round past the other, to the Circus Flaminius. */
+function squareRound(O: Frame, d: StoneTheatre) {
+  if (d.square)
+    curvedPaving(O, d.radius, d.square, [Math.PI * 0.98, Math.PI * 2.1], C.travertine)
+}
+
 /** The walled space behind the stage, paved, with its two small square buildings. */
 function terrace(O: Frame, d: StoneTheatre, face: THREE.Color, share = 1) {
   if (!d.yard) return
@@ -551,6 +560,7 @@ export function stoneTheatre(
   scene(O, d, face, shade)
   halls(O, d, face)
   terrace(O, d, face)
+  squareRound(O, d)
 }
 
 /** The two cut ends of the seats, over the ways into the orchestra. */
@@ -853,7 +863,10 @@ export function marcellus(
         cart(S.sub(34, 28, 1.2), true, i)
       }
     })
-    if (i > 6) terrace(S, d, C.travertine, i === 7 ? 0.55 : 0.999)
+    if (i > 6) {
+      terrace(S, d, C.travertine, i === 7 ? 0.55 : 0.999)
+      squareRound(S, d)
+    }
   })
 }
 

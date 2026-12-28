@@ -11363,8 +11363,9 @@
   note: >-
     The way out of the city by the Porta Carmentalis, past the temple of Apollo and
     the porticoes of the Circus Flaminius towards the river’s bend. No surface of it
-    has been dated: its line is worked out from the buildings beside it. It’s drawn
-    only as far as the end of the Circus, and as trodden earth, which is a guess.
+    has been dated: its line is worked out from the buildings beside it. The Theatre of
+    Marcellus was built over the middle of it. It’s drawn only as far as the end of the
+    Circus, and as trodden earth, which is a guess.
   reasoning: >-
     The way out of the Porta Carmentalis, past the temple of Apollo and along the
     porticoes of the Circus Flaminius, to the Tarentum by the river's bend. Its course
@@ -11374,6 +11375,65 @@
     the 1st century CE, so it has none here. Drawn as trodden earth: its surface is not
     known, and the censors of 174 BCE paved the streets in the city but gravelled the
     roads outside it (Livy 41.27).
+
+- id: road-tiber-bank
+  kind: road
+  within: roma
+  location: [12.47827, 41.8916]
+  names:
+    - { text: Road along the Tiber bank, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: montalbano-2018
+      locator: 'p. 216'
+      url: 'https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf'
+      quote: >-
+        aveva origine presso la porta Carmentale e che pertanto deve risalire alla più
+        antica strutturazione del Campo Marzio
+      supports: [from, location]
+    - source: montalbano-2018
+      locator: 'p. 215'
+      url: 'https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf'
+      quote: >-
+        proveniente dal foro Olitorio e passante dietro la scena del teatro di Marcello
+      supports: [location, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A street from the Porta Carmentalis along the river, behind the stage of the Theatre
+    of Marcellus. The pieces of its paving that were found are later than 14 CE or have no
+    date. Its exact line and its earth surface are guesses.
+  reasoning: >-
+    Montalbano argues its age from where it starts, not from a dated surface. The Marble
+    Plan's evidence for the row of shops along it is imperial. It is drawn a few metres
+    in from the bank as the river is drawn, meeting the street of the vicus Aescleti,
+    which is a guess.
+
+- id: road-capitol-foot
+  kind: road
+  within: roma
+  location: [12.48026, 41.89235]
+  names:
+    - { text: Road below the Capitoline, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: sitar
+      locator: '16428'
+  confidence: uncertain
+  review: draft
+  note: >-
+    A street running north behind the temples of Apollo and Bellona, along the foot of the
+    Capitoline Hill. Its line is a modern reconstruction. The paving found on it is
+    from later centuries, so how early it was here is a guess.
+  reasoning: >-
+    The line is SITAR's reconstruction of the street network round the theatre, after
+    Vitti 2010, which it dates only broadly. It is drawn some 8 m east of that line
+    behind Bellona, clear of the portico put there. The basalt street with travertine
+    piers found east of Bellona is imperial, so this is drawn as trodden earth.
 
 - id: road-vicus-aescleti
   kind: road
@@ -20166,6 +20226,49 @@
     Augustan Rome), so it is dated 138–130 and shown from the middle of that span, its
     works undrawn.
 
+- id: porticus-apollinis-bellonae
+  kind: portico
+  within: roma
+  location: [12.47984, 41.89239]
+  names:
+    - { text: Portico of Apollo and Bellona, lang: en, preferred: true }
+  from: c. 32 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: columns
+      guessed: >-
+        One row of plain Tuscan columns, 5 m high. The portico was of peperino, a grey
+        stone; it is drawn plastered.
+    - part: walls
+      guessed: >-
+        How deep it was, and how far it stood from the temples.
+    - part: roof
+      guessed: >-
+        A lean-to roof of tiles, as on other porticoes.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Bellona Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/bellona-aedes/'
+      quote: >-
+        An L-shaped peperino portico enveloped the NW edge of the precinct
+      supports: [location, form]
+    - source: vitti-2010
+      locator: '§ 1'
+      quote: >-
+        il portico a nord e ad est dei templi di Apollo e di Bellona
+      supports: [location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A portico in the shape of an L that marked off the temples of Apollo and Bellona and
+    hid the slope of the Capitoline behind them. When it was built is not known: it is
+    drawn from the rebuilding of Bellona’s temple.
+  reasoning: >-
+    Digital Augustan Rome puts it round the northwest edge of the precinct, yet has it
+    screen the Capitol's slope, which is on the east. Vitti has it north and east of the
+    temples, which is followed. The remains do not match the Marble Plan's later version.
+
 - id: aedes-bellonae
   kind: temple
   within: roma
@@ -20831,13 +20934,20 @@
           supports: [guessed]
     - part: base
       known: >-
-        A large open space, paved under Augustus. No remains of stands or of a barrier
-        have been found.
+        A large open space, paved in travertine under Augustus. No remains of stands or
+        of a barrier have been found.
       guessed: >-
-        When it was paved, drawn from 20 BCE, and the stone, drawn as travertine. Its
-        edges, never clearly defined.
+        When it was paved, drawn from 20 BCE. Its edges, never clearly defined: the
+        paving is drawn giving out into bare earth, except along the porticoes.
       from: 20 BCE
       sources:
+        - source: montalbano-2018
+          locator: 'p. 145 n. 714'
+          url: 'https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf'
+          quote: >-
+            La pavimentazione in lastre di travertino, rinvenuta in più punti, risale
+            infatti all'età augustea
+          supports: [known]
         - source: digital-augustan-rome
           locator: 'Circus Flaminius'
           url: 'https://www.digitalaugustanrome.org/records/circus-flaminius/'

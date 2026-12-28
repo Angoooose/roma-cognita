@@ -187,10 +187,68 @@ export const RIDGES: Ridge[] = [
       [12.479908, 41.891352],
       [12.47944, 41.89204],
     ],
-    level: [15.2, 20],
+    level: 15.2,
     flat: 40,
     rise: 0.3,
     source: 'Inferred, as above',
+  },
+  {
+    what: 'the plain of the Circus Flaminius and the porticoes on it: the terrain stands 18–21 m, two thousand years of building and flood silt over the ancient ground',
+    // The Circus's length, from the Theatre of Marcellus.
+    line: [
+      [12.47885, 41.89207],
+      [12.47607, 41.8932],
+    ],
+    level: 15.2,
+    flat: 70,
+    // Steep enough to leave the Capitol, some 130 m from its east end, as it stands.
+    rise: 0.3,
+    source:
+      'Inferred: one plain with the Forum Holitorium and the bridgehead beside it (above). Nothing published says how high the square was, but the ground lay low: at 11.33 m by the temple under the Via delle Botteghe Oscure, 250 m north, probably under Augustus (Facchin 2011, p. 45), and 13.2–13.9 m on the Via Flaminia at the Piazza Venezia (SITAR 6627, 6628)',
+  },
+  {
+    what: 'the strip between the Circus Flaminius and the river, under its warehouses and the street along the bank: the terrain stands 19 m, the modern embankment road',
+    line: [
+      [12.47827, 41.8916],
+      [12.4777, 41.89171],
+      [12.47718, 41.89185],
+      [12.47667, 41.89195],
+      [12.4758, 41.89215],
+    ],
+    level: 15.2,
+    flat: 35,
+    rise: 0.3,
+    apron: { over: 40, rise: 0.02 },
+    source: 'Inferred: the same plain as the Circus (above) and the bridgehead (above)',
+  },
+  {
+    what: 'the ground behind the porticoes of the Circus Flaminius, up to the Theatre of Balbus: the terrain stands 19–21 m, as above',
+    line: [
+      [12.47666, 41.8938],
+      [12.4787, 41.89374],
+    ],
+    level: 16.5,
+    flat: 60,
+    rise: 0.3,
+    // Out to the north and west, where no level is known, it climbs to the terrain.
+    apron: { over: 90, rise: 0.02 },
+    source:
+      'Inferred, a little over the plain (above), for the drains and streets that fell from here to the river',
+  },
+  {
+    what: "the street along the Capitol's foot, behind the temple of Bellona, from the Forum Holitorium towards the Via Flaminia: the terrain stands 18–25 m, the smoothed edge of the hill",
+    line: [
+      [12.48032, 41.8917],
+      [12.48026, 41.89235],
+      [12.48023, 41.89271],
+      [12.48054, 41.89293],
+      [12.48186, 41.89379],
+    ],
+    level: [15.2, 17],
+    flat: 14,
+    rise: 0.4,
+    source:
+      "Inferred from the ground at its two ends, on SITAR's reconstruction of the street (16428, after Vitti 2010)",
   },
   {
     what: 'the bank between the strip by the Tiber and the head of the Pons Fabricius: the terrain stands 16–18 m, the modern embankment road',

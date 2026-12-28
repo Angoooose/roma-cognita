@@ -838,7 +838,7 @@ What is known and what is generated are kept apart in the data too:
       into the Arx behind a peperino wall "12 m high", Platner & Ashby, p. 227), or
       its highest where it was built out as a terrace. A building with a high front
       over lower ground may keep its own level and leave the ground below as it is
-      (`ledge`), as Metellus' portico stands 2 m over the Circus Flaminius. A walk 3 m wide runs round
+      (`ledge`), as Metellus' portico stands 1.7 m over the Circus Flaminius. A walk 3 m wide runs round
       it at its level; beyond, the ground eases back over 10 m (over 70 round the
       Saepta, since the ground is the same in every year and its outline would show
       in the Campus' grass before it was built), and where the site
@@ -897,7 +897,10 @@ What is known and what is generated are kept apart in the data too:
       are attested, but not their form, and are marked as guessed.
     - **The Circus Flaminius** was an open space with no edge anyone defined, so it is
       drawn as ground worn bare, painted into the plate (`trodden`, plate.ts) and faded
-      out at its edges, not as a floor with a border. The buildings round it are
+      out at its edges, not as a floor with a border. The travertine Augustus's age laid on
+      it (Montalbano 2018, p. 145 n. 714), from 20 BCE by guess, breaks up into that earth slab
+      by slab on every side but the porticoes' (`squarePaving`, paving.ts), and is worn and
+      dusty in drifts. The buildings round it are
       placed together from one plan (Albers 2015, Abb. 1), so they stand true to each
       other; their notes say what the plan is good to.
     - **The south-west Palatine** is one terrace (`terrace`, monuments.ts) with the
@@ -1634,12 +1637,19 @@ What is known and what is generated are kept apart in the data too:
       with grass in patches: beaten earth and gravel lay at the Largo Argentina
       (Sovrintendenza Capitolina) and is argued for the Circus (Montalbano). Between
       them, and where it gives way to turf, about the Corso Vittorio Emanuele, it is our
-      inference. Three roads cross it as trodden earth, argued from the buildings beside
+      inference. It lies as one plain at about 15 m with the Forum Holitorium,
+      which is inferred: no level of the Circus is published, but the ground round it lay at 11 to 14 m
+      (`RIDGES`, ground.ts). Its roads are trodden earth, argued from the buildings beside
       them (Vitti 2010; de Caprariis 1992; De Stefano 2017). Behind the temples of the
       Largo Argentina their paving breaks up into bare earth as far as Pompey's portico
-      (`paving.ts`), since no edge of it is known; the two are not joined. Houses stand only where they are attested:
+      (`paving.ts`), since no edge of it is known; the two are not joined. Houses stand where they are attested:
       the Pallacinae (Cicero, Pro Roscio 18), the site of Caesar's theatre until he
       cleared it in 44 (Cassius Dio 43.49.3), and by the Porta Flumentana (Livy 35.21).
+      Three more quarters are guesses from less: warehouses between the Circus and the river,
+      where the Marble Plan shows them beside Castor's temple in the empire (`circus-river`);
+      houses along the Capitol's foot, on ground mostly built up by the middle Republic
+      (`campitelli`); and round the Porticus Philippi, since other structures stood hard by the
+      porticoes by the late 1st century BCE (`philippi`).
       The Pallacinae's begin in 88 BCE, since no source shows the quarter before
       Sulla's time. When the first stood on the theatre's site is not recorded, so
       those of 133 there are our inference. Each is laid out as the city inside the
@@ -1808,8 +1818,10 @@ What is known and what is generated are kept apart in the data too:
     piles are on the section in Passos 2021 (fig. 11, p. 203). Its pit is dug into the terrain by
     the pipeline (a design's `pit`), shallower than the real one's 7.5 m, so only the top 2 m of
     the concrete show. It rises from 22 to 14, a state for each year, its seats usable by the
-    games of 17 (P&A p. 513). From 18 the ground round it is raised to the temples' feet and
-    paved (Vitti 2010, § 13), a dated patch like Agrippa's lake (a design's `fill`, `dug.ts`).
+    games of 17 (P&A p. 513). From 18 the ground round it is raised to the temples' feet, a dated
+    patch like Agrippa's lake (a design's `fill`, `dug.ts`), and paved in travertine whose slabs
+    follow the theatre's curve (Vitti 2010, §§ 13, 23; `curvedPaving`, paving.ts). Only some
+    2 m were left between it and the portico and temples (§ 11), so it is drawn as tight as it was.
     The Theatre of Balbus is built by the same code on a smaller plan, from 18 to 14; nothing is
     known of its outside. How far each had got in any year is a guess, and the records say so.
   - **Octavia's portico replaces Metellus's** (`octaviae.ts`) from 27 to 24 BCE, round the same

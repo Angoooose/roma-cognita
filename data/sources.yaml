@@ -1828,7 +1828,9 @@
     The twin temples of Fortuna and Mater Matuta: what each excavation found, and how it
     has been dated. Its fig. 72 (after Sommella 1968) is a scaled plan of the platform, the
     two rooms and the foundations of the columns before them, and the design's measures
-    are taken from it.
+    are taken from it. Its
+    section 2.2.15 has the portico and an undated apartment block north of the Theatre of
+    Marcellus (pipeline/src/rome/model.ts).
 
 - id: brock-motta-terrenato-2021
   kind: modern
@@ -1974,7 +1976,27 @@
     M. Vitti, "Note di topografia sull'area del Teatro di Marcello", Mélanges de l'École
     française de Rome, Antiquité 122.2 (2010), 549–584
   url: https://journals.openedition.org/mefra/315
-  note: The Republican temple of Apollo and the temple of Pietas measured; read through a summary, so its figures want checking in the article.
+  note: >-
+    The streets, square and portico round the Theatre of Marcellus, and the Republican
+    temples of Apollo and Pietas measured. §§ 1–24 were read in the article; anything from
+    later paragraphs came through a summary, so its figures want checking.
+
+- id: laboratorioroma-marcello
+  kind: modern
+  citation: >-
+    LaboratorioRoma, "Area Archeologica del Teatro di Marcello" (guide sheet)
+  url: https://www.laboratorioroma.it/files/Area-Archeologica-del-Teatro-di-Marcello.pdf
+  usedBy: pipeline/src/rome/model.ts
+  note: How far the ground between the Capitol, the Forum Boarium and the Tiber was built up.
+
+- id: montalbano-2018
+  kind: modern
+  citation: >-
+    R. Montalbano, "Il sistema stradale di Roma antica. Aspetti amministrativi,
+    archeologici e topografici", doctoral thesis, Università Ca' Foscari Venezia and
+    Universität Tübingen (2017–18)
+  url: https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf
+  note: The streets of the southern Campus Martius, and the paving of the Circus Flaminius.
 
 - id: de-caprariis-1992
   kind: modern

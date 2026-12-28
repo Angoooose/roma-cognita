@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { CAPITAL, hollowAbacus } from './capitals.ts'
-import { BARE_TUFA, type Builder, C, CARVED, type Pt, SKIN } from './builder.ts'
+import { BARE_TUFA, type Builder, C, CARVED, IN_FIELD, type Pt, SKIN } from './builder.ts'
 import {
   athlete,
   amazon,
@@ -245,10 +245,21 @@ export class Frame {
     this.sub(u, v, turn).box(-w / 2, w / 2, -d / 2, d / 2, z0, z1, col, top)
   }
 
-  /** A court's floor at z over u0–u1 × v0–v1, in slabs whose rows run along v (`SKIN.paving`). */
-  paved(u0: number, u1: number, v0: number, v1: number, z: number, col: THREE.Color) {
+  /**
+   * A court's floor at z over u0–u1 × v0–v1, in slabs whose rows run along v (`SKIN.paving`);
+   * or a square's, laid `onEarth`, which goes down with the terrain (`IN_FIELD`).
+   */
+  paved(
+    u0: number,
+    u1: number,
+    v0: number,
+    v1: number,
+    z: number,
+    col: THREE.Color,
+    onEarth = false,
+  ) {
     const look = this.b.look
-    this.b.look = SKIN.paving * 10
+    this.b.look = SKIN.paving * 10 + (onEarth ? IN_FIELD : 0)
     this.skinQuad(
       [u0, v0, z, u0, v0, 0],
       [u1, v0, z, u1, v0, 0],

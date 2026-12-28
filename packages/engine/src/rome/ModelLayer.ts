@@ -3068,10 +3068,17 @@ function raised() {
   const surface = floor(look.div(10))
   // Not standing this year: sunk well under the ground, where the terrain hides it.
   const sink = select(stands, float(0), float(40))
-  const isPlot = surface
-    .greaterThan(SKIN.beds - 0.5)
-    .and(surface.lessThan(SKIN.beds + 0.5))
-    .and(fract(look).greaterThan(IN_FIELD - 0.25))
+  const inField = (s: number) =>
+    surface
+      .greaterThan(s - 0.5)
+      .and(surface.lessThan(s + 0.5))
+      .and(fract(look).greaterThan(IN_FIELD - 0.25))
+  const isPlot = inField(SKIN.beds)
+  // A square's paving goes down as far as the loose slabs at its edges.
+  const onEarth = look
+    .greaterThan(ON_EARTH - 0.5)
+    .and(look.lessThan(10))
+    .or(inField(SKIN.paving))
   const position = vec3(
     positionLocal.x,
     positionLocal.y,
@@ -3087,13 +3094,7 @@ function raised() {
       )
       // What stands on the open earth goes down with it as far as it is drawn: its tile
       // lies lower again by a share of its size (terrain/material.ts).
-      .sub(
-        select(
-          look.greaterThan(ON_EARTH - 0.5).and(look.lessThan(10)),
-          earthDrop(),
-          float(0),
-        ),
-      )
+      .sub(select(onEarth, earthDrop(), float(0)))
       .sub(select(isPlot, fieldDrop(), float(0)))
       .mul(vex)
       .add(up.mul(modelUniforms.grow)),

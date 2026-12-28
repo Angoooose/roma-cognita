@@ -400,6 +400,22 @@ BCE, standing, DAR; no Augustan change).
 ## Measurements and layout for the models
 
 - **Theatre of Marcellus.** The standing arcade (OpenStreetMap way 86217821) fits a circle of 59 m radius within 0.2 m, so 60 m is drawn against the 129.8 m diameter of the literature. Doric columns are eight diameters high, Ionic nine, the Ionic as thick below as the Doric above (https://chestofbooks.com/architecture/Cyclopedia-Carpentry-Building-7-10/Roman-Intercolumniation.html). A Doric entablature "and an attic, 1.20 metre high" (P&A p. 514–515). Four columns of Scaurus' house "nunc esse in regia theatri Marcelli dicuntur" (Asconius on Scaur. 45, https://www.thelatinlibrary.com/asconius.html). Two Corinthian capitals found; whether they are of a portico over the seats is disputed (Passos p. 198). Year-by-year states are guesses.
-- **Its ground.** Vitti's road levels are 14.60 to 14.98 m; the map has the temples of Apollo and Bellona at about 22. Lower both to about 17.8, the top of the theatre's foundation slab, and raise the ground round the theatre to that from 18 BCE as a dated patch (dug.ts).
+- **Its ground.** Drawn as one plain at 15.2 m, from the Forum Holitorium to the far end of the Circus
+  Flaminius. Inferred: Vitti's road levels were reported as 14.60 to 14.98 m (through a summary, so do
+  not quote them), the ground was at 11.33 m by the Via delle Botteghe Oscure (Facchin p. 45) and 13.2 to
+  13.9 m on the Flaminia at Piazza Venezia (SITAR 6627, 6628). The porticoes stand 1.7 m (Octaviae) and
+  3 m (Philippi) above it. The square before the theatre is raised to it from 18 BCE.
+- **Its square.** Travertine slabs were found between Apollo and Bellona, by Apollo's south-east corner and
+  against the theatre: "Le lastre adiacenti al teatro ne seguono il profilo, mentre quelle rinvenute tra
+  i templi risultano quasi ortogonali ai podi" (Vitti §23). How far out it ran is not known.
+- **Its streets.** Two old streets met the Porta Carmentalis's road here: one behind the stage and along the
+  river (Montalbano 2018, pp. 215–216), one along the Capitol's foot (SITAR 16428, after Vitti). The road
+  past Apollo's temple (§10) was cut by the theatre.
+- **Its neighbours.** Warehouses flanked Castor's temple on the Marble Plan (Digital Augustan Rome, Circus
+  Flaminius), "other structures" stood hard by the Porticus Octaviae on the east and west by the late 1st
+  century BCE (Porticus Octaviae), and an undated apartment block stood near the Piazza Campitelli
+  (Terrenato and others, _Internet Archaeology_ 31,
+  https://intarch.ac.uk/journal/issue31/1/2215norththeatermarcellus.htm). Which stood in the window, and
+  how many, is a guess.
 - **Porticus Octaviae** (Ciancio Rossetto 2022, by paragraph; quotes read through an agent, so check them before citing). Front 114 m (§17), a double row of free columns with long forward platforms (§7; also her 2018 abstract, https://en.lerma.it/libro/9788891316776/toc/2964). Entrance base 18.80 by 13.60 m (n. 36), its forward platform about 20 Roman feet deep and 6 high (§18). The five standing columns are Augustan, reused: 9 m high, 1.05 m thick, 24 flutes, Luna marble (§20, nn. 40, 41). Flank walls Augustan, tufa with travertine (§37). Behind the temples five rooms, the middle one large and likelier the curia than the apses drawn behind the temples (§45–50). The theatre stood 2.40 m from its south-east corner (§13).
 - **Crypta Balbi.** North wall: eleven courses of yellow Grotta Oscura tufa, one of travertine, one of red tufa, about 7.70 m in all, vaults springing at 6.60 m (Facchin n. 95). Only one pier of a middle row is attested (n. 98). Fitted to the block: orchestra of the theatre 12.478278, 41.894436; centre of the Crypta 12.479014, 41.894436, about 94 by 86 m, facing 92 degrees.
