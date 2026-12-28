@@ -15,3 +15,13 @@ Camera cuts and the start of motion can be expensive. Reprojection cannot recove
 Run `node scripts/city-lab/bench.mjs /tmp/rome-lab` to exercise the local preview in headless Chrome. The optional directory receives screenshots of both paths at rest. Two rounds reverse the order of the paths. Each run includes a short zoom, a turn, a zoom out and a zoom in at 14 CE. Use the same machine, power source, viewport and city assets for comparisons.
 
 The benchmark prints one JSON line per run. Frame rate counts draws during the input window. The 95th-percentile wait runs from the latest camera update to the WebGPU completion callback. The gap statistics measure intervals between those callbacks. The settle time includes the last input, the full stationary draw and waiting for the GPU. All durations are in milliseconds. These measurements include browser scheduling and do not establish physical display timing.
+
+## Wheel response
+
+With the preview running, use `node scripts/city-lab/wheel.mjs 5326` to exercise the canvas wheel listener with synthetic off-center pinch deltas. Use the port printed by the preview. Append `reverse` for the opposite order. The cases cover quick reversals, spaced bursts, crossing the 2.2 km cutoff and gentle changes. Sparse inputs deliberately limit the number of distinct camera poses.
+
+The moving frame rate counts distinct zoom positions. Lag is the 95th percentile from the latest wheel event to the WebGPU completion callback for its draw. Gap and worst describe intervals between completion callbacks. Settle includes the 90 ms quiet window and the full draw at rest. All times are in milliseconds. Synthetic events omit the trackpad and OS input path.
+
+Use `node scripts/city-lab/wheel.mjs 5326 --fast` for two pairs of rapid reversals in opposite orders. On Apple Silicon, `backgroundGpuPct` samples system-wide GPU utilization four times on each side of a trial while the camera is stationary. Compare runs with similar background load. These samples cannot attribute work to a specific app or detect a competing render entirely inside the gesture.
+
+Check `worstInputGap` alongside `worst`. A long gap in synthetic input means the page also struggled to dispatch wheel events on schedule. In that case the test omits part of the intended movement, and lag from the latest dispatched event can understate the stall.

@@ -5,6 +5,26 @@ const lab = (window.cityLab = {
   reused: 0,
   session: 0,
   pending: 0,
+  wheelUntil: 0,
+  frame(map) {
+    if (!lab.enabled || map.backend !== 'WebGPU' || !map.prewarmed) {
+      map.tick()
+      return
+    }
+    // Wheel events can reverse faster than the GPU drains the queue. Count
+    // full draws as well as reused ones, particularly at the distance cutoff.
+    const scrolling = performance.now() < lab.wheelUntil
+    if (lab.pending >= (scrolling ? 2 : 4)) return
+    // A missing wheel event for a single refresh is common during a pinch.
+    // Give the gesture time to continue before drawing a stationary frame.
+    if (scrolling && lab.drawnWheel === lab.wheelUntil) return
+    const before = map.lastTime
+    map.tick()
+    if (before === map.lastTime) return
+    lab.drawnWheel = lab.wheelUntil
+    lab.pending++
+    map.renderer.backend.device.queue.onSubmittedWorkDone().finally(() => lab.pending--)
+  },
   opts: {
     focus: 3,
     iter: 2,
@@ -29,11 +49,20 @@ function toggle(e) {
   if (window.map) window.map.dirty = true
   console.info(lab.enabled ? 'City surface preview' : 'Full scene rendering')
 }
+function wheel(event) {
+  if (event.target === window.map?.renderer.domElement)
+    lab.wheelUntil = performance.now() + 90
+}
+window.addEventListener('wheel', wheel, { passive: true, capture: true })
+if (import.meta.hot)
+  import.meta.hot.dispose(() => window.removeEventListener('wheel', wheel, true))
 window.addEventListener('keydown', toggle)
 if (import.meta.hot)
   import.meta.hot.dispose(() => window.removeEventListener('keydown', toggle))
 
 export function release(layer) {
+  clearTimeout(layer.releaseTimer)
+  layer.releaseTimer = null
   for (const slot of layer.strips ?? []) {
     slot.gpu?.buf.destroy()
     slot.source.dispose()
@@ -83,13 +112,25 @@ export function motion(layer, THREE) {
   // Full-size multisampled attachments are expensive. Bound this experiment
   // to laptop-sized drawing buffers. Leave headroom for the padded source.
   if (
-    !eligible ||
+    !lab.enabled ||
     layer.size.x * layer.size.y > 6000000 ||
     layer.size.x * 1.14 > m.renderer.backend.device.limits.maxTextureDimension2D
   ) {
     if (layer.strips) release(layer)
     return false
   }
+  // Keep the allocation through brief excursions out of the city range.
+  // The first reused draw after re-entry must refresh its contents.
+  if (!eligible) {
+    if (layer.strips && !layer.releaseTimer) {
+      layer.releaseTimer = setTimeout(() => release(layer), 1000)
+    }
+    layer.primed = false
+    layer.holdUntil = 0
+    return false
+  }
+  clearTimeout(layer.releaseTimer)
+  layer.releaseTimer = null
   // Prime each new size while the camera is stationary. Defer to the
   // ordinary renderer for this draw and the one that settles the view.
   if (invalid && layer.strips) release(layer)

@@ -25,17 +25,7 @@ const server = await createServer({
           src = replaceOnce(
             src,
             'map.renderer.setAnimationLoop(() => map.tick())',
-            `map.renderer.setAnimationLoop(()=>{
-        const lab=window.cityLab
-        if(!lab||!lab.enabled||lab.pending<4){
-          const before=lab?.reused
-          map.tick()
-          if(lab && before!==lab.reused){
-            lab.pending++
-            map.renderer.backend.device.queue.onSubmittedWorkDone().finally(()=>lab.pending--)
-          }
-        }
-     })`,
+            'map.renderer.setAnimationLoop(() => window.cityLab.frame(map))',
           )
           return replaceOnce(
             src,
