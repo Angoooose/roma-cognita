@@ -1,5 +1,14 @@
 import { expect, it } from 'vitest'
-import { TREE, TREE_FLOATS, tileTrees, treeForm, treeShape } from '../src/rome/trees.ts'
+import {
+  footOf,
+  IN_EARTH,
+  inOpenEarth,
+  TREE,
+  TREE_FLOATS,
+  tileTrees,
+  treeForm,
+  treeShape,
+} from '../src/rome/trees.ts'
 
 const form = (kind: number, x = 100, y = 200) => treeForm([x, y, 3, 20, kind, -133, -27])
 
@@ -58,4 +67,30 @@ it('keeps to the eight vertex buffers WebGPU promises', () => {
   // Each attribute is a buffer of its own; a tree's own numbers are four a buffer.
   const { index: _, ...attributes } = treeShape(0)
   expect(Object.keys(attributes).length + TREE_FLOATS / 4).toBeLessThanOrEqual(8)
+})
+
+it('tells a tree of the open earth from one in a yard, and keeps which in its numbers', () => {
+  const ring = [
+    [-20, 0],
+    [40, 0],
+    [40, 10],
+    [-20, 10],
+  ]
+  const years = [-80, -40]
+  const earth = inOpenEarth(
+    [
+      { at: [30, 5], years: [-100, -60] },
+      { at: [-15, 5], years: [-60, 0] },
+      { at: [30, 12], years: [-100, 0] },
+      { at: [30, 5], years: [-100, -81] },
+    ],
+    [{ ring, years }],
+  )
+  expect(earth).toEqual([false, false, true, true])
+  for (const kind of [TREE.fruit, TREE.oak, TREE.pine]) {
+    const flat = (up: number) => treeForm([1, 2, 3, 20, kind, -133, -27, 0, up])[14]
+    expect(footOf(flat(IN_EARTH))).toBeCloseTo(IN_EARTH)
+    expect(footOf(flat(0))).toBe(0)
+    expect(footOf(flat(0.4))).toBeCloseTo(0.4)
+  }
 })

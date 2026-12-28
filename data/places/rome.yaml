@@ -860,14 +860,30 @@
         next crosswise. Along the bank they were laid without mortar; on the Aventine
         there is a thin layer of lime in the joints. The stretch by Termini station
         still stands more than 10 metres high. Towers stood along the bank. On the
-        Aventine the top of the wall had a row of arches of hard red tufa.
+        Aventine the top of the wall had a row of arches of hard red tufa. Under Augustus
+        houses were built up against the wall, and in many places they hid it.
       guessed: >-
         The walk along the top, its battlements and the stairs up to it, and the
         number, size and spacing of the towers. The arches may have been for catapults.
         How many there were is not known, nor when they were made: scholars have dated them
         with the wall itself, or to about 90–80 BCE. They are drawn from 87 BCE, when the
-        consuls set engines on the walls.
+        consuls set engines on the walls. How fast the wall fell out of repair, and how much
+        of it had houses against it. It is drawn whole to 82 BCE, then wearing away
+        from the top, stone by stone, some stretches sooner than others; what it looked like
+        in disrepair is not recorded.
       sources:
+        - source: dionysius
+          locator: '4.13.5'
+          url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/4A*.html
+          quote: >-
+            hard to be discovered by reason of the buildings that surround it in many places
+          supports: [known, guessed]
+        - source: livy
+          locator: '1.44.4'
+          url: https://www.thelatinlibrary.com/livy/liv.1.shtml
+          quote: >-
+            ut neque interiore parte aedificia moenibus continuarentur, quae nunc volgo etiam coniungunt
+          supports: [known]
         - source: lanciani-1897-ruins
           locator: 'p. 60'
           url: https://archive.org/download/ruinsexcavations00lanc/ruinsexcavations00lanc_djvu.txt
@@ -1004,16 +1020,22 @@
     the city. It ran along the brows of the hills, with a ditch and an earth bank
     across the flat ground of the Esquiline. By our period the city had long outgrown
     it, but it was repaired and manned in the civil war of 87 BCE and manned again in
-    82. The walls most maps of Rome show, the Aurelian Walls, are from 271 CE.
+    82. After that it was let go: under Augustus houses leaned on it and hid much of it.
+    The walls most maps of Rome show, the Aurelian Walls, are from 271 CE.
   reasoning: >-
     The circuit of squared tufa the censors contracted for after the Gallic sack
     (Livy 6.32.1, under 377 BCE), some 10 km round, on SITAR's reconstruction of
     its course: along the brows of the hills, and across the Esquiline plateau as
-    the agger, a ditch and an earth bank. It still stood whole in this period,
-    repaired in the civil wars of 87 BCE, when the consuls "repaired the walls, and
-    planted engines on them" (Appian, Civil Wars 1.66), and manned in 87 and 82, though the city
-    had long outgrown it and pressed against it. The Aurelian Walls, which most
-    maps of Rome show, are of 271 CE.
+    the agger, a ditch and an earth bank. It was a working defence into the
+    period: in the civil war of 87 BCE the consuls "repaired the walls, and planted
+    engines on them" (Appian, Civil Wars 1.66), and it was manned in 87 and 82. By about
+    7 BCE it was hard to find for the buildings round it (Dionysius 4.13.5), and on its
+    inner side they were commonly joined to it (Livy 1.44.4). So it is drawn whole to 82,
+    then wearing away from the top while houses fill in against both faces; how fast is a
+    guess. By Piazza Fanti the ditch is filled from 27 BCE, for the rooms found against
+    the outer face there (SITAR 13926), and by Maecenas's hall some 150 m of wall is
+    gone from 39 BCE (Digital Augustan Rome, Domus: Horti Maecenatis 1). The Aurelian
+    Walls, which most maps of Rome show, are of 271 CE.
     The Aventine’s arches are of disputed date. Middleton thought them part of the
     first wall; Frank, whom Platner & Ashby follow, dated the wall there, as it stands,
     to 90–80 BCE. They are drawn from 87, the year Appian has engines set on the walls.

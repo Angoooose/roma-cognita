@@ -1087,6 +1087,16 @@ What is known and what is generated are kept apart in the data too:
       10 m, as at Termini. No top of it survives: the walk, the string-course, the
       capped battlements and the stairs up its inner face are a reconstruction, as
       Strabo's "wall flanked with towers" and Livy's repairs of walls and towers allow.
+    - **Falling out of use** (`extent.ts` `WALL_DECAY`). It is whole while it was a working
+      defence, repaired in 87 and manned in 82. After that its top wears away stone by
+      stone, some stretches, each some 45 m long, sooner than others: first the merlons, a quarter of
+      them by 50, half by 27 and four in five by 14 CE; then the parapet, half of it by 14; and, off
+      the agger, the courses under the walk, on a seventh of its length by 14. What is left is
+      ragged, with stumps, fallen blocks at the foot. Weeds root in the joints of the walk's slabs, first along its edges, and over some 80 years spread into ragged patches of earth and dry grass with a few bushes. The towers
+      and gatehouses wear with the wall beside them. Dionysius found it "hard to be discovered", with only "some traces of its
+      ancient structure" in several parts (4.13.5); no source dates the loss or says what it looked
+      like, so both are guesses. About 150 m of it is gone by Maecenas's hall from 39 (Digital Augustan Rome,
+      Domus: Horti Maecenatis 1).
     - **The Aventine's arches**: a row of openings in the wall's upper part, of red
       tufa, measured from the one that stands (Middleton 1892, fig. 20), at the
       surveyed stretch on the Via di Sant'Anselmo. They may have been for catapults.
@@ -1097,7 +1107,9 @@ What is known and what is generated are kept apart in the data too:
       (Dionysius 9.68) and its earth bank 10 m high behind it (Middleton), with
       towers along it every ~36 m, buttresses between them of the size Middleton
       measured (fig. 18), and a road along the ditch's outer edge. The ditch is turf,
-      its sides rounded. The wall lays the bank's top behind it itself, since the
+      its sides rounded. For 280 m north of the Porta Esquilina, at Piazza Fanti, it is half
+      filled from 27 BCE and level and built on from 1 CE, since rooms opening on a portico stood
+      there against the wall's outer face (SITAR 13926); the rest stays open. The wall lays the bank's top behind it itself, since the
       terrain's cells are too coarse to step 10 m inside the wall's thickness.
     - **Fourteen gates**, placed by their surveyed remains or SITAR's sites, and the
       Porta Flumentana where the street from the Pons Aemilius meets the wall: each
@@ -1111,8 +1123,14 @@ What is known and what is generated are kept apart in the data too:
       court. Routes keep off the wall and its foot, a gate no recorded road leaves by
       has an earth way to the nearest road outside, and the build stops if any line
       cuts the wall elsewhere (`streets.ts` `cutByWall`).
-    - Houses keep 3 m from its inner face and off the agger's bank, and the
-      ground at its foot outside is kept open for 12 m. Known buildings placed
+    - **Houses against it** (`extent.ts` `AGAINST_WALL`). The generated streets keep 3 m from its
+      inner face, off the agger's bank and 12 m from its outer foot, and rows of small houses
+      fill those strips as the years go. Inside, where buildings "nunc volgo etiam coniungunt"
+      (Livy 1.44.4), 15% of its length off the agger has them in 133, 60% by 27 and 70% by 14 CE.
+      Outside, within 320 m of a gate and on gentle ground, none has before 80, a quarter by 27 and half
+      by 14 CE, thickest by the gates, for the "buildings that surround it in many places" (Dionysius
+      4.13.5). No source says how deep they stood: this is only the row that touches the wall.
+      The agger's bank stays open, a walk in Horace's day (Satires 1.8.15). Known buildings placed
       only roughly that would stand on it (Juno Moneta, Luna) are moved in off
       it; the wall is the better known.
   - The Tiber on OpenStreetMap's course, from above the Ponte Milvio to the
@@ -1297,6 +1315,36 @@ What is known and what is generated are kept apart in the data too:
     stand on lots 6–11 m wide in the valleys and 7–13 m on the hills; Cicero's Rome is
     "raised up and hanging" on its upper floors (_De lege agraria_ 2.96). Low ground
     near the river has warehouses.
+    - **Hills of houses in gardens** (`extent.ts` `LOOSE`). The profile's open share only holds
+      back building behind the street fronts, which alone roof some three fifths of the ground, as
+      in the Subura. Where the sources have a hill loosely built, its streets and plots are laid
+      out in full and the houses on them come in an order, each once the year's share of roofs
+      reaches it; the other plots are open ground (below). Shares of the ground roofed, all guesses:
+
+      | Hill                                    | 133 | 80  | 50  | 27  | 14 CE |
+      | --------------------------------------- | --- | --- | --- | --- | ----- |
+      | Quirinal north, Viminal                 | 35% | 37% | 40% | 42% | 45%   |
+      | Viminal's crest, Little Aventine        | 30% | 32% | 34% | 36% | 38%   |
+      | Caelian, Quirinal south                 | 42% | 44% | 46% | 48% | 50%   |
+      | Caelian, east of the Porta Caelimontana | 0%  | 0%  | 0%  | 0%  | 35%   |
+
+      "Large intramural areas of both the Quirinal and Viminal were free of dense urban
+      development" (Digital Augustan Rome, Continentia). The build stops if a share is missed by
+      more than three points.
+
+    - **What the open plots were used for** (`plots.ts`). No source says, so it is generated from uses
+      attested in Roman towns: vegetable beds on a third of the plots, yards with a shed and a woodpile
+      on a quarter, fruit trees and olives, vines, and rough grass. Neighbouring plots often share
+      a use, as one holding. Beds laid out round paths come only beside a great house. Pompeii, the
+      town whose open ground has been dug, had nearly twice as much of it under food as under pleasure
+      gardens (9.7% and 5.4%, Jashemski's estimate, in Venner 2022).
+    - **The Caelian's east** was tombs and open ground until a street with a row of shops over 40 m
+      long, under Augustus. Digital Augustan Rome puts them "well outside the Servian Wall", but
+      calls the wall's course over the hill hypothetical; SITAR's, which is drawn, takes them in.
+      The ground has no houses to 27 BCE either way. Until then it is drawn as holdings
+      under vegetables, vines, fruit trees and grass, shared out as the suburbs' are (below): an
+      inference from its being open ground inside a city, not a record. A lane is worn only in years
+      houses stand along it, so no street plan shows before there are streets.
     - **The Caelian is disputed.** Platner & Ashby have it "thickly populated during
       the republic" (p. 89); Digital Augustan Rome finds its density can only be
       guessed at, and moderate. The model follows the second, the later, which gives
@@ -1351,22 +1399,86 @@ What is known and what is generated are kept apart in the data too:
     83 BCE, on the site of the Tabularium: older buildings stood there "on multiple
     levels along the slope of the hill" (Musei Capitolini), of which only floors
     survive.
-  - About 34,000 lots in all, some 13,000 of them behind the frontages; a lot is one part
+  - About 34,800 lots in all, some 11,800 of them behind the frontages and 800 of them gardens, besides
+    3,700 open plots and some 1,660 plots of the holdings outside the wall and on the Caelian; a lot is one part
     of a building, a range or a wing, and a great house is seven to a dozen; some 800 of them have an atrium. The
     regional catalogues of the 4th century CE count some 46,000 blocks of flats and
     1,790 houses in the imperial city.
+  - **The suburbs laid out in lanes** (`QUARTERS` `roofed` in model.ts): outside the Porta Esquilina
+    south of the Labicana, on the Caelian by the later Lateran, in the valley under the
+    Pincian, and outside three gates on the south. Lanes grow from the roads as in the city, with low houses along them, some round a
+    court, and between and behind them the holdings below. Each is filled to a
+    share of its ground under roofs, nearest the city first but for a draw that scatters them, and
+    the build stops if the share is missed. All the shares are guesses; the Subura has some 60%:
+
+    | Suburb                   | 133 | 80   | 50   | 27  | 14 CE |
+    | ------------------------ | --- | ---- | ---- | --- | ----- |
+    | South of the Labicana    | 3%  | 4.5% | 6%   | 11% | 20%   |
+    | Caelian, by the Lateran  | 0%  | 0%   | 0%   | 0%  | 13%   |
+    | Valley under the Pincian | 5%  | 7%   | 7%   | 8%  | 12%   |
+    | Porta Raudusculana       | 1%  | 2.5% | 5%   | 8%  | 17%   |
+    | Porta Naevia             | 0%  | 0%   | 2.5% | 6%  | 17%   |
+    | Porta Caelimontana       | 0%  | 0%   | 0%   | 0%  | 18%   |
+
+    The last three are the least sure. Dionysius has the suburbs "many and large", so joined to the city
+    that none could tell where it ended (4.13.3–4), but nothing dug shows houses at these gates in these
+    years, and Digital Augustan Rome leaves much of the ground there blank for want of evidence. They
+    are close-built at the gate and thin to gardens (`GATE_SUBURB`).
+
+    A third of the plots by a road are left to the tombs that lined it.
+
+  - **The worked ground between the lanes** (`holdings.ts`), in these suburbs and on the open east of
+    the Caelian. Land by a great city was worth working, and Varro has it pay to grow gardens there
+    "on a large scale" (_On Agriculture_ 1.16.3), so it is shared out edge to edge.
+    - Each block between lanes is halved again and again, along the lane or back from it, into
+      holdings of some 1,700 to 4,800 m² and then plots of 280 to 950 m². So plots run back from a lane
+      and share their sides, and the largest blocks have a path through them. A cut goes round a
+      house where it can. Some nine tenths of the ground is plots; the rest is paths and boundaries.
+    - Most plots of a holding grow one thing, worked one way. One in three holdings or so has a thatched
+      hut. A plot gives up a house's ground in the year the house comes.
+    - Varro lists four things to bound land with (1.14): a live hedge, a bank and ditch, which he has
+      along public roads, posts and rails, or a wall. Land with none of them he has marked by trees
+      (1.15; Cato 6.3). So half the holdings are open to their lane and two thirds to each other, behind
+      a margin of grass, some with trees along it: elms, drawn as the oaks are, and a few cypresses. The
+      rest have one of the four, with a gate to the lane. A hedge is a row of bushes of uneven size, thin
+      in places. A bank is drawn without its ditch, since the ground is not cut for it.
+    - Outside the Porta Esquilina a few holdings are dug for sand until about 50 BCE, as Cicero and the
+      quarries found there have it (research/city-extent.md).
+    - The use, the fences and the trees are attested for such land; no plot, line, size or share here
+      is. No garden plot has been excavated on this ground that the sources read record.
+
+  - **The lanes outside the wall** (`network.ts`), in these suburbs, across the river and in the
+    Emporium. A suburb's oldest are the tracks between the fields it grew over; the rest leave them
+    and the roads, never at a sharp corner. Lanes that reach no road are given a way to one, round
+    what stands between. Then each is worn only where somebody walks: from every house, from the year
+    it stands, by the shortest way to a road. So a lane ends at its last house, comes with its first,
+    and is trodden broader the more houses go by it (by 0.6 m less to 0.7 m more a side, a guess).
+    Roads of earth and lanes go down through the streams they meet, no bridge over any being
+    recorded. Only the roads are known; all the lanes are generated.
+
   - **The suburb on the country's plots.** A thinner suburb lines the roads out
     of the gates. A suburban building takes a plot of the fields (fields.ts
     `plotAt`): its front at the plot's road end, the rest left to its crop, so
     the buildings keep the plots' lines and face the roads. Within ~320 m of a
     gate (700 m along the Appia, for the shops Cicero's flood swept away, Letters to
-    Quintus 3.7.1) they are rows of shops; then houses and workshops with walled yards;
-    beyond ~650 m farms with their yard to the road. A house and its yard stand on one
+    Quintus 3.7.1) they are rows of shops, among them houses; then houses and workshops;
+    beyond ~650 m farms with their yard to the road. Neighbours tend to be of a kind. A shop is two
+    rooms deep, some rows stand under a portico, some shops have a floor over them and some a yard
+    behind with its stock, as in the row dug outside Pompeii's Herculaneum gate, with a bronze
+    caster among the shops and a tomb at its end (Zanella and others, _Chronique CEFR_, 2017): a parallel
+    from another town and a little later, not evidence for Rome. A house is a range on the road
+    with a wing or two round a small court; a workshop a shed along a walled yard. Behind most is
+    worked ground, of the uses above. Their plans and sizes are guesses. A house and its yard stand on one
     level, so no slope comes up through its garden. In the Emporium
     (model.ts) a grid of blocks square to the Porticus Aemilia holds the kinds a
     river port's warehouse quarter had on the Marble Plan and at Ostia:
     storerooms round courts, long ranges, timber and stone yards ("inter
-    lignarios", Livy 35.41.10). No building comes within 8 m of a road's line or
+    lignarios", Livy 35.41.10). Storerooms have a door each on their court or yard, and one high slit
+    for light; a court has a gateway and, where there is room, porticoes, as the Horrea Galbana's had
+    colonnades. Each block stands on one level. Between them run streets of worn earth, no paving
+    being recorded, with broader ones along both sides of the Porticus: the one behind it, towards the
+    Horrea Galbana, was "a major artery" (Digital Augustan Rome, Emporium). The timber, stone, jars,
+    sacks and carts in the yards are generated. No building comes within 8 m of a road's line, 6 m of an earth way's (round the docks, from the bridges and gates) or
     3 m of the middle of a field lane,
     and tombs stand 7.5 m back. Which plots are built, and as what, is generated:
     illustrative, not of any building.
@@ -1379,7 +1491,8 @@ What is known and what is generated are kept apart in the data too:
     direction of each change is sourced:
     - **Inside the wall** the city was full by 133: private houses of the 2nd
       century BCE are found in every quarter excavated (SITAR), and Livy has
-      three-storey blocks in 218 (21.62.3). Nothing there is thinned, except the
+      three-storey blocks in 218 (21.62.3). Nothing there is thinned, except the hills
+      of houses in gardens (above), which fill slowly, the
       Capitol's slopes, half of whose houses come only after the priests' land
       was sold in 89 BCE (Orosius 5.18.27), and Caesar's forum, whose houses go
       when the land was bought in 54 (Cicero, Letters to Atticus 4.16.8). Heights
@@ -1392,19 +1505,18 @@ What is known and what is generated are kept apart in the data too:
       speaks of "continuous habitation" within a mile (Tabula Heracleensis). The
       suburb was "less evenly distributed" than a ring (Digital Augustan Rome), so
       it grows road by road where the remains put it: the Appia's first mile; the
-      Emporium filling with warehouses, a fifth of its ground in 133 to
-      seven-tenths from 50; outside the Porta Esquilina and along the Labicana and
+      Emporium filling with warehouses, from a fifth of the roofs its blocks have room for
+      in 133 to nearly nine-tenths by 50 and all of them by 14 CE, on trodden ground; outside the Porta Esquilina and along the Labicana and
       Praenestina; houses by the Porta Collina, but tombs only along the Salaria,
       Nomentana and Tiburtina; across the river a small quarter at the Pons Aemilius
       (below); the valley between the Quirinal and
       the Pincian, where fine floors were found some 250 m from the wall and from any
-      known road (SITAR 2091, 2040), so its houses stand loose among the plots, on up to
-      two in five, clear of the gardens; houses against the
-      wall's outer face by the gates, late. The Campus west of the Flaminia is
+      known road (SITAR 2091, 2040), so its houses stand loose among gardens. The Campus west of the Flaminia is
       left open to the road's edge (Caesar's plan to build over it came to nothing: Cicero, Letters
       to Atticus 13.33a.1), and so is the Caelian beyond the wall by its gate. From 27 BCE to 14
       CE it fills only where SITAR has houses or stores that begin then: south-east of the Porta
-      Esquilina, where a house "edificata in età augustea" was the first on its ground (2945);
+      Esquilina, ground of sandpits until about 50 BCE (Cicero, Pro Cluentio 37; SITAR 3335), where a house
+      "edificata in età augustea" was the first on its ground (2945);
       under the later Lateran (3877); in the valley by the Pincian (1989); and along the Campana,
       where the warehouses start (6025, 6027). SITAR has none on the Appia or by the Porta Collina,
       so the shares there stay.
@@ -1424,8 +1536,8 @@ What is known and what is generated are kept apart in the data too:
       Rome, Continentia). So it is one small quarter (`transtiberim` in `QUARTERS`,
       `TRANSTIBERIM` in areas.ts), mostly one or two storeys high, on the fork of the Aurelia
       and the Campana at the bridge's foot: houses along the streets, gardens behind
-      them, growing out from the bridge, from half its reach in 133 to all of it in 27. The lanes are worn in the turf in the years
-      houses stand along them (`lanes.ts`); one passes a piece of basalt paving found under the
+      them, growing out from the bridge, from half its reach in 133 to all of it in 27. The lanes are worn in the turf from
+      the houses to the roads (`network.ts`); one passes a piece of basalt paving found under the
       Via Anicia (SITAR 27530), its line beyond that piece guessed. The quarter's limits, lanes
       and houses are generated, but for the house under S. Cecilia, a record of its own
       (`domus-sub-s-caecilia`): its atrium is set out from the walls and columns SITAR

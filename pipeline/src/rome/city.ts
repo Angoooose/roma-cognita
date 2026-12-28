@@ -76,6 +76,8 @@ export interface CityInput {
   houses?: Pt[]
   /** Lanes laid first, which the others grow from as they do from the streets. */
   lanes?: Pt[][]
+  /** The sharpest corner between two lanes, radians (growth.ts). */
+  sharpest?: number
   /**
    * Chances of their own for the small baths and the work yards, so that the rest of
    * the city does not hang on them. Without it there are none.
@@ -415,6 +417,7 @@ export function layCity(c: CityInput) {
     height: c.at,
     block: blockAt,
     centre,
+    sharpest: c.sharpest,
     rand,
   })
   const locals: Pt[][] = [...(c.lanes ?? [])]

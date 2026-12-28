@@ -106,7 +106,14 @@ const jar = (
 }
 
 /** Jars set close in rows over `w` by `l`, each row between the two before it, a few gone; `open`, seen from the side. */
-const jars = (F: Frame, w: number, l: number, z: number, seed: number, open: boolean) => {
+export const jars = (
+  F: Frame,
+  w: number,
+  l: number,
+  z: number,
+  seed: number,
+  open: boolean,
+) => {
   const [pu, pv] = [0.34, 0.3]
   const rows = Math.max(1, Math.floor(l / pv))
   const cols = Math.max(1, Math.floor(w / pu))
@@ -161,7 +168,14 @@ const sack = (F: Frame, u: number, v: number, z: number, seed: number) => {
 }
 
 /** Sacks in a heap `n` across and `m` deep at the bottom, one fewer across in each layer. */
-const sacks = (F: Frame, n: number, m: number, layers: number, seed: number, z = 0) => {
+export const sacks = (
+  F: Frame,
+  n: number,
+  m: number,
+  layers: number,
+  seed: number,
+  z = 0,
+) => {
   for (let h = 0; h < layers; h++)
     for (let i = 0; i < n - h; i++)
       for (let j = 0; j < m; j++)

@@ -14,7 +14,6 @@ import {
   type Mesh,
   type Pt,
   ROOF,
-  SKIN,
   STONE,
   BLOCKS,
   type Stone,
@@ -25,7 +24,7 @@ import { LEVEL } from './evidence.ts'
 import { type Footprints, footprints } from './footprints.ts'
 import { mulberry32 } from './random.ts'
 import { crag, type Patch } from './crag.ts'
-import { builtLanes, laneField, type LaneField } from './lanes.ts'
+import { builtLanes, laneField, wornLanes, type LaneField } from './lanes.ts'
 import { type Shapes, shapesOf } from './shapes.ts'
 import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
@@ -33,7 +32,15 @@ import { type MeshTile, tileIndex } from './tiles.ts'
 import { farmGround, type FarmGround } from './farms.ts'
 import { wharf, type WharfLine } from './harbour.ts'
 import { roadTomb, type RoadTomb } from './tombs.ts'
-import { footOf, tileTrees, TREE, treeForm, type Trees } from './trees.ts'
+import {
+  footOf,
+  IN_EARTH,
+  inOpenEarth,
+  tileTrees,
+  TREE,
+  treeForm,
+  type Trees,
+} from './trees.ts'
 import { COURSE, type Kept, Works } from './works.ts'
 import {
   curtain,
@@ -48,6 +55,17 @@ import {
   type WallBuild,
 } from './wall.ts'
 import { bath } from './bath.ts'
+import {
+  type Boundary,
+  boundary,
+  type Field,
+  field,
+  type Gateway,
+  gateway,
+  goods,
+  type Plot,
+  plot,
+} from './plots.ts'
 import { castellum, virgoWorks } from './virgo.ts'
 import { canal } from './euripus.ts'
 import { FINISH, finishOf } from './finish.ts'
@@ -424,13 +442,15 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       b.look = 0
       b.quad(p0, p1, p2, p3, ground, C.yard)
     }
+    // A court has the buildings round it for its walls.
+    if (h <= 0) return void (b.look = look)
     const T = 0.45
     const wall = (a: Pt, c: Pt) => {
       const L = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1
       const [nx, ny] = [(-(c[1] - a[1]) / L) * (T / 2), ((c[0] - a[0]) / L) * (T / 2)]
       // Its kind, so it takes no shops or windows (ModelLayer `wallPaint`); each time,
       // since a lot leaves none behind it.
-      b.look = SKIN.none * 10 + LOT.yard
+      b.look = LOT.yard + 0.3
       b.lot(
         [
           [a[0] - nx, a[1] - ny],
@@ -468,6 +488,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     c.clone().multiplyScalar(1 - k + r() * k * 2)
   /** The walls of its buildings, corner to corner, and the years they stand. */
   const houses: [Pt, Pt, [number, number]][] = []
+  /** The yards and gardens within walls, whose ground is the house's own, and their years. */
+  const yards: { ring: Pt[]; years: [number, number] }[] = []
   for (let i = 0; i < nF; i++) {
     const v = f.subarray(i * FABRIC_STRIDE, (i + 1) * FABRIC_STRIDE)
     const q: Pt[] = [0, 2, 4, 6].map((k) => [v[k], v[k + 1]])
@@ -481,8 +503,11 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       v[14],
     ]
     b.dates = [since, until, 1, 0]
+    if (kind === LOT.yard || kind === LOT.garden || kind === LOT.court)
+      yards.push({ ring: q, years: [since, until] })
     if (kind === LOT.yard || kind === LOT.garden) {
       yard(q, h, ground, kind === LOT.garden)
+      goods(b, q, ground, roof, Math.floor(tone * 1e4) + i)
       continue
     }
     if (kind === LOT.court) {
@@ -545,7 +570,9 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     }
     b.look = look + Math.floor(tone * 900) / 1000
     if (kind === LOT.walk) {
-      b.walk(q, h, ground, wall, tiles, STONE.stucco.face)
+      // One before a warehouse's rooms has travertine columns, as the Horrea Galbana's had.
+      const open = roof === ROOF.across
+      b.walk(q, h, ground, wall, tiles, open ? C.travertine : STONE.stucco.face, !open)
       continue
     }
     b.lot(q, h, ground, wall, tiles, roof)
@@ -567,6 +594,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       street.joists(at(0.06), at(0.94), 0.75, 3.6 + (storey - 1) * 3, ground)
     }
   }
+  for (const p of (meta.plots ?? []) as Plot[]) plot(b, street, p)
+  for (const f of (meta.fields ?? []) as Field[]) field(b, street, f)
+  for (const l of (meta.bounds ?? []) as Boundary[]) boundary(b, street, l)
+  for (const g of (meta.gateways ?? []) as Gateway[]) gateway(b, g)
   b.dates = ALWAYS
   b.look = 0
   for (const s of (meta.shrines ?? []) as Shrine[]) shrine(b, s)
@@ -575,6 +606,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // groves, and in the gardens and courtyards a mix of them, with an umbrella pine
   // here and there. The pine skyline that says "Rome" now is mostly later planting.
   const reeds: number[] = []
+  const grown: number[][] = []
   for (let i = 0; i < meta.treeCount; i++) {
     const [x, y, r, ground, kind, from, to] = f.subarray(
       nF * FABRIC_STRIDE + i * TREE_STRIDE,
@@ -584,9 +616,16 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       reeds.push(x - ox, y - oy, ground, r, from, to)
       continue
     }
-    b.dates = [from, to, 1, 0]
-    b.tree(kind, x, y, r, ground)
+    grown.push([kind, x, y, r, ground, from, to])
   }
+  const inEarth = inOpenEarth(
+    grown.map(([, x, y, , , from, to]) => ({ at: [x, y], years: [from, to] })),
+    yards,
+  )
+  grown.forEach(([kind, x, y, r, ground, from, to], i) => {
+    b.dates = [from, to, 1, 0]
+    b.tree(kind, x, y, r, ground, inEarth[i] ? IN_EARTH : 0)
+  })
   b.dates = ALWAYS
   // And those the known buildings have in their grounds.
   const forms = b.trees.map((t) => treeForm(t))
@@ -653,7 +692,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     street: street.done(),
     capitals: gather(b.capitals, ox, oy, COURSE),
     trees,
-    lanes: laneField(builtLanes(meta.streets?.local ?? [], houses, sites)),
+    lanes: laneField([
+      ...builtLanes(meta.streets?.local ?? [], houses, sites),
+      ...wornLanes(meta.streets?.worn ?? []),
+    ]),
   }
 }
 

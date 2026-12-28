@@ -433,7 +433,10 @@ function planOver(
     const earth = troddenEarth(ex, past, lane, css(pxM)).mul(lit)
     // Outside the walls only the lanes are earth, the turf coming in along their edges.
     const edge = lane.add(roughness(ex, 3.4, 38, css(pxM)).mul(1.1))
-    const track = float(1).sub(smoothstep(1.2, 2.8, edge))
+    const grown = roughness(ex, 5, 39, css(pxM)).mul(0.25)
+    const track = float(1)
+      .sub(smoothstep(1.2, 2.8, edge))
+      .mul(clamp(float(0.78).sub(grown), 0.5, 0.95))
     out.assign(mix(out, earth, max(walled, track).mul(shown).mul(0.85)))
   })
 

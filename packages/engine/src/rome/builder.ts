@@ -87,6 +87,8 @@ export const RAW = { ground: 0, concrete: 1, reticulate: 2, earth: 3, ashlar: 4 
  * terrain is drawn a little under the model (shading.ts `under`), and they go down with it.
  */
 export const ON_EARTH = 9
+/** Added to the look of a plot's ground (`SKIN.beds`) that lies on the open earth, not in a house: it goes down with it. */
+export const IN_FIELD = 0.5
 
 /**
  * What is carved on a face of `SKIN.carved`: a shaft's flutes, met at an edge (the Doric's)
@@ -142,6 +144,8 @@ export const C = {
   aqueductCap: new THREE.Color('#CFC6B3'),
   /** A shaft's grassed spoil heap: the ground's own green, a shade lighter. */
   mound: new THREE.Color('#9A9A62'),
+  /** The bank round a field, under the grass of its margin. */
+  bank: new THREE.Color('#9DA36A'),
   /** The earth banked over an aqueduct's channel where it goes into the ground. */
   earthBank: new THREE.Color('#8E8A5C'),
   earthBankShade: new THREE.Color('#7D7950'),
@@ -236,6 +240,13 @@ export const C = {
   /** Willows, silvery under the leaf, and poplars. */
   willow: new THREE.Color('#8C9A6C'),
   poplar: new THREE.Color('#6D8049'),
+  /** The bushes of a hedge, of several kinds together. */
+  shrub: [
+    new THREE.Color('#74854F'),
+    new THREE.Color('#7F8E5A'),
+    new THREE.Color('#6A7B4C'),
+    new THREE.Color('#8A9263'),
+  ],
   trunk: new THREE.Color('#7A6450'),
   paving: new THREE.Color('#E9E1D0'),
   /** The basalt of the paved streets (shading.ts), and of a road built up to a gate. */
@@ -956,7 +967,7 @@ export class Builder {
   }
 
   /** A low round mound of earth at (x, y) on the ground `base`: a shaft's spoil heap, grassed over. */
-  mound(x: number, y: number, base: number, r: number, h: number) {
+  mound(x: number, y: number, base: number, r: number, h: number, col = C.mound) {
     const sides = 10
     // Two tiers, so it reads as a soft dome rather than a cone.
     const ring = (rr: number, z: number) =>
@@ -966,8 +977,8 @@ export class Builder {
       })
     const [foot, shoulder] = [ring(r, -0.3), ring(r * 0.55, h * 0.75)]
     for (let k = 0; k < sides; k++) {
-      this.quad(foot[k], foot[k + 1], shoulder[k + 1], shoulder[k], base, C.mound)
-      this.tri(shoulder[k], shoulder[k + 1], [x, y, h], base, C.mound)
+      this.quad(foot[k], foot[k + 1], shoulder[k + 1], shoulder[k], base, col)
+      this.tri(shoulder[k], shoulder[k + 1], [x, y, h], base, col)
     }
   }
 
@@ -1311,7 +1322,8 @@ export class Builder {
   /**
    * A colonnaded walk round a garden, corners as a lot's: a wall along its front, open
    * columns along its back, and a roof falling from the one to the other. `h` is the
-   * columns' height, near the walk's width (Vitruvius 6.3.7).
+   * columns' height, near the walk's width (Vitruvius 6.3.7). One before a building's rooms
+   * is not `backed`: its wall is theirs, with their doors.
    */
   walk(
     q: Pt[],
@@ -1320,6 +1332,7 @@ export class Builder {
     wall: THREE.Color,
     tiles: THREE.Color,
     col: THREE.Color,
+    backed = true,
   ) {
     const [f0, f1, b1, b0] = q
     const kind = this.look
@@ -1330,8 +1343,10 @@ export class Builder {
     const top = h + 0.3 * deep
     const at = (p: Pt, z: number) => [p[0], p[1], z]
     this.look = 0
-    this.quad(at(f0, -FOOTING), at(f1, -FOOTING), at(f1, top), at(f0, top), base, wall)
-    this.quad(at(f1, 0), at(f0, 0), at(f0, top), at(f1, top), base, wall)
+    if (backed) {
+      this.quad(at(f0, -FOOTING), at(f1, -FOOTING), at(f1, top), at(f0, top), base, wall)
+      this.quad(at(f1, 0), at(f0, 0), at(f0, top), at(f1, top), base, wall)
+    }
     // Its floor's edges, where the terrace stands over lower ground.
     this.quad(at(f1, -FOOTING), at(b1, -FOOTING), at(b1, 0.15), at(f1, 0.15), base, wall)
     this.quad(at(b0, -FOOTING), at(f0, -FOOTING), at(f0, 0.15), at(b0, 0.15), base, wall)

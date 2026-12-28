@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import { C } from './builder.ts'
 import { LEVEL } from './evidence.ts'
+import { inRing } from './lanes.ts'
 import { mulberry32 } from './random.ts'
 
 /**
@@ -29,6 +30,8 @@ export const TREE = {
   poplar: 7,
   /** Not a tree: a clump of reeds, drawn by river.ts (`reedMesh`). */
   reeds: 8,
+  /** A bush of a hedge (plots.ts `boundary`): leaves to the ground, on no trunk to speak of. */
+  shrub: 9,
 }
 
 /**
@@ -97,9 +100,11 @@ export function treeForm([
               ? [r * 1.2, r * 0.85, r * 1.1, 0.3, 0.05, 0.15, 0]
               : k === TREE.poplar
                 ? [r * 0.85, r * 1.25, r * 1.6, 0.3, 0.3, 0.1, 0]
-                : spreading
-                  ? [r * 0.72, r * 1.25, r * 1.4, 0.26, 0.6, 0, 1]
-                  : [Math.max(0.9, r * 0.36), r * 1.7, r * 1.78, 0.2, 0.8, 0, 1]
+                : k === TREE.shrub
+                  ? [r, r * 0.82, r * 0.7, 0.07, 0.15, 0.1, 0]
+                  : spreading
+                    ? [r * 0.72, r * 1.25, r * 1.4, 0.26, 0.6, 0, 1]
+                    : [Math.max(0.9, r * 0.36), r * 1.7, r * 1.78, 0.2, 0.8, 0, 1]
   const base =
     k === TREE.olive
       ? C.olive
@@ -111,7 +116,9 @@ export function treeForm([
             ? C.willow
             : k === TREE.poplar
               ? C.poplar
-              : C.tree[Math.floor(rand() * C.tree.length)]
+              : k === TREE.shrub
+                ? C.shrub[Math.floor(rand() * C.shrub.length)]
+                : C.tree[Math.floor(rand() * C.tree.length)]
   const light = 0.88 + rand() * 0.24
   const warm = (rand() - 0.5) * 0.1
   return [
@@ -132,6 +139,39 @@ export function treeForm([
     flat + Math.round(up * 10),
     needle + 2 * level,
   ]
+}
+
+/**
+ * The foot of a tree growing in the open earth, metres: a little under the ground, which
+ * marks it to go down with the terrain as far as that is let down (ModelLayer
+ * `fieldDrop`). One planted on anything built stays with what it is planted on.
+ */
+export const IN_EARTH = -0.1
+
+/** Which of `trees` (x, y and the years each stands) grow in none of `yards` standing with them. */
+export function inOpenEarth(
+  trees: { at: number[]; years: number[] }[],
+  yards: { ring: number[][]; years: number[] }[],
+): boolean[] {
+  const cell = 25
+  const grid = new Map<string, typeof yards>()
+  for (const yard of yards) {
+    const [xs, ys] = [0, 1].map((k) => yard.ring.map((p) => Math.floor(p[k] / cell)))
+    for (let i = Math.min(...xs); i <= Math.max(...xs); i++)
+      for (let j = Math.min(...ys); j <= Math.max(...ys); j++) {
+        const key = `${i},${j}`
+        const has = grid.get(key)
+        if (has) has.push(yard)
+        else grid.set(key, [yard])
+      }
+  }
+  return trees.map(({ at: [x, y], years }) => {
+    const near = grid.get(`${Math.floor(x / cell)},${Math.floor(y / cell)}`) ?? []
+    return !near.some(
+      (yard) =>
+        yard.years[0] <= years[1] && yard.years[1] >= years[0] && inRing(x, y, yard.ring),
+    )
+  })
 }
 
 /** How high over the ground a tree's foot is, metres, of a terrace or a mound, from its numbers. */

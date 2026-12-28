@@ -34,7 +34,9 @@ export interface Profile {
   storeys: Range
   /**
    * The share of a block left open, as courts, light-wells and gardens: the least, since
-   * the gaps between its buildings come to near a fifth of any block.
+   * the gaps between its buildings come to near a fifth of any block. It stops the building
+   * behind the frontages, which alone roof most of a block: a hill of houses in gardens is
+   * thinned to its share of roofs by extent.ts.
    */
   open: number
   /**
@@ -126,6 +128,34 @@ export const TRANSTIBERIM: Profile = {
   open: 0.35,
   small: 0.2,
   trees: 0.35,
+  gardens: true,
+}
+
+/**
+ * The suburbs that grew among gardens and fields (model.ts `QUARTERS` `roofed`): low houses along
+ * lanes further apart, some with an atrium, their gardens behind them.
+ */
+export const SUBURBAN: Profile = {
+  block: { depth: [46, 58], length: [60, 95] },
+  frontage: [8, 17],
+  storeys: [1, 2],
+  open: 0.35,
+  small: 0.45,
+  trees: 0.3,
+  gardens: true,
+}
+
+/**
+ * The suburbs at the gates (model.ts `QUARTERS`): houses on smaller plots and closer lanes than
+ * `SUBURBAN`, for the ground nearest the city was built on first. A guess.
+ */
+export const GATE_SUBURB: Profile = {
+  block: { depth: [38, 48], length: [48, 76] },
+  frontage: [7, 14],
+  storeys: [1, 2],
+  open: 0.25,
+  small: 0.45,
+  trees: 0.25,
   gardens: true,
 }
 

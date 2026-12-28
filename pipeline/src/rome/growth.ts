@@ -45,6 +45,8 @@ export interface GrowthInput {
   block: (p: Pt) => { depth: number; length: number }
   /** Where the city grew out from. */
   centre: Pt
+  /** The sharpest corner a lane may make with one it leaves or meets, radians: any, without it. */
+  sharpest?: number
   rand: () => number
 }
 
@@ -185,6 +187,18 @@ export function growStreets(g: GrowthInput): Lane[] {
     }
   }
 
+  /** Whether a lane starts at a sharp corner with another, a sliver of ground between them. */
+  const slants = ([p, q]: Pt[]) => {
+    const h = Math.atan2(q[1] - p[1], q[0] - p[0])
+    return grid
+      .near(p, 2)
+      .some(
+        (s) =>
+          Math.abs(angleDiff2(Math.atan2(s.b[1] - s.a[1], s.b[0] - s.a[0]), h)) <
+          (g.sharpest ?? 0),
+      )
+  }
+
   // --- proposals -----------------------------------------------------------------------
   const queue = new Heap<Proposal>()
   /** Branches along a chain, both sides, a block's side apart: its length, or its depth on alternate generations. */
@@ -264,6 +278,7 @@ export function growStreets(g: GrowthInput): Lane[] {
     const t = trace(start, h, id)
     const len = length(t.pts)
     if (len < 12 || (!t.joined && len < STUB)) continue
+    if (g.sharpest && [t.pts, [...t.pts].reverse()].some(slants)) continue
     add(t.pts, false, pr.gen, [true, t.joined])
     chains[pr.parent].kids++
     junctions.add(t.pts[0], h)

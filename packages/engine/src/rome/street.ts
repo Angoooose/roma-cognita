@@ -41,6 +41,12 @@ export const SHOP_FRONT_M = 2.4
 /** How far a house's shops keep from the middle of its door, metres. */
 export const DOOR_CLEAR_M = 1.3
 
+/**
+ * A warehouse's storerooms: how wide each is at least, half its door and the door's height,
+ * metres, as the shader paints them too (ModelLayer `wallPaint`). The sizes are guesses.
+ */
+export const STORE = { bay: 4.2, half: 0.75, high: 2.45 }
+
 export class StreetBuilder {
   private rows: number[][] = []
   private ox: number
@@ -89,6 +95,7 @@ export class StreetBuilder {
     tone: number,
     rand: () => number,
   ) {
+    if (kind === LOT.warehouse) return this.stores(q, ground)
     if (kind !== LOT.flats && kind !== LOT.house) return
     // A lean-to's front, and that of a house's side rooms, are inside. A block of
     // flats with its gable to the street has shops as any other.
@@ -153,6 +160,28 @@ export class StreetBuilder {
           const p = s + e * (half + 0.16)
           bar(p - 0.16, p + 0.16, -0.05, 0.12, 0, top, STONE.stucco.face)
         }
+    }
+  }
+
+  /** A warehouse's storerooms along its front: each door's jambs, lintel and sill of travertine. */
+  private stores([f0, f1]: Pt[], ground: number) {
+    const L = Math.hypot(f1[0] - f0[0], f1[1] - f0[1]) || 1
+    const u: Pt = [(f1[0] - f0[0]) / L, (f1[1] - f0[1]) / L]
+    const at = (s: number, out: number): Pt => [
+      f0[0] + u[0] * s + u[1] * out,
+      f0[1] + u[1] * s - u[0] * out,
+    ]
+    const col = STONE.travertine.face
+    const n = Math.max(1, Math.floor(L / STORE.bay))
+    const { half, high } = STORE
+    for (let k = 0; k < n; k++) {
+      const s = ((k + 0.5) * L) / n
+      const bar = (s0: number, s1: number, z0: number, z1: number, out: number) =>
+        this.box(at(s0, out / 2), at(s1, out / 2), out, z0, z1, ground, col)
+      bar(s - half - 0.22, s - half, 0, high, 0.09)
+      bar(s + half, s + half + 0.22, 0, high, 0.09)
+      bar(s - half - 0.36, s + half + 0.36, high, high + 0.28, 0.12)
+      bar(s - half - 0.22, s + half + 0.22, -0.5, 0.12, 0.3)
     }
   }
 

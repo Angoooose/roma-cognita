@@ -273,6 +273,8 @@ export interface Fields {
   recorded: Uint8Array
   /** How far a point is from the middle of the nearest lane, metres, to `LANE_CLAMP_M`. */
   toLane: (p: Pt) => number
+  /** The same, negative on one side of a lane and positive on the other. */
+  laneSide: (p: Pt) => number
 }
 
 export function layFields(f: FieldsInput): Fields {
@@ -897,6 +899,10 @@ export function layFields(f: FieldsInput): Fields {
     toLane: (p: Pt) => {
       const i = texelAt(g, p)
       return i < 0 ? LANE_CLAMP_M : Math.abs(laneAt[i])
+    },
+    laneSide: (p: Pt) => {
+      const i = texelAt(g, p)
+      return i < 0 ? LANE_CLAMP_M : laneAt[i]
     },
     plotAt: (p: Pt) => {
       const { key, iu, iv, w, d, b, rel } = plotOf(p)

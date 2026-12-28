@@ -587,6 +587,7 @@ export async function bakePlate(
   const worn = [
     ...designed.flatMap((d) => (d.worn ? [d.worn] : [])),
     ...wharves.map(troddenBehind),
+    ways.trodden,
   ]
   // The ways from the bridges' ends, and the docks', to the streets nearest them
   // (bridges.ts `landings`).
@@ -659,7 +660,19 @@ export async function bakePlate(
     course.gates,
   )
   if (cut.length) throw new Error(`plate: ${cut.join('; ')}`)
-  const trodden = signedField(grid, [...squares, ...worn], CITY_CLAMP_M)
+  const overRiver = builtGround().flatMap((ring) =>
+    overTiber(ring, riverPolys, circuitRing),
+  )
+  const built = builtGround().flatMap((ring) =>
+    (
+      polygonClipping.difference(
+        [[...ring, ring[0]]] as Polygon,
+        overRiver.map((r) => [r]) as Polygon[],
+      ) as Pt[][][]
+    ).map((poly) => poly[0]),
+  )
+  // The Emporium's streets and yards are trodden earth too.
+  const trodden = signedField(grid, [...squares, ...worn, ...built], CITY_CLAMP_M)
   // --- the country ---------------------------------------------------------------------
   // The roads the plots face: the plan's, and the map's own (Itiner-e) across the grid,
   // but for those the plan takes up (streets.ts TAKEN_UP) and Itiner-e's lines into the
@@ -703,17 +716,6 @@ export async function bakePlate(
       .map((gr) => gr.ring),
   )
   const toRibbon = toRibbons(ribbons, (r) => r.kind !== 'hollow')
-  const overRiver = builtGround().flatMap((ring) =>
-    overTiber(ring, riverPolys, circuitRing),
-  )
-  const built = builtGround().flatMap((ring) =>
-    (
-      polygonClipping.difference(
-        [[...ring, ring[0]]] as Polygon,
-        overRiver.map((r) => [r]) as Polygon[],
-      ) as Pt[][][]
-    ).map((poly) => poly[0]),
-  )
   const covered = insideAny(designed.flatMap((d) => (d.covers ? [d.covers] : [])))
   const fields = layFields({
     turf: {
@@ -738,7 +740,13 @@ export async function bakePlate(
     built,
     green: greenGround(),
     gardened: gardenedGround(),
-    markets: [...marketGround(places), ...squares, ...wharves.map(troddenBehind)],
+    markets: [
+      ...marketGround(places),
+      ...built,
+      ...squares,
+      ...wharves.map(troddenBehind),
+      ways.trodden,
+    ],
     open: [
       {
         ring: CAMPUS_OPEN.map(([lon, lat]) => projection.forward(lon, lat)),
