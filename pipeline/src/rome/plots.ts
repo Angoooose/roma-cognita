@@ -1,17 +1,18 @@
 /**
  * What the ground that is not built on was used for (DESIGN.md §7.7): the plots left between
- * the houses on the loosely built hills, the open ground on the east of the Caelian, and the
- * yards of the river port. No source says what stood open in any of them, so which use a plot
+ * the houses on the loosely built hills, the holdings on the east of the Caelian and in the
+ * suburbs (shared out in holdings.ts), and the yards of the river port. No source says what stood open in any of them, so which use a plot
  * has is generated; the uses are ones attested for Roman towns.
  *
  * - Pompeii, the town whose open ground has been dug, gave just under a tenth of its area to
  *   gardens grown for food and about a twentieth to pleasure gardens (Jashemski's estimate, in
  *   Venner 2022), and grew vines, vegetables and fruit inside its walls.
- * - "At Rome a garden was in itself the field of a poor man" (Pliny, Natural History 19.52,
- *   paraphrased): the kitchen garden, not the flower bed, was the common one.
  * - Beds laid out round paths belong to the great houses (Mau 1902), so only a plot beside one
  *   may have them.
  */
+import { type Poly, squaresOf } from './holdings.ts'
+import { mulberry32 } from './random.ts'
+
 type Pt = [number, number]
 
 /**
@@ -28,6 +29,8 @@ export const USE = {
   work: 14,
   /** Rough grass, grazed or let go. */
   rough: 15,
+  /** Sand dug for building, its spoil in heaps. */
+  pit: 17,
   /** A warehouse's court, and its yards for timber, stone and jars. */
   court: 20,
   timber: 21,
@@ -68,6 +71,55 @@ export interface Plot {
   pts: number[]
 }
 
+/** A plot of the holdings that share out a suburb's ground (holdings.ts), of any shape. */
+export interface Field {
+  use: number
+  years: [number, number]
+  tone: number
+  /** The way its rows run, radians. */
+  angle: number
+  /** Where its other points are measured from. */
+  from: Pt
+  /** Its outline, x and y. */
+  ring: number[]
+  /** Its ground, piece by piece: x, y and the height at each corner. */
+  ground: number[][]
+}
+
+/** The share of a holding's plots that grow what most of it does: a guess. */
+const FARM_SHARE = 0.62
+
+/** What each plot of some holdings is used for; `pits` is the share of holdings dug for sand. */
+export function usesOf(holding: number, plot: number, seed: number, pits = 0) {
+  const draw = (k: number) => mulberry32(seed * 101 + holding * 7919 + k * 31)()
+  if (draw(-3) < pits) return draw(plot) < 0.5 ? USE.pit : USE.rough
+  return useOf(draw(plot) < FARM_SHARE ? draw(-1) : draw(1000 + plot), true)
+}
+
+/** Lays a plot of a holding over the ground `at` each point. */
+export function layField(
+  poly: Poly,
+  whole: Pt[],
+  angle: number,
+  of: { use: number; years: [number, number]; tone: number },
+  at: (x: number, y: number) => number,
+): Field {
+  const from = whole[0].map(Math.round) as Pt
+  const near = (v: number, k: number) => Math.round((v - from[k]) * 10) / 10
+  return {
+    ...of,
+    tone: Math.round(of.tone * 1000) / 1000,
+    angle: Math.round(angle * 1e4) / 1e4,
+    from,
+    ring: poly[0].flatMap((p) => p.map(near)),
+    ground: squaresOf(poly, angle, whole, FIELD_CELL_M).map((r) =>
+      r.flatMap(([x, y]) => [near(x, 0), near(y, 1), Math.round(at(x, y) * 100) / 100]),
+    ),
+  }
+}
+
+/** The same for the larger plots of the holdings, metres. */
+const FIELD_CELL_M = 6
 /** How far apart a plot's points are at most, metres: the ground under it is a texel of 4 m. */
 const CELL_M = 4
 
@@ -95,8 +147,11 @@ export function layPlot(
   return { use, years, tone: Math.round(tone * 1000) / 1000, across: n + 1, pts }
 }
 
-/** The trees of an orchard on `ring`: rows some `step` metres apart, `inset` from its edge. */
-export function orchardRows(ring: Pt[], step = 5, inset = 2): Pt[] {
+/** The vines of a vineyard on `ring`, a stake to each (engine plots.ts `VINES`). */
+export const vineRows = (ring: Pt[]) => orchardRows(ring, 1.7, 1.3, 2.6)
+
+/** The trees of an orchard on `ring`: `step` metres apart in rows `apart`, `inset` from its edge. */
+export function orchardRows(ring: Pt[], step = 5, inset = 2, apart = step): Pt[] {
   const [a, b, c, d] = ring
   const long = (p: Pt, q: Pt) => Math.hypot(q[0] - p[0], q[1] - p[1])
   const [w, l] = [
@@ -104,7 +159,7 @@ export function orchardRows(ring: Pt[], step = 5, inset = 2): Pt[] {
     Math.min(long(a, d), long(b, c)) - 2 * inset,
   ]
   if (w < 0 || l < 0) return []
-  const [n, m] = [Math.floor(w / step), Math.floor(l / step)]
+  const [n, m] = [Math.floor(w / step), Math.floor(l / apart)]
   const out: Pt[] = []
   for (let j = 0; j <= m; j++)
     for (let i = 0; i <= n; i++) {

@@ -29,7 +29,7 @@ const BESIDE_M = 4
 /** The longest gap between the houses along a lane it is still worn across, metres. */
 const GAP_M = 24
 /** The shortest stretch of a lane worn on its own, metres: less leads from nowhere to nowhere. */
-const SHORTEST_M = 14
+const SHORTEST_M = 24
 /** How far apart it is looked for whether a lane has houses, metres. */
 const STEP_M = 3
 
@@ -39,6 +39,8 @@ type Years = readonly [from: number, to: number]
 export interface LanePiece {
   pts: number[][]
   years: Years
+  /** How much broader than most it is trodden, metres a side: narrower, if less than none. */
+  wide?: number
 }
 
 const ALWAYS: Years = [FIRST, LAST]
@@ -169,7 +171,7 @@ export function builtLanes(
   return out
 }
 
-function inRing(x: number, y: number, ring: number[][]) {
+export function inRing(x: number, y: number, ring: number[][]) {
   let c = false
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
     const [[xi, yi], [xj, yj]] = [ring[i], ring[j]]
@@ -177,6 +179,13 @@ function inRing(x: number, y: number, ring: number[][]) {
   }
   return c
 }
+
+/** Lanes whose years are settled already (pipeline network.ts), in the map's own years. */
+export const wornLanes = (lanes: LanePiece[]): LanePiece[] =>
+  lanes.flatMap(({ pts, years: [from, to], wide }) => {
+    const years: Years = [Math.max(FIRST, from), Math.min(LAST, to)]
+    return years[0] <= years[1] ? [{ pts, years, wide }] : []
+  })
 
 export function laneField(lanes: LanePiece[]): LaneField {
   const [T, R] = [LANE_TEXEL_M, LANE_CLAMP_M]
@@ -196,7 +205,7 @@ export function laneField(lanes: LanePiece[]): LaneField {
   const ny = Math.ceil((y1 + R + T - y0) / T)
   const data = new Uint8Array(nx * ny * 4)
   for (let i = 0; i < data.length; i += 4) data[i] = data[i + 1] = 255
-  for (const { pts: l, years } of lanes) {
+  for (const { pts: l, years, wide = 0 } of lanes) {
     const passes = years[0] > FIRST || years[1] < LAST
     for (let k = 0; k + 1 < l.length; k++) {
       const [[ax, ay], [bx, by]] = [l[k], l[k + 1]]
@@ -211,7 +220,7 @@ export function laneField(lanes: LanePiece[]): LaneField {
           const [px, py] = [x0 + (i + 0.5) * T - ax, y0 + (j + 0.5) * T - ay]
           const t = Math.max(0, Math.min(1, (px * dx + py * dy) / L2))
           const d = Math.hypot(px - dx * t, py - dy * t)
-          const v = Math.round((d / R) * 255)
+          const v = Math.round((Math.min(R, Math.max(0, d - wide)) / R) * 255)
           const at = (j * nx + i) * 4
           if (!passes) data[at] = Math.min(data[at], v)
           else if (v < data[at + 1]) {

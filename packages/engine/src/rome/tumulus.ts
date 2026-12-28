@@ -42,6 +42,7 @@ import {
   YEARS,
 } from './mausoleum.ts'
 import { togatus } from './statues.ts'
+import { squarePaving } from './paving.ts'
 import { beam, hoist, lag, SITE_COLOURS as SITE } from './works.ts'
 import { as, at, block, clutter, COL, flat, heap, pit, shed, stack } from './worksite.ts'
 
@@ -82,6 +83,8 @@ const SUMMIT = { steps: 5, from: 4.8, to: 2.3, z: 43.4, base: 1.45, top: 45.5, s
 const FACED = 20 / RING.face
 /** Half as wide as the pavement round it, metres. */
 const PAVED = 60
+/** Over how many metres its edges give out, and how far out the tomb's own foot covers. */
+const PAVING = { frays: 7, round: 45.5 }
 /** Triglyphs round the drum, and a shield on every fourth space between them. */
 const TRIGLYPHS = 64
 
@@ -589,22 +592,16 @@ function summit(F: Frame, s: Late) {
   togatus(F, 0, 0, SUMMIT.top, SUMMIT.statue, BRONZE)
 }
 
-/** Travertine slabs round it to `front` along its axis, from the back, on their bed. */
+/**
+ * Travertine slabs round it to `front` along its axis, from the back. How far they ran is a
+ * reckoning, so they give out into the grass rather than stopping at a line.
+ */
 function pavement(F: Frame, face: THREE.Color, front: number) {
-  const R = 47
-  const N = 12
-  const edge = (v: number) => Math.sqrt(Math.max(0, R * R - v * v))
-  for (let k = 0; k < N * 2; k++) {
-    const [v0, v1] = [k - N, k + 1 - N].map((e) => (e * PAVED) / N)
-    if (v0 >= front) break
-    const v = Math.min(v1, front)
-    const in0 = Math.min(edge(v0), edge(v))
-    for (const e of [-1, 1]) {
-      const [a, c] = [e * PAVED, e * in0].sort((p, q) => p - q)
-      F.paved(a, c, v0, v, 0.13, face)
-    }
-  }
-  F.box(-PAVED, PAVED, -PAVED, front, -1.6, 0.125, face, null)
+  const { frays, round } = PAVING
+  squarePaving(F, PAVED * 2, PAVED * 2, [frays, frays, frays, frays], face, {
+    round,
+    to: front,
+  })
 }
 
 /** Ribs of centring standing on the last vaults, for the next between the two inner rings. */

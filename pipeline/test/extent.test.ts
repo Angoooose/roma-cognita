@@ -10,6 +10,7 @@ import {
   WALL_DECAY,
   type Curve,
 } from '../src/rome/extent.ts'
+import { SUBURBS } from '../src/rome/model.ts'
 import { patchGround } from '../src/rome/dug.ts'
 
 type Pt = [number, number]
@@ -57,13 +58,26 @@ describe('how far the city was built up', () => {
       AGAINST_WALL.outer,
       WALL_DECAY.merlons,
       WALL_DECAY.parapet,
+      WALL_DECAY.broken,
+      ...SUBURBS.map((q) => q.roofed),
     ])
       for (let i = 1; i < c.length; i++) expect(c[i][1]).toBeGreaterThanOrEqual(c[i - 1][1])
     // No parapet goes before its merlons, and none of either while the wall was manned.
     for (const [year, share] of WALL_DECAY.parapet)
       expect(share).toBeLessThanOrEqual(shareIn(WALL_DECAY.merlons, year))
+    for (const [year, share] of WALL_DECAY.broken)
+      expect(share).toBeLessThanOrEqual(shareIn(WALL_DECAY.parapet, year))
     expect(shareIn(WALL_DECAY.merlons, -81)).toBe(0)
     expect(builtFrom(CURVE, 0.6)).toBeNull()
+  })
+
+  it('keeps the suburbs looser than the loosest hill, and most of their growth Augustan', () => {
+    expect(SUBURBS.map((q) => q.id)).toContain('esquiline-south')
+    for (const { roofed } of SUBURBS) {
+      expect(shareIn(roofed, 13)).toBeLessThan(0.3)
+      const late = shareIn(roofed, 13) - shareIn(roofed, -27)
+      expect(late).toBeGreaterThan(shareIn(roofed, -27) - shareIn(roofed, -132))
+    }
   })
 
   it('loosens the hills and leaves the crowded quarters', () => {

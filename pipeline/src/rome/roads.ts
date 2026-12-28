@@ -17,7 +17,7 @@
  * data/geometry/rome-roads.geojson, fetched by sitar.ts); the modern roads that keep to
  * the ancient lines are OpenStreetMap's, read for where they run, not copied.
  *
- * After them, three roads of the southern Campus Martius, drawn as trodden earth: their
+ * After them, the roads of the southern Campus Martius, drawn as trodden earth: their
  * courses are argued from the buildings beside them, and no surface of the period is known.
  *
  * Left out, and why: the Via Ardeatina, not attested in the window and its start
@@ -467,6 +467,108 @@ export const ROADS: Road[] = [
     ],
   },
   {
+    id: 'road-tiber-bank',
+    known: false,
+    earth: true,
+    lines: [
+      [
+        {
+          gate: 'Porta Carmentalis',
+          next: 'straight',
+          what: 'the Porta Carmentalis, where it "aveva origine" (Montalbano 2018, p. 216)',
+        },
+        {
+          at: [12.48028, 41.89081],
+          next: 'straight',
+          what: 'the south side of the temple of Spes, a guess',
+        },
+        {
+          at: [12.47955, 41.89081],
+          next: 'straight',
+          what: 'behind the temples of the Forum Holitorium, a guess',
+        },
+        {
+          at: [12.47911, 41.891],
+          next: 'straight',
+          what: 'the bank behind the stage of the Theatre of Marcellus, where the street passed (Montalbano 2018, p. 215)',
+        },
+        {
+          at: [12.47878, 41.89124],
+          next: 'straight',
+          what: 'the same',
+        },
+        {
+          at: [12.47859, 41.89144],
+          next: 'straight',
+          what: 'the head of the Pons Fabricius',
+        },
+        {
+          at: [12.47827, 41.8916],
+          next: 'straight',
+          what: 'along the river, "a pochi metri dalla riva" (Montalbano 2018, p. 216), to about 15 m',
+        },
+        {
+          at: [12.4777, 41.89171],
+          next: 'straight',
+          what: 'the same',
+        },
+        {
+          at: [12.47718, 41.89181],
+          next: 'straight',
+          what: 'the same',
+        },
+        {
+          at: [12.47667, 41.89184],
+          next: 'straight',
+          what: 'the same',
+        },
+        {
+          at: [12.47598, 41.89182],
+          what: 'the street of the vicus Aescleti, a guess',
+        },
+      ],
+    ],
+  },
+  {
+    id: 'road-capitol-foot',
+    known: false,
+    earth: true,
+    lines: [
+      [
+        {
+          onto: 'road-circus-flaminius',
+          at: [12.48018, 41.8919],
+          next: 'straight',
+          what: 'the road from the Porta Carmentalis, at its bend by the temples (SITAR 16428)',
+        },
+        {
+          at: [12.48026, 41.89235],
+          next: 'straight',
+          what: "the east side of the precinct of Apollo and Bellona, on SITAR's reconstruction (16428) but some 8 m further east, clear of the portico drawn there",
+        },
+        {
+          at: [12.48023, 41.89271],
+          next: 'straight',
+          what: "SITAR's reconstruction (16428), behind the temples",
+        },
+        {
+          at: [12.48054, 41.89293],
+          next: 'straight',
+          what: "the same, along the Capitol's foot",
+        },
+        {
+          at: [12.48186, 41.89379],
+          next: 'straight',
+          what: 'the same',
+        },
+        {
+          at: [12.48262, 41.89552],
+          what: 'its end, near the Via Flaminia',
+        },
+      ],
+    ],
+  },
+  {
     id: 'road-vicus-aescleti',
     known: false,
     earth: true,
@@ -483,7 +585,7 @@ export const ROADS: Road[] = [
           what: 'before the shrine of the vicus Aescleti, which "faced an ancient NW-SE thoroughfare" (Digital Augustan Rome, Compitum: Vicus Aesc(u)leti), with a portico probably of the 2nd century BCE across it (Porticus: Vicus Aesc(u)leti)',
         },
         {
-          at: [12.476, 41.89158],
+          at: [12.47598, 41.89182],
           what: 'its line carried on towards the river below the Circus, a guess',
         },
       ],

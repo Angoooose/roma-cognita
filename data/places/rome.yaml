@@ -868,8 +868,9 @@
         How many there were is not known, nor when they were made: scholars have dated them
         with the wall itself, or to about 90–80 BCE. They are drawn from 87 BCE, when the
         consuls set engines on the walls. How fast the wall fell out of repair, and how much
-        of it had houses against it. It is drawn whole to 82 BCE, then losing its battlements
-        in stretches.
+        of it had houses against it. It is drawn whole to 82 BCE, then wearing away
+        from the top, stone by stone, some stretches sooner than others; what it looked like
+        in disrepair is not recorded.
       sources:
         - source: dionysius
           locator: '4.13.5'
@@ -1030,7 +1031,7 @@
     engines on them" (Appian, Civil Wars 1.66), and it was manned in 87 and 82. By about
     7 BCE it was hard to find for the buildings round it (Dionysius 4.13.5), and on its
     inner side they were commonly joined to it (Livy 1.44.4). So it is drawn whole to 82,
-    then losing its battlements while houses fill in against both faces; how fast is a
+    then wearing away from the top while houses fill in against both faces; how fast is a
     guess. By Piazza Fanti the ditch is filled from 27 BCE, for the rooms found against
     the outer face there (SITAR 13926), and by Maecenas's hall some 150 m of wall is
     gone from 39 BCE (Digital Augustan Rome, Domus: Horti Maecenatis 1). The Aurelian
@@ -11027,8 +11028,8 @@
     for drilling soldiers. The map draws the north as open turf, with a marsh in the
     middle. The south, round the Circus Flaminius, had filled with grand buildings by
     the 2nd century BCE and is drawn as worn earth. Where the grass stopped is our
-    inference, and so is that it had no trees. The paths and the damp hollows in the grass
-    are illustrative.
+    inference, and so is that it had no trees before Augustus. The paths, the ring ridden
+    into the grass and the damp hollows are illustrative.
   reasoning: >-
     The level ground between the Capitoline, the Quirinal, the Pincian and the Tiber
     (Platner & Ashby). Pleiades' point is approximate; the name is set in the middle of
@@ -11051,8 +11052,10 @@
     d'acqua"; their depth, their bends and the water in them are guesses. The height of
     the grass is illustrative. Of the paths, the way from the Porta Fontinalis into the
     Campus is attested (Livy 35.10.12, of 193 BCE), its line is not; the rest join
-    buildings to the nearest road from the years they stood, or the voting ground to the
-    river, and are guesses. Even the plain was not all empty: the marsh in its middle is
+    buildings to the nearest road, or to each other, from the years they stood, follow the
+    river, or lead to it from the voting ground, and are guesses. So is the ring worn by
+    riding in the north: Strabo has "chariot-races and other feats of horsemanship" on
+    the plain, and Dionysius horses from of old, but no track is recorded. Even the plain was not all empty: the marsh in its middle is
     drawn, the voting enclosure and the Villa Publica are points because their plans are
     not known, and tombs such as Sulla's have no known site.
 
@@ -11362,8 +11365,9 @@
   note: >-
     The way out of the city by the Porta Carmentalis, past the temple of Apollo and
     the porticoes of the Circus Flaminius towards the river’s bend. No surface of it
-    has been dated: its line is worked out from the buildings beside it. It’s drawn
-    only as far as the end of the Circus, and as trodden earth, which is a guess.
+    has been dated: its line is worked out from the buildings beside it. The Theatre of
+    Marcellus was built over the middle of it. It’s drawn only as far as the end of the
+    Circus, and as trodden earth, which is a guess.
   reasoning: >-
     The way out of the Porta Carmentalis, past the temple of Apollo and along the
     porticoes of the Circus Flaminius, to the Tarentum by the river's bend. Its course
@@ -11373,6 +11377,65 @@
     the 1st century CE, so it has none here. Drawn as trodden earth: its surface is not
     known, and the censors of 174 BCE paved the streets in the city but gravelled the
     roads outside it (Livy 41.27).
+
+- id: road-tiber-bank
+  kind: road
+  within: roma
+  location: [12.47827, 41.8916]
+  names:
+    - { text: Road along the Tiber bank, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: montalbano-2018
+      locator: 'p. 216'
+      url: 'https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf'
+      quote: >-
+        aveva origine presso la porta Carmentale e che pertanto deve risalire alla più
+        antica strutturazione del Campo Marzio
+      supports: [from, location]
+    - source: montalbano-2018
+      locator: 'p. 215'
+      url: 'https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf'
+      quote: >-
+        proveniente dal foro Olitorio e passante dietro la scena del teatro di Marcello
+      supports: [location, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A street from the Porta Carmentalis along the river, behind the stage of the Theatre
+    of Marcellus. The pieces of its paving that were found are later than 14 CE or have no
+    date. Its exact line and its earth surface are guesses.
+  reasoning: >-
+    Montalbano argues its age from where it starts, not from a dated surface. The Marble
+    Plan's evidence for the row of shops along it is imperial. It is drawn a few metres
+    in from the bank as the river is drawn, meeting the street of the vicus Aescleti,
+    which is a guess.
+
+- id: road-capitol-foot
+  kind: road
+  within: roma
+  location: [12.48026, 41.89235]
+  names:
+    - { text: Road below the Capitoline, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: sitar
+      locator: '16428'
+  confidence: uncertain
+  review: draft
+  note: >-
+    A street running north behind the temples of Apollo and Bellona, along the foot of the
+    Capitoline Hill. Its line is a modern reconstruction. The paving found on it is
+    from later centuries, so how early it was here is a guess.
+  reasoning: >-
+    The line is SITAR's reconstruction of the street network round the theatre, after
+    Vitti 2010, which it dates only broadly. It is drawn some 8 m east of that line
+    behind Bellona, clear of the portico put there. The basalt street with travertine
+    piers found east of Bellona is imperial, so this is drawn as trodden earth.
 
 - id: road-vicus-aescleti
   kind: road
@@ -11906,7 +11969,7 @@
       quote: >-
         This formal public landscape probably encompassed the area from the modern
         Piazza del Popolo up to the pavements of the
-      supports: []
+      supports: [location]
     - source: digital-augustan-rome
       locator: 'Campus Martius'
       url: https://www.digitalaugustanrome.org/records/campus-martius/
@@ -11917,17 +11980,20 @@
   review: draft
   note: >-
     The groves and walks round his tomb that Augustus opened to the public, by Suetonius
-    in 28 BCE. Strabo puts a large grove behind it, so the map draws only that part.
-    Its bounds, its trees and the lines of its walks are guesses, and so is that the
-    trees were young when it opened.
+    in 28 BCE. Strabo puts a large grove behind it. The park probably reached south
+    to the obelisk as well, and is drawn there as scattered trees that thin out into the
+    open plain. Its bounds, its trees and the lines of its walks are guesses, and so is
+    that the trees were young when it opened.
   reasoning: >-
     Suetonius gives Augustus' sixth consulship, 28 BCE. Digital Augustan Rome gives 28 in
     its article on the Mausoleum and 29 in the one on the Campus, citing the same
     passages; the consulship decides it. Suetonius has the groves round the tomb and
-    Strabo a large one behind it: the door was on the south, so behind is north. Only
-    that is drawn, between the Via Flaminia and the river. Digital Augustan Rome thinks
-    the park "probably" also reached south to the obelisk's pavement; no walk or tree of
-    it is attested there, so that ground is left as turf. No source names the trees of the grove (the evergreens
+    Strabo a large one behind it: the door was on the south, so behind is north, and the
+    grove proper is drawn there, between the Via Flaminia and the river. Digital Augustan
+    Rome thinks the park "probably" also reached south to the obelisk's pavement, which
+    agrees with Suetonius. No walk or tree is attested there, and the plain between was
+    still open field, so it is drawn as turf with clumps of trees, thinning from the tomb
+    southwards, all of them guessed. No source names the trees of the grove (the evergreens
     Strabo describes were on the mound). They are drawn small, as if planted for the
     opening, though an older wood may have been taken in. "Silvae Mausolei Augusti" is a
     description from Suetonius' words, not a recorded name.
@@ -20165,6 +20231,49 @@
     Augustan Rome), so it is dated 138–130 and shown from the middle of that span, its
     works undrawn.
 
+- id: porticus-apollinis-bellonae
+  kind: portico
+  within: roma
+  location: [12.47984, 41.89239]
+  names:
+    - { text: Portico of Apollo and Bellona, lang: en, preferred: true }
+  from: c. 32 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: columns
+      guessed: >-
+        One row of plain Tuscan columns, 5 m high. The portico was of peperino, a grey
+        stone; it is drawn plastered.
+    - part: walls
+      guessed: >-
+        How deep it was, and how far it stood from the temples.
+    - part: roof
+      guessed: >-
+        A lean-to roof of tiles, as on other porticoes.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Bellona Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/bellona-aedes/'
+      quote: >-
+        An L-shaped peperino portico enveloped the NW edge of the precinct
+      supports: [location, form]
+    - source: vitti-2010
+      locator: '§ 1'
+      quote: >-
+        il portico a nord e ad est dei templi di Apollo e di Bellona
+      supports: [location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A portico in the shape of an L that marked off the temples of Apollo and Bellona and
+    hid the slope of the Capitoline behind them. When it was built is not known: it is
+    drawn from the rebuilding of Bellona’s temple.
+  reasoning: >-
+    Digital Augustan Rome puts it round the northwest edge of the precinct, yet has it
+    screen the Capitol's slope, which is on the east. Vitti has it north and east of the
+    temples, which is followed. The remains do not match the Marble Plan's later version.
+
 - id: aedes-bellonae
   kind: temple
   within: roma
@@ -20830,13 +20939,20 @@
           supports: [guessed]
     - part: base
       known: >-
-        A large open space, paved under Augustus. No remains of stands or of a barrier
-        have been found.
+        A large open space, paved in travertine under Augustus. No remains of stands or
+        of a barrier have been found.
       guessed: >-
-        When it was paved, drawn from 20 BCE, and the stone, drawn as travertine. Its
-        edges, never clearly defined.
+        When it was paved, drawn from 20 BCE. Its edges, never clearly defined: the
+        paving is drawn giving out into bare earth, except along the porticoes.
       from: 20 BCE
       sources:
+        - source: montalbano-2018
+          locator: 'p. 145 n. 714'
+          url: 'https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf'
+          quote: >-
+            La pavimentazione in lastre di travertino, rinvenuta in più punti, risale
+            infatti all'età augustea
+          supports: [known]
         - source: digital-augustan-rome
           locator: 'Circus Flaminius'
           url: 'https://www.digitalaugustanrome.org/records/circus-flaminius/'
@@ -22538,7 +22654,8 @@
         13.6 m.
       guessed: >-
         How deep the whole was, drawn 125 m. The steps and the court’s paving. How much
-        stood in each year of the works.
+        stood in each year of the works. The step in its east wall and roof, round the
+        corner of the temple of Apollo.
       sources:
         - source: ciancio-rossetto-2022
           locator: '§ 6'

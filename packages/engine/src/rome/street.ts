@@ -43,8 +43,7 @@ export const DOOR_CLEAR_M = 1.3
 
 /**
  * A warehouse's storerooms: how wide each is at least, half its door and the door's height,
- * metres, as the shader paints them too (ModelLayer `wallPaint`). Generated: rooms some 4 to 5 m
- * wide with one tall door are the common kind at Ostia and on the Marble Plan.
+ * metres, as the shader paints them too (ModelLayer `wallPaint`). The sizes are guesses.
  */
 export const STORE = { bay: 4.2, half: 0.75, high: 2.45 }
 

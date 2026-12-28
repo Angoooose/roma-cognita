@@ -41,7 +41,16 @@ import {
   ROOF,
   storeys,
 } from './city.ts'
-import { excavatedHouses, OUTSIDE, profileAt, TRANSTIBERIM, type Profile } from './areas.ts'
+import {
+  excavatedHouses,
+  BANKSIDE,
+  OUTSIDE,
+  profileAt,
+  SUBURBAN,
+  GATE_SUBURB,
+  TRANSTIBERIM,
+  type Profile,
+} from './areas.ts'
 import { cragRings, noise, onPlane, type Patch, sculpt, scrubOn, uncut } from './crag.ts'
 import { unread } from '../load.ts'
 import { basinBank, digBasin, patchGround, raiseGround, endedAt, outside } from './dug.ts'
@@ -58,11 +67,39 @@ import {
   OPEN_HILLS,
   type Curve,
 } from './extent.ts'
+import { fords, joined, wornLanes, zeroLines, type WornLane } from './network.ts'
 import { layFurniture } from './furniture.ts'
-import { layPlot, orchardRows, type Plot, USE, useOf } from './plots.ts'
+import { mulberry32 } from './random.ts'
+import {
+  boundaries,
+  inPoly,
+  openGround,
+  rowsIn,
+  shareOut,
+  sizeOf,
+  spanOf,
+  without,
+} from './holdings.ts'
+import {
+  type Field,
+  layField,
+  layPlot,
+  orchardRows,
+  type Plot,
+  USE,
+  useOf,
+  usesOf,
+  vineRows,
+} from './plots.ts'
 import { COMPITUM_APART_M, layShrines, renewed, SHRINE, type Wall } from './shrines.ts'
 import { COURSES, layCourse } from './aqueducts.ts'
-import { DEFAULT_TEMPLE, DESIGNS, type Design, planeBearing } from './designs.ts'
+import {
+  DEFAULT_TEMPLE,
+  designFootprints,
+  DESIGNS,
+  type Design,
+  planeBearing,
+} from './designs.ts'
 import { ARCH_HALF_M, BREACHES, type Course, type CourseGate, STEP_M } from './servian.ts'
 import {
   type Fields,
@@ -84,6 +121,7 @@ import {
   ribbonRing,
   setLevels,
   toRibbons,
+  parkTrees,
   wetPlants,
 } from './campus.ts'
 import { bandBehind, type Wharf, wharfGround } from './wharf.ts'
@@ -805,10 +843,14 @@ const PLOT = {
   tree: 0.3,
 }
 /**
- * The holdings on the open east of the Caelian (extent.ts `caelian-east`): how wide and deep,
- * the path between two, the way they lie, degrees, and the share with a hut. All guesses.
+ * The holdings on the open east of the Caelian (extent.ts `caelian-east`) and between the
+ * suburbs' lanes (`QUARTERS` `roofed`), which holdings.ts shares out: the way they lie where no
+ * lane is near, degrees; how far they keep from the middle of a lane, metres; the share of them
+ * with a hut; and the share of those outside the Porta Esquilina dug for sand, till the year
+ * `dugTo`: Cicero has sandpits there (_For Cluentius_ 37), and quarries dug there were worked to
+ * about 50 BCE (SITAR 3335, 13374). The sizes and shares are guesses.
  */
-const HOLDING = { wide: 24, deep: 34, path: 1.6, turn: -24, hut: 0.22 }
+const HOLDING = { turn: -24, lane: 2.7, hut: 0.3, pits: 0.035, dugTo: -49 }
 /** The last year that ground is all holdings: its first houses come after. */
 const OPEN_HILL_TO = -27
 /** How far from a gate's middle no shrine stands, metres: the gate, its court and its traffic. */
@@ -835,14 +877,30 @@ const SUBURB = {
   density: [0.55, 0.25],
   /** How far every part of a suburban building keeps from a road's or street's line: its drawn half-width, about 5 m, and a margin. */
   roadClear: 8,
+  /** How near that line a house of a suburb laid out in lanes comes, on the road's edge. */
+  kerb: 5.5,
   /** The same from a way of trodden earth, whose edge is worn, not kerbed. */
   wayClear: 6,
   /** The most the ground may fall across a house and its yard, metres: they stand on one level. */
   fall: 2.6,
   /** How far from a gate the road is lined with rows of shops, metres. */
   shops: 320,
-  /** The deepest row of plots from a road that is built on, from 0. */
-  rows: 3,
+  /** Over how far along a road its buildings tend to be of one kind, metres, and the share of the rows of shops under a portico. */
+  alike: 46,
+  porticoes: 0.35,
+  /** The parts of a plot's front tried in turn till a building fits, and the narrowest, metres. */
+  fronts: [
+    [0, 1],
+    [0.2, 1],
+    [0, 0.8],
+    [0.42, 1],
+    [0, 0.58],
+  ],
+  least: 10,
+  /** How near the middle of a suburb's own lane a house may stand, metres. */
+  path: 0.9,
+  /** The sharpest corner between two of its lanes, radians. */
+  sharpest: 0.75,
   /** How far a building or its yard keeps from the middle of a lane between the fields, metres. */
   lane: 3,
   /** How far houses off the roads keep from a garden, clear of the trees along its edge, metres. */
@@ -883,14 +941,11 @@ const OPEN_BEHIND = 1
 const GROWN: {
   /** Houses along these roads, by distance from the wall: [out to, curve]. */
   roads: Record<string, [number, Curve][]>
-  /** Areas built off the roads, lon/lat: houses, or warehouses. */
+  /** Areas built off the roads, lon/lat, filled with warehouses. */
   areas: {
     id: string
     ring: [number, number][]
     curve: Curve
-    kind: 'house' | 'warehouse'
-    /** Built on every row of plots, not only the first few from a road: no known road runs through it. */
-    deep?: boolean
   }[]
   /** Roads whose rows of shops run on past the gates' (`SUBURB.shops`), to this far from a gate, metres. */
   shops: Record<string, number>
@@ -1017,7 +1072,6 @@ const GROWN: {
     // the first half of the 1st c. B.C." (DAR, Emporium).
     {
       id: 'emporium',
-      kind: 'warehouse',
       ring: [
         [12.4812, 41.888],
         [12.478, 41.887],
@@ -1039,86 +1093,6 @@ const GROWN: {
         [-49, 0.87],
         [-26, 0.95],
         [13, 1],
-      ],
-    },
-    // Outside the Porta Esquilina, south of the Labicana, where the excavated houses of
-    // the 2nd century BCE lie (SITAR 2555, 2770, 13830, 2748). Few, though, until late: it was
-    // ground of sandpits, where Cicero has a murder done outside the gate (Pro Cluentio 37)
-    // and pozzolana was still dug to about 50 BCE (SITAR 3335, 13374), and most of its houses
-    // that are dated are Augustan. The share is of its plots.
-    {
-      id: 'esquiline-south',
-      kind: 'house',
-      deep: true,
-      ring: [
-        [12.5015, 41.895],
-        [12.5075, 41.895],
-        [12.5085, 41.8895],
-        [12.502, 41.89],
-      ],
-      curve: [
-        [-132, 0.1],
-        [-79, 0.15],
-        [-49, 0.2],
-        [-26, 0.3],
-        [13, 0.55],
-      ],
-    },
-    // Some 450 m beyond that gate, by the later Via Merulana's far end: a house "edificata in
-    // età augustea" was the first on its ground (SITAR 2945), and rooms of others in
-    // net-faced concrete stood by it (2966, 7246).
-    {
-      id: 'merulana',
-      kind: 'house',
-      deep: true,
-      ring: [
-        [12.5052, 41.8908],
-        [12.5085, 41.8908],
-        [12.509, 41.8882],
-        [12.5052, 41.8878],
-      ],
-      curve: [
-        [-27, 0],
-        [13, 0.5],
-      ],
-    },
-    // The Caelian by the later Lateran, on ground of tombs and fields: a great house there
-    // "presenta fasi dall'epoca augustea" (SITAR 3877), with net-faced walls partly of that
-    // age (3876). None is known before.
-    {
-      id: 'caelian-outer',
-      kind: 'house',
-      deep: true,
-      ring: [
-        [12.4998, 41.8885],
-        [12.5032, 41.8878],
-        [12.5036, 41.8852],
-        [12.5002, 41.8855],
-      ],
-      curve: [
-        [-27, 0],
-        [13, 0.35],
-      ],
-    },
-    // The valley between the Quirinal and the Pincian: a house of the late 2nd century
-    // with fine floors (SITAR 2091, 2040), about 250 m from the wall and from any road
-    // that is known.
-    {
-      id: 'quirinal-pincian',
-      kind: 'house',
-      deep: true,
-      ring: [
-        [12.483, 41.901],
-        [12.488, 41.901],
-        [12.4885, 41.906],
-        [12.483, 41.906],
-      ],
-      // Walls and a fountain-house from about 27 BCE on (SITAR 1989).
-      curve: [
-        [-132, 0.3],
-        [-79, 0.4],
-        [-26, 0.4],
-        [13, 0.5],
       ],
     },
   ],
@@ -1185,9 +1159,6 @@ const LATE_TOMBS = { share: 0.42, years: [-25, 14] }
  */
 const ENCROACHING = { step: 9, share: 0.34, out: [2.6, 4.3], until: -11 }
 
-/** How far inside an area of `GROWN` its houses thin out to its edge, metres. */
-const GROWN_EDGE = 80
-
 /**
  * The quarters outside the wall on the southern Campus and by the river, each laid out as
  * the city is (city.ts `layCity`): crooked lanes grown from the roads, and buildings wall
@@ -1209,6 +1180,19 @@ const QUARTERS: {
   profile?: Profile
   /** Its ground is turf and earth, as a suburb's (`greenGround`), not a market's trodden earth. */
   green?: boolean
+  /**
+   * The share of its ground under a roof by year, for a suburb that thins out into gardens and
+   * fields: it is filled to that share (extent.ts `fillTo`) and not to `curve`, nearest `from`
+   * first but for a draw that scatters it, and the plots not built on are worked.
+   */
+  roofed?: Curve
+  /**
+   * How far in from its outline some buildings are missing, where not `QUARTER_EDGE.thin`:
+   * less where streets and buildings bound it and it does not end in open ground.
+   */
+  thin?: number
+  /** How much of a building's turn is a draw and not how near `from` it is, where not `SCATTER.draw`. */
+  draw?: number
 }[] = [
   // The Pallacinae, "inhabited at least since the time of Sulla" (Digital Augustan Rome):
   // baths and a dinner in 81 (Cicero, Pro Roscio 18), floors of late Republican buildings
@@ -1257,6 +1241,90 @@ const QUARTERS: {
         [12.4803, 41.8942],
         [12.48, 41.8937],
       ],
+    ],
+  },
+  // Between the Circus Flaminius and the river, round the temple of Castor and Pollux: the Marble
+  // Plan from the Via Anicia "shows commercial horrea (warehouses) flanking the temple" (Digital
+  // Augustan Rome, Circus Flaminius) along the street by the bank. That plan is imperial; that
+  // warehouses stood here before it, and how many by when, are guesses.
+  {
+    id: 'circus-river',
+    thin: 0,
+    ring: [
+      [12.47583, 41.89282],
+      [12.4784, 41.89179],
+      [12.47822, 41.89167],
+      [12.47769, 41.89177],
+      [12.47717, 41.89187],
+      [12.47666, 41.8919],
+      [12.47598, 41.89188],
+      [12.47563, 41.89208],
+      [12.47562, 41.89254],
+    ],
+    from: [12.4783, 41.89175],
+    curve: [
+      [-132, 0.4],
+      [-49, 0.7],
+      [-19, 1],
+    ],
+    profile: BANKSIDE,
+  },
+  // Along the Capitol's foot, east and north of the porticoes: the ground between the hill,
+  // the Forum Boarium and the Tiber "fu in massima parte urbanizzata in età medio
+  // repubblicana" (LaboratorioRoma, Teatro di Marcello), and an apartment block, undated,
+  // stood near the Piazza Campitelli (Terrenato and others, Internet Archaeology 31). Which
+  // houses stood is a guess.
+  {
+    id: 'campitelli',
+    thin: 0,
+    ring: [
+      [12.47884, 41.89372],
+      [12.47975, 41.89362],
+      [12.4808, 41.89328],
+      [12.48074, 41.89298],
+      [12.48052, 41.8927],
+      [12.48054, 41.89237],
+      [12.48062, 41.89204],
+      [12.48073, 41.89172],
+      [12.48081, 41.89139],
+      [12.48053, 41.89124],
+      [12.48041, 41.8917],
+      [12.48036, 41.89209],
+      [12.48033, 41.89242],
+      [12.48031, 41.89272],
+      [12.48008, 41.89294],
+      [12.47998, 41.89323],
+    ],
+    from: [12.4806, 41.892],
+    curve: [
+      [-132, 0.7],
+      [-19, 1],
+    ],
+  },
+  // North and west of the Porticus Philippi: by the late 1st century BCE the edges of the
+  // porticoes "were already occupied by other structures" (Digital Augustan Rome, Porticus
+  // Octaviae). What they were, and where, is not known: houses here are a guess.
+  {
+    id: 'philippi',
+    thin: 6,
+    ring: [
+      [12.47637, 41.89345],
+      [12.47597, 41.89371],
+      [12.47666, 41.89396],
+      [12.47767, 41.89397],
+      [12.47844, 41.894],
+      [12.47881, 41.89381],
+      [12.47863, 41.89373],
+      [12.47847, 41.89356],
+      [12.47788, 41.89379],
+      [12.47731, 41.89309],
+    ],
+    from: [12.4786, 41.8939],
+    curve: [
+      [-132, 0.2],
+      [-49, 0.5],
+      [-19, 0.9],
+      [13, 1],
     ],
   },
   // Where the Theatre of Marcellus went up: Caesar was blamed "for tearing down the
@@ -1363,8 +1431,180 @@ const QUARTERS: {
       [13, 0.5],
     ],
   },
+  // Outside the Porta Esquilina, south of the Labicana, where houses of the 2nd century BCE
+  // were dug 216–440 m out (SITAR 2555, 2770, 13830, 2748). Few, though, until late: it was
+  // ground of sandpits, where Cicero has a murder done outside the gate (Pro Cluentio 37) and
+  // pozzolana was still dug to about 50 BCE (SITAR 3335, 13374), and most of its houses that are
+  // dated are Augustan. By the later Via Merulana's far end one "edificata in età augustea"
+  // was the first on its ground (SITAR 2945), and rooms of others in net-faced concrete stood
+  // by it (2966, 7246). "The inhabited areas" outside the wall were "many and large" by about
+  // 7 BCE (Dionysius 4.13.4), but there was no massive spread to the north-east and east
+  // (Digital Augustan Rome, Continentia): so a fifth of its ground at the most, a guess, against
+  // some three fifths in the Subura.
+  {
+    id: 'esquiline-south',
+    ring: [
+      [12.504, 41.8957],
+      [12.5058, 41.8952],
+      [12.5086, 41.894],
+      [12.5101, 41.8927],
+      [12.5094, 41.8903],
+      [12.5086, 41.8881],
+      [12.5056, 41.8878],
+      [12.5036, 41.8884],
+      [12.5017, 41.8893],
+      [12.5016, 41.8911],
+      [12.5036, 41.8917],
+    ],
+    from: [12.5036, 41.8945],
+    curve: [[-132, 1]],
+    roofed: [
+      [-132, 0.03],
+      [-79, 0.045],
+      [-49, 0.06],
+      [-26, 0.11],
+      [13, 0.2],
+    ],
+    profile: SUBURBAN,
+    green: true,
+  },
+  // The Caelian by the later Lateran, on ground of tombs and fields: a great house there
+  // "presenta fasi dall'epoca augustea" (SITAR 3877), with net-faced walls partly of that
+  // age (3876). None is known before.
+  {
+    id: 'caelian-outer',
+    ring: [
+      [12.5018, 41.8888],
+      [12.5034, 41.8882],
+      [12.5046, 41.8872],
+      [12.504, 41.8853],
+      [12.5012, 41.8851],
+      [12.5008, 41.886],
+      [12.5017, 41.887],
+    ],
+    from: [12.5018, 41.8882],
+    curve: [[-132, 1]],
+    roofed: [
+      [-27, 0],
+      [13, 0.13],
+    ],
+    profile: SUBURBAN,
+    green: true,
+  },
+  // The valley between the Quirinal and the Pincian: a house of the late 2nd century
+  // with fine floors (SITAR 2091, 2040), about 250 m from the wall and from any road
+  // that is known, and walls and a fountain-house from about 27 BCE on (SITAR 1989). Large
+  // houses standing apart in their gardens, then.
+  {
+    id: 'quirinal-pincian',
+    ring: [
+      [12.4832, 41.9008],
+      [12.4856, 41.9011],
+      [12.4882, 41.9022],
+      [12.4885, 41.9045],
+      [12.487, 41.9052],
+      [12.4852, 41.9035],
+      [12.4838, 41.9032],
+    ],
+    from: [12.4858, 41.9014],
+    curve: [[-132, 1]],
+    roofed: [
+      [-132, 0.05],
+      [-79, 0.07],
+      [-26, 0.08],
+      [13, 0.12],
+    ],
+    profile: SUBURBAN,
+    green: true,
+  },
+  // Outside three gates on the south, where nothing dug shows houses in these years or rules
+  // them out (SITAR dates its walls there no nearer than 509 BCE – 476 CE, or from 27 BCE on): Digital Augustan Rome leaves blank "the SE ridges of both the Caelian and Aventine
+  // outside the wall" for want of evidence, and says further work "may substantiate more or less
+  // intensive sprawl" there (Continentia). They are drawn on what the texts say of the whole city:
+  // inhabited places round it "many and large", so joined to it that none could tell where it
+  // ended (Dionysius 4.13.3–4, about 7 BCE), and a law on the streets, probably of Caesar's time, "within
+  // one mile where there shall be continuous habitation" (Tabula Heracleensis 20). So close-built
+  // at the gate, thinning to gardens. Their outlines, sizes and years are guesses.
+  {
+    id: 'aventine-raudusculana',
+    ring: [
+      [12.4798, 41.8816],
+      [12.4814, 41.8809],
+      [12.4837, 41.8802],
+      [12.4838, 41.8789],
+      [12.4844, 41.8781],
+      [12.4833, 41.8774],
+      [12.4818, 41.8777],
+      [12.4802, 41.8783],
+      [12.4793, 41.8796],
+    ],
+    from: [12.4833, 41.8798],
+    curve: [[-132, 1]],
+    roofed: [
+      [-132, 0.01],
+      [-79, 0.025],
+      [-49, 0.05],
+      [-26, 0.08],
+      [13, 0.17],
+    ],
+    draw: 0.3,
+    profile: GATE_SUBURB,
+    green: true,
+  },
+  {
+    id: 'aventine-naevia',
+    ring: [
+      [12.488, 41.8783],
+      [12.4889, 41.8792],
+      [12.4894, 41.8804],
+      [12.4895, 41.8813],
+      [12.4908, 41.8811],
+      [12.4919, 41.8799],
+      [12.4921, 41.8783],
+      [12.4907, 41.8773],
+      [12.489, 41.8774],
+    ],
+    from: [12.4892, 41.879],
+    curve: [[-132, 1]],
+    roofed: [
+      [-79, 0],
+      [-49, 0.025],
+      [-26, 0.06],
+      [13, 0.17],
+    ],
+    draw: 0.3,
+    profile: GATE_SUBURB,
+    green: true,
+  },
+  // The Caelian's houses are Augustan inside the wall and out (see `GROWN.bare`), so none before.
+  {
+    id: 'caelian-gate',
+    ring: [
+      [12.4937, 41.8848],
+      [12.4952, 41.8857],
+      [12.4964, 41.8848],
+      [12.4977, 41.8843],
+      [12.4976, 41.883],
+      [12.4963, 41.8823],
+      [12.4949, 41.8827],
+      [12.494, 41.8836],
+    ],
+    from: [12.495, 41.8851],
+    curve: [[-132, 1]],
+    roofed: [
+      [-27, 0],
+      [13, 0.18],
+    ],
+    draw: 0.3,
+    profile: GATE_SUBURB,
+    green: true,
+  },
 ]
-/** The largest building across the river with a flat terrace for a roof, m²: a guess. */
+/** The quarters that thin out into gardens and fields, and the share of each under a roof. */
+export const SUBURBS = QUARTERS.flatMap(({ id, roofed }) =>
+  roofed ? [{ id, roofed }] : [],
+)
+/** The largest building in a suburb or across the river with a flat terrace for a roof, m²: a guess. */
 const TERRACE_M2 = 60
 /**
  * The grove round a basin, beyond the rows on its quay: a tree in each square `step` across,
@@ -1377,6 +1617,13 @@ const BASIN_GROVE = { step: 8, reach: 75, share: 0.8, seed: 2023 }
 const ACROSS_RIVER = new Set(['via-aurelia', 'via-campana'])
 /** How far a quarter's outline wanders, metres, and how far in from it some buildings are missing. */
 const QUARTER_EDGE = { wander: 9, thin: 22, share: 0.4 }
+/**
+ * How a suburb (`QUARTERS` `roofed`) is scattered: how much of a building's turn is a draw and
+ * not how near it is; the share of the plots within `verge` metres of a road left to the
+ * tombs that lined it; how near a house a garden's tree is planted, metres; and the least a
+ * building's back may be of its front, or its front of its back, so none is a wedge.
+ */
+const SCATTER = { draw: 0.62, tombs: 0.35, verge: 26, tree: 28, tapers: 0.45 }
 
 /** A quarter's outline, wandering a little, so its edge is no ruled line. */
 function quarterRing(ring: [number, number][]): Pt[] {
@@ -1428,9 +1675,7 @@ function boariumGround(places: Map<string, Place>): Pt[] | null {
  * suburb's houses stand on farm plots, and keep them.
  */
 export function builtGround(): Pt[][] {
-  return GROWN.areas
-    .filter((a) => a.kind !== 'house')
-    .map((a) => a.ring.map((c) => projection.forward(...c)))
+  return GROWN.areas.map((a) => a.ring.map((c) => projection.forward(...c)))
 }
 
 /** The `green` quarters' ground: turf between the houses, ending at the fields' hedges (fields.ts). */
@@ -2817,6 +3062,7 @@ export function bakeModel(m: ModelInput) {
       out: at(p[0] + n[0] * face, p[1] + n[1] * face),
       in: at(p[0] - n[0] * inside, p[1] - n[1] * inside),
       mid: at(p[0], p[1]),
+      fallen: at(p[0] + n[0] * (face + 0.7), p[1] + n[1] * (face + 0.7)),
     }
   })
   const rawWalk = sides.map((sd) => Math.max(sd.mid + WALL.walk, sd.in + 0.4))
@@ -2908,6 +3154,7 @@ export function bakeModel(m: ModelInput) {
         round(sides[i].in),
         round(walk[i]),
         wear[i],
+        round(sides[i].fallen),
       ]
       run.push(pt)
       runAgger ||= i >= a0 && i <= a1
@@ -3727,6 +3974,15 @@ export function bakeModel(m: ModelInput) {
             kind: draw([p[1], p[0]]) < 0.75 ? TREE.fruit : TREE.olive,
             r: 1.4 + draw(p) * 0.7,
           })
+    if (use === USE.vines)
+      for (const p of vineRows(ring))
+        if (draw(p) > 0.1)
+          courtyardTrees.push({
+            at: p,
+            years,
+            kind: TREE.fruit,
+            r: 0.5 + draw([p[1], p[0]]) * 0.25,
+          })
     const c = middleOf(ring)
     if (use !== USE.orchard && use !== USE.vines && draw(c) < PLOT.tree)
       courtyardTrees.push({ at: c, years: [years[0], last(c)] })
@@ -3920,6 +4176,11 @@ export function bakeModel(m: ModelInput) {
   const overRiver = (p: Pt) => m.overRiver.some((r) => inRing(p, r))
   const quarters = QUARTERS.map((q) => ({ ...q, pts: quarterRing(q.ring) }))
   const kept = [...GROWN.open.map(ringOf), ...quarters.map((q) => q.pts)]
+  /** Of those, the ground no house is put against the wall on: a suburb's houses may reach it. */
+  const keptFoot = [
+    ...GROWN.open.map(ringOf),
+    ...quarters.filter((q) => !q.roofed).map((q) => q.pts),
+  ]
   const gateAt = new Map(m.course.gates.map((gt) => [gt.name, gt.at]))
   const bare = GROWN.bare.flatMap(({ gate, r }) => {
     const at = gateAt.get(gate)
@@ -3934,7 +4195,7 @@ export function bakeModel(m: ModelInput) {
     return d < Infinity ? d : distToRing(p, m.circuit)
   }
   /** Clear of every road, street and earth way by their drawn width and a margin, all along its outline. */
-  const clearOfRoads = (ring: Pt[]) =>
+  const clearOfRoads = (ring: Pt[], clear = SUBURB.roadClear) =>
     ring.every((a, k) => {
       const c = ring[(k + 1) % ring.length]
       const L = Math.hypot(c[0] - a[0], c[1] - a[1])
@@ -3943,10 +4204,20 @@ export function bakeModel(m: ModelInput) {
           a[0] + ((c[0] - a[0]) * t) / (L || 1),
           a[1] + ((c[1] - a[1]) * t) / (L || 1),
         ]
-        if (streetGrid.nearest(q).d < SUBURB.roadClear) return false
+        if (streetGrid.nearest(q).d < clear) return false
         if (wayGrid.nearest(q).d < SUBURB.wayClear) return false
       }
       return true
+    })
+  /** Clear of some lines by a margin, all along its outline, and not across one. */
+  const offLines = (lines: SegmentGrid, ring: Pt[], clear: number) =>
+    ring.every((a, k) => {
+      const c = ring[(k + 1) % ring.length]
+      const n = Math.max(1, Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1]) / 2))
+      return Array.from({ length: n }, (_, i): Pt => [
+        a[0] + ((c[0] - a[0]) * i) / n,
+        a[1] + ((c[1] - a[1]) * i) / n,
+      ]).every((q) => lines.nearest(q).d >= clear)
     })
   /** Clear of the lanes between the fields, all along its outline. */
   const clearOfLanes = (ring: Pt[]) =>
@@ -3993,25 +4264,178 @@ export function bakeModel(m: ModelInput) {
 
   /** Trees in the gardens behind the quarters' houses, planted after the rest so that they move none. */
   const quarterTrees: typeof courtyardTrees = []
-  /** The lanes of the quarter across the river, worn in the turf (engine lanes.ts). */
-  const quarterLanes: Pt[][] = []
+  /** The lanes of the suburbs and the quarter across the river, joined to the roads (network.ts). */
+  /** The houses of each suburb, by its quarter, and where its buildings are in `fabric`. */
+  const suburbs = new Map<
+    string,
+    { homes: { ring: Pt[]; years: [number, number] }[]; fabric: [number, number] }
+  >()
+  /** Those lanes as they are worn, each stretch in its years (network.ts). */
+  const worn: WornLane[] = []
+  /** What a lane outside the wall leads to: the roads and streets, and the ways of trodden earth. */
+  const leadsTo: Pt[][] = [...m.streets.map((l) => l.pts), ...m.landings]
+  /** How hard a metre of ground outside the wall is to lay a lane over: a stream is forded only where it must be. */
+  const crossing = (p: Pt) => {
+    if (onWall(p) || inCircuit(p[0], p[1]) || insideMonument(p) || isOpen(p))
+      return Infinity
+    if (monumentGrid.nearest(p).d < 2 || sample(m.water, p[0], p[1], -1) < 6)
+      return Infinity
+    if (m.grounds.some((gr) => inRing(p, gr.ring))) return Infinity
+    return toStream(p) < 6 ? 5 : 1
+  }
+  /** A lane but for what lies under a known building, whenever it stands. */
+  const offKnown = (l: Pt[]) => {
+    const runs: Pt[][] = [[]]
+    for (const [i, b] of l.entries()) {
+      const a = l[Math.max(0, i - 1)]
+      const n = i ? Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3)) : 1
+      for (let k = 1; k <= n; k++) {
+        const p: Pt = [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]
+        if (!clearing.some((mo) => inside(p, mo))) runs[runs.length - 1].push(p)
+        else if (runs[runs.length - 1].length) runs.push([])
+      }
+    }
+    return runs.filter((r) => r.length > 1)
+  }
+  /** The tracks between the fields where a quarter has grown over them: its oldest lanes. */
+  const tracksIn = (ring: Pt[]) => {
+    const closed = [...ring, ring[0]]
+    const box = bounds(ring, 30) as [number, number, number, number]
+    return zeroLines(m.fields.laneSide, box, 6, 8).flatMap((l) => {
+      const runs: Pt[][] = [[]]
+      for (const p of l)
+        if (
+          // On past its edge, to where the fields' own are drawn.
+          (inRing(p, closed) || distToRing(p, closed) < 26) &&
+          crossing(p) < Infinity &&
+          streetGrid.nearest(p).d > 1
+        )
+          runs[runs.length - 1].push(p)
+        else if (runs[runs.length - 1].length) runs.push([])
+      return runs.filter((r) => r.length > 4)
+    })
+  }
+  /** Builds a suburb out from `from` to the share of its ground its curve asks for (`QUARTERS` `roofed`). */
+  const suburb = (
+    id: string,
+    ring: Pt[],
+    from: Pt,
+    reach: number,
+    curve: Curve,
+    buildings: Map<number, typeof city.lots>,
+    gardens: Pt[],
+    lanes: SegmentGrid,
+    scatter: number,
+  ) => {
+    const closed = [...ring, ring[0]]
+    const inGarden = (p: Pt) => m.grounds.some((gr) => inRing(p, gr.ring))
+    let ground = 0
+    const [x0, y0, x1, y1] = bounds(ring, 0)
+    for (let y = y0; y <= y1; y += 10)
+      for (let x = x0; x <= x1; x += 10)
+        if (inRing([x, y], ring) && !inCircuit(x, y) && !inGarden([x, y])) ground += 100
+    const toRoad = (p: Pt) =>
+      Math.min(...[...roadGrids.values()].map((g) => g.nearest(p).d))
+    const items = [...buildings].flatMap(([tone, parts]) => {
+      const sites = [...new Set(parts.map((l) => l.whole ?? l.pts))]
+      const corners = sites.flat()
+      if (!corners.every((p) => allowed(p, true) && at(p[0], p[1]) > 0)) return []
+      if (
+        !sites.every(
+          (site) =>
+            clearOfRoads(site, SUBURB.kerb) &&
+            offLines(lanes, site, SUBURB.path) &&
+            clearOfGardens(site) &&
+            !keptBeside.some((k) => overlaps(site, k)),
+        )
+      )
+        return []
+      const wedge = parts.some(({ pts: [a, b, c, d] }) => {
+        const long = (p: Pt, q: Pt) => Math.hypot(q[0] - p[0], q[1] - p[1])
+        const least = (p: number, q: number) => Math.min(p, q) / (Math.max(p, q) || 1)
+        return (
+          least(long(a, b), long(c, d)) < SCATTER.tapers ||
+          least(long(b, c), long(d, a)) < SCATTER.tapers
+        )
+      })
+      if (wedge) return []
+      const c = middleOf(corners)
+      const roll = hash2(tone * 977, tone * 313)
+      const tombs = toRoad(c) < SCATTER.verge && roll < SCATTER.tombs
+      const frayed = distToRing(c, closed) < QUARTER_EDGE.thin && roll < QUARTER_EDGE.share
+      const near = Math.hypot(c[0] - from[0], c[1] - from[1]) / reach
+      return tombs
+        ? []
+        : [
+            {
+              tone,
+              parts,
+              sites,
+              c,
+              frayed,
+              size: parts
+                .filter((l) => !OPEN_GROUND.has(l.kind))
+                .reduce((t, l) => t + lotArea(l.pts), 0),
+              key:
+                near * (1 - scatter) +
+                hash2(tone * 811, tone * 97) * scatter +
+                (frayed ? 1 : 0),
+              passing: until(corners) < WINDOW[1],
+            },
+          ]
+    })
+    const years = fillTo(items, ground, curve)
+    asAsked(id, items, years, ground, curve)
+    const houses: { c: Pt; from: number; sites: Pt[][]; to: number }[] = []
+    // The ground no house stands on yet is worked (holdings.ts, below).
+    items.forEach(({ tone, parts, sites, c }, i) => {
+      const year = years[i]
+      if (year === null) return
+      houses.push({ c, from: year, sites, to: until(sites.flat()) })
+      for (const l of parts) {
+        // No large building has a flat roof: tiled, as the rest are.
+        const terrace = l.roof === ROOF.flat && !OPEN_GROUND.has(l.kind)
+        const roof = terrace && lotArea(l.pts) > TERRACE_M2 ? ROOF.along : l.roof
+        put(l.pts, l.h, frontKind(l), roof, year, tone, undefined, l.whole)
+      }
+    })
+    for (const p of gardens) {
+      const first = Math.min(
+        ...houses
+          .filter((h) => Math.hypot(h.c[0] - p[0], h.c[1] - p[1]) < SCATTER.tree)
+          .map((h) => h.from),
+      )
+      if (first < Infinity && allowed(p, true) && !inGarden(p))
+        quarterTrees.push({ at: p, years: [first, crownUntil(p)] })
+    }
+    const room = items.reduce((t, b) => t + b.size, 0) / ground
+    console.log(
+      `model: ${id}, ${houses.length} of ${items.length} buildings on ${Math.round(ground / 1e4)} ha, room for ${Math.round(room * 100)}%`,
+    )
+    return houses.flatMap(({ sites, from, to }) =>
+      sites.map((ring) => ({ ring, years: [from, to] as [number, number] })),
+    )
+  }
   // The quarters on open ground, laid out as the city is, each from a seed of its own so
   // the city's streets do not depend on them.
   for (const [n, q] of quarters.entries()) {
     const rnd = mulberry32(4100 + n)
     const from = projection.forward(...q.from)
+    const tracks = q.roofed ? tracksIn(q.pts) : []
     const laid = layCity({
       circuit: q.pts,
       gates: [],
       streets: m.streets,
       pieces: [],
-      lanes: (q.lanes ?? []).map(ringOf),
+      // The tracks between the fields run on through a suburb, which grew along them.
+      lanes: [...tracks, ...(q.lanes ?? []).map(ringOf)],
       forum: [from],
       squares: [],
       monuments: [...early.map((mo) => mo.rings[0]), ...aqueductBands, ...wallBands],
       blank: [...aqueductBands, ...wallBands],
       at,
       slopeAt,
+      sharpest: q.green ? SUBURB.sharpest : undefined,
       wet: (x, y) => sample(m.water, x, y, -1) < 6,
       profileAt: () => q.profile ?? OUTSIDE,
       rand: rnd,
@@ -4024,15 +4448,54 @@ export function bakeModel(m: ModelInput) {
     // stands whole or not at all.
     const buildings = new Map<number, typeof laid.lots>()
     for (const l of laid.lots) buildings.set(l.tone, [...(buildings.get(l.tone) ?? []), l])
+    // Its lanes, joined to the roads round it, and worn from its houses to them.
+    const leaves = (p: Pt) => distToRing(p, closed) < 10 || !inRing(p, closed)
+    const edges = tracks.flatMap((l) => [l[0], l[l.length - 1]]).filter(leaves)
+    const lanes = q.green
+      ? joined(
+          [...laid.mains, ...laid.locals].flatMap(offKnown),
+          [...leadsTo, ...edges.map((p): Pt[] => [p, p])],
+          crossing,
+        )
+      : []
+    const ways = segmentsOf(lanes, 40)
+    const wear = (houses: { ring: Pt[]; years: [number, number] }[]) =>
+      worn.push(
+        ...wornLanes(lanes, leadsTo, houses, {
+          lines: tracks,
+          always: [-100000, 100000],
+          leaves,
+        }),
+      )
+    if (q.roofed) {
+      const start = fabric.length
+      const homes = suburb(
+        q.id,
+        q.pts,
+        from,
+        reach,
+        q.roofed,
+        buildings,
+        laid.gardens,
+        ways,
+        q.draw ?? SCATTER.draw,
+      )
+      wear(homes)
+      suburbs.set(q.id, { homes, fabric: [start, fabric.length] })
+      continue
+    }
+    const homes: { ring: Pt[]; years: [number, number] }[] = []
     for (const [tone, parts] of buildings) {
       const corners = parts.flatMap((l) => l.pts)
       if (!corners.every((p) => allowed(p, true))) continue
+      if (q.green && !parts.every((l) => offLines(ways, l.pts, SUBURB.path))) continue
       const c = corners.reduce(
         (s, p) => [s[0] + p[0] / corners.length, s[1] + p[1] / corners.length],
         [0, 0],
       ) as Pt
       const roll = hash2(tone * 977, tone * 313)
-      if (distToRing(c, closed) < QUARTER_EDGE.thin && roll < QUARTER_EDGE.share) continue
+      const thin = q.thin ?? QUARTER_EDGE.thin
+      if (distToRing(c, closed) < thin && roll < QUARTER_EDGE.share) continue
       const year = builtFrom(
         q.curve,
         Math.min(0.999, (away(c) / reach) * 0.85 + roll * 0.15),
@@ -4044,9 +4507,13 @@ export function bakeModel(m: ModelInput) {
         const roof = terrace && Math.abs(ringArea(l.pts)) > TERRACE_M2 ? ROOF.along : l.roof
         put(l.pts, l.h, frontKind(l), roof, year, tone, q.to, l.whole)
       }
+      const to = Math.min(q.to ?? Infinity, until(corners))
+      homes.push(
+        ...parts.map((l) => ({ ring: l.pts, years: [year, to] as [number, number] })),
+      )
       stand++
     }
-    if (q.green) quarterLanes.push(...laid.mains, ...laid.locals)
+    if (q.green) wear(homes)
     // A tree comes with the houses round it.
     if (q.profile?.gardens)
       for (const p of laid.gardens) {
@@ -4066,19 +4533,7 @@ export function bakeModel(m: ModelInput) {
     if (inCircuit(p[0], p[1])) return null
     if (kept.some((r) => inRing(p, r))) return null
     if (bare.some((b) => Math.hypot(b.at[0] - p[0], b.at[1] - p[1]) < b.r)) return null
-    const area = areas.find((a) => inRing(p, a.pts) && !overRiver(p))
-    if (area) {
-      if (area.kind === 'warehouse' || (iv > SUBURB.rows && !area.deep)) return null
-      const edge = Math.min(1, distToRing(p, area.pts) / GROWN_EDGE)
-      return {
-        curve: area.curve,
-        edge,
-        kind: area.kind,
-        deep: area.deep,
-        fromWall: wallDistAt(p),
-        shops: SUBURB.shops,
-      }
-    }
+    if (areas.some((a) => inRing(p, a.pts) && !overRiver(p))) return null
     if (iv > 0) return null
     let best: { id: string; d: number } | null = null
     for (const [id, grid] of roadGrids) {
@@ -4095,9 +4550,6 @@ export function bakeModel(m: ModelInput) {
       return st
         ? {
             curve: st[1],
-            edge: 1,
-            kind: 'road' as const,
-            deep: false,
             fromWall,
             shops,
             tiled: ACROSS_RIVER.has(best.id),
@@ -4111,6 +4563,11 @@ export function bakeModel(m: ModelInput) {
   const farms: Record<string, unknown>[] = []
   const flat = ([x, y]: Pt): Pt => [round(x), round(y)]
 
+  /** A draw alike over `span` metres of ground, so that neighbours share it. */
+  const alongRoad = (p: Pt, span: number) =>
+    hash2(Math.floor(p[0] / span) * 3.7 + 11, Math.floor(p[1] / span) * 5.3 - 7)
+  /** How many of each kind of building stand along the roads, of those there was a turn for. */
+  const roadside = new Map<string, { stand: number; tried: number }>()
   const seenPlot = new Set<string>()
   const [ux0, uy0, ux1, uy1] = bounds(
     m.circuit,
@@ -4127,9 +4584,11 @@ export function bakeModel(m: ModelInput) {
       seenPlot.add(P.key)
       // The plot's frame: `a` along the road from its left edge, `b` back from the road.
       const U0 = P.iu * P.w - P.off
+      // The part of its frontage being built on: from `left0`, `W` wide.
+      let [left0, W] = [0, P.w]
       const toWorld = (a: number, b: number): Pt => [
-        P.foot[0] + P.dir[0] * (U0 + a) + P.n[0] * P.s * b,
-        P.foot[1] + P.dir[1] * (U0 + a) + P.n[1] * P.s * b,
+        P.foot[0] + P.dir[0] * (U0 + left0 + a) + P.n[0] * P.s * b,
+        P.foot[1] + P.dir[1] * (U0 + left0 + a) + P.n[1] * P.s * b,
       ]
       // Counter-clockwise from its front left, whichever side of the road the plot is on.
       const box = (a0: number, a1: number, b0: number, b1: number): Pt[] => {
@@ -4138,24 +4597,22 @@ export function bakeModel(m: ModelInput) {
       }
       const front0 = P.iv * P.d
       const zone = zoneOf(toWorld(P.w / 2, front0 + SUBURB.roadClear + 4), P.iv)
-      if (!zone || zone.edge <= 0) continue
+      if (!zone) continue
       const draw = hash2(P.foot[0] + P.iu * 7.3 + P.iv * 1.9, P.foot[1] + P.iu * 3.1)
       // The shares are of tries about 10 m apart along the road; a plot's frontage is
-      // about two of them, so it is built if either would be. Off the roads there is no
-      // frontage to fill, and the share is of the plots.
-      const plotCurve = zone.deep
-        ? zone.curve
-        : zone.curve.map(([yr, sh]) => [yr, 1 - (1 - sh) ** 2] as [number, number])
-      const from = builtFrom(plotCurve, draw / zone.edge)
+      // about two of them, so it is built if either would be.
+      const plotCurve = zone.curve.map(
+        ([yr, sh]) => [yr, 1 - (1 - sh) ** 2] as [number, number],
+      )
+      const from = builtFrom(plotCurve, draw)
       if (from === null) continue
-      const pick = hash2(x * 0.37 + 11, y * 0.53 - 7)
-      const r = mulberry32(Math.floor(draw * 1e9))
+      // Neighbours along a road are often of a kind, so shops stand in rows.
+      const pick = alongRoad(toWorld(P.w / 2, front0), SUBURB.alike)
       const inPlot = (ring: Pt[]) => ring.every((c) => m.fields.plotAt(c).key === P.key)
       // Its front: on the road's row, clear of the road; deeper rows, off their front.
-      const b0 =
-        P.iv === 0 ? SUBURB.roadClear + (zone.kind === 'road' ? 0.5 : r() * 3) : front0 + 2
+      const b0 = P.iv === 0 ? SUBURB.roadClear + 0.5 : front0 + 2
       const bMax = front0 + P.d - 1
-      const nearGate = toGate(toWorld(P.w / 2, b0)) < zone.shops
+      const nearGate = toGate(toWorld(W / 2, b0)) < zone.shops
       const type =
         nearGate && P.iv === 0
           ? pick < 0.6
@@ -4170,142 +4627,165 @@ export function bakeModel(m: ModelInput) {
             : pick < 0.62
               ? 'house'
               : 'workshop'
-      const tone = r()
-      const parts: [Pt[], number, number, number][] = []
-      let yardOf: { ring: Pt[]; walls: { pts: Pt[]; h: number }[] } | undefined
-      if (type === 'row') {
-        // Shops with rooms over them, the plot's whole frontage, so neighbours make a row.
-        const depth = 9 + r() * 4
-        const storeys = r() < 0.4 ? 2 : 1
-        parts.push([
-          box(0.25, P.w - 0.25, b0, b0 + depth),
-          3.8 + 3 * storeys,
-          LOT_KIND.flats,
-          ROOF.along,
-        ])
-        const yd = 6 + r() * 6
-        if (b0 + depth + yd < bMax)
-          parts.push([
-            box(0.6, P.w - 0.6, b0 + depth, b0 + depth + yd),
-            1.9,
-            LOT_KIND.yard,
-            ROOF.flat,
-          ])
-      } else if (type === 'house') {
-        const bw = Math.min(P.w - 2, P.w * (0.55 + r() * 0.35))
-        const a0 = 1 + r() * (P.w - 2 - bw)
-        const depth = 10 + r() * 6
-        const h = r() < 0.35 ? 6.8 + r() * 0.6 : 4.2 + r() * 1.2
-        const rr = r()
-        const roof =
-          rr < 0.55
-            ? ROOF.along
-            : rr < 0.8
-              ? ROOF.across
-              : rr < 0.9
-                ? ROOF.lean
-                : 'tiled' in zone && zone.tiled && bw * depth > TERRACE_M2
-                  ? ROOF.along
-                  : ROOF.flat
-        parts.push([box(a0, a0 + bw, b0, b0 + depth), h, LOT_KIND.suburb, roof])
-        // A wing at the back, at one side, a storey lower: the plan an L.
-        if (r() < 0.4 && bw > 9) {
-          const ww = 4 + r() * 2.5
-          const left = r() < 0.5
-          const [wa0, wa1] = left ? [a0, a0 + ww] : [a0 + bw - ww, a0 + bw]
+      const tally = roadside.get(type) ?? { stand: 0, tried: 0 }
+      roadside.set(type, tally)
+      tally.tried++
+      const build = () => {
+        const r = mulberry32(Math.floor(draw * 1e9))
+        const tone = r()
+        const parts: [Pt[], number, number, number][] = []
+        let yardOf: { ring: Pt[]; walls: { pts: Pt[]; h: number }[] } | undefined
+        /** The worked ground behind the buildings, and its use. */
+        let behind: { ring: Pt[]; use: number } | undefined
+        /** The same ground with its front away from the road: a yard entered from the house. */
+        const back = (ring: Pt[]) => [...ring.slice(2), ...ring.slice(0, 2)]
+        /** Ground from `b` back is worked: beds round paths by a few houses, food by most. */
+        const work = (b: number, formal: boolean) => {
+          const deep = Math.min(bMax, b + 12 + r() * 14)
+          if (deep - b < 6) return
+          const ring = box(0.6, W - 0.6, b, deep)
+          behind = { ring, use: formal ? USE.beds : useAt(middleOf(ring), false) }
+        }
+        const goods = [USE.timber, USE.jars, USE.stone][Math.floor(r() * 3)]
+        if (type === 'row') {
+          // Shops two rooms deep across the plot's whole frontage, so neighbours make a row;
+          // some rows under a portico, some shops with a room over them, some with a yard behind.
+          const under =
+            alongRoad(toWorld(W / 2, front0 + 3), SUBURB.alike) < SUBURB.porticoes
+              ? HORREA.portico
+              : 0
+          const f = b0 + under
+          const depth = 8.5 + r() * 3
+          const h = r() < 0.45 ? 6.7 + r() * 0.5 : 4.3 + r() * 0.5
+          parts.push([box(0.2, W - 0.2, f, f + depth), h, LOT_KIND.flats, ROOF.along])
+          if (under)
+            parts.push([back(box(0.2, W - 0.2, b0, f)), 3, LOT_KIND.walk, OPEN_BEHIND])
+          const yd = 7 + r() * 6
+          if (r() < 0.55 && f + depth + yd < bMax) {
+            parts.push([
+              back(box(0.4, W - 0.4, f + depth, f + depth + yd)),
+              1.9,
+              LOT_KIND.yard,
+              goods,
+            ])
+            work(f + depth + yd + 0.5, false)
+          } else work(f + depth + 0.3, false)
+        } else if (type === 'house') {
+          // A range along the road and a wing or two behind it round a small court, then the
+          // house's ground: the plan of a modest house with no atrium, all under tiles.
+          const full = r() < 0.6
+          const bw = full ? W - 0.6 : Math.max(8, W * (0.6 + r() * 0.25))
+          const a0 = full ? 0.3 : 0.6 + r() * Math.max(0, W - 1.2 - bw)
+          const depth = 7 + r() * 2.5
+          const h = r() < 0.4 ? 6.5 + r() * 0.7 : 4.1 + r() * 0.8
+          parts.push([box(a0, a0 + bw, b0, b0 + depth), h, LOT_KIND.suburb, ROOF.along])
           const wd = 6 + r() * 5
+          const ww = 3.6 + r() * 1.4
+          const sides = bw > 13 && r() < 0.45 ? [0, 1] : [r() < 0.5 ? 0 : 1]
+          const low = Math.min(h - 0.5, 3.7 + r() * 0.5)
+          const [m0, m1] = [b0 + depth, b0 + depth + wd]
+          for (const side of sides) {
+            // Its high side out, its eaves over the court.
+            const [w0, w1] = side ? [a0 + bw - ww, a0 + bw] : [a0, a0 + ww]
+            parts.push([box(w0, w1, m0, m1), low, LOT_KIND.suburb, ROOF.across])
+          }
+          const c0 = a0 + (sides.includes(0) ? ww : 0)
+          const c1 = a0 + bw - (sides.includes(1) ? ww : 0)
+          if (c1 - c0 > 3 && m1 < bMax)
+            parts.push([back(box(c0, c1, m0, m1)), 2, LOT_KIND.yard, ROOF.flat])
+          work(m1 + 0.4, bw > 13 && r() < 0.2)
+        } else if (type === 'workshop') {
+          // A shed along one side of a walled yard with its stock in it, a room or two at the gate.
+          const bw = 5 + r() * 2.5
+          const left = r() < 0.5
+          const [a0, a1] = left ? [0.5, 0.5 + bw] : [W - 0.5 - bw, W - 0.5]
+          const depth = Math.min(bMax - b0, 13 + r() * 8)
+          const front = 5 + r() * 2
           parts.push([
-            box(wa0, wa1, b0 + depth, b0 + depth + wd),
-            Math.max(3.8, h - 2.6),
+            box(a0, a1, b0 + front, b0 + depth),
+            3.8 + r() * 0.6,
             LOT_KIND.suburb,
-            ROOF.lean,
+            ROOF.across,
           ])
+          parts.push([
+            box(a0, a1, b0, b0 + front),
+            r() < 0.4 ? 6.4 : 4.6,
+            LOT_KIND.suburb,
+            ROOF.along,
+          ])
+          const [ya0, ya1] = left ? [a1, W - 0.5] : [0.5, a0]
+          if (ya1 - ya0 > 4)
+            parts.push([box(ya0, ya1, b0, b0 + depth), 1.9, LOT_KIND.yard, goods])
+          work(b0 + depth + 0.5, false)
+        } else {
+          // A farm with its yard to the road, square to the plot, set back.
+          const farm = layFarm('yard', r, [W - 2, 17])
+          const fb = b0 + 4 + r() * 6
+          const fa = (W - farm.w) / 2
+          for (const g of farm.ranges)
+            parts.push([
+              rangeCorners(g).map(([u, v]) =>
+                toWorld(P.s < 0 ? W - fa - u : fa + u, fb + v),
+              ),
+              g.h,
+              g.kind,
+              g.roof,
+            ])
+          const [y0, y1, z0, z1] = farm.yard!
+          yardOf = {
+            ring: [
+              [y0, z0],
+              [y1, z0],
+              [y1, z1],
+              [y0, z1],
+            ].map(([u, v]) => toWorld(P.s < 0 ? W - fa - u : fa + u, fb + v)),
+            walls: farm.walls.map(([p, q, h]) => ({
+              pts: [p, q].map(([u, v]) => toWorld(P.s < 0 ? W - fa - u : fa + u, fb + v)),
+              h,
+            })),
+          }
         }
-        const gd = 10 + r() * 10
-        if (b0 + depth + gd < bMax)
-          parts.push([
-            box(0.8, P.w - 0.8, b0 + depth, b0 + depth + gd),
-            1.8,
-            LOT_KIND.garden,
-            ROOF.flat,
-          ])
-      } else if (type === 'workshop') {
-        const bw = 6 + r() * 4
-        const left = r() < 0.5
-        const [a0, a1] = left ? [1, 1 + bw] : [P.w - 1 - bw, P.w - 1]
-        const depth = 7 + r() * 4
-        parts.push([
-          box(a0, a1, b0, b0 + depth),
-          4 + r(),
-          LOT_KIND.suburb,
-          r() < 0.5 ? ROOF.lean : ROOF.along,
-        ])
-        const yd = 12 + r() * 8
-        const [ya0, ya1] = left ? [1 + bw, P.w - 0.8] : [0.8, P.w - 1 - bw]
-        if (ya1 - ya0 > 4)
-          parts.push([
-            box(ya0, ya1, b0, b0 + Math.min(yd, bMax - b0)),
-            1.9,
-            LOT_KIND.yard,
-            ROOF.flat,
-          ])
-      } else {
-        // A farm with its yard to the road, square to the plot, set back.
-        const farm = layFarm('yard', r, [P.w - 2, 17])
-        const fb = b0 + 4 + r() * 6
-        const fa = (P.w - farm.w) / 2
-        for (const g of farm.ranges)
-          parts.push([
-            rangeCorners(g).map(([u, v]) =>
-              toWorld(P.s < 0 ? P.w - fa - u : fa + u, fb + v),
-            ),
-            g.h,
-            g.kind,
-            g.roof,
-          ])
-        const [y0, y1, z0, z1] = farm.yard!
-        yardOf = {
-          ring: [
-            [y0, z0],
-            [y1, z0],
-            [y1, z1],
-            [y0, z1],
-          ].map(([u, v]) => toWorld(P.s < 0 ? P.w - fa - u : fa + u, fb + v)),
-          walls: farm.walls.map(([p, q, h]) => ({
-            pts: [p, q].map(([u, v]) => toWorld(P.s < 0 ? P.w - fa - u : fa + u, fb + v)),
-            h,
-          })),
+        // The buildings first: if they cannot stand, nothing does; a yard that cannot, goes.
+        const buildings = parts.filter((q) => !OPEN_GROUND.has(q[2]))
+        // The plots do not overlap, so only the plot, the ground, the roads and the lanes decide.
+        const ok = (ring: Pt[]) => inPlot(ring) && fits(ring) && clearOfLanes(ring)
+        if (!buildings.length || !buildings.every(([ring]) => ok(ring))) return false
+        // Nor does a house stand round ground that is kept, its wings either side of it.
+        const outline = hull(buildings.flatMap(([ring]) => ring))
+        if (keptBeside.some((k) => overlaps(outline, k))) return false
+        // The house and its yard stand on one level, so no slope comes up through its garden.
+        const stands = parts.filter(([ring, , kind]) => !OPEN_GROUND.has(kind) || ok(ring))
+        const whole = stands.flatMap(([ring]) => ring)
+        const levels = whole.map((c) => at(c[0], c[1]))
+        if (Math.max(...levels) - Math.min(...levels) > SUBURB.fall) return false
+        tally.stand++
+        for (const [ring, h, kind, roof] of stands)
+          put(ring, h, kind, roof, from, tone, undefined, whole)
+        if (behind && ok(behind.ring)) {
+          const last = until(whole)
+          if (last > from) plant(behind.ring, behind.use, tone, [from, last])
         }
+        if (yardOf)
+          farms.push({
+            from,
+            to: until(whole),
+            base: round(Math.max(...levels)),
+            tone: round(tone, 1000),
+            floors: [yardOf.ring.map(flat)],
+            walls: yardOf.walls.map(({ pts: [p, q], h }) => [...flat(p), ...flat(q), h]),
+          })
+        return true
       }
-      // The buildings first: if they cannot stand, nothing does; a yard that cannot, goes.
-      const buildings = parts.filter((q) => q[2] < LOT_KIND.yard)
-      // The plots do not overlap, so only the plot, the ground, the roads and the lanes decide.
-      const ok = (ring: Pt[]) =>
-        inPlot(ring) &&
-        fits(ring) &&
-        clearOfLanes(ring) &&
-        (!zone.deep || clearOfGardens(ring))
-      if (!buildings.length || !buildings.every(([ring]) => ok(ring))) continue
-      // Nor does a house stand round ground that is kept, its wings either side of it.
-      const outline = hull(buildings.flatMap(([ring]) => ring))
-      if (keptBeside.some((k) => overlaps(outline, k))) continue
-      // The house and its yard stand on one level, so no slope comes up through its garden.
-      const stands = parts.filter(([ring, , kind]) => kind < LOT_KIND.yard || ok(ring))
-      const whole = stands.flatMap(([ring]) => ring)
-      const levels = whole.map((c) => at(c[0], c[1]))
-      if (Math.max(...levels) - Math.min(...levels) > SUBURB.fall) continue
-      for (const [ring, h, kind, roof] of stands)
-        put(ring, h, kind, roof, from, tone, undefined, whole)
-      if (yardOf)
-        farms.push({
-          from,
-          to: until(whole),
-          base: round(Math.max(...levels)),
-          tone: round(tone, 1000),
-          floors: [yardOf.ring.map(flat)],
-          walls: yardOf.walls.map(({ pts: [p, q], h }) => [...flat(p), ...flat(q), h]),
-        })
+      // A bent road or a lane cuts a corner off some plots: there it takes part of the front.
+      for (const [from0, to0] of SUBURB.fronts) {
+        ;[left0, W] = [P.w * from0, P.w * (to0 - from0)]
+        if (W >= SUBURB.least && build()) break
+      }
     }
+
+  console.log(
+    `model: along the roads, ${[...roadside].map(([k, t]) => `${t.stand} of ${t.tried} ${k}`).join(', ')}`,
+  )
 
   // The Emporium (DESIGN.md §7.7): a grid of blocks square to the Porticus Aemilia, a
   // street between each, a block one cell or two, each built as one of the kinds of
@@ -4317,7 +4797,7 @@ export function bakeModel(m: ModelInput) {
   // with shops on the street. Which, and how big, is generated.
   const gateways: { at: Pt; along: Pt; base: number; years: [number, number] }[] = []
   const portLanes: Pt[][] = []
-  const emporium = areas.find((a) => a.kind === 'warehouse')
+  const emporium = areas.find((a) => a.id === 'emporium')
   if (emporium) {
     const [ex, ey] = [
       emporium.pts.reduce((s, q) => s + q[0], 0) / emporium.pts.length,
@@ -4522,8 +5002,8 @@ export function bakeModel(m: ModelInput) {
         })
       }
     })
-    // The streets between the blocks, worn from the year the blocks beside them come (engine
-    // lanes.ts), but where a block runs across two cells.
+    // The streets between the blocks, worn from the year the first block that needs each comes,
+    // but where a block runs across two cells.
     const standing = new FootprintGrid(30)
     for (const b of blocks) standing.add(b.whole)
     const street = (from: Pt, to: Pt) => {
@@ -4537,6 +5017,8 @@ export function bakeModel(m: ModelInput) {
         const p: Pt = [0, 1].map((c) => from[c] + ((to[c] - from[c]) * k) / n) as Pt
         if (
           inRing(p, emporium.pts) &&
+          !inCircuit(...p) &&
+          wallGrid.nearest(p).d > 14 &&
           !overRiver(p) &&
           !insideMonument(p) &&
           !standing.near(p, 0.8)
@@ -4567,6 +5049,18 @@ export function bakeModel(m: ModelInput) {
       const v = (j + 0.5) * (deep + gap)
       street(on(-far, v), on(far, v))
     }
+    // Only those that lead from a block to a road, and what it takes to reach one.
+    const ground = (p: Pt) => (standing.near(p, 1.5) ? Infinity : crossing(p))
+    worn.push(
+      ...wornLanes(
+        joined(portLanes.map(straight), leadsTo, ground),
+        leadsTo,
+        blocks.flatMap(({ whole }, k) => {
+          const from = years[k]
+          return from === null ? [] : [{ ring: whole, years: [from, until(whole)] }]
+        }),
+      ),
+    )
     console.log(
       `model: the Emporium, ${blocks.length} blocks, ${round(room / 1e4)} ha of roofs at the most`,
     )
@@ -4637,7 +5131,7 @@ export function bakeModel(m: ModelInput) {
       const [z0, z1] = [by(i, foot + 1), by(i, foot + 9)].map((q) => at(q[0], q[1]))
       return (
         Math.abs(z1 - z0) <= fall &&
-        !kept.some((r) => inRing(by(i, foot + 4), r)) &&
+        !keptFoot.some((r) => inRing(by(i, foot + 4), r)) &&
         gatesNear.some((gt) => Math.hypot(gt.at[0] - p[0], gt.at[1] - p[1]) < near)
       )
     }
@@ -4700,8 +5194,19 @@ export function bakeModel(m: ModelInput) {
             : [b0, b1, f1, f0]
         plots.push({
           ring,
-          // In stretches some 50 m long, as neighbours built against each other.
-          key: hash2(Math.floor(start / 12) * 5.3, within ? 3 : 9) * 0.6 + draw * 0.4,
+          // In stretches some 50 m long, as neighbours built against each other; outside,
+          // nearest the gates first.
+          key: within
+            ? hash2(Math.floor(start / 12) * 5.3, 3) * 0.6 + draw * 0.4
+            : hash2(Math.floor(start / 12) * 5.3, 9) * 0.4 +
+              draw * 0.1 +
+              Math.min(
+                1,
+                ...gatesNear.map(
+                  (gt) => Math.hypot(gt.at[0] - mid[0], gt.at[1] - mid[1]) / near,
+                ),
+              ) *
+                0.5,
           size: w * STEP_M,
           h: lean || tall < 0.55 ? 3.5 + tall : 6.3 + tall * 0.8,
           roof: lean ? ROOF.lean : ROOF.along,
@@ -4778,97 +5283,239 @@ export function bakeModel(m: ModelInput) {
     groundOf = at
   }
 
-  // The open east of the Caelian, before its street and houses: holdings of its own, not the
-  // plots of the houses to come, so that no street plan shows before there is one.
+  // The open ground in holdings, edge to edge (holdings.ts): the east of the Caelian before its
+  // street and houses, so that no street plan shows before there is one, and the suburbs'
+  // ground between their lanes, a plot giving way to a house from the year it stands.
+  const fields: Field[] = []
+  const boundsOf: { kind: number; to: number; pts: number[] }[] = []
   {
-    // What stands there by then, not what is to come.
-    const by = new FootprintGrid(30)
-    for (let i = 0; i < fabric.length; i += FABRIC_STRIDE)
-      if (fabric[i + 14] <= OPEN_HILL_TO)
-        by.add([0, 2, 4, 6].map((k): Pt => [fabric[i + k], fabric[i + k + 1]]))
-    const ringOfHill = OPEN_HILLS.map((r) => r.map((q) => projection.forward(...q) as Pt))
-    const [ca, sa] = [HOLDING.turn].flatMap((a) => [
-      Math.cos((a * Math.PI) / 180),
-      Math.sin((a * Math.PI) / 180),
-    ])
-    for (const hill of ringOfHill) {
-      const c = middleOf(hill)
-      const free = (p: Pt) =>
-        inRing(p, hill) &&
-        inCircuit(p[0], p[1]) &&
-        !onWall(p) &&
-        !insideMonument(p) &&
-        !isOpen(p) &&
-        aqueductGrid.nearest(p).d >= 5 &&
-        streetGrid.nearest(p).d >= SUBURB.wayClear &&
-        !by.near(p, 1.5)
-      const reach = Math.max(...hill.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1])))
-      const [W, D] = [HOLDING.wide + HOLDING.path, HOLDING.deep + HOLDING.path]
-      const n = Math.ceil(reach / HOLDING.wide)
-      for (let i = -n; i <= n; i++)
-        for (let j = -n; j <= n; j++) {
-          // Each row slips a little, and its edges wander.
-          const slip = (hash2(j * 3.1, 17) - 0.5) * W
-          const corner = (di: number, dj: number): Pt => {
-            const stir = (k: number) =>
-              (hash2((i + di) * 7.7 + k, (j + dj) * 5.1) - 0.5) * 3
-            const u = (i + di) * W + slip + (di ? -1 : 1) * (HOLDING.path / 2)
-            const v = (j + dj) * D + stir(2) + (dj ? -1 : 1) * (HOLDING.path / 2)
-            return [c[0] + ca * u - sa * v, c[1] + sa * u + ca * v]
-          }
-          const whole = [corner(0, 0), corner(1, 0), corner(1, 1), corner(0, 1)]
-          // Quartered where something cuts into it, so that the edge of the hill is not bare.
-          const on = (s: number, t: number): Pt =>
-            [0, 1].map(
-              (k) =>
-                (whole[0][k] * (1 - s) + whole[1][k] * s) * (1 - t) +
-                (whole[3][k] * (1 - s) + whole[2][k] * s) * t,
-            ) as Pt
-          const part = (s0: number, s1: number, t0: number, t1: number) => [
-            on(s0, t0),
-            on(s1, t0),
-            on(s1, t1),
-            on(s0, t1),
-          ]
-          const clear = (q: Pt[]) =>
-            [0, 0.25, 0.5, 0.75, 1].every((s) =>
-              [0, 0.25, 0.5, 0.75, 1].every((t) =>
-                free(
-                  [0, 1].map(
-                    (k) =>
-                      (q[0][k] * (1 - s) + q[1][k] * s) * (1 - t) +
-                      (q[3][k] * (1 - s) + q[2][k] * s) * t,
-                  ) as Pt,
-                ),
-              ),
+    const footprints = (last: number, but: [number, number][] = []) => {
+      const by = new FootprintGrid(30)
+      for (let i = 0; i < fabric.length; i += FABRIC_STRIDE)
+        if (fabric[i + 14] <= last && !but.some(([a, b]) => i >= a && i < b))
+          by.add([0, 2, 4, 6].map((k): Pt => [fabric[i + k], fabric[i + k + 1]]))
+      return by
+    }
+    const plotted = new FootprintGrid(30)
+    for (const { across: n, pts } of plotsOf)
+      plotted.add(
+        [0, n - 1, pts.length / 3 - 1, pts.length / 3 - n].map((k): Pt => [
+          pts[k * 3],
+          pts[k * 3 + 1],
+        ]),
+      )
+    const wornLines = worn.map((l) => l.pts)
+    const lanesOut = segmentsOf(wornLines, 40)
+    const early = footprints(OPEN_HILL_TO)
+    const others = footprints(
+      NEVER,
+      [...suburbs.values()].map((q) => q.fabric),
+    )
+    const roads = m.streets.map((l) => l.pts)
+    const opens = [
+      ...OPEN_HILLS.map((r, k) => ({
+        id: `open hill ${k + 1}`,
+        ring: r.map((q) => projection.forward(...q) as Pt),
+        last: OPEN_HILL_TO,
+        lanes: roads,
+        homes: [] as { ring: Pt[]; years: [number, number] }[],
+        pits: 0,
+        clear: (p: Pt) =>
+          Math.min(
+            streetGrid.nearest(p).d - SUBURB.wayClear,
+            aqueductGrid.nearest(p).d - 5,
+            inCircuit(p[0], p[1]) &&
+              !onWall(p) &&
+              !insideMonument(p) &&
+              !isOpen(p) &&
+              !early.near(p, 1.5)
+              ? 9
+              : -1.5,
+          ),
+      })),
+      ...quarters
+        .filter((q) => q.roofed)
+        .map((q) => ({
+          id: q.id,
+          ring: q.pts,
+          last: NEVER,
+          lanes: [...roads, ...wornLines],
+          homes: suburbs.get(q.id)!.homes,
+          pits: q.id === 'esquiline-south' ? HOLDING.pits : 0,
+          clear: (p: Pt) =>
+            Math.min(
+              lanesOut.nearest(p).d - HOLDING.lane,
+              m.fields.toLane(p) - HOLDING.lane,
+              // The verge of a road is the tombs'.
+              streetGrid.nearest(p).d - (SCATTER.verge - 8),
+              allowed(p, true) &&
+                !m.grounds.some((gr) => inRing(p, gr.ring)) &&
+                !others.near(p, 1.5) &&
+                !plotted.near(p, 1)
+                ? 9
+                : -1.5,
+            ),
+        })),
+    ]
+    for (const [n, { id, ring, last, lanes, homes, clear, pits }] of opens.entries()) {
+      const suburban = last === NEVER
+      const closed = [...ring, ring[0]]
+      // A suburb's turf ends at the hedges of the country's plots (fields.ts `green`).
+      const mine = (p: Pt) =>
+        suburban
+          ? m.fields.use[idx(p[0], p[1])] === LAND.open &&
+            (inRing(p, ring) || distToRing(p, closed) < 60)
+          : inRing(p, ring)
+      // Its edge drawn even across the fields' texels, not in steps along them.
+      const within = (p: Pt) => {
+        let t = 0
+        for (let i = -2; i <= 2; i++)
+          for (let j = -2; j <= 2; j++) if (mine([p[0] + i * 3.2, p[1] + j * 3.2])) t++
+        return (t / 25 - 0.5) * 14
+      }
+      const [edges, ground] = openGround(
+        (p) => Math.min(within(p), clear(p)),
+        bounds(ring, suburban ? 65 : 5),
+        [0, 0.65],
+      )
+      const [x0, y0, x1, y1] = bounds(ring, 160)
+      const near = lanes.filter((l) =>
+        l.some(([x, y]) => x > x0 && x < x1 && y > y0 && y < y1),
+      )
+      const shared = shareOut(
+        ground,
+        near,
+        homes.map((h) => h.ring),
+        (HOLDING.turn * Math.PI) / 180,
+      )
+      const stood = homes.map((h) => ({
+        ring: h.ring,
+        from: h.years[0],
+        box: bounds(h.ring, 2),
+      }))
+      const taken = ([x, y]: Pt, r: number) =>
+        Math.min(
+          last,
+          ...stood
+            .filter(
+              ({ ring: q, box: [a, b, c, d] }) =>
+                x > a - r &&
+                x < c + r &&
+                y > b - r &&
+                y < d + r &&
+                (inRing([x, y], q) || distToRing([x, y], [...q, q[0]]) < r),
             )
-          const tone = hash2(i * 9.1, j * 4.3)
-          const use = useOf(hash2(i * 2.9 + 1, j * 6.1), true)
-          const years: [number, number] = [-100000, OPEN_HILL_TO]
-          if (clear(whole)) {
-            plant(whole, use, tone, years)
-            if (use !== USE.orchard && hash2(i * 1.9, j * 8.3) < HOLDING.hut)
-              lot(
-                [on(0.06, 0.06), on(0.24, 0.06), on(0.24, 0.2), on(0.06, 0.2)],
-                2.3,
-                LOT_KIND.suburb,
-                ROOF.along,
-                tone,
-                undefined,
-                OPEN_HILL_TO,
+            .map((h) => h.from - 1),
+        )
+      const grow = (p: Pt, kind: number, r: number, off: number) => {
+        const to = Math.min(taken(p, off), crownUntil(p, r))
+        if (to >= WINDOW[0]) quarterTrees.push({ at: p, years: [-100000, to], kind, r })
+      }
+      let worked = 0
+      const hutted = new Set<number>()
+      shared.plots.forEach((plot, k) => {
+        const { poly, holding, angle } = plot
+        const levels = poly[0].map((p) => at(p[0], p[1]))
+        const steep = Math.max(...levels) - Math.min(...levels) > PLOT.steep * 2
+        const use = steep ? USE.rough : usesOf(holding, k, n + 1, pits)
+        const tone = hash2(k * 9.1 + n, holding * 4.3)
+        worked += sizeOf(poly)
+        // As it is till the first house on it, and what is left of it after each.
+        const [bx0, by0, bx1, by1] = bounds(poly[0], 0)
+        const on = stood.filter(
+          ({ ring: q, box: [a, b, c, d] }) =>
+            a < bx1 && c > bx0 && b < by1 && d > by0 && overlaps(poly[0], q),
+        )
+        const turns = [
+          ...new Set([
+            ...on.map((h) => h.from),
+            ...(use === USE.pit ? [HOLDING.dugTo + 1] : []),
+          ]),
+        ].sort((a, b) => a - b)
+        for (const [i, from] of [-100000, ...turns].entries()) {
+          const to = Math.min(last, turns[i] === undefined ? last : turns[i] - 1)
+          if (to < WINDOW[0] || to < from) continue
+          const gone = on.filter((h) => h.from <= from).map((h) => h.ring)
+          for (const left of without(poly, gone))
+            if (sizeOf(left) > 6)
+              fields.push(
+                layField(
+                  left,
+                  poly[0],
+                  angle,
+                  {
+                    use: use === USE.pit && from > HOLDING.dugTo ? USE.rough : use,
+                    years: [from, to],
+                    tone,
+                  },
+                  at,
+                ),
               )
-            continue
-          }
-          for (const [s0, t0] of [
-            [0, 0],
-            [0.5, 0],
-            [0, 0.5],
-            [0.5, 0.5],
-          ]) {
-            const q = part(s0, s0 + 0.5, t0, t0 + 0.5)
-            if (clear(q)) plant(q, use, tone, years)
-          }
         }
+        const draw = (p: Pt) => hash2(p[0] * 2.1, p[1] * 3.3)
+        if (use === USE.orchard)
+          for (const p of rowsIn(plot, 5, 5, 1.6))
+            if (draw(p) > 0.1)
+              grow(
+                p,
+                draw([p[1], p[0]]) < 0.75 ? TREE.fruit : TREE.olive,
+                1.4 + draw(p) * 0.7,
+                1.5,
+              )
+        if (use === USE.vines)
+          for (const p of rowsIn(plot, 1.9, 2.6, 0.9))
+            if (draw(p) > 0.08) grow(p, TREE.fruit, 0.5 + draw([p[1], p[0]]) * 0.25, 0.6)
+        const c = middleOf(poly[0])
+        if (use === USE.rough && inPoly(c, poly) && draw(c) < PLOT.tree * 2)
+          grow(c, draw([c[1], c[0]]) < 0.7 ? TREE.oak : TREE.olive, 1.8 + draw(c) * 2, 2)
+        // A holder's hut, thatched as the farms' are (farms.ts), in the corner of his ground by the lane.
+        if (hutted.has(holding) || use === USE.pit || hash2(holding * 1.9, n) > HOLDING.hut)
+          return
+        const { u, v, from } = spanOf(poly[0], angle)
+        for (const [fu, fv] of [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+        ]) {
+          const a = fu ? u[1] - 6.2 : u[0] + 1.6
+          const b = fv ? v[1] - 5.4 : v[0] + 1.6
+          const q = [from(a, b), from(a + 4.6, b), from(a + 4.6, b + 3.8), from(a, b + 3.8)]
+          if (!q.every((p) => inPoly(p, poly))) continue
+          const levels = q.map((p) => at(p[0], p[1]))
+          if (Math.max(...levels) - Math.min(...levels) > 0.35) continue
+          const to = Math.min(...q.map((p) => taken(p, 1.5)))
+          if (to < WINDOW[0]) continue
+          hutted.add(holding)
+          lot(q, 2.05, LOT_KIND.hut, ROOF.hip, tone, undefined, to)
+          break
+        }
+      })
+      const { bounds: lined, trees: along } = boundaries(edges, shared, stood, last)
+      for (const { kind, to, pts } of lined)
+        if (to >= WINDOW[0]) {
+          // A point every three metres or so, over the ground there.
+          const step = Math.max(1, Math.round((pts.length - 1) / 3))
+          const at3 = Array.from(
+            { length: step + 1 },
+            (_, i) => pts[Math.round((i * (pts.length - 1)) / step)],
+          )
+          boundsOf.push({
+            kind,
+            to,
+            pts: at3.flatMap(([x, y]) => [round(x), round(y), round(at(x, y), 100)]),
+          })
+        }
+      for (const { at: p, to } of along) {
+        const draw = hash2(p[0] * 1.3, p[1] * 2.7)
+        if (to < WINDOW[0]) continue
+        // An elm, for the most part, drawn as the oak is; here and there a cypress.
+        grow(p, draw < 0.86 ? TREE.oak : TREE.cypress, 1.5 + draw * 1.1, 1.5)
+      }
+      const whole = edges.reduce((t, q) => t + sizeOf(q), 0)
+      console.log(
+        `model: ${id}, ${shared.plots.length} plots over ${Math.round((worked / whole) * 100)}% of ${(whole / 1e4).toFixed(1)} ha of open ground, ${lined.length} stretches of boundary`,
+      )
     }
   }
   // No generated building, yard, garden or plot may lie over a road, a street or an earth way, nor
@@ -4960,7 +5607,7 @@ export function bakeModel(m: ModelInput) {
               continue
             if (onAnyRoad([c, ...corners]) || corners.some(dugTo)) continue
             // Across the river the houses line the roads, and the tombs begin where they end.
-            if (quarters.some((q) => q.green && inRing(c, q.pts))) continue
+            if (quarters.some((q) => q.green && !q.roofed && inRing(c, q.pts))) continue
             const rr = Math.hypot(w, d) / 2
             if (placed.near(c, rr + 1.5)) continue
             placed.add(c, rr)
@@ -5252,26 +5899,41 @@ export function bakeModel(m: ModelInput) {
     trees.push(round(x), round(y), round(r), round(at(x, y)), kind, years[0], years[1])
   for (const [x, y, r, z] of scrub)
     trees.push(round(x), round(y), round(r), round(z), TREE.oak, -100000, 100000)
-  for (const t of fieldTrees(
+  const treeFree = (p: Pt, inCity?: boolean) =>
+    (inCity || !inCircuit(p[0], p[1])) &&
+    sample(m.water, p[0], p[1], -1) >= RIVERSIDE_M &&
+    !placed.near(p, 8) &&
+    !lots.near(p, 0) &&
+    aqueductGrid.nearest(p).d >= 8 &&
+    streetGrid.nearest(p).d >= 6 &&
+    monumentGrid.nearest(p).d >= 10 &&
+    !insideMonument(p) &&
+    !onWall(p) &&
+    toStream(p) >= 9 &&
+    toPath(p) >= 3.5
+  /** The Mausoleum's pavement and the altar's terrace, which their own models lay. */
+  const laidRound = designFootprints(m.places).flatMap((d) => (d.covers ? [d.covers] : []))
+  const park = m.grounds.find(
+    (gr) => gr.id === 'silvae-mausolei-augusti' && gr.of === undefined,
+  )
+  const planted = fieldTrees(
     m.fields,
     g,
     m.reach,
     MODEL_REACH_M,
     m.grounds,
     m.circuit,
-    (p, inCity) =>
-      (inCity || !inCircuit(p[0], p[1])) &&
-      sample(m.water, p[0], p[1], -1) >= RIVERSIDE_M &&
-      !placed.near(p, 8) &&
-      !lots.near(p, 0) &&
-      aqueductGrid.nearest(p).d >= 8 &&
-      streetGrid.nearest(p).d >= 6 &&
-      monumentGrid.nearest(p).d >= 10 &&
-      !insideMonument(p) &&
-      !onWall(p) &&
-      toStream(p) >= 9 &&
-      toPath(p) >= 3.5,
-  ))
+    treeFree,
+  )
+  if (park)
+    planted.push(
+      ...parkTrees(
+        park,
+        ribbons,
+        (p) => treeFree(p) && !laidRound.some((ring) => inRing(p, ring)),
+      ),
+    )
+  for (const t of planted)
     // Until a monument begun within the window takes its ground, as a house does.
     tree(t.x, t.y, t.r, t.kind, [
       t.years[0],
@@ -5584,6 +6246,31 @@ export function bakeModel(m: ModelInput) {
   if (undesigned.length)
     console.log(`model: no design for ${undesigned.join(', ')}; not drawn (designs.ts)`)
   writeFileSync(join(m.out, 'model.bin'), bin)
+  // Where the roads of earth and the lanes meet a stream they go down through it.
+  const whole = worn.reduce<{ pts: Pt[]; years: [number, number]; half: number }[]>(
+    (all, { pts, years, wide }) => {
+      const last = all[all.length - 1]
+      const end = last?.pts[last.pts.length - 1]
+      if (end && end[0] === pts[0][0] && end[1] === pts[0][1]) {
+        last.pts.push(...pts.slice(1))
+        last.years = [Math.max(last.years[0], years[0]), Math.min(last.years[1], years[1])]
+      } else all.push({ pts: [...pts], years, half: 1.7 + wide })
+      return all
+    },
+    [],
+  )
+  const forded = fords(
+    [
+      ...whole,
+      ...[...m.streets.filter((l) => l.earth).map((l) => l.pts), ...m.landings].map(
+        (pts) => ({ pts, years: [-100000, 100000] as [number, number], half: 4.2 }),
+      ),
+    ],
+    ribbons.filter((r) => r.kind === 'stream' && !r.walled),
+  )
+  console.log(
+    `model: ${worn.length} stretches of lane outside the wall, ${forded.length} fords`,
+  )
   writeFileSync(
     join(m.out, 'model.json'),
     JSON.stringify({
@@ -5594,7 +6281,7 @@ export function bakeModel(m: ModelInput) {
       treeCount: tre.length / TREE_STRIDE,
       river: m.riverRings.map((r) => r.map(([x, y]) => [round(x), round(y)])),
       riverCourse: m.riverCourse.map(([x, y]) => [round(x), round(y)]),
-      ribbons: ribbons.flatMap(endedAtBasins).map((r) => ({
+      ribbons: [...ribbons.flatMap(endedAtBasins), ...forded].map((r) => ({
         ...r,
         pts: r.pts.map(([x, y, ...q]) => [
           round(x),
@@ -5675,6 +6362,8 @@ export function bakeModel(m: ModelInput) {
       // The open plots between the houses, each for its use (plots.ts), and the warehouses'
       // gateways: the middle of each at its wall's face, along it, its level and its years.
       plots: plotsOf,
+      fields,
+      bounds: boundsOf,
       gateways,
       // The shrines of the crossroads (shrines.ts).
       shrines,
@@ -5682,9 +6371,12 @@ export function bakeModel(m: ModelInput) {
       // the engine wears into the ground (engine lanes.ts).
       streets: {
         main: city.mains.map((l) => l.map(([x, y]) => [round(x), round(y)])),
-        local: [...city.locals, ...quarterLanes, ...portLanes].map((l) =>
-          l.map(([x, y]) => [round(x), round(y)]),
-        ),
+        local: city.locals.map((l) => l.map(([x, y]) => [round(x), round(y)])),
+        worn: worn.map(({ pts, years, wide }) => ({
+          pts: pts.map(([x, y]) => [round(x), round(y)]),
+          years,
+          ...(wide && { wide }),
+        })),
       },
     }),
   )
@@ -6167,6 +6859,15 @@ function fill(f: Float32Array, g: ModelInput['grid'], ring: Pt[]) {
 }
 
 /** Segments bucketed on a grid, for the nearest one to a point. */
+/** A straight line's points without those between its ends. */
+const straight = (l: Pt[]): Pt[] => [l[0], l[l.length - 1]]
+
+const segmentsOf = (lines: Pt[][], size: number) =>
+  new SegmentGrid(
+    lines.flatMap((l) => l.slice(1).map((q, i) => [l[i], q] as [Pt, Pt])),
+    size,
+  )
+
 class SegmentGrid {
   private cells = new Map<string, [Pt, Pt][]>()
   private size: number
@@ -6292,17 +6993,6 @@ function crossesRing(a: Pt, b: Pt, ring: Pt[]) {
     if (inRing([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n], ring))
       return true
   return false
-}
-
-function mulberry32(seed: number) {
-  let a = seed
-  return () => {
-    a |= 0
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
 }
 
 const smoothstep = (a: number, b: number, x: number) => {

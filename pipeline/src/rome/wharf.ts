@@ -193,7 +193,7 @@ const BEHIND_ON_M = 60
  *   Livy's "extra portam Trigeminam" (35.10.12); its line is guessed.
  * - From the Portus Tiberinus to the street over the Pons Aemilius: guessed.
  */
-export function dockWays(wharves: Wharf[]): { lines: Pt[][]; ends: Pt[] } {
+export function dockWays(wharves: Wharf[]): { lines: Pt[][]; trodden: Pt[]; ends: Pt[] } {
   const port = placed('emporium')
   const hall = placed('porticus-aemilia')
   const old = placed('portus-tiberinus')
@@ -208,6 +208,9 @@ export function dockWays(wharves: Wharf[]): { lines: Pt[][]; ends: Pt[] } {
     hall.p(-hall.w / 2 - BEHIND_ON_M, -hall.l / 2 - 8),
     hall.p(hall.w / 2, -hall.l / 2 - 8),
   ]
+  // The ground between the hall and the streets either side of it, trodden like them.
+  const [U, V] = [hall.w / 2 + 14, hall.l / 2 + 20]
+  const trodden = [hall.p(-U, -V), hall.p(U, -V), hall.p(U, V), hall.p(-U, V)]
   /** Where the street passes a point, square on to it. */
   const onStreet = (p: Pt): Pt => {
     const [a, b] = street
@@ -247,6 +250,7 @@ export function dockWays(wharves: Wharf[]): { lines: Pt[][]; ends: Pt[] } {
       [port.p(gaps[gaps.length - 1], back - 7), ...along.slice(3)],
       [dock, old.p(4, -old.l / 2 - 6)],
     ],
+    trodden,
     ends: [street[1], behind[1], along[along.length - 1], old.p(4, -old.l / 2 - 6)],
   }
 }

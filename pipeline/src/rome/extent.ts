@@ -213,7 +213,10 @@ export function looseAt(p: Pt) {
  *   in many places" by about 7 BCE (Dionysius 4.13.5), and a row of rooms of 27 BCE or
  *   after stood "a ridosso del lato esterno delle mura", hard against its outer face, by
  *   the Porta Esquilina (SITAR 13926). The share is of its length off the agger within `near`
- *   metres of a gate, on ground that falls no more than `fall` over a house's depth.
+ *   metres of a gate, on ground that falls no more than `fall` over a house's depth. It is a
+ *   half at the most, nearest the gates first, for "many places" leaves others bare, and he
+ *   found traces of the wall in several. No source says how deep the buildings were: this is
+ *   only the row that touches the wall, and the suburbs (model.ts `QUARTERS`) carry on from it.
  */
 export const AGAINST_WALL = {
   inner: [
@@ -227,9 +230,9 @@ export const AGAINST_WALL = {
     [-79, 0],
     [-49, 0.1],
     [-26, 0.25],
-    [13, 0.55],
+    [13, 0.5],
   ] as Curve,
-  near: 250,
+  near: 320,
   fall: 2.6,
   /**
    * How wide a house is along the wall, and the least and most it stands out from it, metres:

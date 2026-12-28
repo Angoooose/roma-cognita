@@ -108,6 +108,13 @@ const RIVERSIDE: Profile = {
 const RIVERSIDE_LOW_M = 28
 const RIVERSIDE_REACH_M = 220
 
+/** The strip between the Circus Flaminius and the river (model.ts `QUARTERS`): warehouses, on shorter lots. */
+export const BANKSIDE: Profile = {
+  ...RIVERSIDE,
+  block: { depth: [28, 38], length: [44, 70] },
+  frontage: [18, 34],
+}
+
 /** A quarter outside the wall (model.ts `QUARTERS`): low, on small plots and lanes close together. */
 export const OUTSIDE: Profile = {
   block: { depth: [30, 40], length: [42, 66] },
@@ -128,6 +135,34 @@ export const TRANSTIBERIM: Profile = {
   open: 0.35,
   small: 0.2,
   trees: 0.35,
+  gardens: true,
+}
+
+/**
+ * The suburbs that grew among gardens and fields (model.ts `QUARTERS` `roofed`): low houses along
+ * lanes further apart, some with an atrium, their gardens behind them.
+ */
+export const SUBURBAN: Profile = {
+  block: { depth: [46, 58], length: [60, 95] },
+  frontage: [8, 17],
+  storeys: [1, 2],
+  open: 0.35,
+  small: 0.45,
+  trees: 0.3,
+  gardens: true,
+}
+
+/**
+ * The suburbs at the gates (model.ts `QUARTERS`): houses on smaller plots and closer lanes than
+ * `SUBURBAN`, for the ground nearest the city was built on first. A guess.
+ */
+export const GATE_SUBURB: Profile = {
+  block: { depth: [38, 48], length: [48, 76] },
+  frontage: [7, 14],
+  storeys: [1, 2],
+  open: 0.25,
+  small: 0.45,
+  trees: 0.25,
   gardens: true,
 }
 

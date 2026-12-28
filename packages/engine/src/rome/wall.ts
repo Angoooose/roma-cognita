@@ -23,11 +23,12 @@ export interface WallBuild {
 }
 
 /**
- * A point of the curtain: x, y, the ground outside and inside its faces, its walk, and how
- * soon it wears, 0 the first to 1 the last (pipeline model.ts `wear`).
+ * A point of the curtain: x, y, the ground outside and inside its faces, its walk, how
+ * soon it wears, 0 the first to 1 the last (pipeline model.ts `wear`), and the ground a little
+ * way out, where what falls from it lies.
  */
 type WallPt = number[]
-const WEAR = 5
+const [WEAR, FALLEN] = [5, 6]
 /** A year after all of them. */
 const NEVER = 100000
 
@@ -187,9 +188,61 @@ const RAGGED = 0.3
 /** A stone of the parapet's length, and how far from a gatehouse the wall keeps its courses, metres. */
 const STONE_M = 1.3
 const CLEAR_OF_GATE = 10
-/** The walk under grass, and a bush rooted in it. */
-const OVERGROWN = new THREE.Color('#A39A72')
-const SCRUB = new THREE.Color('#6F7B48')
+/**
+ * The top of the wall (`SKIN.beds`, ModelLayer `bedsPaint`): its slabs, and what has taken root
+ * in them since the year they were last kept clear, the third of its surface coordinates after
+ * how far along the wall and across it a point is. A year after the map's for one always kept.
+ */
+const WALL_TOP = SKIN.beds * 10 + 6
+const KEPT = 200
+/** Grass in seed and in leaf, and the leaves of a bush. */
+const BLADES = ['#A8A067', '#8F9356', '#BBAE78', '#7E8650'].map((c) => new THREE.Color(c))
+const LEAVES = ['#6B7646', '#7C8552', '#5C693E'].map((c) => new THREE.Color(c))
+/** Lit from above whichever way a blade leans, as a tuft is, not each on its own. */
+const UPWARD = [0, 1, 2].map(() => [0, 0, 1])
+
+/** A tuft of grass, `r` across its foot, its blades leaning out. */
+function tuft(F: Frame, u: number, v: number, z: number, r: number, own: number) {
+  for (let k = 0; k < 7; k++) {
+    const a = k * 0.9 + chance(own, k) * 0.8
+    const [x, y] = [Math.cos(a), Math.sin(a)]
+    const foot = r * 0.35
+    const lean = r * (0.5 + chance(own, k + 10) * 0.9)
+    const high = r * (1.1 + chance(own, k + 20) * 1.3)
+    const wide = 0.035 + r * 0.09
+    F.tri(
+      [u + x * foot - y * wide, v + y * foot + x * wide, z - 0.03],
+      [u + x * foot + y * wide, v + y * foot - x * wide, z - 0.03],
+      [u + x * lean, v + y * lean, z + high],
+      BLADES[Math.floor(chance(own, k + 30) * BLADES.length)],
+      UPWARD,
+    )
+  }
+}
+
+/** A bush rooted in the wall's top: leaves all over a low dome, `r` its half-width. */
+function bush(F: Frame, u: number, v: number, z: number, r: number, own: number) {
+  for (let k = 0; k < 30; k++) {
+    const a = k * 2.39996
+    const up = 0.08 + (0.92 * (k + 0.5)) / 30
+    const out = r * Math.sqrt(1 - up * up) * (0.8 + chance(own, k) * 0.35)
+    const [x, y] = [u + Math.cos(a) * out, v + Math.sin(a) * out]
+    const h = z + r * 1.1 * up * (0.85 + chance(own, k + 40) * 0.3)
+    const leaf = r * (0.3 + chance(own, k + 80) * 0.2)
+    const point = (turn: number, dz: number) => [
+      x + Math.cos(a + turn) * leaf,
+      y + Math.sin(a + turn) * leaf,
+      h + dz * leaf,
+    ]
+    F.tri(
+      point(0.3, -0.5),
+      point(2.3, 0.35),
+      point(4.4, 0.1),
+      LEAVES[Math.floor(chance(own, k + 120) * LEAVES.length)],
+      UPWARD,
+    )
+  }
+}
 
 /** A merlon while it is whole, and the stump of it, with no cap, that is left until its parapet goes. */
 function wornMerlon(
@@ -344,8 +397,7 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
   const unbroken = (i: number): [number, number] => [-NEVER, breaks[i] - 1]
   // Grass takes the walk from the time the merlons go.
   const untrod = pts.map((q) => lostIn(W.decay?.merlons, q[WEAR] ?? 1))
-  const trod = (i: number): [number, number] => [-NEVER, Math.min(untrod[i], breaks[i]) - 1]
-  const grown = (i: number): [number, number] => [untrod[i], breaks[i] - 1]
+  const kept = untrod.map((year) => Math.min(year, KEPT))
   const sill = (i: number) => wOut(i) + SILL_M
   const deep = () => -FOOT_M
   const footing = () => FOOTING.high
@@ -388,13 +440,59 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
     unfrayed,
   )
   // (The walk runs on under the parapet, for the years it is gone.)
-  for (const [col, span] of [
-    [C.wallWalk, trod],
-    [OVERGROWN, grown],
-  ] as const) {
-    strip(half, wOut, gOut, half - PARAPET_THICK_M, wOut, gOut, col, undefined, span)
-    strip(half - PARAPET_THICK_M, wOut, gOut, -half, wIn, gIn, col, undefined, span)
+  b.look = WALL_TOP
+  for (let i = 0; i + 1 < n; i++)
+    during(b, -NEVER, breaks[i] - 1, () => {
+      const at = (k: number, d: number, z: number) => [
+        ...off(k, d),
+        z,
+        along[k] + seed,
+        d,
+        kept[k],
+      ]
+      const lip = half - PARAPET_THICK_M
+      for (const [d0, d1, w1, g1] of [
+        [half, lip, wOut, gOut],
+        [lip, -half, wIn, gIn],
+      ] as const)
+        b.quad(
+          at(i, d0, wOut(i)),
+          at(i + 1, d0, wOut(i + 1)),
+          at(i + 1, d1, w1(i + 1)),
+          at(i, d1, w1(i)),
+          [gOut(i), gOut(i + 1), g1(i + 1), g1(i)],
+          C.garden,
+        )
+    })
+  // Where a stretch still whole meets one broken down, its core shows, squared stone all through.
+  ashlar(b, seed)
+  for (let i = 1; i + 1 < n; i++) {
+    const [before, after] = [breaks[i - 1], breaks[i]]
+    if (before === after) continue
+    during(b, Math.min(before, after), Math.max(before, after) - 1, () => {
+      const at = (d: number, z: number, g: number) => [
+        ...off(i, d),
+        z,
+        along[i] + seed + d,
+        overSea(g, z),
+        UP + z,
+      ]
+      const face = [
+        at(-half, deep(), gIn(i)),
+        at(-half, wIn(i), gIn(i)),
+        at(half, wOut(i), gOut(i)),
+        at(half, deep(), gOut(i)),
+      ]
+      const grounds = [gIn(i), gIn(i), gOut(i), gOut(i)]
+      // It faces the broken side.
+      if (before < after) {
+        face.reverse()
+        grounds.reverse()
+      }
+      b.quad(face[0], face[1], face[2], face[3], grounds, C.wallTufa)
+    })
   }
+  b.look = 0
   // The bank's top, from the walk back to the terrain's.
   const bankTop = () => 0.15
   const back = -half - BANK_TOP.reach
@@ -422,6 +520,7 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
       wIn: lerp(wIn(i), wIn(i + 1)),
       wear: lerp(pts[i][WEAR] ?? 1, pts[i + 1][WEAR] ?? 1),
       breaks: breaks[i],
+      fallen: lerp(pts[i][FALLEN] ?? gOut(i), pts[i + 1][FALLEN] ?? gOut(i + 1)),
     }
   }
   // The battlements, one every bay along the parapet; where the engines' openings come,
@@ -470,30 +569,41 @@ export function curtain(b: Builder, pts: WallPt[], W: WallBuild, seed: number, h
       // Broken down course by course, its outer stones further than its inner.
       during(b, breaks[i], NEVER, () => {
         const deepest = Math.max(1, Math.min(4, Math.floor((p.wOut - 2) / COURSE_M)))
-        const mid = Math.sin(((s - along[i]) / long) * Math.PI) * 0.6 + draw(3) * 0.8
+        const mid = Math.sin(((s - along[i]) / long) * Math.PI) * 0.85 + draw(3) * 0.4
         const down = Math.min(deepest, Math.round(mid * 3))
         const cut = (c: number) => p.wOut - STRING.high - c * COURSE_M
         const back = Math.max(0, down - 1 - Math.round(draw(4)))
         const split = half * (draw(5) - 0.3)
         // Each face's foot reaches the ground on its own side.
         const low = Math.min(0, (p.gIn - p.gOut) * EXAGGERATION) - FOOT_M
-        coursedBox(F, -w, w, split, half, -FOOT_M, cut(down), own, C.wallWalk)
-        coursedBox(F, -w, w, -half, split, low, cut(back), own + 0.4, OVERGROWN)
+        coursedBox(F, -w, w, split, half, -FOOT_M, cut(down), own, C.garden, breaks[i])
+        coursedBox(F, -w, w, -half, split, low, cut(back), own + 0.4, C.garden, untrod[i])
       })
       // What fell outside, sunk a little and lying every way.
       if (draw(6) < 0.4 && !near(i))
         during(b, goes + Math.floor(draw(7) * 12), NEVER, () => {
-          const out = half + 0.7 + draw(8) ** 2 * 2.4
+          const out = half + 0.7 + draw(8) ** 2 * 1.8
           const size = 0.45 + draw(9) * 0.7
           const turn = (draw(10) - 0.5) * 2.6
           const high = 0.2 + draw(11) * 0.32
-          F.obox(0, out, turn, size, 0.5, -0.7, high, C.wallTufa, C.wallWalk)
+          const lies = new Frame(b, p.x, p.y, p.bearing, p.fallen)
+          lies.obox(0, out, turn, size, 0.5, -0.5, high, C.wallTufa, C.wallWalk)
         })
-      if (draw(12) < 0.16)
-        during(b, untrod[i] + Math.floor(draw(13) * 14), breaks[i] - 1, () => {
-          const r = 0.25 + draw(14) * 0.45
-          const at = (draw(15) - 0.5) * (W.thick - 1.6)
-          F.drum(0, at, r, r * 0.35, p.wOut - 0.1, p.wOut + r * 1.5, 6, SCRUB)
+      // Weeds root first where dust gathers, at the parapet's foot and along the inner edge.
+      const walk = (at: number) => {
+        const [z0, z1] = [p.wOut, p.wIn + (p.gIn - p.gOut) * EXAGGERATION]
+        return z0 + ((z1 - z0) * (v - at)) / (v + half)
+      }
+      for (const [k, at] of [v - 0.22, 0.25 - half, (draw(16) - 0.5) * 2].entries())
+        if (draw(20 + k) < (k < 2 ? 0.75 : 0.35))
+          during(b, untrod[i] + 4 + Math.floor(draw(24 + k) * 45), breaks[i] - 1, () => {
+            const u = (draw(28 + k) - 0.5) * 2 * w
+            tuft(F, u, at, walk(at), 0.16 + draw(32 + k) * 0.2, own + k * 5)
+          })
+      if (draw(12) < 0.12)
+        during(b, untrod[i] + 12 + Math.floor(draw(13) * 30), breaks[i] - 1, () => {
+          const at = draw(15) < 0.6 ? 0.5 - half : v - 0.5
+          bush(F, 0, at, walk(at), 0.3 + draw(14) * 0.4, own)
         })
     }
   }
@@ -590,6 +700,8 @@ function coursedBox(
   z1: number,
   seed: number,
   top: THREE.Color = C.wallWalk,
+  /** The year its top was last kept clear, if weeds take it (`WALL_TOP`). */
+  left?: number,
 ) {
   const c: [number, number][] = [
     [u0, v0],
@@ -611,8 +723,12 @@ function coursedBox(
     )
     s += len
   }
+  F.b.look = left === undefined ? 0 : WALL_TOP
+  const c1 = (u: number, v: number) => [u, v, z1, seed + u, v, Math.min(left ?? 0, KEPT)]
+  if (left === undefined)
+    F.quad([u0, v0, z1], [u1, v0, z1], [u1, v1, z1], [u0, v1, z1], top)
+  else F.skinQuad(c1(u0, v0), c1(u1, v0), c1(u1, v1), c1(u0, v1), top)
   F.b.look = 0
-  F.quad([u0, v0, z1], [u1, v0, z1], [u1, v1, z1], [u0, v1, z1], top)
 }
 
 /** A string-course round a box in a frame, its top at z. */

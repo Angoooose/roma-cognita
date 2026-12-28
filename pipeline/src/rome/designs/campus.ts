@@ -13,6 +13,8 @@ import { TRAVERTINE } from './stone.ts'
  * published: the made ground of the valley there (ground.ts), an inference.
  */
 const HOLITORIUM = 15.2
+/** The plain of the Circus Flaminius beside it, inferred to be one with it (ground.ts `RIDGES`). */
+const PLAIN = HOLITORIUM
 
 export const DESIGNS_CAMPUS: Record<string, Design> = {
   'theatrum-pompei': {
@@ -241,7 +243,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   'aedes-apollinis': {
     model: 'temple',
     bearing: 178,
-    level: 17.8,
+    level: PLAIN,
     ease: 20,
     size: [21.3, 40],
     // Until 35 BCE the Republican temple, tetrastyle and diastyle, on its tall podium.
@@ -276,7 +278,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     at: [12.47989, 41.89238],
     size: [18.3, 42.4],
     bearing: 180,
-    level: 17.8,
+    level: PLAIN,
     // The Capitol's foot comes down to it as a slope.
     ease: 20,
     // The ground kept before it for the declaring of war, and its column, at the end of its
@@ -306,6 +308,21 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     ],
     guessed: true,
     why: "Until its rebuilding, probably by Ap. Claudius Pulcher in 33 or 32 BCE, the temple Ap. Claudius Caecus vowed in 296, of which nothing is known, so it is the plain shape of DEFAULT_TEMPLE. The rebuilt temple: six columns across its front, a deep porch and columns round it on a high platform (DAR, Bellona Aedes), eleven down each side, which spaces them as the front's are (nine and eleven are both given), the podium 42.4 by 18.3 m (OpenStreetMap, way 998844739), facing south beside Apollo. The order is taken as Apollo's. The small column before it is the Columna Bellica, over which the fetials threw a spear to declare war; where it stood is a guess: the round mark in the paving that La Rocca took for its footing (in DAR) was ruled out when the ground was cleaned (Vitti 2010, §44). Its look and its height are guessed too.",
+  },
+  'porticus-apollinis-bellonae': {
+    model: 'porticus',
+    at: [12.47984, 41.89239],
+    size: [51, 68],
+    bearing: 180,
+    level: PLAIN,
+    ease: 20,
+    depth: 5,
+    h: 5,
+    order: 'tuscan',
+    sides: [false, false, true, true],
+    paving: 'none',
+    guessed: true,
+    why: 'An "L-shaped peperino portico" round the north and east of the temples of Apollo and Bellona, marking off their precinct and hiding the Capitol\'s slope (DAR, Bellona Aedes); Vitti too has it "a nord e ad est dei templi" (2010, §1). Its line is set a few metres clear of the two podiums. Its depth, its height, its order and its year are guesses.',
   },
   'area-sacra-largo-argentina': {
     model: 'porticus',
@@ -392,8 +409,8 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     at: [12.478803, 41.892849],
     size: [110, 88],
     bearing: 209,
-    // The court's level, about 2 m over the Circus before it.
-    level: 21.3,
+    // The court's level, 1.7 m over the Circus before it.
+    level: PLAIN + 1.7,
     ledge: true,
     depth: 11.6,
     h: 7,
@@ -402,7 +419,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     double: 'flanks',
     paving: 'earth',
     niches: true,
-    outward: { depth: 6.4, fall: 2, flight: 20, doors: [0, 17.7, -17.7], spacing: 3 },
+    outward: { depth: 6.4, fall: 1.7, flight: 20, doors: [0, 17.7, -17.7], spacing: 3 },
     horsemen: { at: [0, 28.4], rows: [1, 5, 9, 11], h: 1.6 },
     phases: [
       {
@@ -411,7 +428,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         statues: [{ what: 'matron', at: [-41.5, 22], h: 1.5, turn: 90, base: 1.2 }],
       },
     ],
-    why: "Metellus's portico had \"un portico frontale rettilineo ad una navata e portici laterali a due navate\", on a high podium with a moulded foot, of squared Anio tufa and opus incertum (Ciancio Rossetto 2022, §3, n. 57); Augustus razed it to the top of its base and kept its level and plan, but took it further back and nearer the Circus (§6), and added its entrance building (DAR, Porticus Octaviae, after Viscogliosi). So its front stands 3 m behind the later one and its back 11 m behind the temples, both guessed, 110 m wide where the later front is 114. The depths of its aisles (6.4 and 11.6 m) and its columns' spacing are measured on her plan of the Severan building (fig. 14); their height and order, the flight and the doorways are guessed. A back portico is not recorded, so a wall closes it. Placed from Albers's plan of the area on the Marble Plan and the remains (2015, Abb. 1), laid over the entrance building and the temple of Apollo that stand (OpenStreetMap, ways 123530471 and 182282759), with its outer wall where the north-west corner of Sosius's podium cut into it (Bianchini 2010, § 14); the court at the level of the ground there, 2 m over the Circus.",
+    why: "Metellus's portico had \"un portico frontale rettilineo ad una navata e portici laterali a due navate\", on a high podium with a moulded foot, of squared Anio tufa and opus incertum (Ciancio Rossetto 2022, §3, n. 57); Augustus razed it to the top of its base and kept its level and plan, but took it further back and nearer the Circus (§6), and added its entrance building (DAR, Porticus Octaviae, after Viscogliosi). So its front stands 3 m behind the later one and its back 11 m behind the temples, both guessed, 110 m wide where the later front is 114. The depths of its aisles (6.4 and 11.6 m) and its columns' spacing are measured on her plan of the Severan building (fig. 14); their height and order, the flight and the doorways are guessed. A back portico is not recorded, so a wall closes it. Placed from Albers's plan of the area on the Marble Plan and the remains (2015, Abb. 1), laid over the entrance building and the temple of Apollo that stand (OpenStreetMap, ways 123530471 and 182282759), with its outer wall where the north-west corner of Sosius's podium cut into it (Bianchini 2010, § 14); the court 1.7 m over the Circus, as the later portico stood above the ground round it (Stanford, fr. 31dd).",
   },
   'aedes-iovis-statoris-metelli': {
     model: 'temple',
@@ -560,12 +577,14 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     atLocal: [0, 15.5],
     size: [114, 125],
     bearing: 209,
-    level: 21.3,
+    level: PLAIN + 1.7,
     ledge: true,
     depth: 11.6,
     h: 7.2,
     order: 'corinthian',
-    front: { depth: 9, fall: 2 },
+    // Round the back corner of Apollo's podium.
+    notch: { at: 44.3, w: 7.4, deep: 2.6 },
+    front: { depth: 9, fall: 1.7 },
     gate: { w: 18.8, l: 13.6, h: 9, d: 1.05 },
     back: {
       depth: 24,
@@ -579,7 +598,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     },
     horsemen: { at: [0, 7.6], rows: [1, 5, 9, 11], h: 1.6 },
     statues: [{ what: 'matron', at: [-43, 0], h: 1.5, turn: 90, base: 1.2 }],
-    why: "Its front \"lunga m 114\" with \"una doppia fila di colonne\", at the old portico's level and on its lines but reaching further back and nearer the Circus; an entrance building on a base of 18.80 by 13.60 m, its columns 9 m high and 1.05 m thick, of Luna marble; flanks of two aisles walled in Anio tufa with travertine at the end (Ciancio Rossetto 2022, §§ 6, 7, 17, 20, 37, nn. 36, 41). Behind the temples a library and a senate's hall, the largest room in the middle likelier the hall (§ 49). Its depth, 125 m, the flanks' depth (11.6 m, as measured on her plan of the Severan building), the other columns' height and order, and every room's size and height are guessed. The engine's octaviae.ts draws it and its works.",
+    why: "Its front \"lunga m 114\" with \"una doppia fila di colonne\", at the old portico's level and on its lines but reaching further back and nearer the Circus; an entrance building on a base of 18.80 by 13.60 m, its columns 9 m high and 1.05 m thick, of Luna marble; flanks of two aisles walled in Anio tufa with travertine at the end (Ciancio Rossetto 2022, §§ 6, 7, 17, 20, 37, nn. 36, 41). Behind the temples a library and a senate's hall, the largest room in the middle likelier the hall (§ 49). The podium of Apollo's temple had cut the older portico's wall at its north-west corner (Bianchini 2010, § 14); this one is wider, so where the corner would stand 1.8 m inside it the wall and roof step in round it. How the builders met that corner is not known, so the step is a guess. The entrance that stands (OpenStreetMap, way 123530471) keeps the portico from lying any further west. Its depth, 125 m, the flanks' depth (11.6 m, as measured on her plan of the Severan building), the other columns' height and order, and every room's size and height are guessed. The engine's octaviae.ts draws it and its works.",
   },
   'crypta-balbi': {
     model: 'crypta',
@@ -621,6 +640,8 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     size: [68, 246],
     bearing: 119,
     paving: 'earth',
+    // Front, right, back, left: the theatre's side, the river's, the far end's, the porticoes'.
+    edges: [3, 12, 26, 3],
     booths: [
       { at: -17, from: -78, n: 13 },
       { at: -10, from: -78, n: 13 },
@@ -629,7 +650,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     ],
     // Paved under Augustus, in a year nobody gives.
     phases: [{ from: -19, paving: 'travertine' }],
-    why: 'Large and open, its "borders … never rigorously defined", with no stands or barrier found (DAR, Circus Flaminius), on the river side of the porticoes between the Theatre of Marcellus and the temple of Mars (Gatti 1960). Drawn between the fronts that face it, the Porticus Metelli and the temple of Castor and Pollux, about 70 m apart on Albers\'s plan (2015, Abb. 1), and from the theatre\'s curve about 250 m along. Paved only under Augustus (DAR), so drawn as trodden earth until 20 BCE, a guess, and then in travertine, another. The stalls stand for the market days Cicero saw there (Att. 1.14.1), their look and places guessed.',
+    why: 'Large and open, its "borders … never rigorously defined", with no stands or barrier found (DAR, Circus Flaminius), on the river side of the porticoes between the Theatre of Marcellus and the temple of Mars (Gatti 1960). Drawn between the fronts that face it, the Porticus Metelli and the temple of Castor and Pollux, about 70 m apart on Albers\'s plan (2015, Abb. 1), and from the theatre\'s curve about 250 m along. Paved only under Augustus (DAR), in slabs of travertine "rinvenuta in più punti" (Montalbano 2018, p. 145 n. 714), so drawn as trodden earth until 20 BCE, a guess. Where the paving stopped is not known on any side but that of the porticoes, so there it gives out into the earth. The stalls stand for the market days Cicero saw there (Att. 1.14.1), their look and places guessed.',
   },
   'stagnum-agrippae': {
     model: 'basin',
@@ -764,9 +785,11 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     size: [120, 90],
     bearing: 235,
     radius: 60,
-    level: 15.6,
+    level: PLAIN - 2.2,
     pit: { r: 64, v: 15, bank: 5 },
-    fill: { from: -17, level: 17.8, r: 64, v: 15, reach: 6, ease: 16 },
+    fill: { from: -17, level: PLAIN, r: 64, v: 15, reach: 6, ease: 16 },
+    // The travertine square before its curve, and its arm between Apollo's temple and Bellona's.
+    square: { r: 80, frays: 7, arms: [{ at: [35, -75], size: [8.4, 44], turn: -55 }] },
     // The walled space behind its stage.
     approach: 26,
     lift: 2.2,
@@ -788,7 +811,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     halls: { size: [16, 22] },
     yard: { out: 22, h: 4 },
     regia: { h: 11.2, d: 1.3, colour: '#5A5650' },
-    why: 'Caesar "laid the foundations, but did not finish it" (Dio 43.49.2), and at Marcellus\'s death in 23 BCE they were still "foundations … already … laid by the former Caesar" (53.30.5): a slab of concrete under the seats from the outer arcade in to about 25 m from the middle, a ring of earth left within it, a narrower footing round the orchestra, and oak piles under the outer 14 m or so (the section in Ciancio Rossetto and Buonfiglio 2010, p. 56, reproduced in Passos 2021, fig. 11). The slab is about 6 m thick and the pit was dug some 7.5 m (Passos, p. 203, after Fidenzoni 1970); here only its top 2 m are drawn. How much of it was Caesar\'s is guessed. The theatre on it: its curve to the north-east, its stage towards the river (OpenStreetMap, way 86217821, whose outline fits a circle 59.4 m in radius, where the literature gives a diameter of 129.8 m, Passos, p. 193); 41 arches; Doric, "an attic, 1.20 metre high", Ionic (P&A, p. 515), and a closed storey with Corinthian pilasters that is lost. The heights of the storeys are inferred from the columns\' proportions, 8 diameters for the Doric and 9 for the Ionic, and a height of some 32 m in all. The hall at each end of the stage and the walled space behind it are on the Marble Plan (DAR); their sizes, the stage\'s front and the depth of its building are guessed. The ground between it and the temples became a wide paved square (Vitti 2010, §13): drawn raised to 17.8 m over the sea, level with the top of the foundations, from 18 BCE; the height and the year are guesses. The engine\'s theatres.ts draws it and its works.',
+    why: 'Caesar "laid the foundations, but did not finish it" (Dio 43.49.2), and at Marcellus\'s death in 23 BCE they were still "foundations … already … laid by the former Caesar" (53.30.5): a slab of concrete under the seats from the outer arcade in to about 25 m from the middle, a ring of earth left within it, a narrower footing round the orchestra, and oak piles under the outer 14 m or so (the section in Ciancio Rossetto and Buonfiglio 2010, p. 56, reproduced in Passos 2021, fig. 11). The slab is about 6 m thick and the pit was dug some 7.5 m (Passos, p. 203, after Fidenzoni 1970); here only its top 2 m are drawn. How much of it was Caesar\'s is guessed. The theatre on it: its curve to the north-east, its stage towards the river (OpenStreetMap, way 86217821, whose outline fits a circle 59.4 m in radius, where the literature gives a diameter of 129.8 m, Passos, p. 193); 41 arches; Doric, "an attic, 1.20 metre high", Ionic (P&A, p. 515), and a closed storey with Corinthian pilasters that is lost. The heights of the storeys are inferred from the columns\' proportions, 8 diameters for the Doric and 9 for the Ionic, and a height of some 32 m in all. The hall at each end of the stage and the walled space behind it are on the Marble Plan (DAR); their sizes, the stage\'s front and the depth of its building are guessed. The ground between it and the temples became a wide paved square (Vitti 2010, §13): drawn from 18 BCE level with the top of the foundations and with the plain round it, a guess in height and year. Slabs of travertine were found by the temples and against the theatre, and those beside it "ne seguono il profilo", keep to its curve (§23); how far out they ran is a guess, so they give out into the earth. The engine\'s theatres.ts draws it and its works.',
   },
   'theatrum-balbi': {
     model: 'stone-theatre',
@@ -844,10 +867,10 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     order: 'tuscan',
     paving: 'travertine',
     flush: true,
-    gate: { w: 4, fall: 1.5 },
-    level: 20.6,
+    gate: { w: 4, fall: 3 },
+    level: PLAIN + 3,
     ledge: true,
-    why: "One row of columns round a court of about 61 by 91 m, the temple of Hercules in its middle, on the Marble Plan; columns of peperino drums about 3 m apart and a travertine floor were found (Albers 2015, pp. 45–48). Its front carries on the line of the Porticus Octaviae's and it had no monumental entrance (DAR, Porticus Philippi). The columns stood on a wall 2.6 to 3 m high towards the court (Albers, p. 48), whose own level is not published, so the court is drawn level with the floor; and they are drawn plastered. Their height, about 5.5 m, their order and the way in are guessed.",
+    why: "One row of columns round a court of about 61 by 91 m, the temple of Hercules in its middle, on the Marble Plan; columns of peperino drums about 3 m apart and a travertine floor were found (Albers 2015, pp. 45–48). Its front carries on the line of the Porticus Octaviae's and it had no monumental entrance (DAR, Porticus Philippi). The columns stood on a wall 2.6 to 3 m high towards the court (Albers, p. 48), whose own level is not published, so the court is drawn level with the floor, 3 m over the Circus, as the portico stood above the ground round it (Stanford, fr. 31dd); and they are drawn plastered. Their height, about 5.5 m, their order and the way in are guessed.",
   },
   'porticus-vipsania': {
     model: 'vipsania',

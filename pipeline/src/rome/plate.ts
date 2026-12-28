@@ -220,6 +220,35 @@ const CAMPUS_WORN: [number, number][] = [
   [12.4845, 41.8885],
   [12.475, 41.8885],
 ]
+/**
+ * The streets, yards and markets round the Circus Flaminius and the Forum Holitorium, lon/lat,
+ * trodden bare as the walled city's are: the ground between the Capitol, the Forum Boarium and
+ * the Tiber was mostly built up by the middle Republic (LaboratorioRoma, Teatro di Marcello). Its
+ * edge is that of the quarters there (model.ts `QUARTERS`), and as much a guess.
+ */
+const CIRCUS_TRODDEN: [number, number][] = [
+  [12.48099, 41.89105],
+  [12.48079, 41.89139],
+  [12.48073, 41.89172],
+  [12.48054, 41.89237],
+  [12.48077, 41.89298],
+  [12.4808, 41.89328],
+  [12.47975, 41.89362],
+  [12.47881, 41.89381],
+  [12.47844, 41.894],
+  [12.47666, 41.89396],
+  [12.47597, 41.89371],
+  [12.47584, 41.8929],
+  [12.47558, 41.89254],
+  [12.47566, 41.89184],
+  [12.47667, 41.89181],
+  [12.4777, 41.8917],
+  [12.47827, 41.89158],
+  [12.4786, 41.89141],
+  [12.47883, 41.89121],
+  [12.47955, 41.89075],
+  [12.48029, 41.89076],
+]
 /** Where the Campus Martius is (Platner & Ashby's point): its open ground is on this side of the river. */
 const CAMPUS_AT: [number, number] = [12.4755, 41.9005]
 /** The street field's code for a generated main street (plate-0 alpha). */
@@ -587,6 +616,8 @@ export async function bakePlate(
   const worn = [
     ...designed.flatMap((d) => (d.worn ? [d.worn] : [])),
     ...wharves.map(troddenBehind),
+    ways.trodden,
+    CIRCUS_TRODDEN.map(([lon, lat]) => projection.forward(lon, lat)),
   ]
   // The ways from the bridges' ends, and the docks', to the streets nearest them
   // (bridges.ts `landings`).
@@ -739,7 +770,13 @@ export async function bakePlate(
     built,
     green: greenGround(),
     gardened: gardenedGround(),
-    markets: [...marketGround(places), ...built, ...squares, ...wharves.map(troddenBehind)],
+    markets: [
+      ...marketGround(places),
+      ...built,
+      ...squares,
+      ...wharves.map(troddenBehind),
+      ways.trodden,
+    ],
     open: [
       {
         ring: CAMPUS_OPEN.map(([lon, lat]) => projection.forward(lon, lat)),

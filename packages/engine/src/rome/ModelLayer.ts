@@ -64,7 +64,7 @@ import {
 } from './shading.ts'
 import { REEDS_M_PX, reedMesh, riverMesh, riverSurface } from './river.ts'
 import { SHADE, SHADOW_DEPTH, SHUT_DEPTH, sun } from './sun.ts'
-import { BLOCK, C, LEVELS, LIFT, ON_EARTH, STONE } from './builder.ts'
+import { BLOCK, C, IN_FIELD, LEVELS, LIFT, ON_EARTH, SKIN, STONE } from './builder.ts'
 import {
   BOX_STRIDE,
   DOOR_CLEAR_M,
@@ -75,7 +75,15 @@ import {
 } from './street.ts'
 import { CAPITAL_STRIDE, type Capitals, type Carved, carving } from './capitals.ts'
 import { COURSE } from './works.ts'
-import { footOf, leafTexture, PART, treeShape, TREE_FLOATS, type Trees } from './trees.ts'
+import {
+  footOf,
+  IN_EARTH,
+  leafTexture,
+  PART,
+  treeShape,
+  TREE_FLOATS,
+  type Trees,
+} from './trees.ts'
 import type { BuiltModel } from './buildModel.ts'
 import { cutOffIn, type MeshTile, passingIn, runIn, WHOLE_M } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown, turf } from './fields.ts'
@@ -2400,6 +2408,7 @@ const BED = {
   path: new THREE.Color('#C6B78F'),
   crops: [new THREE.Color('#75854A'), new THREE.Color('#8C9658')],
   dug: new THREE.Color('#A18862'),
+  sand: new THREE.Color('#B9A47E'),
   grass: new THREE.Color('#929A5E'),
   dry: new THREE.Color('#B3A873'),
   /** The trodden earth between the houses, as the ground there is drawn (shading.ts). */
@@ -2469,25 +2478,78 @@ function bedsPaint(surface: F, use: F, u: F, v: F, size: F) {
         const vineyard = mix(
           mix(col(BED.dug), col(BED.grass), smoothstep(-0.2, 0.5, clump).mul(0.55)),
           col(BED.crops[1]),
-          rows(v, 2.4, 0.3).mul(0.6),
+          rows(v, 2.6, 0.3).mul(0.5),
         )
         const grass = mix(
           col(BED.grass),
           col(BED.dry),
-          smoothstep(-0.35, 0.45, broadly.add(clump.mul(0.35))),
+          smoothstep(-0.7, 0.8, broadly.add(clump.mul(0.35))),
         )
         const worn = mix(
           col(BED.trodden),
           col(BED.dry),
           smoothstep(0.15, 0.6, clump).mul(0.45),
         )
+        // Sand dug over: pale, its hollows darker, weeds here and there.
+        const dug = mix(
+          mix(col(BED.sand), col(BED.dug), smoothstep(-0.1, 0.55, broadly).mul(0.8)),
+          col(BED.dry),
+          smoothstep(0.35, 0.7, clump).mul(0.5),
+        )
         const ground = kitchen
           .mul(is(1))
           .add(vineyard.mul(is(2)))
           .add(grass.mul(is(3).add(is(5))))
           .add(worn.mul(is(4)))
+          .add(dug.mul(is(7)))
         const ragged = smoothstep(0, 0.9, edge.add(clump.mul(0.45)))
         out.assign(mix(col(BED.trodden), ground, ragged))
+      })
+      // The top of the Servian Wall (wall.ts `WALL_TOP`): slabs, bare while they were kept
+      // clear; from the year they were left (`size`) weeds in the joints, then earth and thin
+      // dry grass in ragged patches, most along the edges, where dust gathers. How fast it
+      // spreads is a guess.
+      If(use.greaterThan(5.5).and(use.lessThan(6.5)), () => {
+        const cover = clamp(modelUniforms.year.sub(size).div(80), 0, 1)
+        const row = floor(v.div(0.62))
+        const far = u.add(row.mul(0.47))
+        const slab = floor(far.div(1.25))
+        const toEnd = float(0.5)
+          .sub(fract(far.div(1.25)).sub(0.5).abs())
+          .mul(1.25)
+        const toSide = float(0.5)
+          .sub(fract(v.div(0.62)).sub(0.5).abs())
+          .mul(0.62)
+        const joint = min(toEnd, toSide)
+        const near = float(1).sub(smoothstep(0.08, 0.3, px))
+        const seam = (wide: F) =>
+          float(1)
+            .sub(smoothstep(wide, wide.add(px).add(0.015), joint))
+            .mul(near)
+        const tone = hash(slab.mul(17).add(row.mul(5)).add(400))
+        const stain = mx_noise_float(p.mul(0.8).add(3)).mul(0.07)
+        const stone = col(C.wallWalk)
+          .mul(tone.sub(0.5).mul(0.13).mul(near).add(1).add(stain))
+          .mul(float(1).sub(seam(float(0.012)).mul(0.3)))
+        const tufted = mx_noise_float(p.mul(5.5).add(7)).mul(near)
+        const where = mx_noise_float(p.mul(0.42).add(1))
+          .mul(0.55)
+          .add(mx_noise_float(p.mul(1.5).add(5)).mul(0.5))
+          .add(tufted.mul(0.28))
+          .add(smoothstep(0.7, 1.9, v.sub(-0.3).abs()).mul(0.3))
+          .add(seam(cover.mul(0.07).add(0.02)).mul(0.3))
+        const from = mix(float(1), float(0.02), cover)
+        const rooted = step(0.001, cover)
+        const soil = smoothstep(from.sub(0.24), from.sub(0.04), where).mul(rooted)
+        const turf = smoothstep(from, from.add(0.16), where).mul(rooted)
+        const blade = mix(
+          col(BED.dry),
+          col(BED.grass),
+          smoothstep(-0.35, 0.5, mx_noise_float(p.mul(1.1).add(13)).add(tufted.mul(0.6))),
+        ).mul(tufted.mul(0.22).add(0.94))
+        out.assign(
+          mix(mix(stone, col(BED.earth).mul(1.18), soil.mul(0.6)), blade, turf.mul(0.88)),
+        )
       })
       out.assign(out.div(col(C.garden)))
     })
@@ -2608,6 +2670,12 @@ const earthDrop = () =>
   planUniforms.under.mul(
     float(1).add(float(TILE_M * TILE_DROP).div(terrainUniforms.verticalExaggeration)),
   )
+
+/**
+ * How far what grows on the open earth goes down with it: a little less, so that the
+ * terrain's coarse mesh, far off, does not come up through a plot.
+ */
+const fieldDrop = () => earthDrop().mul(0.85)
 
 function streetMaterial(occlusion: Occlusion, viewM: F, origin: THREE.Vector2) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.9, metalness: 0 })
@@ -2771,6 +2839,8 @@ function treeMaterial(
     at.xy.add(stood.xy),
     at.z
       .sub(sink)
+      // Down with the open earth, if it grows in that.
+      .sub(select(up.lessThan(IN_EARTH / 2), fieldDrop(), float(0)))
       .mul(vex)
       .add(stood.z.add(select(shows, up, float(0))).mul(modelUniforms.grow)),
   )
@@ -3094,6 +3164,17 @@ function raised() {
   const surface = floor(look.div(10))
   // Not standing this year: sunk well under the ground, where the terrain hides it.
   const sink = select(stands, float(0), float(40))
+  const inField = (s: number) =>
+    surface
+      .greaterThan(s - 0.5)
+      .and(surface.lessThan(s + 0.5))
+      .and(fract(look).greaterThan(IN_FIELD - 0.25))
+  const isPlot = inField(SKIN.beds)
+  // A square's paving goes down as far as the loose slabs at its edges.
+  const onEarth = look
+    .greaterThan(ON_EARTH - 0.5)
+    .and(look.lessThan(10))
+    .or(inField(SKIN.paving))
   const position = vec3(
     positionLocal.x,
     positionLocal.y,
@@ -3109,13 +3190,8 @@ function raised() {
       )
       // What stands on the open earth goes down with it as far as it is drawn: its tile
       // lies lower again by a share of its size (terrain/material.ts).
-      .sub(
-        select(
-          look.greaterThan(ON_EARTH - 0.5).and(look.lessThan(10)),
-          earthDrop(),
-          float(0),
-        ),
-      )
+      .sub(select(onEarth, earthDrop(), float(0)))
+      .sub(select(isPlot, fieldDrop(), float(0)))
       .mul(vex)
       .add(up.mul(modelUniforms.grow)),
   )
@@ -3152,6 +3228,7 @@ function raised() {
     skin,
     look,
     surface,
+    isPlot,
   }
 }
 
@@ -3219,8 +3296,14 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
     skin,
     look,
     surface,
+    isPlot,
   } = raised()
   mat.positionNode = position
+  // A plot is bare ground, and casts no shadow on the ground round it.
+  mat.castShadowPositionNode = vec3(
+    position.xy,
+    position.z.sub(select(isPlot, float(40), float(0))),
+  )
   // Overhead there is no terrain to hide what is sunk.
   if (!whole)
     mat.maskNode = built
@@ -3284,7 +3367,15 @@ function material(occlusion: Occlusion, viewM: F, { whole = false, far = false }
     ),
     select(
       surface.greaterThan(4.5),
-      bedsPaint(surface, kind, skin.y, skin.z, skin.w),
+      // Its use from nodes of its own: `kind`, first read inside a branch there, would be
+      // worked out only in that branch, and be nothing for every wall.
+      bedsPaint(
+        surface,
+        floor(skin.x.add(1e-3).sub(SKIN.beds * 10)),
+        skin.y,
+        skin.z,
+        skin.w,
+      ),
       select(
         surface.greaterThan(3.5),
         ashlarPaint(seed, skin.y, skin.z, skin.w, far),

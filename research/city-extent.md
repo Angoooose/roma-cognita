@@ -12,8 +12,9 @@ percentage below is a guess whose _direction_ is sourced.
 
 ## In short
 
-1. **There was no clean edge.** By Augustus the city ran out past the wall along some sides, and the
-   wall was hard to find for the buildings round it. In 133 BCE the evidence for this is thin.
+1. **There was no clean edge.** By Augustus the city had outgrown the wall. Its suburbs were "many and
+   large", nobody could tell by looking where it ended, and the wall was hard to find for the
+   buildings round it (Dionysius 4.13.3–5). In 133 BCE the evidence for this is thin.
 2. **The spread was lopsided.** Emporium and southern Campus: heavily built. South-east of the Porta
    Esquilina: houses and gardens, mostly Augustan. North and east: tombs, gardens and fields.
 3. **Inside was uneven too.** Subura, Cispian and the valleys were packed; the Quirinal and Viminal
@@ -26,17 +27,18 @@ percentage below is a guess whose _direction_ is sourced.
 From `build/rome/model.bin`: ground under generated roofs, as a share of all the ground there.
 Recorded monuments are not counted.
 
-| Measure                                                | 133    | 80     | 50     | 27     | 14 CE   |
-| ------------------------------------------------------ | ------ | ------ | ------ | ------ | ------- |
-| Subura, roofed                                         | 62%    | 62%    | 61%    | 61%    | 56%     |
-| Quirinal north, roofed                                 | 36%    | 38%    | 41%    | 36%    | 39%     |
-| Viminal, roofed                                        | 36%    | 37%    | 40%    | 42%    | 45%     |
-| Viminal's crest, Little Aventine, roofed               | 31%    | 33%    | 35%    | 37%    | 39–40%  |
-| Caelian, Quirinal south, roofed                        | 42%    | 44%    | 46%    | 49%    | 51%     |
-| Caelian, east of the gate, roofed                      | 1%     | 1%     | 1%     | 3%     | 37%     |
-| Emporium, roofed                                       | 2.1 ha | 5.1 ha | 9.0 ha | 9.8 ha | 10.2 ha |
-| Wall's whole length with a building within 6 m, inside | 50%    | 51%    | 63%    | 63%    | 66%     |
-| The same, outside                                      | 0%     | 0%     | 9%     | 18%    | 33%     |
+| Measure                                                | 133     | 80      | 50      | 27      | 14 CE   |
+| ------------------------------------------------------ | ------- | ------- | ------- | ------- | ------- |
+| Subura, roofed                                         | 62%     | 62%     | 61%     | 61%     | 56%     |
+| Quirinal north, roofed                                 | 36%     | 38%     | 41%     | 36%     | 39%     |
+| Viminal, roofed                                        | 36%     | 37%     | 40%     | 42%     | 45%     |
+| Viminal's crest, Little Aventine, roofed               | 31%     | 33%     | 35%     | 37%     | 39–40%  |
+| Caelian, Quirinal south, roofed                        | 42%     | 44%     | 46%     | 49%     | 51%     |
+| Caelian, east of the gate, roofed                      | 1%      | 1%      | 1%      | 3%      | 37%     |
+| Emporium, roofed                                       | 2.3 ha  | 5.6 ha  | 9.8 ha  | 10.7 ha | 11.2 ha |
+| All generated roofs outside the wall                   | 12.1 ha | 21.0 ha | 28.0 ha | 31.4 ha | 41.3 ha |
+| Wall's whole length with a building within 6 m, inside | 48%     | 48%     | 61%     | 62%     | 65%     |
+| The same, outside                                      | 0%      | 0%      | 8%      | 16%     | 32%     |
 
 - The Quirinal's north dips by 27 because later gardens take houses there; its share is met on the
   ground they leave.
@@ -93,6 +95,31 @@ What follows from it:
 
 ## Outside the wall
 
+What the texts say of the whole city:
+
+- **Dionysius 4.13.3–4, about 7 BCE.** The inhabited places round the city are "many and large", "unprotected
+  and without walls". Judging Rome's size by them misleads, "so closely is the city connected with
+  the country, giving the beholder the impression of a city stretching out indefinitely". Attested.
+- **The law.** The Tabula Heracleensis, probably of Caesar's time, covers Rome and the ground within a mile
+  of it "ubei continente habitabitur", where there is continuous habitation; the lex Quinctia of 9 BCE has
+  the places and buildings "urbi continentia" (Digital Augustan Rome, Continentia). Attested. It shows
+  there was such ground, not where.
+- **Pliny, NH 3.67, of 73 CE or after.** Its spreading roofs had "added many cities". After the window.
+- **How deep the buildings stood is not said anywhere.** On the agger, Middleton (_Encyclopædia
+  Britannica_, 9th ed., vol. 20, p. 814) has houses with the wall for their back and "another row" that
+  "seems to have faced the road" along the ditch's edge, "thus forming a long street". He puts the
+  ditch's filling "probably in the time of Augustus"; the houses may be later, for the stucco on the
+  wall is Hadrian's.
+- **The east filled late.** Tombs, groves, gardens and sandpits, then great estates; houses spread there
+  mostly in the 1st and 2nd centuries CE (Mandich 2019).
+- **What is dug at the three southern gates.** SITAR has no dwelling there dated within the window. Outside
+  the Porta Caelimontana a two-storey block with mosaic floors (4608) and a wall in net-faced concrete (4611)
+  are dated only 509 BCE – 476 CE; outside the Raudusculana two pieces of brick wall are 27 BCE – 476 CE (4111);
+  outside the Naevia, brick walls have no date (6032). These neither show suburbs then nor rule them out.
+- **Blank is not empty.** Digital Augustan Rome leaves white, for want of evidence, the north-west slope of
+  the Quirinal, the south-east ridges of the Caelian and Aventine, and the ground south of the
+  Emporium, where work "may substantiate more or less intensive sprawl".
+
 Pieces of dwellings, shops and stores in SITAR by the year they are dated from. These are pieces, not
 buildings, many with very broad dates, and they show where people have dug.
 
@@ -115,12 +142,18 @@ buildings, many with very broad dates, and they show where people have dug.
   intervento di edilizia residenziale nell'area" (2945).
 - **Caelian, east of the gate: open until Augustus.** A row of shops over 40 m long and a house line an
   Augustan street some 370 m out (Digital Augustan Rome, Caelius Mons: Building 5). The strip along the road should fill from 27 BCE.
+- **What a road suburb looked like.** The closest dug parallel is outside Pompeii's Herculaneum gate:
+  a row of shops of a regular two-room module under a portico, some with an upper floor, one a
+  bronze caster's, with a villa behind and a tomb at the end (Zanella and others, _Chronique CEFR_ 2017,
+  https://journals.openedition.org/cefr/1676). It is of the 1st century CE and gives no sizes for the
+  shops. Nothing of the kind has been found for Rome in the window.
 - **Appia: leave it.** The vicus Sulpicius and the shops flooded in 54 BCE (Cicero, QF 3.7.1) are in
   the texts, but SITAR has no dated dwelling or shop there before 14 CE and many tombs. Nothing
   supports more houses than the model has.
 - **North and east: leave them green.** The city "had not expanded massively beyond the Servian Wall"
   there (Continentia). The praetor's stones of the early 1st century BCE kept the ground clear.
-- **Southern Campus, Transtiberim, Pincian valley: leave them.** The model already follows the evidence.
+- **Southern Campus, Transtiberim: leave them.** The model already follows the evidence. The Pincian
+  valley's few houses are of quality and stand apart (SITAR 2091, 2040, 1989): a loose suburb in gardens.
 - **No even ring.** The sprawl was "certainly less evenly distributed" than the Berlin model shows.
 
 ## What the model is held to
@@ -134,19 +167,43 @@ Shares are guesses, set in `pipeline/src/rome/extent.ts` and `GROWN` in `model.t
 | 3   | Viminal crest, Little Aventine; roofed                                                            | 30%   | 32%   | 34%   | 36%     | 38%         | `LOOSE`                 |
 | 4   | Caelian, Quirinal south; roofed                                                                   | 42%   | 44%   | 46%   | 48%     | 50%         | `LOOSE`                 |
 | 5   | Houses joined to the wall's inner face, off the agger; share of its length                        | 15%   | 15%   | 35%   | 60%     | 70%         | `AGAINST_WALL`          |
-| 6   | Houses against the outer face, near gates on gentle ground; share of that length                  | 0     | 0     | 10%   | 25%     | 55%         | `AGAINST_WALL`          |
+| 6   | Houses against the outer face, near gates on gentle ground; share of that length                  | 0     | 0     | 10%   | 25%     | 50%         | `AGAINST_WALL`          |
 | 7   | Piazza Fanti: ditch filled and built on, Porta Esquilina to 280 m north                           | open  | open  | open  | filling | built       | `FANTI`                 |
 | 8   | Wall by Maecenas's hall: 150 m gap, from 39                                                       | whole | whole | whole | gone    | gone        | `BREACHES`              |
-| 9   | Parapet and battlements: whole to 82, then failing in stretches                                   | whole | whole | worn  | broken  | mostly gone | `WALL_DECAY`            |
-| 10  | South-east of the Porta Esquilina; share of plots                                                 | 10%   | 15%   | 20%   | 30%     | 55%         | `GROWN`                 |
+| 9   | Merlons, parapet, top courses: whole to 82, then wearing stone by stone                           | whole | whole | worn  | broken  | mostly gone | `WALL_DECAY`            |
+| 10  | South-east of the Porta Esquilina; roofed                                                         | 3%    | 4.5%  | 6%    | 11%     | 20%         | `QUARTERS`              |
+| 10a | Caelian by the later Lateran; roofed                                                              | 0     | 0     | 0     | 0       | 13%         | `QUARTERS`              |
+| 10b | Valley under the Pincian; roofed                                                                  | 5%    | 7%    | 7%    | 8%      | 12%         | `QUARTERS`              |
+| 10c | Outside the Porta Raudusculana; roofed                                                            | 1%    | 2.5%  | 5%    | 8%      | 17%         | `QUARTERS`              |
+| 10d | Outside the Porta Naevia; roofed                                                                  | 0     | 0     | 2.5%  | 6%      | 17%         | `QUARTERS`              |
+| 10e | Outside the Porta Caelimontana; roofed                                                            | 0     | 0     | 0     | 0       | 18%         | `QUARTERS`              |
 | 11  | Caelian, east of the Porta Caelimontana; roofed                                                   | 0     | 0     | 0     | 0       | 35%         | `LOOSE`                 |
 
-Best supported: 1, 5, 7, 10 and 11. Most guessed: 3 and 9, whose dates no source gives.
+Best supported: 1, 5, 7, 10 and 11. Most guessed: 3 and 9, whose dates no source gives, and 10c–10e,
+where these notes have no house of these years.
+
+- 6 and 10c–10e go together. The row against the wall is thickest by the gates and bare between; the
+  suburbs carry on out from it, close-built at the gate and thinning to gardens. That there were
+  suburbs is Dionysius's; that they stood at these gates, and their size, are guesses.
 
 - Dense quarters stay full, so the contrast comes from loosening the hills.
 - A house once built stays, but for one whose ground a later monument or garden takes.
 - 1: two fifths of the Emporium's whole 63 ha cannot be roofed. The river, the roads, the Porticus
   Aemilia and the Horrea Galbana take too much of it, and a full grid comes to about a sixth.
+- 2, 3, 4: no source says what the ground between the houses was used for. The model gives it the
+  uses found in Roman towns, food before flowers: at Pompeii 9.7% of the town was productive garden
+  and 5.4% ornamental (Jashemski's estimate, in Venner 2022, https://etheses.bham.ac.uk/id/eprint/13063/).
+  The shares are guesses (`pipeline/src/rome/plots.ts`).
+- 10: a share of plots says little, since one house on a field makes the plot built: half the plots came
+  to some 3% of the ground under roofs. So these too are shares of the ground.
+- 10, 10a, 10b and 11, the ground between the houses. Varro has it pay to grow gardens "on a large
+  scale" near a city (_On Agriculture_ 1.16.3), and lists what bounds fields: a live hedge, posts and
+  rails or wattle, a bank and ditch along public roads and streams, or masonry (1.14); or trees alone,
+  pines, cypresses or elms (1.15). Cato has elms along roads and fences (6.3). Read in Harrison's
+  translation (Project Gutenberg 12140). So the ground is worked edge to edge and bounded
+  (`pipeline/src/rome/holdings.ts`); sizes, lines and shares are guesses.
+- 11, before 27 BCE: vegetables, vines, fruit trees and grass are an inference from open ground inside
+  a city. The Caelian's entry in Digital Augustan Rome names no use.
 - 11: the shops and the house by them (Building 5) lie 78 m inside the wall as SITAR draws it, and
   "well outside" it by Digital Augustan Rome. The dates hold on either course, so the ground itself is
   kept open until 27 BCE.
@@ -156,6 +213,10 @@ Best supported: 1, 5, 7, 10 and 11. Most guessed: 3 and 9, whose dates no source
 - G. Caruso and R. Volpe, "Mura serviane in piazza Manfredo Fanti", _Archeologia Laziale_ XII, pp.
   185–191: the excavation report for correction 7. Not read; no open copy found.
 - Digital Augustan Rome's entries for the Quirinal, Oppian, Esquiliae and Agger are blank online.
+- How the ground outside the gates was divided. No excavated garden plot there was found. R. Volpe,
+  "Vino, vigneti ed anfore in Roma repubblicana", _Suburbium_ II (2009), pp. 369–381, and R. Witcher's
+  chapter on agricultural production (2016) are the ones to read; neither was open. Vine trenches
+  some 10 m apart are reported at Centocelle, further out, known here only from search summaries.
 - Where the wall ran over the Caelian. SITAR's course and Digital Augustan Rome's differ by at least 78 m
   there (11), and neither has remains.
 - The model's circuit encloses about 367 ha by this measurement, against the published 426–427 ha. The
