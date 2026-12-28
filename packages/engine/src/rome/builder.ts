@@ -1619,8 +1619,8 @@ export class Builder {
 
   /**
    * The mesh: its attributes, by name, and the index of its triangles. The two
-   * triangles of a flat quad share two corners, and a corner shared is stored once
-   * (about a quarter fewer vertices). What needs less precision is stored at less:
+   * triangles of a flat quad share two corners, as do adjacent facets of smooth
+   * curved surfaces. What needs less precision is stored at less:
    * the years and the part-built height at half precision, the normal and the colour
    * as 16-bit integers; the rest as it was. 60 bytes a vertex, not 80. Half precision
    * holds a year exactly to ±2048; the model's "always" (±100000) becomes infinity,
@@ -1652,19 +1652,27 @@ export class Builder {
       sameRun(Y, i, j, 4) &&
       sameRun(Q, i, j, 2) &&
       levelOf(i) === levelOf(j)
-    // Shared corners are found among the last few kept: a quad's second triangle
-    // repeats two of its first's.
+    // A ring of a shaft or a statue reappears a whole strip of faces
+    // later. Hash the position into a small rolling table and check all the
+    // attributes before sharing a corner. A collision only costs storage.
+    // Only the high word of each float64 on little-endian machines. Either
+    // word is safe because the comparison uses the original numbers.
+    const bits = new Uint32Array(P.buffer, P.byteOffset, P.length * 2)
+    const recent = new Int32Array(16384).fill(-1)
     const index = new Uint32Array(n)
     const kept = new Uint32Array(n)
     let count = 0
     for (let i = 0; i < n; i++) {
-      let found = -1
-      for (let back = 1; back <= SHARED_REACH && back <= count; back++)
-        if (same(kept[count - back], i)) {
-          found = count - back
-          break
-        }
-      if (found < 0) kept[(found = count++)] = i
+      const h =
+        Math.imul(bits[6 * i + 1], 73856093) ^
+        Math.imul(bits[6 * i + 3], 19349663) ^
+        Math.imul(bits[6 * i + 5], 83492791)
+      const slot = (h ^ (h >>> 18)) & (recent.length - 1)
+      let found = recent[slot]
+      if (found < 0 || !same(kept[found], i)) {
+        recent[slot] = found = count++
+        kept[found] = i
+      }
       index[i] = found
     }
     const position = new Float32Array(count * 3)
@@ -1704,9 +1712,6 @@ export class Builder {
     }
   }
 }
-
-/** How many kept corners back a triangle's corner is looked for among (`mesh`). */
-const SHARED_REACH = 6
 
 /** Whether vertices `i` and `j` have the same `k` values in `a`. */
 function sameRun(a: Float32Array, i: number, j: number, k: number) {
