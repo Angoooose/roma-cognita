@@ -11,7 +11,7 @@ import { beam, lag, SITE_COLOURS as SITE } from './works.ts'
 
 /**
  * A basin of still water dug in the ground (Agrippa's Stagnum): a low wall round it, a
- * quay outside that, and in the middle of one side marble steps down to the water. Its
+ * quay outside that, and in its north side marble steps down to the water. Its
  * frame's level is the water's. The ground under it is dug by the pipeline (dug.ts), and
  * its heights are the ground's, drawn out with it.
  *
@@ -31,8 +31,8 @@ export interface BasinDesign {
   pool: { depth: number; quay: number; walk: number }
   /** How high its wall stands over the water, and how thick it is, metres. */
   wall: { h: number; thick: number }
-  /** The steps on its north side: how many, and how wide the flight is. */
-  steps: { n: number; w: number }
+  /** The steps on its north side: how many, how wide the flight is, and how far from its middle. */
+  steps: { n: number; w: number; at?: number }
   /** An island in its middle, and the timber bridge out to it from its right side. */
   island?: { w: number; l: number }
   bridge?: { w: number }
@@ -72,7 +72,7 @@ export function basin(F: Frame, d: BasinDesign, w: number, l: number) {
   groveOf(F, d, w, l)
   fleetOf(F, d, w, l)
   const { h, thick } = d.wall
-  const half = d.steps.w / 2
+  const [from, to] = [-1, 1].map((s) => (d.steps.at ?? 0) + (s * d.steps.w) / 2)
   const [u, v] = [w / 2, l / 2]
   round(w, l, thick, walk, (u0, u1, v0, v1) =>
     F.box(u0, u1, v0, v1, quay - 1.2, quay, PEPERINO, GRAVEL),
@@ -85,28 +85,15 @@ export function basin(F: Frame, d: BasinDesign, w: number, l: number) {
   wall(-u - thick, u + thick, -v - thick, -v)
   wall(-u - thick, -u, -v, v)
   wall(u, u + thick, -v, v)
-  for (const s of [-1, 1])
-    wall(
-      Math.min(s * half, s * (u + thick)),
-      Math.max(s * half, s * (u + thick)),
-      v,
-      v + thick,
-    )
+  wall(-u - thick, from, v, v + thick)
+  wall(to, u + thick, v, v + thick)
   // From the quay down to the top step, which the water reaches at its highest, and on.
   const { rise, tread } = STEP
   const down = Math.max(1, Math.round((quay - 0.06) / rise))
   for (let i = 0; i < down; i++)
-    F.box(
-      -half,
-      half,
-      v,
-      v + thick + 0.02 + tread * i,
-      -depth,
-      0.06 + rise * i,
-      PART.statue,
-    )
+    F.box(from, to, v, v + thick + 0.02 + tread * i, -depth, 0.06 + rise * i, PART.statue)
   for (let i = 1; i < d.steps.n; i++)
-    F.box(-half, half, v - tread * i, v, -depth, 0.06 - rise * i, PART.statue)
+    F.box(from, to, v - tread * i, v, -depth, 0.06 - rise * i, PART.statue)
 }
 
 /** The island, walled like the basin, and its bridge on piles. */

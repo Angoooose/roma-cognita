@@ -45,11 +45,17 @@ it("lays a stream's water level across, under its banks, facing up", () => {
 it('lays a path on the ground and down over the banks of a stream it fords', () => {
   // The bed is cut deeper than the water, and the path must not lie on it.
   const bed = (_x: number, y: number) => (Math.abs(y - 2000) < 6 ? 13 : LAND)
-  const s = pathSurface([stream, path], bed, origin)
+  const s = pathSurface([stream, path], bed, origin, -40)
   facesUp(s)
   for (let i = 0; i < s.position.length / 3; i++) {
     const [y, z] = [s.position[i * 3 + 1], s.position[i * 3 + 2]]
     if (Math.abs(y) > 10) expect(z).toBe(LAND)
     else expect(z).toBeGreaterThan(13.7)
   }
+})
+
+it('lays a path straight over where a stream ran, once it is gone', () => {
+  const s = pathSurface([stream, path], () => LAND - 2, origin, 0)
+  for (let i = 0; i < s.position.length / 3; i++)
+    expect(s.position[i * 3 + 2]).toBe(LAND - 2)
 })

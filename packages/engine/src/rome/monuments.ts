@@ -49,6 +49,7 @@ import { type AraPacis, araPacis, araPacisWorks } from './arapacis.ts'
 import { type Obelisk, obelisk, obeliskWorks } from './obelisk.ts'
 import { tabularium } from './tabularium.ts'
 import { fallenLion } from './lion.ts'
+import { type Horti, horti, hortiWorks } from './horti.ts'
 import { type Vipsania, vipsania, vipsaniaWorks } from './vipsania.ts'
 import { unknownTemple } from './unknownTemple.ts'
 import {
@@ -278,6 +279,7 @@ const OWN_WORKS: Record<string, Build<never>> = {
   diribitorium: diribitoriumWorks,
   'ara-pacis': (F, d: Design & AraPacis, w, l) => araPacisWorks(F, d, w, l),
   'obeliscus-campi-martii': (F, d: Design & Obelisk) => obeliskWorks(F, d),
+  'horti-agrippae': (F, d: Design & Horti, w, l, face) => hortiWorks(F, d, w, l, face),
   'porticus-vipsania': (F, d: Design & Vipsania, w, l, face, shade) =>
     vipsaniaWorks(F, d, w, l, face, shade),
 }
@@ -5301,6 +5303,7 @@ const BUILD: Record<string, Build<never>> = {
   horreum: (F, d: Design & Horreum, w, l, face) => horreum(F, d, w, l, face),
   pyramid: (F, d: Design & Pyramid, _w, _l, face) => pyramid(F, d, face),
   testaccio: (F, d: Design & Testaccio) => testaccio(F, d),
+  horti: (F, d: Design & Horti, w, l, face) => horti(F, d, w, l, face),
   vipsania: (F, d: Design & Vipsania, w, l, face, shade) =>
     vipsania(F, d, w, l, face, shade),
   'fallen-lion': (F, _d, w, l) => fallenLion(F, w, l),

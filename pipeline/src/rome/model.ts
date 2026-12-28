@@ -2957,17 +2957,42 @@ export function bakeModel(m: ModelInput) {
   // The Campus' hollows, and the beds of its streams, which run in under the engine's own
   // surface for them.
   setLevels(m.ribbons, (p) => at(...p), waterLevel)
-  cutGround(ground, m.ribbons, ([x, y], reach, each) => {
-    for (let dy = -reach; dy <= reach; dy += g.texel)
-      for (let dx = -reach; dx <= reach; dx += g.texel) {
-        const i = idx(x + dx, y + dy)
-        if (i < 0) continue
-        each(i, [
-          g.x0 + ((i % g.width) + 0.5) * g.texel,
-          g.y1 - (Math.floor(i / g.width) + 0.5) * g.texel,
-        ])
-      }
-  })
+  const cutBeds = (land: Float32Array, ribbons: typeof m.ribbons) =>
+    cutGround(land, ribbons, ([x, y], reach, each) => {
+      for (let dy = -reach; dy <= reach; dy += g.texel)
+        for (let dx = -reach; dx <= reach; dx += g.texel) {
+          const i = idx(x + dx, y + dy)
+          if (i < 0) continue
+          each(i, [
+            g.x0 + ((i % g.width) + 0.5) * g.texel,
+            g.y1 - (Math.floor(i / g.width) + 0.5) * g.texel,
+          ])
+        }
+    })
+  /**
+   * The streams' beds filled in again, from the year after each stops running in the open:
+   * the texels, and the height the ground has without them.
+   */
+  const dry: { from: number; cells: Map<number, number> }[] = []
+  {
+    const uncut = ground.slice()
+    cutBeds(ground, m.ribbons)
+    const ends = m.ribbons.flatMap((r) =>
+      r.kind === 'stream' && r.years[1] < WINDOW[1] ? [r.years[1]] : [],
+    )
+    for (const end of [...new Set(ends)].sort((a, b) => a - b)) {
+      const land = uncut.slice()
+      cutBeds(
+        land,
+        m.ribbons.filter((r) => r.kind !== 'stream' || r.years[1] > end),
+      )
+      const cells = new Map<number, number>()
+      // Not by the river, whose bank is laid after this.
+      for (let i = 0; i < land.length; i++)
+        if (land[i] > ground[i] + 0.02 && m.water[i] >= RIVER_FAR_M) cells.set(i, land[i])
+      if (cells.size) dry.push({ from: end + 1, cells })
+    }
+  }
 
   // Whatever was levelled beside the river, its strand stays at the water and the ground
   // rises from it no steeper than a bank, or the terrain's cells would carry the water's
@@ -6475,7 +6500,17 @@ export function bakeModel(m: ModelInput) {
       (k, to) => ground[k] + (to - ground[k]) * share,
     ),
   )
-  const changes: GroundChange[] = monuments.flatMap((mo) => {
+  const changes: GroundChange[] = dry.map(({ from, cells }) =>
+    patchGround(g, `stream-${from}`, [from, WINDOW[1]], cells, (_, to) => to),
+  )
+  /** The ground as it is from a year on, the beds of the streams gone by then filled in. */
+  const landFrom = (year: number) => {
+    const land = ground.slice()
+    for (const { from, cells } of dry)
+      if (from <= year) for (const [k, z] of cells) land[k] = z
+    return land
+  }
+  const dug = monuments.flatMap((mo) => {
     const { d, centre, size, axis } = mo.design ?? {}
     if (!d?.pool && !d?.fill) return []
     if (typeof d.level !== 'number')
@@ -6489,9 +6524,9 @@ export function bakeModel(m: ModelInput) {
       return [raiseGround(g, ground, site as Parameters<typeof raiseGround>[2], kept)]
     }
     const site = { id: mo.id, years, centre, size, axis, level: d.level, basin: d.pool }
-    return [digBasin(g, ground, site as Parameters<typeof digBasin>[2], kept)]
+    return [digBasin(g, landFrom(years[0]), site as Parameters<typeof digBasin>[2], kept)]
   })
-  changes.push(...refilled)
+  changes.push(...dug, ...refilled)
   // The river's bed, drawn under the water's own surface (engine river.ts), which lies
   // clear of it out to the end of the level strand. Everything above stands on `ground`,
   // at the water's level there.

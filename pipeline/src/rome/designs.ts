@@ -318,6 +318,7 @@ export interface OtherDesign {
     | 'ara-pacis'
     | 'obelisk'
     | 'vipsania'
+    | 'horti'
     | 'fallen-lion'
     | 'parthicus'
     | 'miliarium'

@@ -5,6 +5,7 @@ import { type Aqueduct, Builder } from '../src/rome/builder.ts'
 import type { Ribbon } from '../src/rome/campus.ts'
 import { diribitorium, diribitoriumWorks } from '../src/rome/diribitorium.ts'
 import { canal } from '../src/rome/euripus.ts'
+import { horti, hortiWorks } from '../src/rome/horti.ts'
 import { pantheon, pantheonWorks } from '../src/rome/pantheon.ts'
 import { thermae, thermaeWorks } from '../src/rome/thermae.ts'
 import { castellum, virgoWorks } from '../src/rome/virgo.ts'
@@ -31,6 +32,7 @@ const years = (a: number, z: number) => Array.from({ length: z - a + 1 }, (_, i)
 const BUILT = {
   pantheon: { whole: pantheon, works: pantheonWorks, years: [-27, -25] },
   'thermae-agrippae': { whole: thermae, works: thermaeWorks, years: [-26, -25] },
+  'horti-agrippae': { whole: horti, works: hortiWorks, years: [-21, -19] },
   diribitorium: { whole: diribitorium, works: diribitoriumWorks, years: [-19, -7] },
 } as const
 
@@ -43,7 +45,7 @@ for (const [
   },
 ] of Object.entries(BUILT))
   describe(id, () => {
-    const d = DESIGNS[id] as never as { size: [number, number] }
+    const d = DESIGNS[id] as never as { size: [number, number]; forecourt?: { l: number } }
     const args = (b: Builder) =>
       [new Frame(b, 0, 0, 0, 0), d as never, ...d.size, b.face, b.shade] as const
     const built = drawn((b) => whole(...args(b))).get(14)!
@@ -62,7 +64,8 @@ for (const [
       const [w, l] = d.size
       for (const p of built) {
         expect(Math.abs(p[0])).toBeLessThan(w / 2 + 3)
-        expect(Math.abs(p[1])).toBeLessThan(l / 2 + 4)
+        expect(p[1]).toBeGreaterThan(-l / 2 - 4)
+        expect(p[1]).toBeLessThan(l / 2 + 4 + (d.forecourt?.l ?? 0))
       }
     })
 
