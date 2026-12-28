@@ -92,7 +92,7 @@ import {
   vineRows,
 } from './plots.ts'
 import { COMPITUM_APART_M, layShrines, renewed, SHRINE, type Wall } from './shrines.ts'
-import { COURSES, layCourse } from './aqueducts.ts'
+import { COURSES, type Crossing, layCourse } from './aqueducts.ts'
 import {
   DEFAULT_TEMPLE,
   designFootprints,
@@ -3616,8 +3616,21 @@ export function bakeModel(m: ModelInput) {
     open.some((o) => inRing(p, [...o, o[0]]))
 
   // The aqueducts (aqueducts.ts): their arcades and walls keep houses and trees off
-  // their line.
-  const aqueducts = COURSES.map((c) => ({ course: c, runs: layCourse(c, at) }))
+  // their line, and the roads and the stream under them have arches wide enough.
+  const passing: Crossing[] = [
+    ...m.streets.map((l) => ({ pts: l.pts, wide: l.road ? 7 : 5 })),
+    ...m.landings.map((pts) => ({ pts, wide: 5 })),
+    ...m.ribbons
+      .filter((r) => r.kind !== 'hollow' && r.years[1] > -20 && r.pts.length > 1)
+      .map((r) => ({
+        pts: r.pts.map((q) => [q[0], q[1]] as Pt),
+        wide: 1 + 2 * Math.max(...r.pts.map((q) => q[3])),
+      })),
+  ]
+  const aqueducts = COURSES.map((c) => ({
+    course: c,
+    runs: layCourse(c, at, passing),
+  }))
   const aqueductGrid = new SegmentGrid(
     aqueducts.flatMap(({ runs }) =>
       runs

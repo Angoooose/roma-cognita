@@ -101,7 +101,7 @@ it('carries the Virgo a little farther each year, and ends it at its tank', () =
   const pts = Array.from({ length: 60 }, (_, i) => [i * 5.65, 0, 17, 25])
   const aq = {
     id: 'aqua-virgo',
-    size: { span: 3.15, pier: 2.5, width: 3.6, band: 1.1, dressed: true },
+    size: { span: 3.15, pier: 2.5, width: 3.6, band: 1.1 },
     runs: [{ kind: 'arcade', pts }],
     channels: [],
   } as unknown as Aqueduct

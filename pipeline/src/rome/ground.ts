@@ -75,7 +75,7 @@ export const CORRECTIONS: Correction[] = [
 
 /**
  * A line the terrain stands too high along — a col between two hills, or a street
- * climbing to one — where it carries modern work and the ancient level is published
+ * climbing to one, or the edge of a plain under a hill — where it carries modern work and the ancient level is published
  * rather than in SITAR: the ground along the line, and `flat` metres either side,
  * capped at `level` (or at levels from its first end to its last, straight between
  * them along it), beyond that rising no more steeply than `rise` (a share of the distance) to
@@ -90,6 +90,12 @@ export interface Ridge {
   flat: number
   rise: number
   apron?: { over: number; rise: number }
+  /**
+   * Its change blurred over about this many metres, so that a wide one over open country
+   * meets the terrain in a slope, not at a crease. Those that have it are capped before the
+   * rest, together, so that a sharp one inside a wide one leaves no trough of its own.
+   */
+  soft?: number
   source: string
 }
 
@@ -420,6 +426,7 @@ export const RIDGES: Ridge[] = [
     level: [19, 23],
     flat: 12,
     rise: 0.4,
+    soft: 16,
     source:
       'The street there stood at 19, 20 and 23 m in 1909 (SITAR, elevation points of the Piano Regolatore Generale), a ceiling for the Republican level',
   },
@@ -432,8 +439,58 @@ export const RIDGES: Ridge[] = [
     level: [22, 23],
     flat: 12,
     rise: 0.4,
+    soft: 16,
     source:
       'The street there stood at 22 and 23 m in 1909 (SITAR, elevation points of the Piano Regolatore Generale), a ceiling for the Republican level',
+  },
+  {
+    what: "the plain between the Via Lata and the hills, east of the road: the terrain, today's fill smoothed into the hills behind, stands 18–25 m",
+    line: [
+      [12.48205, 41.9004],
+      [12.4822, 41.9028],
+      [12.4818, 41.9046],
+    ],
+    level: [16.3, 18.4],
+    flat: 55,
+    rise: 0.07,
+    apron: { over: 60, rise: 0.02 },
+    soft: 16,
+    source:
+      "Inferred: one plain with the ground under the Aqua Virgo's arches (below) and the Campus west of the road, which the model lays at 16–17 m",
+  },
+  {
+    what: "the ground under the Aqua Virgo's arches, along the foot of the hills from the Via del Nazareno to the Via Lata and on towards the Saepta: the terrain stands 18–28 m, over the channel itself in two places",
+    line: [
+      [12.4838, 41.9025],
+      [12.48375, 41.9021],
+      [12.4832, 41.9014],
+      [12.4832, 41.9008],
+      [12.4829, 41.9005],
+      [12.4823, 41.9],
+      [12.4814, 41.8995],
+      [12.4803, 41.89926],
+    ],
+    level: [16.3, 16.3],
+    flat: 25,
+    rise: 0.25,
+    apron: { over: 60, rise: 0.03 },
+    soft: 16,
+    source:
+      'SITAR 20961, a paved street of the 4th or 5th century CE beside the first arches at 16.27–16.31 m, a ceiling for the Augustan ground; the paved streets under the Via del Tritone lay up to 10.5 m down (Montalbano 2017, p. 30). At the west end floors of the 2nd century CE stood at 12.4–13 m (SITAR 2485, 16309), but the whole Campus here is laid at 16–17 m, and this keeps level with it',
+  },
+  {
+    what: 'the foot of the Pincian, where the Aqua Virgo came out of the hill onto its arches: the terrain stands 25 m',
+    line: [
+      [12.48462, 41.9032],
+      [12.4838, 41.9025],
+    ],
+    level: [16.6, 16.2],
+    flat: 14,
+    rise: 0.34,
+    apron: { over: 10, rise: 0.08 },
+    soft: 16,
+    source:
+      "SITAR 20961 (above); and 20960, walls of about 100 BCE to 25 CE built against the hill's earth, standing to 18.7–19.3 m",
   },
 ]
 
@@ -543,7 +600,10 @@ export function capRidges(grid: Grid, terrain: Float32Array, water: Float32Array
   const { width: W, height: H, texel: T } = grid
   const change = new Float32Array(W * H)
   const found: { what: string; level: number; floor: number; change: number }[] = []
-  for (const k of RIDGES) {
+  const sigma = Math.max(0, ...RIDGES.map((k) => k.soft ?? 0))
+  const softs = RIDGES.filter((k) => k.soft)
+  for (const [nth, k] of [...softs, ...RIDGES.filter((k) => !k.soft)].entries()) {
+    if (sigma && nth === softs.length) change.set(blur(change, W, H, sigma / T))
     const pts = lineOf(k).map((q) => projection.forward(...q))
     // Each point's distance along the line, for a level that changes along it.
     const at = [0]
