@@ -7557,6 +7557,11 @@
         Pompey’s Theater, dedicated in September 55 B.C., was the first permanent stone
         theater in Rome
       supports: [condition]
+    - source: montalbano-2018
+      locator: 'p. 170'
+      quote: >-
+        il selciato appartenente ad una via antica che girava intorno al teatro di Pompeo
+      supports: []
     - { source: pliny-nh, locator: '8.20' }
     - { source: gellius, locator: '10.1.7' }
     - source: res-gestae
@@ -7572,7 +7577,8 @@
     drawn as a model on his way home in 62. The work began some time between then and
     57. Augustus restored it at great expense, but
     no one says when or how it changed. Its curve can still be seen in the streets east of
-    the Campo de’ Fiori.
+    the Campo de’ Fiori. An old street ran round it, but nobody has dated its paving. Here
+    it’s trodden earth from the year the theatre opened, a guess.
   reasoning: >-
     Rome's first permanent theatre, built in stone by Pompey in his second consulship
     and dedicated in 55 BCE. Its curve survives in the street plan east of the Campo de'
@@ -11697,20 +11703,36 @@
         were already in existence by the mid-2nd c. B.C.; their orientation seems to have
         followed the natural NE-SW direction of the road leading to the Tarentum
       supports: [from]
+    - source: montalbano-2018
+      locator: 'p. 168'
+      quote: >-
+        un altro asse di percorrenza fondamentale, replicato dalle attuali vie dei
+        Giubbonari-dei Cappellari
+      supports: [location]
+    - source: montalbano-2018
+      locator: 'p. 168'
+      quote: >-
+        la strada antica ricomparve nel 1886 tra i civici 87 e 101 di via dei Giubbonari
+      supports: [location]
   confidence: uncertain
   review: draft
   note: >-
     The way out of the city by the Porta Carmentalis, past the temple of Apollo and
     the porticoes of the Circus Flaminius towards the river’s bend. No surface of it
     has been dated: its line is worked out from the buildings beside it. The Theatre of
-    Marcellus was built over the middle of it. It’s drawn only as far as the end of the
-    Circus, and as trodden earth, which is a guess.
+    Marcellus was built over the middle of it. Paving found under modern
+    streets carries it on past Pompey’s theatre. How it passed the theatre, how far it
+    ran and its surface of trodden earth are guesses.
   reasoning: >-
     The way out of the Porta Carmentalis, past the temple of Apollo and along the
     porticoes of the Circus Flaminius, to the Tarentum by the river's bend. Its course
     is argued from the buildings that line it, not from a dated surface: Vitti himself
-    calls such lines hypothetical. Drawn as far as the end of the Circus, beyond which
-    it is known only from modern streets that may keep to it. "Via Tecta" is a name of
+    calls such lines hypothetical. Past the end of the Circus
+    it is drawn on the line of the Via dei Giubbonari and the Via dei Cappellari, which
+    Montalbano (2018, p. 168) takes to repeat it: paving, undated, was found by the
+    Via dei Balestrari and in the Via dei Giubbonari, none in the Via dei Cappellari. The
+    theatre as it is drawn covers part of the modern street, so the road is put just
+    outside it. "Via Tecta" is a name of
     the 1st century CE, so it has none here. Drawn as trodden earth: its surface is not
     known, and the censors of 174 BCE paved the streets in the city but gravelled the
     roads outside it (Livy 41.27).
@@ -11884,12 +11906,23 @@
   prominence: 5
   sources:
     - { source: de-stefano-largo-argentina, locator: 'pp. 544–545, n. 35' }
+    - source: facchin-2011
+      locator: 'p. 33'
+      quote: >-
+        sembra essere di dimensioni tali per un asse stradale (35 piedi)
+      supports: [location]
+    - source: montalbano-2018
+      locator: 'p. 169'
+      quote: >-
+        costituirebbe il trait d’union di tre percorrenze orientate N-S
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
     A road ran along the eastern edge of the sacred area, a little higher than the
-    ground of the temples, and the portico there was lined up with it. Where it came
-    from and where it led aren’t known, so it fades out at both ends. Its width, its
+    ground of the temples, and the portico there was lined up with it. It was
+    about 35 feet wide. Where it led to the north isn’t known. That it ran on south
+    past the Theatre of Balbus, its
     surface of trodden earth and how early it existed are guesses.
   reasoning: >-
     De Stefano (p. 544) has the edges of the eastern portico of the Largo Argentina
@@ -11897,8 +11930,87 @@
     (n. 35) puts structures in its north-east corner, of the raising of the ground
     after 111 BCE, near the edge of that road, to make up the difference in height
     between the two. So the road was there by then; that it was there in 133, and still
-    in 27, is inferred. No surface of it is described, so it is drawn as trodden earth,
-    and only along the portico.
+    in 27, is inferred. No surface of it is described, so it is drawn as trodden earth. Facchin (2011, p. 33) finds room for a road of 35
+    feet between the temples' east front and a wall under the Via di S. Nicola de'
+    Cesarini. It is carried on south to the street under the Via dei Falegnami, which
+    Montalbano (2018, p. 169) takes for the link between the ways that ran north.
+
+- id: road-falegnami
+  kind: road
+  within: roma
+  location: [12.4771, 41.89396]
+  names:
+    - { text: Road south of the Theatre of Balbus, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: montalbano-2018
+      locator: 'p. 169'
+      quote: >-
+        un’altra strada antica proveniente da est. Essa è archeologicamente documentata
+        dal basolato id 34 di via dei Falegnami
+      supports: [location]
+    - source: montalbano-2018
+      locator: 'p. 169'
+      quote: >-
+        la cui formazione è in genere fatta risalire all’età medio repubblicana
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A street that joined the road by the Circus Flaminius from the east. In 1894 its
+    paving was seen over 4 m down under the Via dei Falegnami, running the same way as
+    the street does today. Nobody has dated the paving. How early the street is, how far
+    east it went, and its surface of trodden earth are guesses.
+  reasoning: >-
+    Seen "dalla metà della predetta via sino a piazza delle Tartarughe" (Notizie degli
+    Scavi 1894, in Montalbano 2018, p. 169), over a drain that ran the same way. The
+    paving is undated. Montalbano makes it the link between three ways north that are
+    usually put in the middle Republic; the street itself is older than 133 only by
+    that argument. The last stretch, along the south of Balbus's theatre, is a guess.
+
+- id: vicus-pallacinae
+  kind: road
+  within: roma
+  location: [12.4789, 41.89493]
+  names:
+    - { text: Vicus Pallacinae, lang: la, preferred: true }
+    - { text: Pallacinae Street, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: facchin-2011
+      locator: 'p. 19'
+      quote: >-
+        piegando verso ovest, per dirigersi verso il Tevere
+      supports: [location]
+    - source: facchin-2011
+      locator: 'p. 19'
+      quote: >-
+        sebbene il suo tracciato non sia ricostruibile con precisione
+      supports: [location]
+    - source: facchin-2011
+      locator: 'p. 43'
+      quote: >-
+        le case che sorgevano sul versante meridionale del vicus Pallacinae non vengono
+        subitaneamente abbandonate
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A street from the foot of the Capitol west towards the Tiber, through the quarter of
+    the Pallacinae. Balbus’s portico cut into the houses on its south side, but people
+    went on living in what was left. A piece of basalt paving seen in 1938 may be part of
+    it. Its exact line, how early it is and its surface of trodden earth are guesses.
+  reasoning: >-
+    Facchin (2011) has it leave the way out of the Porta Fontinalis and bound the temple
+    of the Via delle Botteghe Oscure on the south (p. 34); its line cannot be fixed, and
+    the lane on the Marble Plan nearer the Crypta was not found in the cellars (p. 19).
+    Gatti's "tratto di basolato di selce" of 1938 lies about here. It is drawn between
+    the temple and the Crypta's north wall. No find dates the street: that it was there
+    in 133 is inferred from the temple beside it.
 
 - id: palus-caprae
   kind: marsh
@@ -19315,9 +19427,17 @@
         Drawn Ionic.
     - part: walls
       guessed: >-
-        The back walls, plain, and the shops behind the south side. How much was built in
+        The back walls, plain, and the shops behind the south side: their fronts, how many
+        there were, and that they were there before the map of the city carved 200 years
+        later. How much was built in
         each year before 55 BCE, and that its court was the yard for all the works.
       sources:
+        - source: forma-urbis-stanford
+          locator: 'Fragment 37e'
+          url: 'https://formaurbis.stanford.edu/fragment_37e.html'
+          quote: >-
+            A row of small rooms or tabernae
+          supports: [guessed]
         - source: digital-augustan-rome
           locator: 'Porticus Pompeianae'
           url: https://www.digitalaugustanrome.org/records/porticus-pompeianae/
@@ -19333,8 +19453,9 @@
         A garden with even rows of plane trees, and water falling from a sleeping
         figure.
       guessed: >-
-        Two long beds with a walk between, their low walls and posts, and the grass on
-        either side; one study thinks the court was open ground. Where the fountain stood.
+        Two long beds with a walk between, their low walls and posts. The hedged plots of
+        laurels, low plants and grass on either side, after what the architect Vitruvius
+        advised for porticoes behind a stage; one study thinks the court was open ground. Where the fountain stood.
       sources:
         - source: propertius
           locator: '2.32.11–16'
@@ -19347,6 +19468,12 @@
           locator: 'The Garden Portico of Pompey the Great'
           quote: >-
             rich brown dirt within this area and … that it was planting soil
+          supports: [guessed]
+        - source: vitruvius
+          locator: '5.9.5'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html'
+          quote: >-
+            The central space between the porticos should be ornamented with verdure
           supports: [guessed]
         - source: monterroso-pompeo-2022
           locator: '§82'
@@ -23026,7 +23153,7 @@
       known: >-
         The seats faced east, towards the stage and the portico behind it.
       guessed: >-
-        The orchestra’s size and the seats’ stone.
+        The orchestra’s size and the seats’ stone. The strip of paving outside, round the curve.
       sources:
         - source: digital-augustan-rome
           locator: 'Theatrum: Balbus'
@@ -23309,7 +23436,7 @@
         Three covered walks round a court behind the theatre’s stage, 93.6 m long in
         all.
       guessed: >-
-        Its breadth, drawn 86 m, and the court’s ground.
+        Its breadth, drawn 86 m.
       sources:
         - source: facchin-2011
           locator: 'p. 41'
@@ -23371,7 +23498,8 @@
         A rectangular building stood in the middle of the court.
       guessed: >-
         Everything about it but its place: it has not been dug, and nobody knows what it
-        was.
+        was. The gravel walks and planted plots, after what the architect Vitruvius
+        advised for porticoes behind a stage.
       sources:
         - source: digital-augustan-rome
           locator: 'Theatrum: Balbus'
@@ -23380,6 +23508,13 @@
             a large rectangular structure of uncertain interpretation, which also seems
             to have been built by Balbus
           supports: [known, guessed]
+        - source: vitruvius
+          locator: '5.9.5'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html'
+          quote: >-
+            The central space between the porticos should be ornamented with verdure
+          supports: [guessed]
+
   sources:
     - source: digital-augustan-rome
       locator: 'Theatrum: Balbus'

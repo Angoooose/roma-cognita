@@ -1187,6 +1187,71 @@ const LANES: [number, number][][] = [
 const ENCROACHING = { step: 9, share: 0.34, out: [2.6, 4.3], until: -11 }
 
 /**
+ * Ways of trodden earth outside the wall that came with a building, from the year each was
+ * in use, `wide` metres either side of a lane's own width (lon/lat). A street that is older
+ * than the window is a record of its own (roads.ts).
+ *
+ * - Round the curve of Pompey's theatre, from the road on its south to its north side: "una
+ *   via antica che girava intorno al teatro di Pompeo", whose paving was seen by the Biscione
+ *   in the early 16th century (Montalbano 2018, p. 170, id 131). Its paving is undated; that
+ *   it was there from the theatre's opening, and unpaved, is a guess.
+ * - On along the north of the Hundred Columns to the road before the temples of the Largo
+ *   Argentina: "un asse stradale orientato E-O, passante tra il complesso pompeiano e le terme
+ *   di Agrippa" (Montalbano, p. 174, ids 158, 142, 28), from finds undated too.
+ */
+const WAYS: { from: number; wide: number; pts: [number, number][] }[] = [
+  {
+    from: -54,
+    wide: 1.4,
+    pts: [
+      [12.472856, 41.894659],
+      [12.472685, 41.894962],
+      [12.472634, 41.89516],
+      [12.472656, 41.89536],
+      [12.472749, 41.89555],
+      [12.472907, 41.895716],
+      [12.473119, 41.895846],
+      [12.47337, 41.895933],
+      [12.473593, 41.895994],
+      [12.473885, 41.896041],
+      [12.474865, 41.896078],
+      [12.475844, 41.896115],
+      [12.476702, 41.896147],
+      [12.477134, 41.896111],
+      [12.47738, 41.89604],
+    ],
+  },
+]
+
+/**
+ * Houses in one row along a street, where a strip of ground is too shallow for a quarter
+ * (lon/lat, the line their fronts stand on, the street on its left): generated, one after
+ * another, `depth` and `front` metres deep and wide.
+ *
+ * - Along the south of the vicus Pallacinae, against the Crypta Balbi's north wall. When it cut
+ *   through this quarter the houses there "non vengono subitaneamente abbandonate, ma
+ *   continuano a vivere facendo uso di spazi di dimensioni più ridotte", until a latrine and
+ *   then a portico of the later 1st century CE (Facchin 2011, p. 43). Their fronts, sizes and
+ *   heights are guesses.
+ */
+const HOUSE_ROWS: {
+  from: number
+  line: [[number, number], [number, number]]
+  depth: [number, number]
+  front: [number, number]
+}[] = [
+  {
+    from: -87,
+    line: [
+      [12.47936, 41.894895],
+      [12.47838, 41.894888],
+    ],
+    depth: [5, 6.4],
+    front: [5.5, 9],
+  },
+]
+
+/**
  * The quarters outside the wall on the southern Campus and by the river, each laid out as
  * the city is (city.ts `layCity`): crooked lanes grown from the roads, and buildings wall
  * to wall along them, a storey or two high. The lanes, like the houses, are generated;
@@ -1231,6 +1296,7 @@ const QUARTERS: {
     id: 'pallacinae',
     ring: [
       [12.4785, 41.8947],
+      [12.4795, 41.89474],
       [12.4797, 41.8951],
       [12.4812, 41.8957],
       [12.4826, 41.8957],
@@ -1337,11 +1403,11 @@ const QUARTERS: {
     ring: [
       [12.47637, 41.89345],
       [12.47597, 41.89371],
-      [12.47666, 41.89396],
-      [12.47767, 41.89397],
-      [12.47844, 41.894],
-      [12.47881, 41.89381],
-      [12.47863, 41.89373],
+      // Up to the street under the Via dei Falegnami.
+      [12.47656, 41.89394],
+      [12.47743, 41.89387],
+      [12.47805, 41.89379],
+      [12.4786, 41.89374],
       [12.47847, 41.89356],
       [12.47788, 41.89379],
       [12.47731, 41.89309],
@@ -1352,6 +1418,34 @@ const QUARTERS: {
       [-49, 0.5],
       [-19, 0.9],
       [13, 1],
+    ],
+  },
+  // Along the road past Pompey's theatre and portico, south of them. The Marble Plan has
+  // streets and blocks of houses and shops from there to the river two centuries on, some of
+  // them on lines laid down by the late Republic (Montalbano 2018, p. 219); houses for 27 BCE
+  // to 14 CE have not been found, and "residential housing did not rank prominently here"
+  // (Digital Augustan Rome, Campus Martius). So these are a guess, and few: none before the
+  // theatre, which brought people past.
+  {
+    id: 'pompeiana',
+    thin: 14,
+    ring: [
+      [12.4738, 41.89438],
+      [12.4748, 41.89446],
+      [12.4762, 41.89449],
+      [12.47632, 41.89412],
+      [12.47596, 41.89378],
+      [12.47555, 41.8936],
+      [12.47482, 41.89362],
+      [12.4744, 41.89395],
+      [12.47375, 41.89408],
+    ],
+    from: [12.476, 41.8939],
+    curve: [
+      [-54, 0],
+      [-43, 0.3],
+      [-19, 0.6],
+      [13, 0.95],
     ],
   },
   // Where the Theatre of Marcellus went up: Caesar was blamed "for tearing down the
@@ -4488,6 +4582,37 @@ export function bakeModel(m: ModelInput) {
     return houses.flatMap(({ sites, from, to }) =>
       sites.map((ring) => ({ ring, years: [from, to] as [number, number] })),
     )
+  }
+  for (const { from, wide, pts } of WAYS)
+    worn.push({
+      pts: pts.map((q) => projection.forward(...q)),
+      years: [from, 100000],
+      wide,
+    })
+  for (const [n, row] of HOUSE_ROWS.entries()) {
+    const rnd = mulberry32(8800 + n)
+    const [a, b] = row.line.map((q) => projection.forward(...q) as Pt)
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const along: Pt = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]
+    const back: Pt = [-along[1], along[0]]
+    const between = ([lo, hi]: [number, number]) => lo + (hi - lo) * rnd()
+    let stand = 0
+    for (let s = 0; ;) {
+      const w = between(row.front)
+      if (s + w > L) break
+      const deep = between(row.depth)
+      const on = (t: number, d: number): Pt => [
+        a[0] + along[0] * t + back[0] * d,
+        a[1] + along[1] * t + back[1] * d,
+      ]
+      const ring = [on(s, 0), on(s + w, 0), on(s + w, deep), on(s, deep)]
+      s += w
+      if (!ring.every((p) => allowed(p, true))) continue
+      const h = rnd() < 0.55 ? 6.4 + rnd() : 3.6 + rnd() * 0.6
+      put(ring, h, LOT_KIND.flats, ROOF.along, row.from, rnd())
+      stand++
+    }
+    console.log(`model: house row ${n + 1}, ${stand} houses`)
   }
   // The quarters on open ground, laid out as the city is, each from a seed of its own so
   // the city's streets do not depend on them.

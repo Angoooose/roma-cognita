@@ -56,7 +56,7 @@ const Z = { gravel: 0.1, turf: 0.24, paved: 0.18 }
 /** The paved round about the pool, and the gravel past it, metres out from the pool's wall. */
 const ROUND = { paved: 6.4, gravel: 7.6 }
 
-interface Plot {
+export interface Plot {
   ring: Pt[]
   kind: 'planes' | 'laurels' | 'beds' | 'turf'
 }
@@ -163,8 +163,22 @@ function hedge(F: Frame, ring: Pt[], h: number) {
   })
 }
 
+/** A rectangle's corners, round from its first. */
+export const plotRing = (u0: number, u1: number, v0: number, v1: number): Pt[] => [
+  [u0, v0],
+  [u1, v0],
+  [u1, v1],
+  [u0, v1],
+]
+
 /** One plot, planted along `share` of it: turf or dug earth, its hedge, and what grows in it. */
-function plot(F: Frame, { ring, kind }: Plot, seed: number, grown: number, share = 1) {
+export function plot(
+  F: Frame,
+  { ring, kind }: Plot,
+  seed: number,
+  grown: number,
+  share = 1,
+) {
   const [u0, u1, v0, v1] = boxOf(ring)
   const planted = (v: number) => v <= v0 + (v1 - v0) * share
   const dug = kind === 'beds' || kind === 'laurels'

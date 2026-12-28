@@ -69,11 +69,11 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     // Porticoes on the north, east and south; the west side is the stage.
     sides: [false, true, true, true],
     paving: 'garden',
-    shops: { depth: 7, sides: [false, false, false, true] },
+    shops: { depth: 7, sides: [false, false, false, true], bay: 5 },
     door: 9,
     hangings: true,
     beds: { w: 24, walk: 9, end: 18, rows: 2, spacing: 8, statues: 14, fountain: true },
-    why: 'The porticoes "occupavano 200 metri di profondità e 160 metri di larghezza" (Monterroso 2022, §74), round the court "about 180 metres long and 135 wide" of Platner & Ashby (Porticus Pompei, p. 428): on the north, south and east, with shops behind the south one (DAR, Porticus Pompeianae, from Marble Plan fragments 37 and 39), the Curia opening off the middle of the east. In the court two long beds 24 m wide (Monterroso, §81) either side of a "30-foot-wide path" from the Curia to the stage\'s middle door (Gleason 1990), as the Marble Plan has them two centuries on: a dig under the Teatro Argentina found planting soil of Pompey\'s years in one, and its edge a low wall of squared stone (Gianfrotta, in Gleason). In them the "evenly planted plane-trees", and "the waters that fall from slumbering Maro", under a colonnade "famed for its canopy of cloth of gold" (Propertius 2.32.11–16). Monterroso holds that the beds were porticoes and the court open. The posts along the kerb are the Marble Plan\'s small squares, which others take for fountains, statues or columns. The fourteen statues are Coponius\'s fourteen nations, "around" Pompey\'s buildings (Pliny, NH 36.41); where they stood is not known, nor where the fountain did. The colonnades\' height and order are not known: single storeys of Ionic columns, stuccoed.',
+    why: 'The porticoes "occupavano 200 metri di profondità e 160 metri di larghezza" (Monterroso 2022, §74), round the court "about 180 metres long and 135 wide" of Platner & Ashby (Porticus Pompei, p. 428): on the north, south and east, with shops behind the south one (DAR, Porticus Pompeianae, from Marble Plan fragments 37 and 39), opening onto the street, their width and fronts a guess, the Curia opening off the middle of the east. In the court two long beds 24 m wide (Monterroso, §81) either side of a "30-foot-wide path" from the Curia to the stage\'s middle door (Gleason 1990), as the Marble Plan has them two centuries on: a dig under the Teatro Argentina found planting soil of Pompey\'s years in one, and its edge a low wall of squared stone (Gianfrotta, in Gleason). In them the "evenly planted plane-trees", and "the waters that fall from slumbering Maro", under a colonnade "famed for its canopy of cloth of gold" (Propertius 2.32.11–16). Monterroso holds that the beds were porticoes and the court open. Either side of them, between gravel walks, plots of laurels, low plants and grass behind clipped hedges, a guess after Vitruvius, who would have the space between the porticoes behind a stage "ornamented with verdure" and its walks strewn with gravel (5.9.5–7). The posts along the kerb are the Marble Plan\'s small squares, which others take for fountains, statues or columns. The fourteen statues are Coponius\'s fourteen nations, "around" Pompey\'s buildings (Pliny, NH 36.41); where they stood is not known, nor where the fountain did. The colonnades\' height and order are not known: single storeys of Ionic columns, stuccoed.',
   },
 
   'curia-pompei': {
@@ -610,7 +610,7 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     bay: 4,
     exedra: { r: 10, columns: 6 },
     middle: [12, 18, 7],
-    why: "Three walks round a court, 93.60 m long (Facchin 2011, p. 41), the north wall of thirteen courses of tufa and travertine about 7.70 m high under brick facing (n. 95); arcaded, with a half-round of six columns behind its east side and a building in the middle of the court (Stanford, fr. 30abc). Laid on the modern block from the theatre to S. Caterina dei Funari. Its breadth, the walks' depth, the arches and the half-round's width are measured from the block or guessed; the building in the court is unknown but for its place. The engine's crypta.ts draws it and its works.",
+    why: "Three walks round a court, 93.60 m long (Facchin 2011, p. 41), the north wall of thirteen courses of tufa and travertine about 7.70 m high under brick facing (n. 95); arcaded, with a half-round of six columns behind its east side and a building in the middle of the court (Stanford, fr. 30abc). Laid on the modern block from the theatre to S. Caterina dei Funari. Its breadth, the walks' depth, the arches and the half-round's width are measured from the block or guessed; the building in the court is unknown but for its place, and is drawn as a hall on a low base with a porch of four columns. The court's gravel walks and planted plots are guessed after Vitruvius, who would have the space between the porticoes behind a stage \"ornamented with verdure\" (5.9.5). The engine's crypta.ts draws it and its works.",
   },
   hecatostylum: {
     model: 'hecatostylum',
@@ -841,8 +841,10 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
     stage: 60,
     scaena: 8,
     halls: { size: [13, 14] },
+    // Paved before its arches, out to the streets on the west and south.
+    square: { r: 52, frays: 4 },
     regia: { h: 3.6, d: 0.45, colour: '#C9B48A' },
-    why: 'Its breadth, 90 m, its "ossatura in opera quadrata di travertino e tufo" and its walls of concrete faced in reticulate (Facchin 2011, after Manacorda); its place and the way it faces on the Marble Plan (Stanford, fr. 30abc; DAR, Theatrum: Balbus), its stage to the east towards its portico, laid on the block that keeps its curve. Four small columns of onyx in it (Pliny, NH 36.60), drawn by the stage\'s middle door, a guess. Its elevation is not known: three storeys after the Theatre of Marcellus, on a smaller scale, guessed, as are its orchestra, stage and halls. The engine\'s theatres.ts draws it and its works.',
+    why: 'Its breadth, 90 m, its "ossatura in opera quadrata di travertino e tufo" and its walls of concrete faced in reticulate (Facchin 2011, after Manacorda); its place and the way it faces on the Marble Plan (Stanford, fr. 30abc; DAR, Theatrum: Balbus), its stage to the east towards its portico, laid on the block that keeps its curve. Four small columns of onyx in it (Pliny, NH 36.60), drawn by the stage\'s middle door, a guess. Its elevation is not known: three storeys after the Theatre of Marcellus, on a smaller scale, guessed, as are its orchestra, stage and halls. A strip of travertine round the curve, 7 m wide, is a guess: the ground there has not been dug to its level. The engine\'s theatres.ts draws it and its works.',
   },
   'aedes-castoris-in-circo': {
     model: 'temple',

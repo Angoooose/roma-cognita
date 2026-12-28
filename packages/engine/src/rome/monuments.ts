@@ -49,7 +49,7 @@ import { type AraPacis, araPacis, araPacisWorks } from './arapacis.ts'
 import { type Obelisk, obelisk, obeliskWorks } from './obelisk.ts'
 import { tabularium } from './tabularium.ts'
 import { fallenLion } from './lion.ts'
-import { type Horti, horti, hortiWorks } from './horti.ts'
+import { type Horti, horti, hortiWorks, type Plot, plot, plotRing } from './horti.ts'
 import { type Vipsania, vipsania, vipsaniaWorks } from './vipsania.ts'
 import { unknownTemple } from './unknownTemple.ts'
 import {
@@ -631,6 +631,8 @@ interface Porticus {
     depth: number
     sides: [boolean, boolean, boolean, boolean]
     h?: number
+    /** They open onto the street outside, one to a bay this wide. */
+    bay?: number
   }
   /** A gateway in the middle of the front; with `gate`, a way that wide open through the wall behind it. */
   propylon?: { w: number; columns: number; gate?: number }
@@ -709,6 +711,48 @@ interface Beds {
   fountain: boolean
 }
 
+/**
+ * The fronts of a row of shops along v = 0, facing +v: in each bay a wide doorway between
+ * plain piers under a beam, its sill, a small window over it, and here and there the
+ * planks that close it, or a cloth over the street.
+ */
+const shopFronts = (F: Frame, long: number, bay: number, face: THREE.Color) => {
+  const n = Math.floor(long / bay)
+  const [half, top] = [bay / 2 - 0.75, 3.1]
+  for (let k = 0; k < n; k++) {
+    const u = (k + 0.5 - n / 2) * bay
+    const draw = ((k * 47) % 19) / 19
+    const across = (
+      a: number,
+      b: number,
+      z0: number,
+      z1: number,
+      v: number,
+      c: THREE.Color,
+    ) => F.quad([u + a, v, z0], [u + b, v, z0], [u + b, v, z1], [u + a, v, z1], c)
+    across(-half, half, 0, top, 0.03, PART.dark)
+    F.box(u - half - 0.2, u + half + 0.2, 0, 0.16, top, top + 0.35, face)
+    F.box(u - half, u + half, 0, 0.3, -0.2, 0.14, C.travertine)
+    across(-0.4, 0.4, top + 1.2, top + 1.9, 0.03, PART.dark)
+    if (draw < 0.3) across(-half, half * (draw < 0.15 ? 1 : 0.1), 0.1, top, 0.06, PART.door)
+    else if (draw > 0.72)
+      F.quad(
+        [u - half, 1.7, top - 0.6],
+        [u + half, 1.7, top - 0.6],
+        [u + half, 0.05, top + 0.1],
+        [u - half, 0.05, top + 0.1],
+        AWNING,
+      )
+  }
+}
+const AWNING = new THREE.Color('#C9B48E')
+
+/**
+ * What grows in the plots of a court behind a stage: "the central space between the
+ * porticos should be ornamented with verdure" (Vitruvius 5.9.5). Which plants is a guess.
+ */
+const GREENS: Plot['kind'][] = ['laurels', 'beds', 'turf']
+
 const planted = (
   F: Frame,
   d: Porticus,
@@ -732,7 +776,25 @@ const planted = (
   for (const s of [-1, 1]) {
     const across = (a: number, c: number): [number, number] => (s > 0 ? [a, c] : [-c, -a])
     walk(...across(u1, u1 + path), v0, v1)
-    walk(...across(iu - path, iu), v0, v1)
+    // Between those walks, plots of low planting, with a lane between each two.
+    const [p0, p1] = [u1 + path, iu - path]
+    const lane = 3
+    walk(...across(p0, p1), v0, v1)
+    walk(...across(p1, iu), v0, v1)
+    const G = F.sub(0, 0, 0, z)
+    const [deep, broad] = [(v1 - v0 - 4 * lane) / 5, (p1 - p0 - lane) / 2]
+    for (let k = 0; k < 5; k++)
+      for (const j of [0, 1]) {
+        const v = v0 + k * (deep + lane)
+        const u = p0 + j * (broad + lane)
+        const kind = GREENS[(k + j * 2) % GREENS.length]
+        plot(
+          G,
+          { ring: plotRing(...across(u, u + broad), v, v + deep), kind },
+          k * 5 + j + s,
+          1,
+        )
+      }
     const [a, c] = across(u0, u1)
     F.box(a, c, v0, v1, 0, z + 0.22, PART.earth)
     // The kerb, and a post on it at every other pace.
@@ -1155,6 +1217,17 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
       if (W) {
         stage(P.walls, [0, H], P.walls[1])
         ringBeds(F, [u0, u1, v0, v1], 0.8, 0, H, shade)
+      }
+      if (d.shops!.bay) {
+        // Out from the middle of its outer face, along it.
+        const [u, v] = [
+          [0, v1],
+          [u1, 0],
+          [0, v0],
+          [u0, 0],
+        ][i]
+        const S = F.sub(u, v, [0, Math.PI / 2, Math.PI, -Math.PI / 2][i])
+        shopFronts(S, i % 2 ? v1 - v0 : u1 - u0, d.shops!.bay, face)
       }
       stage(P.roof, [H, H + ((Math.min(u1 - u0, v1 - v0) + 0.6) / 2) * 0.28 + 0.5])
       F.roof(u0 - 0.3, u1 + 0.3, v0 - 0.3, v1 + 0.3, H, {
