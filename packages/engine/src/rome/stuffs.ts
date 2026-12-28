@@ -88,8 +88,8 @@ export function upright(
 }
 
 /** Courses of `c` metres as the shader's measure has them (`RAW.ashlar`): under ground, stretched. */
-const up = (z: number, c: number) => 2.5 + ((z < 0 ? z * 1.5 : z) / c + 60) * LIFT
-const run = (a: number, c: number) => ((a + 60) * LIFT) / c
+export const up = (z: number, c: number) => 2.5 + ((z < 0 ? z * 1.5 : z) / c + 60) * LIFT
+export const run = (a: number, c: number) => ((a + 60) * LIFT) / c
 
 /** A piece of a wall of squared stone, in courses of `c`. */
 export function ashlar(

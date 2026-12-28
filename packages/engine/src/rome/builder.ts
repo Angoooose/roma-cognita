@@ -274,12 +274,6 @@ export interface ArcadeSize {
   width: number
   /** The band of voussoirs and masonry between the crown of an arch and the channel. */
   band: number
-  /**
-   * The Virgo's stones in the Campus: arches of tufa "with travertine keystones and
-   * travertine string-moulds below the specus", and piers of peperino under a travertine
-   * impost (Ashby 1935, pp. 176–177). Without it, the Marcia's.
-   */
-  dressed?: boolean
 }
 
 /**
@@ -291,7 +285,7 @@ export interface ArcadeSize {
 export interface Aqueduct {
   id: string
   size: ArcadeSize
-  /** Whether its works are drawn year by year (virgo.ts), and it ends at a tank above ground. */
+  /** Drawn by virgo.ts, its works year by year, and with a tank at its end. */
   staged?: boolean
   /** Bays another arch took the place of, and the last year each stood. */
   replaced?: { at: [number, number]; half: number; until: number }[]
@@ -724,9 +718,6 @@ export class Builder {
    * string-course under the channel, and its underside in the shade of the vault.
    */
   arch(a: number[], b: number[], d: ArcadeSize, base: number) {
-    const [voussoir, string] = d.dressed
-      ? [C.tufaPier, STONE.travertine.face]
-      : [C.peperino, C.peperino]
     const L = Math.hypot(b[0] - a[0], b[1] - a[1])
     if (L < d.pier + 1) return
     const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]
@@ -769,7 +760,7 @@ export class Builder {
           at(Q[0], Q[1], side, 0.03),
           at(P[0], P[1], side, 0.03),
           base,
-          voussoir,
+          C.peperino,
         )
         // The spandrel, from the voussoirs up to the string-course.
         this.quad(
@@ -805,20 +796,8 @@ export class Builder {
         at(L, deck(L), side, 0.12),
         at(0, deck(0), side, 0.12),
         base,
-        string,
+        C.peperino,
       )
-      if (d.dressed) {
-        // The keystone, a wedge standing a little out of the ring.
-        const m = (s0 + s1) / 2
-        this.quad(
-          at(m - 0.2, crown - 0.05, side, 0.14),
-          at(m + 0.2, crown - 0.05, side, 0.14),
-          at(m + 0.32, crown + ring + 0.12, side, 0.14),
-          at(m - 0.32, crown + ring + 0.12, side, 0.14),
-          base,
-          string,
-        )
-      }
     }
     // The underside of the arch, in the shade of its own vault.
     for (let k = 0; k < N; k++) {
@@ -848,8 +827,8 @@ export class Builder {
       spring - p[2],
       'flat',
       p[2],
-      d.dressed ? C.peperino : C.tufaPier,
-      d.dressed ? C.peperino : C.tufaPier,
+      C.tufaPier,
+      C.tufaPier,
     )
     // An impost where the arches spring: a peperino band a little proud of the pier.
     if (spring - p[2] > 1.5)
@@ -863,8 +842,8 @@ export class Builder {
         spring - p[2],
         'flat',
         p[2],
-        d.dressed ? STONE.travertine.face : C.peperino,
-        d.dressed ? STONE.travertine.face : C.peperino,
+        C.peperino,
+        C.peperino,
       )
   }
 

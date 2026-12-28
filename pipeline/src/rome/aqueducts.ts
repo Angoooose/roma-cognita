@@ -14,8 +14,6 @@ export interface ArcadeSize {
   pier: number
   width: number
   band: number
-  /** The Virgo's stones, not the Marcia's (the engine's `ArcadeSize`). */
-  dressed?: boolean
 }
 
 export interface Course {
@@ -33,8 +31,18 @@ export interface Course {
   /** Bays another arch took the place of: the bay with its middle here, and the last year it stood. */
   replaced?: { at: Pt; half: number; until: number }[]
   pts: { at: Pt; level: number; what: string; across?: boolean }[]
-  /** Its works are drawn year by year, and it ends at a tank (the engine's virgo.ts). */
+  /**
+   * Drawn by the engine's virgo.ts, its works year by year and a tank at its end; and laid
+   * out round what passes under it (`Crossing`), its masonry running back into the hill it
+   * comes out of until the ground covers it.
+   */
   staged?: boolean
+}
+
+/** A road or a stream that may pass under a course's arches: its line, and how wide it needs. */
+export interface Crossing {
+  pts: Pt[]
+  wide: number
 }
 
 /**
@@ -43,8 +51,8 @@ export interface Course {
  * stones along the aqueducts stand at the same interval (Ashby 1935, p. 128).
  */
 const SHAFT_M = 71
-/** Below this clearance, metres, a channel runs on a solid wall; below `under`, underground. */
-const CLEAR = { wall: 1, under: 0.3 }
+/** Below this clearance, metres, a channel runs underground; above it, on a solid wall until there is room for arches. */
+const CLEAR = { wall: 1 }
 
 /**
  * The Marcia's arcade, as Ashby measured its Republican work (1935, pp. 131–139):
@@ -58,15 +66,23 @@ const MARCIA_ARCADE: ArcadeSize = { span: 5.4, pier: 2.4, width: 3.25, band: 1.3
 /**
  * The Virgo's, as Ashby gives the arches found in the Palazzo Sciarra: "The span of each arch
  * was 3·15 m. and the total width of the aqueduct was 3·60 m.", and two piers by the Via delle
- * Vergini "2·50 m. wide" (1935, pp. 176–177). The masonry over the crown is a guess.
+ * Vergini "2·50 m. wide" (1935, pp. 176–177). The fifteen Augustan ones under the Rinascente
+ * span about 3 m too (Amadasi 2022, p. 190). The masonry over the crown is a guess.
  */
 const VIRGO_ARCADE: ArcadeSize = {
   span: 3.15,
   pier: 2.5,
   width: 3.6,
   band: 1.1,
-  dressed: true,
 }
+
+/**
+ * The widest an arch over a crossing is opened, metres; and the least left between one and a
+ * bend for an arch of its own, as a share of a bay.
+ */
+const OPEN = { most: 8.5, left: 0.7 }
+/** How far under the ground the head of a staged course's masonry goes before it stops being drawn. */
+const COVERED_M = 0.3
 
 /**
  * The channel floor stands this far above the underside of the conduit: its bed of
@@ -197,22 +213,25 @@ export const COURSES: Course[] = [
    * The Virgo's arches in the city: "The arches of Virgo begin under the Lucullan Gardens,
    * and end on the Campus Martius in front of the Voting Porticoes" (Frontinus 1.22), 700
    * paces of them. Its line is Ashby's, from find to find (1935, pp. 175–182). No level of
-   * its channel in the city is published there, so the heights are a guess, set over the
-   * map's ground to leave a cart room under it. That ground is today's, metres above the
-   * ancient one there, so they are too high over the sea: the springs lie at 24 m (p. 51).
-   * The arches found are taken as Agrippa's in form, though Claudius rebuilt some of them
-   * in 46 CE.
+   * its channel in the city is published in what was read, so the levels are worked out: the
+   * piers under the Rinascente "about 4 m" high (Amadasi 2022, p. 190) and the arches on
+   * them put the channel some 6.5 m over the ground, which is capped here at the levels
+   * found (ground.ts), and it must stay under the springs' 24 m (Ashby p. 51). Its fall is a
+   * guess, as gentle as that leaves. The arches found are taken as Agrippa's in form,
+   * though Claudius rebuilt some of them in 46 CE.
    */
   {
     id: 'aqua-virgo',
     staged: true,
-    channels: [{ id: 'aqua-virgo', h: 1.7 }],
+    // Its side walls stand "over two metres" in places, the vault springing at 1.65 m
+    // (Amadasi 2022, p. 191).
+    channels: [{ id: 'aqua-virgo', h: 2.2 }],
     size: VIRGO_ARCADE,
     pts: [
       {
         at: [12.4851, 41.9036],
-        level: 26.8,
-        what: '"about half-way to Via Due Macelli" from the Via di S. Giuseppe, where the arches began (p. 175); level a guess',
+        level: 23.1,
+        what: '"about half-way to Via Due Macelli" from the Via di S. Giuseppe, where the arches began (p. 175); level worked out',
       },
       {
         at: [12.4838, 41.9025],
@@ -256,8 +275,8 @@ export const COURSES: Course[] = [
       },
       {
         at: [12.47907, 41.89918],
-        level: 24.6,
-        what: 'before S. Macuto, where the last arches were found (p. 181); level a guess',
+        level: 22.6,
+        what: 'before S. Macuto, where the last arches were found (p. 181); level worked out',
       },
     ],
   },
@@ -269,8 +288,66 @@ export interface Run {
   pts: number[][]
 }
 
-/** A course laid out: stations a bay apart, grouped into runs by how high the channel stands. */
-export function layCourse(c: Course, at: (x: number, y: number) => number): Run[] {
+/**
+ * Where piers stand along a straight stretch of `L` metres from `a` to `b`, metres along it:
+ * about a bay apart, but with an arch as wide as it needs over the middle of each crossing.
+ */
+function piers(a: Pt, b: Pt, L: number, size: ArcadeSize, crossings: Crossing[]) {
+  const bay = size.span + size.pier
+  const wide: [number, number][] = []
+  for (const x of crossings)
+    for (let k = 0; k + 1 < x.pts.length; k++) {
+      const [p, q] = [x.pts[k], x.pts[k + 1]]
+      const [r, s] = [
+        [b[0] - a[0], b[1] - a[1]],
+        [q[0] - p[0], q[1] - p[1]],
+      ]
+      const turn = r[0] * s[1] - r[1] * s[0]
+      const l = Math.hypot(s[0], s[1])
+      if (!turn || !l) continue
+      const t = ((p[0] - a[0]) * s[1] - (p[1] - a[1]) * s[0]) / turn
+      const u = ((p[0] - a[0]) * r[1] - (p[1] - a[1]) * r[0]) / turn
+      if (t < 0 || t > 1 || u < 0 || u >= 1) continue
+      const open = Math.max(size.span, x.wide / Math.max(0.35, Math.abs(turn) / (L * l)))
+      const half = Math.min(L, Math.min(OPEN.most, open) + size.pier) / 2
+      const mid = Math.max(half, Math.min(L - half, t * L))
+      wide.push([mid - half, mid + half])
+    }
+  wide.sort((p, q) => p[0] - q[0])
+  // Two that meet are one arch if it is not too wide, and otherwise the first keeps its own.
+  const kept: [number, number][] = []
+  for (const w of wide) {
+    const last = kept[kept.length - 1]
+    if (!last || w[0] >= last[1]) kept.push([...w])
+    else if (w[1] - last[0] <= OPEN.most + size.pier) last[1] = Math.max(last[1], w[1])
+  }
+  const cuts = [0]
+  const fill = (to: number) => {
+    const from = cuts[cuts.length - 1]
+    if (to - from < 0.01) return
+    const n = Math.max(1, Math.round((to - from) / bay))
+    for (let i = 1; i <= n; i++) cuts.push(from + ((to - from) * i) / n)
+  }
+  for (const [n, w] of kept.entries()) {
+    const from = cuts[cuts.length - 1]
+    const next = kept[n + 1]?.[0] ?? L
+    // Too little beside it for another arch is taken into it.
+    if (w[0] - from >= bay * OPEN.left) fill(w[0])
+    cuts.push(next === L && L - w[1] < bay * OPEN.left ? L : w[1])
+  }
+  fill(L)
+  return cuts
+}
+
+/**
+ * A course laid out: stations a bay apart, grouped into runs by how high the channel stands;
+ * a staged one's set round the `crossings` that pass under it.
+ */
+export function layCourse(
+  c: Course,
+  at: (x: number, y: number) => number,
+  crossings: Crossing[] = [],
+): Run[] {
   const plane = c.pts.map((p) => ({
     xy: projection.forward(...p.at) as Pt,
     level: p.level,
@@ -297,19 +374,24 @@ export function layCourse(c: Course, at: (x: number, y: number) => number): Run[
   }
   const bay = c.size.span + c.size.pier
   const needed = c.size.span / 2 + c.size.band + 1.5
+  const head = c.channels.reduce((h, x) => h + x.h + 0.25, 0)
+  const under = c.staged ? -head - COVERED_M : CLEAR.wall
   const stations: { xy: Pt; g: number; d: number; kind: Run['kind'] }[] = []
   for (let k = 0; k + 1 < plane.length; k++) {
     const [a, b] = [plane[k], plane[k + 1]]
     const L = Math.hypot(b.xy[0] - a.xy[0], b.xy[1] - a.xy[1])
     // Over a road, one arch as wide as it needs.
     const n = a.across ? 1 : Math.max(1, Math.round(L / bay))
-    for (let i = k === 0 ? 0 : 1; i <= n; i++) {
-      const f = i / n
+    const stops =
+      c.staged && !a.across
+        ? piers(a.xy, b.xy, L, c.size, crossings).map((s) => s / L)
+        : Array.from({ length: n + 1 }, (_, i) => i / n)
+    for (const f of k === 0 ? stops : stops.slice(1)) {
       const xy: Pt = [a.xy[0] + (b.xy[0] - a.xy[0]) * f, a.xy[1] + (b.xy[1] - a.xy[1]) * f]
       const g = at(xy[0], xy[1])
       const d = a.level + (b.level - a.level) * f
       const clear = d - g
-      const kind = clear > needed ? 'arcade' : clear > CLEAR.wall ? 'wall' : 'shafts'
+      const kind = clear > needed ? 'arcade' : clear > under ? 'wall' : 'shafts'
       stations.push({ xy, g, d, kind })
     }
   }

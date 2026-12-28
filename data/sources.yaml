@@ -2581,6 +2581,29 @@
     the Republican arcades (piers of tufa, voussoirs of peperino, spans of about
     5.4 m), and the surveyed levels of each channel. Locators are the book's pages.
 
+- id: amadasi-2022
+  kind: modern
+  citation: >-
+    M. E. Amadasi, Aqua Virgo tra età antica e contemporanea, doctoral thesis, Sapienza
+    Università di Roma (2021–22)
+  url: https://iris.uniroma1.it/retrieve/975cbb6b-55e5-48ae-8486-c4dfa21e380e/Tesi_dottorato_Amadasi.pdf
+  usedBy: pipeline/src/rome/aqueducts.ts, packages/engine/src/rome/virgo.ts
+  note: >-
+    The arches of the Virgo in the city, among them the fifteen Augustan ones excavated
+    under the Rinascente: their stone, size, channel and facing. Locators are its printed
+    page numbers.
+
+- id: montalbano-rinascente
+  kind: modern
+  citation: >-
+    R. Montalbano, "Inquadramento topografico", in M. Baumgartner (ed.), Roma Rinascente.
+    La città antica tra Quirinale e Pincio (Rome, 2017)
+  url: https://arca.unive.it/retrieve/e4239ddc-c1f7-7180-e053-3705fe0a3322/Rinascente_RMontalbano_topografia.pdf
+  usedBy: pipeline/src/rome/ground.ts
+  note: >-
+    The streets between the Via Lata, the Quirinal and the Pincian, and how deep they lie
+    under today's.
+
 # --- the houses of the model of Rome (DESIGN.md §7.7) ----------------------------
 # For the doors, shops, windows and tiled roofs painted on the
 # generated houses (packages/engine/src/rome/ModelLayer.ts). The patterns are

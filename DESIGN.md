@@ -1069,11 +1069,18 @@ What is known and what is generated are kept apart in the data too:
       1.19), so their channels are stacked on the Marcia's from that year. Where
       the Tepula ran before is unknown, so it is not drawn earlier.
     - The Virgo's arches cross the Campus from the Pincian's foot to the front of the Saepta
-      (Frontinus 1.22), along the piers found (Ashby 1935, pp. 175–182) and to the size of
-      four of them: arches of 3.15 m, piers 2.5 m wide, tufa with travertine keystones over
-      peperino piers. Some of what was found may be Claudius' repair. No level is published
-      there, so its height is set over the map's ground, which is today's and too high; the
-      tank at its end is a guess. Its works are drawn year by year (`virgo.ts`).
+      (Frontinus 1.22), along the piers found (Ashby 1935, pp. 175–182), and are drawn by
+      `virgo.ts`, the works year by year. Their size is that of the four in the Palazzo
+      Sciarra (arches of 3.15 m, piers 2.5 m wide, travertine keystones); their stone and
+      the channel's facing are those of the fifteen Augustan arches under the Rinascente
+      (Amadasi 2022, pp. 190–191): rusticated tufa, a travertine course, net-faced walls
+      tied with travertine. Bays are set out round whatever passes under, so a road or the
+      stream has an arch wide enough for it, and at a bend they meet in a mitre.
+    - No level of its channel in the city was found published. The height comes from the
+      piers under the Rinascente, about 4 m high, on ground capped at the levels excavated
+      beside them (`ground.ts`): a street of the 4th or 5th century at 16.3 m where the
+      terrain stands at 21–28. The plain between the Via Lata and the hills is lowered with
+      it, its edges blurred so that no cut shows. The tank at the end is a guess.
   - **The Servian Wall** (`servian.ts`, model.ts `WALL`, `wall.ts`), on SITAR's
     reconstruction of its whole course (codice PA 19694, from the surveyed
     remains, archive plans, historic maps and studies of the terrain): the middle

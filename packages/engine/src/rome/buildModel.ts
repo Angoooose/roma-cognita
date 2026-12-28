@@ -66,7 +66,7 @@ import {
   type Plot,
   plot,
 } from './plots.ts'
-import { castellum, virgoWorks } from './virgo.ts'
+import { castellum, virgo, virgoWorks } from './virgo.ts'
 import { canal } from './euripus.ts'
 import { FINISH, finishOf } from './finish.ts'
 import { type Shrine, shrine } from './shrines.ts'
@@ -282,8 +282,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
         : [c.years[0], c.years[1], ...(c.unfinished ?? [1, 0])]
     if (aq.staged) {
       b.dates = dated(first)
+      virgo(b, aq)
       castellum(b, aq)
       if (first.unfinished) virgoWorks(b, aq, first.unfinished)
+      continue
     }
     for (const [r, run] of aq.runs.entries()) {
       const pts = run.pts
@@ -301,8 +303,6 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
         const stackH = aq.channels.reduce((h, c) => h + c.h + 0.25, 0)
         for (const [end, next] of ends) {
           if (!next) continue
-          // It ends at its tank, not in the ground.
-          if (aq.staged && r === aq.runs.length - 1 && end === pts[pts.length - 1]) continue
           b.dates = dated(first)
           b.bank(end, next, aq.size.width + 1, end[3] - end[2] + stackH)
         }
