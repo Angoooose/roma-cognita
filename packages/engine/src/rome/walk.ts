@@ -13,6 +13,22 @@ import { rising, type Site } from './worksite.ts'
 /** Courses in the height of its back wall. */
 export const WALL_COURSES = 18
 
+export interface Notch {
+  from: number
+  to: number
+  deep: number
+}
+
+/** A stretch along the back wall in the pieces a notch leaves of it, `past` its sides. */
+export const besideNotch = ([a, b]: Pt, notch?: Notch, past = 0): Pt[] =>
+  (notch
+    ? ([
+        [a, Math.min(b, notch.from - past)],
+        [Math.max(a, notch.to + past), b],
+      ] as Pt[])
+    : [[a, b] as Pt]
+  ).filter(([x, y]) => y > x + 0.1)
+
 export interface Walk {
   /** How long it is, and which end the work starts from: 1 its last (+u), -1 its first. */
   len: number
@@ -28,6 +44,11 @@ export interface Walk {
   /** How wide a gateway opens through its middle, metres. */
   gate?: number
   face: THREE.Color
+  /**
+   * Where its back wall steps in round the corner of a building behind it: from and to along
+   * it, and how far in. The roof and the floor stop at the wall there.
+   */
+  notch?: Notch
   /** The stone of its back wall. */
   stone: THREE.Color
   /** How far along each part has got, by share of its length; the wall's courses there. */
@@ -63,7 +84,7 @@ export function raiseWalk(S: Site, g: Walk) {
           [p, Math.min(q, -half)],
           [Math.max(p, half), q],
         ]
-      : [[p, q]]
+      : besideNotch([p, q], g.notch)
     for (const [k, [u0, u1]] of runs.entries())
       if (u1 > u0 + 0.1)
         rising(
@@ -77,12 +98,25 @@ export function raiseWalk(S: Site, g: Walk) {
           g.seed + k * 40,
           -S.deep,
         )
+    if (g.notch && q > g.notch.to && p < g.notch.from) {
+      // Round the corner: in at either side of it and along between them, under the roof's slope.
+      const { from: n0, to: n1, deep } = g.notch
+      const high = (v: number) => Math.min(g.courses * c, top - 0.14 - 0.18 * (v + 0.9))
+      S.box(n0 - 0.9, n0, 0, deep + 0.9, -S.deep, high(deep + 0.9), g.stone)
+      S.box(n1, n1 + 0.9, 0, deep + 0.9, -S.deep, high(deep + 0.9), g.stone)
+      S.box(n0, n1, deep, deep + 0.9, -S.deep, high(deep + 0.9), g.stone)
+    }
     if (half && g.courses >= WALL_COURSES && p < -half && q > half)
       S.box(-half, half, -0.9, 0, h * 0.92, top - 0.14, g.stone, g.stone, true)
   }
   if (g.columns <= 0) return
   const [fa, fb] = span(Math.min(1, g.columns + 0.05))
-  S.box(Math.max(a, fa), Math.min(b, fb), 0, depth, -0.2, 0.4, face)
+  const floor: Pt = [Math.max(a, fa), Math.min(b, fb)]
+  for (const [x, y] of besideNotch(floor, g.notch)) S.box(x, y, 0, depth, -0.2, 0.4, face)
+  if (g.notch) {
+    const [x, y] = [Math.max(floor[0], g.notch.from), Math.min(floor[1], g.notch.to)]
+    if (y > x) S.box(x, y, g.notch.deep, depth, -0.2, 0.4, face)
+  }
   const D = Frame.diameter(h, g.order)
   const step = Math.max(3, D * 4.5)
   const ua = a + (inA ? depth - D : D)
@@ -122,7 +156,9 @@ export function raiseWalk(S: Site, g: Walk) {
       const bare = g.open && u > g.open[0] && u < g.open[1]
       if (g.roof > 0 && along(u) < g.roof - 0.02 && !bare) continue
       if (u < a + (inA ? depth : 0) || u > b - (inB ? depth : 0)) continue
-      beam(S, [u, -0.6, z1 - 0.25], [u, depth + 0.2, z0 - 0.02], 0.2, SITE.timber)
+      const inNotch = g.notch && u > g.notch.from - 0.2 && u < g.notch.to + 0.2
+      const v = inNotch ? g.notch!.deep + 0.3 : -0.6
+      beam(S, [u, v, put(u, v)[2] - 0.16], [u, depth + 0.2, z0 - 0.02], 0.2, SITE.timber)
     }
     // The purlin half way down, on the middle row.
     const m = depth * 0.45
@@ -138,20 +174,25 @@ export function raiseWalk(S: Site, g: Walk) {
         [r0, Math.min(r1, g.open[0])],
         [Math.max(r0, g.open[1]), r1],
       ]
-    : [[r0, r1]]
-  for (const [x, y] of tiled) {
-    if (y <= x) continue
+    : besideNotch([r0, r1], g.notch, -0.2)
+  const lay = ([x, y]: Pt, back: number) => {
+    if (y <= x) return
     const skin = (u: number, v: number) => {
       const e = put(u, v)
       return [...e, e[0] - r0, v + 1.1, down]
     }
     S.skinQuad(
-      skin(x, -1.1),
-      skin(y, -1.1),
+      skin(x, back),
+      skin(y, back),
       skin(y, depth + 0.3),
       skin(x, depth + 0.3),
       C.roofTemple,
     )
+  }
+  for (const run of tiled) lay(run, -1.1)
+  if (g.notch) {
+    const [x, y] = [g.notch.from + 0.2, g.notch.to - 0.2]
+    lay([Math.max(r0, x), Math.min(r1, y)], g.notch.deep - 0.2)
   }
   S.b.look = look
 }

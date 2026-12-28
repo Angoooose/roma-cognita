@@ -18,7 +18,7 @@ import { Frame, hall, type Order, PART, porticoEaves, porticoWall } from './arch
 import { C, type Pt, RAW, STONE } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { drumDown } from './sosianus.ts'
-import { raiseWalk, WALL_COURSES } from './walk.ts'
+import { besideNotch, type Notch, raiseWalk, WALL_COURSES } from './walk.ts'
 import { beam, hoist, lag, type Rect, scaffold, SITE_COLOURS as SITE } from './works.ts'
 import {
   ashlar,
@@ -40,6 +40,11 @@ export interface Octaviae {
   depth: number
   h: number
   order: Order
+  /**
+   * Where its left side steps in round the corner of Apollo's temple: its middle back from the
+   * front, how wide, and how far in.
+   */
+  notch?: { at: number; w: number; deep: number }
   /** Its front: how deep, and how far it stands over the Circus. */
   front: { depth: number; fall: number }
   /** The entrance building: across, along, its columns' height and thickness. */
@@ -92,6 +97,13 @@ function walks(S: Site, d: Octaviae, w: number, l: number, face: THREE.Color, g:
     const Q = S.sub((s * w) / 2, (v0 + v1) / 2, (-s * Math.PI) / 2)
     const len = v1 - v0
     const from = s as 1 | -1
+    // Its left side's frame runs from the front to the back.
+    const n = s < 0 ? d.notch : undefined
+    const mid = n && n.at - l / 2 + (v0 + v1) / 2
+    const notch: Notch | undefined =
+      n && mid !== undefined
+        ? { from: mid - n.w / 2, to: mid + n.w / 2, deep: n.deep }
+        : undefined
     raiseWalk(Q, {
       len,
       from,
@@ -101,6 +113,7 @@ function walks(S: Site, d: Octaviae, w: number, l: number, face: THREE.Color, g:
       h: d.h,
       order: d.order,
       double: true,
+      notch,
       face,
       stone: TUFA,
       wall: g.wall,
@@ -124,13 +137,20 @@ function walks(S: Site, d: Octaviae, w: number, l: number, face: THREE.Color, g:
     )
     if (g.wall < 1) continue
     if (g.roof >= 1)
-      Q.box(-len / 2, len / 2, -0.1, 0.04, FLOOR, top - 0.2, STONE.travertine.shade)
+      for (const [a, b] of besideNotch([-len / 2, len / 2], notch, 0.9))
+        Q.box(a, b, -0.1, 0.04, FLOOR, top - 0.2, STONE.travertine.shade)
     const O = Q.sub(0, -0.9, Math.PI)
-    const n = Math.round(len / 7)
-    O.box(-len / 2, len / 2, 0, 0.35, -O.deep, 1.4, TUFA)
-    O.box(-len / 2, len / 2, 0, 0.35, top * 0.62, top - 0.2, TUFA)
-    for (let k = 0; k <= n; k++) {
-      const u = -len / 2 + 1 + ((len - 2) * k) / n
+    // Seen from outside, the other way along.
+    const gap = notch && { ...notch, from: -notch.to, to: -notch.from }
+    const runs = besideNotch([-len / 2, len / 2], gap)
+    const piers = Math.round(len / 7)
+    for (const [a, b] of runs) {
+      O.box(a, b, 0, 0.35, -O.deep, 1.4, TUFA)
+      O.box(a, b, 0, 0.35, top * 0.62, top - 0.2, TUFA)
+    }
+    for (let k = 0; k <= piers; k++) {
+      const u = -len / 2 + 1 + ((len - 2) * k) / piers
+      if (!runs.some(([a, b]) => u - 1 > a - 0.1 && u + 1 < b + 0.1)) continue
       O.box(u - 1, u + 1, 0, 0.35, 1.4, top * 0.62, TUFA)
     }
   }
