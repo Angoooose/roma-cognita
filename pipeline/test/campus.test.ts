@@ -5,6 +5,7 @@ import {
   COURSES,
   cutGround,
   layRibbons,
+  parkTrees,
   setLevels,
   toRibbons,
   wetness,
@@ -31,6 +32,7 @@ const places = new Map([
   ],
   ['silvae-mausolei-augusti', record(-27, -26)],
   ['ara-pacis', record(-12, 14)],
+  ['obeliscus-campi-martii', record(-11, 14)],
   ['pons-agrippae', record(-21, 14)],
   ['naumachia-augusti', record(-4, 14)],
   ['porticus-vipsania', record(-9, 14)],
@@ -128,4 +130,18 @@ it('lies wetter in the hollows than on a path', () => {
     return pts.reduce((a, [x, y]) => a + wet([x, y]), 0) / pts.length
   }
   expect(mean('hollow')).toBeGreaterThan(mean('path') + 0.2)
+})
+
+it('thins the park southwards, off its paths and the ridden ring', () => {
+  const ground = { kind: 'grove', years: [-27, 14] } as unknown as RecordedGround
+  const trees = parkTrees(ground, ribbons, () => true)
+  const y = (lat: number) => projection.forward(12.4765, lat)[1]
+  const between = (a: number, b: number) =>
+    trees.filter((t) => t.y > y(a) && t.y < y(b)).length
+  expect(trees.length).toBeGreaterThan(60)
+  expect(between(41.9055, 41.9068)).toBeGreaterThan(2 * between(41.9029, 41.9042))
+  expect(trees.every((t) => t.years[0] === -27)).toBe(true)
+  const toWay = toRibbons(ribbons, (r) => r.kind === 'path' || r.kind === 'walk')
+  for (const t of trees) expect(toWay([t.x, t.y])).toBeGreaterThanOrEqual(6)
+  expect(parkTrees(ground, ribbons, () => false)).toEqual([])
 })

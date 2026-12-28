@@ -1660,7 +1660,7 @@ What is known and what is generated are kept apart in the data too:
     - North of that the Campus is open turf from the Via Flaminia to the river: "a meadow
       for horses and the most suitable drill-field for the youth", where a crop was
       once thrown into the river as accursed (Dionysius 5.13.2–3), so no fields. That
-      it had no trees is our inference. Strabo's evergreen turf (5.3.8)
+      it had no trees before Augustus' parks is our inference. Strabo's evergreen turf (5.3.8)
       is Augustan. The plain was wet, "essenzialmente paludosa" (Facchin, p. 8), and
       grazed, so the turf is greener in hollows and scuffed on rises; which spot is which
       is generated. In its middle the She-goat's Marsh, sedge, reeds, mud and shallow pools
@@ -1710,10 +1710,17 @@ What is known and what is generated are kept apart in the data too:
     - **Paths and walks** are ribbons finer than the plates' texels, in the same files. The
       path from the Porta Fontinalis to the voting ground is attested (Livy 35.10.12), its
       line is not. The others, to the river, Pompey's theatre, the Mausoleum's yard and
-      Agrippa's bridge, are guesses, each from the year what it leads to is there, and spread wide at its door.
+      Agrippa's bridge, and those joining the Mausoleum, the obelisk and the Ara Pacis, are
+      guesses, each from the year what it leads to is there, and spread wide at its door. The
+      line of the one along the river is near the Via di Ripetta's.
+    - **The ridden ring** (`RIDDEN`) is worn into the open turf south of the Mausoleum, for the
+      chariot-races and horsemanship Strabo has on the plain (5.3.8). That there was such a track, its place
+      and its size are guesses. Nobody is shown using it.
     - **The Mausoleum's grove** stands behind it from 28 BCE (Suetonius, _Aug._ 100.4;
       Strabo 5.3.8), over the open turf of the years before. Its bounds, its straight walks,
-      its kinds of tree and that they are young are guesses.
+      its kinds of tree and that they are young are guesses. South of the tomb the park runs on
+      as clumps of trees over the turf (`parkTrees`), thinning towards the obelisk, as far as
+      Digital Augustan Rome carries it; none of those trees is attested.
     - **Agrippa's grove** fills the ground between his lake and his canal from 19 BCE, with
       Lysippus' Fallen Lion in it (`lion.ts`; Strabo 13.1.19). How the lion lay is not
       recorded. His park across the Via Lata is a recorded garden, planted from 7 BCE.

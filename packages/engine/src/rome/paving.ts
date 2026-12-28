@@ -110,7 +110,8 @@ const loose = (F: Frame, gone: number, seed: number) => {
 /**
  * A square's paving on level ground, whose edges are not known: whole in the middle, dusty in
  * drifts, and giving out slab by slab into the earth over the last `edges` metres of its front,
- * right, back and left, along a line that wanders.
+ * right, back and left, along a line that wanders. Round a building, `round` is how far out its
+ * own floor covers; `to`, how far along v it is laid so far.
  */
 export const squarePaving = (
   F: Frame,
@@ -118,13 +119,19 @@ export const squarePaving = (
   l: number,
   [front, right, back, left]: [number, number, number, number],
   stone: THREE.Color,
+  { round = 0, to: laid = Infinity }: { round?: number; to?: number } = {},
 ) => {
   const { look } = F.b
   const down = (n: number) => Math.floor(n / PATCH) * PATCH
   const [u0, v0] = [-w / 2 + left, -l / 2 + back]
   const [u1, v1] = [u0 + down(w - left - right), v0 + down(l - front - back)]
   for (let u = u0; u < u1 - 0.1; u += PATCH)
-    for (let v = v0; v < v1 - 0.1; v += PATCH)
+    for (let v = v0; v < v1 - 0.1; v += PATCH) {
+      const far = Math.hypot(
+        Math.max(Math.abs(u), Math.abs(u + PATCH)),
+        Math.max(Math.abs(v), Math.abs(v + PATCH)),
+      )
+      if (far < round || v + PATCH > laid + 0.1) continue
       F.paved(
         u,
         u + PATCH,
@@ -134,6 +141,7 @@ export const squarePaving = (
         stoneAt(stone, u, v, u * 7.3 + v * 3.1),
         true,
       )
+    }
   const row = (v: number, from: number, to: number, r: number) => {
     for (let u = from, k = 0; u < to - 0.2; k++) {
       const seed = r * 977 + k * 7.3 + from
@@ -165,6 +173,7 @@ export const squarePaving = (
   const rows = Math.floor(l / SLAB.deep)
   for (let r = 0; r < rows; r++) {
     const v = -l / 2 + r * SLAB.deep
+    if (v + SLAB.deep > laid + 0.1) break
     // Beside the whole paving only its two sides; a row across its end laps under it.
     if (v < v0 - 0.01 || v + SLAB.deep > v1 + 0.01) row(v, -w / 2, w / 2, r)
     else {
