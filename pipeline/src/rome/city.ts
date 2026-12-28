@@ -1189,14 +1189,19 @@ function mainStreets(
   // From each gate, a little inside the wall, back along the cheapest way.
   const lines: Pt[][] = []
   for (const gate of c.gates) {
-    // Straight in through its court, then the nearest ground a street can take.
+    // In through its court, then the nearest ground a street can take, whichever way it lies:
+    // straight on may be through a building.
     let start = -1
-    for (let s = 0; s < 60 && start < 0; s += 4) {
-      const i = Math.floor((gate.inner[0] - gate.out[0] * s - g.x0) / S)
-      const j = Math.floor((gate.inner[1] - gate.out[1] * s - g.y0) / S)
-      if (i >= 0 && j >= 0 && i < mx && j < my && Number.isFinite(dist[j * mx + i]))
-        start = j * mx + i
-    }
+    const [gi, gj] = [
+      Math.floor((gate.inner[0] - g.x0) / S),
+      Math.floor((gate.inner[1] - g.y0) / S),
+    ]
+    let least = Infinity
+    for (let j = Math.max(0, gj - 10); j <= Math.min(my - 1, gj + 10); j++)
+      for (let i = Math.max(0, gi - 10); i <= Math.min(mx - 1, gi + 10); i++) {
+        const d = Math.hypot(i - gi, j - gj)
+        if (d < least && Number.isFinite(dist[j * mx + i])) [start, least] = [j * mx + i, d]
+      }
     if (start < 0) continue
     const path: Pt[] = [gate.at, gate.inner]
     for (let k = start; k >= 0 && dist[k] > 0; k = prev[k])
@@ -1213,6 +1218,13 @@ const LONG_BLOCK = 1.7
 const ALONG_RECORDED = 12
 /** The shortest stretch of main street kept off the recorded ones, metres. */
 const MIN_MAIN = 30
+/**
+ * How far a main street must go from the recorded ones, metres, between leaving one and
+ * meeting one again: nearer, it only swings out round a corner and comes back.
+ */
+const SWING_M = 30
+/** So does one more than this many times as long as the way between its ends. */
+const HAIRPIN = 2
 
 /**
  * The main streets where they are not the recorded streets over again: a main
@@ -1247,14 +1259,21 @@ function offRecorded(mains: Pt[][], recorded: Pt[][]): Pt[][] {
         pts.push([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n])
     }
     let run: Pt[] = []
+    let left = false
     const flush = (joinEnd: boolean) => {
       if (run.length > 1) {
         const joined = [...run]
         if (joinEnd) joined.push(nearest(run[run.length - 1]).at)
+        const [a, b] = [joined[0], joined[joined.length - 1]]
         const len = joined
           .slice(1)
           .reduce((s, q, i) => s + Math.hypot(q[0] - joined[i][0], q[1] - joined[i][1]), 0)
-        if (len >= MIN_MAIN) out.push(simplifyLine(joined, 1))
+        const swing =
+          left &&
+          joinEnd &&
+          (run.every((q) => nearest(q).d < SWING_M) ||
+            len > HAIRPIN * Math.hypot(b[0] - a[0], b[1] - a[1]))
+        if (len >= MIN_MAIN && !swing) out.push(simplifyLine(joined, 1))
       }
       run = []
     }
@@ -1265,7 +1284,10 @@ function offRecorded(mains: Pt[][], recorded: Pt[][]): Pt[][] {
         continue
       }
       // Leaving a recorded street: start from it.
-      if (!run.length && p !== pts[0]) run.push(n.at)
+      if (!run.length) {
+        left = p !== pts[0]
+        if (left) run.push(n.at)
+      }
       run.push(p)
     }
     flush(false)

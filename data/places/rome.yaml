@@ -9732,6 +9732,12 @@
   to: after 14 CE
   prominence: 5
   sources:
+    - source: frontinus
+      locator: '1.5'
+      url: 'https://www.thelatinlibrary.com/frontinus/aqua1.shtml'
+      quote: >-
+        Incipit distribui Appia imo Publicii Clivo ad Portam Trigeminam
+      supports: [location]
     - { source: platner-ashby, locator: 'cliva#Publicius, p. 124' }
     - { source: digital-augustan-rome, locator: 'Aventinus: Street' }
     - source: platner-ashby
@@ -11141,13 +11147,18 @@
   kind: district
   within: roma
   pleiades: '207271756'
-  location: [12.4809, 41.88886]
+  location: [12.4815, 41.88922]
   names:
     - { text: Forum Boarium, lang: la, preferred: true }
     - { text: Cattle Market, lang: en }
   from: before 133 BCE
   to: after 14 CE
   prominence: 5
+  form:
+    - part: court
+      guessed: >-
+        The pens, water troughs, awnings and carts. Nothing of the market’s fittings has
+        been found. No animals are drawn.
   sources:
     - source: platner-ashby
       locator: 'Forum Boarium, p. 223'
@@ -11170,8 +11181,33 @@
         space, which was public property, required protection from encroachment
       supports: [to]
     - { source: pleiades, locator: places/207271756 }
+    - source: platner-ashby
+      locator: 'Forum Boarium, p. 224'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Boarium.html
+      quote: >-
+        In process of time this large open space was greatly encroached upon by buildings
+      supports: []
+    - source: livy
+      locator: '21.62.3'
+      url: https://www.thelatinlibrary.com/livy/liv.21.shtml
+      quote: >-
+        foro boario bovem in tertiam contignationem sua sponte escendisse
+      supports: []
+    - source: livy
+      locator: '35.40.8'
+      url: https://www.thelatinlibrary.com/livy/liv.35.shtml
+      quote: >-
+        incendio a foro Bouario orto diem noctemque aedificia in Tiberim uersa arsere
+        tabernaeque omnes cum magni pretii mercibus conflagrauerunt
+      supports: []
   confidence: certain
   review: draft
+  note: >-
+    Rome’s cattle market, on the flat ground between the hills and the river. It was a large
+    open space that buildings later crept into. Livy says that in 218 BCE an ox climbed to
+    the third floor of a house here. In 192 BCE a fire that began here burned the buildings
+    facing the Tiber and all the shops. Its limits aren’t known, and the pens are a guess at
+    what it needed.
 
 - id: forum-holitorium
   kind: district
@@ -18409,7 +18445,8 @@
         A round tufa podium 2 m high with steps all round it, on a raised strip by the
         river.
       guessed: >-
-        How many steps stood round it, drawn as five.
+        How many steps stood round it, drawn as five. The size of the platform and its
+        stairs.
       sources:
         - source: platner-ashby
           locator: 'Portunium, p. 431'
@@ -19004,10 +19041,265 @@
     than the temple by the river; its measures are not published in a text read
     here, so its size and the number of its columns are guessed.
 
+- id: area-portuni
+  kind: sanctuary
+  within: roma
+  location: [12.480896, 41.889251]
+  names:
+    - { text: Precinct of Portunus, lang: en, preferred: true }
+  from: { earliest: 125 BCE, latest: 100 BCE }
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A wall over 30 m long stood on its east side, 1.3 to 1.4 m thick, with
+        buttresses inside. One flush with the temple’s back, with an opening 3 m wide,
+        came with the rebuilt temple.
+      guessed: >-
+        Their height, where the opening was and how far the east wall was from the
+        temple.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            The precinct was defined by Anio tufa walls, two of which survive
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            a substantial E lateral wall (over 30 m long) buttressed by projections on
+            its inner face
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            a 3-m-wide entrance in the rear wall offered access to the lower level of
+            the temple precinct
+          supports: [known]
+    - part: court
+      known: >-
+        It lay much lower than the cattle market.
+      guessed: >-
+        Its floor, drawn as tufa slabs, and its open west side.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            this massive wall secured the higher terrain of the Forum Bovarium
+          supports: [known]
+    - part: sculpture
+      from: c. 2 BCE
+      known: >-
+        Two matching bases for Gaius and Lucius Caesar, Augustus’ adopted sons, were
+        found close by.
+      guessed: >-
+        That they stood on either side of the temple’s steps, when they were put up,
+        and their statues.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            In the immediate vicinity stood two identical travertine bases erected for
+            C. and L. Caesar
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Portunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+      quote: >-
+        a late 2nd-c. B.C. date for the E lateral wall seems most appropriate
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Portunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+      quote: >-
+        one flush with the rear of the temple, and the second, a substantial E lateral
+        wall
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Portunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+      quote: >-
+        were added at a later date, probably after the Augustan period
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The walled court round the temple of Portunus. Parts of its back and east walls
+    still stand. The court lay lower than the cattle market, and the long east wall
+    held back the higher ground behind it.
+  reasoning: >-
+    Digital Augustan Rome dates the east wall to the late 2nd century BCE because its
+    foundations are mostly of Grotta Oscura tufa, whose quarries are thought to have
+    run out by then. The back wall is of the temple’s own date. The brick piers added
+    to the east wall after Augustus show that it was still in use. Pillars set before its
+    buttresses made a portico along a street there. Colini and Buzzetti dated it to the
+    late Republic (Montalbano 2018, p. 143), but Digital Augustan Rome puts brick piers there
+    probably after Augustus. These may be the same pillars, so the portico isn’t drawn.
+
+- id: forum-piscarium-tiberis
+  kind: forum
+  within: roma
+  location: [12.48036, 41.88918]
+  names:
+    - { text: Forum Piscarium, lang: la, preferred: true }
+    - { text: Fish Market by the Tiber, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: court
+      guessed: >-
+        Its size and paving, and all of its stalls. Nothing of it has been found.
+  sources:
+    - source: varro-ll
+      locator: '5.146'
+      url: 'https://www.thelatinlibrary.com/varro.ll5.html'
+      quote: >-
+        Secundum Tiberim ad Portunium Forum Piscarium vocant: ideo ait Plautus: Apud
+        Forum Piscarium
+      supports: [location, from]
+    - source: platner-ashby
+      locator: 'Portunium, p. 430'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Portunium.html'
+      quote: >-
+        Portunium must mean the immediate vicinity of the temple of Portunus
+      supports: [location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A fish market on the river bank by the temple of Portunus. Varro, who wrote in the
+    40s BCE, is the only one to place it here. What it looked like isn’t known, so the
+    stalls are a guess.
+  reasoning: >-
+    Varro quotes Plautus for the name, so there was a fish market by about 200 BCE.
+    That Plautus meant this one, and not the older fish market north of the Forum, is
+    Varro’s reading. The name of Portunus’ place is an editors’ correction of the
+    manuscripts, which Platner and Ashby think probable. No source says how long the
+    market lasted, so its end is left open.
+
+- id: fornix-augusti
+  kind: arch
+  within: roma
+  location: [12.481012, 41.889611]
+  names:
+    - { text: Fornix Augusti, lang: la, preferred: true }
+    - { text: Arch of Augustus by the Pons Aemilius, lang: en, preferred: true }
+  from: c. 11 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 11 BCE, to: c. 10 BCE }
+    - { value: standing, from: c. 9 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      guessed: >-
+        Its size and shape. Only that it was of marble is recorded. Drawn with one opening
+        for the street to the bridge.
+      sources:
+        - source: digital-augustan-rome
+          locator: '“Fornix Augusti”'
+          url: 'https://www.digitalaugustanrome.org/records/fornix-augusti/'
+          quote: >-
+            Remnants of a marble arch with an inscription
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Its flat pilasters, drawn like those of the Esquiline Gate.
+    - part: gates
+      guessed: >-
+        How the old wall was joined to it.
+  sources:
+    - source: digital-augustan-rome
+      locator: '“Fornix Augusti”'
+      url: 'https://www.digitalaugustanrome.org/records/fornix-augusti/'
+      quote: >-
+        as Pontifex Maximus, thus after his appointment in 12 B.C.
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: '“Fornix Augusti”'
+      url: 'https://www.digitalaugustanrome.org/records/fornix-augusti/'
+      quote: >-
+        were found in the 14th c. at the piazza in front of the Ponte S. Maria, the
+        ancient *Pons Aemilius
+      supports: [to, location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A marble arch over the street to the Pons Aemilius. Its inscription said that
+    Augustus rebuilt it. Most scholars think it replaced the old River Gate, the Porta
+    Flumentana. Pieces of it were found in the 1300s, and nothing is left to see.
+  reasoning: >-
+    The inscription calls Augustus Pontifex Maximus, a title he took in 12 BCE, and
+    nothing dates it more closely. The years 11 to 9 BCE are a guess. That it stood on
+    the site of the gate is the common view, which Digital Augustan Rome’s map
+    accepts.
+
+- id: arcus-lentuli-et-crispini
+  kind: arch
+  within: roma
+  location: [12.481256, 41.888142]
+  names:
+    - { text: Arcus Lentuli et Crispini, lang: la, preferred: true }
+    - { text: Arch of Lentulus and Crispinus, lang: en, preferred: true }
+  from: c. 1 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 1 BCE, to: c. 1 CE }
+    - { value: standing, from: 2 CE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      guessed: >-
+        All of it. Drawn as plain travertine, like the Arch of Dolabella on the
+        Caelian, whose inscription has the same wording. The three openings are for
+        the name of the gate it replaced, the Triple Gate.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Porta Trigemina'
+          url: 'https://www.digitalaugustanrome.org/records/porta-trigemina/'
+          quote: >-
+            Since the wording of the dedicatory inscription … coincides exactly with
+            that of the *“Arcus Dolabellae et Silani” on the *Caelian
+          supports: [guessed]
+    - part: gates
+      guessed: >-
+        How the old wall was joined to it.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Porta Trigemina'
+      url: 'https://www.digitalaugustanrome.org/records/porta-trigemina/'
+      quote: >-
+        Erected in A.D. 2 under the consuls P. Lentulus Scipio and T. Quinctius
+        Crispinus Valerianus
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Porta Trigemina'
+      url: 'https://www.digitalaugustanrome.org/records/porta-trigemina/'
+      quote: >-
+        potentially on the same spot as the Porta Trigemina, it was destroyed in the
+        15th c.
+      supports: [location, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    An arch put up in 2 CE by the consuls Lentulus and Crispinus. Most scholars think
+    it replaced the Porta Trigemina, the old gate on the road to Ostia. It was pulled
+    down in the 1400s, and what it looked like isn’t known.
+  reasoning: >-
+    The site of the Porta Trigemina is itself disputed: the arch is drawn where the
+    map has the gate. The two years of works before 2 CE are a guess.
+
 - id: bos-aereus
   kind: statue
   within: roma
-  location: [12.48144, 41.88905]
+  location: [12.4814, 41.88889]
   names:
     - { text: Bos Aereus, lang: la, preferred: true }
     - { text: Bronze Bull, lang: en, preferred: true }
@@ -19112,6 +19404,51 @@
     third stood in the Circus Maximus. Nothing of them has been identified: their size and form are
     guessed, and how long they stood is not recorded.
 
+- id: porticus-inter-lignarios
+  kind: portico
+  within: roma
+  location: [12.48027, 41.888]
+  names:
+    - { text: Porticus inter lignarios, lang: la, preferred: true }
+    - { text: Portico of the Timber Dealers, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  form:
+    - part: walls
+      guessed: >-
+        Exactly where it stood, and all of its size and shape. Livy records only that it was
+        outside the Porta Trigemina, among the timber dealers. Drawn as a tiled walk on
+        plain piers, beside the road out of the gate. Nothing of it has been found.
+      sources:
+        - source: livy
+          locator: '35.41.10'
+          url: https://www.thelatinlibrary.com/livy/liv.35.shtml
+          quote: >-
+            et iidem porticum extra portam Trigeminam inter lignarios fecerunt
+          supports: [guessed]
+    - part: court
+      guessed: >-
+        The yard behind it, its fence, the stacks of timber and the trestles for sawing.
+  sources:
+    - source: livy
+      locator: '35.41.10'
+      url: https://www.thelatinlibrary.com/livy/liv.35.shtml
+      quote: >-
+        et iidem porticum extra portam Trigeminam inter lignarios fecerunt
+      supports: [from, location]
+  confidence: probable
+  review: draft
+  note: >-
+    A portico built in 192 BCE from fines, outside the city gate in the quarter of the
+    timber dealers. Only one sentence of Livy records it. Where it stood, what it looked
+    like and how long it lasted aren’t known.
+  reasoning: >-
+    Livy has the curule aediles of 192 BCE, M. Tuccius and P. Junius Brutus, build it from
+    the fines of moneylenders. He puts other porticoes outside the same gate in 193 and 179
+    BCE (35.10.12, 40.51.6), and these may have been joined to it. No source says it stood
+    under Augustus.
+
 - id: tiber-embankment-foro-boario
   kind: port
   within: roma
@@ -19127,6 +19464,7 @@
         It ran 200 m along the bank, up to the Pons Aemilius.
       guessed: >-
         The height of its top above the river. Drawn 188 m long.
+        The goods, cranes and skiffs on it.
       sources:
         - source: digital-augustan-rome
           locator: 'Tiberis: Grand Embankment'

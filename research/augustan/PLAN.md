@@ -165,7 +165,8 @@ and an independent check by [CHECKING.md](../CHECKING.md).
 - **Site unknown:** amphitheatre of Statilius Taurus, Mars Ultor on the Capitol, Porticus ad Nationes,
   Augustus' ustrinum, Iuventas, Jupiter Libertas, Bona Dea, Vesta on the Palatine, Lupercal.
 - **Bounds unknown:** Agrippa's gardens, south of the grove (Dio 54.29.4).
-- **Form unknown:** arch at the Pons Aemilius, arch of Lentulus and Crispinus, arch of Drusus, Isis in the Campus.
+- **Form unknown:** arch of Drusus, Isis in the Campus. The arch at the Pons Aemilius and the arch of
+  Lentulus and Crispinus are unknown in form too, but stood in place of two gates, so each is drawn as a guess.
 - **Date not secure:** Macellum Liviae, tomb of Platorinus (perhaps 20 CE).
 - **Later, though often shown as Augustan:** the standing Pantheon and basilica of Neptune, the Porticus
   Octaviae's surviving gateway, the vigiles' barracks.

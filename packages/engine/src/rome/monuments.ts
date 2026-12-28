@@ -20,6 +20,17 @@ import { iulia, iuliaAugusti } from './iulia.ts'
 import { curiaIulia, type CuriaIulia } from './curiaiulia.ts'
 import { hostilia, hostiliaBurnt } from './hostilia.ts'
 import { octavian, type Octavian } from './octavian.ts'
+import {
+  type Boarium,
+  boarium,
+  type Piscarium,
+  piscarium,
+  lignarii,
+  platform,
+  type Lignarii,
+  type Precinct,
+  precinct,
+} from './boarium.ts'
 import { portuni, type Portuni } from './portuni.ts'
 import { adorned, saepta, saeptaAdorning, type Saepta } from './saepta.ts'
 import { divus, divusWorks } from './divus.ts'
@@ -5324,6 +5335,10 @@ const BUILD: Record<string, Build<never>> = {
   parthicus,
   miliarium: (F, d: Design & Miliarium, w, l, face) => miliarium(F, d, w, l, face),
   square,
+  boarium: (F, d: Design & Boarium) => boarium(F, d),
+  piscarium: (F, d: Design & Piscarium, w, l) => piscarium(F, d, w, l),
+  precinct: (F, d: Design & Precinct, w, l) => precinct(F, d, w, l),
+  lignarii: (F, d: Design & Lignarii, w, l) => lignarii(F, d, w, l),
   terrace,
   villa,
   musarum,
@@ -5338,7 +5353,20 @@ const BUILD: Record<string, Build<never>> = {
     temple(F, d as unknown as Temple, w, l, face, shade)
     if (d.fountains) stairFountains(F, w, l)
   },
-  tholos: (F, d, w, _l, face, shade) => tholos(F, d as Tholos, w / 2, face, shade),
+  tholos: (F, d: Design & { raised?: [number, number, number] }, w, _l, face, shade) => {
+    if (!d.raised) return tholos(F, d as never as Tholos, w / 2, face, shade)
+    // The platform it stands on is made before it, and stands through its works.
+    const b = F.b
+    const W = b.works
+    if (W) {
+      b.works = null
+      b.rise = null
+      b.dates = [W.first, W.last, 1, 0]
+    }
+    platform(F, d.raised, w / 2)
+    b.works = W
+    tholos(F.sub(0, 0, 0, d.raised[2]), d as never as Tholos, w / 2, face, shade)
+  },
   unknownTemple,
   'divus-iulius': divus,
   basilica,

@@ -165,18 +165,20 @@ export const GATES: {
     name: 'Porta Trigemina',
     sitar: 16527,
     openings: 3,
+    until: -1,
     what: 'SITAR\'s site, by S. Maria in Cosmedin, between the Aventine and the river. "The name is best explained by supposing that the gate had three openings, to accommodate the heavy traffic of this district" (Platner & Ashby, Porta Trigemina, p. 418)',
   },
   {
     name: 'Porta Flumentana',
     at: [12.481, 41.88962],
+    until: -11,
     what: 'the River Gate, unlocated but "widely agreed to have spanned the street leading to the Pons Aemilius" (Digital Augustan Rome, Porta Flumentana, after Coarelli): where the bridge\'s line meets the wall',
   },
 ]
 
 /**
  * Where the wall was cut through inside the map's years: the last year it stood there, the
- * place, lon/lat, and how far to each side, metres. Its two arches took a gate's place each
+ * place, lon/lat, and how far to each side, metres. The arches that took a gate's place each
  * (`until`), and what they stand in is the arch's own (the engine's porta.ts).
  */
 export const BREACHES: {

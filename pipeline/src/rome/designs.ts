@@ -262,6 +262,8 @@ export interface TholosDesign {
   covering?: 'tile' | 'gilt'
   walled?: boolean
   platform?: [number, number, number]
+  /** A made platform round it, across and along, and its height, with a flight up its front (the engine's boarium.ts). */
+  raised?: [number, number, number]
   statue?: number
   antefixes?: boolean
   porch?: [number, number]
@@ -338,6 +340,10 @@ export interface OtherDesign {
     | 'sunken'
     | 'farnesina'
     | 'compitum'
+    | 'boarium'
+    | 'piscarium'
+    | 'lignarii'
+    | 'precinct'
   [k: string]: unknown
 }
 
