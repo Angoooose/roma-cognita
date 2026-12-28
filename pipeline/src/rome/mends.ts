@@ -20,8 +20,7 @@ export const MENDS: Mend[] = [
     site: 'sepulcrum-scipionum',
   },
   {
-    what: "the south-east side of the temple's site lies open to the precinct before it, where the end of the wall from its long side would stand alone",
+    what: "the terrace of the temple's precinct was filled in over the hole cut for its foundations: a wall round that would stand up through the paving",
     site: 'aedes-apollinis-palatini',
-    near: { at: [12.48606, 41.88859], within: 15 },
   },
 ]

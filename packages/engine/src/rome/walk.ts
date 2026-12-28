@@ -49,8 +49,11 @@ export interface Walk {
    * it, and how far in. The roof and the floor stop at the wall there.
    */
   notch?: Notch
-  /** The stone of its back wall. */
+  /** The stone of its back wall; and whether it is plastered over, once it is whole. */
   stone: THREE.Color
+  plaster?: boolean
+  /** The stone of its floor, where that is not its columns'. */
+  floor?: THREE.Color
   /** How far along each part has got, by share of its length; the wall's courses there. */
   wall: number
   courses: number
@@ -60,6 +63,19 @@ export interface Walk {
   /** A stretch still open between its rafters, from and to along it. */
   open?: Pt
   seed: number
+}
+
+/** Where its front row of columns stands: along it, how far out, and how thick they are. */
+export function colonnade(
+  g: Pick<Walk, 'len' | 'inA' | 'inB' | 'depth' | 'h' | 'order' | 'gate'>,
+) {
+  const D = Frame.diameter(g.h, g.order)
+  const ua = -g.len / 2 + (g.inA ? g.depth - D : D)
+  const ub = g.len / 2 - (g.inB ? g.depth - D : D)
+  let n = Math.max(2, Math.round((ub - ua - 2 * D) / Math.max(3, D * 4.5)))
+  if (g.gate && n % 2 === 0) n++
+  const us = Array.from({ length: n + 1 }, (_, k) => ua + ((ub - ua) * k) / n)
+  return { us, v: g.depth - D, D }
 }
 
 /** `S` faces the court, the back wall at v = 0. */
@@ -86,7 +102,10 @@ export function raiseWalk(S: Site, g: Walk) {
         ]
       : besideNotch([p, q], g.notch)
     for (const [k, [u0, u1]] of runs.entries())
-      if (u1 > u0 + 0.1)
+      if (u1 <= u0 + 0.1) continue
+      else if (g.plaster && g.courses >= WALL_COURSES)
+        S.box(u0, u1, -0.9, 0, -S.deep, top - 0.14, g.stone)
+      else
         rising(
           S,
           [u0, u1, -0.9, 0],
@@ -112,21 +131,17 @@ export function raiseWalk(S: Site, g: Walk) {
   if (g.columns <= 0) return
   const [fa, fb] = span(Math.min(1, g.columns + 0.05))
   const floor: Pt = [Math.max(a, fa), Math.min(b, fb)]
-  for (const [x, y] of besideNotch(floor, g.notch)) S.box(x, y, 0, depth, -0.2, 0.4, face)
+  for (const [x, y] of besideNotch(floor, g.notch))
+    S.box(x, y, 0, depth, -0.2, 0.4, g.floor ?? face)
   if (g.notch) {
     const [x, y] = [Math.max(floor[0], g.notch.from), Math.min(floor[1], g.notch.to)]
-    if (y > x) S.box(x, y, g.notch.deep, depth, -0.2, 0.4, face)
+    if (y > x) S.box(x, y, g.notch.deep, depth, -0.2, 0.4, g.floor ?? face)
   }
-  const D = Frame.diameter(h, g.order)
-  const step = Math.max(3, D * 4.5)
-  const ua = a + (inA ? depth - D : D)
-  const ub = b - (inB ? depth - D : D)
-  let n = Math.max(2, Math.round((ub - ua - 2 * D) / step))
-  if (g.gate && n % 2 === 0) n++
+  const { us, D } = colonnade(g)
+  const [ua, ub] = [us[0], us[us.length - 1]]
   const along = (u: number) => Math.abs(u - at(0)) / len
   for (const [r, v] of (g.double ? [depth * 0.45, depth - D] : [depth - D]).entries())
-    for (let k = 0; k <= n; k++) {
-      const u = ua + ((ub - ua) * k) / n
+    for (const [k, u] of us.entries()) {
       const t = along(u)
       if (t > g.columns + 0.01) continue
       // The last ones set are still going up, drum by drum.
@@ -154,7 +169,7 @@ export function raiseWalk(S: Site, g: Walk) {
     const [p, q] = span(g.beams)
     for (let u = p + 0.5; u < q; u += 1.6) {
       const bare = g.open && u > g.open[0] && u < g.open[1]
-      if (g.roof > 0 && along(u) < g.roof - 0.02 && !bare) continue
+      if ((g.roof >= 1 || along(u) < g.roof - 0.02) && !bare) continue
       if (u < a + (inA ? depth : 0) || u > b - (inB ? depth : 0)) continue
       const inNotch = g.notch && u > g.notch.from - 0.2 && u < g.notch.to + 0.2
       const v = inNotch ? g.notch!.deep + 0.3 : -0.6

@@ -14,7 +14,7 @@ export * from './stuffs.ts'
  */
 export class Site extends Frame {
   readonly up: number
-  constructor(F: Frame, up = 0) {
+  constructor(F: Frame, up = F instanceof Site ? F.up : 0) {
     super(F.b, F.cx, F.cy, F.bearing, F.base)
     this.deep = F.deep
     this.up = up

@@ -2455,6 +2455,13 @@
     Kline's pages are not numbered by line: a citation's url is the book's page,
     its locator the conventional lines.
 
+- id: ovid-tristia
+  kind: ancient
+  citation: Ovid, Tristia
+  edition: the Latin text, on The Latin Library, one page per book
+  url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+  usedBy: packages/engine/src/rome/danaids.ts
+
 - id: ovid-ponto
   kind: ancient
   citation: Ovid, Epistulae ex Ponto
@@ -3589,10 +3596,24 @@
   url: https://books.openedition.org/puc/29079
   usedBy: >-
     pipeline/src/rome/designs/capitol.ts, packages/engine/src/rome/octavian.ts,
-    packages/engine/src/rome/palatinus.ts
+    packages/engine/src/rome/palatinus.ts, packages/engine/src/rome/danaids.ts
   note: >-
-    Plans of the lower house's western court (fig. 6) and of the House of Livia (fig. 11).
+    Plans of the lower house's western court (fig. 6) and of the House of Livia (fig. 11);
+    the portico of the Danaids' outline (fig. 1B) and its square's level (fig. 17).
     Cited by the paragraph numbers of the open page.
+
+- id: fleury-madeleine-2019
+  kind: modern
+  citation: >-
+    P. Fleury and S. Madeleine, "Le sanctuaire d'Apollon, trait d'union entre le Palatin
+    d'Auguste et celui des Flaviens. Proposition de restitution virtuelle", in Neronia X: le
+    Palatin, émergence de la colline du pouvoir à Rome (2019), pp. 167–182
+  url: https://hal.science/hal-01717729v1
+  usedBy: >-
+    pipeline/src/rome/designs/capitol.ts, packages/engine/src/rome/danaids.ts
+  note: >-
+    A restoration of the 4th century's state. The court's and the libraries' measures are
+    theirs; they give Augustus one library hall.
 
 - id: gros-2009
   kind: modern

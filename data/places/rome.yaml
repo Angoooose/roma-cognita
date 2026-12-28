@@ -5626,32 +5626,6 @@
           quote: >-
             on the roof was a chariot of the sun
           supports: [known, guessed]
-    - part: court
-      known: >-
-        A colonnade with columns of yellow marble.
-      guessed: >-
-        Its shape and size, whether it had two storeys, and whether it went round the
-        temple too. While it is being built: that it went up beside the temple, from one
-        corner round.
-      sources:
-        - source: platner-ashby
-          locator: 'Apollo Palatinus, Aedes, p. 17'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            columns of giallo antico
-          supports: [known]
-        - source: platner-ashby
-          locator: 'Apollo Palatinus, Aedes, p. 17'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            The temple was connected with, and perhaps surrounded by, a porticus
-          supports: [guessed]
-        - source: pensabene-gallocchio-2022
-          locator: '§ 18'
-          url: https://books.openedition.org/puc/29079
-          quote: >-
-            risulta inglobare il tempio di Apollo
-          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Aedes Apollinis Palatini, p. 16'
@@ -5711,7 +5685,8 @@
     Octavian’s temple to Apollo, on the part of his own house that lightning had struck.
     He had just beaten Sextus Pompey at sea. Part of the house was buried to make its
     square. The temple was dedicated on 9 October 28 BCE. Its concrete core still stands
-    on the Palatine, without its marble.
+    on the Palatine, without its marble. The portico and the library beside it have their
+    own records.
   reasoning: >-
     Vowed, or its ground made sacred, in 36 BCE (Dio 49.15.5) after the victory at
     Naulochus that September, so the works are drawn from 35 and the year 36 is left to
@@ -5721,6 +5696,368 @@
     front columns' footings are on the south-west. Paint was found on fragments of its
     marble (Zink and Piening, JRA 22, 2009, pp. 109–122, not read), so the plain white
     of the model is a simplification.
+
+- id: porticus-apollinis-palatini
+  kind: portico
+  within: roma
+  location: [12.485286, 41.888529]
+  names:
+    - { text: Porticus Apollinis Palatini, lang: la, preferred: true }
+    - { text: Portico of the Danaids, lang: en, preferred: true }
+  from: { earliest: 36 BCE, latest: 35 BCE }
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: { earliest: 36 BCE, latest: 35 BCE }, to: 29 BCE }
+    - { value: standing, from: 28 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A terrace of earth held in by great walls of cut stone. Part of Octavian’s house
+        was buried to make it.
+      guessed: >-
+        How far it ran towards the Circus, and that it was one terrace and not two. It
+        is drawn to the outer of the great walls found before the temple, about 101 by
+        83 m. The piers on its walls and the paving. The steps up to it at the
+        back, and that people came in there: Ovid’s book climbs “high steps” to the
+        temple on its way from the Forum, but those may be the temple’s own.
+        While it is being built: how much stood in each year.
+      sources:
+        - source: pensabene-gallocchio-2022
+          locator: '§ 2'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            muri di contenimento e di controspinta del nuovo interro e
+            contemporaneamente sostruzione del nuovo livello
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 17'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            il parziale interro e abbandono della casa di Ottaviano
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Area Apollinis'
+          url: https://www.digitalaugustanrome.org/records/area-apollinis/
+          quote: >-
+            9 m towards the *Circus Maximus on … retaining walls
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: 'Abstract'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            resta però il dubbio se la piazza compresa dal portico fosse unitaria o
+            articolata in due terrazze
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            the Portico of the Danaids cannot be placed with certainty on our map
+          supports: [guessed]
+        - source: ovid-tristia
+          locator: '3.1.59–60'
+          url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+          quote: >-
+            Inde tenore pari gradibus sublimia celsis ducor ad intonsi candida templa dei
+          supports: [guessed]
+        - source: fleury-madeleine-2019
+          locator: 'p. 177, n. 33'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            Ovide pourrait aussi faire allusion aux escaliers qui mènent à la cour
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Yellow marble from Africa. The excavators found dozens of broken pieces of them
+        by the libraries.
+      guessed: >-
+        How high they were, drawn 5.8 m, and how far apart. That there was one storey:
+        some restore two. That the portico ran on beside the temple, as its excavators
+        say; another study says digging there found no trace of it.
+      sources:
+        - source: propertius
+          locator: '2.31.3'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            adorned with columns from Carthage
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 19'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            vi abbiamo rinvenuto decine di frammenti di colonne e elementi di cornice in
+            giallo antico
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 19'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            le fondazioni del portico sui lati est e ovest continuassero lungo i fianchi
+            del tempio
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            excavations around the temple do not attest to remains of a portico
+          supports: [guessed]
+        - source: fleury-madeleine-2019
+          locator: 'p. 179'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            La question du nombre de niveaux du portique reste en suspens
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic, as on a carved base from Sorrento thought to show this portico. An
+        earlier study restored them as Doric.
+      sources:
+        - source: pensabene-gallocchio-2022
+          locator: '§ 19'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            appare costituito da colonne scanalate ioniche
+          supports: [guessed]
+        - source: fleury-madeleine-2019
+          locator: 'p. 179'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            ont permis à P. Pensabene de restituer une colonne dorique cannelée
+            d’environ 5,50 m de haut
+          supports: [guessed]
+    - part: walls
+      known: >-
+        The door of Augustus’ house opened in the back wall. From 27 BCE a crown of oak
+        leaves hung over it, with laurels in front.
+      guessed: >-
+        Where in the wall the door was, drawn by the House of Livia, with a passage to it.
+        That the Sorrento base, a carving, shows this portico. The gate and its porch.
+        The plaster, the flat piers on the outside, and the doors to the library.
+      sources:
+        - source: pensabene-gallocchio-2022
+          locator: '§ 20'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            il portale sicuramente della casa di Augusto per la corona di quercia
+            sull’architrave che si apriva sulla parete di fondo del portico
+          supports: [known, guessed]
+        - source: cassius-dio
+          locator: '53.16.4'
+          url: https://topostext.org/work/219
+          quote: >-
+            the right to place the laurel trees in front of the royal residence and to
+            hang the crown of oak above them was then voted him
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A single slope of tiles down to the columns.
+    - part: sculpture
+      known: >-
+        Statues of the daughters of Danaus between the columns. Three women in black
+        marble were found by the temple, and pieces of others in red. Four oxen by Myron
+        stood round the altar.
+      guessed: >-
+        Which gaps the statues stood in, their size and pose, that
+        48 are drawn for the fifty, and that they were black
+        and red by turns. The found figures are pillars with a woman’s head and
+        shoulders, and may be something else. Their father, with his sword, is not
+        drawn. Where the altar stood, and that the oxen were bronze.
+      sources:
+        - source: propertius
+          locator: '2.31.4'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            between them the crowd of old Danaus’s daughters
+          supports: [known]
+        - source: ovid-tristia
+          locator: '3.1.61–62'
+          url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+          quote: >-
+            signa peregrinis ubi sunt alterna columnis, Belides et stricto barbarus ense
+            pater
+          supports: [known, guessed]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            three of these sculptures, datable to the Augustan period and rendered in
+            black … marble, were discovered in 1869
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            Fragments of similar female herms in red … marble have also been reported
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            which were probably rendered as female herms in a variety of colored marbles
+          supports: [guessed]
+        - source: propertius
+          locator: '2.31.7–8'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            about the altar, stood four of Myron’s cattle
+          supports: [known]
+  sources:
+    - source: cassius-dio
+      locator: '53.1.3'
+      url: https://topostext.org/work/219
+      quote: >-
+        he completed and dedicated the temple of Apollo on the Palatine, the precinct
+        surrounding it, and the libraries
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Aedes Apollinis Palatini, p. 16'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Apollinis_Palatini.html
+      quote: >-
+        begun in the same year, and dedicated 9th October, B.C. 28
+      supports: [from, condition]
+    - source: ovid-tristia
+      locator: '3.1.59–62'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+      quote: >-
+        ducor ad intonsi candida templa dei, signa peregrinis ubi sunt alterna columnis
+      supports: [to]
+    - source: pensabene-gallocchio-2022
+      locator: '§ 2'
+      url: https://books.openedition.org/puc/29079
+      quote: >-
+        abbiamo conseguito le prove archeologiche che il portico inglobava anche il
+        tempio di Apollo
+      supports: [location]
+    - source: pensabene-gallocchio-2022
+      locator: '§ 21'
+      url: https://books.openedition.org/puc/29079
+      quote: >-
+        un limite per il lato nord del portico delle Danaidi costituito dall’attuale
+        strada basolata che corre sul lato Sud della casa di Livia
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    The colonnade round the temple of Apollo, on a terrace built up over part of
+    Octavian’s own house. Its columns were of yellow marble, with statues of the fifty
+    daughters of Danaus between them. In the story, all but one of them killed their
+    husbands on their wedding night. Scholars do not agree on where the portico ran:
+    this follows its latest excavators, who put it round the temple as well as before
+    it.
+  reasoning: >-
+    Its works are given the temple’s years, since Dio has the precinct dedicated with it
+    in 28 BCE. Propertius’ poem on its opening may be a little later (Digital Augustan
+    Rome puts his book in or before 24 BCE). It still stood when Ovid sent his third
+    book of Tristia to Rome, early in his exile. Digital Augustan Rome lists four other
+    places proposed for the portico, and draws a terrace of about 70 by 30 m before the
+    temple.
+
+- id: bibliotheca-apollinis
+  kind: library
+  within: roma
+  location: [12.485772, 41.888109]
+  names:
+    - { text: Bibliotheca Latina Graecaque, lang: la, preferred: true }
+    - { text: Greek and Latin Library, lang: en, preferred: true }
+  from: c. 31 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 31 BCE, to: 29 BCE }
+    - { value: standing, from: 28 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        That it stood on the portico’s terrace, at the same level.
+    - part: walls
+      known: >-
+        It stood on the south-east side of the portico. Each of the two halls later
+        there measured about 19.5 by 17.5 m inside.
+      guessed: >-
+        That there were two halls already under Augustus, one for Greek books and one
+        for Latin, as the excavators say; others give him a single hall. The rounded
+        ends on the later Marble Plan are left out, since that plan shows a rebuilding
+        under Domitian. The height, drawn 13 m, the windows and the doors.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Bibliotheca Latina Graecaque'
+          url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+          quote: >-
+            located SE of the Palatine Temple of *Apollo
+          supports: [known]
+        - source: fleury-madeleine-2019
+          locator: 'p. 181'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            Chaque bibliothèque mesure environ 19,50 m sur 17,50 m
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 2'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            la Biblioteca greco-romana era costituita già nella fase augustea da due
+            edifici
+          supports: [guessed]
+        - source: fleury-madeleine-2019
+          locator: 'p. 179'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            la bibliothèque prenait la forme d’une seule salle, axée sur le milieu du
+            côté sud-est du portique
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Bibliotheca Latina Graecaque'
+          url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+          quote: >-
+            represents the Domitianic library, which may not have preserved its Augustan
+            organization
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        A gabled roof of tiles over each hall.
+  sources:
+    - source: cassius-dio
+      locator: '53.1.3'
+      url: https://topostext.org/work/219
+      quote: >-
+        he completed and dedicated the temple of Apollo on the Palatine, the precinct
+        surrounding it, and the libraries
+      supports: [condition]
+    - source: ovid-tristia
+      locator: '3.1.63–64'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+      quote: >-
+        quaeque uiri docto ueteres cepere nouique pectore, lecturis inspicienda patent
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Bibliotheca Latina Graecaque'
+      url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+      quote: >-
+        the library opened after 28 B.C., and was in use probably by 23 B.C.
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Bibliotheca Latina Graecaque'
+      url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+      quote: >-
+        located SE of the Palatine Temple of *Apollo
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Bibliotheca Latina Graecaque'
+      url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+      quote: >-
+        it served as the locale for a number of Senate meetings during Augustus’ reign
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The public library Augustus opened beside the temple of Apollo, with Greek books and
+    Latin ones. The senate sometimes met here when he was old.
+  reasoning: >-
+    Dio has the libraries dedicated with the temple in 28 BCE, which is followed.
+    Thompson, in Digital Augustan Rome, thinks they opened later, by about 23. When they
+    were begun is not recorded: the works are drawn from about 31, once the terrace they
+    stand on was filled.
 
 - id: domus-liviae
   kind: house

@@ -122,6 +122,8 @@ interface Placing {
   inWall?: boolean
   /** The monument it stands on, by id: at its level, on no site of its own (an arch over a precinct's road). */
   on?: string
+  /** How far its floor stands over its level, on a terrace built up under it, metres. */
+  rise?: number
   /** How far before its front the ground was kept open, at its level: a street it opened onto, metres. */
   approach?: number
   /**
@@ -280,6 +282,8 @@ export interface OtherDesign {
     | 'theatre'
     | 'stone-theatre'
     | 'octaviae'
+    | 'danaids'
+    | 'bibliotheca'
     | 'augustum'
     | 'crypta'
     | 'hecatostylum'

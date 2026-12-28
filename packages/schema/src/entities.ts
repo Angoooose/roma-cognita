@@ -372,6 +372,7 @@ export const PlaceSchema = z
       'theatre',
       'circus',
       'archive',
+      'library',
       'tomb',
       'bridge',
       'city-wall',

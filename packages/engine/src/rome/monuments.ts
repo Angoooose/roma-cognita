@@ -96,7 +96,15 @@ import {
   sunken,
   sunkenWorks,
 } from './wings.ts'
+import {
+  bibliotheca,
+  type Bibliotheca,
+  danaidPortico,
+  type Danaids,
+  danaidWorks,
+} from './danaids.ts'
 import { livia, type Livia, liviaWorks } from './livia.ts'
+import { Site } from './worksite.ts'
 import { pistor, type Pistor, pistorWorks } from './pistor.ts'
 import { porta, type Porta, portaWorks } from './porta.ts'
 import { rotunda, type Rotunda, rotundaWorks } from './rotunda.ts'
@@ -157,7 +165,11 @@ export function buildDesign(b: Builder, d: Design, base: number) {
   F0.deep = Math.max(6, ((d.drop as number | undefined) ?? 0) + 1.5)
   // A building set off the centre of its site (a temple at the back of its court).
   const [du, dv] = (d.offset as Pt | undefined) ?? [0, 0]
-  const F = du || dv ? F0.sub(du, dv) : F0
+  const F1 = du || dv ? F0.sub(du, dv) : F0
+  // One on a terrace built up under it, `rise` over the ground the terrace stands on.
+  const rise = (d.rise as number | undefined) ?? 0
+  const F = rise ? new Site(F1, rise) : F1
+  if (rise) F.deep = F1.deep + rise
   // A building smaller than its site (a rebuilding that grew) has its own extent.
   const [w, l] = (d.extent as Pt | undefined) ?? d.size
   const build = BUILD[d.model]
@@ -269,6 +281,7 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'pons-agrippae': agrippae,
   'stagnum-agrippae': (F, d: Design & BasinDesign, w, l) => basinWorks(F, d, w, l),
   pantheon: pantheonWorks,
+  danaids: (F, d: Design & Danaids, w, l) => danaidWorks(F, d, w, l),
   livia: (F, d: Design & Livia, w, l, face) => liviaWorks(F, d, w, l, face),
   porta: (F, d: Design & Porta, _w, l, face) => portaWorks(F, d, l, face),
   pistor: (F, d: Design & Pistor, _w, _l, face) => pistorWorks(F, d, face),
@@ -5287,6 +5300,8 @@ const BUILD: Record<string, Build<never>> = {
   prison,
   basin: (F, d: Design & BasinDesign, w, l) => basin(F, d, w, l),
   pantheon,
+  danaids: (F, d: Design & Danaids, w, l) => danaidPortico(F, d, w, l),
+  bibliotheca: (F, d: Design & Bibliotheca, w, l) => bibliotheca(F, d, w, l),
   livia: (F, d: Design & Livia, w, l, face) => livia(F, d, w, l, face),
   porta: (F, d: Design & Porta, _w, l, face) => porta(F, d, l, face),
   pistor: (F, d: Design & Pistor, _w, _l, face) => pistor(F, d, face),

@@ -180,6 +180,7 @@ const MASSING: Record<
   basilica: { body: 14, roof: 'hip' },
   curia: { body: 18, roof: 'gable' },
   archive: { body: 16, roof: 'flat' },
+  library: { body: 13, roof: 'gable' },
   house: { body: 8, roof: 'hip' },
   prison: { body: 5, roof: 'flat' },
   portico: { body: 8, roof: 'hip' },
@@ -1148,6 +1149,32 @@ const GROWN: {
  * within about 5 km: about two for every three.
  */
 const LATE_TOMBS = { share: 0.42, years: [-25, 14] }
+
+/**
+ * Lanes laid inside the walls before the rest, which grow from them: generated like them, not
+ * known streets (lon/lat). The way over the Palatine to the gate of Apollo's precinct, from the
+ * head of the stretch that is known of the Clivus Palatinus: "its path across the heights of
+ * the Palatine remains unknown" (Digital Augustan Rome, Clivus Palatinus), but Ovid's book goes
+ * from the Sacra Via through the Palatine's gate to Augustus' door and Apollo's temple (Tristia
+ * 3.1.27–60). And the way on behind the temple to the House of Livia.
+ */
+const LANES: [number, number][][] = [
+  [
+    [12.488093, 41.8901276],
+    [12.48781, 41.889909],
+    [12.487449, 41.88963],
+    [12.487045, 41.889359],
+    [12.486666, 41.889068],
+    [12.486278, 41.888783],
+  ],
+  [
+    [12.486296, 41.888795],
+    [12.486132, 41.888952],
+    [12.485998, 41.889056],
+    [12.486016, 41.889122],
+    [12.486133, 41.8892],
+  ],
+]
 
 /**
  * The aqueducts' neighbours until the senate had them cleared. In 11 BCE its decree found the
@@ -2695,7 +2722,14 @@ export function bakeModel(m: ModelInput) {
     if (!under)
       throw new Error(`designs.ts: ${mo.id} stands on "${on}", which is not drawn`)
     mo.base = under.base
-    mo.design!.drop = 0
+    // One on a terrace of its own reaches down to the lowest ground round that.
+    mo.design!.drop = mo.design!.d.rise
+      ? Math.max(
+          0,
+          under.base -
+            Math.min(...mo.rings[0].map(([x, y]) => sample(ground, x, y, under.base))),
+        )
+      : 0
   }
   // The walls that hold the ground back (relief.ts `chain`), once every site is levelled,
   // since a smaller one can take down the ground a larger one's would hold: each no higher
@@ -3779,6 +3813,7 @@ export function bakeModel(m: ModelInput) {
   const city = layCity({
     circuit: m.circuit,
     gates: m.course.gates,
+    lanes: LANES.map((l) => l.map(([lon, lat]) => projection.forward(lon, lat) as Pt)),
     // The street of the vicus Aescleti lies out by the river, so none in the city grows from it.
     streets: m.streets.filter((l) => l.id !== 'road-vicus-aescleti'),
     pieces: excavatedPieces(),
