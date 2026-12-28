@@ -657,23 +657,43 @@ export class ModelLayer {
     const year = modelUniforms.year.value
     const known = this.known
     if (!known) return [x, y]
-    /** Which buildings are at a point and `r` metres off it each way. */
-    const round = (px: number, py: number, r: number) =>
-      [-r, 0, r].flatMap((dx) => [-r, 0, r].map((dy) => known.at(px + dx, py + dy, year)))
-    if (round(x, y, SEAT_CLEAR_M).every((at) => at === id || at === null)) return [x, y]
+    const clear = (px: number, py: number, r: number, allowEmpty: boolean) => {
+      for (let i = -1; i <= 1; i++)
+        for (let j = -1; j <= 1; j++) {
+          const at = known.at(px + i * r, py + j * r, year)
+          if (at !== id && !(allowEmpty && at === null)) return false
+        }
+      return true
+    }
+    if (clear(x, y, SEAT_CLEAR_M, true)) return [x, y]
     const own = known.squaresOf(id, year)
     if (!own.length) return [x, y]
     const tops = own.map(([px, py]) => this.occlusion!.topNear(px, py, 0))
     const least = tops.reduce((a, b) => Math.max(a, b), 0) / 2
-    const high = own.filter((_, i) => tops[i] >= least)
-    const broad = high.filter(([px, py]) => round(px, py, SEAT_M).every((at) => at === id))
-    const roofs = broad.length ? broad : high
     const [xs, ys] = [own.map((p) => p[0]), own.map((p) => p[1])]
     const middle = (v: number[]) =>
       (v.reduce((a, b) => Math.min(a, b)) + v.reduce((a, b) => Math.max(a, b))) / 2
     const [mx, my] = [middle(xs), middle(ys)]
-    const off = ([px, py]: [number, number]) => Math.hypot(px - mx, py - my)
-    return roofs.reduce((a, b) => (off(b) < off(a) ? b : a))
+    // Only test the neighbours of a roof that could beat the best broad
+    // one. Keep the nearest high roof as a fallback for narrow buildings.
+    let high = own[0]
+    let broad: [number, number] | undefined
+    let nearest = Infinity
+    let best = Infinity
+    for (let i = 0; i < own.length; i++) {
+      if (tops[i] < least) continue
+      const [px, py] = own[i]
+      const d = Math.hypot(px - mx, py - my)
+      if (d < nearest) {
+        nearest = d
+        high = own[i]
+      }
+      if (d < best && clear(px, py, SEAT_M, false)) {
+        best = d
+        broad = own[i]
+      }
+    }
+    return broad ?? high
   }
 
   /** The streets' detail (street.ts): copies of one box, in tiles. */
@@ -1375,21 +1395,26 @@ export class ModelLayer {
   fit(target: THREE.Vector3, viewM: number, mpp: number) {
     this.grass.follow(target.x, target.y, mpp)
     this.viewM.value = viewM
-    // A turn or a hover can leave every caster and the sun in exactly the same
-    // place. Keep the request pending until three actually draws a shadow pass.
+    const half = Math.min(3200, Math.max(250, viewM * 0.75))
+    // Beyond the full shadow extent, zoom changes the haze but leaves the sun
+    // fixed. The buildings, fields and streets each have their own growth range.
     const v = this.shadowView
+    const stable =
+      modelUniforms.grow.value === 1 &&
+      fieldUniforms.reveal.value === 1 &&
+      modelUniforms.street.value === 0
+    const scale = stable ? -1 : mpp
     if (
       this.shadowDirty ||
       v.x !== target.x ||
       v.y !== target.y ||
-      v.z !== viewM ||
-      v.w !== mpp
+      v.z !== half ||
+      v.w !== scale
     ) {
       sun.shadow.needsUpdate = true
       this.shadowDirty = false
-      v.set(target.x, target.y, viewM, mpp)
+      v.set(target.x, target.y, half, scale)
     }
-    const half = Math.min(3200, Math.max(250, viewM * 0.75))
     const cam = sun.shadow.camera
     cam.left = cam.bottom = -half
     cam.right = cam.top = half

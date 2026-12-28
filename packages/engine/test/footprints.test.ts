@@ -24,6 +24,7 @@ const {
   covers,
   baseAt,
   eachBase,
+  squaresOf,
 } = finder(
   footprints(
     [
@@ -74,4 +75,15 @@ it('gives back each square where it lies', () => {
     expect(y).toBeLessThan(Y + 32)
   })
   expect(n).toBeGreaterThan(0)
+})
+
+it('keeps roof anchors on the building in its year and off smaller neighbours', () => {
+  const early = squaresOf('basilica', -100)
+  const late = squaresOf('basilica', -40)
+  expect(early.length).toBeGreaterThan(0)
+  expect(late.length).toBeGreaterThan(early.length)
+  expect(early.every(([x, y]) => find(x, y, -100) === 'basilica')).toBe(true)
+  expect(squaresOf('shrine', -100)).toContainEqual([X + 11, Y + 5])
+  expect(squaresOf('basilica', -200)).toEqual([])
+  expect(squaresOf('curia', -100)).toEqual([])
 })

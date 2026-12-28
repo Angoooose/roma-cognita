@@ -182,11 +182,13 @@ export interface RomeParts {
  * and together they read more textures than the sixteen every device allows.
  */
 export function createTerrainMaterial(n: number, rome: RomeParts | null) {
+  // The reads supply their own UVs. An explicit UV on the node they clone
+  // keeps three from applying an identity matrix to every texel address.
   const slots = {
-    terrain: texture(blankTile(THREE.RGBAFormat)),
-    water: texture(blankTile(THREE.RGBAFormat)),
-    politics: texture(blankTile(THREE.RGBAFormat)),
-    roads: texture(noRoads),
+    terrain: texture(blankTile(THREE.RGBAFormat), vec2(0)),
+    water: texture(blankTile(THREE.RGBAFormat), vec2(0)),
+    politics: texture(blankTile(THREE.RGBAFormat), vec2(0)),
+    roads: texture(noRoads, vec2(0)),
   }
   // Uniforms, not literals: a number baked into the graph makes a distinct shader per
   // tile size. Set per tile by `bind`.

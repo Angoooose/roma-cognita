@@ -117,17 +117,18 @@ function blank(bytes = [255, 0, 255, 255]) {
  * The texture nodes the shaders read, their values swapped in once loaded: the
  * plate's fields (plate-0 streets, plate-1 the river and the reach, plate-2 the
  * country, fields.ts), and the smoothed ground heights (ground.png, decoded to metres
- * by PlanLayer).
+ * by PlanLayer). The explicit UV keeps three from attaching a texture matrix to
+ * every lookup. Each read supplies its own coordinates in the plate's grid.
  */
 export const planTextures = {
   plate: [
-    texture(blank([255, 0, 255, 255])),
-    texture(blank([255, 255, 0, 255])),
-    texture(blank([0, 0, 255, 255])),
+    texture(blank([255, 0, 255, 255]), vec2(0)),
+    texture(blank([255, 255, 0, 255]), vec2(0)),
+    texture(blank([0, 0, 255, 255]), vec2(0)),
   ],
-  ground: texture(blank([0, 0, 0, 255])),
-  lanes: texture(blank([255, 255, 255, 255])),
-  shut: texture(blank([0, 0, 0, 255])),
+  ground: texture(blank([0, 0, 0, 255]), vec2(0)),
+  lanes: texture(blank([255, 255, 255, 255]), vec2(0)),
+  shut: texture(blank([0, 0, 0, 255]), vec2(0)),
 }
 
 /** Takes up the grid of what stands round each point, for the ground's shade (sun.ts). */
@@ -430,11 +431,14 @@ function planOver(
       .greaterThan(years.x.sub(0.5))
       .and(planUniforms.year.lessThan(years.y.add(0.5)))
     const lane = min(lanes.r, select(stands, lanes.g, 1)).mul(LANE_CLAMP_M)
-    const earth = troddenEarth(ex, past, lane, css(pxM)).mul(lit)
     // Outside the walls only the lanes are earth, the turf coming in along their edges.
     const edge = lane.add(roughness(ex, 3.4, 38, css(pxM)).mul(1.1))
     const track = float(1).sub(smoothstep(1.2, 2.8, edge))
-    out.assign(mix(out, earth, max(walled, track).mul(shown).mul(0.85)))
+    const cover = max(walled, track)
+    If(cover.greaterThan(0), () => {
+      const earth = troddenEarth(ex, past, lane, css(pxM)).mul(lit)
+      out.assign(mix(out, earth, cover.mul(shown).mul(0.85)))
+    })
   })
 
   // The river's bank over the edges of the fields, outside the wall.
@@ -688,9 +692,14 @@ function troddenAt(uv: THREE.Node<'vec2'>) {
 
 /** Unevenness `across` metres in size, about -0.6 to 0.6, gone where it is too fine to draw. */
 const roughness = (at: THREE.Node<'vec2'>, across: number, seed: number, mpp: F) =>
-  seededNoise(at.div(across), seed).mul(
-    float(1).sub(smoothstep(across * 0.25, across * 0.7, mpp)),
-  )
+  Fn(() => {
+    const fade = float(1).sub(smoothstep(across * 0.25, across * 0.7, mpp))
+    const value = float(0).toVar()
+    If(fade.greaterThan(0), () => {
+      value.assign(seededNoise(at.div(across), seed).mul(fade))
+    })
+    return value
+  })()
 
 /**
  * The Forum's paving: worn slabs in rows along the square, no two rows or slabs quite of

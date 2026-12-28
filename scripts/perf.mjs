@@ -24,7 +24,7 @@
 //                     without, where the page works on the next as the GPU draws the last
 //   --turn            turn the camera about a fixed point without sliding it
 //   --flights         fly the camera through FLIGHTS in real time instead, and report how
-//                     many frames came late: what a reader feels as a stutter
+//                     many animation intervals fit a 60 Hz refresh and how many exceed 25 ms
 //   --webgl           the WebGL2 fallback rather than WebGPU
 //   --json <file>     write the numbers there too
 //   --list            print the named views
@@ -58,6 +58,10 @@ const VIEWS = {
 
 /** Camera moves a reader makes: seconds, and the view at each end ([lon, lat, km, pitch, heading]). */
 const FLIGHTS = {
+  'whole in': [5, [12.487, 41.893, 18, 45, 20], [12.487, 41.893, 2.5, 45, 20]],
+  'whole out': [5, [12.487, 41.893, 2.5, 45, 20], [12.487, 41.893, 18, 45, 20]],
+  'whole zoom': [4, [12.487, 41.893, 6.3, 45, 20], [12.487, 41.893, 4.9, 45, 20]],
+  'whole turn': [5, [12.487, 41.893, 5, 45, 20], [12.487, 41.893, 5, 45, 150]],
   'zoom in': [4, [12.4855, 41.8925, 60, 0, 0], [12.4855, 41.8925, 0.3, 55, -30]],
   'zoom out': [4, [12.4855, 41.8925, 0.3, 55, -30], [12.4855, 41.8925, 60, 0, 0]],
   'pan across': [5, [12.478, 41.899, 0.6, 55, 20], [12.5, 41.886, 0.6, 55, 20]],
@@ -405,6 +409,8 @@ async function fly(sides) {
       const pc = (p) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * p))]
       const r = {
         fps: (1000 * gaps.length) / gaps.reduce((a, b) => a + b, 0),
+        // Animation timestamps are rounded, so a 60 Hz tick can read 16.7 ms.
+        onTime: gaps.filter((g) => g <= 16.8).length / gaps.length,
         p95: pc(0.95),
         worst: pc(1),
         late: gaps.filter((g) => g > 25).length / gaps.length,
@@ -412,7 +418,7 @@ async function fly(sides) {
       results[name][side] = r
       console.log(
         `${name.padEnd(12)} ${opts.against ? side.padEnd(8) : ''}` +
-          `${r.fps.toFixed(0).padStart(3)} fps  95% within ${r.p95.toFixed(0).padStart(3)} ms  ` +
+          `${r.fps.toFixed(0).padStart(3)} fps  60 Hz ${(r.onTime * 100).toFixed(0).padStart(3)}%  95% within ${r.p95.toFixed(0).padStart(3)} ms  ` +
           `worst ${r.worst.toFixed(0).padStart(4)} ms  late ${(r.late * 100).toFixed(0).padStart(3)}%`,
       )
     }

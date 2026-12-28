@@ -68,28 +68,45 @@ export function footprints(
 /** Finds the buildings by where they stand. */
 export function finder({ ids, cells, whose, years, bases }: Footprints) {
   const squares = new Map<number, number[]>()
-  const size = ids.map(() => 0)
+  // footprints emits a contiguous run per building. Keep its bounds for
+  // placing a name on a roof without searching the rest of the city.
+  const start = new Uint32Array(ids.length).fill(cells.length)
+  const size = new Uint32Array(ids.length)
+  const byId = new Map<string, number>()
+  ids.forEach((id, i) => {
+    if (!byId.has(id)) byId.set(id, i)
+  })
   cells.forEach((cell, i) => {
     if (!squares.has(cell)) squares.set(cell, [])
     squares.get(cell)!.push(i)
-    size[whose[i]]++
+    const k = whose[i]
+    if (!size[k]) start[k] = i
+    size[k]++
   })
-  const standing = (x: number, y: number, year: number) =>
-    (squares.get(cellOf(x, y)) ?? [])
-      .filter((i) => years[i * 2] <= year && year <= years[i * 2 + 1])
-      .map((i) => whose[i])
+  const standing = (i: number, year: number) =>
+    years[i * 2] <= year && year <= years[i * 2 + 1]
+  const smallest = (cell: number, year: number, best = -1) => {
+    const entries = squares.get(cell)
+    if (entries)
+      for (const i of entries) {
+        const k = whose[i]
+        if ((best < 0 || size[k] < size[best]) && standing(i, year)) best = k
+      }
+    return best
+  }
   /**
    * The building standing at a plane point in a year, the smallest where several do; at
    * the very edge of one, where its square may not be taken, in the squares beside.
    */
   const at = (x: number, y: number, year: number): string | null => {
-    let found = standing(x, y, year)
-    if (!found.length)
-      found = [-CELL_M, 0, CELL_M].flatMap((dx) =>
-        [-CELL_M, 0, CELL_M].flatMap((dy) => standing(x + dx, y + dy, year)),
-      )
-    if (!found.length) return null
-    return ids[found.reduce((a, b) => (size[b] < size[a] ? b : a))]
+    const cell = cellOf(x, y)
+    let found = smallest(cell, year)
+    if (found < 0) {
+      for (let i = -1; i <= 1; i++)
+        for (let j = -1; j <= 1; j++)
+          if (i || j) found = smallest(cell + i * 2 ** 24 + j, year, found)
+    }
+    return found < 0 ? null : ids[found]
   }
   return {
     at,
@@ -116,20 +133,25 @@ export function finder({ ids, cells, whose, years, bases }: Footprints) {
       }),
     /** The middles of the squares a building covers in a year, but for those a smaller one has. */
     squaresOf: (id: string, year: number) => {
-      const k = ids.indexOf(id)
+      const k = byId.get(id)
       const out: [number, number][] = []
-      cells.forEach((cell, i) => {
-        if (whose[i] !== k || years[i * 2] > year || year > years[i * 2 + 1]) return
+      if (k === undefined) return out
+      for (let i = start[k]; i < start[k] + size[k]; i++) {
+        const cell = cells[i]
+        if (!standing(i, year) || ids[smallest(cell, year)] !== id) continue
         const cx = Math.round(cell / 2 ** 24)
-        const [x, y] = [(cx + 0.5) * CELL_M, (cell - cx * 2 ** 24 + 0.5) * CELL_M]
-        if (at(x, y, year) === id) out.push([x, y])
-      })
+        out.push([(cx + 0.5) * CELL_M, (cell - cx * 2 ** 24 + 0.5) * CELL_M])
+      }
       return out
     },
     /** Whether a building stands at a point, whatever else does; undefined for one not drawn. */
     covers: (id: string, x: number, y: number, year: number) => {
-      const k = ids.indexOf(id)
-      return k < 0 || !size[k] ? undefined : standing(x, y, year).includes(k)
+      const k = byId.get(id)
+      if (k === undefined || !size[k]) return undefined
+      const entries = squares.get(cellOf(x, y))
+      if (entries)
+        for (const i of entries) if (whose[i] === k && standing(i, year)) return true
+      return false
     },
   }
 }
