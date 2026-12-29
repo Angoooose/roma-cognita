@@ -212,14 +212,15 @@ export function tileTrees(rows: number[][]): Trees {
 export const PART = { crown: 0, wood: 1, leaves: 2 }
 
 /**
- * The shape at a level of detail: 0 close in, 1 further out, 2 from afar. A corner is at
+ * The shape at a level of detail: 0 close in, 1 further out, 2 from afar, 3 where a crown
+ * is only a few pixels, in as few faces as have a top and a shaded side. A corner is at
  * `position`, in the crown's half-widths and half-heights from its middle (wood: its
  * height as a share of the crown's middle's), and off that by `corner`, in the trunk's
  * half-widths (wood) or the leaves' size; `corner`'s fourth number is what it is a
  * `PART` of. `leaf` is where it is on its sprig of leaves, and that sprig's own number.
  * With each tree's own numbers they make eight attributes, as many as WebGPU draws from.
  */
-export function treeShape(level: 0 | 1 | 2) {
+export function treeShape(level: 0 | 1 | 2 | 3) {
   const rand = mulberry32(41)
   const position: number[] = []
   const normal: number[] = []
@@ -242,22 +243,26 @@ export function treeShape(level: 0 | 1 | 2) {
     0.7 + 0.36 * Math.max(...boughs.map((b) => Math.max(0, dot3(b, d) * 2.6 - 1.6)))
 
   // The crown itself; inside the leaves, close in, it is only the dark behind them.
-  const ball = new THREE.IcosahedronGeometry(1, level === 0 ? 1 : level === 1 ? 2 : 0)
+  const ball =
+    level === 3
+      ? new THREE.OctahedronGeometry(1, 0)
+      : new THREE.IcosahedronGeometry(1, level === 0 ? 1 : level === 1 ? 2 : 0)
   const bp = ball.getAttribute('position')
   const seen = new Map<string, number>()
-  const swell = level === 0 ? 0.8 : level === 1 ? 1.06 : 1.12
+  // So that each covers as much of the ground: the last is square from above.
+  const swell = [0.8, 1.06, 1.12, 1.36][level]
   for (let i = 0; i < bp.count; i++) {
     const d = unit([bp.getX(i), bp.getY(i), bp.getZ(i)])
     const k = d.map((v) => v.toFixed(3)).join()
     if (!seen.has(k)) {
-      const s = (level === 2 ? 0.86 : reach(d)) * swell
+      const s = (level >= 2 ? 0.86 : reach(d)) * swell
       seen.set(k, put([d[0] * s, d[1] * s, d[2] * s], d, [0, 0, 0], [0, 0, 0], PART.crown))
     }
     index.push(seen.get(k)!)
   }
   ball.dispose()
   const built = () => ({ position, normal, corner, leaf, index })
-  if (level === 2) return built()
+  if (level >= 2) return built()
 
   // The trunk, and close in three limbs from it up into the crown.
   const sides = level === 0 ? 6 : 3

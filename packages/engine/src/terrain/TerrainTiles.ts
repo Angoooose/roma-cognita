@@ -44,7 +44,7 @@ const FINE_AT_FIRST = 128
  * How far, in device pixels, a tile's mesh may stand off its grid (adaptive.ts). Where
  * the ground is flatter than this shows, its quads are drawn as few large triangles.
  */
-const MESH_ERROR_PX = 0.25
+const MESH_ERROR_PX = 0.5
 const MAX_LEVEL = 11
 /** Split while a texel would cover more than this many device pixels. */
 const SPLIT_TEXEL_PX = 1.25
@@ -203,13 +203,12 @@ export class TerrainTiles {
    * changed — a tile arrived or was swapped for another level — so the map knows the
    * picture needs drawing again.
    */
-  update(camera: THREE.PerspectiveCamera, viewportPx: number): boolean {
+  update(camera: THREE.PerspectiveCamera, viewportPx: number, pixelRatio: number): boolean {
     this.frame++
     this.updateFrustum(camera)
     const focalPx = focalOf(camera, viewportPx)
     // No ground is nearer than the camera is high (that round Rome is low).
-    const nearestMpp =
-      ((camera.position.z - ROME_TOP_M) / focalPx) * planUniforms.pixelRatio.value
+    const nearestMpp = ((camera.position.z - ROME_TOP_M) / focalPx) * pixelRatio
     this.planShows = nearestMpp < PLAN_SHOWS_MPP
 
     // The queue is rebuilt from the current view every frame. Keeping requests from

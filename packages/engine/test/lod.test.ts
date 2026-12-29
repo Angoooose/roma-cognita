@@ -1,0 +1,99 @@
+import { expect, it } from 'vitest'
+import { CELLS_M, coarsen, inOrder } from '../src/rome/lod.ts'
+import { passingIn, runIn, tileIndex } from '../src/rome/tiles.ts'
+
+/** Upright boxes, `size` metres a side, two triangles a wall, each standing from year a to z. */
+function boxes(list: { at: [number, number]; size: number; years: [number, number] }[]) {
+  const [position, normal, years]: number[][] = [[], [], []]
+  const index: number[] = []
+  for (const { at, size, years: span } of list)
+    for (const [nx, ny] of [
+      [1, 0],
+      [-1, 0],
+      [0, 1],
+      [0, -1],
+    ]) {
+      const v = position.length / 3
+      for (const [along, up] of [
+        [-1, 0],
+        [1, 0],
+        [1, 2],
+        [-1, 2],
+      ]) {
+        position.push(
+          at[0] + ((nx - ny * along) * size) / 2,
+          at[1] + ((ny + nx * along) * size) / 2,
+          (up * size) / 2,
+        )
+        normal.push(nx, ny, 0)
+        years.push(...span, 1, 0)
+      }
+      index.push(v, v + 1, v + 2, v, v + 2, v + 3)
+    }
+  const n = position.length / 3
+  return {
+    attributes: {
+      position: { array: Float32Array.from(position), itemSize: 3 },
+      ground: { array: new Float32Array(n).fill(20), itemSize: 1 },
+      normal: { array: Float32Array.from(normal), itemSize: 3 },
+      years: { array: Float32Array.from(years), itemSize: 4 },
+      skin: { array: new Float32Array(n * 4), itemSize: 4 },
+      part: { array: new Float32Array(n * 2).fill(1e5), itemSize: 2 },
+    },
+    index: Uint32Array.from(index),
+  } as unknown as Parameters<typeof tileIndex>[0]
+}
+
+const list = Array.from({ length: 80 }, (_, i) => ({
+  at: [(i % 10) * 70 + 11, Math.floor(i / 10) * 70 + 13] as [number, number],
+  size: i % 2 ? 0.1 : 12,
+  years: [
+    [-500, 500],
+    [-90, -60],
+    [-30, 500],
+    [-500, -40],
+  ][i % 4] as [number, number],
+}))
+
+it('leaves out what is smaller than a cell, and keeps what is larger whole', () => {
+  const mesh = boxes(list)
+  const whole = mesh.index.length
+  const tiles = tileIndex(mesh)
+  mesh.index = coarsen(mesh, tiles)
+  for (let level = 0; level < CELLS_M.length; level++) {
+    const left = tiles.reduce((n, t) => n + t.coarser![level].count, 0)
+    expect(left).toBe(whole / 2)
+  }
+})
+
+it('draws in each year only what stands in it, from every mesh', () => {
+  const mesh = boxes(list)
+  const tiles = tileIndex(mesh)
+  mesh.index = coarsen(mesh, tiles)
+  const at = (v: number) => mesh.attributes.years.array.slice(v * 4, v * 4 + 2)
+  for (const year of [-120, -75, -50, -35, 0, 14])
+    for (const t of tiles)
+      for (const c of t.coarser!) {
+        const runs = [runIn(c, year), ...passingIn(c, year)]
+        for (let i = c.start; i < c.start + c.count; i += 3) {
+          const [from, to] = at(mesh.index[i])
+          const drawn = runs.filter(([s, n]) => i >= s && i < s + n).length
+          if (from <= year && year <= to) expect(drawn).toBe(1)
+        }
+      }
+})
+
+it('moves the vertices about without changing any triangle', () => {
+  const mesh = boxes(list)
+  const own = mesh.index.slice()
+  const tiles = tileIndex(mesh)
+  mesh.index = coarsen(mesh, tiles)
+  const corners = (index: Uint32Array) =>
+    Array.from(index, (v) => [
+      ...mesh.attributes.position.array.slice(v * 3, v * 3 + 3),
+      ...mesh.attributes.years.array.slice(v * 4, v * 4 + 4),
+    ])
+  const before = [corners(mesh.index), corners(own)]
+  inOrder(mesh, tiles, own)
+  expect([corners(mesh.index), corners(own)]).toEqual(before)
+})

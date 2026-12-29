@@ -16,6 +16,8 @@ export interface MeshTile {
   passing: { start: number; end: number; from: number; to: number }[]
   /** 1 in each year something in it is cut off: part-built, or a site's ground at its edge (`cutOffIn`). */
   works: Uint8Array
+  /** The same tile in each of the coarser meshes (lod.ts), finest first. */
+  coarser?: MeshTile[]
 }
 
 /** A tile's side, metres: a close view takes in a few, the whole city some hundreds. */

@@ -60,14 +60,20 @@ export function shapesOf(
 }
 
 /** The longer side of the ground a building takes up, metres; null if it is not drawn. */
-export function breadth({ ids, boxes, first }: Shapes, id: string) {
+export function breadth(shapes: Shapes, id: string) {
+  const span = extentOf(shapes, id)
+  return span && Math.max(span[2] - span[0], span[3] - span[1])
+}
+
+/** The ground a building takes up, in the mesh's own metres: x0, y0, x1, y1; null if it is not drawn. */
+export function extentOf({ ids, boxes, first }: Shapes, id: string) {
   const k = ids.indexOf(id)
   if (k < 0 || first[k] === first[k + 1]) return null
   const span = [Infinity, -Infinity, Infinity, -Infinity]
   for (let n = first[k]; n < first[k + 1]; n++)
     for (let a = 0; a < 4; a++)
       span[a] = (a % 2 ? Math.max : Math.min)(span[a], boxes[n * BOX + a])
-  return Math.max(span[1] - span[0], span[3] - span[2])
+  return [span[0], span[2], span[1], span[3]]
 }
 
 /** How the model stands: the year, how far it has risen, and how its ground is drawn out. */

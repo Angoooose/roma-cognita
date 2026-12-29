@@ -8,7 +8,7 @@ import {
   min,
   mix,
   positionGeometry,
-  screenUV,
+  viewportUV,
   smoothstep,
   step,
   uniform,
@@ -527,10 +527,10 @@ function createMaterial(f: FontData, atlas: THREE.Texture, style: FaceStyle) {
     for (const k of labelUniforms.knockout) {
       const r = k as unknown as THREE.Node<'vec4'>
       const soft = float(0.004)
-      const inside = smoothstep(r.x.sub(soft), r.x, screenUV.x)
-        .mul(float(1).sub(smoothstep(r.z, r.z.add(soft), screenUV.x)))
-        .mul(smoothstep(r.y.sub(soft), r.y, screenUV.y))
-        .mul(float(1).sub(smoothstep(r.w, r.w.add(soft), screenUV.y)))
+      const inside = smoothstep(r.x.sub(soft), r.x, viewportUV.x)
+        .mul(float(1).sub(smoothstep(r.z, r.z.add(soft), viewportUV.x)))
+        .mul(smoothstep(r.y.sub(soft), r.y, viewportUV.y))
+        .mul(float(1).sub(smoothstep(r.w, r.w.add(soft), viewportUV.y)))
       knocked = max(knocked, inside)
     }
   }

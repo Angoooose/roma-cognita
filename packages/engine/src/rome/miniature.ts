@@ -15,6 +15,7 @@ import {
   smoothstep,
   texture,
   uniform,
+  uv,
   vec3,
 } from 'three/tsl'
 import { gaussianBlur } from 'three/addons/tsl/display/GaussianBlurNode.js'
@@ -65,6 +66,18 @@ export class Miniature {
   readonly amount = uniform(0)
   /** 1 while a building is lit, and so outlined. */
   readonly lit = uniform(0)
+  /**
+   * The share of the screen's pixels a side the scene is drawn at (pace.ts): under 1, into
+   * a corner of its target, which is then drawn up to the whole. Set per frame by RomeMap.
+   */
+  scale = 1
+  /** The scene's target, or the whole frame drawn up from its corner: what the look reads. */
+  private frame: THREE.TextureNode
+  private whole = new THREE.RenderTarget(1, 1, { depthBuffer: false })
+  private drawUp: THREE.QuadMesh
+  /** That corner, as a share of the target, and a texel of it. */
+  private corner = uniform(new THREE.Vector2(1, 1))
+  private texel = uniform(new THREE.Vector2(1, 1))
   /** A CSS pixel, of the frame's width and height. */
   private px = uniform(new THREE.Vector2())
   private pipeline: THREE.RenderPipeline
@@ -92,7 +105,12 @@ export class Miniature {
       storeMultisampledDepthBuffer: false,
       storeMultisampledStencilBuffer: false,
     })
-    const colour = texture(this.target.texture)
+    this.whole.texture.type = this.target.texture.type
+    const colour = (this.frame = texture(this.target.texture) as THREE.TextureNode)
+    const up = new THREE.NodeMaterial()
+    up.depthTest = up.depthWrite = false
+    up.fragmentNode = drawnUp(texture(this.target.texture), this.corner, this.texel)
+    this.drawUp = new THREE.QuadMesh(up)
     // How far a pixel is lit, by its alpha, and how far it is lettered over.
     const litBy = (alpha: F) => clamp(alpha.mul(-2).add(1), 0, 1)
     const letteredBy = (alpha: F) => clamp(alpha.mul(2).sub(1), 0, 1)
@@ -157,6 +175,9 @@ export class Miniature {
     const { renderer } = this
     renderer.getDrawingBufferSize(this.size)
     this.target.setSize(this.size.x, this.size.y)
+    const w = Math.round(this.size.x * this.scale)
+    const h = Math.round(this.size.y * this.scale)
+    this.target.viewport.set(0, 0, w, h)
     this.px.value.set(1, 1).divide(this.size).multiplyScalar(renderer.getPixelRatio())
     // Drawn on its own, and not as a `pass` of the pipeline's: three draws one from inside
     // the pipeline's own draw, and builds apart the shaders of a draw within another, so
@@ -164,6 +185,14 @@ export class Miniature {
     const before = renderer.getRenderTarget()
     renderer.setRenderTarget(this.target)
     renderer.render(this.scene, this.camera)
+    if (this.scale < 1) {
+      this.whole.setSize(this.size.x, this.size.y)
+      this.corner.value.set(w, h).divide(this.size)
+      this.texel.value.set(1, 1).divide(this.size)
+      renderer.setRenderTarget(this.whole)
+      this.drawUp.render(renderer)
+    }
+    this.frame.value = this.scale < 1 ? this.whole.texture : this.target.texture
     renderer.setRenderTarget(before)
     const pipeline = this.amount.value > 0.01 ? this.pipeline : this.plain
     pipeline.render()
@@ -183,5 +212,52 @@ export class Miniature {
 
   dispose() {
     this.target.dispose()
+    this.whole.dispose()
+    ;(this.drawUp.material as THREE.Material).dispose()
   }
+}
+
+/**
+ * A picture in the `corner` of a texture, drawn up to the whole of what it is drawn into: by
+ * a Catmull-Rom curve through its texels, which keeps the edge of a roof as sharp as the
+ * texels hold it, where a straight line between them would blur it. In five reads, each
+ * between texels, for the curve's sixteen, its four faint corners left out.
+ */
+function drawnUp(
+  from: THREE.TextureNode,
+  corner: THREE.Node<'vec2'>,
+  texel: THREE.Node<'vec2'>,
+) {
+  return Fn(() => {
+    const at = uv().mul(corner).div(texel).toVar()
+    const middle = at.sub(0.5).floor().add(0.5).toVar()
+    const f = at.sub(middle).toVar()
+    const w0 = f.mul(f.mul(float(1).sub(f.mul(0.5))).sub(0.5)).toVar()
+    const w1 = f.mul(f).mul(f.mul(1.5).sub(2.5)).add(1).toVar()
+    const w2 = f.mul(f.mul(float(2).sub(f.mul(1.5))).add(0.5)).toVar()
+    const w3 = f.mul(f).mul(f.mul(0.5).sub(0.5)).toVar()
+    const w12 = w1.add(w2).toVar()
+    // No read reaches past the corner, where the target is empty.
+    const last = corner.sub(texel.mul(0.5))
+    const read = (x: F, y: F) =>
+      from.sample(clamp(vec2(x, y).mul(texel), texel.mul(0.5), last)).level(float(0))
+    const near = middle.sub(1).toVar()
+    const mid = middle.add(w2.div(w12)).toVar()
+    const far = middle.add(2).toVar()
+    const centre = read(mid.x, mid.y).toVar()
+    const cross = [
+      [read(mid.x, near.y), w12.x.mul(w0.y)],
+      [read(near.x, mid.y), w0.x.mul(w12.y)],
+      [read(far.x, mid.y), w3.x.mul(w12.y)],
+      [read(mid.x, far.y), w12.x.mul(w3.y)],
+    ] as const
+    const sum = centre.rgb.mul(w12.x.mul(w12.y)).toVar()
+    const weight = w12.x.mul(w12.y).toVar()
+    for (const [c, w] of cross) {
+      sum.addAssign(c.rgb.mul(w))
+      weight.addAssign(w)
+    }
+    // What a lit building is marked by (`FRAME`) is only ever between its neighbours.
+    return vec4(max(sum.div(weight), 0), centre.a)
+  })()
 }

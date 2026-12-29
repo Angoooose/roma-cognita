@@ -88,9 +88,10 @@ import type { BuiltModel } from './buildModel.ts'
 import { cutOffIn, type MeshTile, passingIn, runIn, WHOLE_M } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown, turf } from './fields.ts'
 import { seededNoise } from '../terrain/noise.ts'
+import { CELLS_M } from './lod.ts'
 import { finder } from './footprints.ts'
 import { FRAME } from './miniature.ts'
-import { breadth, type Shapes, striker } from './shapes.ts'
+import { breadth, extentOf, type Shapes, striker } from './shapes.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
 import { Ceiling } from './ceiling.ts'
 import { OCC_BLUR, OCC_CELL_M } from './occlusionGrid.ts'
@@ -168,6 +169,8 @@ const STREET_MPP: [number, number] = [0.75, 0.5]
  * are a few faces (trees.ts `treeShape`).
  */
 const TREE_MPP: [number, number] = [0.24, 0.6]
+/** The scale (m per CSS px) from which a crown is only a few pixels across (`treeShape` 3). */
+const SPECK_MPP = 1.5
 
 /**
  * The scales (m per CSS px, where they stand) under which the columns' capitals have their
@@ -197,12 +200,16 @@ interface CityRun {
   inside: boolean
   /** Whether a pixel covers over `FAR_PX_M` metres of all of it. */
   far: boolean
+  /** Which of its meshes it is drawn from: 0 the whole, or one of `coarser`. */
+  level: number
 }
 /**
  * The metres a pixel covers from which the finest paint of the buildings has all faded
  * away: the last of it, of the shops and the weather of the walls (`wallPaint`), by 1.2.
  */
 const FAR_PX_M = 1.25
+/** The most of a pixel the cells of a tile's mesh may be (lod.ts), at rest and as the camera moves. */
+const CELL_PX = { rest: 0.5, moving: 1 }
 
 /** How far off the nearest corner of a tile's box is, along the way the camera looks. */
 function depthOf({ mesh }: CityRun, eye: THREE.Vector3, ahead: THREE.Vector3) {
@@ -223,6 +230,8 @@ const SUN = new THREE.Vector3(-0.572, 0.572, 0.588).normalize()
 /** How soft a shadow's edge is: metres across the ground, and texels of its map at the least. */
 const SOFT_M = 0.5
 const SOFT_TEXELS = 3
+/** How many frames of a moving camera one drawing of the shadows serves. */
+const SHADOW_FRAMES = 4
 /** The portrait's ground mesh: its grid, metres, and how far past the model it reaches. */
 const GROUND_STEP_M = 10
 const GROUND_PAD_M = 700
@@ -442,6 +451,8 @@ export class ModelLayer {
   /** The view that sets the sun's camera and the rise of its casters. */
   private shadowView = new THREE.Vector4()
   private shadowDirty = true
+  /** Frames drawn since they were, while they are left as they are (`fit`). */
+  private shadowAge = 0
   /** The shadow map's two sides, as the sun sees them (`fit`). */
   private sunAcross = new THREE.Vector3()
   private sunAlong = new THREE.Vector3()
@@ -474,7 +485,11 @@ export class ModelLayer {
   private capitals = new THREE.Group()
   /** The trees, and each of their tiles: from afar one mesh, closer in its parts' two. */
   private trees = new THREE.Group()
-  private treeTiles: { far: THREE.Mesh; parts: [THREE.Mesh, THREE.Mesh][] }[] = []
+  private treeTiles: {
+    far: THREE.Mesh
+    speck: THREE.Mesh
+    parts: [THREE.Mesh, THREE.Mesh][]
+  }[] = []
 
   /** Whether the model has loaded. */
   get ready() {
@@ -540,7 +555,7 @@ export class ModelLayer {
       mesh.castShadow = true
       mesh.receiveShadow = true
       this.city.add(mesh)
-      this.cityRuns.push({ mesh, tile: t, inside: false, far: false })
+      this.cityRuns.push({ mesh, tile: t, inside: false, far: false, level: 0 })
     }
     this.drawYear(modelUniforms.year.value)
     this.group.add(this.city)
@@ -625,6 +640,9 @@ export class ModelLayer {
     return this.group.visible && this.litGroup.visible
   }
 
+  /** The ground the lit buildings stand on, in the mesh's own metres: x0, y0, x1, y1. */
+  private litOver: number[] | null = null
+
   /** Lights the known building pointed at and, more faintly, the one open in the app. */
   light(...ids: [hovered: string | null, open: string | null]) {
     this.lit.forEach((mesh, i) => {
@@ -637,6 +655,14 @@ export class ModelLayer {
       mesh.geometry.setDrawRange(starts[k], starts[k + 1] - starts[k])
     })
     this.litGroup.visible = this.lit.some((mesh) => mesh.visible)
+    const over = ids.flatMap((id) => (id && this.shapes && extentOf(this.shapes, id)) || [])
+    this.litOver = over.length
+      ? [0, 1, 2, 3].map((c) =>
+          over
+            .filter((_, i) => i % 4 === c)
+            .reduce((a, b) => (c < 2 ? Math.min(a, b) : Math.max(a, b))),
+        )
+      : null
   }
 
   /** The known building a ray from the eye meets first, and how far off, metres. */
@@ -820,7 +846,8 @@ export class ModelLayer {
     const origin = new THREE.Vector2(ox, oy)
     const plain = treeMaterial(occlusion, this.viewM, origin, null)
     const leafy = treeMaterial(occlusion, this.viewM, origin, leafTexture())
-    const shapes = ([0, 1, 2] as const).map((level) => {
+    const specks = treeMaterial(occlusion, this.viewM, origin, null, true)
+    const shapes = ([0, 1, 2, 3] as const).map((level) => {
       const s = treeShape(level)
       return {
         index: new THREE.BufferAttribute(new Uint16Array(s.index), 1),
@@ -863,7 +890,7 @@ export class ModelLayer {
         g.instanceCount = count
         g.boundingBox = box
         g.boundingSphere = box.getBoundingSphere(new THREE.Sphere())
-        const mesh = new THREE.Mesh(g, level === 0 ? leafy : plain)
+        const mesh = new THREE.Mesh(g, level === 0 ? leafy : level === 3 ? specks : plain)
         mesh.position.set(ox, oy, 0)
         mesh.renderOrder = BEFORE_GROUND
         mesh.castShadow = true
@@ -874,7 +901,7 @@ export class ModelLayer {
     }
     for (const t of tiles)
       this.treeTiles.push({
-        far: meshes(t, [2])[0],
+        ...(([far, speck]) => ({ far, speck }))(meshes(t, [2, 3])),
         parts: t.parts.map((q) => {
           const [near, mid] = meshes(q, [0, 1])
           return [near, mid]
@@ -911,11 +938,14 @@ export class ModelLayer {
       if (!this.shadowDirty && sun.shadow.getFrustum().intersectsObject(mesh))
         this.shadowDirty = true
     }
-    for (const { far, parts } of this.treeTiles) {
-      show(far, mpp(far) > TREE_MPP[1])
+    for (const { far, speck, parts } of this.treeTiles) {
+      const at = mpp(far)
+      // The portrait is drawn finer than it is seen: with the fuller of the two.
+      show(speck, !!eye && at > SPECK_MPP)
+      show(far, at > TREE_MPP[1] && !speck.visible)
       for (const [near, mid] of parts) {
-        show(near, !far.visible && mpp(near) < TREE_MPP[0])
-        show(mid, !far.visible && !near.visible)
+        show(near, at <= TREE_MPP[1] && mpp(near) < TREE_MPP[0])
+        show(mid, at <= TREE_MPP[1] && !near.visible)
       }
     }
   }
@@ -1293,21 +1323,25 @@ export class ModelLayer {
 
   /** Draws of the buildings only the runs that hold what stands in `year` (tiles.ts). */
   private drawYear(year: number) {
-    for (const { mesh, tile } of this.cityRuns) {
-      const [start, count] = runIn(tile, year)
-      const spans = passingIn(tile, year)
-      const g = mesh.geometry
-      g.clearGroups()
-      mesh.visible = count > 0 || spans.length > 0
-      if (!spans.length) {
-        g.setDrawRange(start, count)
-        continue
-      }
-      g.setDrawRange(tile.start, tile.count)
-      if (count) g.addGroup(start, count, 0)
-      for (const [at, length] of spans) g.addGroup(at, length, 0)
-    }
+    for (const r of this.cityRuns) this.layRuns(r, year)
     this.paintCity()
+  }
+
+  /** Has one of the city's tiles draw what stands in it in `year`, from its mesh at its `level`. */
+  private layRuns({ mesh, tile: whole, level }: CityRun, year: number) {
+    const tile = level ? whole.coarser![level - 1] : whole
+    const [start, count] = runIn(tile, year)
+    const spans = passingIn(tile, year)
+    const g = mesh.geometry
+    g.clearGroups()
+    mesh.visible = count > 0 || spans.length > 0
+    if (!spans.length) {
+      g.setDrawRange(start, count)
+      return
+    }
+    g.setDrawRange(tile.start, tile.count)
+    if (count) g.addGroup(start, count, 0)
+    for (const [at, length] of spans) g.addGroup(at, length, 0)
   }
 
   /** Gives each tile of the city the lighter of its materials that draws all of it right. */
@@ -1349,6 +1383,7 @@ export class ModelLayer {
       this.street.children[0],
       this.capitals.children[0],
       near,
+      this.treeTiles[0]?.speck,
       this.grass.mesh,
       this.reeds,
     ]) {
@@ -1406,9 +1441,10 @@ export class ModelLayer {
   /**
    * Fits the sun's shadow to what the camera sees round `target` (plane metres), so
    * its texels stay near a metre however close the view; called per frame while the
-   * model shows.
+   * model shows. False if they are left as they were for now, `moving`, and are to be drawn
+   * again once the camera rests.
    */
-  fit(target: THREE.Vector3, viewM: number, mpp: number) {
+  fit(target: THREE.Vector3, viewM: number, mpp: number, moving = false) {
     this.grass.follow(target.x, target.y, mpp)
     this.viewM.value = viewM
     const half = Math.min(3200, Math.max(250, viewM * 0.75))
@@ -1421,16 +1457,22 @@ export class ModelLayer {
       modelUniforms.street.value === 0
     const scale = stable ? -1 : mpp
     if (
-      this.shadowDirty ||
-      v.x !== target.x ||
-      v.y !== target.y ||
-      v.z !== half ||
-      v.w !== scale
-    ) {
-      sun.shadow.needsUpdate = true
-      this.shadowDirty = false
-      v.set(target.x, target.y, half, scale)
-    }
+      !this.shadowDirty &&
+      v.x === target.x &&
+      v.y === target.y &&
+      v.z === half &&
+      v.w === scale
+    )
+      return true
+    // As the camera moves, the shadows are drawn again every few frames: they lie on the
+    // ground, so between two of them they move with it, and the map of them reaches far
+    // enough past the view for what comes into it meanwhile. The sun stays as they were
+    // drawn from, or they would be looked up out of place.
+    if (moving && !this.shadowDirty && ++this.shadowAge < SHADOW_FRAMES) return false
+    this.shadowAge = 0
+    sun.shadow.needsUpdate = true
+    this.shadowDirty = false
+    v.set(target.x, target.y, half, scale)
     const cam = sun.shadow.camera
     cam.left = cam.bottom = -half
     cam.right = cam.top = half
@@ -1452,6 +1494,7 @@ export class ModelLayer {
     }
     sun.position.copy(at).addScaledVector(SUN, 3000)
     sun.target.updateMatrixWorld()
+    return true
   }
 
   dispose() {
@@ -1465,7 +1508,7 @@ export class ModelLayer {
    * whenever the map is zoomed in far enough (`update`), anywhere: zoomed in over
    * Athens it would otherwise be drawn, and its shadows cast, out of sight.
    */
-  cull(camera: THREE.PerspectiveCamera, heightPx: number) {
+  cull(camera: THREE.PerspectiveCamera, heightPx: number, moving = false) {
     this.viewProjection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)
     this.frustum.setFromProjectionMatrix(this.viewProjection)
     const seen = this.frustum.intersectsBox(this.box)
@@ -1495,8 +1538,15 @@ export class ModelLayer {
     for (const r of this.cityRuns) {
       const { mesh } = r
       const { center } = mesh.geometry.boundingSphere!
-      const far = depthOf(r, eye, ahead) * pxAt1 > FAR_PX_M
+      const pxM = depthOf(r, eye, ahead) * pxAt1
+      const far = pxM > FAR_PX_M
       if (far !== r.far) [r.far, changed] = [far, true]
+      const level = this.levelOf(r, pxM * (moving ? CELL_PX.moving : CELL_PX.rest))
+      if (level !== r.level) {
+        r.level = level
+        this.layRuns(r, modelUniforms.year.value)
+        changed = true
+      }
       const away = Math.hypot(
         center.x + mesh.position.x - eye.x,
         center.y + mesh.position.y - eye.y,
@@ -1505,6 +1555,27 @@ export class ModelLayer {
       mesh.renderOrder = BEFORE_GROUND - 1 / (1 + away / 1000)
     }
     if (changed) this.paintCity()
+  }
+
+  /**
+   * Which of a tile's meshes to draw it from: the coarsest whose cells are within `most`
+   * metres. The whole of it under a lit building,
+   * which is marked on the frame by its own triangles where they meet the city's.
+   */
+  private levelOf({ tile, level }: CityRun, most: number) {
+    const lit = this.litOver
+    if (
+      lit &&
+      tile.min[0] <= lit[2] &&
+      tile.max[0] >= lit[0] &&
+      tile.min[1] <= lit[3] &&
+      tile.max[1] >= lit[1]
+    )
+      return 0
+    let to = 0
+    // A little past where it would change for it to change back, so none flickers between two.
+    while (to < CELLS_M.length && CELLS_M[to] <= most * (to < level ? 1.1 : 1)) to++
+    return to
   }
 
   /** Called per frame with the scale; true while the city is rising or sinking. */
@@ -2795,6 +2866,7 @@ function treeMaterial(
   viewM: F,
   origin: THREE.Vector2,
   leaves: THREE.Texture | null,
+  speck = false,
 ) {
   const mat = new THREE.MeshStandardNodeMaterial({ roughness: 0.95, metalness: 0 })
   if (leaves) mat.side = THREE.DoubleSide
@@ -2818,11 +2890,13 @@ function treeMaterial(
     .and(planted.greaterThan(0.01))
 
   // Each crown its own: a bough longer here and shorter there.
-  const uneven = float(1).add(
-    mx_noise_float(positionGeometry.mul(1.5).add(vec3(at.w.mul(7), at.w.mul(3), 0)))
-      .mul(0.42)
-      .mul(float(1).sub(tint.w.mul(0.6))),
-  )
+  const uneven = speck
+    ? float(1)
+    : float(1).add(
+        mx_noise_float(positionGeometry.mul(1.5).add(vec3(at.w.mul(7), at.w.mul(3), 0)))
+          .mul(0.42)
+          .mul(float(1).sub(tint.w.mul(0.6))),
+      )
   const isWood = part.greaterThan(PART.wood - 0.5).and(part.lessThan(PART.wood + 0.5))
   const isLeaves = part.greaterThan(PART.leaves - 0.5)
   const p = positionGeometry.mul(select(isWood, float(1), uneven))
@@ -2858,9 +2932,13 @@ function treeMaterial(
     n.xy.div(wide),
     select(n.z.lessThan(0), n.z.mul(1.4), n.z).div(tall).add(tint.w.mul(0.12).div(wide)),
   )
+  // Made whole again at each pixel, and `deep` held to its range: where a pixel's middle is
+  // off the edge of a face it only touches, both run on past their corners' values, and the
+  // smallest crowns would glint.
   mat.normalNode = transformNormalToView(turned(select(isWood, n, round)))
     .normalize()
     .toVarying()
+    .normalize()
 
   const shown = select(shows, float(1), float(0)).toVarying()
   // Those in the recorded gardens and groves are planted there by inference.
@@ -2874,16 +2952,19 @@ function treeMaterial(
   const height = local.z.add(up).toVarying()
   // Deep in the crown, and under it, little of the sky is seen.
   const out = clamp(length(positionGeometry).sub(0.6).div(0.42), 0, 1)
-  const deep = select(isWood, float(0.75), mix(float(0.5), float(1), out))
+  const deepAt = select(isWood, float(0.75), mix(float(0.5), float(1), out))
     .mul(select(isWood, float(1), mix(float(0.62), float(1.06), smoothstep(0, 0.8, up01))))
     .toVarying()
+  const deep = clamp(deepAt, 0.3, 1.06)
   const bark = select(isWood, float(1), float(0)).toVarying()
   // Clumps of leaves catching the light, within a crown and from sprig to sprig.
   const spot = vec3(local.mul(1.1))
     .add(vec3(at.w.mul(9)))
     .toVarying()
   const leaf = attribute('leaf', 'vec3')
-  let green: F = float(1).add(mx_noise_float(spot).mul(leaves ? 0.16 : 0.3))
+  let green: F = speck
+    ? float(1)
+    : float(1).add(mx_noise_float(spot).mul(leaves ? 0.16 : 0.3))
   let mask: THREE.Node<'bool'> = shown
     .greaterThan(0.5)
     .or(modelUniforms.overhead.lessThan(0.5))
@@ -2900,7 +2981,8 @@ function treeMaterial(
   if (leaves) mat.maskNode = mask
   const open = occlusion.at(positionWorld.x, positionWorld.y, height)
   mat.aoNode = open
-  const wash = mix(float(1), reliefWash(positionWorld.x, positionWorld.y), 0.5)
+  const washed = reliefWash(positionWorld.x, positionWorld.y)
+  const wash = mix(float(1), speck ? clamp(washed.toVarying(), 0.6, 1.4) : washed, 0.5)
   const lit = mix(tint.xyz.mul(LEAF).mul(green), vec3(TRUNK.r, TRUNK.g, TRUNK.b), bark)
     .mul(deep)
     .mul(mix(float(1), open, 0.25))

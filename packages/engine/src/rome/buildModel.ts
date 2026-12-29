@@ -29,6 +29,7 @@ import { type Shapes, shapesOf } from './shapes.ts'
 import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type MeshTile, tileIndex } from './tiles.ts'
+import { coarsen, inOrder } from './lod.ts'
 import { farmGround, type FarmGround } from './farms.ts'
 import { wharf, type WharfLine } from './harbour.ts'
 import { roadTomb, type RoadTomb } from './tombs.ts'
@@ -651,6 +652,8 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   const mesh = b.mesh()
   const shapes = shapesOf(known, mesh)
   const tiles = tileIndex(mesh)
+  mesh.index = coarsen(mesh, tiles)
+  inOrder(mesh, tiles, shapes.index)
   const bounds: [number, number, number, number] = [
     Infinity,
     Infinity,

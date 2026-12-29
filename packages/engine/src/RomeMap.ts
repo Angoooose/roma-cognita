@@ -24,6 +24,7 @@ import { PlanLayer, PLAN_MPP } from './rome/PlanLayer.ts'
 import { firstMet } from './rome/ceiling.ts'
 import { MODEL_MPP, ModelLayer, modelUniforms } from './rome/ModelLayer.ts'
 import { SHOW_MPP } from './rome/portrait.ts'
+import { Pace } from './pace.ts'
 import { planUniforms } from './rome/shading.ts'
 import { Miniature } from './rome/miniature.ts'
 import { entries, frame, hitFor, type MapRef } from './find.ts'
@@ -57,6 +58,8 @@ const BESIDE = [
   [-1, 0],
   [1, 0],
 ]
+/** The most frames given to the GPU and not finished before another is drawn. */
+const MOST_WAITING = 2
 /** How much nearer the eye a generated building is, metres, to be what is pointed at. */
 const IN_FRONT_M = 4
 /** How strongly fills cover the ground, at least, while the legend shows one kind. */
@@ -364,6 +367,7 @@ export class RomeMap {
 
     this.view = new MapCamera(this.renderer.domElement, opts.camera)
     this.view.onChange = () => {
+      this.pace.moved(performance.now())
       this.dirty = true
       this.hoverDue = true
       for (const listen of this.cameraListeners) listen()
@@ -399,6 +403,32 @@ export class RomeMap {
     this.dirty = true
   }
 
+  private pace = new Pace()
+  /** Whether the shadows were left behind by the last move (ModelLayer `fit`). */
+  private unfitted = false
+  /** Frames given to the GPU that it has not finished. */
+  private waiting = 0
+
+  /** WebGPU's queue, which says when the GPU has finished a frame; none on WebGL. */
+  private get queue() {
+    const { device } = this.renderer.backend as unknown as {
+      device?: { queue: { onSubmittedWorkDone(): Promise<void> } }
+    }
+    return device?.queue
+  }
+
+  /** Times the frame just given to the GPU, for how finely to draw the next. */
+  private timed(scale: number) {
+    const given = performance.now()
+    if (!this.queue) return
+    this.waiting++
+    const done = () => {
+      this.waiting--
+      this.pace.drawn(scale, given, performance.now())
+    }
+    this.queue.onSubmittedWorkDone().then(done, done)
+  }
+
   /**
    * Runs every animation frame, but draws only when something changed: the camera, the
    * size, the year or its cross-fade, the settlements shown, or the tiles drawn. The map
@@ -408,6 +438,10 @@ export class RomeMap {
   private tick() {
     const now = performance.now()
     this.view.step(now)
+    // The WebGL fallback does not say when the GPU has finished: it always draws whole.
+    const scale = this.queue ? this.pace.scale(now, this.renderer.getPixelRatio()) : 1
+    // The camera has come to rest, and the last frame was drawn at less than the screen's.
+    if (scale === 1 && this.miniature.scale < 1) this.dirty = true
 
     // Relief at the overview comes from coarse texels whose slopes are nearly flat, so
     // it is pushed harder the further out we are. Tuned by eye; a style-spec number.
@@ -445,8 +479,8 @@ export class RomeMap {
     // The screen's right on the ground, for the lettering to read left to right.
     const right = SCREEN_RIGHT.setFromMatrixColumn(this.view.camera.matrixWorld, 0)
     labelUniforms.right.value.set(right.x, right.y)
-    roadUniforms.pixelRatio.value = this.renderer.getPixelRatio()
-    planUniforms.pixelRatio.value = this.renderer.getPixelRatio()
+    roadUniforms.pixelRatio.value = this.renderer.getPixelRatio() * scale
+    planUniforms.pixelRatio.value = this.renderer.getPixelRatio() * scale
     // The terrain lays itself smooth under the model as the board comes in (18–26 m/px),
     // and the model rises out of it (rome/ModelLayer.ts).
     const board = 1 - smoothstep(Math.log(18), Math.log(26), Math.log(mpp))
@@ -461,13 +495,20 @@ export class RomeMap {
       this.onModel?.(shown)
     }
     if (this.model.group.visible) {
-      this.model.cull(this.view.camera, this.container.clientHeight)
+      this.model.cull(this.view.camera, this.container.clientHeight, this.pace.moving(now))
       const target = new THREE.Vector3(this.view.state.x, this.view.state.y, 0)
-      this.model.fit(
+      const moving = this.pace.moving(now)
+      const fitted = this.model.fit(
         target,
         mpp * Math.max(this.container.clientWidth, this.container.clientHeight),
         mpp,
+        moving,
       )
+      if (!fitted) this.unfitted = true
+      else if (this.unfitted) {
+        this.unfitted = false
+        this.dirty = true
+      }
     }
     this.hover(now)
     const w = this.container.clientWidth
@@ -489,7 +530,8 @@ export class RomeMap {
       this.dirty = true
 
     const vpPx = this.container.clientHeight * this.renderer.getPixelRatio()
-    if (this.terrain.update(this.view.camera, vpPx)) this.dirty = true
+    if (this.terrain.update(this.view.camera, vpPx, this.renderer.getPixelRatio()))
+      this.dirty = true
     if (this.opening === 'due') this.open()
     if (this.opening !== 'done') return
     // Whoever waits over Rome waits on these: they do not wait for the map to settle.
@@ -512,6 +554,10 @@ export class RomeMap {
       return
     }
 
+    // Frames the GPU has not come to yet only put more time between a hand and the map: with
+    // one waiting behind the one it draws, the next is left for the next refresh.
+    if (this.waiting >= MOST_WAITING) return
+
     const dt = now - this.lastTime
     this.lastTime = now
     const t0 = performance.now()
@@ -528,7 +574,9 @@ export class RomeMap {
       : 0
     this.miniature.amount.value = tilt
     this.miniature.lit.value = this.model.lighting ? 1 : 0
+    this.miniature.scale = scale
     this.miniature.render()
+    this.timed(scale)
     const renderMs = performance.now() - t0
 
     const info = this.renderer.info.render
@@ -856,7 +904,7 @@ export class RomeMap {
 
   /** True once every visible tile is drawn at its own detail — used by screenshots. */
   get idle() {
-    return this.terrain.idle && !this.dirty
+    return this.terrain.idle && !this.dirty && this.miniature.scale === 1 && !this.unfitted
   }
 
   /**
