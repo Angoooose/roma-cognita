@@ -20,6 +20,57 @@ async function backgroundGpu() {
   }
   return samples
 }
+
+// Apple GPU clients expose cumulative Metal time per command queue. Compare
+// only clients that survive the sample window and keep Chrome's GPU separate.
+function gpuSnapshot() {
+  if (process.platform !== 'darwin') return null
+  try {
+    const info = execFileSync('ioreg', ['-r', '-c', 'AGXDeviceUserClient', '-d', '1'], {
+      encoding: 'utf8',
+      maxBuffer: 8 * 1024 * 1024,
+    })
+    const clients = new Map()
+    for (const block of info.split('+-o')) {
+      const id = block.match(/class AGXDeviceUserClient, id (0x[\da-f]+)/)?.[1]
+      const pid = Number(block.match(/"IOUserClientCreator" = "pid (\d+),/)?.[1])
+      const queues = [...block.matchAll(/"accumulatedGPUTime"=(\d+)/g)]
+      if (id && pid && queues.length)
+        clients.set(id, { pid, time: queues.reduce((sum, m) => sum + BigInt(m[1]), 0n) })
+    }
+    return clients.size ? { clients, at: performance.now() } : null
+  } catch {
+    return null
+  }
+}
+function gpuDelta(start, end, gpuPid) {
+  if (!start || !end || !gpuPid) return null
+  const totals = new Map()
+  let churn = 0
+  for (const [id, { pid, time }] of end.clients) {
+    const old = start.clients.get(id)
+    if (!old || old.pid !== pid || time < old.time) {
+      churn++
+      continue
+    }
+    totals.set(pid, (totals.get(pid) ?? 0) + Number(time - old.time) / 1e6)
+  }
+  for (const id of start.clients.keys()) if (!end.clients.has(id)) churn++
+  if (!totals.has(gpuPid)) return null
+  const chrome = totals.get(gpuPid)
+  totals.delete(gpuPid)
+  const others = [...totals].sort((a, b) => b[1] - a[1])
+  return {
+    windowMs: Math.round(end.at - start.at),
+    chromeMs: Math.round(chrome),
+    otherMs: Math.round(others.reduce((sum, [, ms]) => sum + ms, 0)),
+    topOther: others
+      .slice(0, 3)
+      .filter(([, ms]) => ms >= 1)
+      .map(([pid, ms]) => [pid, Math.round(ms)]),
+    churn,
+  }
+}
 const browser = await chromium.launch({
   channel: 'chrome',
   headless: true,
@@ -51,6 +102,16 @@ try {
   await p.evaluate(() => {
     window.home = { ...map.view.state }
   })
+  const cdp = await browser.newBrowserCDPSession()
+  let start, gpuTime
+  await p.exposeFunction('startGpuSample', () => {
+    start = gpuSnapshot()
+  })
+  await p.exposeFunction('endGpuSample', async () => {
+    const end = gpuSnapshot()
+    const { processInfo } = await cdp.send('SystemInfo.getProcessInfo')
+    gpuTime = gpuDelta(start, end, processInfo.find((p) => p.type === 'GPU')?.id)
+  })
   console.log('ready')
   const focused = process.argv.includes('--fast')
   for (const name of focused ? ['fast'] : ['fast', 'bursts', 'boundary', 'gentle']) {
@@ -72,6 +133,7 @@ try {
           view.apply()
           await wait(1500)
           await q.onSubmittedWorkDone()
+          await window.startGpuSample()
           const rows = []
           let last = 0,
             worstInputGap = 0
@@ -131,23 +193,26 @@ try {
           await wait(500)
           await q.onSubmittedWorkDone()
           miniature.render = orig
+          await window.endGpuSample()
           const a = rows.filter((r) => r.t < start + duration && r.last && r.end)
           // Durations run to the WebGPU completion callback, in milliseconds.
           const quant = (arr, k = 0.95) =>
             Math.round(arr.sort((x, y) => x - y)[Math.floor((arr.length - 1) * k)])
-          const gaps = a.slice(1).map((r, i) => r.end - a[i].end)
-          if (!a.length) throw Error('No completed frames')
+          const moving = a.filter((r, i) => !i || r.d !== a[i - 1].d)
+          const gaps = moving.slice(1).map((r, i) => r.end - moving[i].end)
+          const draws = moving.slice(1).map((r, i) => r.t - moving[i].t)
+          if (moving.length < 2) throw Error('Too few completed zoom frames')
           return {
-            movingFps: +(a.filter((r, i) => !i || r.d !== a[i - 1].d).length / 4.5).toFixed(
-              1,
-            ),
+            movingFps: +(moving.length / (duration / 1000)).toFixed(1),
+            drawGap: quant(draws),
+            over50ms: gaps.filter((ms) => ms > 50).length,
             events,
             worstInputGap: Math.round(worstInputGap),
             lit: a.filter((r) => r.lit).length,
             used: cityLab.reused - old,
             full: a.filter((r) => !r.used).length,
             repairs: cityLab.opts.repairs?.map((v, i) => v - initial[i]),
-            lag: quant(a.map((r) => r.end - r.last)),
+            lag: quant(moving.map((r) => r.end - r.last)),
             gap: quant(gaps),
             worst: quant(gaps, 1),
             settle: Math.round(rows.at(-1).end - last),
@@ -162,7 +227,7 @@ try {
       console.log(
         name,
         enabled,
-        JSON.stringify({ ...r, backgroundGpuPct: { before, after } }),
+        JSON.stringify({ ...r, gpuTime, backgroundGpuPct: { before, after } }),
       )
     }
   }

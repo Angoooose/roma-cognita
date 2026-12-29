@@ -7,6 +7,7 @@ const lab = (window.cityLab = {
   pending: 0,
   wheelUntil: 0,
   frame(map) {
+    lab.blocked = false
     if (!lab.enabled || map.backend !== 'WebGPU' || !map.prewarmed) {
       map.tick()
       return
@@ -14,7 +15,10 @@ const lab = (window.cityLab = {
     // Wheel events can reverse faster than the GPU drains the queue. Count
     // full draws as well as reused ones, particularly at the distance cutoff.
     const scrolling = performance.now() < lab.wheelUntil
-    if (lab.pending >= (scrolling ? 2 : 4)) return
+    if (lab.pending >= (scrolling ? 2 : 4)) {
+      lab.blocked = scrolling
+      return
+    }
     // A missing wheel event for a single refresh is common during a pinch.
     // Give the gesture time to continue before drawing a stationary frame.
     if (scrolling && lab.drawnWheel === lab.wheelUntil) return
@@ -23,7 +27,19 @@ const lab = (window.cityLab = {
     if (before === map.lastTime) return
     lab.drawnWheel = lab.wheelUntil
     lab.pending++
-    map.renderer.backend.device.queue.onSubmittedWorkDone().finally(() => lab.pending--)
+    map.renderer.backend.device.queue.onSubmittedWorkDone().finally(() => {
+      lab.pending--
+      // A blocked animation tick can use the newly available slot immediately.
+      // Only one retry is armed, even when both completions arrive together.
+      if (
+        lab.blocked &&
+        lab.enabled &&
+        window.map === map &&
+        map.renderer.domElement.isConnected &&
+        performance.now() < lab.wheelUntil
+      )
+        lab.frame(map)
+    })
   },
   opts: {
     focus: 3,
@@ -452,7 +468,7 @@ return max(val,vec4f(0.));
         0,
       ]),
     )
-    draws.push({ pipe, group, top })
+    draws.push({ pipe, group, top, index })
   }
   const out = b.get(this.layer.texture).texture
   const enc = d.createCommandEncoder()
@@ -466,8 +482,19 @@ return max(val,vec4f(0.));
       },
     ],
   })
-  for (const { pipe, group, top } of draws) {
-    pass.setScissorRect(0, Math.max(0, top), w, Math.min(h, top + H) - Math.max(0, top))
+  // Skip overlap hidden by a subsequent draw, but only within the part
+  // whose projected coverage was checked at both heights.
+  for (const [j, { pipe, group, top, index }] of draws.entries()) {
+    let lo = Math.max(0, top),
+      hi = Math.min(h, top + H)
+    for (let k = j + 1; k < draws.length; k++) {
+      const next = draws[k]
+      if (next.index === index - 1)
+        lo = Math.max(lo, Math.min(next.top + H, Math.floor((h * index) / n)))
+      if (next.index === index + 1)
+        hi = Math.min(hi, Math.max(next.top, Math.ceil((h * (index + 1)) / n)))
+    }
+    pass.setScissorRect(0, lo, w, hi - lo)
     pass.setPipeline(pipe)
     pass.setBindGroup(0, group)
     pass.draw(3)

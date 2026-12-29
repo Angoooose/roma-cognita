@@ -8,6 +8,8 @@ The preview targets a laptop viewport of up to six million physical pixels, came
 
 Three padded horizontal bands retain their color and depth at four samples per pixel. A score based on age and remaining coverage selects the next band to redraw. Fresh bands use resolved color directly. Other bands map a ray from the moving camera into the stored camera, refine it with two depth lookups, then reconstruct color from individual samples. A fraction of the difference between cubic and linear filtering helps preserve roof edges. The label and place layers draw at the current camera position.
 
+During wheel input the preview allows two frames in flight. If an animation tick hits that limit, the next GPU completion can draw the latest pose. Additional blocked ticks collapse into the same request. Each band skips pixels covered by a later neighbor inside its checked region. The full resting draw follows a 90 ms pause in wheel input.
+
 Camera cuts and the start of motion can be expensive. Reprojection cannot recover surfaces hidden from the stored camera. Watch for softness, shimmer, changes at band edges and highlighted magenta gaps. The implementation relies on Three.js WebGPU internals, four-sample locations and the renderer structure of this checkout. The retained attachments can consume hundreds of MiB. Use a new tab or reload to reset the experiment.
 
 ## Comparing both paths
@@ -25,3 +27,7 @@ The moving frame rate counts distinct zoom positions. Lag is the 95th percentile
 Use `node scripts/city-lab/wheel.mjs 5326 --fast` for two pairs of rapid reversals in opposite orders. On Apple Silicon, `backgroundGpuPct` samples system-wide GPU utilization four times on each side of a trial while the camera is stationary. Compare runs with similar background load. These samples cannot attribute work to a specific app or detect a competing render entirely inside the gesture.
 
 Check `worstInputGap` alongside `worst`. A long gap in synthetic input means the page also struggled to dispatch wheel events on schedule. In that case the test omits part of the intended movement, and lag from the latest dispatched event can understate the stall.
+
+For consecutive distinct zoom positions, `drawGap` measures the 95th percentile between draw starts. `gap` measures the same percentile between WebGPU completion callbacks and `over50ms` counts gaps above 50 ms.
+
+On Macs that report Metal queue times, `gpuTime` brackets the gesture and its half-second settling window with two samples. Chrome identifies its GPU process via the DevTools protocol. `chromeMs` and `otherMs` sum reported GPU time for that process and the remaining clients. `topOther` lists up to three other process IDs with their milliseconds. Compare trials of similar duration and competing load. WindowServer includes presentation work for the benchmark itself. These counters can overlap, so their sum is unsuitable as a utilization percentage. Treat trials with client turnover (`churn`) cautiously. A client that starts and stops between samples can go unobserved. A null result means attribution was unavailable.
