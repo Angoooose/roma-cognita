@@ -8118,7 +8118,7 @@
       supports: [construction]
     - { source: mapterhorn }
     - { source: natural-earth }
-  confidence: probable
+  confidence: uncertain
   review: needs-check
   note: >-
     The Spanish side of the Pyrenees beyond the line of the older province: the
