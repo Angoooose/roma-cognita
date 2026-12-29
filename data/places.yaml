@@ -368,6 +368,19 @@
       quote: >-
         reaches to the districts around Ilerda and Osca
       supports: [to]
+    - source: amela-valverde-2018
+      locator: 'p. 38'
+      url: https://dialnet.unirioja.es/descarga/articulo/7216268.pdf
+      quote: >-
+        Iltirta se identifica con Ilerda
+      supports: [from]
+    - source: amela-valverde-2018
+      locator: 'p. 46'
+      url: https://dialnet.unirioja.es/descarga/articulo/7216268.pdf
+      quote: >-
+        este taller acuña su primera emisión de bronces así mismo a
+        finales del siglo III a.C.
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -510,7 +523,14 @@
       locator: '3.34'
       quote: >-
         Massilia, a colony of Phocaean Greeks, and a federate city
-      supports: [to]
+      supports: [to, status]
+    - source: justin
+      locator: '43.5'
+      quote: >-
+        For this service an exemption from taxes was decreed them, a
+        place in the theatre assigned them among the senators, and a
+        league made with them upon equal terms.
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -548,6 +568,12 @@
       quote: >-
         the colony of Syracuse , with the fountain of Arethusa
       supports: [to]
+    - source: cicero-verr
+      locator: '2.4.118'
+      quote: >-
+        there is a palace which did belong to king Hiero , which our
+        praetors are in the habit of using
+      supports: [status]
   confidence: certain
   review: draft
   note: Augustus made it a Roman colony in 21 BCE (Dio 54.7.1); it is marked here as the seat of the province.
@@ -1028,6 +1054,12 @@
       quote: >-
         Ityca is next to Carthage in extent and importance.
       supports: [to]
+    - source: strabo
+      locator: '17.3.13'
+      quote: >-
+        On the destruction of Carthage it became a metropolis to the
+        Romans, and the head quarters of their operations in Africa.
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -1052,7 +1084,19 @@
       locator: '3.2.1'
       quote: >-
         Corduba, founded by Marcellus, and the city of the Gaditanians
-      supports: [to]
+      supports: [to, from]
+    - source: polybius
+      locator: '35.2.2'
+      url: https://topostext.org/work/129
+      quote: >-
+        retired into winter quarters at Cordova
+      supports: [from]
+    - source: bellum-hispaniense
+      locator: '3'
+      quote: >-
+        who was holding Corduba with a garrison force, that town being
+        regarded as the capital of the province
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -1116,6 +1160,12 @@
       quote: >-
         near to where the Trophies of Pompey are erected, is Tarraco
       supports: [to]
+    - source: strabo
+      locator: '3.4.7'
+      quote: >-
+        for it is admirably suited for the stay of the prefects, and is
+        as it were the metropolis
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -1893,6 +1943,12 @@
       quote: >-
         the colony of Pola , now Pietas Julia
       supports: [status]
+    - source: strabo
+      locator: '5.1.9'
+      quote: >-
+        This city was anciently founded by the Colchians sent after
+        Medea
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -2083,7 +2139,7 @@
       quote: >-
         the town of Messana , whose inhabitants are also called Mamertini and
         enjoy the rights of Roman citizens
-      supports: [status]
+      supports: [status, to]
   confidence: certain
   review: draft
 
@@ -2212,6 +2268,19 @@
       quote: >-
         in [the city of] Carthage, or Tarraco
       supports: [to]
+    - source: polybius
+      locator: '3.15.3'
+      url: https://topostext.org/work/129
+      quote: >-
+        New Carthage, which was in a way the chief ornament and capital
+        of the Carthaginian empire in Spain
+      supports: [from]
+    - source: pliny-nh
+      locator: '3.18'
+      quote: >-
+        The whole province is now divided into seven jurisdictions,
+        those of Carthage
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -2275,6 +2344,12 @@
       quote: >-
         Hispalis is the most noted
       supports: [to]
+    - source: pliny-nh
+      locator: '3.7'
+      quote: >-
+        It consists of four jurisdictions, those of Gades , of Corduba ,
+        of Astigi , and of Hispalis .
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -2503,6 +2578,12 @@
       quote: >-
         Tolosa is situated upon the narrowest part of the isthmus
       supports: [to]
+    - source: justin
+      locator: '32.3'
+      quote: >-
+        The Tectosagi , on returning to their old settlements about
+        Tolosa
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -2619,6 +2700,14 @@
       quote: >-
         near to Alesia, a city of the Mandubii
       supports: [to]
+    - source: diodorus
+      locator: '4.19.1–2'
+      url: https://topostext.org/work/133
+      quote: >-
+        he founded a great city which was named Alesia … And for the
+        entire period from the days of Heracles this city remained free
+        and was never sacked until our own time
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -4917,7 +5006,7 @@
   location: [-7.557, 43.0106]
   names:
     - { text: Lucus Augusti, preferred: true }
-  from: { earliest: 27 BCE, latest: 14 CE }
+  from: { earliest: 15 BCE, latest: 13 BCE }
   to: after 14 CE
   prominence: 3
   sources:
@@ -4932,12 +5021,26 @@
       quote: >-
         of Clunia, of Asturica, of Lucus, and of the Bracari
       supports: [to]
-  confidence: uncertain
+    - source: villanueva-acuna-2016
+      locator: 'p. 278'
+      url: https://e-revistas.uc3m.es/index.php/REVHISTO/article/download/3586/2254
+      quote: >-
+        la fundación tendría lugar entre los años 15-13 a. C.
+      supports: [from]
+    - source: villanueva-acuna-2016
+      locator: 'p. 273'
+      url: https://e-revistas.uc3m.es/index.php/REVHISTO/article/download/3586/2254
+      quote: >-
+        importante relacionar la fundación de Lugo con la de las otras
+        capitales
+      supports: [from]
+  confidence: probable
   review: draft
   note: >-
-    Seat of an assize district (Pliny 3.18), named for Augustus; no text
-    read gives its founding.
-
+    Seat of an assize district (Pliny 3.18), named for Augustus. Rodríguez
+    Colmenero dates its founding to 15–13 BCE (as Villanueva Acuña reports);
+    Villanueva Acuña doubts the link with Paullus Fabius Maximus but also puts it
+    after 15, with the other assize capitals.
 - id: bracara-augusta
   pleiades: '236377'
   kind: settlement
@@ -5579,6 +5682,13 @@
       quote: >-
         Italische negotiatores unterhielten auf dem Magdalensberg spätestens seit der Mitte des 1. Jahrhunderts v. Chr. ständige Niederlassungen.
       supports: [from]
+    - source: dolenz-2024
+      locator: 'p. 189'
+      url: https://omp.zrc-sazu.si/zalozba/catalog/download/2101/8603/2280?inline=1
+      quote: >-
+        unter den stratifizierten Siedlungsfunde am Forum noch in
+        claudisch datierten Schichten
+      supports: [to]
   confidence: probable
   review: needs-check
   note: >-
@@ -5817,6 +5927,11 @@
       quote: >-
         Here are the free towns of Leptis, Adrumetum, Ruspina, and Thapsus
       supports: [to]
+    - source: appian
+      locator: 'Pun. 94'
+      quote: >-
+        which they drew from Hadrumetum, Leptis, Thapsus
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -5842,6 +5957,11 @@
       quote: >-
         Here are the free towns of Leptis, Adrumetum, Ruspina, and Thapsus
       supports: [to]
+    - source: appian
+      locator: 'Pun. 94'
+      quote: >-
+        which they drew from Hadrumetum, Leptis, Thapsus
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -5868,6 +5988,13 @@
       quote: >-
         a second Vaga, Visa, and Zama
       supports: [to]
+    - source: polybius
+      locator: '15.5.3'
+      url: https://topostext.org/work/129
+      quote: >-
+        encamped near Zama. This is a town lying five days’ journey to
+        the west of Carthage
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -5992,6 +6119,12 @@
       quote: >-
         the two cities Hippo, one of which is situated near Ityca, the other further off near Tretum
       supports: [to]
+    - source: livy
+      locator: '29.3'
+      url: https://topostext.org/work/142
+      quote: >-
+        C. Laelius reached Hippo Regius in the night
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -6342,6 +6475,14 @@
       quote: >-
         At the same distance from it is the city of Sala
       supports: [to]
+    - source: coltelloni-2010
+      locator: 'Maurétanie (Royaumes)'
+      url: https://journals.openedition.org/encyclopedieberbere/521
+      quote: >-
+        on sait que des villes libyennes apparaissent dès avant
+        l’arrivée des Phéniciens, surtout des établissements portuaires
+        (en Maurétanie : Tingi, Lixus, Sala
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -6566,6 +6707,13 @@
       quote: >-
         contrairement aux colonies orientales, nommées Iulia Augusta
       supports: [status]
+    - source: le-glay-1986
+      locator: 'Alger antique'
+      url: https://journals.openedition.org/encyclopedieberbere/2434
+      quote: >-
+        Rusguniae, l’actuel Cap Matifou, dont le nom trahit à lui seul
+        l’origine punique
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -6643,6 +6791,14 @@
       quote: >-
         contrairement aux colonies orientales, nommées Iulia Augusta
       supports: [status]
+    - source: bridoux-2020
+      locator: 'Conclusion générale, ¶28'
+      url: https://books.openedition.org/efr/32005
+      quote: >-
+        des lots importants de monnaies carthaginoises découverts à
+        Béjaia (Saldae), Melilla (Rusaddir) et Tanger (Tingi) confirmant
+        l’implication de ces cités littorales dans le conflit
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -6681,6 +6837,14 @@
       quote: >-
         contrairement aux colonies orientales, nommées Iulia Augusta
       supports: [status]
+    - source: salama-1995
+      locator: '¶9'
+      url: https://journals.openedition.org/encyclopedieberbere/2193
+      quote: >-
+        Le matériel céramique qu’on en a extrait précise la chronologie
+        d’occupation du site, entre le iv e et le ii e siècles avant
+        J.-C.
+      supports: [from]
   confidence: probable
   review: draft
   note: >-
@@ -8740,6 +8904,12 @@
       quote: >-
         there is the colony of Iadera
       supports: [to]
+    - source: cace-2013
+      locator: 'Asseria 11'
+      url: https://hrcak.srce.hr/file/281141
+      quote: >-
+        Iader was the largest center from the beginning of the Iron Age
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -8765,6 +8935,19 @@
       quote: >-
         with the colony of Narona , the seat of the third jurisdiction
       supports: [to]
+    - source: manenica-2012
+      locator: 'Histria Antiqua 21'
+      url: https://hrcak.srce.hr/file/150398
+      quote: >-
+        Pseudo Skilak u svom 24. poglavlju Peripla opisuje ulaz u rijeku
+        Neretvu i emporij koji se nalazi uzvodno
+      supports: [from]
+    - source: manenica-2012
+      locator: 'Histria Antiqua 21'
+      url: https://hrcak.srce.hr/file/150398
+      quote: >-
+        udaljenosti od ušća Neretve do emporija u Naroni
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -8790,6 +8973,13 @@
       quote: >-
         Scodra , a town with the rights of Roman citizens
       supports: [to]
+    - source: polybius
+      locator: '28.8.3'
+      url: https://topostext.org/work/129
+      quote: >-
+        they reached Scodra; and, learning that Genthius was staying in
+        Lissus
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -9985,6 +10175,14 @@
       quote: >-
         Surrentum , with the Promontory of Minerva
       supports: [to]
+    - source: bertini-2022
+      locator: '§1.3'
+      url: https://www.ismed.cnr.it/wp-content/uploads/2023/10/Sorrento.pdf
+      quote: >-
+        Sorrento, a nostro avviso, ha acquisito la struttura di vera e
+        propria città solo durante la dominazione degli Osci, verso la
+        fine del V sec. a C.
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
@@ -11183,7 +11381,7 @@
       locator: '3.113'
       quote: >-
         the colonies of Fanum Fortunae and Pisaurum
-      supports: [status]
+      supports: [status, to]
     - source: beloch-1880
       locator: 'p. 5'
       url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
@@ -11641,7 +11839,7 @@
       locator: '3.51'
       quote: >-
         we have the colonies of Falisci
-      supports: [status]
+      supports: [status, to]
     - source: beloch-1880
       locator: 'p. 5'
       url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
@@ -11649,6 +11847,20 @@
         Und zwar sind das nur die Colonien, die Augustus allein oder in
         Gemeinschaft mit Antonius und Lepidus deducirt hatte
       supports: [status]
+    - source: cassius-dio
+      locator: 'Zonaras 8.18'
+      url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/12*.html
+      quote: >-
+        Later on the original city, which was set upon a steep mountain,
+        was torn down and another one was built, easy of access
+      supports: [from]
+    - source: pleiades
+      locator: 'places/413125'
+      url: https://pleiades.stoa.org/places/413125/json
+      quote: >-
+        Falerii Novi is established in 241 BC when Romans resettle the
+        Faliscan inhabitants of Falerii Veteres to this new site.
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -12396,7 +12608,7 @@
       locator: '3.130'
       quote: >-
         the colonies of Cremona , Brixia in the territory of the Cenomanni
-      supports: [status]
+      supports: [status, to]
     - source: beloch-1880
       locator: 'p. 5'
       url: https://archive.org/download/deritalischebund00belo/deritalischebund00belo_djvu.txt
