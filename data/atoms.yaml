@@ -5897,19 +5897,52 @@
   construction:
     - method: outline
       edge:
-        - at: [12.2, 47.6]
-          note: the Alpine front towards Raetia
-        - [14.0, 47.8]
+        - at: [12.17, 47.6]
+          via: curve
+          note: the Inn where it leaves the Alps
+        - at: [13.0, 47.75]
+          via: curve
+        - at: [14.0, 47.85]
+          via: curve
+          note: the front of the Alps
+        - at: [15.0, 47.85]
+          via: curve
         - at: [15.9, 47.6]
+          via: curve
           note: towards Pannonia
-        - [15.95, 46.5]
+        - at: [16.05, 47.2]
+          via: curve
+        - at: [15.95, 46.8]
+          via: curve
+        - at: [15.95, 46.5]
+          via: curve
+        - at: [15.6, 46.2]
+          via: curve
+        - at: [15.25, 46.1]
+          via: curve
+          note: south of Celeia
+        - at: [14.95, 46.2]
+          via: curve
         - at: [14.9, 46.45]
+          via: curve
           note: the eastern Karawanks
         - at: [13.75, 46.5]
           via: crest
           note: along the crest of the Karawanks
-        - [12.6, 46.7]
-        - [12.2, 47.1]
+        - at: [12.45, 46.68]
+          via: crest
+          note: along the crest of the Carnic Alps
+        - at: [12.0, 46.7]
+          via: curve
+        - at: [11.57, 46.65]
+          via: curve
+          note: the Eisack below the Puster valley
+        - at: [11.5, 46.98]
+          via: curve
+          note: up the Eisack to the Brenner
+        - at: [11.85, 47.2]
+          via: curve
+          note: down the Ziller valley
   sources:
     - source: caesar-bg
       locator: '1.53'
@@ -5924,6 +5957,21 @@
         country of the Insubri and a part on that of the Carni and the legions
         about Aquileia
       supports: [construction]
+    - source: leiza-noricum
+      locator: 'Grenzen'
+      url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_deutsch.htm
+      quote: >-
+        ab Kufstein vermutlich … das Ziller- und Eisacktal
+      supports: [construction]
+    - source: leiza-noricum
+      locator: 'Borders'
+      quote: >-
+        The nucleus of the region was located in the Drau Valley, and the entire
+        south-eastern Eastern Alpine region, including Carinthia, Eastern Tyrol,
+        parts of South Tyrol (Pustertal and Eisacktal), with at least southern
+        Salzburg (Salzach- and Saalachtal) and areas of Styria and north-west
+        Slovenia (the area around Celeia – Celje) also belonged to it.
+      supports: [construction]
     - { source: caesar-bg, locator: '1.5' }
     - { source: caesar-bc, locator: '1.18' }
     - { source: alfoldy-1974, locator: 'ch. 3' }
@@ -5933,7 +5981,72 @@
   note: >-
     The Regnum Noricum of King Voccio, round the Drava and the Magdalensberg,
     in friendship with Rome; Voccio sent Caesar horsemen in 49 (BC 1.18). The
-    extent is Alföldy's kingdom drawn as a convention.
+    core is drawn as LEIZA's survey gives the free kingdom, from the Drava to
+    southern Salzburg, the Puster and Eisack valleys and the country of Celeia,
+    with the Karawanks and Carnic crest for its south (whether the border ran
+    on the crest or at its southern foot is open). The west runs by the Ziller
+    and Eisack valleys, where LEIZA puts the later border with Raetia, probably.
+    The north and east edges are conventions. The foreland to the Danube is noricum-danubianum.
+
+- id: noricum-danubianum
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - at: [12.17, 47.6]
+          note: the Inn where it leaves the Alps
+        - at: [13.46, 48.57]
+          via: river
+          note: down the Inn to the Danube
+        - at: [16.86, 48.12]
+          via: river
+          note: down the Danube to Carnuntum
+        - at: [16.6, 47.95]
+          via: curve
+        - at: [16.25, 47.75]
+          via: curve
+        - at: [15.9, 47.6]
+          via: curve
+        - [14.0, 47.6]
+  sources:
+    - source: velleius
+      locator: '2.109.5'
+      quote: >-
+        while from Carnuntum , the nearest point of Noricum in this direction
+      supports: [construction]
+    - source: leiza-noricum
+      locator: 'Grenzen'
+      url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_deutsch.htm
+      quote: >-
+        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr. kontrollierten die Noriker wohl auch das … Vorland der Ostalpen
+      supports: [construction]
+    - source: sasel-kos-emona
+      locator: 'p. 80'
+      quote: >-
+        Carnuntum, too, had not belonged to
+        Pannonia at the beginning of its history
+      supports: [construction]
+    - source: toth-1977
+      locator: 'Carnuntum and the deserta Boiorum'
+      quote: >-
+        Carnuntum hat mit den deserta Boiorum zusammen im Jahre 6 u. Z. tatsächlich zum
+      supports: [construction]
+    - source: ptolemy
+      locator: '2.13.1'
+      quote: >-
+        Noricum is bordered on the west by the Aenus river, on the north by the part of the Danube between the junction of the Aenus river and Cetium mountain
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Norican kingdom's ground between the Alps and the Danube, held once the
+    Boii were broken. The Danube is its north and the Inn its west, the lines
+    the later province had. It runs east past the Vienna Woods to Carnuntum,
+    which Velleius, looking back to 6 CE, calls a place of the Norican kingdom;
+    how far south
+    of Carnuntum it reached is not known, and that edge is a convention.
 
 # --- The Sava, the Drava and the middle Danube -------------------------------
 
@@ -7420,27 +7533,22 @@
       edge:
         - at: [8.45, 46.55]
           note: the Gotthard
-        - [8.4, 46.65]
-        - [7.3, 46.6]
-        - [8.2, 46.8]
-        - [9.0, 47.1]
+        - [8.4, 46.5]
+        - [7.1, 46.5]
+        - [8.2, 46.9]
+        - [9.0, 47.2]
         - at: [9.5, 47.45]
           note: the south shore of the Lacus Brigantinus
-        - [9.2, 47.72]
-        - at: [8.7, 47.95]
+        - at: [8.75, 47.69]
+          note: where the Rhine leaves the lake
+        - at: [8.55, 47.94]
           note: the sources of the Danube
-        - [9.2, 48.08]
-        - at: [10.0, 48.4]
-          note: the Danube
-        - [11.4, 48.77]
-        - [12.1, 49.02]
-        - at: [13.45, 48.57]
-          note: the Inn at the Danube
-        - [13.0, 48.2]
-        - at: [12.2, 47.6]
-          note: Noricum
-        - [12.2, 47.1]
-        - [12.2, 47.07]
+        - at: [13.46, 48.57]
+          via: river
+          note: down the Danube to the Inn
+        - [13.3, 47.9]
+        - [12.5, 47.45]
+        - [12.2, 47.05]
         - at: [11.5, 46.98]
           note: the Brenner
         - [10.5, 46.85]
@@ -7452,57 +7560,111 @@
       quote: >-
         Beyond, both the eastern parts of the mountains, and those likewise inclining to the south, are possessed by the Rhaeti and Vindelici , who adjoin the Helvetii and Boii
       supports: [construction]
+    - source: ptolemy
+      locator: '2.12.1'
+      quote: >-
+        on the north by the part of the Danube between its sources and the junction with the Aenus river … The eastern boundary is the river Aenus itself
+      supports: [construction]
+    - source: tacitus-germania
+      locator: '1'
+      quote: >-
+        Germania omnis a Gallis Raetisque et Pannoniis Rheno et Danuvio fluminibus
+      supports: [construction]
+    - { source: hydrorivers }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
     Raetia and the country of the Vindelici: the Alps east of the Rhône and the
-    foreland up to the Danube and the Inn. The Danube is where Roman authority
-    faded out rather than a fortified line under Augustus.
+    foreland up to the Danube and the Inn. Those rivers bound the province in
+    Tacitus and Ptolemy, writing later; under Augustus the Danube is where Roman
+    authority faded out rather than a fortified line. The west and south are
+    conventions.
 
 - id: frisii
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [4.4, 52.2]
-          note: the northern mouth of the Rhine
-        - [5.1, 52.05]
-        - [6.1, 51.95]
-        - [6.6, 52.6]
-        - [7.2, 53.0]
-        - at: [7.2, 53.35]
-          note: the Ems
-        - [6.0, 53.55]
         - [4.7, 53.1]
+        - [6.0, 53.55]
+        - [7.0, 53.6]
+        - at: [7.4, 53.23]
+          note: the Ems
+        - at: [7.37, 53.0]
+          via: river
+          note: up the Ems
+        - at: [6.8, 52.85]
+          via: curve
+        - at: [6.3, 52.45]
+          via: curve
+        - at: [6.08, 51.9]
+          via: curve
+          note: where the Rhine divides
+        - at: [5.7, 51.99]
+          via: curve
+        - at: [5.34, 51.975]
+          via: curve
+          note: the Old Rhine
+        - at: [5.12, 52.09]
+          via: curve
+        - at: [4.88, 52.085]
+          via: curve
+        - at: [4.66, 52.13]
+          via: curve
+        - at: [4.4, 52.215]
+          via: curve
+          note: the northern mouth of the Rhine
   sources:
     - source: pliny-nh
       locator: '4.101'
       quote: >-
         as also other islands of the Frisii , the Chauci
       supports: [construction]
+    - source: ptolemy
+      locator: '2.11.7'
+      quote: >-
+        The coastal region is inhabited above the Bructeri by the Frisii as far as the river Amisius
+      supports: [construction]
+    - source: tacitus-germania
+      locator: '34'
+      quote: >-
+        Utraeque nationes usque ad Oceanum Rheno praetexuntur
+      supports: [construction]
+    - { source: hydrorivers }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
-    The coast north of the Rhine to the Ems, where the Frisians lived. Inland
-    bounds are a convention.
+    The coast north of the Rhine to the Ems, where the Frisians lived. The Ems
+    is Ptolemy's limit and the Old Rhine Tacitus's; the inland side between
+    them is a convention.
 
 - id: chauci
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [7.2, 53.35]
-          note: the Ems
         - [7.0, 53.75]
-        - [8.5, 53.95]
-        - at: [9.0, 53.9]
+        - [8.5, 54.0]
+        - at: [8.75, 53.87]
           note: the mouth of the Elbe
-        - [9.6, 53.55]
-        - [9.0, 53.15]
-        - [8.0, 53.0]
-        - [7.2, 53.0]
+        - at: [9.25, 53.85]
+          via: curve
+        - at: [9.55, 53.66]
+          via: curve
+          note: up the Elbe estuary
+        - at: [9.95, 53.47]
+          via: curve
+        - at: [9.0, 53.15]
+          via: curve
+        - at: [8.0, 52.95]
+          via: curve
+        - at: [7.37, 53.0]
+          via: curve
+        - at: [7.4, 53.23]
+          via: river
+          note: down the Ems
   sources:
     - source: tacitus-germania
       locator: '35'
@@ -7510,43 +7672,82 @@
       quote: >-
         Chaucorum gens, quamquam incipiat a Frisiis ac partem litoris occupet
       supports: [construction]
+    - source: ptolemy
+      locator: '2.11.7'
+      quote: >-
+        the Cauchi Minores as far as the river Visurgius ; then the Cauchi Maiores as far as the river Albis
+      supports: [construction]
+    - { source: hydrorivers }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
-    The coast from the Ems to the Elbe, the country of the Chauci. Inland bounds
-    are a convention.
+    The coast from the Ems to the Elbe, the country of the Chauci, between
+    Ptolemy's two rivers. The inland side is a convention.
 
-- id: germania
-  evidence: schematic
+- id: batavorum-insula
+  evidence: derived
   construction:
     - method: outline
       edge:
-        - at: [8.27, 50.0]
-          note: the Rhine at Mogontiacum
-        - [7.0, 50.4]
-        - [5.5, 51.9]
-        - [6.1, 52.0]
-        - [6.6, 52.6]
-        - [7.2, 53.0]
-        - [8.0, 53.0]
-        - [9.0, 53.15]
-        - at: [9.7, 53.55]
+        - [3.97, 52.13]
+        - [5.13, 52.23]
+        - [6.08, 51.95]
+        - [6.1, 51.82]
+        - [5.0, 51.75]
+        - [4.0, 51.95]
+  sources:
+    - source: tacitus-germania
+      locator: '29'
+      quote: >-
+        Batavi non multum ex ripa, sed insulam Rheni amnis colunt
+      supports: [construction]
+    - source: tacitus-ann
+      locator: '2.6'
+      quote: >-
+        the Rhine , flowing seawards in a single channel past insignificant islets, divides in two, so to speak, at the Batavian frontier
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    The island of the Batavi, between the Old Rhine and the Waal, from where the
+    river divides to the sea. It is cut to that shape by the Frisii on one side
+    and Belgica on the other. Pliny puts the Canninefates on it too.
+
+- id: germania
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - [7.6, 50.0]
+        - [6.8, 50.6]
+        - [5.9, 51.3]
+        - [5.8, 51.85]
+        - [6.0, 52.3]
+        - [6.8, 53.0]
+        - [7.5, 53.2]
+        - [8.5, 53.4]
+        - [9.3, 53.6]
+        - at: [9.95, 53.47]
           note: the Elbe
-        - [10.6, 53.37]
-        - [11.5, 53.05]
-        - [12.0, 52.5]
-        - at: [11.65, 52.13]
-          note: up the Elbe to the Saale
-        - [11.95, 51.95]
-        - [11.95, 51.45]
-        - [11.65, 50.95]
-        - [11.7, 50.4]
-        - at: [10.5, 50.5]
-          note: the Thuringian Forest
-        - [9.5, 50.15]
-        - at: [8.7, 50.05]
-          note: the Main
+        - at: [11.93, 51.95]
+          via: river
+          note: up the Elbe to the mouth of the Saale
+        - at: [11.6, 50.7]
+          via: river
+          note: up the Saale
+        - at: [10.9, 50.3]
+          via: curve
+        - at: [10.16, 49.67]
+          via: curve
+          note: the Augustan base at Marktbreit on the Main
+        - at: [9.3, 49.85]
+          via: curve
+        - at: [8.27, 50.0]
+          via: curve
+          note: the Rhine at Mogontiacum
   sources:
     - source: velleius
       locator: '2.106.2'
@@ -7558,40 +7759,89 @@
       quote: >-
         I brought peace to the Gallic and Spanish provinces as well as to Germania , throughout the area bordering on the Ocean from Cadiz to the mouth of the Elbe .
       supports: [construction]
+    - source: strabo
+      locator: '7.1.3'
+      quote: >-
+        Germania has also the Salas River; and it was between the Salas and the Rhenus that Drusus Germanicus , while he was successfully carrying on the war, came to his end.
+      supports: [construction]
+    - source: livius-marktbreit
+      locator: 'Marktbreit'
+      quote: >-
+        a large base was built on a hilltop
+      supports: [construction]
+    - { source: hydrorivers }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
-    The country between the Rhine and the Elbe that Rome held in part, its west
-    edge the Rhine, its south the Main and the hills to the Saale. The southern
-    line is a convention: no text says how far authority reached.
+    The country between the Rhine and the Elbe that Rome held in part. Its west
+    is the Rhine and its east the Elbe, to which Augustus' armies came and
+    where he stopped them, and above the Elbe's bend the Saale, by which
+    Drusus was campaigning. The southern edge is a convention: no text says how
+    far authority reached. It runs near the Main, taking in the base built at
+    Marktbreit.
 
 - id: boiohaemum
   evidence: derived
   construction:
     - method: outline
       edge:
-        - [12.1, 50.3]
-        - [13.0, 50.5]
-        - [14.3, 50.95]
-        - [15.0, 51.0]
-        - [16.0, 50.65]
-        - [16.9, 50.1]
-        - [16.0, 49.4]
-        - [15.0, 49.0]
-        - [14.0, 48.6]
-        - [13.2, 49.1]
-        - [12.45, 49.75]
+        - at: [12.97, 50.39]
+          via: crest
+          note: along the Ore Mountains
+        - at: [14.2, 50.85]
+          via: crest
+          note: to the Elbe gap
+        - at: [14.75, 50.8]
+          via: curve
+          note: across the Lusatian hills
+        - at: [15.74, 50.74]
+          via: crest
+          note: along the Giant Mountains
+        - at: [16.85, 50.2]
+          via: crest
+          note: along the Sudetes
+        - at: [16.2, 49.75]
+          via: crest
+        - at: [15.5, 49.3]
+          via: crest
+        - at: [15.0, 48.95]
+          via: crest
+        - at: [14.65, 48.65]
+          via: crest
+        - at: [13.84, 48.77]
+          via: crest
+          note: along the Bohemian Forest
+        - at: [13.13, 49.11]
+          via: crest
+          note: along the Bohemian Forest
+        - at: [12.78, 49.38]
+          via: crest
+          note: along the Bohemian Forest
+        - at: [12.4, 49.85]
+          via: crest
+          note: along the Upper Palatine Forest
+        - at: [12.15, 50.1]
+          via: crest
+          note: back to the Fichtelgebirge
   sources:
     - source: strabo
       locator: '7.1.3'
       quote: >-
         Here, too, is the Hercynian Forest , and also the tribes of the Suevi , some of which dwell inside the forest, as, for instance, the tribes of the Coldui , in whose territory is Boihaemum, the domain of Marabodus
       supports: [construction]
+    - source: velleius
+      locator: '2.108.1'
+      quote: >-
+        now dwelt in the plains surrounded by the Hercynian forest
+      supports: [construction]
+    - { source: mapterhorn }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
     Bohemia, the basin ringed by the Bohemian Forest, the Ore Mountains and the
-    Sudetes, where Maroboduus settled the Marcomanni. The outline follows the
-    ring of hills roughly.
+    Sudetes, where Maroboduus settled the Marcomanni, in "the plains surrounded
+    by the Hercynian forest". The border follows the watershed of those ranges
+    and, on the south-east, of the Moravian highlands, which no text names. Maroboduus' power reached peoples beyond the ring, which are
+    not drawn.

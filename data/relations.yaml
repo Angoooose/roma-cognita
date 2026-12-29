@@ -3372,6 +3372,30 @@
   confidence: probable
   review: needs-check
 
+- polity: batavi
+  type: allied-to
+  of: rome
+  from: before 12 BCE
+  to: after 14 CE
+  sources:
+    - source: tacitus-germania
+      locator: '29'
+      quote: >-
+        Manet honos et antiquae societatis insigne
+      supports: [polity, type, of]
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        passing along the very island of the Batavians
+      supports: [from]
+    - source: tacitus-ann
+      locator: '2.6'
+      quote: >-
+        The Isle of Batavia was ordained as the meeting place
+      supports: [to]
+  confidence: probable
+  review: needs-check
+
 - polity: chauci
   type: client-of
   of: rome

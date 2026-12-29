@@ -1,0 +1,25 @@
+# Sources for the ground north of the Alps: Germany, Bohemia and the Norican foreland.
+- id: ptolemy
+  kind: ancient
+  citation: Claudius Ptolemy, Geography
+  edition: the English text on ToposText
+  url: https://topostext.org/work/209
+
+- id: leiza-noricum
+  kind: modern
+  citation: >-
+    Leibniz-Zentrum für Archäologie, "Noricum: Development of the Roman
+    Provincial Structure"
+  url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_englisch.htm
+
+- id: toth-1977
+  kind: modern
+  citation: >-
+    E. Tóth, "Die Entstehung der gemeinsamen Grenzen zwischen Pannonien und
+    Noricum", Arheološki vestnik 28 (1977) 80–88
+  url: https://ojs.zrc-sazu.si/av/article/download/9348/8439/25435
+
+- id: livius-marktbreit
+  kind: modern
+  citation: J. Lendering, "Marktbreit", Livius.org
+  url: https://livius.org/articles/place/marktbreit
