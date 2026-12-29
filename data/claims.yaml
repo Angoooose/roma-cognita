@@ -28901,13 +28901,13 @@
       locator: '51.26.5'
       quote: >-
         he marched upon Genucla, the most strongly defended fortress of the
-        kingdom of Zyraxes
-      supports: [polity, from]
+        kingdom of Zyraxes … he took the place
+      supports: [polity, relation, from, to]
     - source: cassius-dio
       locator: '51.26.6'
       quote: >-
         These were his achievements among the Getae
-      supports: [to]
+      supports: [polity]
   confidence: uncertain
   review: needs-check
   note: >-
