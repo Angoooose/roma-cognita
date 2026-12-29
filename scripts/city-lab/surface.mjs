@@ -5,6 +5,8 @@ const lab = (window.cityLab = {
   reused: 0,
   session: 0,
   pending: 0,
+  joined: 0,
+  joinedAllocations: 0,
   wheelUntil: 0,
   frame(map) {
     lab.blocked = false
@@ -43,6 +45,7 @@ const lab = (window.cityLab = {
   },
   opts: {
     focus: 3,
+    join: true,
     iter: 2,
     k: 0.8,
     filter: -0.45,
@@ -76,7 +79,28 @@ window.addEventListener('keydown', toggle)
 if (import.meta.hot)
   import.meta.hot.dispose(() => window.removeEventListener('keydown', toggle))
 
+function captureTarget(THREE, renderer, width, height) {
+  const source = new THREE.RenderTarget(width, height, {
+    type: renderer.getOutputBufferType(),
+    samples: renderer.samples,
+    depthTexture: new THREE.DepthTexture(width, height),
+  })
+  source.storeMultisampledColorBuffer = true
+  source.storeMultisampledDepthBuffer = true
+  return source
+}
+
+function releaseWhole(layer) {
+  clearTimeout(layer.wholeTimer)
+  if (!layer.whole) return
+  layer.whole.gpu?.buf.destroy()
+  layer.whole.source.dispose()
+  layer.whole = null
+  layer.last = null
+}
+
 export function release(layer) {
+  releaseWhole(layer)
   clearTimeout(layer.releaseTimer)
   layer.releaseTimer = null
   for (const slot of layer.strips ?? []) {
@@ -161,9 +185,16 @@ export function motion(layer, THREE) {
   // band cache. Always draw the resting frame in full. Discard the grace
   // period if the scene asks for another draw at the same pose.
   if (!changed) {
+    // A gesture may resume within the cache grace period. Once that
+    // expires a new gesture always starts with fresh sources.
+    if (layer.whole) {
+      clearTimeout(layer.wholeTimer)
+      layer.wholeTimer = setTimeout(() => releaseWhole(layer), 3000)
+    }
     layer.holdUntil = wasMoving ? performance.now() + 350 : 0
     return false
   }
+  clearTimeout(layer.wholeTimer)
   const opt = lab.opts
   opt.force = !wasMoving && !layer.primed && !(performance.now() < layer.holdUntil)
   layer.primed = false
@@ -195,20 +226,14 @@ function reuse(opt, THREE) {
     this.strips.length !== n ||
     this.strips[0].source.height !== H
   ) {
+    releaseWhole(this)
     for (const a of this.strips ?? []) {
       a.gpu?.buf.destroy()
       a.source.dispose()
     }
-    this.strips = Array.from({ length: n }, () => {
-      const source = new THREE.RenderTarget(W, H, {
-        type: r.getOutputBufferType(),
-        samples: r.samples,
-        depthTexture: new THREE.DepthTexture(W, H),
-      })
-      source.storeMultisampledColorBuffer = true
-      source.storeMultisampledDepthBuffer = true
-      return { source }
-    })
+    this.strips = Array.from({ length: n }, () => ({
+      source: captureTarget(THREE, r, W, H),
+    }))
     this.layer?.dispose()
     this.layer = new THREE.RenderTarget(w, h, {
       type: r.getOutputBufferType(),
@@ -258,7 +283,8 @@ function reuse(opt, THREE) {
       return 0
     }
     let risk = 0
-    const transform = slot.key.clone().multiply(inv)
+    const capture = slot.shared ? this.whole : slot
+    const transform = capture.key.clone().multiply(inv)
     for (const x of [-1, 1])
       for (const y of [1 - (index * 2) / n, 1 - ((index + 1) * 2) / n]) {
         for (const plane of planes) {
@@ -269,7 +295,9 @@ function reuse(opt, THREE) {
             1,
           ).applyMatrix4(transform)
           const u0 = ((1 + v.x / v.w) * W) / 2
-          const v0 = ((1 - v.y / v.w) * H) / 2
+          // Keep the coverage test in the nominal band's coordinates,
+          // including when several bands reference one larger image.
+          const v0 = ((1 - v.y / v.w) * capture.source.height) / 2 + capture.top - top
           const horizontal = Math.min(u0, W - u0) / ((W - w) / 2)
           const vertical = Math.min(v0, H - v0) / ((H - h / n) / 2)
           const danger = Math.max(1 - horizontal, 1 - vertical)
@@ -298,17 +326,37 @@ function reuse(opt, THREE) {
   const order = this.strips
     .map((_, i) => i)
     .sort((i, j) => this.strips[j].age - this.strips[i].age)
+  // A fast zoom out can uncover every band. Draw their union
+  // once at the same pixel scale. Each later repair switches just its
+  // band back to a private target. The shared capture stays immutable.
+  const unionHeight = this.strips[n - 1].top + H - this.strips[0].top
+  const join =
+    opt.join &&
+    redraw.size === n &&
+    n === 3 &&
+    performance.now() < lab.wheelUntil &&
+    unionHeight <= d.limits.maxTextureDimension2D
+  if (join) lab.joined++
+  if (join && !this.whole) {
+    const source = captureTarget(THREE, r, W, unionHeight)
+    lab.joinedAllocations++
+    const { pad, top } = this.strips[0]
+    this.whole = { source, pad, top }
+  }
   const draws = []
-  for (let j = 0; j < n; j++) {
-    const index = order[j],
-      slot = this.strips[index]
+  for (const index of order) {
+    const band = this.strips[index]
+    if (redraw.has(index)) band.shared = join
+    if (join && index !== 0) continue
+    const slot = band.shared ? this.whole : band
     const top = slot.top
     if (redraw.has(index)) {
+      const height = slot.source.height
       const original = c.projectionMatrix.clone()
       c.projectionMatrix.elements[0] *= w / W
-      c.projectionMatrix.elements[5] *= h / H
+      c.projectionMatrix.elements[5] *= h / height
       c.projectionMatrix.elements[8] = (W - w - 2 * slot.pad) / W
-      c.projectionMatrix.elements[9] = (h - 2 * top - H) / H
+      c.projectionMatrix.elements[9] = (h - 2 * top - height) / height
       c.projectionMatrixInverse.copy(c.projectionMatrix).invert()
       slot.key = new THREE.Matrix4().multiplyMatrices(
         c.projectionMatrix,
@@ -468,7 +516,7 @@ return max(val,vec4f(0.));
         0,
       ]),
     )
-    draws.push({ pipe, group, top, index })
+    draws.push({ pipe, group, top: band.top, index })
   }
   const out = b.get(this.layer.texture).texture
   const enc = d.createCommandEncoder()
@@ -494,7 +542,8 @@ return max(val,vec4f(0.));
       if (next.index === index + 1)
         hi = Math.min(hi, Math.max(next.top, Math.ceil((h * (index + 1)) / n)))
     }
-    pass.setScissorRect(0, lo, w, hi - lo)
+    if (join) pass.setScissorRect(0, 0, w, h)
+    else pass.setScissorRect(0, lo, w, hi - lo)
     pass.setPipeline(pipe)
     pass.setBindGroup(0, group)
     pass.draw(3)

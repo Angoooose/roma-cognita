@@ -31,3 +31,9 @@ Check `worstInputGap` alongside `worst`. A long gap in synthetic input means the
 For consecutive distinct zoom positions, `drawGap` measures the 95th percentile between draw starts. `gap` measures the same percentile between WebGPU completion callbacks and `over50ms` counts gaps above 50 ms.
 
 On Macs that report Metal queue times, `gpuTime` brackets the gesture and its half-second settling window with two samples. Chrome identifies its GPU process via the DevTools protocol. `chromeMs` and `otherMs` sum reported GPU time for that process and the remaining clients. `topOther` lists up to three other process IDs with their milliseconds. Compare trials of similar duration and competing load. WindowServer includes presentation work for the benchmark itself. These counters can overlap, so their sum is unsuitable as a utilization percentage. Treat trials with client turnover (`churn`) cautiously. A client that starts and stops between samples can go unobserved. A null result means attribution was unavailable.
+
+## Shared redraw on wheel input
+
+When a zoom exposes all three bands at once, the preview draws the full padded region in one pass. Each band references the same color and depth until its own next redraw. The camera scale, sampling, coverage checks and refresh cadence stay the same. The shared render target adds about 331 MiB of attachments at 2880 × 1720 and expires after three seconds at rest.
+
+Run `node scripts/city-lab/wheel.mjs 5326 --join` to compare a shared capture with three separate ones in both orders. Both paths reuse surfaces. The `joined` counter records combined draws and `allocations` counts new shared targets within the sample. For manual comparison, set `cityLab.opts.join = false` in the preview console and let the camera settle before zooming.

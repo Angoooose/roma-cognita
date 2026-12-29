@@ -113,7 +113,8 @@ try {
     gpuTime = gpuDelta(start, end, processInfo.find((p) => p.type === 'GPU')?.id)
   })
   console.log('ready')
-  const focused = process.argv.includes('--fast')
+  const compareJoin = process.argv.includes('--join')
+  const focused = compareJoin || process.argv.includes('--fast')
   for (const name of focused ? ['fast'] : ['fast', 'bursts', 'boundary', 'gentle']) {
     for (const enabled of focused
       ? [true, false, false, true]
@@ -123,17 +124,20 @@ try {
       const before = await backgroundGpu()
       await p.mouse.move(844, 504)
       const r = await p.evaluate(
-        async ([enabled, name]) => {
+        async ([enabled, name, compareJoin]) => {
           const { view, renderer, miniature } = map,
             q = renderer.backend.device.queue
           const wait = (t) => new Promise((r) => setTimeout(r, t))
-          cityLab.enabled = enabled
+          cityLab.enabled = compareJoin || enabled
+          cityLab.opts.join = !compareJoin || enabled
           const km = name === 'boundary' ? 2.35 : 5
           Object.assign(view.state, home, { distance: km * 1000 })
           view.apply()
           await wait(1500)
           await q.onSubmittedWorkDone()
           await window.startGpuSample()
+          const joined = cityLab.joined,
+            allocations = cityLab.joinedAllocations
           const rows = []
           let last = 0,
             worstInputGap = 0
@@ -203,6 +207,8 @@ try {
           const draws = moving.slice(1).map((r, i) => r.t - moving[i].t)
           if (moving.length < 2) throw Error('Too few completed zoom frames')
           return {
+            joined: cityLab.joined - joined,
+            allocations: cityLab.joinedAllocations - allocations,
             movingFps: +(moving.length / (duration / 1000)).toFixed(1),
             drawGap: quant(draws),
             over50ms: gaps.filter((ms) => ms > 50).length,
@@ -221,12 +227,12 @@ try {
             ),
           }
         },
-        [enabled, name],
+        [enabled, name, compareJoin],
       )
       const after = await backgroundGpu()
       console.log(
         name,
-        enabled,
+        compareJoin ? (enabled ? 'joined' : 'separate') : enabled,
         JSON.stringify({ ...r, gpuTime, backgroundGpuPct: { before, after } }),
       )
     }
