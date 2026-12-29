@@ -3913,25 +3913,40 @@
           note: the crest of the Rhodope, above the Via Egnatia
         - at: [26.3, 41.2]
           note: the Hebrus
-        - [27.0, 41.15]
-        - at: [27.9, 41.3]
-          note: inland of the Propontis, whose Greek cities were free
-        - at: [28.096, 41.635]
-          pleiades: '511404'
-          note: Salmydessus
-        - [28.4, 41.6]
+        - { at: [26.75, 41.04], via: curve }
+        - { at: [27.2, 41.07], via: curve }
+        - {
+            at: [27.7, 41.13],
+            via: curve,
+            note: 'inland of the Propontis, whose seaboard was Greek',
+          }
+        - {
+            at: [28.25, 41.23],
+            via: curve,
+            note: 'the Astae, above Byzantium (Strabo 7.6.2)',
+          }
+        - { at: [28.75, 41.4], via: curve }
+        - [28.4, 41.8]
         - [28.2, 42.0]
-        - at: [27.85, 42.1]
-          note: south of Apollonia
-        - at: [27.45, 42.3]
-          note: inland of Apollonia, Anchialus and Mesembria
+        - { at: [27.85, 42.1], via: curve, note: south of Apollonia }
+        - {
+            at: [27.45, 42.3],
+            via: curve,
+            note: 'inland of Apollonia, Anchialus and Mesembria',
+          }
+        - { at: [27.45, 42.6], via: curve }
         - at: [27.6, 42.85]
           note: the eastern end of the Haemus
         - at: [24.0, 42.75]
           via: crest
           note: the crest of the Haemus
-        - at: [23.8, 42.3]
-          note: east of the Dentheletae of the upper Strymon
+        - { at: [23.75, 42.55], via: curve }
+        - {
+            at: [23.8, 42.3],
+            via: curve,
+            note: east of the Dentheletae of the upper Strymon,
+          }
+        - { at: [23.88, 42.0], via: curve }
   sources:
     - source: strabo
       locator: '7.8.47 (fr. 47)'
@@ -3946,6 +3961,11 @@
         the districts beyond the Strymon, extending as far as the mouth of the
         Pontus and the Haemus, all belong to the Thracians, except the
         seaboard. This seaboard is inhabited by Greeks
+      supports: [construction]
+    - source: strabo
+      locator: '7.6.2'
+      quote: >-
+        above Byzantium is situated the tribe of the Astae
       supports: [construction]
     - source: pliny-nh
       locator: '4.40'
@@ -3969,9 +3989,10 @@
     - method: outline
       edge:
         - [28.2, 42.0]
-        - [27.85, 42.1]
-        - [27.45, 42.3]
-        - [27.6, 42.85]
+        - [27.75, 41.95]
+        - [27.2, 42.25]
+        - [27.25, 42.65]
+        - [27.55, 42.9]
         - { at: [27.75, 43.2], via: curve, note: Odessus }
         - { at: [28.0, 43.45], via: curve, note: Dionysopolis }
         - { at: [28.45, 43.8], via: curve, note: Callatis }
@@ -4063,26 +4084,34 @@
       edge:
         - at: [14.05, 44.95]
           note: mouth of the Arsia (Raša)
-        - [14.2, 45.2]
-        - at: [14.5, 45.4]
-          note: behind Tarsatica
-        - [14.9, 45.15]
-        - at: [15.3, 44.6]
-          note: the Velebit, the coastal range of Liburnia
-        - [15.7, 44.1]
-        - at: [16.0, 43.85]
-          note: the Titius (Krka) at Scardona; the Delmatae held the hinterland
-        - [16.55, 43.6]
-        - at: [16.8, 43.45]
-          note: behind Salona
-        - [17.35, 43.2]
-        - at: [17.75, 43.1]
-          note: Narona on the Naro (Neretva)
-        - [18.35, 42.65]
-        - [18.8, 42.35]
-        - [19.3, 42.2]
-        - at: [19.7, 41.95]
-          note: the Drilon above Lissus
+        - { at: [14.2, 45.2], via: curve }
+        - { at: [14.5, 45.4], via: curve, note: behind Tarsatica }
+        - { at: [14.9, 45.15], via: curve }
+        - {
+            at: [15.3, 44.6],
+            via: curve,
+            note: 'the Velebit, the coastal range of Liburnia',
+          }
+        - { at: [15.7, 44.1], via: curve }
+        - {
+            at: [16.0, 43.85],
+            via: curve,
+            note: the Titius (Krka) at Scardona; the Delmatae held the hinterland,
+          }
+        - { at: [16.55, 43.6], via: curve }
+        - { at: [16.8, 43.45], via: curve, note: behind Salona }
+        - { at: [17.35, 43.2], via: curve }
+        - { at: [17.75, 43.1], via: curve, note: Narona on the Naro (Neretva) }
+        - { at: [18.35, 42.65], via: curve }
+        - { at: [18.8, 42.4], via: curve }
+        - { at: [19.3, 42.27], via: curve }
+        - {
+            at: [19.6, 42.18],
+            via: curve,
+            note: 'behind Scodra, a town of Roman citizens (Pliny 3.144)',
+          }
+        - { at: [19.72, 42.0], via: curve }
+        - [19.7, 41.95]
         - at: [19.6, 41.72]
           note: mouth of the Drilon
         - [19.2, 41.7]
@@ -4128,6 +4157,12 @@
         grant of the town, after fortifying it with great care, opened their
         gates to Antony
       supports: [construction]
+    - source: pliny-nh
+      locator: '3.144'
+      quote: >-
+        the river Drilo , and, upon it, Scodra , a town with the rights of Roman
+        citizens, situate at a distance of eighteen miles from the sea
+      supports: [construction]
     - { source: suetonius-iul, locator: '22' }
     - { source: caesar-bc, locator: '3.40' }
     - { source: wilkes-1969, locator: 'pp. 37–41' }
@@ -4149,6 +4184,7 @@
       edge:
         - [15.9, 43.9]
         - { at: [16.3, 44.2], via: curve, note: the upper Titius (Krka) }
+        - { at: [16.65, 44.2], via: curve }
         - { at: [17.0, 44.05], via: curve }
         - { at: [17.6, 43.6], via: curve, note: Delminium on its plateau inside }
         - [17.85, 43.2]
@@ -4182,18 +4218,17 @@
       edge:
         - at: [14.45, 45.45]
           note: behind Tarsatica, on illyricum's inland edge
-        - at: [14.72, 45.5]
-          note: near the source of the Colapis (Kupa)
-        - at: [15.55, 45.49]
-          via: river
-          note: down the Colapis, short of the Pannonian plain
-        - [15.8, 45.1]
-        - at: [15.87, 44.81]
-          note: the Oeneus (Una) at Bihać
-        - at: [16.1, 44.36]
-          via: river
-          note: up the Una towards its source
-        - [16.3, 44.2]
+        - { at: [14.72, 45.5], via: curve, note: near the source of the Colapis (Kupa) }
+        - { at: [15.1, 45.48], via: curve }
+        - {
+            at: [15.55, 45.42],
+            via: curve,
+            note: 'the Colapis, which flows through their country',
+          }
+        - { at: [15.8, 45.1], via: curve }
+        - { at: [15.9, 44.81], via: curve, note: 'the Oeneus (Una) at Bihać' }
+        - { at: [16.1, 44.45], via: curve }
+        - { at: [16.3, 44.2], via: curve }
         - [15.9, 43.9]
         - [15.6, 44.15]
         - [15.2, 44.55]
@@ -4225,14 +4260,12 @@
   note: >-
     The Iapydes behind the Liburnian coast: the Ogulin, Gacka and Lika
     plateaux, round Strabo's four cities (Metulum, Arupini, Monetium, Vendo;
-    4.6.10, 7.5.4) and Appian's Terponus (Ill. 18). The northern edge on the
-    Colapis and the eastern on the Una are conventions: Strabo says the Colapis
-    flows through the Iapodes' country (7.5.2), so their ground may have
-    straddled it, and the Una as their limit is the usual archaeological one,
-    not confirmed here in the scholarship. Takes the coast's edge from
-    illyricum and the south from delmatae. Strabo also
-    gives the Iapodes a coast of a thousand stadia before the Liburni's
-    (7.5.4); that strip is drawn in illyricum, which this atom does not cut.
+    4.6.10, 7.5.4) and Appian's Terponus (Ill. 18). No text read gives them a
+    border: the north and east are a zone towards the Colapis, which Strabo has
+    flowing through their country (7.5.2), and the Una. Takes the coast's edge
+    from illyricum and the south from delmatae. Strabo also gives the Iapodes a
+    coast of a thousand stadia before the Liburni's (7.5.4); that strip is drawn
+    in illyricum, which this atom does not cut.
 
 - id: thessalia
   evidence: derived
@@ -5947,17 +5980,15 @@
         - at: [20.46, 44.83]
           via: river
           note: down the Danube to the mouth of the Sava
-        - at: [19.9, 44.65]
-        - at: [19.35, 44.75]
-          note: the lower Drina
-        - at: [18.6, 44.7]
-          note: a line south of the Sava, where the provincial border later ran
-        - [17.8, 44.75]
-        - [17.0, 44.85]
-        - [16.2, 45.0]
-        - [15.8, 45.1]
-        - [15.2, 45.3]
-        - [14.6, 45.45]
+        - { at: [19.9, 44.72], via: curve }
+        - { at: [19.35, 44.75], via: curve, note: the lower Drina }
+        - { at: [18.6, 44.75], via: curve, note: 'south of the Sava, among the Breuci' }
+        - { at: [17.8, 44.72], via: curve }
+        - { at: [17.0, 44.86], via: curve }
+        - { at: [16.2, 45.02], via: curve }
+        - { at: [15.8, 45.1], via: curve }
+        - { at: [15.2, 45.3], via: curve }
+        - { at: [14.6, 45.45], via: curve }
         - at: [14.85, 45.9]
           note: east of Emona's country, which was Italy's
         - at: [14.9, 46.45]
@@ -5988,8 +6019,8 @@
   review: needs-check
   note: >-
     The ground Augustus says he took up to the Danube (RG 30). Its north and
-    east are the river; its south is a line below the Sava near the later
-    border with Dalmatia, which no Augustan text gives; its west is Noricum,
+    east are the river; its south is a zone below the Sava towards the
+    Dalmatians, as Strabo has it (7.5.10), with no line that any text gives; its west is Noricum,
     and it stops short of Emona, a town of Italy (Šašel Kos). The strip of Noricum's side between the Alps and the
     Danube above Vienna is not in it.
 
@@ -5998,19 +6029,19 @@
   construction:
     - method: outline
       edge:
-        - [15.8, 45.1]
-        - [16.2, 45.0]
-        - [17.0, 44.85]
-        - [17.8, 44.75]
-        - at: [18.6, 44.7]
-          note: Pannonia's southern line
-        - at: [19.35, 44.75]
-          note: the Drina
-        - [19.15, 44.2]
-        - [18.9, 43.6]
-        - [19.3, 42.8]
-        - [19.7, 42.3]
-        - [19.3, 42.2]
+        - [15.8, 45.3]
+        - [17.0, 45.1]
+        - [18.6, 44.95]
+        - [19.35, 44.95]
+        - { at: [19.35, 44.75], note: "the lower Drina, on Pannonia's edge" }
+        - { at: [19.18, 44.3], via: curve, note: 'towards the Drina, a convention' }
+        - { at: [19.02, 43.8], via: curve }
+        - { at: [19.0, 43.35], via: curve }
+        - { at: [19.3, 42.85], via: curve }
+        - { at: [19.75, 42.45], via: curve }
+        - { at: [20.25, 42.1], via: curve, note: "the Drin valley, on Moesia's side" }
+        - [19.7, 41.95]
+        - { at: [19.3, 42.2] }
         - [18.35, 42.65]
         - [17.4, 43.1]
         - [16.0, 43.85]
@@ -6036,8 +6067,9 @@
   review: needs-check
   note: >-
     The mountain country behind the Dalmatian coast, of the Mazaei,
-    Daesitiatae and their neighbours. Its edges are Pannonia's line, the Drina
-    taken as a convention, and the coastal ground already drawn.
+    Daesitiatae and their neighbours. Its edges are Pannonia's zone, a curve on the
+    side of the Drina, which no text read makes a border, and the coastal ground
+    already drawn.
 
 - id: moesia
   evidence: schematic
@@ -6046,28 +6078,36 @@
       edge:
         - at: [20.46, 44.83]
           note: the mouth of the Sava, where Pliny has Moesia begin
-        - at: [25.4, 43.62]
+        - at: [25.13, 43.67]
           via: river
-          note: down the Danube to about Novae; below it the bank is not drawn
+          note: down the Danube to Dimum, where the ripa Thraciae began
+        - { at: [25.25, 43.2], via: curve }
         - at: [25.3, 42.8]
           note: the Haemus
         - at: [24.0, 42.75]
           via: crest
-          note: the crest of the Haemus, the Thracian kingdom's line
-        - at: [22.7, 43.3]
-          note: along the Balkan range, leaving Serdica's basin out
-        - [22.6, 42.4]
+          note: the Haemus, whose Danube side Pliny gives to the Moesi and Getae (4.41)
+        - at: [22.75, 43.3]
+          via: crest
+          note: along the Balkan range, leaving the Serdi's basin out
+        - { at: [22.55, 42.9], via: curve }
+        - {
+            at: [22.45, 42.4],
+            via: curve,
+            note: 'between the Dardani and the Thracian peoples of the upper Strymon',
+          }
+        - { at: [22.25, 42.0], via: curve }
         - [22.3, 41.72]
         - [21.2, 41.85]
         - [20.6, 41.95]
         - [20.2, 42.05]
-        - [19.7, 42.3]
-        - [19.3, 42.8]
-        - [18.9, 43.6]
-        - [19.15, 44.2]
-        - at: [19.35, 44.75]
-          note: the Drina
-        - [19.9, 44.65]
+        - [19.55, 42.55]
+        - [19.05, 42.9]
+        - [18.7, 43.35]
+        - [18.75, 43.8]
+        - [18.9, 44.3]
+        - [19.35, 44.9]
+        - [19.9, 44.9]
   sources:
     - source: pliny-nh
       locator: '3.149'
@@ -6077,6 +6117,12 @@
         confluence previously mentioned. In it are the Dardani , the Celegeri ,
         the Triballi , the Timachi , the Moesi
       supports: [construction]
+    - source: pliny-nh
+      locator: '4.41'
+      quote: >-
+        The sides of it that look in the opposite direction and slope towards the
+        Ister are inhabited by the Moesi , the Getae
+      supports: [construction]
     - { source: barrington, locator: 'maps 21–22' }
     - { source: hydrorivers }
   confidence: uncertain
@@ -6084,8 +6130,167 @@
   note: >-
     Moesia along the right bank from the Sava, with the Dardani and Triballi
     (Pliny 3.149, of his own day, when it reached the Black Sea). Under
-    Augustus its east end is unknown: the lower bank and the Dobrudja are
-    often given to the Thracian kings, so they are left blank.
+    Augustus its east end is unknown; it stops at Dimum, and the bank below is
+    ripa-thraciae. The side towards Dalmatia and the upper Strymon is a zone.
+
+- id: ripa-thraciae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [25.05, 43.75]
+          note: the Danube at Dimum
+        - [26.0, 44.0]
+        - [27.0, 44.35]
+        - [27.6, 44.8]
+        - [27.7, 45.35]
+        - [28.3, 45.5]
+        - [29.8, 45.4]
+        - [29.7, 44.8]
+        - [28.3, 43.5]
+        - [27.6, 42.55]
+        - at: [25.3, 42.5]
+          note: south of the Haemus, on thracia-odrysae, whose crest it takes
+        - { at: [25.2, 43.2], via: curve }
+  sources:
+    - source: matei-popescu-2010
+      locator: 'p. 245'
+      url: http://filip-nikolov.com/files/%D0%A0%D0%B0%D1%86%D0%B8%D0%B0%D1%80%D0%B8%D1%8F/6.%20%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0/PDF/%D0%9B%D0%B0%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0/Matei-Popescu,%20Florian%20%20The%20Roman%20Army%20in%20Moesia%20Inferior.pdf
+      quote: >-
+        The homonym tax district extended from Dimum (Belene) to the Danube flow
+        into the sea.
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.41'
+      quote: >-
+        The sides of it that look in the opposite direction and slope towards the
+        Ister are inhabited by the Moesi , the Getae
+      supports: [construction]
+    - { source: barrington, locator: 'maps 22–23' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The right bank of the lower Danube from Dimum to the delta, with the inner
+    Dobrudja, between the Haemus and the river. Scholars call it the ripa
+    Thraciae, the Thracian bank; the name's extent is that of a later tax
+    district, and how far the kings' ground reached is not known (Matei-Popescu).
+    Takes Moesia's edge, the river from dacia and the coast from pontic-cities.
+
+- id: byzantium
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [28.45, 40.85]
+        - { at: [28.55, 41.04], via: curve, note: the Athyras }
+        - { at: [28.6, 41.2], via: curve }
+        - { at: [28.8, 41.4], via: curve }
+        - [29.3, 41.4]
+        - [29.05, 40.98]
+  sources:
+    - source: strabo
+      locator: '7.6.2'
+      quote: >-
+        above Byzantium is situated the tribe of the Astae
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.46'
+      quote: >-
+        upon which is the town of Byzantium , a free state
+      supports: [construction]
+    - { source: barrington, locator: 'maps 52–53' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Byzantium's ground on the European side of the Bosporus. Its reach is not
+    known; the western edge at the Athyras is a convention, and the Propontis
+    coast beyond it, of other Greek cities, is left blank.
+
+- id: serdi
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - { at: [22.7, 43.48], via: curve }
+        - { at: [23.3, 43.15], via: curve }
+        - { at: [24.0, 42.8], via: curve }
+        - { at: [23.9, 42.4], via: curve }
+        - { at: [23.3, 42.45], via: curve, note: south of the basin of Serdica }
+        - { at: [22.2, 42.45], via: curve }
+        - { at: [22.4, 42.9], via: curve }
+  sources:
+    - source: cassius-dio
+      locator: '51.25.4'
+      quote: >-
+        the Maedi and the Serdi
+      supports: [construction]
+    - { source: barrington, locator: 'maps 21, 49' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Serdi of the basin that later took their name from the town of Serdica.
+    No text read gives their limits; the basin between the Haemus and the upper
+    Strymon is a convention. Takes its north from moesia and its east from
+    thracia-odrysae.
+
+- id: dentheletae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - { at: [22.3, 42.5], via: curve }
+        - { at: [22.7, 42.55], via: curve }
+        - { at: [23.3, 42.5], via: curve }
+        - { at: [24.0, 42.45], via: curve }
+        - { at: [23.9, 41.9], via: curve }
+        - { at: [23.3, 42.0], via: curve, note: 'towards the Maedi, down the Strymon' }
+        - { at: [22.6, 42.05], via: curve }
+        - { at: [22.1, 42.15], via: curve }
+  sources:
+    - source: pliny-nh
+      locator: '4.40'
+      quote: >-
+        the Denseletae and the Medi , dwelling upon the right bank of the Strymon
+      supports: [construction]
+    - source: strabo
+      locator: '7.5.12'
+      quote: >-
+        the Coralli , the Bessi , and some of the Medi and Dantheletae
+      supports: [construction]
+    - { source: barrington, locator: 'map 49' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Dentheletae of the upper Strymon, round the later Pautalia. No text
+    read gives their limits. Takes its edges from moesia, serdi and
+    thracia-odrysae.
+
+- id: maedi
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - { at: [22.1, 42.1], via: curve }
+        - { at: [22.7, 42.1], via: curve }
+        - { at: [23.3, 42.05], via: curve }
+        - { at: [24.0, 42.0], via: curve }
+        - [24.0, 41.8]
+        - [23.5, 41.4]
+        - [22.9, 41.5]
+        - [22.3, 41.65]
+  sources:
+    - source: strabo
+      locator: '7.8.36'
+      quote: >-
+        it flows out of the country of the Agrianes through that of the Medi and
+        Sinti
+      supports: [construction]
+    - { source: barrington, locator: 'map 49' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Maedi on the middle Strymon, between the Dentheletae and the Sinti of
+    Heraclea. Takes its south from macedonia.
 
 - id: sicilia
   evidence: surveyed

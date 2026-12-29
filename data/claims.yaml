@@ -28697,3 +28697,150 @@
   startedBy: [augustus-divides-herods-kingdom]
   confidence: probable
   review: draft
+
+- atom: ripa-thraciae
+  polity: getae
+  relation: independent
+  from: before 29 BCE
+  to: 29 BCE
+  sources:
+    - source: cassius-dio
+      locator: '51.26.5'
+      quote: >-
+        he marched upon Genucla, the most strongly defended fortress of the
+        kingdom of Zyraxes
+      supports: [polity, from]
+    - source: cassius-dio
+      locator: '51.26.6'
+      quote: >-
+        These were his achievements among the Getae
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Getan kings whom M. Crassus fought, Zyraxes and Dapyx among them. After
+    his campaign no text read says who held the lower bank until c. 12 CE, and it
+    is left blank.
+
+- atom: ripa-thraciae
+  polity: thracia-odrysae
+  relation: client
+  from: before 12 CE
+  to: after 14 CE
+  sources:
+    - source: ovid-pont
+      locator: '1.8.15–16'
+      quote: >-
+        Hanc ferus Odrysiis inopino Marte peremptis … cepit et in regem sustulit
+        arma Getes.
+      supports: [polity, from]
+    - source: ovid-pont
+      locator: '1.8.27–28'
+      quote: >-
+        Vt careo uobis, Stygias detrusus in oras, … quattuor autumnos Pleias orta
+        facit.
+      supports: [from]
+    - source: ovid-pont
+      locator: '4.7.25–26'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+      quote: >-
+        Sithonio regi ferus interceperat illam … hostis et ereptas uictor habebat
+        opes,
+      supports: [polity]
+    - source: matei-popescu-2010
+      locator: 'p. 245'
+      url: http://filip-nikolov.com/files/%D0%A0%D0%B0%D1%86%D0%B8%D0%B0%D1%80%D0%B8%D1%8F/6.%20%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0/PDF/%D0%9B%D0%B0%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0/Matei-Popescu,%20Florian%20%20The%20Roman%20Army%20in%20Moesia%20Inferior.pdf
+      quote: >-
+        former kingdom of Thracia becomes Roman province and when former ripa
+        Thraciae is also included in Moesia.
+      supports: [polity, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Ovid, in his fourth autumn of exile, has the Getae take Aegyssus from the
+    Odrysians, and the Thracian king's town recovered by a Roman officer. Scholars
+    call the whole bank below Novae the Thracian bank until Claudius. That the
+    inner Dobrudja was the kings' too is inferred from that.
+
+- atom: serdi
+  polity: serdi
+  relation: independent
+  from: before 29 BCE
+  to: 29 BCE
+  sources:
+    - source: cassius-dio
+      locator: '51.25.4'
+      quote: >-
+        He succeeded in subduing some of them, namely the Maedi and the Serdi
+      supports: [polity, from, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Subdued by M. Crassus in 29. No text read says who held the basin after
+    that, so it is left blank.
+
+- atom: dentheletae
+  polity: dentheletae
+  relation: allied
+  from: before 57 BCE
+  to: 29 BCE
+  sources:
+    - source: cicero-pis
+      locator: '84'
+      quote: >-
+        You waged a wicked and cruel war against the Denseletae, a nation which
+        has at all times been obedient to this empire
+      supports: [polity, relation, from]
+    - source: cassius-dio
+      locator: '51.23.4'
+      quote: >-
+        the part of Thrace belonging to the Dentheleti , which was under treaty
+        with the Romans
+      supports: [polity, relation, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    In treaty with Rome when M. Crassus defended them in 29. No text read says
+    how they stood afterwards.
+
+- atom: maedi
+  polity: maedi
+  relation: independent
+  from: before 92 BCE
+  to: 29 BCE
+  sources:
+    - source: obsequens
+      locator: '53'
+      url: https://www.thelatinlibrary.com/obsequens.html
+      quote: >-
+        Maedorum in Macedonia gens provinciam cruente vastavit.
+      supports: [polity, from]
+    - source: cassius-dio
+      locator: '51.25.4'
+      quote: >-
+        He succeeded in subduing some of them, namely the Maedi and the Serdi
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    They ravaged Macedonia in 92 and were subdued by M. Crassus in 29.
+
+- atom: byzantium
+  polity: byzantium
+  relation: allied
+  from: before 133 BCE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '12.62'
+      quote: >-
+        Beginning with the treaty … struck with ourselves, at the time of our war
+        against the pretender
+      supports: [polity, relation, from]
+    - source: pliny-nh
+      locator: '4.46'
+      quote: >-
+        upon which is the town of Byzantium , a free state
+      supports: [polity, to]
+  confidence: probable
+  review: needs-check

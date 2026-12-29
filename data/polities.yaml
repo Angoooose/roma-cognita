@@ -9649,14 +9649,19 @@
   names:
     - { text: Maedi, lang: la, preferred: true }
   from: before 92 BCE
-  to: after 92 BCE
+  to: 29 BCE
   sources:
     - source: obsequens
       locator: '53'
       url: https://www.thelatinlibrary.com/obsequens.html
       quote: >-
         Maedorum in Macedonia gens provinciam cruente vastavit.
-      supports: [kind, from, to]
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '51.25.4'
+      quote: >-
+        He succeeded in subduing some of them, namely the Maedi and the Serdi
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -9697,3 +9702,68 @@
   review: draft
   note: >-
     Cilicians of the hill country, who had never obeyed even the kings (Cicero, Fam. 15.4).
+
+- id: serdi
+  kind: people
+  names:
+    - { text: Serdi, lang: la, preferred: true }
+  from: before 29 BCE
+  to: 29 BCE
+  sources:
+    - source: cassius-dio
+      locator: '51.25.4'
+      quote: >-
+        He succeeded in subduing some of them, namely the Maedi and the Serdi
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A Thracian people of the basin of Serdica, known here from M. Crassus' war
+    on them.
+
+- id: dentheletae
+  kind: people
+  names:
+    - { text: Dentheletae, lang: la, preferred: true }
+    - { text: Denseletae, lang: la }
+  from: before 57 BCE
+  to: 29 BCE
+  sources:
+    - source: cicero-pis
+      locator: '84'
+      quote: >-
+        You waged a wicked and cruel war against the Denseletae, a nation which
+        has at all times been obedient to this empire
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '51.23.4'
+      quote: >-
+        the part of Thrace belonging to the Dentheleti , which was under treaty
+        with the Romans
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A Thracian people of the upper Strymon on Macedonia's border. Sitas was their
+    king when M. Crassus came to their defence in 29.
+
+- id: byzantium
+  kind: city-state
+  names:
+    - { text: Byzantium, lang: la, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '12.62'
+      quote: >-
+        Beginning with the treaty … struck with ourselves, at the time of our war
+        against the pretender
+      supports: [kind, from]
+    - source: pliny-nh
+      locator: '4.46'
+      quote: >-
+        upon which is the town of Byzantium , a free state
+      supports: [kind, to]
+  confidence: probable
+  review: draft

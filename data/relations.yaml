@@ -5199,3 +5199,44 @@
     that Mithridates should have the cities and land and Tigranes the people
     and movables (Justin 38.3); he sheltered his father-in-law from 71 and
     fought Lucullus for him. Ends with Tigranes' surrender to Pompey (66).
+
+- polity: dentheletae
+  type: allied-to
+  of: rome
+  from: before 57 BCE
+  to: 29 BCE
+  sources:
+    - source: cicero-pis
+      locator: '84'
+      quote: >-
+        You waged a wicked and cruel war against the Denseletae, a nation which
+        has at all times been obedient to this empire
+      supports: [type, of, from]
+    - source: cassius-dio
+      locator: '51.23.4'
+      quote: >-
+        the part of Thrace belonging to the Dentheleti , which was under treaty
+        with the Romans
+      supports: [type, of, to]
+  confidence: probable
+  review: needs-check
+
+- polity: byzantium
+  type: allied-to
+  of: rome
+  from: before 133 BCE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '12.62'
+      quote: >-
+        Beginning with the treaty … struck with ourselves, at the time of our war
+        against the pretender
+      supports: [type, of, from]
+    - source: pliny-nh
+      locator: '4.46'
+      quote: >-
+        upon which is the town of Byzantium , a free state
+      supports: [to]
+  confidence: probable
+  review: needs-check
