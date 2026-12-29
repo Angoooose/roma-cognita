@@ -3695,3 +3695,17 @@
   note: >-
     The excavator's own summary of the house's two phases and their dates; the book itself was
     not open to read.
+
+- id: getty-palmyra-essay
+  kind: modern
+  citation: >-
+    J. Aruz, essay on Palmyra, Return to Palmyra (Getty Research Institute online
+    exhibition)
+  url: https://www.getty.edu/research/exhibitions_events/exhibitions/palmyra/essay.html
+
+- id: council-gangra-letter
+  kind: ancient
+  citation: >-
+    Synodical Letter of the Council of Gangra (fourth century), trans. H. R. Percival,
+    Nicene and Post-Nicene Fathers, 2nd series, vol. 14
+  url: https://www.ccel.org/ccel/schaff/npnf214.viii.v.iii.html
