@@ -691,6 +691,12 @@
         the senate and Roman people so decreed
       supports: []
     - source: suetonius-tib
+      locator: '18'
+      url: https://topostext.org/work/202
+      quote: >-
+        The next year he returned to Germania, and realising that the disaster to Varus
+      supports: [from]
+    - source: suetonius-tib
       locator: '20'
       url: https://topostext.org/work/202
       quote: >-

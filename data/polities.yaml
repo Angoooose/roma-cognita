@@ -6074,6 +6074,11 @@
       quote: >-
         To Juba he gave portions of Gaetulia
       supports: [kind, from]
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
