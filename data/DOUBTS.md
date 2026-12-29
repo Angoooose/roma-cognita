@@ -106,9 +106,19 @@ questions by region. `npm run data:validate` prints every record still to check.
   Dalmatia (Velleius 2.110), though Siscia, Sirmium and Salona held: the ground
   the rebels had is not recorded.
 - _Pannonia and Moesia_: Pannonia's southern line, Dalmatia's inland one, and
-  Moesia's south, west and east are conventions. The bank of the Danube between
-  Noricum and Vienna is given to nobody, nor is the Dobrudja, nor the country of
-  Emona and Nauportus.
+  Moesia's south, west and east are conventions. No source read makes the Drina a
+  border.
+- _The lower Danube_ below Dimum, with the inner Dobrudja, is the Getae's in 29 BCE
+  (Dio 51.26) and the Thracian kings' from 12 CE (Ovid, Pont. 1.8, 4.7), who are
+  attested only at Aegyssus; between those years it is blank.
+- _The Serdi, Dentheletae and Maedi_ fill the ground round Serdica and the Strymon
+  to 29 BCE. Who held it once Crassus had fought there is not recorded.
+- _Noricum's foreland to the Danube_ is the Noricans' from c. 50 BCE on a modern
+  "probably" (LEIZA); Velleius (2.109.5) has them at Carnuntum in 6 CE.
+- _Emona, Nauportus and the Carni_ are Cisalpine from 49 BCE and Italy's from 42, on
+  Šašel Kos; the outline is a convention but for Atrans and the Karawanks.
+- _Bohemia_ is ringed by its mountains, as Velleius has it (2.108); no text gives its
+  Moravian side. _Germania's_ south, near the Main, is a convention.
 - _Moesia's status before Tiberius_: a governor in 6 CE (Dio 55.29.3), no tribute
   until Tiberius (App. Ill. 30); province or army command is open.
 - _Thrace after Augustus_ divided it stays one kingdom: no line is given.
@@ -475,7 +485,9 @@ want a reader's eye:
   Maritime Alps, Raetia and Istria before Augustus; the Cyclades, Lemnos and Imbros; the Tracheia west of Olba before
   37/36; Siwa and inner Sinai; the Propontic Greek cities; Gaul beyond the four
   peoples drawn, before 51; the Autrigones, Vascones and their neighbours
-  between the Cantabri and Pompaelo; the steppe north of the Crimea.
+  between the Cantabri and Pompaelo before 26 BCE, when Florus (2.33) has all Spain but
+  the Cantabri and Astures subject; the Ceutrones of the Tarentaise and the Uceni,
+  whose Roman unit no text read names; the steppe north of the Crimea.
 - **Inside a larger atom:** Issa (Illyricum); the Suebi's third of the Sequani
   (BG 1.31).
 
