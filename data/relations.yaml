@@ -2348,7 +2348,7 @@
         AND now Archelaus 's part of Judea was reduced into a province, and
         Coponius , one of the equestrian order among the Romans , was sent
         as a procurator
-      supports: [polity, type, from]
+      supports: [polity, type, from, of]
     - source: cassius-dio
       locator: '55.27.6'
       quote: >-
@@ -2386,9 +2386,10 @@
     - source: josephus-bj
       locator: '2.93'
       quote: >-
-        he divided it into two tetrarchies, and gave them to two other sons
-        of Herod
-      supports: [type, from]
+        So Caesar , after he had heard both sides, dissolved the
+        assembly … he divided it into two tetrarchies, and gave them to
+        two other sons of Herod
+      supports: [type, from, of]
     - source: josephus-bj
       locator: '2.168'
       quote: >-
@@ -2414,9 +2415,10 @@
     - source: josephus-bj
       locator: '2.93'
       quote: >-
-        he divided it into two tetrarchies, and gave them to two other sons
-        of Herod
-      supports: [type, from]
+        So Caesar , after he had heard both sides, dissolved the
+        assembly … he divided it into two tetrarchies, and gave them to
+        two other sons of Herod
+      supports: [type, from, of]
     - source: josephus-bj
       locator: '2.168'
       quote: >-
@@ -2573,9 +2575,12 @@
     - source: cassius-dio
       locator: '54.9.2'
       quote: >-
-        gave away certain principalities — to Iamblichus, the son of
-        Iamblichus, his ancestral dominion over the Arabians
-      supports: [polity, type, from]
+        Augustus administered the subject territory according to the
+        customs of the Romans, but permitted the allied nations to be
+        governed in their own traditional manner; … actually gave away
+        certain principalities — to Iamblichus , the son of Iamblichus ,
+        his ancestral dominion over the Arabians
+      supports: [polity, type, from, of]
     - source: josephus-aj
       locator: '18.135'
       quote: >-
@@ -2722,9 +2727,14 @@
     - source: cassius-dio
       locator: '54.9.2'
       quote: >-
-        to Tarcondimotus, the son of Tarcondimotus, the kingdom of Cilicia,
-        which his father had held
-      supports: [polity, type, from]
+        Augustus administered the subject territory according to the
+        customs of the Romans, but permitted the allied nations to be
+        governed in their own traditional manner; … actually gave away
+        certain principalities — to Iamblichus , the son of Iamblichus ,
+        his ancestral dominion over the Arabians , and to Tarcondimotus
+        , the son of Tarcondimotus , the kingdom of Cilicia , which his
+        father had held
+      supports: [polity, type, from, of]
     - source: tacitus-ann
       locator: '2.42'
       quote: >-
