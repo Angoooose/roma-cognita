@@ -7897,19 +7897,15 @@
       quote: >-
         What is called the land of Ideonnus and Cottius belongs to these Ligurians .
       supports: [construction]
-    - source: ils-94
-      locator: 'CIL V 7231 = ILS 94'
-      url: https://en.wikipedia.org/wiki/Arch_of_Augustus_%28Susa%29
-      quote: >-
-        SEGOVIORVM⸱SEGVSINORVM BELACORVM⸱CATVRIGVM⸱MEDVLLORVM⸱TEBAVIORVM⸱ADANATIVM
-      supports: [construction]
+    - { source: ils-94, locator: 'CIL V 7231' }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
     The realm of Cottius round Segusio. His arch of 9-8 BCE names the
     communities under him, among them the Segusini of the Susa valley, the
-    Medulli of the Maurienne and the Caturiges of the upper Durance. No text
+    Medulli of the Maurienne and the Caturiges of the upper Durance; no edition
+    of the arch's text was read in a source that can back this. No text
     read gives their bounds, so the outline is a convention round those three.
     The trophy of 7-6 also lists Medulli and Caturiges as conquered, so parts
     of both may have lain outside his realm.
