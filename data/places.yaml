@@ -68,6 +68,12 @@
       quote: >-
         At present Egypt is a (Roman) province, pays considerable tribute
       supports: [status]
+    - source: strabo
+      locator: '17.1.6'
+      quote: >-
+        he determined to build the city on the (natural) harbour. The
+        prosperity of the place, which ensued
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -117,6 +123,12 @@
       quote: >-
         There was to be a sepulchre in Antioch , where he had been cremated
       supports: [to]
+    - source: strabo
+      locator: '16.2.5'
+      quote: >-
+        Antioch is the metropolis of Syria . A palace was constructed there
+        for the princes of the country.
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -459,6 +471,12 @@
       quote: >-
         He founded cities also, — in Lesser Armenia Nicopolis , named for his victory
       supports: []
+    - source: strabo
+      locator: '12.3.28'
+      quote: >-
+        in Lesser Armenia, Pompey built a city, Nicopolis, which endures even
+        to this day and is well peopled.
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -1218,6 +1236,12 @@
       quote: >-
         Thessalonica , a free city
       supports: [to]
+    - source: strabo
+      locator: '7.8.21'
+      quote: >-
+        had settled all the inhabitants together in one city; and this city is
+        the metropolis of what is now Macedonia
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -2925,6 +2949,12 @@
         A great part also of Aeolia, of which we shall have presently to speak, has
         recourse to the jurisdiction of Smyrna
       supports: [status, to]
+    - source: strabo
+      locator: '14.1.37'
+      quote: >-
+        they were reassembled into a city by Antigonus , and afterwards by
+        Lysimachus , and their city is now the most beautiful of all
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -3263,6 +3293,21 @@
       quote: >-
         became the administrative centre of the new province
       supports: [status]
+    - source: livy
+      locator: '38.24'
+      url: https://www.gutenberg.org/cache/epub/44318/pg44318.txt
+      quote: >-
+        The consul, marching against them, arrived, on the third day, at
+        Ancyra, a city remarkable in those parts
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 570'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        in 80-82, another governor, Aulus Caesennius Gallus, initiated …
+        Milestones bearing his name show his work on the routes from Ancyra
+        southwest to Pessinus and the colony of Germa
+      supports: [to]
   confidence: certain
   review: needs-check
   note: >-
@@ -3467,6 +3512,13 @@
         I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
         provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
       supports: [status]
+    - source: strabo
+      locator: '12.8.14'
+      quote: >-
+        The latter was settled by Magnetans who lived near the Maeander River.
+        The Romans set them free from their kings at the time when they gave
+        over to Eumenes
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -3549,9 +3601,24 @@
         I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
         provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
       supports: [status]
+    - source: magie-1950
+      locator: 'vol. I, p. 461'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Comama, previously, like Cremna, a self-governing community
+      supports: []
+    - source: magie-1950
+      locator: 'vol. I, p. 461'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        as time went on, at both Comama and Olbasa inscriptions recording the
+        bestowal of honours by the city-council were written in Greek
+      supports: [to]
   confidence: certain
   review: draft
-
+  note: >-
+    A self-governing town before Augustus made it a colony (Magie I 461); the start
+    given is the colony's, and how old the town is no text read says.
 - id: olbasa
   pleiades: '639015'
   kind: settlement
@@ -3589,6 +3656,13 @@
         I founded colonies of soldiers in Africa, Sicily, Macedonia, both Spanish
         provinces, Achaea, Asia, Syria, Gallia Narbonensis and Pisidia.
       supports: [status]
+    - source: magie-1950
+      locator: 'vol. I, p. 461'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        as time went on, at both Comama and Olbasa inscriptions recording the
+        bestowal of honours by the city-council were written in Greek
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -3674,6 +3748,25 @@
       quote: >-
         Most of them, however, agree in speaking of Damascus as one
       supports: [to]
+    - source: josephus-aj
+      locator: '13.370'
+      quote: >-
+        Ptolemy Lathyrus sent for his fourth brother Demetrius , who was
+        called Eucerus, from Cnidus , and made him king of Damascus
+      supports: [status]
+    - source: josephus-aj
+      locator: '13.387'
+      quote: >-
+        Antiochus , who was called Dionysus , and was Philip 's brother,
+        aspired to the dominion, and came to Damascus , and got the power into
+        his hands, and there he reigned
+      supports: [status]
+    - source: josephus-aj
+      locator: '13.392'
+      quote: >-
+        After him Aretas reigned over Coele Syria , being called to the
+        government by those that held Damascus
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -3838,6 +3931,13 @@
         Herod of Palestine, who was accused by his brothers of some
         wrongdoing or other, was banished
       supports: [status]
+    - source: josephus-aj
+      locator: '13.236'
+      quote: >-
+        the first year of the principality of Hyrcanus , in the hundred and
+        sixty-second Olympiad . And when he had burnt the country, he shut up
+        Hyrcanus in the city
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -3870,6 +3970,15 @@
       quote: >-
         Next after them are the Nabataei , who have a city called Petra
       supports: [to]
+    - source: schurer-1890
+      locator: 'p. 349'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        When Antigonus, in B.C. 312, had driven Ptolemy Lagus out of
+        Coele-Syria, he sent his general Athenaus with 4000 foot soldiers and
+        600 cavalry against the Nabateans. Athenaus threw down their
+        stronghold Petra
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -3895,6 +4004,13 @@
       quote: >-
         Palmyra is a city famous for the beauty of its site
       supports: [to]
+    - source: getty-palmyra-essay
+      quote: >-
+        Tadmor, the site’s Semitic name, was first referred to as Palmyra …
+        Already known for international trade during the first part of the 2nd
+        millennium BCE, Tadmor is mentioned in texts found at the Assyrian
+        trading center of Kültepe
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -6030,6 +6146,13 @@
       quote: >-
         In the neighbourhood of Cyrene are Apollonia, Barca, Taucheira, Berenice
       supports: [to]
+    - source: pleiades
+      locator: 'places/373757'
+      url: https://pleiades.stoa.org/places/373757/json
+      quote: >-
+        Founded in the third century BCE, it replaced the earlier Greek colony
+        of Eusperides
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -7367,6 +7490,13 @@
       quote: >-
         he established a colony at Alexandria Troas
       supports: [status]
+    - source: strabo
+      locator: '13.1.26'
+      quote: >-
+        Alexandreia , which had indeed already been founded by Antigonus and
+        called Antigonia, but had changed its name … And indeed the city
+        endured and grew
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -7481,6 +7611,12 @@
         Pompey added many provinces to the boundaries of Zelitis, and named Zela,
         as he did Megalopolis, a city
       supports: [from]
+    - source: pliny-nh
+      locator: '6.8'
+      quote: >-
+        In Colopene it has Sebastia and Sebastopolis; these are insignificant
+        places
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -7581,6 +7717,19 @@
         Deiotarus, the son of Castor, surnamed Philadelphus, who possessed Gangra,
         the royal residence of Morzeus
       supports: [status]
+    - source: magie-1950
+      locator: 'vol. I, p. 190'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        About the beginning of the second century, one of these, named
+        Morzius, more powerful, perhaps, than the others, established himself
+        in the stronghold of Gangra.
+      supports: [from]
+    - source: council-gangra-letter
+      quote: >-
+        the most Holy Synod of Bishops, assembled on account of certain
+        necessary matters of ecclesiastical business in the Church at Gangra
+      supports: [to]
   confidence: certain
   review: draft
 
@@ -7673,9 +7822,26 @@
       quote: >-
         Julia Augusta Felix Germenorum was established
       supports: [status]
+    - source: magie-1950
+      locator: 'vol. I, p. 463'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        Here the Colonia Julia Augusta Felix Germenorum was established in an
+        older settlement called Germa
+      supports: []
+    - source: magie-1950
+      locator: 'vol. I, p. 570'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        in 80-82, another governor, Aulus Caesennius Gallus, initiated …
+        Milestones bearing his name show his work on the routes from Ancyra
+        southwest to Pessinus and the colony of Germa
+      supports: [to]
   confidence: certain
   review: draft
-
+  note: >-
+    A settlement before Augustus made it a colony (Magie I 463); the start given is
+    the colony's, and how old the town is no text read says.
 - id: side
   pleiades: '639105'
   kind: settlement
@@ -7765,6 +7931,13 @@
       quote: >-
         Near the sea is Limyra with a river of like name
       supports: [to]
+    - source: magie-1950
+      locator: 'vol. I, p. 523'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        when, in 197 b.c., Antiochus III set out to regain his ancestors’
+        empire in western Asia Minor, he had no difficulty in occupying Limyra
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -7887,6 +8060,13 @@
       quote: >-
         to Iamblichus, the son of Iamblichus, his ancestral dominion
       supports: [status]
+    - source: pleiades
+      locator: 'places/668261'
+      url: https://pleiades.stoa.org/places/668261/json
+      quote: >-
+        A city on the Orontes River, which has been continuously inhabited
+        since the 3rd millennium BC.
+      supports: [from]
   confidence: certain
   review: needs-check
   note: >-
@@ -7933,9 +8113,17 @@
         Eusebius gives the year of Abraham 2001, or b.c. 15, as the date of
         the founding of the colony of Berytus
       supports: [status]
+    - source: strabo
+      locator: '16.2.19'
+      quote: >-
+        and Berytus. This latter place was razed by Tryphon, but now the
+        Romans have restored it
+      supports: [from]
   confidence: certain
   review: draft
-
+  note: >-
+    Strabo has Tryphon raze the town and the Romans restore it (16.2.19); how long
+    it lay in ruins is not said.
 - id: ptolemais-phoenicia
   pleiades: '678010'
   kind: settlement
@@ -7965,6 +8153,12 @@
         Close to this river is Ptolemais, formerly called Ace, a colony of
         Claudius Caesar
       supports: [to]
+    - source: josephus-aj
+      locator: '13.35'
+      quote: >-
+        Alexander , the son of Antiochus Epiphanes , came up into Syria , and
+        took Ptolemais
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -8134,6 +8328,18 @@
         also Zeugma, seventy-two miles distant from Samosata, famous for the
         passage there across the Euphrates.
       supports: [to]
+    - source: polybius
+      locator: '5.43.1'
+      url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/5*.html
+      quote: >-
+        He was now near Seleucia, the city at the crossing of the Euphrates
+      supports: [from]
+    - source: pleiades
+      locator: 'places/658636'
+      url: https://pleiades.stoa.org/places/658636/json
+      quote: >-
+        "romanized": "Seleukeia pros to Euphrate"
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -8167,6 +8373,22 @@
       quote: >-
         reprPoint: [38.786696, 37.148633]
       supports: [location]
+    - source: appian
+      locator: 'Syr. 57'
+      quote: >-
+        in Syria and among the barbarous regions of upper Asia many of the
+        towns bear Greek and Macedonian names, such as Berrhoea, Edessa
+      supports: [from]
+    - source: chronicle-edessa
+      quote: >-
+        In the year 180 kings began to rule in Edessa.
+      supports: [status]
+    - source: tacitus-ann
+      locator: '12.12'
+      quote: >-
+        the Arab prince Acbarus … being detained by him, day after day, in
+        the town of Edessa
+      supports: [status]
   confidence: certain
   review: draft
 
@@ -8192,6 +8414,19 @@
       quote: >-
         reprPoint: [41.215446666666665, 37.06751166666667]
       supports: [location]
+    - source: polybius
+      locator: '5.51.1'
+      url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/5*.html
+      quote: >-
+        Arriving at Antioch in Mygdonia at about the winter solstice, he
+        remained there
+      supports: [from]
+    - source: strabo
+      locator: '16.1.23'
+      quote: >-
+        In their territory is Nisibis , which they called also Antioch in
+        Mygdonia
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -8588,7 +8823,7 @@
       locator: '4.5'
       quote: >-
         its famous temple of Apollo and the free city of Nicopolis
-      supports: [to]
+      supports: [status, to]
   confidence: certain
   review: needs-check
   note: >-
@@ -9107,6 +9342,12 @@
       quote: >-
         reprPoint: [44.5751884575075, 39.88187553311266]
       supports: [location]
+    - source: strabo
+      locator: '11.14.6'
+      quote: >-
+        Artaxata , also called Artaxiasata, which was founded by Hannibal for
+        Artaxias the king
+      supports: [from]
   confidence: certain
   review: draft
 
