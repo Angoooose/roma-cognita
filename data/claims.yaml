@@ -10223,7 +10223,7 @@
         repair to Caesar … They arrived at Samos, where Caesar was at that time
         … The ambassadors obtained all that they desired, and Caesar even
         remitted the tribute which he had imposed.
-      supports: [relation, to]
+      supports: [relation, to, polity]
     - { source: torok-1997, locator: 'chs. 4–5' }
   confidence: uncertain
   review: needs-check

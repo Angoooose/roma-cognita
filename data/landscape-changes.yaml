@@ -1311,6 +1311,14 @@
   to: after 14 CE
   sources:
     - source: pliny-nh
+      locator: '6.139'
+      quote: >-
+        Antiochus , the fifth king of Syria , afterwards rebuilt this
+        place … It stood at first at a distance of ten stadia from the
+        shore, and even had a harbour of its own. But according to Juba
+        , it is fifty miles from the sea
+      supports: [op, from]
+    - source: pliny-nh
       locator: '6.139–140'
       quote: >-
         It stood at first at a distance of ten stadia from the shore, and even had

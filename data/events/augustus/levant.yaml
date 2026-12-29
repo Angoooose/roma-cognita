@@ -217,6 +217,13 @@
           supports: [people, role]
   prominence: 3
   sources:
+    - source: strabo
+      locator: '16.2.19'
+      quote: >-
+        Berytus . This latter place was razed by Tryphon , but now the
+        Romans have restored it, and two legions were stationed there by
+        Agrippa
+      supports: [where]
     - source: schurer-1891
       locator: 'p. 460'
       url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
