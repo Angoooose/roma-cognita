@@ -27,6 +27,8 @@ import { CACHE_DIR } from '../load.ts'
 /** Degrees, ~300 m. */
 const TOLERANCE = 0.003
 const SNAP_KM = 4
+/** Points a curve is drawn with between two of its vertices. */
+const PER_SPAN = 10
 
 export interface Vertex {
   at: Pt
@@ -61,12 +63,11 @@ export async function resolveEdge(edge: Leg[], what: string): Promise<Pt[]> {
       while (m <= n && order[m % n].via === 'curve') run.push(order[m++ % n].at)
       // The vertex after the run anchors the curve's end, so the run leaves smoothly.
       run.push(order[m % n].at)
-      const pts = catmullRom(run, 10)
-      // Drop the anchor span; the next leg draws it in its own way.
-      const cut = pts.findIndex(
-        (p) => p[0] === run[run.length - 2][0] && p[1] === run[run.length - 2][1],
-      )
-      out.push(...pts.slice(1, cut >= 0 ? cut + 1 : undefined))
+      const pts = catmullRom(run, PER_SPAN)
+      // Drop the anchor span; the next leg draws it in its own way. The span is found by
+      // counting, and its vertex put back exactly: the curve's own points carry rounding.
+      const last = run.length - 2
+      out.push(...pts.slice(1, last * PER_SPAN), run[last])
       k = m - 1
       continue
     }
