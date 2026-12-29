@@ -10865,13 +10865,26 @@
     Nauportus and Emona were probably won in Caesar's proconsulate and added to
     Cisalpine Gaul (Šašel Kos 2012). The Carnic valleys are drawn with them.
   sources:
-    - source: sasel-kos-2012
+    - source: sasel-kos-emona
       locator: 'p. 80'
       url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
       quote: >-
-        Nauportus and Emona during Caesar’s proconsulate
-        and annexed them to Cisalpine Gaul
+        The Romans probably conquered the regions of Nauportus and Emona during
+        Caesar’s proconsulate and annexed them to Cisalpine Gaul
       supports: [polity, relation, from]
+    - source: appian
+      locator: 'BC 5.3'
+      quote: >-
+        After the battle of Philippi … It was decided, at the instance of
+        Octavius, to make Cisalpine Gaul free, as the elder Caesar had intended.
+      supports: [to]
+    - source: cassius-dio
+      locator: '48.12.5'
+      quote: >-
+        Gallia Togata, which had been included by this time in the district of
+        Italy in order that no one else, under the plea of ruling that province,
+        should keep soldiers south of the Alps.
+      supports: [to]
 
 - atom: alpes-iuliae
   polity: italia
@@ -10882,20 +10895,39 @@
   review: needs-check
   note: >-
     Italy's with the rest of Cisalpine Gaul after Philippi. Šašel Kos gives 41
-    for the incorporation; the year is Cisalpina's here.
+    for the incorporation; the year is Cisalpina's here. Pliny (3.147) counts
+    Emona among Pannonia's colonies; Šašel Kos argues from a boundary stone
+    that it was Italy's from the start.
   sources:
-    - source: sasel-kos-2012
+    - source: appian
+      locator: 'BC 5.3'
+      quote: >-
+        After the battle of Philippi … It was decided, at the instance of
+        Octavius, to make Cisalpine Gaul free, as the elder Caesar had intended.
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.12.5'
+      quote: >-
+        Gallia Togata, which had been included by this time in the district of
+        Italy in order that no one else, under the plea of ruling that province,
+        should keep soldiers south of the Alps.
+      supports: [polity, relation]
+    - source: sasel-kos-emona
       locator: 'p. 80'
       url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
       quote: >-
-        It was incorporated into Italy as late
-        as 41 BC, after the battle of Philippi
-      supports: [polity, relation, from]
-    - source: pliny-nh
-      locator: '3.130'
+        It was incorporated into Italy as late as 41 BC, after the battle of
+        Philippi
+      supports: [polity, relation]
+    - source: sasel-kos-2002
+      locator: 'p. 379'
+      url: https://ojs.zrc-sazu.si/av/article/download/8427/7771/22958
       quote: >-
-        Julienses to the Carni
-      supports: [to]
+        The new boundary stone, which is probably dated to the reign of
+        Augustus, and should, as we have argued, certainly not be dated later
+        than the reign of Claudius, must be considered proof that Emona already
+        belonged to Italy in this period.
+      supports: [polity, to]
 
 - atom: vasconia
   polity: hispania-citerior
