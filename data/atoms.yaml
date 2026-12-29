@@ -5781,30 +5781,46 @@
           note: the Formio, "antiquus auctae Italiae terminus" (Pliny 3.127)
         - at: [13.9, 45.75]
           note: the Karst above Tergeste
-        - [13.6, 46.1]
+        - at: [13.6, 46.1]
+          via: curve
         - at: [13.2, 46.25]
+          via: curve
           note: the foot of the Julian Alps
-        - [12.6, 46.1]
+        - at: [12.6, 46.1]
+          via: curve
         - at: [12.2, 45.95]
+          via: curve
           note: the Piave at the foot of the Alps
-        - [11.6, 45.8]
+        - at: [11.6, 45.8]
+          via: curve
         - at: [11.0, 45.6]
+          via: curve
           note: above Verona
-        - [10.6, 45.75]
+        - at: [10.6, 45.75]
+          via: curve
         - at: [10.2, 45.7]
+          via: curve
           note: above Brixia
-        - [9.7, 45.85]
+        - at: [9.7, 45.85]
+          via: curve
         - at: [9.09, 45.9]
+          via: curve
           note: above Comum
-        - [8.6, 45.9]
+        - at: [8.6, 45.9]
+          via: curve
         - at: [8.0, 45.65]
+          via: curve
           note: short of the Salassi, unconquered until 25
-        - [7.6, 45.35]
+        - at: [7.6, 45.35]
+          via: curve
         - at: [7.345, 45.116]
+          via: curve
           pleiades: '383720'
           note: Ocelum, "the last town of the nearer province" (Caesar BG 1.10)
-        - [7.4, 44.75]
+        - at: [7.4, 44.75]
+          via: curve
         - at: [7.55, 44.35]
+          via: curve
           note: the foot of the Maritime Alps, whose peoples were independent until Augustus
         - at: [7.55, 43.8]
           note: the coast at Albintimilium
@@ -5867,7 +5883,11 @@
         - [14.0, 44.7]
         - at: [14.05, 44.95]
           note: mouth of the Arsia (Raša), "now the boundary of Italy" (Pliny 3.129)
-        - [14.2, 45.2]
+        - at: [14.12, 45.1]
+          via: curve
+          note: up the Arsia's valley
+        - at: [14.13, 45.22]
+          via: curve
         - at: [14.2, 45.45]
           note: the head of the Arsia's valley, under the Učka
         - at: [13.9, 45.75]
@@ -6459,8 +6479,11 @@
           note: the mouth of the Anas
         - [-7.6, 36.7]
         - [-9.5, 36.7]
-        - [-9.6, 39.0]
-        - [-7.5, 40.5]
+        - [-9.6, 38.5]
+        - [-8.95, 39.15]
+        - [-8.1, 39.65]
+        - [-7.75, 40.3]
+        - [-7.35, 40.85]
         - [-7.05, 41.05]
         - at: [-5.746, 41.503]
           via: river
@@ -7092,6 +7115,11 @@
         - at: [3.05, 47.1]
           via: river
           note: Noviodunum, on the Liger
+        - at: [3.08, 46.75]
+          via: curve
+          note: up the Allier side of the Bituriges, whom the Loire parted from the Aedui (BG 7.5)
+        - at: [3.25, 46.55]
+          via: curve
         - [3.5, 46.35]
         - [4.05, 45.95]
         - [3.9, 44.95]
@@ -7120,6 +7148,11 @@
       quote: >-
         This district, however, being too small, they added to it the
         territory between the Garonne and the Loire.
+      supports: [construction]
+    - source: caesar-bg
+      locator: '7.5'
+      quote: >-
+        the river Loire , which parts the Bituriges from the Aedui
       supports: [construction]
     - { source: hydrorivers }
     - { source: natural-earth }
@@ -7267,16 +7300,27 @@
     - method: outline
       edge:
         - at: [6.8, 45.85]
+          via: crest
           note: Mont Blanc and the Little St Bernard
-        - at: [7.17, 45.89]
+        - at: [7.04, 45.92]
+          via: crest
+          note: Mont Dolent
+        - at: [7.17, 45.87]
+          via: crest
           note: the Great St Bernard
         - at: [7.87, 45.94]
-          note: Monte Rosa
-        - [7.9, 45.62]
-        - at: [7.8, 45.56]
-          note: the mouth of the valley below Pont-Saint-Martin
-        - [7.4, 45.5]
-        - at: [7.0, 45.5]
+          via: crest
+          note: Monte Rosa, the crest towards the Rhône
+        - [8.0, 45.65]
+        - at: [7.8, 45.45]
+          via: curve
+          note: the foot of the mountains, under the cut of cisalpina
+        - at: [7.45, 45.2]
+          via: curve
+        - at: [7.15, 45.22]
+          note: the Graian crest towards the Arc
+        - at: [7.16, 45.42]
+          via: crest
           note: the Graian crest
   sources:
     - source: strabo
@@ -7284,51 +7328,96 @@
       quote: >-
         A great part of the country of the Salassi lies in a deep valley, formed by a chain of mountains which encloses the district on either side
       supports: [construction]
+    - source: strabo
+      locator: '4.6.6'
+      quote: >-
+        dwell the Taurini , a Ligurian nation … Beyond them and the Padus are
+        the Salassi
+      supports: [construction]
+    - { source: mapterhorn }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
-    The valley of the Dora Baltea, the country of the Salassi, independent until
-    Varro beat them in 25. The edge follows the crests round the valley,
-    roughly.
+    The valley of the Dora Baltea, the country of the Salassi, independent
+    until Varro beat them in 25, followed along the crests that enclose it
+    (Strabo 4.6.7). The side valleys south of it, between the Salassi and the
+    Taurini (Strabo 4.6.6), are drawn with it down to the plain: who held them
+    before is not recorded.
 
 - id: alpes-cottiae
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [6.85, 45.25]
-          note: the Mont Cenis
-        - [7.35, 45.17]
-        - at: [7.4, 45.06]
-          note: the mouth of the Susa valley above Ocelum
-        - [7.05, 44.75]
-        - [6.65, 44.65]
-        - [6.4, 44.95]
-        - [6.6, 45.15]
+        - at: [6.35, 45.3]
+          via: curve
+          note: the lower Arc, the Medulli of the Maurienne
+        - at: [6.7, 45.35]
+          via: curve
+        - at: [7.16, 45.42]
+          note: the Graian crest, under the cut of salassi
+        - at: [7.4, 45.25]
+          via: curve
+        - at: [7.55, 45.05]
+          via: curve
+          note: the foot of the mountains, under the cut of cisalpina
+        - at: [7.55, 44.65]
+          via: curve
+        - at: [7.1, 44.65]
+          via: curve
+          note: Monte Viso
+        - at: [6.75, 44.5]
+          via: curve
+          note: between the Caturiges and the Maritime Alps, a convention
+        - at: [6.4, 44.4]
+          via: curve
+        - at: [6.15, 44.55]
+          via: curve
+          note: the Caturiges of Chorges and Embrun, under the cut of the Province
+        - at: [6.05, 44.8]
+          note: the Vocontii
+        - at: [6.45, 44.95]
+          via: curve
+        - at: [6.4, 45.15]
+          via: curve
   sources:
     - source: strabo
       locator: '4.6.6'
       quote: >-
         What is called the land of Ideonnus and Cottius belongs to these Ligurians .
       supports: [construction]
+    - source: ils-94
+      locator: 'CIL V 7231 = ILS 94'
+      url: https://en.wikipedia.org/wiki/Arch_of_Augustus_%28Susa%29
+      quote: >-
+        SEGOVIORVM⸱SEGVSINORVM BELACORVM⸱CATVRIGVM⸱MEDVLLORVM⸱TEBAVIORVM⸱ADANATIVM
+      supports: [construction]
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
-    The realm of Cottius round Segusio and the passes to the Durance. No text
-    read gives its bounds; the outline is the Susa valley and the Briançon
-    country.
+    The realm of Cottius round Segusio. His arch of 9-8 BCE names the
+    communities under him, among them the Segusini of the Susa valley, the
+    Medulli of the Maurienne and the Caturiges of the upper Durance. No text
+    read gives their bounds, so the outline is a convention round those three.
+    The trophy of 7-6 also lists Medulli and Caturiges as conquered, so parts
+    of both may have lain outside his realm.
 
 - id: alpes-maritimae
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [6.65, 44.65]
-        - [7.05, 44.75]
-        - [7.4, 44.35]
-        - [7.7, 44.15]
+        - [6.4, 44.4]
+        - [6.75, 44.5]
+        - [7.1, 44.65]
+        - [7.55, 44.65]
+        - at: [7.65, 44.35]
+          via: curve
+          note: the foot of the mountains, under the cut of cisalpina
+        - at: [7.7, 44.15]
+          via: curve
         - at: [7.55, 43.76]
           note: the coast below La Turbie
         - [7.2, 43.62]
@@ -7356,62 +7445,220 @@
       edge:
         - at: [8.45, 46.55]
           note: the Gotthard
-        - [9.3, 46.5]
-        - [10.1, 46.6]
-        - [10.5, 46.85]
-        - at: [11.5, 46.98]
+        - at: [8.9, 46.54]
+          via: curve
+        - at: [9.35, 46.52]
+          via: curve
+          note: the Splügen, a convention
+        - at: [9.75, 46.56]
+          via: curve
+        - at: [10.15, 46.65]
+          via: curve
+        - at: [10.5, 46.88]
+          via: curve
+          note: the Reschen, a convention
+        - at: [11.0, 46.92]
+          via: curve
+        - at: [11.5, 47.01]
+          via: curve
           note: the Brenner
-        - [12.2, 47.07]
-        - [12.6, 46.7]
-        - [12.2, 46.4]
-        - [11.3, 45.9]
-        - [10.2, 45.8]
-        - [9.3, 45.9]
-        - [8.6, 45.95]
-        - [8.1, 46.2]
-        - [7.87, 45.94]
+        - at: [12.2, 47.1]
+          via: curve
+        - at: [12.6, 46.7]
+          note: the head of the Drava
+        - at: [12.3, 46.4]
+          via: curve
+          note: the Piave; east of it alpes-iuliae
+        - at: [12.3, 45.85]
+          via: curve
+        - [11.0, 45.45]
+        - [10.0, 45.55]
+        - [9.0, 45.75]
+        - [8.3, 45.6]
+        - [7.9, 45.55]
+        - at: [7.87, 45.94]
+          note: Monte Rosa
+        - at: [8.03, 46.25]
+          via: crest
+          note: the Simplon, the crest towards the Rhône (Caesar BG 3.1)
+        - at: [8.45, 46.55]
+          via: crest
+          note: up the crest to the Gotthard
   sources:
     - source: pliny-nh
       locator: '3.134'
       quote: >-
         Among these are the Triumpilini , a people who were sold with their territory; and then the Camuni , and several similar tribes, each of them in the jurisdiction of its neighbouring municipal town.
       supports: [construction]
+    - source: caesar-bg
+      locator: '3.1'
+      quote: >-
+        which reaches from the borders of the Allobroges , from the Lake of
+        Geneva , and from the river Rhone to the summits of the Alps
+      supports: [construction]
+    - { source: mapterhorn }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
     The southern valleys of the central Alps (the Ossola, the Ticino, the
     Camuni, Trent) between the Po plain and the main crest, joined to the towns
-    of Italy. Where Italy ended and Raetia began is not stated by any text read;
-    the crest is a convention.
+    of Italy. Where Italy ended and Raetia began is not stated by any text read,
+    so that edge is a smooth convention near the watershed. The edge towards the
+    Valais follows the summits its peoples reached (Caesar BG 3.1).
+
+- id: alpes-iuliae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [12.3, 46.4]
+          note: the Piave, under the cut of alpes-italicae
+        - at: [12.6, 46.75]
+          note: the Carnic Alps, under the cut of noricum
+        - [13.7, 46.65]
+        - at: [14.55, 46.45]
+          note: the Karavanke, "the southern border of Noricum"
+        - at: [14.88, 46.19]
+          note: Atrans
+        - [15.1, 46.25]
+        - at: [15.0, 45.95]
+          via: curve
+          note: beyond Višnja Gora, where Pannonia began, under its cut
+        - at: [14.65, 45.7]
+          via: curve
+        - at: [14.2, 45.45]
+          note: the head of the Arsia's valley, as italia-histria
+        - [13.7, 45.6]
+        - at: [13.45, 46.0]
+          note: the foot of the mountains, under the cut of cisalpina
+        - [12.3, 46.0]
+  sources:
+    - source: sasel-kos-2002
+      locator: 'p. 377'
+      url: https://ojs.zrc-sazu.si/av/article/download/8427/7771/22958
+      quote: >-
+        The ager of Emona presumably ran to the north up to Atrans (= Trojane)
+        and the Karavanke Mts., corresponding to the southern border of Noricum.
+        To the east it extended to the Višnja Gora region
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.130'
+      quote: >-
+        Julienses to the Carni
+      supports: [construction]
+    - { source: mapterhorn }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Carnic and Julian Alps with the basin of Nauportus and Emona: the
+    mountain country of the Carni and the ground of Aquileia, Iulium Carnicum
+    and Emona, between the plain, Noricum and Pannonia. A boundary stone shows
+    Nauportus was Aquileia's and Emona its neighbour (Šašel Kos 2002). The
+    outline is a convention.
+
+- id: vasconia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [-3.45, 43.4]
+          note: the mouth of the Asón, under the cut of the Cantabri
+        - [-3.2, 43.6]
+        - [-1.78, 43.5]
+        - at: [-1.7, 43.35]
+          note: the western Pyrenees, under the cut of aquitania
+        - [-0.6, 43.1]
+        - [0.65, 42.95]
+        - at: [1.5, 42.75]
+          note: the head of the eastern Pyrenees, under the cuts of Gaul and Citerior
+        - [1.75, 42.55]
+        - [1.0, 42.2]
+        - [-0.5, 42.3]
+        - [-1.6, 42.7]
+        - [-2.4, 42.15]
+        - [-3.3, 41.9]
+        - at: [-4.05, 42.3]
+          note: the Turmogi, under the cuts of Citerior and the Vaccaei
+        - at: [-4.1, 42.6]
+          note: the Autrigones, under the cut of the Cantabri
+  sources:
+    - source: florus
+      locator: '2.33.46–47'
+      quote: >-
+        In the west almost all Spain had been subjugated, except that part which
+        adjoins the cliffs where the Pyrenees end … Here two powerful nations,
+        the Cantabrians and the Asturians , lived in freedom … harassed the
+        Vaccaei , the Turmogi and the Autrigones by frequent raids.
+      supports: [construction]
+    - source: strabo
+      locator: '3.4.10'
+      quote: >-
+        Passing through these places from Tarraco to the extremities of the
+        Vascons who dwell by the ocean, near Pompelon and the city of Oeaso
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.110'
+      quote: >-
+        we meet with the forest ranges of the Vascones , Olarso , the towns of
+        the Varduli
+      supports: [construction]
+    - { source: mapterhorn }
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    The Spanish side of the Pyrenees beyond the line of the older province: the
+    high valleys, the northern Vascones, the Varduli, Caristii and Autrigones,
+    between the crest, the sea and the Cantabri. All Spain but the Cantabri and
+    Astures was subject when Augustus' war began (Florus 2.33); when each valley
+    came under Rome is not recorded, so nothing is claimed here before it.
 
 - id: vallis-poenina
   evidence: derived
   construction:
     - method: outline
       edge:
-        - at: [6.86, 46.4]
+        - at: [6.82, 46.43]
           note: the Rhône at Lake Geneva
-        - at: [7.3, 46.6]
-          note: the front of the Bernese Alps
-        - at: [8.4, 46.65]
-          note: the source of the Rhône
+        - [7.35, 46.63]
+        - [8.4, 46.67]
         - [8.45, 46.55]
         - at: [7.87, 45.94]
-          note: the Pennine crest
-        - [7.17, 45.89]
-        - [6.9, 46.05]
+          note: under the cut of alpes-italicae
+        - at: [7.17, 45.87]
+          note: the Pennine crest, as salassi
+        - [6.95, 45.95]
+        - at: [6.75, 46.12]
+          via: curve
+          note: the borders of the Allobroges (Caesar BG 3.1), under the cut of the Province
+        - at: [6.65, 46.3]
+          via: curve
+        - at: [6.7, 46.45]
+          note: Lake Geneva
   sources:
     - source: pliny-nh
       locator: '3.137'
       quote: >-
         the Lepontii , the Uberi , the Nantuates , the Seduni , the Varagri , the Salassi
       supports: [construction]
+    - source: caesar-bg
+      locator: '3.1'
+      quote: >-
+        the district of the Nantuates , Veragri , and Seduni , which reaches from
+        the borders of the Allobroges , from the Lake of Geneva , and from the
+        river Rhone to the summits of the Alps
+      supports: [construction]
+    - { source: mapterhorn }
     - { source: natural-earth }
   confidence: probable
   review: needs-check
   note: >-
-    The upper Rhône, the country of the Uberi, Seduni, Veragri and Nantuates.
+    The upper Rhône, the country of the Uberi, Seduni, Veragri and Nantuates,
+    from Lake Geneva and the Allobroges to the summits of the Alps (Caesar BG
+    3.1). The northern side runs beyond the Bernese crest to meet the Helvetii:
+    no source read says who held the slopes between.
 
 - id: raetia
   evidence: schematic

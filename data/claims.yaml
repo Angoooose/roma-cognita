@@ -10854,6 +10854,73 @@
   note: >-
     Its people sold, its land settled and counted in Italy (Pliny 3.123).
 
+- atom: alpes-iuliae
+  polity: gallia-cisalpina
+  relation: province
+  from: before 49 BCE
+  to: 43 BCE
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Nauportus and Emona were probably won in Caesar's proconsulate and added to
+    Cisalpine Gaul (Šašel Kos 2012). The Carnic valleys are drawn with them.
+  sources:
+    - source: sasel-kos-2012
+      locator: 'p. 80'
+      url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
+      quote: >-
+        Nauportus and Emona during Caesar’s proconsulate
+        and annexed them to Cisalpine Gaul
+      supports: [polity, relation, from]
+
+- atom: alpes-iuliae
+  polity: italia
+  relation: citizen-territory
+  from: 42 BCE
+  to: after 14 CE
+  confidence: probable
+  review: needs-check
+  note: >-
+    Italy's with the rest of Cisalpine Gaul after Philippi. Šašel Kos gives 41
+    for the incorporation; the year is Cisalpina's here.
+  sources:
+    - source: sasel-kos-2012
+      locator: 'p. 80'
+      url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
+      quote: >-
+        It was incorporated into Italy as late
+        as 41 BC, after the battle of Philippi
+      supports: [polity, relation, from]
+    - source: pliny-nh
+      locator: '3.130'
+      quote: >-
+        Julienses to the Carni
+      supports: [to]
+
+- atom: vasconia
+  polity: hispania-citerior
+  relation: province
+  from: before 26 BCE
+  to: after 14 CE
+  confidence: probable
+  review: needs-check
+  note: >-
+    All Spain but the Cantabri and Astures was subject when Augustus' war began.
+    When each valley came under Rome is not recorded.
+  sources:
+    - source: florus
+      locator: '2.33.46'
+      quote: >-
+        In the west almost all Spain had been subjugated, except that part which
+        adjoins the cliffs where the Pyrenees end
+      supports: [polity, relation, from]
+    - source: pliny-nh
+      locator: '4.110'
+      quote: >-
+        that of the Nearer Spain, otherwise called Tarraconensis . On leaving
+        the Pyrenees and proceeding along the coast, we meet with the forest
+        ranges of the Vascones , Olarso , the towns of the Varduli
+      supports: [polity, to]
 - atom: alpes-italicae
   polity: italia
   relation: citizen-territory
