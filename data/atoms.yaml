@@ -6229,7 +6229,7 @@
     The north and east edges are conventions. The foreland to the Danube is noricum-danubianum.
 
 - id: noricum-danubianum
-  evidence: derived
+  evidence: schematic
   construction:
     - method: outline
       edge:
