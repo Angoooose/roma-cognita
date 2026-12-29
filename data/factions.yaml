@@ -72,6 +72,17 @@
   from: 44 BCE
   to: 43 BCE
   sources:
+    - source: cicero-phil
+      locator: '3.37'
+      quote: >-
+        I give my vote that Caius Pansa and Aulus Hirtius , the consuls
+        elect, do take care that the senate be enabled to meet in safety
+        on the first of January; and, as an edict has been published by
+        Decimus Brutus , imperator and consul elect, I vote that the
+        senate thinks that Decimus Brutus , imperator and consul,
+        deserves excellently well of the republic, inasmuch as he is
+        upholding the authority of the senate
+      supports: [from]
     - source: livy-per
       locator: '118'
       quote: >-
@@ -94,6 +105,16 @@
   to: 42 BCE
   sources:
     - source: velleius
+      locator: '2.58.1–2'
+      quote: >-
+        Brutus and Cassius were praetors, and Decimus Brutus was consul
+        designate in the year in which they perpetrated this deed. 2
+        These three, with the remainder of the group of conspirators,
+        escorted by a band of gladiators belonging to Decimus Brutus ,
+        seized the capitol. Thereupon Antonius , as consul, summoned the
+        senate.
+      supports: [from]
+    - source: velleius
       locator: '2.72.1'
       quote: >-
         This was the end reserved by fortune for the party of Marcus Brutus
@@ -114,6 +135,12 @@
   from: 43 BCE
   to: 42 BCE
   sources:
+    - source: livy-per
+      locator: '124'
+      quote: >-
+        At Philippi , Gaius Caesar and Marc Antony fought against Brutus
+        and Cassius
+      supports: [to]
     - source: livy-per
       locator: '120'
       quote: >-
@@ -177,6 +204,15 @@
   from: 43 BCE
   to: 35 BCE
   sources:
+    - source: velleius
+      locator: '2.73.2'
+      quote: >-
+        in the period which followed the flight of Antony from Mutina ,
+        and at the very time at which it had assigned to Brutus and
+        Cassius the provinces across the sea, had recalled Sextus for
+        Spain … restored him to his father's property, and had entrusted
+        to him the guarding of the coast.
+      supports: [from]
     - source: velleius
       locator: '2.73.3'
       quote: >-

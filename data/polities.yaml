@@ -2717,6 +2717,21 @@
     Ptolemy XI, 80; Ptolemy XII, 80–51 (in exile 58–55); Cleopatra VII (with
     Ptolemy XV Caesarion from 44), to 30
   sources:
+    - source: diodorus
+      locator: '33.28b.1'
+      quote: >-
+        Scipio Africanus came to Alexandria along with other
+        ambassadors, to view the whole kingdom of Egypt . Ptolemaeus met
+        them in pomp and state
+      supports: [kind, from]
+    - source: strabo
+      locator: '17.1.11'
+      quote: >-
+        Philometor was succeeded by his brother, the second Euergetes ,
+        who was also called Physcon . He was succeeded by Ptolemy
+        surnamed Lathyrus , Lathyrus by Auletes of our time, who was the
+        father of Cleopatra . All these kings
+      supports: [kind, ruler]
     - source: bennett-ptolemies
       locator: 'Ptolemy VIII'
       url: https://web.archive.org/web/2024id_/http://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
@@ -8748,6 +8763,11 @@
   to: after 14 CE
   ruler: M. Julius Cottius (father and son)
   sources:
+    - source: dessau-ils-1
+      locator: '94'
+      quote: >-
+        M. luiius regis Donni f. Cotlius* praefectus ceivitatium
+      supports: [ruler]
     - source: pliny-nh
       locator: '3.138'
       quote: >-
@@ -8757,7 +8777,7 @@
       locator: '60.24.4'
       quote: >-
         Marcus Julius Cottius received an addition to his ancestral domain, which lay in that part of the Alps that bears his family name, and he was now for the first time called king.
-      supports: [kind, to]
+      supports: [kind, to, ruler]
     - source: pliny-nh
       locator: '3.136'
       quote: >-
@@ -9050,6 +9070,18 @@
   to: after 14 CE
   ruler: Maroboduus (until 19 CE)
   sources:
+    - source: tacitus-ann
+      locator: '2.45'
+      quote: >-
+        two Suebian tribes under Maroboduus ’ rule, the Semnones and
+        Langobardi
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.60'
+      quote: >-
+        Deserted on every side, Maroboduus had no other recourse than to
+        imperial clemency. Crossing the Danube
+      supports: [ruler]
     - source: velleius
       locator: '2.109.5'
       quote: >-
