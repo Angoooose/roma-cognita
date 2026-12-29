@@ -4599,7 +4599,7 @@
     macedonia. Its eastern edge on the Pindus is thessalia's.
 
 - id: chersonesus-thracica
-  evidence: derived
+  evidence: schematic
   construction:
     - method: outline
       edge:
@@ -4667,8 +4667,8 @@
     Caenic land his conquest. Where the Caenic land lay is not
     certain: Pliny puts the district "called Caenica" inland, by Bizye and
     Apros (4.47), beyond this outline, which stops at macedonia's northern
-    line and holds only the part of Didius' gain south of it. Aenus lies
-    inside.
+    line and holds only the part of Didius' gain south of it, so its northern
+    edge is a convention and is drawn soft. Aenus lies inside.
 
 - id: macedonia
   evidence: derived
@@ -6749,21 +6749,26 @@
   construction:
     - method: outline
       edge:
-        - [-2.9, 42.35]
-        - [-2.2, 42.1]
+        - { at: [-2.9, 42.35], via: curve }
+        - { at: [-2.2, 42.1], via: curve }
         - at: [-1.9, 41.7]
+          via: curve
           note: east of Numantia
-        - [-2.2, 41.3]
+        - { at: [-2.2, 41.3], via: curve }
         - at: [-3.15, 41.2]
+          via: curve
           note: south of Termes
-        - [-3.6, 41.05]
+        - { at: [-3.6, 41.05], via: curve }
         - at: [-4.12, 40.9]
+          via: curve
           note: Segovia, Arevacan
-        - [-4.3, 41.0]
-        - [-4.1, 41.4]
+        - { at: [-4.3, 41.0], via: curve }
+        - { at: [-4.1, 41.4], via: curve }
         - at: [-3.95, 41.75]
+          via: curve
           note: east of Pallantia and the Vaccaei
         - at: [-3.6, 42.1]
+          via: curve
           note: north of Clunia
   sources:
     - source: strabo
@@ -6809,43 +6814,59 @@
         - at: [1.5, 42.55]
           via: crest
           note: along the crest of the eastern Pyrenees
-        - [1.0, 42.3]
-        - [0.2, 42.3]
+        - { at: [1.0, 42.3], via: curve }
+        - { at: [0.2, 42.3], via: curve }
         - at: [-0.5, 42.45]
+          via: curve
           note: the Pyrenean foothills north of Osca; the high valleys are not claimed
-        - [-1.2, 42.55]
+        - { at: [-1.2, 42.6], via: curve }
         - at: [-1.6, 42.95]
+          via: curve
           note: Pompaelo, Pompey's foundation among the Vascones (Strabo 3.4.10)
-        - [-2.2, 42.75]
+        - { at: [-2.05, 42.72], via: curve }
         - at: [-2.41, 42.46]
           pleiades: '246729'
+          via: curve
           note: Vareia on the upper Ebro
-        - [-2.9, 42.35]
-        - [-3.6, 42.1]
-        - [-3.95, 41.75]
-        - [-4.2, 41.4]
+        - { at: [-2.9, 42.35], via: curve }
+        - { at: [-3.6, 42.1], via: curve }
+        - { at: [-3.95, 41.75], via: curve }
+        - { at: [-4.2, 41.4], via: curve }
         - at: [-4.5, 41.1]
+          via: curve
           note: south of Cauca, the Vaccaean town
-        - [-4.95, 40.85]
+        - { at: [-4.95, 40.85], via: curve }
         - at: [-5.2, 40.35]
+          via: curve
           note: the Sierra de Gredos
-        - [-4.9, 40.05]
+        - { at: [-4.95, 40.1], via: curve }
         - at: [-4.85, 39.95]
+          via: curve
           note: the Tagus west of Toletum, which was Citerior's
         - at: [-4.9, 39.55]
+          via: curve
           note: the Montes de Toledo
-        - [-4.6, 39.0]
+        - { at: [-4.6, 39.0], via: curve }
         - at: [-4.5, 38.55]
-          note: the crest of the Sierra Morena
+          via: curve
+          note: the Sierra Morena, the chain of the Oretani (Pliny 3.6)
         - at: [-3.75, 38.35]
-          note: the Saltus Castulonensis (Pliny 3.6, 3.25)
+          via: crest
+          note: along the Sierra Morena to the Saltus Castulonensis (Pliny 3.6, 3.25)
         - at: [-3.8, 37.95]
+          via: curve
           note: west of Castulo, whose people were in the Carthaginian conventus of Citerior (Pliny 3.25)
-        - [-3.3, 37.6]
-        - [-3.0, 37.2]
+        - { at: [-3.45, 37.55], via: curve }
+        - at: [-3.3, 37.25]
+          via: curve
+          note: west of Acci, of the same conventus (Pliny 3.25)
+        - at: [-3.31, 37.06]
+          via: curve
+          note: Mount Solorius, the Sierra Nevada (Pliny 3.6)
         - at: [-2.813, 36.775]
           pleiades: '265977'
-          note: Murgi, "Baeticae finis" (Pliny 3.6, 3.8)
+          via: crest
+          note: 'Murgi, "Baeticae finis" (Pliny 3.6, 3.8)'
         - [-2.8, 36.4]
         - [0.0, 37.6]
         - [0.9, 38.8]
@@ -6874,6 +6895,11 @@
         inhabitants of the islands. … the Castulonenses … those of Toletum the
         capital of Carpetania, situate on the river Tagus
       supports: [construction]
+    - source: pliny-nh
+      locator: '3.25'
+      quote: >-
+        Of the Accitana colony, there are the Gemellenses
+      supports: [construction]
     - source: strabo
       locator: '3.4.20'
       quote: >-
@@ -6900,7 +6926,8 @@
   review: draft
   note: >-
     The nearer province: the Mediterranean coast from the Pyrenees to Murgi, the
-    Ebro valley, Carpetania and Oretania with Toletum and Castulo, and Ebusus.
+    Ebro valley, Carpetania and Oretania with Toletum, Castulo and Acci, and
+    Ebusus.
     The line with Ulterior ran through the Saltus Castulonensis and was never
     surveyed; south of the Tagus it follows the named places, north of it only
     the direction is attested (Richardson). The Arevaci are cut out as
@@ -6919,12 +6946,13 @@
         - at: [-8.2, 39.46]
           via: river
           note: up the Tagus to Abrantes
-        - [-7.9, 39.95]
-        - at: [-7.613, 40.322]
-          pleiades: '236480'
-          note: Mons Herminius (Serra da Estrela), which Caesar cleared in 61 (Dio 37.52)
-        - [-7.4, 40.7]
+        - { at: [-7.75, 39.8], via: curve }
+        - at: [-7.42, 40.18]
+          via: curve
+          note: east of Mons Herminius (Serra da Estrela), which Caesar cleared in 61 (Dio 37.52)
+        - { at: [-7.3, 40.55], via: curve }
         - at: [-7.05, 41.05]
+          via: curve
           note: the Durius
         - at: [-8.648, 41.148]
           via: river
@@ -6968,7 +6996,8 @@
     138–136 (App. Hisp. 71–73; Strabo 3.3.1), and the Senate sent ten
     commissioners to settle what he had won (Hisp. 99); but the Lusitanians were
     Sertorius' mainstay in the 70s (Plut. Sert. 10–12), and Caesar had to
-    conquer the Herminius afresh.
+    conquer the Herminius afresh. The eastern edge is a convention
+    that takes in the Herminius; only the two rivers are named.
 
 - id: lusitania-south
   evidence: derived
@@ -6981,8 +7010,7 @@
         - at: [-6.34, 38.92]
           via: river
           note: down the Anas to Emerita
-        - at: [-7.0, 38.85]
-          via: river
+        - { at: [-7.0, 38.85], via: river }
         - at: [-7.41, 37.19]
           via: river
           note: the mouth of the Anas
@@ -6992,13 +7020,14 @@
         - [-8.95, 39.15]
         - [-8.1, 39.65]
         - [-7.75, 40.3]
-        - [-7.35, 40.85]
+        - [-7.35, 40.8]
         - [-7.05, 41.05]
         - at: [-5.746, 41.503]
           via: river
           note: Ocelum Duri, up the Durius
-        - [-5.35, 41.25]
-        - [-4.95, 40.85]
+        - { at: [-5.4, 41.3], via: curve }
+        - { at: [-5.15, 41.05], via: curve }
+        - { at: [-4.95, 40.85], via: curve }
         - [-4.5, 40.5]
   sources:
     - source: pliny-nh
@@ -7083,20 +7112,24 @@
   construction:
     - method: outline
       edge:
-        - [-5.75, 41.5]
-        - [-5.35, 41.25]
-        - [-4.95, 40.85]
-        - [-4.5, 41.1]
-        - [-4.2, 41.4]
-        - [-3.95, 41.75]
+        - [-5.8, 41.5]
+        - [-5.4, 41.05]
+        - [-4.9, 40.75]
+        - [-4.1, 41.15]
+        - [-3.65, 41.75]
         - [-3.6, 42.1]
         - at: [-4.0, 42.45]
+          via: curve
           note: north of Pallantia
-        - [-4.8, 42.5]
-        - [-5.0, 42.75]
+        - { at: [-4.45, 42.55], via: curve }
+        - { at: [-4.8, 42.5], via: curve }
+        - { at: [-5.0, 42.75], via: curve }
+        - { at: [-5.3, 42.5], via: curve }
         - at: [-5.6, 42.2]
+          via: curve
           note: the Esla
-        - [-5.75, 41.9]
+        - { at: [-5.75, 41.9], via: curve }
+        - { at: [-5.75, 41.5], via: curve }
   sources:
     - source: strabo
       locator: '3.3.2'
@@ -7120,20 +7153,32 @@
   construction:
     - method: outline
       edge:
-        - at: [-6.75, 43.6]
-          note: the western limit towards the Callaeci, taken at the Navia
-        - [-6.9, 42.9]
-        - [-6.9, 42.2]
-        - at: [-6.4, 41.2]
+        - at: [-6.72, 43.62]
+          note: the mouth of the Navia (Navilubio), beyond which the jurisdiction of Lucus began (Pliny 4.111)
+        - at: [-6.83, 43.0]
+          via: river
+          note: up the Navia
+        - { at: [-7.05, 42.7], via: curve }
+        - at: [-7.2, 42.4]
+          via: curve
+          note: the Gigurri of Valdeorras, Astures (Pliny 3.28)
+        - { at: [-6.95, 42.05], via: curve }
+        - { at: [-6.8, 41.65], via: curve }
+        - at: [-6.45, 41.2]
+          via: curve
           note: across the Durius, whose line the provinces take
-        - [-5.75, 41.3]
-        - [-5.75, 41.9]
-        - [-5.6, 42.2]
-        - at: [-5.0, 42.75]
+        - [-5.7, 41.35]
+        - [-5.4, 41.9]
+        - [-5.3, 42.35]
+        - [-5.0, 42.75]
+        - at: [-5.02, 43.05]
+          via: curve
           note: the Cantabrian range
-        - at: [-5.1, 43.47]
+        - { at: [-5.12, 43.25], via: curve }
+        - at: [-5.07, 43.47]
+          via: curve
           note: the boundary with the Cantabri, which Strabo puts at the estuary of the Melsus (3.4.20); taken at the Sella
-        - [-5.5, 43.8]
+        - [-5.3, 43.8]
   sources:
     - source: strabo
       locator: '3.4.20'
@@ -7148,6 +7193,16 @@
         To the east the Gallicians border on the nation of the Astures and
         Keltiberians
       supports: [construction]
+    - source: pliny-nh
+      locator: '4.111'
+      quote: >-
+        belonging to the jurisdiction of Lucus, after passing the river Navilubio
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.28'
+      quote: >-
+        the twenty-two nations of the Astures … Among these we have the Gigurri
+      supports: [construction]
     - { source: strabo, locator: '3.3.7' }
     - { source: curchin-1991 }
     - { source: barrington, locator: 'map 24' }
@@ -7156,20 +7211,27 @@
   note: >-
     The Astures, from the Cantabrian coast between the Navia and the Sella
     south across the mountains to the Durius, unconquered until 25–19. Their
-    later conventus gives the lines. Takes the Vaccaei's edge from vaccaei.
+    later conventus gives the reach: the Navia parts it from that of Lucus, and
+    the Gigurri of Valdeorras are in it. South of the Navia's upper course the
+    western edge is a convention. Takes the Vaccaei's edge from vaccaei.
 
 - id: cantabri
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [-5.1, 43.47]
-        - [-5.0, 42.75]
-        - [-4.8, 42.5]
+        - [-5.3, 43.47]
+        - [-5.25, 42.9]
+        - [-4.7, 42.35]
+        - [-4.0, 42.3]
         - [-4.0, 42.45]
+        - { at: [-3.85, 42.7], via: curve }
         - at: [-3.6, 42.95]
+          via: curve
           note: the headwaters of the Iberus (Ebro)
+        - { at: [-3.48, 43.15], via: curve }
         - at: [-3.45, 43.4]
+          via: curve
           note: the mouth of the Asón
         - [-4.5, 43.8]
   sources:
@@ -7200,15 +7262,17 @@
   construction:
     - method: outline
       edge:
-        - [-6.75, 43.6]
+        - [-6.6, 43.6]
         - [-7.5, 44.0]
         - [-9.8, 43.2]
         - [-9.2, 41.2]
         - [-8.8, 40.9]
         - [-7.05, 40.8]
-        - [-6.4, 41.2]
-        - [-6.9, 42.2]
-        - [-6.9, 42.9]
+        - [-6.3, 41.2]
+        - [-6.6, 41.8]
+        - [-6.8, 42.4]
+        - [-6.6, 43.0]
+        - [-6.5, 43.4]
   sources:
     - source: strabo
       locator: '3.4.20'
@@ -7240,17 +7304,21 @@
       edge:
         - [4.9, 43.2]
         - at: [4.95, 43.42]
+          via: curve
           note: the Étang de Berre, west of the city's chora
-        - [5.2, 43.55]
-        - at: [5.6, 43.4]
+        - { at: [5.2, 43.52], via: curve }
+        - at: [5.6, 43.42]
+          via: curve
           note: behind Massalia
-        - [5.95, 43.25]
-        - at: [6.3, 43.2]
+        - { at: [5.95, 43.26], via: curve }
+        - at: [6.3, 43.22]
+          via: curve
           note: Olbia
-        - [6.7, 43.4]
+        - { at: [6.7, 43.4], via: curve }
         - at: [7.05, 43.62]
+          via: curve
           note: Antipolis
-        - [7.198, 43.656]
+        - { at: [7.198, 43.656], via: curve }
         - [7.3, 43.4]
         - [5.5, 43.0]
   sources:
@@ -7293,17 +7361,26 @@
         - at: [0.65, 42.72]
           via: crest
           note: along the crest of the central Pyrenees, as gallia-transalpina
-        - at: [0.6, 43.1]
-          note: the upper Garonne, as gallia-transalpina
-        - at: [1.0, 43.5]
-          note: west of Tolosa, as gallia-transalpina
-        - [1.3, 43.9]
-        - at: [1.75, 43.75]
-          note: towards the Ruteni of Albi, a convention
+        - at: [0.62, 43.08]
+          via: curve
+          note: the Garonne below the Convenae
+        - at: [1.43, 43.6]
+          via: river
+          note: down the Garonne, which parted the Aquitani from the Gauls (Caesar BG 1.1), to Tolosa
+        - at: [1.06, 44.095]
+          via: river
+          note: on to the mouth of the Tarnis
+        - at: [1.72, 43.83]
+          via: river
+          note: up the Tarnis, which parted the Tolosani from their northern neighbours (Pliny 4.109)
+        - { at: [1.9, 43.62], via: curve }
         - at: [1.82, 43.38]
+          via: curve
           note: the Seuil de Naurouze, the watershed between the Garonne and the Aude
         - at: [1.95, 43.0]
+          via: curve
           note: the divide between the Ariège and the upper Aude, a convention
+        - { at: [1.75, 42.7], via: curve }
   sources:
     - source: strabo
       locator: '4.1.12–13'
@@ -7319,6 +7396,16 @@
         the borders of the Santones, which are not far removed from the borders
         of the Tolosates, a state in the Province
       supports: [construction]
+    - source: caesar-bg
+      locator: '1.1'
+      quote: >-
+        The Galli (Gauls) are separated from the Aquitani by the river Garonne
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.109'
+      quote: >-
+        the Ruteni, the Cadurci, the Nitiobriges, and the Petrocori, separated by the river Tarnis from the Tolosani
+      supports: [construction]
     - { source: cassius-dio, locator: '26.90.1 (Loeb fr. 90, book 27)' }
     - { source: orosius, locator: '5.15.25' }
     - { source: mapterhorn }
@@ -7330,9 +7417,10 @@
     4.1.13): "formerly in alliance with the Romans", with a Roman garrison, until
     they rose in the hope of the Cimbri and Caepio took the city in 106 (Dio fr.
     90; Oros. 5.15.25); "in the Province" by 58 (BG 1.10). Its own atom
-    because that change is dated at this grain. The eastern edge towards
-    Carcaso and Narbo is a convention at the
-    watershed; the other edges are the Province's own.
+    because that change is dated at this grain. The western edge is the Garonne,
+    which parted the Aquitani from the Gauls (BG 1.1), and the northern one the
+    Tarnis, which Pliny puts between the Tolosani and their neighbours (4.109).
+    The eastern edge towards Carcaso and Narbo is a convention at the watershed.
 
 - id: gallia-transalpina
   evidence: derived
@@ -7341,38 +7429,47 @@
       edge:
         - [3.17, 42.43]
         - { at: [1.5, 42.55], via: crest }
-        - at: [0.65, 42.72]
-          via: crest
-          note: along the crest of the central Pyrenees
-        - at: [0.6, 43.1]
-          note: the upper Garonne; the Aquitani were outside until 56
-        - at: [1.0, 43.5]
-          note: west of Tolosa; the Tolosates were "in provincia" (Caesar BG 1.10)
-        - [1.3, 43.9]
+        - [1.55, 43.2]
+        - [1.6, 43.65]
+        - [1.72, 43.83]
         - at: [2.15, 44.05]
+          via: curve
           note: the Ruteni provinciales round Albi (BG 7.7)
-        - [2.9, 43.95]
-        - at: [3.5, 44.2]
-          note: the Cebenna (Cévennes), the barrier against the Arverni (BG 7.8)
-        - [4.1, 44.8]
-        - at: [4.75, 45.05]
-          note: the northern edge of the Helvii (BG 7.64–65)
-        - at: [4.83, 45.7]
-          note: the Rhône below Lugdunum, which was outside
+        - { at: [2.55, 44.05], via: curve }
+        - { at: [2.9, 43.95], via: curve }
+        - at: [3.58, 44.12]
+          via: curve
+          note: Mont Aigoual, on the Cebenna (Cévennes), the barrier against the Arverni (BG 7.8)
+        - at: [3.8, 44.43]
+          via: crest
+          note: along the Cévennes crest to Mont Lozère (Pliny 3.31)
+        - at: [4.17, 44.92]
+          via: crest
+          note: along the crest to Mont Mézenc
+        - { at: [4.45, 45.0], via: curve }
+        - at: [4.83, 45.05]
+          via: curve
+          note: the northern edge of the Helvii on the Rhône (BG 7.64-65)
+        - at: [4.82, 45.72]
+          via: river
+          note: up the Rhône, across which lay the Segusiavi, outside the Province (BG 1.10)
         - at: [6.144, 46.202]
           pleiades: '177528'
           via: river
           note: up the Rhône to Genava, the last town of the Allobroges (BG 1.6)
         - at: [6.5, 46.4]
           note: the south shore of Lake Geneva
-        - [6.9, 46.1]
-        - at: [6.5, 45.7]
+        - { at: [6.9, 46.1], via: curve }
+        - at: [6.55, 45.7]
+          via: curve
           note: the Alpine front of the Allobroges
-        - [6.3, 45.2]
+        - { at: [6.3, 45.2], via: curve }
         - at: [6.05, 44.8]
+          via: curve
           note: the Vocontii (BG 1.10)
-        - [6.5, 44.4]
+        - { at: [6.5, 44.4], via: curve }
         - at: [6.95, 43.95]
+          via: curve
           note: the Varus
         - at: [7.198, 43.656]
           via: river
@@ -7413,6 +7510,11 @@
         Narbonensis … It is divided from Italy by the river Varus, and by the
         range of the Alps
       supports: [construction]
+    - source: pliny-nh
+      locator: '3.31'
+      quote: >-
+        From the remainder of Gaul, on the north, it is separated by the mountains Cebenna and Jura.
+      supports: [construction]
     - { source: caesar-bg, locator: '1.6–10, 1.45, 7.7–8, 7.64–65' }
     - { source: cicero-font, locator: '12–14, 20, 26' }
     - { source: amela-valverde-2019, locator: '24, 28' }
@@ -7440,24 +7542,26 @@
       edge:
         - at: [6.144, 46.202]
           note: Genava
-        - [6.0, 46.35]
-        - at: [6.4, 46.7]
-          note: the Jura, the frontier with the Sequani (Caesar BG 1.2)
-        - [6.9, 47.0]
-        - [7.4, 47.3]
+        - at: [5.89, 46.11]
+          via: river
+          note: down the Rhône to the pass under the Jura (BG 1.6)
+        - at: [6.1, 46.37]
+          via: crest
+          note: along the Jura, the frontier with the Sequani (BG 1.2, 1.8; Strabo 4.3.4)
+        - { at: [6.45, 46.72], via: crest }
+        - { at: [7.07, 47.13], via: crest }
+        - { at: [7.72, 47.3], via: crest }
         - at: [7.72, 47.53]
           note: the Rhine at Augst
         - at: [8.748, 47.69]
           via: river
           note: up the Rhine to the Lacus Brigantinus
         - [9.5, 47.45]
-        - at: [9.0, 47.1]
-          via: curve
-        - at: [8.2, 46.8]
-          via: curve
-        - at: [7.3, 46.6]
-          via: curve
+        - { at: [9.0, 47.1], via: curve }
+        - { at: [8.2, 46.8], via: curve }
+        - { at: [7.3, 46.6], via: curve }
         - at: [6.9, 46.4]
+          via: curve
           note: Lake Geneva, the frontier with the Province
   sources:
     - source: caesar-bg
@@ -7469,7 +7573,16 @@
         third, the Lake of Geneva and the river Rhone, which separates the
         Roman Province from the Helvetii
       supports: [construction]
-    - { source: caesar-bg, locator: '1.6' }
+    - source: strabo
+      locator: '4.3.4'
+      quote: >-
+        Iourasios, [Jura] which is in the country of the Sequani, separates that people from the Helvetii.
+      supports: [construction]
+    - source: caesar-bg
+      locator: '1.6'
+      quote: >-
+        One lay through the territory of the Sequani, betwixt the Jura range and the river Rhone, a narrow route
+      supports: [construction]
     - { source: hydrorivers }
     - { source: natural-earth }
   confidence: probable
@@ -7483,22 +7596,31 @@
   construction:
     - method: outline
       edge:
-        - [7.72, 47.53]
-        - [7.4, 47.3]
-        - [6.9, 47.0]
-        - [6.4, 46.7]
-        - [6.0, 46.35]
-        - at: [5.3, 45.9]
-          note: the Rhône above Lugdunum
+        - [7.74, 47.56]
+        - [7.74, 47.3]
+        - [7.4, 47.22]
+        - [6.6, 46.75]
+        - [6.05, 46.2]
+        - [5.8, 45.55]
+        - [5.4, 45.65]
+        - { at: [5.2, 46.1], via: curve }
         - at: [4.85, 46.35]
-          note: the Arar (Saône), the frontier with the Aedui (BG 1.12)
+          via: curve
+          note: the Arar (Saône), the frontier with the Aedui (BG 1.12; Strabo 4.3.2)
         - at: [5.6, 47.45]
           via: river
           note: up the Arar
-        - [5.9, 47.95]
-        - at: [6.5, 47.85]
+        - { at: [5.9, 47.75], via: curve }
+        - at: [6.45, 47.88]
+          via: curve
           note: the southern Vosges
-        - [7.3, 47.95]
+        - { at: [7.05, 47.98], via: curve }
+        - at: [7.58, 48.0]
+          via: curve
+          note: the Rhine, which the Sequani reached (BG 1.1; Strabo 4.3.2)
+        - at: [7.59, 47.56]
+          via: river
+          note: up the Rhine to the bend below Augst
   sources:
     - source: caesar-bg
       locator: '1.12'
@@ -7518,6 +7640,11 @@
         on the side of the Sequani and the Helvetii, it touches on the river
         Rhine
       supports: [construction]
+    - source: strabo
+      locator: '4.3.2'
+      quote: >-
+        The Sequani are bounded on the east by the Rhine, and on the opposite side by the Arar.
+      supports: [construction]
     - { source: caesar-bg, locator: '1.31' }
     - { source: fichtl-2004 }
     - { source: hydrorivers }
@@ -7535,17 +7662,22 @@
         - [4.85, 46.35]
         - [5.6, 47.45]
         - at: [5.25, 47.4]
+          via: curve
           note: towards the Lingones
-        - [4.5, 47.65]
-        - at: [3.6, 47.6]
+        - { at: [4.85, 47.62], via: curve }
+        - { at: [4.4, 47.68], via: curve }
+        - at: [3.6, 47.55]
+          via: curve
           note: towards the Senones
         - at: [3.05, 47.1]
+          via: curve
           note: the Liger (Loire) at Noviodunum
         - at: [4.05, 45.95]
           via: river
           note: up the Liger
-        - [4.6, 45.9]
-        - [4.85, 46.0]
+        - { at: [4.4, 45.85], via: curve }
+        - { at: [4.65, 45.95], via: curve }
+        - { at: [4.85, 46.05], via: curve }
   sources:
     - source: caesar-bg
       locator: '1.12'
@@ -7575,19 +7707,29 @@
     - method: outline
       edge:
         - at: [2.6, 46.35]
+          via: curve
           note: towards the Bituriges
-        - [3.5, 46.35]
-        - at: [4.05, 45.95]
-          note: the Liger, towards the Segusiavi
-        - at: [3.9, 44.95]
-          via: river
-          note: up the Liger through the Vellavi, the Arverni's clients (BG 7.75)
-        - [3.5, 44.2]
-        - [2.9, 43.95]
-        - [2.4, 44.6]
-        - at: [2.05, 45.3]
+        - { at: [3.05, 46.4], via: curve }
+        - { at: [3.5, 46.3], via: curve }
+        - at: [3.78, 45.95]
+          via: curve
+          note: towards the Segusiavi
+        - { at: [3.8, 45.6], via: curve }
+        - { at: [3.95, 45.3], via: curve }
+        - at: [4.2, 45.1]
+          via: curve
+          note: the Vellavii, the Arverni's clients (BG 7.75), towards the Cévennes
+        - [4.3, 44.85]
+        - [4.05, 44.35]
+        - [3.6, 44.05]
+        - [2.9, 43.9]
+        - { at: [2.55, 44.25], via: curve }
+        - { at: [2.4, 44.6], via: curve }
+        - { at: [2.1, 45.0], via: curve }
+        - at: [2.05, 45.35]
+          via: curve
           note: towards the Lemovices
-        - [2.2, 46.0]
+        - { at: [2.15, 45.95], via: curve }
   sources:
     - source: caesar-bg
       locator: '7.8'
@@ -7606,8 +7748,10 @@
   review: needs-check
   note: >-
     The Arverni of the Allier and the volcanic uplands, with Gergovia, walled
-    off from the Province by the Cebenna (BG 7.8). Takes the Cévennes from
-    gallia-transalpina.
+    off from the Province by the Cebenna (BG 7.8). No source read gives the
+    other sides: they are a zone round Gergovia, the eastern one near the Forez
+    heights, leaving the plain of the Loire to the Segusiavi. Takes the Cévennes
+    from gallia-transalpina.
 
 - id: aquitania
   evidence: derived
@@ -7620,28 +7764,23 @@
           note: the mouth of the Liger
         - at: [-1.55, 47.21]
           note: up the Liger
-        - at: [0.69, 47.39]
-          via: river
-        - at: [1.9, 47.9]
-          via: river
+        - { at: [0.69, 47.39], via: river }
+        - { at: [1.9, 47.9], via: river }
         - at: [3.05, 47.1]
           via: river
           note: Noviodunum, on the Liger
         - at: [3.08, 46.75]
           via: curve
           note: up the Allier side of the Bituriges, whom the Loire parted from the Aedui (BG 7.5)
-        - at: [3.25, 46.55]
-          via: curve
-        - [3.5, 46.35]
-        - [4.05, 45.95]
-        - [3.9, 44.95]
-        - [3.5, 44.2]
-        - [3.8, 44.0]
-        - [2.5, 43.7]
-        - [1.4, 43.4]
-        - [0.9, 43.2]
-        - at: [0.65, 42.72]
-          via: crest
+        - { at: [3.25, 46.55], via: curve }
+        - [3.3, 46.2]
+        - [3.3, 45.0]
+        - [3.3, 44.1]
+        - [2.5, 43.8]
+        - [1.6, 43.7]
+        - [1.4, 43.2]
+        - [0.85, 42.9]
+        - [0.65, 42.72]
         - at: [-1.78, 43.37]
           via: crest
           note: the western end of the Pyrenees
@@ -7700,8 +7839,8 @@
         - [6.0, 46.35]
         - [6.144, 46.202]
         - [6.9, 46.4]
-        - [7.3, 46.6]
-        - [8.2, 46.8]
+        - [7.3, 46.75]
+        - [8.2, 46.95]
         - [9.0, 47.1]
         - [9.5, 47.45]
         - [8.748, 47.69]
@@ -7757,9 +7896,10 @@
         - at: [-1.78, 43.37]
           note: the western end of the Pyrenees
         - { at: [0.65, 42.72], via: crest }
-        - [0.9, 43.2]
-        - [1.4, 43.4]
-        - [2.5, 43.7]
+        - [0.85, 42.9]
+        - [1.4, 43.2]
+        - [1.6, 43.7]
+        - [2.5, 43.8]
         - [3.8, 44.0]
         - [4.9, 44.6]
         - [5.0, 45.5]
@@ -7768,9 +7908,9 @@
         - [6.144, 46.202]
         - at: [6.9, 46.4]
           note: the head of Lake Geneva; the Valais was not held (BG 3.1–6)
-        - at: [7.3, 46.6]
+        - at: [7.3, 46.75]
           note: the front of the Bernese Alps
-        - [8.2, 46.8]
+        - [8.2, 46.95]
         - [9.0, 47.1]
         - at: [9.5, 47.45]
           note: the south shore of the Lacus Brigantinus
