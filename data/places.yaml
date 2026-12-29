@@ -8618,6 +8618,11 @@
       quote: >-
         they harassed him as he advanced to Siscia
       supports: [from]
+    - source: cassius-dio
+      locator: '49.33.1'
+      quote: >-
+        the following year, when Pompeius and Cornificius were consuls
+      supports: [from]
     - source: pliny-nh
       locator: '3.147'
       quote: >-
@@ -13231,6 +13236,11 @@
       locator: '1.380'
       quote: >-
         pitched his camp about Philadelphia , near the enemy
+      supports: [from]
+    - source: josephus-bj
+      locator: '1.369'
+      quote: >-
+        in the seventh year of his reign, when the war about Actium was at the height
       supports: [from]
   confidence: certain
   review: draft

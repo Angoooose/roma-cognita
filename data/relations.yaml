@@ -1957,7 +1957,7 @@
       url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
       quote: >-
         Praefuit his, Graecine, locis modo Flaccus
-      supports: [type, of, to]
+      supports: [of, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -4662,7 +4662,7 @@
         The extraordinary command conferred on Gaius in 1 b.c.
       supports: [to]
   confidence: probable
-  review: draft
+  review: needs-check
   note: >-
     As the claim on armenia.
 
@@ -4696,7 +4696,7 @@
         renounce Armenia
       supports: [to]
   confidence: uncertain
-  review: draft
+  review: needs-check
   note: >-
     As the claim on armenia.
 
