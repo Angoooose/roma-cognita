@@ -2264,21 +2264,48 @@
   construction:
     - method: outline
       edge:
+        - [39.8, 42.5]
         - [40.3, 41.6]
         - [40.3, 40.95]
-        - at: [40.9, 40.8]
-          note: the crest of the Pontic range east of Trapezus
-        - [42.0, 41.1]
+        - at: [40.45, 40.62]
+          note: >-
+            behind Trapezus
+        - at: [41.16, 40.83]
+          via: crest
+          note: >-
+            the crest of the Pontic range (the Kaçkar), where the Scydises joins the Moschian mountains above Colchis (Strabo 12.3.18)
+        - at: [42.0, 41.15]
+          via: curve
         - at: [43.0, 41.5]
-          note: Meskheti
-        - at: [43.4, 42.05]
-          note: the Likhi range, towards Iberia
-        - at: [42.0, 43.1]
-          note: the Caucasus
-        - at: [41.0, 43.0]
-          note: Dioscurias
-        - [40.6, 43.4]
-        - [39.8, 42.5]
+          via: curve
+          note: >-
+            the Moschian country, shared with Iberia and Armenia (Strabo 11.2.18)
+        - at: [43.15, 41.8]
+          via: curve
+        - at: [43.45, 42.1]
+          via: crest
+          note: >-
+            the Likhi range, crossed by the pass from Sarapana into Iberia (Strabo 11.3.4)
+        - at: [43.75, 42.68]
+          via: crest
+          note: >-
+            the Caucasus
+        - at: [43.1, 43.02]
+          via: crest
+          note: >-
+            the main crest of the Caucasus (Shkhara)
+        - at: [42.45, 43.17]
+          via: crest
+        - at: [41.85, 43.27]
+          via: crest
+          note: >-
+            the Klukhor pass
+        - at: [41.25, 43.38]
+          via: crest
+          note: >-
+            the crest above Dioscurias
+        - at: [40.6, 43.4]
+          via: curve
   sources:
     - source: strabo
       locator: '11.2.16'
@@ -2316,32 +2343,63 @@
         shut in by rocks, by strongholds, and by rivers that run through
         ravines.
       supports: [construction]
+    - source: strabo
+      locator: '12.3.18'
+      quote: >-
+        Two mountains cross the country of these people, not only the Scydises,
+        a very rugged mountain, which joins the Moschian Mountains above Colchis
+      supports: [construction]
     - { source: appian, locator: 'Mithr. 114' }
     - { source: braund-1994, locator: 'pp. 152–170' }
   confidence: uncertain
   review: needs-check
   note: >-
-    The Phasis basin and the coast to Dioscurias, where Pompey made Aristarchus
-    dynast in 63 (Appian Mithr. 114). Takes the coast east of Trapezus from
-    galatia-pontus.
+    The Phasis basin and the coast to Dioscurias, where Pompey made
+    Aristarchus dynast in 63 (Appian Mithr. 114). North, the main crest of
+    the Caucasus; east, the Likhi range, which divides the Phasis from the
+    Cyrus; south, the Pontic range and the Moschian country, where the line
+    is a convention. Takes the coast east of Trapezus from galatia-pontus.
 
 - id: iberia-caucasia
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [43.4, 42.05]
-        - [43.0, 41.5]
-        - [43.6, 41.25]
-        - at: [44.6, 41.15]
-          note: the Kura valley below Mtskheta
-        - [45.3, 41.15]
-        - at: [45.9, 41.7]
-          note: the Alazani, towards Albania
-        - at: [45.6, 42.25]
-          note: the crest of the Caucasus
-        - [44.5, 42.7]
-        - [42.0, 43.1]
+        - at: [43.75, 42.68]
+          note: >-
+            the Caucasus at the head of the Likhi range
+        - at: [43.45, 42.1]
+          via: crest
+        - at: [43.15, 41.8]
+          via: crest
+        - at: [43.9, 41.68]
+          via: curve
+          note: >-
+            the Trialeti range south of the Cyrus: Gogarene, beyond it, was taken from the Iberians by Armenia (Strabo 11.14.5)
+        - at: [44.55, 41.62]
+          via: curve
+        - at: [45.2, 41.68]
+          via: curve
+        - at: [46.3, 41.57]
+          via: curve
+          note: >-
+            the Alazon, which separates Iberians from Albanians (Pliny 6.29)
+        - at: [45.46, 42.01]
+          via: river
+          note: >-
+            up the Alazon to the Caucasus
+        - at: [45.75, 42.5]
+          via: crest
+          note: >-
+            the crest of the Caucasus
+        - at: [45.1, 42.6]
+          via: crest
+        - at: [44.5, 42.55]
+          via: crest
+          note: >-
+            the pass of the Aragus (Strabo 11.3.5)
+        - at: [44.1, 42.62]
+          via: crest
   sources:
     - source: strabo
       locator: '11.3.2'
@@ -2367,35 +2425,76 @@
         They dwell on both sides of the Cyrnus, adjoining the Albanians on the
         one hand and the Armenians on the other
       supports: [construction]
+    - source: strabo
+      locator: '11.14.5'
+      quote: >-
+        and the country along the side of Mt. Paryadres and Chorsene
+        and Gogarene, which last is on the far side of the Cyrus
+        River, from that of the Iberians
+      supports: [construction]
+    - source: pliny-nh
+      locator: '6.29'
+      quote: >-
+        The whole plain which extends away from the river Cyrus is
+        inhabited by the nation of the Albani, and, after them, by
+        that of the Iberi, who are separated from them by the river
+        Alazon, which flows into the Cyrus from the Caucasian chain.
+      supports: [construction]
     - { source: cassius-dio, locator: '37.1–2' }
     - { source: strabo, locator: '11.3.1–6' }
     - { source: braund-1994, locator: 'pp. 152–170' }
   confidence: uncertain
   review: needs-check
   note: >-
-    Artoces' kingdom on the upper Kura round Mtskheta, between the Caucasus and
-    the Likhi range, which Pompey invaded in 65 (Dio 37.1–2). Takes the Likhi
-    range from colchis.
+    Artoces' kingdom on the upper Kura round Mtskheta, which Pompey invaded
+    in 65 (Dio 37.1-2): between the crest of the Caucasus, the Likhi range
+    and the Alazon, which parts it from Albania (Pliny 6.29). Its south side
+    is a convention along the Trialeti range: Iberians lived on both sides
+    of the Cyrus (Dio 37.1.1), but Gogarene beyond it was by then Armenia's
+    (Strabo 11.14.4-5).
 
 - id: albania
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [45.6, 42.25]
-        - [45.9, 41.7]
-        - [45.3, 41.15]
-        - at: [46.5, 40.8]
-          note: the Kura
-        - at: [48.0, 39.8]
-          note: the lower Araxes
-        - [49.4, 39.3]
+        - at: [45.75, 42.5]
+          note: >-
+            the Caucasus
+        - at: [45.46, 42.01]
+        - at: [46.3, 41.57]
+          via: river
+          note: >-
+            down the Alazon
+        - at: [46.71, 40.96]
+          via: river
+          note: >-
+            the Alazon's junction with the Cyrus
+        - at: [48.55, 40.08]
+          via: river
+          note: >-
+            down the Cyrus, to which the Albanians come down (Pliny 6.39), to the Araxes
+        - at: [49.3, 39.35]
+          via: river
+          note: >-
+            the mouth of the Cyrus
         - [50.6, 40.3]
         - [50.0, 41.0]
-        - at: [48.6, 41.8]
-          note: the Caspian shore at Derbent
-        - at: [47.5, 42.0]
-          note: the crest of the Caucasus
+        - at: [48.65, 41.88]
+          note: >-
+            the Caspian shore at Derbent
+        - at: [48.3, 41.65]
+          via: curve
+        - at: [47.86, 41.24]
+          via: curve
+          note: >-
+            the Caucasus (Bazardüzü)
+        - at: [47.35, 41.62]
+          via: crest
+        - at: [46.7, 41.9]
+          via: crest
+        - at: [46.2, 42.15]
+          via: crest
   sources:
     - source: strabo
       locator: '11.4.1'
@@ -2419,33 +2518,65 @@
         whom the Iberians extend to the Moschian mountains and the Euxine Sea,
         while the Albanians lie to the eastward as far as the Caspian Sea.
       supports: [construction]
+    - source: pliny-nh
+      locator: '6.39'
+      quote: >-
+        This nation, which lies along the Caucasian chain, comes down,
+        as we have previously stated, as far as the river Cyrus, which
+        forms the boundary of Armenia and Iberia.
+      supports: [construction]
     - { source: plutarch, locator: 'Pompey 35' }
     - { source: cassius-dio, locator: '37.3–5' }
   confidence: uncertain
   review: needs-check
   note: >-
-    Oroeses' Albania, between the Caucasus, the Caspian and the Kura–Araxes
-    lowland (Strabo 11.4). Its eastern half lies beyond the map's frame. Takes
-    its border with Iberia from iberia-caucasia.
+    Oroeses' Albania, between the crest of the Caucasus, the Caspian, the
+    Cyrus (Kura), to which its people came down (Pliny 6.39), and the Alazon
+    towards Iberia (Pliny 6.29). The stretch to Derbent is a convention: the
+    sources give the mountains as the northern side and no point on the
+    shore (Strabo 11.4.1). Its eastern half lies beyond the map's frame.
+    Takes its border with Iberia from iberia-caucasia.
 
 - id: atropatene
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [44.9, 39.35]
-          note: the Araxes, the frontier with Armenia
-        - [46.5, 39.35]
-        - [48.0, 39.8]
-        - at: [48.9, 38.6]
-          note: the Caspian at the Talysh
-        - [49.2, 37.6]
-        - at: [48.5, 36.9]
-          note: the Amardus (Sefid Rud)
-        - [47.5, 36.3]
-        - at: [45.8, 36.5]
-          note: south of Lake Urmia
-        - [44.8, 37.6]
+        - at: [45.45, 39.15]
+          note: >-
+            the Araxes, the boundary with Armenia (Strabo 11.13.3)
+        - at: [48.45, 39.98]
+          via: river
+          note: >-
+            down the Araxes to the Cyrus
+        - [48.3, 40.35]
+        - [49.6, 39.5]
+        - [49.4, 38.5]
+        - [49.5, 37.6]
+        - at: [48.6, 36.95]
+          via: curve
+          note: >-
+            the mountains of the Cadusii and Amardi in the north-east (Strabo 11.13.3)
+        - at: [47.6, 36.35]
+          via: curve
+          note: >-
+            towards Greater Media, where no line is described
+        - at: [46.6, 36.3]
+          via: curve
+        - at: [45.6, 36.6]
+          via: curve
+          note: >-
+            south of Lake Urmia
+        - at: [44.95, 37.1]
+          via: curve
+        - at: [44.72, 37.75]
+          via: curve
+          note: >-
+            west of Lake Urmia (Mantiane), which reaches as far as Atropatia (Strabo 11.14.8)
+        - at: [44.75, 38.4]
+          via: curve
+        - at: [45.05, 38.9]
+          via: curve
   sources:
     - source: strabo
       locator: '11.13.2'
@@ -2473,13 +2604,22 @@
         largest salt water lake after Lake Maeotis, as they say, extending as
         far as Atropatia
       supports: [construction]
+    - source: strabo
+      locator: '11.13.3'
+      quote: >-
+        This fortress is distant from the Araxes, which forms the
+        boundary between Armenia and Atropene, two thousand four
+        hundred stadia
+      supports: [construction]
     - { source: schottky-1989 }
   confidence: uncertain
   review: needs-check
   note: >-
-    Media Atropatene, the kingdom of Gazaka round Lake Urmia, bounded by
-    Armenia on the Araxes and Greater Media to the south (Strabo 11.13); a
-    vassal of Parthia in this window. Takes the lower Araxes from albania.
+    Media Atropatene, the kingdom of Gazaca round Lake Urmia, bounded by
+    Armenia on the Araxes (Strabo 11.13.3), with Greater Media to the east
+    and south (11.13.2), where no line is described and the edge is a curve;
+    so is its side towards Lake Van. A vassal of Parthia for much of this
+    window.
 
 - id: sophene
   evidence: schematic
@@ -2491,8 +2631,10 @@
           note: down the Euphrates, with Melitene across it in Cappadocia (Strabo 12.2.1)
         - at: [38.95, 38.0]
           note: armenia's corner on the Euphrates below Melitene
-        - [39.2, 37.9]
+        - { at: [39.2, 37.9], via: curve }
+        - { at: [39.7, 37.82], via: curve }
         - at: [40.2, 37.85]
+          via: curve
           note: the Tigris at Amida, armenia's line
         - at: [40.9, 38.35]
           via: curve
@@ -2531,7 +2673,7 @@
     city Carcathiocerta (11.14.2). Tigranes put down its last king, Artanes
     (11.14.15). A kingdom of its own until Tigranes' accession, c. 95.
     Its northern edge is a convention along the Antitaurus. Takes its western
-    and southern edges from armenia's.
+    side from armenia's.
 
 - id: armenia
   evidence: schematic
@@ -2540,28 +2682,42 @@
       edge:
         - [38.3, 39.6]
         - [39.5, 40.9]
-        - [42.0, 41.1]
-        - [43.0, 41.5]
-        - [43.6, 41.25]
-        - [45.3, 41.15]
-        - [46.5, 40.8]
-        - at: [47.6, 40.2]
-          note: the Kura–Araxes lowland between Albania and Atropatene, given to Armenia by convention
-        - [48.0, 39.8]
-        - [46.5, 39.35]
-        - [44.9, 39.35]
-        - [44.8, 37.6]
-        - at: [44.2, 37.45]
-          note: the Zagros above Gordyene
-        - at: [42.2, 37.3]
-          note: Gordyene, which Afranius took from the Parthians and gave to Tigranes (Dio 37.5.3–4)
-        - [41.2, 37.55]
+        - [41.9, 41.3]
+        - [43.0, 41.6]
+        - [43.4, 42.0]
+        - [45.9, 41.8]
+        - [46.9, 41.4]
+        - [48.9, 40.35]
+        - [47.0, 38.9]
+        - [45.6, 38.8]
+        - [45.0, 38.4]
+        - at: [44.8, 37.6]
+        - at: [44.2, 37.4]
+          via: curve
+          note: >-
+            the mountains above Gordyene
+        - at: [43.3, 37.25]
+          via: curve
+        - at: [42.2, 37.33]
+          via: curve
+          note: >-
+            Gordyene, which Afranius took from the Parthians and gave to Tigranes (Dio 37.5.3-4)
+        - at: [41.3, 37.45]
+          via: curve
+          note: >-
+            Masius, part of the Taurus that separates Armenia from Mesopotamia (Strabo 11.12.4)
         - at: [40.2, 37.85]
-          note: the Tigris at Amida
-        - [39.2, 37.9]
-        - [38.95, 38.0]
+          via: curve
+          note: >-
+            the Tigris at Amida
+        - at: [39.7, 37.88]
+          via: curve
+        - at: [39.2, 37.95]
+          via: curve
+        - at: [38.95, 38.0]
         - at: [38.72, 38.42]
-          note: the Euphrates, with Melitene and Cappadocia across it (Strabo 12.2.1)
+          note: >-
+            the Euphrates, with Melitene and Cappadocia across it (Strabo 12.2.1)
   sources:
     - source: strabo
       locator: '11.14.1'
@@ -2603,6 +2759,13 @@
         was quarrelling with Tigranes … sent Afranius into the territory at
         once, and having occupied it without a battle, gave it to Tigranes
       supports: [construction]
+    - source: strabo
+      locator: '11.14.4'
+      quote: >-
+        Chorsene and Cambysene are the most northerly and the most
+        subject to snows, bordering on the Caucasian mountains and
+        Iberia and Colchis.
+      supports: [construction]
     - { source: cassius-dio, locator: '36.52–53' }
     - { source: sherwin-white-1984, locator: 'chs. 10–12' }
   confidence: uncertain
@@ -2614,7 +2777,9 @@
     drawn, nor is Gordyene's own history (its king Zarbienus under Tigranes,
     Plut. Lucullus 21, 29; Parthian in 66–65, Dio 37.5.3–4). Takes the
     Euphrates from armenia-minor and cappadocia, the Caucasian kingdoms' lines
-    from theirs, and the Araxes from atropatene.
+    from theirs, and the Araxes from atropatene. Gogarene and Cambysene, up to
+    the Cyrus and the Caucasian kingdoms, are Armenia's (Strabo 11.14.4-5).
+    South, a curve along the Taurus, which parts it from Mesopotamia.
 
 - id: parthia
   evidence: schematic
@@ -2644,16 +2809,20 @@
         - at: [56.0, 38.5]
           note: north of the Kopet Dag, against the Dahae
         - [53.5, 37.2]
-        - [49.2, 37.6]
-        - [48.5, 36.9]
-        - [45.8, 36.5]
+        - [49.5, 37.6]
+        - [48.3, 37.2]
+        - [47.0, 36.8]
+        - [45.6, 37.0]
+        - [45.0, 37.6]
         - [44.8, 37.6]
-        - [44.2, 37.45]
-        - [42.2, 37.3]
-        - [41.2, 37.55]
+        - [44.2, 37.55]
+        - [42.2, 37.55]
+        - { at: [41.2, 37.65], via: curve }
         - at: [39.9, 37.0]
+          via: curve
           note: south of Osroene, whose extent is not drawn
         - at: [39.1, 36.6]
+          via: curve
           note: the Balikh
   sources:
     - source: strabo
