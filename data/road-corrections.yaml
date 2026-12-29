@@ -769,9 +769,10 @@
     - source: dessau-ils-1
       locator: '208'
       quote: >-
-        viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
-        derex[e]rat\ munit
-      supports: [from]
+        Ti. Claudius Drusi f. | … tribunicia potestajte VI, cos. IV'  \
+        imp. XI, p. p., | censer*, viam Claudiam j Augustam, quam Drusus
+        | pater Alpibus bello patejfactis^ derex[e]rat\ munit
+      supports: [from, to]
     - source: cassius-dio
       locator: '55.1.1'
       quote: >-
@@ -800,9 +801,10 @@
     - source: dessau-ils-1
       locator: '208'
       quote: >-
-        viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
-        derex[e]rat\ munit
-      supports: [from]
+        Ti. Claudius Drusi f. | … tribunicia potestajte VI, cos. IV'  \
+        imp. XI, p. p., | censer*, viam Claudiam j Augustam, quam Drusus
+        | pater Alpibus bello patejfactis^ derex[e]rat\ munit
+      supports: [from, to]
     - source: cassius-dio
       locator: '55.1.1'
       quote: >-
@@ -831,9 +833,10 @@
     - source: dessau-ils-1
       locator: '208'
       quote: >-
-        viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
-        derex[e]rat\ munit
-      supports: [from]
+        Ti. Claudius Drusi f. | … tribunicia potestajte VI, cos. IV'  \
+        imp. XI, p. p., | censer*, viam Claudiam j Augustam, quam Drusus
+        | pater Alpibus bello patejfactis^ derex[e]rat\ munit
+      supports: [from, to]
     - source: cassius-dio
       locator: '55.1.1'
       quote: >-
@@ -862,9 +865,10 @@
     - source: dessau-ils-1
       locator: '208'
       quote: >-
-        viam Claudiam j Augustam, quam Drusus | pater Alpibus bello patejfactis^
-        derex[e]rat\ munit
-      supports: [from]
+        Ti. Claudius Drusi f. | … tribunicia potestajte VI, cos. IV'  \
+        imp. XI, p. p., | censer*, viam Claudiam j Augustam, quam Drusus
+        | pater Alpibus bello patejfactis^ derex[e]rat\ munit
+      supports: [from, to]
     - source: cassius-dio
       locator: '55.1.1'
       quote: >-
