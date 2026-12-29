@@ -10945,14 +10945,20 @@
       quote: >-
         In the west almost all Spain had been subjugated, except that part which
         adjoins the cliffs where the Pyrenees end
-      supports: [polity, relation, from]
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '53.25.2'
+      quote: >-
+        he was detained by the revolt of the Salassi and by the hostility of the
+        Cantabri and Astures
+      supports: [from]
     - source: pliny-nh
       locator: '4.110'
       quote: >-
         that of the Nearer Spain, otherwise called Tarraconensis . On leaving
         the Pyrenees and proceeding along the coast, we meet with the forest
         ranges of the Vascones , Olarso , the towns of the Varduli
-      supports: [polity, to]
+      supports: [polity, relation, to]
 - atom: alpes-italicae
   polity: italia
   relation: citizen-territory
