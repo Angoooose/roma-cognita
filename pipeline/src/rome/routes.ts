@@ -95,7 +95,12 @@ export const ROUTES: Route[] = [
         },
         {
           gate: 'Porta Flumentana',
+          next: 'straight',
           what: 'the River Gate, "widely agreed to have spanned the street leading to the Pons Aemilius" (Digital Augustan Rome, Porta Flumentana)',
+        },
+        {
+          at: [12.48185, 41.88966],
+          what: 'the far side of the open market, which the street crossed on its way to the Velabrum',
         },
         {
           onto: 'vicus-tuscus',
@@ -177,6 +182,16 @@ export const ROUTES: Route[] = [
     id: 'clivus-publicius',
     lines: [
       [
+        {
+          gate: 'Porta Trigemina',
+          next: 'straight',
+          what: 'its foot at the Porta Trigemina: "Incipit distribui Appia imo Publicii Clivo ad Portam Trigeminam" (Frontinus 1.5)',
+        },
+        {
+          at: [12.48152, 41.88784],
+          next: 'straight',
+          what: 'round the back of the podium taken for the Ara Maxima, on which no street can have run',
+        },
         {
           onto: 'vicus-tuscus',
           at: [12.4821, 41.8875],

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { Frame } from '../src/rome/architecture.ts'
 import { Builder } from '../src/rome/builder.ts'
 import { crypta, cryptaWorks } from '../src/rome/crypta.ts'
+import { danaidPortico, danaidWorks } from '../src/rome/danaids.ts'
 import { octaviae, octaviaeWorks } from '../src/rome/octaviae.ts'
 import { balbus, marcellus, stoneTheatre } from '../src/rome/theatres.ts'
 import { Works } from '../src/rome/works.ts'
@@ -54,6 +55,7 @@ describe.each([
   ['theatrum-balbi', stoneTheatre, balbus, -17, -13],
   ['porticus-octaviae', octaviae, octaviaeWorks, -26, -23],
   ['crypta-balbi', crypta, cryptaWorks, -17, -13],
+  ['porticus-apollinis-palatini', danaidPortico, danaidWorks, -34, -28],
 ] as [string, Raise, Raise, number, number][])('%s', (id, whole, works, from, to) => {
   const at = drawn(id, whole, works, from, to)
   const years = Array.from({ length: to - from + 1 }, (_, i) => from + i)

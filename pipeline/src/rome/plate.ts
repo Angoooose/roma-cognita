@@ -221,6 +221,18 @@ const CAMPUS_WORN: [number, number][] = [
   [12.475, 41.8885],
 ]
 /**
+ * The ground outside the Porta Flumentana, lon/lat, trodden bare like the rest: Varro takes it as
+ * known that people had their buildings there (Res Rusticae 3.2.6). From the river harbour to
+ * the city wall, and up to the Forum Holitorium; its edge is a guess.
+ */
+const FLUMENTANA_TRODDEN: [number, number][] = [
+  [12.4796, 41.8908],
+  [12.48094, 41.89085],
+  [12.48104, 41.8896],
+  [12.4801, 41.8894],
+  [12.47975, 41.8898],
+]
+/**
  * The streets, yards and markets round the Circus Flaminius and the Forum Holitorium, lon/lat,
  * trodden bare as the walled city's are: the ground between the Capitol, the Forum Boarium and
  * the Tiber was mostly built up by the middle Republic (LaboratorioRoma, Teatro di Marcello). Its
@@ -618,6 +630,7 @@ export async function bakePlate(
     ...wharves.map(troddenBehind),
     ways.trodden,
     CIRCUS_TRODDEN.map(([lon, lat]) => projection.forward(lon, lat)),
+    FLUMENTANA_TRODDEN.map(([lon, lat]) => projection.forward(lon, lat)),
   ]
   // The ways from the bridges' ends, and the docks', to the streets nearest them
   // (bridges.ts `landings`).

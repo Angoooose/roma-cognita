@@ -216,7 +216,27 @@ at great expense" (Res Gestae 20). **Year disputed:** P&A says 32; DAR says no a
 supports 32. No new form is recorded. The Victory fallen from the stage wall in 32 is already in
 the record. Burned 21 or 22 CE, after the period. Importance medium (no visible change known).
 
-**Portico** (`porticus-pompei`). Nothing found beyond the statue arch.
+**Portico** (`porticus-pompei`). The beds' planting soil is of two phases, Pompey's and Augustus'
+(Gleason 1990). For the ground either side of them nothing is known. Vitruvius, of porticoes behind a
+stage: "The central space between the porticos should be ornamented with verdure" (5.9.5), the walks
+drained and "strewed with gravel" (5.9.7, https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html).
+Hedged plots between gravel walks are drawn after him, a guess.
+
+**Streets round the theatres** (Montalbano 2018, Facchin 2011). None of the paving is dated.
+- South of the theatre, continuing the road by the Circus: Via dei Giubbonari and Via dei Cappellari (Montalbano p. 168, ids 105, 145). The theatre as drawn covers part of the modern street, so the road passes just outside it.
+- Round the curve: "il selciato appartenente ad una via antica che girava intorno al teatro di Pompeo" (p. 170, id 131).
+- North of the Hundred Columns: "un asse stradale orientato E-O, passante tra il complesso pompeiano e le terme di Agrippa" (p. 174).
+- Via dei Falegnami, joining the Circus road from the east (p. 169, id 34).
+- Before the Largo Argentina temples, room for a road of 35 feet (Facchin p. 33).
+- Vicus Pallacinae, between the temple of Via delle Botteghe Oscure and the Crypta: "sebbene il suo tracciato non sia ricostruibile con precisione" (Facchin p. 19). Houses on its south side lived on after the Crypta was built (p. 43).
+
+**Houses south of the theatre.** The Marble Plan has blocks and shops from here to the river, two centuries
+later; Montalbano (p. 219) thinks some of their streets late Republican. No house of 55 BCE to 14 CE is
+known, and DAR says housing "did not rank prominently here". A few are drawn, as a guess.
+
+**Left out.** Pompey's house: "he built close by it, like a small boat towed behind a ship, a more
+splendid house" (Plutarch, Pompey 40.5), but its site is unknown. A plane grove with statues of beasts by
+the Hundred Columns (Martial 2.14, 3.19, of the 80s CE; Monterroso 2022, §§ 56–60): nothing puts it there by 14 CE.
 
 **Statue on an arch** (`ianus-statuae-pompei`, new; arch, Latin "Ianus marmoreus").
 - "He also moved the statue of Pompeius from the hall in which Gaius Caesar had been slain and placed it on a marble arch opposite the grand door of Pompeius' theater." Suetonius, Aug. 31.

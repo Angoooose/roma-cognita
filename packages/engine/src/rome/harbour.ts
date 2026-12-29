@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu'
 import { EXAGGERATION } from '@roma-cognita/world'
 import { Frame, PART } from './architecture.ts'
+import { type Landed, landed } from './boarium.ts'
 import { type Builder, C, ON_EARTH } from './builder.ts'
 import { LEVEL } from './evidence.ts'
 import { beam, lag } from './works.ts'
@@ -16,7 +17,7 @@ import { beam, lag } from './works.ts'
  */
 
 /** The colours of the port: weathered planks, the pitch a hull is coated with, cloth and rope. */
-const DYE = {
+export const DYE = {
   planks: ['#8F6F50', '#87684A', '#977756'].map((c) => new THREE.Color(c)),
   pitch: ['#5E4E41', '#574839'].map((c) => new THREE.Color(c)),
   wale: new THREE.Color('#6E5239'),
@@ -189,7 +190,7 @@ export const sacks = (
 }
 
 /** Baskets with lids of cloth, a few together. */
-const baskets = (F: Frame, n: number, seed: number) => {
+export const baskets = (F: Frame, n: number, seed: number) => {
   for (let k = 0; k < n; k++) {
     const [u, v] = [
       ((k % 3) - 1) * 0.85 + lag(seed + k) * 0.2,
@@ -216,7 +217,7 @@ const baskets = (F: Frame, n: number, seed: number) => {
 }
 
 /** Bales corded up in cloth, in a pile. */
-const bales = (F: Frame, seed: number) => {
+export const bales = (F: Frame, seed: number) => {
   for (const [k, [u, v, z]] of [
     [-0.95, 0, 0],
     [0, 0.08, 0],
@@ -325,7 +326,7 @@ const awning = (F: Frame, w: number, l: number, seed: number) => {
  * one timber and its jib on a platform that turns. It leans over +v by `reach`, from its
  * feet on z = 0, with a load on the hook.
  */
-const crane = (F: Frame, kind: 'legs' | 'post', reach: number, seed: number) => {
+export const crane = (F: Frame, kind: 'legs' | 'post', reach: number, seed: number) => {
   let head: number[]
   if (kind === 'legs') {
     head = [0, reach, 7.6]
@@ -842,7 +843,7 @@ const merchantman = (F: Frame, L: Lines, seed: number, m?: Moored) => {
 }
 
 /** A skiff (linter): long, narrow and open, with thwarts across it and its oars shipped. */
-const skiff = (F: Frame, long: number, seed: number) => {
+export const skiff = (F: Frame, long: number, seed: number) => {
   const L: Lines = { long, beam: 1.35, rail: 0.62, bow: 0.95, stern: 0.85 }
   hull(F, L, 0.45)
   deck(F, L, -0.9, 0.9, () => FLOOR_M - 0.1, DYE.inside)
@@ -920,7 +921,7 @@ const FENDER_M = 0.55
  */
 export const quay = (
   F: Frame,
-  d: { water?: number; landing?: Landing; outlets?: Outlet[] },
+  d: { water?: number; landing?: Landing; outlets?: Outlet[]; goods?: Landed[] },
   w: number,
   l: number,
 ) => {
@@ -996,6 +997,12 @@ export const quay = (
     F.b.level = known
   }
   for (const o of d.outlets ?? []) outlet(F, o, v, top, water)
+  if (d.goods) {
+    const known = F.b.level
+    F.b.level = LEVEL.guessed
+    landed(F, d.goods, l, top, water)
+    F.b.level = known
+  }
 }
 
 /** Posts and rails round a quay's back and ends, with an opening behind each flight, and along the river if quays run on (`joined`). */

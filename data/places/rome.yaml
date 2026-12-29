@@ -5626,32 +5626,6 @@
           quote: >-
             on the roof was a chariot of the sun
           supports: [known, guessed]
-    - part: court
-      known: >-
-        A colonnade with columns of yellow marble.
-      guessed: >-
-        Its shape and size, whether it had two storeys, and whether it went round the
-        temple too. While it is being built: that it went up beside the temple, from one
-        corner round.
-      sources:
-        - source: platner-ashby
-          locator: 'Apollo Palatinus, Aedes, p. 17'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            columns of giallo antico
-          supports: [known]
-        - source: platner-ashby
-          locator: 'Apollo Palatinus, Aedes, p. 17'
-          url: https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt
-          quote: >-
-            The temple was connected with, and perhaps surrounded by, a porticus
-          supports: [guessed]
-        - source: pensabene-gallocchio-2022
-          locator: '§ 18'
-          url: https://books.openedition.org/puc/29079
-          quote: >-
-            risulta inglobare il tempio di Apollo
-          supports: [guessed]
   sources:
     - source: platner-ashby
       locator: 'Aedes Apollinis Palatini, p. 16'
@@ -5711,7 +5685,8 @@
     Octavian’s temple to Apollo, on the part of his own house that lightning had struck.
     He had just beaten Sextus Pompey at sea. Part of the house was buried to make its
     square. The temple was dedicated on 9 October 28 BCE. Its concrete core still stands
-    on the Palatine, without its marble.
+    on the Palatine, without its marble. The portico and the library beside it have their
+    own records.
   reasoning: >-
     Vowed, or its ground made sacred, in 36 BCE (Dio 49.15.5) after the victory at
     Naulochus that September, so the works are drawn from 35 and the year 36 is left to
@@ -5721,6 +5696,368 @@
     front columns' footings are on the south-west. Paint was found on fragments of its
     marble (Zink and Piening, JRA 22, 2009, pp. 109–122, not read), so the plain white
     of the model is a simplification.
+
+- id: porticus-apollinis-palatini
+  kind: portico
+  within: roma
+  location: [12.485286, 41.888529]
+  names:
+    - { text: Porticus Apollinis Palatini, lang: la, preferred: true }
+    - { text: Portico of the Danaids, lang: en, preferred: true }
+  from: { earliest: 36 BCE, latest: 35 BCE }
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: { earliest: 36 BCE, latest: 35 BCE }, to: 29 BCE }
+    - { value: standing, from: 28 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      known: >-
+        A terrace of earth held in by great walls of cut stone. Part of Octavian’s house
+        was buried to make it.
+      guessed: >-
+        How far it ran towards the Circus, and that it was one terrace and not two. It
+        is drawn to the outer of the great walls found before the temple, about 101 by
+        83 m. The piers on its walls and the paving. The steps up to it at the
+        back, and that people came in there: Ovid’s book climbs “high steps” to the
+        temple on its way from the Forum, but those may be the temple’s own.
+        While it is being built: how much stood in each year.
+      sources:
+        - source: pensabene-gallocchio-2022
+          locator: '§ 2'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            muri di contenimento e di controspinta del nuovo interro e
+            contemporaneamente sostruzione del nuovo livello
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 17'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            il parziale interro e abbandono della casa di Ottaviano
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Area Apollinis'
+          url: https://www.digitalaugustanrome.org/records/area-apollinis/
+          quote: >-
+            9 m towards the *Circus Maximus on … retaining walls
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: 'Abstract'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            resta però il dubbio se la piazza compresa dal portico fosse unitaria o
+            articolata in due terrazze
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            the Portico of the Danaids cannot be placed with certainty on our map
+          supports: [guessed]
+        - source: ovid-tristia
+          locator: '3.1.59–60'
+          url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+          quote: >-
+            Inde tenore pari gradibus sublimia celsis ducor ad intonsi candida templa dei
+          supports: [guessed]
+        - source: fleury-madeleine-2019
+          locator: 'p. 177, n. 33'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            Ovide pourrait aussi faire allusion aux escaliers qui mènent à la cour
+          supports: [guessed]
+    - part: columns
+      known: >-
+        Yellow marble from Africa. The excavators found dozens of broken pieces of them
+        by the libraries.
+      guessed: >-
+        How high they were, drawn 5.8 m, and how far apart. That there was one storey:
+        some restore two. That the portico ran on beside the temple, as its excavators
+        say; another study says digging there found no trace of it.
+      sources:
+        - source: propertius
+          locator: '2.31.3'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            adorned with columns from Carthage
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 19'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            vi abbiamo rinvenuto decine di frammenti di colonne e elementi di cornice in
+            giallo antico
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 19'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            le fondazioni del portico sui lati est e ovest continuassero lungo i fianchi
+            del tempio
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            excavations around the temple do not attest to remains of a portico
+          supports: [guessed]
+        - source: fleury-madeleine-2019
+          locator: 'p. 179'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            La question du nombre de niveaux du portique reste en suspens
+          supports: [guessed]
+    - part: capitals
+      guessed: >-
+        Drawn Ionic, as on a carved base from Sorrento thought to show this portico. An
+        earlier study restored them as Doric.
+      sources:
+        - source: pensabene-gallocchio-2022
+          locator: '§ 19'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            appare costituito da colonne scanalate ioniche
+          supports: [guessed]
+        - source: fleury-madeleine-2019
+          locator: 'p. 179'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            ont permis à P. Pensabene de restituer une colonne dorique cannelée
+            d’environ 5,50 m de haut
+          supports: [guessed]
+    - part: walls
+      known: >-
+        The door of Augustus’ house opened in the back wall. From 27 BCE a crown of oak
+        leaves hung over it, with laurels in front.
+      guessed: >-
+        Where in the wall the door was, drawn by the House of Livia, with a passage to it.
+        That the Sorrento base, a carving, shows this portico. The gate and its porch.
+        The plaster, the flat piers on the outside, and the doors to the library.
+      sources:
+        - source: pensabene-gallocchio-2022
+          locator: '§ 20'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            il portale sicuramente della casa di Augusto per la corona di quercia
+            sull’architrave che si apriva sulla parete di fondo del portico
+          supports: [known, guessed]
+        - source: cassius-dio
+          locator: '53.16.4'
+          url: https://topostext.org/work/219
+          quote: >-
+            the right to place the laurel trees in front of the royal residence and to
+            hang the crown of oak above them was then voted him
+          supports: [known]
+    - part: roof
+      guessed: >-
+        A single slope of tiles down to the columns.
+    - part: sculpture
+      known: >-
+        Statues of the daughters of Danaus between the columns. Three women in black
+        marble were found by the temple, and pieces of others in red. Four oxen by Myron
+        stood round the altar.
+      guessed: >-
+        Which gaps the statues stood in, their size and pose, that
+        48 are drawn for the fifty, and that they were black
+        and red by turns. The found figures are pillars with a woman’s head and
+        shoulders, and may be something else. Their father, with his sword, is not
+        drawn. Where the altar stood, and that the oxen were bronze.
+      sources:
+        - source: propertius
+          locator: '2.31.4'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            between them the crowd of old Danaus’s daughters
+          supports: [known]
+        - source: ovid-tristia
+          locator: '3.1.61–62'
+          url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+          quote: >-
+            signa peregrinis ubi sunt alterna columnis, Belides et stricto barbarus ense
+            pater
+          supports: [known, guessed]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            three of these sculptures, datable to the Augustan period and rendered in
+            black … marble, were discovered in 1869
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            Fragments of similar female herms in red … marble have also been reported
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Porticus: Apollo (Palatium)'
+          url: https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
+          quote: >-
+            which were probably rendered as female herms in a variety of colored marbles
+          supports: [guessed]
+        - source: propertius
+          locator: '2.31.7–8'
+          url: https://www.poetryintranslation.com/PITBR/Latin/PropertiusBkTwo.php
+          quote: >-
+            about the altar, stood four of Myron’s cattle
+          supports: [known]
+  sources:
+    - source: cassius-dio
+      locator: '53.1.3'
+      url: https://topostext.org/work/219
+      quote: >-
+        he completed and dedicated the temple of Apollo on the Palatine, the precinct
+        surrounding it, and the libraries
+      supports: [condition]
+    - source: platner-ashby
+      locator: 'Aedes Apollinis Palatini, p. 16'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Aedes_Apollinis_Palatini.html
+      quote: >-
+        begun in the same year, and dedicated 9th October, B.C. 28
+      supports: [from, condition]
+    - source: ovid-tristia
+      locator: '3.1.59–62'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+      quote: >-
+        ducor ad intonsi candida templa dei, signa peregrinis ubi sunt alterna columnis
+      supports: [to]
+    - source: pensabene-gallocchio-2022
+      locator: '§ 2'
+      url: https://books.openedition.org/puc/29079
+      quote: >-
+        abbiamo conseguito le prove archeologiche che il portico inglobava anche il
+        tempio di Apollo
+      supports: [location]
+    - source: pensabene-gallocchio-2022
+      locator: '§ 21'
+      url: https://books.openedition.org/puc/29079
+      quote: >-
+        un limite per il lato nord del portico delle Danaidi costituito dall’attuale
+        strada basolata che corre sul lato Sud della casa di Livia
+      supports: [location]
+  confidence: probable
+  review: draft
+  note: >-
+    The colonnade round the temple of Apollo, on a terrace built up over part of
+    Octavian’s own house. Its columns were of yellow marble, with statues of the fifty
+    daughters of Danaus between them. In the story, all but one of them killed their
+    husbands on their wedding night. Scholars do not agree on where the portico ran:
+    this follows its latest excavators, who put it round the temple as well as before
+    it.
+  reasoning: >-
+    Its works are given the temple’s years, since Dio has the precinct dedicated with it
+    in 28 BCE. Propertius’ poem on its opening may be a little later (Digital Augustan
+    Rome puts his book in or before 24 BCE). It still stood when Ovid sent his third
+    book of Tristia to Rome, early in his exile. Digital Augustan Rome lists four other
+    places proposed for the portico, and draws a terrace of about 70 by 30 m before the
+    temple.
+
+- id: bibliotheca-apollinis
+  kind: library
+  within: roma
+  location: [12.485772, 41.888109]
+  names:
+    - { text: Bibliotheca Latina Graecaque, lang: la, preferred: true }
+    - { text: Greek and Latin Library, lang: en, preferred: true }
+  from: c. 31 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 31 BCE, to: 29 BCE }
+    - { value: standing, from: 28 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: base
+      guessed: >-
+        That it stood on the portico’s terrace, at the same level.
+    - part: walls
+      known: >-
+        It stood on the south-east side of the portico. Each of the two halls later
+        there measured about 19.5 by 17.5 m inside.
+      guessed: >-
+        That there were two halls already under Augustus, one for Greek books and one
+        for Latin, as the excavators say; others give him a single hall. The rounded
+        ends on the later Marble Plan are left out, since that plan shows a rebuilding
+        under Domitian. The height, drawn 13 m, the windows and the doors.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Bibliotheca Latina Graecaque'
+          url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+          quote: >-
+            located SE of the Palatine Temple of *Apollo
+          supports: [known]
+        - source: fleury-madeleine-2019
+          locator: 'p. 181'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            Chaque bibliothèque mesure environ 19,50 m sur 17,50 m
+          supports: [known]
+        - source: pensabene-gallocchio-2022
+          locator: '§ 2'
+          url: https://books.openedition.org/puc/29079
+          quote: >-
+            la Biblioteca greco-romana era costituita già nella fase augustea da due
+            edifici
+          supports: [guessed]
+        - source: fleury-madeleine-2019
+          locator: 'p. 179'
+          url: https://hal.science/hal-01717729v1/document
+          quote: >-
+            la bibliothèque prenait la forme d’une seule salle, axée sur le milieu du
+            côté sud-est du portique
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Bibliotheca Latina Graecaque'
+          url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+          quote: >-
+            represents the Domitianic library, which may not have preserved its Augustan
+            organization
+          supports: [guessed]
+    - part: roof
+      guessed: >-
+        A gabled roof of tiles over each hall.
+  sources:
+    - source: cassius-dio
+      locator: '53.1.3'
+      url: https://topostext.org/work/219
+      quote: >-
+        he completed and dedicated the temple of Apollo on the Palatine, the precinct
+        surrounding it, and the libraries
+      supports: [condition]
+    - source: ovid-tristia
+      locator: '3.1.63–64'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+      quote: >-
+        quaeque uiri docto ueteres cepere nouique pectore, lecturis inspicienda patent
+      supports: [to]
+    - source: digital-augustan-rome
+      locator: 'Bibliotheca Latina Graecaque'
+      url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+      quote: >-
+        the library opened after 28 B.C., and was in use probably by 23 B.C.
+      supports: [condition]
+    - source: digital-augustan-rome
+      locator: 'Bibliotheca Latina Graecaque'
+      url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+      quote: >-
+        located SE of the Palatine Temple of *Apollo
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Bibliotheca Latina Graecaque'
+      url: https://www.digitalaugustanrome.org/records/bibliotheca-latina-graecaque/
+      quote: >-
+        it served as the locale for a number of Senate meetings during Augustus’ reign
+      supports: []
+  confidence: probable
+  review: draft
+  note: >-
+    The public library Augustus opened beside the temple of Apollo, with Greek books and
+    Latin ones. The senate sometimes met here when he was old.
+  reasoning: >-
+    Dio has the libraries dedicated with the temple in 28 BCE, which is followed.
+    Thompson, in Digital Augustan Rome, thinks they opened later, by about 23. When they
+    were begun is not recorded: the works are drawn from about 31, once the terrace they
+    stand on was filled.
 
 - id: domus-liviae
   kind: house
@@ -7220,6 +7557,11 @@
         Pompey’s Theater, dedicated in September 55 B.C., was the first permanent stone
         theater in Rome
       supports: [condition]
+    - source: montalbano-2018
+      locator: 'p. 170'
+      quote: >-
+        il selciato appartenente ad una via antica che girava intorno al teatro di Pompeo
+      supports: []
     - { source: pliny-nh, locator: '8.20' }
     - { source: gellius, locator: '10.1.7' }
     - source: res-gestae
@@ -7235,7 +7577,8 @@
     drawn as a model on his way home in 62. The work began some time between then and
     57. Augustus restored it at great expense, but
     no one says when or how it changed. Its curve can still be seen in the streets east of
-    the Campo de’ Fiori.
+    the Campo de’ Fiori. An old street ran round it, but nobody has dated its paving. Here
+    it’s trodden earth from the year the theatre opened, a guess.
   reasoning: >-
     Rome's first permanent theatre, built in stone by Pompey in his second consulship
     and dedicated in 55 BCE. Its curve survives in the street plan east of the Campo de'
@@ -9389,6 +9732,12 @@
   to: after 14 CE
   prominence: 5
   sources:
+    - source: frontinus
+      locator: '1.5'
+      url: 'https://www.thelatinlibrary.com/frontinus/aqua1.shtml'
+      quote: >-
+        Incipit distribui Appia imo Publicii Clivo ad Portam Trigeminam
+      supports: [location]
     - { source: platner-ashby, locator: 'cliva#Publicius, p. 124' }
     - { source: digital-augustan-rome, locator: 'Aventinus: Street' }
     - source: platner-ashby
@@ -10798,13 +11147,18 @@
   kind: district
   within: roma
   pleiades: '207271756'
-  location: [12.4809, 41.88886]
+  location: [12.4815, 41.88922]
   names:
     - { text: Forum Boarium, lang: la, preferred: true }
     - { text: Cattle Market, lang: en }
   from: before 133 BCE
   to: after 14 CE
   prominence: 5
+  form:
+    - part: court
+      guessed: >-
+        The pens, water troughs, awnings and carts. Nothing of the market’s fittings has
+        been found. No animals are drawn.
   sources:
     - source: platner-ashby
       locator: 'Forum Boarium, p. 223'
@@ -10827,8 +11181,33 @@
         space, which was public property, required protection from encroachment
       supports: [to]
     - { source: pleiades, locator: places/207271756 }
+    - source: platner-ashby
+      locator: 'Forum Boarium, p. 224'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Boarium.html
+      quote: >-
+        In process of time this large open space was greatly encroached upon by buildings
+      supports: []
+    - source: livy
+      locator: '21.62.3'
+      url: https://www.thelatinlibrary.com/livy/liv.21.shtml
+      quote: >-
+        foro boario bovem in tertiam contignationem sua sponte escendisse
+      supports: []
+    - source: livy
+      locator: '35.40.8'
+      url: https://www.thelatinlibrary.com/livy/liv.35.shtml
+      quote: >-
+        incendio a foro Bouario orto diem noctemque aedificia in Tiberim uersa arsere
+        tabernaeque omnes cum magni pretii mercibus conflagrauerunt
+      supports: []
   confidence: certain
   review: draft
+  note: >-
+    Rome’s cattle market, on the flat ground between the hills and the river. It was a large
+    open space that buildings later crept into. Livy says that in 218 BCE an ox climbed to
+    the third floor of a house here. In 192 BCE a fire that began here burned the buildings
+    facing the Tiber and all the shops. Its limits aren’t known, and the pens are a guess at
+    what it needed.
 
 - id: forum-holitorium
   kind: district
@@ -11360,20 +11739,36 @@
         were already in existence by the mid-2nd c. B.C.; their orientation seems to have
         followed the natural NE-SW direction of the road leading to the Tarentum
       supports: [from]
+    - source: montalbano-2018
+      locator: 'p. 168'
+      quote: >-
+        un altro asse di percorrenza fondamentale, replicato dalle attuali vie dei
+        Giubbonari-dei Cappellari
+      supports: [location]
+    - source: montalbano-2018
+      locator: 'p. 168'
+      quote: >-
+        la strada antica ricomparve nel 1886 tra i civici 87 e 101 di via dei Giubbonari
+      supports: [location]
   confidence: uncertain
   review: draft
   note: >-
     The way out of the city by the Porta Carmentalis, past the temple of Apollo and
     the porticoes of the Circus Flaminius towards the river’s bend. No surface of it
     has been dated: its line is worked out from the buildings beside it. The Theatre of
-    Marcellus was built over the middle of it. It’s drawn only as far as the end of the
-    Circus, and as trodden earth, which is a guess.
+    Marcellus was built over the middle of it. Paving found under modern
+    streets carries it on past Pompey’s theatre. How it passed the theatre, how far it
+    ran and its surface of trodden earth are guesses.
   reasoning: >-
     The way out of the Porta Carmentalis, past the temple of Apollo and along the
     porticoes of the Circus Flaminius, to the Tarentum by the river's bend. Its course
     is argued from the buildings that line it, not from a dated surface: Vitti himself
-    calls such lines hypothetical. Drawn as far as the end of the Circus, beyond which
-    it is known only from modern streets that may keep to it. "Via Tecta" is a name of
+    calls such lines hypothetical. Past the end of the Circus
+    it is drawn on the line of the Via dei Giubbonari and the Via dei Cappellari, which
+    Montalbano (2018, p. 168) takes to repeat it: paving, undated, was found by the
+    Via dei Balestrari and in the Via dei Giubbonari, none in the Via dei Cappellari. The
+    theatre as it is drawn covers part of the modern street, so the road is put just
+    outside it. "Via Tecta" is a name of
     the 1st century CE, so it has none here. Drawn as trodden earth: its surface is not
     known, and the censors of 174 BCE paved the streets in the city but gravelled the
     roads outside it (Livy 41.27).
@@ -11547,12 +11942,23 @@
   prominence: 5
   sources:
     - { source: de-stefano-largo-argentina, locator: 'pp. 544–545, n. 35' }
+    - source: facchin-2011
+      locator: 'p. 33'
+      quote: >-
+        sembra essere di dimensioni tali per un asse stradale (35 piedi)
+      supports: [location]
+    - source: montalbano-2018
+      locator: 'p. 169'
+      quote: >-
+        costituirebbe il trait d’union di tre percorrenze orientate N-S
+      supports: []
   confidence: uncertain
   review: draft
   note: >-
     A road ran along the eastern edge of the sacred area, a little higher than the
-    ground of the temples, and the portico there was lined up with it. Where it came
-    from and where it led aren’t known, so it fades out at both ends. Its width, its
+    ground of the temples, and the portico there was lined up with it. It was
+    about 35 feet wide. Where it led to the north isn’t known. That it ran on south
+    past the Theatre of Balbus, its
     surface of trodden earth and how early it existed are guesses.
   reasoning: >-
     De Stefano (p. 544) has the edges of the eastern portico of the Largo Argentina
@@ -11560,8 +11966,87 @@
     (n. 35) puts structures in its north-east corner, of the raising of the ground
     after 111 BCE, near the edge of that road, to make up the difference in height
     between the two. So the road was there by then; that it was there in 133, and still
-    in 27, is inferred. No surface of it is described, so it is drawn as trodden earth,
-    and only along the portico.
+    in 27, is inferred. No surface of it is described, so it is drawn as trodden earth. Facchin (2011, p. 33) finds room for a road of 35
+    feet between the temples' east front and a wall under the Via di S. Nicola de'
+    Cesarini. It is carried on south to the street under the Via dei Falegnami, which
+    Montalbano (2018, p. 169) takes for the link between the ways that ran north.
+
+- id: road-falegnami
+  kind: road
+  within: roma
+  location: [12.4771, 41.89396]
+  names:
+    - { text: Road south of the Theatre of Balbus, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: montalbano-2018
+      locator: 'p. 169'
+      quote: >-
+        un’altra strada antica proveniente da est. Essa è archeologicamente documentata
+        dal basolato id 34 di via dei Falegnami
+      supports: [location]
+    - source: montalbano-2018
+      locator: 'p. 169'
+      quote: >-
+        la cui formazione è in genere fatta risalire all’età medio repubblicana
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A street that joined the road by the Circus Flaminius from the east. In 1894 its
+    paving was seen over 4 m down under the Via dei Falegnami, running the same way as
+    the street does today. Nobody has dated the paving. How early the street is, how far
+    east it went, and its surface of trodden earth are guesses.
+  reasoning: >-
+    Seen "dalla metà della predetta via sino a piazza delle Tartarughe" (Notizie degli
+    Scavi 1894, in Montalbano 2018, p. 169), over a drain that ran the same way. The
+    paving is undated. Montalbano makes it the link between three ways north that are
+    usually put in the middle Republic; the street itself is older than 133 only by
+    that argument. The last stretch, along the south of Balbus's theatre, is a guess.
+
+- id: vicus-pallacinae
+  kind: road
+  within: roma
+  location: [12.4789, 41.89493]
+  names:
+    - { text: Vicus Pallacinae, lang: la, preferred: true }
+    - { text: Pallacinae Street, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  sources:
+    - source: facchin-2011
+      locator: 'p. 19'
+      quote: >-
+        piegando verso ovest, per dirigersi verso il Tevere
+      supports: [location]
+    - source: facchin-2011
+      locator: 'p. 19'
+      quote: >-
+        sebbene il suo tracciato non sia ricostruibile con precisione
+      supports: [location]
+    - source: facchin-2011
+      locator: 'p. 43'
+      quote: >-
+        le case che sorgevano sul versante meridionale del vicus Pallacinae non vengono
+        subitaneamente abbandonate
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A street from the foot of the Capitol west towards the Tiber, through the quarter of
+    the Pallacinae. Balbus’s portico cut into the houses on its south side, but people
+    went on living in what was left. A piece of basalt paving seen in 1938 may be part of
+    it. Its exact line, how early it is and its surface of trodden earth are guesses.
+  reasoning: >-
+    Facchin (2011) has it leave the way out of the Porta Fontinalis and bound the temple
+    of the Via delle Botteghe Oscure on the south (p. 34); its line cannot be fixed, and
+    the lane on the Marble Plan nearer the Crypta was not found in the cellars (p. 19).
+    Gatti's "tratto di basolato di selce" of 1938 lies about here. It is drawn between
+    the temple and the Crypta's north wall. No find dates the street: that it was there
+    in 133 is inferred from the temple beside it.
 
 - id: palus-caprae
   kind: marsh
@@ -17960,7 +18445,8 @@
         A round tufa podium 2 m high with steps all round it, on a raised strip by the
         river.
       guessed: >-
-        How many steps stood round it, drawn as five.
+        How many steps stood round it, drawn as five. The size of the platform and its
+        stairs.
       sources:
         - source: platner-ashby
           locator: 'Portunium, p. 431'
@@ -18555,10 +19041,265 @@
     than the temple by the river; its measures are not published in a text read
     here, so its size and the number of its columns are guessed.
 
+- id: area-portuni
+  kind: sanctuary
+  within: roma
+  location: [12.480896, 41.889251]
+  names:
+    - { text: Precinct of Portunus, lang: en, preferred: true }
+  from: { earliest: 125 BCE, latest: 100 BCE }
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: walls
+      known: >-
+        A wall over 30 m long stood on its east side, 1.3 to 1.4 m thick, with
+        buttresses inside. One flush with the temple’s back, with an opening 3 m wide,
+        came with the rebuilt temple.
+      guessed: >-
+        Their height, where the opening was and how far the east wall was from the
+        temple.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            The precinct was defined by Anio tufa walls, two of which survive
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            a substantial E lateral wall (over 30 m long) buttressed by projections on
+            its inner face
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            a 3-m-wide entrance in the rear wall offered access to the lower level of
+            the temple precinct
+          supports: [known]
+    - part: court
+      known: >-
+        It lay much lower than the cattle market.
+      guessed: >-
+        Its floor, drawn as tufa slabs, and its open west side.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            this massive wall secured the higher terrain of the Forum Bovarium
+          supports: [known]
+    - part: sculpture
+      from: c. 2 BCE
+      known: >-
+        Two matching bases for Gaius and Lucius Caesar, Augustus’ adopted sons, were
+        found close by.
+      guessed: >-
+        That they stood on either side of the temple’s steps, when they were put up,
+        and their statues.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            In the immediate vicinity stood two identical travertine bases erected for
+            C. and L. Caesar
+          supports: [known]
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Portunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+      quote: >-
+        a late 2nd-c. B.C. date for the E lateral wall seems most appropriate
+      supports: [from]
+    - source: digital-augustan-rome
+      locator: 'Portunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+      quote: >-
+        one flush with the rear of the temple, and the second, a substantial E lateral
+        wall
+      supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Portunus, Aedes'
+      url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+      quote: >-
+        were added at a later date, probably after the Augustan period
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    The walled court round the temple of Portunus. Parts of its back and east walls
+    still stand. The court lay lower than the cattle market, and the long east wall
+    held back the higher ground behind it.
+  reasoning: >-
+    Digital Augustan Rome dates the east wall to the late 2nd century BCE because its
+    foundations are mostly of Grotta Oscura tufa, whose quarries are thought to have
+    run out by then. The back wall is of the temple’s own date. The brick piers added
+    to the east wall after Augustus show that it was still in use. Pillars set before its
+    buttresses made a portico along a street there. Colini and Buzzetti dated it to the
+    late Republic (Montalbano 2018, p. 143), but Digital Augustan Rome puts brick piers there
+    probably after Augustus. These may be the same pillars, so the portico isn’t drawn.
+
+- id: forum-piscarium-tiberis
+  kind: forum
+  within: roma
+  location: [12.48036, 41.88918]
+  names:
+    - { text: Forum Piscarium, lang: la, preferred: true }
+    - { text: Fish Market by the Tiber, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  prominence: 5
+  form:
+    - part: court
+      guessed: >-
+        Its size and paving, and all of its stalls. Nothing of it has been found.
+  sources:
+    - source: varro-ll
+      locator: '5.146'
+      url: 'https://www.thelatinlibrary.com/varro.ll5.html'
+      quote: >-
+        Secundum Tiberim ad Portunium Forum Piscarium vocant: ideo ait Plautus: Apud
+        Forum Piscarium
+      supports: [location, from]
+    - source: platner-ashby
+      locator: 'Portunium, p. 430'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Portunium.html'
+      quote: >-
+        Portunium must mean the immediate vicinity of the temple of Portunus
+      supports: [location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A fish market on the river bank by the temple of Portunus. Varro, who wrote in the
+    40s BCE, is the only one to place it here. What it looked like isn’t known, so the
+    stalls are a guess.
+  reasoning: >-
+    Varro quotes Plautus for the name, so there was a fish market by about 200 BCE.
+    That Plautus meant this one, and not the older fish market north of the Forum, is
+    Varro’s reading. The name of Portunus’ place is an editors’ correction of the
+    manuscripts, which Platner and Ashby think probable. No source says how long the
+    market lasted, so its end is left open.
+
+- id: fornix-augusti
+  kind: arch
+  within: roma
+  location: [12.481012, 41.889611]
+  names:
+    - { text: Fornix Augusti, lang: la, preferred: true }
+    - { text: Arch of Augustus by the Pons Aemilius, lang: en, preferred: true }
+  from: c. 11 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 11 BCE, to: c. 10 BCE }
+    - { value: standing, from: c. 9 BCE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      guessed: >-
+        Its size and shape. Only that it was of marble is recorded. Drawn with one opening
+        for the street to the bridge.
+      sources:
+        - source: digital-augustan-rome
+          locator: '“Fornix Augusti”'
+          url: 'https://www.digitalaugustanrome.org/records/fornix-augusti/'
+          quote: >-
+            Remnants of a marble arch with an inscription
+          supports: [guessed]
+    - part: columns
+      guessed: >-
+        Its flat pilasters, drawn like those of the Esquiline Gate.
+    - part: gates
+      guessed: >-
+        How the old wall was joined to it.
+  sources:
+    - source: digital-augustan-rome
+      locator: '“Fornix Augusti”'
+      url: 'https://www.digitalaugustanrome.org/records/fornix-augusti/'
+      quote: >-
+        as Pontifex Maximus, thus after his appointment in 12 B.C.
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: '“Fornix Augusti”'
+      url: 'https://www.digitalaugustanrome.org/records/fornix-augusti/'
+      quote: >-
+        were found in the 14th c. at the piazza in front of the Ponte S. Maria, the
+        ancient *Pons Aemilius
+      supports: [to, location]
+  confidence: uncertain
+  review: draft
+  note: >-
+    A marble arch over the street to the Pons Aemilius. Its inscription said that
+    Augustus rebuilt it. Most scholars think it replaced the old River Gate, the Porta
+    Flumentana. Pieces of it were found in the 1300s, and nothing is left to see.
+  reasoning: >-
+    The inscription calls Augustus Pontifex Maximus, a title he took in 12 BCE, and
+    nothing dates it more closely. The years 11 to 9 BCE are a guess. That it stood on
+    the site of the gate is the common view, which Digital Augustan Rome’s map
+    accepts.
+
+- id: arcus-lentuli-et-crispini
+  kind: arch
+  within: roma
+  location: [12.481256, 41.888142]
+  names:
+    - { text: Arcus Lentuli et Crispini, lang: la, preferred: true }
+    - { text: Arch of Lentulus and Crispinus, lang: en, preferred: true }
+  from: c. 1 BCE
+  to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 1 BCE, to: c. 1 CE }
+    - { value: standing, from: 2 CE, to: after 14 CE }
+  prominence: 5
+  form:
+    - part: walls
+      guessed: >-
+        All of it. Drawn as plain travertine, like the Arch of Dolabella on the
+        Caelian, whose inscription has the same wording. The three openings are for
+        the name of the gate it replaced, the Triple Gate.
+      sources:
+        - source: digital-augustan-rome
+          locator: 'Porta Trigemina'
+          url: 'https://www.digitalaugustanrome.org/records/porta-trigemina/'
+          quote: >-
+            Since the wording of the dedicatory inscription … coincides exactly with
+            that of the *“Arcus Dolabellae et Silani” on the *Caelian
+          supports: [guessed]
+    - part: gates
+      guessed: >-
+        How the old wall was joined to it.
+  sources:
+    - source: digital-augustan-rome
+      locator: 'Porta Trigemina'
+      url: 'https://www.digitalaugustanrome.org/records/porta-trigemina/'
+      quote: >-
+        Erected in A.D. 2 under the consuls P. Lentulus Scipio and T. Quinctius
+        Crispinus Valerianus
+      supports: [from, condition]
+    - source: digital-augustan-rome
+      locator: 'Porta Trigemina'
+      url: 'https://www.digitalaugustanrome.org/records/porta-trigemina/'
+      quote: >-
+        potentially on the same spot as the Porta Trigemina, it was destroyed in the
+        15th c.
+      supports: [location, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    An arch put up in 2 CE by the consuls Lentulus and Crispinus. Most scholars think
+    it replaced the Porta Trigemina, the old gate on the road to Ostia. It was pulled
+    down in the 1400s, and what it looked like isn’t known.
+  reasoning: >-
+    The site of the Porta Trigemina is itself disputed: the arch is drawn where the
+    map has the gate. The two years of works before 2 CE are a guess.
+
 - id: bos-aereus
   kind: statue
   within: roma
-  location: [12.48144, 41.88905]
+  location: [12.4814, 41.88889]
   names:
     - { text: Bos Aereus, lang: la, preferred: true }
     - { text: Bronze Bull, lang: en, preferred: true }
@@ -18663,6 +19404,51 @@
     third stood in the Circus Maximus. Nothing of them has been identified: their size and form are
     guessed, and how long they stood is not recorded.
 
+- id: porticus-inter-lignarios
+  kind: portico
+  within: roma
+  location: [12.48027, 41.888]
+  names:
+    - { text: Porticus inter lignarios, lang: la, preferred: true }
+    - { text: Portico of the Timber Dealers, lang: en, preferred: true }
+  from: before 133 BCE
+  to: after 27 BCE
+  prominence: 5
+  form:
+    - part: walls
+      guessed: >-
+        Exactly where it stood, and all of its size and shape. Livy records only that it was
+        outside the Porta Trigemina, among the timber dealers. Drawn as a tiled walk on
+        plain piers, beside the road out of the gate. Nothing of it has been found.
+      sources:
+        - source: livy
+          locator: '35.41.10'
+          url: https://www.thelatinlibrary.com/livy/liv.35.shtml
+          quote: >-
+            et iidem porticum extra portam Trigeminam inter lignarios fecerunt
+          supports: [guessed]
+    - part: court
+      guessed: >-
+        The yard behind it, its fence, the stacks of timber and the trestles for sawing.
+  sources:
+    - source: livy
+      locator: '35.41.10'
+      url: https://www.thelatinlibrary.com/livy/liv.35.shtml
+      quote: >-
+        et iidem porticum extra portam Trigeminam inter lignarios fecerunt
+      supports: [from, location]
+  confidence: probable
+  review: draft
+  note: >-
+    A portico built in 192 BCE from fines, outside the city gate in the quarter of the
+    timber dealers. Only one sentence of Livy records it. Where it stood, what it looked
+    like and how long it lasted aren’t known.
+  reasoning: >-
+    Livy has the curule aediles of 192 BCE, M. Tuccius and P. Junius Brutus, build it from
+    the fines of moneylenders. He puts other porticoes outside the same gate in 193 and 179
+    BCE (35.10.12, 40.51.6), and these may have been joined to it. No source says it stood
+    under Augustus.
+
 - id: tiber-embankment-foro-boario
   kind: port
   within: roma
@@ -18678,6 +19464,7 @@
         It ran 200 m along the bank, up to the Pons Aemilius.
       guessed: >-
         The height of its top above the river. Drawn 188 m long.
+        The goods, cranes and skiffs on it.
       sources:
         - source: digital-augustan-rome
           locator: 'Tiberis: Grand Embankment'
@@ -18978,9 +19765,17 @@
         Drawn Ionic.
     - part: walls
       guessed: >-
-        The back walls, plain, and the shops behind the south side. How much was built in
+        The back walls, plain, and the shops behind the south side: their fronts, how many
+        there were, and that they were there before the map of the city carved 200 years
+        later. How much was built in
         each year before 55 BCE, and that its court was the yard for all the works.
       sources:
+        - source: forma-urbis-stanford
+          locator: 'Fragment 37e'
+          url: 'https://formaurbis.stanford.edu/fragment_37e.html'
+          quote: >-
+            A row of small rooms or tabernae
+          supports: [guessed]
         - source: digital-augustan-rome
           locator: 'Porticus Pompeianae'
           url: https://www.digitalaugustanrome.org/records/porticus-pompeianae/
@@ -18996,8 +19791,9 @@
         A garden with even rows of plane trees, and water falling from a sleeping
         figure.
       guessed: >-
-        Two long beds with a walk between, their low walls and posts, and the grass on
-        either side; one study thinks the court was open ground. Where the fountain stood.
+        Two long beds with a walk between, their low walls and posts. The hedged plots of
+        laurels, low plants and grass on either side, after what the architect Vitruvius
+        advised for porticoes behind a stage; one study thinks the court was open ground. Where the fountain stood.
       sources:
         - source: propertius
           locator: '2.32.11–16'
@@ -19010,6 +19806,12 @@
           locator: 'The Garden Portico of Pompey the Great'
           quote: >-
             rich brown dirt within this area and … that it was planting soil
+          supports: [guessed]
+        - source: vitruvius
+          locator: '5.9.5'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html'
+          quote: >-
+            The central space between the porticos should be ornamented with verdure
           supports: [guessed]
         - source: monterroso-pompeo-2022
           locator: '§82'
@@ -22689,7 +23491,7 @@
       known: >-
         The seats faced east, towards the stage and the portico behind it.
       guessed: >-
-        The orchestra’s size and the seats’ stone.
+        The orchestra’s size and the seats’ stone. The strip of paving outside, round the curve.
       sources:
         - source: digital-augustan-rome
           locator: 'Theatrum: Balbus'
@@ -22972,7 +23774,7 @@
         Three covered walks round a court behind the theatre’s stage, 93.6 m long in
         all.
       guessed: >-
-        Its breadth, drawn 86 m, and the court’s ground.
+        Its breadth, drawn 86 m.
       sources:
         - source: facchin-2011
           locator: 'p. 41'
@@ -23034,7 +23836,8 @@
         A rectangular building stood in the middle of the court.
       guessed: >-
         Everything about it but its place: it has not been dug, and nobody knows what it
-        was.
+        was. The gravel walks and planted plots, after what the architect Vitruvius
+        advised for porticoes behind a stage.
       sources:
         - source: digital-augustan-rome
           locator: 'Theatrum: Balbus'
@@ -23043,6 +23846,13 @@
             a large rectangular structure of uncertain interpretation, which also seems
             to have been built by Balbus
           supports: [known, guessed]
+        - source: vitruvius
+          locator: '5.9.5'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html'
+          quote: >-
+            The central space between the porticos should be ornamented with verdure
+          supports: [guessed]
+
   sources:
     - source: digital-augustan-rome
       locator: 'Theatrum: Balbus'

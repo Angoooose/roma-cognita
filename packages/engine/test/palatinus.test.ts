@@ -23,15 +23,7 @@ const TEMPLE = {
   stairs: 'front',
   flight: 5.2,
   stairWidth: 0.8,
-  forecourt: {
-    w: 70,
-    l: 30,
-    h: 7.5,
-    order: 'doric',
-    colour: '#D9C38A',
-    wall: '#E2D6BE',
-    raised: true,
-  },
+  rise: 7.5,
   centre: [0, 0],
   size: [70, 74.2],
   bearing: 0,
@@ -56,6 +48,8 @@ function drawn(works: Works | null, years: [number, number]) {
   return by
 }
 
+/** How high its square stands over the ground its foundations were laid on. */
+const RISE = 7.5
 /** The highest thing drawn in a box of its plan, its front towards +y. */
 const top = (at: number[][], u0: number, u1: number, v0: number, v1: number) =>
   at.reduce(
@@ -72,14 +66,14 @@ describe("Apollo's temple on the Palatine going up", () => {
   it('is drawn in each of its years, in no more than a great site takes', () => {
     for (let y = -34; y <= -28; y++) {
       const n = works.get(y)!.length / 3
-      expect(n).toBeGreaterThan(1500)
+      expect(n).toBeGreaterThan(1200)
       expect(n).toBeLessThan(90000)
     }
   })
 
   it('never goes down from one year to the next, and is whole after them', () => {
     for (let y = -33; y <= -28; y++) expect(wall(y)).toBeGreaterThanOrEqual(wall(y - 1))
-    expect(wall(-32)).toBeLessThan(5.5)
+    expect(wall(-32)).toBeLessThan(RISE + 5.5)
     expect(works.get(-27)!.length).toBe(drawn(null, [-27, -27]).get(-27)!.length)
   })
 
@@ -91,7 +85,7 @@ describe("Apollo's temple on the Palatine going up", () => {
         .some(
           (p) =>
             Math.hypot(p[0] - u + 0.988, p[1] - v + 0.988) < 0.02 &&
-            Math.abs(p[2] - 3.5) < 0.01,
+            Math.abs(p[2] - RISE - 3.5) < 0.01,
         )
     for (const v of [0.5, -3.42, -7.34])
       for (const u of [-10.38, 10.38])

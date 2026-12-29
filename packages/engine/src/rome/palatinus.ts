@@ -12,9 +12,8 @@
  * - The columns' lines and spacing, how thick they are, and where the cella's walls stand are
  *   his (fig. 6); "constructed of solid blocks of white Luna marble" (Platner and Ashby,
  *   p. 17), so half-columns and walls are coursed up together.
- * - Its square was made by burying part of Octavian's house, behind great walls that held the
- *   new fill (Pensabene and Gallocchio 2022, §§ 2, 17–19), and carried the portico of the
- *   Danaids with its columns of yellow marble.
+ * Its square, filled in behind great walls while it went up, and the portico round it are
+ * danaids.ts's.
  *
  * Guessed: how much stood in each year, and in what order; the plan of the buried house's
  * rooms; that the portico went up beside the temple, from one corner round; and the yard, its
@@ -22,16 +21,10 @@
  * metres deep, are drawn only from its level up.
  */
 import * as THREE from 'three/webgpu'
-import {
-  Frame,
-  PART,
-  pediment,
-  type Order,
-  porticoEaves,
-  porticoWall,
-} from './architecture.ts'
-import { C, type Pt, RAW, SKIN } from './builder.ts'
+import { Frame, PART, pediment } from './architecture.ts'
+import { C, type Pt, RAW } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
+import { APOLLO_YEARS, FILL_AT } from './danaids.ts'
 import { covering, drumDown, shaft } from './sosianus.ts'
 import {
   beam,
@@ -56,9 +49,8 @@ import {
   planks,
   rising,
   shed,
-  type Site,
+  Site,
   stack,
-  trodden,
   yearly,
 } from './worksite.ts'
 
@@ -74,10 +66,12 @@ export interface Palatinus {
   porchGap: number
   flight: number
   stairWidth: number
-  forecourt: { w: number; l: number; h: number; order: Order; colour: string; wall: string }
+  /** How far its square stands over the ground its foundations were laid on, metres. */
+  rise: number
 }
 
-const YEARS = 7
+/** How deep the yard before it is, metres. */
+const YARD = 30
 /** Courses in the height of a column, and of the podium. */
 const [HIGH, LOW] = [24, 6]
 /** Rows of columns along its flanks, porch and cella together. */
@@ -89,8 +83,6 @@ const TUFA = SITE.tufa
 const TRAVERTINE = C.travertine
 /** The concrete of its vaults, its stones chunks of yellow tufa (Zink, p. 392). */
 const YELLOW = new THREE.Color('#CDB37E')
-/** The sides of the ground filled in for the square, the colour of the bare ground round it. */
-const FILL = new THREE.Color('#B59C72')
 /** What stands in each year, 35 BCE the first: courses, or shares of a length. */
 const YEAR = {
   /** Courses of the podium's walls, and the height of the concrete between them. */
@@ -107,11 +99,6 @@ const YEAR = {
     [24, 24, 24],
     [24, 24, 24],
   ],
-  /** The portico, by share of its length: its wall, columns, their beam, and roof. */
-  wall: [0, 0, 0.35, 1, 1, 1, 1],
-  columns: [0, 0, 0, 0.2, 0.7, 1, 1],
-  beam: [0, 0, 0, 0, 0.4, 0.8, 1],
-  roof: [0, 0, 0, 0, 0.15, 0.55, 0.88],
 }
 
 interface Lines {
@@ -179,14 +166,17 @@ export function palatinus(
     rear,
     marble,
   }
-  yearly(F, YEARS, (S, i) => {
+  yearly(F, APOLLO_YEARS, (S0, i) => {
+    // It rises with the fill of the terrace round it (danaids.ts).
+    const down = d.rise * (1 - FILL_AT[i])
+    const S = down ? new Site(S0, S0.up - down) : S0
+    if (down) S.deep = S0.deep - down
     base(S, L, i)
     cella(S, L, i)
     porch(S, L, i)
     crown(S, L, i)
-    const Q = S.sub(0, front + d.forecourt.l / 2)
-    square(Q, d.forecourt, i)
-    clutter(S, () => yard(S, Q, L, d.forecourt, i))
+    const Q = S.sub(0, front + YARD / 2)
+    clutter(S, () => yard(S, Q, L, i))
     S.b.fluted = false
   })
 }
@@ -556,212 +546,10 @@ function crown(F: Site, L: Lines, i: number) {
   })
 }
 
-/** The square before it, on its retaining walls, and the portico round three sides of it. */
-function square(F: Site, f: Palatinus['forecourt'], i: number) {
-  const { w, l, h } = f
-  const yellow = new THREE.Color(f.colour)
-  if (i < 2) house(F, l, i)
-  // The new ground, filled level with the temple's, then paved from the portico inwards.
-  F.box(-w / 2, w / 2, -l / 2, l / 2, -F.deep, 0.02, FILL)
-  trodden(F, [-w / 2, w / 2, -l / 2, l / 2], 5, () => 0)
-  if (i > 3) F.box(-w / 2, w / 2, i > 5 ? -l / 2 : 2, l / 2, 0, 0.25, TRAVERTINE)
-  // Its sides, each facing in and going up from the corner the right one shares with the front.
-  const sides: [Site, number, (s: number) => number, boolean, boolean, number][] = [
-    [F.sub(0, l / 2, Math.PI), w, (s) => -w / 2 + s * w, true, true, 0.12],
-    [F.sub(w / 2, 0, -Math.PI / 2), l, (s) => l / 2 - s * l, false, true, 0],
-    [F.sub(-w / 2, 0, Math.PI / 2), l, (s) => -l / 2 + s * l, true, false, -0.12],
-  ]
-  for (const [k, [S, len, at, inA, inB, ahead]] of sides.entries()) {
-    const [a, b] = [-len / 2, len / 2]
-    const [w0, w1] = [a - (inA ? 0.9 : 0), b + (inB ? 0.9 : 0)]
-    const span = (s0: number, s1: number): Pt => {
-      const [p, q] = [at(s0), at(s1)]
-      const [x, y] = [Math.min(p, q), Math.max(p, q)]
-      return [x <= a + 0.01 ? w0 : x, y >= b - 0.01 ? w1 : y]
-    }
-    const share = (x: number) =>
-      x <= 0 || x >= 1 ? x : x + ahead < 0.1 ? 0 : Math.min(1, x + ahead)
-    // The wall that holds the new ground: squared tufa, in its first year still rising.
-    const deep = S.deep
-    if (i === 0) {
-      const n = Math.round(deep / 0.58)
-      rising(
-        S,
-        [w0 - 0.4, w1 + 0.4, -1.3, 0],
-        -deep,
-        n - 1 + k * 0.5,
-        n + 2,
-        0.58,
-        TUFA,
-        k * 11,
-      )
-      continue
-    }
-    ashlar(S, [w0 - 0.4, w1 + 0.4, -1.3, 0], -deep, -0.35, 0.58, TUFA)
-    S.box(
-      w0 - (i > 1 ? 0.6 : 0.4),
-      w1 + (i > 1 ? 0.6 : 0.4),
-      i > 1 ? -1.5 : -1.3,
-      0,
-      -0.35,
-      0.25,
-      i > 1 ? yellow : TUFA,
-    )
-    if (i === 1) continue
-    // The portico's back wall.
-    const high = porticoWall(h, f5) - 0.14
-    const c = (high - 0.25) / 18
-    const [wall, cols, beams, roof] = [YEAR.wall, YEAR.columns, YEAR.beam, YEAR.roof].map(
-      (y) => share(y[i]),
-    )
-    if (wall > 0) {
-      const [p, q] = span(0, wall)
-      rising(
-        S,
-        [p, q, -0.9, 0],
-        0.25,
-        i === 2 ? 5 : i === 3 ? 13 + k : 18,
-        18,
-        c,
-        TUFA,
-        k * 3 + i,
-      )
-      if (i > 4) S.box(p, q, -0.93, 0.03, 0.25, high, new THREE.Color(f.wall))
-    }
-    if (!cols) continue
-    // Its floor, its columns set one after another, and the beam laid over them.
-    const [fa, fb] = span(0, Math.min(1, cols + 0.08))
-    S.box(Math.max(a, fa), Math.min(b, fb), 0, f5, -0.2, 0.4, yellow)
-    const Dc = Frame.diameter(h, f.order)
-    const step = Math.max(3, Dc * 4.5)
-    const ua = a + (inA ? f5 - Dc : Dc)
-    const ub = b - (inB ? f5 - Dc : Dc)
-    const m = Math.max(2, Math.round((ub - ua - 2 * Dc) / step))
-    const along = (u: number) => Math.abs(u - at(0)) / len
-    for (let j = 0; j <= m; j++) {
-      const u = ua + ((ub - ua) * j) / m
-      const t = along(u)
-      if (t > cols + 0.02) continue
-      if (t > beams + 0.12 && t > cols - 0.14 && cols < 1) {
-        const up = 0.4 + h * (0.3 + lag(j + k * 5) * 0.45)
-        S.drum(
-          u,
-          f5 - Dc,
-          Dc / 2,
-          Dc * 0.46,
-          0.4,
-          up,
-          12,
-          yellow,
-          yellow,
-          0,
-          Math.PI * 2,
-          true,
-        )
-        continue
-      }
-      S.b.fluted = i > 5
-      S.column(u, f5 - Dc, Dc, 0.4, h, f.order, yellow)
-      S.b.fluted = false
-    }
-    const E = porticoEaves(h)
-    if (beams > 0) {
-      const [p, q] = span(0, beams)
-      const [x, y] = [Math.max(ua - Dc * 0.2, p), Math.min(ub + Dc * 0.2, q)]
-      S.entablature(x, y, f5 - Dc * 1.6, f5 - Dc * 0.4, h + 0.4, E, yellow, 0.2)
-    }
-    // The lean-to: rafters as far as the beam, tiles behind them, mitred at the corners.
-    const [z0, z1] = [h + 0.4 + E, porticoWall(h, f5) + 0.1]
-    const down = f5 + 1.4
-    const edge = (u: number, v: number) => {
-      const t = (v + 1.1) / down
-      const [lo, hi] = [a - 1.1 + (inA ? t * down : 0.9), b + 1.1 - (inB ? t * down : 0.9)]
-      return [Math.min(hi, Math.max(lo, u)), v, z1 + (z0 - z1) * t]
-    }
-    if (beams > 0) {
-      const [p, q] = span(0, beams)
-      for (let u = p + 0.4; u < q; u += 1.3)
-        if (u > a + (inA ? f5 : 0) && u < b - (inB ? f5 : 0))
-          beam(S, [u, -0.6, z1 - 0.25], [u, f5 + 0.2, z0 - 0.02], 0.18, SITE.timber)
-    }
-    if (roof > 0) {
-      const [p, q] = span(0, roof)
-      const [r0, r1] = [p <= w0 + 0.01 ? p - 2 : p, q >= w1 - 0.01 ? q + 2 : q]
-      const look = S.b.look
-      S.b.look = SKIN.roof * 10 + 0.47
-      const put = (u: number, v: number) => {
-        const e = edge(u, v)
-        return [...e, e[0] - r0, v + 1.1, down]
-      }
-      S.skinQuad(
-        put(r0, -1.1),
-        put(r1, -1.1),
-        put(r1, f5 + 0.3),
-        put(r0, f5 + 0.3),
-        C.roofTemple,
-      )
-      S.b.look = look
-    }
-  }
-}
-
-/** How deep the portico is. */
-const f5 = 5
-
-/** The unfinished rooms of the new wing of Octavian's house (octavian.ts), cut down and filled with earth for the new square. */
-function house(F: Site, l: number, i: number) {
-  const [v0, v1] = [-l / 2 + 4.5, l / 2 - 2]
-  const wall = (r: Rect, h: number, seed: number) => {
-    const long = r[1] - r[0] > r[3] - r[2]
-    const [a, b] = long ? [r[0], r[1]] : [r[2], r[3]]
-    const n = Math.max(1, Math.round((b - a) / 1.7))
-    for (let k = 0; k < n; k++) {
-      const [p, q] = [a + ((b - a) * k) / n, a + ((b - a) * (k + 1)) / n]
-      const z = i ? 0.12 + lag(seed + k) * 0.22 : h * (0.55 + lag(seed * 5 + k) * 0.6)
-      const s: Rect = long ? [p, q, r[2], r[3]] : [r[0], r[1], p, q]
-      ashlar(F, s, 0, z, 0.3, SITE.core)
-    }
-  }
-  const T = 0.5
-  // A court with rooms on three sides of it.
-  const us = [-19, -14.5, -10.4, 10.4, 14.5, 19]
-  for (const [k, u] of us.entries())
-    wall([u, u + T, v0, v1], k === 2 || k === 3 ? 1.5 : 2.5, k + 1)
-  for (const [k, [a, b]] of [
-    [-19, -10.4],
-    [10.4, 19],
-  ].entries())
-    for (const [j, t] of [0, 0.26, 0.55, 0.8, 1].entries())
-      wall([a, b + T, v0 + (v1 - v0) * t, v0 + (v1 - v0) * t + T], 2.4, 10 + k * 7 + j)
-  wall([-10.4, 10.4, v1, v1 + T], 1.9, 31)
-  wall([-10.4, 10.4, v1 - 5, v1 - 5 + T], 1.6, 37)
-  for (let k = 0; k < 6; k++) {
-    // The stumps of the court's columns.
-    const u = -7.5 + k * 3
-    if (i) break
-    F.drum(u, v0 + 2, 0.3, 0.28, 0, 0.5 + lag(k) * 1.5, 10, TRAVERTINE, TRAVERTINE)
-    F.drum(u, v1 - 8, 0.3, 0.28, 0, 0.4 + lag(k + 9) * 1.3, 10, TRAVERTINE, TRAVERTINE)
-  }
-  if (i) return
-  // Earth tipped into the rooms, the ones by the corner full already.
-  for (const [k, [u, v, r, h]] of [
-    [-16.4, v0 + 3, 2, 1.7],
-    [-16.6, v0 + 10, 2.1, 1.4],
-    [-12, v0 + 6, 1.8, 1.5],
-    [-12, v0 + 16, 1.8, 1.2],
-    [13, v0 + 3, 1.8, 1.1],
-    [17, v0 + 12, 1.9, 0.9],
-    [-3, v0 + 8, 3.6, 1.7],
-    [3.4, v0 + 10, 2.8, 1.1],
-  ].entries())
-    heap(F.sub(u, v), r, h, k % 3 ? COL.earth : COL.rubble, k * 3 + 1)
-}
-
 /** What lies and stands about: scaffolds, cranes, ramps, stone and sheds. */
-function yard(F: Site, Q: Site, L: Lines, f: Palatinus['forecourt'], i: number) {
+function yard(F: Site, Q: Site, L: Lines, i: number) {
   const { P, H, D, half, back, front, brow, side, rear, door, V, marble } = L
   const roof = P + H + H * 0.24
-  const hf = Q.sub(0, 0)
   if (i < 6) {
     // A ramp of boards up on to the podium, beside where the steps will be.
     const top = [0, 2.2, P, P, P, P][i]
@@ -932,28 +720,6 @@ function yard(F: Site, Q: Site, L: Lines, f: Palatinus['forecourt'], i: number) 
     stack(Q.sub(9, 1), marble, 3, 1, 2)
     heap(Q.sub(14, 3), 1.4, 0.5, COL.chips, 2, 0.25)
   }
-  // The portico's own men: yellow shafts laid out, and a scaffold on the stretch in hand.
-  const yellow = new THREE.Color(f.colour)
-  const z = i > 3 ? 0.25 : 0
-  if (i < 5)
-    for (let k = 0; k < 6; k++)
-      drumDown(hf.sub(-26 + k * 2.2, 7 + (k % 2) * 0.5, Math.PI / 2, z), 0.5, 3.4, yellow)
-  if (i < 5) timbers(hf.sub(24, 9, 0, z), 6, 4)
-  const from = [0, 0, 0, 6, -4, 8, 0][i]
-  if (i < 6)
-    scaffold(
-      hf,
-      [
-        {
-          a: [from, f.l / 2 - f5 - 1.2],
-          b: [from + 12, f.l / 2 - f5 - 1.2],
-          inward: [0, 1],
-          reach: 1,
-        },
-      ],
-      z,
-      f.h + 2.6,
-    )
 }
 
 const U4 = (L: Lines) => L.U[3] + 1

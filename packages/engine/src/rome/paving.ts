@@ -192,7 +192,7 @@ export const squarePaving = (
 export interface CurvedSquare {
   r: number
   frays: number
-  arms: { at: [number, number]; size: [number, number]; turn: number }[]
+  arms?: { at: [number, number]; size: [number, number]; turn: number }[]
 }
 
 /** How high it lies: under a square's (`squarePaving`), which it runs on into. */
@@ -201,7 +201,7 @@ const ROUND_Z = 0.07
 export const curvedPaving = (
   F: Frame,
   r0: number,
-  { r: r1, frays, arms }: CurvedSquare,
+  { r: r1, frays, arms = [] }: CurvedSquare,
   [a0, a1]: [number, number],
   stone: THREE.Color,
 ) => {

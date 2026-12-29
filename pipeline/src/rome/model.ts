@@ -180,6 +180,7 @@ const MASSING: Record<
   basilica: { body: 14, roof: 'hip' },
   curia: { body: 18, roof: 'gable' },
   archive: { body: 16, roof: 'flat' },
+  library: { body: 13, roof: 'gable' },
   house: { body: 8, roof: 'hip' },
   prison: { body: 5, roof: 'flat' },
   portico: { body: 8, roof: 'hip' },
@@ -322,6 +323,20 @@ const STONE_OF: Record<
       from: -9,
       stone: 'marble',
       why: '"the entire outside of the building was constructed originally of white marble" (Basilica Julia, pp. 79–80)',
+    },
+  ],
+  'fornix-augusti': [
+    {
+      from: -100000,
+      stone: 'marble',
+      why: '"Remnants of a marble arch" (DAR, Fornix Augusti)',
+    },
+  ],
+  'arcus-lentuli-et-crispini': [
+    {
+      from: -100000,
+      stone: 'travertine',
+      why: 'a guess: as the arch of Dolabella, whose inscription has the same wording',
     },
   ],
   'arcus-augusti-parthicus': [
@@ -1150,6 +1165,32 @@ const GROWN: {
 const LATE_TOMBS = { share: 0.42, years: [-25, 14] }
 
 /**
+ * Lanes laid inside the walls before the rest, which grow from them: generated like them, not
+ * known streets (lon/lat). The way over the Palatine to the gate of Apollo's precinct, from the
+ * head of the stretch that is known of the Clivus Palatinus: "its path across the heights of
+ * the Palatine remains unknown" (Digital Augustan Rome, Clivus Palatinus), but Ovid's book goes
+ * from the Sacra Via through the Palatine's gate to Augustus' door and Apollo's temple (Tristia
+ * 3.1.27–60). And the way on behind the temple to the House of Livia.
+ */
+const LANES: [number, number][][] = [
+  [
+    [12.488093, 41.8901276],
+    [12.48781, 41.889909],
+    [12.487449, 41.88963],
+    [12.487045, 41.889359],
+    [12.486666, 41.889068],
+    [12.486278, 41.888783],
+  ],
+  [
+    [12.486296, 41.888795],
+    [12.486132, 41.888952],
+    [12.485998, 41.889056],
+    [12.486016, 41.889122],
+    [12.486133, 41.8892],
+  ],
+]
+
+/**
  * The aqueducts' neighbours until the senate had them cleared. In 11 BCE its decree found the
  * routes "encumbered with tombs and edifices and planted with trees", and ordered that
  * "there shall be kept clear a space of fifteen feet on each side of the springs, arches, and
@@ -1158,6 +1199,145 @@ const LATE_TOMBS = { share: 0.42, years: [-25, 14] }
  * every year, which is more than the fifteen feet.
  */
 const ENCROACHING = { step: 9, share: 0.34, out: [2.6, 4.3], until: -11 }
+
+/**
+ * Ways of trodden earth outside the wall that no record names, from the year each was in use,
+ * `wide` metres either side of a lane's own width (lon/lat). A street that is older than the
+ * window, and was found, is a record of its own (roads.ts).
+ *
+ * - Round the curve of Pompey's theatre, from the road on its south to its north side: "una
+ *   via antica che girava intorno al teatro di Pompeo", whose paving was seen by the Biscione
+ *   in the early 16th century (Montalbano 2018, p. 170, id 131). Its paving is undated; that
+ *   it was there from the theatre's opening, and unpaved, is a guess.
+ * - On along the north of the Hundred Columns to the road before the temples of the Largo
+ *   Argentina: "un asse stradale orientato E-O, passante tra il complesso pompeiano e le terme
+ *   di Agrippa" (Montalbano, p. 174, ids 158, 142, 28), from finds undated too.
+ * - From the bridge street to the Ostia road, between the city wall and the Tiber: "un percorso
+ *   paramuraneo esterno tra le porte Trigemina e Flumentana è più che verosimile", though not
+ *   documented by finds (Montalbano, p. 205). Its line, clear of the temples, is a guess.
+ */
+const WAYS: { from: number; wide: number; pts: [number, number][] }[] = [
+  {
+    from: -200,
+    wide: 2.2,
+    pts: [
+      [12.48066, 41.88955],
+      [12.48062, 41.88936],
+      [12.48059, 41.88913],
+      [12.48051, 41.88889],
+      [12.48047, 41.88869],
+      [12.48048, 41.88848],
+      [12.48052, 41.88829],
+    ],
+  },
+  {
+    from: -54,
+    wide: 1.4,
+    pts: [
+      [12.472856, 41.894659],
+      [12.472685, 41.894962],
+      [12.472634, 41.89516],
+      [12.472656, 41.89536],
+      [12.472749, 41.89555],
+      [12.472907, 41.895716],
+      [12.473119, 41.895846],
+      [12.47337, 41.895933],
+      [12.473593, 41.895994],
+      [12.473885, 41.896041],
+      [12.474865, 41.896078],
+      [12.475844, 41.896115],
+      [12.476702, 41.896147],
+      [12.477134, 41.896111],
+      [12.47738, 41.89604],
+    ],
+  },
+]
+
+/**
+ * Houses in one row along a street, where a strip of ground is too shallow for a quarter
+ * (lon/lat, the line their fronts stand on, the street on its right): generated, one after
+ * another, `depth` and `front` metres deep and wide.
+ *
+ * - Along the south of the vicus Pallacinae, against the Crypta Balbi's north wall. When it cut
+ *   through this quarter the houses there "non vengono subitaneamente abbandonate, ma
+ *   continuano a vivere facendo uso di spazi di dimensioni più ridotte", until a latrine and
+ *   then a portico of the later 1st century CE (Facchin 2011, p. 43). Their fronts, sizes and
+ *   heights are guesses.
+ * - By the Tiber, between it and the round temple. A fire that began in the Forum Boarium in 192
+ *   BCE burned "aedificia in Tiberim versa" and "tabernae … omnes cum magni pretii mercibus":
+ *   the buildings that faced the river and every shop, with costly goods (Livy 35.40.8). Two
+ *   rows back to back, one to the river and one to the way by the temples.
+ * - At the market's north end, along the street from the Pons Aemilius: the market was "greatly
+ *   encroached upon by buildings" in time (Platner & Ashby, Forum Boarium, p. 224), and one had
+ *   a third floor as early as 218 BCE, when an ox climbed to it (Livy 21.62.3). The ground
+ *   before the temples of Fortune and Mater Matuta is left open, as the arches of Stertinius
+ *   stood "in foro bovario ante Fortunae aedem" (Livy 33.27.4).
+ *
+ * Which plots by the river and the market had buildings, and their sizes, are guesses. None is
+ * put against the city wall's face there: Dionysius's "in many places" (4.13.5) is said of the
+ * whole wall, and nothing says it of this stretch.
+ */
+const HOUSE_ROWS: {
+  from: number
+  line: [[number, number], [number, number]]
+  depth: [number, number]
+  front: [number, number]
+  /** On the Forum Boarium's own ground, inside the wall, some of three floors. */
+  market?: boolean
+}[] = [
+  {
+    from: -87,
+    line: [
+      [12.47936, 41.894895],
+      [12.47838, 41.894888],
+    ],
+    depth: [5, 6.4],
+    front: [5.5, 9],
+  },
+  ...(
+    [
+      [
+        [12.48015, 41.88893],
+        [12.48015, 41.88869],
+      ],
+      [
+        [12.4804, 41.88869],
+        [12.48041, 41.88893],
+      ],
+      [
+        [12.48015, 41.88847],
+        [12.48015, 41.88826],
+      ],
+      [
+        [12.48038, 41.88826],
+        [12.4804, 41.88847],
+      ],
+    ] as [[number, number], [number, number]][]
+  ).map((line) => ({
+    from: -100000,
+    line,
+    depth: [7.6, 9.4] as [number, number],
+    front: [5, 9] as [number, number],
+  })),
+  ...(
+    [
+      [
+        [12.48123, 41.88973],
+        [12.48178, 41.88976],
+      ],
+      [
+        [12.48178, 41.88997],
+        [12.48123, 41.88994],
+      ],
+    ] as [[number, number], [number, number]][]
+  ).map((line) => ({
+    from: -100000,
+    line,
+    depth: [8.5, 10.4] as [number, number],
+    front: [6, 10] as [number, number],
+    market: true,
+  })),
+]
 
 /**
  * The quarters outside the wall on the southern Campus and by the river, each laid out as
@@ -1204,6 +1384,7 @@ const QUARTERS: {
     id: 'pallacinae',
     ring: [
       [12.4785, 41.8947],
+      [12.4795, 41.89474],
       [12.4797, 41.8951],
       [12.4812, 41.8957],
       [12.4826, 41.8957],
@@ -1310,11 +1491,11 @@ const QUARTERS: {
     ring: [
       [12.47637, 41.89345],
       [12.47597, 41.89371],
-      [12.47666, 41.89396],
-      [12.47767, 41.89397],
-      [12.47844, 41.894],
-      [12.47881, 41.89381],
-      [12.47863, 41.89373],
+      // Up to the street under the Via dei Falegnami.
+      [12.47656, 41.89394],
+      [12.47743, 41.89387],
+      [12.47805, 41.89379],
+      [12.4786, 41.89374],
       [12.47847, 41.89356],
       [12.47788, 41.89379],
       [12.47731, 41.89309],
@@ -1325,6 +1506,34 @@ const QUARTERS: {
       [-49, 0.5],
       [-19, 0.9],
       [13, 1],
+    ],
+  },
+  // Along the road past Pompey's theatre and portico, south of them. The Marble Plan has
+  // streets and blocks of houses and shops from there to the river two centuries on, some of
+  // them on lines laid down by the late Republic (Montalbano 2018, p. 219); houses for 27 BCE
+  // to 14 CE have not been found, and "residential housing did not rank prominently here"
+  // (Digital Augustan Rome, Campus Martius). So these are a guess, and few: none before the
+  // theatre, which brought people past.
+  {
+    id: 'pompeiana',
+    thin: 14,
+    ring: [
+      [12.4738, 41.89438],
+      [12.4748, 41.89446],
+      [12.4762, 41.89449],
+      [12.47632, 41.89412],
+      [12.47596, 41.89378],
+      [12.47555, 41.8936],
+      [12.47482, 41.89362],
+      [12.4744, 41.89395],
+      [12.47375, 41.89408],
+    ],
+    from: [12.476, 41.8939],
+    curve: [
+      [-54, 0],
+      [-43, 0.3],
+      [-19, 0.6],
+      [13, 0.95],
     ],
   },
   // Where the Theatre of Marcellus went up: Caesar was blamed "for tearing down the
@@ -1350,19 +1559,32 @@ const QUARTERS: {
   // Aemilius.
   {
     id: 'flumentana',
+    thin: 0,
     ring: [
-      [12.4796, 41.8904],
-      [12.4806, 41.8903],
-      [12.4806, 41.8894],
-      [12.4799, 41.8893],
-      [12.4792, 41.8899],
+      [12.47958, 41.89062],
+      [12.48078, 41.89058],
+      [12.48086, 41.8898],
+      [12.48086, 41.88968],
+      [12.4801, 41.88958],
+      [12.47995, 41.88975],
     ],
     from: [12.4805, 41.8898],
     curve: [[-132, 1]],
     lanes: [
       [
-        [12.4801, 41.8903],
-        [12.48015, 41.8894],
+        [12.4801, 41.89055],
+        [12.48012, 41.8902],
+        [12.48022, 41.88966],
+      ],
+      [
+        [12.48056, 41.89055],
+        [12.48052, 41.8902],
+        [12.48056, 41.8897],
+      ],
+      [
+        [12.4799, 41.89015],
+        [12.48052, 41.8902],
+        [12.4808, 41.89022],
       ],
     ],
   },
@@ -2695,7 +2917,14 @@ export function bakeModel(m: ModelInput) {
     if (!under)
       throw new Error(`designs.ts: ${mo.id} stands on "${on}", which is not drawn`)
     mo.base = under.base
-    mo.design!.drop = 0
+    // One on a terrace of its own reaches down to the lowest ground round that.
+    mo.design!.drop = mo.design!.d.rise
+      ? Math.max(
+          0,
+          under.base -
+            Math.min(...mo.rings[0].map(([x, y]) => sample(ground, x, y, under.base))),
+        )
+      : 0
   }
   // The walls that hold the ground back (relief.ts `chain`), once every site is levelled,
   // since a smaller one can take down the ground a larger one's would hold: each no higher
@@ -3691,13 +3920,13 @@ export function bakeModel(m: ModelInput) {
   const toStream = toRibbons(ribbons, (r) => r.kind === 'stream')
   const toPath = toRibbons(ribbons, (r) => r.kind === 'path' || r.kind === 'walk')
 
-  const allowed = (p: Pt, suburb: boolean) => {
+  const allowed = (p: Pt, suburb: boolean, market = false) => {
     if (suburb && (toStream(p) < 10 || toPath(p) < 5)) return false
     if (aqueductGrid.nearest(p).d < 5) return false
     if (sample(m.water, p[0], p[1], -1) < 6) return false
     if (streetGrid.nearest(p).d < FABRIC.streetClear) return false
     if (monumentGrid.nearest(p).d < FABRIC.monumentClear || insideMonument(p)) return false
-    if (isOpen(p)) return false
+    if (!market && isOpen(p)) return false
     if (onWall(p)) return false
     if (
       m.landings.some((l) =>
@@ -3779,6 +4008,7 @@ export function bakeModel(m: ModelInput) {
   const city = layCity({
     circuit: m.circuit,
     gates: m.course.gates,
+    lanes: LANES.map((l) => l.map(([lon, lat]) => projection.forward(lon, lat) as Pt)),
     // The street of the vicus Aescleti lies out by the river, so none in the city grows from it.
     streets: m.streets.filter((l) => l.id !== 'road-vicus-aescleti'),
     pieces: excavatedPieces(),
@@ -4453,6 +4683,38 @@ export function bakeModel(m: ModelInput) {
     return houses.flatMap(({ sites, from, to }) =>
       sites.map((ring) => ({ ring, years: [from, to] as [number, number] })),
     )
+  }
+  for (const { from, wide, pts } of WAYS)
+    worn.push({
+      pts: pts.map((q) => projection.forward(...q)),
+      years: [from, 100000],
+      wide,
+    })
+  for (const [n, row] of HOUSE_ROWS.entries()) {
+    const rnd = mulberry32(8800 + n)
+    const [a, b] = row.line.map((q) => projection.forward(...q) as Pt)
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+    const along: Pt = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]
+    const back: Pt = [-along[1], along[0]]
+    const between = ([lo, hi]: [number, number]) => lo + (hi - lo) * rnd()
+    let stand = 0
+    for (let s = 0; ;) {
+      const w = between(row.front)
+      if (s + w > L) break
+      const deep = between(row.depth)
+      const on = (t: number, d: number): Pt => [
+        a[0] + along[0] * t + back[0] * d,
+        a[1] + along[1] * t + back[1] * d,
+      ]
+      const ring = [on(s, 0), on(s + w, 0), on(s + w, deep), on(s, deep)]
+      s += w
+      if (!ring.every((p) => allowed(p, !row.market, row.market))) continue
+      const low = rnd() < 0.55 ? 6.4 + rnd() : 3.6 + rnd() * 0.6
+      const h = row.market && rnd() < 0.4 ? 9.4 + rnd() : low
+      put(ring, h, LOT_KIND.flats, ROOF.along, row.from, rnd())
+      stand++
+    }
+    console.log(`model: house row ${n + 1}, ${stand} houses`)
   }
   // The quarters on open ground, laid out as the city is, each from a seed of its own so
   // the city's streets do not depend on them.

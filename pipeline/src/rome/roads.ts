@@ -461,7 +461,61 @@ export const ROADS: Road[] = [
         },
         {
           at: [12.47571, 41.89362],
+          next: 'straight',
           what: 'the end of the Circus, to about 20 m',
+        },
+        {
+          at: [12.47487, 41.89407],
+          next: 'straight',
+          what: 'on under the Via dei Giubbonari and the Via dei Cappellari, a way "replicato dalle attuali vie" of those names (Montalbano 2018, p. 168)',
+        },
+        {
+          at: [12.473355, 41.894424],
+          next: 'straight',
+          what: "round the south of Pompey's theatre: its paving came up in the Via dei Giubbonari in 1886 (Montalbano, id 145), but the theatre as it is drawn reaches some 15 m over the modern street, so the road is put just outside it, a guess",
+        },
+        {
+          at: [12.472856, 41.894659],
+          next: 'straight',
+          what: 'the same',
+        },
+        {
+          at: [12.4715, 41.89576],
+          next: 'straight',
+          what: "the Campo de' Fiori, by the paving found in 1865 near the Via dei Balestrari (Montalbano, id 105)",
+        },
+        {
+          at: [12.47034, 41.89644],
+          what: 'along the Via dei Cappellari, where no paving is known, only a late portico on the line (Montalbano, id 160); short of the river, a guess, so it is lost in the grass',
+        },
+      ],
+    ],
+  },
+  {
+    id: 'road-falegnami',
+    known: false,
+    earth: true,
+    lines: [
+      [
+        {
+          onto: 'road-circus-flaminius',
+          at: [12.47545, 41.89385],
+          next: 'straight',
+          what: 'the road by the Circus: before the Via Arenula was cut the street "confluiva direttamente su via dei Giubbonari" (Montalbano 2018, p. 169)',
+        },
+        {
+          at: [12.47656, 41.894],
+          next: 'straight',
+          what: 'the Via dei Falegnami, under which its paving was seen 4.10 m down in 1894, running as the modern street does (Montalbano, id 34)',
+        },
+        {
+          at: [12.47743, 41.89393],
+          next: 'straight',
+          what: 'the Piazza Mattei, as far as the paving was followed',
+        },
+        {
+          at: [12.47805, 41.89385],
+          what: "along the south of Balbus' theatre, short of its stage, a guess",
         },
       ],
     ],
@@ -638,7 +692,48 @@ export const ROADS: Road[] = [
         },
         {
           at: [12.47757, 41.8944],
-          what: 'a guess: where the road led to the south is not known either',
+          next: 'straight',
+          what: 'west of the Theatre of Balbus, a guess: the road ran before the fronts of the temples, about 35 feet wide (Facchin 2011, p. 33), and how far south is not known',
+        },
+        {
+          onto: 'road-falegnami',
+          at: [12.47762, 41.8939],
+          what: 'the street under the Via dei Falegnami, which Montalbano (2018, p. 169) takes for the link between the ways that ran north',
+        },
+      ],
+    ],
+  },
+  {
+    id: 'vicus-pallacinae',
+    known: false,
+    earth: true,
+    lines: [
+      [
+        {
+          onto: 'road-capitol-foot',
+          at: [12.48232, 41.8949],
+          next: 'straight',
+          what: "by the Porta Fontinalis, outside which it turned off west towards the Tiber (Facchin 2011, p. 19); drawn from the way along the Capitol's foot, a guess",
+        },
+        {
+          at: [12.4808, 41.89497],
+          next: 'straight',
+          what: 'the Via delle Botteghe Oscure, a guess',
+        },
+        {
+          at: [12.4793, 41.89494],
+          next: 'straight',
+          what: 'between the temple of the Via delle Botteghe Oscure, which it bounded on the south (Facchin, p. 34), and the houses against the north wall of the Crypta Balbi (p. 43): Gatti saw a stretch of basalt paving here in 1938 (p. 19)',
+        },
+        {
+          at: [12.47832, 41.89493],
+          next: 'straight',
+          what: 'the same',
+        },
+        {
+          onto: 'road-area-sacra-east',
+          at: [12.47755, 41.8949],
+          what: 'the road before the temples of the Largo Argentina, towards which it seems to have led (Facchin, p. 33)',
         },
       ],
     ],

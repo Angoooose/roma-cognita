@@ -46,17 +46,26 @@ Evidence grades: A = site and form known well enough to model; B = site known, f
 - Importance: high.
 
 ### Portico of the Danaids, libraries, precinct
-- Proposed: `porticus-apollinis-palatini` (portico, Porticus Apollinis / Portico of the Danaids); `bibliotheca-apollinis` (library, Bibliotheca Latina Graecaque / Greek and Latin Library).
-- Dates: temple, precinct and libraries dedicated 28 (Dio). Thompson, in DAR, has the library open after 28, probably by 23. Senate meetings there late in the reign (Suet.; a papyrus of 12/13 CE mentions the Latin library, DAR).
-- Portico: columns of yellow marble, statues of the daughters of Danaus between or above them; three herms of black marble and fragments of red ones found (DAR).
-- Terrace: c. 70 × 30 m, rising about 9 m towards the Circus on ashlar retaining walls (DAR, after Gros).
-- Disputes, on where the portico stood: round the temple (from Velleius; no remains found); the two peristyles below the temple (Coarelli, Castagnoli); a c. 100 m front above the Circus (Balensiefen); a two-storey façade on the house's lower peristyle (Pensabene). DAR will not place it.
-- Library: one hall or two; the pair of apsed halls on the Marble Plan is Domitian's (DAR). Do not draw the Severan plan as Augustan without saying so.
-- Quotes:
-  - Dio 53.1.3: "he completed and dedicated the temple of Apollo on the Palatine , the precinct surrounding it, and the libraries." https://topostext.org/work/219
-  - Propertius 2.31: "aurea Phoebi / porticus a magno Caesare aperta fuit." https://www.thelatinlibrary.com/prop2.html
-  - DAR: "the Portico of the Danaids cannot be placed with certainty on our map" https://www.digitalaugustanrome.org/records/porticus-apollo-palatium/
-- Grade: B for the terrace and a colonnade beside the temple (the record already draws a court), C for the portico's plan. Importance: high, since it is what a viewer from the Circus sees.
+Records `porticus-apollinis-palatini` and `bibliotheca-apollinis`; model in `packages/engine/src/rome/danaids.ts`. Quotes are on the records.
+- Dates: temple, precinct and libraries dedicated 28 (Dio 53.1.3), which the records follow. Thompson, in DAR, has the library open after 28, probably by 23. A papyrus of 12/13 CE mentions the Latin library (DAR).
+- The outline drawn follows Pensabene and Gallocchio 2022 (https://books.openedition.org/puc/29079), the latest excavators read:
+  - the portico took in the temple, its foundations running on along the flanks (§§ 2, 19); whether its north side lay on the line of the podium's back or behind it is "più incerto" (§ 19);
+  - north limit the paved street south of the House of Livia, west limit in line with that house's west side (§ 21): about 107 m across, measured on fig. 1B, and drawn 101 to stand clear of the Scalae Caci as the map has them;
+  - the square at 47.7 m above the sea, measured on the section, fig. 17; the podium's top at 51.08 (fig. 11);
+  - columns fluted, Ionic, of yellow marble (§ 19, from the Sorrento base and the pieces found by the libraries);
+  - Augustus' house door, with the oak crown, opened in the portico's back wall on the Sorrento base (§ 4), drawn by the House of Livia, though its place in the wall is not known; a round shrine of Vesta stood inside the portico (§ 22), not drawn, since its place is not known either.
+- Ways in. No source read says where the public gate was.
+  - Ovid's book goes from the fora by the Sacra Via, Vesta and the Regia, right through the Palatine's gate, to Augustus' door with its oak crown and laurel, then "gradibus … celsis" to the temple (Tristia 3.1.27–60). The steps may be the temple's; Fleury and Madeleine allow that they led to the court (n. 33). So the gate is drawn at the back, with steps, on a generated lane from the head of the known Clivus Palatinus.
+  - Private vaulted ramps joined the lower house to the sanctuary (DAR, Area Apollinis). Not drawn: they were underground.
+  - No stair up the walls facing the Circus is reported in what was read. The Scalae Caci climb beside the west wall to the Magna Mater's precinct.
+- South end: walls found about 5, 35 and 52 m in front of the temple's middle line of front columns. Drawn to the outermost; the excavators take the portico on towards the Circus, on one terrace or two (their abstract).
+- Fleury and Madeleine 2019 (https://hal.science/hal-01717729v1), restoring the 4th century's state: an open court 93.15 by 28.10 m before the temple, walks 6 m deep at the sides and about 9 on the long ones; a fluted Doric column about 5.50 m high, after an earlier study of Pensabene's; library halls 19.50 by 17.50 m.
+- Disputes:
+  - the portico's place: round the temple (Velleius; the excavators, against DAR's "do not attest to remains of a portico", after Balensiefen); the two peristyles below the temple (Coarelli, Castagnoli); a front of about 100 m above the Circus (Balensiefen); a two-storey façade on the house's lower peristyle (an earlier view of Pensabene's). DAR will not place it, and draws only a terrace of c. 70 × 30 m rising c. 9 m;
+  - one storey or two;
+  - the library: two halls under Augustus (Pensabene and Gallocchio, § 2 and n. 1) or one (Fleury and Madeleine, p. 179). The pair of apsed halls on the Marble Plan is Domitian's (DAR), so no apses are drawn;
+  - the black and red women found by the temple are herms; whether they are the Danaids of Propertius and Ovid is argued. The excavators put them on the upper storey of Octavian's house (§ 14).
+- Not read, since no open copy was found: Quenemoen, AJA 110 (2006), beyond its abstract; Iacopi and Tedone 2005–2006; Balensiefen; Tomei.
 
 ### House of Augustus (`domus-augusti` and `domus-liviae`, existing)
 The data ends `domus-augusti` at 36 and draws the House of Livia as his. For 27 BCE–14 CE:

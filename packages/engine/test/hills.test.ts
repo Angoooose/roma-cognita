@@ -38,6 +38,8 @@ const CASES: [string, number, number, number][] = [
   ['arcus-viae-tiburtinae', -6, -5, 20000],
   ['porta-esquilina-augusti', -11, -10, 20000],
   ['arcus-dolabellae-et-silani', 8, 9, 20000],
+  ['fornix-augusti', -10, -9, 20000],
+  ['arcus-lentuli-et-crispini', 0, 1, 20000],
   ['auditorium-maecenatis', -39, -38, 20000],
   ['sepulcrum-eurysacis', -25, -24, 20000],
   ['sepulcrum-casa-tonda', -9, -7, 20000],

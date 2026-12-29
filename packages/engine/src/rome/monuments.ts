@@ -20,6 +20,17 @@ import { iulia, iuliaAugusti } from './iulia.ts'
 import { curiaIulia, type CuriaIulia } from './curiaiulia.ts'
 import { hostilia, hostiliaBurnt } from './hostilia.ts'
 import { octavian, type Octavian } from './octavian.ts'
+import {
+  type Boarium,
+  boarium,
+  type Piscarium,
+  piscarium,
+  lignarii,
+  platform,
+  type Lignarii,
+  type Precinct,
+  precinct,
+} from './boarium.ts'
 import { portuni, type Portuni } from './portuni.ts'
 import { adorned, saepta, saeptaAdorning, type Saepta } from './saepta.ts'
 import { divus, divusWorks } from './divus.ts'
@@ -49,7 +60,7 @@ import { type AraPacis, araPacis, araPacisWorks } from './arapacis.ts'
 import { type Obelisk, obelisk, obeliskWorks } from './obelisk.ts'
 import { tabularium } from './tabularium.ts'
 import { fallenLion } from './lion.ts'
-import { type Horti, horti, hortiWorks } from './horti.ts'
+import { type Horti, horti, hortiWorks, type Plot, plot, plotRing } from './horti.ts'
 import { type Vipsania, vipsania, vipsaniaWorks } from './vipsania.ts'
 import { unknownTemple } from './unknownTemple.ts'
 import {
@@ -96,7 +107,15 @@ import {
   sunken,
   sunkenWorks,
 } from './wings.ts'
+import {
+  bibliotheca,
+  type Bibliotheca,
+  danaidPortico,
+  type Danaids,
+  danaidWorks,
+} from './danaids.ts'
 import { livia, type Livia, liviaWorks } from './livia.ts'
+import { Site } from './worksite.ts'
 import { pistor, type Pistor, pistorWorks } from './pistor.ts'
 import { porta, type Porta, portaWorks } from './porta.ts'
 import { rotunda, type Rotunda, rotundaWorks } from './rotunda.ts'
@@ -157,7 +176,11 @@ export function buildDesign(b: Builder, d: Design, base: number) {
   F0.deep = Math.max(6, ((d.drop as number | undefined) ?? 0) + 1.5)
   // A building set off the centre of its site (a temple at the back of its court).
   const [du, dv] = (d.offset as Pt | undefined) ?? [0, 0]
-  const F = du || dv ? F0.sub(du, dv) : F0
+  const F1 = du || dv ? F0.sub(du, dv) : F0
+  // One on a terrace built up under it, `rise` over the ground the terrace stands on.
+  const rise = (d.rise as number | undefined) ?? 0
+  const F = rise ? new Site(F1, rise) : F1
+  if (rise) F.deep = F1.deep + rise
   // A building smaller than its site (a rebuilding that grew) has its own extent.
   const [w, l] = (d.extent as Pt | undefined) ?? d.size
   const build = BUILD[d.model]
@@ -269,6 +292,7 @@ const OWN_WORKS: Record<string, Build<never>> = {
   'pons-agrippae': agrippae,
   'stagnum-agrippae': (F, d: Design & BasinDesign, w, l) => basinWorks(F, d, w, l),
   pantheon: pantheonWorks,
+  danaids: (F, d: Design & Danaids, w, l) => danaidWorks(F, d, w, l),
   livia: (F, d: Design & Livia, w, l, face) => liviaWorks(F, d, w, l, face),
   porta: (F, d: Design & Porta, _w, l, face) => portaWorks(F, d, l, face),
   pistor: (F, d: Design & Pistor, _w, _l, face) => pistorWorks(F, d, face),
@@ -618,6 +642,8 @@ interface Porticus {
     depth: number
     sides: [boolean, boolean, boolean, boolean]
     h?: number
+    /** They open onto the street outside, one to a bay this wide. */
+    bay?: number
   }
   /** A gateway in the middle of the front; with `gate`, a way that wide open through the wall behind it. */
   propylon?: { w: number; columns: number; gate?: number }
@@ -696,6 +722,48 @@ interface Beds {
   fountain: boolean
 }
 
+/**
+ * The fronts of a row of shops along v = 0, facing +v: in each bay a wide doorway between
+ * plain piers under a beam, its sill, a small window over it, and here and there the
+ * planks that close it, or a cloth over the street.
+ */
+const shopFronts = (F: Frame, long: number, bay: number, face: THREE.Color) => {
+  const n = Math.floor(long / bay)
+  const [half, top] = [bay / 2 - 0.75, 3.1]
+  for (let k = 0; k < n; k++) {
+    const u = (k + 0.5 - n / 2) * bay
+    const draw = ((k * 47) % 19) / 19
+    const across = (
+      a: number,
+      b: number,
+      z0: number,
+      z1: number,
+      v: number,
+      c: THREE.Color,
+    ) => F.quad([u + a, v, z0], [u + b, v, z0], [u + b, v, z1], [u + a, v, z1], c)
+    across(-half, half, 0, top, 0.03, PART.dark)
+    F.box(u - half - 0.2, u + half + 0.2, 0, 0.16, top, top + 0.35, face)
+    F.box(u - half, u + half, 0, 0.3, -0.2, 0.14, C.travertine)
+    across(-0.4, 0.4, top + 1.2, top + 1.9, 0.03, PART.dark)
+    if (draw < 0.3) across(-half, half * (draw < 0.15 ? 1 : 0.1), 0.1, top, 0.06, PART.door)
+    else if (draw > 0.72)
+      F.quad(
+        [u - half, 1.7, top - 0.6],
+        [u + half, 1.7, top - 0.6],
+        [u + half, 0.05, top + 0.1],
+        [u - half, 0.05, top + 0.1],
+        AWNING,
+      )
+  }
+}
+const AWNING = new THREE.Color('#C9B48E')
+
+/**
+ * What grows in the plots of a court behind a stage: "the central space between the
+ * porticos should be ornamented with verdure" (Vitruvius 5.9.5). Which plants is a guess.
+ */
+const GREENS: Plot['kind'][] = ['laurels', 'beds', 'turf']
+
 const planted = (
   F: Frame,
   d: Porticus,
@@ -719,7 +787,25 @@ const planted = (
   for (const s of [-1, 1]) {
     const across = (a: number, c: number): [number, number] => (s > 0 ? [a, c] : [-c, -a])
     walk(...across(u1, u1 + path), v0, v1)
-    walk(...across(iu - path, iu), v0, v1)
+    // Between those walks, plots of low planting, with a lane between each two.
+    const [p0, p1] = [u1 + path, iu - path]
+    const lane = 3
+    walk(...across(p0, p1), v0, v1)
+    walk(...across(p1, iu), v0, v1)
+    const G = F.sub(0, 0, 0, z)
+    const [deep, broad] = [(v1 - v0 - 4 * lane) / 5, (p1 - p0 - lane) / 2]
+    for (let k = 0; k < 5; k++)
+      for (const j of [0, 1]) {
+        const v = v0 + k * (deep + lane)
+        const u = p0 + j * (broad + lane)
+        const kind = GREENS[(k + j * 2) % GREENS.length]
+        plot(
+          G,
+          { ring: plotRing(...across(u, u + broad), v, v + deep), kind },
+          k * 5 + j + s,
+          1,
+        )
+      }
     const [a, c] = across(u0, u1)
     F.box(a, c, v0, v1, 0, z + 0.22, PART.earth)
     // The kerb, and a post on it at every other pace.
@@ -1142,6 +1228,17 @@ const porticus: Build<Design & Porticus & Building> = (F0, d, w, l0, face, shade
       if (W) {
         stage(P.walls, [0, H], P.walls[1])
         ringBeds(F, [u0, u1, v0, v1], 0.8, 0, H, shade)
+      }
+      if (d.shops!.bay) {
+        // Out from the middle of its outer face, along it.
+        const [u, v] = [
+          [0, v1],
+          [u1, 0],
+          [0, v0],
+          [u0, 0],
+        ][i]
+        const S = F.sub(u, v, [0, Math.PI / 2, Math.PI, -Math.PI / 2][i])
+        shopFronts(S, i % 2 ? v1 - v0 : u1 - u0, d.shops!.bay, face)
       }
       stage(P.roof, [H, H + ((Math.min(u1 - u0, v1 - v0) + 0.6) / 2) * 0.28 + 0.5])
       F.roof(u0 - 0.3, u1 + 0.3, v0 - 0.3, v1 + 0.3, H, {
@@ -5238,6 +5335,10 @@ const BUILD: Record<string, Build<never>> = {
   parthicus,
   miliarium: (F, d: Design & Miliarium, w, l, face) => miliarium(F, d, w, l, face),
   square,
+  boarium: (F, d: Design & Boarium) => boarium(F, d),
+  piscarium: (F, d: Design & Piscarium, w, l) => piscarium(F, d, w, l),
+  precinct: (F, d: Design & Precinct, w, l) => precinct(F, d, w, l),
+  lignarii: (F, d: Design & Lignarii, w, l) => lignarii(F, d, w, l),
   terrace,
   villa,
   musarum,
@@ -5252,7 +5353,20 @@ const BUILD: Record<string, Build<never>> = {
     temple(F, d as unknown as Temple, w, l, face, shade)
     if (d.fountains) stairFountains(F, w, l)
   },
-  tholos: (F, d, w, _l, face, shade) => tholos(F, d as Tholos, w / 2, face, shade),
+  tholos: (F, d: Design & { raised?: [number, number, number] }, w, _l, face, shade) => {
+    if (!d.raised) return tholos(F, d as never as Tholos, w / 2, face, shade)
+    // The platform it stands on is made before it, and stands through its works.
+    const b = F.b
+    const W = b.works
+    if (W) {
+      b.works = null
+      b.rise = null
+      b.dates = [W.first, W.last, 1, 0]
+    }
+    platform(F, d.raised, w / 2)
+    b.works = W
+    tholos(F.sub(0, 0, 0, d.raised[2]), d as never as Tholos, w / 2, face, shade)
+  },
   unknownTemple,
   'divus-iulius': divus,
   basilica,
@@ -5287,6 +5401,8 @@ const BUILD: Record<string, Build<never>> = {
   prison,
   basin: (F, d: Design & BasinDesign, w, l) => basin(F, d, w, l),
   pantheon,
+  danaids: (F, d: Design & Danaids, w, l) => danaidPortico(F, d, w, l),
+  bibliotheca: (F, d: Design & Bibliotheca, w, l) => bibliotheca(F, d, w, l),
   livia: (F, d: Design & Livia, w, l, face) => livia(F, d, w, l, face),
   porta: (F, d: Design & Porta, _w, l, face) => porta(F, d, l, face),
   pistor: (F, d: Design & Pistor, _w, _l, face) => pistor(F, d, face),

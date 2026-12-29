@@ -11,14 +11,16 @@
  * an oblong building nobody has dug.
  *
  * Guessed: the other walls after the north one, the arches' width, the roofs, everything of
- * the building in the court but its place, and how much stood in each year.
+ * the building in the court but its place, the court's walks and planting, and how much stood
+ * in each year.
  */
 import * as THREE from 'three/webgpu'
-import { type Frame, PART } from './architecture.ts'
+import { Frame, PART } from './architecture.ts'
 import { C, type Pt, RAW, SKIN } from './builder.ts'
 import { cart, timbers } from './harbour.ts'
 import { drumDown } from './sosianus.ts'
 import { beam, hoist, scaffold, SITE_COLOURS as SITE } from './works.ts'
+import { type Plot, plot, plotRing } from './horti.ts'
 import {
   ashlar,
   clutter,
@@ -45,6 +47,7 @@ export interface Crypta {
   middle: [number, number, number]
 }
 
+const GRAVEL = new THREE.Color('#CDC09D')
 const YELLOW = new THREE.Color('#CDBD98')
 const RED = new THREE.Color('#A9795F')
 const COURSES = 13
@@ -268,27 +271,91 @@ function exedra(
   }
 }
 
-/** The building in the court, plain, since only its place is known. */
+/** The building in the court, a plain hall with a porch, since only its place is known. */
 function middle(S: Site, d: Crypta, face: THREE.Color, done: number) {
   const [w, l, h] = d.middle
-  S.box(-w / 2 - 1.2, w / 2 + 1.2, -l / 2 - 1.2, l / 2 + 1.2, -S.deep, 1, C.travertine)
+  const porch = 4
+  const [front, wall] = [l / 2, l / 2 - porch]
+  S.box(-w / 2 - 0.8, w / 2 + 0.8, -l / 2 - 0.8, l / 2 + 0.8, -S.deep, 0.75, C.travertine)
+  S.box(-w / 2 - 0.6, w / 2 + 0.6, -l / 2 - 0.6, l / 2 + 0.6, 0.75, 1, face)
   if (done <= 0.4) return
-  S.box(-w / 2, w / 2, -l / 2, l / 2, 1, 1 + h * done, face, face)
+  const top = 1 + h * done
+  S.box(-w / 2, w / 2, -l / 2, wall, 1, top, face, face)
   if (done < 1) return
-  S.steps(-w * 0.3, w * 0.3, l / 2 + 1.2, l / 2 + 2.8, 0, 1, '+v', C.travertine)
+  S.steps(-w * 0.3, w * 0.3, front + 0.8, front + 2.4, 0, 1, '+v', C.travertine)
   S.quad(
-    [-1.4, l / 2 + 0.04, 1],
-    [1.4, l / 2 + 0.04, 1],
-    [1.4, l / 2 + 0.04, 4.6],
-    [-1.4, l / 2 + 0.04, 4.6],
+    [-1.4, wall + 0.04, 1],
+    [1.4, wall + 0.04, 1],
+    [1.4, wall + 0.04, 4.9],
+    [-1.4, wall + 0.04, 4.9],
     PART.door,
   )
+  // Four columns across the porch, and the beam they carry back to the walls.
+  const D = Frame.diameter(h - 0.9, 'ionic')
+  for (let k = 0; k < 4; k++)
+    S.column(-w / 2 + D + ((w - 2 * D) * k) / 3, front - D, D, 1, h - 0.9, 'ionic', face)
+  const sill = 1 + h - 0.9
+  S.box(
+    -w / 2,
+    w / 2,
+    front - 1.5 * D,
+    front - 0.5 * D + 0.1,
+    sill,
+    1 + h,
+    face,
+    face,
+    true,
+  )
+  for (const s of [-1, 1]) {
+    const [a, b] = [s * (w / 2 - D * 1.5), s * (w / 2)].sort((x, y) => x - y)
+    S.box(a, b, wall, front - 1.4 * D, sill, 1 + h, face, face, true)
+  }
   S.roof(-w / 2 - 0.4, w / 2 + 0.4, -l / 2 - 0.4, l / 2 + 0.4, 1 + h, {
     along: 'v',
     tiles: C.roofTemple,
     gable: face,
     acroteria: false,
   })
+}
+
+/** How far in from its porticoes the court's planting begins, and half its cross walks' width. */
+const WALK = { round: 4.5, cross: 2.5, middle: 5 }
+
+/**
+ * The court's ground: walks of gravel under its porticoes, across it and round the building
+ * in the middle, a gutter of travertine for what falls from the eaves, and plots of low
+ * planting between them, along `share` of it. Vitruvius would have the space between the
+ * porticoes behind a stage "ornamented with verdure", its walks drained and strewn with
+ * gravel (5.9.5–7); nothing is known of this one, so all of it is a guess.
+ */
+function court(S: Site, d: Crypta, w: number, l: number, share = 1) {
+  const [u1, v0, v1] = [w / 2 - d.depth, -l / 2 + d.depth, l / 2]
+  S.box(-u1, u1, v0, v1, -S.deep, 0.08, C.sand, null)
+  flat(S, plotRing(-u1, u1, v0, v1), 0.12, RAW.earth, GRAVEL)
+  const t = 0.7
+  for (const [a, b, e, f] of [
+    [-u1, -u1 + t, v0, v1],
+    [u1 - t, u1, v0, v1],
+    [-u1 + t, u1 - t, v0, v0 + t],
+  ])
+    S.box(a, b, e, f, 0, 0.2, C.travertine)
+  const near = d.middle[0] / 2 + WALK.middle
+  const far = u1 - WALK.round
+  const half = (far - near - WALK.cross) / 2
+  const [first, last] = [v0 + WALK.round, v1 - WALK.round]
+  const rows = 3
+  const deep = (last - first - (rows - 1) * WALK.cross) / rows
+  const kinds: Plot['kind'][] = ['laurels', 'beds', 'turf', 'beds', 'laurels', 'beds']
+  for (const s of [-1, 1])
+    for (let k = 0; k < rows; k++)
+      for (const j of [0, 1]) {
+        if ((k * 2 + j) / (rows * 2) >= share) continue
+        const v = first + k * (deep + WALK.cross)
+        const u = near + j * (half + WALK.cross)
+        const [a, b] = [s * u, s * (u + half)].sort((x, y) => x - y)
+        const ring = plotRing(a, b, v, v + deep)
+        plot(S, { ring, kind: kinds[k * 2 + j] }, k * 7 + j * 3 + s, 1)
+      }
 }
 
 export function crypta(
@@ -300,15 +367,7 @@ export function crypta(
   shade: THREE.Color,
 ) {
   const S = new Site(F)
-  S.box(
-    -w / 2 + d.depth,
-    w / 2 - d.depth,
-    -l / 2 + d.depth,
-    l / 2,
-    -S.deep,
-    0.12,
-    PART.earth,
-  )
+  court(S, d, w, l)
   for (const q of sidesOf(S, d, w, l)) side(q, d, DONE, face, shade)
   exedra(S, d, l, DONE, face, shade)
   middle(S, d, face, 1)
@@ -355,6 +414,8 @@ export function cryptaWorks(
     }
     if (i) exedra(S, d, l, YEAR[i - 1], face, shade)
     if (i > 1) middle(S, d, face, [0, 0, 0.1, 0.6, 1][i])
+    // Its court laid out last, planted from the east.
+    if (i === 4) court(S, d, w, l, 0.5)
     clutter(S, () => yard(S, d, w, l, face, i))
   })
 }

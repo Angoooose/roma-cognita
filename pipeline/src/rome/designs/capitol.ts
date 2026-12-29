@@ -328,10 +328,13 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
   'aedes-apollinis-palatini': {
     model: 'temple',
     ownWorks: 'apollo-palatinus',
-    // `at` is the temple's centre, at the back of its terrace.
+    // `at` is the temple's centre, towards the back of its site, whose front its altar stands on.
     at: [12.48569, 41.8888],
     atLocal: [0, -15],
-    size: [70, 74.2],
+    size: [30, 74.2],
+    // The ground its foundations were laid on, and how far its square was built up over that.
+    level: 40.2,
+    rise: 7.5,
     bearing: 228,
     extent: [25.4, 44.2],
     offset: [0, -15],
@@ -354,16 +357,45 @@ export const DESIGNS_CAPITOL: Record<string, Design> = {
     sculpture: 'angles',
     // The altar with Myron's four oxen before the steps (Propertius 2.31.5–8).
     altar: 8,
-    forecourt: {
-      w: 70,
-      l: 30,
-      h: 7.5,
-      order: 'doric',
-      colour: '#D9C38A',
-      wall: '#E2D6BE',
-      raised: true,
-    },
-    why: "Begun after Octavian's victory of September 36 BCE on ground of his house struck by lightning, dedicated on 9 October 28 (Dio 49.15.5, 53.1.3). Its plan is Zink's from the ruin (JRA 25, 2012, pp. 388–402, figs. 6–7): six columns across and ten along, the first three of each flank free and the rest half-columns on the cella's walls; 4.28 m between the middle pair, 4.12 the others of the front and 3.92 along the flanks, 1.52 m thick; \"almost 15 m\" high, drawn 14.8, on a podium 3.5 m over its square, about 25.4 by 44.2 m with its steps between their cheeks (the last measured on fig. 6 by its scale), \"about 26 m\" in all; facing south-west over the Circus. Of solid Luna marble (Platner and Ashby, p. 17). On its roof the chariot of the Sun (Propertius 2.31.11), and at the angles of its gable marble statues by Bupalus and Athenis of Chios (Pliny 36.13), drawn as draped women, their subjects unknown. Before it the terrace of the portico of the Danaids, columns of yellow Numidian marble (Propertius 2.31.3–4), whose form and extent are debated: in two storeys on the temple's terrace (Quenemoen, AJA 110, 2006, abstract), or round the temple as well (Pensabene and Gallocchio 2022, § 18); drawn as a single colonnade round a court about 70 by 30 m, on retaining walls of squared tufa, its wall rendered. Its works are drawn year by year by the engine's palatinus.ts, where their sources are.",
+    why: "Begun after Octavian's victory of September 36 BCE on ground of his house struck by lightning, dedicated on 9 October 28 (Dio 49.15.5, 53.1.3). Its plan is Zink's from the ruin (JRA 25, 2012, pp. 388–402, figs. 6–7): six columns across and ten along, the first three of each flank free and the rest half-columns on the cella's walls; 4.28 m between the middle pair, 4.12 the others of the front and 3.92 along the flanks, 1.52 m thick; \"almost 15 m\" high, drawn 14.8, on a podium 3.5 m over its square, about 25.4 by 44.2 m with its steps between their cheeks (the last measured on fig. 6 by its scale), \"about 26 m\" in all; facing south-west over the Circus. Of solid Luna marble (Platner and Ashby, p. 17). On its roof the chariot of the Sun (Propertius 2.31.11), and at the angles of its gable marble statues by Bupalus and Athenis of Chios (Pliny 36.13), drawn as draped women, their subjects unknown. Its square stood 47.7 m above the sea (Pensabene and Gallocchio 2022, fig. 17), 7.5 m over the ground drawn for Octavian's house. Its works are drawn year by year by the engine's palatinus.ts, where their sources are.",
+  },
+  'porticus-apollinis-palatini': {
+    model: 'danaids',
+    ownWorks: 'danaids',
+    on: 'aedes-apollinis-palatini',
+    at: [12.48569, 41.8888],
+    // Its middle lies before the temple's.
+    atLocal: [0, -25.3],
+    size: [101.4, 82.6],
+    bearing: 228,
+    rise: 7.5,
+    depth: 7.5,
+    h: 5.8,
+    order: 'ionic',
+    colour: '#D9C08C',
+    wall: '#E2D6BE',
+    temple: { half: 17, back: 7.6 },
+    gate: { w: 4.4, porch: 4.2, fall: 2.4 },
+    house: { w: 2.8, back: 6.6 },
+    doors: [10.7, 31.3],
+    altar: 4.8,
+    street: { from: -46, to: 11, back: 15.5, fall: 2.4 },
+    // The houses on the ground before its gate stand until it is begun.
+    taken: { from: -34, ground: [-46, 52, -59.3, -41.3] },
+    why: "The portico took in the temple, and its foundations on the east and west ran on along the temple's flanks (Pensabene and Gallocchio 2022, §§ 2, 19); on the north it kept to the paved street south of the House of Livia, and on the west to the line of that house's west side (§ 21): about 107 m across, measured on their plan, and drawn 101 so that its west wall, by that line, stands clear of the Scalae Caci as they are drawn. Its square stood 47.7 m above the sea (fig. 17). Its columns fluted, Ionic and of yellow Numidian marble (§ 19), statues of the daughters of Danaus between them (Ovid, Tristia 3.1.61–62), and Myron's four oxen round the altar (Propertius 2.31.7–8). Drawn closed on the south along the outer of the great walls before the temple, some 46 m from its steps, which leaves an open court near the 93 by 28 m Fleury and Madeleine restore before it (2019). Whether it closed there or further down the hill, on one terrace or two, is not settled; Quenemoen gives it two storeys (AJA 110, 2006, abstract), Digital Augustan Rome a terrace of about 70 by 30 m. Guessed: its height, 5.8 m to the capitals' tops, its depth of 7.5 m, its bays, the gate on the north with its porch and steps, the paved ground before it, where in the back wall Augustus' door stood (on the Sorrento base it opens in the portico, §§ 4, 20) and the passage from it to the House of Livia, the piers on its outer walls, and which bays the statues stood in. The engine's danaids.ts draws it and its works.",
+  },
+  'bibliotheca-apollinis': {
+    model: 'bibliotheca',
+    on: 'aedes-apollinis-palatini',
+    at: [12.48569, 41.8888],
+    // Against the portico's south-east side, its front turned to the temple's square.
+    atLocal: [46.3, 61.6],
+    size: [41.2, 19.6],
+    bearing: 318,
+    rise: 7.5,
+    h: 13,
+    wall: '#E2D6BE',
+    why: 'On the south-east side of the portico. Two buildings already under Augustus (Pensabene and Gallocchio 2022, § 2); Fleury and Madeleine give him one, and the second to Domitian (2019). Each hall "environ 19,50 m sur 17,50 m" inside (Fleury and Madeleine 2019), placed on Pensabene and Gallocchio\'s plan, without the apses, which are Domitian\'s. Their height, 13 m to the eaves, their gabled roofs, windows and doors are guessed.',
   },
   'domus-liviae': {
     model: 'domus',

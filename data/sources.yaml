@@ -1996,7 +1996,9 @@
     archeologici e topografici", doctoral thesis, Università Ca' Foscari Venezia and
     Universität Tübingen (2017–18)
   url: https://iris.unive.it/retrieve/fdc471b1-a8a8-406b-b0ac-28bc4aaa1a86/956182-1197789.pdf
-  note: The streets of the southern Campus Martius, and the paving of the Circus Flaminius.
+  note: >-
+    The streets of the southern Campus Martius, the paving of the Circus Flaminius, and the
+    way along the outside of the wall between the Porta Trigemina and the Porta Flumentana.
 
 - id: de-caprariis-1992
   kind: modern
@@ -2455,6 +2457,13 @@
     Kline's pages are not numbered by line: a citation's url is the book's page,
     its locator the conventional lines.
 
+- id: ovid-tristia
+  kind: ancient
+  citation: Ovid, Tristia
+  edition: the Latin text, on The Latin Library, one page per book
+  url: https://www.thelatinlibrary.com/ovid/ovid.tristia3.shtml
+  usedBy: packages/engine/src/rome/danaids.ts
+
 - id: ovid-ponto
   kind: ancient
   citation: Ovid, Epistulae ex Ponto
@@ -2519,8 +2528,12 @@
     pipeline/src/rome/designs/forum.ts, packages/engine/src/rome/works.ts,
     packages/engine/src/rome/mausoleum.ts, packages/engine/src/rome/marcellus.ts,
     packages/engine/src/rome/capitolinus.ts, packages/engine/src/rome/bridgeworks.ts,
-    packages/engine/src/rome/thermae.ts
+    packages/engine/src/rome/thermae.ts, packages/engine/src/rome/monuments.ts,
+    packages/engine/src/rome/crypta.ts
   note: >-
+    5.9.5–7 (J. Gwilt's translation, on Thayer's site): the space between the porticoes
+    behind a stage planted with greenery, its open walks drained, filled with coals and
+    strewn with gravel.
     3.4.2: soft ground dug out and set with oak piles "driven down by machinery", the
     foundations laid on them. 5.10: the small baths' hot and warm rooms side by side on one furnace, a third as
     broad as long, their vaults of masonry or hung from the roof, the washbowl under a
@@ -3589,10 +3602,24 @@
   url: https://books.openedition.org/puc/29079
   usedBy: >-
     pipeline/src/rome/designs/capitol.ts, packages/engine/src/rome/octavian.ts,
-    packages/engine/src/rome/palatinus.ts
+    packages/engine/src/rome/palatinus.ts, packages/engine/src/rome/danaids.ts
   note: >-
-    Plans of the lower house's western court (fig. 6) and of the House of Livia (fig. 11).
+    Plans of the lower house's western court (fig. 6) and of the House of Livia (fig. 11);
+    the portico of the Danaids' outline (fig. 1B) and its square's level (fig. 17).
     Cited by the paragraph numbers of the open page.
+
+- id: fleury-madeleine-2019
+  kind: modern
+  citation: >-
+    P. Fleury and S. Madeleine, "Le sanctuaire d'Apollon, trait d'union entre le Palatin
+    d'Auguste et celui des Flaviens. Proposition de restitution virtuelle", in Neronia X: le
+    Palatin, émergence de la colline du pouvoir à Rome (2019), pp. 167–182
+  url: https://hal.science/hal-01717729v1
+  usedBy: >-
+    pipeline/src/rome/designs/capitol.ts, packages/engine/src/rome/danaids.ts
+  note: >-
+    A restoration of the 4th century's state. The court's and the libraries' measures are
+    theirs; they give Augustus one library hall.
 
 - id: gros-2009
   kind: modern
