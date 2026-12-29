@@ -11307,8 +11307,26 @@
       locator: 'Grenzen'
       url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_deutsch.htm
       quote: >-
-        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr. kontrollierten die Noriker wohl auch das … Vorland der Ostalpen
+        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr.
+        kontrollierten die Noriker wohl auch das nördliche Vorland der Ostalpen
+        westlich des Inns bis zur Donau, zeitweilig erstreckte sich ihr
+        Einflussbereich im Osten bis zum Balaton
       supports: [polity, from]
+    - source: toth-1977
+      locator: 'Carnuntum and the deserta Boiorum'
+      url: https://ojs.zrc-sazu.si/av/article/download/9348/8439/25435
+      quote: >-
+        Carnuntum hat mit den deserta Boiorum zusammen im Jahre 6 u. Z.
+        tatsächlich zum
+      supports: [polity]
+    - source: sasel-kos-emona
+      locator: 'p. 80'
+      url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
+      quote: >-
+        The influence of the Norican kings, particularly in the first century BC,
+        seems to have reached far and wide; Carnuntum, too, had not belonged to
+        Pannonia at the beginning of its history
+      supports: [polity]
     - source: caesar-bc
       locator: '1.18'
       url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0076:book=1:chapter=18
@@ -11324,7 +11342,10 @@
   review: needs-check
   note: >-
     The foreland to the Danube, which the Boii held or overshadowed until they
-    were broken; the Noricans' hold on it after that is a modern inference.
+    were broken; the Noricans' hold on it after that is a modern inference. The
+    LEIZA survey writes of the foreland west of the Inn, and of an influence
+    east to Lake Balaton for a time; for this ground between the Inn and
+    Carnuntum it rests on the latter, and on Carnuntum's being Noricum's.
 
 - atom: noricum-danubianum
   polity: noricum
@@ -11342,6 +11363,21 @@
       locator: '2.109.5'
       quote: >-
         while from Carnuntum , the nearest point of Noricum in this direction
+      supports: [polity]
+    - source: toth-1977
+      locator: 'Carnuntum and the deserta Boiorum'
+      url: https://ojs.zrc-sazu.si/av/article/download/9348/8439/25435
+      quote: >-
+        Carnuntum hat mit den deserta Boiorum zusammen im Jahre 6 u. Z.
+        tatsächlich zum
+      supports: [polity]
+    - source: sasel-kos-emona
+      locator: 'p. 80'
+      url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
+      quote: >-
+        The influence of the Norican kings, particularly in the first century BC,
+        seems to have reached far and wide; Carnuntum, too, had not belonged to
+        Pannonia at the beginning of its history
       supports: [polity]
     - source: kneissl-1979
       locator: 'p. 273'
