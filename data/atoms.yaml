@@ -1983,21 +1983,25 @@
     - method: outline
       edge:
         - at: [38.95, 38.0]
+          via: crest
           note: the Euphrates where it leaves the Taurus
         - at: [37.87, 37.06]
           pleiades: '658636'
           via: river
           note: down the Euphrates to Zeugma, which Pompey gave to Antiochus (Strabo 16.2.3)
         - at: [37.35, 37.0]
+          via: curve
           note: south of Doliche
-        - [36.85, 37.3]
-        - [36.45, 37.2]
-        - [36.5, 37.55]
+        - { at: [36.85, 37.3], via: curve }
+        - { at: [36.45, 37.2], via: curve }
+        - { at: [36.5, 37.55], via: curve }
         - at: [36.9, 37.62]
+          via: curve
           note: Germanicea
         - at: [37.4, 37.95]
-          note: the Taurus
-        - [38.3, 38.15]
+          via: crest
+          note: the Taurus, which the Euphrates cuts between Commagene and its neighbours (Strabo 11.14.2)
+        - { at: [38.3, 38.15], via: crest }
   sources:
     - source: strabo
       locator: '16.2.3'
@@ -2435,26 +2439,19 @@
           via: crest
           note: >-
             the Likhi range, crossed by the pass from Sarapana into Iberia (Strabo 11.3.4)
+        - { at: [43.6, 42.45], via: curve }
         - at: [43.75, 42.68]
-          via: crest
-          note: >-
-            the Caucasus
-        - at: [43.1, 43.02]
-          via: crest
-          note: >-
-            the main crest of the Caucasus (Shkhara)
-        - at: [42.45, 43.17]
-          via: crest
-        - at: [41.85, 43.27]
-          via: crest
-          note: >-
-            the Klukhor pass
-        - at: [41.25, 43.38]
-          via: crest
-          note: >-
-            the crest above Dioscurias
-        - at: [40.6, 43.4]
           via: curve
+          note: the Caucasus at the head of the Likhi range
+        - { at: [43.2, 42.7], via: curve }
+        - at: [42.6, 42.82]
+          via: curve
+          note: under the heights held by the Soanes (Strabo 11.2.19)
+        - { at: [42.0, 42.95], via: curve }
+        - at: [41.3, 43.2]
+          via: curve
+          note: above Dioscurias
+        - { at: [40.6, 43.4], via: curve }
   sources:
     - source: strabo
       locator: '11.2.16'
@@ -2498,16 +2495,24 @@
         Two mountains cross the country of these people, not only the Scydises,
         a very rugged mountain, which joins the Moschian Mountains above Colchis
       supports: [construction]
+    - source: strabo
+      locator: '11.2.19'
+      quote: >-
+        Near them are the Soanes, who are no less filthy, but superior to them in
+        power … and hold possession of the heights of the Caucasus above
+        Dioscurias. They have a king
+      supports: [construction]
     - { source: appian, locator: 'Mithr. 114' }
     - { source: braund-1994, locator: 'pp. 152–170' }
   confidence: uncertain
   review: needs-check
   note: >-
-    The Phasis basin and the coast to Dioscurias, where Pompey made
-    Aristarchus dynast in 63 (Appian Mithr. 114). North, the main crest of
-    the Caucasus; east, the Likhi range, which divides the Phasis from the
-    Cyrus; south, the Pontic range and the Moschian country, where the line
-    is a convention. Takes the coast east of Trapezus from galatia-pontus.
+    The Phasis basin and the coast to Dioscurias, where Pompey made Aristarchus
+    dynast in 63 (Appian Mithr. 114). East, the Likhi range, which divides the
+    Phasis from the Cyrus; south, the Pontic range and the Moschian country,
+    where the line is a convention. North, a curve under the high Caucasus,
+    which the Soanes held with a king of their own (Strabo 11.2.19). Takes the
+    coast east of Trapezus from galatia-pontus.
 
 - id: iberia-caucasia
   evidence: schematic
