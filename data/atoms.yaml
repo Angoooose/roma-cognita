@@ -668,20 +668,20 @@
         - [33.82, 31.6]
     - method: outline
       edge:
-        - { at: [28.55, 28.45], via: curve, note: the Bahariya oasis (Oasis Parva) }
+        - { at: [28.55, 28.45], via: curve, note: 'the Bahariya oasis (Oasis Parva)' }
         - { at: [28.95, 28.5], via: curve }
         - { at: [29.2, 28.1], via: curve }
         - { at: [28.85, 27.85], via: curve }
         - { at: [28.6, 28.0], via: curve }
     - method: outline
       edge:
-        - { at: [27.65, 27.35], via: curve, note: the Farafra oasis }
+        - { at: [27.65, 27.35], via: curve, note: 'the Farafra oasis' }
         - { at: [28.15, 27.25], via: curve }
         - { at: [28.25, 26.75], via: curve }
         - { at: [27.8, 26.7], via: curve }
     - method: outline
       edge:
-        - { at: [28.55, 25.75], via: curve, note: the Dakhla oasis }
+        - { at: [28.55, 25.75], via: curve, note: 'the Dakhla oasis' }
         - { at: [29.4, 25.65], via: curve }
         - { at: [29.4, 25.35], via: curve }
         - { at: [28.6, 25.45], via: curve }
@@ -834,7 +834,7 @@
             note: 'drawn wide of the edge of triakontaschoinos, to leave no sliver',
           }
         - { at: [32.93, 23.07] }
-        - { at: [32.66, 23.06], note: Hiera Sykaminos (Maharraqa) }
+        - { at: [32.66, 23.06], note: 'Hiera Sykaminos (Maharraqa)' }
         - { at: [32.66, 23.22] }
   sources:
     - source: eller-2025
@@ -859,18 +859,18 @@
       edge:
         - [32.6, 24.0]
         - [33.15, 24.0]
-        - { at: [33.1, 23.4], via: curve, note: the east bank of the Nile in Lower Nubia }
+        - { at: [33.1, 23.4], via: curve, note: 'the east bank of the Nile in Lower Nubia' }
         - { at: [32.75, 22.95], via: curve }
         - { at: [32.2, 22.8], via: curve }
-        - { at: [31.7, 22.5], via: curve, note: Abu Simbel }
+        - { at: [31.7, 22.5], via: curve, note: 'Abu Simbel' }
         - { at: [31.45, 22.0], via: curve }
-        - { at: [31.1, 21.6], via: curve, note: the Second Cataract }
+        - { at: [31.1, 21.6], via: curve, note: 'the Second Cataract' }
         - [30.9, 21.55]
         - [31.05, 21.75]
         - [31.2, 21.65]
         - { at: [31.5, 22.15], via: curve }
         - { at: [32.0, 22.45], via: curve }
-        - { at: [32.45, 22.6], via: curve, note: the west bank }
+        - { at: [32.45, 22.6], via: curve, note: 'the west bank' }
         - { at: [32.75, 23.2], via: curve }
   sources:
     - source: philae-stele
@@ -899,12 +899,12 @@
       edge:
         - [32.6, 24.0]
         - [33.15, 24.0]
-        - { at: [33.1, 23.4], via: curve, note: the east bank of the Nile in Lower Nubia }
+        - { at: [33.1, 23.4], via: curve, note: 'the east bank of the Nile in Lower Nubia' }
         - { at: [32.75, 22.95], via: curve }
         - { at: [32.2, 22.8], via: curve }
-        - { at: [31.7, 22.5], via: curve, note: Abu Simbel }
+        - { at: [31.7, 22.5], via: curve, note: 'Abu Simbel' }
         - { at: [31.45, 22.0], via: curve }
-        - { at: [31.1, 21.6], via: curve, note: the Second Cataract }
+        - { at: [31.1, 21.6], via: curve, note: 'the Second Cataract' }
         - { at: [30.75, 21.1], via: curve }
         - { at: [30.55, 20.7], via: curve }
         - [30.6, 20.3]
@@ -915,7 +915,7 @@
         - { at: [31.2, 21.65], via: curve }
         - { at: [31.5, 22.15], via: curve }
         - { at: [32.0, 22.45], via: curve }
-        - { at: [32.45, 22.6], via: curve, note: the west bank }
+        - { at: [32.45, 22.6], via: curve, note: 'the west bank' }
         - { at: [32.75, 23.2], via: curve }
   sources:
     - source: sai-mission
@@ -1438,9 +1438,11 @@
         - [34.6, 31.93]
         - at: [34.84, 31.93]
           note: the southern edge of the territory of Joppa
-        - [34.92, 31.85]
-        - [34.85, 31.72]
+        - { at: [34.9, 31.84], via: curve }
+        - { at: [34.83, 31.75], via: curve }
+        - { at: [34.7, 31.71], via: curve }
         - at: [34.55, 31.72]
+          via: curve
           note: north of Ascalon
         - [34.3, 31.75]
   sources:
@@ -1612,17 +1614,23 @@
   construction:
     - method: outline
       edge:
-        - [35.55, 33.3]
-        - at: [35.69, 33.3]
-          note: Paneas, under Hermon
-        - [35.9, 33.25]
-        - [36.0, 33.05]
-        - [36.0, 32.75]
-        - [35.85, 32.7]
-        - at: [35.62, 32.85]
-          note: the east shore of the Sea of Galilee
-        - at: [35.55, 33.0]
-          note: Ulatha, the Huleh valley
+        - at: [35.6, 33.3]
+          via: curve
+          note: the springs of the Jordan, under Libanus, where Agrippa's country began (Josephus BJ 3.57)
+        - { at: [35.71, 33.33], via: curve, note: 'Paneas, under Hermon' }
+        - { at: [35.85, 33.35], via: curve, note: 'the southern flank of Hermon' }
+        - { at: [35.98, 33.27], via: curve }
+        - { at: [36.06, 33.12], via: curve, note: 'towards Trachon' }
+        - { at: [35.99, 32.98], via: curve }
+        - { at: [35.97, 32.83], via: curve, note: 'Golan (Gaulane) inside' }
+        - { at: [35.95, 32.72], via: curve }
+        - { at: [35.82, 32.69], via: curve }
+        - { at: [35.66, 32.75], via: curve }
+        - at: [35.62, 32.9]
+          via: curve
+          note: the east shore of the Sea of Galilee, Gaulanitis
+        - { at: [35.59, 33.05], via: curve, note: 'the west side of the Huleh, Ulatha' }
+        - { at: [35.56, 33.18], via: curve }
   sources:
     - source: josephus-aj
       locator: '15.360'
@@ -1635,25 +1643,53 @@
         He also gave Gaulonitis, and Trachonitis, and Paneas to Philip
       supports: [construction]
     - { source: natural-earth }
+    - source: josephus-bj
+      locator: '3.57'
+      quote: >-
+        This [last] country begins at Mount Libanus , and the fountains of Jordan , and reaches breadthways to the lake of Tiberias
+      supports: [construction]
+    - source: schurer-1890
+      locator: '§ 17, p. 11'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        embracing the lowlands east of the Jordan from its source down to the southern point of the lake of Gennezaret
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    Zenodorus' country between Trachonitis and Galilee, with Ulatha and Paneas, and Gaulanitis, which went with it to Philip. Schematic: no line of it is described.
+    Zenodorus' country between Trachon and Galilee, with Ulatha and Paneas, and
+    Gaulanitis, which went with it to Philip. Schürer takes Gaulanitis to be the
+    modern Jaulan, the ground east of the Jordan from its source to the foot of
+    the lake, and Josephus puts the start of Agrippa's country at Libanus and
+    the springs of the Jordan. Nothing describes a line on the north or east, so
+    the edge is a rounded convention that keeps Ulatha, Paneas, Gamala and Golan
+    inside and Trachonitis and Batanaea out.
 
 - id: massyas
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [35.75, 33.75]
-          note: the southern limit, by convention
-        - [35.82, 34.0]
-        - [36.0, 34.35]
-        - at: [36.4, 34.4]
-          note: the sources of the Orontes
-        - [36.5, 34.15]
-        - [36.25, 33.85]
-        - [36.0, 33.75]
+        - at: [35.76, 33.62]
+          via: curve
+          note: the southern end, by convention, north of where the plain narrows
+        - { at: [35.81, 33.78], via: curve, note: 'the foot of the Lebanon' }
+        - { at: [35.9, 33.84], via: curve }
+        - { at: [36.0, 33.92], via: curve }
+        - { at: [36.07, 34.03], via: curve }
+        - { at: [36.13, 34.14], via: curve }
+        - { at: [36.25, 34.2], via: curve }
+        - { at: [36.32, 34.27], via: curve }
+        - { at: [36.36, 34.38], via: curve }
+        - { at: [36.41, 34.43], via: curve, note: 'the sources of the Orontes' }
+        - { at: [36.47, 34.36], via: curve }
+        - { at: [36.4, 34.23], via: curve, note: 'the foot of the Antilebanon' }
+        - { at: [36.32, 34.13], via: curve }
+        - { at: [36.25, 34.01], via: curve, note: 'Heliopolis inside' }
+        - { at: [36.14, 33.93], via: curve }
+        - { at: [36.02, 33.81], via: curve }
+        - { at: [35.9, 33.66], via: curve }
+        - { at: [35.83, 33.6], via: curve }
   sources:
     - source: strabo
       locator: '16.2.19'
@@ -1661,10 +1697,22 @@
         two legions were stationed there by Agrippa , who also added to it a large portion of the territory of Massyas , as far as the sources of the Orontes .
       supports: [construction]
     - { source: natural-earth }
+    - source: strabo
+      locator: '16.2.18'
+      quote: >-
+        The Ituraeans and Arabians , all of whom are freebooters, occupy the whole of the mountainous tracts. The husbandmen live in the plains
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    The part of the Massyas (the Beqaa) given to the colony of Berytus, with Heliopolis. Strabo gives its northern end; the southern line is a convention.
+    The part of the Massyas given to the colony of Berytus, with Heliopolis.
+    Strabo gives it as a plain whose mountainous tracts the Ituraeans held
+    (16.2.18), so the outline is the floor of the Beqaa between the feet of the
+    Lebanon and the Antilebanon, read off the elevation model, and the mountains
+    stay with ituraea. Strabo gives its northern end at the sources of the
+    Orontes; the southern end is a convention, and how much of the plain the
+    colony had is not stated. Chalcis, which Strabo puts in the mountainous
+    part, is left to ituraea.
 
 - id: ituraea
   evidence: schematic
@@ -1734,8 +1782,8 @@
       edge:
         - { at: [36.5, 34.45], via: curve }
         - { at: [36.95, 34.5], via: curve }
-        - { at: [37.15, 34.8], via: curve, note: the steppe east of Emesa }
-        - { at: [36.95, 35.1], via: curve, note: Arethusa inside }
+        - { at: [37.15, 34.8], via: curve, note: 'the steppe east of Emesa' }
+        - { at: [36.95, 35.1], via: curve, note: 'Arethusa inside' }
         - { at: [36.6, 35.1], via: curve }
         - { at: [36.42, 34.8], via: curve }
   sources:
@@ -1998,15 +2046,24 @@
   construction:
     - method: outline
       edge:
-        - [36.0, 33.05]
-        - [36.2, 33.25]
-        - [36.5, 33.35]
-        - [36.62, 33.35]
-        - [36.45, 33.1]
-        - [36.25, 32.75]
-        - [36.2, 32.6]
-        - at: [36.0, 32.6]
-          note: the Yarmuk headwaters
+        - at: [35.93, 32.66]
+          via: curve
+          note: the upper Yarmuk
+        - { at: [35.9, 32.9], via: curve, note: 'the edge of Gaulanitis, cut by paneas' }
+        - { at: [36.0, 33.1], via: curve }
+        - { at: [36.2, 33.14], via: curve, note: 'Aere inside' }
+        - { at: [36.34, 33.21], via: curve }
+        - {
+            at: [36.48, 33.24],
+            via: curve,
+            note: 'the north end of the Lejah (Trachonitis)',
+          }
+        - { at: [36.6, 33.15], via: curve }
+        - { at: [36.6, 33.0], via: curve }
+        - { at: [36.5, 32.86], via: curve }
+        - { at: [36.42, 32.72], via: curve }
+        - { at: [36.35, 32.55], via: curve }
+        - { at: [36.15, 32.55], via: curve, note: "Adraa (Der'a) in Batanaea" }
   sources:
     - source: josephus-aj
       locator: '15.343'
@@ -2019,10 +2076,25 @@
         but Batanea , and Trachonitis , and Auranitis , and certain parts of Zeno 's house about Jamnia , with a revenue of a hundred talents, were made subject to Philip
       supports: [construction]
     - { source: natural-earth }
+    - source: schurer-1890
+      locator: '§ 17, p. 11'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        is the rugged plateau south of Damascus, stretching on to Bostra, which is now called the Lejah.
+      supports: [construction]
+    - source: josephus-aj
+      locator: '17.23'
+      quote: >-
+        in the toparchy called Batanea , which country is bounded with Trachonitis
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    Trachonitis, Batanaea and the western Auranitis, as far as the province's desert edge (the syria atom's). The bounds are schematic.
+    Batanaea, the plain round Adraa (Der'a), with Trachonitis, the rocky plateau
+    of the Lejah to its north-east, both as Schürer places them, as far east as
+    the syria atom's desert edge allows the rest to be auranitis'. No line of
+    either is described: the edge is a rounded convention round the known
+    places.
 
 - id: syria
   evidence: schematic
@@ -2113,13 +2185,20 @@
   construction:
     - method: outline
       edge:
-        - [36.0, 33.3]
-        - [36.65, 33.35]
-        - [36.85, 33.0]
-        - [36.85, 32.6]
-        - at: [36.5, 32.58]
-          note: north of Bostra, which stayed Nabataean
-        - [36.0, 32.6]
+        - { at: [36.3, 33.1], via: curve }
+        - { at: [36.55, 33.23], via: curve }
+        - { at: [36.75, 33.06], via: curve }
+        - { at: [36.86, 32.88], via: curve }
+        - { at: [36.91, 32.68], via: curve, note: 'the eastern slope of the Jebel Hauran' }
+        - { at: [36.82, 32.52], via: curve }
+        - { at: [36.64, 32.47], via: curve }
+        - {
+            at: [36.48, 32.57],
+            via: curve,
+            note: 'north of Bostra, which stayed Nabataean',
+          }
+        - { at: [36.25, 32.58], via: curve }
+        - { at: [36.15, 32.8], via: curve }
   sources:
     - source: josephus-aj
       locator: '15.343'
@@ -2127,10 +2206,19 @@
         he bestowed on him Trachon , and Batanea , and Auranitis
       supports: [construction]
     - { source: natural-earth }
+    - source: schurer-1890
+      locator: '§ 17, p. 12'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        Auranitis is undoubtedly the country round about the mountain peak, which now is called Jebel Hauran.
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    The Hauran beyond the desert edge of the syria atom, with Canatha: ground no earlier record claims. The bounds are schematic.
+    Auranitis, which Schürer places round the Jebel Hauran, with Canatha: the
+    ground beyond the desert edge of the syria atom, which no earlier record
+    claims. No line of it is described: the eastern edge rounds the foot of the
+    mountain.
 
 - id: cyprus
   evidence: surveyed
@@ -2843,7 +2931,11 @@
   construction:
     - method: outline
       edge:
-        - { at: [36.1, 40.5], via: curve, note: the temple territory of Comana on the Iris }
+        - {
+            at: [36.1, 40.5],
+            via: curve,
+            note: 'the temple territory of Comana on the Iris',
+          }
         - { at: [36.55, 40.52], via: curve }
         - { at: [36.62, 40.25], via: curve }
         - { at: [36.15, 40.2], via: curve }
@@ -3972,11 +4064,11 @@
         - [27.85, 42.1]
         - [27.45, 42.3]
         - [27.6, 42.85]
-        - { at: [27.75, 43.2], via: curve, note: Odessus }
-        - { at: [28.0, 43.45], via: curve, note: Dionysopolis }
-        - { at: [28.45, 43.8], via: curve, note: Callatis }
-        - { at: [28.5, 44.2], via: curve, note: Tomis }
-        - { at: [28.6, 44.6], via: curve, note: Histria }
+        - { at: [27.75, 43.2], via: curve, note: 'Odessus' }
+        - { at: [28.0, 43.45], via: curve, note: 'Dionysopolis' }
+        - { at: [28.45, 43.8], via: curve, note: 'Callatis' }
+        - { at: [28.5, 44.2], via: curve, note: 'Tomis' }
+        - { at: [28.6, 44.6], via: curve, note: 'Histria' }
         - [28.95, 44.75]
         - [29.3, 44.4]
         - [28.3, 42.3]
@@ -4148,9 +4240,9 @@
     - method: outline
       edge:
         - [15.9, 43.9]
-        - { at: [16.3, 44.2], via: curve, note: the upper Titius (Krka) }
+        - { at: [16.3, 44.2], via: curve, note: 'the upper Titius (Krka)' }
         - { at: [17.0, 44.05], via: curve }
-        - { at: [17.6, 43.6], via: curve, note: Delminium on its plateau inside }
+        - { at: [17.6, 43.6], via: curve, note: 'Delminium on its plateau inside' }
         - [17.85, 43.2]
         - [17.4, 43.1]
         - [16.6, 43.4]
@@ -4709,7 +4801,7 @@
         - [39.75, 47.25]
         - { at: [39.3, 46.85], via: curve }
         - { at: [38.85, 46.4], via: curve }
-        - { at: [38.7, 45.9], via: curve, note: the Maeotic steppe behind the shore }
+        - { at: [38.7, 45.9], via: curve, note: 'the Maeotic steppe behind the shore' }
         - [39.0, 45.0]
         - [38.8, 44.97]
         - [37.4, 45.05]
@@ -4752,7 +4844,7 @@
   construction:
     - method: outline
       edge:
-        - { at: [33.35, 44.65], via: curve, note: the Heracleian peninsula }
+        - { at: [33.35, 44.65], via: curve, note: 'the Heracleian peninsula' }
         - { at: [33.68, 44.66], via: curve }
         - { at: [33.72, 44.45], via: curve }
         - { at: [33.35, 44.38], via: curve }
