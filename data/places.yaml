@@ -52,7 +52,12 @@
       note: The prefect of Egypt's seat once the kingdom fell (Dio 51.17.1).
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/727070 }
+    - source: pleiades
+      locator: places/727070
+      url: https://pleiades.stoa.org/places/727070/json
+      quote: >-
+        reprPoint: [29.909773, 31.201435]
+      supports: [location]
     - source: strabo
       locator: '17.1.13'
       quote: >-
@@ -69,7 +74,7 @@
 - id: antiochia
   pleiades: '658381'
   kind: settlement
-  location: [36.1832, 36.2226]
+  location: [36.1768, 36.2159]
   names:
     - { text: Antiochia, preferred: true }
   from: before 133 BCE
@@ -89,7 +94,18 @@
       note: Antiochus XIII's, restored by Lucullus (App. Syr. 49).
     - { value: provincial seat, from: 64 BCE, to: after 14 CE }
   sources:
-    - { source: pleiades, locator: places/658381 }
+    - source: pleiades
+      locator: places/658381
+      url: https://pleiades.stoa.org/places/658381/json
+      quote: >-
+        reprPoint: [36.17684236666667, 36.2158868]
+      supports: [location]
+    - source: pleiades
+      locator: places/658381
+      url: https://pleiades.stoa.org/places/658381/json
+      quote: >-
+        "timePeriod": "archaic" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.79'
       quote: >-
@@ -180,7 +196,18 @@
         before Cicero's day: governors spent their time chiefly at Ephesus and Pergamum
         (Kallet-Marx 1995, 114–115).
   sources:
-    - { source: pleiades, locator: places/599612 }
+    - source: pleiades
+      locator: places/599612
+      url: https://pleiades.stoa.org/places/599612/json
+      quote: >-
+        reprPoint: [27.34240298195866, 37.940164271971945]
+      supports: [location]
+    - source: pleiades
+      locator: places/599612
+      url: https://pleiades.stoa.org/places/599612/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: cassius-dio
       locator: 51.20.6
       quote: >-
@@ -223,7 +250,18 @@
       from: 85 BCE
       to: after 14 CE
   sources:
-    - { source: pleiades, locator: places/550812 }
+    - source: pleiades
+      locator: places/550812
+      url: https://pleiades.stoa.org/places/550812/json
+      quote: >-
+        reprPoint: [27.184167, 39.1325]
+      supports: [location]
+    - source: pleiades
+      locator: places/550812
+      url: https://pleiades.stoa.org/places/550812/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.126'
       quote: >-
@@ -307,7 +345,12 @@
   to: after 14 CE
   prominence: 3
   sources:
-    - { source: pleiades, locator: places/246431 }
+    - source: pleiades
+      locator: places/246431
+      url: https://pleiades.stoa.org/places/246431/json
+      quote: >-
+        reprPoint: [0.625938, 41.6159535]
+      supports: [location]
     - source: strabo
       locator: '3.4.10'
       quote: >-
@@ -376,7 +419,12 @@
   to: after 14 CE
   prominence: 3
   sources:
-    - { source: pleiades, locator: places/324803 }
+    - source: pleiades
+      locator: places/324803
+      url: https://pleiades.stoa.org/places/324803/json
+      quote: >-
+        reprPoint: [10.8291825, 35.7742245]
+      supports: [location]
     - source: pliny-nh
       locator: '5.25'
       quote: >-
@@ -395,7 +443,12 @@
   to: after 14 CE
   prominence: 3
   sources:
-    - { source: pleiades, locator: places/857248 }
+    - source: pleiades
+      locator: places/857248
+      url: https://pleiades.stoa.org/places/857248/json
+      quote: >-
+        reprPoint: [38.14353355, 40.1485567]
+      supports: [location]
     - source: cassius-dio
       locator: '36.50.3'
       quote: >-
@@ -423,7 +476,18 @@
   status: civitas foederata
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/148127 }
+    - source: pleiades
+      locator: places/148127
+      url: https://pleiades.stoa.org/places/148127/json
+      quote: >-
+        reprPoint: [5.382499, 43.296854]
+      supports: [location]
+    - source: pleiades
+      locator: places/148127
+      url: https://pleiades.stoa.org/places/148127/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '3.34'
       quote: >-
@@ -444,6 +508,12 @@
   status: provincial seat
   labelSide: s
   sources:
+    - source: pleiades
+      locator: places/462503
+      url: https://pleiades.stoa.org/places/462503/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pleiades
       locator: places/462503
       url: https://pleiades.stoa.org/places/462503/json
@@ -650,7 +720,18 @@
       note: Caesar gave all its people the citizenship (Dio 41.24.1).
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/256177 }
+    - source: pleiades
+      locator: places/256177
+      url: https://pleiades.stoa.org/places/256177/json
+      quote: >-
+        reprPoint: [-6.293120666666667, 36.529277666666665]
+      supports: [location]
+    - source: pleiades
+      locator: places/256177
+      url: https://pleiades.stoa.org/places/256177/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: cassius-dio
       locator: '41.24.1'
       quote: >-
@@ -678,7 +759,18 @@
   status: civitas libera
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/590030 }
+    - source: pleiades
+      locator: places/590030
+      url: https://pleiades.stoa.org/places/590030/json
+      quote: >-
+        reprPoint: [28.227611, 36.443113]
+      supports: [location]
+    - source: pleiades
+      locator: places/590030
+      url: https://pleiades.stoa.org/places/590030/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: 14.2.5
       quote: >-
@@ -901,7 +993,18 @@
     - { value: provincial seat, from: before 133 BCE, to: after 27 BCE }
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/315248 }
+    - source: pleiades
+      locator: places/315248
+      url: https://pleiades.stoa.org/places/315248/json
+      quote: >-
+        reprPoint: [10.060007765147134, 37.05587745032564]
+      supports: [location]
+    - source: pleiades
+      locator: places/315248
+      url: https://pleiades.stoa.org/places/315248/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '17.3.13'
       quote: >-
@@ -921,7 +1024,12 @@
   prominence: 2
   status: provincial seat
   sources:
-    - { source: pleiades, locator: places/256128 }
+    - source: pleiades
+      locator: places/256128
+      url: https://pleiades.stoa.org/places/256128/json
+      quote: >-
+        reprPoint: [-4.779171, 37.884683]
+      supports: [location]
     - source: strabo
       locator: '3.2.1'
       quote: >-
@@ -973,7 +1081,18 @@
   prominence: 2
   status: provincial seat
   sources:
-    - { source: pleiades, locator: places/246349 }
+    - source: pleiades
+      locator: places/246349
+      url: https://pleiades.stoa.org/places/246349/json
+      quote: >-
+        reprPoint: [1.2583375, 41.116892]
+      supports: [location]
+    - source: pleiades
+      locator: places/246349
+      url: https://pleiades.stoa.org/places/246349/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '3.4.7'
       quote: >-
@@ -1082,7 +1201,18 @@
   status: provincial seat
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/491741 }
+    - source: pleiades
+      locator: places/491741
+      url: https://pleiades.stoa.org/places/491741/json
+      quote: >-
+        reprPoint: [22.952885000000002, 40.628342]
+      supports: [location]
+    - source: pleiades
+      locator: places/491741
+      url: https://pleiades.stoa.org/places/491741/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '4.36'
       quote: >-
@@ -1113,7 +1243,18 @@
       note: Made free by Antony in 41 (App. BC 5.7), once Cilicia had lapsed as a province.
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/648789 }
+    - source: pleiades
+      locator: places/648789
+      url: https://pleiades.stoa.org/places/648789/json
+      quote: >-
+        reprPoint: [34.89646665905669, 36.914043133485954]
+      supports: [location]
+    - source: pleiades
+      locator: places/648789
+      url: https://pleiades.stoa.org/places/648789/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.92'
       quote: >-
@@ -1485,6 +1626,12 @@
   prominence: 2
   labelSide: e
   sources:
+    - source: pleiades
+      locator: places/393480
+      url: https://pleiades.stoa.org/places/393480/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pleiades
       locator: places/393480
       url: https://pleiades.stoa.org/places/393480/json
@@ -1895,7 +2042,18 @@
       note: Pliny has its people enjoying the rights of Roman citizens (3.88); when they got them is not recorded.
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/462538 }
+    - source: pleiades
+      locator: places/462538
+      url: https://pleiades.stoa.org/places/462538/json
+      quote: >-
+        reprPoint: [15.556634, 38.192251]
+      supports: [location]
+    - source: pleiades
+      locator: places/462538
+      url: https://pleiades.stoa.org/places/462538/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '3.88'
       quote: >-
@@ -1921,6 +2079,12 @@
       note: a Roman settlement in Strabo's day (6.2.5); Augustus made colonies of Syracuse and other Sicilian towns in 21 (Dio 54.7.1); Dio names only Syracuse.
   labelSide: n
   sources:
+    - source: pleiades
+      locator: places/462410
+      url: https://pleiades.stoa.org/places/462410/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pleiades
       locator: places/462410
       url: https://pleiades.stoa.org/places/462410/json
@@ -2013,7 +2177,12 @@
   status: conventus
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/265849 }
+    - source: pleiades
+      locator: places/265849
+      url: https://pleiades.stoa.org/places/265849/json
+      quote: >-
+        reprPoint: [-0.9879534999999999, 37.602787]
+      supports: [location]
     - source: strabo
       locator: '3.4.20'
       quote: >-
@@ -2065,7 +2234,18 @@
   status: conventus
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/256210 }
+    - source: pleiades
+      locator: places/256210
+      url: https://pleiades.stoa.org/places/256210/json
+      quote: >-
+        reprPoint: [-5.996293, 37.382668]
+      supports: [location]
+    - source: pleiades
+      locator: places/256210
+      url: https://pleiades.stoa.org/places/256210/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '3.2.1'
       quote: >-
@@ -2153,7 +2333,18 @@
   prominence: 2
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/246382 }
+    - source: pleiades
+      locator: places/246382
+      url: https://pleiades.stoa.org/places/246382/json
+      quote: >-
+        reprPoint: [3.1145495, 42.13342]
+      supports: [location]
+    - source: pleiades
+      locator: places/246382
+      url: https://pleiades.stoa.org/places/246382/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '3.4.8'
       quote: >-
@@ -2205,7 +2396,18 @@
   prominence: 2
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/256338 }
+    - source: pleiades
+      locator: places/256338
+      url: https://pleiades.stoa.org/places/256338/json
+      quote: >-
+        reprPoint: [-9.135507, 38.707166]
+      supports: [location]
+    - source: pleiades
+      locator: places/256338
+      url: https://pleiades.stoa.org/places/256338/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '4.113'
       quote: >-
@@ -2266,7 +2468,12 @@
   prominence: 2
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/246694 }
+    - source: pleiades
+      locator: places/246694
+      url: https://pleiades.stoa.org/places/246694/json
+      quote: >-
+        reprPoint: [1.443246, 43.604175]
+      supports: [location]
     - source: strabo
       locator: '4.1.14'
       quote: >-
@@ -2377,7 +2584,12 @@
   prominence: 2
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/177434 }
+    - source: pleiades
+      locator: places/177434
+      url: https://pleiades.stoa.org/places/177434/json
+      quote: >-
+        reprPoint: [4.503884, 47.536622]
+      supports: [location]
     - source: strabo
       locator: '4.2.3'
       quote: >-
@@ -2396,7 +2608,12 @@
   to: after 14 CE
   prominence: 4
   sources:
-    - { source: pleiades, locator: places/562348631 }
+    - source: pleiades
+      locator: places/562348631
+      url: https://pleiades.stoa.org/places/562348631/json
+      quote: >-
+        reprPoint: [1.6713252, 44.9514896]
+      supports: [location]
     - source: caesar-bg
       locator: '8.32'
       quote: >-
@@ -2460,7 +2677,18 @@
   status:
     - { value: colonia, from: 30 BCE, to: after 14 CE }
   sources:
-    - { source: pleiades, locator: places/481818 }
+    - source: pleiades
+      locator: places/481818
+      url: https://pleiades.stoa.org/places/481818/json
+      quote: >-
+        reprPoint: [19.447355, 41.3163425]
+      supports: [location]
+    - source: pleiades
+      locator: places/481818
+      url: https://pleiades.stoa.org/places/481818/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '3.145'
       quote: >-
@@ -2486,7 +2714,18 @@
   prominence: 2
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/481728 }
+    - source: pleiades
+      locator: places/481728
+      url: https://pleiades.stoa.org/places/481728/json
+      quote: >-
+        reprPoint: [19.4692599749515, 40.720191210002326]
+      supports: [location]
+    - source: pleiades
+      locator: places/481728
+      url: https://pleiades.stoa.org/places/481728/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '7.5.8'
       quote: >-
@@ -2508,7 +2747,18 @@
   status:
     - { value: colonia, from: 30 BCE, to: after 14 CE }
   sources:
-    - { source: pleiades, locator: places/570567 }
+    - source: pleiades
+      locator: places/570567
+      url: https://pleiades.stoa.org/places/570567/json
+      quote: >-
+        reprPoint: [21.738518, 38.243265]
+      supports: [location]
+    - source: pleiades
+      locator: places/570567
+      url: https://pleiades.stoa.org/places/570567/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '8.7.5'
       quote: >-
@@ -2529,7 +2779,18 @@
   status: civitas libera
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/570685 }
+    - source: pleiades
+      locator: places/570685
+      url: https://pleiades.stoa.org/places/570685/json
+      quote: >-
+        reprPoint: [22.424672282445528, 37.0817824552019]
+      supports: [location]
+    - source: pleiades
+      locator: places/570685
+      url: https://pleiades.stoa.org/places/570685/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '8.5.5'
       quote: >-
@@ -2550,7 +2811,18 @@
   prominence: 2
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/540726 }
+    - source: pleiades
+      locator: places/540726
+      url: https://pleiades.stoa.org/places/540726/json
+      quote: >-
+        reprPoint: [22.501169, 38.482289]
+      supports: [location]
+    - source: pleiades
+      locator: places/540726
+      url: https://pleiades.stoa.org/places/540726/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '9.3.1'
       quote: >-
@@ -2571,7 +2843,18 @@
   prominence: 2
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/491687 }
+    - source: pleiades
+      locator: places/491687
+      url: https://pleiades.stoa.org/places/491687/json
+      quote: >-
+        reprPoint: [22.518224765547643, 40.75435964572732]
+      supports: [location]
+    - source: pleiades
+      locator: places/491687
+      url: https://pleiades.stoa.org/places/491687/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '4.34'
       quote: >-
@@ -2592,7 +2875,18 @@
   status: civitas libera
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/520985 }
+    - source: pleiades
+      locator: places/520985
+      url: https://pleiades.stoa.org/places/520985/json
+      quote: >-
+        reprPoint: [28.973881499999997, 41.005902]
+      supports: [location]
+    - source: pleiades
+      locator: places/520985
+      url: https://pleiades.stoa.org/places/520985/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '4.46'
       quote: >-
@@ -2619,7 +2913,12 @@
         organisation of the province.
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/550893 }
+    - source: pleiades
+      locator: places/550893
+      url: https://pleiades.stoa.org/places/550893/json
+      quote: >-
+        reprPoint: [27.141387, 38.41719605]
+      supports: [location]
     - source: pliny-nh
       locator: '5.120'
       quote: >-
@@ -2648,7 +2947,18 @@
         organisation of the province.
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/550867 }
+    - source: pleiades
+      locator: places/550867
+      url: https://pleiades.stoa.org/places/550867/json
+      quote: >-
+        reprPoint: [28.040286, 38.488314]
+      supports: [location]
+    - source: pleiades
+      locator: places/550867
+      url: https://pleiades.stoa.org/places/550867/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.111'
       quote: >-
@@ -2686,6 +2996,16 @@
   sources:
     - source: pleiades
       locator: places/599987
+      url: https://pleiades.stoa.org/places/599987/json
+      quote: >-
+        reprPoint: [27.834603126162058, 37.859837924453885]
+      supports: [location]
+    - source: pleiades
+      locator: places/599987
+      url: https://pleiades.stoa.org/places/599987/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: 14.1.42
       quote: >-
@@ -2719,7 +3039,18 @@
         Murena had put down Cibyra's tyranny (Strabo 13.4.17).
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/638955 }
+    - source: pleiades
+      locator: places/638955
+      url: https://pleiades.stoa.org/places/638955/json
+      quote: >-
+        reprPoint: [29.107388778855608, 37.835939323878684]
+      supports: [location]
+    - source: pleiades
+      locator: places/638955
+      url: https://pleiades.stoa.org/places/638955/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: 13.4.17
       quote: >-
@@ -2749,6 +3080,16 @@
   sources:
     - source: pleiades
       locator: places/638751
+      url: https://pleiades.stoa.org/places/638751/json
+      quote: >-
+        reprPoint: [30.171621376084687, 38.07007555998301]
+      supports: [location]
+    - source: pleiades
+      locator: places/638751
+      url: https://pleiades.stoa.org/places/638751/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: 12.8.15
       quote: >-
@@ -2861,7 +3202,18 @@
         A Roman colony, Caesar's.
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/857321 }
+    - source: pleiades
+      locator: places/857321
+      url: https://pleiades.stoa.org/places/857321/json
+      quote: >-
+        reprPoint: [35.143037, 42.025776]
+      supports: [location]
+    - source: pleiades
+      locator: places/857321
+      url: https://pleiades.stoa.org/places/857321/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: 12.3.11
       quote: >-
@@ -2899,7 +3251,12 @@
         Chief town of the province of Galatia made on Amyntas' death.
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/619103 }
+    - source: pleiades
+      locator: places/619103
+      url: https://pleiades.stoa.org/places/619103/json
+      quote: >-
+        reprPoint: [32.859333, 39.9437925]
+      supports: [location]
     - source: magie-1950
       locator: vol. I, p. 455
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -2934,7 +3291,18 @@
   status: royal seat
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/629035 }
+    - source: pleiades
+      locator: places/629035
+      url: https://pleiades.stoa.org/places/629035/json
+      quote: >-
+        reprPoint: [35.4743607, 38.726400549999994]
+      supports: [location]
+    - source: pleiades
+      locator: places/629035
+      url: https://pleiades.stoa.org/places/629035/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: 12.2.7
       quote: >-
@@ -2973,6 +3341,10 @@
   sources:
     - source: pleiades
       locator: places/648628
+      url: https://pleiades.stoa.org/places/648628/json
+      quote: >-
+        reprPoint: [34.17441344082605, 36.48218153569568]
+      supports: [location]
     - source: strabo
       locator: 14.5.6
       quote: >-
@@ -3001,6 +3373,16 @@
   sources:
     - source: pleiades
       locator: places/648801
+      url: https://pleiades.stoa.org/places/648801/json
+      quote: >-
+        reprPoint: [34.57222, 37.823151]
+      supports: [location]
+    - source: pleiades
+      locator: places/648801
+      url: https://pleiades.stoa.org/places/648801/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: 12.2.7
       quote: >-
@@ -3063,6 +3445,10 @@
   sources:
     - source: pleiades
       locator: places/609307
+      url: https://pleiades.stoa.org/places/609307/json
+      quote: >-
+        reprPoint: [31.189869948559302, 38.305374018553835]
+      supports: [location]
     - source: strabo
       locator: 12.8.14
       quote: >-
@@ -3107,6 +3493,10 @@
   sources:
     - source: pleiades
       locator: places/638814
+      url: https://pleiades.stoa.org/places/638814/json
+      quote: >-
+        reprPoint: [30.689022847960494, 37.49877167920114]
+      supports: [location]
     - source: strabo
       locator: 12.6.5
       quote: >-
@@ -3143,6 +3533,10 @@
   sources:
     - source: pleiades
       locator: places/638812
+      url: https://pleiades.stoa.org/places/638812/json
+      quote: >-
+        reprPoint: [30.31431866666667, 37.32209433333333]
+      supports: [location]
     - source: magie-1950
       locator: vol. I, p. 462
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -3178,6 +3572,10 @@
   sources:
     - source: pleiades
       locator: places/639015
+      url: https://pleiades.stoa.org/places/639015/json
+      quote: >-
+        reprPoint: [30.009279, 37.3075125]
+      supports: [location]
     - source: magie-1950
       locator: vol. I, p. 462
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -3216,6 +3614,10 @@
   sources:
     - source: pleiades
       locator: places/648699
+      url: https://pleiades.stoa.org/places/648699/json
+      quote: >-
+        reprPoint: [32.344472499999995, 37.588278]
+      supports: [location]
     - source: magie-1950
       locator: vol. I, p. 463
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -3255,7 +3657,18 @@
         III, called in by the Damascenes c. 85 (13.392), whose own seat was Petra.
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/678106 }
+    - source: pleiades
+      locator: places/678106
+      url: https://pleiades.stoa.org/places/678106/json
+      quote: >-
+        reprPoint: [36.309102, 33.511612]
+      supports: [location]
+    - source: pleiades
+      locator: places/678106
+      url: https://pleiades.stoa.org/places/678106/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.74'
       quote: >-
@@ -3407,7 +3820,12 @@
         AJ 13.301); before him the high priests ruled from it as ethnarchs.
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/687928 }
+    - source: pleiades
+      locator: places/687928
+      url: https://pleiades.stoa.org/places/687928/json
+      quote: >-
+        reprPoint: [35.234978, 31.7771895]
+      supports: [location]
     - source: josephus-aj
       locator: '18.55'
       quote: >-
@@ -3436,7 +3854,12 @@
     - { value: royal seat, from: before 133 BCE, to: after 14 CE }
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/697725 }
+    - source: pleiades
+      locator: places/697725
+      url: https://pleiades.stoa.org/places/697725/json
+      quote: >-
+        reprPoint: [35.38268480053833, 30.34503662467785]
+      supports: [location]
     - source: strabo
       locator: '16.4.21'
       quote: >-
@@ -3461,7 +3884,12 @@
   prominence: 2
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/668331 }
+    - source: pleiades
+      locator: places/668331
+      url: https://pleiades.stoa.org/places/668331/json
+      quote: >-
+        reprPoint: [38.264867215601384, 34.552809393769074]
+      supports: [location]
     - source: pliny-nh
       locator: '5.88'
       quote: >-
@@ -3483,7 +3911,18 @@
     - { value: royal seat, from: before 133 BCE, to: after 14 CE }
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/658587 }
+    - source: pleiades
+      locator: places/658587
+      url: https://pleiades.stoa.org/places/658587/json
+      quote: >-
+        reprPoint: [38.530357, 37.525756]
+      supports: [location]
+    - source: pleiades
+      locator: places/658587
+      url: https://pleiades.stoa.org/places/658587/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.85'
       quote: >-
@@ -3504,7 +3943,18 @@
   prominence: 2
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/736963 }
+    - source: pleiades
+      locator: places/736963
+      url: https://pleiades.stoa.org/places/736963/json
+      quote: >-
+        reprPoint: [31.255061, 29.849491]
+      supports: [location]
+    - source: pleiades
+      locator: places/736963
+      url: https://pleiades.stoa.org/places/736963/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '17.1.31'
       quote: >-
@@ -4079,7 +4529,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/266021 }
+    - source: pleiades
+      locator: places/266021
+      url: https://pleiades.stoa.org/places/266021/json
+      quote: >-
+        reprPoint: [-0.2772475, 39.678125]
+      supports: [location]
+    - source: pleiades
+      locator: places/266021
+      url: https://pleiades.stoa.org/places/266021/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '3.20'
       quote: >-
@@ -4506,7 +4967,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/167719 }
+    - source: pleiades
+      locator: places/167719
+      url: https://pleiades.stoa.org/places/167719/json
+      quote: >-
+        reprPoint: [4.8759820000000005, 45.5245105]
+      supports: [location]
+    - source: pleiades
+      locator: places/167719
+      url: https://pleiades.stoa.org/places/167719/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '4.1.11'
       quote: >-
@@ -4653,7 +5125,12 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/109126 }
+    - source: pleiades
+      locator: places/109126
+      url: https://pleiades.stoa.org/places/109126/json
+      quote: >-
+        reprPoint: [2.346168, 48.8544055]
+      supports: [location]
     - source: strabo
       locator: '4.3.5'
       quote: >-
@@ -4681,7 +5158,12 @@
         Seat of the Roman governors (Strabo 4.3.5), Belgica's once the
         three Gauls were made.
   sources:
-    - { source: pleiades, locator: places/108945 }
+    - source: pleiades
+      locator: places/108945
+      url: https://pleiades.stoa.org/places/108945/json
+      quote: >-
+        reprPoint: [4.0332025, 49.2539525]
+      supports: [location]
     - source: strabo
       locator: '4.3.5'
       quote: >-
@@ -4708,7 +5190,12 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/138281 }
+    - source: pleiades
+      locator: places/138281
+      url: https://pleiades.stoa.org/places/138281/json
+      quote: >-
+        reprPoint: [1.9068675000000002, 47.9007265]
+      supports: [location]
     - source: strabo
       locator: '4.2.3'
       quote: >-
@@ -5203,7 +5690,12 @@
   prominence: 3
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/324716 }
+    - source: pleiades
+      locator: places/324716
+      url: https://pleiades.stoa.org/places/324716/json
+      quote: >-
+        reprPoint: [10.63878, 35.825866]
+      supports: [location]
     - source: pliny-nh
       locator: '5.25'
       quote: >-
@@ -5223,7 +5715,12 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/324827 }
+    - source: pleiades
+      locator: places/324827
+      url: https://pleiades.stoa.org/places/324827/json
+      quote: >-
+        reprPoint: [11.042709352262834, 35.62136857457454]
+      supports: [location]
     - source: pliny-nh
       locator: '5.25'
       quote: >-
@@ -5244,7 +5741,12 @@
   prominence: 3
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/315267 }
+    - source: pleiades
+      locator: places/315267
+      url: https://pleiades.stoa.org/places/315267/json
+      quote: >-
+        reprPoint: [9.285991236575232, 36.11165479205391]
+      supports: [location]
     - source: pliny-nh
       locator: '5.30'
       quote: >-
@@ -5363,7 +5865,12 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/305090 }
+    - source: pleiades
+      locator: places/305090
+      url: https://pleiades.stoa.org/places/305090/json
+      quote: >-
+        reprPoint: [7.750145881225379, 36.882539297027535]
+      supports: [location]
     - source: strabo
       locator: '17.3.13'
       quote: >-
@@ -5383,7 +5890,18 @@
   prominence: 3
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/344282 }
+    - source: pleiades
+      locator: places/344282
+      url: https://pleiades.stoa.org/places/344282/json
+      quote: >-
+        reprPoint: [12.485350228032107, 32.8049535043008]
+      supports: [location]
+    - source: pleiades
+      locator: places/344282
+      url: https://pleiades.stoa.org/places/344282/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.25'
       quote: >-
@@ -5403,7 +5921,18 @@
   prominence: 3
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/344456 }
+    - source: pleiades
+      locator: places/344456
+      url: https://pleiades.stoa.org/places/344456/json
+      quote: >-
+        reprPoint: [13.175266, 32.897586]
+      supports: [location]
+    - source: pleiades
+      locator: places/344456
+      url: https://pleiades.stoa.org/places/344456/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.27'
       quote: >-
@@ -5459,7 +5988,18 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/373879 }
+    - source: pleiades
+      locator: places/373879
+      url: https://pleiades.stoa.org/places/373879/json
+      quote: >-
+        reprPoint: [20.953849594565277, 32.70713418619794]
+      supports: [location]
+    - source: pleiades
+      locator: places/373879
+      url: https://pleiades.stoa.org/places/373879/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.32'
       quote: >-
@@ -5479,7 +6019,12 @@
   prominence: 3
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/373757 }
+    - source: pleiades
+      locator: places/373757
+      url: https://pleiades.stoa.org/places/373757/json
+      quote: >-
+        reprPoint: [20.06425, 32.12452]
+      supports: [location]
     - source: strabo
       locator: '17.3.21'
       quote: >-
@@ -5499,7 +6044,18 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/275736 }
+    - source: pleiades
+      locator: places/275736
+      url: https://pleiades.stoa.org/places/275736/json
+      quote: >-
+        reprPoint: [-5.8102335, 35.787546]
+      supports: [location]
+    - source: pleiades
+      locator: places/275736
+      url: https://pleiades.stoa.org/places/275736/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.2'
       quote: >-
@@ -5622,6 +6178,12 @@
   to: after 14 CE
   prominence: 3
   sources:
+    - source: pleiades
+      locator: places/275666
+      url: https://pleiades.stoa.org/places/275666/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pleiades
       locator: 'places/275666'
       url: https://pleiades.stoa.org/places/275666/json
@@ -5820,6 +6382,12 @@
       to: after 14 CE
       note: A colony founded by Augustus (Pliny 5.20–21).
   sources:
+    - source: pleiades
+      locator: places/295268
+      url: https://pleiades.stoa.org/places/295268/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pleiades
       locator: 'places/295268'
       url: https://pleiades.stoa.org/places/295268/json
@@ -6085,7 +6653,18 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/501347 }
+    - source: pleiades
+      locator: places/501347
+      url: https://pleiades.stoa.org/places/501347/json
+      quote: >-
+        reprPoint: [23.841579432345075, 40.82581148078865]
+      supports: [location]
+    - source: pleiades
+      locator: places/501347
+      url: https://pleiades.stoa.org/places/501347/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '4.38'
       quote: >-
@@ -6107,7 +6686,18 @@
   status:
     - { value: colonia, from: 30 BCE, to: after 14 CE }
   sources:
-    - { source: pleiades, locator: places/501482 }
+    - source: pleiades
+      locator: places/501482
+      url: https://pleiades.stoa.org/places/501482/json
+      quote: >-
+        reprPoint: [24.284637286816082, 41.012651339626466]
+      supports: [location]
+    - source: pleiades
+      locator: places/501482
+      url: https://pleiades.stoa.org/places/501482/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '4.42'
       quote: >-
@@ -6133,7 +6723,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/540905 }
+    - source: pleiades
+      locator: places/540905
+      url: https://pleiades.stoa.org/places/540905/json
+      quote: >-
+        reprPoint: [22.42097025, 39.634851]
+      supports: [location]
+    - source: pleiades
+      locator: places/540905
+      url: https://pleiades.stoa.org/places/540905/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '9.5.3'
       quote: >-
@@ -6154,7 +6755,18 @@
   prominence: 3
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/541042 }
+    - source: pleiades
+      locator: places/541042
+      url: https://pleiades.stoa.org/places/541042/json
+      quote: >-
+        reprPoint: [22.387853348986145, 39.288497457090756]
+      supports: [location]
+    - source: pleiades
+      locator: places/541042
+      url: https://pleiades.stoa.org/places/541042/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '9.5.3'
       quote: >-
@@ -6174,7 +6786,18 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/570106 }
+    - source: pleiades
+      locator: places/570106
+      url: https://pleiades.stoa.org/places/570106/json
+      quote: >-
+        reprPoint: [22.720437619491587, 37.630878451674604]
+      supports: [location]
+    - source: pleiades
+      locator: places/570106
+      url: https://pleiades.stoa.org/places/570106/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '4.17'
       quote: >-
@@ -6194,7 +6817,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/541138 }
+    - source: pleiades
+      locator: places/541138
+      url: https://pleiades.stoa.org/places/541138/json
+      quote: >-
+        reprPoint: [23.317653433333334, 38.319948833333335]
+      supports: [location]
+    - source: pleiades
+      locator: places/541138
+      url: https://pleiades.stoa.org/places/541138/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '9.2.5'
       quote: >-
@@ -6214,7 +6848,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/540703 }
+    - source: pleiades
+      locator: places/540703
+      url: https://pleiades.stoa.org/places/540703/json
+      quote: >-
+        reprPoint: [23.621937, 38.457139]
+      supports: [location]
+    - source: pleiades
+      locator: places/540703
+      url: https://pleiades.stoa.org/places/540703/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '10.1.2'
       quote: >-
@@ -6234,7 +6879,18 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/570468 }
+    - source: pleiades
+      locator: places/570468
+      url: https://pleiades.stoa.org/places/570468/json
+      quote: >-
+        reprPoint: [23.340163, 37.985078]
+      supports: [location]
+    - source: pleiades
+      locator: places/570468
+      url: https://pleiades.stoa.org/places/570468/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '9.1.4'
       quote: >-
@@ -6254,7 +6910,18 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/530824 }
+    - source: pleiades
+      locator: places/530824
+      url: https://pleiades.stoa.org/places/530824/json
+      quote: >-
+        reprPoint: [20.0207810013099, 39.74582571596043]
+      supports: [location]
+    - source: pleiades
+      locator: places/530824
+      url: https://pleiades.stoa.org/places/530824/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '7.7.5'
       quote: >-
@@ -6274,7 +6941,18 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/530794 }
+    - source: pleiades
+      locator: places/530794
+      url: https://pleiades.stoa.org/places/530794/json
+      quote: >-
+        reprPoint: [20.990092500000003, 39.1549245]
+      supports: [location]
+    - source: pleiades
+      locator: places/530794
+      url: https://pleiades.stoa.org/places/530794/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '7.7.6'
       quote: >-
@@ -6294,7 +6972,18 @@
   prominence: 3
   labelSide: s
   sources:
-    - { source: pleiades, locator: places/530771 }
+    - source: pleiades
+      locator: places/530771
+      url: https://pleiades.stoa.org/places/530771/json
+      quote: >-
+        reprPoint: [20.765852, 38.953891]
+      supports: [location]
+    - source: pleiades
+      locator: places/530771
+      url: https://pleiades.stoa.org/places/530771/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '4.5'
       quote: >-
@@ -6322,7 +7011,18 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/589872 }
+    - source: pleiades
+      locator: places/589872
+      url: https://pleiades.stoa.org/places/589872/json
+      quote: >-
+        reprPoint: [25.163106, 35.297847]
+      supports: [location]
+    - source: pleiades
+      locator: places/589872
+      url: https://pleiades.stoa.org/places/589872/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '10.4.7'
       quote: >-
@@ -6358,7 +7058,18 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/589886 }
+    - source: pleiades
+      locator: places/589886
+      url: https://pleiades.stoa.org/places/589886/json
+      quote: >-
+        reprPoint: [24.01869, 35.515775]
+      supports: [location]
+    - source: pleiades
+      locator: places/589886
+      url: https://pleiades.stoa.org/places/589886/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '10.4.7'
       quote: >-
@@ -6451,7 +7162,18 @@
       note: >-
         Augustus freed the islanders after wintering among them.
   sources:
-    - { source: pleiades, locator: places/599925 }
+    - source: pleiades
+      locator: places/599925
+      url: https://pleiades.stoa.org/places/599925/json
+      quote: >-
+        reprPoint: [26.944483, 37.68825]
+      supports: [location]
+    - source: pleiades
+      locator: places/599925
+      url: https://pleiades.stoa.org/places/599925/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: cassius-dio
       locator: 54.9.7
       quote: >-
@@ -6486,7 +7208,18 @@
         riot, and gave it back in 15; Tiberius took it again in 25.
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/511218 }
+    - source: pleiades
+      locator: places/511218
+      url: https://pleiades.stoa.org/places/511218/json
+      quote: >-
+        reprPoint: [27.883191, 40.3855645]
+      supports: [location]
+    - source: pleiades
+      locator: places/511218
+      url: https://pleiades.stoa.org/places/511218/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: cassius-dio
       locator: 54.7.6
       quote: >-
@@ -6528,6 +7261,16 @@
   sources:
     - source: pleiades
       locator: places/511194
+      url: https://pleiades.stoa.org/places/511194/json
+      quote: >-
+        reprPoint: [28.88274275, 40.37557275]
+      supports: [location]
+    - source: pleiades
+      locator: places/511194
+      url: https://pleiades.stoa.org/places/511194/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.149'
       quote: >-
@@ -6561,6 +7304,16 @@
   sources:
     - source: pleiades
       locator: places/511354
+      url: https://pleiades.stoa.org/places/511354/json
+      quote: >-
+        reprPoint: [27.07026170519081, 40.42369835459142]
+      supports: [location]
+    - source: pleiades
+      locator: places/511354
+      url: https://pleiades.stoa.org/places/511354/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.141'
       quote: >-
@@ -6598,6 +7351,10 @@
   sources:
     - source: pleiades
       locator: places/550434
+      url: https://pleiades.stoa.org/places/550434/json
+      quote: >-
+        reprPoint: [26.1575573012968, 39.751699149014044]
+      supports: [location]
     - source: strabo
       locator: 13.1.26
       quote: >-
@@ -6688,6 +7445,10 @@
   sources:
     - source: pleiades
       locator: places/629076
+      url: https://pleiades.stoa.org/places/629076/json
+      quote: >-
+        reprPoint: [36.083369477022394, 39.99739104887112]
+      supports: [location]
     - source: strabo
       locator: 12.3.37
       quote: >-
@@ -6710,6 +7471,10 @@
   sources:
     - source: pleiades
       locator: places/629075
+      url: https://pleiades.stoa.org/places/629075/json
+      quote: >-
+        reprPoint: [37.01660699999999, 39.7490195]
+      supports: [location]
     - source: strabo
       locator: 12.3.37
       quote: >-
@@ -6743,6 +7508,10 @@
   sources:
     - source: pleiades
       locator: places/857177
+      url: https://pleiades.stoa.org/places/857177/json
+      quote: >-
+        reprPoint: [37.0201215, 40.5892125]
+      supports: [location]
     - source: strabo
       locator: 12.3.31
       quote: >-
@@ -6765,6 +7534,10 @@
   sources:
     - source: pleiades
       locator: places/845041
+      url: https://pleiades.stoa.org/places/845041/json
+      quote: >-
+        reprPoint: [34.214072541419895, 41.518419111073996]
+      supports: [location]
     - source: strabo
       locator: 12.3.40
       quote: >-
@@ -6798,6 +7571,10 @@
   sources:
     - source: pleiades
       locator: places/844926
+      url: https://pleiades.stoa.org/places/844926/json
+      quote: >-
+        reprPoint: [33.6134213, 40.6013428]
+      supports: [location]
     - source: strabo
       locator: 12.3.41
       quote: >-
@@ -6852,6 +7629,10 @@
   sources:
     - source: pleiades
       locator: places/154948553
+      url: https://pleiades.stoa.org/places/154948553/json
+      quote: >-
+        reprPoint: [34.50707119704049, 39.85816134459443]
+      supports: [location]
     - source: strabo
       locator: 12.5.2
       quote: >-
@@ -6882,6 +7663,10 @@
   sources:
     - source: pleiades
       locator: places/609351
+      url: https://pleiades.stoa.org/places/609351/json
+      quote: >-
+        reprPoint: [31.6285363, 39.5329225]
+      supports: [location]
     - source: magie-1950
       locator: vol. I, p. 464
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -6966,6 +7751,10 @@
   sources:
     - source: pleiades
       locator: places/638961
+      url: https://pleiades.stoa.org/places/638961/json
+      quote: >-
+        reprPoint: [30.17006166202, 36.34182736936041]
+      supports: [location]
     - source: velleius
       locator: 2.102.3
       quote: >-
@@ -7007,7 +7796,18 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/658483 }
+    - source: pleiades
+      locator: places/658483
+      url: https://pleiades.stoa.org/places/658483/json
+      quote: >-
+        reprPoint: [35.9285965, 36.121264499999995]
+      supports: [location]
+    - source: pleiades
+      locator: places/658483
+      url: https://pleiades.stoa.org/places/658483/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.79'
       quote: >-
@@ -7027,7 +7827,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/668335 }
+    - source: pleiades
+      locator: places/668335
+      url: https://pleiades.stoa.org/places/668335/json
+      quote: >-
+        reprPoint: [36.40241328023104, 35.421377143596146]
+      supports: [location]
+    - source: pleiades
+      locator: places/668335
+      url: https://pleiades.stoa.org/places/668335/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '5.81'
       quote: >-
@@ -7055,7 +7866,12 @@
       to: after 14 CE
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/668261 }
+    - source: pleiades
+      locator: places/668261
+      url: https://pleiades.stoa.org/places/668261/json
+      quote: >-
+        reprPoint: [36.719319, 34.7376565]
+      supports: [location]
     - source: josephus-aj
       locator: '18.135'
       quote: >-
@@ -7093,7 +7909,12 @@
       note: Agrippa settled the veterans of two legions here (Strabo 16.2.19).
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/678060 }
+    - source: pleiades
+      locator: places/678060
+      url: https://pleiades.stoa.org/places/678060/json
+      quote: >-
+        reprPoint: [35.511241, 33.898593500000004]
+      supports: [location]
     - source: strabo
       locator: '16.2.19'
       quote: >-
@@ -7126,7 +7947,12 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/678010 }
+    - source: pleiades
+      locator: places/678010
+      url: https://pleiades.stoa.org/places/678010/json
+      quote: >-
+        reprPoint: [35.079835, 32.92128675]
+      supports: [location]
     - source: josephus-aj
       locator: '17.287'
       quote: >-
@@ -7296,7 +8122,12 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/658636 }
+    - source: pleiades
+      locator: places/658636
+      url: https://pleiades.stoa.org/places/658636/json
+      quote: >-
+        reprPoint: [37.870220110868885, 37.05773319865275]
+      supports: [location]
     - source: pliny-nh
       locator: '5.86'
       quote: >-
@@ -7330,7 +8161,12 @@
       quote: >-
         being detained by him, day after day, in the town of Edessa
       supports: [to]
-    - { source: pleiades, locator: places/658457 }
+    - source: pleiades
+      locator: places/658457
+      url: https://pleiades.stoa.org/places/658457/json
+      quote: >-
+        reprPoint: [38.786696, 37.148633]
+      supports: [location]
   confidence: certain
   review: draft
 
@@ -7350,7 +8186,12 @@
       quote: >-
         There was also the city Nisibis
       supports: [to]
-    - { source: pleiades, locator: places/874623 }
+    - source: pleiades
+      locator: places/874623
+      url: https://pleiades.stoa.org/places/874623/json
+      quote: >-
+        reprPoint: [41.215446666666665, 37.06751166666667]
+      supports: [location]
   confidence: certain
   review: draft
 
@@ -7365,7 +8206,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/727192 }
+    - source: pleiades
+      locator: places/727192
+      url: https://pleiades.stoa.org/places/727192/json
+      quote: >-
+        reprPoint: [32.54710454970744, 31.042627089650125]
+      supports: [location]
+    - source: pleiades
+      locator: places/727192
+      url: https://pleiades.stoa.org/places/727192/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '17.1.21'
       quote: >-
@@ -7590,7 +8442,18 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/707586 }
+    - source: pleiades
+      locator: places/707586
+      url: https://pleiades.stoa.org/places/707586/json
+      quote: >-
+        reprPoint: [32.406593, 34.757212]
+      supports: [location]
+    - source: pleiades
+      locator: places/707586
+      url: https://pleiades.stoa.org/places/707586/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: cassius-dio
       locator: 54.23.7
       quote: >-
@@ -7631,7 +8494,12 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/197312 }
+    - source: pleiades
+      locator: places/197312
+      url: https://pleiades.stoa.org/places/197312/json
+      quote: >-
+        reprPoint: [15.223778, 44.115501]
+      supports: [location]
     - source: pliny-nh
       locator: '3.140'
       quote: >-
@@ -7651,7 +8519,12 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/197400 }
+    - source: pleiades
+      locator: places/197400
+      url: https://pleiades.stoa.org/places/197400/json
+      quote: >-
+        reprPoint: [17.598611, 43.046389]
+      supports: [location]
     - source: pliny-nh
       locator: '3.142'
       quote: >-
@@ -7671,7 +8544,12 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/481986 }
+    - source: pleiades
+      locator: places/481986
+      url: https://pleiades.stoa.org/places/481986/json
+      quote: >-
+        reprPoint: [19.512883, 42.060232]
+      supports: [location]
     - source: pliny-nh
       locator: '3.144'
       quote: >-
@@ -7693,7 +8571,12 @@
     - { value: civitas libera, from: { earliest: 30 BCE, latest: 29 BCE }, to: after 14 CE }
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/531013 }
+    - source: pleiades
+      locator: places/531013
+      url: https://pleiades.stoa.org/places/531013/json
+      quote: >-
+        reprPoint: [20.7360035, 39.0157]
+      supports: [location]
     - source: strabo
       locator: '7.7.6'
       quote: >-
@@ -7724,7 +8607,12 @@
   prominence: 2
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/197504 }
+    - source: pleiades
+      locator: places/197504
+      url: https://pleiades.stoa.org/places/197504/json
+      quote: >-
+        reprPoint: [16.371388, 45.483168]
+      supports: [location]
     - source: cassius-dio
       locator: '49.37.1'
       quote: >-
@@ -7749,7 +8637,12 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/207447 }
+    - source: pleiades
+      locator: places/207447
+      url: https://pleiades.stoa.org/places/207447/json
+      quote: >-
+        reprPoint: [19.609825299999997, 44.97311355]
+      supports: [location]
     - source: cassius-dio
       locator: '55.29.3'
       quote: >-
@@ -7774,7 +8667,12 @@
   prominence: 3
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/197258 }
+    - source: pleiades
+      locator: places/197258
+      url: https://pleiades.stoa.org/places/197258/json
+      quote: >-
+        reprPoint: [14.505963, 46.051425]
+      supports: [location]
     - source: sasel-kos-emona
       url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
       quote: >-
@@ -7803,7 +8701,12 @@
   prominence: 4
   labelSide: w
   sources:
-    - { source: pleiades, locator: places/197401 }
+    - source: pleiades
+      locator: places/197401
+      url: https://pleiades.stoa.org/places/197401/json
+      quote: >-
+        reprPoint: [14.300759500000002, 45.9680435]
+      supports: [location]
     - source: tacitus-ann
       locator: '1.20'
       quote: >-
@@ -7823,7 +8726,12 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/128376 }
+    - source: pleiades
+      locator: places/128376
+      url: https://pleiades.stoa.org/places/128376/json
+      quote: >-
+        reprPoint: [16.867891, 48.113346]
+      supports: [location]
     - source: velleius
       locator: '2.109.5'
       quote: >-
@@ -7850,7 +8758,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/217016 }
+    - source: pleiades
+      locator: places/217016
+      url: https://pleiades.stoa.org/places/217016/json
+      quote: >-
+        reprPoint: [28.6497375, 44.172856499999995]
+      supports: [location]
+    - source: pleiades
+      locator: places/217016
+      url: https://pleiades.stoa.org/places/217016/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: ovid-pont
       locator: '4.9.97–104'
       url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
@@ -7871,7 +8790,12 @@
   prominence: 4
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/216694 }
+    - source: pleiades
+      locator: places/216694
+      url: https://pleiades.stoa.org/places/216694/json
+      quote: >-
+        reprPoint: [28.806361, 45.17978]
+      supports: [location]
     - source: ovid-pont
       locator: '4.7.21'
       url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
@@ -7893,7 +8817,12 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/216927 }
+    - source: pleiades
+      locator: places/216927
+      url: https://pleiades.stoa.org/places/216927/json
+      quote: >-
+        reprPoint: [24.749474, 42.145589]
+      supports: [location]
     - source: tacitus-ann
       locator: '3.38'
       quote: >-
@@ -7914,7 +8843,18 @@
   prominence: 3
   labelSide: e
   sources:
-    - { source: pleiades, locator: places/216839 }
+    - source: pleiades
+      locator: places/216839
+      url: https://pleiades.stoa.org/places/216839/json
+      quote: >-
+        reprPoint: [28.77512875, 44.547787400000004]
+      supports: [location]
+    - source: pleiades
+      locator: places/216839
+      url: https://pleiades.stoa.org/places/216839/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '7.6.1'
       quote: >-
@@ -7934,7 +8874,18 @@
   prominence: 3
   labelSide: n
   sources:
-    - { source: pleiades, locator: places/226546 }
+    - source: pleiades
+      locator: places/226546
+      url: https://pleiades.stoa.org/places/226546/json
+      quote: >-
+        reprPoint: [31.905856770389157, 46.692385663937046]
+      supports: [location]
+    - source: pleiades
+      locator: places/226546
+      url: https://pleiades.stoa.org/places/226546/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: strabo
       locator: '7.3.17'
       quote: >-
@@ -7962,7 +8913,18 @@
         Chersonesites has been subject to the potentates of the
         Bosporus.
       supports: [to]
-    - { source: pleiades, locator: places/226564 }
+    - source: pleiades
+      locator: places/226564
+      url: https://pleiades.stoa.org/places/226564/json
+      quote: >-
+        reprPoint: [33.49227221823164, 44.61110373736005]
+      supports: [location]
+    - source: pleiades
+      locator: places/226564
+      url: https://pleiades.stoa.org/places/226564/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -7991,7 +8953,18 @@
         Agrippea and Caesarea, the new names imposed by Augustus, as
         Or&hmkov has seen, on the two capitals of Queen Dynamis’
       supports: []
-    - { source: pleiades, locator: places/854724 }
+    - source: pleiades
+      locator: places/854724
+      url: https://pleiades.stoa.org/places/854724/json
+      quote: >-
+        reprPoint: [36.95966825, 45.27625825]
+      supports: [location]
+    - source: pleiades
+      locator: places/854724
+      url: https://pleiades.stoa.org/places/854724/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
   confidence: certain
   review: draft
   note: >-
@@ -8014,7 +8987,18 @@
       quote: >-
         And near Dioscurias flows the Chares River.
       supports: [to]
-    - { source: pleiades, locator: places/857107 }
+    - source: pleiades
+      locator: places/857107
+      url: https://pleiades.stoa.org/places/857107/json
+      quote: >-
+        reprPoint: [41.01117505, 42.998330949999996]
+      supports: [location]
+    - source: pleiades
+      locator: places/857107
+      url: https://pleiades.stoa.org/places/857107/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
   confidence: certain
   review: draft
 
@@ -8117,7 +9101,12 @@
       quote: >-
         a gathered multitude, in the city of Artaxata
       supports: [to, status]
-    - { source: pleiades, locator: places/874361 }
+    - source: pleiades
+      locator: places/874361
+      url: https://pleiades.stoa.org/places/874361/json
+      quote: >-
+        reprPoint: [44.5751884575075, 39.88187553311266]
+      supports: [location]
   confidence: certain
   review: draft
 
@@ -9932,7 +10921,12 @@
       to: after 14 CE
       note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   sources:
-    - { source: pleiades, locator: places/413129 }
+    - source: pleiades
+      locator: places/413129
+      url: https://pleiades.stoa.org/places/413129/json
+      quote: >-
+        reprPoint: [13.016921, 43.844902]
+      supports: [location]
     - source: pliny-nh
       locator: '3.46'
       quote: >-
@@ -10385,7 +11379,12 @@
       to: after 14 CE
       note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   sources:
-    - { source: pleiades, locator: places/413125 }
+    - source: pleiades
+      locator: places/413125
+      url: https://pleiades.stoa.org/places/413125/json
+      quote: >-
+        reprPoint: [12.358892775930675, 42.29983908955136]
+      supports: [location]
     - source: pliny-nh
       locator: '3.46'
       quote: >-
@@ -11035,6 +12034,12 @@
       locator: places/393382
       url: https://pleiades.stoa.org/places/393382/json
       quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
+    - source: pleiades
+      locator: places/393382
+      url: https://pleiades.stoa.org/places/393382/json
+      quote: >-
         "reprPoint": [ 11.656616, 45.227738 ]
       supports: [location]
     - source: pliny-nh
@@ -11123,7 +12128,18 @@
       to: after 14 CE
       note: among the colonies Augustus listed (Pliny 3.46); when it became one is not recorded.
   sources:
-    - { source: pleiades, locator: places/383603 }
+    - source: pleiades
+      locator: places/383603
+      url: https://pleiades.stoa.org/places/383603/json
+      quote: >-
+        reprPoint: [10.223135, 45.539773]
+      supports: [location]
+    - source: pleiades
+      locator: places/383603
+      url: https://pleiades.stoa.org/places/383603/json
+      quote: >-
+        "timePeriod": "classical" … "timePeriod": "hellenistic-republican"
+      supports: [from]
     - source: pliny-nh
       locator: '3.46'
       quote: >-
