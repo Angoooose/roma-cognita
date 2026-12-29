@@ -240,7 +240,9 @@ const placeNames = (p: { id: string; within?: string }) => {
   if (p.within !== 'roma') return { name: placeName(p.id) }
   const own = data.names.filter((n) => n.target.kind === 'place' && n.target.id === p.id)
   const name = cityName(own)
-  const others = own.map((n) => n.text).filter((t) => t.toLowerCase() !== name.toLowerCase())
+  const others = own
+    .map((n) => n.text)
+    .filter((t) => t.toLowerCase() !== name.toLowerCase())
   return { name, otherNames: others.length ? others : undefined }
 }
 const sourceById = new Map(data.sources.map((s) => [s.id, s]))
