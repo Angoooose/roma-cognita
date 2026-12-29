@@ -2658,14 +2658,21 @@
     - method: outline
       edge:
         - at: [29.2, 37.1]
-          note: asia-phrygia's old line against the Lycian side, kept
+          via: curve
+          note: asia-phrygia's line against the Lycian side
         - at: [29.7, 37.05]
+          via: curve
           note: north of Balbura, which was one of the four cities
-        - [29.85, 37.15]
-        - [29.8, 37.35]
-        - [29.5, 37.45]
-        - [29.2, 37.35]
-        - [29.15, 37.2]
+        - at: [29.85, 37.15]
+          via: curve
+        - at: [29.8, 37.35]
+          via: curve
+        - at: [29.5, 37.45]
+          via: curve
+        - at: [29.2, 37.35]
+          via: curve
+        - at: [29.12, 37.22]
+          via: curve
   anchor:
     at: [29.49, 37.2]
     note: Cibyra
@@ -2709,22 +2716,44 @@
   construction:
     - method: outline
       edge:
-        - at: [28.9, 37.55]
-          note: the Maeander valley west of Laodicea
-        - [29.0, 38.05]
-        - [29.45, 38.45]
-        - at: [30.2, 38.95]
-          note: north of the district of Synnada, against Phrygia Epictetus
-        - [31.0, 39.0]
+        - at: [28.97, 37.92]
+          via: curve
+          note: the junction of the Maeander and the Lycus (Magie I 383)
+        - at: [29.1, 38.25]
+          via: curve
+        - at: [29.4, 38.6]
+          via: curve
+        - at: [29.744, 38.924]
+          via: curve
+          pleiades: '609361'
+          note: Mount Dindymus, where the Tembris rises
+        - at: [30.4, 39.0]
+          via: crest
+          note: the southern watershed of the Sangarius (Magie I 383)
+        - at: [31.15, 39.02]
+          via: crest
+          note: the watershed by the Emir Dağ
         - at: [31.25, 38.55]
+          via: curve
           note: west of Philomelium, which was Lycaonian (Cicero Att. 5.20.1)
+        - at: [31.08, 38.2]
+          via: curve
+          note: Antioch near Pisidia outside
         - at: [30.95, 37.95]
+          via: curve
           note: west of Lake Karalis; Pisidia was Cilician
-        - [30.55, 37.75]
-        - [30.1, 37.45]
-        - at: [29.7, 37.05]
+        - at: [30.55, 37.75]
+          via: curve
+        - at: [30.1, 37.45]
+          via: curve
+        - at: [29.65, 37.16]
+          via: curve
           note: the Cibyratis, north of Balbura and Bubon, which were Lycian
-        - [29.2, 37.1]
+        - at: [29.2, 37.22]
+          via: curve
+        - at: [28.9, 37.55]
+          via: curve
+          note: the Maeander valley west of Laodicea
   sources:
     - source: magie-1950
       locator: 'vol. I, pp. 383–384'
@@ -2757,12 +2786,15 @@
   confidence: probable
   review: draft
   note: >-
-    The three Phrygian assize districts — the Cibyratic (held at Laodicea), the
-    Apamean and the Synnadic — which passed from Asia to Cilicia c. 57/56 and
-    back to Asia under the proconsul C. Fannius in 49 (Dmitriev n. 80, after
-    Magie and Sherk RDGE 52). Cicero held assizes for them as governor of
-    Cilicia in 50 (Att. 5.21.9). The district lines are approximate. Cibyra's
-    own land is its own atom (cibyra), cut out of this one.
+    The three Phrygian assize districts — the Cibyratic (held at Laodicea),
+    the Apamean and the Synnadic — which passed from Asia to Cilicia c. 57/56
+    and back to Asia under the proconsul C. Fannius in 49 (Dmitriev n. 80,
+    after Magie and Sherk RDGE 52). Cicero held assizes for them as governor
+    of Cilicia in 50 (Att. 5.21.9). The north side follows the southern
+    watershed of the Sangarius, which Magie gives as the limit of this
+    territory, from Mount Dindymus to the Emir Dağ; the other sides are
+    approximate. Cibyra's own land is its own atom (cibyra), cut out of this
+    one.
 
 - id: bubon-balbura
   evidence: schematic
@@ -2770,16 +2802,25 @@
     - method: outline
       edge:
         - at: [29.15, 37.2]
+          via: curve
           note: drawn into cibyra and asia-phrygia, which take the northern line
-        - [29.85, 37.2]
+        - at: [29.5, 37.25]
+          via: curve
+        - at: [29.85, 37.2]
+          via: curve
         - at: [29.75, 36.95]
+          via: curve
           note: east of Balbura (Pleiades 638789)
         - at: [29.68, 36.72]
+          via: curve
           note: south of Oenoanda (Pleiades 639013)
-        - [29.45, 36.7]
+        - at: [29.45, 36.7]
+          via: curve
         - at: [29.28, 36.85]
+          via: curve
           note: west of Bubon (Pleiades 638792)
-        - [29.12, 37.0]
+        - at: [29.12, 37.0]
+          via: curve
   sources:
     - source: strabo
       locator: '13.4.17'
@@ -2810,25 +2851,51 @@
     northern line from cibyra and asia-phrygia.
 
 - id: asia
-  evidence: derived
+  evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [28.42, 40.39]
-          note: mouth of the Rhyndacus, the frontier with Bithynia
-        - [28.6, 40.1]
-        - at: [29.2, 40.07]
+        - [28.53, 40.45]
+        - at: [28.53, 40.38]
+          note: mouth of the Rhyndacus
+        - at: [28.55, 40.18]
+          via: river
+          note: up the Rhyndacus to its lake, which divides Asia from Bithynia (Pliny NH 5.142)
+        - at: [28.8, 40.1]
+          via: curve
+        - at: [29.22, 40.07]
+          via: curve
           note: Mysian Olympus (Uludağ)
-        - [29.8, 39.95]
-        - [30.4, 39.95]
-        - at: [30.8, 39.85]
-          note: east of Dorylaeum, which was Asian
-        - [31.4, 39.5]
-        - [31.6, 39.05]
-        - [31.65, 38.85]
-        - [31.3, 38.3]
-        - [30.6, 37.5]
-        - [29.8, 36.95]
+        - at: [29.65, 39.97]
+          via: curve
+        - at: [30.05, 39.93]
+          via: curve
+        - at: [30.45, 39.94]
+          via: crest
+          note: the Boz Dağ, the northern limit of Phrygia Epictetus (Magie)
+        - at: [31.0, 39.9]
+          via: crest
+        - at: [31.3, 39.6]
+          via: curve
+        - at: [31.42, 39.15]
+          via: curve
+          note: between Orcistus and Amorium and Pessinus, which was Galatian
+        - at: [31.65, 38.85]
+          via: curve
+        - at: [31.45, 38.65]
+          via: curve
+        - at: [31.25, 38.55]
+          via: curve
+          note: the corner of asia-phrygia west of Philomelium
+        - at: [30.9, 38.35]
+          via: curve
+          note: inside asia-phrygia, which is cut out, so that Asia has no ground of its own on its far side
+        - at: [30.2, 37.9]
+          via: curve
+        - at: [29.5, 37.35]
+          via: curve
+        - at: [29.15, 36.99]
+          via: curve
         - at: [28.95, 36.95]
           note: the Calbis (Dalaman), beyond which lay Caunus and Lycia
         - [28.45, 37.0]
@@ -2850,8 +2917,22 @@
         - [26.68, 40.38]
         - [26.85, 40.46]
         - [27.5, 40.6]
-        - [28.3, 40.5]
+        - [28.3, 40.55]
   sources:
+    - source: pliny-nh
+      locator: '5.142'
+      quote: >-
+        this last river rises in Lake Artynias, near Miletopolis , and
+        receives the Macestos, and many other streams, dividing in its course
+        Asia from Bithynia
+      supports: [construction]
+    - source: magie-1950
+      locator: 'vol. II, p. 758'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        Its northern limit was probably the Boz Dag, which forms the southern
+        watershed of the middle Sangarius
+      supports: [construction]
     - source: strabo
       locator: '17.3.25'
       quote: >-
@@ -2872,12 +2953,15 @@
   review: draft
   note: >-
     Mysia, Lydia, Ionia, Caria and Phrygia Epictetus, with Tenedos, Lesbos,
-    Chios, Samos, Icaria and Cos. Left out: the Rhodian Peraea and Lycia (free),
-    Lemnos and Imbros (Athenian). Takes the Phrygian districts' line from
-    asia-phrygia.
+    Chios, Samos, Icaria and Cos. Left out: the Rhodian Peraea and Lycia
+    (free), Lemnos and Imbros (Athenian). Against Bithynia the lower Rhyndacus
+    (Pliny NH 5.142) and on the north-east the Boz Dag, Magie's probable limit
+    of Phrygia Epictetus; the rest of the inland edge is a convention past
+    known towns, so the outline is schematic. Takes the Phrygian districts'
+    line from asia-phrygia.
 
 - id: bithynia
-  evidence: derived
+  evidence: schematic
   construction:
     - method: outline
       edge:
@@ -2892,16 +2976,38 @@
         - at: [32.31, 41.63]
           pleiades: '845036'
           note: the Parthenius
-        - [32.3, 41.2]
-        - [31.9, 40.75]
-        - at: [31.4, 40.0]
-          note: the Sangarius, towards Galatia
-        - [31.3, 39.8]
-        - [30.4, 39.7]
-        - [29.5, 39.8]
-        - [28.5, 39.9]
-        - [28.2, 40.2]
+        - at: [32.45, 41.35]
+          via: river
+          note: up the Parthenius, the Paphlagonians on the far side
+        - at: [32.2, 41.0]
+          via: curve
+        - at: [31.95, 40.7]
+          via: curve
+        - at: [31.9, 40.3]
+          via: curve
+        - at: [31.75, 40.02]
+          via: curve
+          note: Juliopolis (Gordiucome) inside
+        - at: [31.4, 39.9]
+          via: curve
+          note: towards the Sangarius and Galatia
+        - at: [31.0, 39.7]
+          via: curve
+        - at: [30.4, 39.7]
+          via: curve
+        - at: [29.5, 39.8]
+          via: curve
+        - at: [28.5, 39.9]
+          via: curve
+        - at: [28.2, 40.2]
+          via: curve
   sources:
+    - source: pliny-nh
+      locator: '5.149'
+      quote: >-
+        In the interior of Bithynia are the colony of Apamea , the Agrippenses
+        , the Juliopolitae , and Bithynion
+      supports: [construction]
     - source: strabo
       locator: '12.4.1'
       quote: >-
@@ -2927,12 +3033,15 @@
   review: draft
   note: >-
     The kingdom Nicomedes IV bequeathed in 74, from the Rhyndacus and Olympus
-    to the Parthenius. Takes the Rhyndacus–Olympus line from asia. Strabo
-    bounds Bithynia's coast at the Sangarius (12.4.1) and has Mithridates'
-    coast run west as far as Heraclea, which the Romans then added to Pontus
-    (12.3.2): the stretch from the Sangarius to the Parthenius, with Heraclea,
-    was not the Bithynian king's, and is drawn here only because no atom
-    separates it.
+    to the Parthenius. Takes the Rhyndacus and Olympus line from asia, and
+    follows the lower Parthenius. The southern and eastern edges towards
+    Galatia are conventions, drawn to keep Juliopolis (Gordiucome) inside;
+    Pliny's river Hieras, which parted Bithynia from Galatia, is not
+    identified. Strabo bounds Bithynia's coast at the Sangarius (12.4.1) and
+    has Mithridates' coast run west as far as Heraclea, which the Romans then
+    added to Pontus (12.3.2): the stretch from the Sangarius to the
+    Parthenius, with Heraclea, was not the Bithynian king's, and is drawn here
+    only because no atom separates it.
 
 - id: comana-pontica
   evidence: schematic
@@ -3096,21 +3205,49 @@
         - [35.4, 40.6]
         - [35.5, 41.0]
         - at: [35.9, 41.1]
+          via: curve
           note: behind the coastal range; Amisus stays with the coast
-        - [36.6, 41.0]
-        - at: [37.35, 41.0]
+        - at: [36.3, 41.02]
+          via: curve
+        - at: [36.8, 41.05]
+          via: curve
+        - at: [37.3, 40.98]
+          via: curve
           note: behind Themiscyra
-        - [37.4, 40.9]
-        - at: [37.1, 40.55]
-          note: Diospolis (Cabira) inside
-        - [37.35, 40.1]
-        - at: [37.2, 39.6]
+        - at: [37.45, 40.65]
+          via: crest
+          note: the Paryadres, the eastern side of Pontus (Strabo 12.3.28)
+        - at: [37.85, 40.3]
+          via: crest
+        - at: [37.8, 39.95]
+          via: curve
+          note: east of Camisa in Camisene, which Pompey joined to Megalopolis (Strabo 12.3.37)
+        - at: [37.5, 39.65]
+          via: curve
+        - at: [37.05, 39.55]
+          via: curve
           note: south of Megalopolis (Sebasteia)
-        - [36.7, 39.6]
-        - [36.2, 39.93]
-        - [35.85, 40.1]
-        - [35.5, 40.2]
+        - at: [36.6, 39.65]
+          via: curve
+        - at: [36.2, 39.93]
+          via: curve
+        - at: [35.85, 40.1]
+          via: curve
+        - at: [35.5, 40.2]
+          via: curve
   sources:
+    - source: strabo
+      locator: '12.3.18'
+      quote: >-
+        the Paryadres , which extends from the region of Sidene and Themiscyra
+        to Lesser Armenia and forms the eastern side of Pontus
+      supports: [construction]
+    - source: strabo
+      locator: '12.3.37'
+      quote: >-
+        he united the latter and Culupene and Camisene into one state; the
+        latter two border on both Lesser Armenia and Laviansene
+      supports: [construction]
     - source: magie-1950
       locator: 'vol. I, pp. 434–435'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -3157,13 +3294,16 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Inner Pontus east of the Halys: Phanaroea with Diospolis (Cabira), Zela and
-    Megalopolis (Sebasteia). Its own atom because Antony gave it to kings while
-    the coast stayed in the province: Polemon took the land east of the Iris (Magie
-    I 434–435), and Pythodoris held it after him (Strabo 12.3.37). Amaseia and Phazemonitis,
-    which passed to Galatia, are cut out of it. The Zela temple state lies inside
-    it and cannot be separated. The line behind the coast is a convention. Takes
-    Comana's ground from comana-pontica.
+    Inner Pontus east of the Halys: Phanaroea with Diospolis (Cabira), Zela
+    and Megalopolis (Sebasteia) with Culupene and Camisene. Its own atom
+    because Antony gave it to kings while the coast stayed in the province:
+    Polemon took the land east of the Iris (Magie I 434–435), and Pythodoris
+    held it after him (Strabo 12.3.37). On the east the Paryadres, the eastern
+    side of Pontus (Strabo 12.3.18), and Camisene, which bordered Lesser
+    Armenia (12.3.37). Amaseia and Phazemonitis, which passed to Galatia, are
+    cut out of it. The Zela temple state lies inside it and cannot be
+    separated. The line behind the coast is a convention. Takes Comana's
+    ground from comana-pontica.
 
 - id: amnias
   evidence: schematic
@@ -3219,16 +3359,10 @@
         - [36.5, 41.8]
         - at: [37.35, 41.25]
           note: east of Themiscyra; Pharnacia and Trapezus went to Deiotarus (Strabo 12.3.13)
-        - [37.4, 40.9]
-        - at: [37.1, 40.55]
-          note: Diospolis (Cabira) inside
-        - [37.35, 40.1]
-        - at: [37.2, 39.6]
-          note: south of Megalopolis (Sebasteia)
-        - [36.7, 39.6]
-        - [36.2, 39.93]
-        - [35.85, 40.1]
-        - [35.4, 40.6]
+        - [37.3, 40.9]
+        - [36.8, 40.7]
+        - [36.2, 40.4]
+        - [35.7, 40.5]
         - [35.5, 41.0]
         - [35.55, 41.22]
         - [35.1, 41.22]
@@ -3236,9 +3370,14 @@
         - [34.7, 41.45]
         - at: [34.2, 41.45]
           note: inside amnias, which draws the edge towards the dynasts
-        - [33.4, 41.35]
-        - [32.6, 41.15]
-        - [32.3, 41.2]
+        - at: [33.4, 41.35]
+          via: curve
+        - at: [33.0, 41.22]
+          via: curve
+        - at: [32.6, 41.18]
+          via: curve
+        - at: [32.2, 41.35]
+          via: curve
   sources:
     - source: strabo
       locator: '12.3.1'
@@ -3282,9 +3421,14 @@
   construction:
     - method: outline
       edge:
-        - at: [34.2, 36.55]
-          note: mouth of the Lamus, the western limit of Cilicia Pedias; the Tracheia beyond was outside Roman rule
-        - [34.3, 37.0]
+        - at: [34.25, 36.55]
+          note: mouth of the Lamus, the western limit of Cilicia Pedias (Strabo 14.5.6)
+        - at: [34.05, 36.93]
+          via: river
+          note: up the Lamus
+        - at: [34.15, 37.1]
+          via: crest
+          note: the crest of the Cilician Taurus
         - at: [34.8, 37.3]
           via: crest
           note: the Cilician Gates, on the crest of the Taurus
@@ -3335,28 +3479,62 @@
     - method: outline
       edge:
         - at: [31.25, 38.55]
+          via: curve
           note: asia-phrygia's corner west of Philomelium
-        - at: [31.6, 38.9]
+        - at: [31.65, 38.82]
+          via: curve
           note: Philomelium inside, which was Lycaonian (Cicero Att. 5.20.1)
-        - [32.5, 38.85]
-        - at: [33.4, 38.8]
-          note: south of Lake Tatta, the Axylon
-        - [33.8, 38.3]
+        - at: [32.25, 38.78]
+          via: curve
+          note: south of Vetissus, a Galatian town
+        - at: [32.8, 38.92]
+          via: curve
+        - at: [33.05, 39.13]
+          via: curve
+          note: round the north of Lake Tatta, which lies south of Galatia (Strabo 12.5.4)
+        - at: [33.45, 39.17]
+          via: curve
+        - at: [33.75, 38.9]
+          via: curve
+        - at: [33.9, 38.6]
+          via: curve
+        - at: [33.91, 38.34]
+          via: curve
+          note: between Coropassus, Lycaonian, and Garsaura, Cappadocian (Strabo 12.6.1)
+        - at: [33.75, 37.95]
+          via: curve
         - at: [33.8, 37.6]
+          via: curve
           note: west of Cybistra, which was Cappadocian
         - at: [33.5, 37.55]
+          via: curve
           note: north of Derbe and Laranda
-        - [33.0, 37.45]
-        - [32.95, 37.1]
+        - at: [33.0, 37.45]
+          via: curve
+        - at: [32.95, 37.1]
+          via: curve
         - at: [32.6, 36.9]
+          via: curve
           note: Isauria inside, on the north slope of the Taurus
-        - [32.0, 37.1]
+        - at: [32.0, 37.1]
+          via: crest
+          note: along the Taurus, which parts Lycaonia from Cilicia Tracheia (Strabo 12.6.1)
         - at: [31.75, 37.55]
+          via: curve
           note: east of Lake Karalis (Beyşehir)
-        - [31.75, 37.85]
+        - at: [31.75, 37.85]
+          via: curve
         - at: [31.5, 38.2]
+          via: curve
           note: the Sultan Dağ, between Philomelium and Antioch
   sources:
+    - source: strabo
+      locator: '12.5.4'
+      quote: >-
+        After Galatia towards the south are situated Lake Tatta, which lies
+        alongside Greater Cappadocia near Morimene but is a part of Greater
+        Phrygia
+      supports: [construction]
     - source: strabo
       locator: '12.6.1'
       quote: >-
@@ -3399,28 +3577,38 @@
   note: >-
     Lycaonia with Iconium, Lystra and Laodicea Catacecaumene, Philomelium, and
     Isauria (Isaura Vetus and Nova), which Strabo counts as part of Lycaonia
-    (12.6.2). Antony gave "a part of
-    Cilicia", with Iconium, to Polemon in 39 (App. BC 5.75; Strabo 12.6.1), and
-    it went to Amyntas when Polemon left for Pontus in 37/36 (Dio 49.32.3;
-    Dmitriev 364). Isauria may have come to Amyntas only after Actium (Magie I
-    443); it is drawn with Lycaonia.
+    (12.6.2). Antony gave "a part of Cilicia", with Iconium, to Polemon in 39
+    (App. BC 5.75; Strabo 12.6.1), and it went to Amyntas when Polemon left
+    for Pontus in 37/36 (Dio 49.32.3; Dmitriev 364). Isauria may have come to
+    Amyntas only after Actium (Magie I 443); it is drawn with Lycaonia. The
+    line passes north of Lake Tatta (Strabo 12.5.4), between Coropassus and
+    Garsaura (12.6.1) and along the Taurus; elsewhere it is a convention.
 
 - id: pisidia
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [31.25, 38.55]
-        - at: [30.95, 37.95]
-          note: west of Lake Karalis, on asia-phrygia's line
-        - [30.55, 37.75]
-        - [30.35, 37.5]
+        - at: [31.25, 38.55]
+          via: curve
+        - at: [30.9, 38.0]
+          via: curve
+          note: west of Lake Karalis, inside asia-phrygia, whose line it takes
+        - at: [30.5, 37.82]
+          via: curve
+        - at: [30.3, 37.55]
+          via: curve
         - at: [30.75, 37.42]
+          via: curve
           note: Cremna and Sagalassus at the southern edge
-        - [31.3, 37.45]
-        - [31.75, 37.55]
-        - [31.75, 37.85]
-        - [31.5, 38.2]
+        - at: [31.3, 37.45]
+          via: curve
+        - at: [31.85, 37.6]
+          via: curve
+        - at: [31.85, 37.95]
+          via: curve
+        - at: [31.6, 38.3]
+          via: curve
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 433'
@@ -3450,12 +3638,12 @@
     Northern Pisidia, the lake district round Antioch near Pisidia and Lakes
     Eğirdir and Karalis, which Antony gave to Amyntas in 39 ("in Pisidia,
     Amyntas", App. BC 5.75; Magie I 433, "the hill-country of northern
-    Pisidia"). Strabo gives Amyntas the
-    country "as far as the Apollonias near Apameia Cibotus" (12.6.4), which
-    lies inside asia-phrygia; that describes his holdings at his death in 25,
-    and when he gained it is not known, so asia-phrygia is not cut. Cremna and
-    Sandalium he took only later (12.6.4). The south, with Termessus and Selge,
-    stays in cilicia.
+    Pisidia"). Strabo gives Amyntas Antioch and the country "as far as the
+    Apollonias near Apameia Cibotus" (12.6.4), which lies inside asia-phrygia;
+    that describes his holdings at his death in 25, and when he gained it is
+    not known, so asia-phrygia is not cut. Cremna and Sandalium he took only
+    later (12.6.4). The south, with Termessus and Selge, stays in cilicia.
+    Every edge is a convention.
 
 - id: cilicia
   evidence: schematic
@@ -3465,31 +3653,52 @@
         - at: [30.58, 36.62]
           note: north of Phaselis, which was Lycian
         - at: [30.35, 36.95]
+          via: curve
           note: the Solyma range behind Phaselis
-        - [30.1, 37.2]
-        - [30.55, 37.75]
-        - [30.95, 37.95]
-        - [31.25, 38.55]
-        - at: [31.6, 38.9]
-          note: Philomelium inside
-        - [32.5, 38.85]
-        - at: [33.4, 38.8]
-          note: south of Lake Tatta, the Axylon
-        - [33.8, 38.3]
-        - at: [33.8, 37.6]
-          note: west of Cybistra, which was Cappadocian
-        - at: [33.5, 37.55]
-          note: north of Derbe and Laranda, Antipater's principality
-        - [33.0, 37.45]
-        - [32.95, 37.1]
-        - at: [32.6, 36.9]
-          note: Isauria inside
-        - [31.8, 36.9]
-        - at: [31.5, 36.75]
-          note: the Melas (Manavgat), east of Side
-        - [31.5, 36.4]
+        - at: [30.1, 37.2]
+          via: curve
+        - at: [29.85, 37.15]
+          via: curve
+        - at: [29.95, 37.4]
+          via: curve
+        - at: [30.2, 37.6]
+          via: curve
+        - at: [30.6, 37.85]
+          via: curve
+        - at: [30.95, 37.95]
+          via: curve
+        - at: [31.25, 38.55]
+          via: curve
+        - at: [31.7, 38.7]
+          via: curve
+          note: Philomelium inside; from here to the Taurus inside lycaonia, which is cut out
+        - at: [32.5, 38.6]
+          via: curve
+        - at: [33.2, 38.4]
+          via: curve
+        - at: [33.4, 38.0]
+          via: curve
+        - at: [33.2, 37.64]
+          via: curve
+        - at: [32.9, 37.4]
+          via: curve
+        - at: [32.7, 37.1]
+          via: curve
+        - at: [32.3, 37.05]
+          via: curve
+        - at: [31.7, 37.05]
+          via: curve
+        - at: [31.47, 36.72]
+          via: river
+          note: down the Melas (Manavgat), the old boundary of Cilicia (Pliny NH 5.93)
+        - [31.45, 36.4]
         - [30.55, 36.3]
   sources:
+    - source: pliny-nh
+      locator: '5.93'
+      quote: >-
+        the river Melas , the ancient boundary of Cilicia
+      supports: [construction]
     - source: cicero-att
       locator: '5.21.9'
       quote: >-
@@ -3521,23 +3730,60 @@
       edge:
         - [31.0, 40.2]
         - [31.2, 40.45]
-        - at: [32.3, 40.7]
+        - at: [32.0, 40.55]
+          via: curve
+        - at: [32.5, 40.65]
+          via: curve
           note: north of Ancyra, against Paphlagonia
-        - [33.4, 40.55]
-        - [34.5, 40.6]
+        - at: [33.05, 40.52]
+          via: curve
+        - at: [33.55, 40.42]
+          via: curve
+          note: south of Gangra, which was Paphlagonian
+        - at: [34.05, 40.45]
+          via: curve
+        - at: [34.5, 40.55]
+          via: curve
         - [35.5, 40.6]
         - [36.3, 40.0]
-        - at: [35.6, 39.6]
+        - at: [35.65, 39.65]
+          via: curve
           note: the Trocmi east of the Halys, with Tavium
-        - [35.2, 39.05]
-        - [34.0, 38.7]
-        - at: [33.4, 38.6]
-          note: the Axylon, north of Lake Tatta
-        - [32.3, 38.65]
-        - at: [31.6, 38.8]
-          note: Pessinus inside
-        - [31.0, 39.3]
+        - at: [35.2, 39.72]
+          via: curve
+          note: the Cappadox (Delice Irmak)
+        - at: [34.47, 39.64]
+          via: river
+          note: down the Cappadox, which parts Galatia from Morimene (Pliny NH 6.9)
+        - at: [34.06, 39.88]
+          via: river
+          note: down the Cappadox, south-west of Tavium
+        - at: [33.85, 39.68]
+          via: curve
+        - at: [33.65, 39.42]
+          via: curve
+        - at: [33.45, 39.3]
+          via: curve
+          note: south of Aspona
+        - at: [33.35, 39.12]
+          via: curve
+          note: inside lycaonia, which draws the line round the north of Lake Tatta
+        - at: [32.7, 38.8]
+          via: curve
+        - at: [31.8, 38.75]
+          via: curve
+        - at: [31.35, 39.0]
+          via: curve
+        - at: [31.0, 39.3]
+          via: curve
+          note: inside asia, which draws the line by Pessinus
   sources:
+    - source: pliny-nh
+      locator: '6.9'
+      quote: >-
+        before Galatia Morimene , where their territories are divided by the
+        river Cappadox
+      supports: [construction]
     - source: strabo
       locator: '12.5.1–2'
       quote: >-
@@ -3561,9 +3807,11 @@
   review: needs-check
   note: >-
     The three Galatian peoples — Tolistobogii (Pessinus, Gordion), Tectosages
-    (Ancyra) and Trocmi (Tavium) — which Deiotarus came to rule. Takes its
-    western and northern edges from asia, bithynia and pontus, and its southern
-    from cilicia.
+    (Ancyra) and Trocmi (Tavium) — which Deiotarus came to rule. South-east of
+    Tavium the Cappadox (Delice Irmak), which Pliny puts between Galatia and
+    Morimene (NH 6.9); Lake Tatta lies to the south (Strabo 12.5.4). The other
+    edges are conventions. Takes the western ones from asia and bithynia and
+    the line round Tatta from lycaonia.
 
 - id: galatia-pontus
   evidence: schematic
@@ -3580,7 +3828,10 @@
           note: the crest of the Pontic range
         - at: [37.9, 40.6]
           via: crest
-        - [37.15, 40.8]
+        - at: [37.55, 40.68]
+          via: curve
+        - at: [36.95, 40.75]
+          via: curve
   sources:
     - source: strabo
       locator: '12.3.13'
@@ -3619,8 +3870,13 @@
         - at: [38.61, 39.18]
           via: river
           note: down the Euphrates, Armenia Minor's eastern limit (Strabo 12.3.28)
-        - [37.8, 39.4]
-        - [37.2, 39.6]
+        - at: [38.2, 39.4]
+          via: curve
+        - at: [37.75, 39.55]
+          via: curve
+          note: against Cappadocia, a convention
+        - at: [37.3, 39.7]
+          via: curve
   sources:
     - source: strabo
       locator: '12.3.28'
@@ -3647,8 +3903,11 @@
   construction:
     - method: outline
       edge:
-        - [34.0, 39.2]
-        - [35.2, 39.3]
+        - [33.3, 39.0]
+        - [33.6, 39.75]
+        - [34.1, 40.1]
+        - [34.7, 39.85]
+        - [35.2, 39.9]
         - [35.9, 39.8]
         - [36.4, 40.0]
         - [37.3, 39.8]
@@ -3666,15 +3925,27 @@
         - [36.45, 37.45]
         - [35.95, 37.45]
         - [35.6, 37.55]
-        - { at: [34.8, 37.3], via: crest }
+        - at: [34.8, 37.3]
+          via: crest
         - at: [34.15, 37.1]
           via: crest
           note: the Cilician Taurus, the southern bound of Cappadocia (Strabo 12.1.1)
-        - at: [33.8, 37.5]
+        - at: [34.04, 37.27]
+          via: curve
+        - at: [33.94, 37.42]
+          via: curve
+        - at: [33.8, 37.55]
+          via: curve
           note: Cybistra inside — Pompey's "eleventh strategia" (Dmitriev)
         - [33.5, 38.3]
         - [33.2, 38.9]
   sources:
+    - source: pliny-nh
+      locator: '6.9'
+      quote: >-
+        before Galatia Morimene , where their territories are divided by the
+        river Cappadox
+      supports: [construction]
     - source: strabo
       locator: '12.1.1'
       quote: >-
@@ -3702,10 +3973,10 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Ariobarzanes' kingdom: the Halys to the north and west, the Taurus to the
-    south, the Euphrates at Melitene to the east (Strabo 12.1), with Cybistra.
-    Takes every edge but the Euphrates and the Taurus above the Cilician Gates
-    from the atoms above, which it is drawn to overlap.
+    Ariobarzanes' kingdom: the Taurus to the south and the Euphrates at
+    Melitene to the east (Strabo 12.1), with Morimene up to the Cappadox
+    (Pliny NH 6.9) and Cybistra. Takes every edge but the Euphrates and the
+    Taurus from the atoms above, which it is drawn to overlap.
 
 - id: paphlagonia
   evidence: schematic
@@ -3713,8 +3984,8 @@
     - method: outline
       edge:
         - [32.3, 41.2]
-        - [32.6, 41.15]
-        - [33.4, 41.35]
+        - [32.6, 41.3]
+        - [33.4, 41.42]
         - [34.2, 41.45]
         - at: [34.81, 41.17]
           note: the Halys, the eastern bound of the Paphlagonians
@@ -3768,8 +4039,8 @@
         - [28.95, 36.95]
         - at: [29.4, 37.1]
           note: Bubon and Balbura, added to Lycia by Murena (Strabo 13.4.17)
-        - [29.7, 37.1]
-        - [30.1, 37.2]
+        - [29.75, 37.22]
+        - [30.22, 37.28]
         - [30.35, 36.95]
         - [30.62, 36.6]
         - at: [30.55, 36.52]
@@ -3980,8 +4251,8 @@
         - [32.9, 37.15]
         - [33.0, 37.65]
         - [33.7, 37.65]
-        - [34.0, 37.35]
-        - [34.35, 37.08]
+        - [34.1, 37.45]
+        - [34.18, 37.08]
         - [34.0, 36.9]
         - at: [33.5, 36.75]
           note: the Taurus south of Laranda
@@ -4011,7 +4282,10 @@
       edge:
         - at: [31.5, 36.75]
           note: the Melas (Manavgat), cilicia's line east of Side
-        - [31.8, 36.9]
+        - [31.42, 36.78]
+        - [31.45, 36.95]
+        - [31.75, 37.2]
+        - [32.35, 37.2]
         - at: [32.6, 36.9]
           note: the Taurus above Isauria
         - at: [33.5, 36.75]
