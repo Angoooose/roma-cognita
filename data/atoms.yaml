@@ -4528,17 +4528,25 @@
         - [26.3, 41.2]
         - [25.9, 41.5]
         - [24.0, 41.95]
-        - [23.6, 41.5]
+        - at: [23.6, 41.5]
+          via: curve
         - at: [23.4, 41.5]
+          via: curve
           note: north of Heraclea Sintica; the Maedi and Dentheletae were outside (Cicero Pis. 84)
-        - [22.9, 41.6]
+        - at: [22.9, 41.6]
+          via: curve
         - at: [22.3, 41.72]
+          via: curve
           note: beyond Stobi (Nigdelis)
-        - [21.75, 41.78]
+        - at: [21.75, 41.78]
+          via: curve
         - at: [21.2, 41.85]
+          via: curve
           note: short of Scupi and the Dardanians
-        - [20.6, 41.95]
-        - [20.2, 42.05]
+        - at: [20.6, 41.95]
+          via: curve
+        - at: [20.2, 42.05]
+          via: curve
   sources:
     - source: strabo
       locator: '7.8.47 (fr. 47)'

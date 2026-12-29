@@ -5204,7 +5204,7 @@
   type: allied-to
   of: rome
   from: before 57 BCE
-  to: 29 BCE
+  to: after 29 BCE
   sources:
     - source: cicero-pis
       locator: '84'

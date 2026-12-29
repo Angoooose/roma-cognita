@@ -9649,7 +9649,7 @@
   names:
     - { text: Maedi, lang: la, preferred: true }
   from: before 92 BCE
-  to: 29 BCE
+  to: after 29 BCE
   sources:
     - source: obsequens
       locator: '53'
@@ -9708,7 +9708,7 @@
   names:
     - { text: Serdi, lang: la, preferred: true }
   from: before 29 BCE
-  to: 29 BCE
+  to: after 29 BCE
   sources:
     - source: cassius-dio
       locator: '51.25.4'
@@ -9727,7 +9727,7 @@
     - { text: Dentheletae, lang: la, preferred: true }
     - { text: Denseletae, lang: la }
   from: before 57 BCE
-  to: 29 BCE
+  to: after 29 BCE
   sources:
     - source: cicero-pis
       locator: '84'
