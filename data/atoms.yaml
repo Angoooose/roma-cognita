@@ -2460,7 +2460,10 @@
   construction:
     - method: outline
       edge:
-        - at: [38.6, 38.1]
+        - at: [38.72, 38.42]
+          via: river
+          note: down the Euphrates, with Melitene across it in Cappadocia (Strabo 12.2.1)
+        - at: [38.95, 38.0]
           note: armenia's corner on the Euphrates below Melitene
         - [39.2, 37.9]
         - at: [40.2, 37.85]
@@ -2530,7 +2533,9 @@
         - at: [40.2, 37.85]
           note: the Tigris at Amida
         - [39.2, 37.9]
-        - [38.6, 38.1]
+        - [38.95, 38.0]
+        - at: [38.72, 38.42]
+          note: the Euphrates, with Melitene and Cappadocia across it (Strabo 12.2.1)
   sources:
     - source: strabo
       locator: '11.14.1'
@@ -3653,7 +3658,7 @@
           via: river
           note: down the Euphrates to Melitene, which was Cappadocian
         - [38.8, 38.4]
-        - [38.75, 38.02]
+        - [39.0, 37.98]
         - [38.3, 38.05]
         - [37.4, 37.85]
         - at: [36.9, 37.55]
@@ -4014,6 +4019,7 @@
           note: along the Taurus to the Calycadnus valley, olba's line
         - at: [33.55, 36.25]
           note: the coast west of Seleucia
+        - [33.75, 36.1]
         - [33.0, 35.9]
         - [31.5, 36.4]
   sources:
@@ -4252,8 +4258,13 @@
       edge:
         - at: [14.05, 44.95]
           note: mouth of the Arsia (Raša)
-        - { at: [14.2, 45.2], via: curve }
-        - { at: [14.5, 45.4], via: curve, note: behind Tarsatica }
+        - { at: [14.17, 45.22], via: curve }
+        - {
+            at: [14.21, 45.43],
+            via: curve,
+            note: 'the head of the Arsia, where Liburnia meets Istria',
+          }
+        - { at: [14.45, 45.47], via: curve, note: behind Tarsatica }
         - { at: [14.9, 45.15], via: curve }
         - {
             at: [15.3, 44.6],
@@ -6092,10 +6103,10 @@
         - [14.0, 44.7]
         - at: [14.05, 44.95]
           note: mouth of the Arsia (Raša), "now the boundary of Italy" (Pliny 3.129)
-        - at: [14.12, 45.1]
+        - at: [14.18, 45.1]
           via: curve
           note: up the Arsia's valley
-        - at: [14.13, 45.22]
+        - at: [14.22, 45.22]
           via: curve
         - at: [14.2, 45.45]
           note: the head of the Arsia's valley, under the Učka
@@ -6284,8 +6295,8 @@
   construction:
     - method: outline
       edge:
-        - at: [16.35, 48.3]
-          note: the Danube below the Vienna Woods, Noricum's end of Pannonia
+        - at: [16.86, 48.12]
+          note: Carnuntum on the Danube, still Norican ground in 6 CE (Velleius 2.109.5)
         - at: [20.46, 44.83]
           via: river
           note: down the Danube to the mouth of the Sava
@@ -6300,10 +6311,10 @@
         - { at: [14.6, 45.45], via: curve }
         - at: [14.85, 45.9]
           note: east of Emona's country, which was Italy's
-        - at: [14.9, 46.45]
-          note: the Karawanks, Noricum's line
-        - [15.95, 46.5]
-        - [15.9, 47.6]
+        - at: [14.9, 46.4]
+          note: under the cut of noricum
+        - [15.4, 47.5]
+        - [16.3, 48.0]
   sources:
     - source: res-gestae
       locator: '30'
@@ -7436,9 +7447,12 @@
           via: river
           note: up the Rhine to the Lacus Brigantinus
         - [9.5, 47.45]
-        - [9.0, 47.1]
-        - [8.2, 46.8]
-        - [7.3, 46.6]
+        - at: [9.0, 47.1]
+          via: curve
+        - at: [8.2, 46.8]
+          via: curve
+        - at: [7.3, 46.6]
+          via: curve
         - at: [6.9, 46.4]
           note: Lake Geneva, the frontier with the Province
   sources:
@@ -8011,16 +8025,20 @@
         - at: [12.6, 46.75]
           note: the Carnic Alps, under the cut of noricum
         - [13.7, 46.65]
-        - at: [14.55, 46.45]
+        - at: [14.55, 46.6]
           note: the Karavanke, "the southern border of Noricum"
-        - at: [14.88, 46.19]
+        - [15.0, 46.6]
+        - at: [15.0, 46.19]
           note: Atrans
         - [15.1, 46.25]
         - at: [15.0, 45.95]
           via: curve
           note: beyond Višnja Gora, where Pannonia began, under its cut
-        - at: [14.65, 45.7]
+        - at: [14.8, 45.7]
           via: curve
+        - at: [14.75, 45.45]
+          via: curve
+          note: under the cut of the Iapydes
         - at: [14.2, 45.45]
           note: the head of the Arsia's valley, as italia-histria
         - [13.7, 45.6]
@@ -8116,9 +8134,11 @@
       edge:
         - at: [6.82, 46.43]
           note: the Rhône at Lake Geneva
-        - [7.35, 46.63]
+        - [7.35, 46.75]
+        - [7.9, 46.75]
         - [8.4, 46.67]
         - [8.45, 46.55]
+        - [8.2, 46.2]
         - at: [7.87, 45.94]
           note: under the cut of alpes-italicae
         - at: [7.17, 45.87]
@@ -8345,7 +8365,7 @@
     and Belgica on the other. Pliny puts the Canninefates on it too.
 
 - id: germania
-  evidence: derived
+  evidence: schematic
   construction:
     - method: outline
       edge:
