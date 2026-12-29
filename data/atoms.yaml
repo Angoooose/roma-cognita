@@ -5107,9 +5107,14 @@
         - at: [21.4, 39.2]
           via: crest
           note: south along the Pindus
-        - [21.5, 39.0]
-        - at: [22.2, 39.0]
-          note: Othrys, the southern limit of Thessaly (macedonia's old line)
+        - { at: [21.6, 39.06], via: curve }
+        - { at: [21.9, 39.1], via: curve }
+        - at: [22.2, 39.05]
+          via: curve
+          note: the western end of Othrys, the southern limit of Thessaly
+        - at: [22.65, 39.02]
+          via: crest
+          note: along Othrys
         - at: [22.75, 38.95]
           note: the Malian Gulf
         - [23.0, 39.0]
@@ -5187,8 +5192,9 @@
           note: up the Aous to Konitsa
         - [21.05, 39.9]
         - [21.2, 39.77]
-        - [21.45, 39.5]
-        - [21.45, 39.05]
+        - [21.7, 39.6]
+        - [21.7, 39.2]
+        - [21.6, 39.06]
         - [21.1, 39.0]
   sources:
     - source: strabo
@@ -5323,12 +5329,9 @@
           note: south of Corcyra
         - at: [20.7, 39.05]
           note: the Ambracian Gulf, the southern limit of Epirus
-        - [21.1, 39.0]
-        - [21.5, 39.0]
-        - at: [22.2, 39.0]
-          note: Othrys, the southern limit of Thessaly
-        - at: [22.75, 38.95]
-          note: the Malian Gulf
+        - at: [21.1, 39.3]
+          note: inside epirus and thessalia, whose southern edges are the frontier here
+        - [22.75, 39.3]
         - [23.0, 39.0]
         - [23.3, 39.05]
         - [24.1, 39.3]
@@ -5445,9 +5448,9 @@
           note: Euboea
         - [23.8, 39.1]
         - [23.0, 39.05]
-        - [22.75, 38.95]
-        - [22.2, 39.05]
-        - [21.5, 39.05]
+        - [22.75, 39.05]
+        - [22.2, 39.15]
+        - [21.6, 39.15]
         - [21.0, 39.1]
   sources:
     - source: strabo
@@ -7572,7 +7575,9 @@
     the direction is attested (Richardson). The Arevaci are cut out as
     meseta-arevaci, and the Baliares as baliares. The Pompaelo corner is drawn
     as it stood after Pompey (Strabo 3.4.10); when the Vascon uplands came under
-    Roman arms before him is not recorded.
+    Roman arms before him is not recorded. Pliny's list of the Carthaginian
+    conventus, which gives Castulo and Acci to Citerior, is of the Augustan
+    arrangement; whether Acci was Ulterior's before it is not recorded there.
 
 - id: lusitania-north
   evidence: derived
