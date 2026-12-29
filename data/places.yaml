@@ -4890,7 +4890,7 @@
   location: [-7.557, 43.0106]
   names:
     - { text: Lucus Augusti, preferred: true }
-  from: { earliest: 27 BCE, latest: 14 CE }
+  from: { earliest: 15 BCE, latest: 13 BCE }
   to: after 14 CE
   prominence: 3
   sources:
@@ -4905,12 +4905,26 @@
       quote: >-
         of Clunia, of Asturica, of Lucus, and of the Bracari
       supports: [to]
-  confidence: uncertain
+    - source: villanueva-acuna-2016
+      locator: 'p. 278'
+      url: https://e-revistas.uc3m.es/index.php/REVHISTO/article/download/3586/2254
+      quote: >-
+        la fundación tendría lugar entre los años 15-13 a. C.
+      supports: [from]
+    - source: villanueva-acuna-2016
+      locator: 'p. 273'
+      url: https://e-revistas.uc3m.es/index.php/REVHISTO/article/download/3586/2254
+      quote: >-
+        importante relacionar la fundación de Lugo con la de las otras
+        capitales
+      supports: [from]
+  confidence: probable
   review: draft
   note: >-
-    Seat of an assize district (Pliny 3.18), named for Augustus; no text
-    read gives its founding.
-
+    Seat of an assize district (Pliny 3.18), named for Augustus. Rodríguez
+    Colmenero dates its founding to 15–13 BCE (as Villanueva Acuña reports);
+    Villanueva Acuña doubts the link with Paullus Fabius Maximus but also puts it
+    after 15, with the other assize capitals.
 - id: bracara-augusta
   pleiades: '236377'
   kind: settlement
