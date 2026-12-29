@@ -11052,6 +11052,33 @@
   confidence: uncertain
   review: needs-check
 
+- atom: batavorum-insula
+  polity: batavi
+  relation: allied
+  from: before 12 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        passing along the very island of the Batavians
+      supports: [polity, from]
+    - source: tacitus-germania
+      locator: '29'
+      quote: >-
+        Manet honos et antiquae societatis insigne
+      supports: [polity, relation]
+    - source: tacitus-ann
+      locator: '2.6'
+      quote: >-
+        The Isle of Batavia was ordained as the meeting place
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Tacitus calls the alliance old without dating its start; the Batavi are
+    drawn from Drusus' campaign, when their island first serves a Roman army.
+
 - atom: germania
   polity: germania
   relation: province
@@ -11225,6 +11252,61 @@
   note: >-
     Rome's from 16; whether as a kingdom it controlled or as ground it had taken
     over is disputed (see the polity). Claudius made it a province.
+
+- atom: noricum-danubianum
+  polity: noricum
+  relation: allied
+  from: c. 50 BCE
+  to: 17 BCE
+  sources:
+    - source: leiza-noricum
+      locator: 'Grenzen'
+      url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_deutsch.htm
+      quote: >-
+        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr. kontrollierten die Noriker wohl auch das … Vorland der Ostalpen
+      supports: [polity, from]
+    - source: caesar-bc
+      locator: '1.18'
+      url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0076:book=1:chapter=18
+      quote: >-
+        about three hundred horse from the king of Noricum
+      supports: [polity, relation]
+    - source: cassius-dio
+      locator: '54.20.2'
+      quote: >-
+        caused the Norici to be subjected to the same slavery.
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The foreland to the Danube, which the Boii held or overshadowed until they
+    were broken; the Noricans' hold on it after that is a modern inference.
+
+- atom: noricum-danubianum
+  polity: noricum
+  relation: client
+  from: 16 BCE
+  to: after 14 CE
+  startedBy: [alpine-campaign-of-silius]
+  sources:
+    - source: cassius-dio
+      locator: '54.20.2'
+      quote: >-
+        caused the Norici to be subjected to the same slavery.
+      supports: [polity, relation, from]
+    - source: velleius
+      locator: '2.109.5'
+      quote: >-
+        while from Carnuntum , the nearest point of Noricum in this direction
+      supports: [polity]
+    - source: kneissl-1979
+      locator: 'p. 273'
+      url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+      quote: >-
+        war es in der Zeit vor Claudius Provinz. Die norische Stammes- föderation gehört vielmehr in jene Reihe der sog. Klientelstaaten, die politisch und wirtschaftlich von Rom kontrolliert wurden
+      supports: [polity, relation, to]
+  confidence: uncertain
+  review: needs-check
 
 - atom: delmatae
   polity: delmatae

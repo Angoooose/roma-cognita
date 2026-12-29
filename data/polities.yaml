@@ -8913,6 +8913,29 @@
     A coastal people north of the Rhine, won over by Drusus in 12; they paid a
     tribute in hides until their rising of 28 CE.
 
+- id: batavi
+  kind: people
+  names:
+    - { text: Batavi, lang: la, preferred: true }
+  from: before 12 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        passing along the very island of the Batavians
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.24.7'
+      quote: >-
+        picked foreign horsemen, who were given the name of Batavians , after the island of Batavia in the Rhine
+      supports: [kind, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    A people on the island of the Rhine, by Tacitus' account an offshoot of the
+    Chatti, who gave Rome soldiers and paid no tribute.
+
 - id: chauci
   kind: people
   names:
