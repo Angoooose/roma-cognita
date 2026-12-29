@@ -28964,8 +28964,9 @@
     - source: cassius-dio
       locator: '51.25.4'
       quote: >-
-        He succeeded in subduing some of them, namely the Maedi and the Serdi
-      supports: [polity, from, to]
+        the Thracians who had harassed him during his return from Moesia … He
+        succeeded in subduing some of them, namely the Maedi and the Serdi
+      supports: [polity, relation, from, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -29007,7 +29008,7 @@
       url: https://www.thelatinlibrary.com/obsequens.html
       quote: >-
         Maedorum in Macedonia gens provinciam cruente vastavit.
-      supports: [polity, from]
+      supports: [polity, relation, from]
     - source: cassius-dio
       locator: '51.25.4'
       quote: >-
@@ -29027,8 +29028,9 @@
     - source: tacitus-ann
       locator: '12.62'
       quote: >-
-        Beginning with the treaty … struck with ourselves, at the time of our war
-        against the pretender
+        the Byzantines , when granted an opportunity to speak … Beginning with
+        the treaty … struck with ourselves, at the time of our war against the
+        pretender
       supports: [polity, relation, from]
     - source: pliny-nh
       locator: '4.46'
