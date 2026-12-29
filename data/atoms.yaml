@@ -656,7 +656,10 @@
           via: curve
         - at: [32.87, 23.95]
           note: south of Philae — "incipit a fine Aethiopiae Syene" (Pliny 5.59)
+        - { at: [33.7, 23.72], via: curve }
+        - { at: [34.6, 23.68], via: curve }
         - at: [35.5, 23.85]
+          via: curve
           note: Berenice Troglodytica, the Ptolemaic Red Sea port
         - [36.0, 24.5]
         - [33.9, 27.7]
@@ -827,15 +830,16 @@
   construction:
     - method: outline
       edge:
-        - [32.6, 23.96]
-        - [33.08, 23.96]
-        - { at: [33.18, 23.75], via: curve }
-        - { at: [33.16, 23.4], via: curve }
-        - { at: [33.0, 23.18], via: curve }
-        - { at: [32.9, 23.06], via: curve }
-        - { at: [32.62, 23.04], note: 'Hiera Sykaminos (Maharraqa)' }
-        - { at: [32.62, 23.25], via: curve }
-        - { at: [32.58, 23.6], via: curve }
+        - [32.69, 24.0]
+        - [33.07, 24.0]
+        - { at: [33.08, 23.73], via: curve }
+        - { at: [33.08, 23.48], via: curve }
+        - { at: [33.0, 23.16], via: curve }
+        - { at: [32.83, 22.92], via: curve }
+        - { at: [32.52, 23.11], note: 'Hiera Sykaminos (Maharraqa): the valley cut across' }
+        - { at: [32.67, 23.32], via: curve }
+        - { at: [32.71, 23.49], via: curve }
+        - { at: [32.7, 23.72], via: curve }
   sources:
     - source: eller-2025
       locator: 'p. 69'
@@ -849,8 +853,10 @@
   note: >-
     The northern end of Lower Nubia, from Philae to Hiera Sykaminos: the
     Dodecaschoenus, which Rome kept when the rest of Lower Nubia went back to
-    Kush (Eller). It is the Nile valley between those ends, with rounded sides
-    that hold triakontaschoinos' band. Aegyptus, earlier in this file, holds the
+    Kush (Eller). It is the Nile valley between those ends, a band 19 km each
+    side of the river's smoothed course (HydroRIVERS, which follows the line of
+    the modern reservoir), a little wider than triakontaschoinos' so as to cover
+    it. The width is a convention. Aegyptus, earlier in this file, holds the
     ground down to just south of Philae.
 
 - id: triakontaschoinos
@@ -858,21 +864,28 @@
   construction:
     - method: outline
       edge:
-        - [32.6, 24.0]
-        - [33.15, 24.0]
-        - { at: [33.1, 23.4], via: curve, note: 'the east bank of the Nile in Lower Nubia' }
-        - { at: [32.75, 22.95], via: curve }
-        - { at: [32.2, 22.8], via: curve }
-        - { at: [31.7, 22.5], via: curve, note: 'Abu Simbel' }
-        - { at: [31.45, 22.0], via: curve }
-        - { at: [31.1, 21.6], via: curve, note: 'the Second Cataract' }
-        - [30.9, 21.55]
-        - [31.05, 21.75]
-        - [31.2, 21.65]
-        - { at: [31.5, 22.15], via: curve }
+        - [32.72, 24.0]
+        - [33.04, 24.0]
+        - { at: [33.05, 23.66], via: curve }
+        - { at: [33.02, 23.28], via: curve, note: 'east of the Nile at Pselchis' }
+        - { at: [32.81, 22.93], via: curve }
+        - { at: [32.58, 22.64], via: curve }
+        - { at: [32.2, 22.54], via: curve }
         - { at: [32.0, 22.45], via: curve }
-        - { at: [32.45, 22.6], via: curve, note: 'the west bank' }
-        - { at: [32.75, 23.2], via: curve }
+        - { at: [31.72, 22.2], via: curve, note: 'east of the Nile at Abu Simbel' }
+        - { at: [31.49, 21.95], via: curve }
+        - { at: [31.3, 21.65], via: curve }
+        - { at: [31.12, 21.39], via: curve }
+        - { at: [30.86, 21.56], note: 'the Second Cataract: the valley cut across' }
+        - { at: [31.04, 21.8], via: curve }
+        - { at: [31.23, 22.11], via: curve }
+        - { at: [31.51, 22.41], via: curve, note: 'west of the Nile at Abu Simbel' }
+        - { at: [31.8, 22.66], via: curve, note: 'west of the Nile at Primis' }
+        - { at: [32.19, 22.83], via: curve }
+        - { at: [32.37, 22.86], via: curve }
+        - { at: [32.55, 23.09], via: curve }
+        - { at: [32.72, 23.36], via: curve }
+        - { at: [32.73, 23.66], via: curve }
   sources:
     - source: philae-stele
       locator: 'Latin version'
@@ -890,7 +903,7 @@
     Lower Nubia from Philae to the Second Cataract: the Triacontaschoenus,
     thirty schoinoi above Syene, of the Philae stele of 29, which Cornelius
     Gallus set under a ruler of his own. Kush held it before; its outline is kush's own north of the cataract, cut across
-    the valley there. North of Maharraqa is dodecaschoenus, earlier in this file, which is
+    the valley there, a band 16 km each side of the river by convention. North of Maharraqa is dodecaschoenus, earlier in this file, which is
     cut out of it.
 
 - id: kush
@@ -898,26 +911,38 @@
   construction:
     - method: outline
       edge:
-        - [32.6, 24.0]
-        - [33.15, 24.0]
-        - { at: [33.1, 23.4], via: curve, note: 'the east bank of the Nile in Lower Nubia' }
-        - { at: [32.75, 22.95], via: curve }
-        - { at: [32.2, 22.8], via: curve }
-        - { at: [31.7, 22.5], via: curve, note: 'Abu Simbel' }
-        - { at: [31.45, 22.0], via: curve }
-        - { at: [31.1, 21.6], via: curve, note: 'the Second Cataract' }
-        - { at: [30.75, 21.1], via: curve }
-        - { at: [30.55, 20.7], via: curve }
-        - [30.6, 20.3]
-        - [30.3, 20.3]
-        - { at: [30.15, 20.75], via: curve }
-        - { at: [30.45, 21.1], via: curve }
-        - { at: [30.8, 21.4], via: curve }
-        - { at: [31.2, 21.65], via: curve }
-        - { at: [31.5, 22.15], via: curve }
+        - [32.72, 24.0]
+        - [33.04, 24.0]
+        - { at: [33.05, 23.66], via: curve }
+        - { at: [33.02, 23.28], via: curve, note: 'east of the Nile at Pselchis' }
+        - { at: [32.81, 22.93], via: curve }
+        - { at: [32.58, 22.64], via: curve }
+        - { at: [32.2, 22.54], via: curve }
         - { at: [32.0, 22.45], via: curve }
-        - { at: [32.45, 22.6], via: curve, note: 'the west bank' }
-        - { at: [32.75, 23.2], via: curve }
+        - { at: [31.72, 22.2], via: curve, note: 'east of the Nile at Abu Simbel' }
+        - { at: [31.49, 21.95], via: curve }
+        - { at: [31.3, 21.65], via: curve }
+        - { at: [31.12, 21.39], via: curve }
+        - { at: [30.88, 21.15], via: curve }
+        - { at: [30.73, 20.92], via: curve }
+        - { at: [30.52, 20.68], via: curve }
+        - { at: [30.49, 20.56], via: curve }
+        - [30.66, 20.3]
+        - [30.39, 20.3]
+        - { at: [30.21, 20.47], via: curve }
+        - { at: [30.28, 20.87], via: curve }
+        - { at: [30.47, 21.07], via: curve }
+        - { at: [30.65, 21.34], via: curve }
+        - { at: [30.86, 21.56], via: curve }
+        - { at: [31.04, 21.8], via: curve }
+        - { at: [31.23, 22.11], via: curve }
+        - { at: [31.51, 22.41], via: curve, note: 'west of the Nile at Abu Simbel' }
+        - { at: [31.8, 22.66], via: curve, note: 'west of the Nile at Primis' }
+        - { at: [32.19, 22.83], via: curve }
+        - { at: [32.37, 22.86], via: curve }
+        - { at: [32.55, 23.09], via: curve }
+        - { at: [32.72, 23.36], via: curve }
+        - { at: [32.73, 23.66], via: curve }
   sources:
     - source: sai-mission
       locator: 'Powerful Nubian kingdoms'
@@ -941,7 +966,8 @@
     frame (20.3°N), the northern reach of the Meroitic kingdom: Sai, inside the
     strip, was Meroe's from the third century BCE (sai-mission), and the
     Ptolemies' reach stopped at the cataract (Eller). The outline starts at
-    Philae, but Lower Nubia north of the cataract is triakontaschoinos,
+    Philae and runs 16 km each side of the river, a width that is a convention;
+    Lower Nubia north of the cataract is triakontaschoinos,
     earlier in this file, which is cut out of it.
 
 - id: garamantes
