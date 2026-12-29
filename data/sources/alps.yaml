@@ -24,3 +24,23 @@
     Leibniz-Zentrum für Archäologie, "Municipium Aelium Augustum - Augsburg", in
     its survey of the towns of Raetia
   url: https://www1.leiza.de/transformation/deutschland/staedteraetienbilder/augsburg/augsburg_engl.htm
+
+- id: sasel-kos-2002
+  kind: modern
+  citation: >-
+    M. Šašel Kos, "The boundary stone between Aquileia and Emona", Arheološki
+    vestnik 53 (2002) 373-382
+  url: https://ojs.zrc-sazu.si/av/article/download/8427/7771/22958
+
+- id: sasel-kos-2012
+  kind: modern
+  citation: >-
+    M. Šašel Kos, "Colonia Iulia Emona - the genesis of the Roman city",
+    Arheološki vestnik 63 (2012) 79-104
+  url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
+
+- id: ils-94
+  kind: ancient
+  citation: The inscription of the arch of Cottius at Segusio, CIL V 7231 = ILS 94
+  edition: the Latin text on Wikipedia, "Arch of Augustus (Susa)"
+  url: https://en.wikipedia.org/wiki/Arch_of_Augustus_%28Susa%29
