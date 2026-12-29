@@ -2485,7 +2485,7 @@
             the Caspian shore at Derbent
         - at: [48.3, 41.65]
           via: curve
-        - at: [47.86, 41.24]
+        - at: [47.86, 41.25]
           via: curve
           note: >-
             the Caucasus (Bazardüzü)
@@ -4409,12 +4409,28 @@
         - at: [27.79, 48.45]
           via: river
           note: up the Tyras
-        - at: [25.0, 48.1]
-          note: the northern Carpathians
-        - [23.2, 48.1]
+        - { at: [26.7, 48.3], via: curve }
+        - at: [25.6, 47.95]
+          via: curve
+          note: >-
+            the Carpathians, "the mountain-side of the Hercynian Forest", part of
+            which the Getae held (Strabo 7.3.1)
+        - { at: [24.5, 47.92], via: curve }
+        - { at: [23.5, 48.02], via: curve }
+        - { at: [22.6, 48.17], via: curve }
         - at: [21.8, 48.2]
+          via: curve
           note: the upper Tisza
   sources:
+    - source: strabo
+      locator: '7.3.1'
+      quote: >-
+        stretching as it does along the Ister on its southern side and on the
+        opposite side along the mountain-side of the Hercynian Forest (for the
+        land of the Getae also embraces a part of the mountains), afterwards
+        broadens out towards the north as far as the Tyregetae; but I cannot
+        tell the precise boundaries
+      supports: [construction]
     - source: strabo
       locator: '7.3.11'
       quote: >-
