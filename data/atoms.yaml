@@ -3966,8 +3966,9 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    The priest-dynasty of Zeus at Olba in the Tracheia, whose territory ran
-    down the Calycadnus to the coast (Strabo 14.5.10), outside the province.
+    The priest-dynasty of Zeus at Olba in the Tracheia, in the mountains
+    above Soli (Strabo 14.5.10), outside the province. No text read says its
+    ground ran down the Calycadnus: the outline there is a convention.
     Takes the Lamus from cilicia-campestris.
 
 - id: derbe
@@ -6258,7 +6259,7 @@
       locator: 'Grenzen'
       url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_deutsch.htm
       quote: >-
-        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr. kontrollierten die Noriker wohl auch das … Vorland der Ostalpen
+        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr. kontrollierten die Noriker wohl auch das … Vorland der Ostalpen westlich des Inns bis zur Donau, zeitweilig erstreckte sich ihr Einflussbereich im Osten bis zum Balaton
       supports: [construction]
     - source: sasel-kos-emona
       locator: 'p. 80'
@@ -6281,12 +6282,14 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    The Norican kingdom's ground between the Alps and the Danube, held once the
-    Boii were broken. The Danube is its north and the Inn its west, the lines
-    the later province had. It runs east past the Vienna Woods to Carnuntum,
-    which Velleius, looking back to 6 CE, calls a place of the Norican kingdom;
-    how far south
-    of Carnuntum it reached is not known, and that edge is a convention.
+    The Norican kingdom's ground between the Alps and the Danube. The Danube is
+    its north and the Inn its west, the lines the later province had (Ptolemy
+    2.13.1). It runs east past the Vienna Woods to Carnuntum, which Velleius,
+    looking back to 6 CE, calls a place of the Norican kingdom; how far south
+    of Carnuntum it reached is not known, and that edge is a convention. The
+    LEIZA survey has the Noricans hold the foreland west of the Inn after the
+    Boii were broken, and only for a time an influence east to Lake Balaton, so
+    it does not by itself put this ground in the kingdom.
 
 # --- The Sava, the Drava and the middle Danube -------------------------------
 
@@ -6341,7 +6344,8 @@
     The ground Augustus says he took up to the Danube (RG 30). Its north and
     east are the river; its south is a zone below the Sava towards the
     Dalmatians, as Strabo has it (7.5.10), with no line that any text gives; its west is Noricum,
-    and it stops short of Emona, a town of Italy (Šašel Kos). The strip of Noricum's side between the Alps and the
+    and it stops short of Emona, a town of Italy (Šašel Kos), though Pliny (3.147) counts it
+    among Pannonia's colonies. The strip of Noricum's side between the Alps and the
     Danube above Vienna is not in it.
 
 - id: illyricum-interior
@@ -7895,19 +7899,15 @@
       quote: >-
         What is called the land of Ideonnus and Cottius belongs to these Ligurians .
       supports: [construction]
-    - source: ils-94
-      locator: 'CIL V 7231 = ILS 94'
-      url: https://en.wikipedia.org/wiki/Arch_of_Augustus_%28Susa%29
-      quote: >-
-        SEGOVIORVM⸱SEGVSINORVM BELACORVM⸱CATVRIGVM⸱MEDVLLORVM⸱TEBAVIORVM⸱ADANATIVM
-      supports: [construction]
+    - { source: ils-94, locator: 'CIL V 7231' }
     - { source: natural-earth }
   confidence: uncertain
   review: needs-check
   note: >-
     The realm of Cottius round Segusio. His arch of 9-8 BCE names the
     communities under him, among them the Segusini of the Susa valley, the
-    Medulli of the Maurienne and the Caturiges of the upper Durance. No text
+    Medulli of the Maurienne and the Caturiges of the upper Durance; no edition
+    of the arch's text was read in a source that can back this. No text
     read gives their bounds, so the outline is a convention round those three.
     The trophy of 7-6 also lists Medulli and Caturiges as conquered, so parts
     of both may have lain outside his realm.
@@ -8118,7 +8118,7 @@
       supports: [construction]
     - { source: mapterhorn }
     - { source: natural-earth }
-  confidence: probable
+  confidence: uncertain
   review: needs-check
   note: >-
     The Spanish side of the Pyrenees beyond the line of the older province: the
@@ -8412,10 +8412,16 @@
       quote: >-
         Germania has also the Salas River; and it was between the Salas and the Rhenus that Drusus Germanicus , while he was successfully carrying on the war, came to his end.
       supports: [construction]
-    - source: livius-marktbreit
-      locator: 'Marktbreit'
+    - source: strabo
+      locator: '7.1.4'
       quote: >-
-        a large base was built on a hilltop
+        if Augustus had allowed his generals to cross the Albis
+      supports: [construction]
+    - source: marktbreit-tafel-1
+      locator: 'Das große Lager von Marktbreit'
+      quote: >-
+        das Lager auf dem Kapellenberg … daß es in die Zeit der Konsolidierung
+        römischer Herrschaft in Germanien gehört
       supports: [construction]
     - { source: hydrorivers }
     - { source: natural-earth }

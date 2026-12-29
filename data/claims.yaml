@@ -10865,13 +10865,26 @@
     Nauportus and Emona were probably won in Caesar's proconsulate and added to
     Cisalpine Gaul (Šašel Kos 2012). The Carnic valleys are drawn with them.
   sources:
-    - source: sasel-kos-2012
+    - source: sasel-kos-emona
       locator: 'p. 80'
       url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
       quote: >-
-        Nauportus and Emona during Caesar’s proconsulate
-        and annexed them to Cisalpine Gaul
+        The Romans probably conquered the regions of Nauportus and Emona during
+        Caesar’s proconsulate and annexed them to Cisalpine Gaul
       supports: [polity, relation, from]
+    - source: appian
+      locator: 'BC 5.3'
+      quote: >-
+        After the battle of Philippi … It was decided, at the instance of
+        Octavius, to make Cisalpine Gaul free, as the elder Caesar had intended.
+      supports: [to]
+    - source: cassius-dio
+      locator: '48.12.5'
+      quote: >-
+        Gallia Togata, which had been included by this time in the district of
+        Italy in order that no one else, under the plea of ruling that province,
+        should keep soldiers south of the Alps.
+      supports: [to]
 
 - atom: alpes-iuliae
   polity: italia
@@ -10882,20 +10895,39 @@
   review: needs-check
   note: >-
     Italy's with the rest of Cisalpine Gaul after Philippi. Šašel Kos gives 41
-    for the incorporation; the year is Cisalpina's here.
+    for the incorporation; the year is Cisalpina's here. Pliny (3.147) counts
+    Emona among Pannonia's colonies; Šašel Kos argues from a boundary stone
+    that it was Italy's from the start.
   sources:
-    - source: sasel-kos-2012
+    - source: appian
+      locator: 'BC 5.3'
+      quote: >-
+        After the battle of Philippi … It was decided, at the instance of
+        Octavius, to make Cisalpine Gaul free, as the elder Caesar had intended.
+      supports: [from]
+    - source: cassius-dio
+      locator: '48.12.5'
+      quote: >-
+        Gallia Togata, which had been included by this time in the district of
+        Italy in order that no one else, under the plea of ruling that province,
+        should keep soldiers south of the Alps.
+      supports: [polity, relation]
+    - source: sasel-kos-emona
       locator: 'p. 80'
       url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
       quote: >-
-        It was incorporated into Italy as late
-        as 41 BC, after the battle of Philippi
-      supports: [polity, relation, from]
-    - source: pliny-nh
-      locator: '3.130'
+        It was incorporated into Italy as late as 41 BC, after the battle of
+        Philippi
+      supports: [polity, relation]
+    - source: sasel-kos-2002
+      locator: 'p. 379'
+      url: https://ojs.zrc-sazu.si/av/article/download/8427/7771/22958
       quote: >-
-        Julienses to the Carni
-      supports: [to]
+        The new boundary stone, which is probably dated to the reign of
+        Augustus, and should, as we have argued, certainly not be dated later
+        than the reign of Claudius, must be considered proof that Emona already
+        belonged to Italy in this period.
+      supports: [polity, to]
 
 - atom: vasconia
   polity: hispania-citerior
@@ -10913,14 +10945,20 @@
       quote: >-
         In the west almost all Spain had been subjugated, except that part which
         adjoins the cliffs where the Pyrenees end
-      supports: [polity, relation, from]
+      supports: [relation, from]
+    - source: cassius-dio
+      locator: '53.25.2'
+      quote: >-
+        he was detained by the revolt of the Salassi and by the hostility of the
+        Cantabri and Astures
+      supports: [from]
     - source: pliny-nh
       locator: '4.110'
       quote: >-
         that of the Nearer Spain, otherwise called Tarraconensis . On leaving
         the Pyrenees and proceeding along the coast, we meet with the forest
         ranges of the Vascones , Olarso , the towns of the Varduli
-      supports: [polity, to]
+      supports: [polity, relation, to]
 - atom: alpes-italicae
   polity: italia
   relation: citizen-territory
@@ -11066,13 +11104,19 @@
     - source: tacitus-germania
       locator: '29'
       quote: >-
-        Manet honos et antiquae societatis insigne
+        Batavi non multum ex ripa, sed insulam Rheni amnis colunt … Manet honos
+        et antiquae societatis insigne
       supports: [polity, relation]
     - source: tacitus-ann
       locator: '2.6'
       quote: >-
         The Isle of Batavia was ordained as the meeting place
       supports: [to]
+    - source: tacitus-ann
+      locator: '2.11'
+      quote: >-
+        the leader of the Batavians , Chariovalda
+      supports: [polity, relation, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -11263,8 +11307,26 @@
       locator: 'Grenzen'
       url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_deutsch.htm
       quote: >-
-        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr. kontrollierten die Noriker wohl auch das … Vorland der Ostalpen
+        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr.
+        kontrollierten die Noriker wohl auch das … Vorland der Ostalpen
+        westlich des Inns bis zur Donau, zeitweilig erstreckte sich ihr
+        Einflussbereich im Osten bis zum Balaton
       supports: [polity, from]
+    - source: toth-1977
+      locator: 'Carnuntum and the deserta Boiorum'
+      url: https://ojs.zrc-sazu.si/av/article/download/9348/8439/25435
+      quote: >-
+        Carnuntum hat mit den deserta Boiorum zusammen im Jahre 6 u. Z.
+        tatsächlich zum
+      supports: [polity]
+    - source: sasel-kos-emona
+      locator: 'p. 80'
+      url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
+      quote: >-
+        The influence of the Norican kings, particularly in the first century BC,
+        seems to have reached far and wide; Carnuntum, too, had not belonged to
+        Pannonia at the beginning of its history
+      supports: [polity]
     - source: caesar-bc
       locator: '1.18'
       url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0076:book=1:chapter=18
@@ -11280,7 +11342,10 @@
   review: needs-check
   note: >-
     The foreland to the Danube, which the Boii held or overshadowed until they
-    were broken; the Noricans' hold on it after that is a modern inference.
+    were broken; the Noricans' hold on it after that is a modern inference. The
+    LEIZA survey writes of the foreland west of the Inn, and of an influence
+    east to Lake Balaton for a time; for this ground between the Inn and
+    Carnuntum it rests on the latter, and on Carnuntum's being Noricum's.
 
 - atom: noricum-danubianum
   polity: noricum
@@ -11298,6 +11363,21 @@
       locator: '2.109.5'
       quote: >-
         while from Carnuntum , the nearest point of Noricum in this direction
+      supports: [polity]
+    - source: toth-1977
+      locator: 'Carnuntum and the deserta Boiorum'
+      url: https://ojs.zrc-sazu.si/av/article/download/9348/8439/25435
+      quote: >-
+        Carnuntum hat mit den deserta Boiorum zusammen im Jahre 6 u. Z.
+        tatsächlich zum
+      supports: [polity]
+    - source: sasel-kos-emona
+      locator: 'p. 80'
+      url: https://ojs.zrc-sazu.si/av/article/download/7992/7874/23465
+      quote: >-
+        The influence of the Norican kings, particularly in the first century BC,
+        seems to have reached far and wide; Carnuntum, too, had not belonged to
+        Pannonia at the beginning of its history
       supports: [polity]
     - source: kneissl-1979
       locator: 'p. 273'
@@ -28857,13 +28937,13 @@
       locator: '51.26.5'
       quote: >-
         he marched upon Genucla, the most strongly defended fortress of the
-        kingdom of Zyraxes
-      supports: [polity, from]
+        kingdom of Zyraxes … he took the place
+      supports: [polity, relation, from, to]
     - source: cassius-dio
       locator: '51.26.6'
       quote: >-
         These were his achievements among the Getae
-      supports: [to]
+      supports: [polity]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -28903,12 +28983,26 @@
         former kingdom of Thracia becomes Roman province and when former ripa
         Thraciae is also included in Moesia.
       supports: [polity, to]
+    - source: tacitus-ann
+      locator: '2.64'
+      quote: >-
+        Thrace was divided between his son Rhoemetalces (later Rhoemetalces III ),
+        who was known to have opposed his father’s stratagems, and the sons of
+        Cotys
+      supports: [polity, to]
+    - source: tacitus-ann
+      locator: '2.64'
+      quote: >-
+        as the latter were not yet adults, they were placed under the guardianship
+        of an ex-praetor, Trebellenus Rufus
+      supports: [relation]
   confidence: uncertain
   review: needs-check
   note: >-
     Ovid, in his fourth autumn of exile, has the Getae take Aegyssus from the
-    Odrysians, and the Thracian king's town recovered by a Roman officer. Scholars
-    call the whole bank below Novae the Thracian bank until Claudius. That the
+    Odrysians, and the Thracian king's town recovered by a Roman officer. Matei-Popescu
+    speaks of a ripa Thraciae, at least as far as Novae and hard to bound beyond
+    it, that went to Moesia when Thrace became a province under Claudius. That the
     inner Dobrudja was the kings' too is inferred from that.
 
 - atom: serdi
@@ -28920,8 +29014,9 @@
     - source: cassius-dio
       locator: '51.25.4'
       quote: >-
-        He succeeded in subduing some of them, namely the Maedi and the Serdi
-      supports: [polity, from, to]
+        the Thracians who had harassed him during his return from Moesia … He
+        succeeded in subduing some of them, namely the Maedi and the Serdi
+      supports: [polity, relation, from, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -28963,7 +29058,7 @@
       url: https://www.thelatinlibrary.com/obsequens.html
       quote: >-
         Maedorum in Macedonia gens provinciam cruente vastavit.
-      supports: [polity, from]
+      supports: [polity, relation, from]
     - source: cassius-dio
       locator: '51.25.4'
       quote: >-
@@ -28983,8 +29078,9 @@
     - source: tacitus-ann
       locator: '12.62'
       quote: >-
-        Beginning with the treaty … struck with ourselves, at the time of our war
-        against the pretender
+        the Byzantines , when granted an opportunity to speak … Beginning with
+        the treaty … struck with ourselves, at the time of our war against the
+        pretender
       supports: [polity, relation, from]
     - source: pliny-nh
       locator: '4.46'
