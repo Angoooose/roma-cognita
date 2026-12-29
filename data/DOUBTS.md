@@ -6,6 +6,22 @@ Each record affected carries its own `review` status (`draft` or `needs-check`),
 its confidence, and a `note` with the reasoning; this file gathers the open
 questions by region. `npm run data:validate` prints every record still to check.
 
+## Fields no source states
+
+`npm run data:validate` lists every field without a quote. The larger groups:
+
+- _Towns' beginnings._ Most towns that start before 133 BCE rest on a text or on
+  Pleiades attesting them both before and through that time. For some nothing read
+  shows them in being by 133: Ruspina, Lutetia, Durocortorum, Cenabum, Alesia,
+  Pola, Misenum, Fanum and several Mauretanian ports in the West; Berytus (razed
+  by Tryphon, Strabo 16.2.19), Palmyra, Tavium, Cabira, Cremna and Lystra in the
+  East. Comama, Olbasa and Germa start with their colonies, though two were older.
+- _Seleucid and Hasmonean holders._ That the Seleucids held Paneas, the Massyas,
+  Ituraea, Peraea, Idumaea and Galilee, and Hyrcanus and Antigonus some of them
+  later, is inferred from who held the country round them.
+- _The Greek cities of the western Pontus_ are one polity of kind `league` for
+  want of a closer kind; no text read shows them leagued in these years.
+
 ## Italy and the islands
 
 - _How Italy is split before the Social War_ (README decision 22). The frontier
