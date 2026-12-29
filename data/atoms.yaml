@@ -668,20 +668,20 @@
         - [33.82, 31.6]
     - method: outline
       edge:
-        - { at: [28.55, 28.45], via: curve, note: the Bahariya oasis (Oasis Parva) }
+        - { at: [28.55, 28.45], via: curve, note: 'the Bahariya oasis (Oasis Parva)' }
         - { at: [28.95, 28.5], via: curve }
         - { at: [29.2, 28.1], via: curve }
         - { at: [28.85, 27.85], via: curve }
         - { at: [28.6, 28.0], via: curve }
     - method: outline
       edge:
-        - { at: [27.65, 27.35], via: curve, note: the Farafra oasis }
+        - { at: [27.65, 27.35], via: curve, note: 'the Farafra oasis' }
         - { at: [28.15, 27.25], via: curve }
         - { at: [28.25, 26.75], via: curve }
         - { at: [27.8, 26.7], via: curve }
     - method: outline
       edge:
-        - { at: [28.55, 25.75], via: curve, note: the Dakhla oasis }
+        - { at: [28.55, 25.75], via: curve, note: 'the Dakhla oasis' }
         - { at: [29.4, 25.65], via: curve }
         - { at: [29.4, 25.35], via: curve }
         - { at: [28.6, 25.45], via: curve }
@@ -827,15 +827,15 @@
   construction:
     - method: outline
       edge:
-        - [32.52, 24.0]
-        - [33.2, 24.0]
-        - {
-            at: [33.2, 23.4],
-            note: 'drawn wide of the edge of triakontaschoinos, to leave no sliver',
-          }
-        - { at: [32.93, 23.07] }
-        - { at: [32.66, 23.06], note: Hiera Sykaminos (Maharraqa) }
-        - { at: [32.66, 23.22] }
+        - [32.6, 23.96]
+        - [33.08, 23.96]
+        - { at: [33.18, 23.75], via: curve }
+        - { at: [33.16, 23.4], via: curve }
+        - { at: [33.0, 23.18], via: curve }
+        - { at: [32.9, 23.06], via: curve }
+        - { at: [32.62, 23.04], note: 'Hiera Sykaminos (Maharraqa)' }
+        - { at: [32.62, 23.25], via: curve }
+        - { at: [32.58, 23.6], via: curve }
   sources:
     - source: eller-2025
       locator: 'p. 69'
@@ -849,8 +849,9 @@
   note: >-
     The northern end of Lower Nubia, from Philae to Hiera Sykaminos: the
     Dodecaschoenus, which Rome kept when the rest of Lower Nubia went back to
-    Kush (Eller). Its sides are triakontaschoinos' own, cut across the valley
-    at Maharraqa. Takes Philae from aegyptus.
+    Kush (Eller). It is the Nile valley between those ends, with rounded sides
+    that hold triakontaschoinos' band. Aegyptus, earlier in this file, holds the
+    ground down to just south of Philae.
 
 - id: triakontaschoinos
   evidence: schematic
@@ -859,18 +860,18 @@
       edge:
         - [32.6, 24.0]
         - [33.15, 24.0]
-        - { at: [33.1, 23.4], via: curve, note: the east bank of the Nile in Lower Nubia }
+        - { at: [33.1, 23.4], via: curve, note: 'the east bank of the Nile in Lower Nubia' }
         - { at: [32.75, 22.95], via: curve }
         - { at: [32.2, 22.8], via: curve }
-        - { at: [31.7, 22.5], via: curve, note: Abu Simbel }
+        - { at: [31.7, 22.5], via: curve, note: 'Abu Simbel' }
         - { at: [31.45, 22.0], via: curve }
-        - { at: [31.1, 21.6], via: curve, note: the Second Cataract }
+        - { at: [31.1, 21.6], via: curve, note: 'the Second Cataract' }
         - [30.9, 21.55]
         - [31.05, 21.75]
         - [31.2, 21.65]
         - { at: [31.5, 22.15], via: curve }
         - { at: [32.0, 22.45], via: curve }
-        - { at: [32.45, 22.6], via: curve, note: the west bank }
+        - { at: [32.45, 22.6], via: curve, note: 'the west bank' }
         - { at: [32.75, 23.2], via: curve }
   sources:
     - source: philae-stele
@@ -899,12 +900,12 @@
       edge:
         - [32.6, 24.0]
         - [33.15, 24.0]
-        - { at: [33.1, 23.4], via: curve, note: the east bank of the Nile in Lower Nubia }
+        - { at: [33.1, 23.4], via: curve, note: 'the east bank of the Nile in Lower Nubia' }
         - { at: [32.75, 22.95], via: curve }
         - { at: [32.2, 22.8], via: curve }
-        - { at: [31.7, 22.5], via: curve, note: Abu Simbel }
+        - { at: [31.7, 22.5], via: curve, note: 'Abu Simbel' }
         - { at: [31.45, 22.0], via: curve }
-        - { at: [31.1, 21.6], via: curve, note: the Second Cataract }
+        - { at: [31.1, 21.6], via: curve, note: 'the Second Cataract' }
         - { at: [30.75, 21.1], via: curve }
         - { at: [30.55, 20.7], via: curve }
         - [30.6, 20.3]
@@ -915,7 +916,7 @@
         - { at: [31.2, 21.65], via: curve }
         - { at: [31.5, 22.15], via: curve }
         - { at: [32.0, 22.45], via: curve }
-        - { at: [32.45, 22.6], via: curve, note: the west bank }
+        - { at: [32.45, 22.6], via: curve, note: 'the west bank' }
         - { at: [32.75, 23.2], via: curve }
   sources:
     - source: sai-mission
@@ -1438,9 +1439,11 @@
         - [34.6, 31.93]
         - at: [34.84, 31.93]
           note: the southern edge of the territory of Joppa
-        - [34.92, 31.85]
-        - [34.85, 31.72]
+        - { at: [34.9, 31.84], via: curve }
+        - { at: [34.83, 31.75], via: curve }
+        - { at: [34.7, 31.71], via: curve }
         - at: [34.55, 31.72]
+          via: curve
           note: north of Ascalon
         - [34.3, 31.75]
   sources:
@@ -1612,17 +1615,23 @@
   construction:
     - method: outline
       edge:
-        - [35.55, 33.3]
-        - at: [35.69, 33.3]
-          note: Paneas, under Hermon
-        - [35.9, 33.25]
-        - [36.0, 33.05]
-        - [36.0, 32.75]
-        - [35.85, 32.7]
-        - at: [35.62, 32.85]
-          note: the east shore of the Sea of Galilee
-        - at: [35.55, 33.0]
-          note: Ulatha, the Huleh valley
+        - at: [35.6, 33.3]
+          via: curve
+          note: the springs of the Jordan, under Libanus, where Agrippa's country began (Josephus BJ 3.57)
+        - { at: [35.71, 33.33], via: curve, note: 'Paneas, under Hermon' }
+        - { at: [35.85, 33.35], via: curve, note: 'the southern flank of Hermon' }
+        - { at: [35.98, 33.27], via: curve }
+        - { at: [36.06, 33.12], via: curve, note: 'towards Trachon' }
+        - { at: [35.99, 32.98], via: curve }
+        - { at: [35.97, 32.83], via: curve, note: 'Golan (Gaulane) inside' }
+        - { at: [35.95, 32.72], via: curve }
+        - { at: [35.82, 32.69], via: curve }
+        - { at: [35.66, 32.75], via: curve }
+        - at: [35.62, 32.9]
+          via: curve
+          note: the east shore of the Sea of Galilee, Gaulanitis
+        - { at: [35.59, 33.05], via: curve, note: 'the west side of the Huleh, Ulatha' }
+        - { at: [35.56, 33.18], via: curve }
   sources:
     - source: josephus-aj
       locator: '15.360'
@@ -1635,25 +1644,53 @@
         He also gave Gaulonitis, and Trachonitis, and Paneas to Philip
       supports: [construction]
     - { source: natural-earth }
+    - source: josephus-bj
+      locator: '3.57'
+      quote: >-
+        This [last] country begins at Mount Libanus , and the fountains of Jordan , and reaches breadthways to the lake of Tiberias
+      supports: [construction]
+    - source: schurer-1890
+      locator: '§ 17, p. 11'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        embracing the lowlands east of the Jordan from its source down to the southern point of the lake of Gennezaret
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    Zenodorus' country between Trachonitis and Galilee, with Ulatha and Paneas, and Gaulanitis, which went with it to Philip. Schematic: no line of it is described.
+    Zenodorus' country between Trachon and Galilee, with Ulatha and Paneas, and
+    Gaulanitis, which went with it to Philip. Schürer takes Gaulanitis to be the
+    modern Jaulan, the ground east of the Jordan from its source to the foot of
+    the lake, and Josephus puts the start of Agrippa's country at Libanus and
+    the springs of the Jordan. Nothing describes a line on the north or east, so
+    the edge is a rounded convention that keeps Ulatha, Paneas, Gamala and Golan
+    inside and Trachonitis and Batanaea out.
 
 - id: massyas
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [35.75, 33.75]
-          note: the southern limit, by convention
-        - [35.82, 34.0]
-        - [36.0, 34.35]
-        - at: [36.4, 34.4]
-          note: the sources of the Orontes
-        - [36.5, 34.15]
-        - [36.25, 33.85]
-        - [36.0, 33.75]
+        - at: [35.76, 33.62]
+          via: curve
+          note: the southern end, by convention, north of where the plain narrows
+        - { at: [35.81, 33.78], via: curve, note: 'the foot of the Lebanon' }
+        - { at: [35.9, 33.84], via: curve }
+        - { at: [36.0, 33.92], via: curve }
+        - { at: [36.07, 34.03], via: curve }
+        - { at: [36.13, 34.14], via: curve }
+        - { at: [36.25, 34.2], via: curve }
+        - { at: [36.32, 34.27], via: curve }
+        - { at: [36.36, 34.38], via: curve }
+        - { at: [36.41, 34.43], via: curve, note: 'the sources of the Orontes' }
+        - { at: [36.47, 34.36], via: curve }
+        - { at: [36.4, 34.23], via: curve, note: 'the foot of the Antilebanon' }
+        - { at: [36.32, 34.13], via: curve }
+        - { at: [36.25, 34.01], via: curve, note: 'Heliopolis inside' }
+        - { at: [36.14, 33.93], via: curve }
+        - { at: [36.02, 33.81], via: curve }
+        - { at: [35.9, 33.66], via: curve }
+        - { at: [35.83, 33.6], via: curve }
   sources:
     - source: strabo
       locator: '16.2.19'
@@ -1661,10 +1698,22 @@
         two legions were stationed there by Agrippa , who also added to it a large portion of the territory of Massyas , as far as the sources of the Orontes .
       supports: [construction]
     - { source: natural-earth }
+    - source: strabo
+      locator: '16.2.18'
+      quote: >-
+        The Ituraeans and Arabians , all of whom are freebooters, occupy the whole of the mountainous tracts. The husbandmen live in the plains
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    The part of the Massyas (the Beqaa) given to the colony of Berytus, with Heliopolis. Strabo gives its northern end; the southern line is a convention.
+    The part of the Massyas given to the colony of Berytus, with Heliopolis.
+    Strabo gives it as a plain whose mountainous tracts the Ituraeans held
+    (16.2.18), so the outline is the floor of the Beqaa between the feet of the
+    Lebanon and the Antilebanon, read off the elevation model, and the mountains
+    stay with ituraea. Strabo gives its northern end at the sources of the
+    Orontes; the southern end is a convention, and how much of the plain the
+    colony had is not stated. Chalcis, which Strabo puts in the mountainous
+    part, is left to ituraea.
 
 - id: ituraea
   evidence: schematic
@@ -1734,8 +1783,8 @@
       edge:
         - { at: [36.5, 34.45], via: curve }
         - { at: [36.95, 34.5], via: curve }
-        - { at: [37.15, 34.8], via: curve, note: the steppe east of Emesa }
-        - { at: [36.95, 35.1], via: curve, note: Arethusa inside }
+        - { at: [37.15, 34.8], via: curve, note: 'the steppe east of Emesa' }
+        - { at: [36.95, 35.1], via: curve, note: 'Arethusa inside' }
         - { at: [36.6, 35.1], via: curve }
         - { at: [36.42, 34.8], via: curve }
   sources:
@@ -1998,15 +2047,24 @@
   construction:
     - method: outline
       edge:
-        - [36.0, 33.05]
-        - [36.2, 33.25]
-        - [36.5, 33.35]
-        - [36.62, 33.35]
-        - [36.45, 33.1]
-        - [36.25, 32.75]
-        - [36.2, 32.6]
-        - at: [36.0, 32.6]
-          note: the Yarmuk headwaters
+        - at: [35.93, 32.66]
+          via: curve
+          note: the upper Yarmuk
+        - { at: [35.9, 32.9], via: curve, note: 'the edge of Gaulanitis, cut by paneas' }
+        - { at: [36.0, 33.1], via: curve }
+        - { at: [36.2, 33.14], via: curve, note: 'Aere inside' }
+        - { at: [36.34, 33.21], via: curve }
+        - {
+            at: [36.48, 33.24],
+            via: curve,
+            note: 'the north end of the Lejah (Trachonitis)',
+          }
+        - { at: [36.6, 33.15], via: curve }
+        - { at: [36.6, 33.0], via: curve }
+        - { at: [36.5, 32.86], via: curve }
+        - { at: [36.42, 32.72], via: curve }
+        - { at: [36.35, 32.55], via: curve }
+        - { at: [36.15, 32.55], via: curve, note: "Adraa (Der'a) in Batanaea" }
   sources:
     - source: josephus-aj
       locator: '15.343'
@@ -2019,10 +2077,25 @@
         but Batanea , and Trachonitis , and Auranitis , and certain parts of Zeno 's house about Jamnia , with a revenue of a hundred talents, were made subject to Philip
       supports: [construction]
     - { source: natural-earth }
+    - source: schurer-1890
+      locator: '§ 17, p. 11'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        is the rugged plateau south of Damascus, stretching on to Bostra, which is now called the Lejah.
+      supports: [construction]
+    - source: josephus-aj
+      locator: '17.23'
+      quote: >-
+        in the toparchy called Batanea , which country is bounded with Trachonitis
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    Trachonitis, Batanaea and the western Auranitis, as far as the province's desert edge (the syria atom's). The bounds are schematic.
+    Batanaea, the plain round Adraa (Der'a), with Trachonitis, the rocky plateau
+    of the Lejah to its north-east, both as Schürer places them, as far east as
+    the syria atom's desert edge allows the rest to be auranitis'. No line of
+    either is described: the edge is a rounded convention round the known
+    places.
 
 - id: syria
   evidence: schematic
@@ -2031,7 +2104,9 @@
       edge:
         - at: [36.15, 36.72]
           note: the Syrian Gates, the frontier with Cilicia
-        - [36.4, 37.0]
+        - [36.3, 37.2]
+        - [36.4, 37.55]
+        - [36.6, 37.45]
         - [36.85, 37.3]
         - [37.35, 37.0]
         - [37.87, 37.06]
@@ -2113,13 +2188,20 @@
   construction:
     - method: outline
       edge:
-        - [36.0, 33.3]
-        - [36.65, 33.35]
-        - [36.85, 33.0]
-        - [36.85, 32.6]
-        - at: [36.5, 32.58]
-          note: north of Bostra, which stayed Nabataean
-        - [36.0, 32.6]
+        - { at: [36.3, 33.1], via: curve }
+        - { at: [36.55, 33.23], via: curve }
+        - { at: [36.75, 33.06], via: curve }
+        - { at: [36.86, 32.88], via: curve }
+        - { at: [36.91, 32.68], via: curve, note: 'the eastern slope of the Jebel Hauran' }
+        - { at: [36.82, 32.52], via: curve }
+        - { at: [36.64, 32.47], via: curve }
+        - {
+            at: [36.48, 32.57],
+            via: curve,
+            note: 'north of Bostra, which stayed Nabataean',
+          }
+        - { at: [36.25, 32.58], via: curve }
+        - { at: [36.15, 32.8], via: curve }
   sources:
     - source: josephus-aj
       locator: '15.343'
@@ -2127,10 +2209,19 @@
         he bestowed on him Trachon , and Batanea , and Auranitis
       supports: [construction]
     - { source: natural-earth }
+    - source: schurer-1890
+      locator: '§ 17, p. 12'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        Auranitis is undoubtedly the country round about the mountain peak, which now is called Jebel Hauran.
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    The Hauran beyond the desert edge of the syria atom, with Canatha: ground no earlier record claims. The bounds are schematic.
+    Auranitis, which Schürer places round the Jebel Hauran, with Canatha: the
+    ground beyond the desert edge of the syria atom, which no earlier record
+    claims. No line of it is described: the eastern edge rounds the foot of the
+    mountain.
 
 - id: cyprus
   evidence: surveyed
@@ -2843,7 +2934,11 @@
   construction:
     - method: outline
       edge:
-        - { at: [36.1, 40.5], via: curve, note: the temple territory of Comana on the Iris }
+        - {
+            at: [36.1, 40.5],
+            via: curve,
+            note: 'the temple territory of Comana on the Iris',
+          }
         - { at: [36.55, 40.52], via: curve }
         - { at: [36.62, 40.25], via: curve }
         - { at: [36.15, 40.2], via: curve }
@@ -2886,15 +2981,31 @@
   construction:
     - method: outline
       edge:
-        - at: [34.95, 40.9]
-          note: the Halys
-        - at: [35.25, 41.2]
-          note: behind the coastal range
-        - [35.9, 41.1]
-        - at: [36.0, 40.95]
-          note: the lake Stephane (Ladik), towards Phanaroea
-        - [35.6, 40.85]
-        - [35.1, 40.85]
+        - at: [34.81, 41.17]
+          note: the Halys, where the Amaseians' Pimolisene ends
+        - at: [35.52, 41.29]
+          via: river
+          note: down the Halys round its bend, past Neapolis
+        - {
+            at: [35.75, 41.2],
+            via: curve,
+            note: 'the edge of Gazelonitis and the Amisene, behind the coastal range',
+          }
+        - { at: [36.0, 41.04], via: curve }
+        - {
+            at: [36.13, 40.92],
+            via: curve,
+            note: 'Phanaroea beyond the lake Stephane (Ladik)',
+          }
+        - { at: [36.02, 40.83], via: curve }
+        - { at: [35.8, 40.87], via: curve }
+        - {
+            at: [35.62, 40.93],
+            via: curve,
+            note: 'the hot springs of the Phazemonitae (Havza) inside',
+          }
+        - { at: [35.33, 41.0], via: curve, note: 'Sagylium inside' }
+        - { at: [35.05, 41.07], via: curve }
   sources:
     - source: strabo
       locator: 12.3.38
@@ -2906,32 +3017,41 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Phazemonitis, with Pompey's city of Neapolis (Strabo 12.3.38), which went
-    to the kings of Paphlagonia and with them into the province of Galatia in
-    6/5 BCE (Magie I 465). The lines are approximate. Cut out of pontus-inner.
+    Phazemonitis, with Pompey's city of Neapolis, which went to the kings of
+    Paphlagonia and with them into the province of Galatia in 6/5 BCE (Magie I
+    465). Strabo bounds it by Gazelonitis and the Amisene, the Halys, Phanaroea
+    and the Amaseians, and puts the lake Stephane in it (12.3.38). The Halys
+    side follows the river; the others are rounded conventions round Neapolis,
+    the lake, the hot springs and Sagylium. Cut out of pontus-inner.
 
 - id: amaseia
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [34.95, 40.9]
+        - [35.1, 41.1]
+        - at: [34.81, 41.17]
           note: the Halys
-        - [35.1, 40.85]
-        - [35.6, 40.85]
-        - [36.0, 40.93]
-        - at: [36.1, 40.6]
-          note: towards Phanaroea
-        - [35.7, 40.42]
-        - at: [35.65, 40.22]
-          note: west of Zela
-        - [36.25, 40.08]
-        - at: [36.25, 39.92]
+        - at: [34.67, 40.67]
+          via: river
+          note: up the Halys past Pimolisa, the Pimolisene
+        - { at: [34.72, 40.42], via: curve, note: 'Ximene' }
+        - { at: [35.1, 40.3], via: curve, note: 'the edge of the Trocmi' }
+        - { at: [35.6, 39.98], via: curve }
+        - { at: [36.1, 39.9], via: curve }
+        - at: [36.3, 39.98]
           note: Sebastopolis (Carana) inside
-        - [36.1, 39.95]
-        - at: [35.6, 40.15]
-          note: south of Zela
-        - [35.1, 40.45]
+        - at: [36.0, 40.13]
+          via: crest
+          note: the range between the Scylax and the territory of Zela (Magie)
+        - at: [35.72, 40.23]
+          via: crest
+        - { at: [35.63, 40.36], via: curve, note: 'west of Zela' }
+        - { at: [35.75, 40.46], via: curve }
+        - { at: [36.0, 40.5], via: curve }
+        - { at: [36.12, 40.65], via: curve, note: 'towards Phanaroea' }
+        - { at: [36.08, 40.88], via: curve }
+        - [35.6, 41.05]
   sources:
     - source: strabo
       locator: 12.3.39
@@ -2947,21 +3067,29 @@
         formed by the mountain-range extending along the right bank of the
         Scylax and separating the river-basin from the territory of Zela
       supports: [construction]
+    - source: strabo
+      locator: '12.3.39'
+      quote: >-
+        then comes the Diacopene and Pimolisene country, all of which is fertile, extending to the Halys River.
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
-    The country of Amaseia down to the Trocmi (Strabo 12.3.39) and the Scylax
-    valley with Carana, added to the province of Galatia in 3/2 BCE (Magie I 465–466).
-    Zela stayed with Pontus. The lines are approximate. Cut out of pontus-inner.
+    The country of Amaseia: north along the Halys through the Pimolisene, west
+    and south through Babanomus and Ximene to Cappadocia and the Trocmi (Strabo
+    12.3.39), with the Scylax valley and Carana, added to the province of
+    Galatia in 3/2 BCE (Magie I 465–466). Zela stayed with Pontus, and Magie
+    puts that frontier on the range along the Scylax. The Halys and that range
+    are the only sides with a line; the rest is a rounded convention. Cut out of
+    pontus-inner.
 
 - id: pontus-inner
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [34.95, 40.9]
-          note: the Halys
-        - [35.25, 41.2]
+        - [35.4, 40.6]
+        - [35.5, 41.0]
         - at: [35.9, 41.1]
           note: behind the coastal range; Amisus stays with the coast
         - [36.6, 41.0]
@@ -2974,10 +3102,9 @@
         - at: [37.2, 39.6]
           note: south of Megalopolis (Sebasteia)
         - [36.7, 39.6]
-        - [36.1, 39.95]
-        - at: [35.6, 40.15]
-          note: south of Zela
-        - [35.1, 40.45]
+        - [36.2, 39.93]
+        - [35.85, 40.1]
+        - [35.5, 40.2]
   sources:
     - source: magie-1950
       locator: 'vol. I, pp. 434–435'
@@ -3038,14 +3165,23 @@
   construction:
     - method: outline
       edge:
-        - [33.3, 41.2]
-        - [34.2, 41.08]
-        - [34.95, 40.9]
-        - [35.0, 41.3]
-        - [34.6, 41.55]
+        - at: [33.4, 41.38]
+          note: the head of the Amnias
         - at: [33.9, 41.68]
-          note: the range between the Amnias and the sea
-        - [33.3, 41.58]
+          via: crest
+          note: the watershed between the Amnias and the sea
+        - { at: [34.5, 41.72], via: crest }
+        - { at: [35.05, 41.45], via: crest }
+        - [35.13, 41.37]
+        - at: [34.81, 41.17]
+          via: river
+          note: up the Halys
+        - { at: [34.4, 41.2], via: crest }
+        - at: [33.87, 41.1]
+          via: crest
+          note: Mount Olgassys
+        - { at: [33.4, 41.15], via: crest }
+        - { at: [33.3, 41.27], via: curve }
   sources:
     - source: magie-1950
       locator: vol. I, p. 434
@@ -3053,12 +3189,19 @@
       quote: >-
         the basin of the river Amnias with the city of Pompeiopolis
       supports: [construction]
+    - source: strabo
+      locator: '12.3.40'
+      quote: >-
+        the country round Mt. Olgassys , contiguous to Sinopis. Mt. Olgassys is extremely high and hard to travel. … And round it lies fairly good territory, both Blaene and Domanitis, through which latter flows the Amnias River.
+      supports: [construction]
   confidence: uncertain
   review: needs-check
   note: >-
     The basin of the Amnias (Gök Irmak) with Pompeiopolis, which the kings of
     Paphlagonia had by 37/36 (Magie I 434) and which went with their lands to
-    Galatia in 6/5 BCE. The lines are approximate. Cut out of pontus.
+    Galatia in 6/5 BCE. Magie gives them the river's basin, so the outline
+    follows the watersheds, on the south Strabo's Mount Olgassys (12.3.40), and
+    the Halys where the basin meets it. Cut out of pontus.
 
 - id: pontus
   evidence: schematic
@@ -3078,15 +3221,17 @@
         - at: [37.2, 39.6]
           note: south of Megalopolis (Sebasteia)
         - [36.7, 39.6]
-        - [36.1, 39.95]
-        - at: [35.6, 40.15]
-          note: south of Zela
-        - [35.1, 40.45]
-        - at: [34.95, 40.9]
-          note: the Halys
-        - at: [34.2, 41.08]
-          note: the Olgassys; Gangra and inner Paphlagonia went to dynasts
-        - [33.3, 41.2]
+        - [36.2, 39.93]
+        - [35.85, 40.1]
+        - [35.4, 40.6]
+        - [35.5, 41.0]
+        - [35.55, 41.22]
+        - [35.1, 41.22]
+        - [34.93, 41.35]
+        - [34.7, 41.45]
+        - at: [34.2, 41.45]
+          note: inside amnias, which draws the edge towards the dynasts
+        - [33.4, 41.35]
         - [32.6, 41.15]
         - [32.3, 41.2]
   sources:
@@ -3507,14 +3652,19 @@
         - at: [38.47, 38.49]
           via: river
           note: down the Euphrates to Melitene, which was Cappadocian
-        - [37.9, 38.2]
-        - at: [36.9, 37.75]
-          note: the Taurus
-        - [36.6, 37.5]
+        - [38.8, 38.4]
+        - [38.75, 38.02]
+        - [38.3, 38.05]
+        - [37.4, 37.85]
+        - at: [36.9, 37.55]
+          note: the Taurus, where commagene, drawn earlier, begins
         - [36.45, 37.45]
         - [35.95, 37.45]
         - [35.6, 37.55]
         - { at: [34.8, 37.3], via: crest }
+        - at: [34.15, 37.1]
+          via: crest
+          note: the Cilician Taurus, the southern bound of Cappadocia (Strabo 12.1.1)
         - at: [33.8, 37.5]
           note: Cybistra inside — Pompey's "eleventh strategia" (Dmitriev)
         - [33.5, 38.3]
@@ -3549,7 +3699,8 @@
   note: >-
     Ariobarzanes' kingdom: the Halys to the north and west, the Taurus to the
     south, the Euphrates at Melitene to the east (Strabo 12.1), with Cybistra.
-    Takes every edge but the Euphrates from the atoms above.
+    Takes every edge but the Euphrates and the Taurus above the Cilician Gates
+    from the atoms above, which it is drawn to overlap.
 
 - id: paphlagonia
   evidence: schematic
@@ -3558,14 +3709,19 @@
       edge:
         - [32.3, 41.2]
         - [32.6, 41.15]
-        - [33.3, 41.2]
-        - [34.2, 41.08]
-        - [34.95, 40.9]
-        - [35.1, 40.3]
-        - [34.5, 40.3]
+        - [33.4, 41.35]
+        - [34.2, 41.45]
+        - at: [34.81, 41.17]
+          note: the Halys, the eastern bound of the Paphlagonians
+        - at: [34.34, 40.5]
+          via: river
+          note: up the Halys
+        - [34.85, 40.9]
+        - [34.85, 40.45]
         - at: [33.61, 40.35]
           note: Gangra (40.6° N), the Paphlagonian royal seat, inside
         - [32.3, 40.4]
+        - [31.6, 40.45]
         - [31.9, 40.75]
   sources:
     - source: strabo
@@ -3745,17 +3901,19 @@
   construction:
     - method: outline
       edge:
-        - at: [34.05, 36.3]
-          note: off the mouth of the Calycadnus, east of Seleucia, which was left
-            out
-        - at: [34.03, 36.42]
-          note: behind the coast
-        - at: [34.12, 36.55]
-          note: behind Corycus
-        - at: [34.25, 36.62]
-          note: the Lamus
+        - at: [34.07, 36.31]
+          note: the mouth of the Calycadnus
+        - at: [33.95, 36.39]
+          via: river
+          note: up the Calycadnus to Seleucia, which was left out
+        - { at: [34.03, 36.45], via: curve }
+        - { at: [34.02, 36.57], via: curve, note: 'behind Corycus' }
+        - { at: [34.06, 36.69], via: curve }
+        - at: [34.25, 36.555]
+          via: river
+          note: down the Lamus to the sea
         - [34.4, 36.5]
-        - [34.3, 36.3]
+        - [34.3, 36.28]
   sources:
     - source: strabo
       locator: 14.5.6
@@ -3768,8 +3926,9 @@
   note: >-
     The coast of Corycus and Elaeussa, from the Calycadnus to the Lamus, which
     Archelaus of Cappadocia had with Rough Cilicia "except Seleuceia" and made
-    his residence (Strabo 14.5.6, 12.2.7). The inland line behind the coast is
-    a convention. Cut out of olba.
+    his residence (Strabo 14.5.6, 12.2.7). The Lamus is Strabo's boundary;
+    cilicia-campestris, earlier in this file, cuts its last stretch. The inland
+    line behind the coast is a convention. Cut out of olba.
 
 - id: olba
   evidence: schematic
@@ -3777,14 +3936,19 @@
     - method: outline
       edge:
         - [34.25, 36.4]
-        - [34.2, 36.55]
-        - [34.3, 37.0]
-        - [33.9, 36.95]
+        - { at: [34.22, 36.6], via: curve }
+        - { at: [34.33, 36.85], via: curve }
+        - { at: [34.25, 37.02], via: curve }
+        - { at: [33.9, 36.97], via: curve }
         - at: [33.5, 36.75]
+          via: curve
           note: the Calycadnus valley
+        - { at: [33.53, 36.5], via: curve }
         - at: [33.55, 36.25]
+          via: curve
           note: the coast west of Seleucia
-        - [33.8, 36.05]
+        - [33.6, 36.05]
+        - [33.85, 36.0]
   sources:
     - source: strabo
       locator: '14.5.10'
@@ -3806,14 +3970,18 @@
   construction:
     - method: outline
       edge:
-        - [32.95, 37.1]
-        - [33.0, 37.45]
-        - [33.5, 37.55]
-        - [33.8, 37.5]
-        - [34.3, 37.0]
-        - [33.9, 36.95]
-        - at: [33.4, 36.9]
+        - at: [32.6, 36.9]
+          note: the Taurus above Isauria
+        - [32.9, 37.15]
+        - [33.0, 37.65]
+        - [33.7, 37.65]
+        - [34.0, 37.35]
+        - [34.35, 37.08]
+        - [34.0, 36.9]
+        - at: [33.5, 36.75]
           note: the Taurus south of Laranda
+        - at: [32.6, 36.9]
+          via: crest
   sources:
     - source: strabo
       locator: '12.6.3'
@@ -4186,7 +4354,7 @@
         - { at: [16.3, 44.2], via: curve, note: the upper Titius (Krka) }
         - { at: [16.65, 44.2], via: curve }
         - { at: [17.0, 44.05], via: curve }
-        - { at: [17.6, 43.6], via: curve, note: Delminium on its plateau inside }
+        - { at: [17.6, 43.6], via: curve, note: 'Delminium on its plateau inside' }
         - [17.85, 43.2]
         - [17.4, 43.1]
         - [16.6, 43.4]
@@ -4750,7 +4918,7 @@
         - [39.75, 47.25]
         - { at: [39.3, 46.85], via: curve }
         - { at: [38.85, 46.4], via: curve }
-        - { at: [38.7, 45.9], via: curve, note: the Maeotic steppe behind the shore }
+        - { at: [38.7, 45.9], via: curve, note: 'the Maeotic steppe behind the shore' }
         - [39.0, 45.0]
         - [38.8, 44.97]
         - [37.4, 45.05]
@@ -4793,7 +4961,7 @@
   construction:
     - method: outline
       edge:
-        - { at: [33.35, 44.65], via: curve, note: the Heracleian peninsula }
+        - { at: [33.35, 44.65], via: curve, note: 'the Heracleian peninsula' }
         - { at: [33.68, 44.66], via: curve }
         - { at: [33.72, 44.45], via: curve }
         - { at: [33.35, 44.38], via: curve }
