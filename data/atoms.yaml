@@ -8414,10 +8414,16 @@
       quote: >-
         Germania has also the Salas River; and it was between the Salas and the Rhenus that Drusus Germanicus , while he was successfully carrying on the war, came to his end.
       supports: [construction]
-    - source: livius-marktbreit
-      locator: 'Marktbreit'
+    - source: strabo
+      locator: '7.1.4'
       quote: >-
-        a large base was built on a hilltop
+        if Augustus had allowed his generals to cross the Albis
+      supports: [construction]
+    - source: marktbreit-tafel-1
+      locator: 'Das große Lager von Marktbreit'
+      quote: >-
+        das Lager auf dem Kapellenberg … daß es in die Zeit der Konsolidierung
+        römischer Herrschaft in Germanien gehört
       supports: [construction]
     - { source: hydrorivers }
     - { source: natural-earth }
