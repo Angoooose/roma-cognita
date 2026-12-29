@@ -11104,13 +11104,19 @@
     - source: tacitus-germania
       locator: '29'
       quote: >-
-        Manet honos et antiquae societatis insigne
+        Batavi non multum ex ripa, sed insulam Rheni amnis colunt … Manet honos
+        et antiquae societatis insigne
       supports: [polity, relation]
     - source: tacitus-ann
       locator: '2.6'
       quote: >-
         The Isle of Batavia was ordained as the meeting place
       supports: [to]
+    - source: tacitus-ann
+      locator: '2.11'
+      quote: >-
+        the leader of the Batavians , Chariovalda
+      supports: [polity, relation, to]
   confidence: probable
   review: needs-check
   note: >-

@@ -8929,6 +8929,11 @@
       locator: '55.24.7'
       quote: >-
         picked foreign horsemen, who were given the name of Batavians , after the island of Batavia in the Rhine
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '2.11'
+      quote: >-
+        the leader of the Batavians , Chariovalda
       supports: [kind, to]
   confidence: probable
   review: needs-check
