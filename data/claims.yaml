@@ -28947,12 +28947,26 @@
         former kingdom of Thracia becomes Roman province and when former ripa
         Thraciae is also included in Moesia.
       supports: [polity, to]
+    - source: tacitus-ann
+      locator: '2.64'
+      quote: >-
+        Thrace was divided between his son Rhoemetalces (later Rhoemetalces III ),
+        who was known to have opposed his father’s stratagems, and the sons of
+        Cotys
+      supports: [polity, to]
+    - source: tacitus-ann
+      locator: '2.64'
+      quote: >-
+        as the latter were not yet adults, they were placed under the guardianship
+        of an ex-praetor, Trebellenus Rufus
+      supports: [relation]
   confidence: uncertain
   review: needs-check
   note: >-
     Ovid, in his fourth autumn of exile, has the Getae take Aegyssus from the
-    Odrysians, and the Thracian king's town recovered by a Roman officer. Scholars
-    call the whole bank below Novae the Thracian bank until Claudius. That the
+    Odrysians, and the Thracian king's town recovered by a Roman officer. Matei-Popescu
+    speaks of a ripa Thraciae, at least as far as Novae and hard to bound beyond
+    it, that went to Moesia when Thrace became a province under Claudius. That the
     inner Dobrudja was the kings' too is inferred from that.
 
 - atom: serdi
