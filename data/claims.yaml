@@ -10816,7 +10816,7 @@
       url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
       quote: >-
         Praefuit his, Graecine, locis modo Flaccus
-      supports: [polity, relation, to]
+      supports: [polity, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -20162,7 +20162,7 @@
         The extraordinary command conferred on Gaius in 1 b.c.
       supports: [to]
   confidence: probable
-  review: draft
+  review: needs-check
   note: >-
     Tigranes III, set on the throne by Tiberius in 20 (Res Gestae 27), and
     after him the kings and queen Augustus allowed or set up: Tigranes IV
@@ -20203,7 +20203,7 @@
         renounce Armenia
       supports: [to]
   confidence: uncertain
-  review: draft
+  review: needs-check
   note: >-
     Tigranes IV and Erato with Parthian help against Rome, until Phraataces
     gave up Armenia in his terms with Gaius, made while Gaius was consul, 1
@@ -28084,7 +28084,7 @@
         The extraordinary command conferred on Gaius in 1 b.c.
       supports: [to]
   confidence: probable
-  review: draft
+  review: needs-check
   note: >-
     Tigranes III, set on the throne by Tiberius in 20 (Res Gestae 27), and
     after him the kings and queen Augustus allowed or set up: Tigranes IV
@@ -28125,7 +28125,7 @@
         renounce Armenia
       supports: [to]
   confidence: uncertain
-  review: draft
+  review: needs-check
   note: >-
     Tigranes IV and Erato with Parthian help against Rome, until Phraataces
     gave up Armenia in his terms with Gaius, made while Gaius was consul, 1
