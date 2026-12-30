@@ -1,4 +1,5 @@
 import type { Mesh } from './builder.ts'
+import { free } from './free.ts'
 import type { MeshTile } from './tiles.ts'
 
 /**
@@ -7,6 +8,9 @@ import type { MeshTile } from './tiles.ts'
  */
 export const CELLS_M = [0.4, 0.8, 1.6, 3.2]
 
+/** How far apart two colours may be to pass for one, of 65535. */
+const SAME_COLOUR = 700
+
 /**
  * The coarser meshes of the city: the same vertices, joined by fewer triangles. Two thirds
  * of the city's triangles are less than two metres long, the mouldings, capitals and
@@ -14,16 +18,31 @@ export const CELLS_M = [0.4, 0.8, 1.6, 3.2]
  * least four pixels for each that shows, so they cost many times what the pixels do.
  *
  * Every vertex goes to the first in its cube of space, of a cell a side, that looks the
- * same way and is of the same surface and years, and a triangle with two corners in one
- * cube is left out. So a wall or a roof keeps its shape, and a column becomes a post.
+ * same way and is painted alike: of one house, one colour and the same years, and as near on
+ * the paint as in space. A house's windows, doors and finish are drawn from a number of its
+ * own, and a wall with a corner of its neighbour's would be scrambled by them. A triangle with
+ * two corners in one cube is left out. So a wall or a roof keeps its shape, and a column becomes a post.
  *
  * Returns the mesh's index with theirs after it, and gives each tile its runs of them
  * (`MeshTile.coarser`). The triangles left keep their order, so every run of the whole mesh
  * is a run of each.
  */
-export function coarsen({ index, attributes }: Mesh, tiles: MeshTile[]): Uint32Array {
+export function coarsen(mesh: Mesh, tiles: MeshTile[]): Uint32Array {
+  const levels = levelsOf(mesh, tiles)
+  const all = new Uint32Array(levels.reduce((sum, l) => sum + l.length, 0))
+  let at = 0
+  for (const l of levels) {
+    all.set(l, at)
+    at += l.length
+    if (l !== mesh.index) free(l)
+  }
+  return all
+}
+
+/** The index of the mesh and of each coarser one. What finding them takes is let go of on return. */
+function levelsOf({ index, attributes }: Mesh, tiles: MeshTile[]): Uint32Array[] {
   const pos = attributes.position.array
-  const { ground, years, normal, skin, part } = attributes
+  const { ground, years, normal, skin, part, colour } = attributes
   const n = pos.length / 3
   /** The vertex each stands as, and the first in its cube. */
   const as = new Uint32Array(n)
@@ -34,10 +53,14 @@ export function coarsen({ index, attributes }: Mesh, tiles: MeshTile[]): Uint32A
   const mask = size - 1
   const cubes = new Int32Array(size)
   const looks = new Int32Array(size)
-  const sameLook = (a: number, b: number) => {
+  const sameLook = (a: number, b: number, cell: number) => {
     if (facing(normal.array, a) !== facing(normal.array, b)) return false
-    if (Math.floor(skin.array[a * 4] + 1e-3) !== Math.floor(skin.array[b * 4] + 1e-3))
-      return false
+    if (skin.array[a * 4] !== skin.array[b * 4]) return false
+    for (let c = 1; c < 4; c++)
+      if (Math.abs(skin.array[a * 4 + c] - skin.array[b * 4 + c]) > cell * 2) return false
+    for (let c = 0; c < 3; c++)
+      if (Math.abs(colour.array[a * 4 + c] - colour.array[b * 4 + c]) > SAME_COLOUR)
+        return false
     for (let c = 0; c < 4; c++)
       if (years.array[a * 4 + c] !== years.array[b * 4 + c]) return false
     return (
@@ -60,7 +83,8 @@ export function coarsen({ index, attributes }: Mesh, tiles: MeshTile[]): Uint32A
     looks.fill(-1)
     const at = (v: number, c: number) => Math.floor(pos[v * 3 + c] / cell)
     const count: number = vertices?.length ?? n
-    const next: number[] = []
+    const next = new Uint32Array(count)
+    let firsts = 0
     for (let i = 0; i < count; i++) {
       const v = vertices ? vertices[i] : i
       const [x, y, z] = [at(v, 0), at(v, 1), at(v, 2)]
@@ -86,10 +110,10 @@ export function coarsen({ index, attributes }: Mesh, tiles: MeshTile[]): Uint32A
       h ^= Math.imul(years.array[v * 4] | 0, 31) ^ (h >>> 15)
       k = h & mask
       for (let u = looks[k]; u >= 0; u = looks[(k = (k + 1) & mask)])
-        if (cube[u] === cube[v] && sameLook(u, v)) break
+        if (cube[u] === cube[v] && sameLook(u, v, cell)) break
       if (looks[k] < 0) {
         looks[k] = v
-        next.push(v)
+        next[firsts++] = v
       }
       as[v] = looks[k]
     }
@@ -122,18 +146,17 @@ export function coarsen({ index, attributes }: Mesh, tiles: MeshTile[]): Uint32A
           .filter((p) => p.end > p.start),
       })
     }
-    from = out.subarray(0, left)
+    // Its own length, not the last level's.
+    from = out.slice(0, left)
+    free(out)
     length = left
     levels.push(from)
-    vertices = Uint32Array.from(next)
+    if (vertices) free(vertices)
+    vertices = next.slice(0, firsts)
+    free(next)
   }
-  const all = new Uint32Array(levels.reduce((sum, l) => sum + l.length, 0))
-  let at = 0
-  for (const l of levels) {
-    all.set(l, at)
-    at += l.length
-  }
-  return all
+  free(as, cube, cubes, looks, kept, whose, vertices!)
+  return levels
 }
 
 /**
@@ -171,9 +194,11 @@ export function inOrder({ index, attributes }: Mesh, tiles: MeshTile[], also: Ui
     for (let v = 0; v < n; v++)
       for (let c = 0; c < k; c++) now[v * k + c] = was[from[v] * k + c]
     a.array = now
+    free(was)
   }
   for (const list of [index, also])
     for (let i = 0; i < list.length; i++) list[i] = to[list[i]]
+  free(to, from)
 }
 
 /** Which of six ways a vertex faces, by the longest part of its normal. */

@@ -1,5 +1,6 @@
 import { EXAGGERATION, WINDOW } from '@roma-cognita/world'
 import { type Mesh, RAW, SKIN } from './builder.ts'
+import { free } from './free.ts'
 
 /**
  * A run of the mesh's index, and the box its triangles lie in: local plane metres,
@@ -116,6 +117,7 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
     for (let c = 0; c < 3; c++) index[at + c] = old[t * 3 + c]
     next[of[t]][slot[t]] += 3
   }
+  free(old, of, slot)
   // Scaffolds and successive forms of a building can share a first year but
   // disappear decades apart. Keep contiguous faces with the same dates together.
   for (const { start, starts, passing } of tiles) {

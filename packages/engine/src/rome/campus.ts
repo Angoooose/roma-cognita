@@ -280,7 +280,7 @@ const lie = attribute<'vec4'>('lie', 'vec4')
 const more = attribute<'vec3'>('more', 'vec3')
 const at = positionGeometry.xy as unknown as V2
 export const metresPerPixel = () =>
-  max(sqrt(length(dFdx(at)).mul(length(dFdy(at)))), 1e-4) as F
+  max(sqrt(length(dFdx(at)).mul(length(dFdy(at)))).mul(planUniforms.fineness), 1e-4) as F
 const noiseAt = (pxM: F) => (scale: number, seed: number) =>
   seededNoise(at.div(scale), seed).mul(float(1).sub(smoothstep(scale * 0.3, scale, pxM)))
 export const shadedBy = (colour: THREE.Node<'vec3'>, share: number) =>
@@ -290,7 +290,7 @@ export const shadedBy = (colour: THREE.Node<'vec3'>, share: number) =>
     groundShade(
       positionWorld.x,
       positionWorld.y,
-      max(fwidth(positionWorld.x), 1e-3) as F,
+      max(fwidth(positionWorld.x).mul(planUniforms.fineness), 1e-3) as F,
     ).mul(share),
   )
 /** The way of the light across the ground, as the river's and the map's relief have it. */

@@ -38,6 +38,7 @@ function boxes(list: { at: [number, number]; size: number; years: [number, numbe
       normal: { array: Float32Array.from(normal), itemSize: 3 },
       years: { array: Float32Array.from(years), itemSize: 4 },
       skin: { array: new Float32Array(n * 4), itemSize: 4 },
+      colour: { array: new Uint16Array(n * 4), itemSize: 4 },
       part: { array: new Float32Array(n * 2).fill(1e5), itemSize: 2 },
     },
     index: Uint32Array.from(index),
@@ -96,4 +97,31 @@ it('moves the vertices about without changing any triangle', () => {
   const before = [corners(mesh.index), corners(own)]
   inOrder(mesh, tiles, own)
   expect([corners(mesh.index), corners(own)]).toEqual(before)
+})
+
+it('paints no wall with a corner of its neighbour', () => {
+  // Two rows of houses whose corners meet, each with a number and a colour of its own.
+  const near = Array.from({ length: 40 }, (_, i) => ({
+    at: [(i % 20) * 6.1, Math.floor(i / 20) * 6.1] as [number, number],
+    size: 6,
+    years: [-500, 500] as [number, number],
+  }))
+  const mesh = boxes(near)
+  const { skin, colour } = mesh.attributes
+  for (let v = 0; v < skin.array.length / 4; v++) {
+    const house = Math.floor(v / 16)
+    skin.array[v * 4] = 10 + (house % 9) / 10
+    colour.array[v * 4] = house * 1600
+  }
+  const tiles = tileIndex(mesh)
+  mesh.index = coarsen(mesh, tiles)
+  for (const t of tiles)
+    for (const c of t.coarser!)
+      for (let i = c.start; i < c.start + c.count; i += 3) {
+        const [a, b, d] = mesh.index.subarray(i, i + 3)
+        for (const v of [b, d]) {
+          expect(skin.array[v * 4]).toBe(skin.array[a * 4])
+          expect(colour.array[v * 4]).toBe(colour.array[a * 4])
+        }
+      }
 })

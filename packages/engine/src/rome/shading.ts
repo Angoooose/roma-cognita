@@ -60,6 +60,13 @@ export const planUniforms = {
   enabled: uniform(1),
   /** Device pixels per CSS pixel: line widths are CSS px. */
   pixelRatio: uniform(1),
+  /**
+   * How large a pixel is taken to be by what is painted on the ground and the city, of those
+   * drawn. Under 1 as the map moves, when each frame is drawn at fewer pixels and many add up
+   * to the screen's (miniature.ts): furrows, windows and tiles show as they do at rest, not
+   * only once it stops.
+   */
+  fineness: uniform(1),
   /** The plate's grid: north-west corner (plane metres), extent in metres and texels. */
   plateOrigin: uniform(new THREE.Vector2(0, 0)),
   plateSize: uniform(new THREE.Vector2(1, 1)),

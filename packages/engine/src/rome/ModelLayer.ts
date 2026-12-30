@@ -16,7 +16,7 @@ import {
   float,
   floor,
   fract,
-  fwidth,
+  fwidth as acrossPixel,
   hash,
   length,
   max,
@@ -84,6 +84,7 @@ import {
   TREE_FLOATS,
   type Trees,
 } from './trees.ts'
+import { upload } from './upload.ts'
 import type { BuiltModel } from './buildModel.ts'
 import { cutOffIn, type MeshTile, passingIn, runIn, WHOLE_M } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown, turf } from './fields.ts'
@@ -94,7 +95,7 @@ import { FRAME } from './miniature.ts'
 import { breadth, extentOf, type Shapes, striker } from './shapes.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
 import { Ceiling } from './ceiling.ts'
-import { OCC_BLUR, OCC_CELL_M } from './occlusionGrid.ts'
+import { type GridFrame, OCC_CELL_M } from './occlusionGrid.ts'
 import type { OcclusionJob, OcclusionResult } from './occlusionWorker.ts'
 
 /**
@@ -209,7 +210,7 @@ interface CityRun {
  */
 const FAR_PX_M = 1.25
 /** The most of a pixel the cells of a tile's mesh may be (lod.ts), at rest and as the camera moves. */
-const CELL_PX = { rest: 0.5, moving: 1 }
+const CELL_PX = { rest: 0.5, moving: 2 }
 
 /** How far off the nearest corner of a tile's box is, along the way the camera looks. */
 function depthOf({ mesh }: CityRun, eye: THREE.Vector3, ahead: THREE.Vector3) {
@@ -284,30 +285,21 @@ class Occlusion {
   private y0: number
   private year = NaN
   /** The height of what stands in each cell, unblurred, metres over its ground. */
-  private raw: Float32Array | null = null
+  private raw: Float16Array | null = null
   /** Called with the heights that stand in a year, once they are known. */
-  private reader?: (raw: Float32Array, nx: number, ny: number) => void
-  onHeights(read: (raw: Float32Array, nx: number, ny: number) => void) {
+  private reader?: (raw: Float16Array, nx: number, ny: number) => void
+  onHeights(read: (raw: Float16Array, nx: number, ny: number) => void) {
     this.reader = read
     if (this.raw) read(this.raw, this.nx, this.ny)
   }
   /** The grid's extent, plane metres: x0, y0, x1, y1. */
   readonly bounds: [number, number, number, number]
 
-  constructor(tops: ArrayLike<number>) {
-    let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]
-    for (let i = 0; i < tops.length; i += 11)
-      for (const k of [0, 3, 6]) {
-        x0 = Math.min(x0, tops[i + k])
-        x1 = Math.max(x1, tops[i + k])
-        y0 = Math.min(y0, tops[i + k + 1])
-        y1 = Math.max(y1, tops[i + k + 1])
-      }
-    const pad = OCC_CELL_M * OCC_BLUR[1] * 3
-    this.x0 = x0 - pad
-    this.y0 = y0 - pad
-    this.nx = Math.ceil((x1 - x0 + 2 * pad) / OCC_CELL_M)
-    this.ny = Math.ceil((y1 - y0 + 2 * pad) / OCC_CELL_M)
+  constructor(tops: Float32Array, frame: GridFrame) {
+    this.x0 = frame.x0
+    this.y0 = frame.y0
+    this.nx = frame.nx
+    this.ny = frame.ny
     this.tex = new THREE.DataTexture(
       new Uint8Array(this.nx * this.ny * 2),
       this.nx,
@@ -325,9 +317,7 @@ class Occlusion {
     ]
     this.origin.value.set(this.x0, this.y0)
     this.size.value.set(this.nx * OCC_CELL_M, this.ny * OCC_CELL_M)
-    const t = new Float32Array(tops)
-    const frame = { nx: this.nx, ny: this.ny, x0: this.x0, y0: this.y0 }
-    this.worker.postMessage({ tops: t, frame } satisfies OcclusionJob, [t.buffer])
+    this.worker.postMessage({ tops, frame } satisfies OcclusionJob, [tops.buffer])
     this.worker.onmessage = (e: MessageEvent<OcclusionResult>) => this.onResult(e.data)
   }
 
@@ -510,7 +500,8 @@ export class ModelLayer {
     this.lights.add(sun, sun.target, this.sky)
   }
 
-  async load() {
+  /** Builds the model, and puts it on the GPU of the renderer once that is `drawing`. */
+  async load(drawing: Promise<THREE.WebGPURenderer>) {
     // Built in a worker (buildModel.ts), which fetches the model too.
     const worker = new Worker(new URL('./modelWorker.ts', import.meta.url), {
       type: 'module',
@@ -523,7 +514,7 @@ export class ModelLayer {
     worker.terminate()
     if (!built) return
     const [ox, oy] = built.origin
-    this.occlusion = new Occlusion(built.tops)
+    this.occlusion = new Occlusion(built.tops, built.frame)
     const shaded = this.occlusion.build(modelUniforms.year.value)
     const geometry = new THREE.BufferGeometry()
     for (const [name, a] of Object.entries(built.mesh.attributes))
@@ -532,7 +523,14 @@ export class ModelLayer {
         // three's types do not list Float16Array yet, though it draws from one.
         new THREE.BufferAttribute(a.array as THREE.TypedArray, a.itemSize, a.normalized),
       )
-    geometry.setIndex(new THREE.BufferAttribute(built.mesh.index, 1))
+    const index = new THREE.BufferAttribute(built.mesh.index, 1)
+    geometry.setIndex(index)
+    const lit = new THREE.BufferAttribute(built.shapes.index, 1)
+    await upload(
+      await drawing,
+      Object.values(geometry.attributes) as THREE.BufferAttribute[],
+      [index, lit],
+    )
     this.cityMaterials = {
       cut: material(this.occlusion, this.viewM),
       whole: material(this.occlusion, this.viewM, { whole: true }),
@@ -574,8 +572,8 @@ export class ModelLayer {
     setLanes(built.lanes)
     this.known = finder(built.footprints)
     this.shapes = built.shapes
-    this.strike = striker(built.shapes, built.mesh.attributes)
-    this.buildLit(geometry, built.shapes.index, [ox, oy])
+    this.strike = striker(built.pick.shapes, built.pick.attributes)
+    this.buildLit(geometry, lit, [ox, oy])
     const shut = this.occlusion
     setShut(shut.tex, shut.origin.value, shut.size.value)
 
@@ -609,8 +607,11 @@ export class ModelLayer {
   }
 
   /** What lights a known building: its own triangles again, each mesh a run of `shapes`. */
-  private buildLit(city: THREE.BufferGeometry, index: Uint32Array, [ox, oy]: number[]) {
-    const own = new THREE.BufferAttribute(index, 1)
+  private buildLit(
+    city: THREE.BufferGeometry,
+    own: THREE.BufferAttribute,
+    [ox, oy]: number[],
+  ) {
     // What contains any of them: they are never left out for being out of view.
     const all = new THREE.Sphere(new THREE.Vector3(), 1e5)
     this.lit = (['hovered', 'open'] as const).map((which) => {
@@ -1050,11 +1051,21 @@ export class ModelLayer {
           for (let j = tj; j < ej; j++)
             for (let i = ti; i < ei; i++, o += 6) {
               const a = j * nx + i
-              index.set([a, a + 1, a + nx + 1, a, a + nx + 1, a + nx], o)
-              for (const k of [a, a + nx + 1])
-                box.expandByPoint(
-                  new THREE.Vector3(pos[k * 3], pos[k * 3 + 1], pos[k * 3 + 2] * vex),
-                )
+              // Number by number: there are a million cells, and arrays or vectors for
+              // each are hundreds of megabytes to collect.
+              index[o] = index[o + 3] = a
+              index[o + 1] = a + 1
+              index[o + 2] = index[o + 4] = a + nx + 1
+              index[o + 5] = a + nx
+              for (let k = a * 3; k <= (a + nx + 1) * 3; k += (nx + 1) * 3) {
+                const z = pos[k + 2] * vex
+                box.min.x = Math.min(box.min.x, pos[k])
+                box.min.y = Math.min(box.min.y, pos[k + 1])
+                box.min.z = Math.min(box.min.z, z)
+                box.max.x = Math.max(box.max.x, pos[k])
+                box.max.y = Math.max(box.max.y, pos[k + 1])
+                box.max.z = Math.max(box.max.z, z)
+              }
             }
           const g = new THREE.BufferGeometry()
           g.setAttribute('position', attributes.position)
@@ -1166,6 +1177,7 @@ export class ModelLayer {
       grow: modelUniforms.grow.value,
       meshShown: planUniforms.meshShown.value,
       pixelRatio: planUniforms.pixelRatio.value,
+      fineness: fineness.value,
       reveal: fieldUniforms.reveal.value,
       viewM: this.viewM.value,
       visible: this.group.visible,
@@ -1179,6 +1191,7 @@ export class ModelLayer {
     modelUniforms.overhead.value = 1
     planUniforms.meshShown.value = 1
     planUniforms.pixelRatio.value = 1
+    fineness.value = 1
     fieldUniforms.reveal.value = 0
     this.viewM.value = 1e6
     this.group.visible = true
@@ -1227,6 +1240,7 @@ export class ModelLayer {
     modelUniforms.overhead.value = 0
     planUniforms.meshShown.value = was.meshShown
     planUniforms.pixelRatio.value = was.pixelRatio
+    fineness.value = was.fineness
     fieldUniforms.reveal.value = was.reveal
     this.viewM.value = was.viewM
     this.group.visible = was.visible
@@ -1604,6 +1618,9 @@ export class ModelLayer {
 
 type F = THREE.Node<'float'>
 type V3 = THREE.Node<'vec3'>
+
+const { fineness } = planUniforms
+const fwidth = (v: F) => acrossPixel(v).mul(fineness)
 
 /** 1 inside [a, b], 0 outside, with edges a pixel `px` soft. */
 function band(v: F, a: F | number, b: F | number, px: F) {
@@ -2197,7 +2214,10 @@ const GUTTER_SHADE = 0.35
 const ROUND_LIGHT = 0.95
 
 /** The metres a pixel covers at this point on a surface square to the eye. */
-const squarePx = positionView.z.abs().mul(length(dFdx(positionView.xy.div(positionView.z))))
+const squarePx = positionView.z
+  .abs()
+  .mul(length(dFdx(positionView.xy.div(positionView.z))))
+  .mul(fineness)
 
 /**
  * The metres of `v`, painted on a face, that a pixel covers, however the face is turned
@@ -2206,6 +2226,7 @@ const squarePx = positionView.z.abs().mul(length(dFdx(positionView.xy.div(positi
  */
 const pxOf = (v: F) =>
   length(vec2(dFdx(v), dFdy(v)))
+    .mul(fineness)
     .max(squarePx.mul(1.25))
     .max(0.004)
 

@@ -6,7 +6,7 @@ const TARGET_MS = 13.5
  */
 export const leastOn = (pixelRatio: number) => Math.min(0.75, Math.max(0.5, 1 / pixelRatio))
 /** How long after the camera last moved the map is drawn whole again, ms: past the gap between two turns of a wheel. */
-const REST_MS = 160
+const REST_MS = 300
 /** The share of a frame's time that its size does not change: its vertices, its shadows. */
 const FIXED = 0.25
 /** Sizes go by steps of this, so the picture does not breathe with every frame's timing. */

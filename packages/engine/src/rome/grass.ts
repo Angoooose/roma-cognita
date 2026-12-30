@@ -164,7 +164,7 @@ export class Grass {
     const shaded = groundShade(
       positionWorld.x,
       positionWorld.y,
-      max(fwidth(positionWorld.x), 1e-3) as F,
+      max(fwidth(positionWorld.x).mul(planUniforms.fineness), 1e-3) as F,
     )
     mat.colorNode = mix(colour, vec3(SHADE.r, SHADE.g, SHADE.b), shaded.mul(0.75))
     this.mesh = new THREE.Mesh(g, mat)

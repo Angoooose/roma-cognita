@@ -265,13 +265,13 @@ export function createTerrainMaterial(n: number, rome: RomeParts | null) {
   // than left to shimmer.
   // Taken within the tile: `km` is too big for float32 to hold to a pixel's size close in
   // (6 cm steps at Rome), and its derivative would flicker between none and a whole step.
-  const pxKm = max(fwidth(uv().x.mul(extent)), 1e-6)
+  const pxKm = max(fwidth(uv().x.mul(extent)).mul(planUniforms.fineness), 1e-6)
   const pxM = pxKm.mul(1000)
   // Metres from the plate of Rome's corner, true to a millimetre, for what is drawn finely
   // there, and how they change over a pixel.
   const onPlate = fromPlate.add(uv().mul(extent.mul(1000)))
-  const plateDx = dFdx(onPlate)
-  const plateDy = dFdy(onPlate)
+  const plateDx = dFdx(onPlate).mul(planUniforms.fineness)
+  const plateDy = dFdy(onPlate).mul(planUniforms.fineness)
   const detail = (wavelengthKm: number) =>
     float(1).sub(smoothstep(wavelengthKm / 6, wavelengthKm / 2, pxKm))
   /**
@@ -375,7 +375,7 @@ export function createTerrainMaterial(n: number, rome: RomeParts | null) {
   const depth = w.g // metres, ≤ 0
   // One screen pixel, in metres of shore distance: everything that should look the same
   // width at every zoom is measured in these.
-  const px = max(fwidth(shore), 1e-3)
+  const px = max(fwidth(shore).mul(planUniforms.fineness), 1e-3)
   const isLand = smoothstep(px.mul(-0.5), px.mul(0.5), shore)
 
   const [kaz, kalt] = LIGHTS[0]

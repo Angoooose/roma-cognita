@@ -30,5 +30,7 @@ self.onmessage = async () => {
     built.footprints.whose.buffer,
     built.footprints.years.buffer,
     built.shapes.index.buffer,
+    built.pick.shapes.index.buffer,
+    ...Object.values(built.pick.attributes).map((a) => a.array.buffer),
   ])
 }

@@ -19,13 +19,15 @@ import {
   type Stone,
 } from './builder.ts'
 import { buildDesign, type Design, hasRuin, ownRuin } from './monuments.ts'
+import { free } from './free.ts'
 import { Frame, PART } from './architecture.ts'
 import { LEVEL } from './evidence.ts'
-import { type Footprints, footprints } from './footprints.ts'
+import { type Footprints, footprinter } from './footprints.ts'
+import { gridOver, type GridFrame, thinTops } from './occlusionGrid.ts'
 import { mulberry32 } from './random.ts'
 import { crag, type Patch } from './crag.ts'
 import { builtLanes, laneField, wornLanes, type LaneField } from './lanes.ts'
-import { type Shapes, shapesOf } from './shapes.ts'
+import { type Pickable, pickable, type Shapes, shapesOf } from './shapes.ts'
 import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
 import { type MeshTile, tileIndex } from './tiles.ts'
@@ -94,12 +96,15 @@ export interface BuiltModel {
   mesh: Mesh
   /** The index cut into tiles, each drawn only while it is in view (tiles.ts). */
   tiles: MeshTile[]
-  /** What overshadows its neighbours, for the shading (Builder `tops`). */
-  tops: Float64Array
+  /** What overshadows its neighbours, for the shading, and the grid it is for (occlusionGrid.ts). */
+  tops: Float32Array
+  frame: GridFrame
   /** The ground its known buildings stand on (footprints.ts). */
   footprints: Footprints
   /** The triangles of each of its known buildings (shapes.ts). */
   shapes: Shapes
+  /** The same, plainer, for finding the one pointed at. */
+  pick: Pickable
   /** Where the mesh's local coordinates are centred, plane metres. */
   origin: [number, number]
   /** The model's extent, plane metres: x0, y0, x1, y1. */
@@ -173,12 +178,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
   // fire within them as itself (`raise`).
   const known: {
     id: string
-    start: number
-    end: number
     from: number
     to: number
-    base?: number
   }[] = []
+  const ground = footprinter()
   for (const whole of meta.monuments as Monument[]) {
     const m = whole.held
       ? { ...whole, years: [whole.years[0], whole.held] as [number, number] }
@@ -218,14 +221,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     })
     b.mergeForms(start)
     b.held = null
-    known.push({
-      id: m.id,
-      start: top,
-      end: b.topped,
-      from: start,
-      to: b.mark(),
-      base: spansGround(m) ? undefined : m.base,
-    })
+    const base = spansGround(m) ? undefined : m.base
+    ground.add({ id: m.id, start: top, end: b.topped, base }, b.tops)
+    known.push({ id: m.id, from: start, to: b.mark() })
+    b.settle()
   }
   b.dates = ALWAYS
   b.blocks = null
@@ -503,6 +502,7 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       v[13],
       v[14],
     ]
+    b.settle()
     b.dates = [since, until, 1, 0]
     if (kind === LOT.yard || kind === LOT.garden || kind === LOT.court)
       yards.push({ ring: q, years: [since, until] })
@@ -595,8 +595,14 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       street.joists(at(0.06), at(0.94), 0.75, 3.6 + (storey - 1) * 3, ground)
     }
   }
-  for (const p of (meta.plots ?? []) as Plot[]) plot(b, street, p)
-  for (const f of (meta.fields ?? []) as Field[]) field(b, street, f)
+  for (const p of (meta.plots ?? []) as Plot[]) {
+    plot(b, street, p)
+    b.settle()
+  }
+  for (const f of (meta.fields ?? []) as Field[]) {
+    field(b, street, f)
+    b.settle()
+  }
   for (const l of (meta.bounds ?? []) as Boundary[]) boundary(b, street, l)
   for (const g of (meta.gateways ?? []) as Gateway[]) gateway(b, g)
   b.dates = ALWAYS
@@ -649,11 +655,19 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     Math.max(...xs),
     Math.max(...ys),
   ]
+  // Made and let go of before the mesh is put together, which takes the most room.
+  const { runs, over } = b.allTops()
+  const frame = gridOver(over)
+  const tops = thinTops(runs, frame)
+  free(...runs)
   const mesh = b.mesh()
   const shapes = shapesOf(known, mesh)
   const tiles = tileIndex(mesh)
+  const whole = mesh.index
   mesh.index = coarsen(mesh, tiles)
+  free(whole)
   inOrder(mesh, tiles, shapes.index)
+  const pick = pickable(shapes, mesh)
   const bounds: [number, number, number, number] = [
     Infinity,
     Infinity,
@@ -673,7 +687,6 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     bounds[2] = Math.max(bounds[2], x + R)
     bounds[3] = Math.max(bounds[3], y + R)
   }
-  const tops = b.tops
   // The Tiber Island's outline is its whole ground, lanes and all.
   const sites = (meta.monuments as Monument[])
     .filter((m) => m.clear !== false)
@@ -682,8 +695,10 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     mesh,
     tiles,
     tops,
-    footprints: footprints(known, tops),
+    frame,
+    footprints: ground.done(),
     shapes,
+    pick,
     origin: [ox, oy],
     extent,
     bounds,

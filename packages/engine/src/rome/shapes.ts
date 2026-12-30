@@ -1,4 +1,5 @@
 import type { Mesh } from './builder.ts'
+import { free } from './free.ts'
 import { WHOLE_M } from './tiles.ts'
 
 /**
@@ -32,31 +33,133 @@ export function shapesOf(
   buildings: { id: string; from: number; to: number }[],
   { index, attributes }: Mesh,
 ): Shapes {
-  const pos = attributes.position.array
-  const ground = attributes.ground.array
   const starts = new Uint32Array(buildings.length + 1)
   buildings.forEach(({ from, to }, k) => (starts[k + 1] = starts[k] + to - from))
   const own = new Uint32Array(starts[buildings.length])
-  const first = new Uint32Array(buildings.length + 1)
-  buildings.forEach(
-    ({ from, to }, k) => (first[k + 1] = first[k] + Math.ceil((to - from) / CHUNK)),
+  buildings.forEach(({ from, to }, k) => own.set(index.subarray(from, to), starts[k]))
+  return boxed(
+    buildings.map((b) => b.id),
+    own,
+    starts,
+    attributes,
   )
-  const boxes = new Float32Array(first[buildings.length] * BOX)
+}
+
+/** Shapes, with the boxes round them worked out. */
+function boxed(
+  ids: string[],
+  index: Uint32Array,
+  starts: Uint32Array,
+  { position, ground }: Mesh['attributes'],
+): Shapes {
+  const pos = position.array
+  const first = new Uint32Array(ids.length + 1)
+  ids.forEach(
+    (_, k) => (first[k + 1] = first[k] + Math.ceil((starts[k + 1] - starts[k]) / CHUNK)),
+  )
+  const boxes = new Float32Array(first[ids.length] * BOX)
   for (let a = 0; a < boxes.length; a++) boxes[a] = a % 2 ? -Infinity : Infinity
-  buildings.forEach(({ from, to }, k) => {
-    own.set(index.subarray(from, to), starts[k])
-    for (let i = from; i < to; i++) {
+  ids.forEach((_, k) => {
+    for (let i = starts[k]; i < starts[k + 1]; i++) {
       const v = index[i]
-      const n = first[k] + Math.floor((i - from) / CHUNK)
-      const box = boxes.subarray(n * BOX, (n + 1) * BOX)
+      const box = (first[k] + Math.floor((i - starts[k]) / CHUNK)) * BOX
       for (let a = 0; a < 4; a++) {
-        const at = a < 2 ? pos[v * 3 + a] : a === 2 ? ground[v] : pos[v * 3 + 2]
-        box[a * 2] = Math.min(box[a * 2], at)
-        box[a * 2 + 1] = Math.max(box[a * 2 + 1], at)
+        const at = a < 2 ? pos[v * 3 + a] : a === 2 ? ground.array[v] : pos[v * 3 + 2]
+        boxes[box + a * 2] = Math.min(boxes[box + a * 2], at)
+        boxes[box + a * 2 + 1] = Math.max(boxes[box + a * 2 + 1], at)
       }
     }
   })
-  return { ids: buildings.map((b) => b.id), index: own, starts, boxes, first }
+  return { ids, index, starts, boxes, first }
+}
+
+/** Shapes with vertices of their own, to be kept once the city's are only on the GPU. */
+export interface Pickable {
+  shapes: Shapes
+  attributes: Mesh['attributes']
+}
+
+/** How far a corner may be moved in what is pointed at, metres: less than a hand can point. */
+const PICK_M = 0.25
+/** A building of no more corners than this, a statue or an altar, is kept as it is. */
+const PLAIN = 3 * 1000
+
+/**
+ * The shapes of buildings to be pointed at. Each corner goes to the first in its cube of
+ * space, `PICK_M` a side, that stands for the same years, and a triangle with two in one is
+ * left out: the flutes and mouldings that most of them are cannot be told apart by pointing.
+ */
+export function pickable({ ids, index, starts }: Shapes, { attributes }: Mesh): Pickable {
+  const { position, ground, years, part } = attributes
+  const pos = position.array
+  const n = ground.array.length
+  // For each vertex, the one it goes to, and where that is among those kept; −1 until met.
+  const as = new Int32Array(n).fill(-1)
+  const at = new Int32Array(n).fill(-1)
+  let size = 1024
+  while (size < Math.min(n, index.length) * 1.3) size *= 2
+  const table = new Int32Array(size).fill(-1)
+  const cell = (v: number) => Math.floor(v / PICK_M)
+  const alike = (a: number, b: number) => {
+    for (let c = 0; c < 3; c++)
+      if (cell(pos[a * 3 + c]) !== cell(pos[b * 3 + c])) return false
+    if (cell(ground.array[a]) !== cell(ground.array[b])) return false
+    for (let c = 0; c < 4; c++)
+      if (years.array[a * 4 + c] !== years.array[b * 4 + c]) return false
+    return (
+      part.array[a * 2] === part.array[b * 2] &&
+      part.array[a * 2 + 1] === part.array[b * 2 + 1]
+    )
+  }
+  const firstLike = (v: number) => {
+    if (as[v] >= 0) return as[v]
+    let h =
+      Math.imul(cell(pos[v * 3]), 73856093) ^
+      Math.imul(cell(pos[v * 3 + 1]), 19349663) ^
+      Math.imul(cell(pos[v * 3 + 2]), 83492791) ^
+      Math.imul(years.array[v * 4] | 0, 49979687)
+    h ^= h >>> 15
+    let k = h & (size - 1)
+    while (table[k] >= 0 && !alike(table[k], v)) k = (k + 1) & (size - 1)
+    if (table[k] < 0) table[k] = v
+    return (as[v] = table[k])
+  }
+  const own = new Uint32Array(index.length)
+  const from = new Uint32Array(n)
+  const ends = new Uint32Array(starts.length)
+  let [left, count] = [0, 0]
+  const take = (v: number) => {
+    if (at[v] < 0) {
+      from[count] = v
+      at[v] = count++
+    }
+    own[left++] = at[v]
+  }
+  ids.forEach((_, k) => {
+    const whole = starts[k + 1] - starts[k] <= PLAIN
+    for (let i = starts[k]; i < starts[k + 1]; i += 3) {
+      let [a, b, c] = [index[i], index[i + 1], index[i + 2]]
+      if (!whole) {
+        ;[a, b, c] = [firstLike(a), firstLike(b), firstLike(c)]
+        if (a === b || b === c || c === a) continue
+      }
+      take(a)
+      take(b)
+      take(c)
+    }
+    ends[k + 1] = left
+  })
+  const kept: Mesh['attributes'] = {}
+  for (const [name, a] of Object.entries({ position, ground, years, part })) {
+    const array = new (a.array.constructor as Float32ArrayConstructor)(count * a.itemSize)
+    for (let v = 0; v < count; v++)
+      for (let c = 0; c < a.itemSize; c++)
+        array[v * a.itemSize + c] = a.array[from[v] * a.itemSize + c]
+    kept[name] = { array, itemSize: a.itemSize }
+  }
+  const shapes = boxed(ids, own.slice(0, left), ends, kept)
+  free(as, at, table, own, from)
+  return { shapes, attributes: kept }
 }
 
 /** The longer side of the ground a building takes up, metres; null if it is not drawn. */

@@ -1,3 +1,4 @@
+import { free } from './free.ts'
 import { type GridFrame, shadeGrid } from './occlusionGrid.ts'
 
 /**
@@ -10,7 +11,8 @@ export type OcclusionJob =
 export interface OcclusionResult {
   id: number
   year: number
-  raw: Float32Array
+  /** At half precision, which holds the height of a house to a centimetre. */
+  raw: Float16Array
   data: Uint8Array
 }
 
@@ -24,7 +26,9 @@ self.onmessage = (e: MessageEvent<OcclusionJob>) => {
     frame = job.frame
     return
   }
-  const { raw, data } = shadeGrid(tops!, frame!, job.year)
+  const { raw: whole, data } = shadeGrid(tops!, frame!, job.year)
+  const raw = new Float16Array(whole)
+  free(whole)
   const out: OcclusionResult = { id: job.id, year: job.year, raw, data }
   ;(self as unknown as Worker).postMessage(out, [raw.buffer, data.buffer])
 }

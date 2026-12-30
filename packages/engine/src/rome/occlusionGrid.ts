@@ -4,6 +4,8 @@
  * Pure, so it can be built off the main thread (occlusionWorker.ts).
  */
 
+import { free } from './free.ts'
+
 /** The grid's cell, metres, the reach of its two blurs, cells, and its height step, metres. */
 export const OCC_CELL_M = 2
 export const OCC_BLUR = [2, 6]
@@ -14,6 +16,71 @@ export interface GridFrame {
   ny: number
   x0: number
   y0: number
+}
+
+/** The grid over an extent, plane metres (x0, y0, x1, y1), with room round it for the blur. */
+export function gridOver([x0, y0, x1, y1]: ArrayLike<number> &
+  Iterable<number>): GridFrame {
+  const pad = OCC_CELL_M * OCC_BLUR[1] * 3
+  return {
+    nx: Math.ceil((x1 - x0 + 2 * pad) / OCC_CELL_M),
+    ny: Math.ceil((y1 - y0 + 2 * pad) / OCC_CELL_M),
+    x0: x0 - pad,
+    y0: y0 - pad,
+  }
+}
+
+/**
+ * The tops a grid is made from, without what adds nothing to it: what is not over the
+ * ground, and, of the triangles that lie whole in one cell and stand for the same years,
+ * all but the highest. Most of the city's are such, its mouldings and statues, and the
+ * grid of every year is the same without them.
+ */
+export function thinTops(runs: Float32Array[], { nx, x0, y0 }: GridFrame): Float32Array {
+  const count = runs.reduce((sum, t) => sum + t.length / 11, 0)
+  // Where each kept lies, its run and its place in it, in the order they were built.
+  const [run, at] = [new Uint16Array(count), new Uint32Array(count)]
+  let size = 1024
+  while (size < count * 1.3) size *= 2
+  const slots = new Int32Array(size).fill(-1)
+  const highest = (t: Float32Array, i: number) => Math.max(t[i + 2], t[i + 5], t[i + 8])
+  const cellAt = (t: Float32Array, i: number) =>
+    Math.floor((t[i + 1] - y0) / OCC_CELL_M) * nx + Math.floor((t[i] - x0) / OCC_CELL_M)
+  let kept = 0
+  runs.forEach((t, r) => {
+    for (let i = 0; i < t.length; i += 11) {
+      const h = highest(t, i)
+      if (h <= 0) continue
+      const cell = cellAt(t, i)
+      if (cellAt(t, i + 3) === cell && cellAt(t, i + 6) === cell) {
+        const mix =
+          Math.imul(cell, 73856093) ^
+          Math.imul(t[i + 9], 19349663) ^
+          Math.imul(t[i + 10], 83492791)
+        let k = (mix ^ (mix >>> 15)) & (size - 1)
+        for (; slots[k] >= 0; k = (k + 1) & (size - 1)) {
+          const [u, j] = [runs[run[slots[k]]], at[slots[k]]]
+          if (cellAt(u, j) === cell && u[j + 9] === t[i + 9] && u[j + 10] === t[i + 10])
+            break
+        }
+        const like = slots[k]
+        if (like >= 0) {
+          if (h > highest(runs[run[like]], at[like])) [run[like], at[like]] = [r, i]
+          continue
+        }
+        slots[k] = kept
+      }
+      run[kept] = r
+      at[kept++] = i
+    }
+  })
+  const out = new Float32Array(kept * 11)
+  for (let k = 0; k < kept; k++) {
+    const t = runs[run[k]]
+    for (let c = 0; c < 11; c++) out[k * 11 + c] = t[at[k] + c]
+  }
+  free(run, at, slots)
+  return out
 }
 
 /**
@@ -67,6 +134,7 @@ export function shadeGrid(tops: ArrayLike<number>, f: GridFrame, year: number) {
     for (let k = 0; k < out.length; k++)
       data[k * 2 + c] = Math.min(255, Math.round(out[k] / OCC_STEP_M))
   }
+  free(out, tmp)
   return { raw: grid, data }
 }
 

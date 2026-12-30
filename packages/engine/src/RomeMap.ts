@@ -129,10 +129,11 @@ export class RomeMap {
     const map = new RomeMap(container, opts)
     // The model of Rome is built in the background (rome/modelWorker.ts), unless the
     // first view is close enough in to show it.
-    const model = map.model.load()
+    const drawing = map.renderer.init()
+    const model = map.model.load(drawing.then(() => map.renderer))
     const close = opts.camera.distance < map.view.distanceFor(MODEL_MPP[0])
     const loads: Promise<unknown>[] = [
-      map.renderer.init(),
+      drawing,
       loadDataTextures(),
       map.politics.load(),
       map.labels.load(),
@@ -379,7 +380,10 @@ export class RomeMap {
     this.scene.add(this.labels.group)
     this.scene.add(this.places.group)
     this.scene.add(this.model.group, this.model.lights)
-    this.miniature = new Miniature(this.renderer, this.scene, this.view.camera)
+    this.miniature = new Miniature(this.renderer, this.scene, this.view.camera, [
+      this.labels.group,
+      this.places.group,
+    ])
     this.places.formOf = (id, year) => this.plan.formOf(id, year)
     this.places.seatColour = (polity, year) => this.politics.colourOf(polity, year)
 
@@ -441,7 +445,8 @@ export class RomeMap {
     // The WebGL fallback does not say when the GPU has finished: it always draws whole.
     const scale = this.queue ? this.pace.scale(now, this.renderer.getPixelRatio()) : 1
     // The camera has come to rest, and the last frame was drawn at less than the screen's.
-    if (scale === 1 && this.miniature.scale < 1) this.dirty = true
+    // Nor does a move end at once: its frames go on adding up until then.
+    if (this.miniature.moving) this.dirty = true
 
     // Relief at the overview comes from coarse texels whose slopes are nearly flat, so
     // it is pushed harder the further out we are. Tuned by eye; a style-spec number.
@@ -479,8 +484,9 @@ export class RomeMap {
     // The screen's right on the ground, for the lettering to read left to right.
     const right = SCREEN_RIGHT.setFromMatrixColumn(this.view.camera.matrixWorld, 0)
     labelUniforms.right.value.set(right.x, right.y)
-    roadUniforms.pixelRatio.value = this.renderer.getPixelRatio() * scale
-    planUniforms.pixelRatio.value = this.renderer.getPixelRatio() * scale
+    roadUniforms.pixelRatio.value = this.renderer.getPixelRatio()
+    planUniforms.pixelRatio.value = this.renderer.getPixelRatio()
+    planUniforms.fineness.value = scale
     // The terrain lays itself smooth under the model as the board comes in (18–26 m/px),
     // and the model rises out of it (rome/ModelLayer.ts).
     const board = 1 - smoothstep(Math.log(18), Math.log(26), Math.log(mpp))
@@ -548,6 +554,10 @@ export class RomeMap {
       this.dirty = true
       return
     }
+    if (!this.dirty && this.miniature.settling) {
+      this.miniature.show()
+      return
+    }
     if (!this.dirty) {
       if (this.warm && !this.finished && this.idle && now - this.lastTime > QUIET_MS)
         this.finish()
@@ -575,6 +585,7 @@ export class RomeMap {
     this.miniature.amount.value = tilt
     this.miniature.lit.value = this.model.lighting ? 1 : 0
     this.miniature.scale = scale
+    this.miniature.moving = !!this.queue && this.pace.moving(now)
     this.miniature.render()
     this.timed(scale)
     const renderMs = performance.now() - t0
@@ -904,7 +915,8 @@ export class RomeMap {
 
   /** True once every visible tile is drawn at its own detail — used by screenshots. */
   get idle() {
-    return this.terrain.idle && !this.dirty && this.miniature.scale === 1 && !this.unfitted
+    const { moving, settling } = this.miniature
+    return this.terrain.idle && !this.dirty && !moving && !settling && !this.unfitted
   }
 
   /**

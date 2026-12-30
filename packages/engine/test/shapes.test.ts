@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import type { Mesh } from '../src/rome/builder.ts'
-import { breadth, shapesOf, striker } from '../src/rome/shapes.ts'
+import { breadth, pickable, shapesOf, striker } from '../src/rome/shapes.ts'
 import { WHOLE_M } from '../src/rome/tiles.ts'
 
 type Slab = { x0: number; x1: number; h: number; years: number[]; part?: number[] }
@@ -63,4 +63,31 @@ it('looks over what works have not yet built', () => {
 it('measures how broad a building is', () => {
   expect(breadth(shapes, 'colonnade')).toBe(50)
   expect(breadth(shapes, 'curia')).toBeNull()
+})
+
+it('points at the same through fewer corners, those too small to point at left out', () => {
+  // A roof in strips a few centimetres wide, as a cornice's mouldings are, by another.
+  const strips = Array.from({ length: 1200 }, (_, k) => ({
+    x0: k * 0.05,
+    x1: (k + 1) * 0.05,
+    h: 12,
+    years: [-137, -26],
+  }))
+  const town = mesh([...strips, { x0: 61, x1: 70, h: 5, years: [-60, 14] }])
+  const all = shapesOf(
+    [
+      { id: 'moulded', from: 0, to: 7200 },
+      { id: 'plain', from: 7200, to: 7206 },
+    ],
+    town,
+  )
+  const { shapes: few, attributes } = pickable(all, town)
+  expect(few.index.length).toBeLessThan(all.index.length / 2)
+  const [whole, plainer] = [striker(all, town.attributes), striker(few, attributes)]
+  const at = { year: -50, grow: 1, vex: 2 }
+  for (let x = 0.5; x < 72; x += 0.7)
+    if (Math.abs(x - 60) > 0.3)
+      expect(plainer([x, 5, 100], [0, 0, -1], at)).toEqual(
+        whole([x, 5, 100], [0, 0, -1], at),
+      )
 })

@@ -1,3 +1,4 @@
+import { free } from './free.ts'
 import { EXAGGERATION } from '@roma-cognita/world'
 import type { Built } from './capitals.ts'
 import * as THREE from 'three/webgpu'
@@ -315,11 +316,18 @@ class Floats<T extends Float32Array | Float64Array> {
     if (this.n + k > this.a.length) {
       const next = this.make(Math.max(this.a.length * 2, this.n + k))
       next.set(this.a.subarray(0, this.n))
+      free(this.a)
       this.a = next
     }
     const at = this.n
     this.n += k
     return at
+  }
+  /** Starts again, with room for `k`. */
+  reset(k: number) {
+    free(this.a)
+    this.a = this.make(k)
+    this.n = 0
   }
   /** Just what was written. */
   done() {
@@ -338,10 +346,13 @@ const WALL_FACE_M: [number, number] = [1.2, 1.4]
 /** The highest level: a vertex's is stored as a share of it, beside its colour. */
 export const LEVELS = LEVEL.generated
 
+/** How many corners are built before `settle` packs them: some 30 MB of them at full precision. */
+const SETTLE_CORNERS = 1 << 18
+
 /** A mesh in the making: triangles with a base, a height above it, a normal and a colour. */
 export class Builder {
-  // Positions and the tops are kept at full precision until the mesh is made:
-  // `finish` works on them, and the occlusion grid is fitted to the tops.
+  // Positions and the tops are kept at full precision until they are packed (`settle`):
+  // `finish` works on them, and the footprints are taken from the tops.
   private pos = f64(1 << 16)
   private base = f32(1 << 14)
   private years = f32(1 << 16)
@@ -408,11 +419,66 @@ export class Builder {
     this.oy = oy
   }
 
-  /** The tops of what overshadows: triangles as x, y, height over the ground ×3, then its years. */
+  /** What has been packed (`settle`), in the order it was built, and how many corners that is. */
+  private packed: Mesh[] = []
+  private settled = 0
+  private packedTops: Float32Array[] = []
+  /** Where the tops packed so far lie, at full precision: x0, y0, x1, y1. */
+  private over = [Infinity, Infinity, -Infinity, -Infinity]
+
+  /**
+   * Packs what has been built as the mesh keeps it, once there is enough of it to be worth
+   * it: a corner takes some 90 bytes in the making and 35 in the mesh, and the city has
+   * twenty million. What is packed can no longer be reached, so it is called between one
+   * building and the next, when no `mark` before it is still to be used.
+   */
+  settle(least = SETTLE_CORNERS) {
+    const n = this.pos.n / 3
+    if (n >= least && n) {
+      this.packed.push(this.pack())
+      this.settled += n
+      // One building in a hundred takes many times the room of the rest: it is not kept.
+      const large = n > SETTLE_CORNERS * 2
+      const all = [this.pos, this.base, this.years, this.normal, this.colour]
+      for (const a of [...all, this.skin, this.part, this.levels])
+        if (large) a.reset(1 << 14)
+        else a.n = 0
+    }
+    if (this.topsOf.n < least && least) return
+    const T = this.topsOf.a.subarray(0, this.topsOf.n)
+    const over = this.over
+    for (let i = 0; i < T.length; i += 11)
+      for (const k of [0, 3, 6]) {
+        over[0] = Math.min(over[0], T[i + k])
+        over[1] = Math.min(over[1], T[i + k + 1])
+        over[2] = Math.max(over[2], T[i + k])
+        over[3] = Math.max(over[3], T[i + k + 1])
+      }
+    this.packedTops.push(new Float32Array(T))
+    this.topsOf.n = 0
+  }
+
+  /**
+   * Lets go of the room buildings are made in, once all are packed: as much as the largest
+   * took, hundreds of megabytes.
+   */
+  private clear() {
+    const all = [this.pos, this.base, this.years, this.normal, this.colour]
+    for (const a of [...all, this.skin, this.part, this.levels, this.topsOf]) a.reset(1)
+  }
+
+  /** The tops of all that was built, packed, in runs, and the extent they lie in. */
+  allTops() {
+    this.settle(0)
+    this.clear()
+    return { runs: this.packedTops, over: this.over as [number, number, number, number] }
+  }
+
+  /** The tops of what overshadows, of what is not yet packed: triangles as x, y, height over the ground ×3, then its years. */
   get tops() {
     return this.topsOf.done()
   }
-  /** How many numbers the tops hold so far. */
+  /** How many numbers the tops not yet packed hold so far. */
   get topped() {
     return this.topsOf.n
   }
@@ -1472,7 +1538,7 @@ export class Builder {
   ) {
     this.capitals.push({
       order,
-      at: this.pos.n / 3 - 1,
+      at: this.mark() - 1,
       x,
       y,
       top: this.drawn(top),
@@ -1487,21 +1553,28 @@ export class Builder {
 
   /** Where the vertices built from now on start, for `finish`. */
   mark() {
-    return this.pos.n / 3
+    return this.settled + this.pos.n / 3
+  }
+
+  /** Where a `mark` is among the corners not yet packed. */
+  private since(mark: number) {
+    if (mark < this.settled) throw new Error('What was built there is already packed')
+    return mark - this.settled
   }
 
   /** The height of the highest vertex built since `from`, over its ground. */
   topSince(from: number) {
     const P = this.pos.a
     let top = 0
-    for (let i = from; i < this.pos.n / 3; i++) top = Math.max(top, P[i * 3 + 2])
+    for (let i = this.since(from); i < this.pos.n / 3; i++)
+      top = Math.max(top, P[i * 3 + 2])
     return top
   }
 
   /** Sets how what was built since `from` rises over its part-built years (`rise`). */
   riseSince(from: number, rise: [number, number]) {
     const Q = this.part.a
-    for (let i = from; i < this.pos.n / 3; i++) {
+    for (let i = this.since(from); i < this.pos.n / 3; i++) {
       Q[i * 2] = rise[0]
       Q[i * 2 + 1] = rise[1]
     }
@@ -1514,9 +1587,10 @@ export class Builder {
    */
   finish(from: number, share: number, burnt: boolean) {
     const [P, Q, n] = [this.pos.a, this.part.a, this.pos.n / 3]
+    const start = this.since(from)
     let top = 0
-    for (let i = from; i < n; i++) top = Math.max(top, P[i * 3 + 2])
-    for (let i = from; i < n; i++) {
+    for (let i = start; i < n; i++) top = Math.max(top, P[i * 3 + 2])
+    for (let i = start; i < n; i++) {
       Q[i * 2] = top * share
       Q[i * 2 + 1] = burnt ? -1 : top * share
     }
@@ -1557,8 +1631,9 @@ export class Builder {
     const kept = new Map<number, number[]>()
     const bits = new Float32Array(3)
     const word = new Int32Array(bits.buffer)
-    let to = from
-    for (let i = from; i < n; i += 3) {
+    const start = this.since(from)
+    let to = start
+    for (let i = start; i < n; i += 3) {
       const [first, last] = [Y[i * 4], Y[i * 4 + 1]]
       if (first > last) continue
       let key = 0
@@ -1620,6 +1695,38 @@ export class Builder {
    * which compares the same.
    */
   mesh(): Mesh {
+    if (!this.packed.length) return this.pack()
+    this.settle(1)
+    const runs = this.packed
+    this.packed = []
+    this.clear()
+    const corners = runs.reduce((sum, m) => sum + m.index.length, 0)
+    const index = new Uint32Array(corners)
+    let [at, before] = [0, 0]
+    for (const run of runs) {
+      for (let i = 0; i < run.index.length; i++) index[at + i] = run.index[i] + before
+      at += run.index.length
+      before += run.attributes.ground.array.length
+      free(run.index)
+    }
+    // An attribute at a time, letting go of its runs, so that there are never two of all.
+    const attributes: Mesh['attributes'] = {}
+    for (const [name, a] of Object.entries(runs[0].attributes)) {
+      const own = a.array.constructor as Float32ArrayConstructor
+      const array = new own(before * a.itemSize)
+      let k = 0
+      for (const run of runs) {
+        array.set(run.attributes[name].array, k)
+        k += run.attributes[name].array.length
+        free(run.attributes[name].array)
+      }
+      attributes[name] = { ...a, array }
+    }
+    return { attributes, index }
+  }
+
+  /** What is not yet packed, as `mesh` has it. */
+  private pack(): Mesh {
     const [P, G, Y, N, C3, S, Q, V] = [
       this.pos.a,
       this.base.a,
@@ -1650,7 +1757,7 @@ export class Builder {
     // attributes before sharing a corner. A collision only costs storage.
     // Only the high word of each float64 on little-endian machines. Either
     // word is safe because the comparison uses the original numbers.
-    const bits = new Uint32Array(P.buffer, P.byteOffset, P.length * 2)
+    const bits = new Uint32Array(P.buffer, P.byteOffset, n * 6)
     const recent = new Int32Array(16384).fill(-1)
     const index = new Uint32Array(n)
     const kept = new Uint32Array(n)
@@ -1670,11 +1777,11 @@ export class Builder {
     }
     const position = new Float32Array(count * 3)
     const ground = new Float32Array(count)
-    const years = new Float32Array(count * 4)
+    const years = new Float16Array(count * 4)
     const normal = new Int16Array(count * 3)
     const colour = new Uint16Array(count * 4)
     const skin = new Float32Array(count * 4)
-    const part = new Float32Array(count * 2)
+    const part = new Float16Array(count * 2)
     for (let v = 0; v < count; v++) {
       const i = kept[v]
       for (let c = 0; c < 3; c++) {
@@ -1691,15 +1798,16 @@ export class Builder {
       part[v * 2] = Q[i * 2]
       part[v * 2 + 1] = Q[i * 2 + 1]
     }
+    free(kept)
     return {
       attributes: {
         position: { array: position, itemSize: 3 },
         ground: { array: ground, itemSize: 1 },
-        years: { array: new Float16Array(years), itemSize: 4 },
+        years: { array: years, itemSize: 4 },
         normal: { array: normal, itemSize: 3, normalized: true },
         colour: { array: colour, itemSize: 4, normalized: true },
         skin: { array: skin, itemSize: 4 },
-        part: { array: new Float16Array(part), itemSize: 2 },
+        part: { array: part, itemSize: 2 },
       },
       index,
     }

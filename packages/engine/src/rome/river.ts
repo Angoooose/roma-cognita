@@ -342,16 +342,25 @@ export function riverSurface(
     return run ? Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy) / run : 0
   })
   const nearest = (x: number, y: number) => {
-    let [best, at, t] = [Infinity, 0, 0]
+    let best = Infinity
+    let at = 0
+    let t = 0
+    // Run millions of times: it makes no arrays.
     for (let k = 0; k + 1 < course.length; k++) {
-      const [ax, ay] = course[k]
-      const [dx, dy] = [course[k + 1][0] - ax, course[k + 1][1] - ay]
+      const ax = course[k][0]
+      const ay = course[k][1]
+      const dx = course[k + 1][0] - ax
+      const dy = course[k + 1][1] - ay
       const u = Math.max(
         0,
         Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)),
       )
       const d = (x - ax - dx * u) ** 2 + (y - ay - dy * u) ** 2
-      if (d < best) [best, at, t] = [d, k, u]
+      if (d < best) {
+        best = d
+        at = k
+        t = u
+      }
     }
     return { d: Math.sqrt(best), at, t }
   }
@@ -452,7 +461,10 @@ export function riverMesh(surface: RiverSurface, [ox, oy]: [number, number]) {
   const at = positionGeometry.xy.add(shift as unknown as V2) as unknown as V2
   const [mx, my] = [positionWorld.x, positionWorld.y]
   const across = positionGeometry.xy
-  const pxM = max(sqrt(length(dFdx(across)).mul(length(dFdy(across)))), 1e-4) as F
+  const pxM = max(
+    sqrt(length(dFdx(across)).mul(length(dFdy(across)))).mul(planUniforms.fineness),
+    1e-4,
+  ) as F
   const current = attribute<'vec4'>('current', 'vec4')
   const river = shoreAt(at)
   const flow = {
@@ -462,7 +474,7 @@ export function riverMesh(surface: RiverSurface, [ox, oy]: [number, number]) {
     bend: attribute<'float'>('bend', 'float'),
   }
   const water = Fn(() => riverWater(at, river, css(pxM), flow))()
-  const shaded = groundShade(mx, my, max(fwidth(mx), 1e-3) as F)
+  const shaded = groundShade(mx, my, max(fwidth(mx).mul(planUniforms.fineness), 1e-3) as F)
   mat.colorNode = mix(
     water,
     vec3(SHADE.r, SHADE.g, SHADE.b),
@@ -470,7 +482,7 @@ export function riverMesh(surface: RiverSurface, [ox, oy]: [number, number]) {
     shaded.mul(0.7),
   )
   // It thins out over its last metre and a half, unevenly, onto the bed.
-  const aa = max(fwidth(river).mul(0.7), 0.05)
+  const aa = max(fwidth(river).mul(planUniforms.fineness).mul(0.7), 0.05)
   const ragged = seededNoise(at.div(3.4), 96).mul(0.7)
   const edge = float(1).sub(
     smoothstep(aa.max(1.3).negate(), aa, river.add(ragged.mul(smoothstep(-6, 0, river)))),

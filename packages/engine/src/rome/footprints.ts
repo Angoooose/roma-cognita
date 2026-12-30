@@ -19,15 +19,18 @@ const CELL_M = 2
 const cellOf = (x: number, y: number) =>
   Math.floor(x / CELL_M) * 2 ** 24 + Math.floor(y / CELL_M)
 
-/** The footprints of buildings, each a run of `tops` (Builder `tops`), start to end. */
-export function footprints(
-  buildings: { id: string; start: number; end: number; base?: number }[],
-  tops: ArrayLike<number>,
-): Footprints {
+/** Takes the footprints of buildings, one after another, each a run of `tops` (Builder `tops`), start to end. */
+export function footprinter() {
   const cells: number[] = []
   const whose: number[] = []
   const years: number[] = []
-  buildings.forEach(({ start, end }, k) => {
+  const buildings: { id: string; base?: number }[] = []
+  const add = (
+    building: { id: string; start: number; end: number; base?: number },
+    tops: ArrayLike<number>,
+  ) => {
+    const { start, end } = building
+    const k = buildings.push(building) - 1
     // The squares taken already, by the years they are taken for.
     const taken = new Map<string, Set<number>>()
     for (let i = start; i < end; i += 11) {
@@ -55,14 +58,25 @@ export function footprints(
           if (u >= 0 && v >= 0 && u + v <= 1) take(x, y)
         }
     }
-  })
-  return {
+  }
+  const done = (): Footprints => ({
     ids: buildings.map((b) => b.id),
     cells: Float64Array.from(cells),
     whose: Uint16Array.from(whose),
     years: Int32Array.from(years),
     bases: Float64Array.from(buildings, (b) => b.base ?? NaN),
-  }
+  })
+  return { add, done }
+}
+
+/** The footprints of buildings, each a run of the same `tops`. */
+export function footprints(
+  buildings: { id: string; start: number; end: number; base?: number }[],
+  tops: ArrayLike<number>,
+): Footprints {
+  const all = footprinter()
+  for (const b of buildings) all.add(b, tops)
+  return all.done()
 }
 
 /** Finds the buildings by where they stand. */
