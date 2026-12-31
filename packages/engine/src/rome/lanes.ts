@@ -23,6 +23,8 @@ export interface LaneField {
 /** A texel's side, metres: the narrowest lane is 3 m wide. */
 export const LANE_TEXEL_M = 2
 export const LANE_CLAMP_M = 12
+/** How alike two pieces' distances are, of 255 over the clamp, to be one lane's: a metre. */
+const SAME_LANE = Math.round(255 / LANE_CLAMP_M)
 
 /** How near its middle a lane's houses stand, about, metres: the side of the squares they are counted in. */
 const BESIDE_M = 4
@@ -223,10 +225,22 @@ export function laneField(lanes: LanePiece[]): LaneField {
           const v = Math.round((Math.min(R, Math.max(0, d - wide)) / R) * 255)
           const at = (j * nx + i) * 4
           if (!passes) data[at] = Math.min(data[at], v)
-          else if (v < data[at + 1]) {
-            data[at + 1] = v
-            data[at + 2] = years[0] - FIRST
-            data[at + 3] = years[1] - FIRST
+          else {
+            const [from, to] = [years[0] - FIRST, years[1] - FIRST]
+            const [had, first, last] = data.subarray(at + 1, at + 4)
+            // One lane is several pieces where its years change along it. Where they run
+            // on from each other, the ground by both is worn in the years of either.
+            const joins =
+              Math.abs(v - had) <= SAME_LANE && from <= last + 1 && first <= to + 1
+            if (joins) {
+              data[at + 1] = Math.min(had, v)
+              data[at + 2] = Math.min(first, from)
+              data[at + 3] = Math.max(last, to)
+            } else if (v < had) {
+              data[at + 1] = v
+              data[at + 2] = from
+              data[at + 3] = to
+            }
           }
         }
     }

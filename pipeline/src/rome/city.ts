@@ -46,7 +46,7 @@
  */
 import type { CourseGate } from './servian.ts'
 import type { StreetLine } from './streets.ts'
-import { growStreets } from './growth.ts'
+import { growStreets, type GrowthInput } from './growth.ts'
 import type { Profile } from './areas.ts'
 
 type Pt = [number, number]
@@ -78,6 +78,8 @@ export interface CityInput {
   lanes?: Pt[][]
   /** The sharpest corner between two lanes, radians (growth.ts). */
   sharpest?: number
+  /** Lanes that lie off their neighbours' lines (growth.ts), and corner plots cut to them. */
+  askew?: GrowthInput['askew']
   /**
    * Chances of their own for the small baths and the work yards, so that the rest of
    * the city does not hang on them. Without it there are none.
@@ -283,6 +285,11 @@ const WORK_YARD = { share: 0.3, takes: [0.12, 0.26] as [number, number] }
 const BUILDING_LOTS = [1, 2, 2, 2, 3, 3, 3, 4, 4, 5]
 /** The shallowest building, metres front to back: a room and its walls. */
 const MIN_DEPTH_M = 6
+/**
+ * A plot is at a corner if its side is this near it, metres; it leans no more than this for
+ * each metre it is deep; and the other street runs straight along this much of its depth.
+ */
+const WEDGE = { near: 2.5, most: 0.9, along: 0.6 }
 /** A building turns with its street through a bend up to 35°, but not round a corner. */
 const BEND_COS = Math.cos((35 * Math.PI) / 180)
 
@@ -418,6 +425,7 @@ export function layCity(c: CityInput) {
     block: blockAt,
     centre,
     sharpest: c.sharpest,
+    askew: c.askew,
     rand,
   })
   const locals: Pt[][] = [...(c.lanes ?? [])]
@@ -985,6 +993,7 @@ export function layCity(c: CityInput) {
       found: (p, quad) => sited.set(p, quad),
       fits,
       rand,
+      wedges: !!c.askew,
     })
     if (q.warehouses) for (const e of plots) if (e.corner) e.kind = LOT_KIND.warehouse
     build(plots, !!q.gardens)
@@ -1337,6 +1346,8 @@ function frontagePlots(
     found: (site: Pt, quad: Pt[]) => void
     fits: (quad: [Pt, Pt, Pt, Pt]) => boolean
     rand: () => number
+    /** The plot at a slanting corner has its side along the other street, and is a wedge. */
+    wedges?: boolean
   },
 ): StripLot[] {
   type Edge = { a: Pt; b: Pt; L: number; u: Pt; nrm: Pt }
@@ -1481,6 +1492,15 @@ function frontagePlots(
     const [u, v] = [edges[a].u, edges[b].u]
     return u[0] * v[0] + u[1] * v[1] > BEND_COS && u[0] * v[1] - u[1] * v[0] > -0.05
   }
+  /** Turns one side of a plot, at its street's start (0) or end (1), to lie along the street round the corner. */
+  const lean = (quad: [Pt, Pt, Pt, Pt], end: 0 | 1, e: Edge, o: Edge, deep: number) => {
+    const away: Pt = end ? o.u : [-o.u[0], -o.u[1]]
+    const into = away[0] * e.nrm[0] + away[1] * e.nrm[1]
+    const by = (away[0] * e.u[0] + away[1] * e.u[1]) / into
+    if (into < 0.3 || Math.abs(by) > WEDGE.most || o.L < deep * WEDGE.along) return
+    const back = quad[end ? 2 : 3]
+    quad[end ? 2 : 3] = [back[0] + e.u[0] * by * deep, back[1] + e.u[1] * by * deep]
+  }
   for (const ids of ringEdges)
     for (const [j, k] of ids.entries()) {
       const e = edges[k]
@@ -1526,6 +1546,10 @@ function frontagePlots(
           const dA = deepest((t) => t <= ta + 2.5)
           const dB = deepest((t) => t >= tb - 2.5)
           const quad = plot(e, ta, tb, dA, dB)
+          if (great.wedges) {
+            if (n === 0 && ta < WEDGE.near) lean(quad, 0, e, edges[prev], dA)
+            if (n === count - 1 && tb > e.L - WEDGE.near) lean(quad, 1, e, edges[nxt], dB)
+          }
           if (polygonArea(quad) < 12 || !convex(quad) || slender(quad)) continue
           // Nothing thinner than a room and a wall: a plot squeezed by a narrow block is
           // left as yard rather than built as a skinny range.

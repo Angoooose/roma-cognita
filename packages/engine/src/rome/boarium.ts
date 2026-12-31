@@ -20,6 +20,7 @@ import { C, ON_EARTH, SKIN, type Pt } from './builder.ts'
 import { bales, baskets, cart, crane, DYE, jars, sacks, skiff, timbers } from './harbour.ts'
 import { squarePaving } from './paving.ts'
 import { togatus } from './statues.ts'
+import type { Mire } from './wear.ts'
 import { SITE_COLOURS as SITE, beam, lag } from './works.ts'
 
 const ANIO = SITE.peperino
@@ -60,6 +61,26 @@ const patch = (
 }
 
 // --- the cattle market -------------------------------------------------------------------
+
+/** Where beasts and spilt water churn its ground (wear.ts): the pens, and round the troughs. */
+export function miresOf(d: Boarium, centre: Pt, bearing: number): Mire[] {
+  const [s, c] = [Math.sin(bearing), Math.cos(bearing)]
+  const on = ([u, v]: Pt): Pt => [centre[0] + c * u + s * v, centre[1] - s * u + c * v]
+  return [
+    ...d.pens.map(({ at, n, pen }) => ({
+      at: on(at),
+      half: [(n[0] * pen[0]) / 2, (n[1] * pen[1]) / 2] as const,
+      bearing,
+      deep: 0.55,
+    })),
+    ...d.troughs.map(({ at, long, along }) => ({
+      at: on(at),
+      half: along ? ([1, long / 2] as const) : ([long / 2, 1] as const),
+      bearing,
+      deep: 1,
+    })),
+  ]
+}
 
 export interface Boarium {
   /** The blocks of pens: the middle of each, how many across and along, and a pen's size. */

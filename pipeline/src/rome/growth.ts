@@ -47,6 +47,11 @@ export interface GrowthInput {
   centre: Pt
   /** The sharpest corner a lane may make with one it leaves or meets, radians: any, without it. */
   sharpest?: number
+  /**
+   * How far lanes lie off the field's directions, where a quarter grew among streets of
+   * several lines: the share of them that do, and by how much, radians. None do without it.
+   */
+  askew?: { share: number; by: [number, number] }
   rand: () => number
 }
 
@@ -154,14 +159,14 @@ export function growStreets(g: GrowthInput): Lane[] {
 
   // --- tracing a lane ----------------------------------------------------------------
   /** A lane from `start` heading `h`, until it meets a street, a junction, the edge of what is open, or its length. */
-  const trace = (start: Pt, h0: number, own: number) => {
+  const trace = (start: Pt, h0: number, own: number, skew = 0) => {
     const pts: Pt[] = [start]
     let h = h0
     let drift = 0
     let run = 0
     for (;;) {
       const p = pts[pts.length - 1]
-      const want = along(p, h)
+      const want = along(p, h - skew) + skew
       drift = drift * 0.7 + (rand() - 0.5) * 0.06
       h += Math.max(-0.22, Math.min(0.22, angleDiff(want, h) * 0.5)) + drift
       const u: Pt = [Math.cos(h), Math.sin(h)]
@@ -260,6 +265,12 @@ export function growStreets(g: GrowthInput): Lane[] {
       } else continue // another lane already leaves the street here
     }
     h = along([start[0] + Math.cos(h) * 6, start[1] + Math.sin(h) * 6], h)
+    let skew = 0
+    if (g.askew && !opposite && rand() < g.askew.share) {
+      const [least, most] = g.askew.by
+      skew = (least + rand() * (most - least)) * (rand() < 0.5 ? -1 : 1)
+      h += skew
+    }
     const u: Pt = [Math.cos(h), Math.sin(h)]
     const ahead: Pt = [start[0] + u[0] * 8, start[1] + u[1] * 8]
     if (!g.open(ahead)) continue
@@ -275,7 +286,7 @@ export function growStreets(g: GrowthInput): Lane[] {
       )
     if (crowded) continue
     const id = chains.length
-    const t = trace(start, h, id)
+    const t = trace(start, h, id, skew)
     const len = length(t.pts)
     if (len < 12 || (!t.joined && len < STUB)) continue
     if (g.sharpest && [t.pts, [...t.pts].reverse()].some(slants)) continue

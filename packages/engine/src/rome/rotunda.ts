@@ -2,11 +2,12 @@
  * Round tombs of Augustus's time outside the gates, and their works: the tomb of Marcus Lucilius
  * Paetus on the Via Salaria, and the one called the Casa Tonda on the Via Labicana.
  *
- * Paetus's is a drum 34.9 m across (Digital Augustan Rome) faced in travertine: a base of two
- * plain courses and a moulded one, four courses of smooth-edged blocks, and a cornice with
- * dentils, a panel of Luna marble with his and his sister's names on the east (Wikipedia, in
- * Italian); over it "a tumulus of earth" in a cone that may have reached 16 m (Sovrintendenza
- * Capitolina). The Casa Tonda was "a cylinder (diam. 20 m) mounted on a square base (24 m)"
+ * Paetus's is a drum 34.9 m across (Digital Augustan Rome) faced in travertine between two
+ * cornices with dentils, a marble panel with his and his sister's names in the middle of the
+ * front (Sovrintendenza Capitolina). Its courses, two plain and one moulded under four of
+ * smooth-edged blocks, are as Wikipedia in Italian describes them, unconfirmed. Over it was a
+ * mound of earth (Digital Augustan Rome), probably a cone that may have reached 16 m
+ * (Sovrintendenza Capitolina). The Casa Tonda was "a cylinder (diam. 20 m) mounted on a square base (24 m)"
  * (Digital Augustan Rome), and nothing over that is known.
  *
  * Guessed: the Casa Tonda's heights, stone, cornice, mound and door; what grew on either mound;

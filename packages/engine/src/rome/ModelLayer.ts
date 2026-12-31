@@ -59,6 +59,7 @@ import {
   reliefWash,
   openness,
   setLanes,
+  setWear,
   setShut,
   SLAB,
 } from './shading.ts'
@@ -570,6 +571,7 @@ export class ModelLayer {
       }
     }
     setLanes(built.lanes)
+    setWear(built.wear)
     this.known = finder(built.footprints)
     this.shapes = built.shapes
     this.strike = striker(built.pick.shapes, built.pick.attributes)

@@ -4,12 +4,13 @@
  *
  * Its sides are 8.75, 6.85, 5.80 and 4.05 m, concrete faced with travertine in rows of upright
  * and level cylinders, under a cornice and a frieze of bread being made, with pilasters at the
- * corners and the inscription round it (Platner and Ashby, p. 479). It stands about 7 m high on
- * a tufa base, its roof lost (Wikipedia). Seen in photographs: a plain course of travertine over
- * the tufa; pairs of upright cylinders between flat slabs; the inscription on the band over
- * them; three rows of round openings; and the frieze.
+ * corners and the inscription round it (Platner and Ashby, p. 479). It stands on a base of
+ * tufa and travertine (Turismo Roma); its roof is lost. Seen in photographs: a plain course of
+ * travertine over the tufa; pairs of upright cylinders between flat slabs; the inscription on
+ * the band over them; three rows of round openings; and the frieze.
  *
- * Guessed: its order of parts on the fourth, lost side, the low pyramid of a roof, and its works.
+ * Guessed: its height of about 7 m, its order of parts on the fourth, lost side, the low
+ * pyramid of a roof, and its works.
  */
 import * as THREE from 'three/webgpu'
 import { type Frame, PART } from './architecture.ts'

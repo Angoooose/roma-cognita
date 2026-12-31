@@ -27,7 +27,9 @@ import { type Footprints, footprinter, joinedFootprints } from './footprints.ts'
 import { gridOver, type GridFrame, thinTops } from './occlusionGrid.ts'
 import { mulberry32 } from './random.ts'
 import { crag, type Patch } from './crag.ts'
+import { type Boarium, miresOf } from './boarium.ts'
 import { builtLanes, laneField, wornLanes, type LaneField } from './lanes.ts'
+import { wearField, type WearField } from './wear.ts'
 import { joinedShapes, type Pickable, pickable, type Shapes, shapesOf } from './shapes.ts'
 import { type Built, type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
@@ -129,6 +131,8 @@ export interface BuiltModel {
   trees: Trees
   /** Where its lanes run (lanes.ts). */
   lanes: LaneField
+  /** Where the ground is trodden bare round its houses, and muddy (wear.ts). */
+  wear: WearField
 }
 
 interface Monument {
@@ -188,6 +192,7 @@ export interface City extends Part {
   street: StreetDetail
   reeds: number[]
   lanes: LaneField
+  wear: WearField
 }
 
 /** The city's middle: local coordinates round it keep float32 precise. */
@@ -712,7 +717,14 @@ export function buildCity(meta: any, bin: ArrayBuffer): City {
     ...builtLanes(meta.streets?.local ?? [], houses, sites),
     ...wornLanes(meta.streets?.worn ?? []),
   ])
-  return { ...partOf(b, [], footprinter()), street: street.done(), reeds, lanes }
+  const wear = wearField(
+    houses,
+    meta.streets?.packed ?? [],
+    (meta.monuments as Monument[]).flatMap(({ design: d }) =>
+      d?.model === 'boarium' ? miresOf(d as unknown as Boarium, d.centre, d.bearing) : [],
+    ),
+  )
+  return { ...partOf(b, [], footprinter()), street: street.done(), reeds, lanes, wear }
 }
 
 /** The known buildings from one to another, or one of the parts there is one of. */
@@ -823,6 +835,7 @@ export function assemble(meta: any, others: Part[], city: City): BuiltModel {
     ),
     trees,
     lanes: city.lanes,
+    wear: city.wear,
   }
 }
 
