@@ -121,3 +121,26 @@ it('wears none over the ground of a known building while it stands', () => {
   for (const year of [FIRST, -31, -30, LAST])
     for (const x of [10, 80, 120, 190]) expect(toLane(f, x, 0.5, year)).toBeLessThan(1.5)
 })
+
+it('is unbroken where the years of a lane change along it', () => {
+  const pts = [
+    [0, 0],
+    [30, 0],
+  ]
+  // Worn by one row of houses and then by the next, in whichever order they come.
+  const spans: [number, number][] = [
+    [FIRST, -40],
+    [-39, LAST],
+  ]
+  for (const order of [spans, [...spans].reverse()]) {
+    const f = laneField(order.map((years) => ({ pts, years })))
+    for (const year of [FIRST, -40, -39, LAST])
+      expect(toLane(f, 15, 0.5, year)).toBeLessThan(2)
+  }
+  // Two spans with years between them are not joined over those years.
+  const apart = laneField([
+    { pts, years: [FIRST, -80] },
+    { pts, years: [-20, LAST] },
+  ])
+  expect(toLane(apart, 15, 0.5, -50)).toBe(LANE_CLAMP_M)
+})

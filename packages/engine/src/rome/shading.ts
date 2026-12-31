@@ -32,6 +32,7 @@ import { C } from './builder.ts'
 import { LAID_TO_M, OWN_FROM_M } from './lift.ts'
 import { evidenceUniforms, LEVEL, paled, plasterGround } from './evidence.ts'
 import { LANE_CLAMP_M, LANE_TEXEL_M, type LaneField } from './lanes.ts'
+import { WEAR_TEXEL_M, type WearField } from './wear.ts'
 import { OCC_STEP_M } from './occlusionGrid.ts'
 import { BED, riverBank, riverWater, surfaced } from './river.ts'
 import { FIRST } from './tiles.ts'
@@ -71,6 +72,9 @@ export const planUniforms = {
   /** The lanes' field (lanes.ts): its south-west corner, plane metres, and its size in metres. */
   laneOrigin: uniform(new THREE.Vector2(0, 0)),
   laneSize: uniform(new THREE.Vector2(1, 1)),
+  /** The same of the field of its worn ground (wear.ts). */
+  wearOrigin: uniform(new THREE.Vector2(0, 0)),
+  wearSize: uniform(new THREE.Vector2(1, 1)),
   /** The model's own overshadowing (ModelLayer `Occlusion`): its grid's corner and size, metres. */
   shutOrigin: uniform(new THREE.Vector2(0, 0)),
   shutSize: uniform(new THREE.Vector2(1, 1)),
@@ -127,6 +131,7 @@ export const planTextures = {
   ],
   ground: texture(blank([0, 0, 0, 255])),
   lanes: texture(blank([255, 255, 255, 255])),
+  wear: texture(blank([255, 0, 0, 0])),
   shut: texture(blank([0, 0, 0, 255])),
 }
 
@@ -159,6 +164,16 @@ export function setLanes({ data, x0, y0, nx, ny }: LaneField) {
   planUniforms.laneSize.value.set(nx * LANE_TEXEL_M, ny * LANE_TEXEL_M)
 }
 
+/** Takes up the ground worn round the model's houses, once it is built (ModelLayer `load`). */
+export function setWear({ data, x0, y0, nx, ny }: WearField) {
+  const t = new THREE.DataTexture(data, nx, ny)
+  t.minFilter = t.magFilter = THREE.LinearFilter
+  t.needsUpdate = true
+  planTextures.wear.value = t
+  planUniforms.wearOrigin.value.set(x0, y0)
+  planUniforms.wearSize.value.set(nx * WEAR_TEXEL_M, ny * WEAR_TEXEL_M)
+}
+
 /** The trodden ground of the walled city. */
 const EARTH = new THREE.Color('#B59D78')
 /** That ground packed hard along a lane, swept and trodden to dust, lying damp, and where grass has come up in it. */
@@ -166,6 +181,9 @@ const LANE = new THREE.Color('#E2CFAE')
 const DUST = new THREE.Color('#D3BF9D')
 const DAMP = new THREE.Color('#87704F')
 const TUFTS = new THREE.Color('#8B8E5C')
+/** Churned by beasts and wetted, and bleached where it dries hard in the sun. */
+const MIRE = new THREE.Color('#765F43')
+const BLEACHED = new THREE.Color('#C9B28C')
 /** A road of trodden earth, paler than the worn ground it crosses. */
 const TRACK = new THREE.Color('#CDBE9C')
 /**
@@ -406,6 +424,23 @@ function planOver(
   const walled = float(1)
     .sub(smoothstep(-24, 8, city))
     .toVar()
+  // Outside them it is bare round the houses of the quarters, in the years they stand: the
+  // grass comes back by tongues and not along a line.
+  const worn = ex.add(planUniforms.plateOrigin.sub(planUniforms.wearOrigin))
+  const wear = texture(planTextures.wear, worn.div(planUniforms.wearSize)).level(float(0))
+  const bare = wear.b.toVar()
+  If(bare.greaterThan(0).and(walled.lessThan(1)), () => {
+    const by = inYear(
+      planTextures.wear,
+      wear,
+      worn.div(WEAR_TEXEL_M),
+      planUniforms.wearSize.div(WEAR_TEXEL_M),
+      (t) => ({ years: t.rg, value: t.b, none: 0 }),
+    ).toVar()
+    const tongues = roughness(ex, 5.5, 40, css(pxM)).mul(0.45)
+    bare.assign(smoothstep(0.2, 0.75, by.add(tongues)).mul(smoothstep(0, 0.1, by)))
+    walled.assign(max(walled, bare))
+  })
   If(walled.greaterThan(0), () => {
     walled.mulAssign(float(1).sub(groundStanding(mx, my)))
   })
@@ -422,15 +457,18 @@ function planOver(
     // The lanes worn in every year, and the nearest worn in some, if the year shown is one.
     const lanes = texture(planTextures.lanes, at).level(float(0))
     const texels = planUniforms.laneSize.div(LANE_TEXEL_M)
-    const cell = clamp(floor(at.mul(texels)), vec2(0), texels.sub(1))
-    const years = textureLoad(planTextures.lanes, ivec2(int(cell.x), int(cell.y)))
-      .ba.mul(255)
-      .add(FIRST)
-    const stands = planUniforms.year
-      .greaterThan(years.x.sub(0.5))
-      .and(planUniforms.year.lessThan(years.y.add(0.5)))
-    const lane = min(lanes.r, select(stands, lanes.g, 1)).mul(LANE_CLAMP_M)
-    const earth = troddenEarth(ex, past, lane, css(pxM)).mul(lit)
+    const nearest = lanes.r.toVar()
+    // One worn in some years counts only where it is the nearer, wherever it is worn.
+    If(lanes.g.lessThan(nearest), () => {
+      const some = inYear(planTextures.lanes, lanes, at.mul(texels), texels, (t) => ({
+        years: t.ba,
+        value: t.g,
+        none: 1,
+      }))
+      nearest.assign(min(nearest, some))
+    })
+    const lane = nearest.mul(LANE_CLAMP_M)
+    const earth = troddenEarth(ex, past, lane, wear.a, css(pxM)).mul(lit)
     // Outside the walls only the lanes are earth, the turf coming in along their edges.
     const edge = lane.add(roughness(ex, 3.4, 38, css(pxM)).mul(1.1))
     const grown = roughness(ex, 5, 39, css(pxM)).mul(0.25)
@@ -689,6 +727,46 @@ function troddenAt(uv: THREE.Node<'vec2'>) {
   return mix(mix(bare(0, 0), bare(1, 0), f.x), mix(bare(0, 1), bare(1, 1), f.x), f.y)
 }
 
+/**
+ * A field's value at `spot`, in texels from its corner, in the year shown: `none` where the
+ * texel's years, counted from `FIRST`, are others. `blended` is the field sampled there.
+ * Where the four texels round it have the same years, that is the answer; where they do not,
+ * each is asked for its years before they are blended, since asked after, the ground would
+ * change at the texels' square edges.
+ */
+function inYear(
+  field: THREE.TextureNode<'vec4'>,
+  blended: THREE.Node<'vec4'>,
+  spot: THREE.Node<'vec2'>,
+  size: THREE.Node<'vec2'>,
+  read: (t: THREE.Node<'vec4'>) => { years: THREE.Node<'vec2'>; value: F; none: number },
+) {
+  const stood = (t: THREE.Node<'vec4'>) => {
+    const { years, value, none } = read(t)
+    const span = years.mul(255).add(FIRST)
+    const stands = planUniforms.year
+      .greaterThan(span.x.sub(0.5))
+      .and(planUniforms.year.lessThan(span.y.add(0.5)))
+    return select(stands, value, float(none))
+  }
+  const texel = (at: THREE.Node<'vec2'>) => {
+    const cell = clamp(at, vec2(0), size.sub(1))
+    return textureLoad(
+      field,
+      ivec2(int(cell.x), int(cell.y)),
+    ).toVar() as unknown as THREE.Node<'vec4'>
+  }
+  const out = stood(blended).toVar()
+  const apart = abs(read(texel(floor(spot))).years.sub(read(blended).years))
+  If(max(apart.x, apart.y).greaterThan(0.1 / 255), () => {
+    const base = floor(spot.sub(0.5)).toVar()
+    const f = spot.sub(0.5).sub(base).toVar()
+    const one = (dx: number, dy: number) => stood(texel(base.add(vec2(dx, dy))))
+    out.assign(mix(mix(one(0, 0), one(1, 0), f.x), mix(one(0, 1), one(1, 1), f.x), f.y))
+  })
+  return out
+}
+
 /** Unevenness `across` metres in size, about -0.6 to 0.6, gone where it is too fine to draw. */
 const roughness = (at: THREE.Node<'vec2'>, across: number, seed: number, mpp: F) =>
   seededNoise(at.div(across), seed).mul(
@@ -778,22 +856,30 @@ function forumPaving({ at, dx, dy }: Here, mpp: F) {
  * of all down the middle, and the edges of the paved streets are dusty (`past`, metres
  * from the paving). Along the walls either side it is darker, and off them, in the
  * yards, it varies only a little, damp here and dry there, with thin grass where nobody
- * walks: the ground under a city, quieter than its houses. How
- * it lies is illustrative. Each size of roughness goes as it gets too fine to draw at
+ * walks: the ground under a city, quieter than its houses. `mud`, 0 to 1, is how churned
+ * it is (wear.ts). How it lies is illustrative. Each size of roughness goes as it gets too fine to draw at
  * `mpp`, metres per CSS pixel.
  */
-function troddenEarth(at: THREE.Node<'vec2'>, past: F, lane: F, mpp: F) {
+function troddenEarth(at: THREE.Node<'vec2'>, past: F, lane: F, mud: F, mpp: F) {
   const rough = (across: number, seed: number) => roughness(at, across, seed, mpp)
-  const packed = float(1).sub(smoothstep(1.4, 2.5, lane))
-  const lie = rough(9, 31).mul(0.6).add(rough(3.1, 32).mul(0.6)).toVar()
+  const broad = rough(9, 31).toVar()
+  const fine = rough(3.1, 32).toVar()
+  const lie = broad.mul(0.6).add(fine.mul(0.6)).toVar()
+  // A lane has no kerb: its edge wanders, and feet stray from it over the ground beside.
+  const to = lane.add(fine.mul(0.9)).add(broad.mul(0.5)).toVar()
+  const packed = float(1).sub(smoothstep(0.9, 3.1, to))
+  const strayed = float(1).sub(smoothstep(1.5, 6.5, to))
   const unwalked = smoothstep(6, 11, min(lane, past))
   // Damp in patches in the yards; on open ground the sun dries it more evenly.
   const damp = smoothstep(-0.1, 0.5, lie).mul(mix(float(0.35), float(0.12), unwalked))
   const earth = mix(rgb(EARTH), rgb(DAMP), damp).toVar()
+  // Broad stretches bleached and others not, so a wide ground is not one colour from above.
+  earth.assign(mix(earth, rgb(BLEACHED), smoothstep(-0.25, 0.55, rough(27, 36)).mul(0.45)))
   const dusty = float(1).sub(smoothstep(0, 4, past))
   earth.assign(mix(earth, rgb(DUST), dusty.mul(0.4)))
   const tufts = smoothstep(0, 0.45, rough(7, 33).mul(0.7).add(rough(1.7, 34).mul(0.6)))
   earth.assign(mix(earth, rgb(TUFTS), tufts.mul(unwalked).mul(0.28)))
+  earth.assign(mix(earth, rgb(DUST), strayed.mul(0.4)))
   // Along the feet of the walls, where nobody treads, lies what is swept aside.
   const swept = smoothstep(1.6, 2.6, lane).mul(float(1).sub(smoothstep(2.8, 4.5, lane)))
   earth.assign(mix(earth, rgb(DAMP), swept.mul(0.3)))
@@ -801,7 +887,12 @@ function troddenEarth(at: THREE.Node<'vec2'>, past: F, lane: F, mpp: F) {
   const middle = float(1)
     .sub(smoothstep(0, 1.6, lane))
     .mul(0.04)
-  earth.assign(mix(earth, rgb(LANE).mul(middle.add(1)), packed.mul(0.9)))
+  earth.assign(
+    mix(earth, rgb(LANE).mul(middle.add(1).add(lie.mul(0.05))), packed.mul(0.68)),
+  )
+  // Mud, in puddles and hoof-churned patches that run out into the dry.
+  const wet = smoothstep(0.15, 0.7, mud.add(lie.mul(0.5)))
+  earth.assign(mix(earth, rgb(MIRE), wet.mul(0.7)))
   return earth.mul(grit)
 }
 

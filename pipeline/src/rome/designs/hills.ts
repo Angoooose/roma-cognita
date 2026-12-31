@@ -167,7 +167,7 @@ export const DESIGNS_HILLS: Record<string, Design> = {
       [0, 3.2],
     ],
     kept: [-9, 9, -9, 9],
-    why: 'Its sides are "8.75, 6.85, 5.80 and 4.05 metres" (P&A, Sepulcrum M. Vergilii Eurysacis, p. 479), laid on its mapped outline (OpenStreetMap, way 585473524) with the shortest, now lost, to the east between the two roads; "about 7 meters" high on a tufa base (Wikipedia, Tomb of Eurysaces the Baker). Its parts\' heights are judged from a photograph (Wikimedia Commons, Sepolcro di Eurisace, Roma.jpg). Guessed: the low roof, the lost side, and the works of 26 and 25 BCE, in the decade it is dated to.',
+    why: 'Its sides are "8.75, 6.85, 5.80 and 4.05 metres" (P&A, Sepulcrum M. Vergilii Eurysacis, p. 479), laid on its mapped outline (OpenStreetMap, way 585473524) with the shortest, now lost, to the east between the two roads; on a base of tufa and travertine (Turismo Roma). Its parts\' heights are judged from a photograph (Wikimedia Commons, Sepolcro di Eurisace, Roma.jpg). Guessed: its height of about 7 m, the figure Wikipedia gives, the low roof, the lost side, and the works of 26 and 25 BCE, in the decade it is dated to.',
   },
   'sepulcrum-casa-tonda': {
     model: 'rotunda',
@@ -199,7 +199,7 @@ export const DESIGNS_HILLS: Record<string, Design> = {
     panel: [5.4, 2.4],
     door: 'back',
     bushes: 26,
-    why: '"A ring of travertine ashlar masonry (diam. 34.9 m)" under a mound of earth (DAR, Sepulcrum: M. Lucilius Paetus) that may have reached 16 m (Sovrintendenza Capitolina), on its mapped outline (OpenStreetMap, way 204040113). Two plain courses and a moulded one, four of smooth-edged blocks, and a cornice of dentils; the names on the arc towards the Via Salaria, and the way in on the west (Wikipedia, Mausoleo di Lucilio Peto). Guessed: the courses\' height, the panel\'s size, what grew on the mound, and the works of 22 to 20 BCE.',
+    why: '"A ring of travertine ashlar masonry (diam. 34.9 m)" under a mound of earth (DAR, Sepulcrum: M. Lucilius Paetus) probably a cone that may have reached 16 m (Sovrintendenza Capitolina), on its mapped outline (OpenStreetMap, way 204040113). Faced between two cornices of dentils (Sovrintendenza Capitolina); the names on the arc towards the Via Salaria. Guessed: how its courses run, two plain and one moulded under four of smooth-edged blocks, and the way in on the west, both as Wikipedia has them (Mausoleo di Lucilio Peto); the courses\' height, the panel\'s size, what grew on the mound, and the works of 22 to 20 BCE.',
   },
   'villa-farnesina': {
     model: 'farnesina',

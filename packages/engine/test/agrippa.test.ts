@@ -62,11 +62,18 @@ for (const [
 
     it('stands on its own ground, but for its yard', () => {
       const [w, l] = d.size
-      for (const p of built) {
-        expect(Math.abs(p[0])).toBeLessThan(w / 2 + 3)
-        expect(p[1]).toBeGreaterThan(-l / 2 - 4)
-        expect(p[1]).toBeLessThan(l / 2 + 4 + (d.forecourt?.l ?? 0))
-      }
+      // Measured first, and compared once: an `expect` for every corner takes seconds.
+      const [side, back, front] = built.reduce(
+        ([u, lo, hi], p) => [
+          Math.max(u, Math.abs(p[0])),
+          Math.min(lo, p[1]),
+          Math.max(hi, p[1]),
+        ],
+        [0, Infinity, -Infinity],
+      )
+      expect(side).toBeLessThan(w / 2 + 3)
+      expect(back).toBeGreaterThan(-l / 2 - 4)
+      expect(front).toBeLessThan(l / 2 + 4 + (d.forecourt?.l ?? 0))
     })
 
     it('starts from its footings', () => {

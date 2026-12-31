@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { htmlText, pageText, quoteIn } from '../src/quotes.ts'
+import { htmlText, pageText, quoteIn, withoutWrittenTags } from '../src/quotes.ts'
 
 const dio =
   'Bithynia with Pontus which adjoined it, Sardinia and Baetica were held to belong to the people and the senate.'
@@ -57,5 +57,18 @@ describe('a whole page', () => {
     const page =
       '<app></app><script type="application/json">{"a":[{"b":"\\u003Cp>Une ville éphémère\\u003C/p>"}]}</script>'
     expect(pageText(page)).toContain('Une ville éphémère')
+  })
+})
+
+describe('withoutWrittenTags', () => {
+  it('drops tags a page writes out as words', () => {
+    const entry = htmlText('three rooms in &lt;i&gt;opus reticulatum&lt;/i&gt; with a roof')
+    expect(quoteIn('rooms in opus reticulatum with', entry)).toBe(false)
+    expect(quoteIn('rooms in opus reticulatum with', withoutWrittenTags(entry))).toBe(true)
+  })
+
+  it("leaves a scan's stray < alone", () => {
+    const scan = 'the tribune < P. Furius (cf. 99> opposed <a bill of recall>'
+    expect(withoutWrittenTags(scan)).toBe(scan)
   })
 })

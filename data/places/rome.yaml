@@ -695,8 +695,9 @@
   form:
     - part: base
       known: >-
-        Four piers of concrete faced with big travertine blocks, 1.2 m high and held
-        together by iron clamps set in lead. The one measured was 6.5 m thick.
+        The piers usually taken for it: four, of concrete faced with big
+        travertine blocks, 1.2 m high and held together by iron clamps set in
+        lead. The one measured was 6.5 m thick.
       guessed: >-
         Their pointed ends, which the engineer who found them expected but did not see.
         The dams they are being founded in from 22 BCE, as Vitruvius says to build under
@@ -778,13 +779,13 @@
       quote: >-
         may have carried Agrippa’s *Aqua Virgo across the Tiber to supply water to Trans
         Tiberim
-      supports: [from, condition]
+      supports: []
     - source: frontinus
       locator: '1.10'
       url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
       quote: >-
         We learn that June 9 was the day that it first began to flow in the City.
-      supports: [condition]
+      supports: []
     - source: digital-augustan-rome
       locator: 'Pons Agrippae'
       url: 'https://www.digitalaugustanrome.org/records/pons-agrippae/'
@@ -792,14 +793,14 @@
         Our map follows the widely-accepted, traditional identification of the Pons
         Agrippae with the four N concrete piers, but with some reservations.
       supports: [location]
-  confidence: probable
+  confidence: uncertain
   review: draft
   note: >-
     The northernmost bridge of Augustus’ Rome, from the Campus Martius to the villas
     across the river. No ancient writer mentions it: a boundary stone of the emperor
-    Claudius names it, and four piers under the water were found in 1887. When it was
-    built isn’t recorded. It is drawn with the aqueduct it may have carried, finished in
-    19 BCE.
+    Claudius names it, and four piers found under the water in 1887 are usually
+    taken for it. When it was built isn’t recorded. It is drawn with the aqueduct it
+    may have carried, finished in 19 BCE.
   reasoning: >-
     The stone of Claudius' bank commissioners runs "a Trigario ad pontem Agrippae" (CIL
     VI 31545), and the calendar of Ostia has Antoninus Pius restoring the bridge in 147
@@ -1569,6 +1570,12 @@
           url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
           quote: >-
             the external colonnade extended around the back of the building
+          supports: [known]
+        - source: gorski-packer-2015
+          locator: 'p. 294'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            variable diameters that were approximately 1.48 m (5 Roman feet)
           supports: [known]
     - part: capitals
       known: >-
@@ -4593,6 +4600,18 @@
             a reworking normally associated with Tiberius’ rebuilding of the Temple of
             Castor in A.D. 6
           supports: [guessed]
+        - source: platner-ashby
+          locator: 'Lacus Juturnae, p. 312'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Lacus_Juturnae.html'
+          quote: >-
+            The lacus itself is a basin 2.12 metres deep
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Lacus Juturnae, p. 312'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Lacus_Juturnae.html'
+          quote: >-
+            At the top the basin measures about 10 metres square
+          supports: [known]
   sources:
     - source: platner-ashby
       locator: 'Lacus Juturnae, p. 312'
@@ -11157,8 +11176,9 @@
   form:
     - part: court
       guessed: >-
-        The pens, water troughs, awnings and carts. Nothing of the market’s fittings has
-        been found. No animals are drawn.
+        The pens, water troughs, awnings and carts, and the lines of the paths worn between
+        them. Nothing of the market’s fittings has been found, and no paving of its open
+        ground. No animals are drawn.
   sources:
     - source: platner-ashby
       locator: 'Forum Boarium, p. 223'
@@ -11200,13 +11220,26 @@
         incendio a foro Bouario orto diem noctemque aedificia in Tiberim uersa arsere
         tabernaeque omnes cum magni pretii mercibus conflagrauerunt
       supports: []
+    - source: platner-ashby
+      locator: 'Forum Boarium, p. 223'
+      url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Forum_Boarium.html
+      quote: >-
+        It was an important centre of traffic, and had been so from a remote period
+      supports: []
+    - source: montalbano-2025
+      locator: 'p. 331'
+      url: https://www.thiasos.eu/wp-content/uploads/2025/07/19-2025-Montalbano.pdf
+      quote: >-
+        un lungo tratto stradale (m 90), “che dal foro Boario tendeva alla porta Trigemina”
+      supports: []
   confidence: certain
   review: draft
   note: >-
     Rome’s cattle market, on the flat ground between the hills and the river. It was a large
     open space that buildings later crept into. Livy says that in 218 BCE an ox climbed to
     the third floor of a house here. In 192 BCE a fire that began here burned the buildings
-    facing the Tiber and all the shops. Its limits aren’t known, and the pens are a guess at
+    facing the Tiber and all the shops. Main roads from the Forum, the Campus Martius and
+    the Aventine met here. Its limits aren’t known, and the pens and paths are a guess at
     what it needed.
 
 - id: forum-holitorium
@@ -11475,6 +11508,19 @@
         the region immediately to the E of the theater contained a number of private
         structures by the time Augustan intervention began in this area
       supports: [location, to]
+    - source: digital-augustan-rome
+      locator: 'Campus Martius'
+      url: 'https://www.digitalaugustanrome.org/records/campus-martius/'
+      quote: >-
+        the prominent zone around the Circus Flaminius which had Rome’s first regular
+        street system
+      supports: []
+    - source: forma-urbis-stanford
+      locator: 'fragment 10g'
+      url: 'https://formaurbis.stanford.edu/fragment_10g.html'
+      quote: >-
+        apartments in a variety of triangular, trapezoidal, and rhomboidal shapes
+      supports: []
   confidence: probable
   review: draft
   note: >-
@@ -11482,7 +11528,9 @@
     BCE, near its baths, on his way home from dinner. Floors of buildings of about
     this time, perhaps houses, lie under the later Theatre of Balbus. The baths and
     streets haven’t been found, so they aren’t drawn. The map’s houses here start in
-    88, and their number and layout are made up.
+    88, and their number and layout are made up. The streets round the Circus Flaminius
+    were regular, but no source says whether the lanes here were. They're drawn meeting
+    at a slant, a guess.
   reasoning: >-
     The quarter between the foot of the Capitol and the later Theatre of Balbus. Sextus
     Roscius was murdered by its baths in 81 BCE, on his way home from dinner. Floors of
@@ -11493,6 +11541,12 @@
     houses start in 88 BCE, his first consulship, and most stand by 81. The year before, the
     public land "round the Capitol" was sold (Orosius 5.18.27, who does not say which side
     of it). The lanes and houses, their number and the quarter's limits are illustrative.
+    The regular streets of the southern Campus were round the Circus Flaminius (Digital
+    Augustan Rome, Campus Martius). This ground lies between buildings on that line, the
+    Via Flaminia on another and the Capitol's foot, so its lanes are drawn at a slant to
+    each other, with wedge-shaped corner plots, as the Subura's streets and blocks are on the
+    Marble Plan (Stanford Digital Forma Urbis, fragment 10g). That plan is some two hundred years later
+    and of another quarter; that it holds here is a guess.
 
 - id: porticus-minucia
   kind: portico
@@ -11820,6 +11874,21 @@
   sources:
     - source: sitar
       locator: '16428'
+    - source: vitti-2010
+      locator: '§ 25'
+      url: 'https://journals.openedition.org/mefra/315'
+      quote: >-
+        ricostruire, per lo meno a partire dall’età imperiale, la viabilità
+        lungo le pendici del Campidoglio nel tratto compreso tra l’area del
+        teatro di Marcello e l’area sacra di S. Omobono
+      supports: [location]
+    - source: vitti-2010
+      locator: '§ 31'
+      url: 'https://journals.openedition.org/mefra/315'
+      quote: >-
+        rimase in uso fino al periodo altomedievale senza variazioni sensibili
+        di quota e di larghezza della carreggiata
+      supports: [to]
   confidence: uncertain
   review: draft
   note: >-
@@ -11827,10 +11896,11 @@
     Capitoline Hill. Its line is a modern reconstruction. The paving found on it is
     from later centuries, so how early it was here is a guess.
   reasoning: >-
-    The line is SITAR's reconstruction of the street network round the theatre, after
-    Vitti 2010, which it dates only broadly. It is drawn some 8 m east of that line
-    behind Bellona, clear of the portico put there. The basalt street with travertine
-    piers found east of Bellona is imperial, so this is drawn as trodden earth.
+    The line is SITAR's reconstruction of the street network round the theatre,
+    after Vitti 2010, which it dates only broadly. It is drawn some 8 m east of that
+    line behind Bellona, clear of the portico put there. The basalt street with
+    travertine piers found east of Bellona is imperial "at least" (§ 25), so this is
+    drawn as trodden earth, and that there was a street here before is a guess.
 
 - id: road-vicus-aescleti
   kind: road
@@ -12199,18 +12269,18 @@
       url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
       quote: >-
         Most believe the Stagnum received its water from the *Aqua Virgo
-      supports: [condition]
+      supports: []
     - source: frontinus
       locator: '1.10'
       url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Frontinus/De_Aquis/Bennett/1*.html'
       quote: >-
         We learn that June 9 was the day that it first began to flow in the City.
-      supports: [condition]
+      supports: []
     - source: cassius-dio
       locator: '53.27.1'
       quote: >-
         Meanwhile Agrippa beautified the city at his own expense.
-      supports: [from]
+      supports: []
     - source: ovid-ponto
       locator: '1.8.38'
       quote: >-
@@ -12268,7 +12338,8 @@
       locator: 'Euripus'
       url: 'https://www.digitalaugustanrome.org/records/euripus/'
       quote: >-
-        was flanked by two parallel walls in
+        was flanked by two parallel walls in opus reticulatum and tufa ashlar
+        masonry
       supports: []
     - source: digital-augustan-rome
       locator: 'Euripus'
@@ -12706,7 +12777,7 @@
       url: 'https://www.digitalaugustanrome.org/records/stagnum-agrippae/'
       quote: >-
         Most believe the Stagnum received its water from the *Aqua Virgo
-      supports: [from]
+      supports: []
     - source: tacitus-ann
       locator: '15.37'
       quote: >-
@@ -13398,6 +13469,10 @@
     - { text: Temple of Juno Regina on the Aventine, lang: en, preferred: true }
   from: 392 BCE
   to: after 14 CE
+  condition:
+    - { value: standing, from: 392 BCE, to: 17 BCE }
+    - { value: under construction, from: c. 16 BCE, to: c. 13 BCE }
+    - { value: standing, from: c. 12 BCE, to: after 14 CE }
   prominence: 5
   sources:
     - source: platner-ashby
@@ -13438,15 +13513,27 @@
       quote: >-
         two cypress images of Juno Regina were carried
       supports: []
+    - source: platner-ashby
+      locator: 'Iuno Regina, templum, p. 290'
+      url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Juno_Regina.html'
+      quote: >-
+        It was restored by Augustus
+      supports: [condition]
   confidence: probable
   review: draft
   note: >-
     Nobody knows what this temple looked like, so it’s drawn as a plain shape, the
-    same for every temple like it. Camillus vowed it to the Juno of Veii, the city he
-    was about to take, and dedicated it in 392 BCE. Her wooden statue, brought from
-    Veii, stood inside. In 207 BCE a procession carried two cypress-wood images of her
-    up the hill to it. Two dedications found near S. Sabina show roughly where it was.
-    Augustus lists it among the temples he built (Res Gestae 19.2).
+    same for every temple like it. Camillus vowed it to the Juno of Veii, the city
+    he was about to take, and dedicated it in 392 BCE. Her wooden statue, brought
+    from Veii, stood inside. In 207 BCE a procession carried two cypress-wood images
+    of her up the hill to it. Two dedications found near S. Sabina show roughly
+    where it was. Augustus lists it among the temples he built (Res Gestae 19.2).
+    When isn’t recorded.
+  reasoning: >-
+    Augustus names it with Minerva's and Jupiter Libertas's temples on the Aventine
+    but gives no year. The works are drawn with Minerva's, from 16 to 13 BCE, a
+    guess, as is what stood in each year.
+
 - id: aedes-minervae-aventinensis
   kind: temple
   within: roma
@@ -13717,6 +13804,7 @@
           url: 'https://www.digitalaugustanrome.org/records/quirinus-aedes/'
           quote: >-
             The temple precinct was enclosed by a portico known as the
+            porticus Quirini
           supports: [known]
     - part: walls
       guessed: >-
@@ -15350,6 +15438,7 @@
       sources:
         - source: vitruvius
           locator: '3.2.5'
+          url: https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0073:book=3:chapter=2:section=5
           quote: >-
             A temple will be peripteral that has six columns in front and six in the
             rear
@@ -19080,6 +19169,13 @@
             a 3-m-wide entrance in the rear wall offered access to the lower level of
             the temple precinct
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Portunus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/portunus-aedes/'
+          quote: >-
+            This solid 30-m-long E lateral wall (W. 1.30-1.40 m, enhanced by
+            buttresses projecting 1.20 m)
+          supports: [known]
     - part: court
       known: >-
         It lay much lower than the cattle market.
@@ -22697,6 +22793,12 @@
             extending 7.75 m before the N edge of the Agrippan foundations, with a
             flight of stairs at each corner
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            a rectangular foundation c. 44 x 20 m
+          supports: [known]
     - part: columns
       known: >-
         The porch faced north, with columns as thick and as far apart as the ones there
@@ -22751,6 +22853,12 @@
             linked, perhaps via a S projection, to a marble-paved, enclosed circular
             component
           supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Pantheum'
+          url: 'https://www.digitalaugustanrome.org/records/pantheum/'
+          quote: >-
+            fragments of a circular wall (L. 10 m, H. 1.65 m, W. 0.61 m)
+          supports: [known]
     - part: roof
       guessed: >-
         A gabled roof on the porch, and a covered walk round a court open to the sky.
@@ -22839,7 +22947,8 @@
       locator: 'Pantheum'
       url: 'https://www.digitalaugustanrome.org/records/pantheum/'
       quote: >-
-        Under the façade of the Hadrianic Pantheon, 19th-
+        Under the façade of the Hadrianic Pantheon, 19th-c. Italian excavations
+        uncovered a rectangular foundation c. 44 x 20 m
       supports: [location]
   confidence: probable
   review: draft
@@ -23055,6 +23164,7 @@
           url: 'https://www.digitalaugustanrome.org/records/diribitorium/'
           quote: >-
             comprised of a row of large piers that opened onto the
+            *Hecatostylum
           supports: [guessed]
     - part: roof
       known: >-
@@ -23281,6 +23391,12 @@
             In 17 B.C. the work of construction was so far advanced that part of the
             celebration of the ludi saeculares took place within the theatre
           supports: [guessed]
+        - source: passos-2021
+          locator: 'p. 193'
+          url: 'https://revistas.usp.br/revmae/article/download/163784/174945'
+          quote: >-
+            cada uma das 41 baias de entrada ao nível do solo
+          supports: [known]
     - part: sculpture
       known: >-
         Huge marble theatre masks on the keystones of its arches.
@@ -23627,7 +23743,9 @@
         - source: ciancio-rossetto-2022
           locator: 'n. 41'
           quote: >-
-            Le colonne sono alte m 9, hanno diametro all’imoscapo m 1,05
+            Le colonne sono alte m 9, hanno diametro all’imoscapo m 1,05,
+            all’entasi m 1,08, al summoscapo m 0,93. Sono provviste di 24
+            scanalature
           supports: [known]
     - part: capitals
       guessed: >-
@@ -23670,7 +23788,8 @@
           locator: 'Porticus Octaviae'
           url: 'https://www.digitalaugustanrome.org/records/porticus-octaviae/'
           quote: >-
-            these niches extended along the entire exterior of the
+            these niches extended along the entire exterior of the porticus
+            Metelli
           supports: [guessed]
     - part: roof
       guessed: >-
@@ -23922,7 +24041,8 @@
           locator: 'Hecatostylum'
           url: 'https://www.digitalaugustanrome.org/records/hecatostylum/'
           quote: >-
-            as far as Via S. Nicola de’ Cesarini, the E limit of the
+            as far as Via S. Nicola de’ Cesarini, the E limit of the *“Area
+            Sacra” in Largo Argentina
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Hecatostylum'
@@ -24405,7 +24525,7 @@
           supports: [known]
         - source: ungaro-2025
           locator: 'p. 53, n. 10'
-          url: 'https://doi.org/10.34780/74y1qh43'
+          url: 'https://publications.dainst.org/books/dai/catalog/download/2152/3201/6694'
           quote: >-
             46 × 38 m excluding the apse
           supports: [known]
@@ -24435,7 +24555,7 @@
           supports: [known]
         - source: ungaro-2025
           locator: 'p. 55'
-          url: 'https://doi.org/10.34780/74y1qh43'
+          url: 'https://publications.dainst.org/books/dai/catalog/download/2152/3201/6694'
           quote: >-
             The statue group is only known from the temple’s representation
           supports: [known]
@@ -24642,17 +24762,18 @@
           supports: [known]
     - part: walls
       known: >-
-        Marble. The middle arch rose above the sides.
+        Marble. The middle arch rose above the sides, as coins of 16 BCE show it.
       guessed: >-
         The heights. The middle way’s is restored at about one and a half times its
         width.
       sources:
-        - source: platner-ashby
-          locator: 'Arcus Augusti, p. 34'
-          url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Arcus_Augusti.html'
+        - source: digital-augustan-rome
+          locator: 'Arcus Augusti'
+          url: 'https://www.digitalaugustanrome.org/records/arcus-augusti/'
           quote: >-
-            represent a triple arch, surmounted with a quadriga in the centre and
-            barbarians on the sides
+            depict a triple-bay arch, the higher central arch surmounted by
+            a quadriga, and the two lateral arches crowned by barbarians
+            offering standards to the triumphator
           supports: [known]
         - source: gorski-packer-2015
           locator: 'p. 306'
@@ -24660,6 +24781,12 @@
           quote: >-
             slightly less than one and a half times as high as its width
           supports: [guessed]
+        - source: gorski-packer-2015
+          locator: 'p. 306'
+          url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
+          quote: >-
+            Luna marble fragments from the other parts of the arch also survive
+          supports: [known]
     - part: sculpture
       known: >-
         Augustus in a four-horse chariot on top. On each side stood a Parthian with a
@@ -24721,10 +24848,12 @@
   reasoning: >-
     The footing of a three-way arch south of the temple of Divus Julius is usually
     called this one, from coins of 16 BCE; Coarelli puts it north of the temple and
-    gives this footing to the arch for Actium. Digital Augustan Rome finds too little
-    room there. It was voted after the standards came back in 20 and built from 19 to 17
-    BCE (DFR). It is drawn half built in 19 and 18, a guess. An arch voted for Actium is
-    not drawn: where it stood, and whether it was a separate arch, is disputed.
+    gives this footing to the arch for Actium. Digital Augustan Rome finds too
+    little room there. Older coins show a triple arch with its three ways of equal
+    height (P&A). It was voted after the standards came back in 20 and built from 19
+    to 17 BCE (DFR). It is drawn half built in 19 and 18, a guess. An arch voted for
+    Actium is not drawn: where it stood, and whether it was a separate arch, is
+    disputed.
 
 - id: porticus-gai-et-lucii
   kind: portico
@@ -24818,22 +24947,28 @@
           supports: [known, guessed]
     - part: columns
       known: >-
-        A column, probably covered in gilded bronze.
+        A column, called golden.
       guessed: >-
-        Its height, and what was fixed to it, drawn as plain bands.
+        That it was sheathed in gilded bronze, as most think. Its height, and
+        what was fixed to it, drawn as plain bands.
       sources:
         - source: digital-augustan-rome
           locator: 'Miliarium Aureum'
           url: 'https://www.digitalaugustanrome.org/records/miliarium-aureum/'
           quote: >-
             The milestone, probably sheathed in gilded bronze
-          supports: [known]
+          supports: [guessed]
         - source: gorski-packer-2015
           locator: 'p. 159'
           url: 'https://archive.org/download/gorski-packer-roman-forum-2015/Gorski%2BPacker_Roman_Forum_2015_djvu.txt'
           quote: >-
             together, both suggest a complete shaft covered by a (gilded?) bronze sheath
           supports: [guessed]
+        - source: cassius-dio
+          locator: '54.8.4'
+          quote: >-
+            set up the golden mile-stone, as it was called
+          supports: [known]
   sources:
     - source: cassius-dio
       locator: '54.8.4'
@@ -24853,17 +24988,27 @@
         the original position of the Miliarium built into the southwest corner of the
         Rostra
       supports: [location]
+    - source: digital-augustan-rome
+      locator: 'Miliarium Aureum'
+      url: 'https://www.digitalaugustanrome.org/records/miliarium-aureum/'
+      quote: >-
+        may be the remains of the Miliarium Aureum, but this is not certain
+      supports: [location]
   confidence: probable
   review: draft
   note: >-
-    A gilded column marking the point where all the roads of Italy met. Augustus set it
-    up in 20 BCE when he took charge of the roads. Distances were measured from Rome’s
-    gates, not from here.
+    A column marking the point where all the roads of Italy met. Augustus set it up
+    in 20 BCE when he took charge of the roads. It was called golden, probably for a
+    cover of gilded bronze. Distances were measured from Rome’s gates, not from
+    here.
   reasoning: >-
-    Ancient writers put it at the head of the Forum below the temple of Saturn (DAR).
-    Kähler found a round footing by the Rostra that may be its own; the pieces of marble
-    and the shaft given to it are drawn as Gorski & Packer restore them. Nothing shows
-    that distances to cities were written on it.
+    Ancient writers put it at the head of the Forum below the temple of Saturn
+    (DAR). Kähler found a round footing by the Rostra that may be its own, though
+    Digital Augustan Rome calls that uncertain. That page has it at the south-east
+    corner of the curved stair and Gorski & Packer at the south-west corner of the
+    Rostra, which is the same spot; the pieces of marble and the shaft given to it
+    are drawn as Gorski & Packer restore them. Nothing shows that distances to
+    cities were written on it.
 
 - id: obeliscus-circi-maximi
   kind: obelisk
@@ -24923,7 +25068,8 @@
       locator: 'Obeliscus: Circus Maximus'
       url: 'https://www.digitalaugustanrome.org/records/obeliscus-circus-maximus/'
       quote: >-
-        An Egyptian obelisk erected in the
+        An Egyptian obelisk erected in the *Circus Maximus by Augustus in 10
+        B.C.
       supports: [condition]
     - source: digital-augustan-rome
       locator: 'Obeliscus: Circus Maximus'
@@ -25076,7 +25222,7 @@
     - source: osm-rome
       locator: 'way/432946457'
       quote: >-
-        Piramide Cestia
+        Piramide di Caio Cestio
       supports: [location]
   confidence: certain
   review: draft
@@ -25125,7 +25271,7 @@
           locator: 'Horrea Agrippiana'
           url: 'https://www.digitalaugustanrome.org/records/horrea-agrippiana/'
           quote: >-
-            the Horrea Agrippiana also had a pavement in
+            the Horrea Agrippiana also had a pavement in opus spicatum
           supports: [known]
         - source: osm-rome
           locator: 'relation/13426221'
@@ -25211,7 +25357,7 @@
       locator: 'Horrea Agrippiana'
       url: 'https://www.digitalaugustanrome.org/records/horrea-agrippiana/'
       quote: >-
-        A massive warehouse built by Agrippa on the NW slope of the
+        A massive warehouse built by Agrippa on the NW slope of the *Palatine
       supports: [location]
     - source: digital-augustan-rome
       locator: 'Horrea Agrippiana'
@@ -25493,6 +25639,12 @@
             outside of them are two pilasters of the same depth, with Corinthian
             capitals
           supports: [known]
+        - source: platner-ashby
+          locator: 'Arcus Gallieni, p. 39'
+          url: 'https://archive.org/download/topographical-dictionary-of-ancient-rome-a-samuel-ball-platner-and-thomas-ashby/Topographical%20Dictionary%20of%20Ancient%20Rome%2C%20A%20%28Samuel%20Ball%20Platner%20and%20Thomas%20Ashby%29_djvu.txt'
+          quote: >-
+            is 2 metres high with the dedicatory inscription on the architrave
+          supports: [known]
     - part: gates
       guessed: >-
         How the old wall was joined to the arch.
@@ -25653,13 +25805,15 @@
       locator: 'Arcus Dolabellae et Silani'
       url: 'https://www.digitalaugustanrome.org/records/arcus-dolabellae-et-silani/'
       quote: >-
-        Now, Colini’s hypothesis that the arch replaced the
+        Now, Colini’s hypothesis that the arch replaced the porta Caelimontana …
+        is widely accepted
       supports: [location]
     - source: digital-augustan-rome
       locator: 'Arcus Dolabellae et Silani'
       url: 'https://www.digitalaugustanrome.org/records/arcus-dolabellae-et-silani/'
       quote: >-
         Under Nero, the Arch of Dolabella and Silanus was incorporated into the
+        aqua Claudia
       supports: [to]
     - source: osm-rome
       locator: 'way/135618677'
@@ -25755,7 +25909,7 @@
       locator: 'Auditorium Maecenatis'
       url: 'https://www.digitalaugustanrome.org/records/auditorium-maecenatis/'
       quote: >-
-        it is dated to the late Republic (Rizzo), perhaps
+        it is dated to the late Republic (Rizzo), perhaps c. 40 B.C.
       supports: [from, condition]
     - source: digital-augustan-rome
       locator: 'Auditorium Maecenatis'
@@ -25799,19 +25953,20 @@
   form:
     - part: base
       known: >-
-        It stands on tufa.
+        It stands on tufa and travertine.
       sources:
-        - source: wikipedia-eurysaces
-          locator: 'Monument'
+        - source: turismo-roma
+          locator: 'Porta Maggiore e il Sepolcro di Marco Virgilio Eurisace'
+          url: 'https://www.turismoroma.it/it/luoghi/porta-maggiore-e-il-sepolcro-di-marco-virgilio-eurisace'
           quote: >-
-            Of concrete faced with travertine on a tufa base
+            un basamento in tufo dell’Aniene e travertino
           supports: [known]
     - part: walls
       known: >-
-        A lopsided four-sided block about 7 m high, of concrete faced in travertine.
-        Rows of upright and level cylinders cover it, and his inscription runs round it.
+        A lopsided four-sided block of concrete faced in travertine. Rows of
+        upright and level cylinders cover it, and his inscription runs round it.
       guessed: >-
-        The east side, which is lost.
+        Its height, about 7 m. The east side, which is lost.
       sources:
         - source: platner-ashby
           locator: 'Sepulcrum Eurysacis, p. 479'
@@ -25825,10 +25980,11 @@
           quote: >-
             horizontal and vertical cylinders in rows
           supports: [known]
-        - source: wikipedia-eurysaces
-          locator: 'Monument'
+        - source: turismo-roma
+          locator: 'Porta Maggiore e il Sepolcro di Marco Virgilio Eurisace'
+          url: 'https://www.turismoroma.it/it/luoghi/porta-maggiore-e-il-sepolcro-di-marco-virgilio-eurisace'
           quote: >-
-            rises to a height of about 7 meters
+            una muratura in opera a sacco rivestita da blocchi di travertino
           supports: [known]
     - part: sculpture
       known: >-
@@ -25846,12 +26002,6 @@
     - part: roof
       guessed: >-
         A low pyramid. The real roof is lost.
-      sources:
-        - source: wikipedia-eurysaces
-          locator: 'Monument'
-          quote: >-
-            Reconstructions imagine a gently rising roof above this, now lost
-          supports: [guessed]
   sources:
     - source: digital-augustan-rome
       locator: 'Sepulcrum: M. Vergilius Eurysaces'
@@ -25885,9 +26035,10 @@
     holes may be mixing bowls or grain measures. The carvings show his bakery at work,
     from grinding the flour to weighing the loaves. The tomb still stands.
   reasoning: >-
-    The years 26 and 25 BCE for the works are a guess inside the decade Digital Augustan
-    Rome gives; others allow any time from about 50 to 20 BCE. The parts' heights are
-    judged from a photograph.
+    The years 26 and 25 BCE for the works are a guess inside the decade Digital
+    Augustan Rome gives; others allow any time from about 50 to 20 BCE. Its height
+    of about 7 m is the figure Wikipedia gives, which no source read here confirms;
+    the parts' heights are judged from a photograph.
 
 - id: sepulcrum-casa-tonda
   kind: tomb
@@ -25977,10 +26128,11 @@
   form:
     - part: walls
       known: >-
-        A ring of travertine 34.9 m across: two plain courses and a moulded one, then
-        four of smooth blocks, then a cornice with a row of small teeth.
+        A ring of travertine 34.9 m across, faced between two cornices with rows
+        of small teeth.
       guessed: >-
-        How high each course was.
+        How the courses run, and how high each was: two plain and one moulded,
+        then four of smooth blocks.
       sources:
         - source: digital-augustan-rome
           locator: 'Sepulcrum: M. Lucilius Paetus'
@@ -25989,23 +26141,30 @@
             A ring of travertine ashlar masonry (diam. 34.9 m) and a burial chamber
             survive
           supports: [known]
-        - source: wikipedia-lucilio-peto
-          locator: 'Descrizione'
-          url: 'https://it.wikipedia.org/wiki/Mausoleo_di_Lucilio_Peto'
+        - source: sovrintendenza-capitolina
+          locator: 'Mausoleo di Lucilio Peto'
+          url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_lucilio_peto'
           quote: >-
-            due filari lisci e uno modanato
+            un paramento in travertino, compreso tra due cornici a dentelli
           supports: [known]
     - part: roof
       known: >-
-        A cone of earth, which may have reached 16 m.
+        A mound of earth.
       guessed: >-
-        What grew on it.
+        That it was a cone, 16 m high at the most. What grew on it.
       sources:
         - source: sovrintendenza-capitolina
           locator: 'Mausoleo di Lucilio Peto'
           url: 'https://www.sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/mausoleo_di_lucilio_peto'
           quote: >-
-            un tumulo di terra conico che poteva raggiungere un’altezza di 16 metri
+            La copertura era probabilmente costituita da un tumulo di terra
+            conico che poteva raggiungere un’altezza di 16 metri
+          supports: [guessed]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: M. Lucilius Paetus'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-m-lucilius-paetus/'
+          quote: >-
+            originally the tomb was crowned by an earthen tumulus
           supports: [known]
     - part: sculpture
       known: >-
@@ -26026,7 +26185,7 @@
       locator: 'Sepulcrum: M. Lucilius Paetus'
       url: 'https://www.digitalaugustanrome.org/records/sepulcrum-m-lucilius-paetus/'
       quote: >-
-        for himself and his sister in
+        for himself and his sister in c. 20 B.C.
       supports: [from, condition]
     - source: sovrintendenza-capitolina
       locator: 'Mausoleo di Lucilio Peto'
@@ -26279,6 +26438,13 @@
           quote: >-
             reached by a short flight of 4 steps
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Compitum Acili'
+          url: 'https://www.digitalaugustanrome.org/records/compitum-acili/'
+          quote: >-
+            atop a square podium (c. 2.75 x 3 m) reached by a short flight
+            of 4 steps
+          supports: [known]
     - part: columns
       known: >-
         Two columns stood in front.
@@ -26364,7 +26530,7 @@
           url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
           quote: >-
             was refurbished in 10 B.C. with an inscribed marble statue base for Mercury
-            behind a marble-revetted podium
+            behind a marble-revetted podium (c. 4 x 5 m)
           supports: [known]
     - part: sculpture
       known: >-
@@ -26386,7 +26552,7 @@
       quote: >-
         an older, altar-like structure of travertine behind the statue base was
         carefully preserved
-      supports: [from]
+      supports: []
     - source: digital-augustan-rome
       locator: 'Compitum: S. Martino ai Monti'
       url: 'https://www.digitalaugustanrome.org/records/compitum-s-martino-ai-monti/'
@@ -26471,7 +26637,8 @@
       locator: 'Compitum: Vicus Aesc(u)leti'
       url: 'https://www.digitalaugustanrome.org/records/compitum-vicus-aesculeti/'
       quote: >-
-        of the 9th year
+        ‘of the 9th year’ (CIL VI 30957=ILS 3615; pavement: MA]G[I]STRI VICI
+        AESCLETI ANNI VIIII); thus they probably date from c. A.D. 2
       supports: [from, condition]
     - source: digital-augustan-rome
       locator: 'Compitum: Vicus Aesc(u)leti'
@@ -26522,7 +26689,7 @@
           locator: 'Sepulcrum: Arruntii'
           url: 'https://www.digitalaugustanrome.org/records/sepulcrum-arruntii/'
           quote: >-
-            it consisted of three rooms in
+            it consisted of three rooms in opus reticulatum
           supports: [known]
     - part: roof
       known: >-
@@ -26601,6 +26768,13 @@
           quote: >-
             -tombs of the Statilii Tauri, their freedmen and slaves
           supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Sepulcrum: Statilii'
+          url: 'https://www.digitalaugustanrome.org/records/sepulcrum-statilii/'
+          quote: >-
+            the lower parts of O were built in opus reticulatum, as were Y
+            and Z
+          supports: [known]
     - part: roof
       guessed: >-
         Low vaults.
@@ -26655,7 +26829,8 @@
           locator: 'Sepulcrum: Via Appia'
           url: 'https://www.digitalaugustanrome.org/records/sepulcrum-via-appia/'
           quote: >-
-            A well-preserved reticulate
+            A well-preserved reticulate columbarium of square plan (c. 6 x 5
+            m, 7 m deep) with over 300 loculi
           supports: [known]
         - source: digital-augustan-rome
           locator: 'Sepulcrum: Via Appia'

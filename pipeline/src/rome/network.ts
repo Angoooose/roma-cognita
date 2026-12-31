@@ -35,7 +35,7 @@ const RUN_ON = 40
 /** The longest way made to join lanes to a road, metres walked, and the grid it is found on. */
 const JOIN = { most: 420, cell: 4 }
 /** How much broader a lane is trodden by the houses that use it, metres a side: a guess. */
-const TRODDEN: [houses: number, wide: number][] = [
+export const TRODDEN: [houses: number, wide: number][] = [
   [30, 0.7],
   [10, 0.3],
   [3, -0.2],

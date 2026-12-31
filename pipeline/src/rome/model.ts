@@ -68,6 +68,7 @@ import {
   type Curve,
 } from './extent.ts'
 import { fords, joined, wornLanes, zeroLines, type WornLane } from './network.ts'
+import { pathsFrom, type PathsInput } from './paths.ts'
 import { layFurniture } from './furniture.ts'
 import { mulberry32 } from './random.ts'
 import {
@@ -1340,6 +1341,14 @@ const HOUSE_ROWS: {
 ]
 
 /**
+ * How the lanes of a quarter that filled ground between streets of several lines lie: the
+ * share off their neighbours' line, by how much, and the sharpest corner between two, all
+ * radians and all guesses. The Marble Plan's Subura has streets and blocks as slanted
+ * (Stanford Digital Forma Urbis, fragments 10g and 11a).
+ */
+const ASKEW = { share: 0.6, by: [0.3, 0.65] as [number, number], sharpest: 0.6 }
+
+/**
  * The quarters outside the wall on the southern Campus and by the river, each laid out as
  * the city is (city.ts `layCity`): crooked lanes grown from the roads, and buildings wall
  * to wall along them, a storey or two high. The lanes, like the houses, are generated;
@@ -1358,6 +1367,8 @@ const QUARTERS: {
   lanes?: [number, number][][]
   /** How it is built (areas.ts), where not as `OUTSIDE`. */
   profile?: Profile
+  /** Its lanes meet at a slant as often as not, and its corner plots are wedges (`ASKEW`). */
+  askew?: boolean
   /** Its ground is turf and earth, as a suburb's (`greenGround`), not a market's trodden earth. */
   green?: boolean
   /**
@@ -1380,8 +1391,14 @@ const QUARTERS: {
   // north, the Flaminia, the Capitol's foot, and that portico's site on the west. No source
   // shows it before Sulla's time, so none of it stands before his consulship in 88, the
   // year after the public land "in circuitu Capitolii" was sold (Orosius 5.18.27).
+  //
+  // Its lanes are `askew`. The regular streets of the southern Campus were round the Circus
+  // Flaminius, and north and west of here (Digital Augustan Rome, Campus Martius); this ground
+  // lies between buildings on their line, the Flaminia on another and the Capitol's foot. That
+  // its lanes met at a slant, as those of the Subura do on the Marble Plan, is a guess.
   {
     id: 'pallacinae',
+    askew: true,
     ring: [
       [12.4785, 41.8947],
       [12.4795, 41.89474],
@@ -1888,6 +1905,124 @@ function boariumGround(places: Map<string, Place>): Pt[] | null {
     .map((p) => projection.forward(...p.location))
   const inside = BOARIUM_WALL.map((q) => projection.forward(...q))
   return at.length > 2 ? hull([...at, ...inside]) : null
+}
+
+/**
+ * The ways worn across the Forum Boarium, metres east and north of its middle, and how much
+ * broader than a lane each is trodden, metres a side.
+ *
+ * That people crossed it is known. It was "an important centre of traffic", where the way from
+ * the Vicus Tuscus to the bridge "intersected the road which ran from the campus Martius … on
+ * to the porta Trigemina" (Platner & Ashby, Forum Boarium, pp. 223–224), and the procession of
+ * 207 BCE went "by the Tuscan street and the Velabrum, through the cattle market" (Livy
+ * 27.37.15). A paved street was found that led "dal foro Boario" to the Porta Trigemina
+ * (Montalbano 2025, p. 331). No paving is recorded of the open square, so the ways over it are
+ * trodden earth. Their lines are guesses, round what stands there: a broad one before the
+ * shops, one behind the pens, and paths between them.
+ */
+const MARKET_WAYS: { pts: Pt[]; wide: number }[] = [
+  {
+    pts: [
+      [21, 50],
+      [17.5, 40],
+      [16.6, 18],
+      [16.6, -16],
+      [17, -36],
+      [15, -58],
+      [8, -78],
+      [-1, -96],
+      [-11, -110],
+      [-18, -127],
+    ],
+    wide: 1,
+  },
+  {
+    pts: [
+      [-17, 45],
+      [-17.5, 26],
+      [-17, 2],
+      [-17.5, -24],
+      [-20, -42],
+      [-22, -62],
+      [-20, -84],
+      [-18, -104],
+      [-18, -127],
+    ],
+    wide: 0.3,
+  },
+  {
+    pts: [
+      [2, 47],
+      [0.6, 24],
+      [0, 0],
+      [0, -24],
+      [4, -34],
+      [10, -43],
+      [15.8, -50],
+    ],
+    wide: 0,
+  },
+  {
+    pts: [
+      [-17.2, -26],
+      [-8, -27.5],
+      [0, -27],
+      [10, -28],
+      [16.8, -29],
+    ],
+    wide: -0.1,
+  },
+  {
+    pts: [
+      [-17.4, 22.6],
+      [-6, 23],
+      [6, 23],
+      [16.6, 22],
+    ],
+    wide: -0.3,
+  },
+  {
+    pts: [
+      [16.6, 0],
+      [21.5, -1.4],
+    ],
+    wide: -0.3,
+  },
+  {
+    pts: [
+      [10, -74],
+      [17, -82],
+      [23.4, -91.6],
+    ],
+    wide: -0.3,
+  },
+]
+
+/** How far past a quarter's outline a house still counts as one of its own, metres. */
+const PACKED_PAST = 45
+/** How much harder a way between lanes is to make over a house's ground than beside it. */
+const THROUGH_HOUSES = 8
+/** Which of some rings a point is in, found by the squares of `cell` metres they lie over. */
+class BoxGrid {
+  private cells = new Map<string, Pt[][]>()
+  private cell: number
+  constructor(rings: Pt[][], cell = 20) {
+    this.cell = cell
+    for (const ring of rings) {
+      const [x0, y0, x1, y1] = bounds(ring, 0).map((v) => Math.floor(v / cell))
+      for (let i = x0; i <= x1; i++)
+        for (let j = y0; j <= y1; j++) {
+          const k = `${i},${j}`
+          const had = this.cells.get(k)
+          if (had) had.push(ring)
+          else this.cells.set(k, [ring])
+        }
+    }
+  }
+  has(p: Pt) {
+    const k = `${Math.floor(p[0] / this.cell)},${Math.floor(p[1] / this.cell)}`
+    return (this.cells.get(k) ?? []).some((r) => inRing(p, r))
+  }
 }
 
 /**
@@ -4718,6 +4853,7 @@ export function bakeModel(m: ModelInput) {
   }
   // The quarters on open ground, laid out as the city is, each from a seed of its own so
   // the city's streets do not depend on them.
+  const crowded: Pick<PathsInput, 'houses' | 'lanes'>[] = []
   for (const [n, q] of quarters.entries()) {
     const rnd = mulberry32(4100 + n)
     const from = projection.forward(...q.from)
@@ -4735,7 +4871,8 @@ export function bakeModel(m: ModelInput) {
       blank: [...aqueductBands, ...wallBands],
       at,
       slopeAt,
-      sharpest: q.green ? SUBURB.sharpest : undefined,
+      sharpest: q.green ? SUBURB.sharpest : q.askew ? ASKEW.sharpest : undefined,
+      askew: q.askew ? ASKEW : undefined,
       wet: (x, y) => sample(m.water, x, y, -1) < 6,
       profileAt: () => q.profile ?? OUTSIDE,
       rand: rnd,
@@ -4751,15 +4888,18 @@ export function bakeModel(m: ModelInput) {
     // Its lanes, joined to the roads round it, and worn from its houses to them.
     const leaves = (p: Pt) => distToRing(p, closed) < 10 || !inRing(p, closed)
     const edges = tracks.flatMap((l) => [l[0], l[l.length - 1]]).filter(leaves)
-    const lanes = q.green
-      ? joined(
-          [...laid.mains, ...laid.locals].flatMap(offKnown),
-          [...leadsTo, ...edges.map((p): Pt[] => [p, p])],
-          crossing,
-        )
-      : []
+    // A way made to join them goes round the houses where it can.
+    const built = new BoxGrid(laid.lots.map((l) => l.pts))
+    const lanes = joined(
+      [...laid.mains, ...laid.locals].flatMap(offKnown),
+      [...leadsTo, ...edges.map((p): Pt[] => [p, p])],
+      q.green ? crossing : (p) => crossing(p) * (built.has(p) ? THROUGH_HOUSES : 1),
+    )
     const ways = segmentsOf(lanes, 40)
-    const wear = (houses: { ring: Pt[]; years: [number, number] }[]) =>
+    const wear = (houses: { ring: Pt[]; years: [number, number] }[]) => {
+      // Between hedged plots people keep to the lanes. Elsewhere they take the shortest way,
+      // found once all the quarters' houses stand, since it goes round them (paths.ts).
+      if (!q.green) return void crowded.push({ houses, lanes })
       worn.push(
         ...wornLanes(lanes, leadsTo, houses, {
           lines: tracks,
@@ -4767,6 +4907,7 @@ export function bakeModel(m: ModelInput) {
           leaves,
         }),
       )
+    }
     if (q.roofed) {
       const start = fabric.length
       const homes = suburb(
@@ -4788,7 +4929,7 @@ export function bakeModel(m: ModelInput) {
     for (const [tone, parts] of buildings) {
       const corners = parts.flatMap((l) => l.pts)
       if (!corners.every((p) => allowed(p, true))) continue
-      if (q.green && !parts.every((l) => offLines(ways, l.pts, SUBURB.path))) continue
+      if (!parts.every((l) => offLines(ways, l.pts, SUBURB.path))) continue
       const c = corners.reduce(
         (s, p) => [s[0] + p[0] / corners.length, s[1] + p[1] / corners.length],
         [0, 0],
@@ -4813,7 +4954,7 @@ export function bakeModel(m: ModelInput) {
       )
       stand++
     }
-    if (q.green) wear(homes)
+    wear(homes)
     // A tree comes with the houses round it.
     if (q.profile?.gardens)
       for (const p of laid.gardens) {
@@ -4825,6 +4966,33 @@ export function bakeModel(m: ModelInput) {
           })
       }
     console.log(`model: ${q.id}, ${stand} buildings along ${laid.locals.length} lanes`)
+  }
+
+  // The crowded quarters' paths, round whatever stands on the ground in any year.
+  const standing = Array.from({ length: fabric.length / FABRIC_STRIDE }, (_, k) =>
+    [0, 1, 2, 3].map((c): Pt => {
+      const at = k * FABRIC_STRIDE + 2 * c
+      return [fabric[at], fabric[at + 1]]
+    }),
+  )
+  for (const { houses, lanes } of crowded) {
+    const [x0, y0, x1, y1] = bounds([...lanes.flat(), ...houses.flatMap((h) => h.ring)], 70)
+    const walls = standing.filter((r) =>
+      r.some(([x, y]) => x > x0 && y > y0 && x < x1 && y < y1),
+    )
+    worn.push(...pathsFrom({ houses, lanes, walls, roads: leadsTo, ground: crossing }))
+  }
+
+  // The ways worn across the cattle market, from its middle.
+  const market = m.places.get('forum-boarium')
+  if (market) {
+    const [x, y] = projection.forward(...market.location)
+    for (const { pts, wide } of MARKET_WAYS)
+      worn.push({
+        pts: pts.map(([e, n]): Pt => [x + e, y + n]),
+        years: [-100000, 100000],
+        wide,
+      })
   }
 
   // Which zone a plot's front is in, and its curve: an area, a road's stretch, or the
@@ -6677,6 +6845,10 @@ export function bakeModel(m: ModelInput) {
           years,
           ...(wide && { wide }),
         })),
+        // The quarters built wall to wall: the ground round their houses is trodden bare.
+        packed: QUARTERS.filter((q) => !q.green).map((q) =>
+          grow(quarterRing(q.ring), PACKED_PAST).map(([x, y]) => [round(x), round(y)]),
+        ),
       },
     }),
   )

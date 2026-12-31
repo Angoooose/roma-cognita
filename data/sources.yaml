@@ -1340,8 +1340,7 @@
   url: https://en.wikipedia.org/wiki/Tomb_of_Eurysaces_the_Baker
   usedBy: pipeline/src/rome/designs/hills.ts, packages/engine/src/rome/pistor.ts
   note: >-
-    For its height, its tufa base and its lost roof, which Platner & Ashby do not give.
-    Locators are its headings. How its parts divide its height is judged from the photograph
+    For its height and the low roof reconstructions give it, both drawn as guesses. How its parts divide its height is judged from the photograph
     "Sepolcro di Eurisace, Roma.jpg" on Wikimedia Commons.
 
 - id: wikipedia-lucilio-peto
@@ -1350,7 +1349,7 @@
   url: https://it.wikipedia.org/wiki/Mausoleo_di_Lucilio_Peto
   usedBy: pipeline/src/rome/designs/hills.ts, packages/engine/src/rome/rotunda.ts
   note: >-
-    For the courses of its facing. Its marble panel is seen in the photograph "Lucilio peto 1
+    For the courses of its facing, drawn as a guess. Its marble panel is seen in the photograph "Lucilio peto 1
     hq.jpg" on Wikimedia Commons. Locators are its headings.
 
 - id: digital-augustan-rome
@@ -2000,6 +1999,16 @@
     The streets of the southern Campus Martius, the paving of the Circus Flaminius, and the
     way along the outside of the wall between the Porta Trigemina and the Porta Flumentana.
 
+- id: montalbano-2025
+  kind: modern
+  citation: >-
+    R. Montalbano, "Tra Campidoglio e Tevere. Il sistema viario dei Fori Boario e Olitorio
+    in età antica", Thiasos 14 (2025), 325–351
+  url: https://www.thiasos.eu/wp-content/uploads/2025/07/19-2025-Montalbano.pdf
+  note: >-
+    The streets found in and round the two markets, by find. It says few of them can be
+    dated, and names no paving on the open square of the Forum Boarium.
+
 - id: de-caprariis-1992
   kind: modern
   citation: >-
@@ -2303,7 +2312,9 @@
     atrium houses beside them, built wall to wall (e.g. fragment 10g, the Subura).
     Imperial, not Republican. Fragment 10abcde (the Subura): large irregular spaces
     that "may have been work areas, perhaps open to the sky, with small shops in front",
-    after which the model leaves work yards. Fragments 21 and 377: baths among the
+    after which the model leaves work yards. Fragments 10g and 11a (the Subura): streets that
+    meet at a slant and shops in wedges between them, after which the lanes of the
+    Pallacinae are laid (pipeline/src/rome/model.ts `ASKEW`). Fragments 21 and 377: baths among the
     houses, the Balneum Surae behind a row of shops.
 
 - id: reynolds-expedition
@@ -3661,7 +3672,9 @@
   kind: modern
   citation: Turismo Roma, the city's guide to its monuments
   url: https://www.turismoroma.it/it/luoghi/porticus-aemilia
-  note: The Porticus Aemilia's 294 piers and its seven aisles going down to the river.
+  note: >-
+    The Porticus Aemilia's 294 piers and its seven aisles going down to the river, the
+    enclosure of the Pyramid of Cestius, and what the tomb of Eurysaces is built of.
 
 - id: delbrueck-1903
   kind: modern

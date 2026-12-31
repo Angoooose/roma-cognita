@@ -69,6 +69,18 @@ export function htmlText(html: string): string {
     .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n] ?? ENTITIES[n.toLowerCase()] ?? m)
 }
 
+/**
+ * A page's text without the tags it writes out as words: Digital Augustan Rome carries its
+ * entries as escaped HTML, so "in <i>opus reticulatum</i>" would hide a quote that runs
+ * across it. A scan's stray `<` is left alone.
+ */
+export function withoutWrittenTags(text: string): string {
+  return text.replace(
+    /<\/?(?:i|b|em|strong|p|a|div|span|sup|sub|br)(?: [a-z-]+=[^<>]*)?\/?>/g,
+    ' ',
+  )
+}
+
 /** Every piece of text in a JSON value, however deep. */
 function strings(v: unknown): string[] {
   if (typeof v === 'string') return [v]
@@ -193,7 +205,11 @@ const checked = new WeakMap<SourceRef, QuoteCheck>()
 const texts = new Map<string, { normalised: string }>()
 function downloaded(file: string) {
   let t = texts.get(file)
-  if (!t) texts.set(file, (t = { normalised: normalise(readFileSync(file, 'utf8')) }))
+  if (!t)
+    texts.set(
+      file,
+      (t = { normalised: normalise(withoutWrittenTags(readFileSync(file, 'utf8'))) }),
+    )
   return t
 }
 

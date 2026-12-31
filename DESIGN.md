@@ -895,6 +895,10 @@ What is known and what is generated are kept apart in the data too:
       where today's bank cuts in (`BANKED`, plate.ts). The second round temple, the
       bronze bull, Stertinius's arches, the harbour and what stood on the Ara Maxima
       are attested, but not their form, and are marked as guessed.
+      The ways worn across the market (`MARKET_WAYS`, model.ts) are guesses too, but not
+      that people crossed it: the roads from the Vicus Tuscus to the bridge and from the
+      Campus Martius to the Porta Trigemina met there (Platner & Ashby, pp. 223–224). No
+      source names paving on its open ground, so it is earth, muddy at the pens and troughs.
     - **The Circus Flaminius** was an open space with no edge anyone defined, so it is
       drawn as ground worn bare, painted into the plate (`trodden`, plate.ts) and faded
       out at its edges, not as a floor with a border. The travertine Augustus's age laid on
@@ -1457,14 +1461,27 @@ What is known and what is generated are kept apart in the data too:
     - The use, the fences and the trees are attested for such land; no plot, line, size or share here
       is. No garden plot has been excavated on this ground that the sources read record.
 
-  - **The lanes outside the wall** (`network.ts`), in these suburbs, across the river and in the
-    Emporium. A suburb's oldest are the tracks between the fields it grew over; the rest leave them
-    and the roads, never at a sharp corner. Lanes that reach no road are given a way to one, round
+  - **The lanes outside the wall** (`network.ts`), in these suburbs, across the river, in the
+    quarters round the theatres and in the Emporium. A suburb's oldest are the tracks between the
+    fields it grew over; the rest leave them and the roads, never at a sharp corner. Lanes that reach no road are given a way to one, round
     what stands between. Then each is worn only where somebody walks: from every house, from the year
     it stands, by the shortest way to a road. So a lane ends at its last house, comes with its first,
     and is trodden broader the more houses go by it (by 0.6 m less to 0.7 m more a side, a guess).
     Roads of earth and lanes go down through the streams they meet, no bridge over any being
     recorded. Only the roads are known; all the lanes are generated.
+    - **Shortest ways** (`paths.ts`). In the quarters round the theatres and by the river each
+      house's path takes the cheapest way to a road over a 2 m grid: a lane costs least, open
+      ground 15% more, a yard 70% more, and no house can be crossed. Houses are taken as they
+      were built and follow what is already worn, so paths run together, none turns back on
+      itself, and none moves when a house is added. A lane between two paths is walked as well if
+      the way round is over twice as long and the ring they make is 130 m or more, the way along
+      a road not counted, unless it keeps close beside one of them: so none leaves a sliver of
+      grass or only comes back to its road. Dead ends of a few strides are not drawn. A path goes round a house's plot in the years before it is built
+      too. All guesses at where people walked. Lanes between hedged plots turn where the hedges do.
+    - **Bare ground between the houses** (`wear.ts`). Round the theatres and by the river, where
+      houses stand wall to wall, the ground is trodden bare to 4 m from their walls in the years
+      they stand, and grass has it back by 9.5 m (guesses), so deep yards keep some green. The
+      suburbs that thin out into gardens keep their turf and have lanes alone.
 
   - **The suburb on the country's plots.** A thinner suburb lines the roads out
     of the gates. A suburban building takes a plot of the fields (fields.ts
@@ -1662,7 +1679,10 @@ What is known and what is generated are kept apart in the data too:
       those of 133 there are our inference. Each is laid out as the city inside the
       wall is, one or two storeys high along crooked lanes, and
       grows outward from the city's side (`QUARTERS` in model.ts); the lanes and houses
-      are generated, and none stands for a known street. No grid of streets
+      are generated, and none stands for a known street. The Pallacinae's lanes often meet at
+      a slant and its corner plots are wedges (`ASKEW`), since it fills ground between the
+      Circus Flaminius' line, the Flaminia's and the Capitol: a guess, after the slanting streets
+      and blocks of the Subura on the Marble Plan (Stanford Digital Forma Urbis, fragments 10g and 11a). No grid of streets
       is drawn: none is attested before the late-Augustan city.
     - North of that the Campus is open turf from the Via Flaminia to the river: "a meadow
       for horses and the most suitable drill-field for the youth", where a crop was

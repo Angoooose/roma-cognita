@@ -24,7 +24,9 @@ import { LEVEL } from './evidence.ts'
 import { type Footprints, footprints } from './footprints.ts'
 import { mulberry32 } from './random.ts'
 import { crag, type Patch } from './crag.ts'
+import { type Boarium, miresOf } from './boarium.ts'
 import { builtLanes, laneField, wornLanes, type LaneField } from './lanes.ts'
+import { wearField, type WearField } from './wear.ts'
 import { type Shapes, shapesOf } from './shapes.ts'
 import { type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
@@ -122,6 +124,8 @@ export interface BuiltModel {
   trees: Trees
   /** Where its lanes run (lanes.ts). */
   lanes: LaneField
+  /** Where the ground is trodden bare round its houses, and muddy (wear.ts). */
+  wear: WearField
 }
 
 interface Monument {
@@ -696,6 +700,13 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
       ...builtLanes(meta.streets?.local ?? [], houses, sites),
       ...wornLanes(meta.streets?.worn ?? []),
     ]),
+    wear: wearField(
+      houses,
+      meta.streets?.packed ?? [],
+      (meta.monuments as Monument[]).flatMap(({ design: d }) =>
+        d?.model === 'boarium' ? miresOf(d as unknown as Boarium, d.centre, d.bearing) : [],
+      ),
+    ),
   }
 }
 
