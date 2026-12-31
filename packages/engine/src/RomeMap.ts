@@ -91,6 +91,13 @@ export interface FrameStats {
 }
 
 /**
+ * Whether the browser is one of WebKit's (Safari, and every browser on an iPhone) with
+ * WebGPU. It takes some ten times as long as others to draw the city into a multisampled
+ * target, so its edges are smoothed by adding frames up instead (rome/miniature.ts).
+ */
+const SLOW_SAMPLES = 'GestureEvent' in globalThis && !!globalThis.navigator?.gpu
+
+/**
  * The map. Framework-free: it owns a canvas inside the container it is given, and
  * apps drive it through methods and events (DESIGN.md §9). The spike exposes only
  * the camera and the stats the debug panel needs.
@@ -358,7 +365,7 @@ export class RomeMap {
   private constructor(container: HTMLElement, opts: RomeMapOptions) {
     this.container = container
     this.renderer = new THREE.WebGPURenderer({
-      antialias: true,
+      antialias: opts.forceWebGL || !SLOW_SAMPLES,
       forceWebGL: opts.forceWebGL,
     })
     // Rome lies six hundred kilometres from the plane's origin, where the GPU's numbers go
@@ -565,11 +572,13 @@ export class RomeMap {
       this.dirty = true
       return
     }
-    if (!this.dirty && this.miniature.settling) {
+    // Frames of a map at rest still to be added up, which nothing on it has changed for.
+    const again = !this.dirty && this.miniature.gathering
+    if (!this.dirty && !again && this.miniature.settling) {
       this.miniature.show()
       return
     }
-    if (!this.dirty) {
+    if (!this.dirty && !again) {
       if (this.warm && !this.finished && this.idle && now - this.lastTime > QUIET_MS)
         this.finish()
       return
@@ -597,7 +606,7 @@ export class RomeMap {
     this.miniature.lit.value = this.model.lighting ? 1 : 0
     this.miniature.scale = scale
     this.miniature.moving = !!this.queue && this.pace.moving(now)
-    this.miniature.render()
+    this.miniature.render(again)
     this.timed(scale)
     const renderMs = performance.now() - t0
 
@@ -926,8 +935,9 @@ export class RomeMap {
 
   /** True once every visible tile is drawn at its own detail — used by screenshots. */
   get idle() {
-    const { moving, settling } = this.miniature
-    return this.terrain.idle && !this.dirty && !moving && !settling && !this.unfitted
+    const { moving, settling, gathering } = this.miniature
+    const still = !moving && !settling && !gathering
+    return this.terrain.idle && !this.dirty && still && !this.unfitted
   }
 
   /**

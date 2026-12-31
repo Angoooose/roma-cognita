@@ -75,6 +75,8 @@ npm workspaces, TypeScript, Vite. Anything else that wants the map imports
 - **three.js WebGPURenderer.** It falls back to WebGL2 automatically, which
   matters because ~5% of desktop users, mostly on Linux Firefox, still lack
   WebGPU. Shaders are written once in **TSL** and compile to WGSL or GLSL.
+  In Safari, whose WebGPU is about ten times slower into a multisampled target,
+  edges are smoothed by adding up frames drawn a little off their place.
   Rejected: Cesium, MapLibre, Mapbox and deck.gl (too little control over the
   look, and built for a globe or Web Mercator); Bevy/wasm (too costly on the
   web); raw WebGPU (we would rebuild tiling and text for no gain).

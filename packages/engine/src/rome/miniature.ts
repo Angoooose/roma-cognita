@@ -57,8 +57,10 @@ const CHINK_PX = 5
 type F = THREE.Node<'float'>
 
 /**
- * Draws each frame of the map: the scene into a multisampled target, and that to the
- * canvas, through the miniature look while there is any.
+ * Draws each frame of the map: the scene into a target, and that to the canvas, through the
+ * miniature look while there is any. The target is multisampled, but where the renderer is
+ * not: there a map at rest is drawn several times over, each a little off its place, and
+ * those are added up as a moving one's are.
  *
  * The miniature look for the model of Rome (DESIGN.md §7.7) is a tilt-shift — the top
  * and bottom of the frame out of focus, as a photograph of a model is at close
@@ -119,6 +121,9 @@ export class Miniature {
   private lastView = new THREE.Matrix4()
   private turn = 0
   private added = false
+  /** Whether a map at rest is added up too, and how many frames of it are still to come. */
+  private always = false
+  private due = 0
   /** A CSS pixel, of the frame's width and height. */
   private px = uniform(new THREE.Vector2())
   private pipeline: THREE.RenderPipeline
@@ -167,6 +172,7 @@ export class Miniature {
     if ((renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend) {
       const depths = (this.target.depthTexture = new THREE.DepthTexture(1, 1))
       this.target.storeMultisampledDepthBuffer = true
+      this.always = !renderer.samples
       this.add = quad(
         added(texture(this.target.texture), texture(depths), this.sum, this.adding),
       )
@@ -234,8 +240,11 @@ export class Miniature {
     this.pipeline.outputNode = vec4(outlined(graded), 1)
   }
 
-  render() {
-    const { renderer, moving, adding } = this
+  /** Draws the map; `again` if nothing has changed since it last was (`gathering`). */
+  render(again = false) {
+    const { renderer, adding } = this
+    const adds = this.moving || this.always
+    this.due = this.moving || !this.always ? 0 : again ? this.due - 1 : GATHERED
     const camera = this.camera as THREE.PerspectiveCamera
     renderer.getDrawingBufferSize(this.size)
     const { x: width, y: height } = this.size
@@ -243,7 +252,7 @@ export class Miniature {
     const before = renderer.getRenderTarget()
     // A move starts from the map as it lay at rest, whole.
     let from = this.added && !resized
-    if (moving && !from && !resized) {
+    if (adds && !from && !resized) {
       for (const t of this.sums) t.setSize(width, height)
       this.blend()
       this.bare.value = this.target.texture
@@ -262,7 +271,7 @@ export class Miniature {
     )
     const e = camera.projectionMatrix.elements
     const [e8, e9] = [e[8], e[9]]
-    if (moving) {
+    if (adds) {
       const at = (this.turn % OFFSETS) + 1
       adding.off.value.set(halton(at, 2) - 0.5, halton(at, 3) - 0.5)
       e[8] -= (2 * adding.off.value.x) / w
@@ -278,7 +287,7 @@ export class Miniature {
     for (const n of names) n.visible = true
     ;[e[8], e[9]] = [e8, e9]
     let bare = this.target.texture
-    if (moving) {
+    if (adds) {
       const [last, next] = [this.sums[this.turn % 2], this.sums[++this.turn % 2]]
       for (const t of this.sums) t.setSize(width, height)
       adding.corner.value.set(w, h).divide(this.size)
@@ -293,13 +302,18 @@ export class Miniature {
       this.add?.render(renderer)
       bare = next.texture
     }
-    if (moving || resized || !view.equals(this.lastView)) this.endedAt = -Infinity
+    if (adds || resized || !view.equals(this.lastView)) this.endedAt = -Infinity
     else if (this.added) this.endedAt = performance.now()
-    this.added = moving
+    this.added = adds
     this.lastView.copy(view)
     this.bare.value = bare
     renderer.setRenderTarget(before)
     this.show()
+  }
+
+  /** Whether the map at rest is to be drawn again, to be added to what there is of it. */
+  get gathering() {
+    return this.due > 0
   }
 
   /** Whether the frame of the map at rest is still taking over from the last of a move. */
@@ -364,6 +378,8 @@ export class Miniature {
 
 /** How many places within a pixel a moving frame is drawn at, by turns. */
 const OFFSETS = 16
+/** How many frames of a map at rest are added up: every place within a pixel. */
+const GATHERED = OFFSETS
 /** How long a map come to rest takes to take over from the last frame of the move, ms. */
 const SETTLE_MS = 280
 /** Tuned, with `CRISP`, for the least change as the map comes to rest. */
