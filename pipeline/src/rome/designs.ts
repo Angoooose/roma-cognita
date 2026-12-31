@@ -137,6 +137,15 @@ interface Placing {
    */
   taken?: { from: number; ground: [number, number, number, number] }
   /**
+   * What stood on the rest of its site until the phase that fills it: rows of houses, each by
+   * the line of their fronts, across and along from the site's middle, the houses on its left,
+   * and how deep they are, and the lanes between. They are pulled down as that phase begins.
+   */
+  before?: {
+    rows: [from: [number, number], to: [number, number], depth: [number, number]][]
+    lanes: [number, number][][]
+  }
+  /**
    * Ground round it trodden bare, across from and to and along from and to (plate.ts
    * `trodden`): a port's or a warehouse's, outside the walled city.
    */

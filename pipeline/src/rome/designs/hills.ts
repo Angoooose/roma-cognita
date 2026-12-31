@@ -69,12 +69,43 @@ export const DESIGNS_HILLS: Record<string, Design> = {
     guessed: true,
     approach: 9,
     ownWorks: 'diana-cornificia',
+    yard: { size: [44, 76], at: 0, altar: 18 },
+    // The patricians' and the people's: the first withered in the Social War.
+    myrtles: [
+      [-8, 15, 2.2],
+      [8, 15, 1.5],
+    ],
     phases: [
+      {
+        from: -89,
+        myrtles: [
+          [-8, 15, 0.9],
+          [8, 15, 2.2],
+        ],
+      },
+      {
+        from: -44,
+        guessed: false,
+        model: 'temple',
+        extent: [30, 60],
+        offset: [0, -6],
+        precinct: [44, 68],
+        plan: 'peripteral',
+        dipteral: true,
+        front: 8,
+        flank: 15,
+        order: 'doric',
+        column: 10.5,
+        podium: 1.8,
+        stairs: 'front',
+      },
       {
         from: -21,
         guessed: false,
         model: 'cornificia',
         extent: [46, 80],
+        offset: [0, 0],
+        precinct: null,
         temple: [30, 60],
         back: 6,
         walk: { deep: 5, h: 5, bay: 3.4 },
@@ -88,7 +119,7 @@ export const DESIGNS_HILLS: Record<string, Design> = {
         stairs: 'front',
       },
     ],
-    why: 'No remains are known, and its place "can only be approximated": north of the Alta Semita and west of the Porta Quirinalis (DAR, Quirinus, Aedes), so where that ground is most level and clear of the wall, facing the street. Until 22 BCE it is the plain shape of DEFAULT_TEMPLE. Augustus\'s temple had "seventy-six columns" (Dio 54.19.4) and Vitruvius calls Quirinus\'s "dipteral, octastyle and Doric" (DAR on 3.2.7): eight across and fifteen down in two rings are 42 and 34, which is seventy-six. A portico enclosed the precinct (DAR). Guessed: every size, that Vitruvius\'s plan is the Augustan temple\'s too, the portico\'s form, and the works from 22 to 17 BCE.',
+    why: 'No remains are known, and its place "can only be approximated": north of the Alta Semita and west of the Porta Quirinalis (DAR, Quirinus, Aedes), so where that ground is most level and clear of the wall, facing the street. Until the fire of 49 BCE it is the plain shape of DEFAULT_TEMPLE, in a walled court on the same ground, with an altar and the two myrtles that grew "in front of the actual temple" (Pliny, NH 15.120), the patricians\' smaller from the Social War, when it withered. From 45 BCE it is the temple Vitruvius knew: he wrote about 30 BCE and "probably would have seen the restoration of 45 B.C." (DAR), so the court is kept clear of houses for it. Augustus\'s temple had "seventy-six columns" (Dio 54.19.4) and Vitruvius calls Quirinus\'s "dipteral, octastyle and Doric" (DAR on 3.2.7): eight across and fifteen down in two rings are 42 and 34, which is seventy-six. A portico enclosed the precinct (DAR). Guessed: every size, that the older temple\'s court was as large, that the temple of 45 had Vitruvius\'s plan (Richardson, against Gros and Coarelli, doubts it) and the same measures as the Augustan one, a wall round it, the portico\'s form, and the works from 22 to 17 BCE.',
   },
   'arcus-viae-tiburtinae': {
     model: 'porta',

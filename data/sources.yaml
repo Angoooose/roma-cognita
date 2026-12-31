@@ -2357,6 +2357,8 @@
     the hut of Romulus (1.79.11), the Pons Sublicius (3.45). 4.14.3–4 (on ToposText):
     the chapels of the crossroads "erected in every street by the inhabitants of the
     neighbourhood", their festival still kept (pipeline/src/rome/shrines.ts).
+    3.43.1 and 10.31.2: the Aventine, once wooded, given to the plebs for houses and in his
+    day covered with buildings (pipeline/src/rome/designs/south.ts).
 
 - id: livy
   kind: ancient

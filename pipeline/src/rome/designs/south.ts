@@ -336,10 +336,81 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     size: [62, 88],
     extent: [12, 20],
     bearing: 82,
-    open: true,
     guessed: true,
     approach: 9,
     ownWorks: 'diana-cornificia',
+    yard: { size: [34, 46], at: 7, altar: 17 },
+    before: {
+      rows: [
+        // Down both sides of the court, on the lanes along it.
+        [
+          [-20.5, -44],
+          [-20.5, 31],
+          [8.5, 10.5],
+        ],
+        [
+          [20.5, 31],
+          [20.5, -44],
+          [8.5, 10.5],
+        ],
+        // Behind it, back to back, either side of the lane out to the west.
+        [
+          [17, -19.5],
+          [2.5, -19.5],
+          [9, 11],
+        ],
+        [
+          [-2.5, -19.5],
+          [-17, -19.5],
+          [9, 11],
+        ],
+        [
+          [-17, -44],
+          [-2.5, -44],
+          [9, 11],
+        ],
+        [
+          [2.5, -44],
+          [17, -44],
+          [9, 11],
+        ],
+        // On the street before it, either side of the way in.
+        [
+          [31, 47.5],
+          [3.5, 47.5],
+          [9, 11],
+        ],
+        [
+          [-3.5, 47.5],
+          [-31, 47.5],
+          [9, 11],
+        ],
+      ],
+      lanes: [
+        [
+          [0, 30],
+          [0, 50.5],
+        ],
+        [
+          [-33, 50.5],
+          [33, 50.5],
+        ],
+        [
+          [-18.7, -45],
+          [-18.7, 33.5],
+          [18.7, 33.5],
+          [18.7, -45],
+        ],
+        [
+          [-18.7, -17.8],
+          [18.7, -17.8],
+        ],
+        [
+          [0, -17.8],
+          [0, -47],
+        ],
+      ],
+    },
     phases: [
       {
         from: -25,
@@ -359,7 +430,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
         stairs: 'front',
       },
     ],
-    why: 'Nothing is found of the old temple and its form is not known, so until 26 BCE it is the plain shape of DEFAULT_TEMPLE. L. Cornificius rebuilt it (Suetonius, Augustus 29.5), "octostyle and dipteral, surrounded by a double colonnade" on the Marble Plan (P&A, Diana, p. 150; fragment 22, Stanford). Digital Augustan Rome reads there a "double-colonnaded portico" along its flank, and tentatively a twin and one behind. Measured on Stanford\'s photographs of the fragment, scaled by the temple of Minerva on it, 22 by 45 m: the columns about 3.8 m apart, so about 30 m across and 60 to 70 long, its colonnade about 11 m off, two rows about 3.5 m apart with their columns as far apart; its front turned about 22° from Minerva\'s, so towards 82° as Digital Augustan Rome lays the fragment, whose points both temples stand on. Guessed: its order, all heights, how many columns stood down its sides, and the years of the works, 26 to 21 BCE.',
+    why: 'Nothing is found of the old temple and its form is not known, so until 26 BCE it is the plain shape of DEFAULT_TEMPLE, at its size: no source gives another. Its altar stood before it (Livy 1.45.6). Its court, 34 by 46 m, wider than Minerva\'s since it was a place of refuge where cities met (Dionysius 4.26.3), is a guess, and so are the houses on the rest of Cornificius\'s site until his works: the Aventine was given to the plebs for houses (Dionysius 10.31.2) and was "now covered with buildings, including, among many others, the temple of Diana" (3.43.1). L. Cornificius rebuilt it (Suetonius, Augustus 29.5), "octostyle and dipteral, surrounded by a double colonnade" on the Marble Plan (P&A, Diana, p. 150; fragment 22, Stanford). Digital Augustan Rome reads there a "double-colonnaded portico" along its flank, and tentatively a twin and one behind. Measured on Stanford\'s photographs of the fragment, scaled by the temple of Minerva on it, 22 by 45 m: the columns about 3.8 m apart, so about 30 m across and 60 to 70 long, its colonnade about 11 m off, two rows about 3.5 m apart with their columns as far apart; its front turned about 22° from Minerva\'s, so towards 82° as Digital Augustan Rome lays the fragment, whose points both temples stand on. Guessed: its order, all heights, how many columns stood down its sides, and the years of the works, 26 to 21 BCE.',
   },
   'aedes-cereris-liberi-liberae': {
     model: 'temple',
@@ -388,9 +459,29 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
     extent: [12, 20],
     bearing: 104,
     approach: 10,
-    open: true,
     guessed: true,
     ownWorks: 'minerva-aventina',
+    yard: { size: [20, 30], at: 2, altar: 13.4 },
+    before: {
+      rows: [
+        [
+          [-11, -22.5],
+          [11, -22.5],
+          [6.5, 7.6],
+        ],
+        [
+          [-11, 24],
+          [11, 24],
+          [6.8, 8.2],
+        ],
+      ],
+      lanes: [
+        [
+          [-14, 20.5],
+          [14, 20.5],
+        ],
+      ],
+    },
     phases: [
       {
         from: -15,
@@ -407,7 +498,7 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
         stairs: 'front',
       },
     ],
-    why: 'The form of the temple before Augustus is not known, so until 16 BCE it is the plain shape of DEFAULT_TEMPLE. His (Res Gestae 19) is drawn from the Marble Plan: "peripteral hexastyle, about 22 metres wide and 45 long, with thirteen columns on each side" (P&A, Minerva, p. 342), its platform taken as unchanged since Augustus (DAR, Minerva, Aedes, which gives it c. 25 by 50 m). It stands on that page\'s point, facing about 104° as the fragment is laid there. Guessed: its order, its heights, that its steps ran across the front only, and the years of the works, 16 to 13 BCE.',
+    why: 'The form of the temple before Augustus is not known, so until 16 BCE it is the plain shape of DEFAULT_TEMPLE, in a small court with an altar and with houses before and behind, all guessed, as at Diana\'s beside it. His (Res Gestae 19) is drawn from the Marble Plan: "peripteral hexastyle, about 22 metres wide and 45 long, with thirteen columns on each side" (P&A, Minerva, p. 342), its platform taken as unchanged since Augustus (DAR, Minerva, Aedes, which gives it c. 25 by 50 m). It stands on that page\'s point, facing about 104° as the fragment is laid there. Guessed: its order, its heights, that its steps ran across the front only, and the years of the works, 16 to 13 BCE.',
   },
   'aedes-mercurii': {
     model: 'unknownTemple',

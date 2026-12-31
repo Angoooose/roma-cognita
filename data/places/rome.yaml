@@ -13123,6 +13123,46 @@
     - { value: standing, from: c. 20 BCE, to: after 14 CE }
   prominence: 5
   form:
+    - part: walls
+      guessed: >-
+        Nobody knows what the temple before Cornificius’s looked like, so it’s a plain shape,
+        the same for every temple like it.
+      to: 27 BCE
+    - part: court
+      known: >-
+        An altar stood in front of the old temple.
+      guessed: >-
+        The court round it, its wall and their size. The houses and lanes on the rest of
+        the ground the new temple took.
+      to: 27 BCE
+      sources:
+        - source: livy
+          locator: '1.45.6'
+          url: 'https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.02.0026:book=1:chapter=45'
+          quote: >-
+            took it to the temple and placed it front of the altar
+          supports: [known]
+        - source: dionysius
+          locator: '4.26.3'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/4B*.html'
+          quote: >-
+            he advised them to build a temple of refuge at Rome at their joint expense, to
+            which the cities should repair every year
+          supports: [guessed]
+        - source: dionysius
+          locator: '3.43.1'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/3C*.html'
+          quote: >-
+            the whole is now covered with buildings, including, among many others, the
+            temple of Diana
+          supports: [guessed]
+        - source: dionysius
+          locator: '10.31.2'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/10B*.html'
+          quote: >-
+            asking that the region called the Aventine be divided among the plebeians for
+            the building of houses
+          supports: [guessed]
     - part: base
       known: >-
         A podium temple with steps across the front.
@@ -13239,7 +13279,9 @@
     The oldest and most important temple on the Aventine, said to have been founded by
     King Servius Tullius for all the Latin towns. Followers of Gaius Gracchus fortified
     themselves in it in 121 BCE. Nobody knows what that temple looked like, so it’s
-    drawn as a plain shape. Lucius Cornificius rebuilt it under Augustus. His is drawn
+    drawn as a plain shape, in a walled court with its altar. The houses round the court
+    are a guess, and so is their making way when Lucius Cornificius rebuilt the temple much
+    larger under Augustus. His is drawn
     from a marble map of the city carved over 200 years later. Nothing of it has been
     found.
   reasoning: >-
@@ -13249,7 +13291,11 @@
     urged to adorn the city, and the works are drawn from 26 to 21 BCE, a guess, as
     is what stood in each year. The Marble Plan (fragment 22) dates from 203 to 211
     CE; that it still shows his temple is likely, not certain. The way it faced is
-    measured on the fragment, laid as Digital Augustan Rome lays it.
+    measured on the fragment, laid as Digital Augustan Rome lays it. Dionysius, writing
+    under Augustus, says the whole hill was covered with buildings, the temple among them,
+    so the ground Cornificius's precinct took beyond the old court is drawn built over. No
+    source says that houses were pulled down for it, or gives the old temple's or its
+    court's size; the court is drawn wide for a place of refuge where cities met.
 
 - id: aedes-cereris-liberi-liberae
   kind: temple
@@ -13549,6 +13595,23 @@
     - { value: standing, from: c. 12 BCE, to: after 14 CE }
   prominence: 5
   form:
+    - part: walls
+      guessed: >-
+        Nobody knows what the temple before Augustus’s looked like, so it’s a plain shape,
+        the same for every temple like it.
+      to: 17 BCE
+    - part: court
+      guessed: >-
+        A small walled court with an altar. The houses in front and behind, on the rest of
+        the ground the new temple took.
+      to: 17 BCE
+      sources:
+        - source: dionysius
+          locator: '3.43.1'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Dionysius_of_Halicarnassus/3C*.html'
+          quote: >-
+            the whole is now covered with buildings
+          supports: [guessed]
     - part: base
       known: >-
         About 22 by 45 m.
@@ -13640,8 +13703,9 @@
   review: draft
   note: >-
     Scribes and actors had their headquarters here in the war against Hannibal. Nobody
-    knows what that temple looked like, so it’s drawn as a plain shape. Augustus rebuilt
-    it. His is drawn from a marble map of the city carved over 200 years later, which
+    knows what that temple looked like, so it’s drawn as a plain shape in a small court.
+    The houses beside it are a guess, and so is their making way when Augustus rebuilt it
+    larger. His is drawn from a marble map of the city carved over 200 years later, which
     names it. Nothing of it has been found.
   reasoning: >-
     Placed where Digital Augustan Rome puts it, "at that place" with "due caution".
@@ -13649,7 +13713,9 @@
     works are drawn from 16 to 13 BCE, a guess, as is what stood in each year. The
     Marble Plan dates from 203 to 211 CE; that the size had not changed since Augustus
     is Digital Augustan Rome's assumption. The way it faced is measured on the fragment,
-    laid as there.
+    laid as there. The old temple's court and the houses on the rest of the ground are
+    drawn as at Diana's beside it, on Dionysius's word that the hill was covered with
+    buildings; no source says any were pulled down.
 
 - id: aedes-lunae
   kind: temple
@@ -13774,6 +13840,48 @@
   prominence: 5
   form:
     - part: columns
+      from: 45 BCE
+      to: c. 23 BCE
+      known: >-
+        Doric, eight across the front, in two rings all the way round.
+      guessed: >-
+        That the temple Vitruvius describes is the one restored by 45 BCE. How many stood
+        down each side, and their size, which are drawn as in Augustus’s.
+      sources:
+        - source: vitruvius
+          locator: '3.2.7'
+          url: 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/3*.html'
+          quote: >-
+            all round the cell are two ranks of columns. Such are the Doric temple of
+            Quirinus
+          supports: [known]
+        - source: digital-augustan-rome
+          locator: 'Quirinus, Aedes'
+          url: 'https://www.digitalaugustanrome.org/records/quirinus-aedes/'
+          quote: >-
+            Vitruvius probably would have seen the restoration of 45 B.C.
+          supports: [known, guessed]
+    - part: court
+      to: c. 23 BCE
+      known: >-
+        Two myrtles grew in front of the old temple.
+      guessed: >-
+        The court’s wall, its altar and its size, the same as Augustus’s.
+      sources:
+        - source: pliny-nh
+          locator: '15.120'
+          url: https://topostext.org/work/148
+          quote: >-
+            two sacred myrtles, which for a long time grew in front of the actual temple
+          supports: [known]
+        - source: platner-ashby
+          locator: 'Quirinus, aedes, p. 438'
+          url: https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Quirinus.html
+          quote: >-
+            the former flourished as long as the senate retained its power unimpaired, but
+            withered away during the Social war
+          supports: [known]
+    - part: columns
       from: c. 22 BCE
       known: >-
         Augustus’s temple had seventy-six columns, in two rings.
@@ -13807,9 +13915,26 @@
             porticus Quirini
           supports: [known]
     - part: walls
+      to: 46 BCE
       guessed: >-
-        Nobody knows what the temple before Augustus’s looked like, so it’s a plain shape,
+        Nobody knows what the temple before the fire of 49 BCE looked like, so it’s a plain shape,
         the same for every temple like it.
+    - part: base
+      from: 45 BCE
+      guessed: >-
+        A low platform with steps across the front. Its size and height.
+    - part: capitals
+      from: 45 BCE
+      guessed: >-
+        Plain Doric ones, since the temple was Doric.
+    - part: walls
+      from: 45 BCE
+      guessed: >-
+        One closed room. Its size and height.
+    - part: roof
+      from: 45 BCE
+      guessed: >-
+        A gabled roof of tiles.
   sources:
     - source: platner-ashby
       locator: 'Quirinus, aedes, p. 439'
@@ -13872,15 +13997,18 @@
   note: >-
     Quirinus was the god Romulus was said to have become. His temple was dedicated in 293
     BCE by the son of the man who vowed it. Two myrtles grew in front, one called the
-    patricians’ and the other the people’s. It burned in 49 BCE and was repaired by 45,
-    when the senate set up a statue of Caesar in it. Augustus rebuilt it much larger and
-    dedicated it in 16 BCE. It had seventy-six columns, and people later noticed that he
-    lived seventy-six years. Its place is approximate.
+    patricians’ and the other the people’s; the patricians’ withered in the Social War. The
+    temple burned in 49 BCE and was restored by 45, when the senate set up a statue of
+    Caesar in it. That is probably the great Doric temple Vitruvius describes. Augustus
+    rebuilt it and dedicated it in 16 BCE. His had seventy-six columns, and people later
+    noticed that he lived seventy-six years. Its place is approximate.
   reasoning: >-
     Eight columns across and fifteen down, in two rings, make forty-two and thirty-four:
-    Dio's seventy-six. Vitruvius's "dipteral, octastyle and Doric" temple may be the one
-    restored by 45, but Digital Augustan Rome takes the Augustan one to have had the same
-    plan. The six years of works before 16 BCE are a guess.
+    Dio's seventy-six. Vitruvius wrote about 30 BCE, so Digital Augustan Rome, after Gros
+    and Coarelli, takes his Doric temple for the one restored by 45, and the Augustan one to
+    have had the same plan; Richardson disagrees. So a precinct large enough for it is drawn
+    from the first, though nothing says how large the temple of 293 or its court was. The
+    six years of works before 16 BCE are a guess.
 
 - id: aedes-salutis
   kind: temple
@@ -25221,6 +25349,7 @@
       supports: [location]
     - source: osm-rome
       locator: 'way/432946457'
+      url: https://www.openstreetmap.org/api/0.6/way/432946457.json
       quote: >-
         Piramide di Caio Cestio
       supports: [location]
@@ -25275,6 +25404,7 @@
           supports: [known]
         - source: osm-rome
           locator: 'relation/13426221'
+          url: https://www.openstreetmap.org/api/0.6/relation/13426221.json
           quote: >-
             Horrea Agrippiana
           supports: [guessed]
@@ -25669,6 +25799,7 @@
       supports: [location]
     - source: osm-rome
       locator: 'way/81741050'
+      url: https://www.openstreetmap.org/api/0.6/way/81741050.json
       quote: >-
         Arco di Gallieno
       supports: [location]
@@ -25746,6 +25877,7 @@
       supports: [to, location]
     - source: osm-rome
       locator: 'way/345548487'
+      url: https://www.openstreetmap.org/api/0.6/way/345548487.json
       quote: >-
         Porta San Lorenzo
       supports: [location]
@@ -25817,6 +25949,7 @@
       supports: [to]
     - source: osm-rome
       locator: 'way/135618677'
+      url: https://www.openstreetmap.org/api/0.6/way/135618677.json
       quote: >-
         Porta Caelimontana
       supports: [location]
@@ -26024,6 +26157,7 @@
       supports: [to]
     - source: osm-rome
       locator: 'way/585473524'
+      url: https://www.openstreetmap.org/api/0.6/way/585473524.json
       quote: >-
         Sepolcro del fornaio Eurisace
       supports: [location]
@@ -26195,6 +26329,7 @@
       supports: [location]
     - source: osm-rome
       locator: 'way/204040113'
+      url: https://www.openstreetmap.org/api/0.6/way/204040113.json
       quote: >-
         Mausoleo di Lucilio Peto
       supports: [location]

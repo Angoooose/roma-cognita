@@ -1050,6 +1050,11 @@ What is known and what is generated are kept apart in the data too:
       estate) keeps the generated houses off it in the years before; otherwise
       houses stand on a later monument's site until it is begun (Caesar's forum
       went up on the houses he bought).
+    - A temple rebuilt larger keeps only its old court clear until then (`before`): rows of
+      houses and lanes stand on the rest of the new one's site and go in the first year of its
+      works. So at Diana's and Minerva's on the Aventine, a hill "covered with buildings"
+      (Dionysius 3.43.1); the houses, the courts and the clearing are guesses. Quirinus's keeps
+      its whole precinct, since the temple of 45 BCE was probably as large as the next.
     - What was researched and left out, and why, is listed in the header of
       `data/places/rome.yaml`: among them the Amphitheatre of Statilius Taurus and the
       Porticus Octavia of 168 BCE (sites unknown), the Actian arch (doubted).

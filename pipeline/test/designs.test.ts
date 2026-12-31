@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { loadDataset } from '../src/load.ts'
 import { DEFAULT_TEMPLE, DESIGNS, designFootprints, formsOf } from '../src/rome/designs.ts'
-import { firstBeyond } from '../src/rome/model.ts'
+import { firstBeyond, rowOf } from '../src/rome/model.ts'
 
 const BUILT = ['columns', 'capitals', 'walls']
 
@@ -77,4 +77,61 @@ it('stands the older curia beside the Basilica Porcia, not in it', () => {
     .map((p) => (p[0] - mid[0]) * across[0] + (p[1] - mid[1]) * across[1])
   const old = firstBeyond(DESIGNS['curia-hostilia'])!.box.map(([u]) => u)
   expect(Math.min(...porcia) - Math.max(...old)).toBeGreaterThan(0.5)
+})
+
+it('lays a row of houses along its line, on its left, none over the next', () => {
+  let k = 0
+  const draw = () => (k = (k * 16807 + 11) % 2147483647) / 2147483647
+  const row = rowOf([0, 0], [60, 0], [8, 10], draw)
+  expect(row.length).toBeGreaterThan(4)
+  let end = 0
+  for (const [a, b, c, d] of row) {
+    expect(a[0]).toBeGreaterThanOrEqual(end)
+    expect(b[0] - a[0]).toBeGreaterThan(5)
+    expect(c[1]).toBe(d[1])
+    expect(c[1]).toBeGreaterThanOrEqual(8)
+    end = b[0]
+  }
+  expect(end).toBeLessThanOrEqual(60)
+  expect(end).toBeGreaterThan(52)
+})
+
+it('keeps the houses on a rebuilt temple’s ground off its old court and lanes, and on its site', () => {
+  const ids = Object.keys(DESIGNS).filter((id) => DESIGNS[id].before)
+  expect(ids).toEqual(
+    expect.arrayContaining(['aedes-dianae-aventinensis', 'aedes-minervae-aventinensis']),
+  )
+  for (const id of ids) {
+    const d = DESIGNS[id]
+    const { size, at } = (d as unknown as { yard: { size: number[]; at: number } }).yard
+    const [w, l] = d.size!
+    const houses = d.before!.rows.flatMap(([a, b, depth]) => rowOf(a, b, depth, () => 0.99))
+    for (const ring of houses) {
+      const [us, vs] = [0, 1].map((i) => ring.map((p) => p[i]))
+      const [u0, u1, v0, v1] = [
+        Math.min(...us),
+        Math.max(...us),
+        Math.min(...vs),
+        Math.max(...vs),
+      ]
+      expect(u0, id).toBeGreaterThanOrEqual(-w / 2 - 0.1)
+      expect(u1, id).toBeLessThanOrEqual(w / 2 + 0.1)
+      expect(v0, id).toBeGreaterThanOrEqual(-l / 2 - 0.1)
+      expect(v1, id).toBeLessThanOrEqual(l / 2 + d.approach! + 0.1)
+      const inCourt =
+        u1 > -size[0] / 2 &&
+        u0 < size[0] / 2 &&
+        v1 > at - size[1] / 2 &&
+        v0 < at + size[1] / 2
+      expect(inCourt, id).toBe(false)
+      for (const lane of d.before!.lanes)
+        for (let i = 1; i < lane.length; i++)
+          for (let t = 0; t <= 1; t += 0.05) {
+            const [u, v] = [0, 1].map(
+              (k) => lane[i - 1][k] + (lane[i][k] - lane[i - 1][k]) * t,
+            )
+            expect(u > u0 && u < u1 && v > v0 && v < v1, `${id} ${u} ${v}`).toBe(false)
+          }
+    }
+  }
 })

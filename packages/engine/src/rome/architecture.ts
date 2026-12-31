@@ -2406,7 +2406,7 @@ function cellaWalls(
  * An altar of peperino in the Republican form of the Largo Argentina's: a block between
  * a stepped foot and a crown that flares out over it, `size` across, along and high.
  */
-function stoneAltar(
+export function stoneAltar(
   F: Frame,
   u: number,
   v: number,

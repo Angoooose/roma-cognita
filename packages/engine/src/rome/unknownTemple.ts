@@ -1,5 +1,5 @@
 import type * as THREE from 'three/webgpu'
-import { type Frame, grove, pillar, precinctWall } from './architecture.ts'
+import { type Frame, grove, pillar, precinctWall, stoneAltar } from './architecture.ts'
 import { C, SKIN } from './builder.ts'
 
 /**
@@ -96,6 +96,12 @@ export function unknownTemple(F: Frame, d: UnknownTemple, w: number, l: number) 
   }
 
   if (d.precinct) precinctWall(F, d.precinct, 6)
+  if (d.yard) {
+    const { size, at, altar } = d.yard
+    precinctWall(F.sub(0, at), size, 4)
+    if (altar) stoneAltar(F, 0, altar, 0.1, [2.4, 1.5, 1.3])
+  }
+  for (const [u, v, r] of d.myrtles ?? []) F.tree(u, v, r, 'oak')
   if (d.grove) grove(F, d.grove, w, back)
   if (d.pillar) pillar(F, d.pillar, l / 2)
 }
@@ -108,6 +114,14 @@ interface UnknownTemple {
   opening?: number
   /** A wall round it, across and along, metres. */
   precinct?: [number, number]
+  /**
+   * The wall of its court, across and along, how far before the temple's middle the court's
+   * lies, and its altar before the steps, metres before that middle. Only of the old temple:
+   * a rebuilding has a court of its own.
+   */
+  yard?: { size: [number, number]; at: number; altar?: number }
+  /** Single trees recorded before it: across, along and how broad, metres. */
+  myrtles?: [number, number, number][]
   /** Its grove, across and along, metres. */
   grove?: [number, number]
   /** A column standing before it: across, out from its steps, and how high, metres. */

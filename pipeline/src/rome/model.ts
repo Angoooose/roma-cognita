@@ -4440,6 +4440,39 @@ export function bakeModel(m: ModelInput) {
       l.whole,
     )
   }
+  // The houses on the ground a rebuilt temple took (`before`), until its works. They are laid
+  // once the city stands, so that its streets are the same with or without them.
+  const pulledDown: WornLane[] = []
+  for (const [n, mo] of monuments.entries()) {
+    const d = mo.design
+    const before = d?.d.before
+    const filled = d?.d.phases?.find((ph) => ph.extent)?.from
+    if (!d || !before || filled === undefined) continue
+    const on = ([u, v]: Pt): Pt => [
+      d.centre[0] + d.axis[1] * u + d.axis[0] * v,
+      d.centre[1] - d.axis[0] * u + d.axis[1] * v,
+    ]
+    const draw = mulberry32(6200 + n)
+    const between = ([lo, hi]: Pt) => lo + (hi - lo) * draw()
+    const homes: { ring: Pt[]; h: number; roof: number; tone: number }[] = []
+    for (const [a, b, depth] of before.rows)
+      for (const ring of rowOf(a, b, depth, draw)) {
+        const plot = ring.map(on)
+        const floors = draw() < 0.3 ? 1 : draw() < 0.7 ? 2 : 3
+        const roof = [ROOF.along, ROOF.along, ROOF.across, ROOF.hip][Math.floor(draw() * 4)]
+        const home = {
+          ring: plot,
+          h: storeys(floors) + between([0, 0.5]),
+          roof,
+          tone: draw(),
+        }
+        if (!plot.some((q) => lots.near(q, 0.6))) homes.push(home)
+      }
+    for (const { ring, h, roof, tone } of homes)
+      lot(ring, h, LOT_KIND.house, roof, tone, undefined, filled - 1)
+    for (const l of before.lanes)
+      pulledDown.push({ pts: l.map(on), years: [-100000, filled - 1], wide: -0.2 })
+  }
   // The slope under the Tabularium: its houses until the fire, and no street across it.
   const slopeSite = monuments.find((mo) => mo.id === TABULARIUM_SLOPE.site)
   if (slopeSite?.design) {
@@ -4674,7 +4707,7 @@ export function bakeModel(m: ModelInput) {
     { homes: { ring: Pt[]; years: [number, number] }[]; fabric: [number, number] }
   >()
   /** Those lanes as they are worn, each stretch in its years (network.ts). */
-  const worn: WornLane[] = []
+  const worn: WornLane[] = [...pulledDown]
   /** What a lane outside the wall leads to: the roads and streets, and the ways of trodden earth. */
   const leadsTo: Pt[][] = [...m.streets.map((l) => l.pts), ...m.landings]
   /** How hard a metre of ground outside the wall is to lay a lane over: a stream is forded only where it must be. */
@@ -7137,6 +7170,28 @@ interface Stair {
 interface Ramp {
   w: number
   landing: number
+}
+
+/** A house's frontage in a row on a temple's old ground, and the passage after some, metres. */
+const ROW = { front: [6.5, 11], least: 5.5, passage: 1.4, passages: 0.3 }
+
+/**
+ * A row of houses along a line, on its left: each its corners, its front first and
+ * anticlockwise. They fill the line, the last taking what is left over.
+ */
+export function rowOf(a: Pt, b: Pt, depth: Pt, draw: () => number): Pt[][] {
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1])
+  const [du, dv] = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]
+  const on = (s: number, d: number): Pt => [a[0] + du * s - dv * d, a[1] + dv * s + du * d]
+  const out: Pt[][] = []
+  for (let s = 0; L - s >= ROW.least;) {
+    let w = ROW.front[0] + (ROW.front[1] - ROW.front[0]) * draw()
+    if (L - s - w < ROW.least + ROW.passage) w = Math.min(L - s, ROW.front[1] + 1.5)
+    const deep = depth[0] + (depth[1] - depth[0]) * draw()
+    out.push([on(s, 0), on(s + w, 0), on(s + w, deep), on(s, deep)])
+    s += w + (draw() < ROW.passages ? ROW.passage : 0)
+  }
+  return out
 }
 
 /**
