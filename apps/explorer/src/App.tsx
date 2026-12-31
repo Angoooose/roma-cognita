@@ -3,12 +3,14 @@ import { Approach } from '@/components/Approach.tsx'
 import { DebugOverlay } from '@/components/DebugOverlay.tsx'
 import { EventMarks } from '@/components/EventMarks.tsx'
 import { EventsColumn } from '@/components/EventsColumn.tsx'
-import { Inspector } from '@/components/Inspector.tsx'
+import { Inspector, useInspecting } from '@/components/Inspector.tsx'
 import { MapView } from '@/components/MapView.tsx'
 import { PersonPanel } from '@/components/PersonPanel.tsx'
+import { PhoneShell } from '@/components/PhoneShell.tsx'
 import { Search } from '@/components/Search.tsx'
 import { Timeline } from '@/components/Timeline.tsx'
 import { readParams } from '@/lib/params.ts'
+import { usePhone } from '@/lib/phone.ts'
 import { dismissSplash, splashProgress, startSplash } from '@/lib/splash.ts'
 import { useEvents } from '@/eventsStore.ts'
 import { usePeople } from '@/peopleStore.ts'
@@ -20,6 +22,7 @@ startSplash(params.year)
 export function App() {
   const map = useExplorer((s) => s.map)
   const ready = map !== null
+  const phone = usePhone()
   const loadPeople = usePeople((s) => s.load)
   const loadEvents = useEvents((s) => s.load)
   // Neither is needed for the first frame: fetch them once the map is up.
@@ -47,6 +50,12 @@ export function App() {
           {/* Over the map, under every panel. */}
           <Approach />
           <EventMarks keepView={params.cameraSet} />
+          <Inspecting />
+        </>
+      )}
+      {ready && !params.bare && phone && <PhoneShell form={phone} />}
+      {ready && !params.bare && !phone && (
+        <>
           {/* The left column: the title block, with the index and the legend, and beneath
               it, apart, whoever has been opened. */}
           <div className="pointer-events-none fixed top-4 bottom-4 left-4 z-10 flex flex-col items-start gap-3">
@@ -64,4 +73,10 @@ export function App() {
       {ready && params.debug && <DebugOverlay />}
     </>
   )
+}
+
+/** Reads the map's clicks and taps while the interface is up, whichever layout it takes. */
+function Inspecting() {
+  useInspecting()
+  return null
 }

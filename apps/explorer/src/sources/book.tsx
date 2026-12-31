@@ -16,8 +16,8 @@ import { type Kind, type Source, title } from './data.ts'
 export function RunningHead({ left, right }: { left?: ReactNode; right: ReactNode }) {
   return (
     // Three columns, the outer two of equal width, so the middle stays on the page's
-    // centre however long the names either side of it.
-    <div className="caps grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-baseline gap-4 border-b border-rule pb-2 text-[0.7rem] text-muted-foreground uppercase">
+    // centre however long the names either side of it. A phone has room for those two.
+    <div className="caps grid grid-cols-[auto_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-baseline gap-4 border-b border-rule pb-2 text-[0.7rem] text-muted-foreground uppercase">
       <span className="truncate">
         {left ?? (
           <a href="/" className="hover:text-foreground">
@@ -25,7 +25,7 @@ export function RunningHead({ left, right }: { left?: ReactNode; right: ReactNod
           </a>
         )}
       </span>
-      <span className="font-sans text-xs tracking-normal normal-case italic">
+      <span className="hidden font-sans text-xs tracking-normal normal-case italic sm:inline">
         the Roman world, 133–27 BCE
       </span>
       <span className="truncate text-right">{right}</span>

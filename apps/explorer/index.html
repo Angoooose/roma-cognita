@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <title>Roma Cognita</title>
     <link rel="icon" type="image/png" sizes="32x32" href="/src/assets/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/src/assets/favicon.png" />
@@ -40,7 +43,11 @@
         const show = () => splash.classList.add('fonts')
         // A touch screen with no mouse or trackpad attached is a phone or tablet, which
         // the map is not made for (DESIGN.md §2): it has no pinch to zoom.
+        // `vite dev` lets one past with `?phone=1`, to work on the phone's layout.
+        const past =
+          '%MODE%' === 'development' && new URLSearchParams(location.search).has('phone')
         const handheld =
+          !past &&
           matchMedia('(any-pointer: coarse)').matches &&
           !matchMedia('(any-pointer: fine)').matches
         if (handheld) splash.classList.add('handheld')

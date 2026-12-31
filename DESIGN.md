@@ -2007,6 +2007,28 @@ copy. What we take from it:
     first and last years, a rule with the seat diamond, a short note that the
     map is read on a computer, and a gilt button to send the link on. None of
     the map is fetched (`src/lib/handheld.ts`).
+  - A phone has a layout of its own, built and waiting behind that plate: `vite dev`
+    lets one past it with `?phone=1`. It is chosen by the window's size alone, under
+    720 px wide or, on its side, under 480 high (`src/lib/phone.ts`); a tablet has
+    room for the full layout. The panels are the same ones, set for a hand
+    (`src/components/PhoneShell.tsx`):
+    - a bar along the top: the name, the year's events, the index, and a menu with
+      the legend, the sources and the about page. The index fills the screen;
+    - the years along the foot, under the thumb, always in view. The ruler moves
+      under a gold index that stays, 11 px a year, since a century across a phone's
+      width would leave a finger three (`YearDial.tsx`);
+    - one sheet between them for whatever is open (`Sheet.tsx`). It stands at its
+      heading, at half beside the map, or over it to be read. A tap on the map raises
+      only the heading, so the map can be tapped again; what the map flies to is
+      framed over a sheet at half. Where the full layout sets a person beside a
+      place, the sheet shows the last opened and goes back to the other
+      (`src/sheetStore.ts`);
+    - on its side, the sheet is a column at the right edge, and the bar and the
+      years keep to the map's side of it;
+    - the compass, only while the map is turned.
+  - A finger cannot hover. On any touch screen a tap opens what a pointer's rest
+    would, a tooltip or a chart's card, and what a click on the bar does is then a
+    button on its card. A tooltip that only names its button is left out.
   - The way in to Rome is one unbroken zoom: the city from overhead first, laid
     on the ground as a picture (§7.7), and the model rising out of it. What it
     takes to draw them is made ready under the loading plate. On a slow computer
@@ -2103,7 +2125,7 @@ Roma`); what is not on the map in the year shown is greyed with its years,
 const map = await RomeMap.create(container, { camera })
 
 map.setYear(-48, { animate: true }) // astronomical years (§5.2); 49 BCE
-map.flyTo({ kind: 'place', id: 'roma' }) // or a polity; entries() lists them
+map.flyTo({ kind: 'place', id: 'roma' }, { inset }) // or a polity; entries() lists them
 map.setFocus('parthia') // bring a polity forward; null clears it
 
 const hit = await map.pick(clientX, clientY) // { place } | { territory }: the claim this year

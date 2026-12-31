@@ -2,10 +2,10 @@ import type { PersonRecord } from '@roma-cognita/schema'
 import { ChevronLeft, X } from 'lucide-react'
 import type { RomeMap } from '@roma-cognita/engine'
 import type { ReactNode } from 'react'
-import { InPersonPanel, lifeLine, PersonLink } from '@/components/PersonLink.tsx'
+import { CardFoot, InPersonPanel, lifeLine, PersonLink } from '@/components/PersonLink.tsx'
+import { Scroll, STAYS, useClose, useInSheet } from '@/components/Panel.tsx'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import {
   axis,
@@ -34,6 +34,7 @@ import {
 } from '@/lib/people.ts'
 import { cn } from '@/lib/utils'
 import { formatSpan, formatYear } from '@/lib/year.ts'
+import { phoneColumn, usePhone, useTouch } from '@/lib/phone.ts'
 import { useExplorer } from '@/store.ts'
 import { usePeople } from '@/peopleStore.ts'
 
@@ -52,7 +53,8 @@ export function PersonPanel({ className }: { className?: string }) {
   const id = usePeople((s) => s.person)
   const trail = usePeople((s) => s.trail)
   const back = usePeople((s) => s.back)
-  const close = usePeople((s) => s.close)
+  const close = useClose(usePeople((s) => s.close))
+  const inSheet = useInSheet()
   if (!id) return null
 
   const person = people?.person(id)
@@ -62,7 +64,10 @@ export function PersonPanel({ className }: { className?: string }) {
   )
   if (!people || !person) {
     return (
-      <aside className={cn(plate, 'px-4 py-3 text-muted-foreground italic')}>
+      <aside
+        className={cn(!inSheet && plate, 'px-4 py-3 text-muted-foreground italic')}
+        data-sheet-heading
+      >
         {failed
           ? `The people could not be loaded: ${failed}`
           : people
@@ -74,8 +79,8 @@ export function PersonPanel({ className }: { className?: string }) {
   const previous = trail.at(-1) && people.person(trail.at(-1)!)
   const career = people.career(person.id)
 
-  return (
-    <aside data-over-map className={plate} aria-label={`About ${knownName(person)}`}>
+  const about = (
+    <>
       <Header
         people={people}
         person={person}
@@ -83,7 +88,7 @@ export function PersonPanel({ className }: { className?: string }) {
         onBack={back}
         onClose={close}
       />
-      <ScrollArea className="flex-1">
+      <Scroll className="flex-1">
         <div className="space-y-4 px-4 pb-3">
           <InPersonPanel value>
             <LifeChart career={career} />
@@ -93,7 +98,13 @@ export function PersonPanel({ className }: { className?: string }) {
           </InPersonPanel>
           <Evidence people={people} person={person} />
         </div>
-      </ScrollArea>
+      </Scroll>
+    </>
+  )
+  if (inSheet) return about
+  return (
+    <aside data-over-map className={plate} aria-label={`About ${knownName(person)}`}>
+      {about}
     </aside>
   )
 }
@@ -113,7 +124,10 @@ function Header(props: {
   const tags = [...standing(person), lifeLine(people, person)]
   return (
     <>
-      <header className="flex items-start gap-1 px-4 pt-3 pb-2">
+      <header
+        data-sheet-heading
+        className={cn('flex items-start gap-1 px-4 pt-3 pb-2 phone:pt-0', STAYS)}
+      >
         <div className="min-w-0 flex-1 space-y-0.5">
           {previous && (
             <button
@@ -210,7 +224,12 @@ function useShowCommand(c: Command) {
 // --- the chart -----------------------------------------------------------------------
 
 /** The lanes' drawn width, CSS px: the panel less its padding and the lane labels. */
-const TRACK = 360 - 32 - 68
+function useTrack() {
+  const phone = usePhone()
+  const panel =
+    phone === 'tall' ? window.innerWidth : phone === 'wide' ? phoneColumn() - 10 : 360
+  return panel - 32 - 68
+}
 
 /**
  * The life drawn in lanes on one axis: the offices as dots, commands in their ground's
@@ -220,6 +239,7 @@ const TRACK = 360 - 32 - 68
  */
 function LifeChart({ career }: { career: Career }) {
   const fill = useRomeFills().rome
+  const track = useTrack()
   const charted = career.lines.filter((l) => l.chart)
   const offices = charted.filter((l) => !l.sometime)
   const windows = charted.filter((l) => l.sometime)
@@ -242,7 +262,7 @@ function LifeChart({ career }: { career: Career }) {
 
   const lanes: Lane[] = []
   if (charted.length) {
-    const labels = placeLabels(offices, (y) => ((y - lo + 0.5) / a.n) * TRACK)
+    const labels = placeLabels(offices, track, (y) => ((y - lo + 0.5) / a.n) * track)
     // A row above the dots only if some label had to go there.
     const above = labels.includes('above')
     const bands = windows.map((l, i) => (
@@ -378,7 +398,11 @@ function textWidth(s: string) {
  * all, and the dot still says what it is on hover. Tries every arrangement (a career has
  * a handful of offices) for the one that labels the most, with the fewest above.
  */
-function placeLabels(lines: CareerLine[], px: (y: number) => number): (Side | null)[] {
+function placeLabels(
+  lines: CareerLine[],
+  track: number,
+  px: (y: number) => number,
+): (Side | null)[] {
   const GAP = 3
   const xs = lines.map((l) => px(l.from))
   const ws = lines.map((l) => (l.abbreviation ? textWidth(l.abbreviation) + 2 : 0))
@@ -387,14 +411,14 @@ function placeLabels(lines: CareerLine[], px: (y: number) => number): (Side | nu
     const [x, w] = [xs[i], ws[i]]
     if (side === 'right') return [0, x + 6, x + 6 + w]
     if (side === 'left') return [0, x - 6 - w, x - 6]
-    const a = Math.min(Math.max(x - w / 2, 0), TRACK - w)
+    const a = Math.min(Math.max(x - w / 2, 0), track - w)
     return [1, a, a + w]
   }
   // The dots themselves are in the way of any label beside another dot.
   const dots = xs.map((x): [number, number, number] => [0, x - 4, x + 4])
   const fits = ([row, a, b]: [number, number, number], taken: [number, number, number][]) =>
     a >= 0 &&
-    b <= TRACK &&
+    b <= track &&
     taken.every(([r, c, d]) => r !== row || b + GAP <= c || a >= d + GAP)
 
   let best: (Side | null)[] = lines.map(() => null)
@@ -451,13 +475,14 @@ function CommandBar(props: {
   const { command: c } = props
   const show = useShowCommand(c)
   const map = useExplorer((s) => s.map)
+  const touch = useTouch()
   return (
     <HoverCard openDelay={150} closeDelay={80}>
       <HoverCardTrigger asChild>
         <button
           type="button"
           aria-label={`${c.label}, ${places(c, map)}, ${when(c)}`}
-          onClick={show.go}
+          onClick={touch ? undefined : show.go}
           className={cn(
             'group absolute inset-y-0 z-20 px-px',
             show.go ? 'cursor-pointer' : 'cursor-default',
@@ -491,7 +516,12 @@ function CommandBar(props: {
               {[c.source, ...c.citations].filter(Boolean).join('; ')}
             </div>
           )}
-          <div className="pt-0.5 text-xs text-muted-foreground">
+          <CardFoot
+            onGo={show.go}
+            go={
+              show.year !== undefined ? `Go to ${formatYear(show.year)}` : 'Show on the map'
+            }
+          >
             {c.sometime
               ? 'Held once in these years; the sources do not say when'
               : show.go
@@ -501,7 +531,7 @@ function CommandBar(props: {
                 : show.span
                   ? `Outside the years this map covers, ${formatSpan(show.span)}`
                   : null}
-          </div>
+          </CardFoot>
         </div>
       </HoverCardContent>
     </HoverCard>
@@ -634,7 +664,7 @@ function CommandWords({ command: c }: { command: Command }) {
 /** A province named in a command: a link, as sources print theirs, that takes the map there. */
 function Place({ onClick, children }: { onClick: () => void; children: ReactNode }) {
   return (
-    <Tooltip>
+    <Tooltip hint>
       <TooltipTrigger asChild>
         <button
           type="button"

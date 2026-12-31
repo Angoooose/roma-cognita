@@ -9,7 +9,7 @@ import type {
 import { ChevronRight } from 'lucide-react'
 import { Fragment, type ReactNode, useEffect, useState } from 'react'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { Card, CardContent } from '@/components/ui/card'
+import { CardContent } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { standing } from '@/lib/standing.ts'
 import { formatSpan } from '@/lib/year.ts'
@@ -36,12 +36,13 @@ import {
 } from '@/components/Marks.tsx'
 import { EVIDENCE, EvidenceIcon } from '@/components/Evidence.tsx'
 import { HowItMoved } from '@/components/HowItMoved.tsx'
-import { Cite, Header } from '@/components/Panel.tsx'
-import { PersonLink } from '@/components/PersonLink.tsx'
+import { Cite, Header, Plate, Scroll } from '@/components/Panel.tsx'
+import { CardFoot, PersonLink } from '@/components/PersonLink.tsx'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { type FastiLine, knownName } from '@/lib/people.ts'
+import { usePhone, useTouch } from '@/lib/phone.ts'
 
 /**
  * The inspector: click the map, and it says who held that ground in the year shown,
@@ -49,43 +50,14 @@ import { type FastiLine, knownName } from '@/lib/people.ts'
  * can be traced to a source from here — the point of drawing confidence at all.
  */
 export function Inspector() {
-  const map = useExplorer((s) => s.map)
   const inspected = useExplorer((s) => s.inspected)
   const year = useExplorer((s) => s.year)
-  const inspect = useExplorer((s) => s.inspect)
   const close = useExplorer((s) => s.closeInspector)
-
-  // A click is a press and release without a drag; a drag pans the map.
-  useEffect(() => {
-    if (!map) return
-    const canvas = map.renderer.domElement
-    let down: { x: number; y: number } | null = null
-    const onDown = (e: PointerEvent) => {
-      down = e.button === 0 && !e.shiftKey ? { x: e.clientX, y: e.clientY } : null
-    }
-    const onUp = (e: PointerEvent) => {
-      if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return
-      inspect(e.clientX, e.clientY)
-    }
-    const onKey = (e: KeyboardEvent) => {
-      // A dialog over the map takes its own Escape first.
-      if (e.key === 'Escape' && !e.defaultPrevented) close()
-    }
-    canvas.addEventListener('pointerdown', onDown)
-    canvas.addEventListener('pointerup', onUp)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      canvas.removeEventListener('pointerdown', onDown)
-      canvas.removeEventListener('pointerup', onUp)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [map, inspect, close])
-
   if (!inspected) return null
   return (
-    <Card data-over-map className="pointer-events-auto min-h-0 w-full py-0">
-      <ScrollArea>
-        <div className="flex flex-col gap-4 py-(--card-spacing)">
+    <Plate data-over-map className="pointer-events-auto min-h-0 w-full py-0">
+      <Scroll>
+        <div className="flex flex-col gap-4 py-(--card-spacing) phone:gap-2 phone:pt-0">
           {inspected.kind === 'place' ? (
             <PlaceBody hit={inspected.hit} year={year} onClose={close} />
           ) : inspected.kind === 'generated' ? (
@@ -94,9 +66,61 @@ export function Inspector() {
             <TerritoryBody hit={inspected.hit} year={year} onClose={close} />
           )}
         </div>
-      </ScrollArea>
-    </Card>
+      </Scroll>
+    </Plate>
   )
+}
+
+/** How far a press may slip and still be a click, px: a finger is less steady than a mouse. */
+const SLIP = { mouse: 4, touch: 10 }
+
+/** Opens the inspector on what is clicked or tapped on the map, and closes it on Escape. */
+export function useInspecting() {
+  const map = useExplorer((s) => s.map)
+  const inspect = useExplorer((s) => s.inspect)
+  const close = useExplorer((s) => s.closeInspector)
+
+  // A click is a press and release without a drag; a drag pans the map. Two fingers down
+  // at once are a gesture, and neither of them a tap.
+  useEffect(() => {
+    if (!map) return
+    const canvas = map.renderer.domElement
+    let down: { x: number; y: number } | null = null
+    const held = new Set<number>()
+    const onDown = (e: PointerEvent) => {
+      held.add(e.pointerId)
+      down =
+        held.size === 1 && e.button === 0 && !e.shiftKey
+          ? { x: e.clientX, y: e.clientY }
+          : null
+    }
+    const onUp = (e: PointerEvent) => {
+      held.delete(e.pointerId)
+      const from = down
+      down = null
+      const slip = e.pointerType === 'mouse' ? SLIP.mouse : SLIP.touch
+      if (!from || Math.hypot(e.clientX - from.x, e.clientY - from.y) > slip) return
+      inspect(e.clientX, e.clientY)
+    }
+    const onCancel = (e: PointerEvent) => {
+      held.delete(e.pointerId)
+      down = null
+    }
+    const onKey = (e: KeyboardEvent) => {
+      // A dialog over the map takes its own Escape first.
+      if (e.key === 'Escape' && !e.defaultPrevented) close()
+    }
+    canvas.addEventListener('pointerdown', onDown)
+    canvas.addEventListener('pointerup', onUp)
+    canvas.addEventListener('pointercancel', onCancel)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      canvas.removeEventListener('pointerdown', onDown)
+      canvas.removeEventListener('pointerup', onUp)
+      canvas.removeEventListener('pointercancel', onCancel)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [map, inspect, close])
 }
 
 interface BodyProps<H> {
@@ -620,13 +644,14 @@ function TermBar(props: {
   const { term: t } = props
   const people = usePeople((s) => s.people)!
   const open = usePeople((s) => s.open)
+  const touch = useTouch()
   return (
     <HoverCard openDelay={150} closeDelay={80}>
       <HoverCardTrigger asChild>
         <button
           type="button"
           aria-label={`${t.person.name}, ${formatSpan([t.from, t.to])}`}
-          onClick={() => open(t.person.id)}
+          onClick={touch ? undefined : () => open(t.person.id)}
           className="group absolute z-20 h-3.5 -translate-y-1/2 cursor-pointer px-px"
           style={{ left: props.left, width: props.width, top: props.top }}
         >
@@ -654,7 +679,9 @@ function TermBar(props: {
               {t.person.en.description}
             </p>
           )}
-          <div className="pt-0.5 text-xs text-muted-foreground">Click to open</div>
+          <CardFoot onGo={() => open(t.person.id)} go="Open">
+            Click to open
+          </CardFoot>
         </div>
       </HoverCardContent>
     </HoverCard>
@@ -706,7 +733,7 @@ function InCommand({ polity, year }: { polity: string; year: number }) {
             type="button"
             aria-expanded={staffOpen}
             onClick={() => setStaffOpen(!staffOpen)}
-            className="-ml-4 flex items-center gap-0.5 transition-colors select-none hover:text-foreground"
+            className="-ml-4 flex phone:min-h-9 items-center gap-0.5 transition-colors select-none hover:text-foreground"
           >
             <ChevronRight
               className={cn('size-3.5 transition-transform', staffOpen && 'rotate-90')}
@@ -862,6 +889,7 @@ function cited(hit: PoliticalHit) {
 function Backed({ sources, children }: { sources: CitedSource[]; children: ReactNode }) {
   // Out beside the panel, not over it: the value it explains stays in view.
   const [offset, setOffset] = useState(8)
+  const phone = usePhone()
   if (!sources.length) return children
   return (
     <Popover>
@@ -891,9 +919,11 @@ function Backed({ sources, children }: { sources: CitedSource[]; children: React
         </span>
       </PopoverTrigger>
       <PopoverContent
-        side="left"
-        align="start"
-        sideOffset={offset}
+        // A phone has nothing beside its panel: there it opens over the value.
+        side={phone ? 'top' : 'left'}
+        align={phone ? 'center' : 'start'}
+        sideOffset={phone ? 6 : offset}
+        collisionPadding={phone ? 8 : 0}
         // Padded only clear of the double rule, so the passages scroll inside it.
         className="paper rule-double max-h-[60vh] w-72 bg-card p-1 not-italic"
       >

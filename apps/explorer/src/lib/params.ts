@@ -14,6 +14,7 @@ import { formatYear, parseYear } from './year.ts'
  *   ?webgl=1                                    force the WebGL2 fallback
  *   ?debug=1                                    frame-rate and tile readout
  *   ?bare=1                                     no timeline or inspector
+ *   ?phone=1                                    past the handheld plate, under `vite dev` only
  *
  * The view (camera, year, show, person) is written back as it changes, so the address
  * is always a link to what is on screen. The switches are read only.

@@ -93,3 +93,16 @@ describe('plates', () => {
     expect(placePlates([plate('a', -5, 300)], opts).size).toBe(0)
   })
 })
+
+describe('on a phone', () => {
+  const middle = { id: 'a', x: 195, y: 300, rank: 0, w: 220, h: 28, must: true }
+  const around = { view: [390, 800] as [number, number], panels: [], names: [], points: [] }
+
+  it('hangs a plate too wide for either side over its point, whole', () => {
+    const at = placePlates([middle], { ...around, narrow: true }).get('a')!
+    const box = plateBox(middle, at, middle.w, middle.h)
+    expect(box[0]).toBeGreaterThanOrEqual(8)
+    expect(box[2]).toBeLessThanOrEqual(382)
+    expect(box[3]).toBeLessThan(middle.y)
+  })
+})

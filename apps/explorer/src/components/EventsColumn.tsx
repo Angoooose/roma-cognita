@@ -2,6 +2,7 @@ import { ChevronDown } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { EventPanel } from '@/components/EventPanel.tsx'
 import { EventRow, OPENS, ROW, Under } from '@/components/EventRow.tsx'
+import { Header, useInSheet } from '@/components/Panel.tsx'
 import { Card } from '@/components/ui/card'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useEvents } from '@/eventsStore.ts'
@@ -50,6 +51,32 @@ function EventsBar({ events }: { events: Events }) {
   const toggle = useEvents((s) => s.toggleList)
   const groups = useMemo(() => events.yearByWar(year), [events, year])
   const listed = useMemo(() => events.inYear(year).events.length, [events, year])
+  const inSheet = useInSheet()
+  const list = (
+    <div id="events-list" className="flex flex-col gap-4 px-4 pt-1.5 pb-3.5 phone:pb-6">
+      {groups.map((g) => (
+        <Group
+          key={g.war?.id ?? 'none'}
+          group={g}
+          year={year}
+          compact={listed > ROOMY}
+          alone={groups.length === 1}
+        />
+      ))}
+      {!groups.length && <NoneYet events={events} year={year} />}
+    </div>
+  )
+  if (inSheet)
+    return (
+      <>
+        <Header
+          title="Events"
+          standing={`${listed || 'None'} in ${formatYear(year)}`}
+          onClose={toggle}
+        />
+        {list}
+      </>
+    )
   return (
     <Card
       data-over-map
@@ -76,22 +103,7 @@ function EventsBar({ events }: { events: Events }) {
           className={cn('size-3.5 transition-transform', open && 'rotate-180')}
         />
       </button>
-      {open && (
-        <ScrollArea>
-          <div id="events-list" className="flex flex-col gap-4 px-4 pt-1.5 pb-3.5">
-            {groups.map((g) => (
-              <Group
-                key={g.war?.id ?? 'none'}
-                group={g}
-                year={year}
-                compact={listed > ROOMY}
-                alone={groups.length === 1}
-              />
-            ))}
-            {!groups.length && <NoneYet events={events} year={year} />}
-          </div>
-        </ScrollArea>
-      )}
+      {open && <ScrollArea>{list}</ScrollArea>}
     </Card>
   )
 }

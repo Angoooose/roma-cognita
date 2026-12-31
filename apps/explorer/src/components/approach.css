@@ -2,7 +2,7 @@
    that keeps it legible over the country. */
 .approach {
   position: fixed;
-  bottom: 76px;
+  bottom: var(--foot, 76px);
   left: 50%;
   margin: 0;
   font-family: 'EB Garamond Variable', 'Garamond', serif;

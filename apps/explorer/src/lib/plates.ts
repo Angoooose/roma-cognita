@@ -47,7 +47,7 @@ export interface Offset {
 export const STUB = 10
 
 /** Nearest first, and above before below: the closer the plate, the easier to follow. */
-const TRIES: [run: number, dy: number][] = [
+const NEAR: [run: number, dy: number][] = [
   [28, -20],
   [28, 20],
   [28, -38],
@@ -57,6 +57,16 @@ const TRIES: [run: number, dy: number][] = [
   [60, -80],
   [60, 80],
 ]
+/**
+ * Over or under its own point, reaching back past it on an upright leader: for a phone's
+ * width, where a plate may fit to neither side of a point in the middle.
+ */
+const BACK: [run: number, dy: number][] = [-30, -70, -110].flatMap(
+  (run): [number, number][] => [
+    [run, -34],
+    [run, 34],
+  ],
+)
 
 export const plateBox = (p: Point, o: Offset, w: number, h: number): Box => {
   const near = o.side === 'e' ? p.x + o.run + STUB : p.x - o.run - STUB
@@ -98,6 +108,8 @@ interface Around {
   panels: Box[]
   names: Box[]
   points: Point[]
+  /** The view is a phone's: a plate may also hang over or under its point. */
+  narrow?: boolean
 }
 
 /** Each plate at its best offset in turn, and those left with a poor one or none. */
@@ -116,7 +128,7 @@ function placeInOrder(plates: ToPlace[], opts: Around) {
     if (!p.must && hits(around(p, 2), opts.panels)) continue
     // Towards the roomier side first.
     const order: Offset['side'][] = p.x > w / 2 ? ['w', 'e'] : ['e', 'w']
-    const tries = TRIES.flatMap(([run, dy]) =>
+    const tries = (opts.narrow ? [...NEAR, ...BACK] : NEAR).flatMap(([run, dy]) =>
       order.map((side): Offset => ({ side, run, dy })),
     )
     if (p.was) tries.unshift(p.was)
@@ -156,13 +168,11 @@ const hits = (b: Box, others: Box[]) =>
 
 type Segment = [x0: number, y0: number, x1: number, y1: number]
 
+/** How far along its elbow stands from the point: an upright leader has none. */
+export const along = (o: Offset) => (o.run < 0 ? 0 : o.side === 'e' ? o.run : -o.run)
+
 /** A leader's slanting part, from the point to the elbow. */
-const leader = (p: Point, o: Offset): Segment => [
-  p.x,
-  p.y,
-  p.x + (o.side === 'e' ? o.run : -o.run),
-  p.y + o.dy,
-]
+const leader = (p: Point, o: Offset): Segment => [p.x, p.y, p.x + along(o), p.y + o.dy]
 
 const holds = (b: Box, p: Point) => p.x >= b[0] && p.x <= b[2] && p.y >= b[1] && p.y <= b[3]
 

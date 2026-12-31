@@ -32,12 +32,12 @@ export function EventRow(props: { event: EventEntry; year: number; compact?: boo
       <button
         type="button"
         onClick={() => open(e.id)}
-        onPointerEnter={() => hover(e.id)}
+        onPointerEnter={(p) => p.pointerType === 'mouse' && hover(e.id)}
         onPointerLeave={() => hover(null)}
         className={cn(
           ROW,
           'flex items-start leading-5',
-          compact ? 'gap-2 py-0.5' : 'gap-2.5 py-1.5',
+          compact ? 'gap-2 py-0.5 phone:py-2.5' : 'gap-2.5 py-1.5 phone:py-2.5',
         )}
       >
         <span className="grid h-5 w-5 shrink-0 place-items-center">

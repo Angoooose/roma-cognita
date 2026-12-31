@@ -98,7 +98,7 @@ export function BookIndex({ onOpen }: { onOpen: (id: string) => void }) {
       <nav className="sticky top-0 z-30 -mx-4 mb-8 sm:-mx-10">
         <div className="bg-card px-4 pt-3 sm:px-10">
           <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-b border-rule pb-2.5">
-            <div className="flex items-baseline gap-2 text-sm">
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
               <Label>Showing</Label>
               {SHOWING.map((x, i) => (
                 <span key={x.id} className="flex items-baseline gap-2">

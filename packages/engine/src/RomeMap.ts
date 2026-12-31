@@ -87,6 +87,14 @@ export interface FrameStats {
   triangles: number
 }
 
+/** What panels cover of the view along each edge, CSS px. */
+export interface Inset {
+  top: number
+  right: number
+  bottom: number
+  left: number
+}
+
 /**
  * The map. Framework-free: it owns a canvas inside the container it is given, and
  * apps drive it through methods and events (DESIGN.md §9). The spike exposes only
@@ -800,20 +808,15 @@ export class RomeMap {
   }
 
   /**
-   * Flies to `ref` as it is in the year shown. `inset` is the CSS px along the right
-   * edge a panel covers: the view is framed on the rest. False if it is not on the map.
+   * Flies to `ref` as it is in the year shown. `inset` is the CSS px panels cover along
+   * each edge: the view is framed on the rest. False if it is not on the map.
    */
-  flyTo(ref: MapRef, opts: { inset?: number } = {}) {
-    const inset = opts.inset ?? 0
-    const w = Math.max(1, this.container.clientWidth - inset)
-    const f = frame(this, ref, this.year, w, this.container.clientHeight)
+  flyTo(ref: MapRef, opts: { inset?: Partial<Inset> } = {}) {
+    const inset = { top: 0, right: 0, bottom: 0, left: 0, ...opts.inset }
+    const { w, h } = this.clearOf(inset)
+    const f = frame(this, ref, this.year, w, h)
     if (!f) return false
-    // The target sits mid-view; shift it so the thing sits mid the uncovered part.
-    this.view.flyTo({
-      x: f.x + (inset / 2) * f.mpp,
-      y: f.y,
-      distance: this.view.distanceFor(f.mpp),
-    })
+    this.flyBeside(f.x, f.y, f.mpp, inset)
     return true
   }
 
@@ -821,30 +824,36 @@ export class RomeMap {
    * Flies to see all of some points on the plane at once, in the part of the view that
    * `inset` (CSS px along each edge) leaves clear. No closer than `closest` m per CSS px.
    */
-  flyToAll(
-    points: { x: number; y: number }[],
-    opts: {
-      inset: { top: number; right: number; bottom: number; left: number }
-      closest: number
-    },
-  ) {
+  flyToAll(points: { x: number; y: number }[], opts: { inset: Inset; closest: number }) {
     if (!points.length) return
-    const { top, right, bottom, left } = opts.inset
     const xs = points.map((p) => p.x)
     const ys = points.map((p) => p.y)
     const [x0, x1] = [Math.min(...xs), Math.max(...xs)]
     const [y0, y1] = [Math.min(...ys), Math.max(...ys)]
-    const w = Math.max(1, this.container.clientWidth - left - right)
-    const h = Math.max(1, this.container.clientHeight - top - bottom)
+    const { w, h } = this.clearOf(opts.inset)
     const mpp = Math.max((x1 - x0) / w, (y1 - y0) / h, opts.closest)
-    // The camera's target is mid-window; shift it so the points sit mid the clear part,
+    this.flyBeside((x0 + x1) / 2, (y0 + y1) / 2, mpp, opts.inset)
+  }
+
+  /** The size of the part of the view that `inset` leaves clear, CSS px. */
+  private clearOf({ top, right, bottom, left }: Inset) {
+    return {
+      w: Math.max(1, this.container.clientWidth - left - right),
+      h: Math.max(1, this.container.clientHeight - top - bottom),
+    }
+  }
+
+  /** Flies to a point at `mpp` m per CSS px, set mid the part of the view `inset` leaves. */
+  private flyBeside(x: number, y: number, mpp: number, inset: Inset) {
+    const { top, right, bottom, left } = inset
+    // The camera's target is mid-window; shift it so the point sits mid the clear part,
     // against the way the map is turned.
     const dx = ((right - left) / 2) * mpp
     const dy = ((top - bottom) / 2) * mpp
     const a = (this.view.heading * Math.PI) / 180
     this.view.flyTo({
-      x: (x0 + x1) / 2 + dx * Math.cos(a) + dy * Math.sin(a),
-      y: (y0 + y1) / 2 - dx * Math.sin(a) + dy * Math.cos(a),
+      x: x + dx * Math.cos(a) + dy * Math.sin(a),
+      y: y - dx * Math.sin(a) + dy * Math.cos(a),
       distance: this.view.distanceFor(mpp),
     })
   }

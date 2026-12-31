@@ -17,6 +17,24 @@ import { formatYear } from '@/lib/year.ts'
 import { useEvents } from '@/eventsStore.ts'
 import { useExplorer } from '@/store.ts'
 
+/** ← → step the year from anywhere, five at a time with shift. */
+export function useYearKeys() {
+  const goToYear = useExplorer((s) => s.goToYear)
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return
+      const step = e.shiftKey ? 5 : 1
+      const now = useExplorer.getState().year
+      if (e.key === 'ArrowLeft') goToYear(now - step)
+      else if (e.key === 'ArrowRight') goToYear(now + step)
+      else return
+      e.preventDefault()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [goToYear])
+}
+
 /**
  * The timeline (DESIGN.md §8.3): a slim ink strip in the bottom-right corner that
  * always shows the year shown, between two steps. Its toggle opens a ruler to the
@@ -32,19 +50,7 @@ export function Timeline() {
   const counts = useMemo(() => events?.counts(), [events])
   const reading = useEvents((s) => s.listOpen || s.event !== null)
 
-  useEffect(() => {
-    const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement) return
-      const step = e.shiftKey ? 5 : 1
-      const now = useExplorer.getState().year
-      if (e.key === 'ArrowLeft') goToYear(now - step)
-      else if (e.key === 'ArrowRight') goToYear(now + step)
-      else return
-      e.preventDefault()
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [goToYear])
+  useYearKeys()
 
   if (!map || !span) return null
   return (
@@ -126,7 +132,7 @@ export function TimelinePanel({
           />
         )}
       </div>
-      <Tooltip>
+      <Tooltip hint>
         <TooltipTrigger asChild>
           <button
             type="button"

@@ -3,7 +3,7 @@ import type { EventEntry, PersonRecord } from '@roma-cognita/schema'
 import { defaultFilter } from 'cmdk'
 import { ArrowUpRight } from 'lucide-react'
 import { Dialog as DialogPrimitive } from 'radix-ui'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Capital,
   Caput,
@@ -73,7 +73,10 @@ const PEOPLE_SHOWN = 30
  * by it: those attested then first, everyone else greyed after. Each is set against
  * their highest office, which tells namesakes apart. Enter opens the person panel.
  */
-export function Search() {
+export function Search(props: {
+  /** What opens it, in the title block's place. */
+  head?: (years: string, onSearch: () => void) => ReactNode
+}) {
   const map = useExplorer((s) => s.map)
   const year = useExplorer((s) => s.year)
   const goTo = useExplorer((s) => s.goTo)
@@ -173,6 +176,7 @@ export function Search() {
 
   const span = map?.politics.window
   const last = span?.[1] ?? year
+  const years = span ? formatSpan(span) : ''
 
   const select = (entry: MapEntry) => {
     setOpen(false)
@@ -202,12 +206,20 @@ export function Search() {
 
   return (
     <>
-      <TitleBlock years={span ? formatSpan(span) : ''} onSearch={() => openChange(true)} />
+      {props.head ? (
+        props.head(years, () => openChange(true))
+      ) : (
+        <TitleBlock years={years} onSearch={() => openChange(true)} />
+      )}
       <DialogPrimitive.Root open={open} onOpenChange={openChange}>
         <DialogPrimitive.Portal>
           {/* A thin paper wash, not a blur: the map stays legible behind the index. */}
           <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-[#EDE6D6]/25 duration-100 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 dark:bg-[#1b1612]/30" />
-          <DialogPrimitive.Content className="fixed top-1/4 left-1/2 z-50 w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-lg rule-double bg-card px-5 pt-3 pb-4 text-card-foreground outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 sm:max-w-lg">
+          <DialogPrimitive.Content className="fixed top-1/4 left-1/2 z-50 w-full max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-lg rule-double bg-card px-5 pt-3 pb-4 text-card-foreground outline-none data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 sm:max-w-lg phone:inset-0 phone:max-w-none! phone:translate-x-0 phone:rounded-none phone:border-0 phone:pt-[calc(env(safe-area-inset-top)+6px)] phone:pr-[max(1rem,env(safe-area-inset-right))] phone:pb-0 phone:pl-[max(1rem,env(safe-area-inset-left))] phone:shadow-none">
+            {/* Over the whole of a phone there is no map beside it to tap: it has a way out. */}
+            <DialogPrimitive.Close className="absolute top-[calc(env(safe-area-inset-top)+6px)] right-[max(0.5rem,env(safe-area-inset-right))] z-10 hidden h-11 px-2 text-base text-primary outline-none focus-visible:ring-2 focus-visible:ring-ring/60 phone:block">
+              Cancel
+            </DialogPrimitive.Close>
             <DialogPrimitive.Title className="sr-only">
               Index of names
             </DialogPrimitive.Title>
@@ -216,6 +228,7 @@ export function Search() {
             </DialogPrimitive.Description>
             {/* Values are ids, which are unique; matching is on the names alone. */}
             <Command
+              className="phone:h-full"
               filter={(value, search, keywords) => {
                 const score = defaultFilter(keywords?.join(' ') ?? '', search)
                 return score >= MIN_SCORE ? score + TIE * (tiebreak.get(value) ?? 0) : 0
@@ -225,12 +238,16 @@ export function Search() {
                 value={query}
                 onValueChange={setQuery}
                 placeholder="A place, province, event or person…"
+                className="phone:mr-16"
                 // Not a login field: keep password managers' icons out of it.
                 autoComplete="off"
                 data-1p-ignore
                 data-lpignore="true"
               />
-              <CommandList ref={list} className="max-h-80">
+              <CommandList
+                ref={list}
+                className="max-h-80 phone:max-h-none phone:flex-1 phone:overscroll-contain phone:pb-[calc(env(safe-area-inset-bottom)+1rem)] phone:**:[[cmdk-item]]:min-h-11"
+              >
                 <CommandEmpty>Nothing by that name.</CommandEmpty>
                 {typing ? (
                   <>
@@ -392,7 +409,9 @@ function Group(props: {
           <span className="grid w-5 shrink-0 place-items-center">
             <EntryMark entry={entry} />
           </span>
-          <span className="shrink-0">{entry.name}</span>
+          <span className="shrink-0 phone:min-w-0 phone:shrink phone:truncate">
+            {entry.name}
+          </span>
           {/* The index's leader, from the name to what it belongs to, on the lowercase's
               middle so it runs level with both. */}
           <span

@@ -23,6 +23,8 @@ import { cn } from '@/lib/utils'
 import { EventPoint } from '@/components/EventPoint.tsx'
 import { useEvents } from '@/eventsStore.ts'
 import { type Spot, spotOf } from '@/lib/events.ts'
+import { Header } from '@/components/Panel.tsx'
+import { formatYear } from '@/lib/year.ts'
 import { useExplorer } from '@/store.ts'
 
 /**
@@ -37,11 +39,48 @@ import { useExplorer } from '@/store.ts'
  * instead: how what stands there is known, and what it is built of.
  */
 export function Legend() {
+  const open = useLegend((s) => s.open)
+  const data = useLegendData()
+  if (!open || !data) return null
+  return (
+    <aside
+      id="legend-key"
+      aria-label="Legend"
+      className={cn(
+        'pointer-events-auto absolute top-0 left-full ml-3 flex w-max animate-in rounded-lg rule-double bg-card/95 text-card-foreground shadow-plate backdrop-blur-sm duration-150 fade-in-0 slide-in-from-left-1 select-none',
+        // The model's key has pictures: it takes the block's whole height, or more if its
+        // text needs it.
+        data.model ? 'min-h-full px-4 py-3' : 'py-2.5 pr-3.5 pl-2',
+      )}
+    >
+      <LegendKey {...data} />
+    </aside>
+  )
+}
+
+/** The legend as a panel of the phone's sheet, its columns one under another. */
+export function LegendPanel() {
+  const data = useLegendData()
+  const year = useExplorer((s) => s.year)
+  if (!data) return null
+  return (
+    <div className="flex flex-col gap-2 pb-4">
+      <Header
+        title="Legend"
+        standing={data.model ? 'The model of Rome' : `The map in ${formatYear(year)}`}
+        onClose={() => {}}
+      />
+      <LegendKey {...data} className="px-(--card-spacing)" />
+    </div>
+  )
+}
+
+/** What the key keys: the year shown, at the zoom shown. */
+function useLegendData(): LegendData | null {
   const map = useExplorer((s) => s.map)
   const year = useExplorer((s) => s.year)
   const modelShown = useExplorer((s) => s.modelShown)
   const marks = useExplorer((s) => s.marks)
-  const open = useLegend((s) => s.open)
   const events = useEvents((s) => s.events)
   const spots = useMemo(() => {
     const on = events?.inYear(year).events.flatMap((e) => spotOf(e) ?? [])
@@ -59,26 +98,7 @@ export function Legend() {
       },
     }
   }, [map, year])
-  if (!open || !data) return null
-  return (
-    <aside
-      id="legend-key"
-      aria-label="Legend"
-      className={cn(
-        'pointer-events-auto absolute top-0 left-full ml-3 flex w-max animate-in rounded-lg rule-double bg-card/95 text-card-foreground shadow-plate backdrop-blur-sm duration-150 fade-in-0 slide-in-from-left-1 select-none',
-        // The model's key has pictures: it takes the block's whole height, or more if its
-        // text needs it.
-        modelShown ? 'min-h-full px-4 py-3' : 'py-2.5 pr-3.5 pl-2',
-      )}
-    >
-      <LegendKey
-        {...data}
-        marks={marks}
-        spots={spots}
-        model={modelShown ? MODEL_KEY : undefined}
-      />
-    </aside>
-  )
+  return data && { ...data, marks, spots, model: modelShown ? MODEL_KEY : undefined }
 }
 
 /** The legend's row in the title block, under the index: it opens the key beside it. */
@@ -249,7 +269,7 @@ function ClaimsKey({
           <div
             key={title}
             className={cn(
-              'flex h-6 items-center gap-2 px-1.5 whitespace-nowrap transition-opacity duration-300 ease-out',
+              'flex h-6 items-center gap-2 px-1.5 whitespace-nowrap phone:h-10 phone:gap-3 transition-opacity duration-300 ease-out',
               point.shown && 'opacity-50',
             )}
           >
@@ -262,7 +282,7 @@ function ClaimsKey({
             type="button"
             {...point.row(kind)}
             className={cn(
-              'flex h-6 cursor-pointer items-center gap-2 rounded-sm px-1.5 text-left whitespace-nowrap transition-[opacity,background-color] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
+              'flex h-6 cursor-pointer items-center gap-2 rounded-sm phone:h-10 phone:gap-3 px-1.5 text-left whitespace-nowrap transition-[opacity,background-color] duration-300 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring/60',
               point.shown === kind && 'bg-foreground/[0.07]',
               point.shown && point.shown !== kind && 'opacity-50',
             )}
@@ -297,9 +317,14 @@ function ClaimsKey({
   ].filter(Boolean)
 
   return (
-    <div className={cn('flex gap-1.5 text-[13px] leading-none', className)}>
+    <div
+      className={cn(
+        'flex gap-1.5 text-[13px] leading-none phone:flex-col phone:text-base phone:leading-none',
+        className,
+      )}
+    >
       {/* Left as a whole: the gap between two rows is no leaving. */}
-      <div className="flex gap-1.5" onPointerLeave={point.leave}>
+      <div className="flex gap-1.5 phone:flex-col" onPointerLeave={point.leave}>
         {column(holders)}
         {known.length > 0 && (
           <>
@@ -309,7 +334,7 @@ function ClaimsKey({
         )}
       </div>
       <Rule />
-      <div className="flex flex-col pl-1">
+      <div className="flex flex-col pl-1 phone:pl-1.5">
         <MarkRow mark={<Capital />}>Provincial or royal seat</MarkRow>
         {/* A named dot says what it is: it gives up its row where others need one. */}
         {closeMarks.length < 2 && <MarkRow mark={<Town />}>Town</MarkRow>}
@@ -318,9 +343,12 @@ function ClaimsKey({
       {spots && (
         <>
           <Rule />
-          <div className="flex flex-col pl-1">
+          <div className="flex flex-col pl-1 phone:pl-1.5">
             {EVENT_SPOTS.filter(({ spot }) => spots.has(spot)).map(({ spot, title }) => (
-              <div key={spot} className="flex h-6 items-center gap-2 whitespace-nowrap">
+              <div
+                key={spot}
+                className="flex h-6 items-center gap-2 whitespace-nowrap phone:h-9 phone:gap-3"
+              >
                 <EventChip spot={spot} />
                 {title}
               </div>
@@ -355,7 +383,7 @@ function EventChip({ spot }: { spot: Spot }) {
 
 function MarkRow({ mark, children }: { mark: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex h-6 items-center gap-2 whitespace-nowrap">
+    <div className="flex h-6 items-center gap-2 whitespace-nowrap phone:h-9 phone:gap-3">
       <Mark>{mark}</Mark>
       {children}
     </div>
@@ -425,10 +453,10 @@ function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: s
   const point = usePointing<Evidence>((kind) => map?.showEvidence(kind), EVIDENCE_KINDS)
   const { shown } = point
   return (
-    <div className={cn('flex gap-4 text-sm', className)}>
+    <div className={cn('flex gap-4 text-sm phone:flex-col', className)}>
       {/* Left as a whole: the gap between two rows is no leaving. */}
       <div
-        className="-mx-2 flex w-[308px] flex-col justify-between"
+        className="-mx-2 flex w-[308px] flex-col justify-between phone:w-auto"
         onPointerLeave={point.leave}
       >
         {EVIDENCE.map(({ kind, title, line }) => (
@@ -459,7 +487,7 @@ function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: s
         ))}
       </div>
       <Rule />
-      <div className="flex flex-col justify-center gap-2">
+      <div className="flex flex-col justify-center gap-2 phone:grid phone:grid-cols-2">
         <Key swatch={<Swatch fill={model.marble} />}>Marble</Key>
         <Key swatch={<Swatch fill={model.stucco} />}>Stucco over tufa</Key>
         <Key swatch={<Swatch fill={model.travertine} />}>Travertine</Key>
@@ -469,9 +497,9 @@ function ModelKey({ model, className }: { model: typeof MODEL_KEY; className?: s
   )
 }
 
-/** The hairline between the key's columns. */
+/** The hairline between the key's columns, or on a phone its parts. */
 function Rule() {
-  return <span className="w-px self-stretch bg-rule" aria-hidden />
+  return <span className="w-px self-stretch bg-rule phone:h-px phone:w-auto" aria-hidden />
 }
 
 /**

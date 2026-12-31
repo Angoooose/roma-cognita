@@ -2,6 +2,7 @@ import type { PersonId, PersonRecord } from '@roma-cognita/schema'
 import { createContext, type ReactNode, useContext } from 'react'
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card'
 import { knownName, type People } from '@/lib/people.ts'
+import { useTouch } from '@/lib/phone.ts'
 import { cn } from '@/lib/utils'
 import { formatSpan, formatYear } from '@/lib/year.ts'
 import { usePeople } from '@/peopleStore.ts'
@@ -11,8 +12,8 @@ export const InPersonPanel = createContext(false)
 
 /**
  * A person's name wherever it appears. Hover for who they were; click to open them in
- * the person panel. Uncertain links are printed as the map prints doubt: fainter, with
- * a query mark.
+ * the person panel. A finger cannot hover, and a tap opens them. Uncertain links are
+ * printed as the map prints doubt: fainter, with a query mark.
  */
 export function PersonLink({
   id,
@@ -28,24 +29,27 @@ export function PersonLink({
   const people = usePeople((s) => s.people)
   const open = usePeople((s) => s.open)
   const fromPerson = useContext(InPersonPanel)
+  const touch = useTouch()
   const person = people?.person(id)
   if (!person) return <span className={className}>{children}</span>
+  const name = (
+    <button
+      type="button"
+      onClick={() => open(id, { fromPerson })}
+      className={cn(
+        'cursor-pointer text-left underline decoration-foreground/25 decoration-dotted underline-offset-[3px] transition-colors hover:text-primary hover:decoration-primary/60',
+        uncertain && 'opacity-70',
+        className,
+      )}
+    >
+      {children ?? person.name}
+      {uncertain && <span className="text-muted-foreground">?</span>}
+    </button>
+  )
+  if (touch) return name
   return (
     <HoverCard openDelay={350} closeDelay={80}>
-      <HoverCardTrigger asChild>
-        <button
-          type="button"
-          onClick={() => open(id, { fromPerson })}
-          className={cn(
-            'cursor-pointer text-left underline decoration-foreground/25 decoration-dotted underline-offset-[3px] transition-colors hover:text-primary hover:decoration-primary/60',
-            uncertain && 'opacity-70',
-            className,
-          )}
-        >
-          {children ?? person.name}
-          {uncertain && <span className="text-muted-foreground">?</span>}
-        </button>
-      </HoverCardTrigger>
+      <HoverCardTrigger asChild>{name}</HoverCardTrigger>
       <HoverCardContent
         side="right"
         align="start"
@@ -55,6 +59,25 @@ export function PersonLink({
       </HoverCardContent>
     </HoverCard>
   )
+}
+
+/**
+ * A chart card's last line: what a click on its bar does (`children`), or, where a tap has
+ * only opened the card, the button that does it.
+ */
+export function CardFoot(props: { onGo?: () => void; go: string; children: ReactNode }) {
+  const touch = useTouch()
+  if (touch && props.onGo)
+    return (
+      <button
+        type="button"
+        onClick={props.onGo}
+        className="-mb-1.5 flex min-h-10 w-full items-center text-left text-primary underline decoration-primary/50 decoration-dotted underline-offset-[3px]"
+      >
+        {props.go}
+      </button>
+    )
+  return <div className="pt-0.5 text-xs text-muted-foreground">{props.children}</div>
 }
 
 function PersonPreview({ person, people }: { person: PersonRecord; people: People }) {

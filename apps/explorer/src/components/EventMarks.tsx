@@ -6,6 +6,7 @@ import { COLUMN } from '@/components/Panel.tsx'
 import { useEvents } from '@/eventsStore.ts'
 import { type Events, spotOf, whenIn } from '@/lib/events.ts'
 import {
+  along,
   type Box,
   gather,
   type Offset,
@@ -14,6 +15,7 @@ import {
   STUB,
   type ToPlace,
 } from '@/lib/plates.ts'
+import { phoneCovers } from '@/lib/phone.ts'
 import { cn } from '@/lib/utils'
 import { formatYear } from '@/lib/year.ts'
 import { useExplorer } from '@/store.ts'
@@ -92,6 +94,11 @@ function marked(
  * the two columns where the window has room for both, with a margin for a mark's plate.
  */
 function clearOf() {
+  const covered = phoneCovers()
+  if (covered) {
+    const { top, right, bottom, left } = covered
+    return { top: top + 24, right: right + 40, bottom: bottom + 32, left: left + 40 }
+  }
   if (window.innerWidth < 1000) return { top: 70, right: 40, bottom: 110, left: 40 }
   const left = panels()
     .filter((b) => b[0] < window.innerWidth / 4)
@@ -126,16 +133,19 @@ function useBringIntoView(
       return
     }
     const wanted = latest.current.filter((e) => !selected || e.id === selected)
-    const over = panels()
+    // The phone's sheet is still rising: judged by where it will stand, not where it is.
+    const phone = phoneCovers()
+    const over = phone ? [] : panels()
+    const edge = phone ?? { top: 0, right: 0, bottom: 0, left: 0 }
     const seen = wanted.every(({ where: w }) => {
       const p = map.project(w!.x, w!.y, w!.z)
       const m = 24
       return (
         p &&
-        p.x > m &&
-        p.y > m &&
-        p.x < window.innerWidth - m &&
-        p.y < window.innerHeight - m &&
+        p.x > edge.left + m &&
+        p.y > edge.top + m &&
+        p.x < window.innerWidth - edge.right - m &&
+        p.y < window.innerHeight - edge.bottom - m &&
         !over.some(
           (b) => p.x > b[0] - m && p.x < b[2] + m && p.y > b[1] - m && p.y < b[3] + m,
         )
@@ -223,6 +233,7 @@ function Marks(props: {
       panels: panels(),
       names: map.placeBoxes(),
       points: clusters.map((c) => c.lead),
+      narrow: phoneCovers() !== null,
     })
     for (const m of next) m.offset = offsets.current.get(m.id)
     setMarks(next)
@@ -287,9 +298,9 @@ function Marks(props: {
               type="button"
               aria-label={lead.name}
               tabIndex={m.offset ? -1 : 0}
-              className="pointer-events-auto absolute -top-3 -left-3 size-6 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="pointer-events-auto absolute -top-3 -left-3 size-6 rounded-full phone:-top-5 phone:-left-5 phone:size-10 outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={() => open(lead.id)}
-              onPointerEnter={() => hover(lead.id)}
+              onPointerEnter={(p) => p.pointerType === 'mouse' && hover(lead.id)}
               onPointerLeave={() => hover(null)}
             />
             {m.offset && (
@@ -396,10 +407,11 @@ const plateName = (e: EventEntry) => (spotOf(e) === 'doubt' ? `${e.name}?` : e.n
 /** From the point's edge, up or down to the elbow, then level to the plate. */
 function Line({ offset: o, from }: { offset: Offset; from: number }) {
   const d = o.side === 'e' ? 1 : -1
-  const length = Math.hypot(o.run, o.dy)
-  const x = (d * o.run * from) / length
+  const elbow = along(o)
+  const length = Math.hypot(elbow, o.dy)
+  const x = (elbow * from) / length
   const y = (o.dy * from) / length
-  const path = `M${x} ${y}L${d * o.run} ${o.dy}h${d * STUB}`
+  const path = `M${x} ${y}L${elbow} ${o.dy}` + (o.run < 0 ? '' : `h${d * STUB}`)
   return (
     <>
       <path d={path} fill="none" stroke="#1b1612" strokeOpacity="0.4" strokeWidth="3" />
@@ -428,8 +440,10 @@ function plateWidth(e: EventEntry, date: string) {
 
 /** The panels lying over the map now, which mark themselves `data-over-map`. */
 function panels(): Box[] {
-  return [...document.querySelectorAll('[data-over-map]')].map((el): Box => {
+  return [...document.querySelectorAll<HTMLElement>('[data-over-map]')].map((el): Box => {
     const r = el.getBoundingClientRect()
-    return [r.left, r.top, r.right, r.bottom]
+    // The phone's sheet says where its top comes to rest, which it may not have reached.
+    const rest = Number(el.dataset.overMap || NaN)
+    return [r.left, Number.isNaN(rest) ? r.top : rest, r.right, r.bottom]
   })
 }

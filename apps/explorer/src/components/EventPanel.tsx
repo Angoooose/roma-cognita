@@ -3,11 +3,9 @@ import { ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { EventRow, OPENS, ROW, Under } from '@/components/EventRow.tsx'
 import { Certainty } from '@/components/Marks.tsx'
-import { Cite, NAME } from '@/components/Panel.tsx'
+import { Cite, NAME, Plate, Scroll, STAYS, useClose } from '@/components/Panel.tsx'
 import { PersonLink } from '@/components/PersonLink.tsx'
 import { Button } from '@/components/ui/button'
-import { Card } from '@/components/ui/card'
-import { ScrollArea } from '@/components/ui/scroll-area'
 import { useEvents } from '@/eventsStore.ts'
 import {
   cap,
@@ -37,30 +35,30 @@ import { useExplorer } from '@/store.ts'
 export function EventPanel({ event: e, events }: { event: EventEntry; events: Events }) {
   const [proof, setProof] = useState(false)
   return (
-    <Card data-over-map className="pointer-events-auto min-h-0 w-full gap-0 py-0">
+    <Plate data-over-map className="pointer-events-auto min-h-0 w-full gap-0 py-0">
       {/* Keyed, so that each page opens at its top. */}
-      <ScrollArea key={String(proof)}>
-        <div className="px-4 pt-1.5 pb-2 text-sm">
+      <Scroll key={String(proof)}>
+        <div className="px-4 pt-1.5 pb-2 text-sm phone:pt-0 phone:pb-6">
           {proof ? (
             <Proof event={e} onBack={() => setProof(false)} />
           ) : (
             <About event={e} events={events} onProof={() => setProof(true)} />
           )}
         </div>
-      </ScrollArea>
-    </Card>
+      </Scroll>
+    </Plate>
   )
 }
 
 /** The way back, and the way out. */
 function TopRow({ children, onBack }: { children: ReactNode; onBack: () => void }) {
-  const close = useEvents((s) => s.close)
+  const close = useClose(useEvents((s) => s.close))
   return (
-    <div className="flex items-center">
+    <div className={cn('flex items-center', STAYS)}>
       <button
         type="button"
         onClick={onBack}
-        className="figures -ml-1 flex min-w-0 items-center gap-0.5 rounded-sm py-1 text-left text-xs text-muted-foreground transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="figures -ml-1 flex min-w-0 items-center gap-0.5 rounded-sm py-1 text-left text-xs text-muted-foreground phone:py-2.5 phone:text-sm transition-colors outline-none hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/60"
       >
         <ChevronLeft className="size-3.5 shrink-0" />
         <span className="truncate">{children}</span>
@@ -79,7 +77,9 @@ function TopRow({ children, onBack }: { children: ReactNode; onBack: () => void 
 }
 
 const Title = ({ children }: { children: ReactNode }) => (
-  <h2 className="text-base leading-snug font-semibold text-balance">{children}</h2>
+  <h2 className="text-base leading-snug font-semibold text-balance phone:text-lg">
+    {children}
+  </h2>
 )
 
 function About(props: { event: EventEntry; events: Events; onProof: () => void }) {
@@ -94,7 +94,7 @@ function About(props: { event: EventEntry; events: Events; onProof: () => void }
   return (
     <>
       <TopRow onBack={backToList}>All events of {formatYear(year)}</TopRow>
-      <header className="pt-0.5 pb-3.5">
+      <header data-sheet-heading className="pt-0.5 pb-3.5">
         {parents.map((p) => (
           <button
             key={p.id}

@@ -28,7 +28,7 @@ export function Compass({ map }: { map: RomeMap }) {
   }, [map])
 
   return (
-    <Tooltip>
+    <Tooltip hint>
       <TooltipTrigger asChild>
         <button
           type="button"

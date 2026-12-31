@@ -9,6 +9,7 @@ import type {
 import { create } from 'zustand'
 import { COLUMN } from '@/components/Panel.tsx'
 import { writeParams } from '@/lib/params.ts'
+import { phoneCovers } from '@/lib/phone.ts'
 
 export type Inspected =
   | { kind: 'place'; hit: PlaceHit }
@@ -148,8 +149,8 @@ export const useExplorer = create<ExplorerState>()((set, get) => ({
 function flyAndInspect(ref: MapRef) {
   const { map } = useExplorer.getState()
   if (!map) return
-  // Beside the inspector, when there is room for both.
-  const inset = window.innerWidth >= 720 ? COLUMN.width + COLUMN.gap : 0
+  // Beside the inspector, or over the phone's sheet.
+  const inset = phoneCovers() ?? { right: COLUMN.width + COLUMN.gap }
   map.flyTo(ref, { inset })
   inspectRef(ref)
 }
