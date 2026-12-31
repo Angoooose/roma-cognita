@@ -232,6 +232,8 @@ const SUN = new THREE.Vector3(-0.572, 0.572, 0.588).normalize()
 /** How soft a shadow's edge is: metres across the ground, and texels of its map at the least. */
 const SOFT_M = 0.5
 const SOFT_TEXELS = 3
+/** The depth a surface is let off its own shadow by: a share of a soft edge's width, and metres at the most. */
+const SHADOW_OFF = { soft: 0.8, most: 3.2 }
 /** How many frames of a moving camera one drawing of the shadows serves. */
 const SHADOW_FRAMES = 4
 /** The portrait's ground mesh: its grid, metres, and how far past the model it reaches. */
@@ -491,7 +493,6 @@ export class ModelLayer {
     // The sun casts; the shadow camera is fitted to the view (`fit`).
     sun.castShadow = true
     sun.shadow.mapSize.set(4096, 4096)
-    sun.shadow.bias = -0.0004
     sun.shadow.normalBias = 0.6
     sun.shadow.radius = SOFT_TEXELS
     sun.shadow.autoUpdate = false
@@ -1220,6 +1221,7 @@ export class ModelLayer {
     shadow.right = shadow.top = half
     shadow.near = 10
     shadow.far = reach * 2
+    sun.shadow.bias = -SHADOW_OFF.most / (shadow.far - shadow.near)
     shadow.updateProjectionMatrix()
     sun.target.position.set(cx, cy, 0)
     sun.position.set(cx + SUN.x * reach, cy + SUN.y * reach, SUN.z * reach)
@@ -1501,6 +1503,12 @@ export class ModelLayer {
     // would crawl as the map is dragged.
     const texel = (2 * half) / sun.shadow.mapSize.x
     sun.shadow.radius = Math.max(SOFT_TEXELS, SOFT_M / texel)
+    // The depth a surface is let off by, or its own soft edge would speckle it: as far as
+    // that edge reaches, in metres, and no more, since a shadow starts that far from the
+    // foot of what casts it.
+    sun.shadow.bias =
+      -Math.min(SHADOW_OFF.most, sun.shadow.radius * texel * SHADOW_OFF.soft) /
+      (cam.far - cam.near)
     const across = this.sunAcross.crossVectors(cam.up, SUN).normalize()
     const along = this.sunAlong.crossVectors(SUN, across)
     const at = sun.target.position.set(target.x, target.y, 0)
