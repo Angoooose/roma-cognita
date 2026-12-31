@@ -1,11 +1,17 @@
 import type { RomeMap } from '@roma-cognita/engine'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu } from 'lucide-react'
 import { Popover as PopoverPrimitive } from 'radix-ui'
 import { type ReactNode, useEffect, useMemo, useState } from 'react'
 import { AboutPlate } from '@/components/About.tsx'
 import { Compass } from '@/components/Compass.tsx'
 import { EventsColumn } from '@/components/EventsColumn.tsx'
-import { AboutIcon, LegendIcon, SearchIcon, SourcesIcon } from '@/components/icons/menu.tsx'
+import {
+  AboutIcon,
+  EventsIcon,
+  LegendIcon,
+  SearchIcon,
+  SourcesIcon,
+} from '@/components/icons/menu.tsx'
 import { Inspector } from '@/components/Inspector.tsx'
 import { LegendPanel } from '@/components/Legend.tsx'
 import { PersonPanel } from '@/components/PersonPanel.tsx'
@@ -24,52 +30,28 @@ import { type SheetKind, useSheet } from '@/sheetStore.ts'
 import { type Inspected, useExplorer } from '@/store.ts'
 
 /**
- * The interface on a phone (DESIGN.md §8.3): the full layout's panels, set for a hand. A
- * bar along the top names the map and opens the index, the events and the rest; the
- * years run along the foot, under the thumb; and whatever is opened shares one sheet that
- * rises between them. On its side, the sheet is a column at the right, and the bar and
- * the years keep to the map's side of it.
+ * The interface on a phone (DESIGN.md §8.3): the full layout's panels, set for a hand.
+ * One plate at the foot, under the thumb, holds the years and the way to the index, the
+ * events and the rest; whatever is opened shares one sheet that rises from behind it. On
+ * its side, the sheet is a column at the right, and the plate keeps to the map's side.
  */
 export function PhoneShell({ form }: { form: NonNullable<Phone> }) {
   const map = useExplorer((s) => s.map)
   return (
     <>
       <Search
-        head={(years, onSearch) => <TopBar form={form} years={years} onSearch={onSearch} />}
+        head={(years, onSearch) => <Dock form={form} years={years} onSearch={onSearch} />}
       />
       {map && <TurnedCompass map={map} />}
       <PhoneSheet key={form} form={form} />
-      <Dock form={form} />
     </>
   )
 }
 
-const BAR_BUTTON =
-  'grid h-11 min-w-11 place-items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset active:text-primary'
-
-function TopBar(props: { form: NonNullable<Phone>; years: string; onSearch: () => void }) {
-  const { form, years, onSearch } = props
-  return (
-    <header
-      data-over-map
-      className={cn(
-        'fixed z-10 flex touch-manipulation items-center border-rule bg-background text-foreground select-none',
-        form === 'tall'
-          ? 'inset-x-0 top-0 border-b pt-[env(safe-area-inset-top)] pr-1 pl-4'
-          : 'top-2 left-[max(8px,env(safe-area-inset-left))] rounded-lg border pl-4 shadow-plate',
-      )}
-    >
-      <h1 className="mr-auto truncate pr-2 font-heading text-[0.95rem] leading-none font-semibold tracking-[0.1em]">
-        Roma Cognita
-      </h1>
-      <EventsButton />
-      <button type="button" aria-label="Search" onClick={onSearch} className={BAR_BUTTON}>
-        <SearchIcon className="size-5" />
-      </button>
-      <MainMenu years={years} />
-    </header>
-  )
-}
+/** A button of the plate: its mark and its word, or on a phone's side the mark alone. */
+const TAB =
+  'flex h-full min-w-11 flex-1 items-center justify-center gap-2 rounded-sm text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset active:text-primary [&_svg]:size-[1.125rem] [&_svg]:shrink-0 [&_svg]:text-muted-foreground'
+const WORD = 'phone-wide:sr-only'
 
 /** The year's events: how many, and a tap to list them and mark them on the map. */
 function EventsButton() {
@@ -92,10 +74,12 @@ function EventsButton() {
       onClick={toggle}
       aria-expanded={shown}
       aria-label={`Events, ${n || 'none'} in ${formatYear(year)}`}
-      className={cn(BAR_BUTTON, 'flex items-center gap-1.5 px-2', shown && 'text-primary')}
+      className={cn(TAB, shown && 'text-primary [&_svg]:text-primary')}
     >
-      <span className="text-base">Events</span>
-      <span className="figures min-w-[2ch] text-left text-muted-foreground">{n}</span>
+      <EventsIcon />
+      <span className={WORD}>
+        Events <span className="figures text-muted-foreground">{n}</span>
+      </span>
     </button>
   )
 }
@@ -103,7 +87,8 @@ function EventsButton() {
 const MENU_ROW =
   'flex h-12 w-full items-center gap-3 rounded-sm px-4 text-left text-base outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset active:text-primary [&>svg:first-child]:size-5 [&>svg]:text-muted-foreground'
 
-function MainMenu({ years }: { years: string }) {
+/** What is seldom wanted, in a small plate that rises over this one. */
+function More({ form, years }: { form: NonNullable<Phone>; years: string }) {
   const [open, setOpen] = useState(false)
   const [about, setAbout] = useState(false)
   const openLegend = useSheet((s) => s.openLegend)
@@ -114,13 +99,19 @@ function MainMenu({ years }: { years: string }) {
   return (
     <>
       <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-        <PopoverPrimitive.Trigger aria-label="Menu" className={BAR_BUTTON}>
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+        <PopoverPrimitive.Trigger
+          className={cn(TAB, open && 'text-primary [&_svg]:text-primary')}
+        >
+          <Menu />
+          <span className={WORD}>More</span>
         </PopoverPrimitive.Trigger>
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Content
+            side="top"
             align="end"
-            sideOffset={6}
+            // Clear of the whole plate, whose years stay in view, and in line with its edge.
+            sideOffset={form === 'tall' ? 74 : 22}
+            alignOffset={form === 'tall' ? -16 : -4}
             collisionPadding={8}
             // Nor back to its button: what was picked is where the reader is.
             onCloseAutoFocus={(e) => e.preventDefault()}
@@ -159,19 +150,25 @@ function TurnedCompass({ map }: { map: RomeMap }) {
   }, [map])
   if (!turned) return null
   return (
-    <div className="fixed top-[calc(env(safe-area-inset-top)+56px)] left-[max(8px,env(safe-area-inset-left))] z-10">
+    <div className="fixed top-[calc(env(safe-area-inset-top)+12px)] left-[max(8px,env(safe-area-inset-left))] z-10">
       <Compass map={map} />
     </div>
   )
 }
 
-function Dock({ form }: { form: NonNullable<Phone> }) {
+/**
+ * The plate at the foot. At rest it lies on the map as every plate does; under an open
+ * sheet it is the sheet's own foot, one paper with it.
+ */
+function Dock(props: { form: NonNullable<Phone>; years: string; onSearch: () => void }) {
+  const { form, years, onSearch } = props
   const map = useExplorer((s) => s.map)
   const year = useExplorer((s) => s.year)
   const goToYear = useExplorer((s) => s.goToYear)
   const events = useEvents((s) => s.events)
   const counts = useMemo(() => events?.counts(), [events])
   const reading = useEvents((s) => s.listOpen || s.event !== null)
+  const sheetOpen = useSheet((s) => s.stack.length > 0)
   const span = map?.politics.window
   useYearKeys()
   if (!span) return null
@@ -182,19 +179,39 @@ function Dock({ form }: { form: NonNullable<Phone> }) {
       // undrawn what an opaque strip hides of the canvas, but takes it from the wrong end,
       // and the map would lose as much along its top.
       className={cn(
-        'fixed z-30 touch-manipulation border-rule bg-background/[0.996] text-foreground',
-        form === 'tall'
-          ? 'inset-x-0 bottom-0 h-(--dock) border-t pb-[env(safe-area-inset-bottom)]'
-          : 'right-[calc(var(--column)+max(8px,env(safe-area-inset-right))+8px)] bottom-[max(8px,env(safe-area-inset-bottom))] left-[max(8px,env(safe-area-inset-left))] h-16 overflow-hidden rounded-lg border shadow-plate',
+        'fixed z-30 flex touch-manipulation border-rule bg-card/[0.996] text-card-foreground select-none',
+        form === 'wide'
+          ? 'right-[calc(var(--column)+max(8px,env(safe-area-inset-right))+8px)] bottom-[max(8px,env(safe-area-inset-bottom))] left-[max(8px,env(safe-area-inset-left))] h-[70px] rule-double rounded-lg p-1'
+          : 'flex-col transition-[inset,height,padding] duration-300 ease-[cubic-bezier(0.3,0.7,0.4,1)] motion-reduce:transition-none',
+        form === 'tall' &&
+          (sheetOpen
+            ? 'inset-x-0 bottom-0 h-(--dock) border-t px-1 pb-[env(safe-area-inset-bottom)]'
+            : 'inset-x-3 bottom-(--dock-gap) h-[112px] rule-double rounded-lg p-1'),
       )}
     >
-      <YearDial
-        year={year}
-        span={span}
-        onYear={goToYear}
-        counts={counts}
-        showCounts={reading}
-      />
+      <h1 className="sr-only">Roma Cognita</h1>
+      <div className={form === 'tall' ? 'h-[60px] shrink-0' : 'min-w-0 flex-1'}>
+        <YearDial
+          year={year}
+          span={span}
+          onYear={goToYear}
+          counts={counts}
+          showCounts={reading}
+        />
+      </div>
+      <div
+        className={cn(
+          'flex border-rule',
+          form === 'tall' ? 'mx-3 min-h-0 flex-1 border-t' : 'my-2 shrink-0 border-l',
+        )}
+      >
+        <button type="button" onClick={onSearch} className={TAB}>
+          <SearchIcon />
+          <span className={WORD}>Search</span>
+        </button>
+        <EventsButton />
+        <More form={form} years={years} />
+      </div>
     </div>
   )
 }

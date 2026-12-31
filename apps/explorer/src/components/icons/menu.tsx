@@ -25,6 +25,14 @@ export const LegendIcon = (props: Props) => (
   </Icon>
 )
 
+/** The ring that marks an event on the map. */
+export const EventsIcon = (props: Props) => (
+  <Icon {...props}>
+    <circle cx="9" cy="9" r="6.4" />
+    <circle cx="9" cy="9" r="1.8" {...SOLID} />
+  </Icon>
+)
+
 /** The i has serifs, as the text beside it does. */
 export const AboutIcon = (props: Props) => (
   <Icon {...props}>

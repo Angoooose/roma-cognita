@@ -2012,19 +2012,20 @@ copy. What we take from it:
     720 px wide or, on its side, under 480 high (`src/lib/phone.ts`); a tablet has
     room for the full layout. The panels are the same ones, set for a hand
     (`src/components/PhoneShell.tsx`):
-    - a bar along the top: the name, the year's events, the index, and a menu with
-      the legend, the sources and the about page. The index fills the screen;
-    - the years along the foot, under the thumb, always in view. The ruler moves
-      under a gold index that stays, 11 px a year, since a century across a phone's
-      width would leave a finger three (`YearDial.tsx`);
-    - one sheet between them for whatever is open (`Sheet.tsx`). It stands at its
+    - one plate at the foot, under the thumb, always in view: the years, and beneath
+      them the index, the year's events, and a small menu with the legend, the sources
+      and the about page. Nothing lies along the top. The index fills the screen. The
+      ruler moves under a gold index that stays, 11 px a year, since a century across a
+      phone's width would leave a finger three (`YearDial.tsx`);
+    - one sheet, risen from behind the plate, for whatever is open (`Sheet.tsx`): the
+      plate is then its foot, on the same paper. It stands at its
       heading, at half beside the map, or over it to be read. A tap on the map raises
       only the heading, so the map can be tapped again; what the map flies to is
       framed over a sheet at half. Where the full layout sets a person beside a
       place, the sheet shows the last opened and goes back to the other
       (`src/sheetStore.ts`);
-    - on its side, the sheet is a column at the right edge, and the bar and the
-      years keep to the map's side of it;
+    - on its side, the sheet is a column at the right edge, and the plate, in one
+      row, keeps to the map's side of it;
     - the compass, only while the map is turned.
   - A finger cannot hover. On any touch screen a tap opens what a pointer's rest
     would, a tooltip or a chart's card, and what a click on the bar does is then a

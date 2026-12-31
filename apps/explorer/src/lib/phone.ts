@@ -40,9 +40,10 @@ export const useTouch = () => useSyncExternalStore(coarse.subscribe, coarse.now)
 /** The width of the column a phone on its side sets its panels in: index.css's `--column`. */
 export const phoneColumn = () => Math.min(330, 0.45 * window.innerWidth)
 
-/** The bar and the years, each with its edge, CSS px. */
-const BAR = 48
-const DOCK = 72
+/** The plate at the foot with its gap, CSS px: upright, and on its side. */
+const DOCK = { tall: 116, wide: 82 }
+/** Room for the status bar over the map, CSS px. */
+const TOP = 16
 
 /**
  * What the phone's layout covers of the map along each edge while its sheet stands at
@@ -51,7 +52,8 @@ const DOCK = 72
 export function phoneCovers() {
   const form = phone()
   if (!form) return null
-  if (form === 'wide') return { top: BAR, right: phoneColumn() + 16, bottom: DOCK, left: 0 }
-  const sheet = HALF * (window.innerHeight - DOCK)
-  return { top: BAR, right: 0, bottom: DOCK + sheet, left: 0 }
+  if (form === 'wide')
+    return { top: TOP, right: phoneColumn() + 16, bottom: DOCK.wide, left: 0 }
+  const sheet = HALF * (window.innerHeight - DOCK.tall)
+  return { top: TOP, right: 0, bottom: DOCK.tall + sheet, left: 0 }
 }

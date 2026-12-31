@@ -161,13 +161,14 @@
   --icon-plaster-shade: #cbbb9e;
 }
 
-/* What the phone's layout stands on: the years along the foot, clear of the browser's own
-   bar, and the column a phone on its side sets its panels in. */
+/* What the phone's layout stands on: the plate at the foot, clear of the browser's own bar,
+   its gap from the edge while it lies on the map, and the column a phone on its side sets its panels in. */
 :root {
   @variant phone {
-    --dock: calc(64px + env(safe-area-inset-bottom));
+    --dock: calc(108px + env(safe-area-inset-bottom));
+    --dock-gap: max(12px, calc(env(safe-area-inset-bottom) - 6px));
     --column: min(330px, 45vw);
-    --foot: calc(var(--dock) + 14px);
+    --foot: calc(var(--dock) + 26px);
     /* A drag past the page's edge is the map's or the sheet's, never a reload. */
     overscroll-behavior: none;
   }

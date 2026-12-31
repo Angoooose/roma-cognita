@@ -79,6 +79,8 @@ export function Sheet(props: {
     el.style.transform = `translateY(${room - h}px)`
     // Where its top comes to rest, for what is laid out round it before it has (EventMarks).
     el.dataset.overMap = String(el.offsetTop + room - h)
+    // Closed, it would show round the plate at the foot: hidden once it is down.
+    el.style.visibility = h > 0 ? '' : 'hidden'
   }, [])
 
   useLayoutEffect(() => {
@@ -236,11 +238,15 @@ export function Sheet(props: {
       className={cn(
         'pointer-events-auto fixed flex flex-col bg-card text-sm text-card-foreground [--card-spacing:--spacing(4)]',
         tall
-          ? 'inset-x-0 top-[calc(env(safe-area-inset-top)+8px)] bottom-(--dock) z-20 rounded-t-xl border-t border-rule shadow-[0_-8px_24px_-12px_rgb(27_22_18/0.55)] transition-transform duration-300 ease-[cubic-bezier(0.3,0.7,0.4,1)] motion-reduce:transition-none'
+          ? 'inset-x-0 top-[calc(env(safe-area-inset-top)+8px)] bottom-(--dock) z-20 rounded-t-xl border-t border-rule shadow-[0_-8px_24px_-12px_rgb(27_22_18/0.55)] transition-[transform,visibility] duration-300 ease-[cubic-bezier(0.3,0.7,0.4,1)] motion-reduce:transition-none'
           : 'top-2 right-[max(8px,env(safe-area-inset-right))] bottom-[max(8px,env(safe-area-inset-bottom))] z-20 w-(--column) overflow-hidden rounded-lg rule-double p-1',
         !tall && !open && 'hidden',
       )}
-      style={tall ? ({ transform: 'translateY(100%)' } as CSSProperties) : undefined}
+      style={
+        tall
+          ? ({ transform: 'translateY(100%)', visibility: 'hidden' } as CSSProperties)
+          : undefined
+      }
     >
       {tall && (
         <button
