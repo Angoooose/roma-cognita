@@ -166,7 +166,9 @@
 :root {
   @variant phone {
     --dock: calc(108px + env(safe-area-inset-bottom));
-    --dock-gap: max(12px, calc(env(safe-area-inset-bottom) - 6px));
+    --dock-gap: max(12px, calc(env(safe-area-inset-bottom) - 4px));
+    /* Where the sheet is cut off: behind the plate, wherever that stands. */
+    --sheet-end: calc(var(--dock-gap) + 40px);
     --column: min(330px, 45vw);
     --foot: calc(var(--dock) + 26px);
     /* A drag past the page's edge is the map's or the sheet's, never a reload. */
@@ -238,6 +240,20 @@
   --icon-house-tile-shade: #865440;
   --icon-plaster: #b8a98d;
   --icon-plaster-shade: #8a7b64;
+}
+
+/* What moves as the phone's sheet does (Sheet.tsx), all on one clock so that the sheet and
+   the plate at the foot go as one paper; under a finger, at once. Transforms and opacity
+   alone, which stay smooth while the map is busy flying. */
+@utility glides {
+  transition: 380ms cubic-bezier(0.32, 0.72, 0, 1);
+  transition-property: transform, opacity, visibility, border-radius;
+  [data-held] & {
+    transition: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 }
 
 /* Paper grain: fractal noise, tinted by the ink colour through its opacity. */

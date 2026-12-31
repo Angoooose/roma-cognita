@@ -1,7 +1,14 @@
 import type { RomeMap } from '@roma-cognita/engine'
 import { ArrowUpRight, Menu } from 'lucide-react'
 import { Popover as PopoverPrimitive } from 'radix-ui'
-import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { AboutPlate } from '@/components/About.tsx'
 import { Compass } from '@/components/Compass.tsx'
 import { EventsColumn } from '@/components/EventsColumn.tsx'
@@ -38,13 +45,14 @@ import { type Inspected, useExplorer } from '@/store.ts'
 export function PhoneShell({ form }: { form: NonNullable<Phone> }) {
   const map = useExplorer((s) => s.map)
   return (
-    <>
+    // `--sheet`, how far the sheet has risen, is written here for all that moves with it.
+    <div data-phone-shell className="contents">
       <Search
         head={(years, onSearch) => <Dock form={form} years={years} onSearch={onSearch} />}
       />
       {map && <TurnedCompass map={map} />}
       <PhoneSheet key={form} form={form} />
-    </>
+    </div>
   )
 }
 
@@ -158,7 +166,9 @@ function TurnedCompass({ map }: { map: RomeMap }) {
 
 /**
  * The plate at the foot. At rest it lies on the map as every plate does; under an open
- * sheet it is the sheet's own foot, one paper with it.
+ * sheet it is the sheet's own foot, one paper with it. Between the two the paper widens to
+ * the edges and its frame fades, by the sheet's own `--sheet`, while what is set on it only
+ * sinks a little and never changes size.
  */
 function Dock(props: { form: NonNullable<Phone>; years: string; onSearch: () => void }) {
   const { form, years, onSearch } = props
@@ -168,49 +178,104 @@ function Dock(props: { form: NonNullable<Phone>; years: string; onSearch: () => 
   const events = useEvents((s) => s.events)
   const counts = useMemo(() => events?.counts(), [events])
   const reading = useEvents((s) => s.listOpen || s.event !== null)
-  const sheetOpen = useSheet((s) => s.stack.length > 0)
   const span = map?.politics.window
+  const tall = form === 'tall'
+  const foot = useRef<HTMLDivElement>(null)
+  const paper = useRef<HTMLDivElement>(null)
   useYearKeys()
+
+  // The paper at rest against the whole foot, as the ratios that a transform takes.
+  useLayoutEffect(() => {
+    const [outer, inner] = [foot.current, paper.current]
+    const shell = outer?.closest<HTMLElement>('[data-phone-shell]')
+    if (!tall || !outer || !inner || !shell) return
+    const measure = () => {
+      shell.style.setProperty('--narrow', String(inner.offsetWidth / outer.offsetWidth))
+      shell.style.setProperty('--low', String(inner.offsetHeight / outer.offsetHeight))
+    }
+    measure()
+    const watch = new ResizeObserver(measure)
+    watch.observe(outer)
+    return () => watch.disconnect()
+  }, [tall, !!span])
+
   if (!span) return null
   return (
     <div
-      data-over-map
-      // Over the sheet, which rises from behind it. A hair short of opaque: Chromium leaves
-      // undrawn what an opaque strip hides of the canvas, but takes it from the wrong end,
-      // and the map would lose as much along its top.
+      ref={foot}
+      data-over-map={tall ? undefined : ''}
+      // Over the sheet, which rises from behind it.
       className={cn(
-        'fixed z-30 flex touch-manipulation border-rule bg-card/[0.996] text-card-foreground select-none',
-        form === 'wide'
-          ? 'right-[calc(var(--column)+max(8px,env(safe-area-inset-right))+8px)] bottom-[max(8px,env(safe-area-inset-bottom))] left-[max(8px,env(safe-area-inset-left))] h-[70px] rule-double rounded-lg p-1'
-          : 'flex-col transition-[inset,height,padding] duration-300 ease-[cubic-bezier(0.3,0.7,0.4,1)] motion-reduce:transition-none',
-        form === 'tall' &&
-          (sheetOpen
-            ? 'inset-x-0 bottom-0 h-(--dock) border-t px-1 pb-[env(safe-area-inset-bottom)]'
-            : 'inset-x-3 bottom-(--dock-gap) h-[112px] rule-double rounded-lg p-1'),
+        'fixed z-30 touch-manipulation text-card-foreground select-none',
+        tall
+          ? 'pointer-events-none inset-x-0 bottom-0 h-(--dock)'
+          : 'right-[calc(var(--column)+max(8px,env(safe-area-inset-right))+8px)] bottom-[max(8px,env(safe-area-inset-bottom))] left-[max(8px,env(safe-area-inset-left))] flex h-[70px] rule-double rounded-lg bg-card p-1',
       )}
     >
-      <h1 className="sr-only">Roma Cognita</h1>
-      <div className={form === 'tall' ? 'h-[60px] shrink-0' : 'min-w-0 flex-1'}>
-        <YearDial
-          year={year}
-          span={span}
-          onYear={goToYear}
-          counts={counts}
-          showCounts={reading}
-        />
-      </div>
+      {tall && (
+        <div
+          ref={paper}
+          data-over-map
+          // A hair short of opaque: Chromium leaves undrawn what an opaque strip hides of the
+          // canvas, but takes it from the wrong end, and the map would lose as much along its
+          // top.
+          className="pointer-events-auto glides absolute inset-x-3 bottom-(--dock-gap) h-[112px] origin-bottom rounded-[calc(var(--radius-lg)*(1-var(--sheet,0)))] bg-card/[0.996] will-change-transform"
+          style={{
+            transform:
+              'translateY(calc(var(--sheet, 0) * var(--dock-gap))) scale(calc(1 + (1 / var(--narrow, 1) - 1) * var(--sheet, 0)), calc(1 + (1 / var(--low, 1) - 1) * var(--sheet, 0)))',
+          }}
+        >
+          <div
+            className="glides absolute inset-0 rule-double rounded-lg"
+            style={{ opacity: 'calc(1 - var(--sheet, 0))' }}
+          />
+        </div>
+      )}
       <div
-        className={cn(
-          'flex border-rule',
-          form === 'tall' ? 'mx-3 min-h-0 flex-1 border-t' : 'my-2 shrink-0 border-l',
-        )}
+        className={
+          tall
+            ? 'pointer-events-auto glides absolute inset-x-3 bottom-(--dock-gap) flex h-[112px] flex-col p-[5px]'
+            : 'contents'
+        }
+        style={
+          tall
+            ? {
+                transform:
+                  'translateY(calc(var(--sheet, 0) * (var(--dock-gap) + 112px - var(--dock))))',
+              }
+            : undefined
+        }
       >
-        <button type="button" onClick={onSearch} className={TAB}>
-          <SearchIcon />
-          <span className={WORD}>Search</span>
-        </button>
-        <EventsButton />
-        <More form={form} years={years} />
+        {tall && (
+          // The edge of the page above, once there is one.
+          <div
+            className="glides absolute -inset-x-3 top-0 h-px bg-rule"
+            style={{ opacity: 'var(--sheet, 0)' }}
+          />
+        )}
+        <h1 className="sr-only">Roma Cognita</h1>
+        <div className={form === 'tall' ? 'h-[60px] shrink-0' : 'min-w-0 flex-1'}>
+          <YearDial
+            year={year}
+            span={span}
+            onYear={goToYear}
+            counts={counts}
+            showCounts={reading}
+          />
+        </div>
+        <div
+          className={cn(
+            'flex border-rule',
+            form === 'tall' ? 'mx-3 min-h-0 flex-1 border-t' : 'my-2 shrink-0 border-l',
+          )}
+        >
+          <button type="button" onClick={onSearch} className={TAB}>
+            <SearchIcon />
+            <span className={WORD}>Search</span>
+          </button>
+          <EventsButton />
+          <More form={form} years={years} />
+        </div>
       </div>
     </div>
   )

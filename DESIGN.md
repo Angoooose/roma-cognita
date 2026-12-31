@@ -2018,7 +2018,8 @@ copy. What we take from it:
       ruler moves under a gold index that stays, 11 px a year, since a century across a
       phone's width would leave a finger three (`YearDial.tsx`);
     - one sheet, risen from behind the plate, for whatever is open (`Sheet.tsx`): the
-      plate is then its foot, on the same paper. It stands at its
+      plate is then its foot, on the same paper. The two move as one: as the sheet rises they
+      widen together to the edges, under a finger too. It stands at its
       heading, at half beside the map, or over it to be read. A tap on the map raises
       only the heading, so the map can be tapped again; what the map flies to is
       framed over a sheet at half. Where the full layout sets a person beside a
