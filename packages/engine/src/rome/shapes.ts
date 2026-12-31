@@ -79,6 +79,34 @@ export interface Pickable {
   attributes: Mesh['attributes']
 }
 
+/** The shapes of several parts of the city as one, each part of so many `vertices`. */
+export function joinedShapes(parts: { shapes: Shapes; vertices: number }[]): Shapes {
+  const total = (of: (s: Shapes) => number) => parts.reduce((n, p) => n + of(p.shapes), 0)
+  const ids = parts.flatMap((p) => p.shapes.ids)
+  const all: Shapes = {
+    ids,
+    index: new Uint32Array(total((s) => s.index.length)),
+    starts: new Uint32Array(ids.length + 1),
+    boxes: new Float32Array(total((s) => s.boxes.length)),
+    first: new Uint32Array(ids.length + 1),
+  }
+  let [k, corners, boxes, before] = [0, 0, 0, 0]
+  for (const { shapes: s, vertices } of parts) {
+    for (let i = 0; i < s.index.length; i++) all.index[corners + i] = s.index[i] + before
+    all.boxes.set(s.boxes, boxes * BOX)
+    s.ids.forEach((_, i) => {
+      all.starts[k + i + 1] = corners + s.starts[i + 1]
+      all.first[k + i + 1] = boxes + s.first[i + 1]
+    })
+    k += s.ids.length
+    corners += s.starts[s.ids.length]
+    boxes += s.boxes.length / BOX
+    before += vertices
+    free(s.index)
+  }
+  return all
+}
+
 /** How far a corner may be moved in what is pointed at, metres: less than a hand can point. */
 const PICK_M = 0.25
 /** A building of no more corners than this, a statue or an altar, is kept as it is. */

@@ -19,6 +19,30 @@ const CELL_M = 2
 const cellOf = (x: number, y: number) =>
   Math.floor(x / CELL_M) * 2 ** 24 + Math.floor(y / CELL_M)
 
+/** The middle of the square a number is in, across or along. */
+const middleOf = (v: number) => (Math.floor(v / CELL_M) + 0.5) * CELL_M
+
+/** The footprints of several parts of the city as one, a part's buildings after another's. */
+export function joinedFootprints(parts: Footprints[]): Footprints {
+  const all: Footprints = {
+    ids: parts.flatMap((p) => p.ids),
+    cells: new Float64Array(parts.reduce((n, p) => n + p.cells.length, 0)),
+    whose: new Uint16Array(parts.reduce((n, p) => n + p.whose.length, 0)),
+    years: new Int32Array(parts.reduce((n, p) => n + p.years.length, 0)),
+    bases: new Float64Array(parts.reduce((n, p) => n + p.ids.length, 0)),
+  }
+  let [at, before] = [0, 0]
+  for (const p of parts) {
+    all.cells.set(p.cells, at)
+    all.years.set(p.years, at * 2)
+    for (let i = 0; i < p.whose.length; i++) all.whose[at + i] = p.whose[i] + before
+    all.bases.set(p.bases, before)
+    at += p.cells.length
+    before += p.ids.length
+  }
+  return all
+}
+
 /** Takes the footprints of buildings, one after another, each a run of `tops` (Builder `tops`), start to end. */
 export function footprinter() {
   const cells: number[] = []
@@ -32,27 +56,43 @@ export function footprinter() {
     const { start, end } = building
     const k = buildings.push(building) - 1
     // The squares taken already, by the years they are taken for.
-    const taken = new Map<string, Set<number>>()
+    const taken = new Map<number, Map<number, Set<number>>>()
+    let mine = new Set<number>()
+    let from = NaN
+    let to = NaN
+    const take = (x: number, y: number) => {
+      const cell = cellOf(x, y)
+      if (mine.has(cell)) return
+      mine.add(cell)
+      cells.push(cell)
+      whose.push(k)
+      years.push(from, to)
+    }
+    // Run for every triangle of the known city: it makes no arrays.
     for (let i = start; i < end; i += 11) {
-      const [ax, ay, bx, by, cx, cy] = [0, 1, 3, 4, 6, 7].map((n) => tops[i + n])
-      const [from, to] = [tops[i + 9], tops[i + 10]]
-      const span = `${from},${to}`
-      if (!taken.has(span)) taken.set(span, new Set())
-      const mine = taken.get(span)!
-      const take = (x: number, y: number) => {
-        const cell = cellOf(x, y)
-        if (mine.has(cell)) return
-        mine.add(cell)
-        cells.push(cell)
-        whose.push(k)
-        years.push(from, to)
+      const ax = tops[i]
+      const ay = tops[i + 1]
+      const bx = tops[i + 3]
+      const by = tops[i + 4]
+      const cx = tops[i + 6]
+      const cy = tops[i + 7]
+      if (tops[i + 9] !== from || tops[i + 10] !== to) {
+        from = tops[i + 9]
+        to = tops[i + 10]
+        if (!taken.has(from)) taken.set(from, new Map())
+        const since = taken.get(from)!
+        if (!since.has(to)) since.set(to, new Set())
+        mine = since.get(to)!
       }
       take((ax + bx + cx) / 3, (ay + by + cy) / 3)
       const D = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
       if (Math.abs(D) < 1e-6) continue
-      const mid = (v: number) => (Math.floor(v / CELL_M) + 0.5) * CELL_M
-      for (let x = mid(Math.min(ax, bx, cx)); x <= Math.max(ax, bx, cx); x += CELL_M)
-        for (let y = mid(Math.min(ay, by, cy)); y <= Math.max(ay, by, cy); y += CELL_M) {
+      const x0 = middleOf(Math.min(ax, bx, cx))
+      const y0 = middleOf(Math.min(ay, by, cy))
+      const x1 = Math.max(ax, bx, cx)
+      const y1 = Math.max(ay, by, cy)
+      for (let x = x0; x <= x1; x += CELL_M)
+        for (let y = y0; y <= y1; y += CELL_M) {
           const u = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / D
           const v = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / D
           if (u >= 0 && v >= 0 && u + v <= 1) take(x, y)

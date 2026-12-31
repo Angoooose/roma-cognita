@@ -139,18 +139,25 @@ export class RomeMap {
       map.labels.load(),
       map.places.load(),
       map.plan.load(),
-      ...(close ? [model] : []),
     ]
     map.preloadTerrain()
     let loaded = 0
     opts.onProgress?.(0)
-    for (const l of loads) l.then(() => opts.onProgress?.(++loaded / loads.length))
+    const needed = close ? [...loads, model] : loads
+    for (const l of needed) l.then(() => opts.onProgress?.(++loaded / needed.length))
     await Promise.all(loads)
     // The plan lets the camera closer than the terrain alone would: the view asked for
     // was clamped before it loaded, so it is asked for again.
     map.view.state.distance = opts.camera.distance
     map.view.apply()
     if (map.plan.frame) map.terrain.setPlan(map.plan.frame)
+    if (close) {
+      // The ground's shaders take the page a second or so, which it has to spare while
+      // the model is built. `open` finds them ready.
+      map.updateTerrain()
+      map.compile(map.terrain.samples('view'))
+      await model
+    }
     map.holdAtRome()
     // Rome's monuments hang on the model's ground, and on their roofs while it stands.
     const anchorOf = map.places.anchorOf
@@ -275,6 +282,12 @@ export class RomeMap {
   }
   /** Whether what is left for `prewarm` is only the model's own shaders, which are light. */
   private groundBuilt = false
+
+  /** Whether the tiles drawn changed (TerrainTiles `update`). */
+  private updateTerrain() {
+    const ratio = this.renderer.getPixelRatio()
+    return this.terrain.update(this.view.camera, this.container.clientHeight * ratio, ratio)
+  }
 
   /** Loads the first view's terrain while there is nothing yet to draw it with. */
   private preloadTerrain() {
@@ -535,9 +548,7 @@ export class RomeMap {
     )
       this.dirty = true
 
-    const vpPx = this.container.clientHeight * this.renderer.getPixelRatio()
-    if (this.terrain.update(this.view.camera, vpPx, this.renderer.getPixelRatio()))
-      this.dirty = true
+    if (this.updateTerrain()) this.dirty = true
     if (this.opening === 'due') this.open()
     if (this.opening !== 'done') return
     // Whoever waits over Rome waits on these: they do not wait for the map to settle.

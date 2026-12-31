@@ -11,6 +11,7 @@ import {
   MOUND_FADE_M,
   MOUND_H_M,
   MOUND_R_M,
+  joined,
   type Mesh,
   type Pt,
   ROOF,
@@ -22,16 +23,16 @@ import { buildDesign, type Design, hasRuin, ownRuin } from './monuments.ts'
 import { free } from './free.ts'
 import { Frame, PART } from './architecture.ts'
 import { LEVEL } from './evidence.ts'
-import { type Footprints, footprinter } from './footprints.ts'
+import { type Footprints, footprinter, joinedFootprints } from './footprints.ts'
 import { gridOver, type GridFrame, thinTops } from './occlusionGrid.ts'
 import { mulberry32 } from './random.ts'
 import { crag, type Patch } from './crag.ts'
 import { builtLanes, laneField, wornLanes, type LaneField } from './lanes.ts'
-import { type Pickable, pickable, type Shapes, shapesOf } from './shapes.ts'
-import { type Capitals, gather } from './capitals.ts'
+import { joinedShapes, type Pickable, pickable, type Shapes, shapesOf } from './shapes.ts'
+import { type Built, type Capitals, gather } from './capitals.ts'
 import { StreetBuilder, type StreetDetail } from './street.ts'
-import { type MeshTile, tileIndex } from './tiles.ts'
-import { coarsen, inOrder } from './lod.ts'
+import { type MeshTile, sortedInto } from './tiles.ts'
+import { inOrder, laid, type Level, levelsOf } from './lod.ts'
 import { farmGround, type FarmGround } from './farms.ts'
 import { wharf, type WharfLine } from './harbour.ts'
 import { roadTomb, type RoadTomb } from './tombs.ts'
@@ -164,25 +165,82 @@ export function stonesOf(recorded: Monument['stone'] = []) {
   return [{ from: ALWAYS[0], stone: 'stucco' as Stone }, ...recorded]
 }
 
+/**
+ * A part of the city, built on its own: in a worker beside others (modelWorker.ts), and
+ * then put together with them (`assemble`).
+ */
+export interface Part {
+  mesh: Mesh
+  levels: Level[]
+  /** What overshadows its neighbours (Builder `allTops`), and the extent it lies in. */
+  tops: Float32Array[]
+  over: [number, number, number, number]
+  /** Its known buildings; `shapes` has no index: their triangles are the first of the mesh's. */
+  footprints: Footprints
+  shapes: Shapes
+  pick: Pickable
+  trees: number[][]
+  capitals: Built[]
+}
+
+/** The generated city, with its streets and trees. */
+export interface City extends Part {
+  street: StreetDetail
+  reeds: number[]
+  lanes: LaneField
+}
+
+/** The city's middle: local coordinates round it keep float32 precise. */
+function middle(meta: any) {
+  const all = meta.wall.flatMap((w: { pts: number[][] }) => w.pts) as number[][]
+  const mean = (k: number) => Math.round(all.reduce((s, p) => s + p[k], 0) / all.length)
+  return { all, ox: mean(0), oy: mean(1) }
+}
+
+type Known = { id: string; from: number; to: number }
+
+/** What was built, packed, with all that can be worked out without the other parts. */
+function partOf(b: Builder, known: Known[], ground: ReturnType<typeof footprinter>): Part {
+  const { runs: tops, over } = b.allTops()
+  const mesh = b.mesh()
+  const shapes = shapesOf(known, mesh)
+  const pick = pickable(shapes, mesh)
+  free(shapes.index)
+  shapes.index = new Uint32Array(0)
+  const levels = levelsOf(mesh)
+  const { trees, capitals } = b
+  return {
+    mesh,
+    levels,
+    tops,
+    over,
+    footprints: ground.done(),
+    shapes,
+    pick,
+    trees,
+    capitals,
+  }
+}
+
 /** The model from model.json, as parsed (`meta`), and model.bin (`bin`). */
 export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
-  const f = new Float32Array(bin)
-  // Local coordinates round the city's middle keep float32 precise.
-  const all = meta.wall.flatMap((w: { pts: number[][] }) => w.pts)
-  const ox = Math.round(all.reduce((s: number, p: number[]) => s + p[0], 0) / all.length)
-  const oy = Math.round(all.reduce((s: number, p: number[]) => s + p[1], 0) / all.length)
-  const b = new Builder(ox, oy)
+  return assemble(
+    meta,
+    [buildKnown(meta, 0, meta.monuments.length), buildCountry(meta)],
+    buildCity(meta, bin),
+  )
+}
 
+/** The known buildings from one to another of model.json's `monuments`. */
+export function buildKnown(meta: any, first: number, end: number): Part {
+  const { ox, oy } = middle(meta)
+  const b = new Builder(ox, oy)
   // A building refaced or rebuilt within its years is built once for each stone and
   // each form of its design, each standing for its own years; each span of works or
   // fire within them as itself (`raise`).
-  const known: {
-    id: string
-    from: number
-    to: number
-  }[] = []
+  const known: Known[] = []
   const ground = footprinter()
-  for (const whole of meta.monuments as Monument[]) {
+  for (const whole of (meta.monuments as Monument[]).slice(first, end)) {
     const m = whole.held
       ? { ...whole, years: [whole.years[0], whole.held] as [number, number] }
       : whole
@@ -222,13 +280,17 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     b.mergeForms(start)
     b.held = null
     const base = spansGround(m) ? undefined : m.base
-    ground.add({ id: m.id, start: top, end: b.topped, base }, b.tops)
+    ground.add({ id: m.id, start: top, end: b.topped, base }, b.topsNow)
     known.push({ id: m.id, from: start, to: b.mark() })
     b.settle()
   }
-  b.dates = ALWAYS
-  b.blocks = null
+  return partOf(b, known, ground)
+}
 
+/** The tombs and farms round the city, its quays, its aqueducts and its walls. */
+export function buildCountry(meta: any): Part {
+  const { ox, oy } = middle(meta)
+  const b = new Builder(ox, oy)
   b.level = LEVEL.generated
   // The tombs along the roads (pipeline tombs.ts): generated, each as a type found there,
   // its bare walls showing their blocks.
@@ -424,6 +486,14 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     b.dates = ALWAYS
   }
 
+  return partOf(b, [], footprinter())
+}
+
+/** The generated city, with its streets, and all that grows. */
+export function buildCity(meta: any, bin: ArrayBuffer): City {
+  const f = new Float32Array(bin)
+  const { ox, oy } = middle(meta)
+  const b = new Builder(ox, oy)
   // The generated city (pipeline city.ts): stucco in a narrow range, or bare rubble
   // (finish.ts), under one terracotta, varied a little lot by lot. A building on the site of a later
   // monument goes when it comes; one the city grew into comes in its year (`since`).
@@ -634,10 +704,37 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     b.tree(kind, x, y, r, ground, inEarth[i] ? IN_EARTH : 0)
   })
   b.dates = ALWAYS
-  // And those the known buildings have in their grounds.
-  const forms = b.trees.map((t) => treeForm(t))
+  // The Tiber Island's outline is its whole ground, lanes and all.
+  const sites = (meta.monuments as Monument[])
+    .filter((m) => m.clear !== false)
+    .flatMap((m) => m.rings.map((ring) => ({ ring, years: m.years })))
+  const lanes = laneField([
+    ...builtLanes(meta.streets?.local ?? [], houses, sites),
+    ...wornLanes(meta.streets?.worn ?? []),
+  ])
+  return { ...partOf(b, [], footprinter()), street: street.done(), reeds, lanes }
+}
+
+/** The known buildings from one to another, or one of the parts there is one of. */
+export type What = [number, number] | 'country' | 'city'
+
+export const buildPart = (meta: any, bin: ArrayBuffer, what: What): Part =>
+  what === 'city'
+    ? buildCity(meta, bin)
+    : what === 'country'
+      ? buildCountry(meta)
+      : buildKnown(meta, ...what)
+
+/** The model of its parts: the known buildings', in their order, the country and the city. */
+export function assemble(meta: any, others: Part[], city: City): BuiltModel {
+  const { all, ox, oy } = middle(meta)
+  const parts: Part[] = [...others, city]
+  // The trees, with those the known buildings have in their grounds.
+  const forms = parts.flatMap((p) => p.trees).map((t) => treeForm(t))
+  const shade = new Builder(ox, oy)
   for (const [x, y, , , R, , Z, , , , , , from, to, flat] of forms)
-    b.overshadow(x, y, R, Z + footOf(flat), from, to)
+    shade.overshadow(x, y, R, Z + footOf(flat), from, to)
+  const under = shade.allTops()
   const trees = tileTrees(forms.map(([x, y, ...rest]) => [x - ox, y - oy, ...rest]))
 
   // The model's ground reaches round the aqueducts too.
@@ -656,18 +753,32 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     Math.max(...ys),
   ]
   // Made and let go of before the mesh is put together, which takes the most room.
-  const { runs, over } = b.allTops()
-  const frame = gridOver(over)
+  const overs = [...parts.map((p) => p.over), under.over]
+  const frame = gridOver([
+    Math.min(...overs.map((o) => o[0])),
+    Math.min(...overs.map((o) => o[1])),
+    Math.max(...overs.map((o) => o[2])),
+    Math.max(...overs.map((o) => o[3])),
+  ])
+  const runs = [...parts.flatMap((p) => p.tops), ...under.runs]
   const tops = thinTops(runs, frame)
   free(...runs)
-  const mesh = b.mesh()
-  const shapes = shapesOf(known, mesh)
-  const tiles = tileIndex(mesh)
+  const sized = parts.map((p) => ({
+    ...p,
+    vertices: p.mesh.attributes.ground.array.length,
+    triangles: p.mesh.index.length / 3,
+  }))
+  const mesh = joined(parts.map((p) => p.mesh))
+  // The known buildings are first in the mesh, and nothing stands between them, so its
+  // index is theirs as it is.
+  const shapes = joinedShapes(sized)
+  shapes.index = mesh.index.slice(0, shapes.starts[shapes.ids.length])
+  const { tiles, place } = sortedInto(mesh)
   const whole = mesh.index
-  mesh.index = coarsen(mesh, tiles)
-  free(whole)
+  mesh.index = laid(whole, tiles, sized, place)
+  free(whole, place)
   inOrder(mesh, tiles, shapes.index)
-  const pick = pickable(shapes, mesh)
+  const pick = joinedPicks(parts.map((p) => p.pick))
   const bounds: [number, number, number, number] = [
     Infinity,
     Infinity,
@@ -687,16 +798,12 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     bounds[2] = Math.max(bounds[2], x + R)
     bounds[3] = Math.max(bounds[3], y + R)
   }
-  // The Tiber Island's outline is its whole ground, lanes and all.
-  const sites = (meta.monuments as Monument[])
-    .filter((m) => m.clear !== false)
-    .flatMap((m) => m.rings.map((ring) => ({ ring, years: m.years })))
   return {
     mesh,
     tiles,
     tops,
     frame,
-    footprints: ground.done(),
+    footprints: joinedFootprints(parts.map((p) => p.footprints)),
     shapes,
     pick,
     origin: [ox, oy],
@@ -705,16 +812,31 @@ export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
     waterLevel: meta.waterLevel,
     riverCourse: meta.riverCourse ?? [],
     ribbons: meta.ribbons ?? [],
-    reeds: new Float32Array(reeds),
+    reeds: new Float32Array(city.reeds),
     pools: poolsOf(meta.monuments),
-    street: street.done(),
-    capitals: gather(b.capitals, ox, oy, COURSE),
+    street: city.street,
+    capitals: gather(
+      parts.flatMap((p) => p.capitals),
+      ox,
+      oy,
+      COURSE,
+    ),
     trees,
-    lanes: laneField([
-      ...builtLanes(meta.streets?.local ?? [], houses, sites),
-      ...wornLanes(meta.streets?.worn ?? []),
-    ]),
+    lanes: city.lanes,
   }
+}
+
+function joinedPicks(parts: Pickable[]): Pickable {
+  const sized = parts.map(({ shapes, attributes }) => ({
+    shapes,
+    vertices: attributes.ground.array.length,
+  }))
+  const shapes = joinedShapes(sized)
+  const none = new Uint32Array(0)
+  const { attributes } = joined(
+    parts.map((p) => ({ attributes: p.attributes, index: none.slice() })),
+  )
+  return { shapes, attributes }
 }
 
 /**

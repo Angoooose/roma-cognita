@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
-import { CELLS_M, coarsen, inOrder } from '../src/rome/lod.ts'
-import { passingIn, runIn, tileIndex } from '../src/rome/tiles.ts'
+import { joined } from '../src/rome/builder.ts'
+import { CELLS_M, coarsen, inOrder, laid, levelsOf } from '../src/rome/lod.ts'
+import { passingIn, runIn, sortedInto, tileIndex } from '../src/rome/tiles.ts'
 
 /** Upright boxes, `size` metres a side, two triangles a wall, each standing from year a to z. */
 function boxes(list: { at: [number, number]; size: number; years: [number, number] }[]) {
@@ -124,4 +125,37 @@ it('paints no wall with a corner of its neighbour', () => {
           expect(colour.array[v * 4]).toBe(colour.array[a * 4])
         }
       }
+})
+
+it('comes to the same built in parts as whole', () => {
+  // Far enough apart that no corner of one part is near another's.
+  const cuts = [list.slice(0, 30), list.slice(30, 40), list.slice(40)]
+  const drawn = (mesh: ReturnType<typeof boxes>, tiles: ReturnType<typeof tileIndex>) =>
+    [tiles, ...CELLS_M.map((_, l) => tiles.map((t) => t.coarser![l]))].map((level) =>
+      level.map((t) => ({
+        starts: Array.from(t.starts, (s) => s - t.start),
+        passing: t.passing.map((p) => ({
+          ...p,
+          start: p.start - t.start,
+          end: p.end - t.start,
+        })),
+        corners: Array.from(mesh.index.subarray(t.start, t.start + t.count), (v) => [
+          ...mesh.attributes.position.array.slice(v * 3, v * 3 + 3),
+        ]),
+      })),
+    )
+  const whole = boxes(list)
+  const wholeTiles = tileIndex(whole)
+  whole.index = coarsen(whole, wholeTiles)
+
+  const parts = cuts.map(boxes)
+  const sized = parts.map((p) => ({
+    levels: levelsOf(p),
+    vertices: p.attributes.ground.array.length,
+    triangles: p.index.length / 3,
+  }))
+  const mesh = joined(parts)
+  const { tiles, place } = sortedInto(mesh)
+  mesh.index = laid(mesh.index, tiles, sized, place)
+  expect(drawn(mesh, tiles)).toEqual(drawn(whole, wholeTiles))
 })

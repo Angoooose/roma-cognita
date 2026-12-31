@@ -50,21 +50,30 @@ function slotOf(from: number, to: number) {
  * what is out of view, or out of the reach of the shadows in it, is not drawn; and
  * each tile's by their years (`slotOf`), so that most of what does not stand is not.
  */
-export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
+export function tileIndex(mesh: Mesh): MeshTile[] {
+  return sortedInto(mesh).tiles
+}
+
+/** `tileIndex`, and where it put each triangle. */
+export function sortedInto({ index, attributes }: Mesh) {
   const pos = attributes.position.array
   const ground = attributes.ground.array
   const years = attributes.years.array
   const part = attributes.part.array
   const skin = attributes.skin?.array
   const n = index.length / 3
-  const key = new Map<string, number>()
+  const key = new Map<number, number>()
+  let [last, lastAt] = [NaN, 0]
   const of = new Uint32Array(n)
   const slot = new Uint16Array(n)
   const tiles: MeshTile[] = []
   for (let t = 0; t < n; t++) {
     const v = index[t * 3]
-    const k = `${Math.floor(pos[v * 3] / MESH_TILE_M)},${Math.floor(pos[v * 3 + 1] / MESH_TILE_M)}`
-    let i = key.get(k)
+    const k =
+      Math.floor(pos[v * 3] / MESH_TILE_M) * 65536 +
+      Math.floor(pos[v * 3 + 1] / MESH_TILE_M)
+    // Most stand in the same tile as the one built before.
+    let i = k === last ? lastAt : key.get(k)
     if (i === undefined) {
       key.set(k, (i = tiles.length))
       tiles.push({
@@ -77,6 +86,8 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
         works: new Uint8Array(YEARS),
       })
     }
+    last = k
+    lastAt = i
     of[t] = i
     slot[t] = slotOf(years[v * 4], years[v * 4 + 1])
     const tile = tiles[i]
@@ -84,11 +95,16 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
     tile.starts[slot[t] + 1] += 3
     for (let c = 0; c < 3; c++) {
       const w = index[t * 3 + c]
-      const at = [pos[w * 3], pos[w * 3 + 1], ground[w] * EXAGGERATION + pos[w * 3 + 2]]
-      for (let a = 0; a < 3; a++) {
-        tile.min[a] = Math.min(tile.min[a], at[a])
-        tile.max[a] = Math.max(tile.max[a], at[a])
-      }
+      const x = pos[w * 3]
+      const y = pos[w * 3 + 1]
+      const z = ground[w] * EXAGGERATION + pos[w * 3 + 2]
+      const { min, max } = tile
+      if (x < min[0]) min[0] = x
+      if (x > max[0]) max[0] = x
+      if (y < min[1]) min[1] = y
+      if (y > max[1]) max[1] = y
+      if (z < min[2]) min[2] = z
+      if (z > max[2]) max[2] = z
       if (part[w * 2] < WHOLE_M)
         tile.works.fill(
           1,
@@ -112,10 +128,12 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
     return t.starts.slice()
   })
   const old = index.slice()
+  const place = new Uint32Array(n)
   for (let t = 0; t < n; t++) {
     const at = next[of[t]][slot[t]]
     for (let c = 0; c < 3; c++) index[at + c] = old[t * 3 + c]
     next[of[t]][slot[t]] += 3
+    place[t] = at / 3
   }
   free(old, of, slot)
   // Scaffolds and successive forms of a building can share a first year but
@@ -130,7 +148,7 @@ export function tileIndex({ index, attributes }: Mesh): MeshTile[] {
       else passing.push({ start: i, end: i + 3, from, to })
     }
   }
-  return tiles
+  return { tiles, place }
 }
 
 const onMap = (year: number) => Math.min(LAST, Math.max(FIRST, year)) - FIRST

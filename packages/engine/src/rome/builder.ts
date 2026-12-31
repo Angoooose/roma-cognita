@@ -478,6 +478,10 @@ export class Builder {
   get tops() {
     return this.topsOf.done()
   }
+  /** The same, to be read at once: what is built next writes over it. */
+  get topsNow() {
+    return this.topsOf.a.subarray(0, this.topsOf.n)
+  }
   /** How many numbers the tops not yet packed hold so far. */
   get topped() {
     return this.topsOf.n
@@ -1605,22 +1609,18 @@ export class Builder {
    * both, and one that never stands is dropped. What is drawn in any year is the same.
    */
   mergeForms(from: number) {
+    const start = this.since(from)
     const n = this.pos.n / 3
     const [P, G, Y, Q] = [this.pos.a, this.base.a, this.years.a, this.part.a]
     const V = this.levels.a
-    // What must be the same, and how many numbers a vertex has of each.
-    const own: [ArrayLike<number>, number][] = [
-      [P, 3],
-      [G, 1],
-      [this.normal.a, 3],
-      [this.colour.a, 3],
-      [this.skin.a, 4],
-    ]
+    const [N, K, S] = [this.normal.a, this.colour.a, this.skin.a]
     const same = (i: number, j: number) => {
       if (V[i / 3] !== V[j / 3]) return false
-      for (const [a, size] of own)
-        for (let c = 0; c < size * 3; c++)
-          if (a[i * size + c] !== a[j * size + c]) return false
+      for (let c = 0; c < 9; c++) if (P[i * 3 + c] !== P[j * 3 + c]) return false
+      for (let c = 0; c < 3; c++) if (G[i + c] !== G[j + c]) return false
+      for (let c = 0; c < 9; c++)
+        if (N[i * 3 + c] !== N[j * 3 + c] || K[i * 3 + c] !== K[j * 3 + c]) return false
+      for (let c = 0; c < 12; c++) if (S[i * 4 + c] !== S[j * 4 + c]) return false
       return true
     }
     const partBuilt = (i: number) => Y[i * 4 + 2] <= Y[i * 4 + 3]
@@ -1628,28 +1628,36 @@ export class Builder {
       for (let k = 0; k < 6; k++) if (Q[i * 2 + k] !== Q[j * 2 + k]) return false
       return Y[i * 4 + 2] === Y[j * 4 + 2] && Y[i * 4 + 3] === Y[j * 4 + 3]
     }
-    const kept = new Map<number, number[]>()
-    const bits = new Float32Array(3)
+    // The triangles kept, by a number made of their corners: the first of each number, the
+    // last, and after each the next, so that they are looked through in order.
+    let size = 1024
+    while (size < (n - start) / 3) size *= 2
+    const heads = new Int32Array(size).fill(-1)
+    const tails = new Int32Array(size)
+    const nexts = new Int32Array((n - start) / 3).fill(-1)
+    const bits = new Float32Array(9)
     const word = new Int32Array(bits.buffer)
-    const start = this.since(from)
     let to = start
     for (let i = start; i < n; i += 3) {
-      const [first, last] = [Y[i * 4], Y[i * 4 + 1]]
+      const first = Y[i * 4]
+      const last = Y[i * 4 + 1]
       if (first > last) continue
+      for (let c = 0; c < 9; c++) bits[c] = P[i * 3 + c]
       let key = 0
-      for (let v = 0; v < 3; v++) {
-        bits.set([P[(i + v) * 3], P[(i + v) * 3 + 1], P[(i + v) * 3 + 2]])
-        for (let c = 0; c < 3; c++) key = (Math.imul(key, 31) + word[c]) | 0
-      }
-      const like = kept.get(key)
+      for (let c = 0; c < 9; c++) key = (Math.imul(key, 31) + word[c]) | 0
+      const slot = (key ^ (key >>> 15)) & (size - 1)
       // One span part-built is all a triangle can hold: that of either form, or of both.
-      const j = like?.find(
-        (o) =>
-          Y[o * 4 + 1] + 1 === first &&
-          same(o, i) &&
-          (!partBuilt(o) || !partBuilt(i) || samePart(o, i)),
+      let j = heads[slot]
+      while (
+        j >= 0 &&
+        !(
+          Y[j * 4 + 1] + 1 === first &&
+          same(j, i) &&
+          (!partBuilt(j) || !partBuilt(i) || samePart(j, i))
+        )
       )
-      if (j !== undefined) {
+        j = nexts[(j - start) / 3]
+      if (j >= 0) {
         const span = partBuilt(i)
         for (let v = 0; v < 3; v++) {
           Y[(j + v) * 4 + 1] = last
@@ -1662,14 +1670,25 @@ export class Builder {
         continue
       }
       if (to !== i) {
-        for (const [a, size] of [...own, [Y, 4], [Q, 2]] as [Float32Array, number][])
-          a.copyWithin(to * size, i * size, (i + 3) * size)
+        for (let c = 0; c < 9; c++) {
+          P[to * 3 + c] = P[i * 3 + c]
+          N[to * 3 + c] = N[i * 3 + c]
+          K[to * 3 + c] = K[i * 3 + c]
+        }
+        for (let c = 0; c < 12; c++) {
+          S[to * 4 + c] = S[i * 4 + c]
+          Y[to * 4 + c] = Y[i * 4 + c]
+        }
+        for (let c = 0; c < 6; c++) Q[to * 2 + c] = Q[i * 2 + c]
+        for (let c = 0; c < 3; c++) G[to + c] = G[i + c]
         V[to / 3] = V[i / 3]
       }
-      if (like) like.push(to)
-      else kept.set(key, [to])
+      if (heads[slot] < 0) heads[slot] = to
+      else nexts[(tails[slot] - start) / 3] = to
+      tails[slot] = to
       to += 3
     }
+    free(heads, tails, nexts)
     for (const [a, size] of [
       [this.pos, 3],
       [this.base, 1],
@@ -1700,29 +1719,7 @@ export class Builder {
     const runs = this.packed
     this.packed = []
     this.clear()
-    const corners = runs.reduce((sum, m) => sum + m.index.length, 0)
-    const index = new Uint32Array(corners)
-    let [at, before] = [0, 0]
-    for (const run of runs) {
-      for (let i = 0; i < run.index.length; i++) index[at + i] = run.index[i] + before
-      at += run.index.length
-      before += run.attributes.ground.array.length
-      free(run.index)
-    }
-    // An attribute at a time, letting go of its runs, so that there are never two of all.
-    const attributes: Mesh['attributes'] = {}
-    for (const [name, a] of Object.entries(runs[0].attributes)) {
-      const own = a.array.constructor as Float32ArrayConstructor
-      const array = new own(before * a.itemSize)
-      let k = 0
-      for (const run of runs) {
-        array.set(run.attributes[name].array, k)
-        k += run.attributes[name].array.length
-        free(run.attributes[name].array)
-      }
-      attributes[name] = { ...a, array }
-    }
-    return { attributes, index }
+    return joined(runs)
   }
 
   /** What is not yet packed, as `mesh` has it. */
@@ -1812,6 +1809,33 @@ export class Builder {
       index,
     }
   }
+}
+
+/** One mesh of several, their triangles one mesh's after another's. Theirs are let go of. */
+export function joined(runs: Mesh[]): Mesh {
+  const corners = runs.reduce((sum, m) => sum + m.index.length, 0)
+  const index = new Uint32Array(corners)
+  let [at, before] = [0, 0]
+  for (const run of runs) {
+    for (let i = 0; i < run.index.length; i++) index[at + i] = run.index[i] + before
+    at += run.index.length
+    before += run.attributes.ground.array.length
+    free(run.index)
+  }
+  // An attribute at a time, letting go of its runs, so that there are never two of all.
+  const attributes: Mesh['attributes'] = {}
+  for (const [name, a] of Object.entries(runs[0].attributes)) {
+    const own = a.array.constructor as Float32ArrayConstructor
+    const array = new own(before * a.itemSize)
+    let k = 0
+    for (const run of runs) {
+      array.set(run.attributes[name].array, k)
+      k += run.attributes[name].array.length
+      free(run.attributes[name].array)
+    }
+    attributes[name] = { ...a, array }
+  }
+  return { attributes, index }
 }
 
 /** Whether vertices `i` and `j` have the same `k` values in `a`. */
