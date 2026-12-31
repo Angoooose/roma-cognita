@@ -1504,13 +1504,17 @@ What is known and what is generated are kept apart in the data too:
     with a wing or two round a small court; a workshop a shed along a walled yard. Behind most is
     worked ground, of the uses above. Their plans and sizes are guesses. A house and its yard stand on one
     level, so no slope comes up through its garden. In the Emporium
-    (model.ts) a grid of blocks square to the Porticus Aemilia holds the kinds a
+    (model.ts) blocks hold the kinds a
     river port's warehouse quarter had on the Marble Plan and at Ostia:
     storerooms round courts, long ranges, timber and stone yards ("inter
     lignarios", Livy 35.41.10). Storerooms have a door each on their court or yard, and one high slit
     for light; a court has a gateway and, where there is room, porticoes, as the Horrea Galbana's had
-    colonnades. Each block stands on one level. Between them run streets of worn earth, no paving
-    being recorded, with broader ones along both sides of the Porticus: the one behind it, towards the
+    colonnades. The blocks lie on two grids, as the walls
+    Lanciani mapped do (_Forma Urbis_, sheet 40): square to the Porticus Aemilia, and, south-east of
+    the street behind it, square to the Horrea Galbana, some 15° round. Each block stands on one level,
+    built up a little over the low side of a slope and cut into the high side; where the ground falls
+    more than 5.5 m under it, it is made smaller or left out. Between them run streets of worn earth
+    (Lanciani shows stone paving on two of them, but nothing dates it), with broader ones along both sides of the Porticus: the one behind it, towards the
     Horrea Galbana, was "a major artery" (Digital Augustan Rome, Emporium). The timber, stone, jars,
     sacks and carts in the yards are generated. No building comes within 8 m of a road's line, 6 m of an earth way's (round the docks, from the bridges and gates) or
     3 m of the middle of a field lane,

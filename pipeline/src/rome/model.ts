@@ -935,6 +935,30 @@ const HORREA = {
   trim: [0, 5, 10, 15],
   least: 13,
   portico: 2.5,
+  /**
+   * A block's one level on a slope: built up over its lowest ground by up to `up` metres, the
+   * hill cut back to it above that, `cut` metres out from its walls; where its ground falls
+   * more than `fall`, it is cut smaller or not built.
+   */
+  terrace: { up: 3, fall: 5.5, cut: 3.5 },
+  /**
+   * The ground laid out on the line of the Horrea Galbana and not of the Porticus Aemilia,
+   * lon/lat: every wall found south-east of the street behind the Porticus and east of the
+   * one to the Horrea Lolliana runs so (Lanciani, Forma Urbis, sheet 40); those beyond run
+   * with the Porticus.
+   */
+  turned: [
+    [12.4795, 41.8819],
+    [12.477255, 41.88109],
+    [12.475741, 41.880582],
+    [12.47478, 41.8802],
+    [12.473582, 41.879441],
+    [12.473855, 41.87812],
+    [12.474164, 41.877296],
+    [12.4746, 41.8745],
+    [12.4815, 41.8745],
+    [12.4815, 41.8819],
+  ] as [number, number][],
 }
 /** A walk's roof column where rooms open on it, so that it has no wall of its own at its back (engine `Builder.walk`). */
 const OPEN_BEHIND = 1
@@ -4446,8 +4470,8 @@ export function bakeModel(m: ModelInput) {
   for (const [n, mo] of monuments.entries()) {
     const d = mo.design
     const before = d?.d.before
-    const filled = d?.d.phases?.find((ph) => ph.extent)?.from
-    if (!d || !before || filled === undefined) continue
+    if (!d || !before) continue
+    const filled = d.d.phases?.find((ph) => ph.extent)?.from ?? yearsOf(mo.id)[0]
     const on = ([u, v]: Pt): Pt => [
       d.centre[0] + d.axis[1] * u + d.axis[0] * v,
       d.centre[1] - d.axis[0] * u + d.axis[1] * v,
@@ -4470,6 +4494,25 @@ export function bakeModel(m: ModelInput) {
       }
     for (const { ring, h, roof, tone } of homes)
       lot(ring, h, LOT_KIND.house, roof, tone, undefined, filled - 1)
+    if (before.plots && d.d.size) {
+      const { across, along, lane } = before.plots
+      const [w, l] = [(d.d.size[0] + lane) / across, (d.d.size[1] + lane) / along]
+      const uses = [USE.vegetables, USE.vines, USE.orchard, USE.vegetables]
+      for (let i = 0; i < across; i++)
+        for (let j = 0; j < along; j++) {
+          const [u, v] = [-d.d.size[0] / 2 + i * w, -d.d.size[1] / 2 + j * l]
+          const [a, b] = [u + w - lane, v + l - lane]
+          const ring = (
+            [
+              [u, v],
+              [a, v],
+              [a, b],
+              [u, b],
+            ] as Pt[]
+          ).map(on)
+          plant(ring, uses[Math.floor(draw() * uses.length)], draw(), [-100000, filled - 1])
+        }
+    }
     for (const l of before.lanes)
       pulledDown.push({ pts: l.map(on), years: [-100000, filled - 1], wide: -0.2 })
   }
@@ -5304,9 +5347,42 @@ export function bakeModel(m: ModelInput) {
       emporium.pts.reduce((s, q) => s + q[0], 0) / emporium.pts.length,
       emporium.pts.reduce((s, q) => s + q[1], 0) / emporium.pts.length,
     ]
-    const [ca, sa] = [Math.cos(emporiumAngle), Math.sin(emporiumAngle)]
-    const { cell, deep, street: gap, trim, least } = HORREA
-    const taken = new Set<string>()
+    const { cell, deep, street: gap, trim, least, terrace } = HORREA
+    // Its two grids: the Porticus Aemilia's, and the Horrea Galbana's, laid from its sides.
+    const turned = HORREA.turned.map(([lon, lat]) => projection.forward(lon, lat) as Pt)
+    turned.push(turned[0])
+    const galbana = monuments.find((mo) => mo.id === 'horrea-galbana')?.design
+    const lines = [{ from: [ex, ey] as Pt, angle: emporiumAngle, seed: 0, on: false }]
+    if (galbana) {
+      const angle = -Math.atan2(galbana.axis[0], galbana.axis[1])
+      const [c, s] = [Math.cos(angle), Math.sin(angle)]
+      const [u, v] = [
+        galbana.size[0] / 2 + gap + cell / 2,
+        galbana.size[1] / 2 + gap + deep / 2,
+      ]
+      const [x, y] = galbana.centre
+      lines.push({
+        from: [x + c * u - s * v, y + s * u + c * v],
+        angle,
+        seed: 5e5,
+        on: true,
+      })
+    }
+    const planned = new FootprintGrid(30)
+    /** The one level a block's ground is made, or null where it falls too far. */
+    const terraced = ([a, b, , d]: Pt[]) => {
+      let [lo, hi] = [Infinity, -Infinity]
+      for (let u = 0; u <= 1; u += 0.125)
+        for (let v = 0; v <= 1; v += 0.125) {
+          const z = at(
+            a[0] + (b[0] - a[0]) * u + (d[0] - a[0]) * v,
+            a[1] + (b[1] - a[1]) * u + (d[1] - a[1]) * v,
+          )
+          lo = Math.min(lo, z)
+          hi = Math.max(hi, z)
+        }
+      return hi - lo > terrace.fall ? null : Math.min(hi, lo + terrace.up)
+    }
     /** The blocks with room to stand, each with its roofs, before the years are given out. */
     const blocks: {
       key: number
@@ -5322,163 +5398,189 @@ export function bakeModel(m: ModelInput) {
     const unbuilt = (ring: Pt[]) => {
       const [a, b, , d] = ring
       for (let u = 0; u <= 1; u += 0.125)
-        for (let v = 0; v <= 1; v += 0.125)
-          if (
-            lots.near(
-              [
-                a[0] + (b[0] - a[0]) * u + (d[0] - a[0]) * v,
-                a[1] + (b[1] - a[1]) * u + (d[1] - a[1]) * v,
-              ],
-              1,
-            )
-          )
-            return false
+        for (let v = 0; v <= 1; v += 0.125) {
+          const p: Pt = [
+            a[0] + (b[0] - a[0]) * u + (d[0] - a[0]) * v,
+            a[1] + (b[1] - a[1]) * u + (d[1] - a[1]) * v,
+          ]
+          if (lots.near(p, 1) || planned.near(p, gap - 2)) return false
+        }
       return true
     }
-    for (let j = -16; j <= 16; j++)
-      for (let i = -24; i <= 24; i++) {
-        if (taken.has(`${i},${j}`)) continue
-        const r = mulberry32(i * 1000 + j * 7 + 99)
-        // Some blocks take the next cell along too.
-        const span = r() < 0.35 && !taken.has(`${i + 1},${j}`) ? 2 : 1
-        const w = cell * span + gap * (span - 1)
-        const d = deep
-        const [u, v] = [i * (cell + gap) + (w - cell) / 2, j * (deep + gap)]
-        const c: Pt = [ex + ca * u - sa * v, ey + sa * u + ca * v]
-        if (!inRing(c, emporium.pts) || overRiver(c)) continue
-        const at = (a: number, b: number): Pt => [
-          c[0] + ca * a - sa * b,
-          c[1] + sa * a + ca * b,
-        ]
-        // A box in the block's frame: `a` along the street, `b` across, from its middle. Its
-        // front is its side to the street before it, or as `facing` turns it: a quarter turn
-        // at a time, towards the right, the back and the left.
-        const box = (a0: number, a1: number, b0: number, b1: number, facing = 0): Pt[] => {
-          const q = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)]
-          return [...q.slice(facing), ...q.slice(0, facing)]
-        }
-        const [RIGHT, BACK, LEFT] = [1, 2, 3]
-        // The largest it can be here, cut back on the sides where something stands or runs.
-        const cuts = trim
-          .flatMap((a0) =>
-            trim.flatMap((a1) => trim.flatMap((b0) => trim.map((b1) => [a0, a1, b0, b1]))),
-          )
-          .map((q) => [q, (w - q[0] - q[1]) * (d - q[2] - q[3])] as [number[], number])
-          .filter(([q]) => w - q[0] - q[1] >= least && d - q[2] - q[3] >= least)
-          .sort((p, q) => q[1] - p[1])
-        const cut = cuts.find(([[a0, a1, b0, b1]]) => {
-          const ring = box(-w / 2 + a0, w / 2 - a1, -d / 2 + b0, d / 2 - b1)
-          return fits(ring) && unbuilt(ring)
-        })?.[0]
-        if (!cut) continue
-        // Its middle, moved as it was cut back, and its own small set-back from the street.
-        const [du, dv] = [(cut[0] - cut[1]) / 2, (cut[2] - cut[3]) / 2]
-        c[0] += ca * du - sa * dv
-        c[1] += sa * du + ca * dv
-        const [sw, sd] = [w - cut[0] - cut[1] - r() * 1.5, d - cut[2] - cut[3] - r() * 2]
-        for (let k = 0; k < span; k++) taken.add(`${i + k},${j}`)
-        const tone = r()
-        const storeys = r() < 0.4 ? 2 : 1
-        const h = storeys === 2 ? 7.5 + r() * 1.5 : 4.8 + r() * 1.2
-        const rd = Math.min(6 + r() * 3, sw * 0.36, sd * 0.36)
-        const [A, B] = [sw / 2, sd / 2]
-        const parts: [Pt[], number, number, number][] = []
-        const add = (ring: Pt[], hh: number, kind: number, roof: number) =>
-          parts.push([ring, hh, kind, roof])
-        // Built outward from the wharf and its great hall, unevenly.
-        const from = Math.hypot(c[0] - ex, c[1] - ey) / reach
-        const block = {
-          key: from * 0.6 + hash2(i * 13.1 + 5, j * 7.7 - 3) * 0.4,
-          size: 0,
-          tone,
-          parts,
-          whole: box(-A, A, -B, B),
-          gate: false,
-        }
-        blocks.push(block)
-        const pick = r()
-        /** What a yard is for: timber most of all near the Porta Trigemina (Livy 35.41.10). */
-        const store = [USE.timber, USE.jars, USE.stone][Math.floor(r() * 3)]
-        /** A court from `a0` to `a1`, and the porticoes round it where there is room. */
-        const court = (a0: number, a1: number) => {
-          const [b0, b1] = [-B + rd, B - rd]
-          add(box(a0, a1, b0, b1), 0, LOT_KIND.yard, USE.court)
-          if (Math.min(a1 - a0, b1 - b0) < HORREA.portico * 2 + 5) return
-          const t = HORREA.portico
-          const high = Math.min(3.1, h - 1.4)
-          const outer = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)]
-          const inner = [
-            at(a0 + t, b0 + t),
-            at(a1 - t, b0 + t),
-            at(a1 - t, b1 - t),
-            at(a0 + t, b1 - t),
+    for (const {
+      from: [ox, oy],
+      angle,
+      seed,
+      on,
+    } of lines) {
+      const [ca, sa] = [Math.cos(angle), Math.sin(angle)]
+      const taken = new Set<string>()
+      for (let j = -16; j <= 16; j++)
+        for (let i = -24; i <= 24; i++) {
+          if (taken.has(`${i},${j}`)) continue
+          const r = mulberry32(i * 1000 + j * 7 + 99 + seed)
+          // Some blocks take the next cell along too.
+          const span = r() < 0.35 && !taken.has(`${i + 1},${j}`) ? 2 : 1
+          const w = cell * span + gap * (span - 1)
+          const d = deep
+          const [u, v] = [i * (cell + gap) + (w - cell) / 2, j * (deep + gap)]
+          const c: Pt = [ox + ca * u - sa * v, oy + sa * u + ca * v]
+          if (!inRing(c, emporium.pts) || overRiver(c)) continue
+          if (lines.length > 1 && inRing(c, turned) !== on) continue
+          const at = (a: number, b: number): Pt => [
+            c[0] + ca * a - sa * b,
+            c[1] + sa * a + ca * b,
           ]
-          for (let k = 0; k < 4; k++) {
-            const l = (k + 1) % 4
-            add([outer[k], outer[l], inner[l], inner[k]], high, LOT_KIND.walk, OPEN_BEHIND)
+          // A box in the block's frame: `a` along the street, `b` across, from its middle. Its
+          // front is its side to the street before it, or as `facing` turns it: a quarter turn
+          // at a time, towards the right, the back and the left.
+          const box = (
+            a0: number,
+            a1: number,
+            b0: number,
+            b1: number,
+            facing = 0,
+          ): Pt[] => {
+            const q = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)]
+            return [...q.slice(facing), ...q.slice(0, facing)]
           }
-        }
-        if (pick < 0.52) {
-          // Storerooms round a court, or two courts with a range between them, each room's
-          // door on the court, and one gateway to the street.
-          block.gate = true
-          const low = h - 0.25
-          add(box(-A, A, -B, -B + rd, BACK), h, LOT_KIND.warehouse, ROOF.hip)
-          add(box(-A, A, B - rd, B), h, LOT_KIND.warehouse, ROOF.hip)
-          add(box(-A, -A + rd, -B + rd, B - rd, RIGHT), low, LOT_KIND.warehouse, ROOF.along)
-          add(box(A - rd, A, -B + rd, B - rd, LEFT), low, LOT_KIND.warehouse, ROOF.along)
-          if (sw > 40) {
+          const [RIGHT, BACK, LEFT] = [1, 2, 3]
+          // The largest it can be here, cut back on the sides where something stands or runs.
+          const cuts = trim
+            .flatMap((a0) =>
+              trim.flatMap((a1) =>
+                trim.flatMap((b0) => trim.map((b1) => [a0, a1, b0, b1])),
+              ),
+            )
+            .map((q) => [q, (w - q[0] - q[1]) * (d - q[2] - q[3])] as [number[], number])
+            .filter(([q]) => w - q[0] - q[1] >= least && d - q[2] - q[3] >= least)
+            .sort((p, q) => q[1] - p[1])
+          const cut = cuts.find(([[a0, a1, b0, b1]]) => {
+            const ring = box(-w / 2 + a0, w / 2 - a1, -d / 2 + b0, d / 2 - b1)
+            return fits(ring) && terraced(ring) !== null && unbuilt(ring)
+          })?.[0]
+          if (!cut) continue
+          // Its middle, moved as it was cut back, and its own small set-back from the street.
+          const [du, dv] = [(cut[0] - cut[1]) / 2, (cut[2] - cut[3]) / 2]
+          c[0] += ca * du - sa * dv
+          c[1] += sa * du + ca * dv
+          const [sw, sd] = [w - cut[0] - cut[1] - r() * 1.5, d - cut[2] - cut[3] - r() * 2]
+          for (let k = 0; k < span; k++) taken.add(`${i + k},${j}`)
+          const tone = r()
+          const storeys = r() < 0.4 ? 2 : 1
+          const h = storeys === 2 ? 7.5 + r() * 1.5 : 4.8 + r() * 1.2
+          const rd = Math.min(6 + r() * 3, sw * 0.36, sd * 0.36)
+          const [A, B] = [sw / 2, sd / 2]
+          const parts: [Pt[], number, number, number][] = []
+          const add = (ring: Pt[], hh: number, kind: number, roof: number) =>
+            parts.push([ring, hh, kind, roof])
+          // Built outward from the wharf and its great hall, unevenly.
+          const from = Math.hypot(c[0] - ex, c[1] - ey) / reach
+          const block = {
+            key: from * 0.6 + hash2(i * 13.1 + 5, j * 7.7 - 3) * 0.4,
+            size: 0,
+            tone,
+            parts,
+            whole: box(-A, A, -B, B),
+            gate: false,
+          }
+          blocks.push(block)
+          planned.add(block.whole)
+          plots.set(block.whole, terraced(block.whole)!)
+          const pick = r()
+          /** What a yard is for: timber most of all near the Porta Trigemina (Livy 35.41.10). */
+          const store = [USE.timber, USE.jars, USE.stone][Math.floor(r() * 3)]
+          /** A court from `a0` to `a1`, and the porticoes round it where there is room. */
+          const court = (a0: number, a1: number) => {
+            const [b0, b1] = [-B + rd, B - rd]
+            add(box(a0, a1, b0, b1), 0, LOT_KIND.yard, USE.court)
+            if (Math.min(a1 - a0, b1 - b0) < HORREA.portico * 2 + 5) return
+            const t = HORREA.portico
+            const high = Math.min(3.1, h - 1.4)
+            const outer = [at(a0, b0), at(a1, b0), at(a1, b1), at(a0, b1)]
+            const inner = [
+              at(a0 + t, b0 + t),
+              at(a1 - t, b0 + t),
+              at(a1 - t, b1 - t),
+              at(a0 + t, b1 - t),
+            ]
+            for (let k = 0; k < 4; k++) {
+              const l = (k + 1) % 4
+              add(
+                [outer[k], outer[l], inner[l], inner[k]],
+                high,
+                LOT_KIND.walk,
+                OPEN_BEHIND,
+              )
+            }
+          }
+          if (pick < 0.52) {
+            // Storerooms round a court, or two courts with a range between them, each room's
+            // door on the court, and one gateway to the street.
+            block.gate = true
+            const low = h - 0.25
+            add(box(-A, A, -B, -B + rd, BACK), h, LOT_KIND.warehouse, ROOF.hip)
+            add(box(-A, A, B - rd, B), h, LOT_KIND.warehouse, ROOF.hip)
             add(
-              box(-rd / 2, rd / 2, -B + rd, B - rd, RIGHT),
+              box(-A, -A + rd, -B + rd, B - rd, RIGHT),
               low,
               LOT_KIND.warehouse,
               ROOF.along,
             )
-            court(-A + rd, -rd / 2)
-            court(rd / 2, A - rd)
-          } else court(-A + rd, A - rd)
-        } else if (pick < 0.74) {
-          // Two ranges back to back along a corridor open to the sky, the doors on it.
-          const cw = 3 + r() * 2
-          add(box(-A, A, -B, -cw / 2, BACK), h, LOT_KIND.warehouse, ROOF.hip)
-          add(box(-A, A, cw / 2, B), h, LOT_KIND.warehouse, ROOF.hip)
-          add(box(-A, A, -cw / 2, cw / 2), 0, LOT_KIND.yard, ROOF.flat)
-        } else if (pick < 0.87) {
-          // A long range of storerooms along the street, opening on its yard behind.
-          const dd = Math.min(sd - 6, 8 + r() * 4)
-          add(box(-A, A, -B, -B + dd, BACK), h, LOT_KIND.warehouse, ROOF.hip)
-          add(box(-A + 0.6, A - 0.6, -B + dd, B, BACK), 1.9, LOT_KIND.yard, store)
-        } else if (pick < 0.94) {
-          // An open yard, walled, a shed along one side and a lodge at its gate.
-          const side = r() < 0.5 ? -1 : 1
-          add(
-            box(-A, A, -B, B),
-            2.2,
-            LOT_KIND.yard,
-            store === USE.jars ? USE.timber : store,
-          )
-          const sh = 5 + r() * 2
-          add(
-            box(
-              -A + 1,
-              A - 1,
-              side < 0 ? -B + 1 : B - 1 - sh,
-              side < 0 ? -B + 1 + sh : B - 1,
-              side < 0 ? BACK : 0,
-            ),
-            4 + r(),
-            LOT_KIND.warehouse,
-            ROOF.lean,
-          )
-          const lw = 5 + r() * 3
-          add(box(-A + 1, -A + 1 + lw, -sh / 2, sh / 2), 4.5, LOT_KIND.suburb, ROOF.along)
-        } else {
-          // A merchant's house, shops on the street, a court behind.
-          const dd = 10 + r() * 3
-          add(box(-A, A, -B, -B + dd), 6.8 + r() * 3, LOT_KIND.flats, ROOF.along)
-          add(box(-A + 0.6, A - 0.6, -B + dd, B, BACK), 1.9, LOT_KIND.yard, store)
+            add(box(A - rd, A, -B + rd, B - rd, LEFT), low, LOT_KIND.warehouse, ROOF.along)
+            if (sw > 40) {
+              add(
+                box(-rd / 2, rd / 2, -B + rd, B - rd, RIGHT),
+                low,
+                LOT_KIND.warehouse,
+                ROOF.along,
+              )
+              court(-A + rd, -rd / 2)
+              court(rd / 2, A - rd)
+            } else court(-A + rd, A - rd)
+          } else if (pick < 0.74) {
+            // Two ranges back to back along a corridor open to the sky, the doors on it.
+            const cw = 3 + r() * 2
+            add(box(-A, A, -B, -cw / 2, BACK), h, LOT_KIND.warehouse, ROOF.hip)
+            add(box(-A, A, cw / 2, B), h, LOT_KIND.warehouse, ROOF.hip)
+            add(box(-A, A, -cw / 2, cw / 2), 0, LOT_KIND.yard, ROOF.flat)
+          } else if (pick < 0.87) {
+            // A long range of storerooms along the street, opening on its yard behind.
+            const dd = Math.min(sd - 6, 8 + r() * 4)
+            add(box(-A, A, -B, -B + dd, BACK), h, LOT_KIND.warehouse, ROOF.hip)
+            add(box(-A + 0.6, A - 0.6, -B + dd, B, BACK), 1.9, LOT_KIND.yard, store)
+          } else if (pick < 0.94) {
+            // An open yard, walled, a shed along one side and a lodge at its gate.
+            const side = r() < 0.5 ? -1 : 1
+            add(
+              box(-A, A, -B, B),
+              2.2,
+              LOT_KIND.yard,
+              store === USE.jars ? USE.timber : store,
+            )
+            const sh = 5 + r() * 2
+            add(
+              box(
+                -A + 1,
+                A - 1,
+                side < 0 ? -B + 1 : B - 1 - sh,
+                side < 0 ? -B + 1 + sh : B - 1,
+                side < 0 ? BACK : 0,
+              ),
+              4 + r(),
+              LOT_KIND.warehouse,
+              ROOF.lean,
+            )
+            const lw = 5 + r() * 3
+            add(box(-A + 1, -A + 1 + lw, -sh / 2, sh / 2), 4.5, LOT_KIND.suburb, ROOF.along)
+          } else {
+            // A merchant's house, shops on the street, a court behind.
+            const dd = 10 + r() * 3
+            add(box(-A, A, -B, -B + dd), 6.8 + r() * 3, LOT_KIND.flats, ROOF.along)
+            add(box(-A + 0.6, A - 0.6, -B + dd, B, BACK), 1.9, LOT_KIND.yard, store)
+          }
         }
-      }
+    }
     for (const b of blocks)
       b.size = b.parts
         .filter(([, , kind]) => !OPEN_GROUND.has(kind))
@@ -5489,6 +5591,26 @@ export function bakeModel(m: ModelInput) {
     blocks.forEach(({ tone, parts, whole, gate }, k) => {
       const from = years[k]
       if (from === null) return
+      // The hill cut back to its floor, and far enough beyond its walls that none of the
+      // slope behind comes through them.
+      const [mx, my] = middleOf(whole)
+      const cut = whole.map(([x, y]): Pt => {
+        const [dx, dy] = [x - mx, y - my]
+        const out = 1 + (terrace.cut * Math.SQRT2) / Math.hypot(dx, dy)
+        return [mx + dx * out, my + dy * out]
+      })
+      cut.push(cut[0])
+      const floor = levelUnder(whole)
+      const [x0, y0, x1, y1] = bounds(cut, g.texel)
+      for (let y = y0; y <= y1; y += g.texel)
+        for (let x = x0; x <= x1; x += g.texel) {
+          const i = idx(x, y)
+          const p: Pt = [
+            g.x0 + ((i % g.width) + 0.5) * g.texel,
+            g.y1 - (Math.floor(i / g.width) + 0.5) * g.texel,
+          ]
+          if (i >= 0 && !hold[i] && inRing(p, cut)) ground[i] = Math.min(ground[i], floor)
+        }
       for (const [ring, h, kind, roof] of parts)
         put(ring, h, kind, roof, from, tone, undefined, whole)
       if (gate) {
@@ -5507,7 +5629,7 @@ export function bakeModel(m: ModelInput) {
     // but where a block runs across two cells.
     const standing = new FootprintGrid(30)
     for (const b of blocks) standing.add(b.whole)
-    const street = (from: Pt, to: Pt) => {
+    const street = (from: Pt, to: Pt, its: (p: Pt) => boolean = () => true) => {
       const n = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / 3)
       let run: Pt[] = []
       const end = () => {
@@ -5518,6 +5640,7 @@ export function bakeModel(m: ModelInput) {
         const p: Pt = [0, 1].map((c) => from[c] + ((to[c] - from[c]) * k) / n) as Pt
         if (
           inRing(p, emporium.pts) &&
+          its(p) &&
           !inCircuit(...p) &&
           wallGrid.nearest(p).d > 14 &&
           !overRiver(p) &&
@@ -5540,21 +5663,29 @@ export function bakeModel(m: ModelInput) {
         ]
         for (const d of [-3, 3]) street(out(a, d), out(b, d))
       }
-    const on = (u: number, v: number): Pt => [ex + ca * u - sa * v, ey + sa * u + ca * v]
-    const far = reach + cell
-    for (let i = -24; i <= 24; i++) {
-      const u = (i + 0.5) * (cell + gap)
-      street(on(u, -far), on(u, far))
-    }
-    for (let j = -16; j <= 16; j++) {
-      const v = (j + 0.5) * (deep + gap)
-      street(on(-far, v), on(far, v))
+    const far = reach * 2
+    for (const {
+      from: [ox, oy],
+      angle,
+      on,
+    } of lines) {
+      const [ca, sa] = [Math.cos(angle), Math.sin(angle)]
+      const its = (p: Pt) => lines.length < 2 || inRing(p, turned) === on
+      const at = (u: number, v: number): Pt => [ox + ca * u - sa * v, oy + sa * u + ca * v]
+      for (let i = -24; i <= 24; i++) {
+        const u = (i + 0.5) * (cell + gap)
+        street(at(u, -far), at(u, far), its)
+      }
+      for (let j = -16; j <= 16; j++) {
+        const v = (j + 0.5) * (deep + gap)
+        street(at(-far, v), at(far, v), its)
+      }
     }
     // Only those that lead from a block to a road, and what it takes to reach one.
-    const ground = (p: Pt) => (standing.near(p, 1.5) ? Infinity : crossing(p))
+    const footing = (p: Pt) => (standing.near(p, 1.5) ? Infinity : crossing(p))
     worn.push(
       ...wornLanes(
-        joined(portLanes.map(straight), leadsTo, ground),
+        joined(portLanes.map(straight), leadsTo, footing),
         leadsTo,
         blocks.flatMap(({ whole }, k) => {
           const from = years[k]

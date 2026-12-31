@@ -18221,11 +18221,14 @@
 - id: horrea-galbana
   kind: warehouse
   within: roma
-  location: [12.4755, 41.8785]
+  location: [12.475297, 41.879501]
   names:
     - { text: Horrea Galbana, lang: la, preferred: true }
-  from: c. 100 BCE
+  from: c. 103 BCE
   to: after 14 CE
+  condition:
+    - { value: under construction, from: c. 103 BCE, to: c. 101 BCE }
+    - { value: standing, from: c. 100 BCE, to: after 14 CE }
   prominence: 5
   form:
     - part: walls
@@ -18234,7 +18237,8 @@
         like a net.
       guessed: >-
         That the stones were tufa. How high it was, and that it had only one storey.
-        Drawn with squared blocks.
+        Drawn with squared blocks, and only 126 m deep: the strip along the street in
+        front, where the tomb of Galba stood, is left out.
       sources:
         - source: platner-ashby
           locator: 'Horrea Galbae, p. 262'
@@ -18252,8 +18256,8 @@
       known: >-
         Storerooms stood round three long courts.
       guessed: >-
-        The courts’ size, about 25 by 122 m, from a map of the city carved about 300
-        years later.
+        The courts’ length, about 97 m. Their width and where they lay are measured on a
+        plan of the walls dug up in the 1880s.
       sources:
         - source: digital-augustan-rome
           locator: 'Horrea Galbana'
@@ -18317,13 +18321,19 @@
         The spacious warehouses were organized around three rectangular courtyards
         immediately SE of the Porticus Aemilia
       supports: [location]
+    - source: lanciani-forma-urbis
+      locator: 'sheet 40'
+      quote: >-
+        HORREA GALBANA
+      supports: [location]
   confidence: uncertain
   review: draft
   note: >-
     The warehouses of the Sulpicii Galbae, set round three courts on the family’s land
     near the river. They were most probably built by Ser. Sulpicius Galba, consul in
     108 BCE, though the walls excavated in 1955 were dated to the middle of the next
-    century. The map shows them from about 100.
+    century. The map shows them from about 100. The three years of building before that are
+    a guess, and so are the garden plots on the family’s land.
   reasoning: >-
     The warehouses of the Sulpicii Galbae south of the Porticus Aemilia, on the family's
     estate: "a rectangle … about 200 metres long and 155 wide … divided symmetrically
@@ -18331,12 +18341,18 @@
     Bodoni. Built most probably by Ser. Sulpicius Galba, consul in 108 BCE, whose tomb
     of about 100 BCE stood beside them (Coarelli); the walls excavated in 1955 were
     dated to the mid-1st century (Rickman). The map shows them from about 100 BCE;
-    nothing supports a date before 133.
+    nothing supports a date before 133. No source says how long they took to build. Their
+    place and angle are measured on Lanciani's plan of the walls excavated (Forma Urbis,
+    sheet 40), tied to coordinates by six street crossings to about 1.5 m. They stand
+    some 15° off the line of the Porticus Aemilia, and so does every wall he shows
+    south-east of the street between the two; the generated blocks there follow them. Before
+    them the ground was the family's estate, the praedia Galbana; that it was gardens is a
+    guess.
 
 - id: sepulcrum-sulpicii-galbae
   kind: tomb
   within: roma
-  location: [12.4747, 41.8799]
+  location: [12.474694, 41.880072]
   names:
     - { text: Sepulcrum Ser. Sulpicii Galbae, lang: la, preferred: true }
     - { text: Tomb of Servius Sulpicius Galba, lang: en, preferred: true }
@@ -18404,6 +18420,11 @@
         The building can also be traced on the Severan Marble Plan, although it is
         not labeled
       supports: [to]
+    - source: lanciani-forma-urbis
+      locator: 'sheet 40'
+      quote: >-
+        MON·GALBAE
+      supports: [location]
   confidence: probable
   review: draft
   note: >-

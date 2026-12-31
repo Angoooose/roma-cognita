@@ -183,6 +183,14 @@ export const troddenBehind = (w: Wharf) => bandBehind(w, 0, TRODDEN_M)
 
 /** How far the street behind the Porticus Aemilia runs on past its end, metres. */
 const BEHIND_ON_M = 60
+/** Its course on from the hall's middle, lon/lat, measured on Lanciani's sheet 40. */
+const BEHIND_TURNS: [number, number][] = [
+  [12.47478, 41.8802],
+  [12.475247, 41.880413],
+  [12.475741, 41.880582],
+  [12.476178, 41.880752],
+  [12.477255, 41.88109],
+]
 
 /**
  * The ways worn round the docks, but for their joining the streets: `lines` as they lie,
@@ -202,11 +210,14 @@ export function dockWays(wharves: Wharf[]): { lines: Pt[][]; trodden: Pt[]; ends
     hall.p(hall.w / 2, hall.l / 2 + 8),
   ]
   // The street behind the hall, between it and the Horrea Galbana, on towards the Horrea
-  // Lolliana: "a major artery" southward (Digital Augustan Rome, Emporium, in short). Its line
-  // along the hall's back wall, its width and that it was of earth are guesses.
+  // Lolliana: "a major artery" southward (Digital Augustan Rome, Emporium, in short). Along
+  // the hall's back wall as far as Galba's tomb, then turning with the Horrea: both are on
+  // Lanciani's plan of the paving found (Forma Urbis, sheet 40). Its width, and that it was
+  // still of earth, are guesses.
   const behind: Pt[] = [
     hall.p(-hall.w / 2 - BEHIND_ON_M, -hall.l / 2 - 8),
-    hall.p(hall.w / 2, -hall.l / 2 - 8),
+    hall.p(-5, -hall.l / 2 - 8),
+    ...BEHIND_TURNS.map(([lon, lat]) => projection.forward(lon, lat) as Pt),
   ]
   // The ground between the hall and the streets either side of it, trodden like them.
   const [U, V] = [hall.w / 2 + 14, hall.l / 2 + 20]
@@ -251,7 +262,12 @@ export function dockWays(wharves: Wharf[]): { lines: Pt[][]; trodden: Pt[]; ends
       [dock, old.p(4, -old.l / 2 - 6)],
     ],
     trodden,
-    ends: [street[1], behind[1], along[along.length - 1], old.p(4, -old.l / 2 - 6)],
+    ends: [
+      street[1],
+      behind[behind.length - 1],
+      along[along.length - 1],
+      old.p(4, -old.l / 2 - 6),
+    ],
   }
 }
 

@@ -97,7 +97,7 @@ it('lays a row of houses along its line, on its left, none over the next', () =>
 })
 
 it('keeps the houses on a rebuilt temple’s ground off its old court and lanes, and on its site', () => {
-  const ids = Object.keys(DESIGNS).filter((id) => DESIGNS[id].before)
+  const ids = Object.keys(DESIGNS).filter((id) => DESIGNS[id].before?.rows.length)
   expect(ids).toEqual(
     expect.arrayContaining(['aedes-dianae-aventinensis', 'aedes-minervae-aventinensis']),
   )
@@ -134,4 +134,38 @@ it('keeps the houses on a rebuilt temple’s ground off its old court and lanes,
           }
     }
   }
+})
+
+it('stands the Horrea Galbana behind the street and Galba’s tomb, on its own line', () => {
+  const rings = new Map(
+    designFootprints(new Map(loadDataset().places.map((p) => [p.id, p]))).map((f) => [
+      f.id,
+      f.ring.slice(0, 4),
+    ]),
+  )
+  const horrea = rings.get('horrea-galbana')!
+  const [a, b, , d] = horrea
+  const span = (p: number[], q: number[]) => Math.hypot(q[0] - p[0], q[1] - p[1])
+  /** How far a point lies outside it. */
+  const outside = (p: number[]) => {
+    const along = (q: number[]) =>
+      ((p[0] - a[0]) * (q[0] - a[0]) + (p[1] - a[1]) * (q[1] - a[1])) / span(a, q)
+    const [u, v] = [along(b), along(d)]
+    return Math.max(-u, u - span(a, b), -v, v - span(a, d))
+  }
+  for (const c of rings.get('sepulcrum-sulpicii-galbae')!)
+    expect(outside(c)).toBeGreaterThan(3)
+  // The street between it and the great hall, 8 m from the hall's back.
+  const hall = rings.get('porticus-aemilia')!
+  const [p, q] = hall
+  const mid = [0, 1].map((k) => hall.reduce((s, c) => s + c[k], 0) / 4)
+  const across = (c: number[]) =>
+    Math.abs(
+      ((c[0] - mid[0]) * (q[1] - p[1]) - (c[1] - mid[1]) * (q[0] - p[0])) / span(p, q),
+    )
+  for (const c of horrea) expect(across(c)).toBeGreaterThan(30 + 8 + 4)
+  const turn = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.atan2(q[1] - p[1], q[0] - p[0])
+  const off = Math.abs(((((turn * 180) / Math.PI) % 90) + 135) % 90) - 45
+  expect(Math.abs(off)).toBeGreaterThan(13)
+  expect(Math.abs(off)).toBeLessThan(16)
 })

@@ -218,21 +218,23 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   },
   'horrea-galbana': {
     model: 'horrea',
-    at: [12.4755, 41.8785],
-    size: [200, 155],
-    bearing: 153,
+    at: [12.475297, 41.879501],
+    size: [196, 126],
+    bearing: 150.3,
     h: 6.5,
     store: true,
     colonnade: 'all',
     // Before them the family's estate, the praedia Galbana (DAR; the Marble Plan).
     open: true,
-    worn: [-106, 106, -84, 100],
+    worn: [-104, 104, -68, 72],
+    before: { rows: [], lanes: [], plots: { across: 6, along: 3, lane: 2.5 } },
+    // From the east: the front looks south-east, so its right is the south-west.
     courts: [
-      [25, 122, -59, 0, false],
-      [25, 122, 0, 0, false],
-      [25, 122, 59, 0, false],
+      [23, 97, -67, -2.5, false],
+      [23, 97, -7, -2.5, false],
+      [23, 97, 53.5, -2.5, false],
     ],
-    why: '"A rectangle … about 200 metres long and 155 wide … divided symmetrically into sections separated by courts … three in number" (P&A, Horrea Galbae, pp. 261–262), on either side of the Via Bodoni, built about 100 BCE, most probably by Ser. Sulpicius Galba, consul in 108, whose tomb of about 100 stood beside them (DAR, after Coarelli; Rickman dated the walls excavated in 1955 to the mid-1st century). The courts were "surrounded by travertine colonnades, through which opened the chambers" (P&A). Drawn on the Marble Plan (Bernardo 2014, fig. 2): courts about 25 by 122 m, 59 m from middle to middle, columns 5–6 m apart, two rows of rooms back to back between them. That plan was carved about 300 years later, and no source dates the colonnades; the height, one storey and the tiled roofs are guessed.',
+    why: '"A rectangle … about 200 metres long and 155 wide … divided symmetrically into sections separated by courts … three in number" (P&A, Horrea Galbae, pp. 261–262), on either side of the Via Bodoni. Its place, its angle, its courts and its south side are measured on Lanciani\'s plan of the walls dug up in the 1880s (Forma Urbis, sheet 40, tied to six street crossings to about 1.5 m): 196 m across, courts 23 m wide and not evenly spaced, all turned some 15° from the Porticus Aemilia, as every wall found south-east of the street between them is. It is drawn 126 m deep, not 155: the strip along the street, which narrows to the west and held Galba\'s tomb, is left out. Built about 100 BCE, most probably by Ser. Sulpicius Galba, consul in 108, whose tomb of about 100 stood beside them (DAR, after Coarelli; Rickman dated the walls excavated in 1955 to the mid-1st century). The courts were "surrounded by travertine colonnades, through which opened the chambers" (P&A). On the Marble Plan (Bernardo 2014, fig. 2) the columns stand 5–6 m apart, with two rows of rooms back to back between the courts. That plan was carved about 300 years later, and no source dates the colonnades. Guessed: the garden plots of the estate before it, its three years of building, the height, one storey and the tiled roofs are guessed.',
   },
   'obeliscus-circi-maximi': {
     model: 'obelisk',
@@ -321,14 +323,14 @@ export const DESIGNS_SOUTH: Record<string, Design> = {
   },
   'sepulcrum-sulpicii-galbae': {
     model: 'tomb',
-    at: [12.4747, 41.8799],
+    at: [12.474694, 41.880072],
     size: [3.7, 3.7],
-    bearing: 46,
+    bearing: 330.3,
     form: 'block',
     h: 3.5,
     // Its plot, thirty feet square, and the street it faced.
-    kept: [-9, 9, -6, 16],
-    why: 'The tomb of Ser. Sulpicius Galba, consul in 108 BCE, "of fine Monte Verde tufa masonry with peperino blocks for its cornice … dated to c. 100 B.C." (DAR, Sepulcrum: Ser. Sulpicius Galba, after Coarelli and Blake), found in 1885 in the Via Giovanni Branca between the Porticus Aemilia and the Horrea Galbana, facing the street between them (Lanciani, FUR pl. 40): a square monument with an inscribed travertine panel and the consul\'s fasces, on a plot "30 feet square" (CIL VI 31617). Its size is that of the monument as re-erected on the Caelian (OpenStreetMap, way 1301816462), about 3.7 m square; its height and exact facing are conjectural.',
+    kept: [-6, 6, -6, 9],
+    why: 'The tomb of Ser. Sulpicius Galba, consul in 108 BCE, "of fine Monte Verde tufa masonry with peperino blocks for its cornice … dated to c. 100 B.C." (DAR, Sepulcrum: Ser. Sulpicius Galba, after Coarelli and Blake), found in 1885 in the Via Giovanni Branca between the Porticus Aemilia and the Horrea Galbana, facing the street between them, its place and angle measured on Lanciani\'s plan (Forma Urbis, sheet 40): a square monument with an inscribed travertine panel and the consul\'s fasces, on a plot "30 feet square" (CIL VI 31617). Its size is that of the monument as re-erected on the Caelian (OpenStreetMap, way 1301816462), about 3.7 m square; its height and exact facing are conjectural.',
   },
   'aedes-dianae-aventinensis': {
     // The old temple, and from 26 BCE Cornificius's in its colonnades (cornificia.ts).

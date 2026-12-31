@@ -1327,10 +1327,11 @@
   citation: R. Lanciani, Forma Urbis Romae (Milan, 1893–1901), 46 sheets at 1:1000
   url: https://commons.wikimedia.org/wiki/Category:Forma_Urbis_Romae_(Lanciani)
   usedBy: >-
-    pipeline/src/rome/designs/hills.ts, pipeline/src/rome/plate.ts,
+    pipeline/src/rome/designs/hills.ts, pipeline/src/rome/designs/south.ts,
+    pipeline/src/rome/model.ts, pipeline/src/rome/wharf.ts, pipeline/src/rome/plate.ts,
     packages/engine/src/rome/livia.ts, packages/engine/src/rome/wings.ts
   note: >-
-    Read on Wikimedia Commons' scans of sheets 20, 23 and 24 ("Rodolfo Lanciani - Forma
+    Read on Wikimedia Commons' scans of sheets 20, 23, 24 and 40 ("Rodolfo Lanciani - Forma
     Urbis Romae - Tavola 20.jpg" and so on), tied to coordinates by buildings on them that
     still stand, to within about 5 m. Locators are its sheets; a quote is a label on one.
 
