@@ -182,7 +182,7 @@ function Dock({ form }: { form: NonNullable<Phone> }) {
       // undrawn what an opaque strip hides of the canvas, but takes it from the wrong end,
       // and the map would lose as much along its top.
       className={cn(
-        'fixed z-30 touch-manipulation border-rule bg-background/98 text-foreground',
+        'fixed z-30 touch-manipulation border-rule bg-background/[0.996] text-foreground',
         form === 'tall'
           ? 'inset-x-0 bottom-0 h-(--dock) border-t pb-[env(safe-area-inset-bottom)]'
           : 'right-[calc(var(--column)+max(8px,env(safe-area-inset-right))+8px)] bottom-[max(8px,env(safe-area-inset-bottom))] left-[max(8px,env(safe-area-inset-left))] h-16 overflow-hidden rounded-lg border shadow-plate',

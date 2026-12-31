@@ -283,7 +283,8 @@ export function Sheet(props: {
           atFull ? 'touch-pan-y overflow-y-auto' : 'touch-none overflow-hidden',
         )}
       >
-        <div ref={content}>
+        {/* The handle or the way back stands over the heading; else it needs room of its own. */}
+        <div ref={content} className={cn(!tall && !back && 'pt-3')}>
           <InSheet value={leave}>{props.children}</InSheet>
         </div>
       </div>
