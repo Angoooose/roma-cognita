@@ -169,3 +169,35 @@ it('stands the Horrea Galbana behind the street and Galba’s tomb, on its own l
   expect(Math.abs(off)).toBeGreaterThan(13)
   expect(Math.abs(off)).toBeLessThan(16)
 })
+
+it('keeps Metellus’s statues in their places, before the temples, in Octavia’s portico', () => {
+  type Statues = {
+    at: number[]
+    atLocal?: number[]
+    size: number[]
+    bearing: number
+    outward?: { depth: number }
+    horsemen: { at: number[]; rows: number[]; h: number }
+    statues?: { at: number[] }[]
+    phases?: { statues?: { at: number[] }[] }[]
+  }
+  const [old, young] = ['porticus-metelli', 'porticus-octaviae'].map(
+    (id) => DESIGNS[id] as unknown as Statues,
+  )
+  expect(young.at).toEqual(old.at)
+  // How far before the shared point each is: the old one's court lies behind its front.
+  const [o, y] = [-old.outward!.depth / 2, -young.atLocal![1]]
+  expect(young.horsemen.at[1] + y).toBeCloseTo(old.horsemen.at[1] + o, 1)
+  const cornelia = old.phases!.find((p) => p.statues)!.statues![0]
+  expect(young.statues![0].at[0]).toBeCloseTo(cornelia.at[0], 1)
+  expect(young.statues![0].at[1] + y).toBeCloseTo(cornelia.at[1] + o, 1)
+  const back =
+    young.horsemen.at[1] + y - (young.horsemen.rows.length * young.horsemen.h * 2.2) / 2
+  const b = (old.bearing * Math.PI) / 180
+  for (const id of ['aedes-iovis-statoris-metelli', 'aedes-iunonis-reginae-metelli']) {
+    const { at, size } = DESIGNS[id] as unknown as Statues
+    const before =
+      (at[0] - old.at[0]) * 82850 * Math.sin(b) + (at[1] - old.at[1]) * 111070 * Math.cos(b)
+    expect(back).toBeGreaterThan(before + size[1] / 2 + 3)
+  }
+})

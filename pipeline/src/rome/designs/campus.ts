@@ -596,8 +596,10 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
         { at: 42, size: [6, 12], h: 7.5 },
       ],
     },
-    horsemen: { at: [0, 7.6], rows: [1, 5, 9, 11], h: 1.6 },
-    statues: [{ what: 'matron', at: [-43, 0], h: 1.5, turn: 90, base: 1.2 }],
+    // Where they stood in Metellus's court, before the temples: this one's middle is 15.5 m
+    // further back.
+    horsemen: { at: [0, 40.7], rows: [1, 5, 9, 11], h: 1.6 },
+    statues: [{ what: 'matron', at: [-41.5, 34.3], h: 1.5, turn: 90, base: 1.2 }],
     why: "Its front \"lunga m 114\" with \"una doppia fila di colonne\", at the old portico's level and on its lines but reaching further back and nearer the Circus; an entrance building on a base of 18.80 by 13.60 m, its columns 9 m high and 1.05 m thick, of Luna marble; flanks of two aisles walled in Anio tufa with travertine at the end (Ciancio Rossetto 2022, §§ 6, 7, 17, 20, 37, nn. 36, 41). Behind the temples a library and a senate's hall, the largest room in the middle likelier the hall (§ 49). The podium of Apollo's temple had cut the older portico's wall at its north-west corner (Bianchini 2010, § 14); this one is wider, so where the corner would stand 1.8 m inside it the wall and roof step in round it. How the builders met that corner is not known, so the step is a guess. The entrance that stands (OpenStreetMap, way 123530471) keeps the portico from lying any further west. Its depth, 125 m, the flanks' depth (11.6 m, as measured on her plan of the Severan building), the other columns' height and order, and every room's size and height are guessed. The engine's octaviae.ts draws it and its works.",
   },
   'crypta-balbi': {
