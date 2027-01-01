@@ -52,6 +52,19 @@ const OPEN_HILL: [number, number][] = [
   [USE.rough, 0.24],
   [USE.orchard, 0.18],
 ]
+/** On the port's plots, before their warehouses. Yards first: "inter lignarios" (Livy 35.41.10). */
+const IN_PORT: [number, number][] = [
+  [USE.rough, 0.3],
+  [USE.work, 0.3],
+  [USE.vegetables, 0.25],
+  [USE.orchard, 0.15],
+]
+/** The use a draw from 0 to 1 gives a plot in the port that no warehouse stands on yet: a guess. */
+export function portUse(draw: number) {
+  let left = draw
+  for (const [use, share] of IN_PORT) if ((left -= share) < 0) return use
+  return USE.orchard
+}
 
 /** The use a draw from 0 to 1 gives, on the open hill or between houses. */
 export function useOf(draw: number, open: boolean) {

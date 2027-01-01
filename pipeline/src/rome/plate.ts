@@ -715,7 +715,7 @@ export async function bakePlate(
     ).map((poly) => poly[0]),
   )
   // The Emporium's streets and yards are trodden earth too.
-  const trodden = signedField(grid, [...squares, ...worn, ...built], CITY_CLAMP_M)
+  const trodden = signedField(grid, [...squares, ...worn, ...built], CITY_CLAMP_M, true)
   // --- the country ---------------------------------------------------------------------
   // The roads the plots face: the plan's, and the map's own (Itiner-e) across the grid,
   // but for those the plan takes up (streets.ts TAKEN_UP) and Itiner-e's lines into the
@@ -1211,11 +1211,37 @@ function insideAny(rings: Pt[][]): (x: number, y: number) => boolean {
 }
 
 /** Signed distance to some rings (negative inside, even-odd), clamped. */
-function signedField(g: Grid, rings: Pt[][], clamp: number) {
+function signedField(g: Grid, rings: Pt[][], clamp: number, union = false) {
   const edges = rings.flatMap((r) =>
     r.slice(0, -1).map((p, i) => [p, r[i + 1]] as [Pt, Pt]),
   )
   const { d } = unsignedField(g, edges, clamp)
+  // Grounds that overlap: inside any of them is inside.
+  if (union) {
+    const inside = new Uint8Array(d.length)
+    for (const ring of rings) {
+      const ys = ring.map((q) => q[1])
+      const r0 = Math.max(0, Math.floor((g.y1 - Math.max(...ys)) / g.texel))
+      const r1 = Math.min(g.height - 1, Math.ceil((g.y1 - Math.min(...ys)) / g.texel))
+      for (let r = r0; r <= r1; r++) {
+        const y = g.y1 - (r + 0.5) * g.texel
+        const xs: number[] = []
+        ring.forEach((a, k) => {
+          const b = ring[(k + 1) % ring.length]
+          if (a[1] > y !== b[1] > y)
+            xs.push(a[0] + ((y - a[1]) * (b[0] - a[0])) / (b[1] - a[1]))
+        })
+        xs.sort((p, q) => p - q)
+        for (let k = 0; k + 1 < xs.length; k += 2) {
+          const c0 = Math.max(0, Math.ceil((xs[k] - g.x0) / g.texel - 0.5))
+          const c1 = Math.min(g.width - 1, Math.floor((xs[k + 1] - g.x0) / g.texel - 0.5))
+          for (let c = c0; c <= c1; c++) inside[r * g.width + c] = 1
+        }
+      }
+    }
+    for (let i = 0; i < d.length; i++) if (inside[i]) d[i] = -d[i]
+    return d
+  }
   for (let r = 0; r < g.height; r++) {
     const y = g.y1 - (r + 0.5) * g.texel
     const xs: number[] = []

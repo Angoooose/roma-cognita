@@ -50,6 +50,26 @@ describe('lanes worn from the houses to a road', () => {
     expect(at([50, 50]).wide).toBeGreaterThan(at([135, 100]).wide)
   })
 
+  it('joins two stretches in use only over a gap as short as it is told', () => {
+    const roads: Pt[][] = [
+      road,
+      [
+        [0, 160],
+        [200, 160],
+      ],
+    ]
+    const lane: Pt[] = [
+      [50, 0],
+      [50, 160],
+    ]
+    const houses = [house(54, 42, -80), house(54, 108, -80)]
+    const all = length(wornLanes([lane], roads, houses), 0)
+    const few = length(wornLanes([lane], roads, houses, undefined, 40), 0)
+    expect(all).toBeGreaterThan(140)
+    expect(few).toBeLessThan(120)
+    expect(few).toBeGreaterThan(40)
+  })
+
   it('wears none that lead to no road', () => {
     const astray: Pt[] = [
       [50, 300],

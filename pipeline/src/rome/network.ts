@@ -304,7 +304,8 @@ function eased(path: Pt[], open: (a: Pt, b: Pt) => boolean): Pt[] {
 /**
  * The lanes as they are worn: from each house the shortest way to a road, in the years it
  * stands. `tracks` are ways older than any house, there in every year of `always`; a lane
- * may lead to one that goes on past the quarter's edge (`leaves`) as to a road.
+ * may lead to one that goes on past the quarter's edge (`leaves`) as to a road. A gap of up to
+ * `through` metres between two stretches in use is walked too.
  */
 export function wornLanes(
   lanes: Pt[][],
@@ -315,6 +316,7 @@ export function wornLanes(
     always: [0, 0],
     leaves: () => false,
   },
+  through = THROUGH,
 ): WornLane[] {
   const g = graphOf([...tracks.lines, ...lanes].filter((l) => l.length > 1))
   const trackNodes = new Set(
@@ -364,7 +366,7 @@ export function wornLanes(
       else if (i) length += dist(g.nodes[run[i - 1]], g.nodes[run[i]])
       const here = at.get(run[i])
       if (!here) continue
-      if (start >= 0 && start < i && length <= THROUGH) {
+      if (start >= 0 && start < i && length <= through) {
         const there = at.get(run[start])!
         const years: Years = [Math.max(here[0], there[0]), Math.min(here[1], there[1])]
         if (years[0] <= years[1])

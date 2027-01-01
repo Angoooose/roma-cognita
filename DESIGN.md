@@ -1513,7 +1513,8 @@ What is known and what is generated are kept apart in the data too:
     Lanciani mapped do (_Forma Urbis_, sheet 40): square to the Porticus Aemilia, and, south-east of
     the street behind it, square to the Horrea Galbana, some 15° round. Each block stands on one level,
     built up a little over the low side of a slope and cut into the high side; where the ground falls
-    more than 5.5 m under it, it is made smaller or left out. Between them run streets of worn earth
+    more than 5.5 m under it, it is made smaller or left out. Until its warehouse comes, a block's ground is a
+    yard, a garden or rough grass: a guess. Between them, where a building stands to use them, run streets of worn earth
     (Lanciani shows stone paving on two of them, but nothing dates it), with broader ones along both sides of the Porticus: the one behind it, towards the
     Horrea Galbana, was "a major artery" (Digital Augustan Rome, Emporium). The timber, stone, jars,
     sacks and carts in the yards are generated. No building comes within 8 m of a road's line, 6 m of an earth way's (round the docks, from the bridges and gates) or

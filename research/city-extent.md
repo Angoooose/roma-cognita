@@ -27,18 +27,18 @@ percentage below is a guess whose _direction_ is sourced.
 From `build/rome/model.bin`: ground under generated roofs, as a share of all the ground there.
 Recorded monuments are not counted.
 
-| Measure                                                | 133     | 80      | 50      | 27      | 14 CE   |
-| ------------------------------------------------------ | ------- | ------- | ------- | ------- | ------- |
-| Subura, roofed                                         | 62%     | 62%     | 61%     | 61%     | 56%     |
-| Quirinal north, roofed                                 | 36%     | 38%     | 41%     | 36%     | 39%     |
-| Viminal, roofed                                        | 36%     | 37%     | 40%     | 42%     | 45%     |
-| Viminal's crest, Little Aventine, roofed               | 31%     | 33%     | 35%     | 37%     | 39–40%  |
-| Caelian, Quirinal south, roofed                        | 42%     | 44%     | 46%     | 49%     | 51%     |
-| Caelian, east of the gate, roofed                      | 1%      | 1%      | 1%      | 3%      | 37%     |
-| Emporium, roofed                                       | 2.3 ha  | 5.6 ha  | 9.8 ha  | 10.7 ha | 11.2 ha |
-| All generated roofs outside the wall                   | 12.1 ha | 21.0 ha | 28.0 ha | 31.4 ha | 41.3 ha |
-| Wall's whole length with a building within 6 m, inside | 48%     | 48%     | 61%     | 62%     | 65%     |
-| The same, outside                                      | 0%      | 0%      | 8%      | 16%     | 32%     |
+| Measure                                                | 133      | 80       | 50       | 27       | 14 CE    |
+| ------------------------------------------------------ | -------- | -------- | -------- | -------- | -------- |
+| Subura, roofed                                         | 62%      | 62%      | 61%      | 61%      | 56%      |
+| Quirinal north, roofed                                 | 36%      | 38%      | 41%      | 36%      | 39%      |
+| Viminal, roofed                                        | 36%      | 37%      | 40%      | 42%      | 45%      |
+| Viminal's crest, Little Aventine, roofed               | 31%      | 33%      | 35%      | 37%      | 39–40%   |
+| Caelian, Quirinal south, roofed                        | 42%      | 44%      | 46%      | 49%      | 51%      |
+| Caelian, east of the gate, roofed                      | 1%       | 1%       | 1%       | 3%       | 37%      |
+| Emporium, roofed                                       | 2.7 ha   | 6.7 ha   | 11.6 ha  | 12.6 ha  | 13.3 ha  |
+| All generated roofs outside the wall                   | c. 13 ha | c. 22 ha | c. 30 ha | c. 33 ha | c. 43 ha |
+| Wall's whole length with a building within 6 m, inside | 48%      | 48%      | 61%      | 62%      | 65%      |
+| The same, outside                                      | 0%       | 0%       | 8%       | 16%      | 32%      |
 
 - The Quirinal's north dips by 27 because later gardens take houses there; its share is met on the
   ground they leave.
@@ -188,8 +188,8 @@ where these notes have no house of these years.
 
 - Dense quarters stay full, so the contrast comes from loosening the hills.
 - A house once built stays, but for one whose ground a later monument or garden takes.
-- 1: two fifths of the Emporium's whole 63 ha cannot be roofed. The river, the roads, the Porticus
-  Aemilia and the Horrea Galbana take too much of it, and a full grid comes to about a sixth.
+- 1: two fifths of the Emporium's whole 69 ha cannot be roofed. The river, the roads, the Porticus
+  Aemilia and the Horrea Galbana take too much of it, and a full grid comes to about a fifth.
 - 2, 3, 4: no source says what the ground between the houses was used for. The model gives it the
   uses found in Roman towns, food before flowers: at Pompeii 9.7% of the town was productive garden
   and 5.4% ornamental (Jashemski's estimate, in Venner 2022, https://etheses.bham.ac.uk/id/eprint/13063/).

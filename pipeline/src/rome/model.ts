@@ -87,6 +87,7 @@ import {
   layPlot,
   orchardRows,
   type Plot,
+  portUse,
   USE,
   useOf,
   usesOf,
@@ -1119,7 +1120,10 @@ const GROWN: {
         [12.4705, 41.879],
         [12.4715, 41.876],
         [12.4745, 41.875],
-        [12.477, 41.8775],
+        [12.477, 41.87715],
+        // Both sides of the Ostia road, along which Lanciani maps rooms and paving (Forma
+        // Urbis, sheet 40).
+        [12.4794, 41.8772],
         [12.4795, 41.882],
         [12.4812, 41.886],
       ],
@@ -2269,6 +2273,17 @@ export function bakeModel(m: ModelInput) {
       }
   }
   const at = (x: number, y: number) => sample(ground, x, y, waterLevel)
+  /** The ground as it is drawn, sloping evenly from texel to texel: what lies on it follows this. */
+  const drawnAt = (x: number, y: number) => {
+    const [u, v] = [(x - g.x0) / g.texel - 0.5, (g.y1 - y) / g.texel - 0.5]
+    const [s, t] = [u - Math.floor(u), v - Math.floor(v)]
+    const T = g.texel
+    const [x0, y0] = [x - s * T, y + t * T]
+    return (
+      (at(x0, y0) * (1 - s) + at(x0 + T, y0) * s) * (1 - t) +
+      (at(x0, y0 - T) * (1 - s) + at(x0 + T, y0 - T) * s) * t
+    )
+  }
   const slopeAt = (x: number, y: number) =>
     Math.hypot(at(x + 4, y) - at(x - 4, y), at(x, y + 4) - at(x, y - 4)) / 8
 
@@ -4389,7 +4404,7 @@ export function bakeModel(m: ModelInput) {
   }
   /** Lays a plot out for its use, with its trees. */
   const plant = (ring: Pt[], use: number, tone: number, years: [number, number]) => {
-    plotsOf.push(layPlot(ring, use, years, tone, at))
+    plotsOf.push(layPlot(ring, use, years, tone, drawnAt))
     const last = (p: Pt) => Math.min(years[1], crownUntil(p))
     const draw = (p: Pt) => hash2(p[0] * 2.1, p[1] * 3.3)
     if (use === USE.orchard)
@@ -5625,8 +5640,20 @@ export function bakeModel(m: ModelInput) {
         })
       }
     })
+    // Until its warehouse comes, each block's ground is a yard, a garden or rough grass.
+    blocks.forEach(({ whole, tone }, k) => {
+      const from = years[k]
+      const [mx, my] = middleOf(whole)
+      plant(
+        whole.map(([x, y]): Pt => [x + (mx - x) * 0.04, y + (my - y) * 0.04]),
+        portUse(hash2(mx * 0.7, my * 1.9)),
+        tone,
+        [-100000, from === null ? NEVER : from - 1],
+      )
+    })
     // The streets between the blocks, worn from the year the first block that needs each comes,
-    // but where a block runs across two cells.
+    // but where a block runs across two cells; and none past ground still open, but on the
+    // way to a road.
     const standing = new FootprintGrid(30)
     for (const b of blocks) standing.add(b.whole)
     const street = (from: Pt, to: Pt, its: (p: Pt) => boolean = () => true) => {
@@ -5691,6 +5718,8 @@ export function bakeModel(m: ModelInput) {
           const from = years[k]
           return from === null ? [] : [{ ring: whole, years: [from, until(whole)] }]
         }),
+        undefined,
+        deep + gap + 1,
       ),
     )
     console.log(
@@ -6080,7 +6109,7 @@ export function bakeModel(m: ModelInput) {
                     years: [from, to],
                     tone,
                   },
-                  at,
+                  drawnAt,
                 ),
               )
         }

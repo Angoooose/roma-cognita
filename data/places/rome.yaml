@@ -10039,6 +10039,7 @@
     - { source: sitar, locator: '4731, 4707, 22777' }
     - { source: ashby-1927, locator: 'p. 214' }
     - { source: itinere, locator: Rome-Ostia }
+    - { source: lanciani-forma-urbis, locator: sheet 40 }
     - source: platner-ashby
       locator: 'Via Ostiensis, pp. 565–566'
       url: 'https://penelope.uchicago.edu/Thayer/E/Gazetteer/Places/Europe/Italy/Lazio/Roma/Rome/_Texts/PLATOP*/Via_Ostiensis.html'
@@ -10106,7 +10107,9 @@
     dataset's date no readable text states, so it is drawn from before 133 on its
     "archaic milestone … erected by the aediles" (Platner & Ashby). Drawn
     from the Porta Trigemina at SITAR's site (where the gate stood is disputed) along
-    the Via della Marmorata's paving (4731), with the branch from the Porta
+    the Via della Marmorata's paving (4731), and the paving and rows of rooms Lanciani maps
+    beside that street (Forma Urbis, sheet 40, tied to coordinates by street crossings;
+    he does not date them), with the branch from the Porta
     Raudusculana; the Lavernalis, whose site nobody knows, is not drawn. Then south
     past Roman paving (22777) and on along Itiner-e's line; the modern road
     "coincided with it closely" (Ashby 1927).

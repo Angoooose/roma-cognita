@@ -128,6 +128,25 @@ export const ROADS: Road[] = [
           what: 'paving by the Arco di S. Lazzaro in the Via della Marmorata (SITAR 4731): it "kept under the north-west and south-west sides of the Aventine"',
         },
         {
+          at: [12.47829, 41.87963],
+          next: 'straight',
+          what: "a scrap of paving dug up in 1886 at the north end of a row of ancient rooms, on Lanciani's plan (Forma Urbis, sheet 40, tied to coordinates by street crossings)",
+        },
+        {
+          at: [12.4785, 41.87914],
+          next: 'straight',
+          what: 'the paving found at the south end of those rooms in 1884 (the same sheet)',
+        },
+        {
+          at: [12.47885, 41.87858],
+          next: 'straight',
+          what: 'its paving further south, crossed by a row of ancient rooms (the same sheet)',
+        },
+        {
+          at: [12.47939, 41.87771],
+          what: "its paving at the sheet's south edge (the same sheet)",
+        },
+        {
           sitar: 4707,
           what: '"a piece of its pavement … found in the ditch surrounding the old Protestant cemetery in 1824" (Platner & Ashby), dated 260–240 BCE (SITAR 4707), by the later Porta S. Paolo',
         },

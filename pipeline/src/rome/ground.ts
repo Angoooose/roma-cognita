@@ -355,6 +355,76 @@ export const RIDGES: Ridge[] = [
       'SITAR 26702, a surface walked on beside the dump at 13.0 m, laid over jars of the 1st to 3rd centuries CE, so a ceiling for the Republican level; kept level with the quay (above). The hill, Monte Testaccio, is of those centuries',
   },
   {
+    what: 'the plain between the Horrea Galbana and the Ostia road: the terrain stands 20–28 m, the smoothed buildings of the modern Testaccio',
+    line: [
+      [12.47695, 41.88084],
+      [12.47701, 41.8803],
+      [12.47773, 41.8794],
+      [12.47832, 41.87832],
+      [12.47912, 41.87715],
+      [12.47888, 41.87625],
+    ],
+    level: 13.8,
+    flat: 60,
+    rise: 0.6,
+    source:
+      'Lanciani, Forma Urbis, sheet 40, which prints the heights of the streets laid out here in the 1880s: 14.00 m at four crossings, up to 14.75 m at others, and walls of ancient rooms all across it. A ceiling for the Republican level, kept level with the quay (above). South of the sheet its line is a judgement',
+  },
+  {
+    what: 'the plain between the bank at the Emporium and the last: the terrain stands 18–24 m, modern buildings',
+    line: [
+      [12.4725, 41.8786],
+      [12.4722, 41.8772],
+      [12.4726, 41.8749],
+    ],
+    level: 13.8,
+    flat: 75,
+    rise: 0.6,
+    source:
+      'Lanciani, Forma Urbis, sheet 40: the streets at its north end stand at about 14 m. South of the sheet, level with the plain on either side (above and below): a judgement',
+  },
+  {
+    what: 'the plain south of the Horrea Galbana: the terrain stands 16–22 m, modern buildings and the flank of the hill of broken jars',
+    line: [
+      [12.47695, 41.87814],
+      [12.47692, 41.87742],
+      [12.47677, 41.8749],
+    ],
+    level: 13.8,
+    flat: 90,
+    rise: 0.6,
+    source:
+      'Lanciani, Forma Urbis, sheet 40: the streets stand at 14.00 to 14.95 m as far south as the sheet goes, about 41.8774° N. Beyond it, level with the plain on either side (above): a judgement',
+  },
+  {
+    what: 'the Ostia road under the Aventine, along the Via Marmorata: the terrain stands 20–30 m, the smoothed hill and modern buildings',
+    line: [
+      [12.47761, 41.8808],
+      [12.478, 41.88035],
+      [12.479, 41.87925],
+      [12.47999, 41.87784],
+    ],
+    level: 13.8,
+    flat: 30,
+    rise: 0.6,
+    source:
+      'Lanciani, Forma Urbis, sheet 40: the street stands at 14.41, 14.30, 14.09 and 13.04 m from north to south, and the foot of the hill is drawn some 35 m east of it at the nearest. A ceiling for the Republican level, kept level with the quay (above)',
+  },
+  {
+    what: 'the plain east of the Ostia road, below the Aventine: the terrain stands 18–28 m, the smoothed hill and modern buildings',
+    line: [
+      [12.479, 41.87925],
+      [12.47988, 41.87898],
+      [12.47999, 41.87784],
+    ],
+    level: 13.8,
+    flat: 40,
+    apron: { over: 130, rise: 0.07 },
+    rise: 0.6,
+    source:
+      "Lanciani, Forma Urbis, sheet 40: 14.46 m and 14.00 m on the Viale del Testaccio, and no slope drawn until some 120 m north of it. How the ground climbs to the hill's foot is a judgement",
+  },
+  {
     what: 'the left bank below Testaccio, towards San Paolo: the terrain stands 20–28 m, modern buildings',
     line: [
       [12.4714, 41.875],

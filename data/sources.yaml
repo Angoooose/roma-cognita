@@ -1328,7 +1328,8 @@
   url: https://commons.wikimedia.org/wiki/Category:Forma_Urbis_Romae_(Lanciani)
   usedBy: >-
     pipeline/src/rome/designs/hills.ts, pipeline/src/rome/designs/south.ts,
-    pipeline/src/rome/model.ts, pipeline/src/rome/wharf.ts, pipeline/src/rome/plate.ts,
+    pipeline/src/rome/model.ts, pipeline/src/rome/wharf.ts, pipeline/src/rome/ground.ts,
+    pipeline/src/rome/roads.ts, pipeline/src/rome/plate.ts,
     packages/engine/src/rome/livia.ts, packages/engine/src/rome/wings.ts
   note: >-
     Read on Wikimedia Commons' scans of sheets 20, 23, 24 and 40 ("Rodolfo Lanciani - Forma
