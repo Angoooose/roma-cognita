@@ -2126,7 +2126,12 @@ what the city adds drawn on it:
 had the city's streets paved in it (Livy 41.27.5), and the Via Appia was paved
 from 293 BCE (Livy 10.47.4). It is a warm grey, not black, so the city stays
 light; close in, the joints of its polygonal blocks are drawn, a size that is
-illustrative. The lanes are trodden earth. The streets are:
+illustrative. Pale worn patches and darker stained ones break up the grey from
+farther off than the blocks show. Along each edge is a kerb of paler stone, as was
+found on the Appia (SITAR 12079) and the Praenestina (SITAR 3582) and is a guess
+elsewhere, with earth trodden in over it and a worn verge in the grass. All of this
+is drawn in the ground's shader (`shading.ts`), with no geometry of its own. The
+lanes are trodden earth. The streets are:
 
 - the Forum and Palatine streets from OpenStreetMap's paths on the excavated
   paving;
