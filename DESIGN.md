@@ -2164,6 +2164,12 @@ lanes are trodden earth. The streets are:
   to the ancient road. Left out: roads unattested in the window or with no
   bridge to them (the Ardeatina, the Triumphalis and Cornelia, and others). The
   suburb's houses, the tombs and the plots of the country face these roads.
+- **the roads of trodden earth**: those argued from the buildings beside them
+  (`roads.ts`), about 10 m wide, and a way out of each gate that no recorded road
+  left by, to the nearest road, and along the agger's ditch, whose courses and width
+  (about 5 m) are guesses. The plots of the country stop at a verge beside them
+  (fields.ts `ways`). They are packed pale down the middle, damp and dusty in
+  patches, with gravel close in and a ragged edge; all illustrative.
 
 **The look** is a photograph of a model city on a table (`ModelLayer.ts`,
 `miniature.ts`):

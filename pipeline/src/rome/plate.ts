@@ -284,8 +284,26 @@ const earthCode = (toPaving: number, road: boolean, later: boolean) =>
   Math.round(Math.min(1, toPaving / EARTH.reach) * (EARTH.steps - 1)) +
   (road ? EARTH.road : 0) +
   (later ? EARTH.later : 0)
+/**
+ * The same for a narrow one (`WAY_HALF_M`), from here up: its last step is never used, which
+ * leaves the codes of the paved streets between free.
+ */
+const NARROW_EARTH = 160
+const narrowCode = (toPaving: number, road: boolean) =>
+  NARROW_EARTH +
+  Math.min(EARTH.steps - 2, earthCode(toPaving, false, false)) +
+  (road ? EARTH.road : 0)
 /** Half a road's width as it is drawn, or a way's of earth, metres (rome/shading.ts). */
 const ROAD_HALF_M = 5
+/**
+ * Half the width of a way of earth that no source gives, where a road must have run but its
+ * course is not recorded: out of a gate, and along the agger's ditch. A guess: room for two
+ * carts to pass, where the roads the sources know are drawn `ROAD_HALF_M` (the engine's
+ * shading.ts has it too).
+ */
+const WAY_HALF_M = 2.4
+/** The grass left along a road of earth before the plots begin, metres. */
+const VERGE_M = 2.5
 /**
  * How far out an open square's worn ground is drawn, metres: the shading fades it over
  * its last 24 (shading.ts `walled`), so it is whole to near the square's edge.
@@ -689,14 +707,16 @@ export async function bakePlate(
   const outside = (p: Pt) => !inRing(p, circuitRing)
   const outer = streets.filter((l) => l.pts.some(outside)).map((l) => l.pts)
   const brink = onRoads(ditchRoad(course), outer)
-  landed.push(trimEnd(trimEnd(brink, 2 * STREET_HALF_M).reverse(), 2 * STREET_HALF_M))
+  const narrow = [trimEnd(trimEnd(brink, 2 * STREET_HALF_M).reverse(), 2 * STREET_HALF_M)]
   const clearOfWall = (p: Pt) => outside(p) && !atWall(...p)
   for (const w of waysOut(course.gates, [...outer, brink], clearOfWall, (a, b) =>
     overGround(a, b, landingGround),
   )) {
     console.log(`  a way from the ${w.gate} to the nearest road outside`)
-    landed.push(trimEnd(w.pts, 2 * STREET_HALF_M))
+    narrow.push(trimEnd(w.pts, STREET_HALF_M))
   }
+  landed.push(...narrow)
+  const isNarrow = new Set(narrow)
   const cut = cutByWall(
     [...streets, ...landed.map((pts) => ({ id: 'a way', pts }))],
     circuitRing,
@@ -799,6 +819,10 @@ export async function bakePlate(
       // The agger's ditch, turf down its sides.
       ...aggerDitches(course).map((d) => ({ ...d, wobble: 0, across: true })),
     ],
+    ways: [...streets.filter((l) => l.earth).map((l) => l.pts), ...landed].map((line) => ({
+      line,
+      half: (isNarrow.has(line) ? WAY_HALF_M : ROAD_HALF_M) + VERGE_M,
+    })),
     rock: designed.flatMap((d) => d.crag ?? []),
     foot: footOf(circuit),
     island: isleShore >= 0 ? riverRings[isleShore] : undefined,
@@ -862,8 +886,11 @@ export async function bakePlate(
   ])
   const earthField = fieldOf([
     ...streets.filter((l) => l.earth).map((l) => ({ pts: l.pts, code: 0 })),
-    ...landed.map((pts) => ({ pts, code: later.has(pts) ? 1 : 0 })),
+    ...landed
+      .filter((l) => !isNarrow.has(l))
+      .map((pts) => ({ pts, code: later.has(pts) ? 1 : 0 })),
   ])
+  const narrowField = fieldOf(narrow.map((pts) => ({ pts, code: 0 })))
 
   // Where the evidence for a road of earth gives out in the open, it is lost in the
   // grass by degrees: a square end would say it stopped there.
@@ -887,6 +914,14 @@ export async function bakePlate(
           )
         }
     }
+
+  // Where a narrow way's edge is the nearer, the texel is that way's.
+  const narrowAt = new Uint8Array(width * height)
+  for (let i = 0; i < width * height; i++) {
+    const d = narrowField.d[i]
+    if (d < STREET_CLAMP_M && d - WAY_HALF_M < earthField.d[i] - ROAD_HALF_M)
+      ((earthField.d[i] = d), (narrowAt[i] = 1))
+  }
 
   const img0 = new Uint8Array(width * height * 4)
   const img1 = new Uint8Array(width * height * 4)
@@ -926,7 +961,9 @@ export async function bakePlate(
     const earth = toEarth < toPaving || toEarth < ROAD_HALF_M || !paving
     img0[i * 4 + 2] = unsigned(Math.min(toPaving, toEarth), STREET_CLAMP_M)
     img0[i * 4 + 3] = earth
-      ? earthCode(toPaving, paving > 0 && paving <= ROAD, earthField.flag[i] > 0)
+      ? narrowAt[i]
+        ? narrowCode(toPaving, paving > 0 && paving <= ROAD)
+        : earthCode(toPaving, paving > 0 && paving <= ROAD, earthField.flag[i] > 0)
       : paving
     img1[i * 4] = signed(Math.min(city[i], trodden[i] - SQUARE_WORN_M), CITY_CLAMP_M)
     img1[i * 4 + 1] = signed(water[i], RIVER_CLAMP_M)

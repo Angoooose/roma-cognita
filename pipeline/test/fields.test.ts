@@ -1,8 +1,8 @@
 import { expect, it } from 'vitest'
 import { EDGE_CLAMP_M, type FieldsInput, LAND, layFields } from '../src/rome/fields.ts'
 
-/** Flat open country, 1.2 km a side, with one road across it and any monuments given. */
-function country(monuments: FieldsInput['monuments'] = []) {
+/** Flat open country, 1.2 km a side, with one road across it, and any monuments and earth roads given. */
+function country(monuments: FieldsInput['monuments'] = [], ways: FieldsInput['ways'] = []) {
   const grid = { x0: 0, y1: 1200, width: 300, height: 300, texel: 4 }
   const n = grid.width * grid.height
   const flat = (v: number) => new Float32Array(n).fill(v)
@@ -35,6 +35,7 @@ function country(monuments: FieldsInput['monuments'] = []) {
     ],
     waterLevel: 10,
     monuments,
+    ways,
     built: [],
     markets: [],
     open: [],
@@ -104,4 +105,22 @@ it('leaves no scrap of a plot beside the open ground that cuts it', () => {
   const cut = [...plots.values()].filter((p) => p.open && p.left)
   expect(cut.length).toBeGreaterThan(3)
   for (const { left } of cut) expect(left * texel ** 2).toBeGreaterThanOrEqual(400)
+})
+
+it('works no plot on a road of earth, and leaves the plots beside it', () => {
+  const line: [number, number][] = [
+    [300, 200],
+    [600, 620],
+    [900, 1000],
+  ]
+  const { open, hedge } = country([], [{ line, half: 8 }])
+  const at = (x: number, y: number) => Math.floor((1200 - y) / 4) * 300 + Math.floor(x / 4)
+  for (let k = 0; k + 1 < line.length; k++)
+    for (let t = 0; t <= 1; t += 0.02) {
+      const [x, y] = [0, 1].map((c) => line[k][c] + (line[k + 1][c] - line[k][c]) * t)
+      expect(open(at(x, y))).toBe(true)
+      expect(Math.abs(hedge(at(x, y)))).toBeGreaterThan(EDGE_CLAMP_M - 0.1)
+    }
+  expect(open(at(300, 620))).toBe(false)
+  expect(open(at(800, 620))).toBe(false)
 })

@@ -104,6 +104,8 @@ export const LAND = {
 }
 /** How wet the turf lies in a recorded ground on the Campus: pipeline campus.ts `EDGE_WET`. */
 const TURF_WET = 0.58
+/** The turf beside a road of trodden earth, which the lanes cross to it: pipeline fields.ts `WAYSIDE`. */
+const WAYSIDE = { tone: 1, wet: 130 }
 /** A recorded ground's kind (PlanLayer sets `grounds` from plan.json). */
 export const GROUND = { garden: 0, grove: 1, burial: 2, marsh: 3 }
 /** The rows of olives and orchard trees, metres (pipeline fields.ts `ROWS_M`). */
@@ -822,7 +824,12 @@ function fieldsOver(colour: V3, mx: F, my: F, pxM: F) {
     const lane = float(1)
       .sub(smoothstep(laneW.sub(aa), laneW.add(aa), toLane))
       .mul(mix(float(0.85), float(0.35), smoothstep(1.5, 6, pxM)))
-    ground.assign(mix(ground, P.lane.mul(lit), lane.mul(plotted)))
+    const wayside = kind
+      .equal(LAND.open)
+      .and(tone.equal(WAYSIDE.tone))
+      .and(g8.equal(WAYSIDE.wet))
+    const crossed = select(wayside, 1, plotted)
+    ground.assign(mix(ground, P.lane.mul(lit), lane.mul(crossed)))
     drawn.assign(mix(colour, ground, keep))
   })
   return drawn

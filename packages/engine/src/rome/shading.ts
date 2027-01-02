@@ -194,6 +194,8 @@ const MIRE = new THREE.Color('#765F43')
 const BLEACHED = new THREE.Color('#C9B28C')
 /** A road of trodden earth, paler than the worn ground it crosses. */
 const TRACK = new THREE.Color('#CDBE9C')
+/** The squares its gravel lies in, one stone at most to each, metres. */
+const GRAVEL_M = 0.45
 /**
  * The Forum's slabs, metres, on average: in rows along its length, each row's joints
  * staggered. Their size is illustrative, not a survey's.
@@ -246,6 +248,10 @@ const EARTH_BELOW = 128
 const EARTH_STEPS = 32
 const EARTH_PAVING_M = 8
 const ROAD_BELOW = 175
+/** A narrow way of earth's, in two kinds of `EARTH_STEPS` from here, the last of each a paved street's own. */
+const NARROW_FROM = 160
+/** Half its width, metres (pipeline plate.ts `WAY_HALF_M`). */
+const NARROW_HALF_M = 2.4
 /** The river: the map's own river colour (terrain/material.ts). */
 const WATER = new THREE.Color('#3D7A8E')
 const INK = new THREE.Color('#2A241E')
@@ -570,6 +576,9 @@ function planOver(
     const pastEarth = float(0).toVar()
     const most = float(0).toVar()
     const pavedCode = float(0).toVar()
+    // How far the line of a narrow way is from each texel, and whether all four are one's.
+    const offs: F[] = []
+    const allNarrow = float(1).toVar()
     const later = planUniforms.year.lessThan(planUniforms.laterWaysFrom)
     for (const [i, j] of [
       [0, 0],
@@ -587,14 +596,24 @@ function planOver(
         j ? part.y : float(1).sub(part.y),
       )
       const code = floor(stored.a.mul(255).add(0.5)).toVar()
-      const far = stored.b.mul(planUniforms.streetClamp)
+      const far = stored.b.mul(planUniforms.streetClamp).toVar()
       // A way of earth's code (pipeline plate.ts `earthCode`): how far the nearest
       // paving is, whether that is a road's, and whether the way is a later bridge's.
-      const isEarth = code.lessThan(EARTH_BELOW)
-      const kind = floor(code.div(EARTH_STEPS))
-      const step = code.sub(kind.mul(EARTH_STEPS))
+      const over = code.sub(NARROW_FROM)
+      const nth = over.sub(floor(over.div(EARTH_STEPS)).mul(EARTH_STEPS))
+      const isNarrow = over
+        .greaterThan(-0.5)
+        .and(over.lessThan(EARTH_STEPS * 2))
+        .and(nth.lessThan(EARTH_STEPS - 1.5))
+      const isEarth = code.lessThan(EARTH_BELOW).or(isNarrow)
+      allNarrow.mulAssign(select(isNarrow, float(1), float(0)))
+      offs.push(far)
+      const kind = floor(select(isNarrow, over, code).div(EARTH_STEPS)).toVar()
+      const step = select(isNarrow, over, code).sub(kind.mul(EARTH_STEPS))
       const toPaving = select(
-        step.greaterThan(EARTH_STEPS - 1.5),
+        step.greaterThan(
+          select(isNarrow, float(EARTH_STEPS - 2.5), float(EARTH_STEPS - 1.5)),
+        ),
         planUniforms.streetClamp,
         step.mul(EARTH_PAVING_M / (EARTH_STEPS - 1)),
       )
@@ -608,7 +627,7 @@ function planOver(
       )
       pastEarth.addAssign(
         select(isEarth.and(notYet.not()), far, planUniforms.streetClamp)
-          .sub(roadHalf)
+          .sub(select(isNarrow, roadHalf.sub(5 - NARROW_HALF_M), roadHalf))
           .mul(share),
       )
       If(isEarth.not().and(share.greaterThan(most)), () => {
@@ -616,9 +635,40 @@ function planOver(
         pavedCode.assign(code)
       })
     }
+    // A narrow way is hardly wider than a texel, and its distances, drawn between texels
+    // either side of its line, never fall to nothing on it: it would break into beads. Each
+    // is given the side of the line it is on, as the four of a straight line's must lie:
+    // on a plane, and rising a metre in a metre.
+    If(allNarrow.greaterThan(0.5), () => {
+      const wide = planUniforms.plateSize.x.div(planUniforms.plateTexels.x)
+      const least = float(1e6).toVar()
+      const off = float(0).toVar()
+      for (const a of [1, -1])
+        for (const b of [1, -1])
+          for (const c of [1, -1]) {
+            const [d0, d1, d2, d3] = [
+              offs[0],
+              offs[1].mul(a),
+              offs[2].mul(b),
+              offs[3].mul(c),
+            ]
+            const bent = d0.add(d3).sub(d1).sub(d2)
+            const east = d1.sub(d0).add(d3).sub(d2).mul(0.5)
+            const south = d2.sub(d0).add(d3).sub(d1).mul(0.5)
+            const steep = length(vec2(east, south)).sub(wide)
+            const wrong = bent.mul(bent).add(steep.mul(steep)).toVar()
+            If(wrong.lessThan(least), () => {
+              least.assign(wrong)
+              off.assign(mix(mix(d0, d1, part.x), mix(d2, d3, part.x), part.y))
+            })
+          }
+      pastEarth.assign(abs(off).sub(roadHalf.sub(5 - NARROW_HALF_M)))
+    })
     const soft = max(aa, 1.8)
     const paved = float(1).sub(smoothstep(aa.negate(), aa, pastPaving))
-    const trodden = float(1).sub(smoothstep(soft.negate(), soft, pastEarth))
+    const trodden = float(1)
+      .sub(smoothstep(soft.negate(), soft, pastEarth))
+      .toVar()
     const show = streetsShow(pxM).mul(max(plate, roads))
     // A pixel's size on the ground whichever way the map is turned and tilted: seen from
     // the side it covers far more ground away from the eye than across.
@@ -632,13 +682,52 @@ function planOver(
       .toVar()
     const broad = float(0).toVar()
     const fine = float(0).toVar()
-    If(laid.greaterThan(0.001).and(pastPaving.lessThan(VERGE_M)), () => {
+    If(laid.greaterThan(0.001).and(min(pastPaving, pastEarth).lessThan(VERGE_M)), () => {
       broad.assign(roughness(ex, 17, 48, mpp))
       fine.assign(roughness(ex, 3.7, 49, mpp))
     })
     const lie = broad.add(fine.mul(0.6)).toVar()
 
-    out.assign(mix(out, rgb(TRACK).mul(lit), trodden.mul(0.75).mul(show)))
+    // A road of earth: packed hard and pale where most walk, looser and darker to its
+    // sides, where the grass comes in over its edge.
+    const track = rgb(TRACK).toVar()
+    const cover = float(0.75).toVar()
+    If(laid.greaterThan(0.001).and(pastEarth.lessThan(VERGE_M)), () => {
+      const past = pastEarth
+        .add(fine.mul(1.3))
+        .add(roughness(ex, 1.3, 50, mpp).mul(0.35))
+        .toVar()
+      const rim = max(aa, 0.7)
+      const ragged = float(1).sub(smoothstep(rim.negate(), rim, past))
+      const packed = smoothstep(0.2, 2.2, past.negate())
+      const earth = mix(
+        mix(rgb(EARTH), rgb(TUFTS), 0.25),
+        rgb(LANE),
+        packed.mul(0.62),
+      ).toVar()
+      earth.assign(mix(earth, rgb(DAMP), smoothstep(0.05, 0.6, lie.negate()).mul(0.3)))
+      earth.assign(mix(earth, rgb(DUST), smoothstep(0, 0.6, lie).mul(0.5)))
+      // Gravel, each stone in its own square of a lattice, till they are too fine to draw.
+      const stones = float(1).sub(
+        smoothstep(GRAVEL_M * 0.25, GRAVEL_M * 0.6, max(across, away)),
+      )
+      If(stones.greaterThan(0.001).and(ragged.greaterThan(0)), () => {
+        const q = ex.div(GRAVEL_M)
+        const base = floor(q)
+        const h = jitter(base.sub(floor(base.div(289)).mul(289)))
+        const off = length(q.sub(base).sub(h.mul(0.4).add(0.3))).mul(GRAVEL_M)
+        const size = fract(h.x.mul(13.7)).mul(0.16).add(0.1).mul(GRAVEL_M)
+        const wide = max(across.mul(away).sqrt(), 0.004)
+        const stone = clamp(size.sub(off).div(wide).add(0.5), 0, 1)
+          .mul(select(h.y.greaterThan(0.55), float(1), float(0)))
+          .mul(stones)
+        earth.mulAssign(float(1).add(stone.mul(fract(h.y.mul(29.3)).sub(0.6).mul(0.5))))
+      })
+      track.assign(mix(track, earth, laid))
+      cover.assign(mix(cover, float(0.96), laid))
+      trodden.assign(mix(trodden, ragged, laid))
+    })
+    out.assign(mix(out, track.mul(lit), trodden.mul(cover).mul(show)))
     // Its dust warms the grey, seen close.
     const basalt = mix(rgb(BASALT), rgb(DUST), laid.mul(0.16)).toVar()
     If(laid.greaterThan(0.001).and(pastPaving.lessThan(VERGE_M)), () => {
