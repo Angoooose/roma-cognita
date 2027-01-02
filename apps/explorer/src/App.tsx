@@ -37,6 +37,7 @@ export function App() {
         camera={params.camera}
         debug={params.debug}
         forceWebGL={params.forceWebGL}
+        files={params.files}
         onProgress={splashProgress}
         show={params.show}
         flyToShow={!params.cameraSet}

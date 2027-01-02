@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu'
 import { planTextures, planUniforms } from './shading.ts'
 import { fieldUniforms, GROUND } from './fields.ts'
 import type { Evidence } from './evidence.ts'
+import { freeOnceUploaded, release } from '../uploaded.ts'
 import { DatedGround, type GroundChange } from './dug.ts'
 import type { PlateFrame } from '../terrain/meshWorker.ts'
 
@@ -265,6 +266,9 @@ function inRing(x: number, y: number, ring: [number, number][]) {
   return c
 }
 
+/** Rows of the ground decoded at a time. */
+const STRIP = 256
+
 async function bitmapOf(url: string) {
   const res = await fetch(url)
   if (!res.ok) return null
@@ -279,7 +283,7 @@ async function loadField(url: string) {
   try {
     const bitmap = await bitmapOf(url)
     if (!bitmap) return null
-    const tex = new THREE.Texture(bitmap)
+    const tex = freeOnceUploaded(new THREE.Texture(bitmap))
     tex.colorSpace = THREE.NoColorSpace
     tex.flipY = false
     tex.premultiplyAlpha = false
@@ -301,20 +305,28 @@ async function loadGround(url: string) {
   try {
     const bitmap = await bitmapOf(url)
     if (!bitmap) return null
-    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
-    const ctx = canvas.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true })!
-    ctx.drawImage(bitmap, 0, 0)
-    const px = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data
-    const heights = new Float32Array(bitmap.width * bitmap.height)
+    const { width, height } = bitmap
+    const heights = new Float32Array(width * height)
     const h = new Uint16Array(heights.length)
-    for (let i = 0; i < h.length; i++) {
-      heights[i] = (px[i * 4] * 256 + px[i * 4 + 1]) / 100
-      h[i] = THREE.DataUtils.toHalfFloat(heights[i])
+    // A strip at a time: whole, its pixels would be held three times over.
+    const canvas = new OffscreenCanvas(width, Math.min(height, STRIP))
+    const ctx = canvas.getContext('2d', { colorSpace: 'srgb', willReadFrequently: true })!
+    ctx.globalCompositeOperation = 'copy'
+    for (let top = 0; top < height; top += STRIP) {
+      const rows = Math.min(STRIP, height - top)
+      ctx.drawImage(bitmap, 0, -top)
+      const px = ctx.getImageData(0, 0, width, rows).data
+      for (let i = 0, k = top * width; i < rows * width; i++, k++) {
+        heights[k] = (px[i * 4] * 256 + px[i * 4 + 1]) / 100
+        h[k] = THREE.DataUtils.toHalfFloat(heights[k])
+      }
+      release(px)
     }
+    bitmap.close()
     const tex = new THREE.DataTexture(
       h,
-      bitmap.width,
-      bitmap.height,
+      width,
+      height,
       THREE.RedFormat,
       THREE.HalfFloatType,
     )

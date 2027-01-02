@@ -21,6 +21,7 @@ import {
 } from './builder.ts'
 import { buildDesign, type Design, hasRuin, ownRuin } from './monuments.ts'
 import { free } from './free.ts'
+import { type Area, leftOf } from './baked.ts'
 import { Frame, PART } from './architecture.ts'
 import { LEVEL } from './evidence.ts'
 import { type Footprints, footprinter, joinedFootprints } from './footprints.ts'
@@ -204,14 +205,23 @@ function middle(meta: any) {
 
 type Known = { id: string; from: number; to: number }
 
-/** What was built, packed, with all that can be worked out without the other parts. */
-function partOf(b: Builder, known: Known[], ground: ReturnType<typeof footprinter>): Part {
+/**
+ * What was built, packed, with all that can be worked out without the other parts. Its
+ * mesh leaves out what stands `without`: that is drawn from files (baked.ts).
+ */
+function partOf(
+  b: Builder,
+  known: Known[],
+  ground: ReturnType<typeof footprinter>,
+  without?: Area,
+): Part {
   const { runs: tops, over } = b.allTops()
-  const mesh = b.mesh()
+  let mesh = b.mesh()
   const shapes = shapesOf(known, mesh)
   const pick = pickable(shapes, mesh)
   free(shapes.index)
   shapes.index = new Uint32Array(0)
+  if (without) mesh = leftOf(mesh, shapes.starts, without)
   const levels = levelsOf(mesh)
   const { trees, capitals } = b
   return {
@@ -227,17 +237,18 @@ function partOf(b: Builder, known: Known[], ground: ReturnType<typeof footprinte
   }
 }
 
-/** The model from model.json, as parsed (`meta`), and model.bin (`bin`). */
-export function buildModel(meta: any, bin: ArrayBuffer): BuiltModel {
+/** The model from model.json, as parsed (`meta`), and model.bin (`bin`), in tiles of a `side`. */
+export function buildModel(meta: any, bin: ArrayBuffer, side?: number): BuiltModel {
   return assemble(
     meta,
     [buildKnown(meta, 0, meta.monuments.length), buildCountry(meta)],
     buildCity(meta, bin),
+    side,
   )
 }
 
 /** The known buildings from one to another of model.json's `monuments`. */
-export function buildKnown(meta: any, first: number, end: number): Part {
+export function buildKnown(meta: any, first: number, end: number, without?: Area): Part {
   const { ox, oy } = middle(meta)
   const b = new Builder(ox, oy)
   // A building refaced or rebuilt within its years is built once for each stone and
@@ -289,11 +300,11 @@ export function buildKnown(meta: any, first: number, end: number): Part {
     known.push({ id: m.id, from: start, to: b.mark() })
     b.settle()
   }
-  return partOf(b, known, ground)
+  return partOf(b, known, ground, without)
 }
 
 /** The tombs and farms round the city, its quays, its aqueducts and its walls. */
-export function buildCountry(meta: any): Part {
+export function buildCountry(meta: any, without?: Area): Part {
   const { ox, oy } = middle(meta)
   const b = new Builder(ox, oy)
   b.level = LEVEL.generated
@@ -491,11 +502,11 @@ export function buildCountry(meta: any): Part {
     b.dates = ALWAYS
   }
 
-  return partOf(b, [], footprinter())
+  return partOf(b, [], footprinter(), without)
 }
 
 /** The generated city, with its streets, and all that grows. */
-export function buildCity(meta: any, bin: ArrayBuffer): City {
+export function buildCity(meta: any, bin: ArrayBuffer, without?: Area): City {
   const f = new Float32Array(bin)
   const { ox, oy } = middle(meta)
   const b = new Builder(ox, oy)
@@ -724,21 +735,27 @@ export function buildCity(meta: any, bin: ArrayBuffer): City {
       d?.model === 'boarium' ? miresOf(d as unknown as Boarium, d.centre, d.bearing) : [],
     ),
   )
-  return { ...partOf(b, [], footprinter()), street: street.done(), reeds, lanes, wear }
+  return {
+    ...partOf(b, [], footprinter(), without),
+    street: street.done(),
+    reeds,
+    lanes,
+    wear,
+  }
 }
 
 /** The known buildings from one to another, or one of the parts there is one of. */
 export type What = [number, number] | 'country' | 'city'
 
-export const buildPart = (meta: any, bin: ArrayBuffer, what: What): Part =>
+export const buildPart = (meta: any, bin: ArrayBuffer, what: What, without?: Area): Part =>
   what === 'city'
-    ? buildCity(meta, bin)
+    ? buildCity(meta, bin, without)
     : what === 'country'
-      ? buildCountry(meta)
-      : buildKnown(meta, ...what)
+      ? buildCountry(meta, without)
+      : buildKnown(meta, ...what, without)
 
 /** The model of its parts: the known buildings', in their order, the country and the city. */
-export function assemble(meta: any, others: Part[], city: City): BuiltModel {
+export function assemble(meta: any, others: Part[], city: City, side?: number): BuiltModel {
   const { all, ox, oy } = middle(meta)
   const parts: Part[] = [...others, city]
   // The trees, with those the known buildings have in their grounds.
@@ -785,7 +802,7 @@ export function assemble(meta: any, others: Part[], city: City): BuiltModel {
   // index is theirs as it is.
   const shapes = joinedShapes(sized)
   shapes.index = mesh.index.slice(0, shapes.starts[shapes.ids.length])
-  const { tiles, place } = sortedInto(mesh)
+  const { tiles, place } = sortedInto(mesh, side)
   const whole = mesh.index
   mesh.index = laid(whole, tiles, sized, place)
   free(whole, place)

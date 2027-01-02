@@ -23,6 +23,8 @@ function shadersOf(material: THREE.Material) {
   // What it would ask the GPU: no extras, and shadow maps compared as all of WebGPU can.
   renderer.hasFeature = () => false
   renderer.hasCompatibility = () => true
+  // None until it is given a GPU, which three takes `undefined` for, and not `null`.
+  ;(renderer as unknown as { _bindings: unknown })._bindings = undefined
   const { backend } = renderer as unknown as {
     backend: { createNodeBuilder(o: THREE.Object3D, r: THREE.WebGPURenderer): Built }
   }

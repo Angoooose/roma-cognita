@@ -1,7 +1,9 @@
+import { projection } from '@roma-cognita/world'
 import { expect, it } from 'vitest'
 import { loadDataset } from '../src/load.ts'
 import { DEFAULT_TEMPLE, DESIGNS, designFootprints, formsOf } from '../src/rome/designs.ts'
 import { firstBeyond, rowOf } from '../src/rome/model.ts'
+import { ROADS } from '../src/rome/roads.ts'
 
 const BUILT = ['columns', 'capitals', 'walls']
 
@@ -200,4 +202,25 @@ it('keeps Metellusâ€™s statues in their places, before the temples, in Octaviaâ€
       (at[0] - old.at[0]) * 82850 * Math.sin(b) + (at[1] - old.at[1]) * 111070 * Math.cos(b)
     expect(back).toBeGreaterThan(before + size[1] / 2 + 3)
   }
+})
+
+it('runs the Via Flaminia past the tomb of Bibulus, not under it', () => {
+  const places = new Map(loadDataset().places.map((p) => [p.id, p]))
+  const { ring } = designFootprints(places).find((d) => d.id === 'sepulcrum-bibuli')!
+  const stops = ROADS.find((r) => r.id === 'via-flaminia')!.lines[0]
+  const line = stops.flatMap((s) => {
+    const at = s.at ?? s.to
+    return at ? [projection.forward(...at)] : []
+  })
+  const off = ring.flatMap(([x, y]) =>
+    line.slice(1).map((b, i) => {
+      const a = line[i]
+      const [dx, dy] = [b[0] - a[0], b[1] - a[1]]
+      const t = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy)
+      const u = Math.max(0, Math.min(1, t))
+      return Math.hypot(x - a[0] - u * dx, y - a[1] - u * dy)
+    }),
+  )
+  // Half the width a road is drawn (plate.ts `ROAD_HALF_M`), and a verge.
+  expect(Math.min(...off)).toBeGreaterThan(5.5)
 })

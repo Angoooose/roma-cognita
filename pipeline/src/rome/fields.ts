@@ -162,6 +162,11 @@ const SOFT_DEPTH_M = 60
 /** Texels of open ground round one that hold a depth of 0. */
 const SOFT_RIM = 3
 export const LANE_CLAMP_M = 10
+/**
+ * What marks the turf beside a road of earth, over which the lanes are drawn on to the road
+ * (the shader's too): hardly worn, and a wetness no other open ground off the Campus has.
+ */
+const WAYSIDE = { tone: 1, wet: 130 }
 /** How near a rock face no plot is worked, metres. */
 const ROCK_CLEAR_M = 6
 /** The least share of a plot a quarter among the fields covers for the plot to be its turf. */
@@ -226,6 +231,12 @@ export interface FieldsInput {
    * the roads, from the side `at` is on, and its edge wanders a little (`wobble`).
    */
   open: OpenGround[]
+  /**
+   * The roads of trodden earth, and how far to either side of each its ground reaches, its
+   * verge and all, metres: turf laid across the farmland, so no plot is worked and no tree
+   * planted on a road.
+   */
+  ways?: { line: Pt[]; half: number }[]
   /** The line the strip kept open at the wall's foot ends at, round the city. The lanes come out on it. */
   foot: Pt[]
   /** The Tiber Island's shore: open turf whole, for the years before its top is laid. */
@@ -332,6 +343,29 @@ export function layFields(f: FieldsInput): Fields {
   for (const ring of f.markets) rasterise(g, ring, (i) => (open[i] = market[i] = 1))
   const built = new Uint8Array(n)
   for (const ring of f.built) rasterise(g, ring, (i) => (built[i] = 1))
+  // How far outside the ground of the nearest road of earth a texel is, or within it if
+  // negative. Through a suburb or a recorded ground a road runs as that ground lies.
+  const toWay = new Float32Array(n).fill(LANE_CLAMP_M)
+  for (const { line, half } of f.ways ?? [])
+    line.slice(1).forEach((b, k) => {
+      const seg: [Pt, Pt] = [line[k], b]
+      const r = half + LANE_CLAMP_M
+      const [ax, ay, bx, by] = box(seg)
+      const near: Pt[] = [
+        [ax - r, ay - r],
+        [bx + r, ay - r],
+        [bx + r, by + r],
+        [ax - r, by + r],
+        [ax - r, ay - r],
+      ]
+      rasterise(g, near, (i) => {
+        toWay[i] = Math.min(toWay[i], nearestSeg([seg], at(i)).d - half)
+      })
+    })
+  const wayside = new Uint8Array(n)
+  for (let i = 0; i < n; i++)
+    if (toWay[i] < 0 && f.city[i] >= 0 && f.water[i] >= 3 && !open[i] && !built[i])
+      open[i] = wayside[i] = 1
   const island = new Uint8Array(n)
   if (f.island) rasterise(g, f.island, (i) => (island[i] = 1))
   // The edges of the recorded and open grounds, for the lane field below.
@@ -651,7 +685,7 @@ export function layFields(f: FieldsInput): Fields {
         const d = distToRing(q, ring) * (inRing(q, ring) ? 1 : -1)
         worn = Math.max(worn, smooth01((d + WORN_EDGE_M) / (2 * WORN_EDGE_M)))
       }
-      tone[i] = Math.round(worn * 15)
+      tone[i] = wayside[i] ? WAYSIDE.tone : Math.round(worn * 15)
       continue
     }
 
@@ -822,6 +856,17 @@ export function layFields(f: FieldsInput): Fields {
     }
   }
 
+  // The edges of the roads' ground are laid across the plots the same way. No hedge runs on
+  // over a road; a lane does, to join it.
+  for (let i = 0; i < n; i++) {
+    if (recorded[i] || built[i] || (open[i] && !wayside[i])) continue
+    const d = Math.abs(toWay[i]) + NOT_A_LANE_M
+    if (d < Math.abs(laneAt[i])) laneAt[i] = Math.sign(laneAt[i] || 1) * d
+    if (toWay[i] > HEDGE_STOPS_M) continue
+    hedgeAt[i] = Math.sign(hedgeAt[i] || 1) * EDGE_CLAMP_M
+    toBlockAt[i] = EDGE_CLAMP_M
+  }
+
   // The second colouring, each connected run of blocks met only by hedges taken
   // breadth first, then a block turned wherever more of its hedges would change sign
   // than not. A run that closes on itself round an odd number of blocks still leaves
@@ -880,7 +925,7 @@ export function layFields(f: FieldsInput): Fields {
     const p = at(i)
     const wet = campus[i] && f.turf ? f.turf.wet(p) : 0.5
     const grown = campus[i] && !under[i] && f.turf?.grown(p) ? 1 : 0
-    rgba[i * 4 + 1] = Math.round(wet * 127) * 2 + grown
+    rgba[i * 4 + 1] = wayside[i] ? WAYSIDE.wet : Math.round(wet * 127) * 2 + grown
   }
   const counts = new Map<number, number>()
   for (let i = 0; i < n; i++)

@@ -54,8 +54,8 @@ export function tileIndex(mesh: Mesh): MeshTile[] {
   return sortedInto(mesh).tiles
 }
 
-/** `tileIndex`, and where it put each triangle. */
-export function sortedInto({ index, attributes }: Mesh) {
+/** `tileIndex`, in tiles of another `side` if one is given, and where it put each triangle. */
+export function sortedInto({ index, attributes }: Mesh, side = MESH_TILE_M) {
   const pos = attributes.position.array
   const ground = attributes.ground.array
   const years = attributes.years.array
@@ -69,9 +69,7 @@ export function sortedInto({ index, attributes }: Mesh) {
   const tiles: MeshTile[] = []
   for (let t = 0; t < n; t++) {
     const v = index[t * 3]
-    const k =
-      Math.floor(pos[v * 3] / MESH_TILE_M) * 65536 +
-      Math.floor(pos[v * 3 + 1] / MESH_TILE_M)
+    const k = Math.floor(pos[v * 3] / side) * 65536 + Math.floor(pos[v * 3 + 1] / side)
     // Most stand in the same tile as the one built before.
     let i = k === last ? lastAt : key.get(k)
     if (i === undefined) {

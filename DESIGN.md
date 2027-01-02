@@ -2124,7 +2124,12 @@ what the city adds drawn on it:
 had the city's streets paved in it (Livy 41.27.5), and the Via Appia was paved
 from 293 BCE (Livy 10.47.4). It is a warm grey, not black, so the city stays
 light; close in, the joints of its polygonal blocks are drawn, a size that is
-illustrative. The lanes are trodden earth. The streets are:
+illustrative. Pale worn patches and darker stained ones break up the grey from
+farther off than the blocks show. Along each edge is a kerb of paler stone, as was
+found on the Appia (SITAR 12079) and the Praenestina (SITAR 3582) and is a guess
+elsewhere, with earth trodden in over it and a worn verge in the grass. All of this
+is drawn in the ground's shader (`shading.ts`), with no geometry of its own. The
+lanes are trodden earth. The streets are:
 
 - the Forum and Palatine streets from OpenStreetMap's paths on the excavated
   paving;
@@ -2157,6 +2162,12 @@ illustrative. The lanes are trodden earth. The streets are:
   to the ancient road. Left out: roads unattested in the window or with no
   bridge to them (the Ardeatina, the Triumphalis and Cornelia, and others). The
   suburb's houses, the tombs and the plots of the country face these roads.
+- **the roads of trodden earth**: those argued from the buildings beside them
+  (`roads.ts`), about 10 m wide, and a way out of each gate that no recorded road
+  left by, to the nearest road, and along the agger's ditch, whose courses and width
+  (about 5 m) are guesses. The plots of the country stop at a verge beside them
+  (fields.ts `ways`). They are packed pale down the middle, damp and dusty in
+  patches, with gravel close in and a ragged edge; all illustrative.
 
 **The look** is a photograph of a model city on a table (`ModelLayer.ts`,
 `miniature.ts`):
