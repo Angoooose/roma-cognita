@@ -1,5 +1,4 @@
 import * as THREE from 'three/webgpu'
-import './branches.ts'
 import { MapCamera, type CameraState } from './camera/MapCamera.ts'
 import { freeOnceUploaded } from './uploaded.ts'
 import { PLAN_SHOWS_MPP, TerrainTiles } from './terrain/TerrainTiles.ts'
