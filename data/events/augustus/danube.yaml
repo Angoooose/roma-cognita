@@ -1,0 +1,692 @@
+# The Balkans under Augustus, 27 BCE – 14 CE.
+
+- id: athens-loses-aegina-sparta-gets-cythera
+  kind: decree
+  names:
+    - { text: Augustus rewards Sparta and docks Athens, lang: en, preferred: true }
+  summary: >-
+    In Greece, Augustus gave the Spartans Cythera and took Aegina and Eretria
+    away from Athens.
+  from: 21 BCE
+  where: { place: athenae, confidence: uncertain }
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '54.7.2'
+          quote: >-
+            He honoured the Lacedemonians by giving them Cythera
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.7.2'
+      quote: >-
+        from the Athenians he took away Aegina and Eretria , from which they
+        received tribute
+      supports: [where, parties]
+    - source: cassius-dio
+      locator: '54.7.1'
+      quote: >-
+        Augustus , after arranging various matters in Sicily
+      supports: []
+    - source: cassius-dio
+      locator: '54.6.2'
+      quote: >-
+        at the beginning of the year Marcus Lollius alone entered upon office
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Dio tells it in the year 21.
+
+- id: marcus-primus-war-on-odrysae
+  kind: war
+  names:
+    - { text: War of Marcus Primus on the Odrysae, lang: en, preferred: true }
+  summary: >-
+    Marcus Primus was tried at Rome for making war on the Odrysians, without
+    leave, while he governed Macedonia.
+  from: { earliest: 24 BCE, latest: 22 BCE }
+  parties:
+    - people: [m-primus]
+      role: attacker
+      sources:
+        - source: cassius-dio
+          locator: '54.3.2'
+          quote: >-
+            a certain Marcus Primus was accused of having made war upon the Odrysae
+            while he was governor of Macedonia
+          supports: [people, role]
+    - polity: thracia-odrysae
+      role: defender
+      sources:
+        - source: cassius-dio
+          locator: '54.3.2'
+          quote: >-
+            having made war upon the Odrysae
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.3.2'
+      quote: >-
+        a certain Marcus Primus was accused of having made war upon the Odrysae
+        while he was governor of Macedonia
+      supports: [from, parties]
+    - source: cassius-dio
+      locator: '54.1.1'
+      quote: >-
+        Book 54 22-10 BC The following year, in which Marcus Marcellus and Lucius
+        Arruntius were consuls
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The trial is told under 22; the war was before it, in a year not given.
+
+- id: augustus-takes-illyricum
+  kind: decree
+  names:
+    - { text: Illyricum passes to Augustus, lang: en, preferred: true }
+  summary: >-
+    Because Dalmatia and its neighbours needed an army, the province passed from
+    the senate to Augustus.
+  from: 11 BCE
+  parties:
+    - people: [octavian]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.34.4'
+          quote: >-
+            Dalmatia was given over into the keeping of Augustus
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.34.4'
+      quote: >-
+        As a result of this Dalmatia was given over into the keeping of Augustus ,
+        because of the feeling that it would always require armed forces
+      supports: [from, parties]
+    - source: cassius-dio
+      locator: '54.32.3'
+      quote: >-
+        in the consulship of Quintus Aelius and Paulus Fabius
+      supports: [from]
+  confidence: probable
+  review: needs-check
+
+- id: pannonian-war-12-9
+  kind: war
+  names:
+    - { text: Pannonian War, lang: en, preferred: true }
+  summary: >-
+    Tiberius subdued the Pannonians and Dalmatians, carrying the frontier of
+    Illyricum to the Danube.
+  from: 12 BCE
+  to: 9 BCE
+  parties:
+    - people: [tiberius]
+      role: commander
+      outcome: won
+      sources:
+        - source: res-gestae
+          locator: '30'
+          quote: >-
+            were conquered through the agency of Tiberius Nero
+          supports: [people, role, outcome]
+    - polity: pannonii
+      role: defender
+      outcome: lost
+      sources:
+        - source: res-gestae
+          locator: '30'
+          quote: >-
+            The Pannonian peoples … were conquered
+          supports: [polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '54.31.2'
+      quote: >-
+        he sent him out against the Pannonians . This people had for a time been
+        quiet through fear of Agrippa , but now after his death they had revolted
+      supports: [from, parties]
+    - source: cassius-dio
+      locator: '55.2.4'
+      quote: >-
+        Tiberius , while Drusus was yet alive, had overcome the Dalmatians and
+        Pannonians
+      supports: [to]
+    - source: cassius-dio
+      locator: '55.1.1'
+      quote: >-
+        In the following year Drusus became consul
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Agrippa marched out in the winter of 13–12 and died; Tiberius took over the
+    war.
+
+- id: vologaeses-revolt
+  kind: revolt
+  names:
+    - { text: Revolt of Vologaeses in Thrace, lang: en, preferred: true }
+  summary: >-
+    Vologaeses, a Bessian priest, raised a revolt, killed the king's son
+    Rhascyporis and drove out Rhoemetalces.
+  from: 11 BCE
+  partOf: [piso-thracian-war]
+  parties:
+    - people: [vologaeses-bessus]
+      role: attacker
+      sources:
+        - source: cassius-dio
+          locator: '54.34.5'
+          quote: >-
+            Vologaesus , a Bessian from Thrace and a priest … revolted
+          supports: [people, role]
+    - people: [rhoemetalces-i]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '54.34.5'
+          quote: >-
+            stripped Rhoemetalces , the victim's uncle, of his forces without a battle
+            and compelled him to take flight
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.34.5'
+      quote: >-
+        At this same period Vologaesus , a Bessian from Thrace … revolted
+      supports: [from, parties]
+    - source: cassius-dio
+      locator: '54.32.3'
+      quote: >-
+        in the consulship of Quintus Aelius and Paulus Fabius
+      supports: [from]
+  confidence: probable
+  review: needs-check
+
+- id: piso-thracian-war
+  kind: war
+  names:
+    - { text: Piso's Thracian War, lang: en, preferred: true }
+  summary: >-
+    Lucius Piso came from Pamphylia and in three years of fighting brought the
+    rebel Thracians back to submission.
+  from: 11 BCE
+  to: 9 BCE
+  parties:
+    - people: [l-piso-pontifex]
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.98.2'
+          quote: >-
+            As lieutenant of Caesar he fought the Thracians for three years … he brought
+            these fiercest of races to their former state of peaceful subjection
+          supports: [people, role, outcome]
+    - polity: bessi
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '54.34.6'
+          quote: >-
+            vanquished them in turn and ravaged both their land and that of the
+            neighbouring tribes
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.98.2'
+      quote: >-
+        he fought the Thracians for three years
+      supports: [to, parties]
+    - source: cassius-dio
+      locator: '54.34.6'
+      quote: >-
+        Lucius Piso was ordered to proceed against them from Pamphylia
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.32.3'
+      quote: >-
+        in the consulship of Quintus Aelius and Paulus Fabius
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The last year is counted from Velleius' three years.
+
+- id: dacian-raid-10-bce
+  kind: war
+  names:
+    - { text: Dacian raid into Pannonia, lang: en, preferred: true }
+  summary: >-
+    Dacians crossed the frozen Danube and carried off booty from Pannonia, as
+    the Dalmatians rose again.
+  from: 10 BCE
+  parties:
+    - polity: daci
+      role: attacker
+      sources:
+        - source: cassius-dio
+          locator: '54.36.2'
+          quote: >-
+            the Dacians , crossing the Ister on the ice, carried off booty from Pannonia
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.36.2'
+      quote: >-
+        the Dacians , crossing the Ister on the ice, carried off booty from Pannonia
+        , and the Dalmatians rebelled against the exactions of tribute
+      supports: [from, parties]
+    - source: cassius-dio
+      locator: '55.1.1'
+      quote: >-
+        In the following year Drusus became consul
+      supports: [from]
+  confidence: probable
+  review: needs-check
+
+- id: lentulus-against-the-dacians
+  kind: war
+  names:
+    - { text: Lentulus' war on the Dacians, lang: en, preferred: true }
+  summary: >-
+    Cn. Lentulus drove Cotiso's Dacians back beyond the Danube and set garrisons
+    along the near bank.
+  from: { earliest: 10 BCE, latest: 11 CE }
+  parties:
+    - people: [cn-lentulus-augur]
+      role: commander
+      outcome: won
+      sources:
+        - source: florus
+          locator: '2.28'
+          quote: >-
+            He, therefore, sent Lentulus and pushed them beyond the further bank of the
+            river
+          supports: [people, role, outcome]
+        - source: tacitus-ann
+          locator: '4.44'
+          quote: >-
+            Lentulus , besides his consulate and the triumphal honours gained against
+            the Getae
+          supports: [people]
+    - polity: daci
+      role: defender
+      outcome: lost
+      sources:
+        - source: florus
+          locator: '2.28'
+          quote: >-
+            under the command of their King Cotiso, they used to make descents and
+            ravage the neighbouring districts
+          supports: [polity]
+        - source: florus
+          locator: '2.28'
+          quote: >-
+            pushed them beyond the further bank of the river
+          supports: [outcome, role]
+  prominence: 3
+  sources:
+    - source: florus
+      locator: '2.28'
+      quote: >-
+        He, therefore, sent Lentulus and pushed them beyond the further bank of the
+        river; and garrisons were posted on the nearer bank
+      supports: [parties]
+    - source: tacitus-ann
+      locator: '4.44'
+      quote: >-
+        There died, this year, the noble warriors, Gnaeus Lentulus
+      supports: []
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    No text dates it: after 10 BCE and before the Pannonian revolt's end are
+    common proposals. Augustus says an army crossed the Danube and made the
+    Dacians obey (RG 30).
+
+- id: great-illyrian-revolt
+  kind: war
+  names:
+    - { text: Great Illyrian Revolt, lang: en, preferred: true }
+  summary: >-
+    Pannonia and Dalmatia rose under two Batos against levies and tribute;
+    Tiberius and Germanicus needed until 9 CE to crush them.
+  from: 6 CE
+  to: 9 CE
+  where: { near: siscia, confidence: uncertain }
+  parties:
+    - people: [tiberius]
+      role: commander
+      outcome: won
+      sources:
+        - source: suetonius-tib
+          locator: '16'
+          url: https://topostext.org/work/202
+          quote: >-
+            he completely subdued and reduced to submission the whole of Illyricum
+          supports: [people, role, outcome]
+    - people: [bato-daesitiates]
+      polity: illyrian-rebels
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '55.29.1'
+          quote: >-
+            under the vehement urging of one Bato , a Desidiatian , at first a few
+            revolted
+          supports: [people, role]
+        - source: velleius
+          locator: '2.110.2'
+          quote: >-
+            all Pannonia … suddenly took up arms
+          supports: [polity]
+        - source: cassius-dio
+          locator: '56.16.2'
+          quote: >-
+            he came by night to Tiberius ' camp
+          supports: [outcome]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        all Pannonia , grown arrogant through the blessings of a long peace and now
+        at the maturity of her power, suddenly took up arms, bringing Dalmatia
+      supports: [parties]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: velleius
+      locator: '2.117.1'
+      quote: >-
+        Scarcely had Caesar put the finishing touch upon the Pannonian and Dalmatian
+        war
+      supports: [to]
+    - source: velleius
+      locator: '2.113.3'
+      quote: >-
+        Then returning himself to Siscia
+      supports: [where]
+  confidence: probable
+  review: needs-check
+
+- id: battle-of-the-volcaean-marshes
+  kind: battle
+  names:
+    - { text: Battle of the Volcaean marshes, lang: en, preferred: true }
+  summary: >-
+    The two Batos fell on Caecina Severus' camp by the marshes and were beaten
+    off.
+  from: 7 CE
+  partOf: [great-illyrian-revolt]
+  parties:
+    - people: [a-caecina-severus]
+      role: defender
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '55.32.3'
+          quote: >-
+            the two Batos waited until Severus approached from Moesia and then fell upon
+            him unexpectedly … but when the men in the camp stood their ground, the
+            attackers were defeated
+          supports: [people, role, outcome]
+    - people: [bato-daesitiates, bato-breucus]
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '55.32.3'
+          quote: >-
+            the two Batos … fell upon him unexpectedly … the attackers were defeated
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '55.32.3'
+      quote: >-
+        while he was encamped near the Volcaean marshes
+      supports: [parties]
+    - source: cassius-dio
+      locator: '55.34.7'
+      quote: >-
+        the winter in which Quintus Sulpicius and Gaius Sabinus became consuls
+      supports: []
+    - source: cassius-dio
+      locator: '55.33.1'
+      quote: >-
+        These were the achievements of that year. In the consulship of Marcus Furius and Sextus Nonius
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Dio tells it in 7.
+
+- id: surrender-of-the-pannonians
+  kind: treaty
+  names:
+    - { text: Surrender of the Pannonians, lang: en, preferred: true }
+  summary: >-
+    The Pannonians sought peace, and the war was left to Dalmatia.
+  from: 8 CE
+  partOf: [great-illyrian-revolt]
+  parties:
+    - polity: illyrian-rebels
+      role: recipient
+      outcome: lost
+      sources:
+        - source: velleius
+          locator: '2.114.4'
+          quote: >-
+            all Pannonia sought peace
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.114.4'
+      quote: >-
+        it was not until the following summer that all Pannonia sought peace, the
+        remnants of the war as a whole being confined to Dalmatia
+      supports: [from, parties]
+    - source: cassius-dio
+      locator: '55.33.1'
+      quote: >-
+        In the consulship of Marcus Furius and Sextus Nonius
+      supports: [from]
+  confidence: probable
+  review: needs-check
+
+- id: siege-of-andetrium
+  kind: siege
+  names:
+    - { text: Siege of Andetrium, lang: en, preferred: true }
+  summary: >-
+    Tiberius besieged Bato in the hill fortress of Andetrium near Salona until
+    Bato asked for terms.
+  from: 9 CE
+  partOf: [great-illyrian-revolt]
+  where: { at: [16.67, 43.6], confidence: uncertain }
+  parties:
+    - people: [tiberius]
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '56.13.2'
+          quote: >-
+            remained quietly on the spot until Bato , despairing of victory, sent a
+            herald to him to ask for terms
+          supports: [people, role, outcome]
+    - people: [bato-daesitiates]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '56.13.2'
+          quote: >-
+            Bato , despairing of victory, sent a herald to him to ask for terms
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '56.13.2'
+      quote: >-
+        Bato , despairing of victory, sent a herald to him
+      supports: [parties]
+    - source: pliny-nh
+      locator: '3.142'
+      quote: >-
+        In this region are Burnum , Andetrium , and Tribulium
+      supports: [where]
+    - source: velleius
+      locator: '2.117.1'
+      quote: >-
+        Scarcely had Caesar put the finishing touch upon the Pannonian and Dalmatian
+        war
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The place is taken as the fortress above Muć, inland of Salona.
+
+- id: dacian-sarmatian-raid-6
+  kind: war
+  names:
+    - { text: Dacian and Sarmatian raid on Moesia, lang: en, preferred: true }
+  summary: >-
+    While Moesia's army was away in the revolt, Dacians and Sarmatians ravaged
+    the province.
+  from: 6 CE
+  parties:
+    - polity: daci
+      role: attacker
+      sources:
+        - source: cassius-dio
+          locator: '55.30.4'
+          quote: >-
+            the Dacians and Sarmatians were ravaging it
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '55.30.4'
+      quote: >-
+        when Severus withdrew to Moesia , because the Dacians and Sarmatians were
+        ravaging it
+      supports: [from, parties]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+  confidence: probable
+  review: needs-check
+
+- id: getae-take-aegyssus
+  kind: siege
+  names:
+    - { text: Aegyssus lost and retaken, lang: en, preferred: true }
+  summary: >-
+    Getae seized Aegyssus on the Danube from the Thracian king; Vitellius
+    brought troops down the river and took it back.
+  from: { earliest: 9 CE, latest: 13 CE }
+  where: { near: aegyssus, confidence: probable }
+  parties:
+    - people: [p-vitellius]
+      role: attacker
+      outcome: won
+      sources:
+        - source: ovid-pont
+          locator: '4.7.27–28'
+          url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+          quote: >-
+            donec fluminea deuecta Vitellius unda intulit exposito milite signa Getis.
+          supports: [people, role, outcome]
+    - polity: getae
+      role: defender
+      outcome: lost
+      sources:
+        - source: ovid-pont
+          locator: '4.7.25–26'
+          url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+          quote: >-
+            ferus interceperat illam hostis et ereptas uictor habebat opes
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: ovid-pont
+      locator: '4.7.27–28'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+      quote: >-
+        Vitellius unda intulit exposito milite signa Getis
+      supports: [parties]
+    - source: ovid-pont
+      locator: '1.8.15–16'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto1.shtml
+      quote: >-
+        Hanc ferus Odrysiis inopino Marte peremptis cepit et in regem sustulit arma
+        Getes.
+      supports: [where, parties]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Ovid, at Tomis, wrote of it between 9 and 13.
+
+- id: division-of-thrace
+  kind: decree
+  names:
+    - { text: Augustus divides Thrace, lang: en, preferred: true }
+  summary: >-
+    On Rhoemetalces' death Augustus gave half of Thrace to his brother
+    Rhescuporis and half to his son Cotys.
+  from: { earliest: 11 CE, latest: 13 CE }
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: tacitus-ann
+          locator: '2.61'
+          quote: >-
+            after whose death Augustus had conferred half of it on Rhescuporis II
+          supports: [people, role]
+    - people: [rhescuporis-ii, cotys-viii]
+      role: recipient
+      sources:
+        - source: tacitus-ann
+          locator: '2.61'
+          quote: >-
+            Augustus had conferred half of it on Rhescuporis II, and the other half on
+            Rhoemetalces ’ son, Cotys VIII
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: tacitus-ann
+      locator: '2.61'
+      quote: >-
+        after whose death Augustus had conferred half of it on Rhescuporis II, and
+        the other half on Rhoemetalces ’ son, Cotys VIII
+      supports: [parties]
+  confidence: probable
+  review: needs-check
+  note: >-
+    Rhoemetalces is usually held to have died about 12 CE; no text read gives
+    the year.

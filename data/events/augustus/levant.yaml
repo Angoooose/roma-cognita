@@ -1,0 +1,478 @@
+# Syria, Judaea and their neighbours, 27 BCE - 14 CE.
+
+- id: aelius-gallus-arabian-expedition
+  kind: war
+  names:
+    - { text: Aelius Gallus' expedition into Arabia, lang: en, preferred: true }
+  summary: >-
+    Aelius Gallus, prefect of Egypt, led an army with Nabataean guides into
+    southern Arabia. Thirst and disease drove it back.
+  from: 25 BCE
+  to: 24 BCE
+  parties:
+    - people: [aelius-gallus]
+      polity: rome
+      role: commander
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '53.29.3'
+          quote: >-
+            It was conducted by Aelius Gallus, the governor of Egypt,
+            against the country called Arabia Felix
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '53.29.3'
+          quote: >-
+            the larger part of the army perished.
+          supports: [outcome]
+    - people: [syllaeus]
+      polity: nabataea
+      role: agent
+      sources:
+        - source: strabo
+          locator: '16.4.23'
+          quote: >-
+            Syllaeus , the [king's] minister of the Nabataeans , who had
+            promised to be his guide on the march
+          supports: [people, role, polity]
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: 'p. 453'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Herod had in b.c. 25, in the campaign of Aelius Gallus against
+        Arabia, supplied 500 men of select auxiliary troops.
+      supports: [from]
+    - source: schurer-1890
+      locator: 'p. 356'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        Aeiius Gallus against the southern Arabians, B.C. 25-24
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Strabo blames Syllaeus, the Nabataean minister, for misleading the army
+    (16.4.23–24); Dio puts the losses down to desert, water and disease and
+    tells it under 24 (53.29). The army reached lands beyond the map.
+
+- id: augustus-grants-trachonitis
+  kind: decree
+  names:
+    - { text: Trachonitis given to Herod, lang: en, preferred: true }
+  summary: >-
+    Augustus gave Herod Trachonitis, Batanaea and Auranitis, to end the
+    robbery from there that Zenodorus had shared in.
+  from: 23 BCE
+  parties:
+    - people: [octavian]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-aj
+          locator: '15.343'
+          quote: >-
+            Caesar , he wrote back to Varro to destroy those nests of
+            robbers, and to give the land to Herod
+          supports: [people, role]
+    - people: [herod]
+      polity: judaea
+      role: recipient
+      sources:
+        - source: josephus-aj
+          locator: '15.343'
+          quote: >-
+            he bestowed on him Trachon , and Batanea , and Auranitis
+          supports: [people, role, polity]
+    - people: [zenodorus]
+      polity: ituraea
+      role: victim
+      sources:
+        - source: josephus-bj
+          locator: '1.399'
+          quote: >-
+            Varro therefore made an expedition against them, and cleared the
+            land of those men, and took it away from Zenodorus .
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: 'p. 453'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        in B.C. 23, at the time when Herod sent his sons Alexander and
+        Aristobulus for their education to Kome, he received the districts
+        of Trachonitis, Batanea, and Auranitis
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Josephus puts it when Herod sent his sons to Rome (AJ 15.342–348), and
+    'after the first games at Actium' (BJ 1.398); Schürer's year is 23.
+
+- id: augustus-settles-the-east
+  kind: decree
+  names:
+    - { text: Augustus settles the eastern kingdoms, lang: en, preferred: true }
+  summary: >-
+    In Syria Augustus gave Zenodorus' land to Herod, restored kings at Emesa
+    and in the Amanus, and gave Commagene to a boy, Mithridates.
+  from: 20 BCE
+  parties:
+    - people: [octavian]
+      polity: rome
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '54.9.1'
+          quote: >-
+            actually gave away certain principalities
+          supports: [role]
+        - source: cassius-dio
+          locator: '54.7.4'
+          quote: >-
+            in the spring of the year when Marcus Apuleius and Publius
+            Silius were consuls, he went on into Asia
+          supports: [people]
+    - people: [herod]
+      polity: judaea
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.9.3'
+          quote: >-
+            To Herod he entrusted the tetrarchy of a certain Zenodorus
+          supports: [people, role, polity]
+    - people: [iamblichus-ii]
+      polity: emesa
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.9.2'
+          quote: >-
+            to Iamblichus, the son of Iamblichus, his ancestral dominion
+            over the Arabians
+          supports: [people, role, polity]
+    - people: [tarcondimotus-ii]
+      polity: amanus
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.9.2'
+          quote: >-
+            to Tarcondimotus, the son of Tarcondimotus, the kingdom of
+            Cilicia
+          supports: [people, role, polity]
+    - people: [mithridates-iii-commagene]
+      polity: commagene
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.9.3'
+          quote: >-
+            to one Mithridates, though still a mere boy, he gave Commagene
+          supports: [people, role, polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius Silius
+        were consuls, he went on into Asia
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.7.6'
+      quote: >-
+        when he reached Syria , he took the same action in the case of the
+        people of Tyre and Sidon
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Dio also says he took away the freedom of Tyre and Sidon for their
+    factions (54.7.6). Lesser Armenia and the Cilician coast went to
+    Archelaus of Cappadocia (54.9.2).
+
+- id: colony-of-berytus
+  kind: decree
+  names:
+    - { text: Veteran colony at Berytus, lang: en, preferred: true }
+  summary: >-
+    Agrippa settled the veterans of two legions at Berytus and gave the
+    colony much of the Beqaa, as far as the sources of the Orontes.
+  from: 15 BCE
+  where: { place: berytus, confidence: certain }
+  parties:
+    - people: [agrippa]
+      polity: rome
+      role: agent
+      sources:
+        - source: strabo
+          locator: '16.2.19'
+          quote: >-
+            two legions were stationed there by Agrippa , who also added to
+            it a large portion of the territory of Massyas
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: strabo
+      locator: '16.2.19'
+      quote: >-
+        Berytus . This latter place was razed by Tryphon , but now the
+        Romans have restored it, and two legions were stationed there by
+        Agrippa
+      supports: [where]
+    - source: schurer-1891
+      locator: 'p. 460'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        Eusebius gives the year of Abraham 2001, or b.c. 15, as the date of
+        the founding of the colony of Berytus
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Strabo tells of the legions and the land (16.2.19); the year is
+    Eusebius'. Augustus paid for land for veterans in 14.
+
+- id: death-of-herod
+  kind: death
+  names:
+    - { text: Death of Herod, lang: en, preferred: true }
+  summary: >-
+    Herod died at Jericho in the spring, leaving a will that split his
+    kingdom between three sons, subject to Augustus.
+  from: 4 BCE
+  parties:
+    - people: [herod]
+      polity: judaea
+      role: victim
+      sources:
+        - source: josephus-aj
+          locator: '17.191'
+          quote: >-
+            he died, the fifth day after he had caused Antipater to be slain
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '17.188'
+          quote: >-
+            granted the kingdom to Archelaus
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Josephus gives him thirty-seven years from his being named king in 40
+    (AJ 17.191); Schürer's arithmetic, against a lunar eclipse and the
+    Passover, gives 4.
+
+- id: rising-after-herod
+  kind: revolt
+  names:
+    - { text: Risings in Judaea and Varus’ campaign, lang: en, preferred: true }
+  summary: >-
+    Judaea, Galilee and Idumaea rose after Herod's death. Varus, governor of
+    Syria, marched in with two legions and crucified two thousand.
+  from: 4 BCE
+  parties:
+    - people: [varus]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '17.286'
+          quote: >-
+            As soon as Varus was once informed of the state of Judea
+          supports: [people, role]
+        - source: josephus-aj
+          locator: '17.295'
+          quote: >-
+            now the number of those that were crucified on this account were
+            two thousand.
+          supports: [outcome]
+  prominence: 3
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    The risings and Varus' march follow Herod's death within the year
+    (Josephus, AJ 17.250–298; BJ 2.39–79). Aretas sent him troops; Sepphoris
+    was burnt.
+
+- id: augustus-divides-herods-kingdom
+  kind: decree
+  names:
+    - { text: Herod’s kingdom divided, lang: en, preferred: true }
+  summary: >-
+    Augustus made Archelaus ethnarch of Judaea, Antipas and Philip
+    tetrarchs, gave Salome her towns and joined Gaza, Gadara and Hippos to
+    Syria.
+  from: 4 BCE
+  parties:
+    - people: [octavian]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-bj
+          locator: '2.93'
+          quote: >-
+            So Caesar , after he had heard both sides
+          supports: [people, role]
+    - people: [herod-archelaus]
+      polity: judaea
+      role: recipient
+      sources:
+        - source: josephus-bj
+          locator: '2.93'
+          quote: >-
+            he gave the one half of Herod 's kingdom to Archelaus , by the
+            name of Ethnarch
+          supports: [people, role, polity]
+    - people: [herod-antipas]
+      polity: tetrarchy-antipas
+      role: recipient
+      sources:
+        - source: josephus-bj
+          locator: '2.93'
+          quote: >-
+            divided it into two tetrarchies, and gave them to two other sons
+            of Herod , the one of them to Philip , and the other to that
+            Antipas
+          supports: [people, role]
+    - people: [herod-philip]
+      polity: tetrarchy-philip
+      role: recipient
+      sources:
+        - source: josephus-bj
+          locator: '2.93'
+          quote: >-
+            divided it into two tetrarchies, and gave them to two other sons
+            of Herod , the one of them to Philip
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    The division followed Varus' suppression of the risings, the same year
+    or the next (Josephus, AJ 17.299–323; BJ 2.80–100).
+
+- id: archelaus-deposed
+  kind: annexation
+  names:
+    - { text: Judaea made a province, lang: en, preferred: true }
+  summary: >-
+    Augustus banished Archelaus to Vienne. His ethnarchy became a province
+    under a Roman prefect, attached to Syria.
+  from: 6 CE
+  parties:
+    - people: [octavian]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-aj
+          locator: '17.344'
+          quote: >-
+            Caesar, upon hearing what certain accusers of his had to say,
+            and what reply he could make, both banished him
+          supports: [people, role]
+    - people: [herod-archelaus]
+      polity: judaea
+      role: victim
+      sources:
+        - source: josephus-aj
+          locator: '17.342'
+          quote: >-
+            in the tenth year of Archelaus's government, both his brethren,
+            and the principal men of Judea and Samaria, not being able to
+            bear his barbarous and tyrannical usage of them, accused him
+            before Caesar
+          supports: [people, role, polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-aj
+      locator: '17.342'
+      quote: >-
+        But in the tenth year of Archelaus's government
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio dates it to 6 and Josephus to Archelaus' tenth year (AJ 17.342) or
+    ninth (BJ 2.111). Coponius was the first governor.
+
+- id: census-of-quirinius
+  kind: revolt
+  names:
+    - { text: Quirinius’ census and Judas the Galilean, lang: en, preferred: true }
+  summary: >-
+    Quirinius, governor of Syria, assessed property in the new province.
+    Judas the Galilean called for revolt against the tax.
+  from: 6 CE
+  parties:
+    - people: [quirinius]
+      polity: rome
+      role: agent
+      sources:
+        - source: josephus-aj
+          locator: '18.1'
+          quote: >-
+            Cyrenius, a Roman senator
+          supports: [people]
+        - source: josephus-aj
+          locator: '18.1'
+          quote: >-
+            being sent by Caesar to he a judge of that nation, and to take
+            an account of their substance.
+          supports: [role]
+    - people: [judas-the-galilean]
+      role: attacker
+      sources:
+        - source: josephus-bj
+          locator: '2.118'
+          quote: >-
+            a certain Galilean , whose name was Judas, prevailed with his
+            countrymen to revolt
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: josephus-aj
+      locator: '18.26'
+      quote: >-
+        when the taxings were come to a conclusion, which were made in the
+        thirty-seventh year of Caesar's victory over Antony at Actium
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Josephus counts the thirty-seventh year from Actium (AJ 18.26), 6/7. The
+    census began with Archelaus' banishment (AJ 18.1–10).

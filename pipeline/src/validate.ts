@@ -83,6 +83,10 @@ export function validate(
       `UNREAD PAST 27 BCE — records of the city drawn on to ${formatYear(WINDOW[1])} as they stood in 27 (${d.unreadEnds.length})`,
       doubtLines(d.unreadEnds),
     )
+    out += section(
+      `UNREAD PAST 27 BCE — records of the world not drawn after 27 (${d.unreadWorld.length})`,
+      doubtLines(d.unreadWorld),
+    )
     out += section('NOT CHECKED', [
       ...(e.quotes.unread
         ? [

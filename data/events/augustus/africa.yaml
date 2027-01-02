@@ -1,0 +1,286 @@
+# Africa, Egypt and Nubia under Augustus, from 27 BCE.
+
+- id: juba-given-mauretania
+  kind: decree
+  names:
+    - { text: Juba II receives Mauretania, lang: en, preferred: true }
+  summary: >-
+    Augustus gave Juba, son of the last Numidian king, the lands of Bocchus and Bogud and part of Gaetulia, in exchange for his father's kingdom.
+  from: 25 BCE
+  parties:
+    - polity: rome
+      people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '53.26.2'
+          quote: >-
+            To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+          supports: [people, polity, role]
+    - polity: mauretania-juba
+      people: [juba-ii]
+      role: recipient
+      sources:
+        - source: strabo
+          locator: '17.3.7'
+          quote: >-
+            Juba succeeded to the kingdom, having received it from Augustus Caesar
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    Dio puts it at the end of the Cantabrian war, in Augustus' ninth consulship.
+
+- id: kushite-war
+  kind: war
+  names:
+    - { text: War with Kush, lang: en, preferred: true }
+  summary: >-
+    While part of Egypt's army was in Arabia the Meroites seized Syene and Philae; the prefect Petronius drove them back, took Napata and held Primis.
+  from: 25 BCE
+  to: 22 BCE
+  where:
+    place: syene
+    confidence: certain
+  parties:
+    - polity: rome
+      people: [p-petronius]
+      role: commander
+      outcome: won
+      sources:
+        - source: strabo
+          locator: '17.1.54'
+          quote: >-
+            But Petronius, marching with less than 10,000 infantry and 800 horse against an army of 30,000 men, first compelled them to retreat to Pselchis … Petronius attacked and took Napata
+          supports: [people, role, outcome]
+        - source: strabo
+          locator: '17.1.53'
+          quote: >-
+            We have before related how Aelius Gallus, when he invaded Arabia with a part of the army stationed in Egypt
+          supports: [polity]
+    - polity: kush
+      people: [amanirenas]
+      role: attacker
+      outcome: lost
+      sources:
+        - source: strabo
+          locator: '17.1.54'
+          quote: >-
+            The Ethiopians … invaded the Thebais, and attacked the garrison, consisting of three cohorts, near Syene
+          supports: [polity, role]
+        - source: strabo
+          locator: '17.1.54'
+          quote: >-
+            Among the fugitives, were the generals of Candace, queen of the Ethiopians in our time
+          supports: [outcome]
+        - source: eller-2025
+          locator: 'p. 68 n. 40'
+          url: https://apcz.umk.pl/ET/article/download/67302/44446
+          quote: >-
+            it identi fi es Teriteqas as qore (king), Amanirenas as kandake
+          supports: [people]
+  prominence: 3
+  sources:
+    - source: eller-2025
+      locator: 'p. 68'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        Only a few years later, in 25 … the Meroites took advan- tage of the departure of half the legions stationed in Egypt for Arabia
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.5.4'
+      quote: >-
+        the Ethiopians, who dwell beyond Egypt, advanced as far as the city called Elephantine, with Candace as their leader
+      supports: [where]
+    - source: strabo
+      locator: '17.1.54'
+      quote: >-
+        surprised and took Syene, Elephantine, and Philae
+      supports: [where]
+    - source: eller-2025
+      locator: 'p. 68'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        laid siege to Qasr Ibrim in 22
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    Strabo tells it as one war ending in the embassy to Samos. Dio puts it
+    all under 22 BCE; Eller puts the Meroite advance in 25 and the siege of
+    Primis in 22. Eller finds the Meroites far from decisively beaten, and
+    the Roman claim to have reached Napata improbable.
+
+- id: treaty-of-samos
+  kind: treaty
+  names:
+    - { text: Treaty of Samos with Kush, lang: en, preferred: true }
+  summary: >-
+    Envoys of the Kushite queen met Augustus on Samos; he granted what they asked and remitted the tribute he had imposed.
+  from: { earliest: 21 BCE, latest: 20 BCE }
+  parties:
+    - polity: rome
+      people: [octavian]
+      role: signatory
+      sources:
+        - source: strabo
+          locator: '17.1.54'
+          quote: >-
+            They arrived at Samos, where Caesar was at that time … The ambassadors obtained all that they desired, and Caesar even remitted the tribute which he had imposed.
+          supports: [people, polity, role]
+    - polity: kush
+      role: envoy
+      sources:
+        - source: strabo
+          locator: '17.1.54'
+          quote: >-
+            Candace, queen of the Ethiopians in our time … The enemy sent ambassadors, but he ordered them to repair to Caesar
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: eller-2025
+      locator: 'p. 68'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        diplomatic negotiations were held between Augustus and the Meroites at Samos during the winter of 21–20
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    The winter of 21–20 BCE (Eller). Rome kept the north of Lower Nubia, to about
+    Maharraqa, and Kush the rest.
+
+- id: balbus-against-the-garamantes
+  kind: war
+  names:
+    - { text: War of Balbus against the Garamantes, lang: en, preferred: true }
+  summary: >-
+    Cornelius Balbus, proconsul of Africa, subdued towns of the Garamantes and their neighbours, Garama among them, and triumphed.
+  from: { earliest: 21 BCE, latest: 20 BCE }
+  to: 19 BCE
+  where:
+    place: garama
+    confidence: certain
+  parties:
+    - polity: rome
+      people: [l-cornelius-balbus-minor]
+      role: commander
+      outcome: won
+      sources:
+        - source: pliny-nh
+          locator: '5.36'
+          quote: >-
+            all which places have been subdued by the Roman arms. It was on this occasion that Cornelius Balbus was honoured with a triumph
+          supports: [people, role, outcome]
+        - source: fasti-triumphales
+          locator: '19 BCE'
+          quote: >-
+            L. Cornelius P.f. Balbus, proconsul, from Africa
+          supports: [polity]
+    - polity: garamantes
+      role: defender
+      outcome: lost
+      sources:
+        - source: pliny-nh
+          locator: '5.36'
+          quote: >-
+            Garama too, that most famous capital of the Garamantes; all which places have been subdued by the Roman arms
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: coltelloni-2003
+      locator: 'Juba, ¶30'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        Un an plus tard, éclata une guerre dont le vainqueur fut L. Cornelius Balbus, le successeur d’Atratinus
+      supports: [from]
+    - source: fasti-triumphales
+      locator: '19 BCE'
+      quote: >-
+        L. Cornelius P.f. Balbus, proconsul, from Africa,
+      supports: [to]
+    - source: pliny-nh
+      locator: '5.36'
+      quote: >-
+        Garama too, that most famous capital of the Garamantes
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Coltelloni-Trannoy puts the war a year after the unrest of 22/21; the triumph
+    was on 27 March 19. The Garamantes were not annexed.
+
+- id: gaetulian-war
+  kind: war
+  names:
+    - { text: Gaetulian War, lang: en, preferred: true }
+  summary: >-
+    Gaetulians who would not have Juba or Rome over them rose and raided; Cossus Lentulus subdued them and won the name Gaetulicus.
+  from: 6 CE
+  parties:
+    - polity: rome
+      people: [cn-cornelius-lentulus-cossus]
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '55.28.3–4'
+          quote: >-
+            Cornelius Cossus, who subjugated them, received triumphal honours and also a title from them.
+          supports: [people, role, outcome]
+        - source: florus
+          locator: '2.31'
+          quote: >-
+            Augustus put down the Musulami and Gaetulians who dwell near the Syrtes, through the agency of Cossus
+          supports: [polity]
+    - polity: mauretania-juba
+      people: [juba-ii]
+      role: defender
+      outcome: won
+      sources:
+        - source: coltelloni-2003
+          locator: 'Juba, ¶30'
+          url: https://journals.openedition.org/encyclopedieberbere/1520
+          quote: >-
+            la présence des armées de Juba II est attestée pour la première fois aux côtés des légions de Cn. Cornelius Lentulus Cossus, en 6
+          supports: [people, polity]
+        - source: cassius-dio
+          locator: '55.28.3–4'
+          quote: >-
+            The Gaetulians, also, were discontented with their king, Juba … rose
+            against him
+          supports: [role]
+        - source: cassius-dio
+          locator: '55.28.3–4'
+          quote: >-
+            Cornelius Cossus, who subjugated them, received triumphal honours
+          supports: [outcome]
+    - polity: gaetuli
+      role: attacker
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '55.28.3–4'
+          quote: >-
+            The Gaetulians, also, were discontented with their king, Juba … rose against him. They ravaged the neighbouring territory
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: coltelloni-2003
+      locator: 'Juba, ¶30'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        aux côtés des légions de Cn. Cornelius Lentulus Cossus, en 6
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells it under 6 CE. Florus puts the war near the Syrtes, Dio in Juba's
+    realm; Coltelloni-Trannoy finds both theatres.

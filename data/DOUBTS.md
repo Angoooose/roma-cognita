@@ -6,6 +6,22 @@ Each record affected carries its own `review` status (`draft` or `needs-check`),
 its confidence, and a `note` with the reasoning; this file gathers the open
 questions by region. `npm run data:validate` prints every record still to check.
 
+## Fields no source states
+
+`npm run data:validate` lists every field without a quote. The larger groups:
+
+- _Towns' beginnings._ Most towns that start before 133 BCE rest on a text or on
+  Pleiades attesting them both before and through that time. For some nothing read
+  shows them in being by 133: Ruspina, Lutetia, Durocortorum, Cenabum, Alesia,
+  Pola, Misenum, Fanum and several Mauretanian ports in the West; Berytus (razed
+  by Tryphon, Strabo 16.2.19), Palmyra, Tavium, Cabira, Cremna and Lystra in the
+  East. Comama, Olbasa and Germa start with their colonies, though two were older.
+- _Seleucid and Hasmonean holders._ That the Seleucids held Paneas, the Massyas,
+  Ituraea, Peraea, Idumaea and Galilee, and Hyrcanus and Antigonus some of them
+  later, is inferred from who held the country round them.
+- _The Greek cities of the western Pontus_ are one polity of kind `league` for
+  want of a closer kind; no text read shows them leagued in these years.
+
 ## Italy and the islands
 
 - _How Italy is split before the Social War_ (README decision 22). The frontier
@@ -55,6 +71,13 @@ questions by region. `npm run data:validate` prints every record still to check.
   insurgents' coins is not cited from a coin catalogue.
 - _Not drawn_: the civil war of 88–82 and any Sullan command in Italy; the
   Cimbri in Transpadana (102–101); which triumvir held which province.
+- _Istria before Augustus_ is drawn blank: the country from the Formio to the
+  Arsia passes to Italy in 18 BCE – 14 CE (Zaccaria: 18–12 BCE or 13–14 CE;
+  Strabo 7.5.3; Pliny 3.129), and nothing read says whose it was before.
+- _Augustus' colonies in Italy_ are mostly undated: RG 28 counts twenty-eight and
+  names none. Those drawn are the colonies Pliny names, over 43 BCE – 14 CE.
+- _Sardinia after 6 CE_ is the emperor's (Dio 55.28.1), while Strabo 17.3.25 still
+  lists it with the people's provinces.
 
 ## Greece and the Balkans
 
@@ -77,6 +100,28 @@ questions by region. `npm run data:validate` prints every record still to check.
   says the Colapis flowed through their country (7.5.2).
 - _The Delmatae as a province from 33_: a tributary people under treaty is as
   defensible; they revolted in 16 and 11.
+- _The division of Illyricum_ is drawn at 9 CE on Velleius 2.116 and 2.125; Dzino
+  and Kovács put it under Tiberius.
+- _The revolt of 6–9 CE_ is drawn as the occupation of all Pannonia and inland
+  Dalmatia (Velleius 2.110), though Siscia, Sirmium and Salona held: the ground
+  the rebels had is not recorded.
+- _Pannonia and Moesia_: Pannonia's southern line, Dalmatia's inland one, and
+  Moesia's south, west and east are conventions. No source read makes the Drina a
+  border.
+- _The lower Danube_ below Dimum, with the inner Dobrudja, is the Getae's in 29 BCE
+  (Dio 51.26) and the Thracian kings' from 12 CE (Ovid, Pont. 1.8, 4.7), who are
+  attested only at Aegyssus; between those years it is blank.
+- _The Serdi, Dentheletae and Maedi_ fill the ground round Serdica and the Strymon
+  to 29 BCE. Who held it once Crassus had fought there is not recorded.
+- _Noricum's foreland to the Danube_ is the Noricans' from c. 50 BCE on a modern
+  "probably" (LEIZA); Velleius (2.109.5) has them at Carnuntum in 6 CE.
+- _Emona, Nauportus and the Carni_ are Cisalpine from 49 BCE and Italy's from 42, on
+  Šašel Kos; the outline is a convention but for Atrans and the Karawanks.
+- _Bohemia_ is ringed by its mountains, as Velleius has it (2.108); no text gives its
+  Moravian side. _Germania's_ south, near the Main, is a convention.
+- _Moesia's status before Tiberius_: a governor in 6 CE (Dio 55.29.3), no tribute
+  until Tiberius (App. Ill. 30); province or army command is open.
+- _Thrace after Augustus_ divided it stays one kingdom: no line is given.
 - _The Sapaean kingdom's Aegean coast_ between the Nestus and the Hebrus lies
   inside the macedonia atom.
 - _Thrace before 90 and Noricum before 113_ are unclaimed: those years are
@@ -84,14 +129,13 @@ questions by region. `npm run data:validate` prints every record still to check.
 - _Not drawn_: the Illyrian coast before 59 ("Roman Illyria", App. Ill. 10–11,
   with no governor recorded); Tuditanus' Iapydes (129) and Metellus' Segestani
   (119); the Scordisci's raids to Delphi; Curio's and M. Lucullus' wars; Getic
-  Dacia before Burebista; the garrison at Siscia (35), Pannonia, Moesia
-  (tributary only under Tiberius, App. Ill. 30), the Dacian and Getic kingdoms
-  after Burebista, and Brutus' takeover of Sadalas' bequest in 43/42 (Dio
+  Dacia before Burebista; the garrison at Siscia (35) and Pannonia before 9 BCE;
+  Moesia before 6 CE; the Dacian and Getic kingdoms after Burebista, and Brutus' takeover of Sadalas' bequest in 43/42 (Dio
   47.25.1). Two allies of Rome with no ground drawn are not polities: Sitas of
   the Dentheletae, "under treaty" (Dio 51.23.4; long-standing allies by Cic.
   Pis. 84), and the Getic king Roles, "friend and ally" c. 29 (Dio 51.24.7).
-- _Not yet places_: Nicopolis (31/29), Siscia, Metulum, Promona, and most of
-  the western Pontic cities (the `apollonia` id is the Illyrian one).
+- _Not yet places_: Metulum, Promona, Poetovio, Naissus, Serdica, Oescus, and most
+  of the western Pontic cities (the `apollonia` id is the Illyrian one).
 
 ## The Black Sea
 
@@ -115,7 +159,12 @@ questions by region. `npm run data:validate` prints every record still to check.
 - _The western Pontic cities_: the Pontic protectorate of c. 110–72 rests on
   the scholarship more than on Mithr. 15's vague "Greeks bordering on the
   Euxine"; they are drawn free again from 43, when Burebista's kingdom broke
-  up (Strabo 7.3.11), and nothing read states their standing after him.
+  up (Strabo 7.3.11), and Rome's clients from 31–27 on Nawotka and Ovid
+  (Tr. 2.199–200); some put them under the Thracian kings.
+- _Chersonesus under Augustus_: an era from 25/24 (Minns p. 526) may mark a grant
+  of freedom; it is drawn Bosporan throughout.
+- _The Bosporus after Polemon_: who reigned from c. 8 BCE to 14 CE rests on
+  monograms on coins.
 
 ## The West
 
@@ -133,10 +182,19 @@ questions by region. `npm run data:validate` prints every record still to check.
   says they were not made provincial then; the 70s are argued (Amela 24, 28).
 - _The Aedui before 122_ are independent, uncertain: their alliance is first
   attested in 122 (Per. 61), though Strabo 4.3.2 suggests it is older.
-- _The name Gallia Narbonensis_: when it became official is unknown; it is a
-  non-preferred name only.
+- _The name Gallia Narbonensis_: when it became official is unknown; it is preferred from 22, when the
+  province went back to the people (Dio 54.4.1).
 - _Lusitania, Baetica and the three Gauls_: dated to 27 by Dio, to 16–13 by
-  most modern work; not drawn (README decision 21).
+  most modern work; drawn at 16–13, uncertain (README decision 21).
+- _Belgica's southern line_ follows the Seine and Marne; Pliny 4.105 and 4.106
+  disagree on where Belgica starts.
+- _The Transduriana_ is known from the edict of 15 BCE only; created in 25
+  (Villanueva) or 22 (López Barja). Whether it held the Cantabri is disputed.
+- _The Cantabrian conquest_ is drawn in 25, and 19 is arguable. That the Cantabri
+  went to Hither Spain is inferred from Furnius' command (Dio 54.5.1), and that
+  the Asturians and Callaecians went to Further Spain follows Villanueva.
+- _Augustan towns_ without a dated founding carry ranges that end at 14 CE;
+  several rest on Pliny alone, who wrote later.
 - _Sertorius_ (a `command`, README decision 18) is drawn over Hither Spain and
   the Arevaci from c. 77 (Plut. Sert. 16.1) to 73, uncertain: the coast towns
   stayed with the government (Pompey's letter, Sall. Hist. 2.98 M), and Strabo
@@ -149,14 +207,23 @@ questions by region. `npm run data:validate` prints every record still to check.
 - _The Vaccaei c. 29_ rests on Dio's undated account of Statilius Taurus; the
   Turmogi and Autrigones, probably Rome's by 26, stay unclaimed.
 - _The Salassi_: "subjugated" in 34 (App. Ill. 17) against Strabo 4.6.7 and
-  Dio's "revolt" of 25; left unclaimed, with Cottius' realm, whose standing
-  before 14 is unknown.
+  Dio's "revolt" of 25; left unclaimed until Terentius Varro's conquest of 25,
+  with Cottius' realm, whose standing before 14 BCE is unknown.
+- _The Alpine atoms_ (Cottian, Maritime, the southern valleys, the Valais) are
+  conventions; no text read bounds them. The Ceutrones' Tarentaise is blank.
+- _Raetia_ is drawn as a province from 15 BCE; a regular one is attested only
+  later (Hirt), and its line on the Danube runs ahead of the forts.
+- _Noricum after 16_ stays Rome's client on Kneissl (Chiron 9, 1979); Dio 54.20.2
+  and Velleius 2.39.3 can be read as annexation, and many have prefects from c. 15.
+- _Germania_ is drawn a province from 7 BCE to 8 CE and whole to the Elbe, though
+  Dio 56.18.1 says Rome held only portions. Its southern edge is a convention.
 - _The Gallic oppida_ start before 133 only on Pleiades' period attestation;
   Bibracte (before 100) and Gergovia (69–60) show how wrong that can be.
 - _Not drawn_: the Cimbri and Teutones (109–102), who crossed the land without
   holding it; Pompey's grants of Volcan and Helvian land to Massalia (BC 1.35);
   Pompey's trophy at the Col de Panissars (no place kind fits a monument).
-- _Not yet places_: most of the Gallic colonies of 43–27.
+- _Not yet places_: some of the Gallic colonies of 43–27, and Noviomagus, Oberaden
+  and Waldgirmes on the German front.
 
 ## Africa
 
@@ -174,7 +241,12 @@ questions by region. `npm run data:validate` prints every record still to check.
 - _Arabio's lands to Bocchus in 41_ is Bridoux's inference (¶103).
 - _Mauretania 33–25_: a province on Dio's words and to Mackie, Amandry and
   Amela Valverde; a limbo or protectorate to Gsell, Roller,
-  Coltelloni-Trannoy and Hugoniot. Its colonies are not yet places.
+  Coltelloni-Trannoy and Hugoniot. It ends in 26, with Juba II's grant in 25.
+- _Juba II's eastern limit_ is the Ampsaga or Saldae (Strabo 17.3.12); it is drawn
+  at the Ampsaga, uncertain. His share of Gaetulia has no bounds and is not drawn.
+- _Augustus' Mauretanian colonies_: no year is recorded for any; they carry ranges.
+- _Utica and Carthage_: when the proconsul moved is not recorded in what was read.
+- _Ammaedara_: the legion's camp rests on the road of 14 CE that left it.
 - _The two Africas' union_ is drawn at 27; Fishwick and Shaw (1977) and
   Fishwick (1993, 1994) argue for 36/35.
 - _Cyrenaica_: the Ptolemies' to 108–106, Apion's from 105–100 (Justin puts his
@@ -205,6 +277,8 @@ questions by region. `npm run data:validate` prints every record still to check.
 - _The Triacontaschoenus_ rests on one inscription, the Philae stele; its Latin
   and Greek differ on Kush (under protection, or a friend). The rulers of Meroë
   in 43–29 are not named: Fontes Historiae Nubiorum was not consulted.
+- _The Dodecaschoenus_ is Egypt's from 24 BCE to Maharraqa (Eller), although a
+  garrison held Primis to 21; the Kushite return is Eller's 25 against Dio's 22.
 - _Unread_: the law of 101/100 (Crawford, Roman Statutes 12), SEG IX 5, OGIS
   166, known only through Bennett; Braund 1984 and Török 1997.
 
@@ -258,14 +332,20 @@ questions by region. `npm run data:validate` prints every record still to check.
   islands and Stratonicea held out and he styled himself a Roman imperator.
 - _Pontus under Antony_: what Darius held inland in 39–37 is unknown; the Zela
   temple and Ateporix's principality lie inside pontus-inner; Amisus
-  (Polemon's?, then a tyrant's, free from 31) and the Amnias basin with
-  Pompeiopolis (Paphlagonia's by 37/36 at the latest) stay with the coast atom.
+  (Polemon's?, then a tyrant's, free from 31) stays with the coast atom.
 - _Lesser Armenia 39–34_: no holder is recorded, and it is unclaimed.
 - _Amyntas' kingdom_: Isauria is drawn with Lycaonia from 36 but may be
   post-Actium (Magie I 443); Apollonia, his at his death (Strabo 12.6.4), is
-  inside asia-phrygia; Pamphylia and southern Pisidia are unclaimed after 43
-  (his "portions of Pamphylia" may be Side, or his Pisidian lands); Rough
+  inside asia-phrygia; Pamphylia and southern Pisidia are unclaimed in 43–26
+  (his "portions of Pamphylia" may be Side, or his Pisidian lands) and Galatia's
+  from 25, though Dio 53.26.3 may mean that Pamphylia had its own governor; Rough
   Cilicia east of Seleucia, in Strabo's grant, stays with Olba.
+- _Rough Cilicia_ goes to Archelaus in 25 (Magie I 453, drawn) or 20 (Dio 54.9.2).
+  _Elaeussa in 39–26_ is drawn as Olba's, though Amyntas may have held that coast.
+- _Derbe and Laranda_ after 25 are Galatia's (drawn) or Archelaus' (Magie I 494).
+- _Sebasteia_ is Pythodoris' (Strabo 12.3.37, drawn) or annexed c. 2 BCE (the
+  era on its coins, Magie I 486).
+- _Caunus_ is Rhodian in Strabo (14.2.3), free in Pliny (5.104).
 - _Olba_ is independent from 67 and Antony's client from 39, when he and
   Cleopatra gave it to Aba (Strabo 14.5.10); whether she was his client or
   Cleopatra's dependant is not stated.
@@ -311,8 +391,8 @@ questions by region. `npm run data:validate` prints every record still to check.
   Phoenicia was not opened.
 - _Emesa_ is drawn from 69, the earliest the texts allow: Diodorus 40.1b, the
   first mention of Sampsigeramus, is undated (c. 65–64). In 30–27 it is drawn
-  as Syria's, uncertain; no source says who governed it before Iamblichus II's
-  restoration in 20. _The Amanus_ from 64 is a convention, and it is unclaimed
+  as Syria's, uncertain: no source says who governed it. From 20 it is
+  Iamblichus II's (Dio 54.9.2). _The Amanus_ from 64 is a convention, and it is unclaimed
   in 30–20 (Dmitriev suggests Amyntas, then Archelaus).
 - _Jerusalem's fall in 37_: Josephus' consular date, against his own
   "twenty-seven years" from 63 and Dio's 38.
@@ -322,6 +402,20 @@ questions by region. `npm run data:validate` prints every record still to check.
   "parts of Arabia" as revenue and not at all.
 - _The coast in 30–27_ outside Herod's cities is taken to have gone back to
   Syria; Ascalon, free since 104, may never have been Cleopatra's.
+- _Herod's Trachonitis_ is drawn from 23 (Schürer); Josephus dates it only by his
+  sons' journey and "the first games at Actium". Zenodorus' sale of Auranitis to
+  the Arabians (AJ 15.352) is not drawn.
+- _Jamnia and Azotus_ are drawn Herod's from 30; only his will shows them his.
+- _Paneas and Gaulanitis_ are one atom with Ituraea's earlier history, though
+  Jannaeus held Gaulanitis.
+- _Ituraea after 20_: Chalcis, Abila and Arca have no recorded holders to 14 CE.
+- _Judaea from 6 CE_ is drawn as a province of its own; its tie to the governor of
+  Syria is told in the notes.
+- _Nabataea's annexation_ of c. 3 BCE – 1 CE (Bowersock) is not drawn; Bowersock
+  was not read.
+- _Tyre and Sidon_ lose their freedom in 20 (Dio 54.7.6), against Strabo 16.2.23.
+- _The Cilician plain_ is Syria's to 14 CE; Bickerman's view that it joined only
+  later bears on these years too.
 
 ## Armenia, Parthia and the Caucasus
 
@@ -339,8 +433,14 @@ questions by region. `npm run data:validate` prints every record still to check.
 - _Armenia under Antony_: his garrison is drawn from 34 to 33–31 and Artaxias
   II from 32–30; when Artaxias came back is not recorded. The part of Armenia
   given to the Mede in 33 is not drawn.
-- _Iberia and Albania_ are drawn Rome's allies from 65; nothing attests the tie
-  after 36.
+- _Armenia under Augustus_: the years of the reigns between Tigranes III and
+  Vonones are not recorded. The Parthian spell is drawn 1 BCE – 1 CE, though the
+  revolt may begin as early as 6 BCE; 12–14 is drawn independent, against
+  Strabo's "subject to Caesar and the Romans".
+- _Atropatene from 20 BCE_: neither Rome's gift of Ariobarzanes (RG 33) nor
+  Artabanus' Median kingdom is dated; the change is put at c. 12 CE.
+- _Iberia and Albania_ are drawn Rome's allies from 65; after 36 the tie rests on
+  RG 31 and Tacitus (Ann. 4.5).
 - _Osroene_: its start rests on the Chronicle of Edessa's first entry
   (Seleucid year 180) against Dionysius' 136, and is drawn at 134. Its tie to
   Rome ends when Abgar turned on Crassus in 53; its standing afterwards is not
@@ -349,7 +449,8 @@ questions by region. `npm run data:validate` prints every record still to check.
   49.23.4 is disputed).
 - _Phraates IV_ "came into power shortly before 37" (Debevoise 121); whether 38
   or 37 is open.
-- _Not drawn_: Colchis under Polemon (undated) and Tiridates II.
+- _Not drawn_: Tiridates II and the other rival kings of Parthia; Colchis in 47–9
+  BCE, since when Polemon got it is not said.
 
 ## Territory outlines
 
@@ -380,11 +481,13 @@ want a reader's eye:
   conventional.
 - **Castabala** is both Tarcondimotus' seat and, in Strabo, a gift to
   Ariobarzanes; it is drawn with the Amanus.
-- **Left unclaimed on purpose:** the Cottian and Maritime Alps and Raetia;
-  Istria; the Cyclades, Lemnos and Imbros; the Tracheia west of Olba before
+- **Left unclaimed on purpose:** the Cottian and
+  Maritime Alps, Raetia and Istria before Augustus; the Cyclades, Lemnos and Imbros; the Tracheia west of Olba before
   37/36; Siwa and inner Sinai; the Propontic Greek cities; Gaul beyond the four
   peoples drawn, before 51; the Autrigones, Vascones and their neighbours
-  between the Cantabri and Pompaelo; the steppe north of the Crimea.
+  between the Cantabri and Pompaelo before 26 BCE, when Florus (2.33) has all Spain but
+  the Cantabri and Astures subject; the Ceutrones of the Tarentaise and the Uceni,
+  whose Roman unit no text read names; the steppe north of the Crimea.
 - **Inside a larger atom:** Issa (Illyricum); the Suebi's third of the Sequani
   (BG 1.31).
 
@@ -396,7 +499,7 @@ want a reader's eye:
   the 22,000–34,000 range, mostly because the delta includes the northern
   lagoon margins that were marsh in antiquity.
 - **Fayum lake level** (−2 m) and the canal-command bound (+26 m) are single
-  numbers for a lake that moved during the window.
+  numbers for a lake that moved between 133 BCE and 14 CE.
 - **Gulf coast**: Mesopotamia and Susiana stop at the head of the Gulf as
   persian-gulf-head draws it, a middle line in a debate that runs from the
   modern coast to Charax; ±15–25 km.
@@ -454,9 +557,9 @@ want a reader's eye:
   old in 65 CE (Ann. 15.74) and Tertullian sets it in the middle of the Circus
   (Spect. 8). Neither says when it was built, and no text of our period names it.
 
-## Beyond 133 and 27 BCE
+## Beyond 133 BCE and 14 CE
 
-The window's edges are written `before 133 BCE` / `after 27 BCE`. Extending it
+The window's edges are written `before 133 BCE` / `after 14 CE`. Extending it
 means replacing each open end with a real date, which reopens every record
 that carries one. One open end inside the window is left on purpose: the
 Kushite hold on Lower Nubia, `before 68 BCE`, which nothing dates earlier.

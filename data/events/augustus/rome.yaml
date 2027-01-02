@@ -1,0 +1,884 @@
+# Who held power at Rome under Augustus, 23 BCE to his death and Tiberius' succession.
+
+- id: death-of-marcellus
+  kind: death
+  names:
+    - { text: 'Death of Marcellus', lang: en, preferred: true }
+  summary: >-
+    Marcellus, Augustus' nephew and son-in-law, whom many took for his heir, fell ill and died.
+  from: 23 BCE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [marcellus]
+      role: victim
+      sources:
+        - source: cassius-dio
+          locator: '53.30.3'
+          quote: >-
+            when Marcellus fell ill not long afterward and was treated in the
+            same way by Musa , he died.
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.93.1'
+      quote: >-
+        Marcus Marcellus died, the son of Octavia , sister of Augustus
+      supports: []
+    - source: cassius-dio
+      locator: '53.30.1'
+      quote: >-
+        When Augustus was consul for the eleventh time, with Calpurnius Piso
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.30.5'
+      quote: >-
+        Augustus gave him a public burial after the customary eulogies,
+        placing him in the tomb he was building
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: settlement-of-23-bce
+  kind: decree
+  names:
+    - { text: 'Settlement of 23 BCE', lang: en, preferred: true }
+  summary: >-
+    Augustus gave up the consulship; the senate gave him the tribune's power for life and authority above the governors in the provinces.
+  from: 23 BCE
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [octavian]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '53.32.5'
+          quote: >-
+            the senate voted that Augustus should be tribune for life
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '53.30.1'
+      quote: >-
+        When Augustus was consul for the eleventh time, with Calpurnius Piso
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.32.3'
+      quote: >-
+        he went to the Alban Mount and resigned the consulship
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.32.5'
+      quote: >-
+        they gave him in the subject territory authority superior to that of
+        the governor
+      supports: [from, where]
+  confidence: certain
+  review: draft
+
+- id: augustus-takes-the-grain-supply
+  kind: decree
+  names:
+    - { text: 'Augustus takes charge of the grain', lang: en, preferred: true }
+  summary: >-
+    In famine and plague the people pressed Augustus to be dictator. He refused, and took charge of the grain supply instead.
+  from: 22 BCE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [octavian]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.1.3'
+          quote: >-
+            As for the dictatorship, however, he did not accept the office
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.1.1'
+      quote: >-
+        in which Marcus Marcellus and Lucius Arruntius were consuls … The
+        pestilence raged throughout all Italy so that no one tilled the land
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.1.3'
+      quote: >-
+        approached Augustus , begging him to consent both to being named
+        dictator and to becoming commissioner of the grain supply
+      supports: [from, where]
+  confidence: certain
+  review: draft
+
+- id: julian-laws-of-18-bce
+  kind: law
+  names:
+    - { text: 'Julian laws on marriage', lang: en, preferred: true }
+  summary: >-
+    Augustus had laws passed against electoral bribery and on marriage: the unmarried paid more and parents were rewarded.
+  from: 18 BCE
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [octavian]
+      role: proposer
+      sources:
+        - source: cassius-dio
+          locator: '54.16.1'
+          quote: >-
+            Among the laws that Augustus enacted was one which provided that
+            those who had bribed anyone
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.16.1'
+      quote: >-
+        He laid heavier assessment upon the unmarried men and upon the women
+        without husbands
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.12.4'
+      quote: >-
+        this was in the consulship of Publius and Gnaeus Lentulus
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.16.3'
+      quote: >-
+        Meanwhile a clamor arose in the senate
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: agrippa-shares-the-tribunes-power
+  kind: decree
+  names:
+    - { text: "Agrippa given the tribunes' power", lang: en, preferred: true }
+  summary: >-
+    Augustus had his own command prolonged by five years and gave Agrippa powers near his own, above all a tribune's, for as long.
+  from: 18 BCE
+  parties:
+    - people: [agrippa]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.12.4'
+          quote: >-
+            he granted to Agrippa many privileges almost equal to his own,
+            especially the tribunician power for the same length of time.
+          supports: [people, role]
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '54.12.4'
+          quote: >-
+            he granted to Agrippa many privileges
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.12.4'
+      quote: >-
+        this was in the consulship of Publius and Gnaeus Lentulus
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: adoption-of-gaius-and-lucius
+  kind: decree
+  names:
+    - { text: 'Adoption of Gaius and Lucius', lang: en, preferred: true }
+  summary: >-
+    Augustus adopted Agrippa's sons Gaius and Lucius and marked them out as his successors.
+  from: 17 BCE
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '54.18.1'
+          quote: >-
+            Augustus immediately adopted him together with his brother Gaius
+          supports: [people, role]
+    - people: [gaius-caesar, lucius-caesar]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.18.1'
+          quote: >-
+            a son, who was named Lucius ; and Augustus immediately adopted him
+            together with his brother Gaius
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.18.1'
+      quote: >-
+        In the consulship of Gaius Furnius and Gaius Silanus
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: augustus-pontifex-maximus
+  kind: decree
+  names:
+    - { text: 'Augustus made chief priest', lang: en, preferred: true }
+  summary: >-
+    After Lepidus, his old colleague in the triumvirate, had died, Augustus was elected pontifex maximus.
+  from: 12 BCE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [octavian]
+      role: recipient
+      sources:
+        - source: res-gestae
+          locator: '10'
+          quote: >-
+            I received this priesthood, in the consulship of Publius Sulpicius
+            and Gaius Valgius
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: res-gestae
+      locator: '10'
+      quote: >-
+        in the consulship of Publius Sulpicius and Gaius Valgius … and such
+        a concourse poured in from the whole of Italy to my election as has
+        never been recorded at Rome
+      supports: [from, where]
+  confidence: certain
+  review: draft
+
+- id: death-of-agrippa
+  kind: death
+  names:
+    - { text: 'Death of Agrippa', lang: en, preferred: true }
+  summary: >-
+    Agrippa, Augustus' partner in power and son-in-law, fell ill in Campania and died.
+  from: 12 BCE
+  parties:
+    - people: [agrippa]
+      role: victim
+      sources:
+        - source: cassius-dio
+          locator: '54.28.3'
+          quote: >-
+            finding him dead, he conveyed his body to the capital
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '54.28.2'
+      quote: >-
+        this was the year in which Marcus Valerius and Publius Sulpicius
+        were the consuls … he returned, and upon reaching Campania , fell
+        ill.
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: tiberius-given-tribunes-power
+  kind: decree
+  names:
+    - { text: "Tiberius given the tribunes' power", lang: en, preferred: true }
+  summary: >-
+    Augustus gave Tiberius a tribune's power for five years and Armenia; Tiberius instead withdrew to Rhodes.
+  from: 6 BCE
+  parties:
+    - people: [tiberius]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '55.9.4'
+          quote: >-
+            he bestowed upon Tiberius the tribunician power for five years, and
+            assigned to him Armenia
+          supports: [people, role]
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '55.9.4'
+          quote: >-
+            he bestowed upon Tiberius the tribunician power
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '55.9.1'
+      quote: >-
+        The next year, in which Gaius Antistius and Laelius Balbus were
+        consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.9.5'
+      quote: >-
+        At any rate he was sent to Rhodes
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: augustus-father-of-his-country
+  kind: decree
+  names:
+    - { text: 'Augustus named Father of his Country', lang: en, preferred: true }
+  summary: >-
+    In his thirteenth consulship the senate, the knights and the people named Augustus Father of his Country.
+  from: 2 BCE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [octavian]
+      role: recipient
+      sources:
+        - source: res-gestae
+          locator: '35'
+          quote: >-
+            the whole people of Rome gave me the title of Father of my Country
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: res-gestae
+      locator: '35'
+      quote: >-
+        In my thirteenth consulship
+      supports: [from]
+    - source: res-gestae
+      locator: '35'
+      quote: >-
+        resolved that this should be inscribed in the porch of my house and
+        in the Curia Julia
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: julia-banished
+  kind: decree
+  names:
+    - { text: 'Banishment of Julia', lang: en, preferred: true }
+  summary: >-
+    Augustus banished his daughter Julia for her conduct to the island of Pandateria.
+  from: 2 BCE
+  where:
+    place: pandataria
+    confidence: certain
+  parties:
+    - people: [julia-the-elder]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '55.10.14'
+          quote: >-
+            As a result Julia was banished to the island of Pandateria
+          supports: [people, role]
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '55.10.14'
+          quote: >-
+            he gave way to a rage so violent that he could not keep the matter
+            to himself, but went so far as to communicate it to senate
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.100.2'
+      quote: >-
+        in the very year in which Augustus , then consul with Gallus
+        Caninius
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.10.14'
+      quote: >-
+        lying off Campania
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: death-of-lucius-caesar
+  kind: death
+  names:
+    - { text: 'Death of Lucius Caesar', lang: en, preferred: true }
+  summary: >-
+    Lucius Caesar, Augustus' adopted son, died of a sudden illness at Massilia.
+  from: { earliest: 2 CE, latest: 3 CE }
+  where:
+    place: massilia
+    confidence: certain
+  parties:
+    - people: [lucius-caesar]
+      role: victim
+      sources:
+        - source: cassius-dio
+          locator: '55.10.23'
+          quote: >-
+            the spark of life in Lucius had been quenched at Massilia
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.103.1'
+      quote: >-
+        the return of Tiberius Nero from Rhodes in the consulship of Publius
+        Vinicius , your father, and before the death of either of these
+        youths
+      supports: [from]
+    - source: velleius
+      locator: '2.102.3'
+      quote: >-
+        he died in a city of Lycia which they call Limyra , his brother
+        Lucius having died about a year before at Massilia
+      supports: [from, where]
+    - source: cassius-dio
+      locator: '55.10.23'
+      quote: >-
+        the spark of life in Lucius had been quenched at Massilia
+      supports: [where]
+  confidence: probable
+  review: draft
+  note: >-
+    Velleius has Lucius alive when Tiberius came back from Rhodes in 2 CE and dead about a year before Gaius. No passage read states his year outright.
+
+- id: adoption-of-tiberius
+  kind: decree
+  names:
+    - { text: 'Adoption of Tiberius', lang: en, preferred: true }
+  summary: >-
+    After both grandsons died, Augustus adopted Tiberius and Agrippa Postumus and gave Tiberius a tribune's power; Tiberius adopted Germanicus.
+  from: { year: 4 CE, month: 6, day: 27, calendar: julian }
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: velleius
+          locator: '2.103.3'
+          quote: >-
+            on the twenty-seventh of June, he adopted him
+          supports: [people, role]
+    - people: [tiberius]
+      role: recipient
+      sources:
+        - source: velleius
+          locator: '2.103.3'
+          quote: >-
+            to make Nero his associate in the tribunician power
+          supports: [people, role]
+    - people: [agrippa-postumus]
+      role: recipient
+      sources:
+        - source: velleius
+          locator: '2.104.1'
+          quote: >-
+            On the same day Marcus Agrippa , to whom Julia had given birth after
+            the death of Agrippa , was also adopted by Augustus
+          supports: [people, role]
+    - people: [germanicus]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '55.13.2'
+          quote: >-
+            he made him adopt his nephew Germanicus
+          supports: [people, role]
+  prominence: 2
+  sources:
+    - source: velleius
+      locator: '2.103.3'
+      quote: >-
+        in the consulship of Aelius Catus and Gaius Sentius
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: military-treasury
+  kind: decree
+  names:
+    - { text: 'Founding of the military treasury', lang: en, preferred: true }
+  summary: >-
+    Augustus set up a treasury to pay the soldiers' rewards, started with his own money and fed by a tax of a twentieth on inheritances.
+  from: 6 CE
+  where:
+    place: roma
+    confidence: probable
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '55.25.2'
+          quote: >-
+            placed money in the treasury which he called the military treasury
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.25.2'
+      quote: >-
+        commanded that three of the ex-praetors, to be chosen by lot, should
+        administer it
+      supports: []
+    - source: cassius-dio
+      locator: '55.25.5'
+      quote: >-
+        established the tax of five per cent. on the inheritances and
+        bequests
+      supports: []
+  confidence: certain
+  review: needs-check
+  note: >-
+    Dio does not name the city where the treasury was; Rome is taken for granted.
+
+- id: night-watch-of-rome
+  kind: decree
+  names:
+    - { text: 'Founding of the night watch', lang: en, preferred: true }
+  summary: >-
+    After fires in the city Augustus formed seven companies of freedmen under a knight, the vigiles, to fight them.
+  from: 6 CE
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '55.26.4'
+          quote: >-
+            he organized a company of freedmen, in seven divisions
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.26.4'
+      quote: >-
+        When many parts of the city were at this time destroyed by fire
+      supports: [from, where]
+  confidence: certain
+  review: draft
+
+- id: agrippa-postumus-banished
+  kind: decree
+  names:
+    - { text: 'Banishment of Agrippa Postumus', lang: en, preferred: true }
+  summary: >-
+    Augustus disowned Agrippa Postumus for his violent temper and had him confined on the island of Planasia.
+  from: { earliest: 6 CE, latest: 7 CE }
+  where:
+    place: planasia
+    confidence: certain
+  parties:
+    - people: [agrippa-postumus]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '55.32.2'
+          quote: >-
+            When he could not be made to moderate his conduct, he was banished
+          supports: [people, role]
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: suetonius-aug
+          locator: '65'
+          quote: >-
+            he soon disowned Agrippa because of his low tastes and violent
+            temper
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '55.32.2'
+      quote: >-
+        he himself was put ashore on Planasia , the island near Corsica
+      supports: [where]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.33.1'
+      quote: >-
+        These were the achievements of that year. In the consulship of
+        Marcus Furius and Sextus Nonius
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio tells it after the consuls of 6 CE and before those of 8, without saying which of the two years; Suetonius has him sent to Surrentum first (Aug. 65).
+
+- id: lex-papia-poppaea
+  kind: law
+  names:
+    - { text: 'Lex Papia Poppaea', lang: en, preferred: true }
+  summary: >-
+    A law of the consuls Papius and Poppaeus eased and extended Augustus' rules on marriage and childlessness.
+  from: 9 CE
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '56.10.1'
+          quote: >-
+            Afterwards he increased the rewards to those who had children
+          supports: [people, role]
+  prominence: 4
+  sources:
+    - source: cassius-dio
+      locator: '56.10.3'
+      quote: >-
+        Later the Lex Papia Poppaea was framed by Marcus Papius Mutilus and
+        by Quintus Poppaeus Secundus , who were consuls at the time
+      supports: [from]
+  confidence: certain
+  review: draft
+
+- id: tiberius-made-augustus-equal
+  kind: law
+  names:
+    - { text: 'Tiberius given equal power', lang: en, preferred: true }
+  summary: >-
+    At Augustus' request Tiberius received a power equal to his own over all the provinces and armies.
+  from: { earliest: 12 CE, latest: 13 CE }
+  parties:
+    - people: [tiberius]
+      role: recipient
+      sources:
+        - source: velleius
+          locator: '2.121.1'
+          quote: >-
+            that he should have in all the provinces and armies a power equal to
+            his own
+          supports: [people, role]
+    - people: [octavian]
+      role: proposer
+      sources:
+        - source: velleius
+          locator: '2.121.1'
+          quote: >-
+            at the request of his father
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.121.1'
+      quote: >-
+        the senate and Roman people so decreed
+      supports: []
+    - source: suetonius-tib
+      locator: '18'
+      url: https://topostext.org/work/202
+      quote: >-
+        The next year he returned to Germania, and realising that the disaster to Varus
+      supports: [from]
+    - source: suetonius-tib
+      locator: '20'
+      url: https://topostext.org/work/202
+      quote: >-
+        After two years he returned to the city from Germania and celebrated
+        the triumph which he had postponed
+      supports: [from]
+    - source: suetonius-tib
+      locator: '21'
+      url: https://topostext.org/work/202
+      quote: >-
+        Since the consuls caused a law to be passed soon after this that he
+        should govern the provinces jointly with Augustus and hold the
+        census with him
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    No passage read gives the year. Suetonius puts the law soon after Tiberius' triumph and before the census of 14 CE; Velleius tells the grant before the triumph.
+
+- id: death-of-augustus
+  kind: death
+  names:
+    - { text: 'Death of Augustus', lang: en, preferred: true }
+  summary: >-
+    Augustus died at Nola after nearly forty-four years as Rome's sole ruler.
+  from: { year: 14 CE, month: 8, day: 19, calendar: julian }
+  where:
+    place: nola
+    confidence: certain
+  parties:
+    - people: [octavian]
+      role: victim
+      sources:
+        - source: cassius-dio
+          locator: '56.30.5'
+          quote: >-
+            Thus on the nineteenth day of August, the day on which he had first
+            become consul, he passed away
+          supports: [people, role]
+  prominence: 1
+  sources:
+    - source: suetonius-aug
+      locator: '100'
+      quote: >-
+        in the consulship of two Sextuses, Pompeius and Appuleius , on the
+        fourteenth day before the Kalends of September
+      supports: [from]
+    - source: velleius
+      locator: '2.123.1'
+      quote: >-
+        He went to Nola
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: death-of-agrippa-postumus
+  kind: death
+  names:
+    - { text: 'Killing of Agrippa Postumus', lang: en, preferred: true }
+  summary: >-
+    As soon as Augustus was dead, his grandson Agrippa Postumus was killed on Planasia by his guard.
+  from: 14 CE
+  after: [death-of-augustus]
+  where:
+    place: planasia
+    confidence: certain
+  parties:
+    - people: [agrippa-postumus]
+      role: victim
+      sources:
+        - source: tacitus-ann
+          locator: '1.6'
+          quote: >-
+            The first crime of the new principate was the murder of Postumus
+          supports: [people, role]
+        - source: suetonius-tib
+          locator: '22'
+          url: https://topostext.org/work/202
+          quote: >-
+            The latter was slain by a tribune of the soldiers appointed to guard
+            him
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: tacitus-ann
+      locator: '1.6'
+      quote: >-
+        The first crime of the new principate was the murder of Postumus
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.3'
+      quote: >-
+        he banished his one surviving grandson, Agrippa Postumus , to the
+        island of Planasia
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: accession-of-tiberius
+  kind: decree
+  names:
+    - { text: 'Tiberius succeeds Augustus', lang: en, preferred: true }
+  summary: >-
+    The consuls, senate, soldiers and people swore allegiance to Tiberius, who after a show of refusing took over the rule.
+  from: 14 CE
+  after: [death-of-augustus]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [tiberius]
+      role: recipient
+      sources:
+        - source: tacitus-ann
+          locator: '1.7'
+          quote: >-
+            The consuls, Sextus Pompeius and Sextus Appuleius , were the first
+            to swear allegiance to Tiberius Caesar
+          supports: [people, role]
+        - source: velleius
+          locator: '2.124.2'
+          quote: >-
+            At last he was prevailed upon
+          supports: [people]
+  prominence: 2
+  sources:
+    - source: tacitus-ann
+      locator: '1.7'
+      quote: >-
+        The consuls, Sextus Pompeius and Sextus Appuleius
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.7'
+      quote: >-
+        Yet, in Rome , consuls, senators, and knights were rushing into
+        servitude
+      supports: [where]
+  confidence: certain
+  review: draft
+
+- id: deification-of-augustus
+  kind: decree
+  names:
+    - { text: 'Augustus declared a god', lang: en, preferred: true }
+  summary: >-
+    The senate declared Augustus immortal, gave him priests and rites, and made Livia his priestess.
+  from: 14 CE
+  after: [death-of-augustus]
+  where:
+    place: roma
+    confidence: certain
+  parties:
+    - people: [octavian]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '56.46.1'
+          quote: >-
+            they declared Augustus immortal, assigned to him priests and sacred
+            rites
+          supports: [people, role]
+    - people: [livia]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '56.46.1'
+          quote: >-
+            made Livia , who was already called Julia and Augusta , his
+            priestess
+          supports: [people, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '56.46.1'
+      quote: >-
+        At the time they declared Augustus immortal
+      supports: [from]
+    - source: cassius-dio
+      locator: '56.46.3'
+      quote: >-
+        A shrine voted by the senate and built by Livia and Tiberius was
+        erected to the dead emperor in Rome
+      supports: [where]
+  confidence: certain
+  review: draft

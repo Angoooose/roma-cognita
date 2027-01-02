@@ -9,13 +9,13 @@
 # Osroene is a seat: its extent east of the Euphrates is not known.
 #
 # Each row cites its polity's source and runs for its polity's years; an open
-# end is where the 133–27 BCE window cuts it off. The seat's position is its place's
+# end is where the 133 BCE – 14 CE window cuts it off. The seat's position is its place's
 # (places.yaml), which is Pleiades'.
 
 - polity: osroene
   place: edessa
   from: { earliest: 133 BCE, latest: 132 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: chronicle-edessa
       locator: 'year 180'
@@ -46,8 +46,7 @@
   note: >-
     From the Chronicle of Edessa's year 180 (133/132), when "kings began to
     rule in Edessa"; Dionysius' earlier date for the first king (136, see the
-    polity) is before the window and the place's own start. Still the kings'
-    seat after 27: Abgarus of Osroene in 53 (Dio 40.20.1), Acbarus at Edessa
+    polity) is before the window and the place's own start. Still the kings'     seat after 27: Abgarus of Osroene in 53 (Dio 40.20.1), Acbarus at Edessa
     in 49 CE (Tacitus Ann. 12.12), and the Chronicle's Abgar in year 400 (89
     CE), with nothing between to suggest a break.
 

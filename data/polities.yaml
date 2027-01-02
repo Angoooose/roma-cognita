@@ -7,7 +7,7 @@
 # Anything that wants a human with the books open is review: needs-check.
 #
 # Dates. `from` is the province's creation where one is recorded. Every other
-# `before 133 BCE` / `after 27 BCE` marks where the 133–27 BCE window cuts the
+# `before 133 BCE` / `after 14 CE` marks where the 133 BCE – 14 CE window cuts the
 # record off: the polity existed at that year and this data says nothing about
 # how far beyond it (see data/README.md, "Open ends"). The year of a transition
 # belongs to the successor: a kingdom annexed in 46 ends in 47.
@@ -17,7 +17,7 @@
   names:
     - { text: Roma, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.9'
@@ -33,22 +33,38 @@
         wars, and at a time when with universal consent I was in complete
         control of affairs, I transferred the republic from my power to the
         dominion of the senate and people of Rome.
-      supports: [kind, to]
+      supports: [kind]
     - { source: broughton-mrr }
+    - source: res-gestae
+      locator: '8'
+      quote: >-
+        with Tiberius Caesar , my son, as colleague, in the consulship of Sextus
+        Pompeius and Sextus Appuleius … at that lustrum 4,957,000 citizens were
+        registered
+      supports: [to]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
     The other end of every province-of and client-of relation. In force at
     133, Tiberius Gracchus' tribunate (App. BC 1.9), and at 27, when Augustus
     in his sixth and seventh consulships (28–27) handed the republic back to
-    the senate and people (RG 34).
+    the senate and people (RG 34). In force in 14 CE, at Augustus' last census
+    (RG 8) and under Tiberius (Strabo 6.4.2).
 
 - id: italia
   kind: citizen-territory
   names:
     - { text: Italia, lang: la, preferred: true }
   from: 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.40'
@@ -92,7 +108,7 @@
         Gnaeus Lentulus … The sum amounted to about 600,000,000 sesterces paid
         for lands in Italy, and about 260,000,000 disbursed for provincial
         lands.
-      supports: [to]
+      supports: []
     - source: cicero-arch
       locator: '7'
       quote: >-
@@ -107,6 +123,14 @@
         area … In Rome he carried his law to give citizenship to all Latins and
         [talians who had remained loyal
       supports: [from]
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -121,7 +145,8 @@
     ITALIA. Appian puts the senate's grant among the events of the consuls
     Julius Caesar and Rutilius (BC 1.40, 1.49), before Pompeius Strabo's
     consulship of 89 (1.50), hence 90; the Res Gestae still sets Italy's land
-    against the provinces' in 14 (RG 16).
+    against the provinces' in 14 (RG 16). Augustus divided Italy into eleven
+    regions (Pliny 3.46); they were districts, not states, and are not drawn.
 
 # --- Italy before the Social War ---------------------------------------------
 # Before 90 the peninsula was a patchwork: the Roman citizen land (ager-romanus),
@@ -560,7 +585,7 @@
   names:
     - { text: Sicilia, lang: la, preferred: true }
   from: { earliest: 241 BCE, latest: 211 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Sic. 2'
@@ -613,6 +638,12 @@
         Sicily, Crete and the Cyrenaic portion of Libya … were held to belong to
         the people and the senate
       supports: [kind, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -629,7 +660,7 @@
   names:
     - { text: Sardinia et Corsica, lang: la, preferred: true }
   from: 227 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 227 B.C., p. 229'
@@ -660,20 +691,45 @@
       quote: >-
         The third was Sardinia, with Corsica; the fourth Sicily
       supports: [kind, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [kind, to]
+    - source: cassius-dio
+      locator: '55.28.1'
+      quote: >-
+        Sardinia had no senator as governor for some years, but was in charge of
+        soldiers with knights as commanders
+      supports: []
   confidence: certain
   review: draft
   note: >-
     A province from 227, when M. Valerius was the first praetor sent to
     Sardinia (Solinus 5.1; MRR), and the people's in 27 (Dio 53.12.4, who
     names Sardinia only). Corsica was governed with it before and after 133
-    (see the corsica claim).
+    (see the corsica claim). From 6 CE raiding kept senators out and the
+    emperor's soldiers governed Sardinia under knights (Dio 55.28.1); Strabo,
+    writing under Tiberius, still lists it among the people's provinces
+    (17.3.25). It stayed a province of Rome, under whichever governor.
 
 - id: hispania-citerior
   kind: province
   names:
     - { text: Hispania Citerior, lang: la, preferred: true }
+    - text: Hispania Tarraconensis
+      lang: la
+      note: >-
+        Pliny's "Nearer, or Tarraconensian Spain" (3.6), after its chief city;
+        Dio's "district of Tarraco" (53.12.5).
+      sources:
+        - source: pliny-nh
+          locator: '3.6'
+          quote: >-
+            the Nearer, or Tarraconensian Spain
   from: 197 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy
       locator: '32.28'
@@ -695,33 +751,53 @@
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [kind, to]
+      supports: [kind]
     - { source: perea-yebenes-2017 }
     - { source: appian, locator: 'Hisp. 98–100' }
     - { source: strabo, locator: '3.5.1' }
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        What remains, which is [indeed] the greater part of Iberia, is
+        governed by the consul
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        three legions held the recently-subdued
+      supports: [to]
+    - source: strabo
+      locator: '3.3.8'
+      quote: >-
+        Tiberius, who succeeded Augustus Caesar, carried out his
+        intention of placing a military force of three legions in
+        these parts
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Lepidus' in 43 (App. BC 4.2); Octavian's after Philippi on Dio (48.1.3),
-    though Appian calls "Gaul and Spain" Antony's in 40 (BC 5.51); Octavian's
-    from 40 in any case. The triumphs "ex Hispania" of 36–26 (Calvinus,
-    Norbanus, Philippus, Pulcher, Calvisius, Appuleius) name no province and,
-    but for Calvinus' Cerretani, no enemy (Perea Yébenes 2017), so they move no
-    frontier. Caesar's in 27 (Dio 53.12.5). Whether Tarraconensis, Baetica and
-    Lusitania were created in 27, as Dio's list has it, or in 16–13 is disputed;
-    the two Spains are kept to 27 (see hispania-ulterior). Before 68: the
-    Arevaci are its from the fall of Numantia in 133 (App. Hisp. 98), the
-    Baliares from Metellus' conquest of 123 (Strabo 3.5.1); the Celtiberian
-    risings put down by T. Didius and C. Valerius Flaccus in 98–92 (Hisp.
-    99–100) moved no frontier. In 77–73 most of it was Sertorius' (the polity
-    sertorius).
+    Lepidus' in 43 (App. BC 4.2); Octavian's after Philippi on Dio
+    (48.1.3), though Appian calls "Gaul and Spain" Antony's in 40 (BC
+    5.51); Octavian's from 40 in any case. The triumphs "ex Hispania" of
+    36–26 name no province and, but for Calvinus' Cerretani, no enemy
+    (Perea Yébenes 2017), so they move no frontier. Caesar's in 27 (Dio
+    53.12.5), and under Augustus and Tiberius the consular province, with
+    three legions (Strabo 3.4.20, 3.3.8). It gained the Cantabri in the
+    war of 26–19, and in 16–13 the Asturians and Callaeci of the
+    short-lived Transduriana. Before 68: the Arevaci are its from the fall
+    of Numantia in 133 (App. Hisp. 98), the Baliares from Metellus'
+    conquest of 123 (Strabo 3.5.1); the Celtiberian risings put down by T.
+    Didius and C. Valerius Flaccus in 98–92 (Hisp. 99–100) moved no
+    frontier. In 77–73 most of it was Sertorius' (the polity sertorius).
+    Pliny's transfer of the Castulo upland to it from Baetica is not dated
+    by a text read and is not drawn.
 
 - id: hispania-ulterior
   kind: province
   names:
     - { text: Hispania Ulterior, lang: la, preferred: true }
   from: 197 BCE
-  to: after 27 BCE
+  to: { earliest: 17 BCE, latest: 14 BCE }
   sources:
     - source: livy
       locator: '32.28'
@@ -742,32 +818,240 @@
       locator: '53.12.4'
       quote: >-
         Sardinia and Baetica were held to belong to the people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - source: cassius-dio
       locator: '53.12.5'
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [kind, to]
+      supports: [kind]
     - { source: villanueva-acuna-2011, locator: '70–73' }
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [to]
+    - source: gonzalez-2017
+      locator: '261'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56147/50810
+      quote: >-
+        Aunque no tengamos una fecha precisa, todos los datos apuntan
+        al 15/13 a.C.
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Kept whole to the end of the data. Dio lists Baetica for the people and
-    Lusitania for Caesar at the settlement of January 27 (53.12.4–5), and
-    Albertini (1923) dated the division so; but Dio warns that his list uses
-    later arrangements (53.12.8), and Alföldy (1969), Villanueva Acuña (2011,
-    2016) and López Barja (2017) put Lusitania's creation later, in 16–13, with
-    a separate province north of the Duero before it. Carisius governed "la PH
-    Ulterior tal como existió durante el periodo anterior republicano" from 27
-    (Villanueva Acuña 2011).
+    Dio lists Baetica for the people and Lusitania for Caesar at the
+    settlement of January 27 (53.12.4–5), and Albertini (1923) dated the
+    division so; but Dio warns that his list uses later arrangements
+    (53.12.8). Syme, Alföldy, López Barja (2017), Villanueva Acuña (2011)
+    and González Fernández (2017) put it later, in 16–13, when Augustus
+    was in the West (Dio 54.19–25), with the province north of the Duero
+    beside it (the polity transduriana). Drawn so, and ended at that
+    range. Carisius governed Further Spain as it had stood under the
+    Republic from 27 (Villanueva Acuña 2011).
+
+- id: hispania-baetica
+  kind: province
+  names:
+    - { text: Hispania Baetica, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        Baetica appertains to the people, and a praetor has been sent
+        into the country
+      supports: [kind, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        Iberia Ulterior (Further Spain) about the river Baetis and
+        Celtica Narbonensis (composed the two first).
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '3.6'
+      quote: >-
+        The Farther Spain is divided lengthwise into two provinces,
+        Lusitania and Baetica, the former stretching along the
+        northern side of the latter, and being divided from it by the
+        river Ana.
+      supports: [kind]
+    - source: cassius-dio
+      locator: '53.12.4'
+      quote: >-
+        Sardinia and Baetica were held to belong to the people and the
+        senate
+      supports: [kind]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from, kind]
+    - source: gonzalez-2017
+      locator: '261'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56147/50810
+      quote: >-
+        Aunque no tengamos una fecha precisa, todos los datos apuntan
+        al 15/13 a.C.
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    The southern half of Further Spain, divided from Lusitania at the Anas
+    and given to the people's proconsuls. Dio lists it at 27 (53.12.4), in
+    what he warns are later arrangements (53.12.8); modern work puts the
+    division in 16–13 or 15/13, which is drawn.
+
+- id: lusitania
+  kind: province
+  names:
+    - { text: Lusitania, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        The praetor with a lieutenant administers justice amongst the
+        Lusitanians, who are situated next Baetica, and extend as far
+        as the outlets of the river Douro, for at the present time
+        this district is called Lusitania by the inhabitants.
+      supports: [kind, to]
+    - source: cassius-dio
+      locator: '53.12.5'
+      quote: >-
+        to Caesar belonged the remainder of Spain, — that is, the
+        district of Tarraco and Lusitania
+      supports: [kind]
+    - source: pliny-nh
+      locator: '3.6'
+      quote: >-
+        The Farther Spain is divided lengthwise into two provinces,
+        Lusitania and Baetica
+      supports: [kind]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from, kind]
+    - source: gonzalez-2017
+      locator: '261'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56147/50810
+      quote: >-
+        Aunque no tengamos una fecha precisa, todos los datos apuntan
+        al 15/13 a.C.
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' own province north of the Anas as far as the Durius, with
+    Emerita its capital (Strabo 3.4.20). Dio lists it at 27 (53.12.5);
+    modern work puts its creation in 16–13, which is drawn. Some hold that
+    Asturia and Gallaecia were in it for a time (González Fernández 2017
+    reports the view and rejects it); López Barja denies it.
+
+- id: transduriana
+  kind: province
+  names:
+    - { text: Provincia Transduriana, lang: la, preferred: true }
+  from: { earliest: 25 BCE, latest: 22 BCE }
+  to: { earliest: 16 BCE, latest: 14 BCE }
+  sources:
+    - source: bembibre-edict
+      locator: 'll. 6–9 (translation)'
+      url: https://www.ucm.es/archivoepigraficohispania/bronce-de-bembibre
+      quote: >-
+        todos mis legados que presidieron la provincia Transduriana
+      supports: [kind]
+    - source: bembibre-edict
+      locator: 'll. 24–27 (translation)'
+      url: https://www.ucm.es/archivoepigraficohispania/bronce-de-bembibre
+      quote: >-
+        antes de kalendas de marzo … (15 a. C.)
+      supports: [to]
+    - source: villanueva-acuna-2011
+      locator: '67'
+      url: https://dialnet.unirioja.es/descarga/articulo/4087395.pdf
+      quote: >-
+        La creación de la provincia Transduriana se debió producir en
+        el año 25 a.C.
+      supports: [from]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from, to, kind]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The province beyond the Durius that Augustus' edict of 15 BCE names,
+    with L. Sestius Quirinalis among its legates (the bronze of Bembibre).
+    No ancient writer has it. Villanueva Acuña dates its creation to 25
+    and López Barja to 22; drawn between. It ended by 13, its ground
+    passing to Hither Spain. Its extent is disputed: Asturians and
+    Callaeci are drawn; the Cantabri, whom Villanueva includes and López
+    Barja excludes, stay with Hither Spain.
 
 - id: macedonia
   kind: province
   names:
     - { text: Macedonia, lang: la, preferred: true }
   from: { earliest: 167 BCE, latest: 148 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '54'
@@ -785,7 +1069,7 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - source: livy-per
       locator: '45'
       url: https://www.thelatinlibrary.com/livy/liv.per45.shtml
@@ -806,6 +1090,13 @@
         Recaptured Macedonia from the pretender Andriscus, and secured the
         person of the pretender himself from the Thracian prince Byzes
       supports: [from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -837,7 +1128,7 @@
         Once Africa Nova is created beside it, until the two are one province,
         by 27 at the latest (see africa-nova).
   from: 146 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: velleius
       locator: '1.12.5'
@@ -868,6 +1159,16 @@
     - { source: broughton-mrr }
     - { source: cassius-dio, locator: '48.21–23' }
     - { source: cassius-dio, locator: '49.14.6' }
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        the whole of Africa in possession of the Romans, excepting that part which was under the authority, first of Juba, but now of his son Ptolemy
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '1.53'
+      quote: >-
+        by Lucius Asprenas, the proconsul of Africa
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -882,7 +1183,7 @@
   names:
     - { text: Asia, lang: la, preferred: true }
   from: 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '13.4.2'
@@ -923,11 +1224,17 @@
       quote: >-
         Africa, Numidia , Asia , Greece with Epirus … were held to belong to the
         people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - { source: broughton-mrr }
     - { source: livy-per, locator: '58–59' }
     - { source: kallet-marx-1995, locator: 'pp. 112–115' }
     - { source: magie-1950, locator: 'vol. I, 427–446' }
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        at present it is that established by Augustus Caesar … and Asia within the
+        Halys and Taurus
+      supports: [to]
   confidence: probable
   review: needs-check
   note: >-
@@ -949,15 +1256,31 @@
 - id: gallia-transalpina
   kind: province
   names:
-    - { text: Gallia Transalpina, lang: la, preferred: true }
+    - text: Gallia Transalpina
+      lang: la
+      preferred: true
+      to: 23 BCE
     - text: Gallia Narbonensis
       lang: la
+      preferred: true
+      from: 22 BCE
+      sources:
+        - source: cassius-dio
+          locator: '54.4.1'
+          quote: >-
+            he restored to the people both Cyprus and Gallia Narbonensis
+        - source: pliny-nh
+          locator: '3.31'
+          quote: >-
+            is called the province of [Gallia] Narbonensis, having formerly borne
+            the name of Braccata
       note: >-
-        The later name (Pliny 3.31, "Bracata antea dicta"; Strabo 4.1.1). Dio uses
-        it for 43 and 27 (46.50.4, 53.12.5), but in the names of his own day; when
-        it became official is not known, so it is not the preferred name here.
+        Pliny 3.31; Strabo 17.3.25 "Celtica Narbonensis". Dio uses it for 43 and
+        27 too (46.50.4, 53.12.5), in the names of his own day. When it became
+        official is not known; it is preferred from 22, when the province
+        returned to the people.
   from: { earliest: 121 BCE, latest: 120 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '61'
@@ -1006,7 +1329,7 @@
       locator: '53.12.5'
       quote: >-
         to Caesar belonged … all the Gauls, — that is, Gallia Narbonensis
-      supports: [kind, to]
+      supports: [kind]
     - { source: broughton-mrr }
     - { source: livy-per, locator: '60–61, 65–68, 73' }
     - { source: velleius, locator: '2.7.8, 2.10.2, 2.39.1' }
@@ -1014,6 +1337,24 @@
     - { source: cicero-font, locator: '12, 16' }
     - { source: amela-valverde-2019, locator: '39' }
     - { source: ebel-1976 }
+    - source: cassius-dio
+      locator: '54.4.1'
+      quote: >-
+        he restored to the people both Cyprus and Gallia Narbonensis
+        as districts no longer needing the presence of his armies; and
+        thus proconsuls began to be sent to those provinces also.
+      supports: [kind]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        Iberia Ulterior (Further Spain) about the river Baetis and
+        Celtica Narbonensis (composed the two first).
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '3.31'
+      quote: >-
+        is called the province of [Gallia] Narbonensis
+      supports: [kind, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -1032,7 +1373,9 @@
     surrender of the Allobroges in Fabius' consulship (Per. 61), no later than
     Domitius' proconsulship of 120, in which Broughton has him organise the
     province (MRR I 524). A range of 121–78, for the dispute, would leave the
-    ground blank to about 100, so the later dates stay in this note. The
+    ground blank to about 100, so the later dates stay in this note. Augustus
+    gave it back to the people in 22 (Dio 54.4.1), and proconsuls governed it
+    (Strabo 17.3.25). The
     Cimbri and Teutones crossed it in 109–102 (Arausio, 105; Aquae Sextiae,
     102) without holding it (Per. 65–68); the Salluvii rose in 90 (Per. 73);
     and in the 70s peoples of the Province fought Fonteius himself while
@@ -1315,7 +1658,7 @@
   names:
     - { text: Syria, lang: la, preferred: true }
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: plutarch
       locator: 'Pompey 39.2'
@@ -1336,9 +1679,21 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [kind, to]
+      supports: [kind]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        from Egypt ’s north-eastern boundary to the Euphrates , four legions
+        covered the immense extent of those lands
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -1353,20 +1708,16 @@
     The promise of "Syria" to Ptolemy Philadelphus at the Donations of 34 (Dio
     49.41.3) was never carried out: Didius governed it in 31–30 (Dio 51.7).
     Caesar's in 27 (Dio 53.12.7).
+    Quirinius governed it in 6 (AJ 18.1) and Varus in 4 BCE (AJ 17.286);
+    four legions held it and its neighbours in 23.
 
 - id: bithynia-pontus
   kind: province
   names:
     - { text: Bithynia, lang: la, preferred: true, from: 74 BCE, to: 64 BCE }
-    - {
-        text: Bithynia et Pontus,
-        lang: la,
-        preferred: true,
-        from: 63 BCE,
-        to: after 27 BCE,
-      }
+    - { text: Bithynia et Pontus, lang: la, preferred: true, from: 63 BCE, to: after 14 CE }
   from: 74 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.6'
@@ -1397,9 +1748,19 @@
       quote: >-
         Bithynia with Pontus which adjoined it, Sardinia and Baetica were held
         to belong to the people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - { source: magie-1950, locator: 'vol. I, 433–436' }
     - { source: broughton-mrr, locator: vol. II }
+    - source: tacitus-ann
+      locator: '1.74'
+      quote: >-
+        Granius Marcellus, the governor of Bithynia, was charged with treason
+      supports: [to]
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        the tenth Bithynia, with the Propontis and some parts of Pontus
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -1419,7 +1780,7 @@
   names:
     - { text: Gallia Comata, lang: la, preferred: true }
   from: 51 BCE
-  to: after 27 BCE
+  to: { earliest: 17 BCE, latest: 14 BCE }
   sources:
     - source: suetonius-iul
       locator: '25'
@@ -1445,32 +1806,255 @@
       quote: >-
         to Caesar belonged … all the Gauls, — that is, Gallia Narbonensis,
         Gallia Lugdunensis, Aquitania, and Belgica
-      supports: [kind, to]
+      supports: [kind]
     - { source: caesar-bg }
     - { source: cah-ix, locator: ch. 9 }
     - { source: goudineau-1990, locator: '161' }
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
     Conquered progressively 58–50 and held under Caesar's command, but not
-    formally organised as a province until Augustus. Dated from 51, after Alesia
-    and the final campaigns; the single date stands in for eight years of
-    conquest and is the weakest claim in the dataset. Plancus', then Antony's,
-    in 43; Antony's through Calenus to 40, then Octavian's (App. BC 4.2, 5.51).
-    None of the fighting of 43–27 moved the ground: Agrippa against the Aquitani
-    in 38 (App. BC 5.92), Nonius Gallus against the Treveri and Carrinas against
-    the Morini in 30–29 (Dio 51.20.5, 51.21.6), Messalla against the Aquitani in
-    28–27. Augustus took a census of the Gauls in 27 (Dio 53.22.5). Its division
-    into Aquitania, Lugdunensis and Belgica is dated to 27 (Dio 53.12.5) or to
-    16–13; Goudineau (1990) calls the question open, and the province is kept
-    whole to 27.
+    formally organised as a province until Augustus. Dated from 51, after
+    Alesia and the final campaigns; the single date stands in for eight
+    years of conquest and is the weakest claim in the dataset. Plancus',
+    then Antony's, in 43; Antony's through Calenus to 40, then Octavian's
+    (App. BC 4.2, 5.51). None of the fighting of 43–27 moved the ground:
+    Agrippa against the Aquitani in 38 (App. BC 5.92), Nonius Gallus
+    against the Treveri and Carrinas against the Morini in 30–29 (Dio
+    51.20.5, 51.21.6), Messalla against the Aquitani in 28–27. Augustus
+    took a census of the Gauls in 27 (Dio 53.22.5). Its division into
+    Aquitania, Lugdunensis and Belgica (Strabo 4.1.1) is dated to 27 by
+    Dio (53.12.5) and to 16–13 by
+    modern work (Arbabe 2013); Goudineau (1990) calls the question open. Drawn at 16–13,
+    Augustus' second stay in the West (Dio 54.19–25).
+
+- id: gallia-aquitania
+  kind: province
+  names:
+    - { text: Aquitania, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '4.108'
+      quote: >-
+        In Aquitanica are
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.12.5'
+      quote: >-
+        Gallia Narbonensis, Gallia Lugdunensis, Aquitania, and Belgica
+      supports: [kind]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    Caesar's Aquitani with the fourteen peoples between the Garonne and
+    the Loire that Augustus added (Strabo 4.1.1, 4.2.2). Dated by Dio to
+    27 (53.12.5) and by modern work to 16–13, which is drawn. In 14 CE
+    Germanicus was taking the census of the Gallic provinces (Tac. Ann.
+    1.33).
+
+- id: gallia-lugdunensis
+  kind: province
+  names:
+    - { text: Gallia Lugdunensis, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '4.107'
+      quote: >-
+        That part of Gaul which is known as Lugdunensis
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.12.5'
+      quote: >-
+        Gallia Narbonensis, Gallia Lugdunensis, Aquitania, and Belgica
+      supports: [kind]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    The middle of Gallia Comata, between the Seine and the Garonne less
+    what went to Aquitania, governed with Lugdunum (Strabo 4.1.1; Pliny
+    4.107). Dated by Dio to 27 and by modern work to 16–13, which is
+    drawn.
+
+- id: gallia-belgica
+  kind: province
+  names:
+    - { text: Gallia Belgica, lang: la, preferred: true }
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '4.105'
+      quote: >-
+        From the Scaldis to the Sequana it is Belgic Gaul
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.34'
+      quote: >-
+        He administered the oath of allegiance to his subordinates and
+        the Belgic cities
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.12.5'
+      quote: >-
+        Gallia Narbonensis, Gallia Lugdunensis, Aquitania, and Belgica
+      supports: [kind]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+  confidence: uncertain
+  review: draft
+  note: >-
+    Northern and eastern Gaul to the Rhine, with the Sequani and Helvetii
+    (Pliny 4.106). Dated by Dio to 27 and by modern work to 16–13, which
+    is drawn. The armies on the Rhine stood on its eastern edge under
+    their own commanders.
 
 - id: illyricum
   kind: province
   names:
-    - { text: Illyricum, lang: la, preferred: true }
+    - text: Illyricum
+      lang: la
+      preferred: true
+      to: 8 CE
+    - { text: Illyricum, lang: la, from: 9 CE }
+    - text: Dalmatia
+      lang: la
+      preferred: true
+      from: 9 CE
+      sources:
+        - source: velleius
+          locator: '2.116.2'
+          quote: the governor of Dalmatia , Vibius Postumus the consular
+          supports: [from]
   from: before 59 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.17'
@@ -1491,7 +2075,7 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [kind, to]
+      supports: [kind]
     - source: eutropius
       locator: '6.4–5'
       quote: >-
@@ -1506,6 +2090,12 @@
         Proconsul in Illyricum, where he occupied portions of the Dalmatian
         coast, and captured Salonae after two years of campaigning
       supports: []
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
+      supports: [kind, to]
     - { source: dzino-2010, locator: 'pp. 80–98' }
   confidence: probable
   review: draft
@@ -1518,6 +2108,116 @@
     Culleolus may have governed it before 59 (MRR). Whether it was held
     without a break from then is not recorded, so the start is left open: in
     force in 59, begun no later.
+
+- id: pannonia
+  kind: province
+  names:
+    - { text: Pannonia, lang: la, preferred: true }
+  from: 9 CE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.114.4'
+      quote: >-
+        The winter brought the reward of our efforts in the termination of the war,
+        though it was not until the following summer that all Pannonia sought peace,
+        the remnants of the war as a whole being confined to Dalmatia
+      supports: []
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        the banks of the Danube by two legions in Pannonia and two in Moesia , with
+        two more located in Dalmatia
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '1.16'
+      quote: >-
+        Three legions, stationed in summer quarters, were commanded by Junius
+        Blaesus , who, hearing of Augustus ’ death
+      supports: [to]
+    - source: sasic-beca-2023
+      locator: 'p. 95'
+      url: https://hrcak.srce.hr/file/443309
+      quote: >-
+        This question still remains open. We should bear in mind that there are
+        different methodological approaches to solving this issue.
+      supports: []
+    - source: velleius
+      locator: '2.116.2'
+      quote: >-
+        the governor of Dalmatia , Vibius Postumus the consular
+      supports: []
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    When Illyricum was split into two commands is disputed: during or just after
+    the revolt of 6–9 (the older view), or under Tiberius (Džino, Kovács), the
+    whole still counting as Illyricum (Šačić Beća). Velleius has a governor of
+    Dalmatia in 9 and, at Augustus' death, a Pannonian army and a separate
+    command on the coast (2.116, 2.125), so the two are drawn from 9. No text read states that year of Pannonia.
+
+- id: moesia
+  kind: province
+  names:
+    - { text: Moesia, lang: la, preferred: true }
+  from: before 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.29.3'
+      quote: >-
+        Caecina Severus , the governor of the neighbouring province of Moesia
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '1.80'
+      quote: >-
+        Poppaeus Sabinus ’ governorship of Moesia was extended
+      supports: [kind, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    First attested with a governor in 6 CE.
+
+- id: illyrian-rebels
+  kind: league
+  names:
+    - { text: Rebels of Illyricum, preferred: true }
+  from: 6 CE
+  to: 9 CE
+  sources:
+    - source: velleius
+      locator: '2.110.2'
+      quote: >-
+        all Pannonia , grown arrogant through the blessings of a long peace and now
+        at the maturity of her power, suddenly took up arms, bringing Dalmatia and
+        all the races of that region into her alliance
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.25.1'
+      quote: >-
+        in the consulship of Aemilius Lepidus and Lucius Arruntius
+      supports: [from]
+    - source: velleius
+      locator: '2.110.4'
+      quote: >-
+        The chief authority rested with the two Batones and Pinnes as generals
+      supports: [kind]
+    - source: cassius-dio
+      locator: '56.16.2'
+      quote: >-
+        he came by night to Tiberius ' camp and on the following day was led before
+        him as he sat on a tribunal
+      supports: [to]
+    - source: velleius
+      locator: '2.117.1'
+      quote: >-
+        Scarcely had Caesar put the finishing touch upon the Pannonian and Dalmatian war
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The Pannonians and Dalmatians in arms under Bato the Daesitiate, Bato the
+    Breucian and Pinnes. The name is ours.
 
 - id: africa-nova
   kind: province
@@ -1962,6 +2662,49 @@
     kingdom in 38 (Dio 48.45.1–3), and at his death in 33 his kingdom went to
     Rome (Dio 49.43.7; see mauretania-roman).
 
+- id: mauretania-juba
+  kind: kingdom
+  names:
+    - { text: Mauretania, lang: la, preferred: true }
+  from: 25 BCE
+  to: after 14 CE
+  ruler: Juba II, 25 BCE to 23/24 CE, with Cleopatra Selene as queen
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [kind, from, ruler]
+    - source: strabo
+      locator: '17.3.7'
+      quote: >-
+        after their death, Juba succeeded to the kingdom, having received it from Augustus Caesar, in addition to his paternal dominions. … Juba died lately, and was succeeded by his son Ptolemy
+      supports: [kind, ruler, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [kind, to]
+    - source: cassius-dio
+      locator: '51.15.6'
+      quote: >-
+        Cleopatra was married to Juba, the son of Juba
+      supports: [ruler]
+  confidence: certain
+  review: draft
+  note: >-
+    A new house on the old Mauretanian throne: Juba II, son of the Numidian
+    king, brought up in Italy, was given Bocchus' and Bogud's lands and part of
+    Gaetulia in 25 BCE (Dio 53.26.2). Still king in 23 CE (Tac. Ann. 4.5), he
+    had died shortly before Strabo wrote 17.3.7. Coins show Cleopatra Selene as
+    queen until about 5 CE (Coltelloni-Trannoy, ¶22, ¶25). Augustus' colonies
+    on his coast stood outside his authority (Pliny 5.2).
+
 - id: aegyptus
   kind: kingdom
   names:
@@ -1974,6 +2717,21 @@
     Ptolemy XI, 80; Ptolemy XII, 80–51 (in exile 58–55); Cleopatra VII (with
     Ptolemy XV Caesarion from 44), to 30
   sources:
+    - source: diodorus
+      locator: '33.28b.1'
+      quote: >-
+        Scipio Africanus came to Alexandria along with other
+        ambassadors, to view the whole kingdom of Egypt . Ptolemaeus met
+        them in pomp and state
+      supports: [kind, from]
+    - source: strabo
+      locator: '17.1.11'
+      quote: >-
+        Philometor was succeeded by his brother, the second Euergetes ,
+        who was also called Physcon . He was succeeded by Ptolemy
+        surnamed Lathyrus , Lathyrus by Auletes of our time, who was the
+        father of Cleopatra . All these kings
+      supports: [kind, ruler]
     - source: bennett-ptolemies
       locator: 'Ptolemy VIII'
       url: https://web.archive.org/web/2024id_/http://www.instonebrewer.com/TyndaleSites/Egypt/ptolemies/ptolemy_viii.htm
@@ -2064,10 +2822,11 @@
   names:
     - { text: Nabataea, lang: la, preferred: true }
   from: before 96 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
-    Aretas II, in 96; Obodas I, c. 90; Aretas III, from c. 85, still king in 62;
-    then Malichus I, still king in 30; Obodas, from c. 28
+    Aretas II, in 96; Obodas I, c. 90; Aretas III, from c. 85, still king in
+    62; then Malichus I, still king in 30; Obodas, from c. 28; Aretas IV,
+    from 9 BCE
   sources:
     - source: josephus-aj
       locator: '13.360'
@@ -2115,13 +2874,13 @@
       quote: >-
         The capital of the Nabataeans is called Petra . … It is always governed
         by a king of the royal race.
-      supports: [kind, to]
+      supports: [kind]
     - source: strabo
       locator: '16.4.24'
       quote: >-
         Another cause of the failure of the expedition was the fact of king
         Obodas not paying much attention to public affairs
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
     - source: schurer-1890
       locator: 'p. 350'
       url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
@@ -2170,6 +2929,22 @@
       supports: [ruler]
     - { source: sullivan-1990 }
     - { source: bowersock-1983 }
+    - source: josephus-aj
+      locator: '16.294'
+      quote: >-
+        Now it came to pass that Obodas was dead; and Aeneas, whose name was
+        afterward changed to Aretas, took the government
+      supports: [ruler]
+    - source: josephus-aj
+      locator: '16.355'
+      quote: >-
+        he accepted of his presents, and confirmed him in his government.
+      supports: [kind, ruler]
+    - source: josephus-aj
+      locator: '18.109'
+      quote: >-
+        Aretas (the king of Arabia Petres) and Herod had a quarrel
+      supports: [kind, ruler, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -2195,17 +2970,24 @@
     Josephus has Malichus still king in 30, at Hyrcanus' plot (AJ 15.165),
     and Schürer has him reign to 28 and Obodas king by 28–29, so the ruler
     follows Schürer.
+    Aretas IV took the throne without asking Augustus, who thought of giving
+    the kingdom to Herod and then confirmed him (AJ 16.355). Strabo calls
+    the Nabataeans subject to Rome (16.4.21). Bowersock argues that Augustus
+    annexed the kingdom for a few years about 3 BCE; no text read says so,
+    and it is not drawn.
 
 - id: bosporus
   kind: kingdom
   names:
     - { text: Bosporus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Paerisades V, the last Spartocid, under Mithridates' protection from c.
-    110, killed 107; Machares, son of Mithridates VI, c. 80–65; Pharnaces II,
-    63–47; Asander (archon, then king), from 47; Dynamis his wife
+    110, killed 107; Machares, son of Mithridates VI, c. 80–65; Pharnaces
+    II, 63–47; Asander (archon, then king), from 47; Dynamis, his widow, by
+    17; Scribonius, 14; Polemon I, from 14, killed c. 8; then Dynamis (on
+    Rostovtzeff's reading) and Aspurgus
   sources:
     - source: minns-1913
       locator: 'p. 582'
@@ -2278,14 +3060,14 @@
       quote: >-
         He lived sixty-eight or sixty-nine years, and of these he reigned
         fifty-seven
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '37.10.4'
       quote: >-
         when Marcus Cicero had become consul with Gaius Antonius, and
         Mithridates no longer caused any injury to the Romans, but had destroyed
         himself
-      supports: [from]
+      supports: []
     - source: cassius-dio
       locator: '54.24.1–4'
       quote: >-
@@ -2293,29 +3075,65 @@
         Scribonius, who claimed to be a grandson of Mithridates and to have
         received the kingdom from Augustus after the death of Asander, married
         Asander's wife, named Dynamis
-      supports: [to]
+      supports: []
     - { source: diophantus-decree }
+    - source: cassius-dio
+      locator: '54.24.4–6'
+      quote: >-
+        one Scribonius, who claimed to be a grandson of Mithridates …
+        Agrippa, upon learning of this, sent against him Polemon … Then
+        they laid down their arms and were delivered up to Polemon; and
+        the woman Dynamis became his wife
+      supports: [ruler]
+    - source: strabo
+      locator: '12.3.29'
+      quote: >-
+        when he died in the country of the Aspurgiani, as they are
+        called, one of the barbarian tribes round Sindice, she
+        succeeded to the rulership.
+      supports: [ruler]
+    - source: rostovtzeff-1922
+      locator: 'p. 152'
+      url: https://archive.org/download/in.ernet.dli.2015.280370/2015.280370.Iranians-And_djvu.txt
+      quote: >-
+        Numismatical and epigraphical evidence, which I have studied in
+        a special memoir, proves that Dynamis not only survived
+        Polemon’s marriage, but deprived him of his kingdom.
+      supports: [ruler]
+    - source: minns-1913
+      locator: 'p. 596'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        a servi mamauissio from Phanagoria tells us that he was
+        reigning in a.b. 3r3=A.D. 17
+      supports: [ruler, to]
   confidence: probable
   review: draft
   note: >-
     The Spartocid kingdom until Paerisades V gave it to Mithridates (Strabo
-    7.4.4); the king's own ground from c. 108 to the revolt of the 80s, with no
-    polity of its own (claims.yaml); a kingdom again under Machares, whom his
-    father made king c. 80 and who killed himself when Mithridates came in 65
-    (App. Mithr. 67, 102). Pharnaces II confirmed by Pompey in 63; killed after
-    Zela. Minns has Paerisades under Mithridates' protection from the winter
-    of 110 and killed in the autumn of 107.
+    7.4.4); the king's own ground from c. 108 to the revolt of the 80s,
+    with no polity of its own (claims.yaml); a kingdom again under
+    Machares, whom his father made king c. 80 and who killed himself when
+    Mithridates came in 65 (App. Mithr. 67, 102). Pharnaces II confirmed by
+    Pompey in 63; killed after Zela. Minns has Paerisades under
+    Mithridates' protection from the winter of 110 and killed in the autumn
+    of 107. Still Rome's vassal kingdom in 14 CE: Aspurgus, called Caesar's
+    and Rome's friend, was reigning by 17 CE (Minns p. 596). Who reigned
+    between Polemon's death and Aspurgus is read from monograms on the
+    gold, and not agreed (Minns p. 595; Rostovtzeff p. 152).
 
 - id: thracia-odrysae
   kind: kingdom
   names:
     - { text: Thracia, lang: la, preferred: true }
   from: before 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Cotys, fl. c. 90; Sadala, fl. c. 80; Cotys, fl. 57–55; Sadalas (d. by
-    43/42); the Sapaean brothers Rhascupolis and Rhascus, 42; Sadalas at
-    Actium, 31
+    43/42); the Sapaean brothers Rhascupolis and Rhascus, 42; Sadalas at Actium,
+    31; Rhoemetalces, guardian of Cotys' sons, before 16; Rhascyporis son of
+    Cotys, killed by Vologaeses c. 11; Rhoemetalces I to c. 12 CE; then his
+    brother Rhescuporis II and his son Cotys VIII, each with half
   sources:
     - source: kallet-marx-1995
       locator: 'pp. 36–37'
@@ -2372,7 +3190,25 @@
       quote: >-
         In Thrace somewhat earlier Marcus Lollius, while aiding Rhoemetalces,
         the uncle and guardian of the sons of Cotys, had subjugated the Bessi
-      supports: [kind, to]
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '2.61'
+      quote: >-
+        That whole country had been held by Rhoemetalces I , his brother, after
+        whose death Augustus had conferred half of it on Rhescuporis II, and the
+        other half on Rhoemetalces ’ son, Cotys VIII.
+      supports: [kind, ruler]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Thrace was held by Rhoemetalces II and the sons of Cotys VIII
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.34.5'
+      quote: >-
+        He conquered and killed Rhascyporis , the son of Cotys , and afterwards … he
+        stripped Rhoemetalces , the victim's uncle, of his forces
+      supports: [ruler]
     - { source: sullivan-1990 }
   confidence: probable
   review: needs-check
@@ -2397,19 +3233,20 @@
     Sentius' governorship, "around 90" in Kallet-Marx (Diod. 37.5a), hence
     the open start at 90. Diegylis, "king of Thrace" while an Attalus ruled
     Pergamum (Diod. 33.14–15), is tied by no readable text to these kings,
-    so his reign doesn't carry the kingdom across 133. Still ruled by its kings
-    after 27: Lollius was aiding Rhoemetalces, guardian of Cotys' sons,
-    before 16 (Dio 54.20.3).
+    so his reign doesn't carry the kingdom across 133.
+    Lollius was aiding Rhoemetalces, guardian of Cotys' sons, before 16 (Dio
+    54.20.3). Rhoemetalces I held the whole country until his death, when
+    Augustus gave half to his brother Rhescuporis and half to his son Cotys
+    (Tac. Ann. 2.61).
 
 - id: galatia
   kind: kingdom
   names:
     - { text: Galatia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
-  ruler: >-
-    the twelve tetrarchs of the three peoples, to 64; three tetrarchs, one to
-    each people (Deiotarus of the Tolistobogii), from 63; Deiotarus alone, from
+  to: 26 BCE
+  ruler: the twelve tetrarchs of the three peoples, to 64; three tetrarchs, one
+    to each people (Deiotarus of the Tolistobogii), from 63; Deiotarus alone, from
     after 44 to 40; Castor, 40–37/36; Amyntas, 36–25
   sources:
     - source: polybius
@@ -2512,20 +3349,20 @@
       quote: >-
         He deprived all the princes and kings except Amyntas and Archelaus of
         the lands which they had received from Antony
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.25.3'
       quote: >-
         Augustus , who was now consul for the ninth time, with Marcus Silanus
         as colleague
-      supports: [to, ruler]
+      supports: [ruler]
     - source: cassius-dio
       locator: '53.26.3'
       quote: >-
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory. Thus Galatia
         together with Lycaonia obtained a Roman governor
-      supports: [to, ruler]
+      supports: [ruler]
     - { source: cicero-deiotaro }
     - { source: appian, locator: 'Mithr. 17, 46, 75' }
     - { source: livy-per, locator: '94.2' }
@@ -2533,6 +3370,13 @@
     - { source: cassius-dio, locator: '49.32.3' }
     - { source: strabo, locator: '12.5.1' }
     - { source: magie-1950, locator: 'vol. I, 433–434, 443' }
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of the
+        deceased, but made it a part of the subject territory. Thus Galatia together
+        with Lycaonia obtained a Roman governor
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -2557,17 +3401,53 @@
     in 25, when it became a province (Dio 53.26.3). The Pontic lands went to
     Darius in 39.
 
+- id: galatia-province
+  kind: province
+  names:
+    - text: Galatia
+      lang: la
+      preferred: true
+  from: 25 BCE
+  to: after 14 CE
+  confidence: certain
+  review: draft
+  note: >-
+    Amyntas' kingdom, made a province on his death in 25 with Lycaonia (Dio 53.26.3):
+    central Anatolia, Lycaonia and Pisidia, to which inner Paphlagonia was added
+    in 6/5 BCE and Amaseia and Caranitis in 3/2. An imperial province under a
+    legate, with Ancyra its chief town (Magie I 453–466).
+  sources:
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of
+        the deceased, but made it a part of the subject territory. Thus Galatia
+        together with Lycaonia obtained a Roman governor
+      supports: [kind, from]
+    - source: strabo
+      locator: 12.5.1
+      quote: >-
+        at the present time the Romans possess both this country and the whole
+        of the country that became subject to Amyntas
+      supports: [kind, to]
+    - source: magie-1950
+      locator: vol. I, p. 453
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        this step a new province was created which contained not only the district
+        of Galatia
+      supports: [kind, from]
+
 - id: cappadocia
   kind: kingdom
   names:
     - { text: Cappadocia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
-  ruler: >-
-    Ariarathes V, to 130; Ariarathes VI, 130–c. 116; Ariarathes VII, c. 116–c.
-    100; Ariarathes IX (Mithridates' son), c. 100–c. 96; Ariobarzanes I, c.
-    96/95–64/62; Ariobarzanes II, 64/62–c. 54/51; Ariobarzanes III, c.
-    54/51–43/42; Ariarathes X, 43/42–36; Archelaus (Sisines), from 36
+  to: after 14 CE
+  ruler: Ariarathes V, to 130; Ariarathes VI, 130–c. 116; Ariarathes VII, c. 116–c.
+    100; Ariarathes IX (Mithridates' son), c. 100–c. 96; Ariobarzanes I, c. 96/95–64/62;
+    Ariobarzanes II, 64/62–c. 54/51; Ariobarzanes III, c. 54/51–43/42; Ariarathes
+    X, 43/42–36; Archelaus (Sisines), 36 BCE–17 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, 202'
@@ -2685,7 +3565,7 @@
         … Assuming the ancestral name Archelaus, … this young man took the
         throne of Cappadocia, which he held for a half-century, enjoying the
         favour not only of Antony but also of Augustus
-      supports: [kind, to, ruler]
+      supports: [kind, ruler]
     - source: cassius-dio
       locator: '49.32.3'
       quote: >-
@@ -2702,7 +3582,7 @@
       quote: >-
         He deprived all the princes and kings except Amyntas and Archelaus of
         the lands which they had received from Antony
-      supports: [to]
+      supports: []
     - source: strabo
       locator: '12.2.11'
       quote: >-
@@ -2719,6 +3599,12 @@
     - { source: kallet-marx-1995, locator: 'pp. 295, 356–359' }
     - { source: cicero-fam, locator: XV }
     - { source: luke-2025 }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        King Archelaus had held power in Cappadocia for over fifty years … he lured
+        Archelaus out of Cappadocia with a letter from Livia
+      supports: [ruler, to]
   confidence: probable
   review: draft
   note: >-
@@ -2758,8 +3644,10 @@
   names:
     - { text: Commagene, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
-  ruler: Antiochus I, by 69 to 38 or later; Mithridates II by 31
+  to: after 14 CE
+  ruler: >-
+    Antiochus I, by 69 to 38 or later; Mithridates II by 31; Mithridates
+    III, a boy, from 20; Antiochus III, to 17 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 376'
@@ -2808,7 +3696,7 @@
       quote: >-
         In Commagene, on the other hand, King Mithradates II, even though he
         had fought on Antony’s side, was retained in power.
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
     - source: cassius-dio
       locator: '54.7.4–9.3'
       quote: >-
@@ -2816,10 +3704,22 @@
         consuls, he went on into Asia … to one Mithridates, though still a mere
         boy, he gave Commagene, inasmuch as its king had put the boy's father
         to death.
-      supports: [kind, to]
+      supports: [kind]
     - { source: sullivan-1990 }
     - { source: facella-2006 }
     - { source: cassius-dio, locator: '49.22.1–2' }
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        to one Mithridates, though still a mere boy, he gave Commagene,
+        inasmuch as its king had put the boy's father to death.
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Around that time (in AD17), the deaths of two kings, Antiochus II of
+        Commagene and Philopator II of Cilicia , troubled their nations
+      supports: [kind, ruler, to]
   confidence: probable
   review: draft
   note: >-
@@ -2833,19 +3733,22 @@
     The ruler reads only what readable texts give: Antiochus king in
     Hortensius' consulship (69, Dio 36.1.1–2.5) and at the siege of Samosata
     after Pacorus fell (38, Plut. Antony 34.1); Mithridates II at Actium.
+    In 20 Augustus gave Commagene to a boy Mithridates, whose father its
+    king had killed (Dio 54.9.3). The kingdom lasted to the death of its
+    king Antiochus in 17 (Tacitus, Annals 2.42).
 
 - id: judaea
   kind: kingdom
   names:
     - { text: Iudaea, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: 5 CE
   ruler: >-
     John Hyrcanus I, 134–104 (or 135–105); Aristobulus I, 104–103 (or
     105–104), the first to take the diadem (AJ 13.301); Alexander Jannaeus,
     103–76 (or 104–78); Salome Alexandra, 76–67 (or 78–69); Aristobulus II,
     67–63 (or 69–63); Hyrcanus II, 63–40; Herod, king from 40, in Jerusalem
-    from 37
+    from 37, to 4 BCE; Archelaus, ethnarch, 4 BCE–6 CE
   sources:
     - source: schurer-1891
       locator: 'p. 275'
@@ -2929,10 +3832,23 @@
         having reigned, since he had procured Antigonus to be slain,
         thirty-four years; but since he had been declared king by the Romans,
         thirty-seven
-      supports: [kind, to]
+      supports: [kind]
     - { source: josephus-aj, locator: '14.54–79' }
     - { source: josephus-bj, locator: '1.141–158' }
     - { source: kokkinos-1998 }
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [to]
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [ruler]
   confidence: probable
   review: draft
   note: >-
@@ -2953,14 +3869,146 @@
     Jannaeus twenty-seven, Aristobulus I one, Hyrcanus thirty-one) gives the
     first dates in ruler; his consuls of 69 for the start of the brothers' war
     (AJ 14.4), which Schürer follows, give those in brackets.
+    Herod died in 4 BCE. Augustus divided the kingdom: Archelaus had Judaea,
+    Idumaea and Samaria as ethnarch, without the title of king, until he was
+    banished in 6 (AJ 17.317–344).
+
+- id: judaea-province
+  kind: province
+  names:
+    - { text: Iudaea, lang: la, preferred: true }
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [kind, from]
+    - source: josephus-aj
+      locator: '17.342'
+      quote: >-
+        But in the tenth year of Archelaus's government
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.2'
+      quote: >-
+        Cyrenius came himself into Judea, which was now added to the
+        province of Syria
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [to]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    Archelaus' ethnarchy, made a province on his banishment in 6: a Roman of
+    equestrian rank governed it (Coponius, then Ambivius and Annius Rufus),
+    attached to the province of Syria, whose governor Quirinius took the
+    census. The governor sat at Caesarea.
+
+- id: tetrarchy-antipas
+  kind: kingdom
+  names:
+    - { text: Tetrarchia Antipae, lang: la, preferred: true }
+  from: 4 BCE
+  to: after 14 CE
+  ruler: >-
+    Herod Antipas, tetrarch
+  sources:
+    - source: josephus-aj
+      locator: '17.188'
+      quote: >-
+        he appointed Antipas, to whom he had before left the kingdom, to be
+        tetrarch of Galilee and Peraea, and granted the kingdom to
+        Archelaus.
+      supports: [kind, from, ruler]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [to, ruler]
+  confidence: certain
+  review: draft
+  note: >-
+    Galilee and Peraea, Antipas' share of Herod's kingdom, which he held
+    until 39.
+
+- id: tetrarchy-philip
+  kind: kingdom
+  names:
+    - { text: Tetrarchia Philippi, lang: la, preferred: true }
+  from: 4 BCE
+  to: after 14 CE
+  ruler: >-
+    Philip, tetrarch
+  sources:
+    - source: josephus-aj
+      locator: '17.189'
+      quote: >-
+        He also gave Gaulonitis, and Trachonitis, and Paneas to Philip
+      supports: [kind, from, ruler]
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [to, ruler]
+    - source: josephus-aj
+      locator: '18.106'
+      quote: >-
+        after he had been tetrarch of Trachonitis and Gaulanitis, and of the
+        nation of the Bataneans also, thirty-seven years.
+      supports: [kind, from, to, ruler]
+  confidence: certain
+  review: draft
+  note: >-
+    Batanaea, Trachonitis, Auranitis, Gaulanitis and Paneas, Philip's share
+    of Herod's kingdom, which he held until his death in 34.
 
 - id: ituraea
   kind: kingdom
   names:
     - { text: Ituraea, lang: la, preferred: true }
   from: c. 85 BCE
-  to: after 27 BCE
-  ruler: Ptolemy son of Mennaeus, to 40; Lysanias, 40–36; Zenodorus (lessee), by 30
+  to: after 14 CE
+  ruler: >-
+    Ptolemy son of Mennaeus, to 40; Lysanias, 40–36; Zenodorus (lessee), by
+    30 to 20; later several princes, among them a Lysanias, tetrarch of
+    Abila under Tiberius
   sources:
     - { source: sullivan-1990 }
     - { source: myers-2010 }
@@ -3016,7 +4064,28 @@
         About the year 23 B.C. … Josephus tells of a certain Zenodorus who had
         taken on lease the possessions that previously belonged to Lysanias …
         Three years later, in B.C. 20, Zeno- dorus died
-      supports: [to]
+      supports: []
+    - source: tacitus-ann
+      locator: '12.23'
+      quote: >-
+        Judaea , and Ituraea were attached to the province of Syria , on the
+        deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
+      supports: [kind, to]
+    - source: schurer-1890
+      locator: 'App. I, p. 338'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        The evangelist Luke is thoroughly correct when he assumes (Luke
+        iii. 1) that in the fifteenth year of Tiberius there was a
+        Lysanias tetrarch of Abilene.
+      supports: [ruler, to]
+    - source: schurer-1890
+      locator: 'App. I, p. 339'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        In the time of Quirinius, his subordinate general, Q. Aemilius
+        Secundus, undertook a warlike expedition against the Itureans proper
+      supports: [kind]
   confidence: probable
   review: needs-check
   note: >-
@@ -3026,16 +4095,19 @@
     49.32.5). By 30 Zenodorus "had hired what was called the house of
     Lysanias" (AJ 15.344). Myers (2010) holds that only the southern Beqaa can
     be placed securely; the atom is wider.
+    After Zenodorus' death in 20 part went to Herod and part to the colony
+    of Berytus; the rest stayed with native princes until Claudius added the
+    Ituraeans to Syria in 49.
 
 - id: emesa
   kind: kingdom
   names:
     - { text: Emesa, lang: la, preferred: true }
   from: 69 BCE
-  to: 31 BCE
+  to: after 14 CE
   ruler: >-
     Sampsiceramus I, by 65/64; Iamblichus I, his son, by 51 to 31;
-    Alexander, Iamblichus' brother, 31
+    Alexander, Iamblichus' brother, 31; Iamblichus II, from 20
   sources:
     - source: strabo
       locator: '16.2.10'
@@ -3078,15 +4150,31 @@
         Valerius Messalla, who had once been proscribed by them, became consul
         with Caesar. … For this reason he tortured and put to death, among
         others, Iamblichus, king of a tribe of the Arabians
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
     - source: cassius-dio
       locator: '51.2.2'
       quote: >-
         Alexander, the brother of Iamblichus. The last-named, because he had
         secured his realm as a reward for accusing Caesar, he led in his
         triumphal procession and afterwards put to death.
-      supports: [ruler, to]
+      supports: [ruler]
     - { source: sullivan-1990 }
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Iamblichus, the son of Iamblichus, his ancestral dominion over
+        the Arabians
+      supports: [kind, ruler]
+    - source: josephus-aj
+      locator: '18.135'
+      quote: >-
+        Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [kind, to]
+    - source: josephus-aj
+      locator: '19.338'
+      quote: >-
+        Sampsigeratnus, king of Emesa
+      supports: [kind, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -3106,13 +4194,15 @@
     and 65. Like its first claim row, it starts at the earlier bound, 69,
     next to Tigranes' years, rather than leave a gap. No readable text has it
     standing in 69 and earlier.
+    There was no king from 31 to 20, when the claim on its ground is the
+    province's.
 
 - id: osroene
   kind: kingdom
   names:
     - { text: Osroene, lang: la, preferred: true }
   from: { earliest: 136 BCE, latest: 132 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Orhoi son of Hevia, the first king; Abgar, in Pompey's time and in 53
   sources:
@@ -3166,18 +4256,19 @@
   confidence: probable
   review: needs-check
   note: >-
-    The kings of Edessa east of the Euphrates, "the boundaries of the Parthian
-    empire" (Strabo 16.1.28). The start is the Chronicle of Edessa's first
-    entry, "In the year 180 kings began to rule in Edessa" (Seleucid year 180,
-    133/132). The translator's note gives Dionysius' date for the first king,
-    the year of Abraham 1880, B.C. 136, and Assemani's reckoning of year 180 as
-    B.C. 129, which the Seleucid era does not bear out. So the start is the
-    range between Dionysius' year and the Chronicle's, drawn at 134. Segal
-    gives an Edessene king-list whose early dates he says are to be treated
-    with caution; Segal is not open, so the ruler keeps only the kings a
-    readable text names: Dionysius' first king (in the Chronicle's note) and
-    Dio's Abgarus of 53. Its standing with Rome after the 60s is not known
-    (see relations.yaml). Still a kingdom in 27: Abgarus of Osroene fought
+    The kings of Edessa east of the Euphrates, "the boundaries of the
+    Parthian empire" (Strabo 16.1.28). The start is the Chronicle of
+    Edessa's first entry, "In the year 180 kings began to rule in Edessa"
+    (Seleucid year 180, 133/132). The translator's note gives Dionysius'
+    date for the first king, the year of Abraham 1880, B.C. 136, and
+    Assemani's reckoning of year 180 as B.C. 129, which the Seleucid era
+    does not bear out. So the start is the range between Dionysius' year
+    and the Chronicle's, drawn at 134. Segal gives an Edessene king-list
+    whose early dates he says are to be treated with caution; Segal is not
+    open, so the ruler keeps only the kings a readable text names:
+    Dionysius' first king (in the Chronicle's note) and Dio's Abgarus of
+    53. Its standing with Rome after the 60s is not known (see
+    relations.yaml). A kingdom throughout: Abgarus of Osroene fought
     Crassus in 53 (Dio 40.20.1), Acbarus held Edessa in 49 CE (Tacitus Ann.
     12.12), and the Chronicle has its kings from year 180 to Abgar's
     mausoleum in year 400 (89 CE), with nothing between to suggest a break.
@@ -3187,8 +4278,10 @@
   names:
     - { text: Amanus, lang: la, preferred: true }
   from: 64 BCE
-  to: 31 BCE
-  ruler: Tarcondimotus I, to 31; Philopator, 31
+  to: after 14 CE
+  ruler: >-
+    Tarcondimotus I, to 31; Philopator, 31; Tarcondimotus II, from 20;
+    Philopator II, to 17 CE
   sources:
     - source: strabo
       locator: '14.5.18'
@@ -3217,28 +4310,40 @@
       quote: >-
         he not only gained nothing from the victory, but perished, together
         with Tarcondimotus
-      supports: [ruler, to]
+      supports: [ruler]
     - source: cassius-dio
       locator: '50.10.1'
       quote: >-
         Valerius Messalla, who had once been proscribed by them, became consul
         with Caesar.
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '51.2.2'
       quote: >-
         he also deposed from their thrones Philopator, the son of
         Tarcondimotus
-      supports: [ruler, to]
+      supports: [ruler]
     - source: magie-1950
       locator: 'vol. I, p. 445'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
       quote: >-
         Philopator was not permitted to succeed to his father’s power, and the
         kingship of this region was for a time suspended.
-      supports: [to]
+      supports: []
     - { source: sullivan-1990 }
     - { source: magie-1950, locator: 'vol. I, 434' }
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Tarcondimotus, the son of Tarcondimotus, the kingdom of Cilicia,
+        which his father had held, except for a few places on the coast
+      supports: [kind, ruler]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        the deaths of two kings, Antiochus II of Commagene and Philopator II
+        of Cilicia , troubled their nations
+      supports: [kind, ruler, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -3251,6 +4356,8 @@
     region was for a time suspended" (Magie I 445) until Tarcondimotus II was
     given it in 20 (Dio 54.9.2). Who held the ground in 30–20 is not known;
     Dmitriev suggests Amyntas, then Archelaus. It is left unclaimed.
+    Restored in 20 without some places on the coast, which went to Archelaus
+    of Cappadocia; a king Philopator died in 17.
 
 # --- the neighbours of Rome --------------------------------------------------
 
@@ -3359,10 +4466,13 @@
   names:
     - { text: Armenia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
-    Artavasdes I; Tigranes II, from 95; Artavasdes II, his successor by 54, to
-    34; Artaxias II, from 34 (back in Armenia by 30)
+    Artavasdes I; Tigranes II, from 95; Artavasdes II, his successor by 54,
+    to 34; Artaxias II, from 34 (back in Armenia by 30), killed 20;
+    Tigranes III, from 20; Tigranes IV and Erato; Artavasdes III, expelled
+    by 1 BCE; Ariobarzanes of Media, from 2 CE; his son Artavasdes;
+    Tigranes, sent by Augustus; Erato again; Vonones, from c. 12 to 15/16
   sources:
     - source: strabo
       locator: '11.14.15'
@@ -3411,31 +4521,63 @@
       supports: [ruler]
     - { source: plutarch, locator: 'Pompey 33' }
     - { source: sherwin-white-1984, locator: 'chs. 8–12' }
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        I preferred, following the model set by our ancestors, to hand
+        over that kingdom to Tigranes, son of King Artavasdes and
+        grandson of King Tigranes … handed them over to be ruled by
+        King Ariobarzanes, son of Artabazus, King of the Medes, and
+        after his death to his son Artavasdes. When he was killed, I
+        sent Tigranes, a scion of the royal Armenian house, to that
+        kingdom.
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.3'
+      quote: >-
+        Tigranes’ rule was short; as was that of his son ( Tigranes IV)
+        and daughter ( Erato ) joined, in the oriental manner, in
+        matrimony as well as government.
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.4'
+      quote: >-
+        after experiencing government by the woman called Erato, who
+        was shortly expelled, the weak and wavering people, masterless
+        rather than free, accepted Vonones the fugitive as their king.
+      supports: [ruler, to]
   confidence: certain
   review: draft
   note: >-
-    Tigranes submitted to Pompey in 66 and kept Armenia as a friend and ally of
-    Rome. Canidius made Armenia an ally again in 37/36; Artavasdes II deserted
-    Antony in Media in 36, and in 34 Antony seized him and occupied the country
-    (Dio 49.39–40), which he promised to Alexander Helios. Artavasdes' son
-    Artaxias, proclaimed king by the Armenians, fled to Parthia and came back
-    with its help when Antony withdrew, killing the Romans left behind (Tac.
-    Ann. 2.3; Dio 51.16.2). The rulers were dated Tigranes 95–55, Artavasdes
-    55–34 and Artaxias back in Armenia 32–30; no text read gives 55 or 32.
-    Magie (II 1252 n. 60) has Artavasdes succeed "before 54", and Dio 51.16.2,
-    among Octavian's acts at Alexandria in 30, has Artaxias already back.
+    Tigranes submitted to Pompey in 66 and kept Armenia as a friend and
+    ally of Rome. Canidius made Armenia an ally again in 37/36; Artavasdes
+    II deserted Antony in Media in 36, and in 34 Antony seized him and
+    occupied the country (Dio 49.39–40), which he promised to Alexander
+    Helios. Artavasdes' son Artaxias, proclaimed king by the Armenians,
+    fled to Parthia and came back with its help when Antony withdrew,
+    killing the Romans left behind (Tac. Ann. 2.3; Dio 51.16.2). The rulers
+    were dated Tigranes 95–55, Artavasdes 55–34 and Artaxias back in
+    Armenia 32–30; no text read gives 55 or 32. Magie (II 1252 n. 60) has
+    Artavasdes succeed "before 54", and Dio 51.16.2, among Octavian's acts
+    at Alexandria in 30, has Artaxias already back. Under Augustus the
+    kingdom went on with kings set up from Rome or against it (Res Gestae
+    27; Tac. Ann. 2.3–4; see claims.yaml). The order and years of the short
+    reigns after Tigranes III are not all recorded.
 
 - id: parthia
   kind: kingdom
   names:
     - { text: Parthia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
     Phraates II, to c. 128; Artabanus I, c. 128–124/23; Mithridates II, c.
-    123–88/87; Gotarzes I, Orodes I and Sinatruces in the years after; Phraates
-    III, 70/69–58/57; Mithridates III, 58/57–55; Orodes II, c. 57–37/36;
-    Phraates IV from c. 38 (the usurper Tiridates II c. 31–30)
+    123–88/87; Gotarzes I, Orodes I and Sinatruces in the years after;
+    Phraates III, 70/69–58/57; Mithridates III, 58/57–55; Orodes II, c.
+    57–37/36; Phraates IV, c. 38–2 BCE (the usurper Tiridates II, c.
+    30–25); Phraataces with his mother Musa, 2 BCE – c. 4 CE; Orodes III,
+    to c. 6; Vonones I, c. 7–12; Artabanus II, from c. 12 (from c. 10 as
+    Vonones' rival)
   sources:
     - source: debevoise-1938
       locator: 'p. 270'
@@ -3477,26 +4619,62 @@
       supports: [ruler]
     - { source: sherwin-white-1984, locator: 'chs. 10–12' }
     - { source: cassius-dio, locator: '51.18.2–3' }
+    - source: josephus-aj
+      locator: '18.39'
+      quote: >-
+        About this time died Phraates, king of the Parthians, by the
+        treachery of Phraataces his son
+      supports: [ruler]
+    - source: josephus-aj
+      locator: '18.42'
+      quote: >-
+        they sent ambassadors, and called Orodes [to take the crown]
+      supports: [ruler]
+    - source: res-gestae
+      locator: '33'
+      quote: >-
+        The Parthian and Median peoples sent to me ambassadors of their
+        nobility who sought and received kings from me, for the
+        Parthians Vonones, son of King Phraates
+      supports: [ruler]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        The victor entered Ctesiphon and was proclaimed king about a.p.
+        12.
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.58'
+      quote: >-
+        ambassadors had arrived from Artabanus III of Parthia. They had
+        been sent to revive the friendship and treaty between the
+        nations
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    Pacorus and Labienus overran Syria and Asia in 40 (the occupation rows);
-    Pacorus fell at Gindarus in 38. Orodes gave up the throne to Phraates IV,
-    who "came into power shortly before 37 B.C." (Debevoise 121). Antony's
-    campaign of 36 went through Armenia to Phraaspa in Media and failed. The
-    usurper Tiridates drove Phraates out c. 31 and fled to Syria in 30/29 (Dio
-    51.18.2–3); he struck coins again in 26–25. Not drawn: nothing divides the
-    ground. The Euphrates stayed the frontier (Strabo 16.1.28).
+    Pacorus and Labienus overran Syria and Asia in 40 (the occupation
+    rows); Pacorus fell at Gindarus in 38. Orodes gave up the throne to
+    Phraates IV, who "came into power shortly before 37 B.C." (Debevoise
+    121). Antony's campaign of 36 went through Armenia to Phraaspa in Media
+    and failed. The usurper Tiridates rose against Phraates and drove him
+    out for a time (Dio 51.18.2–3; he struck coins again in 26–25).
+    Phraates sent back the standards in 20 and four sons to Rome c. 10.
+    Rival kings are not drawn: nothing divides the ground between them. The
+    Euphrates stayed the frontier (Strabo 16.1.28). Tacitus calls Artabanus
+    the Third; he is the Second or Third by modern counts.
 
 - id: atropatene
   kind: kingdom
   names:
     - { text: Media Atropatene, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: >-
-    Mithridates, Tigranes' son-in-law (Dio 36.14.2), in the 60s; Artavasdes I,
-    to c. 31 (in exile with Octavian from 30)
+    Mithridates, Tigranes' son-in-law (Dio 36.14.2), in the 60s; Artavasdes
+    I, to c. 31 (in exile with Octavian from 30); Ariobarzanes, given by
+    Augustus; Artabanus, king of Media before he took Parthia c. 12
   sources:
     - source: strabo
       locator: '11.13.1'
@@ -3539,6 +4717,18 @@
     - { source: schottky-1989 }
     - { source: plutarch, locator: 'Antony 38' }
     - { source: cassius-dio, locator: '49.33.1–2' }
+    - source: res-gestae
+      locator: '33'
+      quote: >-
+        and for the Medes, Ariobarzanes, son of King Artavasdes,
+        grandson of King Ariobarzanes.
+      supports: [ruler]
+    - source: josephus-aj
+      locator: '18.48'
+      quote: >-
+        So they presently invited Artabanus, king of Media, to be their
+        king
+      supports: [ruler]
   confidence: probable
   review: needs-check
   note: >-
@@ -3556,7 +4746,7 @@
   names:
     - { text: Iberia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: Artoces (65); Pharnabazus by 36
   sources:
     - source: cassius-dio
@@ -3595,6 +4785,18 @@
         There are also four castes among the inhabitants of Iberia. One, and
         the first of all, is that from which they appoint their kings
       supports: [kind, to]
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -3611,7 +4813,7 @@
   names:
     - { text: Albania, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: Oroeses (65); Zober by 36
   sources:
     - source: cassius-dio
@@ -3653,6 +4855,18 @@
         invaded Albania, the adjoining country, and, after overcoming the
         inhabitants and their king Zober, conciliated them likewise
       supports: [ruler]
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [kind, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -3667,7 +4881,7 @@
   names:
     - { text: Colchis, lang: la, preferred: true }
   from: { earliest: 64 BCE, latest: 62 BCE }
-  to: after 27 BCE
+  to: { earliest: 47 BCE, latest: 8 BCE }
   ruler: Aristarchus, from Pompey's settlement (64–62)
   sources:
     - source: magie-1950
@@ -3706,16 +4920,23 @@
         been in power, being queen, not only of the Colchians
       supports: [kind, to]
     - { source: braund-1994, locator: 'pp. 152–170' }
+    - source: strabo
+      locator: '11.2.18'
+      quote: >-
+        At last Polemon got Colchis; and since his death his wife
+        Pythodoris has been in power
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    "At last Polemon got Colchis" (Strabo 11.2.18), at a date not given — from
-    Antony, from Augustus after Actium, or c. 14 — so it is not moved to his
-    Pontus here. Nothing is known of its rulers after Aristarchus. It was dated
-    63; no text read dates Aristarchus' recognition within Pompey's
-    arrangements, which Magie (I 360, 368) has begun in the winter of 65–64,
-    announced at Amisus in the spring of 64 and finished there in the winter
-    of 63–62, so the start is 64–62 (drawn at its midpoint, 63).
+    "At last Polemon got Colchis" (Strabo 11.2.18), at a date not given, by
+    his death c. 8 BCE at the latest; from then the ground is his and
+    Pythodoris' Pontus, not a kingdom of its own. Nothing is known of
+    rulers of Colchis after Aristarchus, and his years after 47 are blank
+    on the map. Pompey's recognition of Aristarchus is dated by no text
+    read; Magie (I 360, 368) has Pompey's arrangements begin in the winter
+    of 65–64 and end in the winter of 63–62, so the start is 64–62 (drawn
+    at 63).
 
 - id: seleucid
   kind: kingdom
@@ -3970,8 +5191,9 @@
   names:
     - { text: Paphlagonia, lang: la, preferred: true }
   from: { earliest: 64 BCE, latest: 62 BCE }
-  to: after 27 BCE
-  ruler: Attalus, to 40; Castor, 40–37/36; Deiotarus Philadelphus, from 37/36
+  to: 7 BCE
+  ruler: Attalus, to 40; Castor, 40–37/36; Deiotarus Philadelphus, from 37/36 to
+    6/5
   sources:
     - source: magie-1950
       locator: 'vol. I, 372'
@@ -4060,6 +5282,18 @@
         On his death (or that of his heir) in 6/5 b.c., his dominions, like
         those of Amyntas, were annexed to Rome’s Empire. Not only eastern
         Paphlagonia, including Gangra, the capital
+      supports: []
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire.
+      supports: [to]
+    - source: strabo
+      locator: 12.3.41
+      quote: >-
+        the family of kings having died out, it is now in possession of the Romans
       supports: [to]
   confidence: probable
   review: needs-check
@@ -4081,7 +5315,7 @@
   names:
     - { text: Comana, lang: la, preferred: true }
   from: 63 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: 'the priests of Ma: Archelaus, then Lycomedes from 47; Cleon, 31/30; Dyteutus, from c. 29'
   sources:
     - source: strabo
@@ -4162,13 +5396,18 @@
         now deprived of his office … the older, Dyteutus, a youth of outstanding
         ability, apparently, and of great strength of character, was afterward
         made priest-ruler of Comana.
-      supports: [ruler, to]
+      supports: [ruler]
     - source: strabo
       locator: '12.3.35'
       quote: >-
         but now that he has been deposed, the office is held by Dyteutus , son
         of Adiatorix , who is thought to have obtained the honor from Augustus
         Caesar
+      supports: [ruler]
+    - source: strabo
+      locator: 12.3.37
+      quote: >-
+        whereas the rest is held by Pythodoris and Dyteutus
       supports: [ruler, to]
   confidence: probable
   review: draft
@@ -4185,8 +5424,10 @@
   names:
     - { text: Olba, lang: la, preferred: true }
   from: 67 BCE
-  to: after 27 BCE
-  ruler: the Teucrid priest-dynasts; Aba, by Antony's and Cleopatra's favour, then her descendants
+  to: after 14 CE
+  ruler: the Teucrid priest-dynasts; Aba, by Antony's and Cleopatra's favour, then
+    her descendants; Aias son of Teucer, high priest and toparch, in the last years
+    of Augustus
   sources:
     - source: strabo
       locator: '14.5.10'
@@ -4200,7 +5441,7 @@
         by marriage and herself took possession of the empire … But later both
         Antony and Cleopatra conferred it upon her as a favor … And then she was
         overthrown, but the empire remained with her descendants.
-      supports: [kind, from, to, ruler]
+      supports: [kind, from, ruler]
     - source: cassius-dio
       locator: '36.12.1'
       quote: >-
@@ -4221,7 +5462,14 @@
         chieftain Zenophanes … This woman, by courting the favour of Antony and
         Cleopatra, succeeded in retaining her power, and under Augustus her
         descendants continued to rule this mountain-region.
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
+    - source: magie-1950
+      locator: vol. I, p. 494
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        shortly before the death of Augustus, the position of Chief Priest of Zeus
+        was held by a young man named Aias, son of Teucer
+      supports: [ruler, to]
   confidence: probable
   review: needs-check
   note: >-
@@ -4306,7 +5554,7 @@
   names:
     - { text: Lycia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.3.2'
@@ -4326,7 +5574,7 @@
         not do so, since these matters necessarily lie in the power of the
         Romans … they remained ever free under the Romans, thus retaining their
         ancestral usages
-      supports: [kind, to]
+      supports: [kind]
     - source: polybius
       locator: '30.5.12'
       url: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/30*.html
@@ -4347,8 +5595,14 @@
         [this oath] was accomplished on the 9th day before the Kalends of
         Sextilis {24 July 46 B.C.} according to the law of Caesar in the comitium
         [by the Romans] and Lycians
-      supports: [to]
+      supports: []
     - { source: behrwald-2000 }
+    - source: cassius-dio
+      locator: 60.17.3
+      quote: >-
+        He reduced the Lycians to servitude because they had revolted and slain some
+        Romans, and he incorporated them in the prefecture of Pamphylia
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -4363,7 +5617,7 @@
   names:
     - { text: Rhodus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.2.5'
@@ -4373,7 +5627,7 @@
         the administration of affairs of state in general … and became a friend
         to the Romans and to all kings who favoured both the Romans and the
         Greeks. Consequently it not only has remained autonomous.
-      supports: [kind, to]
+      supports: [kind]
     - source: livy-per
       locator: '46'
       quote: >-
@@ -4389,6 +5643,17 @@
     - { source: fraser-bean-1954 }
     - { source: appian, locator: 'BC 4.65–74' }
     - { source: appian, locator: 'BC 5.7' }
+    - source: strabo
+      locator: 14.2.5
+      quote: >-
+        it not only has remained autonomous
+      supports: [to]
+    - source: cassius-dio
+      locator: 60.24.4
+      quote: >-
+        The Rhodians were deprived of their liberty because they had impaled some
+        Romans
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -4452,7 +5717,7 @@
   names:
     - { text: Chersonesus, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '7.4.2'
@@ -4475,14 +5740,25 @@
         (day) of the month Dionysios, when Agelas the son of Lagorinos was the
         king, and Menis the son of Heraklios was proaisymnetes
       supports: [kind]
+    - source: minns-1913
+      locator: 'p. 526'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        That something remarkable happened at Chersonese in 25/24 B.C.
+        we can deduce from the fact that the Era of the city is
+        reckoned from that date.
+      supports: []
   confidence: certain
   review: draft
   note: >-
     The Dorian city on the Heracleian peninsula, "at first self-governing"
     (Strabo 7.4.3). It kept its council, assembly and yearly eponym (the
     decree for Diophantus is dated by them) under Mithridates and the
-    Bosporan kings, so the polity runs on; it holds its own ground only until
-    it took the king as protector c. 110 (claims.yaml).
+    Bosporan kings, so the polity runs on; it holds its own ground only
+    until it took the king as protector c. 110 (claims.yaml). Its own era
+    began in 25/24 BCE (Minns), perhaps with a grant of freedom; the city
+    went on under its own name through Augustus' reign, subject to the
+    Bosporan kings on Strabo's account (7.4.3).
 
 - id: mauretania-bogud
   kind: kingdom
@@ -4680,8 +5956,10 @@
   names:
     - { text: Aethiopia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
-  ruler: the kings and queens of Meroë
+  to: after 14 CE
+  ruler: >-
+    the kings and queens of Meroë: Teriteqas and the kandake Amanirenas c. 25 BCE,
+    then the kandake Amanishakheto into the early first century CE
   sources:
     - source: sai-mission
       locator: 'Powerful Nubian kingdoms'
@@ -4694,7 +5972,7 @@
       quote: >-
         gave audience to ambassadors from the king of the Aethiopians at Philae,
         received the same king under his protection
-      supports: [kind, ruler]
+      supports: [kind]
     - source: strabo
       locator: '17.1.54'
       quote: >-
@@ -4702,6 +5980,31 @@
       supports: [ruler]
     - { source: torok-1997, locator: 'chs. 4–5' }
     - { source: pliny-nh, locator: '5.59, 6.177–197' }
+    - source: eller-2025
+      locator: 'p. 68 n. 40'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        it identi fi es Teriteqas as qore (king), Amanirenas as kandake
+      supports: [ruler]
+    - source: eller-2025
+      locator: 'p. 70 n. 60'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        Amanishakheto is believed to have ruled from around that time into the early fi rst century
+      supports: [ruler]
+    - source: eller-2025
+      locator: 'p. 66'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        The kingdom of Meroe, not yet active locally, maintained a distant
+      supports: [kind, from]
+    - source: eller-2025
+      locator: 'p. 69'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        the southern two-thirds of Lower Nubia were left to the Meroites, a
+        situation that would last until the end of the third century
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -4710,14 +6013,16 @@
     stele has the king taken "in tutelam", under protection, the Greek calls
     him a public friend (proxenos). Neither makes Kush a client, and no Roman
     ever held its ground; Lower Nubia went to Gallus' buffer ruler (see
-    triakontaschoinos). No Meroitic ruler is securely named for 43–29.
+    triakontaschoinos). No Meroitic ruler is securely named for 43–29. It warred with Rome from 25
+    and made peace at Samos in 21/20; the reigns after that are dated only
+    roughly.
 
 - id: garamantes
   kind: people
   names:
     - { text: Garamantes, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pliny-nh
       locator: '5.36'
@@ -4749,8 +6054,51 @@
       supports: [to]
     - { source: pliny-nh, locator: '5.35, 5.37–38' }
     - { source: mattingly-2003 }
+    - source: tacitus-ann
+      locator: '4.23'
+      quote: >-
+        The king of the Garamantes acted as partner in Tacfarinas
+      supports: [kind, to]
   confidence: certain
   review: draft
+
+- id: gaetuli
+  kind: people
+  names:
+    - { text: Gaetuli, lang: la, preferred: true }
+  from: before 25 BCE
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '17.3.9'
+      quote: >-
+        some of which are inhabited and occupied by Gaetuli extending to the Syrtes
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.28.3–4'
+      quote: >-
+        The Gaetulians, also, were discontented with their king, Juba
+      supports: []
+    - source: strabo
+      locator: '17.3.9'
+      quote: >-
+        inhabited and occupied by Gaetuli
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+  confidence: certain
+  review: draft
+  note: >-
+    The peoples along the southern edge of the African kingdoms and province.
+    Named for events only: no source gives their bounds, so nothing is drawn.
 
 - id: dacia
   kind: kingdom
@@ -4810,7 +6158,7 @@
   names:
     - { text: Pontic Greek cities, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '7.6.1'
@@ -4822,21 +6170,34 @@
         two hundred and eighty stadia, to a city Callatis , a colony of the
         Heracleotae ; then, at one thousand three hundred stadia, to Apollonia ,
         a colony of the Milesians .
-      supports: [from, to]
+      supports: [from]
     - source: eutropius
       locator: '6.10'
       quote: >-
         He then besieged several cities lying above Pontus , where he destroyed
         Apollonia , Calatis, Parthenopolis , Tomi , Histros , and Burziaone
-      supports: [from, to]
+      supports: [from]
     - source: appian
       locator: 'Ill. 30'
       quote: >-
         arrived at the river outlets where six Grecian cities lie adjacent to the
         Mysian [Moesian] territory, namely, Istrus , Dionysopolis , Odessus ,
         Mesembria , Callatis , and Apollonia
-      supports: [from, to]
+      supports: [from]
+    - source: ovid-tristia
+      locator: '2.199–200'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia2.shtml
+      quote: >-
+        Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
+        tui.
+      supports: []
     - { source: mihailov-igbulg, locator: 'I² 13' }
+    - source: ovid-pont
+      locator: '4.9.97–104'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+      quote: >-
+        Hoc facit ut misero faueant adsintque Tomitae
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -4848,7 +6209,7 @@
   names:
     - { text: Noricum, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   ruler: Voccio (fl. 58–49)
   sources:
     - source: strabo
@@ -4876,13 +6237,7 @@
       quote: >-
         the eighth legion joined him, with two and twenty cohorts of new levies
         from Gaul , and about three hundred horse from the king of Noricum.
-      supports: [kind, ruler, to]
-    - source: cassius-dio
-      locator: '54.19.1'
-      quote: >-
-        Next he set out for Gaul, during the consulship of Lucius Domitius and
-        Publius Scipio
-      supports: [to]
+      supports: [kind, ruler]
     - source: cassius-dio
       locator: '54.20.2'
       quote: >-
@@ -4890,18 +6245,31 @@
         former, upon being discomfited by Silius and his lieutenants, both came
         to terms again themselves and caused the Norici to be subjected to the
         same slavery.
-      supports: [to]
+      supports: []
+    - source: kneissl-1979
+      locator: 'p. 273'
+      url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+      quote: >-
+        war es in der Zeit vor Claudius Provinz. Die norische Stammes- föderation gehört vielmehr in jene Reihe der sog. Klientelstaaten, die politisch und wirtschaftlich von Rom kontrolliert wurden
+      supports: [kind, to]
+    - source: velleius
+      locator: '2.39.3'
+      quote: >-
+        He also added to our empire as new provinces Raetia , Vindelicia, Noricum , Pannonia , and the Scordisci .
+      supports: []
     - { source: alfoldy-1974, locator: 'chs. 4–5' }
   confidence: probable
   review: needs-check
   note: >-
-    A kingdom friendly to Rome until its annexation after the Norican raid on
-    Istria in 16 (Dio 54.20.2). No king is securely named for 43–27. The
-    Taurisci made to pay tribute in 35 (App. Ill. 16), whom Strabo counts among
-    the Norici (4.6.9), lived south of the kingdom drawn here. Alföldy's
-    first century BCE is chs. 4–5. Polybius knew the gold of "the Taurisci
-    Norici" (Strabo 4.6.12), and in 113 they were "foreign friends of the
-    Romans" (App. Celt. 13), hence the open start at 133.
+    A kingdom friendly to Rome until the Norican raid on Istria in 16, after which
+    the Norici were subjected (Dio 54.20.2). What that made of it is disputed:
+    Velleius counts Noricum among Tiberius' new provinces (2.39.3), and Kneissl
+    holds that it was neither occupied nor administered and became a province only
+    under Claudius, with no king left at its head under Augustus. It is drawn as a
+    client. The Taurisci made to pay tribute in 35 (App. Ill. 16), whom Strabo
+    counts among the Norici (4.6.9), lived south of the kingdom drawn here. In 113
+    the Norici were "foreign friends of the Romans" (App. Celt. 13), hence the
+    open start.
 
 - id: delmatae
   kind: people
@@ -4941,7 +6309,7 @@
   names:
     - { text: Massilia, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '4.1.5'
@@ -4972,6 +6340,16 @@
       supports: [kind, to]
     - { source: strabo, locator: '4.1.4, 4.1.6–9' }
     - { source: caesar-bc, locator: '1.35' }
+    - source: tacitus-ann
+      locator: '4.43'
+      quote: >-
+        a petition from Massilia was considered
+      supports: [kind, to]
+    - source: pliny-nh
+      locator: '3.34'
+      quote: >-
+        Massilia, a colony of Phocaean Greeks, and a federate city
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
@@ -5268,14 +6646,14 @@
   names:
     - { text: Astures, lang: la, preferred: true }
   from: before 29 BCE
-  to: after 27 BCE
+  to: 22 BCE
   sources:
     - source: florus
       locator: '2.33.46'
       quote: >-
         Here two powerful nations, the Cantabrians and the Asturians , lived in
         freedom from the rule of Rome .
-      supports: [kind, to]
+      supports: [kind]
     - source: cassius-dio
       locator: '51.20.1'
       quote: >-
@@ -5291,21 +6669,42 @@
     - { source: curchin-1991 }
     - { source: suetonius-aug, locator: '26.3' }
     - { source: florus, locator: '2.33.47–48' }
+    - source: cassius-dio
+      locator: '53.25.5'
+      quote: >-
+        Augustus himself waged war upon the Astures and upon the
+        Cantabri at one and the same time.
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.25.7–8'
+      quote: >-
+        Titus Carisius took Lancia, the principal fortress of the
+        Astures, after it had been abandoned, and also won over many
+        other places.
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.5.1'
+      quote: >-
+        the Cantabri and the Astures broke out into war again, the
+        Astures on account of the luxurious ways and cruelty of
+        Carisius
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
-    Free of Roman rule to the end of the data: Statilius Taurus' campaign of c.
-    29 (Dio 51.20.5) did not end it, and Augustus' war against them began in 26
-    (Suet. Aug. 26.3; Flor. 2.33.46–48; Dio 53.25). Lancia fell only in 25 (Dio
-    53.25.8). The first text with them is Dio's for 29, the year their claim
-    starts from.
+    Free of Roman rule until Augustus' war of 26–25 (Suet. Aug. 26.3;
+    Flor. 2.33.46–59; Dio 53.25), which took Lancia in 25 (Dio 53.25.8)
+    and ended with the founding of Emerita (53.26.1). The risings of 24,
+    22 and 19 are revolts of conquered people. The first text with them is
+    Dio's for 29, the year their claim starts from. The people is kept to
+    that last rising; their ground is Roman from 25.
 
 - id: cantabri
   kind: people
   names:
     - { text: Cantabri, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: 19 BCE
   sources:
     - source: appian
       locator: 'Hisp. 80'
@@ -5331,20 +6730,40 @@
     - { source: curchin-1991 }
     - { source: suetonius-aug, locator: '26.3' }
     - { source: florus, locator: '2.33.46–48' }
+    - source: cassius-dio
+      locator: '53.25.5'
+      quote: >-
+        Augustus himself waged war upon the Astures and upon the
+        Cantabri at one and the same time.
+      supports: [to]
+    - source: cassius-dio
+      locator: '53.26.1'
+      quote: >-
+        Upon the conclusion of this war Augustus discharged the more
+        aged of his soldiers
+      supports: [to]
+    - source: cassius-dio
+      locator: '54.11.2'
+      quote: >-
+        It seems that the Cantabri who had been captured alive in the
+        war and sold, had killed their masters
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
-    Free of Roman rule to the end of the data: Statilius Taurus' campaign of c.
-    29 (Dio 51.20.5) did not end it, and Augustus' war against them began in 26
-    (Suet. Aug. 26.3; Flor. 2.33.46–48; Dio 53.25). Lancia fell only in 25 (Dio
-    53.25.8).
+    Free of Roman rule until Augustus' war, begun in 26 (Suet. Aug. 26.3;
+    Flor. 2.33.46–59; Dio 53.25) and counted concluded in 25 (Dio
+    53.26.1). They rose again in 24 and 22 and were not finally put down
+    until Agrippa's campaign of 19 (Dio 53.29, 54.5, 54.11), which are
+    drawn as revolts against Rome. The people is kept to that last war;
+    their ground is Roman from 25.
 
 - id: callaeci
   kind: people
   names:
     - { text: Callaeci, lang: la, preferred: true }
   from: before 133 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: livy-per
       locator: '56'
@@ -5374,19 +6793,35 @@
         people and senate of the Romans, and the others to the emperor … guards
         the whole country north of the Douro, the inhabitants of which formerly
         were styled Lusitanians, but are now called Gallicians.
-      supports: [kind, to]
+      supports: [kind]
     - { source: strabo, locator: '3.3–4' }
     - { source: curchin-1991 }
     - { source: appian, locator: 'Hisp. 72' }
+    - source: orosius
+      locator: '6.21.6'
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        Antistius et Firmius legati magnis grauibusque bellis
+        perdomuerunt.
+      supports: [to]
+    - source: orosius
+      locator: '6.21.7'
+      url: https://www.thelatinlibrary.com/orosius/orosius6.shtml
+      quote: >-
+        Medullium montem Minio flumini inminentem, in quo se magna
+        multitudo hominum tuebatur
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
-    D. Brutus raided them to the Lethe and the Nimis in 137 (App. Hisp. 72; Livy
-    Per. 56), but conquered nothing. No source
-    records either their conquest or their independence in 43–27.
-    Villanueva Acuña (2011, 2016) holds that the Cantabrian wars touched their
-    lands only at the margin, and reads the caetra coins of 27–25 from the Braga
-    and Lugo country as signs of a pacified rear.
+    D. Brutus raided them to the Lethe and the Nimis in 137 (App. Hisp.
+    72; Livy Per. 56), and Caesar reached Brigantium by sea, but neither
+    conquered them. Augustus' legates subdued the further parts of
+    Gallaecia in the Cantabrian war and besieged them on Mons Medullius
+    (Oros. 6.21.6–7; Flor. 2.33.50), so they are drawn free to 26.
+    Strabo's northern district "now called Gallicians" is the consul's
+    (3.4.20). Villanueva Acuña holds that the war touched them only at the
+    margin.
 
 - id: creta-koinon
   kind: league
@@ -5514,7 +6949,7 @@
     - { text: Achaia, lang: la, preferred: true }
     - { text: Achaea, lang: la }
   from: { earliest: 46 BCE, latest: 27 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -5547,6 +6982,13 @@
         at present it is that established by Augustus Caesar … the seventh
         Achaia, extending to Thessaly, the Aetolians, Acarnanians, and the
         Epirotic nations who border upon Macedonia
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
       supports: [kind, to]
     - { source: bowersock-1965, locator: '284–285' }
   confidence: uncertain
@@ -5637,7 +7079,7 @@
   names:
     - { text: Mauretania, lang: la, preferred: true }
   from: 33 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.43.6–7'
@@ -5679,7 +7121,7 @@
   names:
     - { text: Aegyptus, lang: la, preferred: true }
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '51.17.1'
@@ -5718,6 +7160,11 @@
         by Caesar, son of the divine Caesar
       supports: [kind]
     - { source: cah-x, locator: 'ch. 14b' }
+    - source: strabo
+      locator: '17.1.12'
+      quote: >-
+        At present Egypt is a (Roman) province, pays considerable tribute
+      supports: [kind, to]
   confidence: certain
   review: draft
   note: >-
@@ -5911,7 +7358,7 @@
   names:
     - { text: Creta et Cyrenae, lang: la, preferred: true }
   from: before 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -5932,13 +7379,19 @@
         Crete, with Cyrenaea
       supports: [kind, to]
     - { source: rpc-i, locator: '914–917' }
+    - source: tacitus-ann
+      locator: '3.38'
+      quote: >-
+        Caesius Cordus, the proconsul of Crete and Cyrene
+      supports: [kind, to]
   confidence: probable
   review: needs-check
   note: >-
     Crete and Cyrene as one province of the people, first attested in the
     settlement of 27 (Dio 53.12.4, "Crete and the Cyrenaic portion of Libya"),
-    though Dio says his list follows later arrangements (53.12.8) and Strabo's
-    joint listing (17.3.25) is Tiberian. An Antonian officer struck coin at
+    though Dio says his list follows later arrangements (53.12.8). Strabo (17.3.25),
+    writing under Tiberius, and a proconsul of 21 CE (Tac. Ann. 3.38) show it
+    still one province then. An Antonian officer struck coin at
     Cnossus and Cyrene alike (RPC I 914–917), so a joint command is likely
     earlier. The ground passes to it at 27. RPC's online entries name the
     province and the magistrate but give no year, and no other open text
@@ -5951,7 +7404,7 @@
     - { text: Triacontaschoenus, lang: la, preferred: true }
     - { text: Triakontaschoinos, lang: grc-Latn }
   from: 29 BCE
-  to: after 27 BCE
+  to: 26 BCE
   ruler: a ruler set up by Cornelius Gallus, name unknown
   sources:
     - source: philae-stele
@@ -6022,16 +7475,18 @@
     Cataract and set a ruler (tyrannus) over the Triacontaschoenus, the Nile
     valley from Syene to the Second Cataract, as a buffer between Egypt and
     Meroë (the Philae stele; Hoffmann, Minas-Nerpel and Pfeiffer's "vassal
-    buffer zone"). By 25/24 Strabo calls Pselchis there "an Aethiopian city"
-    (17.1.54), so the arrangement did not last. It rests on one inscription.
+    buffer zone"). When the Meroites came back in 25 (Eller)
+    the arrangement ended; Strabo calls Pselchis there "an Aethiopian city"
+    (17.1.54). It rests on one inscription.
 
 - id: pontus-polemon
   kind: kingdom
   names:
     - { text: Pontus, lang: la, preferred: true }
   from: 39 BCE
-  to: after 27 BCE
-  ruler: Darius son of Pharnaces, 39–37; Polemon I, from 37/36
+  to: after 14 CE
+  ruler: Darius son of Pharnaces, 39–37; Polemon I, 37/36 to c. 8 BCE; Pythodoris,
+    his widow, from c. 8 BCE
   sources:
     - source: appian
       locator: 'BC 5.75'
@@ -6078,22 +7533,39 @@
         of Cappadocia and Pontus. Polemo, indeed, was punished by a delay in
         confirming his position, for it was not until four years later — in 26
         b.c. — that he was formally declared a “friend and ally” of Rome.
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.25.1'
       quote: >-
         In this same year Polemon, the king of Pontus, was enrolled among the
         friends and allies of the Roman people
-      supports: [to]
+      supports: []
     - { source: cassius-dio, locator: '49.44.3' }
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        She herself married Archelaus and remained with him to the end; but she is
+        living in widowhood now, and is in possession not only of the places above
+        mentioned
+      supports: [ruler, to]
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        She became the wife of Polemon and reigned along with him for a time, and
+        then, when he died in the country of the Aspurgiani … she succeeded to the
+        rulership
+      supports: [ruler]
   confidence: probable
   review: draft
   note: >-
-    The kingdom Antony made in Pontus in 39 for Darius, Mithridates' grandson,
-    "on condition of their paying a prescribed tribute" (App. BC 5.75), and
-    passed to Polemon of Laodicea in 37/36. Polemon lost Lesser Armenia after
-    Actium but kept Pontus, and was declared friend and ally in 26 (Magie I
-    443). Not Mithridates' kingdom (pontus-regnum), which ends in 63.
+    The kingdom Antony made in Pontus in 39 for Darius, Mithridates' grandson, "on
+    condition of their paying a prescribed tribute" (App. BC 5.75), passed to Polemon
+    of Laodicea in 37/36. Polemon lost Lesser Armenia after Actium but kept Pontus,
+    and was declared friend and ally in 26 (Magie I 443). He died fighting the Aspurgiani
+    and his widow Pythodoris succeeded him; she married Archelaus of Cappadocia
+    and was still ruling after his death in 17 (Strabo 12.3.29). The year of Polemon's
+    death, c. 8 BCE, is a modern reckoning. Not Mithridates' kingdom (pontus-regnum),
+    which ends in 63.
 
 - id: pisidia-amyntas
   kind: kingdom
@@ -6202,8 +7674,8 @@
   names:
     - { text: Armenia Minor, lang: la, preferred: true }
   from: 30 BCE
-  to: after 27 BCE
-  ruler: Artavasdes, once king of Media Atropatene, to c. 20
+  to: 21 BCE
+  ruler: Artavasdes, once king of Media Atropatene
   sources:
     - source: cassius-dio
       locator: '54.9.2'
@@ -6227,20 +7699,26 @@
       quote: >-
         a son of that Artavasdes who had once been made ruler of Lesser Armenia
         by Augustus and had died shortly before 20 b.c.
-      supports: [kind, ruler, to]
+      supports: [kind, ruler]
+    - source: cassius-dio
+      locator: 54.9.2
+      quote: >-
+        because the Mede, who previously had ruled them, was dead
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
-    Lesser Armenia under the Median king Artavasdes, who had fled to Octavian
-    when Phraates took his own kingdom (Dio 51.16.2; see atropatene), until
-    his death c. 20 (Dio 54.9.2). The year it was given is not recorded.
+    Lesser Armenia under the Median king Artavasdes, who had fled to Octavian when
+    Phraates took his own kingdom (Dio 51.16.2; see atropatene), until his death:
+    in 20 Augustus gave the country to Archelaus, the Mede being dead (Dio 54.9.2).
+    The year it was given to Artavasdes is not recorded.
 
 - id: cyprus
   kind: province
   names:
     - { text: Cyprus, lang: la, preferred: true }
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.6.6'
@@ -6269,20 +7747,25 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [kind, to]
+      supports: [kind]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship and read the following
         address
-      supports: [to]
+      supports: []
     - { source: cassius-dio, locator: '54.4.1' }
+    - source: strabo
+      locator: 14.6.6
+      quote: >-
+        From that time the island became a province, just as it is now
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    Cyprus after Cleopatra: Caesar's in 27 (Dio 53.12.7), the people's from 22
-    (54.4.1). Before 30 it was hers, with the Cyprus of 58–48 part of Cicero's
-    Cilicia (cilicia).
+    Cyprus after Cleopatra: Caesar's in 27 (Dio 53.12.7), the people's from 22 (54.4.1),
+    and still a province when Strabo wrote (14.6.6). Before 30 it was hers, with
+    the Cyprus of 58–48 part of Cicero's Cilicia (cilicia).
 
 - id: judaea-antigonus
   kind: kingdom
@@ -7096,7 +8579,7 @@
   names:
     - { text: Suebi, lang: la, preferred: true }
   from: before 58 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: caesar-bg
       locator: '1.37'
@@ -7107,18 +8590,25 @@
       locator: '51.22.6'
       quote: >-
         The Suebi , to be exact, dwell beyond the Rhine
-      supports: [kind, to]
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.44'
+      quote: >-
+        posted to Raetia , on the pretext of defending the province from invasion by the Suevi
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    A German people beyond the Rhine. Dated from their first mention in Caesar's war; Dio has them fight in Octavian's games of 29 and calls them a people beyond the Rhine still.
+    A German people beyond the Rhine, dated from their first mention in Caesar's war.
+    Under Augustus many of them were ruled by Maroboduus (Tac. Ann. 2.45), and
+    in 14 CE they were named as a threat to Raetia.
 
 - id: usipetes
   kind: people
   names:
     - { text: Usipetes, lang: la, preferred: true }
   from: before 55 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: caesar-bg
       locator: '4.1'
@@ -7129,18 +8619,25 @@
       locator: '54.20.4'
       quote: >-
         the Sugambri , Usipetes , and Tencteri had first seized in their own territory some of the Romans
-      supports: [kind, to]
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.51'
+      quote: >-
+        This brought out the Bructeri , Tubantes and Usipetes , who occupied the forest glades by which the army must return.
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    A German people of the lower Rhine. Caesar claims to have destroyed them in 55 (BG 4.14-15); Dio has them cross the Rhine again under Augustus, after 27.
+    A German people of the lower Rhine. Caesar claims to have destroyed them in 55
+    (BG 4.14-15); they crossed the Rhine again in 16 BCE, Drusus subjugated them
+    (Dio 54.33.1), and they fought Germanicus in 14 CE.
 
 - id: tencteri
   kind: people
   names:
     - { text: Tencteri, lang: la, preferred: true }
   from: before 55 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: caesar-bg
       locator: '4.1'
@@ -7151,18 +8648,26 @@
       locator: '54.20.4'
       quote: >-
         the Sugambri , Usipetes , and Tencteri had first seized in their own territory some of the Romans
-      supports: [kind, to]
+      supports: [kind]
+    - source: tacitus-germania
+      locator: '32'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+      quote: >-
+        Proximi Chattis certum iam alveo Rhenum, quique terminus esse sufficiat, Usipi ac Tencteri colunt.
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    A German people of the lower Rhine. Caesar claims to have destroyed them in 55 (BG 4.14-15); Dio has them cross the Rhine again under Augustus, after 27.
+    A German people of the lower Rhine. Caesar claims to have destroyed them in 55
+    (BG 4.14-15); they crossed the Rhine again in 16 BCE, and Tacitus has them
+    beside the Rhine at the end of the first century CE.
 
 - id: britanni
   kind: people
   names:
     - { text: Britanni, lang: la, preferred: true }
   from: before 55 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: caesar-bg
       locator: '4.21'
@@ -7173,11 +8678,35 @@
       locator: '53.22.5'
       quote: >-
         the Britons seemed likely to make terms with him
+      supports: [kind]
+    - source: strabo
+      locator: '4.5.3'
+      quote: >-
+        At the present time, however, some of the princes there have,
+        by their embassies and solicitations, obtained the friendship
+        of Augustus Caesar
+      supports: [kind, to]
+    - source: res-gestae
+      locator: '32'
+      quote: >-
+        Dumnobellaunus and Tincommius, Kings of the Britons
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '12.32'
+      quote: >-
+        the army was led against the Deceangi
       supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
-    The peoples of Britain, taken together as Caesar takes them; his war there was with Cassivellaunus and the states that had given him the command (BG 5.11).
+    The peoples of Britain, taken together as Caesar takes them; his war
+    there was with Cassivellaunus and the states that had given him the
+    command (BG 5.11). Augustus planned expeditions that he did not make
+    (Dio 53.22.5, 53.25.2); two British kings, Dumnobellaunus and
+    Tincommius, came to him as suppliants (RG 32), in years not given, and
+    in Strabo's day princes sought his friendship while the island paid
+    duties and held no garrison (4.5.3). Rome's war there was still to
+    come in 43 CE and after (Tac. Ann. 12).
 
 - id: mandubii
   kind: people
@@ -7207,7 +8736,7 @@
   names:
     - { text: Sugambri, lang: la, preferred: true }
   from: before 55 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: caesar-bg
       locator: '4.18'
@@ -7218,12 +8747,436 @@
       locator: '54.20.4'
       quote: >-
         the Sugambri , Usipetes , and Tencteri had first seized in their own territory some of the Romans
-      supports: [kind, to]
+      supports: [kind]
+    - source: strabo
+      locator: '7.1.3'
+      quote: >-
+        only a few people, including a part of the Sugambri , are left
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
-    A German people across the Rhine. Dated from their first mention in Caesar's war;
-    Dio has them at war with Rome again under Augustus, after 27.
+    A German people across the Rhine, who began the German war of Augustus' years
+    (Strabo 7.1.4). Tiberius moved many of them over the Rhine in 8 BCE; Strabo,
+    writing under Tiberius, says a part was left.
+
+- id: cottii
+  kind: kingdom
+  names:
+    - { text: Regnum Cottii, lang: la, preferred: true }
+  from: before 7 BCE
+  to: after 14 CE
+  ruler: M. Julius Cottius (father and son)
+  sources:
+    - source: dessau-ils-1
+      locator: '94'
+      quote: >-
+        M. luiius regis Donni f. Cotlius* praefectus ceivitatium
+      supports: [ruler]
+    - source: pliny-nh
+      locator: '3.138'
+      quote: >-
+        The twelve states of the Cottiani were not included in the list, as they had shown no hostility
+      supports: [from]
+    - source: cassius-dio
+      locator: '60.24.4'
+      quote: >-
+        Marcus Julius Cottius received an addition to his ancestral domain, which lay in that part of the Alps that bears his family name, and he was now for the first time called king.
+      supports: [kind, to, ruler]
+    - source: pliny-nh
+      locator: '3.136'
+      quote: >-
+        in the seventeenth year of his holding the tribunitial authority
+      supports: [from]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The Alpine states of Cottius, who kept his own country under Augustus and
+    was not among the peoples conquered (Pliny 3.138). His family still held it
+    under Claudius, who first called its head king. The name is ours.
+
+- id: alpes-maritimae
+  kind: province
+  names:
+    - { text: Alpes Maritimae, lang: la, preferred: true }
+  from: 14 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.24.1–3'
+      quote: >-
+        The next year Marcus Crassus and Gnaeus Cornelius were consuls … the Maritime Alps , inhabited by the Ligurians who were called Cometi , and were still free even then, were reduced to slavery.
+      supports: [from]
+    - source: tacitus-ann
+      locator: '15.32'
+      quote: >-
+        Nero granted the tribes in the Maritime Alps the Latin privilege
+      supports: [to]
+    - source: tacitus-hist
+      locator: '2.12'
+      url: https://www.thelatinlibrary.com/tacitus/tac.hist2.shtml
+      quote: >-
+        maritimas tum Alpis tenebat procurator Marius Maturus.
+      supports: [kind, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Maritime Alps, reduced in 14 (Dio 54.24.3) and governed by an officer of
+    equestrian rank. No text read says what its governor was called under
+    Augustus; it is drawn as a province. In 69 it had a procurator (Hist. 2.12).
+
+- id: raetia-vindelicia
+  kind: province
+  names:
+    - { text: Raetia et Vindelicia, lang: la, preferred: true }
+  from: 15 BCE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.95.1–2'
+      quote: >-
+        The two brothers attacked the Raeti and Vindelici from different directions, 2 and after storming many towns and strongholds … they thoroughly subdued these races
+      supports: [from]
+    - source: velleius
+      locator: '2.39.3'
+      quote: >-
+        He also added to our empire as new provinces Raetia , Vindelicia, Noricum , Pannonia , and the Scordisci .
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '1.44'
+      quote: >-
+        posted to Raetia , on the pretext of defending the province from invasion by the Suevi
+      supports: [kind, to]
+    - source: hirt-hls-raetia
+      locator: 'Raetia'
+      quote: >-
+        Diese wurden zunächst noch zusammen mit dem Wallis ( Vallis Poenina ) der administrativen Aufsicht eines praefectus unterstellt.
+      supports: [kind, from]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Taken by Tiberius and Drusus in 15. Velleius counts it among the new
+    provinces; modern work has it first under a prefect, together with the
+    Valais, and a regular province only by the middle of the first century CE.
+
+- id: germania
+  kind: province
+  names:
+    - { text: Germania, lang: la, preferred: true }
+  from: 7 BCE
+  to: 8 CE
+  sources:
+    - source: velleius
+      locator: '2.97.4'
+      quote: >-
+        he so subdued the country as to reduce it almost to the status of a tributary province.
+      supports: [from]
+    - source: cassius-dio
+      locator: '56.18.3'
+      quote: >-
+        when Quintilius Varus became governor of the province of Germania
+      supports: [kind]
+    - source: velleius
+      locator: '2.117.1'
+      quote: >-
+        dispatches from Germania brought the baleful news of the death of Varus , and of the slaughter of three legions
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Germany between the Rhine and the Elbe, held in part from the campaigns of
+    Drusus (12-9) and Tiberius (8-7) until the loss of Varus in 9 CE. Velleius
+    has it "almost" a tributary province, Florus says Augustus wished to make it
+    one (2.30.22), and Dio calls Varus governor of a province while saying only
+    portions were held. It is drawn from 7, the end of Tiberius campaign.
+
+- id: frisii
+  kind: people
+  names:
+    - { text: Frisii, lang: la, preferred: true }
+  from: before 12 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        He sailed down the Rhine to the ocean, won over the Frisians
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '4.72'
+      quote: >-
+        the Frisian tribe, on the far bank of the Rhine , broke the peace, due more to our greed than their resistance to obedience. Given their limited resources, Drusus had levied a modest tribute
+      supports: [kind, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    A coastal people north of the Rhine, won over by Drusus in 12; they paid a
+    tribute in hides until their rising of 28 CE.
+
+- id: batavi
+  kind: people
+  names:
+    - { text: Batavi, lang: la, preferred: true }
+  from: before 12 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        passing along the very island of the Batavians
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '55.24.7'
+      quote: >-
+        picked foreign horsemen, who were given the name of Batavians , after the island of Batavia in the Rhine
+      supports: [kind]
+    - source: tacitus-ann
+      locator: '2.11'
+      quote: >-
+        the leader of the Batavians , Chariovalda
+      supports: [kind, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    A people on the island of the Rhine, by Tacitus' account an offshoot of the
+    Chatti, who gave Rome soldiers and paid no tribute.
+
+- id: chauci
+  kind: people
+  names:
+    - { text: Chauci, lang: la, preferred: true }
+  from: before 12 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        invaded the country of the Chauci
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '1.60'
+      quote: >-
+        The Chauci , on promising auxiliary troops, were admitted to the ranks.
+      supports: [kind, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    A coastal people between the Ems and the Elbe, subjugated by Tiberius (Vell.
+    2.106.1); Rome kept a garrison among them in 14 CE.
+
+- id: cherusci
+  kind: people
+  names:
+    - { text: Cherusci, lang: la, preferred: true }
+  from: before 11 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.33.1'
+      quote: >-
+        advanced through it into the country of the Cherusci , as far as the Visurgis
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '1.59'
+      quote: >-
+        He rushed about among the Cherusci , demanding war against Segestes , war against Germanicus .
+      supports: [kind, to]
+  confidence: certain
+  review: needs-check
+  note: >-
+    A people round the Visurgis. Their leader Arminius destroyed Varus legions
+    in 9 CE and kept up the war after it.
+
+- id: chatti
+  kind: people
+  names:
+    - { text: Chatti, lang: la, preferred: true }
+  from: before 11 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.33.2'
+      quote: >-
+        the Chatti , the only tribe among their neighbours that had refused to join their alliance
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '1.55'
+      quote: >-
+        he anticipated matters by a sudden raid in early spring against the Chatti .
+      supports: [kind, to]
+  confidence: certain
+  review: needs-check
+  note: >-
+    A people east of the middle Rhine, towards the Eder.
+
+- id: bructeri
+  kind: people
+  names:
+    - { text: Bructeri, lang: la, preferred: true }
+  from: before 4 CE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.105.1'
+      quote: >-
+        The Canninefates , the Attuarii , and Bructeri were subdued
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '1.51'
+      quote: >-
+        This brought out the Bructeri , Tubantes and Usipetes
+      supports: [kind, to]
+  confidence: certain
+  review: needs-check
+  note: >-
+    A people between the Ems and the Lippe.
+
+- id: marsi-germaniae
+  kind: people
+  names:
+    - { text: Marsi, lang: la, preferred: true }
+  from: before 14 CE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '1.50'
+      quote: >-
+        they reached the Marsian villages which they surrounded with pickets
+      supports: [kind, from, to]
+  confidence: certain
+  review: needs-check
+  note: >-
+    A German people between the Rhine and the Ems, raided by Germanicus in 14
+    CE; not the Marsi of Italy.
+
+- id: langobardi
+  kind: people
+  names:
+    - { text: Langobardi, lang: la, preferred: true }
+  from: before 5 CE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.106.2'
+      quote: >-
+        The power of the Langobardi was broken
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '2.45'
+      quote: >-
+        two Suebian tribes under Maroboduus ’ rule, the Semnones and Langobardi , defected to him.
+      supports: [kind, to]
+  confidence: certain
+  review: needs-check
+  note: >-
+    A Suebian people by the Elbe, beaten by Tiberius in 5 CE.
+
+- id: hermunduri
+  kind: people
+  names:
+    - { text: Hermunduri, lang: la, preferred: true }
+  from: before 1 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        had intercepted the Hermunduri , a tribe which for some reason or other had left their own land
+      supports: [kind, from]
+    - source: tacitus-germania
+      locator: '41'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+      quote: >-
+        Hermundurorum civitas, fida Romanis
+      supports: [kind, to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    A Suebian people, some of whom Domitius Ahenobarbus settled in land of the
+    Marcomanni; friendly to Rome when Tacitus wrote.
+
+- id: marcomanni
+  kind: kingdom
+  names:
+    - { text: Marcomanni, lang: la, preferred: true }
+  from: before 6 CE
+  to: after 14 CE
+  ruler: Maroboduus (until 19 CE)
+  sources:
+    - source: tacitus-ann
+      locator: '2.45'
+      quote: >-
+        two Suebian tribes under Maroboduus ’ rule, the Semnones and
+        Langobardi
+      supports: [ruler]
+    - source: tacitus-ann
+      locator: '2.60'
+      quote: >-
+        Deserted on every side, Maroboduus had no other recourse than to
+        imperial clemency. Crossing the Danube
+      supports: [ruler]
+    - source: velleius
+      locator: '2.109.5'
+      quote: >-
+        Sentius Saturninus had instructions to lead his legions through the country of the Catti into Boiohaemum, for that is the name of the region occupied by Maroboduus
+      supports: [kind, from]
+    - source: tacitus-ann
+      locator: '2.46'
+      quote: >-
+        he fell back upon the Marcomani , while sending a deputation to Tiberius seeking help.
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    The Marcomanni under Maroboduus, who led them into Bohemia and ruled the
+    peoples round them. Tiberius marched against him in 6 CE and broke off when
+    Pannonia rose; he fell in 19 CE. The year of the move is not stated by any
+    text read; it is usually put about 9-8.
+
+- id: salassi
+  kind: people
+  names:
+    - { text: Salassi, lang: la, preferred: true }
+  from: before 25 BCE
+  to: 25 BCE
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        sent Terentius Varro against the Salassi
+      supports: [kind, from, to]
+  confidence: certain
+  review: draft
+  note: >-
+    The people of the Aosta valley, sold into slavery in 25.
+
+- id: raeti
+  kind: people
+  names:
+    - { text: Raeti, lang: la, preferred: true }
+  from: before 15 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.22.1'
+      quote: >-
+        The Rhaetians , who dwell between Noricum and Gaul
+      supports: [kind, from]
+    - source: strabo
+      locator: '4.6.9'
+      quote: >-
+        now for three and thirty years they have lived quietly and paid their tribute regularly.
+      supports: [to]
+    - source: tacitus-germania
+      locator: '1'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+      quote: >-
+        Germania omnis a Gallis Raetisque et Pannoniis Rheno et Danuvio fluminibus
+      supports: [to]
+  confidence: certain
+  review: draft
+  note: >-
+    The people of the central Alps, subdued in 15.
 
 - id: viromandui
   kind: people
@@ -7253,18 +9206,49 @@
   names:
     - { text: Getae, lang: la, preferred: true }
   from: before 29 BCE
-  to: after 29 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '51.26.6'
       quote: >-
         These were his achievements among the Getae
-      supports: [kind, from, to]
+      supports: [kind, from]
+    - source: strabo
+      locator: '7.3.13'
+      quote: >-
+        The language of the Daci is the same as that of the Getae . Among the
+        Greeks, however, the Getae are better known because the migrations they make
+        to either side of the Ister are continuous
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
     The Getan kings north and south of the lower Danube whom Crassus met, Roles, Dapyx and
     Zyraxes, each ruling a tribe of his own. Burebista's kingdom is told as Dacia.
+
+- id: daci
+  kind: people
+  names:
+    - { text: Daci, lang: la, preferred: true }
+  from: before 29 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '51.23.2'
+      quote: >-
+        carried on war with the Dacians and Bastarnae
+      supports: [kind, from]
+    - source: strabo
+      locator: '7.3.13'
+      quote: >-
+        they have come close to the point of yielding obedience to the Romans,
+        though as yet they are not absolutely submissive
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    The Dacians beyond the Danube after Burebista's kingdom broke up. Strabo,
+    writing under Tiberius, has them not yet submissive (7.3.13).
 
 - id: moesi
   kind: people
@@ -7305,7 +9289,7 @@
   names:
     - { text: Pannonii, lang: la, preferred: true }
   from: before 35 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '49.36.1'
@@ -7316,7 +9300,13 @@
       locator: '30'
       quote: >-
         The Pannonian peoples, whom the army of the Roman people never approached before I was the leading citizen, were conquered through the agency of Tiberius Nero
-      supports: [to]
+      supports: []
+    - source: strabo
+      locator: '7.5.3'
+      quote: >-
+        The tribes of the Pannonii are: the Breuci , the Andisetii , the Ditiones ,
+        the Peirustae , the Mazaei , and the Daesitiatae , whose leader is Bato
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -7345,13 +9335,18 @@
   names:
     - { text: Bessi, lang: la, preferred: true }
   from: before 72 BCE
-  to: after 72 BCE
+  to: after 11 BCE
   sources:
     - source: eutropius
       locator: '6.10'
       quote: >-
         was the first of the Romans that made war upon the Bessi , defeating them in a great battle on Mount Haemus
-      supports: [kind, from, to]
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '54.34.6'
+      quote: >-
+        The Bessi , now, when they heard that he was drawing near, retired homeward
+      supports: [kind, to]
   confidence: probable
   review: draft
   note: >-
@@ -7682,14 +9677,19 @@
   names:
     - { text: Maedi, lang: la, preferred: true }
   from: before 92 BCE
-  to: after 92 BCE
+  to: after 29 BCE
   sources:
     - source: obsequens
       locator: '53'
       url: https://www.thelatinlibrary.com/obsequens.html
       quote: >-
         Maedorum in Macedonia gens provinciam cruente vastavit.
-      supports: [kind, from, to]
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '51.25.4'
+      quote: >-
+        He succeeded in subduing some of them, namely the Maedi and the Serdi
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -7730,3 +9730,69 @@
   review: draft
   note: >-
     Cilicians of the hill country, who had never obeyed even the kings (Cicero, Fam. 15.4).
+
+- id: serdi
+  kind: people
+  names:
+    - { text: Serdi, lang: la, preferred: true }
+  from: before 29 BCE
+  to: after 29 BCE
+  sources:
+    - source: cassius-dio
+      locator: '51.25.4'
+      quote: >-
+        He succeeded in subduing some of them, namely the Maedi and the Serdi
+      supports: [kind, from, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A Thracian people of the basin of Serdica, known here from M. Crassus' war
+    on them.
+
+- id: dentheletae
+  kind: people
+  names:
+    - { text: Dentheletae, lang: la, preferred: true }
+    - { text: Denseletae, lang: la }
+  from: before 57 BCE
+  to: after 29 BCE
+  sources:
+    - source: cicero-pis
+      locator: '84'
+      quote: >-
+        You waged a wicked and cruel war against the Denseletae, a nation which
+        has at all times been obedient to this empire
+      supports: [kind, from]
+    - source: cassius-dio
+      locator: '51.23.4'
+      quote: >-
+        the part of Thrace belonging to the Dentheleti , which was under treaty
+        with the Romans
+      supports: [kind, to]
+  confidence: probable
+  review: draft
+  note: >-
+    A Thracian people of the upper Strymon on Macedonia's border. Sitas was their
+    king when M. Crassus came to their defence in 29.
+
+- id: byzantium
+  kind: city-state
+  names:
+    - { text: Byzantium, lang: la, preferred: true }
+  from: before 133 BCE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '12.62'
+      quote: >-
+        the Byzantines , when granted an opportunity to speak … Beginning with
+        the treaty … struck with ourselves, at the time of our war against the
+        pretender
+      supports: [kind, from]
+    - source: pliny-nh
+      locator: '4.46'
+      quote: >-
+        upon which is the town of Byzantium , a free state
+      supports: [kind, to]
+  confidence: probable
+  review: draft

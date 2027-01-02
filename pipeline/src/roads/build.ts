@@ -8,11 +8,11 @@
  *
  * - Its GeoJSON is EPSG:3395 — ellipsoidal World Mercator, metres — whatever the
  *   paper says; the file's own `crs` is right. Unprojected here (iterated latitude).
- * - It maps the network of ca. 150 CE. Only what it positively dates to the end of
- *   our window (27 BCE) is kept — see dating.ts. An undated road cannot take part in
+ * - It maps the network of ca. 150 CE. Only what it positively dates to the map's
+ *   last year (14 CE) or earlier is kept — see dating.ts. An undated road cannot take part in
  *   a time series: it can never arrive as the timeline moves, so drawing it faintly
- *   would put a constant on the map dressed as evidence. That leaves the Republican
- *   trunk network as historians name it, every line with a builder and a year.
+ *   would put a constant on the map dressed as evidence. That leaves the trunk roads
+ *   historians name and Augustus' dated roads.
  * - Iberia and Africa come out nearly empty. That is a gap in the source's
  *   attributions, not in history, and the legend should say so.
  *

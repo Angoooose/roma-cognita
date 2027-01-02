@@ -1,6 +1,6 @@
 # Roma Cognita
 
-An interactive map of the Roman world, 133–27 BCE, that shows only what the
+An interactive map of the Roman world, 133 BCE – 14 CE, that shows only what the
 historical record can back up. Start with [README.md](README.md); the data and
 its conventions are in [data/README.md](data/README.md), the design in
 [DESIGN.md](DESIGN.md).

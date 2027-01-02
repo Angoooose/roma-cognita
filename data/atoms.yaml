@@ -656,7 +656,10 @@
           via: curve
         - at: [32.87, 23.95]
           note: south of Philae — "incipit a fine Aethiopiae Syene" (Pliny 5.59)
+        - { at: [33.7, 23.72], via: curve }
+        - { at: [34.6, 23.68], via: curve }
         - at: [35.5, 23.85]
+          via: curve
           note: Berenice Troglodytica, the Ptolemaic Red Sea port
         - [36.0, 24.5]
         - [33.9, 27.7]
@@ -668,20 +671,20 @@
         - [33.82, 31.6]
     - method: outline
       edge:
-        - { at: [28.55, 28.45], via: curve, note: the Bahariya oasis (Oasis Parva) }
+        - { at: [28.55, 28.45], via: curve, note: 'the Bahariya oasis (Oasis Parva)' }
         - { at: [28.95, 28.5], via: curve }
         - { at: [29.2, 28.1], via: curve }
         - { at: [28.85, 27.85], via: curve }
         - { at: [28.6, 28.0], via: curve }
     - method: outline
       edge:
-        - { at: [27.65, 27.35], via: curve, note: the Farafra oasis }
+        - { at: [27.65, 27.35], via: curve, note: 'the Farafra oasis' }
         - { at: [28.15, 27.25], via: curve }
         - { at: [28.25, 26.75], via: curve }
         - { at: [27.8, 26.7], via: curve }
     - method: outline
       edge:
-        - { at: [28.55, 25.75], via: curve, note: the Dakhla oasis }
+        - { at: [28.55, 25.75], via: curve, note: 'the Dakhla oasis' }
         - { at: [29.4, 25.65], via: curve }
         - { at: [29.4, 25.35], via: curve }
         - { at: [28.6, 25.45], via: curve }
@@ -748,8 +751,11 @@
         - at: [34.43, 30.88]
           note: Nessana
         - at: [34.73, 31.2]
+          via: curve
           note: north of Elusa — Idumaea beyond was Judaean
+        - { at: [35.05, 31.19], via: curve }
         - at: [35.35, 31.15]
+          via: curve
           note: the south end of the Dead Sea
         - at: [35.55, 31.05]
           note: Zoara, the frontier with Moab
@@ -822,26 +828,67 @@
     13.382), and taken it again. Takes the Dead Sea shore and Zoara from
     nabataea.
 
+- id: dodecaschoenus
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [32.69, 24.0]
+        - [33.07, 24.0]
+        - { at: [33.08, 23.73], via: curve }
+        - { at: [33.08, 23.48], via: curve }
+        - { at: [33.0, 23.16], via: curve }
+        - { at: [32.83, 22.92], via: curve }
+        - { at: [32.52, 23.11], note: 'Hiera Sykaminos (Maharraqa): the valley cut across' }
+        - { at: [32.67, 23.32], via: curve }
+        - { at: [32.71, 23.49], via: curve }
+        - { at: [32.7, 23.72], via: curve }
+  sources:
+    - source: eller-2025
+      locator: 'p. 69'
+      url: https://apcz.umk.pl/ET/article/download/67302/44446
+      quote: >-
+        It seems, therefore, that the southern frontier of Roman Egypt was set in the vicinity of Maharraqa.
+      supports: [construction]
+    - { source: pleiades, locator: places/795815 }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The northern end of Lower Nubia, from Philae to Hiera Sykaminos: the
+    Dodecaschoenus, which Rome kept when the rest of Lower Nubia went back to
+    Kush (Eller). It is the Nile valley between those ends, a band 19 km each
+    side of the river's smoothed course (HydroRIVERS, which follows the line of
+    the modern reservoir), a little wider than triakontaschoinos' so as to cover
+    it. The width is a convention. Aegyptus, earlier in this file, holds the
+    ground down to just south of Philae.
+
 - id: triakontaschoinos
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [32.6, 24.0]
-        - [33.15, 24.0]
-        - { at: [33.1, 23.4], via: curve, note: the east bank of the Nile in Lower Nubia }
-        - { at: [32.75, 22.95], via: curve }
-        - { at: [32.2, 22.8], via: curve }
-        - { at: [31.7, 22.5], via: curve, note: Abu Simbel }
-        - { at: [31.45, 22.0], via: curve }
-        - { at: [31.1, 21.6], via: curve, note: the Second Cataract }
-        - [30.9, 21.55]
-        - [31.05, 21.75]
-        - [31.2, 21.65]
-        - { at: [31.5, 22.15], via: curve }
+        - [32.72, 24.0]
+        - [33.04, 24.0]
+        - { at: [33.05, 23.66], via: curve }
+        - { at: [33.02, 23.28], via: curve, note: 'east of the Nile at Pselchis' }
+        - { at: [32.81, 22.93], via: curve }
+        - { at: [32.58, 22.64], via: curve }
+        - { at: [32.2, 22.54], via: curve }
         - { at: [32.0, 22.45], via: curve }
-        - { at: [32.45, 22.6], via: curve, note: the west bank }
-        - { at: [32.75, 23.2], via: curve }
+        - { at: [31.72, 22.2], via: curve, note: 'east of the Nile at Abu Simbel' }
+        - { at: [31.49, 21.95], via: curve }
+        - { at: [31.3, 21.65], via: curve }
+        - { at: [31.12, 21.39], via: curve }
+        - { at: [30.86, 21.56], note: 'the Second Cataract: the valley cut across' }
+        - { at: [31.04, 21.8], via: curve }
+        - { at: [31.23, 22.11], via: curve }
+        - { at: [31.51, 22.41], via: curve, note: 'west of the Nile at Abu Simbel' }
+        - { at: [31.8, 22.66], via: curve, note: 'west of the Nile at Primis' }
+        - { at: [32.19, 22.83], via: curve }
+        - { at: [32.37, 22.86], via: curve }
+        - { at: [32.55, 23.09], via: curve }
+        - { at: [32.72, 23.36], via: curve }
+        - { at: [32.73, 23.66], via: curve }
   sources:
     - source: philae-stele
       locator: 'Latin version'
@@ -859,33 +906,46 @@
     Lower Nubia from Philae to the Second Cataract: the Triacontaschoenus,
     thirty schoinoi above Syene, of the Philae stele of 29, which Cornelius
     Gallus set under a ruler of his own. Kush held it before; its outline is kush's own north of the cataract, cut across
-    the valley there. Takes Philae from aegyptus.
+    the valley there, a band 16 km each side of the river by convention. North of Maharraqa is dodecaschoenus, earlier in this file, which is
+    cut out of it.
 
 - id: kush
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [32.6, 24.0]
-        - [33.15, 24.0]
-        - { at: [33.1, 23.4], via: curve, note: the east bank of the Nile in Lower Nubia }
-        - { at: [32.75, 22.95], via: curve }
-        - { at: [32.2, 22.8], via: curve }
-        - { at: [31.7, 22.5], via: curve, note: Abu Simbel }
-        - { at: [31.45, 22.0], via: curve }
-        - { at: [31.1, 21.6], via: curve, note: the Second Cataract }
-        - { at: [30.75, 21.1], via: curve }
-        - { at: [30.55, 20.7], via: curve }
-        - [30.6, 20.3]
-        - [30.3, 20.3]
-        - { at: [30.15, 20.75], via: curve }
-        - { at: [30.45, 21.1], via: curve }
-        - { at: [30.8, 21.4], via: curve }
-        - { at: [31.2, 21.65], via: curve }
-        - { at: [31.5, 22.15], via: curve }
+        - [32.72, 24.0]
+        - [33.04, 24.0]
+        - { at: [33.05, 23.66], via: curve }
+        - { at: [33.02, 23.28], via: curve, note: 'east of the Nile at Pselchis' }
+        - { at: [32.81, 22.93], via: curve }
+        - { at: [32.58, 22.64], via: curve }
+        - { at: [32.2, 22.54], via: curve }
         - { at: [32.0, 22.45], via: curve }
-        - { at: [32.45, 22.6], via: curve, note: the west bank }
-        - { at: [32.75, 23.2], via: curve }
+        - { at: [31.72, 22.2], via: curve, note: 'east of the Nile at Abu Simbel' }
+        - { at: [31.49, 21.95], via: curve }
+        - { at: [31.3, 21.65], via: curve }
+        - { at: [31.12, 21.39], via: curve }
+        - { at: [30.88, 21.15], via: curve }
+        - { at: [30.73, 20.92], via: curve }
+        - { at: [30.52, 20.68], via: curve }
+        - { at: [30.49, 20.56], via: curve }
+        - [30.66, 20.3]
+        - [30.39, 20.3]
+        - { at: [30.21, 20.47], via: curve }
+        - { at: [30.28, 20.87], via: curve }
+        - { at: [30.47, 21.07], via: curve }
+        - { at: [30.65, 21.34], via: curve }
+        - { at: [30.86, 21.56], via: curve }
+        - { at: [31.04, 21.8], via: curve }
+        - { at: [31.23, 22.11], via: curve }
+        - { at: [31.51, 22.41], via: curve, note: 'west of the Nile at Abu Simbel' }
+        - { at: [31.8, 22.66], via: curve, note: 'west of the Nile at Primis' }
+        - { at: [32.19, 22.83], via: curve }
+        - { at: [32.37, 22.86], via: curve }
+        - { at: [32.55, 23.09], via: curve }
+        - { at: [32.72, 23.36], via: curve }
+        - { at: [32.73, 23.66], via: curve }
   sources:
     - source: sai-mission
       locator: 'Powerful Nubian kingdoms'
@@ -909,7 +969,8 @@
     frame (20.3°N), the northern reach of the Meroitic kingdom: Sai, inside the
     strip, was Meroe's from the third century BCE (sai-mission), and the
     Ptolemies' reach stopped at the cataract (Eller). The outline starts at
-    Philae, but Lower Nubia north of the cataract is triakontaschoinos,
+    Philae and runs 16 km each side of the river, a width that is a convention;
+    Lower Nubia north of the cataract is triakontaschoinos,
     earlier in this file, which is cut out of it.
 
 - id: garamantes
@@ -1059,16 +1120,44 @@
     - method: outline
       edge:
         - at: [35.12, 32.72]
-          note: Galilee, east of the territory of Ptolemais
-        - [35.18, 32.95]
-        - [35.3, 33.08]
+          via: curve
+          note: >-
+            towards Gaba, under Carmel: Ptolemais lay west
+        - { at: [35.17, 32.82], via: curve }
+        - at: [35.19, 32.93]
+          via: curve
+          note: >-
+            Chabulon, the edge of Ptolemais (Josephus BJ 3.38)
+        - { at: [35.27, 33.04], via: curve }
+        - at: [35.38, 33.075]
+          via: curve
+          note: >-
+            Baca, dividing Galilee from the land of Tyre
+        - { at: [35.48, 33.07], via: curve }
         - at: [35.6, 33.1]
-          note: Lake Semechonitis
-        - at: [35.55, 32.72]
-          note: the Sea of Galilee; Hippos across it was Greek
-        - at: [35.42, 32.62]
-          note: Mount Tabor
-        - [35.2, 32.62]
+          via: curve
+          note: >-
+            Lake Semechonitis
+        - { at: [35.625, 33.0], via: curve }
+        - at: [35.63, 32.9]
+          via: curve
+          note: >-
+            the Sea of Galilee; Hippos and Gaulanitis lay east
+        - { at: [35.6, 32.81], via: curve }
+        - { at: [35.575, 32.71], via: curve }
+        - at: [35.565, 32.63]
+          via: curve
+          note: >-
+            the Jordan
+        - at: [35.47, 32.62]
+          via: curve
+          note: >-
+            Scythopolis lay south
+        - at: [35.36, 32.65]
+          via: curve
+          note: >-
+            Xaloth in the great plain (Josephus BJ 3.39)
+        - { at: [35.23, 32.65], via: curve }
   sources:
     - source: josephus-bj
       locator: '3.35–40'
@@ -1078,17 +1167,28 @@
         the south with Samaria and Scythopolis, as far as the river Jordan; on
         the east with Hippeae and Gadaris
       supports: [construction]
+    - source: josephus-bj
+      locator: '3.38–40'
+      quote: >-
+        from the village called Xaloth, which lies in the great plain,
+        as far as Bersabe, from which beginning also is taken the
+        breadth of the Upper Galilee, as far as the village Baca,
+        which divides the land of the Tyrians from it; its length is
+        also from Meloth to Thella, a village near to Jordan.
+      supports: [construction]
     - { source: josephus-aj, locator: '13.318–319, 14.74–76' }
     - { source: schurer-vermes }
     - { source: barrington, locator: 'maps 69–70' }
   confidence: uncertain
   review: needs-check
   note: >-
-    Galilee, the northern piece of Hyrcanus II's ethnarchy. Aristobulus I
-    (104–103) "made
-    war against Iturea, and added a great part of it to Judea" (AJ 13.318),
-    which most modern work (Schürer–Vermes) takes to be the conquest of
-    Galilee; some put it under Hyrcanus I.
+    Galilee, the northern piece of Hyrcanus II's ethnarchy, within Josephus'
+    limits (BJ 3.35-40): Ptolemais and Carmel west, Tyre north, Samaria and
+    Scythopolis south as far as the Jordan, Hippos, Gadara and Gaulanitis
+    east. He describes it as it was in his own day. Aristobulus I (104-103)
+    "made war against Iturea, and added a great part of it to Judea" (AJ
+    13.318), which most modern work (Schürer-Vermes) takes to be the
+    conquest of Galilee; some put it under Hyrcanus I.
 
 - id: judaea-idumaea
   evidence: schematic
@@ -1096,15 +1196,25 @@
     - method: outline
       edge:
         - at: [34.97, 31.6]
-          note: judaea's corner east of Marisa
-        - at: [35.1, 31.58]
-          note: south of Beth-Zur, the Judaean fortress facing Idumaea (1 Macc 14.33)
+          via: curve
+          note: >-
+            judaea's corner east of Marisa
+        - at: [35.105, 31.562]
+          via: curve
+          note: >-
+            south of Beth-Zur, the Judaean frontier fortress
+        - { at: [35.27, 31.565], via: curve }
         - at: [35.47, 31.52]
-          note: the Dead Sea north of En-gedi, by convention
-        - at: [35.37, 31.3]
-          note: Masada, judaea's line
-        - [34.9, 31.25]
-        - [34.8, 31.45]
+          via: curve
+          note: >-
+            the Dead Sea north of En-gedi
+        - { at: [35.48, 31.38], via: curve }
+        - { at: [35.47, 31.27], via: curve }
+        - { at: [35.47, 31.15], via: curve }
+        - { at: [35.1, 31.17], via: curve }
+        - { at: [34.9, 31.18], via: curve }
+        - { at: [34.8, 31.3], via: curve }
+        - { at: [34.82, 31.45], via: curve }
   sources:
     - source: josephus-aj
       locator: '13.257'
@@ -1130,21 +1240,36 @@
     - method: outline
       edge:
         - at: [35.555, 31.76]
-          note: the mouth of the Jordan
+          note: >-
+            the mouth of the Jordan
         - at: [35.55, 32.2]
           via: river
-          note: up the Jordan to below Pella, judaea's line
-        - at: [35.616, 32.281]
-          pleiades: '678015'
-          note: Amathus, the stronghold of Theodorus son of Zeno until Jannaeus took it (AJ 13.356)
-        - at: [35.8, 32.1]
-          note: west of Gerasa, judaea's line
-        - at: [35.75, 31.8]
-          note: short of Philadelphia
-        - at: [35.62, 31.5]
-          note: the Arnon, with Machaerus inside
-        - at: [35.55, 31.46]
-          note: the mouth of the Arnon; back up the Dead Sea's eastern shore
+          note: >-
+            up the Jordan to below Pella, its northern end (Josephus BJ 3.46)
+        - { at: [35.58, 32.3], via: curve }
+        - at: [35.66, 32.31]
+          via: curve
+          note: >-
+            Amathus
+        - { at: [35.74, 32.24], via: curve }
+        - at: [35.8, 32.12]
+          via: curve
+          note: >-
+            Gerasa lay outside
+        - at: [35.8, 31.95]
+          via: curve
+          note: >-
+            Philadelphia lay outside
+        - at: [35.76, 31.8]
+          via: curve
+          note: >-
+            towards Heshbon (Silbonitis, BJ 3.47)
+        - { at: [35.72, 31.63], via: curve }
+        - at: [35.76, 31.42]
+          via: curve
+          note: >-
+            the Arnon: Moab lay south (BJ 3.47)
+        - [35.54, 31.45]
   sources:
     - source: josephus-bj
       locator: '3.46–47'
@@ -1160,13 +1285,14 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Peraea, the land beyond the Jordan between Pella and the Arnon, which
-    Pompey left to Hyrcanus II with Judaea. Its chief fortress, Amathus, was
-    held by Theodorus son of Zeno until Alexander Jannaeus took it after
-    Ptolemy Lathyrus' war (AJ 13.356) and later demolished it (13.374), so the
-    ground was not Hasmonean in 133. How much of it the Jews held before
-    Jannaeus is not known. Takes the Jordan
-    from judaea-jericho.
+    Peraea, the land beyond the Jordan, between Pella and the Arnon, which
+    Pompey left to Hyrcanus II with Judaea: "from Macherus to Pella, and its
+    breadth from Philadelphia to Jordan" (Josephus BJ 3.46). Its chief
+    fortress, Amathus, was held by Theodorus son of Zeno until Alexander
+    Jannaeus took it after Ptolemy Lathyrus' war (AJ 13.356) and later
+    demolished it (13.374), so the ground was not Hasmonean in 133. How much
+    of it the Jews held before Jannaeus is not known. Takes the Jordan from
+    judaea-jericho and the Arnon from nabataea-moab.
 
 - id: judaea
   evidence: schematic
@@ -1174,30 +1300,40 @@
     - method: outline
       edge:
         - at: [34.92, 31.86]
-          pleiades: '687904'
-          note: Gazara, the Judaean edge of the coastal plain
-        - at: [35.05, 32.05]
-          note: the frontier with Samaria
-        - [35.3, 32.12]
-        - at: [35.55, 32.2]
-          note: the Jordan below Pella, which was a Greek city
-        - at: [35.616, 32.281]
-          pleiades: '678015'
-          note: Amathus in Peraea, seat of one of Gabinius' five councils (BJ 1.170)
-        - at: [35.8, 32.1]
-          note: west of Gerasa
-        - at: [35.75, 31.8]
-          note: Peraea, short of Philadelphia
-        - at: [35.62, 31.5]
-          note: the Arnon, with Machaerus inside
-        - [35.55, 31.46]
-        - at: [35.37, 31.3]
-          note: Masada
-        - at: [34.9, 31.25]
-          note: the south of Idumaea
-        - [34.8, 31.45]
+          note: >-
+            Gazara, the Judaean edge of the coastal plain
+        - { at: [35.02, 31.98], via: curve }
+        - { at: [35.1, 32.05], via: curve }
+        - at: [35.27, 32.087]
+          via: curve
+          note: >-
+            Anuath Borceos, the northern boundary of Judaea (Josephus BJ 3.51)
+        - at: [35.37, 32.15]
+          via: curve
+          note: >-
+            Akrabatta, whose toparchy ends Samaria (BJ 3.48)
+        - { at: [35.48, 32.165], via: curve }
+        - at: [35.56, 32.2]
+          via: curve
+          note: >-
+            the Jordan below Pella
+        - [35.66, 32.15]
+        - [35.7, 31.85]
+        - [35.64, 31.55]
+        - [35.54, 31.45]
+        - [35.48, 31.33]
+        - [35.47, 31.27]
+        - at: [35.37, 31.32]
+          note: >-
+            Masada
+        - [35.2, 31.35]
+        - [34.93, 31.35]
+        - [34.9, 31.5]
         - at: [34.97, 31.6]
-          note: east of Marisa, which Pompey restored to its own people (AJ 14.75)
+          via: curve
+          note: >-
+            east of Marisa, which Pompey restored (AJ 14.75)
+        - { at: [34.99, 31.73], via: curve }
   sources:
     - source: josephus-aj
       locator: '14.74–76'
@@ -1216,6 +1352,13 @@
         Amathus, a fourth to Jericho, and to the fifth division was allotted
         Sepphoris, a city of Galilee.
       supports: [construction]
+    - source: josephus-bj
+      locator: '3.51'
+      quote: >-
+        In the limits of Samaria and Judea lies the village Anuath,
+        which is also named Borceos. This is the northern boundary of
+        Judea.
+      supports: [construction]
     - { source: josephus-aj, locator: '14.91' }
     - { source: schurer-vermes, locator: 'vol. I, 237–42' }
     - { source: barrington, locator: 'maps 69–70' }
@@ -1223,10 +1366,11 @@
   review: draft
   note: >-
     The ethnarchy of Hyrcanus II after 63: Judaea, with Idumaea, Galilee and
-    Peraea (each its own atom) and Samaria and the Jezreel
-    between them in the province. The edges follow the cities Pompey removed
-    from the Jews rather than any surveyed line. What is left is Judaea
-    proper, Hasmonean from before 133; its eastern side is judaea-peraea's.
+    Peraea (each its own atom) and Samaria and the Jezreel between them in
+    the province. The northern edge follows the villages Josephus gives (BJ
+    3.48-51) and the western the cities Pompey removed from the Jews;
+    neither was surveyed. What is left is Judaea proper, Hasmonean from
+    before 133; its eastern side is judaea-peraea's.
 
 - id: judaea-joppa
   evidence: schematic
@@ -1234,11 +1378,15 @@
     - method: outline
       edge:
         - [34.55, 32.12]
-        - [34.84, 32.12]
+        - [34.72, 32.12]
+        - { at: [34.87, 32.09], via: curve }
         - at: [34.92, 32.0]
-          note: the territory of Ioppe
-        - [34.84, 31.93]
-        - [34.55, 31.93]
+          via: curve
+          note: >-
+            the territory of Ioppe
+        - { at: [34.87, 31.94], via: curve }
+        - { at: [34.75, 31.925], via: curve }
+        - [34.55, 31.925]
   sources:
     - source: josephus-aj
       locator: '14.74–76'
@@ -1266,17 +1414,30 @@
   construction:
     - method: outline
       edge:
-        - at: [34.98, 32.45]
-          note: the edge of the coastal plain
-        - at: [35.35, 32.45]
-          note: the southern edge of the Jezreel, which stays with the province
-        - at: [35.55, 32.35]
-          note: the Jordan valley short of Scythopolis
-        - at: [35.56, 32.2]
-          note: judaea's line on the Jordan
-        - [35.3, 32.12]
-        - [35.05, 32.05]
-        - [34.97, 32.2]
+        - at: [35.01, 32.45]
+          via: curve
+          note: >-
+            the edge of the coastal plain
+        - { at: [35.13, 32.5], via: curve }
+        - at: [35.3, 32.47]
+          via: curve
+          note: >-
+            Ginea in the great plain, where Samaria begins (Josephus BJ 3.48)
+        - { at: [35.42, 32.43], via: curve }
+        - at: [35.555, 32.36]
+          via: curve
+          note: >-
+            the Jordan valley short of Scythopolis
+        - at: [35.55, 32.2]
+          via: river
+          note: >-
+            down the Jordan
+        - [35.38, 32.11]
+        - [35.27, 32.05]
+        - [35.05, 31.98]
+        - [34.92, 32.07]
+        - { at: [34.97, 32.22], via: curve }
+        - { at: [35.01, 32.34], via: curve }
   sources:
     - source: josephus-aj
       locator: '15.217'
@@ -1312,16 +1473,28 @@
   construction:
     - method: outline
       edge:
-        - at: [35.63, 32.87]
-          note: the east shore of the Sea of Galilee
-        - at: [35.85, 32.85]
-          note: Gaulanitis
-        - [35.85, 32.6]
-        - at: [35.7, 32.55]
-          note: the Hieromyces (Yarmuk) south of Gadara
-        - at: [35.57, 32.62]
-          note: the Jordan below the lake
-        - [35.58, 32.72]
+        - at: [35.55, 32.63]
+          via: curve
+          note: >-
+            the Jordan below the lake
+        - { at: [35.555, 32.75], via: curve }
+        - { at: [35.6, 32.86], via: curve }
+        - at: [35.66, 32.875]
+          via: curve
+          note: >-
+            the east shore of the Sea of Galilee
+        - { at: [35.75, 32.85], via: curve }
+        - at: [35.81, 32.77]
+          via: curve
+          note: >-
+            towards Gaulanitis
+        - { at: [35.81, 32.66], via: curve }
+        - { at: [35.75, 32.575], via: curve }
+        - at: [35.65, 32.54]
+          via: curve
+          note: >-
+            south of the Hieromix (Yarmuk), Gadara's river (Pliny 5.74)
+        - { at: [35.58, 32.57], via: curve }
   sources:
     - source: josephus-bj
       locator: '1.396'
@@ -1363,12 +1536,17 @@
       edge:
         - [34.6, 32.53]
         - at: [34.89, 32.53]
-          note: the Crocodile River (Nahr ez-Zerqa), south of Dora
-        - [35.05, 32.53]
-        - [35.05, 32.3]
-        - at: [34.95, 32.12]
-          note: the northern edge of the territory of Joppa
-        - [34.6, 32.12]
+          note: >-
+            the Crocodile River (Nahr ez-Zerqa)
+        - { at: [35.03, 32.51], via: curve }
+        - { at: [35.06, 32.38], via: curve }
+        - { at: [35.01, 32.2], via: curve }
+        - at: [34.94, 32.1]
+          via: curve
+          note: >-
+            the northern edge of the territory of Ioppe
+        - { at: [34.82, 32.07], via: curve }
+        - [34.6, 32.07]
   sources:
     - source: josephus-aj
       locator: '15.217'
@@ -1398,6 +1576,33 @@
     Strato's Tower (later Caesarea) and the Sharon coast between the Crocodile
     River and Joppa. Takes its
     inland edge from samaria.
+
+- id: palaestina-jamnia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [34.6, 31.93]
+        - at: [34.84, 31.93]
+          note: the southern edge of the territory of Joppa
+        - { at: [34.9, 31.84], via: curve }
+        - { at: [34.83, 31.75], via: curve }
+        - { at: [34.7, 31.71], via: curve }
+        - at: [34.55, 31.72]
+          via: curve
+          note: north of Ascalon
+        - [34.3, 31.75]
+  sources:
+    - source: josephus-bj
+      locator: '2.98'
+      quote: >-
+        Salome also, besides what the king had left her in his testaments, was now made mistress of Jamnia , and Ashdod , and Phasaelis
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Jamnia and Azotus, which Herod left to his sister Salome: the two towns with the coast between Joppa and Ascalon. Their territories have no recorded bounds.
 
 - id: palaestina-coast
   evidence: schematic
@@ -1463,13 +1668,19 @@
       edge:
         - [34.0, 31.35]
         - at: [34.2, 31.2]
-          note: south of Raphia, syria-palaestina's line
-        - [34.8, 31.25]
-        - at: [34.9, 31.25]
-          note: judaea's corner in the south of Idumaea
-        - [35.0, 31.4]
-        - [35.0, 31.62]
-        - [34.7, 31.64]
+          note: >-
+            south of Raphia
+        - { at: [34.42, 31.18], via: curve }
+        - { at: [34.65, 31.18], via: curve }
+        - at: [34.9, 31.19]
+          via: curve
+          note: >-
+            the south of Idumaea
+        - { at: [34.99, 31.3], via: curve }
+        - { at: [35.0, 31.48], via: curve }
+        - { at: [34.99, 31.62], via: curve }
+        - { at: [34.85, 31.66], via: curve }
+        - { at: [34.7, 31.64], via: curve }
         - [34.3, 31.7]
   sources:
     - source: josephus-aj
@@ -1506,19 +1717,33 @@
       edge:
         - [34.0, 31.35]
         - at: [34.2, 31.2]
-          note: south of Raphia (the Egyptian frontier lay at Rhinocolura)
+          note: >-
+            south of Raphia (the Egyptian border)
         - [34.8, 31.25]
         - [35.3, 32.15]
         - [35.62, 32.15]
-        - at: [35.95, 32.2]
-          note: Gerasa, taken by Jannaeus
-        - [36.0, 32.55]
-        - at: [35.85, 32.85]
-          note: Gaulanitis
-        - [35.62, 32.9]
-        - [35.3, 32.6]
+        - [35.82, 32.16]
+        - at: [35.95, 32.22]
+          via: curve
+          note: >-
+            Gerasa, taken by Jannaeus
+        - { at: [36.01, 32.4], via: curve }
+        - { at: [35.98, 32.57], via: curve }
+        - { at: [35.92, 32.73], via: curve }
+        - at: [35.83, 32.82]
+          via: curve
+          note: >-
+            Gaulanitis
+        - { at: [35.74, 32.83], via: curve }
+        - { at: [35.65, 32.855], via: curve }
+        - { at: [35.5, 32.76], via: curve }
+        - { at: [35.35, 32.72], via: curve }
+        - { at: [35.2, 32.69], via: curve }
+        - { at: [35.13, 32.65], via: curve }
         - at: [34.97, 32.73]
-          note: Carmel; Ptolemais beyond was never Hasmonean
+          via: curve
+          note: >-
+            Carmel; Ptolemais beyond was never Hasmonean
         - [34.6, 32.8]
   sources:
     - source: josephus-aj
@@ -1550,6 +1775,111 @@
     round the whole of Pompey's district, from Raphia to Carmel; those atoms
     come before it in this file and are cut out of it. Takes
     Judaea's edges from judaea.
+
+- id: paneas
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [35.6, 33.3]
+          via: curve
+          note: the springs of the Jordan, under Libanus, where Agrippa's country began (Josephus BJ 3.57)
+        - { at: [35.71, 33.33], via: curve, note: 'Paneas, under Hermon' }
+        - { at: [35.85, 33.35], via: curve, note: 'the southern flank of Hermon' }
+        - { at: [35.98, 33.27], via: curve }
+        - { at: [36.06, 33.12], via: curve, note: 'towards Trachon' }
+        - { at: [35.99, 32.98], via: curve }
+        - { at: [35.97, 32.83], via: curve, note: 'Golan (Gaulane) inside' }
+        - { at: [35.95, 32.72], via: curve }
+        - { at: [35.82, 32.69], via: curve }
+        - { at: [35.66, 32.75], via: curve }
+        - at: [35.62, 32.9]
+          via: curve
+          note: the east shore of the Sea of Galilee, Gaulanitis
+        - { at: [35.59, 33.05], via: curve, note: 'the west side of the Huleh, Ulatha' }
+        - { at: [35.56, 33.18], via: curve }
+  sources:
+    - source: josephus-aj
+      locator: '15.360'
+      quote: >-
+        so Caesar bestowed his country, which was no small one, upon Herod ; it lay between Trachon and Galilee , and contained Ulatha, and Paneas , and the country round about.
+      supports: [construction]
+    - source: josephus-aj
+      locator: '17.189'
+      quote: >-
+        He also gave Gaulonitis, and Trachonitis, and Paneas to Philip
+      supports: [construction]
+    - { source: natural-earth }
+    - source: josephus-bj
+      locator: '3.57'
+      quote: >-
+        This [last] country begins at Mount Libanus , and the fountains of Jordan , and reaches breadthways to the lake of Tiberias
+      supports: [construction]
+    - source: schurer-1890
+      locator: '§ 17, p. 11'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        embracing the lowlands east of the Jordan from its source down to the southern point of the lake of Gennezaret
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Zenodorus' country between Trachon and Galilee, with Ulatha and Paneas, and
+    Gaulanitis, which went with it to Philip. Schürer takes Gaulanitis to be the
+    modern Jaulan, the ground east of the Jordan from its source to the foot of
+    the lake, and Josephus puts the start of Agrippa's country at Libanus and
+    the springs of the Jordan. Nothing describes a line on the north or east, so
+    the edge is a rounded convention that keeps Ulatha, Paneas, Gamala and Golan
+    inside and Trachonitis and Batanaea out.
+
+- id: massyas
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [35.76, 33.62]
+          via: curve
+          note: the southern end, by convention, north of where the plain narrows
+        - { at: [35.81, 33.78], via: curve, note: 'the foot of the Lebanon' }
+        - { at: [35.9, 33.84], via: curve }
+        - { at: [36.0, 33.92], via: curve }
+        - { at: [36.07, 34.03], via: curve }
+        - { at: [36.13, 34.14], via: curve }
+        - { at: [36.25, 34.2], via: curve }
+        - { at: [36.32, 34.27], via: curve }
+        - { at: [36.36, 34.38], via: curve }
+        - { at: [36.41, 34.43], via: curve, note: 'the sources of the Orontes' }
+        - { at: [36.47, 34.36], via: curve }
+        - { at: [36.4, 34.23], via: curve, note: 'the foot of the Antilebanon' }
+        - { at: [36.32, 34.13], via: curve }
+        - { at: [36.25, 34.01], via: curve, note: 'Heliopolis inside' }
+        - { at: [36.14, 33.93], via: curve }
+        - { at: [36.02, 33.81], via: curve }
+        - { at: [35.9, 33.66], via: curve }
+        - { at: [35.83, 33.6], via: curve }
+  sources:
+    - source: strabo
+      locator: '16.2.19'
+      quote: >-
+        two legions were stationed there by Agrippa , who also added to it a large portion of the territory of Massyas , as far as the sources of the Orontes .
+      supports: [construction]
+    - { source: natural-earth }
+    - source: strabo
+      locator: '16.2.18'
+      quote: >-
+        The Ituraeans and Arabians , all of whom are freebooters, occupy the whole of the mountainous tracts. The husbandmen live in the plains
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The part of the Massyas given to the colony of Berytus, with Heliopolis.
+    Strabo gives it as a plain whose mountainous tracts the Ituraeans held
+    (16.2.18), so the outline is the floor of the Beqaa between the feet of the
+    Lebanon and the Antilebanon, read off the elevation model, and the mountains
+    stay with ituraea. Strabo gives its northern end at the sources of the
+    Orontes; the southern end is a convention, and how much of the plain the
+    colony had is not stated. Chalcis, which Strabo puts in the mountainous
+    part, is left to ituraea.
 
 - id: ituraea
   evidence: schematic
@@ -1619,8 +1949,8 @@
       edge:
         - { at: [36.5, 34.45], via: curve }
         - { at: [36.95, 34.5], via: curve }
-        - { at: [37.15, 34.8], via: curve, note: the steppe east of Emesa }
-        - { at: [36.95, 35.1], via: curve, note: Arethusa inside }
+        - { at: [37.15, 34.8], via: curve, note: 'the steppe east of Emesa' }
+        - { at: [36.95, 35.1], via: curve, note: 'Arethusa inside' }
         - { at: [36.6, 35.1], via: curve }
         - { at: [36.42, 34.8], via: curve }
   sources:
@@ -1653,21 +1983,25 @@
     - method: outline
       edge:
         - at: [38.95, 38.0]
+          via: crest
           note: the Euphrates where it leaves the Taurus
         - at: [37.87, 37.06]
           pleiades: '658636'
           via: river
           note: down the Euphrates to Zeugma, which Pompey gave to Antiochus (Strabo 16.2.3)
         - at: [37.35, 37.0]
+          via: curve
           note: south of Doliche
-        - [36.85, 37.3]
-        - [36.45, 37.2]
-        - [36.5, 37.55]
+        - { at: [36.85, 37.3], via: curve }
+        - { at: [36.45, 37.2], via: curve }
+        - { at: [36.5, 37.55], via: curve }
         - at: [36.9, 37.62]
+          via: curve
           note: Germanicea
         - at: [37.4, 37.95]
-          note: the Taurus
-        - [38.3, 38.15]
+          via: crest
+          note: the Taurus, which the Euphrates cuts between Commagene and its neighbours (Strabo 11.14.2)
+        - { at: [38.3, 38.15], via: crest }
   sources:
     - source: strabo
       locator: '16.2.3'
@@ -1734,11 +2068,17 @@
       edge:
         - [34.95, 33.34]
         - at: [35.245, 33.34]
-          note: the mouth of the Leontes (Litani)
-        - [35.55, 33.28]
-        - [35.5, 33.08]
+          note: >-
+            the mouth of the Leontes (Litani)
+        - { at: [35.4, 33.32], via: curve }
+        - { at: [35.55, 33.26], via: curve }
+        - { at: [35.58, 33.12], via: curve }
+        - { at: [35.5, 33.03], via: curve }
+        - { at: [35.32, 33.02], via: curve }
         - at: [35.105, 33.09]
-          note: the Ladder of Tyre (Ras en-Naqura)
+          via: curve
+          note: >-
+            the Ladder of Tyre (Ras en-Naqura)
         - [34.9, 33.09]
   sources:
     - source: josephus-aj
@@ -1788,6 +2128,7 @@
         - [35.8, 33.72]
         - [35.7, 33.6]
         - [35.6, 33.3]
+        - [35.45, 33.22]
         - [35.245, 33.34]
         - [34.95, 33.34]
   sources:
@@ -1831,7 +2172,8 @@
       edge:
         - [34.9, 33.09]
         - [35.105, 33.09]
-        - [35.25, 33.05]
+        - [35.25, 33.07]
+        - [35.4, 33.0]
         - [35.4, 32.6]
         - [35.1, 32.6]
         - [34.9, 32.7]
@@ -1878,6 +2220,61 @@
     of Tyre and Carmel in the south. Cleopatra's from Antony's grant (AJ
     15.95; Plut. Antony 36.2). Two pieces, one atom. Takes its inland edges from ituraea and judaea.
 
+- id: batanaea
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [35.93, 32.66]
+          via: curve
+          note: the upper Yarmuk
+        - { at: [35.9, 32.9], via: curve, note: 'the edge of Gaulanitis, cut by paneas' }
+        - { at: [36.0, 33.1], via: curve }
+        - { at: [36.2, 33.14], via: curve, note: 'Aere inside' }
+        - { at: [36.34, 33.21], via: curve }
+        - {
+            at: [36.48, 33.24],
+            via: curve,
+            note: 'the north end of the Lejah (Trachonitis)',
+          }
+        - { at: [36.6, 33.15], via: curve }
+        - { at: [36.6, 33.0], via: curve }
+        - { at: [36.5, 32.86], via: curve }
+        - { at: [36.42, 32.72], via: curve }
+        - { at: [36.35, 32.55], via: curve }
+        - { at: [36.15, 32.55], via: curve, note: "Adraa (Der'a) in Batanaea" }
+  sources:
+    - source: josephus-aj
+      locator: '15.343'
+      quote: >-
+        he bestowed on him Trachon , and Batanea , and Auranitis
+      supports: [construction]
+    - source: josephus-bj
+      locator: '2.95'
+      quote: >-
+        but Batanea , and Trachonitis , and Auranitis , and certain parts of Zeno 's house about Jamnia , with a revenue of a hundred talents, were made subject to Philip
+      supports: [construction]
+    - { source: natural-earth }
+    - source: schurer-1890
+      locator: '§ 17, p. 11'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        is the rugged plateau south of Damascus, stretching on to Bostra, which is now called the Lejah.
+      supports: [construction]
+    - source: josephus-aj
+      locator: '17.23'
+      quote: >-
+        in the toparchy called Batanea , which country is bounded with Trachonitis
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Batanaea, the plain round Adraa (Der'a), with Trachonitis, the rocky plateau
+    of the Lejah to its north-east, both as Schürer places them, as far east as
+    the syria atom's desert edge allows the rest to be auranitis'. No line of
+    either is described: the edge is a rounded convention round the known
+    places.
+
 - id: syria
   evidence: schematic
   construction:
@@ -1885,7 +2282,9 @@
       edge:
         - at: [36.15, 36.72]
           note: the Syrian Gates, the frontier with Cilicia
-        - [36.4, 37.0]
+        - [36.3, 37.2]
+        - [36.4, 37.55]
+        - [36.6, 37.45]
         - [36.85, 37.3]
         - [37.35, 37.0]
         - [37.87, 37.06]
@@ -1912,7 +2311,8 @@
           note: Philadelphia (Rabbath Ammon)
         - [35.75, 31.8]
         - [35.3, 31.2]
-        - [34.8, 31.1]
+        - { at: [34.8, 31.1], via: curve }
+        - { at: [34.4, 31.06], via: curve }
         - at: [34.0, 31.1]
           note: between Raphia and Rhinocolura
         - [33.9, 31.5]
@@ -1962,6 +2362,46 @@
     Jordan. Commagene, the Amanus, Emesa, Ituraea, Judaea and Nabataea, drawn
     above, are cut out of it. The desert edge is a convention.
 
+- id: auranitis
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - { at: [36.3, 33.1], via: curve }
+        - { at: [36.55, 33.23], via: curve }
+        - { at: [36.75, 33.06], via: curve }
+        - { at: [36.86, 32.88], via: curve }
+        - { at: [36.91, 32.68], via: curve, note: 'the eastern slope of the Jebel Hauran' }
+        - { at: [36.82, 32.52], via: curve }
+        - { at: [36.64, 32.47], via: curve }
+        - {
+            at: [36.48, 32.57],
+            via: curve,
+            note: 'north of Bostra, which stayed Nabataean',
+          }
+        - { at: [36.25, 32.58], via: curve }
+        - { at: [36.15, 32.8], via: curve }
+  sources:
+    - source: josephus-aj
+      locator: '15.343'
+      quote: >-
+        he bestowed on him Trachon , and Batanea , and Auranitis
+      supports: [construction]
+    - { source: natural-earth }
+    - source: schurer-1890
+      locator: '§ 17, p. 12'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        Auranitis is undoubtedly the country round about the mountain peak, which now is called Jebel Hauran.
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Auranitis, which Schürer places round the Jebel Hauran, with Canatha: the
+    ground beyond the desert edge of the syria atom, which no earlier record
+    claims. No line of it is described: the eastern edge rounds the foot of the
+    mountain.
+
 - id: cyprus
   evidence: surveyed
   construction:
@@ -1977,21 +2417,41 @@
   construction:
     - method: outline
       edge:
+        - [39.8, 42.5]
         - [40.3, 41.6]
         - [40.3, 40.95]
-        - at: [40.9, 40.8]
-          note: the crest of the Pontic range east of Trapezus
-        - [42.0, 41.1]
+        - at: [40.45, 40.62]
+          note: >-
+            behind Trapezus
+        - at: [41.16, 40.83]
+          via: crest
+          note: >-
+            the crest of the Pontic range (the Kaçkar), where the Scydises joins the Moschian mountains above Colchis (Strabo 12.3.18)
+        - at: [42.0, 41.15]
+          via: curve
         - at: [43.0, 41.5]
-          note: Meskheti
-        - at: [43.4, 42.05]
-          note: the Likhi range, towards Iberia
-        - at: [42.0, 43.1]
-          note: the Caucasus
-        - at: [41.0, 43.0]
-          note: Dioscurias
-        - [40.6, 43.4]
-        - [39.8, 42.5]
+          via: curve
+          note: >-
+            the Moschian country, shared with Iberia and Armenia (Strabo 11.2.18)
+        - at: [43.15, 41.8]
+          via: curve
+        - at: [43.45, 42.1]
+          via: crest
+          note: >-
+            the Likhi range, crossed by the pass from Sarapana into Iberia (Strabo 11.3.4)
+        - { at: [43.6, 42.45], via: curve }
+        - at: [43.75, 42.68]
+          via: curve
+          note: the Caucasus at the head of the Likhi range
+        - { at: [43.2, 42.7], via: curve }
+        - at: [42.6, 42.82]
+          via: curve
+          note: under the heights held by the Soanes (Strabo 11.2.19)
+        - { at: [42.0, 42.95], via: curve }
+        - at: [41.3, 43.2]
+          via: curve
+          note: above Dioscurias
+        - { at: [40.6, 43.4], via: curve }
   sources:
     - source: strabo
       locator: '11.2.16'
@@ -2029,32 +2489,71 @@
         shut in by rocks, by strongholds, and by rivers that run through
         ravines.
       supports: [construction]
+    - source: strabo
+      locator: '12.3.18'
+      quote: >-
+        Two mountains cross the country of these people, not only the Scydises,
+        a very rugged mountain, which joins the Moschian Mountains above Colchis
+      supports: [construction]
+    - source: strabo
+      locator: '11.2.19'
+      quote: >-
+        Near them are the Soanes, who are no less filthy, but superior to them in
+        power … and hold possession of the heights of the Caucasus above
+        Dioscurias. They have a king
+      supports: [construction]
     - { source: appian, locator: 'Mithr. 114' }
     - { source: braund-1994, locator: 'pp. 152–170' }
   confidence: uncertain
   review: needs-check
   note: >-
     The Phasis basin and the coast to Dioscurias, where Pompey made Aristarchus
-    dynast in 63 (Appian Mithr. 114). Takes the coast east of Trapezus from
-    galatia-pontus.
+    dynast in 63 (Appian Mithr. 114). East, the Likhi range, which divides the
+    Phasis from the Cyrus; south, the Pontic range and the Moschian country,
+    where the line is a convention. North, a curve under the high Caucasus,
+    which the Soanes held with a king of their own (Strabo 11.2.19). Takes the
+    coast east of Trapezus from galatia-pontus.
 
 - id: iberia-caucasia
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [43.4, 42.05]
-        - [43.0, 41.5]
-        - [43.6, 41.25]
-        - at: [44.6, 41.15]
-          note: the Kura valley below Mtskheta
-        - [45.3, 41.15]
-        - at: [45.9, 41.7]
-          note: the Alazani, towards Albania
-        - at: [45.6, 42.25]
-          note: the crest of the Caucasus
-        - [44.5, 42.7]
-        - [42.0, 43.1]
+        - at: [43.75, 42.68]
+          note: >-
+            the Caucasus at the head of the Likhi range
+        - at: [43.45, 42.1]
+          via: crest
+        - at: [43.15, 41.8]
+          via: crest
+        - at: [43.9, 41.68]
+          via: curve
+          note: >-
+            the Trialeti range south of the Cyrus: Gogarene, beyond it, was taken from the Iberians by Armenia (Strabo 11.14.5)
+        - at: [44.55, 41.62]
+          via: curve
+        - at: [45.2, 41.68]
+          via: curve
+        - at: [46.3, 41.57]
+          via: curve
+          note: >-
+            the Alazon, which separates Iberians from Albanians (Pliny 6.29)
+        - at: [45.46, 42.01]
+          via: river
+          note: >-
+            up the Alazon to the Caucasus
+        - at: [45.75, 42.5]
+          via: crest
+          note: >-
+            the crest of the Caucasus
+        - at: [45.1, 42.6]
+          via: crest
+        - at: [44.5, 42.55]
+          via: crest
+          note: >-
+            the pass of the Aragus (Strabo 11.3.5)
+        - at: [44.1, 42.62]
+          via: crest
   sources:
     - source: strabo
       locator: '11.3.2'
@@ -2080,35 +2579,76 @@
         They dwell on both sides of the Cyrnus, adjoining the Albanians on the
         one hand and the Armenians on the other
       supports: [construction]
+    - source: strabo
+      locator: '11.14.5'
+      quote: >-
+        and the country along the side of Mt. Paryadres and Chorsene
+        and Gogarene, which last is on the far side of the Cyrus
+        River, from that of the Iberians
+      supports: [construction]
+    - source: pliny-nh
+      locator: '6.29'
+      quote: >-
+        The whole plain which extends away from the river Cyrus is
+        inhabited by the nation of the Albani, and, after them, by
+        that of the Iberi, who are separated from them by the river
+        Alazon, which flows into the Cyrus from the Caucasian chain.
+      supports: [construction]
     - { source: cassius-dio, locator: '37.1–2' }
     - { source: strabo, locator: '11.3.1–6' }
     - { source: braund-1994, locator: 'pp. 152–170' }
   confidence: uncertain
   review: needs-check
   note: >-
-    Artoces' kingdom on the upper Kura round Mtskheta, between the Caucasus and
-    the Likhi range, which Pompey invaded in 65 (Dio 37.1–2). Takes the Likhi
-    range from colchis.
+    Artoces' kingdom on the upper Kura round Mtskheta, which Pompey invaded
+    in 65 (Dio 37.1-2): between the crest of the Caucasus, the Likhi range
+    and the Alazon, which parts it from Albania (Pliny 6.29). Its south side
+    is a convention along the Trialeti range: Iberians lived on both sides
+    of the Cyrus (Dio 37.1.1), but Gogarene beyond it was by then Armenia's
+    (Strabo 11.14.4-5).
 
 - id: albania
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [45.6, 42.25]
-        - [45.9, 41.7]
-        - [45.3, 41.15]
-        - at: [46.5, 40.8]
-          note: the Kura
-        - at: [48.0, 39.8]
-          note: the lower Araxes
-        - [49.4, 39.3]
+        - at: [45.75, 42.5]
+          note: >-
+            the Caucasus
+        - at: [45.46, 42.01]
+        - at: [46.3, 41.57]
+          via: river
+          note: >-
+            down the Alazon
+        - at: [46.71, 40.96]
+          via: river
+          note: >-
+            the Alazon's junction with the Cyrus
+        - at: [48.55, 40.08]
+          via: river
+          note: >-
+            down the Cyrus, to which the Albanians come down (Pliny 6.39), to the Araxes
+        - at: [49.3, 39.35]
+          via: river
+          note: >-
+            the mouth of the Cyrus
         - [50.6, 40.3]
         - [50.0, 41.0]
-        - at: [48.6, 41.8]
-          note: the Caspian shore at Derbent
-        - at: [47.5, 42.0]
-          note: the crest of the Caucasus
+        - at: [48.65, 41.88]
+          note: >-
+            the Caspian shore at Derbent
+        - at: [48.3, 41.65]
+          via: curve
+        - at: [47.86, 41.25]
+          via: curve
+          note: >-
+            the Caucasus (Bazardüzü)
+        - at: [47.35, 41.62]
+          via: crest
+        - at: [46.7, 41.9]
+          via: crest
+        - at: [46.2, 42.15]
+          via: crest
   sources:
     - source: strabo
       locator: '11.4.1'
@@ -2132,33 +2672,65 @@
         whom the Iberians extend to the Moschian mountains and the Euxine Sea,
         while the Albanians lie to the eastward as far as the Caspian Sea.
       supports: [construction]
+    - source: pliny-nh
+      locator: '6.39'
+      quote: >-
+        This nation, which lies along the Caucasian chain, comes down,
+        as we have previously stated, as far as the river Cyrus, which
+        forms the boundary of Armenia and Iberia.
+      supports: [construction]
     - { source: plutarch, locator: 'Pompey 35' }
     - { source: cassius-dio, locator: '37.3–5' }
   confidence: uncertain
   review: needs-check
   note: >-
-    Oroeses' Albania, between the Caucasus, the Caspian and the Kura–Araxes
-    lowland (Strabo 11.4). Its eastern half lies beyond the map's frame. Takes
-    its border with Iberia from iberia-caucasia.
+    Oroeses' Albania, between the crest of the Caucasus, the Caspian, the
+    Cyrus (Kura), to which its people came down (Pliny 6.39), and the Alazon
+    towards Iberia (Pliny 6.29). The stretch to Derbent is a convention: the
+    sources give the mountains as the northern side and no point on the
+    shore (Strabo 11.4.1). Its eastern half lies beyond the map's frame.
+    Takes its border with Iberia from iberia-caucasia.
 
 - id: atropatene
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [44.9, 39.35]
-          note: the Araxes, the frontier with Armenia
-        - [46.5, 39.35]
-        - [48.0, 39.8]
-        - at: [48.9, 38.6]
-          note: the Caspian at the Talysh
-        - [49.2, 37.6]
-        - at: [48.5, 36.9]
-          note: the Amardus (Sefid Rud)
-        - [47.5, 36.3]
-        - at: [45.8, 36.5]
-          note: south of Lake Urmia
-        - [44.8, 37.6]
+        - at: [45.45, 39.15]
+          note: >-
+            the Araxes, the boundary with Armenia (Strabo 11.13.3)
+        - at: [48.45, 39.98]
+          via: river
+          note: >-
+            down the Araxes to the Cyrus
+        - [48.3, 40.35]
+        - [49.6, 39.5]
+        - [49.4, 38.5]
+        - [49.5, 37.6]
+        - at: [48.6, 36.95]
+          via: curve
+          note: >-
+            the mountains of the Cadusii and Amardi in the north-east (Strabo 11.13.3)
+        - at: [47.6, 36.35]
+          via: curve
+          note: >-
+            towards Greater Media, where no line is described
+        - at: [46.6, 36.3]
+          via: curve
+        - at: [45.6, 36.6]
+          via: curve
+          note: >-
+            south of Lake Urmia
+        - at: [44.95, 37.1]
+          via: curve
+        - at: [44.72, 37.75]
+          via: curve
+          note: >-
+            west of Lake Urmia (Mantiane), which reaches as far as Atropatia (Strabo 11.14.8)
+        - at: [44.75, 38.4]
+          via: curve
+        - at: [45.05, 38.9]
+          via: curve
   sources:
     - source: strabo
       locator: '11.13.2'
@@ -2186,23 +2758,37 @@
         largest salt water lake after Lake Maeotis, as they say, extending as
         far as Atropatia
       supports: [construction]
+    - source: strabo
+      locator: '11.13.3'
+      quote: >-
+        This fortress is distant from the Araxes, which forms the
+        boundary between Armenia and Atropene, two thousand four
+        hundred stadia
+      supports: [construction]
     - { source: schottky-1989 }
   confidence: uncertain
   review: needs-check
   note: >-
-    Media Atropatene, the kingdom of Gazaka round Lake Urmia, bounded by
-    Armenia on the Araxes and Greater Media to the south (Strabo 11.13); a
-    vassal of Parthia in this window. Takes the lower Araxes from albania.
+    Media Atropatene, the kingdom of Gazaca round Lake Urmia, bounded by
+    Armenia on the Araxes (Strabo 11.13.3), with Greater Media to the east
+    and south (11.13.2), where no line is described and the edge is a curve;
+    so is its side towards Lake Van. A vassal of Parthia for much of this
+    window.
 
 - id: sophene
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [38.6, 38.1]
+        - at: [38.72, 38.42]
+          via: river
+          note: down the Euphrates, with Melitene across it in Cappadocia (Strabo 12.2.1)
+        - at: [38.95, 38.0]
           note: armenia's corner on the Euphrates below Melitene
-        - [39.2, 37.9]
+        - { at: [39.2, 37.9], via: curve }
+        - { at: [39.7, 37.82], via: curve }
         - at: [40.2, 37.85]
+          via: curve
           note: the Tigris at Amida, armenia's line
         - at: [40.9, 38.35]
           via: curve
@@ -2241,7 +2827,7 @@
     city Carcathiocerta (11.14.2). Tigranes put down its last king, Artanes
     (11.14.15). A kingdom of its own until Tigranes' accession, c. 95.
     Its northern edge is a convention along the Antitaurus. Takes its western
-    and southern edges from armenia's.
+    side from armenia's.
 
 - id: armenia
   evidence: schematic
@@ -2250,26 +2836,42 @@
       edge:
         - [38.3, 39.6]
         - [39.5, 40.9]
-        - [42.0, 41.1]
-        - [43.0, 41.5]
-        - [43.6, 41.25]
-        - [45.3, 41.15]
-        - [46.5, 40.8]
-        - at: [47.6, 40.2]
-          note: the Kura–Araxes lowland between Albania and Atropatene, given to Armenia by convention
-        - [48.0, 39.8]
-        - [46.5, 39.35]
-        - [44.9, 39.35]
-        - [44.8, 37.6]
-        - at: [44.2, 37.45]
-          note: the Zagros above Gordyene
-        - at: [42.2, 37.3]
-          note: Gordyene, which Afranius took from the Parthians and gave to Tigranes (Dio 37.5.3–4)
-        - [41.2, 37.55]
+        - [41.9, 41.3]
+        - [43.0, 41.6]
+        - [43.4, 42.0]
+        - [45.9, 41.8]
+        - [46.9, 41.4]
+        - [48.9, 40.35]
+        - [47.0, 38.9]
+        - [45.6, 38.8]
+        - [45.0, 38.4]
+        - at: [44.8, 37.6]
+        - at: [44.2, 37.4]
+          via: curve
+          note: >-
+            the mountains above Gordyene
+        - at: [43.3, 37.25]
+          via: curve
+        - at: [42.2, 37.33]
+          via: curve
+          note: >-
+            Gordyene, which Afranius took from the Parthians and gave to Tigranes (Dio 37.5.3-4)
+        - at: [41.3, 37.45]
+          via: curve
+          note: >-
+            Masius, part of the Taurus that separates Armenia from Mesopotamia (Strabo 11.12.4)
         - at: [40.2, 37.85]
-          note: the Tigris at Amida
-        - [39.2, 37.9]
-        - [38.6, 38.1]
+          via: curve
+          note: >-
+            the Tigris at Amida
+        - at: [39.7, 37.88]
+          via: curve
+        - at: [39.2, 37.95]
+          via: curve
+        - at: [38.95, 38.0]
+        - at: [38.72, 38.42]
+          note: >-
+            the Euphrates, with Melitene and Cappadocia across it (Strabo 12.2.1)
   sources:
     - source: strabo
       locator: '11.14.1'
@@ -2311,6 +2913,13 @@
         was quarrelling with Tigranes … sent Afranius into the territory at
         once, and having occupied it without a battle, gave it to Tigranes
       supports: [construction]
+    - source: strabo
+      locator: '11.14.4'
+      quote: >-
+        Chorsene and Cambysene are the most northerly and the most
+        subject to snows, bordering on the Caucasian mountains and
+        Iberia and Colchis.
+      supports: [construction]
     - { source: cassius-dio, locator: '36.52–53' }
     - { source: sherwin-white-1984, locator: 'chs. 10–12' }
   confidence: uncertain
@@ -2322,7 +2931,9 @@
     drawn, nor is Gordyene's own history (its king Zarbienus under Tigranes,
     Plut. Lucullus 21, 29; Parthian in 66–65, Dio 37.5.3–4). Takes the
     Euphrates from armenia-minor and cappadocia, the Caucasian kingdoms' lines
-    from theirs, and the Araxes from atropatene.
+    from theirs, and the Araxes from atropatene. Gogarene and Cambysene, up to
+    the Cyrus and the Caucasian kingdoms, are Armenia's (Strabo 11.14.4-5).
+    South, a curve along the Taurus, which parts it from Mesopotamia.
 
 - id: parthia
   evidence: schematic
@@ -2352,16 +2963,20 @@
         - at: [56.0, 38.5]
           note: north of the Kopet Dag, against the Dahae
         - [53.5, 37.2]
-        - [49.2, 37.6]
-        - [48.5, 36.9]
-        - [45.8, 36.5]
+        - [49.5, 37.6]
+        - [48.3, 37.2]
+        - [47.0, 36.8]
+        - [45.6, 37.0]
+        - [45.0, 37.6]
         - [44.8, 37.6]
-        - [44.2, 37.45]
-        - [42.2, 37.3]
-        - [41.2, 37.55]
+        - [44.2, 37.55]
+        - [42.2, 37.55]
+        - { at: [41.2, 37.65], via: curve }
         - at: [39.9, 37.0]
+          via: curve
           note: south of Osroene, whose extent is not drawn
         - at: [39.1, 36.6]
+          via: curve
           note: the Balikh
   sources:
     - source: strabo
@@ -2392,14 +3007,21 @@
     - method: outline
       edge:
         - at: [29.2, 37.1]
-          note: asia-phrygia's old line against the Lycian side, kept
+          via: curve
+          note: asia-phrygia's line against the Lycian side
         - at: [29.7, 37.05]
+          via: curve
           note: north of Balbura, which was one of the four cities
-        - [29.85, 37.15]
-        - [29.8, 37.35]
-        - [29.5, 37.45]
-        - [29.2, 37.35]
-        - [29.15, 37.2]
+        - at: [29.85, 37.15]
+          via: curve
+        - at: [29.8, 37.35]
+          via: curve
+        - at: [29.5, 37.45]
+          via: curve
+        - at: [29.2, 37.35]
+          via: curve
+        - at: [29.12, 37.22]
+          via: curve
   anchor:
     at: [29.49, 37.2]
     note: Cibyra
@@ -2443,22 +3065,44 @@
   construction:
     - method: outline
       edge:
-        - at: [28.9, 37.55]
-          note: the Maeander valley west of Laodicea
-        - [29.0, 38.05]
-        - [29.45, 38.45]
-        - at: [30.2, 38.95]
-          note: north of the district of Synnada, against Phrygia Epictetus
-        - [31.0, 39.0]
+        - at: [28.97, 37.92]
+          via: curve
+          note: the junction of the Maeander and the Lycus (Magie I 383)
+        - at: [29.1, 38.25]
+          via: curve
+        - at: [29.4, 38.6]
+          via: curve
+        - at: [29.744, 38.924]
+          via: curve
+          pleiades: '609361'
+          note: Mount Dindymus, where the Tembris rises
+        - at: [30.4, 39.0]
+          via: crest
+          note: the southern watershed of the Sangarius (Magie I 383)
+        - at: [31.15, 39.02]
+          via: crest
+          note: the watershed by the Emir Dağ
         - at: [31.25, 38.55]
+          via: curve
           note: west of Philomelium, which was Lycaonian (Cicero Att. 5.20.1)
+        - at: [31.08, 38.2]
+          via: curve
+          note: Antioch near Pisidia outside
         - at: [30.95, 37.95]
+          via: curve
           note: west of Lake Karalis; Pisidia was Cilician
-        - [30.55, 37.75]
-        - [30.1, 37.45]
-        - at: [29.7, 37.05]
+        - at: [30.55, 37.75]
+          via: curve
+        - at: [30.1, 37.45]
+          via: curve
+        - at: [29.65, 37.16]
+          via: curve
           note: the Cibyratis, north of Balbura and Bubon, which were Lycian
-        - [29.2, 37.1]
+        - at: [29.2, 37.22]
+          via: curve
+        - at: [28.9, 37.55]
+          via: curve
+          note: the Maeander valley west of Laodicea
   sources:
     - source: magie-1950
       locator: 'vol. I, pp. 383–384'
@@ -2491,12 +3135,15 @@
   confidence: probable
   review: draft
   note: >-
-    The three Phrygian assize districts — the Cibyratic (held at Laodicea), the
-    Apamean and the Synnadic — which passed from Asia to Cilicia c. 57/56 and
-    back to Asia under the proconsul C. Fannius in 49 (Dmitriev n. 80, after
-    Magie and Sherk RDGE 52). Cicero held assizes for them as governor of
-    Cilicia in 50 (Att. 5.21.9). The district lines are approximate. Cibyra's
-    own land is its own atom (cibyra), cut out of this one.
+    The three Phrygian assize districts — the Cibyratic (held at Laodicea),
+    the Apamean and the Synnadic — which passed from Asia to Cilicia c. 57/56
+    and back to Asia under the proconsul C. Fannius in 49 (Dmitriev n. 80,
+    after Magie and Sherk RDGE 52). Cicero held assizes for them as governor
+    of Cilicia in 50 (Att. 5.21.9). The north side follows the southern
+    watershed of the Sangarius, which Magie gives as the limit of this
+    territory, from Mount Dindymus to the Emir Dağ; the other sides are
+    approximate. Cibyra's own land is its own atom (cibyra), cut out of this
+    one.
 
 - id: bubon-balbura
   evidence: schematic
@@ -2504,16 +3151,25 @@
     - method: outline
       edge:
         - at: [29.15, 37.2]
+          via: curve
           note: drawn into cibyra and asia-phrygia, which take the northern line
-        - [29.85, 37.2]
+        - at: [29.5, 37.25]
+          via: curve
+        - at: [29.85, 37.2]
+          via: curve
         - at: [29.75, 36.95]
+          via: curve
           note: east of Balbura (Pleiades 638789)
         - at: [29.68, 36.72]
+          via: curve
           note: south of Oenoanda (Pleiades 639013)
-        - [29.45, 36.7]
+        - at: [29.45, 36.7]
+          via: curve
         - at: [29.28, 36.85]
+          via: curve
           note: west of Bubon (Pleiades 638792)
-        - [29.12, 37.0]
+        - at: [29.12, 37.0]
+          via: curve
   sources:
     - source: strabo
       locator: '13.4.17'
@@ -2544,25 +3200,51 @@
     northern line from cibyra and asia-phrygia.
 
 - id: asia
-  evidence: derived
+  evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [28.42, 40.39]
-          note: mouth of the Rhyndacus, the frontier with Bithynia
-        - [28.6, 40.1]
-        - at: [29.2, 40.07]
+        - [28.53, 40.45]
+        - at: [28.53, 40.38]
+          note: mouth of the Rhyndacus
+        - at: [28.55, 40.18]
+          via: river
+          note: up the Rhyndacus to its lake, which divides Asia from Bithynia (Pliny NH 5.142)
+        - at: [28.8, 40.1]
+          via: curve
+        - at: [29.22, 40.07]
+          via: curve
           note: Mysian Olympus (Uludağ)
-        - [29.8, 39.95]
-        - [30.4, 39.95]
-        - at: [30.8, 39.85]
-          note: east of Dorylaeum, which was Asian
-        - [31.4, 39.5]
-        - [31.6, 39.05]
-        - [31.65, 38.85]
-        - [31.3, 38.3]
-        - [30.6, 37.5]
-        - [29.8, 36.95]
+        - at: [29.65, 39.97]
+          via: curve
+        - at: [30.05, 39.93]
+          via: curve
+        - at: [30.45, 39.94]
+          via: crest
+          note: the Boz Dağ, the northern limit of Phrygia Epictetus (Magie)
+        - at: [31.0, 39.9]
+          via: crest
+        - at: [31.3, 39.6]
+          via: curve
+        - at: [31.42, 39.15]
+          via: curve
+          note: between Orcistus and Amorium and Pessinus, which was Galatian
+        - at: [31.65, 38.85]
+          via: curve
+        - at: [31.45, 38.65]
+          via: curve
+        - at: [31.25, 38.55]
+          via: curve
+          note: the corner of asia-phrygia west of Philomelium
+        - at: [30.9, 38.35]
+          via: curve
+          note: inside asia-phrygia, which is cut out, so that Asia has no ground of its own on its far side
+        - at: [30.2, 37.9]
+          via: curve
+        - at: [29.5, 37.35]
+          via: curve
+        - at: [29.15, 36.99]
+          via: curve
         - at: [28.95, 36.95]
           note: the Calbis (Dalaman), beyond which lay Caunus and Lycia
         - [28.45, 37.0]
@@ -2584,8 +3266,22 @@
         - [26.68, 40.38]
         - [26.85, 40.46]
         - [27.5, 40.6]
-        - [28.3, 40.5]
+        - [28.3, 40.55]
   sources:
+    - source: pliny-nh
+      locator: '5.142'
+      quote: >-
+        this last river rises in Lake Artynias, near Miletopolis , and
+        receives the Macestos, and many other streams, dividing in its course
+        Asia from Bithynia
+      supports: [construction]
+    - source: magie-1950
+      locator: 'vol. II, p. 758'
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        Its northern limit was probably the Boz Dag, which forms the southern
+        watershed of the middle Sangarius
+      supports: [construction]
     - source: strabo
       locator: '17.3.25'
       quote: >-
@@ -2606,12 +3302,15 @@
   review: draft
   note: >-
     Mysia, Lydia, Ionia, Caria and Phrygia Epictetus, with Tenedos, Lesbos,
-    Chios, Samos, Icaria and Cos. Left out: the Rhodian Peraea and Lycia (free),
-    Lemnos and Imbros (Athenian). Takes the Phrygian districts' line from
-    asia-phrygia.
+    Chios, Samos, Icaria and Cos. Left out: the Rhodian Peraea and Lycia
+    (free), Lemnos and Imbros (Athenian). Against Bithynia the lower Rhyndacus
+    (Pliny NH 5.142) and on the north-east the Boz Dag, Magie's probable limit
+    of Phrygia Epictetus; the rest of the inland edge is a convention past
+    known towns, so the outline is schematic. Takes the Phrygian districts'
+    line from asia-phrygia.
 
 - id: bithynia
-  evidence: derived
+  evidence: schematic
   construction:
     - method: outline
       edge:
@@ -2626,16 +3325,38 @@
         - at: [32.31, 41.63]
           pleiades: '845036'
           note: the Parthenius
-        - [32.3, 41.2]
-        - [31.9, 40.75]
-        - at: [31.4, 40.0]
-          note: the Sangarius, towards Galatia
-        - [31.3, 39.8]
-        - [30.4, 39.7]
-        - [29.5, 39.8]
-        - [28.5, 39.9]
-        - [28.2, 40.2]
+        - at: [32.45, 41.35]
+          via: river
+          note: up the Parthenius, the Paphlagonians on the far side
+        - at: [32.2, 41.0]
+          via: curve
+        - at: [31.95, 40.7]
+          via: curve
+        - at: [31.9, 40.3]
+          via: curve
+        - at: [31.75, 40.02]
+          via: curve
+          note: Juliopolis (Gordiucome) inside
+        - at: [31.4, 39.9]
+          via: curve
+          note: towards the Sangarius and Galatia
+        - at: [31.0, 39.7]
+          via: curve
+        - at: [30.4, 39.7]
+          via: curve
+        - at: [29.5, 39.8]
+          via: curve
+        - at: [28.5, 39.9]
+          via: curve
+        - at: [28.2, 40.2]
+          via: curve
   sources:
+    - source: pliny-nh
+      locator: '5.149'
+      quote: >-
+        In the interior of Bithynia are the colony of Apamea , the Agrippenses
+        , the Juliopolitae , and Bithynion
+      supports: [construction]
     - source: strabo
       locator: '12.4.1'
       quote: >-
@@ -2661,19 +3382,26 @@
   review: draft
   note: >-
     The kingdom Nicomedes IV bequeathed in 74, from the Rhyndacus and Olympus
-    to the Parthenius. Takes the Rhyndacus–Olympus line from asia. Strabo
-    bounds Bithynia's coast at the Sangarius (12.4.1) and has Mithridates'
-    coast run west as far as Heraclea, which the Romans then added to Pontus
-    (12.3.2): the stretch from the Sangarius to the Parthenius, with Heraclea,
-    was not the Bithynian king's, and is drawn here only because no atom
-    separates it.
+    to the Parthenius. Takes the Rhyndacus and Olympus line from asia, and
+    follows the lower Parthenius. The southern and eastern edges towards
+    Galatia are conventions, drawn to keep Juliopolis (Gordiucome) inside;
+    Pliny's river Hieras, which parted Bithynia from Galatia, is not
+    identified. Strabo bounds Bithynia's coast at the Sangarius (12.4.1) and
+    has Mithridates' coast run west as far as Heraclea, which the Romans then
+    added to Pontus (12.3.2): the stretch from the Sangarius to the
+    Parthenius, with Heraclea, was not the Bithynian king's, and is drawn here
+    only because no atom separates it.
 
 - id: comana-pontica
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - { at: [36.1, 40.5], via: curve, note: the temple territory of Comana on the Iris }
+        - {
+            at: [36.1, 40.5],
+            via: curve,
+            note: 'the temple territory of Comana on the Iris',
+          }
         - { at: [36.55, 40.52], via: curve }
         - { at: [36.62, 40.25], via: curve }
         - { at: [36.15, 40.2], via: curve }
@@ -2711,31 +3439,164 @@
     rests only on Strabo's naming the town (12.3.32), and its size is a
     convention.
 
+- id: phazemonitis
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [34.81, 41.17]
+          note: the Halys, where the Amaseians' Pimolisene ends
+        - at: [35.52, 41.29]
+          via: river
+          note: down the Halys round its bend, past Neapolis
+        - {
+            at: [35.75, 41.2],
+            via: curve,
+            note: 'the edge of Gazelonitis and the Amisene, behind the coastal range',
+          }
+        - { at: [36.0, 41.04], via: curve }
+        - {
+            at: [36.13, 40.92],
+            via: curve,
+            note: 'Phanaroea beyond the lake Stephane (Ladik)',
+          }
+        - { at: [36.02, 40.83], via: curve }
+        - { at: [35.8, 40.87], via: curve }
+        - {
+            at: [35.62, 40.93],
+            via: curve,
+            note: 'the hot springs of the Phazemonitae (Havza) inside',
+          }
+        - { at: [35.33, 41.0], via: curve, note: 'Sagylium inside' }
+        - { at: [35.05, 41.07], via: curve }
+  sources:
+    - source: strabo
+      locator: 12.3.38
+      quote: >-
+        The northern side of this country is bounded by Gazelonitis and the country
+        of the Amisenians; the western by the Halys River; the eastern by Phanaroea;
+        and the remaining side by my country, that of the Amaseians
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Phazemonitis, with Pompey's city of Neapolis, which went to the kings of
+    Paphlagonia and with them into the province of Galatia in 6/5 BCE (Magie I
+    465). Strabo bounds it by Gazelonitis and the Amisene, the Halys, Phanaroea
+    and the Amaseians, and puts the lake Stephane in it (12.3.38). The Halys
+    side follows the river; the others are rounded conventions round Neapolis,
+    the lake, the hot springs and Sagylium. Cut out of pontus-inner.
+
+- id: amaseia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [35.1, 41.1]
+        - at: [34.81, 41.17]
+          note: the Halys
+        - at: [34.67, 40.67]
+          via: river
+          note: up the Halys past Pimolisa, the Pimolisene
+        - { at: [34.72, 40.42], via: curve, note: 'Ximene' }
+        - { at: [35.1, 40.3], via: curve, note: 'the edge of the Trocmi' }
+        - { at: [35.6, 39.98], via: curve }
+        - { at: [36.1, 39.9], via: curve }
+        - at: [36.3, 39.98]
+          note: Sebastopolis (Carana) inside
+        - at: [36.0, 40.13]
+          via: crest
+          note: the range between the Scylax and the territory of Zela (Magie)
+        - at: [35.72, 40.23]
+          via: crest
+        - { at: [35.63, 40.36], via: curve, note: 'west of Zela' }
+        - { at: [35.75, 40.46], via: curve }
+        - { at: [36.0, 40.5], via: curve }
+        - { at: [36.12, 40.65], via: curve, note: 'towards Phanaroea' }
+        - { at: [36.08, 40.88], via: curve }
+        - [35.6, 41.05]
+  sources:
+    - source: strabo
+      locator: 12.3.39
+      quote: >-
+        the breadth from the north to the south extends, not only to Zelitis,
+        but also to Greater Cappadocia, as far as the Trocmi
+      supports: [construction]
+    - source: magie-1950
+      locator: vol. I, p. 466
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        it also straightened this section of the eastern frontier, which was now
+        formed by the mountain-range extending along the right bank of the
+        Scylax and separating the river-basin from the territory of Zela
+      supports: [construction]
+    - source: strabo
+      locator: '12.3.39'
+      quote: >-
+        then comes the Diacopene and Pimolisene country, all of which is fertile, extending to the Halys River.
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The country of Amaseia: north along the Halys through the Pimolisene, west
+    and south through Babanomus and Ximene to Cappadocia and the Trocmi (Strabo
+    12.3.39), with the Scylax valley and Carana, added to the province of
+    Galatia in 3/2 BCE (Magie I 465–466). Zela stayed with Pontus, and Magie
+    puts that frontier on the range along the Scylax. The Halys and that range
+    are the only sides with a line; the rest is a rounded convention. Cut out of
+    pontus-inner.
+
 - id: pontus-inner
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [34.95, 40.9]
-          note: the Halys
-        - [35.25, 41.2]
+        - [35.4, 40.6]
+        - [35.5, 41.0]
         - at: [35.9, 41.1]
+          via: curve
           note: behind the coastal range; Amisus stays with the coast
-        - [36.6, 41.0]
-        - at: [37.35, 41.0]
+        - at: [36.3, 41.02]
+          via: curve
+        - at: [36.8, 41.05]
+          via: curve
+        - at: [37.3, 40.98]
+          via: curve
           note: behind Themiscyra
-        - [37.4, 40.9]
-        - at: [37.1, 40.55]
-          note: Diospolis (Cabira) inside
-        - [37.35, 40.1]
-        - at: [37.2, 39.6]
+        - at: [37.45, 40.65]
+          via: crest
+          note: the Paryadres, the eastern side of Pontus (Strabo 12.3.28)
+        - at: [37.85, 40.3]
+          via: crest
+        - at: [37.8, 39.95]
+          via: curve
+          note: east of Camisa in Camisene, which Pompey joined to Megalopolis (Strabo 12.3.37)
+        - at: [37.5, 39.65]
+          via: curve
+        - at: [37.05, 39.55]
+          via: curve
           note: south of Megalopolis (Sebasteia)
-        - [36.7, 39.6]
-        - [36.1, 39.95]
-        - at: [35.6, 40.15]
-          note: south of Zela
-        - [35.1, 40.45]
+        - at: [36.6, 39.65]
+          via: curve
+        - at: [36.2, 39.93]
+          via: curve
+        - at: [35.85, 40.1]
+          via: curve
+        - at: [35.5, 40.2]
+          via: curve
   sources:
+    - source: strabo
+      locator: '12.3.18'
+      quote: >-
+        the Paryadres , which extends from the region of Sidene and Themiscyra
+        to Lesser Armenia and forms the eastern side of Pontus
+      supports: [construction]
+    - source: strabo
+      locator: '12.3.37'
+      quote: >-
+        he united the latter and Culupene and Camisene into one state; the
+        latter two border on both Lesser Armenia and Laviansene
+      supports: [construction]
     - source: magie-1950
       locator: 'vol. I, pp. 434–435'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -2782,14 +3643,59 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Inner Pontus east of the Halys: Amaseia, Phanaroea with Diospolis
-    (Cabira), Zela, Megalopolis (Sebasteia) and eastern Phazemonitis with
-    Neapolis. Its own atom because Antony gave it to
-    kings while the coast stayed in the province: Amaseia "was also given to
-    kings" (Strabo 12.3.39), and Polemon took the land east of the Iris, and
-    very probably Amaseia (Magie I 434–435). The Zela temple state and
-    Ateporix's principality lay inside it and cannot be separated. The line
-    behind the coast is a convention. Takes Comana's ground from comana-pontica.
+    Inner Pontus east of the Halys: Phanaroea with Diospolis (Cabira), Zela
+    and Megalopolis (Sebasteia) with Culupene and Camisene. Its own atom
+    because Antony gave it to kings while the coast stayed in the province:
+    Polemon took the land east of the Iris (Magie I 434–435), and Pythodoris
+    held it after him (Strabo 12.3.37). On the east the Paryadres, the eastern
+    side of Pontus (Strabo 12.3.18), and Camisene, which bordered Lesser
+    Armenia (12.3.37). Amaseia and Phazemonitis, which passed to Galatia, are
+    cut out of it. The Zela temple state lies inside it and cannot be
+    separated. The line behind the coast is a convention. Takes Comana's
+    ground from comana-pontica.
+
+- id: amnias
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [33.4, 41.38]
+          note: the head of the Amnias
+        - at: [33.9, 41.68]
+          via: crest
+          note: the watershed between the Amnias and the sea
+        - { at: [34.5, 41.72], via: crest }
+        - { at: [35.05, 41.45], via: crest }
+        - [35.13, 41.37]
+        - at: [34.81, 41.17]
+          via: river
+          note: up the Halys
+        - { at: [34.4, 41.2], via: crest }
+        - at: [33.87, 41.1]
+          via: crest
+          note: Mount Olgassys
+        - { at: [33.4, 41.15], via: crest }
+        - { at: [33.3, 41.27], via: curve }
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 434
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        the basin of the river Amnias with the city of Pompeiopolis
+      supports: [construction]
+    - source: strabo
+      locator: '12.3.40'
+      quote: >-
+        the country round Mt. Olgassys , contiguous to Sinopis. Mt. Olgassys is extremely high and hard to travel. … And round it lies fairly good territory, both Blaene and Domanitis, through which latter flows the Amnias River.
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The basin of the Amnias (Gök Irmak) with Pompeiopolis, which the kings of
+    Paphlagonia had by 37/36 (Magie I 434) and which went with their lands to
+    Galatia in 6/5 BCE. Magie gives them the river's basin, so the outline
+    follows the watersheds, on the south Strabo's Mount Olgassys (12.3.40), and
+    the Halys where the basin meets it. Cut out of pontus.
 
 - id: pontus
   evidence: schematic
@@ -2802,24 +3708,25 @@
         - [36.5, 41.8]
         - at: [37.35, 41.25]
           note: east of Themiscyra; Pharnacia and Trapezus went to Deiotarus (Strabo 12.3.13)
-        - [37.4, 40.9]
-        - at: [37.1, 40.55]
-          note: Diospolis (Cabira) inside
-        - [37.35, 40.1]
-        - at: [37.2, 39.6]
-          note: south of Megalopolis (Sebasteia)
-        - [36.7, 39.6]
-        - [36.1, 39.95]
-        - at: [35.6, 40.15]
-          note: south of Zela
-        - [35.1, 40.45]
-        - at: [34.95, 40.9]
-          note: the Halys
-        - at: [34.2, 41.08]
-          note: the Olgassys; Gangra and inner Paphlagonia went to dynasts
-        - [33.3, 41.2]
-        - [32.6, 41.15]
-        - [32.3, 41.2]
+        - [37.3, 40.9]
+        - [36.8, 40.7]
+        - [36.2, 40.4]
+        - [35.7, 40.5]
+        - [35.5, 41.0]
+        - [35.55, 41.22]
+        - [35.1, 41.22]
+        - [34.93, 41.35]
+        - [34.7, 41.45]
+        - at: [34.2, 41.45]
+          note: inside amnias, which draws the edge towards the dynasts
+        - at: [33.4, 41.35]
+          via: curve
+        - at: [33.0, 41.22]
+          via: curve
+        - at: [32.6, 41.18]
+          via: curve
+        - at: [32.2, 41.35]
+          via: curve
   sources:
     - source: strabo
       locator: '12.3.1'
@@ -2850,25 +3757,27 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Pompey's Pontus: not a coastal strip but "a continuum of city state
-    territories" (Højte) — Amastris, Sinope and Amisus on the coast, and
-    Pompeiopolis, Neapolis, Amaseia, Diospolis, Zela and Megalopolis inland
-    (Strabo 12.3.1). The country towards Armenia and Colchis went to allied
-    dynasts. Comana, a temple state, lies inside this outline. Takes the
-    Parthenius from bithynia. Inner Pontus east of the Halys is its own atom
-    (pontus-inner), cut out of this one; what is left is
-    the coast from the Parthenius to Themiscyra and the Amnias basin with
-    Pompeiopolis, which went to the kings of Paphlagonia at a date not known
-    (Magie I 434).
+    Pompey's Pontus: not a coastal strip but "a continuum of city state territories"
+    (Højte) — Amastris, Sinope and Amisus on the coast and cities inland (Strabo
+    12.3.1). The country towards Armenia and Colchis went to allied dynasts. Comana,
+    a temple state, lies inside this outline. Takes the Parthenius from bithynia.
+    Inner Pontus east of the Halys (pontus-inner) and the Amnias basin with Pompeiopolis
+    (amnias) are their own atoms, cut out of this one; what is left is the coast
+    from the Parthenius to Themiscyra.
 
 - id: cilicia-campestris
   evidence: derived
   construction:
     - method: outline
       edge:
-        - at: [34.2, 36.55]
-          note: mouth of the Lamus, the western limit of Cilicia Pedias; the Tracheia beyond was outside Roman rule
-        - [34.3, 37.0]
+        - at: [34.25, 36.55]
+          note: mouth of the Lamus, the western limit of Cilicia Pedias (Strabo 14.5.6)
+        - at: [34.05, 36.93]
+          via: river
+          note: up the Lamus
+        - at: [34.15, 37.1]
+          via: crest
+          note: the crest of the Cilician Taurus
         - at: [34.8, 37.3]
           via: crest
           note: the Cilician Gates, on the crest of the Taurus
@@ -2919,28 +3828,62 @@
     - method: outline
       edge:
         - at: [31.25, 38.55]
+          via: curve
           note: asia-phrygia's corner west of Philomelium
-        - at: [31.6, 38.9]
+        - at: [31.65, 38.82]
+          via: curve
           note: Philomelium inside, which was Lycaonian (Cicero Att. 5.20.1)
-        - [32.5, 38.85]
-        - at: [33.4, 38.8]
-          note: south of Lake Tatta, the Axylon
-        - [33.8, 38.3]
+        - at: [32.25, 38.78]
+          via: curve
+          note: south of Vetissus, a Galatian town
+        - at: [32.8, 38.92]
+          via: curve
+        - at: [33.05, 39.13]
+          via: curve
+          note: round the north of Lake Tatta, which lies south of Galatia (Strabo 12.5.4)
+        - at: [33.45, 39.17]
+          via: curve
+        - at: [33.75, 38.9]
+          via: curve
+        - at: [33.9, 38.6]
+          via: curve
+        - at: [33.91, 38.34]
+          via: curve
+          note: between Coropassus, Lycaonian, and Garsaura, Cappadocian (Strabo 12.6.1)
+        - at: [33.75, 37.95]
+          via: curve
         - at: [33.8, 37.6]
+          via: curve
           note: west of Cybistra, which was Cappadocian
         - at: [33.5, 37.55]
+          via: curve
           note: north of Derbe and Laranda
-        - [33.0, 37.45]
-        - [32.95, 37.1]
+        - at: [33.0, 37.45]
+          via: curve
+        - at: [32.95, 37.1]
+          via: curve
         - at: [32.6, 36.9]
+          via: curve
           note: Isauria inside, on the north slope of the Taurus
-        - [32.0, 37.1]
+        - at: [32.0, 37.1]
+          via: crest
+          note: along the Taurus, which parts Lycaonia from Cilicia Tracheia (Strabo 12.6.1)
         - at: [31.75, 37.55]
+          via: curve
           note: east of Lake Karalis (Beyşehir)
-        - [31.75, 37.85]
+        - at: [31.75, 37.85]
+          via: curve
         - at: [31.5, 38.2]
+          via: curve
           note: the Sultan Dağ, between Philomelium and Antioch
   sources:
+    - source: strabo
+      locator: '12.5.4'
+      quote: >-
+        After Galatia towards the south are situated Lake Tatta, which lies
+        alongside Greater Cappadocia near Morimene but is a part of Greater
+        Phrygia
+      supports: [construction]
     - source: strabo
       locator: '12.6.1'
       quote: >-
@@ -2983,28 +3926,38 @@
   note: >-
     Lycaonia with Iconium, Lystra and Laodicea Catacecaumene, Philomelium, and
     Isauria (Isaura Vetus and Nova), which Strabo counts as part of Lycaonia
-    (12.6.2). Antony gave "a part of
-    Cilicia", with Iconium, to Polemon in 39 (App. BC 5.75; Strabo 12.6.1), and
-    it went to Amyntas when Polemon left for Pontus in 37/36 (Dio 49.32.3;
-    Dmitriev 364). Isauria may have come to Amyntas only after Actium (Magie I
-    443); it is drawn with Lycaonia.
+    (12.6.2). Antony gave "a part of Cilicia", with Iconium, to Polemon in 39
+    (App. BC 5.75; Strabo 12.6.1), and it went to Amyntas when Polemon left
+    for Pontus in 37/36 (Dio 49.32.3; Dmitriev 364). Isauria may have come to
+    Amyntas only after Actium (Magie I 443); it is drawn with Lycaonia. The
+    line passes north of Lake Tatta (Strabo 12.5.4), between Coropassus and
+    Garsaura (12.6.1) and along the Taurus; elsewhere it is a convention.
 
 - id: pisidia
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [31.25, 38.55]
-        - at: [30.95, 37.95]
-          note: west of Lake Karalis, on asia-phrygia's line
-        - [30.55, 37.75]
-        - [30.35, 37.5]
+        - at: [31.25, 38.55]
+          via: curve
+        - at: [30.9, 38.0]
+          via: curve
+          note: west of Lake Karalis, inside asia-phrygia, whose line it takes
+        - at: [30.5, 37.82]
+          via: curve
+        - at: [30.3, 37.55]
+          via: curve
         - at: [30.75, 37.42]
+          via: curve
           note: Cremna and Sagalassus at the southern edge
-        - [31.3, 37.45]
-        - [31.75, 37.55]
-        - [31.75, 37.85]
-        - [31.5, 38.2]
+        - at: [31.3, 37.45]
+          via: curve
+        - at: [31.85, 37.6]
+          via: curve
+        - at: [31.85, 37.95]
+          via: curve
+        - at: [31.6, 38.3]
+          via: curve
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 433'
@@ -3034,12 +3987,12 @@
     Northern Pisidia, the lake district round Antioch near Pisidia and Lakes
     Eğirdir and Karalis, which Antony gave to Amyntas in 39 ("in Pisidia,
     Amyntas", App. BC 5.75; Magie I 433, "the hill-country of northern
-    Pisidia"). Strabo gives Amyntas the
-    country "as far as the Apollonias near Apameia Cibotus" (12.6.4), which
-    lies inside asia-phrygia; that describes his holdings at his death in 25,
-    and when he gained it is not known, so asia-phrygia is not cut. Cremna and
-    Sandalium he took only later (12.6.4). The south, with Termessus and Selge,
-    stays in cilicia.
+    Pisidia"). Strabo gives Amyntas Antioch and the country "as far as the
+    Apollonias near Apameia Cibotus" (12.6.4), which lies inside asia-phrygia;
+    that describes his holdings at his death in 25, and when he gained it is
+    not known, so asia-phrygia is not cut. Cremna and Sandalium he took only
+    later (12.6.4). The south, with Termessus and Selge, stays in cilicia.
+    Every edge is a convention.
 
 - id: cilicia
   evidence: schematic
@@ -3049,31 +4002,52 @@
         - at: [30.58, 36.62]
           note: north of Phaselis, which was Lycian
         - at: [30.35, 36.95]
+          via: curve
           note: the Solyma range behind Phaselis
-        - [30.1, 37.2]
-        - [30.55, 37.75]
-        - [30.95, 37.95]
-        - [31.25, 38.55]
-        - at: [31.6, 38.9]
-          note: Philomelium inside
-        - [32.5, 38.85]
-        - at: [33.4, 38.8]
-          note: south of Lake Tatta, the Axylon
-        - [33.8, 38.3]
-        - at: [33.8, 37.6]
-          note: west of Cybistra, which was Cappadocian
-        - at: [33.5, 37.55]
-          note: north of Derbe and Laranda, Antipater's principality
-        - [33.0, 37.45]
-        - [32.95, 37.1]
-        - at: [32.6, 36.9]
-          note: Isauria inside
-        - [31.8, 36.9]
-        - at: [31.5, 36.75]
-          note: the Melas (Manavgat), east of Side
-        - [31.5, 36.4]
+        - at: [30.1, 37.2]
+          via: curve
+        - at: [29.85, 37.15]
+          via: curve
+        - at: [29.95, 37.4]
+          via: curve
+        - at: [30.2, 37.6]
+          via: curve
+        - at: [30.6, 37.85]
+          via: curve
+        - at: [30.95, 37.95]
+          via: curve
+        - at: [31.25, 38.55]
+          via: curve
+        - at: [31.7, 38.7]
+          via: curve
+          note: Philomelium inside; from here to the Taurus inside lycaonia, which is cut out
+        - at: [32.5, 38.6]
+          via: curve
+        - at: [33.2, 38.4]
+          via: curve
+        - at: [33.4, 38.0]
+          via: curve
+        - at: [33.2, 37.64]
+          via: curve
+        - at: [32.9, 37.4]
+          via: curve
+        - at: [32.7, 37.1]
+          via: curve
+        - at: [32.3, 37.05]
+          via: curve
+        - at: [31.7, 37.05]
+          via: curve
+        - at: [31.47, 36.72]
+          via: river
+          note: down the Melas (Manavgat), the old boundary of Cilicia (Pliny NH 5.93)
+        - [31.45, 36.4]
         - [30.55, 36.3]
   sources:
+    - source: pliny-nh
+      locator: '5.93'
+      quote: >-
+        the river Melas , the ancient boundary of Cilicia
+      supports: [construction]
     - source: cicero-att
       locator: '5.21.9'
       quote: >-
@@ -3105,23 +4079,60 @@
       edge:
         - [31.0, 40.2]
         - [31.2, 40.45]
-        - at: [32.3, 40.7]
+        - at: [32.0, 40.55]
+          via: curve
+        - at: [32.5, 40.65]
+          via: curve
           note: north of Ancyra, against Paphlagonia
-        - [33.4, 40.55]
-        - [34.5, 40.6]
+        - at: [33.05, 40.52]
+          via: curve
+        - at: [33.55, 40.42]
+          via: curve
+          note: south of Gangra, which was Paphlagonian
+        - at: [34.05, 40.45]
+          via: curve
+        - at: [34.5, 40.55]
+          via: curve
         - [35.5, 40.6]
         - [36.3, 40.0]
-        - at: [35.6, 39.6]
+        - at: [35.65, 39.65]
+          via: curve
           note: the Trocmi east of the Halys, with Tavium
-        - [35.2, 39.05]
-        - [34.0, 38.7]
-        - at: [33.4, 38.6]
-          note: the Axylon, north of Lake Tatta
-        - [32.3, 38.65]
-        - at: [31.6, 38.8]
-          note: Pessinus inside
-        - [31.0, 39.3]
+        - at: [35.2, 39.72]
+          via: curve
+          note: the Cappadox (Delice Irmak)
+        - at: [34.47, 39.64]
+          via: river
+          note: down the Cappadox, which parts Galatia from Morimene (Pliny NH 6.9)
+        - at: [34.06, 39.88]
+          via: river
+          note: down the Cappadox, south-west of Tavium
+        - at: [33.85, 39.68]
+          via: curve
+        - at: [33.65, 39.42]
+          via: curve
+        - at: [33.45, 39.3]
+          via: curve
+          note: south of Aspona
+        - at: [33.35, 39.12]
+          via: curve
+          note: inside lycaonia, which draws the line round the north of Lake Tatta
+        - at: [32.7, 38.8]
+          via: curve
+        - at: [31.8, 38.75]
+          via: curve
+        - at: [31.35, 39.0]
+          via: curve
+        - at: [31.0, 39.3]
+          via: curve
+          note: inside asia, which draws the line by Pessinus
   sources:
+    - source: pliny-nh
+      locator: '6.9'
+      quote: >-
+        before Galatia Morimene , where their territories are divided by the
+        river Cappadox
+      supports: [construction]
     - source: strabo
       locator: '12.5.1–2'
       quote: >-
@@ -3145,9 +4156,11 @@
   review: needs-check
   note: >-
     The three Galatian peoples — Tolistobogii (Pessinus, Gordion), Tectosages
-    (Ancyra) and Trocmi (Tavium) — which Deiotarus came to rule. Takes its
-    western and northern edges from asia, bithynia and pontus, and its southern
-    from cilicia.
+    (Ancyra) and Trocmi (Tavium) — which Deiotarus came to rule. South-east of
+    Tavium the Cappadox (Delice Irmak), which Pliny puts between Galatia and
+    Morimene (NH 6.9); Lake Tatta lies to the south (Strabo 12.5.4). The other
+    edges are conventions. Takes the western ones from asia and bithynia and
+    the line round Tatta from lycaonia.
 
 - id: galatia-pontus
   evidence: schematic
@@ -3164,7 +4177,10 @@
           note: the crest of the Pontic range
         - at: [37.9, 40.6]
           via: crest
-        - [37.15, 40.8]
+        - at: [37.55, 40.68]
+          via: curve
+        - at: [36.95, 40.75]
+          via: curve
   sources:
     - source: strabo
       locator: '12.3.13'
@@ -3203,8 +4219,13 @@
         - at: [38.61, 39.18]
           via: river
           note: down the Euphrates, Armenia Minor's eastern limit (Strabo 12.3.28)
-        - [37.8, 39.4]
-        - [37.2, 39.6]
+        - at: [38.2, 39.4]
+          via: curve
+        - at: [37.75, 39.55]
+          via: curve
+          note: against Cappadocia, a convention
+        - at: [37.3, 39.7]
+          via: curve
   sources:
     - source: strabo
       locator: '12.3.28'
@@ -3231,8 +4252,11 @@
   construction:
     - method: outline
       edge:
-        - [34.0, 39.2]
-        - [35.2, 39.3]
+        - [33.3, 39.0]
+        - [33.6, 39.75]
+        - [34.1, 40.1]
+        - [34.7, 39.85]
+        - [35.2, 39.9]
         - [35.9, 39.8]
         - [36.4, 40.0]
         - [37.3, 39.8]
@@ -3241,19 +4265,36 @@
         - at: [38.47, 38.49]
           via: river
           note: down the Euphrates to Melitene, which was Cappadocian
-        - [37.9, 38.2]
-        - at: [36.9, 37.75]
-          note: the Taurus
-        - [36.6, 37.5]
+        - [38.8, 38.4]
+        - [39.0, 37.98]
+        - [38.3, 38.05]
+        - [37.4, 37.85]
+        - at: [36.9, 37.55]
+          note: the Taurus, where commagene, drawn earlier, begins
         - [36.45, 37.45]
         - [35.95, 37.45]
         - [35.6, 37.55]
-        - { at: [34.8, 37.3], via: crest }
-        - at: [33.8, 37.5]
+        - at: [34.8, 37.3]
+          via: crest
+        - at: [34.15, 37.1]
+          via: crest
+          note: the Cilician Taurus, the southern bound of Cappadocia (Strabo 12.1.1)
+        - at: [34.04, 37.27]
+          via: curve
+        - at: [33.94, 37.42]
+          via: curve
+        - at: [33.8, 37.55]
+          via: curve
           note: Cybistra inside — Pompey's "eleventh strategia" (Dmitriev)
         - [33.5, 38.3]
         - [33.2, 38.9]
   sources:
+    - source: pliny-nh
+      locator: '6.9'
+      quote: >-
+        before Galatia Morimene , where their territories are divided by the
+        river Cappadox
+      supports: [construction]
     - source: strabo
       locator: '12.1.1'
       quote: >-
@@ -3281,9 +4322,10 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    Ariobarzanes' kingdom: the Halys to the north and west, the Taurus to the
-    south, the Euphrates at Melitene to the east (Strabo 12.1), with Cybistra.
-    Takes every edge but the Euphrates from the atoms above.
+    Ariobarzanes' kingdom: the Taurus to the south and the Euphrates at
+    Melitene to the east (Strabo 12.1), with Morimene up to the Cappadox
+    (Pliny NH 6.9) and Cybistra. Takes every edge but the Euphrates and the
+    Taurus from the atoms above, which it is drawn to overlap.
 
 - id: paphlagonia
   evidence: schematic
@@ -3291,15 +4333,20 @@
     - method: outline
       edge:
         - [32.3, 41.2]
-        - [32.6, 41.15]
-        - [33.3, 41.2]
-        - [34.2, 41.08]
-        - [34.95, 40.9]
-        - [35.1, 40.3]
-        - [34.5, 40.3]
+        - [32.6, 41.3]
+        - [33.4, 41.42]
+        - [34.2, 41.45]
+        - at: [34.81, 41.17]
+          note: the Halys, the eastern bound of the Paphlagonians
+        - at: [34.34, 40.5]
+          via: river
+          note: up the Halys
+        - [34.85, 40.9]
+        - [34.85, 40.45]
         - at: [33.61, 40.35]
           note: Gangra (40.6° N), the Paphlagonian royal seat, inside
         - [32.3, 40.4]
+        - [31.6, 40.45]
         - [31.9, 40.75]
   sources:
     - source: strabo
@@ -3341,8 +4388,8 @@
         - [28.95, 36.95]
         - at: [29.4, 37.1]
           note: Bubon and Balbura, added to Lycia by Murena (Strabo 13.4.17)
-        - [29.7, 37.1]
-        - [30.1, 37.2]
+        - [29.75, 37.22]
+        - [30.22, 37.28]
         - [30.35, 36.95]
         - [30.62, 36.6]
         - at: [30.55, 36.52]
@@ -3474,20 +4521,59 @@
     (Strabo 14.2.2–4). Takes its edges from asia and lycia. Caunus is its own
     atom (caunus), cut out of this one.
 
+- id: elaeussa
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [34.07, 36.31]
+          note: the mouth of the Calycadnus
+        - at: [33.95, 36.39]
+          via: river
+          note: up the Calycadnus to Seleucia, which was left out
+        - { at: [34.03, 36.45], via: curve }
+        - { at: [34.02, 36.57], via: curve, note: 'behind Corycus' }
+        - { at: [34.06, 36.69], via: curve }
+        - at: [34.25, 36.555]
+          via: river
+          note: down the Lamus to the sea
+        - [34.4, 36.5]
+        - [34.3, 36.28]
+  sources:
+    - source: strabo
+      locator: 14.5.6
+      quote: >-
+        the boundary of the latter, the river Lamus and the village of the same
+        name … lies between Soli and Elaeussa
+      supports: [construction]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The coast of Corycus and Elaeussa, from the Calycadnus to the Lamus, which
+    Archelaus of Cappadocia had with Rough Cilicia "except Seleuceia" and made
+    his residence (Strabo 14.5.6, 12.2.7). The Lamus is Strabo's boundary;
+    cilicia-campestris, earlier in this file, cuts its last stretch. The inland
+    line behind the coast is a convention. Cut out of olba.
+
 - id: olba
   evidence: schematic
   construction:
     - method: outline
       edge:
         - [34.25, 36.4]
-        - [34.2, 36.55]
-        - [34.3, 37.0]
-        - [33.9, 36.95]
+        - { at: [34.22, 36.6], via: curve }
+        - { at: [34.33, 36.85], via: curve }
+        - { at: [34.25, 37.02], via: curve }
+        - { at: [33.9, 36.97], via: curve }
         - at: [33.5, 36.75]
+          via: curve
           note: the Calycadnus valley
+        - { at: [33.53, 36.5], via: curve }
         - at: [33.55, 36.25]
+          via: curve
           note: the coast west of Seleucia
-        - [33.8, 36.05]
+        - [33.6, 36.05]
+        - [33.85, 36.0]
   sources:
     - source: strabo
       locator: '14.5.10'
@@ -3500,8 +4586,9 @@
   confidence: uncertain
   review: needs-check
   note: >-
-    The priest-dynasty of Zeus at Olba in the Tracheia, whose territory ran
-    down the Calycadnus to the coast (Strabo 14.5.10), outside the province.
+    The priest-dynasty of Zeus at Olba in the Tracheia, in the mountains
+    above Soli (Strabo 14.5.10), outside the province. No text read says its
+    ground ran down the Calycadnus: the outline there is a convention.
     Takes the Lamus from cilicia-campestris.
 
 - id: derbe
@@ -3509,14 +4596,18 @@
   construction:
     - method: outline
       edge:
-        - [32.95, 37.1]
-        - [33.0, 37.45]
-        - [33.5, 37.55]
-        - [33.8, 37.5]
-        - [34.3, 37.0]
-        - [33.9, 36.95]
-        - at: [33.4, 36.9]
+        - at: [32.6, 36.9]
+          note: the Taurus above Isauria
+        - [32.9, 37.15]
+        - [33.0, 37.65]
+        - [33.7, 37.65]
+        - [34.1, 37.45]
+        - [34.18, 37.08]
+        - [34.0, 36.9]
+        - at: [33.5, 36.75]
           note: the Taurus south of Laranda
+        - at: [32.6, 36.9]
+          via: crest
   sources:
     - source: strabo
       locator: '12.6.3'
@@ -3541,7 +4632,10 @@
       edge:
         - at: [31.5, 36.75]
           note: the Melas (Manavgat), cilicia's line east of Side
-        - [31.8, 36.9]
+        - [31.42, 36.78]
+        - [31.45, 36.95]
+        - [31.75, 37.2]
+        - [32.35, 37.2]
         - at: [32.6, 36.9]
           note: the Taurus above Isauria
         - at: [33.5, 36.75]
@@ -3549,6 +4643,7 @@
           note: along the Taurus to the Calycadnus valley, olba's line
         - at: [33.55, 36.25]
           note: the coast west of Seleucia
+        - [33.75, 36.1]
         - [33.0, 35.9]
         - [31.5, 36.4]
   sources:
@@ -3595,12 +4690,11 @@
   confidence: probable
   review: needs-check
   note: >-
-    Rough Cilicia west of Olba: Coracesium, Hamaxia, Laertes, Selinus,
-    Anemurium and Celenderis (Strabo 14.5.2–3), the cedar coast Antony gave
-    Cleopatra "since it was suited to the building of her fleets" (14.5.3).
-    Strabo's grant ran over "the whole
-    of Cilicia Tracheia except Seleuceia" (14.5.6), which would take in Olba's
-    coast by Corycus and Elaeussa too; that is left with olba (see its note).
+    Rough Cilicia west of Olba: Coracesium, Hamaxia, Laertes, Selinus, Anemurium
+    and Celenderis (Strabo 14.5.2–3), the cedar coast Antony gave Cleopatra "since
+    it was suited to the building of her fleets" (14.5.3). Strabo's grant ran over
+    "the whole of Cilicia Tracheia except Seleuceia" (14.5.6); its eastern coast
+    by Corycus and Elaeussa is its own atom (elaeussa), and Olba's inland is olba.
     Takes every landward edge from its neighbours.
 
 # === The Balkans ===============================================================
@@ -3617,25 +4711,40 @@
           note: the crest of the Rhodope, above the Via Egnatia
         - at: [26.3, 41.2]
           note: the Hebrus
-        - [27.0, 41.15]
-        - at: [27.9, 41.3]
-          note: inland of the Propontis, whose Greek cities were free
-        - at: [28.096, 41.635]
-          pleiades: '511404'
-          note: Salmydessus
-        - [28.4, 41.6]
+        - { at: [26.75, 41.04], via: curve }
+        - { at: [27.2, 41.07], via: curve }
+        - {
+            at: [27.7, 41.13],
+            via: curve,
+            note: 'inland of the Propontis, whose seaboard was Greek',
+          }
+        - {
+            at: [28.25, 41.23],
+            via: curve,
+            note: 'the Astae, above Byzantium (Strabo 7.6.2)',
+          }
+        - { at: [28.75, 41.4], via: curve }
+        - [28.4, 41.8]
         - [28.2, 42.0]
-        - at: [27.85, 42.1]
-          note: south of Apollonia
-        - at: [27.45, 42.3]
-          note: inland of Apollonia, Anchialus and Mesembria
+        - { at: [27.85, 42.1], via: curve, note: south of Apollonia }
+        - {
+            at: [27.45, 42.3],
+            via: curve,
+            note: 'inland of Apollonia, Anchialus and Mesembria',
+          }
+        - { at: [27.45, 42.6], via: curve }
         - at: [27.6, 42.85]
           note: the eastern end of the Haemus
         - at: [24.0, 42.75]
           via: crest
           note: the crest of the Haemus
-        - at: [23.8, 42.3]
-          note: east of the Dentheletae of the upper Strymon
+        - { at: [23.75, 42.55], via: curve }
+        - {
+            at: [23.8, 42.3],
+            via: curve,
+            note: east of the Dentheletae of the upper Strymon,
+          }
+        - { at: [23.88, 42.0], via: curve }
   sources:
     - source: strabo
       locator: '7.8.47 (fr. 47)'
@@ -3650,6 +4759,11 @@
         the districts beyond the Strymon, extending as far as the mouth of the
         Pontus and the Haemus, all belong to the Thracians, except the
         seaboard. This seaboard is inhabited by Greeks
+      supports: [construction]
+    - source: strabo
+      locator: '7.6.2'
+      quote: >-
+        above Byzantium is situated the tribe of the Astae
       supports: [construction]
     - source: pliny-nh
       locator: '4.40'
@@ -3673,9 +4787,10 @@
     - method: outline
       edge:
         - [28.2, 42.0]
-        - [27.85, 42.1]
-        - [27.45, 42.3]
-        - [27.6, 42.85]
+        - [27.75, 41.95]
+        - [27.2, 42.25]
+        - [27.25, 42.65]
+        - [27.55, 42.9]
         - { at: [27.75, 43.2], via: curve, note: Odessus }
         - { at: [28.0, 43.45], via: curve, note: Dionysopolis }
         - { at: [28.45, 43.8], via: curve, note: Callatis }
@@ -3723,12 +4838,28 @@
         - at: [27.79, 48.45]
           via: river
           note: up the Tyras
-        - at: [25.0, 48.1]
-          note: the northern Carpathians
-        - [23.2, 48.1]
+        - { at: [26.7, 48.3], via: curve }
+        - at: [25.6, 47.95]
+          via: curve
+          note: >-
+            the Carpathians, "the mountain-side of the Hercynian Forest", part of
+            which the Getae held (Strabo 7.3.1)
+        - { at: [24.5, 47.92], via: curve }
+        - { at: [23.5, 48.02], via: curve }
+        - { at: [22.6, 48.17], via: curve }
         - at: [21.8, 48.2]
+          via: curve
           note: the upper Tisza
   sources:
+    - source: strabo
+      locator: '7.3.1'
+      quote: >-
+        stretching as it does along the Ister on its southern side and on the
+        opposite side along the mountain-side of the Hercynian Forest (for the
+        land of the Getae also embraces a part of the mountains), afterwards
+        broadens out towards the north as far as the Tyregetae; but I cannot
+        tell the precise boundaries
+      supports: [construction]
     - source: strabo
       locator: '7.3.11'
       quote: >-
@@ -3767,26 +4898,39 @@
       edge:
         - at: [14.05, 44.95]
           note: mouth of the Arsia (Raša)
-        - [14.2, 45.2]
-        - at: [14.5, 45.4]
-          note: behind Tarsatica
-        - [14.9, 45.15]
-        - at: [15.3, 44.6]
-          note: the Velebit, the coastal range of Liburnia
-        - [15.7, 44.1]
-        - at: [16.0, 43.85]
-          note: the Titius (Krka) at Scardona; the Delmatae held the hinterland
-        - [16.55, 43.6]
-        - at: [16.8, 43.45]
-          note: behind Salona
-        - [17.35, 43.2]
-        - at: [17.75, 43.1]
-          note: Narona on the Naro (Neretva)
-        - [18.35, 42.65]
-        - [18.8, 42.35]
-        - [19.3, 42.2]
-        - at: [19.7, 41.95]
-          note: the Drilon above Lissus
+        - { at: [14.17, 45.22], via: curve }
+        - {
+            at: [14.21, 45.43],
+            via: curve,
+            note: 'the head of the Arsia, where Liburnia meets Istria',
+          }
+        - { at: [14.45, 45.47], via: curve, note: behind Tarsatica }
+        - { at: [14.9, 45.15], via: curve }
+        - {
+            at: [15.3, 44.6],
+            via: curve,
+            note: 'the Velebit, the coastal range of Liburnia',
+          }
+        - { at: [15.7, 44.1], via: curve }
+        - {
+            at: [16.0, 43.85],
+            via: curve,
+            note: the Titius (Krka) at Scardona; the Delmatae held the hinterland,
+          }
+        - { at: [16.55, 43.6], via: curve }
+        - { at: [16.8, 43.45], via: curve, note: behind Salona }
+        - { at: [17.35, 43.2], via: curve }
+        - { at: [17.75, 43.1], via: curve, note: Narona on the Naro (Neretva) }
+        - { at: [18.35, 42.65], via: curve }
+        - { at: [18.8, 42.4], via: curve }
+        - { at: [19.3, 42.27], via: curve }
+        - {
+            at: [19.6, 42.18],
+            via: curve,
+            note: 'behind Scodra, a town of Roman citizens (Pliny 3.144)',
+          }
+        - { at: [19.72, 42.0], via: curve }
+        - [19.7, 41.95]
         - at: [19.6, 41.72]
           note: mouth of the Drilon
         - [19.2, 41.7]
@@ -3832,6 +4976,12 @@
         grant of the town, after fortifying it with great care, opened their
         gates to Antony
       supports: [construction]
+    - source: pliny-nh
+      locator: '3.144'
+      quote: >-
+        the river Drilo , and, upon it, Scodra , a town with the rights of Roman
+        citizens, situate at a distance of eighteen miles from the sea
+      supports: [construction]
     - { source: suetonius-iul, locator: '22' }
     - { source: caesar-bc, locator: '3.40' }
     - { source: wilkes-1969, locator: 'pp. 37–41' }
@@ -3853,8 +5003,9 @@
       edge:
         - [15.9, 43.9]
         - { at: [16.3, 44.2], via: curve, note: the upper Titius (Krka) }
+        - { at: [16.65, 44.2], via: curve }
         - { at: [17.0, 44.05], via: curve }
-        - { at: [17.6, 43.6], via: curve, note: Delminium on its plateau inside }
+        - { at: [17.6, 43.6], via: curve, note: 'Delminium on its plateau inside' }
         - [17.85, 43.2]
         - [17.4, 43.1]
         - [16.6, 43.4]
@@ -3886,18 +5037,17 @@
       edge:
         - at: [14.45, 45.45]
           note: behind Tarsatica, on illyricum's inland edge
-        - at: [14.72, 45.5]
-          note: near the source of the Colapis (Kupa)
-        - at: [15.55, 45.49]
-          via: river
-          note: down the Colapis, short of the Pannonian plain
-        - [15.8, 45.1]
-        - at: [15.87, 44.81]
-          note: the Oeneus (Una) at Bihać
-        - at: [16.1, 44.36]
-          via: river
-          note: up the Una towards its source
-        - [16.3, 44.2]
+        - { at: [14.72, 45.5], via: curve, note: near the source of the Colapis (Kupa) }
+        - { at: [15.1, 45.48], via: curve }
+        - {
+            at: [15.55, 45.42],
+            via: curve,
+            note: 'the Colapis, which flows through their country',
+          }
+        - { at: [15.8, 45.1], via: curve }
+        - { at: [15.9, 44.81], via: curve, note: 'the Oeneus (Una) at Bihać' }
+        - { at: [16.1, 44.45], via: curve }
+        - { at: [16.3, 44.2], via: curve }
         - [15.9, 43.9]
         - [15.6, 44.15]
         - [15.2, 44.55]
@@ -3929,14 +5079,12 @@
   note: >-
     The Iapydes behind the Liburnian coast: the Ogulin, Gacka and Lika
     plateaux, round Strabo's four cities (Metulum, Arupini, Monetium, Vendo;
-    4.6.10, 7.5.4) and Appian's Terponus (Ill. 18). The northern edge on the
-    Colapis and the eastern on the Una are conventions: Strabo says the Colapis
-    flows through the Iapodes' country (7.5.2), so their ground may have
-    straddled it, and the Una as their limit is the usual archaeological one,
-    not confirmed here in the scholarship. Takes the coast's edge from
-    illyricum and the south from delmatae. Strabo also
-    gives the Iapodes a coast of a thousand stadia before the Liburni's
-    (7.5.4); that strip is drawn in illyricum, which this atom does not cut.
+    4.6.10, 7.5.4) and Appian's Terponus (Ill. 18). No text read gives them a
+    border: the north and east are a zone towards the Colapis, which Strabo has
+    flowing through their country (7.5.2), and the Una. Takes the coast's edge
+    from illyricum and the south from delmatae. Strabo also gives the Iapodes a
+    coast of a thousand stadia before the Liburni's (7.5.4); that strip is drawn
+    in illyricum, which this atom does not cut.
 
 - id: thessalia
   evidence: derived
@@ -3959,9 +5107,14 @@
         - at: [21.4, 39.2]
           via: crest
           note: south along the Pindus
-        - [21.5, 39.0]
-        - at: [22.2, 39.0]
-          note: Othrys, the southern limit of Thessaly (macedonia's old line)
+        - { at: [21.6, 39.06], via: curve }
+        - { at: [21.9, 39.1], via: curve }
+        - at: [22.2, 39.05]
+          via: curve
+          note: the western end of Othrys, the southern limit of Thessaly
+        - at: [22.65, 39.02]
+          via: crest
+          note: along Othrys
         - at: [22.75, 38.95]
           note: the Malian Gulf
         - [23.0, 39.0]
@@ -4039,8 +5192,9 @@
           note: up the Aous to Konitsa
         - [21.05, 39.9]
         - [21.2, 39.77]
-        - [21.45, 39.5]
-        - [21.45, 39.05]
+        - [21.7, 39.6]
+        - [21.7, 39.2]
+        - [21.6, 39.06]
         - [21.1, 39.0]
   sources:
     - source: strabo
@@ -4090,7 +5244,7 @@
     macedonia. Its eastern edge on the Pindus is thessalia's.
 
 - id: chersonesus-thracica
-  evidence: derived
+  evidence: schematic
   construction:
     - method: outline
       edge:
@@ -4158,8 +5312,8 @@
     Caenic land his conquest. Where the Caenic land lay is not
     certain: Pliny puts the district "called Caenica" inland, by Bizye and
     Apros (4.47), beyond this outline, which stops at macedonia's northern
-    line and holds only the part of Didius' gain south of it. Aenus lies
-    inside.
+    line and holds only the part of Didius' gain south of it, so its northern
+    edge is a convention and is drawn soft. Aenus lies inside.
 
 - id: macedonia
   evidence: derived
@@ -4175,12 +5329,9 @@
           note: south of Corcyra
         - at: [20.7, 39.05]
           note: the Ambracian Gulf, the southern limit of Epirus
-        - [21.1, 39.0]
-        - [21.5, 39.0]
-        - at: [22.2, 39.0]
-          note: Othrys, the southern limit of Thessaly
-        - at: [22.75, 38.95]
-          note: the Malian Gulf
+        - at: [21.1, 39.3]
+          note: inside epirus and thessalia, whose southern edges are the frontier here
+        - [22.75, 39.3]
         - [23.0, 39.0]
         - [23.3, 39.05]
         - [24.1, 39.3]
@@ -4199,17 +5350,25 @@
         - [26.3, 41.2]
         - [25.9, 41.5]
         - [24.0, 41.95]
-        - [23.6, 41.5]
+        - at: [23.6, 41.5]
+          via: curve
         - at: [23.4, 41.5]
+          via: curve
           note: north of Heraclea Sintica; the Maedi and Dentheletae were outside (Cicero Pis. 84)
-        - [22.9, 41.6]
+        - at: [22.9, 41.6]
+          via: curve
         - at: [22.3, 41.72]
+          via: curve
           note: beyond Stobi (Nigdelis)
-        - [21.75, 41.78]
+        - at: [21.75, 41.78]
+          via: curve
         - at: [21.2, 41.85]
+          via: curve
           note: short of Scupi and the Dardanians
-        - [20.6, 41.95]
-        - [20.2, 42.05]
+        - at: [20.6, 41.95]
+          via: curve
+        - at: [20.2, 42.05]
+          via: curve
   sources:
     - source: strabo
       locator: '7.8.47 (fr. 47)'
@@ -4289,9 +5448,9 @@
           note: Euboea
         - [23.8, 39.1]
         - [23.0, 39.05]
-        - [22.75, 38.95]
-        - [22.2, 39.05]
-        - [21.5, 39.05]
+        - [22.75, 39.05]
+        - [22.2, 39.15]
+        - [21.6, 39.15]
         - [21.0, 39.1]
   sources:
     - source: strabo
@@ -4413,7 +5572,7 @@
         - [39.75, 47.25]
         - { at: [39.3, 46.85], via: curve }
         - { at: [38.85, 46.4], via: curve }
-        - { at: [38.7, 45.9], via: curve, note: the Maeotic steppe behind the shore }
+        - { at: [38.7, 45.9], via: curve, note: 'the Maeotic steppe behind the shore' }
         - [39.0, 45.0]
         - [38.8, 44.97]
         - [37.4, 45.05]
@@ -4456,7 +5615,7 @@
   construction:
     - method: outline
       edge:
-        - { at: [33.35, 44.65], via: curve, note: the Heracleian peninsula }
+        - { at: [33.35, 44.65], via: curve, note: 'the Heracleian peninsula' }
         - { at: [33.68, 44.66], via: curve }
         - { at: [33.72, 44.45], via: curve }
         - { at: [33.35, 44.38], via: curve }
@@ -5485,30 +6644,46 @@
           note: the Formio, "antiquus auctae Italiae terminus" (Pliny 3.127)
         - at: [13.9, 45.75]
           note: the Karst above Tergeste
-        - [13.6, 46.1]
+        - at: [13.6, 46.1]
+          via: curve
         - at: [13.2, 46.25]
+          via: curve
           note: the foot of the Julian Alps
-        - [12.6, 46.1]
+        - at: [12.6, 46.1]
+          via: curve
         - at: [12.2, 45.95]
+          via: curve
           note: the Piave at the foot of the Alps
-        - [11.6, 45.8]
+        - at: [11.6, 45.8]
+          via: curve
         - at: [11.0, 45.6]
+          via: curve
           note: above Verona
-        - [10.6, 45.75]
+        - at: [10.6, 45.75]
+          via: curve
         - at: [10.2, 45.7]
+          via: curve
           note: above Brixia
-        - [9.7, 45.85]
+        - at: [9.7, 45.85]
+          via: curve
         - at: [9.09, 45.9]
+          via: curve
           note: above Comum
-        - [8.6, 45.9]
+        - at: [8.6, 45.9]
+          via: curve
         - at: [8.0, 45.65]
+          via: curve
           note: short of the Salassi, unconquered until 25
-        - [7.6, 45.35]
+        - at: [7.6, 45.35]
+          via: curve
         - at: [7.345, 45.116]
+          via: curve
           pleiades: '383720'
           note: Ocelum, "the last town of the nearer province" (Caesar BG 1.10)
-        - [7.4, 44.75]
+        - at: [7.4, 44.75]
+          via: curve
         - at: [7.55, 44.35]
+          via: curve
           note: the foot of the Maritime Alps, whose peoples were independent until Augustus
         - at: [7.55, 43.8]
           note: the coast at Albintimilium
@@ -5559,24 +6734,98 @@
     province of c. 81, though Beloch has much of the Ligurian plain south of
     the Po Roman citizen land already (Beloch 67).
 
+- id: italia-histria
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [13.74, 45.55]
+          note: the Formio, "antiquus auctae Italiae terminus" (Pliny 3.127)
+        - [13.3, 45.5]
+        - [13.3, 44.7]
+        - [14.0, 44.7]
+        - at: [14.05, 44.95]
+          note: mouth of the Arsia (Raša), "now the boundary of Italy" (Pliny 3.129)
+        - at: [14.18, 45.1]
+          via: curve
+          note: up the Arsia's valley
+        - at: [14.22, 45.22]
+          via: curve
+        - at: [14.2, 45.45]
+          note: the head of the Arsia's valley, under the Učka
+        - at: [13.9, 45.75]
+          note: the Karst above Tergeste
+  sources:
+    - source: pliny-nh
+      locator: '3.129'
+      quote: >-
+        after which we come to the town of Nesactium , and the river Arsia , now
+        the boundary of Italy
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.127'
+      quote: >-
+        lies the river Formio, 189 miles distant from Ravenna , the ancient
+        boundary of enlarged Italy , and now the frontier of Istria
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: probable
+  review: draft
+  note: >-
+    Istria between the Formio and the Arsia, the ground Augustus added to Italy.
+    The line from the Arsia to the Karst is schematic.
+
 - id: noricum
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - at: [12.2, 47.6]
-          note: the Alpine front towards Raetia
-        - [14.0, 47.8]
+        - at: [12.17, 47.6]
+          via: curve
+          note: the Inn where it leaves the Alps
+        - at: [13.0, 47.75]
+          via: curve
+        - at: [14.0, 47.85]
+          via: curve
+          note: the front of the Alps
+        - at: [15.0, 47.85]
+          via: curve
         - at: [15.9, 47.6]
+          via: curve
           note: towards Pannonia
-        - [15.95, 46.5]
+        - at: [16.05, 47.2]
+          via: curve
+        - at: [15.95, 46.8]
+          via: curve
+        - at: [15.95, 46.5]
+          via: curve
+        - at: [15.6, 46.2]
+          via: curve
+        - at: [15.25, 46.1]
+          via: curve
+          note: south of Celeia
+        - at: [14.95, 46.2]
+          via: curve
         - at: [14.9, 46.45]
+          via: curve
           note: the eastern Karawanks
         - at: [13.75, 46.5]
           via: crest
           note: along the crest of the Karawanks
-        - [12.6, 46.7]
-        - [12.2, 47.1]
+        - at: [12.45, 46.68]
+          via: crest
+          note: along the crest of the Carnic Alps
+        - at: [12.0, 46.7]
+          via: curve
+        - at: [11.57, 46.65]
+          via: curve
+          note: the Eisack below the Puster valley
+        - at: [11.5, 46.98]
+          via: curve
+          note: up the Eisack to the Brenner
+        - at: [11.85, 47.2]
+          via: curve
+          note: down the Ziller valley
   sources:
     - source: caesar-bg
       locator: '1.53'
@@ -5591,6 +6840,21 @@
         country of the Insubri and a part on that of the Carni and the legions
         about Aquileia
       supports: [construction]
+    - source: leiza-noricum
+      locator: 'Grenzen'
+      url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_deutsch.htm
+      quote: >-
+        ab Kufstein vermutlich … das Ziller- und Eisacktal
+      supports: [construction]
+    - source: leiza-noricum
+      locator: 'Borders'
+      quote: >-
+        The nucleus of the region was located in the Drau Valley, and the entire
+        south-eastern Eastern Alpine region, including Carinthia, Eastern Tyrol,
+        parts of South Tyrol (Pustertal and Eisacktal), with at least southern
+        Salzburg (Salzach- and Saalachtal) and areas of Styria and north-west
+        Slovenia (the area around Celeia – Celje) also belonged to it.
+      supports: [construction]
     - { source: caesar-bg, locator: '1.5' }
     - { source: caesar-bc, locator: '1.18' }
     - { source: alfoldy-1974, locator: 'ch. 3' }
@@ -5600,7 +6864,399 @@
   note: >-
     The Regnum Noricum of King Voccio, round the Drava and the Magdalensberg,
     in friendship with Rome; Voccio sent Caesar horsemen in 49 (BC 1.18). The
-    extent is Alföldy's kingdom drawn as a convention.
+    core is drawn as LEIZA's survey gives the free kingdom, from the Drava to
+    southern Salzburg, the Puster and Eisack valleys and the country of Celeia,
+    with the Karawanks and Carnic crest for its south (whether the border ran
+    on the crest or at its southern foot is open). The west runs by the Ziller
+    and Eisack valleys, where LEIZA puts the later border with Raetia, probably.
+    The north and east edges are conventions. The foreland to the Danube is noricum-danubianum.
+
+- id: noricum-danubianum
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [12.17, 47.6]
+          note: the Inn where it leaves the Alps
+        - at: [13.46, 48.57]
+          via: river
+          note: down the Inn to the Danube
+        - at: [16.86, 48.12]
+          via: river
+          note: down the Danube to Carnuntum
+        - at: [16.6, 47.95]
+          via: curve
+        - at: [16.25, 47.75]
+          via: curve
+        - at: [15.9, 47.6]
+          via: curve
+        - [14.0, 47.6]
+  sources:
+    - source: velleius
+      locator: '2.109.5'
+      quote: >-
+        while from Carnuntum , the nearest point of Noricum in this direction
+      supports: [construction]
+    - source: leiza-noricum
+      locator: 'Grenzen'
+      url: https://www1.leiza.de/transformation/noricum/struktur/noricum_struktur_deutsch.htm
+      quote: >-
+        Nach der Vernichtung der Boier um die Mitte des 1. Jh. v. Chr. kontrollierten die Noriker wohl auch das … Vorland der Ostalpen westlich des Inns bis zur Donau, zeitweilig erstreckte sich ihr Einflussbereich im Osten bis zum Balaton
+      supports: [construction]
+    - source: sasel-kos-emona
+      locator: 'p. 80'
+      quote: >-
+        Carnuntum, too, had not belonged to
+        Pannonia at the beginning of its history
+      supports: [construction]
+    - source: toth-1977
+      locator: 'Carnuntum and the deserta Boiorum'
+      quote: >-
+        Carnuntum hat mit den deserta Boiorum zusammen im Jahre 6 u. Z. tatsächlich zum
+      supports: [construction]
+    - source: ptolemy
+      locator: '2.13.1'
+      quote: >-
+        Noricum is bordered on the west by the Aenus river, on the north by the part of the Danube between the junction of the Aenus river and Cetium mountain
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Norican kingdom's ground between the Alps and the Danube. The Danube is
+    its north and the Inn its west, the lines the later province had (Ptolemy
+    2.13.1). It runs east past the Vienna Woods to Carnuntum, which Velleius,
+    looking back to 6 CE, calls a place of the Norican kingdom; how far south
+    of Carnuntum it reached is not known, and that edge is a convention. The
+    LEIZA survey has the Noricans hold the foreland west of the Inn after the
+    Boii were broken, and only for a time an influence east to Lake Balaton, so
+    it does not by itself put this ground in the kingdom.
+
+# --- The Sava, the Drava and the middle Danube -------------------------------
+
+- id: pannonia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [16.86, 48.12]
+          note: Carnuntum on the Danube, still Norican ground in 6 CE (Velleius 2.109.5)
+        - at: [20.46, 44.83]
+          via: river
+          note: down the Danube to the mouth of the Sava
+        - { at: [19.9, 44.72], via: curve }
+        - { at: [19.35, 44.75], via: curve, note: the lower Drina }
+        - { at: [18.6, 44.75], via: curve, note: 'south of the Sava, among the Breuci' }
+        - { at: [17.8, 44.72], via: curve }
+        - { at: [17.0, 44.86], via: curve }
+        - { at: [16.2, 45.02], via: curve }
+        - { at: [15.8, 45.1], via: curve }
+        - { at: [15.2, 45.3], via: curve }
+        - { at: [14.6, 45.45], via: curve }
+        - at: [14.85, 45.9]
+          note: east of Emona's country, which was Italy's
+        - at: [14.9, 46.4]
+          note: under the cut of noricum
+        - [15.4, 47.5]
+        - [16.3, 48.0]
+  sources:
+    - source: res-gestae
+      locator: '30'
+      quote: >-
+        extended the frontier of Illyricum to the banks of the Danube
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.147'
+      quote: >-
+        Pannonia stretches away towards the north, and has the Danube for its
+        extreme boundary. In it are the colonies of Aemona and Siscia
+      supports: [construction]
+    - source: strabo
+      locator: '7.5.10'
+      quote: >-
+        on the north they end at the Ister , while on the east they border on
+        the country of the Scordisci
+      supports: [construction]
+    - { source: barrington, locator: 'maps 20–21' }
+    - { source: hydrorivers }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The ground Augustus says he took up to the Danube (RG 30). Its north and
+    east are the river; its south is a zone below the Sava towards the
+    Dalmatians, as Strabo has it (7.5.10), with no line that any text gives; its west is Noricum,
+    and it stops short of Emona, a town of Italy (Šašel Kos), though Pliny (3.147) counts it
+    among Pannonia's colonies. The strip of Noricum's side between the Alps and the
+    Danube above Vienna is not in it.
+
+- id: illyricum-interior
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [15.8, 45.3]
+        - [17.0, 45.1]
+        - [18.6, 44.95]
+        - [19.35, 44.95]
+        - { at: [19.35, 44.75], note: "the lower Drina, on Pannonia's edge" }
+        - { at: [19.18, 44.3], via: curve, note: 'towards the Drina, a convention' }
+        - { at: [19.02, 43.8], via: curve }
+        - { at: [19.0, 43.35], via: curve }
+        - { at: [19.3, 42.85], via: curve }
+        - { at: [19.75, 42.45], via: curve }
+        - { at: [20.25, 42.1], via: curve, note: "the Drin valley, on Moesia's side" }
+        - [19.7, 41.95]
+        - { at: [19.3, 42.2] }
+        - [18.35, 42.65]
+        - [17.4, 43.1]
+        - [16.0, 43.85]
+        - [15.7, 44.1]
+        - [15.6, 44.5]
+  sources:
+    - source: strabo
+      locator: '7.5.3'
+      quote: >-
+        The tribes of the Pannonii are: the Breuci , the Andisetii , the
+        Ditiones , the Peirustae , the Mazaei , and the Daesitiatae , whose
+        leader is Bato
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.142'
+      quote: >-
+        To this place resort for legal purposes … the Dalmatae , forming 342
+        decuries, the Deurici 22, the Ditiones 239, the Mazaei 269, and the
+        Sardiates 52.
+      supports: [construction]
+    - { source: barrington, locator: 'map 20' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The mountain country behind the Dalmatian coast, of the Mazaei,
+    Daesitiatae and their neighbours. Its edges are Pannonia's zone, a curve on the
+    side of the Drina, which no text read makes a border, and the coastal ground
+    already drawn.
+
+- id: moesia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [20.46, 44.83]
+          note: the mouth of the Sava, where Pliny has Moesia begin
+        - at: [25.13, 43.67]
+          via: river
+          note: down the Danube to Dimum, where the ripa Thraciae began
+        - { at: [25.25, 43.2], via: curve }
+        - at: [25.3, 42.8]
+          note: the Haemus
+        - at: [24.0, 42.75]
+          via: crest
+          note: the Haemus, whose Danube side Pliny gives to the Moesi and Getae (4.41)
+        - at: [22.75, 43.3]
+          via: crest
+          note: along the Balkan range, leaving the Serdi's basin out
+        - { at: [22.55, 42.9], via: curve }
+        - {
+            at: [22.45, 42.4],
+            via: curve,
+            note: 'between the Dardani and the Thracian peoples of the upper Strymon',
+          }
+        - { at: [22.25, 42.0], via: curve }
+        - [22.3, 41.72]
+        - [21.2, 41.85]
+        - [20.6, 41.95]
+        - [20.2, 42.05]
+        - [19.55, 42.55]
+        - [19.05, 42.9]
+        - [18.7, 43.35]
+        - [18.75, 43.8]
+        - [18.9, 44.3]
+        - [19.35, 44.9]
+        - [19.9, 44.9]
+  sources:
+    - source: pliny-nh
+      locator: '3.149'
+      quote: >-
+        Joining up to Pannonia is the province called Moesia , which runs, with
+        the course of the Danube , as far as the Euxine . It commences at the
+        confluence previously mentioned. In it are the Dardani , the Celegeri ,
+        the Triballi , the Timachi , the Moesi
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.41'
+      quote: >-
+        The sides of it that look in the opposite direction and slope towards the
+        Ister are inhabited by the Moesi , the Getae
+      supports: [construction]
+    - { source: barrington, locator: 'maps 21–22' }
+    - { source: hydrorivers }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Moesia along the right bank from the Sava, with the Dardani and Triballi
+    (Pliny 3.149, of his own day, when it reached the Black Sea). Under
+    Augustus its east end is unknown; it stops at Dimum, and the bank below is
+    ripa-thraciae. The side towards Dalmatia and the upper Strymon is a zone.
+
+- id: ripa-thraciae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [25.05, 43.75]
+          note: the Danube at Dimum
+        - [26.0, 44.0]
+        - [27.0, 44.35]
+        - [27.6, 44.8]
+        - [27.7, 45.35]
+        - [28.3, 45.5]
+        - [29.8, 45.4]
+        - [29.7, 44.8]
+        - [28.3, 43.5]
+        - [27.6, 42.55]
+        - at: [25.3, 42.5]
+          note: south of the Haemus, on thracia-odrysae, whose crest it takes
+        - { at: [25.2, 43.2], via: curve }
+  sources:
+    - source: matei-popescu-2010
+      locator: 'p. 245'
+      url: http://filip-nikolov.com/files/%D0%A0%D0%B0%D1%86%D0%B8%D0%B0%D1%80%D0%B8%D1%8F/6.%20%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0/PDF/%D0%9B%D0%B0%D1%82%D0%B8%D0%BD%D0%B8%D1%86%D0%B0/Matei-Popescu,%20Florian%20%20The%20Roman%20Army%20in%20Moesia%20Inferior.pdf
+      quote: >-
+        The homonym tax district extended from Dimum (Belene) to the Danube flow
+        into the sea.
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.41'
+      quote: >-
+        The sides of it that look in the opposite direction and slope towards the
+        Ister are inhabited by the Moesi , the Getae
+      supports: [construction]
+    - { source: barrington, locator: 'maps 22–23' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The right bank of the lower Danube from Dimum to the delta, with the inner
+    Dobrudja, between the Haemus and the river. Scholars call it the ripa
+    Thraciae, the Thracian bank; the name's extent is that of a later tax
+    district, and how far the kings' ground reached is not known (Matei-Popescu).
+    Takes Moesia's edge, the river from dacia and the coast from pontic-cities.
+
+- id: byzantium
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [28.45, 40.85]
+        - { at: [28.55, 41.04], via: curve, note: the Athyras }
+        - { at: [28.6, 41.2], via: curve }
+        - { at: [28.8, 41.4], via: curve }
+        - [29.3, 41.4]
+        - [29.05, 40.98]
+  sources:
+    - source: strabo
+      locator: '7.6.2'
+      quote: >-
+        above Byzantium is situated the tribe of the Astae
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.46'
+      quote: >-
+        upon which is the town of Byzantium , a free state
+      supports: [construction]
+    - { source: barrington, locator: 'maps 52–53' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Byzantium's ground on the European side of the Bosporus. Its reach is not
+    known; the western edge at the Athyras is a convention, and the Propontis
+    coast beyond it, of other Greek cities, is left blank.
+
+- id: serdi
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - { at: [22.7, 43.48], via: curve }
+        - { at: [23.3, 43.15], via: curve }
+        - { at: [24.0, 42.8], via: curve }
+        - { at: [23.9, 42.4], via: curve }
+        - { at: [23.3, 42.45], via: curve, note: south of the basin of Serdica }
+        - { at: [22.2, 42.45], via: curve }
+        - { at: [22.4, 42.9], via: curve }
+  sources:
+    - source: cassius-dio
+      locator: '51.25.4'
+      quote: >-
+        the Maedi and the Serdi
+      supports: [construction]
+    - { source: barrington, locator: 'maps 21, 49' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Serdi of the basin that later took their name from the town of Serdica.
+    No text read gives their limits; the basin between the Haemus and the upper
+    Strymon is a convention. Takes its north from moesia and its east from
+    thracia-odrysae.
+
+- id: dentheletae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - { at: [22.3, 42.5], via: curve }
+        - { at: [22.7, 42.55], via: curve }
+        - { at: [23.3, 42.5], via: curve }
+        - { at: [24.0, 42.45], via: curve }
+        - { at: [23.9, 41.9], via: curve }
+        - { at: [23.3, 42.0], via: curve, note: 'towards the Maedi, down the Strymon' }
+        - { at: [22.6, 42.05], via: curve }
+        - { at: [22.1, 42.15], via: curve }
+  sources:
+    - source: pliny-nh
+      locator: '4.40'
+      quote: >-
+        the Denseletae and the Medi , dwelling upon the right bank of the Strymon
+      supports: [construction]
+    - source: strabo
+      locator: '7.5.12'
+      quote: >-
+        the Coralli , the Bessi , and some of the Medi and Dantheletae
+      supports: [construction]
+    - { source: barrington, locator: 'map 49' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Dentheletae of the upper Strymon, round the later Pautalia. No text
+    read gives their limits. Takes its edges from moesia, serdi and
+    thracia-odrysae.
+
+- id: maedi
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - { at: [22.1, 42.1], via: curve }
+        - { at: [22.7, 42.1], via: curve }
+        - { at: [23.3, 42.05], via: curve }
+        - { at: [24.0, 42.0], via: curve }
+        - [24.0, 41.8]
+        - [23.5, 41.4]
+        - [22.9, 41.5]
+        - [22.3, 41.65]
+  sources:
+    - source: strabo
+      locator: '7.8.36'
+      quote: >-
+        it flows out of the country of the Agrianes through that of the Medi and
+        Sinti
+      supports: [construction]
+    - { source: barrington, locator: 'map 49' }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Maedi on the middle Strymon, between the Dentheletae and the Sinti of
+    Heraclea. Takes its south from macedonia.
 
 - id: sicilia
   evidence: surveyed
@@ -5735,21 +7391,26 @@
   construction:
     - method: outline
       edge:
-        - [-2.9, 42.35]
-        - [-2.2, 42.1]
+        - { at: [-2.9, 42.35], via: curve }
+        - { at: [-2.2, 42.1], via: curve }
         - at: [-1.9, 41.7]
+          via: curve
           note: east of Numantia
-        - [-2.2, 41.3]
+        - { at: [-2.2, 41.3], via: curve }
         - at: [-3.15, 41.2]
+          via: curve
           note: south of Termes
-        - [-3.6, 41.05]
+        - { at: [-3.6, 41.05], via: curve }
         - at: [-4.12, 40.9]
+          via: curve
           note: Segovia, Arevacan
-        - [-4.3, 41.0]
-        - [-4.1, 41.4]
+        - { at: [-4.3, 41.0], via: curve }
+        - { at: [-4.1, 41.4], via: curve }
         - at: [-3.95, 41.75]
+          via: curve
           note: east of Pallantia and the Vaccaei
         - at: [-3.6, 42.1]
+          via: curve
           note: north of Clunia
   sources:
     - source: strabo
@@ -5795,43 +7456,59 @@
         - at: [1.5, 42.55]
           via: crest
           note: along the crest of the eastern Pyrenees
-        - [1.0, 42.3]
-        - [0.2, 42.3]
+        - { at: [1.0, 42.3], via: curve }
+        - { at: [0.2, 42.3], via: curve }
         - at: [-0.5, 42.45]
+          via: curve
           note: the Pyrenean foothills north of Osca; the high valleys are not claimed
-        - [-1.2, 42.55]
+        - { at: [-1.2, 42.6], via: curve }
         - at: [-1.6, 42.95]
+          via: curve
           note: Pompaelo, Pompey's foundation among the Vascones (Strabo 3.4.10)
-        - [-2.2, 42.75]
+        - { at: [-2.05, 42.72], via: curve }
         - at: [-2.41, 42.46]
           pleiades: '246729'
+          via: curve
           note: Vareia on the upper Ebro
-        - [-2.9, 42.35]
-        - [-3.6, 42.1]
-        - [-3.95, 41.75]
-        - [-4.2, 41.4]
+        - { at: [-2.9, 42.35], via: curve }
+        - { at: [-3.6, 42.1], via: curve }
+        - { at: [-3.95, 41.75], via: curve }
+        - { at: [-4.2, 41.4], via: curve }
         - at: [-4.5, 41.1]
+          via: curve
           note: south of Cauca, the Vaccaean town
-        - [-4.95, 40.85]
+        - { at: [-4.95, 40.85], via: curve }
         - at: [-5.2, 40.35]
+          via: curve
           note: the Sierra de Gredos
-        - [-4.9, 40.05]
+        - { at: [-4.95, 40.1], via: curve }
         - at: [-4.85, 39.95]
+          via: curve
           note: the Tagus west of Toletum, which was Citerior's
         - at: [-4.9, 39.55]
+          via: curve
           note: the Montes de Toledo
-        - [-4.6, 39.0]
+        - { at: [-4.6, 39.0], via: curve }
         - at: [-4.5, 38.55]
-          note: the crest of the Sierra Morena
+          via: curve
+          note: the Sierra Morena, the chain of the Oretani (Pliny 3.6)
         - at: [-3.75, 38.35]
-          note: the Saltus Castulonensis (Pliny 3.6, 3.25)
+          via: crest
+          note: along the Sierra Morena to the Saltus Castulonensis (Pliny 3.6, 3.25)
         - at: [-3.8, 37.95]
+          via: curve
           note: west of Castulo, whose people were in the Carthaginian conventus of Citerior (Pliny 3.25)
-        - [-3.3, 37.6]
-        - [-3.0, 37.2]
+        - { at: [-3.45, 37.55], via: curve }
+        - at: [-3.3, 37.25]
+          via: curve
+          note: west of Acci, of the same conventus (Pliny 3.25)
+        - at: [-3.31, 37.06]
+          via: curve
+          note: Mount Solorius, the Sierra Nevada (Pliny 3.6)
         - at: [-2.813, 36.775]
           pleiades: '265977'
-          note: Murgi, "Baeticae finis" (Pliny 3.6, 3.8)
+          via: crest
+          note: 'Murgi, "Baeticae finis" (Pliny 3.6, 3.8)'
         - [-2.8, 36.4]
         - [0.0, 37.6]
         - [0.9, 38.8]
@@ -5860,6 +7537,11 @@
         inhabitants of the islands. … the Castulonenses … those of Toletum the
         capital of Carpetania, situate on the river Tagus
       supports: [construction]
+    - source: pliny-nh
+      locator: '3.25'
+      quote: >-
+        Of the Accitana colony, there are the Gemellenses
+      supports: [construction]
     - source: strabo
       locator: '3.4.20'
       quote: >-
@@ -5886,13 +7568,16 @@
   review: draft
   note: >-
     The nearer province: the Mediterranean coast from the Pyrenees to Murgi, the
-    Ebro valley, Carpetania and Oretania with Toletum and Castulo, and Ebusus.
+    Ebro valley, Carpetania and Oretania with Toletum, Castulo and Acci, and
+    Ebusus.
     The line with Ulterior ran through the Saltus Castulonensis and was never
     surveyed; south of the Tagus it follows the named places, north of it only
     the direction is attested (Richardson). The Arevaci are cut out as
     meseta-arevaci, and the Baliares as baliares. The Pompaelo corner is drawn
     as it stood after Pompey (Strabo 3.4.10); when the Vascon uplands came under
-    Roman arms before him is not recorded.
+    Roman arms before him is not recorded. Pliny's list of the Carthaginian
+    conventus, which gives Castulo and Acci to Citerior, is of the Augustan
+    arrangement; whether Acci was Ulterior's before it is not recorded there.
 
 - id: lusitania-north
   evidence: derived
@@ -5905,12 +7590,13 @@
         - at: [-8.2, 39.46]
           via: river
           note: up the Tagus to Abrantes
-        - [-7.9, 39.95]
-        - at: [-7.613, 40.322]
-          pleiades: '236480'
-          note: Mons Herminius (Serra da Estrela), which Caesar cleared in 61 (Dio 37.52)
-        - [-7.4, 40.7]
+        - { at: [-7.75, 39.8], via: curve }
+        - at: [-7.42, 40.18]
+          via: curve
+          note: east of Mons Herminius (Serra da Estrela), which Caesar cleared in 61 (Dio 37.52)
+        - { at: [-7.3, 40.55], via: curve }
         - at: [-7.05, 41.05]
+          via: curve
           note: the Durius
         - at: [-8.648, 41.148]
           via: river
@@ -5954,7 +7640,60 @@
     138–136 (App. Hisp. 71–73; Strabo 3.3.1), and the Senate sent ten
     commissioners to settle what he had won (Hisp. 99); but the Lusitanians were
     Sertorius' mainstay in the 70s (Plut. Sert. 10–12), and Caesar had to
-    conquer the Herminius afresh.
+    conquer the Herminius afresh. The eastern edge is a convention
+    that takes in the Herminius; only the two rivers are named.
+
+- id: lusitania-south
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - [-4.0, 39.5]
+        - at: [-3.55, 39.05]
+          note: the upper Anas, on the line with Citerior
+        - at: [-6.34, 38.92]
+          via: river
+          note: down the Anas to Emerita
+        - { at: [-7.0, 38.85], via: river }
+        - at: [-7.41, 37.19]
+          via: river
+          note: the mouth of the Anas
+        - [-7.6, 36.7]
+        - [-9.5, 36.7]
+        - [-9.6, 38.5]
+        - [-8.95, 39.15]
+        - [-8.1, 39.65]
+        - [-7.75, 40.3]
+        - [-7.35, 40.8]
+        - [-7.05, 41.05]
+        - at: [-5.746, 41.503]
+          via: river
+          note: Ocelum Duri, up the Durius
+        - { at: [-5.4, 41.3], via: curve }
+        - { at: [-5.15, 41.05], via: curve }
+        - { at: [-4.95, 40.85], via: curve }
+        - [-4.5, 40.5]
+  sources:
+    - source: pliny-nh
+      locator: '3.6'
+      quote: >-
+        The Farther Spain is divided lengthwise into two provinces,
+        Lusitania and Baetica, the former stretching along the
+        northern side of the latter, and being divided from it by the
+        river Ana.
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.112–113'
+      quote: >-
+        After passing the Durius, Lusitania begins.
+      supports: [construction]
+    - { source: hydrorivers }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Southern Lusitania and the Vettones: the part of the further province
+    north of the Anas, up to the Durius. What stays in hispania-ulterior
+    is Baetica. Takes its other edges from the further province.
 
 - id: hispania-ulterior
   evidence: derived
@@ -6017,20 +7756,24 @@
   construction:
     - method: outline
       edge:
-        - [-5.75, 41.5]
-        - [-5.35, 41.25]
-        - [-4.95, 40.85]
-        - [-4.5, 41.1]
-        - [-4.2, 41.4]
-        - [-3.95, 41.75]
+        - [-5.8, 41.5]
+        - [-5.4, 41.05]
+        - [-4.9, 40.75]
+        - [-4.1, 41.15]
+        - [-3.65, 41.75]
         - [-3.6, 42.1]
         - at: [-4.0, 42.45]
+          via: curve
           note: north of Pallantia
-        - [-4.8, 42.5]
-        - [-5.0, 42.75]
+        - { at: [-4.45, 42.55], via: curve }
+        - { at: [-4.8, 42.5], via: curve }
+        - { at: [-5.0, 42.75], via: curve }
+        - { at: [-5.3, 42.5], via: curve }
         - at: [-5.6, 42.2]
+          via: curve
           note: the Esla
-        - [-5.75, 41.9]
+        - { at: [-5.75, 41.9], via: curve }
+        - { at: [-5.75, 41.5], via: curve }
   sources:
     - source: strabo
       locator: '3.3.2'
@@ -6054,20 +7797,32 @@
   construction:
     - method: outline
       edge:
-        - at: [-6.75, 43.6]
-          note: the western limit towards the Callaeci, taken at the Navia
-        - [-6.9, 42.9]
-        - [-6.9, 42.2]
-        - at: [-6.4, 41.2]
+        - at: [-6.72, 43.62]
+          note: the mouth of the Navia (Navilubio), beyond which the jurisdiction of Lucus began (Pliny 4.111)
+        - at: [-6.83, 43.0]
+          via: river
+          note: up the Navia
+        - { at: [-7.05, 42.7], via: curve }
+        - at: [-7.2, 42.4]
+          via: curve
+          note: the Gigurri of Valdeorras, Astures (Pliny 3.28)
+        - { at: [-6.95, 42.05], via: curve }
+        - { at: [-6.8, 41.65], via: curve }
+        - at: [-6.45, 41.2]
+          via: curve
           note: across the Durius, whose line the provinces take
-        - [-5.75, 41.3]
-        - [-5.75, 41.9]
-        - [-5.6, 42.2]
-        - at: [-5.0, 42.75]
+        - [-5.7, 41.35]
+        - [-5.4, 41.9]
+        - [-5.3, 42.35]
+        - [-5.0, 42.75]
+        - at: [-5.02, 43.05]
+          via: curve
           note: the Cantabrian range
-        - at: [-5.1, 43.47]
+        - { at: [-5.12, 43.25], via: curve }
+        - at: [-5.07, 43.47]
+          via: curve
           note: the boundary with the Cantabri, which Strabo puts at the estuary of the Melsus (3.4.20); taken at the Sella
-        - [-5.5, 43.8]
+        - [-5.3, 43.8]
   sources:
     - source: strabo
       locator: '3.4.20'
@@ -6082,6 +7837,16 @@
         To the east the Gallicians border on the nation of the Astures and
         Keltiberians
       supports: [construction]
+    - source: pliny-nh
+      locator: '4.111'
+      quote: >-
+        belonging to the jurisdiction of Lucus, after passing the river Navilubio
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.28'
+      quote: >-
+        the twenty-two nations of the Astures … Among these we have the Gigurri
+      supports: [construction]
     - { source: strabo, locator: '3.3.7' }
     - { source: curchin-1991 }
     - { source: barrington, locator: 'map 24' }
@@ -6090,20 +7855,27 @@
   note: >-
     The Astures, from the Cantabrian coast between the Navia and the Sella
     south across the mountains to the Durius, unconquered until 25–19. Their
-    later conventus gives the lines. Takes the Vaccaei's edge from vaccaei.
+    later conventus gives the reach: the Navia parts it from that of Lucus, and
+    the Gigurri of Valdeorras are in it. South of the Navia's upper course the
+    western edge is a convention. Takes the Vaccaei's edge from vaccaei.
 
 - id: cantabri
   evidence: schematic
   construction:
     - method: outline
       edge:
-        - [-5.1, 43.47]
-        - [-5.0, 42.75]
-        - [-4.8, 42.5]
+        - [-5.3, 43.47]
+        - [-5.25, 42.9]
+        - [-4.7, 42.35]
+        - [-4.0, 42.3]
         - [-4.0, 42.45]
+        - { at: [-3.85, 42.7], via: curve }
         - at: [-3.6, 42.95]
+          via: curve
           note: the headwaters of the Iberus (Ebro)
+        - { at: [-3.48, 43.15], via: curve }
         - at: [-3.45, 43.4]
+          via: curve
           note: the mouth of the Asón
         - [-4.5, 43.8]
   sources:
@@ -6134,15 +7906,17 @@
   construction:
     - method: outline
       edge:
-        - [-6.75, 43.6]
+        - [-6.6, 43.6]
         - [-7.5, 44.0]
         - [-9.8, 43.2]
         - [-9.2, 41.2]
         - [-8.8, 40.9]
         - [-7.05, 40.8]
-        - [-6.4, 41.2]
-        - [-6.9, 42.2]
-        - [-6.9, 42.9]
+        - [-6.3, 41.2]
+        - [-6.6, 41.8]
+        - [-6.8, 42.4]
+        - [-6.6, 43.0]
+        - [-6.5, 43.4]
   sources:
     - source: strabo
       locator: '3.4.20'
@@ -6174,17 +7948,21 @@
       edge:
         - [4.9, 43.2]
         - at: [4.95, 43.42]
+          via: curve
           note: the Étang de Berre, west of the city's chora
-        - [5.2, 43.55]
-        - at: [5.6, 43.4]
+        - { at: [5.2, 43.52], via: curve }
+        - at: [5.6, 43.42]
+          via: curve
           note: behind Massalia
-        - [5.95, 43.25]
-        - at: [6.3, 43.2]
+        - { at: [5.95, 43.26], via: curve }
+        - at: [6.3, 43.22]
+          via: curve
           note: Olbia
-        - [6.7, 43.4]
+        - { at: [6.7, 43.4], via: curve }
         - at: [7.05, 43.62]
+          via: curve
           note: Antipolis
-        - [7.198, 43.656]
+        - { at: [7.198, 43.656], via: curve }
         - [7.3, 43.4]
         - [5.5, 43.0]
   sources:
@@ -6227,17 +8005,26 @@
         - at: [0.65, 42.72]
           via: crest
           note: along the crest of the central Pyrenees, as gallia-transalpina
-        - at: [0.6, 43.1]
-          note: the upper Garonne, as gallia-transalpina
-        - at: [1.0, 43.5]
-          note: west of Tolosa, as gallia-transalpina
-        - [1.3, 43.9]
-        - at: [1.75, 43.75]
-          note: towards the Ruteni of Albi, a convention
+        - at: [0.62, 43.08]
+          via: curve
+          note: the Garonne below the Convenae
+        - at: [1.43, 43.6]
+          via: river
+          note: down the Garonne, which parted the Aquitani from the Gauls (Caesar BG 1.1), to Tolosa
+        - at: [1.06, 44.095]
+          via: river
+          note: on to the mouth of the Tarnis
+        - at: [1.72, 43.83]
+          via: river
+          note: up the Tarnis, which parted the Tolosani from their northern neighbours (Pliny 4.109)
+        - { at: [1.9, 43.62], via: curve }
         - at: [1.82, 43.38]
+          via: curve
           note: the Seuil de Naurouze, the watershed between the Garonne and the Aude
         - at: [1.95, 43.0]
+          via: curve
           note: the divide between the Ariège and the upper Aude, a convention
+        - { at: [1.75, 42.7], via: curve }
   sources:
     - source: strabo
       locator: '4.1.12–13'
@@ -6253,6 +8040,16 @@
         the borders of the Santones, which are not far removed from the borders
         of the Tolosates, a state in the Province
       supports: [construction]
+    - source: caesar-bg
+      locator: '1.1'
+      quote: >-
+        The Galli (Gauls) are separated from the Aquitani by the river Garonne
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.109'
+      quote: >-
+        the Ruteni, the Cadurci, the Nitiobriges, and the Petrocori, separated by the river Tarnis from the Tolosani
+      supports: [construction]
     - { source: cassius-dio, locator: '26.90.1 (Loeb fr. 90, book 27)' }
     - { source: orosius, locator: '5.15.25' }
     - { source: mapterhorn }
@@ -6264,9 +8061,10 @@
     4.1.13): "formerly in alliance with the Romans", with a Roman garrison, until
     they rose in the hope of the Cimbri and Caepio took the city in 106 (Dio fr.
     90; Oros. 5.15.25); "in the Province" by 58 (BG 1.10). Its own atom
-    because that change is dated at this grain. The eastern edge towards
-    Carcaso and Narbo is a convention at the
-    watershed; the other edges are the Province's own.
+    because that change is dated at this grain. The western edge is the Garonne,
+    which parted the Aquitani from the Gauls (BG 1.1), and the northern one the
+    Tarnis, which Pliny puts between the Tolosani and their neighbours (4.109).
+    The eastern edge towards Carcaso and Narbo is a convention at the watershed.
 
 - id: gallia-transalpina
   evidence: derived
@@ -6275,38 +8073,47 @@
       edge:
         - [3.17, 42.43]
         - { at: [1.5, 42.55], via: crest }
-        - at: [0.65, 42.72]
-          via: crest
-          note: along the crest of the central Pyrenees
-        - at: [0.6, 43.1]
-          note: the upper Garonne; the Aquitani were outside until 56
-        - at: [1.0, 43.5]
-          note: west of Tolosa; the Tolosates were "in provincia" (Caesar BG 1.10)
-        - [1.3, 43.9]
+        - [1.55, 43.2]
+        - [1.6, 43.65]
+        - [1.72, 43.83]
         - at: [2.15, 44.05]
+          via: curve
           note: the Ruteni provinciales round Albi (BG 7.7)
-        - [2.9, 43.95]
-        - at: [3.5, 44.2]
-          note: the Cebenna (Cévennes), the barrier against the Arverni (BG 7.8)
-        - [4.1, 44.8]
-        - at: [4.75, 45.05]
-          note: the northern edge of the Helvii (BG 7.64–65)
-        - at: [4.83, 45.7]
-          note: the Rhône below Lugdunum, which was outside
+        - { at: [2.55, 44.05], via: curve }
+        - { at: [2.9, 43.95], via: curve }
+        - at: [3.58, 44.12]
+          via: curve
+          note: Mont Aigoual, on the Cebenna (Cévennes), the barrier against the Arverni (BG 7.8)
+        - at: [3.8, 44.43]
+          via: crest
+          note: along the Cévennes crest to Mont Lozère (Pliny 3.31)
+        - at: [4.17, 44.92]
+          via: crest
+          note: along the crest to Mont Mézenc
+        - { at: [4.45, 45.0], via: curve }
+        - at: [4.83, 45.05]
+          via: curve
+          note: the northern edge of the Helvii on the Rhône (BG 7.64-65)
+        - at: [4.82, 45.72]
+          via: river
+          note: up the Rhône, across which lay the Segusiavi, outside the Province (BG 1.10)
         - at: [6.144, 46.202]
           pleiades: '177528'
           via: river
           note: up the Rhône to Genava, the last town of the Allobroges (BG 1.6)
         - at: [6.5, 46.4]
           note: the south shore of Lake Geneva
-        - [6.9, 46.1]
-        - at: [6.5, 45.7]
+        - { at: [6.9, 46.1], via: curve }
+        - at: [6.55, 45.7]
+          via: curve
           note: the Alpine front of the Allobroges
-        - [6.3, 45.2]
+        - { at: [6.3, 45.2], via: curve }
         - at: [6.05, 44.8]
+          via: curve
           note: the Vocontii (BG 1.10)
-        - [6.5, 44.4]
+        - { at: [6.5, 44.4], via: curve }
         - at: [6.95, 43.95]
+          via: curve
           note: the Varus
         - at: [7.198, 43.656]
           via: river
@@ -6347,6 +8154,11 @@
         Narbonensis … It is divided from Italy by the river Varus, and by the
         range of the Alps
       supports: [construction]
+    - source: pliny-nh
+      locator: '3.31'
+      quote: >-
+        From the remainder of Gaul, on the north, it is separated by the mountains Cebenna and Jura.
+      supports: [construction]
     - { source: caesar-bg, locator: '1.6–10, 1.45, 7.7–8, 7.64–65' }
     - { source: cicero-font, locator: '12–14, 20, 26' }
     - { source: amela-valverde-2019, locator: '24, 28' }
@@ -6374,21 +8186,26 @@
       edge:
         - at: [6.144, 46.202]
           note: Genava
-        - [6.0, 46.35]
-        - at: [6.4, 46.7]
-          note: the Jura, the frontier with the Sequani (Caesar BG 1.2)
-        - [6.9, 47.0]
-        - [7.4, 47.3]
+        - at: [5.89, 46.11]
+          via: river
+          note: down the Rhône to the pass under the Jura (BG 1.6)
+        - at: [6.1, 46.37]
+          via: crest
+          note: along the Jura, the frontier with the Sequani (BG 1.2, 1.8; Strabo 4.3.4)
+        - { at: [6.45, 46.72], via: crest }
+        - { at: [7.07, 47.13], via: crest }
+        - { at: [7.72, 47.3], via: crest }
         - at: [7.72, 47.53]
           note: the Rhine at Augst
         - at: [8.748, 47.69]
           via: river
           note: up the Rhine to the Lacus Brigantinus
         - [9.5, 47.45]
-        - [9.0, 47.1]
-        - [8.2, 46.8]
-        - [7.3, 46.6]
+        - { at: [9.0, 47.1], via: curve }
+        - { at: [8.2, 46.8], via: curve }
+        - { at: [7.3, 46.6], via: curve }
         - at: [6.9, 46.4]
+          via: curve
           note: Lake Geneva, the frontier with the Province
   sources:
     - source: caesar-bg
@@ -6400,7 +8217,16 @@
         third, the Lake of Geneva and the river Rhone, which separates the
         Roman Province from the Helvetii
       supports: [construction]
-    - { source: caesar-bg, locator: '1.6' }
+    - source: strabo
+      locator: '4.3.4'
+      quote: >-
+        Iourasios, [Jura] which is in the country of the Sequani, separates that people from the Helvetii.
+      supports: [construction]
+    - source: caesar-bg
+      locator: '1.6'
+      quote: >-
+        One lay through the territory of the Sequani, betwixt the Jura range and the river Rhone, a narrow route
+      supports: [construction]
     - { source: hydrorivers }
     - { source: natural-earth }
   confidence: probable
@@ -6414,22 +8240,31 @@
   construction:
     - method: outline
       edge:
-        - [7.72, 47.53]
-        - [7.4, 47.3]
-        - [6.9, 47.0]
-        - [6.4, 46.7]
-        - [6.0, 46.35]
-        - at: [5.3, 45.9]
-          note: the Rhône above Lugdunum
+        - [7.74, 47.56]
+        - [7.74, 47.3]
+        - [7.4, 47.22]
+        - [6.6, 46.75]
+        - [6.05, 46.2]
+        - [5.8, 45.55]
+        - [5.4, 45.65]
+        - { at: [5.2, 46.1], via: curve }
         - at: [4.85, 46.35]
-          note: the Arar (Saône), the frontier with the Aedui (BG 1.12)
+          via: curve
+          note: the Arar (Saône), the frontier with the Aedui (BG 1.12; Strabo 4.3.2)
         - at: [5.6, 47.45]
           via: river
           note: up the Arar
-        - [5.9, 47.95]
-        - at: [6.5, 47.85]
+        - { at: [5.9, 47.75], via: curve }
+        - at: [6.45, 47.88]
+          via: curve
           note: the southern Vosges
-        - [7.3, 47.95]
+        - { at: [7.05, 47.98], via: curve }
+        - at: [7.58, 48.0]
+          via: curve
+          note: the Rhine, which the Sequani reached (BG 1.1; Strabo 4.3.2)
+        - at: [7.59, 47.56]
+          via: river
+          note: up the Rhine to the bend below Augst
   sources:
     - source: caesar-bg
       locator: '1.12'
@@ -6449,6 +8284,11 @@
         on the side of the Sequani and the Helvetii, it touches on the river
         Rhine
       supports: [construction]
+    - source: strabo
+      locator: '4.3.2'
+      quote: >-
+        The Sequani are bounded on the east by the Rhine, and on the opposite side by the Arar.
+      supports: [construction]
     - { source: caesar-bg, locator: '1.31' }
     - { source: fichtl-2004 }
     - { source: hydrorivers }
@@ -6466,17 +8306,22 @@
         - [4.85, 46.35]
         - [5.6, 47.45]
         - at: [5.25, 47.4]
+          via: curve
           note: towards the Lingones
-        - [4.5, 47.65]
-        - at: [3.6, 47.6]
+        - { at: [4.85, 47.62], via: curve }
+        - { at: [4.4, 47.68], via: curve }
+        - at: [3.6, 47.55]
+          via: curve
           note: towards the Senones
         - at: [3.05, 47.1]
+          via: curve
           note: the Liger (Loire) at Noviodunum
         - at: [4.05, 45.95]
           via: river
           note: up the Liger
-        - [4.6, 45.9]
-        - [4.85, 46.0]
+        - { at: [4.4, 45.85], via: curve }
+        - { at: [4.65, 45.95], via: curve }
+        - { at: [4.85, 46.05], via: curve }
   sources:
     - source: caesar-bg
       locator: '1.12'
@@ -6506,19 +8351,29 @@
     - method: outline
       edge:
         - at: [2.6, 46.35]
+          via: curve
           note: towards the Bituriges
-        - [3.5, 46.35]
-        - at: [4.05, 45.95]
-          note: the Liger, towards the Segusiavi
-        - at: [3.9, 44.95]
-          via: river
-          note: up the Liger through the Vellavi, the Arverni's clients (BG 7.75)
-        - [3.5, 44.2]
-        - [2.9, 43.95]
-        - [2.4, 44.6]
-        - at: [2.05, 45.3]
+        - { at: [3.05, 46.4], via: curve }
+        - { at: [3.5, 46.3], via: curve }
+        - at: [3.78, 45.95]
+          via: curve
+          note: towards the Segusiavi
+        - { at: [3.8, 45.6], via: curve }
+        - { at: [3.95, 45.3], via: curve }
+        - at: [4.2, 45.1]
+          via: curve
+          note: the Vellavii, the Arverni's clients (BG 7.75), towards the Cévennes
+        - [4.3, 44.85]
+        - [4.05, 44.35]
+        - [3.6, 44.05]
+        - [2.9, 43.9]
+        - { at: [2.55, 44.25], via: curve }
+        - { at: [2.4, 44.6], via: curve }
+        - { at: [2.1, 45.0], via: curve }
+        - at: [2.05, 45.35]
+          via: curve
           note: towards the Lemovices
-        - [2.2, 46.0]
+        - { at: [2.15, 45.95], via: curve }
   sources:
     - source: caesar-bg
       locator: '7.8'
@@ -6537,8 +8392,135 @@
   review: needs-check
   note: >-
     The Arverni of the Allier and the volcanic uplands, with Gergovia, walled
-    off from the Province by the Cebenna (BG 7.8). Takes the Cévennes from
-    gallia-transalpina.
+    off from the Province by the Cebenna (BG 7.8). No source read gives the
+    other sides: they are a zone round Gergovia, the eastern one near the Forez
+    heights, leaving the plain of the Loire to the Segusiavi. Takes the Cévennes
+    from gallia-transalpina.
+
+- id: aquitania
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - at: [-2.5, 47.25]
+          note: off the mouth of the Liger
+        - at: [-2.15, 47.28]
+          note: the mouth of the Liger
+        - at: [-1.55, 47.21]
+          note: up the Liger
+        - { at: [0.69, 47.39], via: river }
+        - { at: [1.9, 47.9], via: river }
+        - at: [3.05, 47.1]
+          via: river
+          note: Noviodunum, on the Liger
+        - at: [3.08, 46.75]
+          via: curve
+          note: up the Allier side of the Bituriges, whom the Loire parted from the Aedui (BG 7.5)
+        - { at: [3.25, 46.55], via: curve }
+        - [3.3, 46.2]
+        - [3.3, 45.0]
+        - [3.3, 44.1]
+        - [2.5, 43.8]
+        - [1.6, 43.7]
+        - [1.4, 43.2]
+        - [0.85, 42.9]
+        - [0.65, 42.72]
+        - at: [-1.78, 43.37]
+          via: crest
+          note: the western end of the Pyrenees
+        - [-1.8, 43.5]
+        - [-2.0, 46.5]
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire
+      supports: [construction]
+    - source: strabo
+      locator: '4.2.2'
+      quote: >-
+        This district, however, being too small, they added to it the
+        territory between the Garonne and the Loire.
+      supports: [construction]
+    - source: caesar-bg
+      locator: '7.5'
+      quote: >-
+        the river Loire , which parts the Bituriges from the Aedui
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Augustus' Aquitania: from the Pyrenees to the Loire, less the Arverni
+    drawn apart and the ground of the Province. The eastern edge is
+    schematic.
+
+- id: belgica
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - [-0.2, 49.45]
+        - at: [0.15, 49.44]
+          note: the mouth of the Sequana
+        - at: [1.1, 49.44]
+          note: up the Sequana
+        - at: [2.35, 48.85]
+          via: river
+          note: Lutetia
+        - at: [2.42, 48.81]
+          via: river
+        - at: [4.36, 48.96]
+          via: river
+          note: up the Matrona (Marne)
+        - at: [5.33, 47.9]
+          via: river
+          note: the springs of the Matrona
+        - [5.25, 47.4]
+        - [6.0, 46.35]
+        - [6.144, 46.202]
+        - [6.9, 46.4]
+        - [7.3, 46.75]
+        - [8.2, 46.95]
+        - [9.0, 47.1]
+        - [9.5, 47.45]
+        - [8.748, 47.69]
+        - at: [4.152, 51.96]
+          via: river
+          note: down the Rhine to the ocean
+        - [3.5, 52.3]
+        - [1.5, 51.2]
+        - [1.0, 50.3]
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the one extending to the upper districts of the Rhine he made
+        dependent upon Lugdunum, the other [he assigned] to the Belgae
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.105'
+      quote: >-
+        From the Scaldis to the Sequana it is Belgic Gaul
+      supports: [construction]
+    - source: caesar-bg
+      locator: '1.1'
+      quote: >-
+        from the Belgae by the Marne and the Seine
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    Belgica: north of the Seine and the Marne to the Rhine. The line from
+    the Marne's springs to the Jura is schematic; the Sequani and Helvetii
+    are drawn apart. Pliny's Belgica begins at the Scaldis in one place
+    and takes in the Belgic peoples south of it (4.106), so the Seine is
+    kept.
 
 - id: gallia-comata
   evidence: derived
@@ -6558,9 +8540,10 @@
         - at: [-1.78, 43.37]
           note: the western end of the Pyrenees
         - { at: [0.65, 42.72], via: crest }
-        - [0.9, 43.2]
-        - [1.4, 43.4]
-        - [2.5, 43.7]
+        - [0.85, 42.9]
+        - [1.4, 43.2]
+        - [1.6, 43.7]
+        - [2.5, 43.8]
         - [3.8, 44.0]
         - [4.9, 44.6]
         - [5.0, 45.5]
@@ -6569,9 +8552,9 @@
         - [6.144, 46.202]
         - at: [6.9, 46.4]
           note: the head of Lake Geneva; the Valais was not held (BG 3.1–6)
-        - at: [7.3, 46.6]
+        - at: [7.3, 46.75]
           note: the front of the Bernese Alps
-        - [8.2, 46.8]
+        - [8.2, 46.95]
         - [9.0, 47.1]
         - at: [9.5, 47.45]
           note: the south shore of the Lacus Brigantinus
@@ -6606,3 +8589,697 @@
     million sesterces (Suetonius Iul. 25): Gaul between the Ocean, the Rhine and
     the Pyrenees, with Aquitania and the Helvetii. Formal organisation waited for
     Augustus. Takes its southern edge from gallia-transalpina.
+
+- id: salassi
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - at: [6.8, 45.85]
+          via: crest
+          note: Mont Blanc and the Little St Bernard
+        - at: [7.04, 45.92]
+          via: crest
+          note: Mont Dolent
+        - at: [7.17, 45.87]
+          via: crest
+          note: the Great St Bernard
+        - at: [7.87, 45.94]
+          via: crest
+          note: Monte Rosa, the crest towards the Rhône
+        - [8.0, 45.65]
+        - at: [7.8, 45.45]
+          via: curve
+          note: the foot of the mountains, under the cut of cisalpina
+        - at: [7.45, 45.2]
+          via: curve
+        - at: [7.15, 45.22]
+          note: the Graian crest towards the Arc
+        - at: [7.16, 45.42]
+          via: crest
+          note: the Graian crest
+  sources:
+    - source: strabo
+      locator: '4.6.7'
+      quote: >-
+        A great part of the country of the Salassi lies in a deep valley, formed by a chain of mountains which encloses the district on either side
+      supports: [construction]
+    - source: strabo
+      locator: '4.6.6'
+      quote: >-
+        dwell the Taurini , a Ligurian nation … Beyond them and the Padus are
+        the Salassi
+      supports: [construction]
+    - { source: mapterhorn }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The valley of the Dora Baltea, the country of the Salassi, independent
+    until Varro beat them in 25, followed along the crests that enclose it
+    (Strabo 4.6.7). The side valleys south of it, between the Salassi and the
+    Taurini (Strabo 4.6.6), are drawn with it down to the plain: who held them
+    before is not recorded.
+
+- id: alpes-cottiae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [6.35, 45.3]
+          via: curve
+          note: the lower Arc, the Medulli of the Maurienne
+        - at: [6.7, 45.35]
+          via: curve
+        - at: [7.16, 45.42]
+          note: the Graian crest, under the cut of salassi
+        - at: [7.4, 45.25]
+          via: curve
+        - at: [7.55, 45.05]
+          via: curve
+          note: the foot of the mountains, under the cut of cisalpina
+        - at: [7.55, 44.65]
+          via: curve
+        - at: [7.1, 44.65]
+          via: curve
+          note: Monte Viso
+        - at: [6.75, 44.5]
+          via: curve
+          note: between the Caturiges and the Maritime Alps, a convention
+        - at: [6.4, 44.4]
+          via: curve
+        - at: [6.15, 44.55]
+          via: curve
+          note: the Caturiges of Chorges and Embrun, under the cut of the Province
+        - at: [6.05, 44.8]
+          note: the Vocontii
+        - at: [6.45, 44.95]
+          via: curve
+        - at: [6.4, 45.15]
+          via: curve
+  sources:
+    - source: strabo
+      locator: '4.6.6'
+      quote: >-
+        What is called the land of Ideonnus and Cottius belongs to these Ligurians .
+      supports: [construction]
+    - { source: ils-94, locator: 'CIL V 7231' }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The realm of Cottius round Segusio. His arch of 9-8 BCE names the
+    communities under him, among them the Segusini of the Susa valley, the
+    Medulli of the Maurienne and the Caturiges of the upper Durance; no edition
+    of the arch's text was read in a source that can back this. No text
+    read gives their bounds, so the outline is a convention round those three.
+    The trophy of 7-6 also lists Medulli and Caturiges as conquered, so parts
+    of both may have lain outside his realm.
+
+- id: alpes-maritimae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [6.4, 44.4]
+        - [6.75, 44.5]
+        - [7.1, 44.65]
+        - [7.55, 44.65]
+        - at: [7.65, 44.35]
+          via: curve
+          note: the foot of the mountains, under the cut of cisalpina
+        - at: [7.7, 44.15]
+          via: curve
+        - at: [7.55, 43.76]
+          note: the coast below La Turbie
+        - [7.2, 43.62]
+        - [6.9, 43.8]
+        - [6.45, 44.1]
+        - [6.3, 44.45]
+  sources:
+    - source: cassius-dio
+      locator: '54.24.1–3'
+      quote: >-
+        The next year Marcus Crassus and Gnaeus Cornelius were consuls … the Maritime Alps , inhabited by the Ligurians who were called Cometi , and were still free even then, were reduced to slavery.
+      supports: [construction]
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The mountains behind the coast between Gaul and Liguria, where the Ligurians
+    stayed free until 14. The bounds are not stated; the outline is a
+    convention.
+
+- id: alpes-italicae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [8.45, 46.55]
+          note: the Gotthard
+        - at: [8.9, 46.54]
+          via: curve
+        - at: [9.35, 46.52]
+          via: curve
+          note: the Splügen, a convention
+        - at: [9.75, 46.56]
+          via: curve
+        - at: [10.15, 46.65]
+          via: curve
+        - at: [10.5, 46.88]
+          via: curve
+          note: the Reschen, a convention
+        - at: [11.0, 46.92]
+          via: curve
+        - at: [11.5, 47.01]
+          via: curve
+          note: the Brenner
+        - at: [12.2, 47.1]
+          via: curve
+        - at: [12.6, 46.7]
+          note: the head of the Drava
+        - at: [12.3, 46.4]
+          via: curve
+          note: the Piave; east of it alpes-iuliae
+        - at: [12.3, 45.85]
+          via: curve
+        - [11.0, 45.45]
+        - [10.0, 45.55]
+        - [9.0, 45.75]
+        - [8.3, 45.6]
+        - [7.9, 45.55]
+        - at: [7.87, 45.94]
+          note: Monte Rosa
+        - at: [8.03, 46.25]
+          via: crest
+          note: the Simplon, the crest towards the Rhône (Caesar BG 3.1)
+        - at: [8.45, 46.55]
+          via: crest
+          note: up the crest to the Gotthard
+  sources:
+    - source: pliny-nh
+      locator: '3.134'
+      quote: >-
+        Among these are the Triumpilini , a people who were sold with their territory; and then the Camuni , and several similar tribes, each of them in the jurisdiction of its neighbouring municipal town.
+      supports: [construction]
+    - source: caesar-bg
+      locator: '3.1'
+      quote: >-
+        which reaches from the borders of the Allobroges , from the Lake of
+        Geneva , and from the river Rhone to the summits of the Alps
+      supports: [construction]
+    - { source: mapterhorn }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The southern valleys of the central Alps (the Ossola, the Ticino, the
+    Camuni, Trent) between the Po plain and the main crest, joined to the towns
+    of Italy. Where Italy ended and Raetia began is not stated by any text read,
+    so that edge is a smooth convention near the watershed. The edge towards the
+    Valais follows the summits its peoples reached (Caesar BG 3.1).
+
+- id: alpes-iuliae
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [12.3, 46.4]
+          note: the Piave, under the cut of alpes-italicae
+        - at: [12.6, 46.75]
+          note: the Carnic Alps, under the cut of noricum
+        - [13.7, 46.65]
+        - at: [14.55, 46.6]
+          note: the Karavanke, "the southern border of Noricum"
+        - [15.0, 46.6]
+        - at: [15.0, 46.19]
+          note: Atrans
+        - [15.1, 46.25]
+        - at: [15.0, 45.95]
+          via: curve
+          note: beyond Višnja Gora, where Pannonia began, under its cut
+        - at: [14.8, 45.7]
+          via: curve
+        - at: [14.75, 45.45]
+          via: curve
+          note: under the cut of the Iapydes
+        - at: [14.2, 45.45]
+          note: the head of the Arsia's valley, as italia-histria
+        - [13.7, 45.6]
+        - at: [13.45, 46.0]
+          note: the foot of the mountains, under the cut of cisalpina
+        - [12.3, 46.0]
+  sources:
+    - source: sasel-kos-2002
+      locator: 'p. 377'
+      url: https://ojs.zrc-sazu.si/av/article/download/8427/7771/22958
+      quote: >-
+        The ager of Emona presumably ran to the north up to Atrans (= Trojane)
+        and the Karavanke Mts., corresponding to the southern border of Noricum.
+        To the east it extended to the Višnja Gora region
+      supports: [construction]
+    - source: pliny-nh
+      locator: '3.130'
+      quote: >-
+        Julienses to the Carni
+      supports: [construction]
+    - { source: mapterhorn }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Carnic and Julian Alps with the basin of Nauportus and Emona: the
+    mountain country of the Carni and the ground of Aquileia, Iulium Carnicum
+    and Emona, between the plain, Noricum and Pannonia. A boundary stone shows
+    Nauportus was Aquileia's and Emona its neighbour (Šašel Kos 2002). The
+    outline is a convention.
+
+- id: vasconia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [-3.45, 43.4]
+          note: the mouth of the Asón, under the cut of the Cantabri
+        - [-3.2, 43.6]
+        - [-1.78, 43.5]
+        - at: [-1.7, 43.35]
+          note: the western Pyrenees, under the cut of aquitania
+        - [-0.6, 43.1]
+        - [0.65, 42.95]
+        - at: [1.5, 42.75]
+          note: the head of the eastern Pyrenees, under the cuts of Gaul and Citerior
+        - [1.75, 42.55]
+        - [1.0, 42.2]
+        - [-0.5, 42.3]
+        - [-1.6, 42.7]
+        - [-2.4, 42.15]
+        - [-3.3, 41.9]
+        - at: [-4.05, 42.3]
+          note: the Turmogi, under the cuts of Citerior and the Vaccaei
+        - at: [-4.1, 42.6]
+          note: the Autrigones, under the cut of the Cantabri
+  sources:
+    - source: florus
+      locator: '2.33.46–47'
+      quote: >-
+        In the west almost all Spain had been subjugated, except that part which
+        adjoins the cliffs where the Pyrenees end … Here two powerful nations,
+        the Cantabrians and the Asturians , lived in freedom … harassed the
+        Vaccaei , the Turmogi and the Autrigones by frequent raids.
+      supports: [construction]
+    - source: strabo
+      locator: '3.4.10'
+      quote: >-
+        Passing through these places from Tarraco to the extremities of the
+        Vascons who dwell by the ocean, near Pompelon and the city of Oeaso
+      supports: [construction]
+    - source: pliny-nh
+      locator: '4.110'
+      quote: >-
+        we meet with the forest ranges of the Vascones , Olarso , the towns of
+        the Varduli
+      supports: [construction]
+    - { source: mapterhorn }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The Spanish side of the Pyrenees beyond the line of the older province: the
+    high valleys, the northern Vascones, the Varduli, Caristii and Autrigones,
+    between the crest, the sea and the Cantabri. All Spain but the Cantabri and
+    Astures was subject when Augustus' war began (Florus 2.33); when each valley
+    came under Rome is not recorded, so nothing is claimed here before it.
+
+- id: vallis-poenina
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - at: [6.82, 46.43]
+          note: the Rhône at Lake Geneva
+        - [7.35, 46.75]
+        - [7.9, 46.75]
+        - [8.4, 46.67]
+        - [8.45, 46.55]
+        - [8.2, 46.2]
+        - at: [7.87, 45.94]
+          note: under the cut of alpes-italicae
+        - at: [7.17, 45.87]
+          note: the Pennine crest, as salassi
+        - [6.95, 45.95]
+        - at: [6.75, 46.12]
+          via: curve
+          note: the borders of the Allobroges (Caesar BG 3.1), under the cut of the Province
+        - at: [6.65, 46.3]
+          via: curve
+        - at: [6.7, 46.45]
+          note: Lake Geneva
+  sources:
+    - source: pliny-nh
+      locator: '3.137'
+      quote: >-
+        the Lepontii , the Uberi , the Nantuates , the Seduni , the Varagri , the Salassi
+      supports: [construction]
+    - source: caesar-bg
+      locator: '3.1'
+      quote: >-
+        the district of the Nantuates , Veragri , and Seduni , which reaches from
+        the borders of the Allobroges , from the Lake of Geneva , and from the
+        river Rhone to the summits of the Alps
+      supports: [construction]
+    - { source: mapterhorn }
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    The upper Rhône, the country of the Uberi, Seduni, Veragri and Nantuates,
+    from Lake Geneva and the Allobroges to the summits of the Alps (Caesar BG
+    3.1). The northern side runs beyond the Bernese crest to meet the Helvetii:
+    no source read says who held the slopes between.
+
+- id: raetia
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [8.45, 46.55]
+          note: the Gotthard
+        - [8.4, 46.5]
+        - [7.1, 46.5]
+        - [8.2, 46.9]
+        - [9.0, 47.2]
+        - at: [9.5, 47.45]
+          note: the south shore of the Lacus Brigantinus
+        - at: [8.75, 47.69]
+          note: where the Rhine leaves the lake
+        - at: [8.55, 47.94]
+          note: the sources of the Danube
+        - at: [13.46, 48.57]
+          via: river
+          note: down the Danube to the Inn
+        - [13.3, 47.9]
+        - [12.5, 47.45]
+        - [12.2, 47.05]
+        - at: [11.5, 46.98]
+          note: the Brenner
+        - [10.5, 46.85]
+        - [10.1, 46.6]
+        - [9.3, 46.5]
+  sources:
+    - source: strabo
+      locator: '4.6.8'
+      quote: >-
+        Beyond, both the eastern parts of the mountains, and those likewise inclining to the south, are possessed by the Rhaeti and Vindelici , who adjoin the Helvetii and Boii
+      supports: [construction]
+    - source: ptolemy
+      locator: '2.12.1'
+      quote: >-
+        on the north by the part of the Danube between its sources and the junction with the Aenus river … The eastern boundary is the river Aenus itself
+      supports: [construction]
+    - source: tacitus-germania
+      locator: '1'
+      quote: >-
+        Germania omnis a Gallis Raetisque et Pannoniis Rheno et Danuvio fluminibus
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Raetia and the country of the Vindelici: the Alps east of the Rhône and the
+    foreland up to the Danube and the Inn. Those rivers bound the province in
+    Tacitus and Ptolemy, writing later; under Augustus the Danube is where Roman
+    authority faded out rather than a fortified line. The west and south are
+    conventions.
+
+- id: frisii
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [4.7, 53.1]
+        - [6.0, 53.55]
+        - [7.0, 53.6]
+        - at: [7.4, 53.23]
+          note: the Ems
+        - at: [7.37, 53.0]
+          via: river
+          note: up the Ems
+        - at: [6.8, 52.85]
+          via: curve
+        - at: [6.3, 52.45]
+          via: curve
+        - at: [6.08, 51.9]
+          via: curve
+          note: where the Rhine divides
+        - at: [5.7, 51.99]
+          via: curve
+        - at: [5.34, 51.975]
+          via: curve
+          note: the Old Rhine
+        - at: [5.12, 52.09]
+          via: curve
+        - at: [4.88, 52.085]
+          via: curve
+        - at: [4.66, 52.13]
+          via: curve
+        - at: [4.4, 52.215]
+          via: curve
+          note: the northern mouth of the Rhine
+  sources:
+    - source: pliny-nh
+      locator: '4.101'
+      quote: >-
+        as also other islands of the Frisii , the Chauci
+      supports: [construction]
+    - source: ptolemy
+      locator: '2.11.7'
+      quote: >-
+        The coastal region is inhabited above the Bructeri by the Frisii as far as the river Amisius
+      supports: [construction]
+    - source: tacitus-germania
+      locator: '34'
+      quote: >-
+        Utraeque nationes usque ad Oceanum Rheno praetexuntur
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The coast north of the Rhine to the Ems, where the Frisians lived. The Ems
+    is Ptolemy's limit and the Old Rhine Tacitus's; the inland side between
+    them is a convention.
+
+- id: chauci
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [7.0, 53.75]
+        - [8.5, 54.0]
+        - at: [8.75, 53.87]
+          note: the mouth of the Elbe
+        - at: [9.25, 53.85]
+          via: curve
+        - at: [9.55, 53.66]
+          via: curve
+          note: up the Elbe estuary
+        - at: [9.95, 53.47]
+          via: curve
+        - at: [9.0, 53.15]
+          via: curve
+        - at: [8.0, 52.95]
+          via: curve
+        - at: [7.37, 53.0]
+          via: curve
+        - at: [7.4, 53.23]
+          via: river
+          note: down the Ems
+  sources:
+    - source: tacitus-germania
+      locator: '35'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+      quote: >-
+        Chaucorum gens, quamquam incipiat a Frisiis ac partem litoris occupet
+      supports: [construction]
+    - source: ptolemy
+      locator: '2.11.7'
+      quote: >-
+        the Cauchi Minores as far as the river Visurgius ; then the Cauchi Maiores as far as the river Albis
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The coast from the Ems to the Elbe, the country of the Chauci, between
+    Ptolemy's two rivers. The inland side is a convention.
+
+- id: batavorum-insula
+  evidence: derived
+  construction:
+    - method: outline
+      edge:
+        - [3.97, 52.13]
+        - [5.13, 52.23]
+        - [6.08, 51.95]
+        - [6.1, 51.82]
+        - [5.0, 51.75]
+        - [4.0, 51.95]
+  sources:
+    - source: tacitus-germania
+      locator: '29'
+      quote: >-
+        Batavi non multum ex ripa, sed insulam Rheni amnis colunt
+      supports: [construction]
+    - source: tacitus-ann
+      locator: '2.6'
+      quote: >-
+        the Rhine , flowing seawards in a single channel past insignificant islets, divides in two, so to speak, at the Batavian frontier
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: probable
+  review: needs-check
+  note: >-
+    The island of the Batavi, between the Old Rhine and the Waal, from where the
+    river divides to the sea. It is cut to that shape by the Frisii on one side
+    and Belgica on the other. Pliny puts the Canninefates on it too.
+
+- id: germania
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - [7.6, 50.0]
+        - [6.8, 50.6]
+        - [5.9, 51.3]
+        - [5.8, 51.85]
+        - [6.0, 52.3]
+        - [6.8, 53.0]
+        - [7.5, 53.2]
+        - [8.5, 53.4]
+        - [9.3, 53.6]
+        - at: [9.95, 53.47]
+          note: the Elbe
+        - at: [11.93, 51.95]
+          via: river
+          note: up the Elbe to the mouth of the Saale
+        - at: [11.6, 50.7]
+          via: river
+          note: up the Saale
+        - at: [10.9, 50.3]
+          via: curve
+        - at: [10.16, 49.67]
+          via: curve
+          note: the Augustan base at Marktbreit on the Main
+        - at: [9.3, 49.85]
+          via: curve
+        - at: [8.27, 50.0]
+          via: curve
+          note: the Rhine at Mogontiacum
+  sources:
+    - source: velleius
+      locator: '2.106.2'
+      quote: >-
+        a Roman army with its standards was led four hundred miles beyond the Rhine as far as the river Elbe , which flows past the territories of the Semnones and the Hermunduri
+      supports: [construction]
+    - source: res-gestae
+      locator: '26'
+      quote: >-
+        I brought peace to the Gallic and Spanish provinces as well as to Germania , throughout the area bordering on the Ocean from Cadiz to the mouth of the Elbe .
+      supports: [construction]
+    - source: strabo
+      locator: '7.1.3'
+      quote: >-
+        Germania has also the Salas River; and it was between the Salas and the Rhenus that Drusus Germanicus , while he was successfully carrying on the war, came to his end.
+      supports: [construction]
+    - source: strabo
+      locator: '7.1.4'
+      quote: >-
+        if Augustus had allowed his generals to cross the Albis
+      supports: [construction]
+    - source: marktbreit-tafel-1
+      locator: 'Das große Lager von Marktbreit'
+      quote: >-
+        das Lager auf dem Kapellenberg … daß es in die Zeit der Konsolidierung
+        römischer Herrschaft in Germanien gehört
+      supports: [construction]
+    - { source: hydrorivers }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    The country between the Rhine and the Elbe that Rome held in part. Its west
+    is the Rhine and its east the Elbe, to which Augustus' armies came and
+    where he stopped them, and above the Elbe's bend the Saale, by which
+    Drusus was campaigning. The southern edge is a convention: no text says how
+    far authority reached. It runs near the Main, taking in the base built at
+    Marktbreit.
+
+- id: boiohaemum
+  evidence: schematic
+  construction:
+    - method: outline
+      edge:
+        - at: [12.97, 50.39]
+          via: crest
+          note: along the Ore Mountains
+        - at: [14.2, 50.85]
+          via: crest
+          note: to the Elbe gap
+        - at: [14.75, 50.8]
+          via: curve
+          note: across the Lusatian hills
+        - at: [15.74, 50.74]
+          via: crest
+          note: along the Giant Mountains
+        - at: [16.85, 50.2]
+          via: crest
+          note: along the Sudetes
+        - at: [16.2, 49.75]
+          via: crest
+        - at: [15.5, 49.3]
+          via: crest
+        - at: [15.0, 48.95]
+          via: crest
+        - at: [14.65, 48.65]
+          via: crest
+        - at: [13.84, 48.77]
+          via: crest
+          note: along the Bohemian Forest
+        - at: [13.13, 49.11]
+          via: crest
+          note: along the Bohemian Forest
+        - at: [12.78, 49.38]
+          via: crest
+          note: along the Bohemian Forest
+        - at: [12.4, 49.85]
+          via: crest
+          note: along the Upper Palatine Forest
+        - at: [12.15, 50.1]
+          via: crest
+          note: back to the Fichtelgebirge
+  sources:
+    - source: strabo
+      locator: '7.1.3'
+      quote: >-
+        Here, too, is the Hercynian Forest , and also the tribes of the Suevi , some of which dwell inside the forest, as, for instance, the tribes of the Coldui , in whose territory is Boihaemum, the domain of Marabodus
+      supports: [construction]
+    - source: velleius
+      locator: '2.108.1'
+      quote: >-
+        now dwelt in the plains surrounded by the Hercynian forest
+      supports: [construction]
+    - { source: mapterhorn }
+    - { source: natural-earth }
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Bohemia, the basin ringed by the Bohemian Forest, the Ore Mountains and the
+    Sudetes, where Maroboduus settled the Marcomanni, in "the plains surrounded
+    by the Hercynian forest". The border follows the watershed of those ranges
+    and, on the south-east, of the Moravian highlands, which no text names. Maroboduus' power reached peoples beyond the ring, which are
+    not drawn.

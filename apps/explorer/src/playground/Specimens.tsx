@@ -123,7 +123,7 @@ function Type() {
             Roma Cognita
           </div>
           <div className="font-heading text-2xl tracking-[0.1em] text-muted-foreground">
-            Res Publica · 133–27 BCE
+            Res Publica · 133 BCE – 14 CE
           </div>
           <Fleuron className="max-w-md py-1" />
           <p className="max-w-prose text-base">

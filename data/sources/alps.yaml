@@ -1,0 +1,37 @@
+# Sources of the Alps, Raetia, Noricum and Germany, 27 BCE - 14 CE.
+
+- id: kneissl-1979
+  kind: modern
+  citation: >-
+    P. Kneissl, "Zur Entstehung der Provinz Noricum", Chiron 9 (1979) 261-274
+  url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+
+- id: tacitus-germania
+  kind: ancient
+  citation: Tacitus, Germania
+  edition: the Latin text on The Latin Library
+  url: https://www.thelatinlibrary.com/tacitus/tac.ger.shtml
+
+- id: hirt-hls-raetia
+  kind: modern
+  citation: >-
+    A. Hirt, "Raetia", Historisches Lexikon der Schweiz (version of 2007)
+  url: https://hls-dhs-dss.ch/de/articles/008418/
+
+- id: leiza-augsburg
+  kind: modern
+  citation: >-
+    Leibniz-Zentrum für Archäologie, "Municipium Aelium Augustum - Augsburg", in
+    its survey of the towns of Raetia
+  url: https://www1.leiza.de/transformation/deutschland/staedteraetienbilder/augsburg/augsburg_engl.htm
+
+- id: sasel-kos-2002
+  kind: modern
+  citation: >-
+    M. Šašel Kos, "The boundary stone between Aquileia and Emona", Arheološki
+    vestnik 53 (2002) 373-382
+  url: https://ojs.zrc-sazu.si/av/article/download/8427/7771/22958
+
+- id: ils-94
+  kind: ancient
+  citation: The inscription of the arch of Cottius at Segusio, CIL V 7231 = ILS 94

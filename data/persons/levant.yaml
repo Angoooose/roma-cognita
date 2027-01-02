@@ -1,0 +1,163 @@
+# People of Syria and Judaea under Augustus.
+
+- id: aelius-gallus
+  names:
+    - { text: Aelius Gallus, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '53.29.3'
+      quote: >-
+        It was conducted by Aelius Gallus, the governor of Egypt
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Prefect of Egypt, friend of Strabo.
+
+- id: syllaeus
+  names:
+    - { text: Syllaeus, preferred: true }
+  sources:
+    - source: strabo
+      locator: '16.4.23'
+      quote: >-
+        Syllaeus , the [king's] minister of the Nabataeans
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Minister of the Nabataean king Obodas, later condemned at Rome.
+
+- id: zenodorus
+  names:
+    - { text: Zenodorus, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '15.343'
+      quote: >-
+        One Zenodorus had hired what was called the house of Lysanias
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Held part of the Iturean lands to his death in 20.
+
+- id: iamblichus-ii
+  names:
+    - { text: Iamblichus II, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Iamblichus, the son of Iamblichus, his ancestral dominion over
+        the Arabians
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Emesa from 20.
+
+- id: tarcondimotus-ii
+  names:
+    - { text: Tarcondimotus II, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        to Tarcondimotus, the son of Tarcondimotus, the kingdom of Cilicia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King in the Amanus from 20.
+
+- id: mithridates-iii-commagene
+  names:
+    - { text: Mithridates III of Commagene, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        to one Mithridates, though still a mere boy, he gave Commagene
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Commagene from 20.
+
+- id: herod-archelaus
+  names:
+    - { text: 'Archelaus, son of Herod', preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '17.188'
+      quote: >-
+        granted the kingdom to Archelaus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Ethnarch of Judaea, 4 BCE–6 CE.
+
+- id: herod-antipas
+  names:
+    - { text: Herod Antipas, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '17.188'
+      quote: >-
+        he appointed Antipas, to whom he had before left the kingdom, to be
+        tetrarch of Galilee and Peraea
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Tetrarch of Galilee and Peraea, 4 BCE–39 CE.
+
+- id: herod-philip
+  names:
+    - { text: 'Philip, son of Herod', preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '17.189'
+      quote: >-
+        He also gave Gaulonitis, and Trachonitis, and Paneas to Philip
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Tetrarch of Trachonitis and its neighbours to 34.
+
+- id: quirinius
+  names:
+    - { text: P. Sulpicius Quirinius, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '18.1'
+      quote: >-
+        Cyrenius, a Roman senator, and one who had gone through other
+        magistracies
+      supports: []
+    - source: tacitus-ann
+      locator: '3.48'
+      quote: >-
+        Quirinius, who hailed from the municipality of Lanuvium
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Consul in 12 BCE, governor of Syria in 6.
+
+- id: judas-the-galilean
+  names:
+    - { text: Judas the Galilean, preferred: true }
+  sources:
+    - source: josephus-bj
+      locator: '2.118'
+      quote: >-
+        a certain Galilean , whose name was Judas
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Led resistance to the census of 6.

@@ -1,0 +1,41 @@
+# People of the western provinces under Augustus.
+
+- id: publius-carisius
+  names:
+    - { text: P. Carisius, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '53.25.7–8'
+      quote: >-
+        Titus Carisius took Lancia, the principal fortress of the Astures
+  confidence: probable
+  review: draft
+  note: >-
+    Augustus' legate in Further Spain. Dio's translator calls him Titus; his
+    coins of Emerita name him Publius (Villanueva Acuña 2011).
+
+- id: gaius-antistius-vetus
+  names:
+    - { text: C. Antistius Vetus, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '53.25.7–8'
+      quote: >-
+        Gaius Antistius fought against them and accomplished a good deal
+    - source: velleius
+      locator: '2.90.4'
+      quote: >-
+        under the governorship of Gaius Antistius and then of Publius Silius
+  confidence: certain
+  review: draft
+
+- id: gaius-furnius
+  names:
+    - { text: C. Furnius, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '54.5.1'
+      quote: >-
+        their own governor, Gaius Furnius, since he had but lately arrived
+  confidence: certain
+  review: draft

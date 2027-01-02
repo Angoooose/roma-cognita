@@ -960,6 +960,9 @@
 - id: octavian
   names:
     - { text: Octavian, preferred: true }
+    - text: Augustus
+      preferred: true
+      from: 27 BCE
   dprr: 2597
   sources:
     - { source: wikidata-dprr, locator: P6863 2597 }
@@ -5284,3 +5287,173 @@
       supports: []
   confidence: certain
   review: draft
+
+# The people of Augustus' reign, whom DPRR, ending in 31 BCE, mostly has no number for.
+
+- id: livia
+  names:
+    - { text: Livia, preferred: true }
+  sources:
+    - source: suetonius-aug
+      locator: '63'
+      quote: >-
+        by Livia no children at all
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Augustus' wife, and mother of Tiberius and Drusus.
+
+- id: julia-the-elder
+  names:
+    - { text: Julia the Elder, preferred: true }
+  sources:
+    - source: suetonius-aug
+      locator: '63'
+      quote: >-
+        By Scribonia he had a daughter Julia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Augustus' only child, wife in turn of Marcellus, Agrippa and Tiberius.
+
+- id: marcellus
+  names:
+    - { text: Marcellus, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.93.1'
+      quote: >-
+        Marcus Marcellus died, the son of Octavia
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Augustus' nephew and first son-in-law.
+
+- id: tiberius
+  names:
+    - { text: Tiberius, preferred: true }
+  sources:
+    - source: suetonius-aug
+      locator: '63'
+      quote: >-
+        finally chose his stepson Tiberius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Augustus' stepson, adopted in 4 CE; emperor after him.
+
+- id: drusus-the-elder
+  names:
+    - { text: Drusus the Elder, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.97.2'
+      quote: >-
+        Drusus Claudius , the brother of Nero
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Tiberius' brother, who fought in the Alps and Germany.
+
+- id: gaius-caesar
+  names:
+    - { text: Gaius Caesar, preferred: true }
+  sources:
+    - source: suetonius-aug
+      locator: '64'
+      quote: >-
+        From Agrippa and Julia he had three grandsons, Gaius, Lucius, and Agrippa
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Agrippa's eldest son, adopted by Augustus.
+
+- id: lucius-caesar
+  names:
+    - { text: Lucius Caesar, preferred: true }
+  sources:
+    - source: suetonius-aug
+      locator: '64'
+      quote: >-
+        From Agrippa and Julia he had three grandsons, Gaius, Lucius, and Agrippa
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Agrippa's second son, adopted by Augustus.
+
+- id: agrippa-postumus
+  names:
+    - { text: Agrippa Postumus, preferred: true }
+  sources:
+    - source: suetonius-aug
+      locator: '64'
+      quote: >-
+        From Agrippa and Julia he had three grandsons, Gaius, Lucius, and Agrippa
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Agrippa's youngest son, adopted by Augustus in 4 CE and banished.
+
+- id: germanicus
+  names:
+    - { text: Germanicus, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.123.1'
+      quote: >-
+        Augustus Caesar had dispatched his grandson Germanicus to Germania
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Drusus' son, adopted by Tiberius.
+
+- id: varus
+  names:
+    - { text: P. Quinctilius Varus, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.117.2'
+      quote: >-
+        Varus Quintilius , descended from a famous rather than a high-born family
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Governor of Syria and then commander in Germany.
+
+- id: maroboduus
+  names:
+    - { text: Maroboduus, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.108.1'
+      quote: >-
+        the Marcomanni , which, leaving its settlements at the summons of its leader Maroboduus
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Marcomanni.
+
+- id: rhoemetalces-i
+  names:
+    - { text: Rhoemetalces I, preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.112.4'
+      quote: >-
+        the cavalry of the king (for Rhoemetalces , king of Thrace
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of Thrace.

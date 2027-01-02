@@ -5,7 +5,7 @@
 #
 # Province rows run from the province's creation. A client row runs from when
 # the standing began where that is known, and otherwise across the whole
-# 133–27 window.
+# 133 BCE – 14 CE window.
 
 # --- citizen territory and provinces -------------------------------------------
 
@@ -13,7 +13,7 @@
   type: citizen-territory-of
   of: rome
   from: 90 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 1.40'
@@ -57,7 +57,7 @@
         Gnaeus Lentulus … The sum amounted to about 600,000,000 sesterces paid
         for lands in Italy, and about 260,000,000 disbursed for provincial
         lands.
-      supports: [to]
+      supports: []
     - source: broughton-mrr
       locator: 'vol. II, 90 B.C., p. 25'
       url: https://archive.org/download/broughton-magistrates-roman-republic/Broughton_Magistrates_Roman_Republic_djvu.txt
@@ -67,6 +67,14 @@
         [talians who had remained loyal
       supports: [from]
     - { source: cicero-arch, locator: '7' }
+    - source: strabo
+      locator: '6.4.2'
+      quote: >-
+        As for Italy itself, … at all events, never have the Romans and their
+        allies thrived in such peace and plenty as that which was afforded them
+        by Augustus Caesar , from the time he assumed the absolute authority,
+        and is now being afforded them by his son and successor, Tiberius
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -177,7 +185,7 @@
   type: province-of
   of: rome
   from: { earliest: 241 BCE, latest: 211 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Sic. 2'
@@ -220,6 +228,12 @@
         Sicily, Crete and the Cyrenaic portion of Libya … were held to belong to
         the people and the senate
       supports: [type, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [type, to]
   confidence: probable
   review: draft
   note: >-
@@ -231,7 +245,7 @@
   type: province-of
   of: rome
   from: 227 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 227 B.C., p. 229'
@@ -256,6 +270,12 @@
       quote: >-
         The third was Sardinia, with Corsica; the fourth Sicily
       supports: [type, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        at present it is that established by Augustus Caesar … now of his son
+        Ptolemy … The third was Sardinia , with Corsica ; the fourth Sicily
+      supports: [type, to]
   confidence: certain
   review: draft
 
@@ -263,7 +283,7 @@
   type: province-of
   of: rome
   from: 197 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 197 B.C., p. 333'
@@ -285,7 +305,13 @@
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [type, to]
+      supports: [type]
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        What remains, which is [indeed] the greater part of Iberia, is
+        governed by the consul
+      supports: [type, of, to]
   confidence: certain
   review: draft
   note: >-
@@ -297,7 +323,7 @@
   type: province-of
   of: rome
   from: 197 BCE
-  to: after 27 BCE
+  to: { earliest: 17 BCE, latest: 14 BCE }
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 197 B.C., p. 333'
@@ -318,22 +344,123 @@
       locator: '53.12.4'
       quote: >-
         Sardinia and Baetica were held to belong to the people and the senate
-      supports: [type, to]
+      supports: [type]
     - source: cassius-dio
       locator: '53.12.5'
       quote: >-
         while to Caesar belonged the remainder of Spain, — that is, the district
         of Tarraco and Lusitania
-      supports: [type, to]
+      supports: [type]
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [to]
   confidence: certain
   review: draft
   note: As hispania-citerior; in 27 split by Dio into Baetica and Lusitania.
+
+- polity: hispania-baetica
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        Baetica appertains to the people, and a praetor has been sent
+        into the country
+      supports: [type, of, to]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    The people's province, from the division of Further Spain.
+
+- polity: lusitania
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '3.4.20'
+      quote: >-
+        The praetor with a lieutenant administers justice amongst the
+        Lusitanians, who are situated next Baetica, and extend as far
+        as the outlets of the river Douro, for at the present time
+        this district is called Lusitania by the inhabitants.
+      supports: [type, of, to]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' province, from the division of Further Spain.
+
+- polity: transduriana
+  type: province-of
+  of: rome
+  from: { earliest: 25 BCE, latest: 22 BCE }
+  to: { earliest: 16 BCE, latest: 14 BCE }
+  sources:
+    - source: bembibre-edict
+      locator: 'll. 6–9 (translation)'
+      url: https://www.ucm.es/archivoepigraficohispania/bronce-de-bembibre
+      quote: >-
+        todos mis legados que presidieron la provincia Transduriana
+      supports: [type, of]
+    - source: lopez-barja-2017
+      locator: '240'
+      url: https://revistas.ucm.es/index.php/GERI/article/download/56146/50809/111138
+      quote: >-
+        Hubo tres provincias entre el año 22 y el 16-13 (Transduriana,
+        Citerior y Ulterior), convertidas luego en tres distintas:
+        Bética, Lusitania y Tarraconense, con cesión de la Bética al
+        Senado.
+      supports: [from, to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Governed by Augustus' legates.
 
 - polity: macedonia
   type: province-of
   of: rome
   from: { earliest: 167 BCE, latest: 148 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '54'
@@ -351,7 +478,7 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
-      supports: [type, to]
+      supports: [type]
     - source: livy-per
       locator: '45'
       url: https://www.thelatinlibrary.com/livy/liv.per45.shtml
@@ -364,6 +491,13 @@
       quote: >-
         Recaptured Macedonia from the pretender Andriscus
       supports: [from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [type, of, to]
   confidence: probable
   review: draft
   note: >-
@@ -375,7 +509,7 @@
   type: province-of
   of: rome
   from: 146 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. I, 146 B.C., p. 467'
@@ -404,6 +538,16 @@
         Africa, Numidia, Asia, Greece with Epirus … were held to belong to the
         people and the senate
       supports: [type, to]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        the whole of Africa in possession of the Romans, excepting that part which was under the authority, first of Juba, but now of his son Ptolemy
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '1.53'
+      quote: >-
+        by Lucius Asprenas, the proconsul of Africa
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -414,7 +558,7 @@
   type: province-of
   of: rome
   from: 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '13.4.2'
@@ -441,8 +585,14 @@
       quote: >-
         Africa, Numidia , Asia , Greece with Epirus … were held to belong to the
         people and the senate
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: broughton-mrr }
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        at present it is that established by Augustus Caesar … and Asia within the
+        Halys and Taurus
+      supports: [type, to]
   confidence: probable
   review: needs-check
   note: From Attalus' bequest (133); organised by Aquillius from 129 (polities.yaml).
@@ -451,7 +601,7 @@
   type: province-of
   of: rome
   from: { earliest: 121 BCE, latest: 120 BCE }
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '61'
@@ -488,7 +638,18 @@
       quote: >-
         and all the Gauls, — that is, Gallia Narbonensis, Gallia Lugdunensis,
         Aquitania, and Belgica
-      supports: [type, to]
+      supports: [type]
+    - source: cassius-dio
+      locator: '54.4.1'
+      quote: >-
+        he restored to the people both Cyprus and Gallia Narbonensis
+      supports: [type, of]
+    - source: strabo
+      locator: '17.3.25'
+      quote: >-
+        Iberia Ulterior (Further Spain) about the river Baetis and
+        Celtica Narbonensis (composed the two first).
+      supports: [type, of, to]
   confidence: probable
   review: draft
   note: >-
@@ -704,7 +865,7 @@
   type: province-of
   of: rome
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: plutarch
       locator: 'Pompey 39.2'
@@ -725,9 +886,15 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: appian, locator: 'Syr. 49' }
     - { source: velleius, locator: '2.38.6' }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, type, to]
   confidence: certain
   review: draft
   note: >-
@@ -738,7 +905,7 @@
   type: province-of
   of: rome
   from: 74 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.6'
@@ -764,7 +931,7 @@
       quote: >-
         Bithynia with Pontus which adjoined it, Sardinia and Baetica were held to
         belong to the people and the senate
-      supports: [type, of, to]
+      supports: [type, of]
     - source: magie-1950
       locator: 'vol. I, p. 320'
       url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
@@ -783,6 +950,16 @@
         slight inexactitude on the part of Eutropius, have occurred at the end of
         75.
       supports: []
+    - source: tacitus-ann
+      locator: '1.74'
+      quote: >-
+        Granius Marcellus, the governor of Bithynia, was charged with treason
+      supports: [type, to]
+    - source: strabo
+      locator: 17.3.25
+      quote: >-
+        the tenth Bithynia, with the Propontis and some parts of Pontus
+      supports: [type, to]
   confidence: certain
   review: draft
   note: >-
@@ -794,7 +971,7 @@
   type: province-of
   of: rome
   from: 51 BCE
-  to: after 27 BCE
+  to: { earliest: 17 BCE, latest: 14 BCE }
   sources:
     - source: suetonius-iul
       locator: '25'
@@ -819,18 +996,141 @@
       quote: >-
         to Caesar belonged … all the Gauls, — that is, Gallia Narbonensis,
         Gallia Lugdunensis, Aquitania, and Belgica
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: caesar-bg }
     - { source: cah-ix, locator: ch. 9 }
+    - source: cassius-dio
+      locator: '54.19.1'
+      quote: >-
+        Next he set out for Gaul, during the consulship of Lucius
+        Domitius and Publius Scipio
+      supports: []
+    - source: cassius-dio
+      locator: '54.25.1'
+      quote: >-
+        when Augustus had finished all the business which occupied him
+        in the several provinces of Gaul, of Germania and of Spain
+      supports: []
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: Not formally a province until Augustus; see the polity.
+
+- polity: gallia-aquitania
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [type, of, to]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' province, under his legates, from the division of Gallia
+    Comata.
+
+- polity: gallia-lugdunensis
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [type, of, to]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' province, under his legates, from the division of Gallia
+    Comata.
+
+- polity: gallia-belgica
+  type: province-of
+  of: rome
+  from: { earliest: 16 BCE, latest: 13 BCE }
+  to: after 14 CE
+  sources:
+    - source: strabo
+      locator: '4.1.1'
+      quote: >-
+        the Aquitani he preserved the same as Julius Caesar, but added
+        thereto fourteen other nations of those who dwelt between the
+        Garonne and the river Loire, and dividing the rest into two
+        parts, the one extending to the upper districts of the Rhine
+        he made dependent upon Lugdunum, the other [he assigned] to
+        the Belgae.
+      supports: [type, of, to]
+    - source: arbabe-2013
+      locator: 'vol. I, abstract'
+      url: https://ecm.univ-paris1.fr/nuxeo/nxfile/default/f1ae29e2-4ba5-4fc3-ba27-7ecd22651437/blobholder:0/2013-01%20ARBABE%20Dup.pdf
+      quote: >-
+        ce n’est qu’en 16-13 av. J.-C. qu’Auguste réalise le découpage provincial
+      supports: [from]
+    - source: tacitus-ann
+      locator: '1.33'
+      quote: >-
+        Germanicus, as we have said, was travelling through the Gallic
+        provinces taking a property census, when news of Augustus’s
+        death reached him.
+      supports: [to]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Augustus' province, under his legates, from the division of Gallia
+    Comata.
 
 - polity: illyricum
   type: province-of
   of: rome
   from: before 59 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: eutropius
       locator: '6.17'
@@ -851,6 +1151,12 @@
       quote: >-
         the Dalmatian and Macedonian districts … were held to belong to the
         people and the senate
+      supports: [type, of]
+    - source: velleius
+      locator: '2.125.5'
+      quote: >-
+        On the coast of Illyricum his vigilance and fidelity was emulated in detail
+        by Dolabella
       supports: [type, of, to]
   confidence: probable
   review: draft
@@ -858,6 +1164,54 @@
     The lex Vatinia of 59 gave it to Caesar, but a proconsul had been sent
     into Illyricum about 78 (Eutropius
     6.4–5), so the start is open, as the polity.
+
+- polity: pannonia
+  type: province-of
+  of: rome
+  from: 9 CE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        the banks of the Danube by two legions in Pannonia and two in Moesia , with
+        two more located in Dalmatia
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '1.16'
+      quote: >-
+        Three legions, stationed in summer quarters, were commanded by Junius
+        Blaesus , who, hearing of Augustus ’ death
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    When Illyricum was split into two commands is disputed: during or just after
+    the revolt of 6–9 (the older view), or under Tiberius (Džino, Kovács), the
+    whole still counting as Illyricum (Šačić Beća). Velleius has a governor of
+    Dalmatia in 9 and, at Augustus' death, a Pannonian army and a separate
+    command on the coast (2.116, 2.125), so the two are drawn from 9.
+
+- polity: moesia
+  type: province-of
+  of: rome
+  from: before 6 CE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '55.29.3'
+      quote: >-
+        Caecina Severus , the governor of the neighbouring province of Moesia
+      supports: [type, of, from]
+    - source: tacitus-ann
+      locator: '1.80'
+      quote: >-
+        Poppaeus Sabinus ’ governorship of Moesia was extended
+      supports: [type, of, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    First attested with a governor in 6 CE.
 
 - polity: africa-nova
   type: province-of
@@ -1187,7 +1541,7 @@
   type: client-of
   of: rome
   from: 62 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: broughton-mrr
       locator: 'vol. II, 62 B.C., p. 175'
@@ -1219,8 +1573,23 @@
         Obodas IL, about B.C. 28-9, was king during the campaign of Aeiius
         Gallus against the southern Arabians, B.C. 25-24, in which campaign a
         thousand Nabatean auxiliary troops took part.
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: sullivan-1990 }
+    - source: strabo
+      locator: '16.4.21'
+      quote: >-
+        at present both they and the Syrians are subject to the Romans.
+      supports: [type]
+    - source: josephus-aj
+      locator: '16.355'
+      quote: >-
+        he accepted of his presents, and confirmed him in his government.
+      supports: [polity, type]
+    - source: josephus-aj
+      locator: '18.109'
+      quote: >-
+        Aretas (the king of Arabia Petres) and Herod had a quarrel
+      supports: [polity, to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -1509,7 +1878,7 @@
   type: client-of
   of: rome
   from: 31 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cicero-verr
       locator: '2.1.63'
@@ -1540,7 +1909,19 @@
       quote: >-
         In Thrace somewhat earlier Marcus Lollius, while aiding Rhoemetalces,
         the uncle and guardian of the sons of Cotys, had subjugated the Bessi
-      supports: [type, of, to]
+      supports: [type, of]
+    - source: tacitus-ann
+      locator: '2.61'
+      quote: >-
+        That whole country had been held by Rhoemetalces I , his brother, after
+        whose death Augustus had conferred half of it on Rhescuporis II, and the
+        other half on Rhoemetalces ’ son, Cotys VIII.
+      supports: [type, of]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        Thrace was held by Rhoemetalces II and the sons of Cotys VIII
+      supports: [to]
     - { source: sullivan-1990 }
   confidence: uncertain
   review: needs-check
@@ -1549,6 +1930,39 @@
     61.1); Sadala, whom Verres was sent to c. 80 (Cic. Verr. 2.1.63), is a king
     in touch with Rome, nothing more. It read c. 80 until the check. See the
     claim.
+
+- polity: pontic-cities
+  type: client-of
+  of: rome
+  from: { earliest: 31 BCE, latest: 27 BCE }
+  to: after 14 CE
+  sources:
+    - source: nawotka-1990
+      locator: 'summary and p. 1'
+      url: https://pressto.amu.edu.pl/index.php/bp/article/download/52692/44530/140030
+      quote: >-
+        Miasta te dwukrotnie, w latach 71 i 31 - 27 p.n.e., przyjmowały
+        zwierzchnictwo rzymskie. Podporządkowane były początkowo prefektowi orae
+        maritimae i namiestni
+      supports: [type, of, from]
+    - source: ovid-tristia
+      locator: '2.199–200'
+      url: https://www.thelatinlibrary.com/ovid/ovid.tristia2.shtml
+      quote: >-
+        Haec est Ausonio sub iure nouissima, uixque haeret in inperii margine terra
+        tui.
+      supports: [type, of]
+    - source: ovid-pont
+      locator: '4.9.75–80'
+      url: https://www.thelatinlibrary.com/ovid/ovid.ponto4.shtml
+      quote: >-
+        Praefuit his, Graecine, locis modo Flaccus
+      supports: [of, to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Rome's rule over the western Pontic cities (Nawotka); what tie each city
+    had by treaty is not told apart here.
 
 - polity: galatia
   type: allied-to
@@ -1596,7 +2010,7 @@
   type: client-of
   of: rome
   from: 39 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.5.10'
@@ -1629,7 +2043,14 @@
         temple-state of Olba was ruled by Aba … This woman, by courting the
         favour of Antony and Cleopatra, succeeded in retaining her power, and
         under Augustus her descendants continued to rule this mountain-region.
-      supports: [type, of, to]
+      supports: [type, of]
+    - source: magie-1950
+      locator: vol. I, p. 494
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        shortly before the death of Augustus, the position of Chief Priest of Zeus
+        was held by a young man named Aias, son of Teucer
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -1667,7 +2088,7 @@
   type: client-of
   of: rome
   from: 63 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: appian
       locator: 'Mithr. 114'
@@ -1692,28 +2113,57 @@
       quote: >-
         He deprived all the princes and kings except Amyntas and Archelaus of
         the lands which they had received from Antony
-      supports: [type, of, to]
+      supports: [type, of]
     - source: cassius-dio
       locator: '53.26.3'
       quote: >-
         On the death of Amyntas he did not entrust his kingdom to the sons of
         the deceased, but made it a part of the subject territory.
-      supports: [to]
+      supports: []
     - source: cassius-dio
       locator: '53.25.3'
       quote: >-
         Augustus , who was now consul for the ninth time, with Marcus Silanus
         as colleague
-      supports: [to]
+      supports: []
     - { source: cicero-deiotaro }
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of the
+        deceased, but made it a part of the subject territory. Thus Galatia together
+        with Lycaonia obtained a Roman governor
+      supports: [to]
   confidence: probable
   review: draft
+
+- polity: galatia-province
+  type: province-of
+  of: rome
+  from: 25 BCE
+  to: after 14 CE
+  confidence: certain
+  review: draft
+  sources:
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        On the death of Amyntas he did not entrust his kingdom to the sons of
+        the deceased, but made it a part of the subject territory. Thus Galatia
+        together with Lycaonia obtained a Roman governor
+      supports: [type, of, from]
+    - source: strabo
+      locator: 12.5.1
+      quote: >-
+        at the present time the Romans possess both this country and the whole
+        of the country that became subject to Amyntas
+      supports: [type, of, to]
 
 - polity: cappadocia
   type: client-of
   of: rome
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '12.2.11'
@@ -1752,14 +2202,20 @@
         this young man took the throne of Cappadocia, which he held for a
         half-century, enjoying the favour not only of Antony but also of
         Augustus, from whom he received an addition to his kingdom.
-      supports: [type, of, to]
+      supports: [type, of]
     - source: cassius-dio
       locator: '51.2.1'
       quote: >-
         He deprived all the princes and kings except Amyntas and Archelaus of
         the lands which they had received from Antony
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: sullivan-1990 }
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        King Archelaus had held power in Cappadocia for over fifty years … he lured
+        Archelaus out of Cappadocia with a letter from Livia
+      supports: [to]
   confidence: probable
   review: draft
 
@@ -1767,7 +2223,7 @@
   type: client-of
   of: rome
   from: 64 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 377'
@@ -1796,7 +2252,7 @@
       quote: >-
         In Commagene, on the other hand, King Mithradates II, even though he
         had fought on Antony’s side, was retained in power.
-      supports: [type, to]
+      supports: [type]
     - source: cassius-dio
       locator: '54.7.4–9.3'
       quote: >-
@@ -1804,9 +2260,20 @@
         consuls, he went on into Asia … to one Mithridates, though still a mere
         boy, he gave Commagene, inasmuch as its king had put the boy's father
         to death.
-      supports: [type, of, to]
+      supports: [type, of]
     - { source: sullivan-1990 }
     - { source: appian, locator: 'Mithr. 114' }
+    - source: cassius-dio
+      locator: '54.9.3'
+      quote: >-
+        to one Mithridates, though still a mere boy, he gave Commagene
+      supports: [type]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        the deaths of two kings, Antiochus II of Commagene and Philopator II
+        of Cilicia , troubled their nations
+      supports: [polity, to]
   confidence: probable
   review: draft
   note: From Pompey's war with Antiochus I and the friendship that ended it.
@@ -1815,7 +2282,7 @@
   type: client-of
   of: rome
   from: 63 BCE
-  to: after 27 BCE
+  to: 5 CE
   sources:
     - source: josephus-aj
       locator: '14.74–76'
@@ -1848,13 +2315,119 @@
         having reigned, since he had procured Antigonus to be slain,
         thirty-four years; but since he had been declared king by the Romans,
         thirty-seven
-      supports: [type, of, to]
+      supports: [type, of]
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        he gave the one half of Herod 's kingdom to Archelaus , by the name
+        of Ethnarch
+      supports: [type]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
     From Pompey's capture of Jerusalem in 63. Before that the Hasmoneans were
     friends of Rome by treaty, not clients; their ground is claimed as
     independent (claims.yaml).
+
+- polity: judaea-province
+  type: province-of
+  of: rome
+  from: 6 CE
+  to: after 14 CE
+  sources:
+    - source: josephus-bj
+      locator: '2.117'
+      quote: >-
+        AND now Archelaus 's part of Judea was reduced into a province, and
+        Coponius , one of the equestrian order among the Romans , was sent
+        as a procurator
+      supports: [polity, type, from, of]
+    - source: cassius-dio
+      locator: '55.27.6'
+      quote: >-
+        Herod of Palestine, who was accused by his brothers of some
+        wrongdoing or other, was banished beyond the Alps and a portion of
+        the domain was confiscated to the state.
+      supports: [from]
+    - source: josephus-aj
+      locator: '18.32'
+      quote: >-
+        After him came Annius Rufus, under whom died Caesar, the second
+        emperor of the Romans
+      supports: [to]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        Also the provinces of Syria and Judaea , weary of their burdens,
+        were pleading for a reduction in the tribute.
+      supports: [polity, to]
+  confidence: certain
+  review: draft
+
+- polity: tetrarchy-antipas
+  type: client-of
+  of: rome
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        So Caesar , after he had heard both sides, dissolved the
+        assembly … he divided it into two tetrarchies, and gave them to
+        two other sons of Herod
+      supports: [type, from, of]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  confidence: certain
+  review: draft
+
+- polity: tetrarchy-philip
+  type: client-of
+  of: rome
+  from: 4 BCE
+  to: after 14 CE
+  sources:
+    - source: schurer-1891
+      locator: 'p. 464'
+      url: https://archive.org/download/historyofjewishp01sch/historyofjewishp01sch_djvu.txt
+      quote: >-
+        died at Jericho in B.c. 4, unwept by those of his own house
+      supports: [from]
+    - source: josephus-bj
+      locator: '2.93'
+      quote: >-
+        So Caesar , after he had heard both sides, dissolved the
+        assembly … he divided it into two tetrarchies, and gave them to
+        two other sons of Herod
+      supports: [type, from, of]
+    - source: josephus-bj
+      locator: '2.168'
+      quote: >-
+        upon the death of Augustus , who had reigned fifty-seven years, six
+        months, and two days, both Herod and Philip continued in their
+        tetrarchies
+      supports: [polity, to]
+  confidence: certain
+  review: draft
 
 - polity: ituraea
   type: client-of
@@ -1993,6 +2566,34 @@
     stated: after 47, when Iamblichus helped Caesar as a friend (AJ 14.129),
     and by 31.
 
+- polity: emesa
+  type: client-of
+  of: rome
+  from: 20 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        Augustus administered the subject territory according to the
+        customs of the Romans, but permitted the allied nations to be
+        governed in their own traditional manner; … actually gave away
+        certain principalities — to Iamblichus , the son of Iamblichus ,
+        his ancestral dominion over the Arabians
+      supports: [polity, type, from, of]
+    - source: josephus-aj
+      locator: '18.135'
+      quote: >-
+        Jotape, the daughter of Sampsigeramus, king of Emesa
+      supports: [polity, to]
+    - source: josephus-aj
+      locator: '19.338'
+      quote: >-
+        Sampsigeratnus, king of Emesa
+      supports: [polity, to]
+  confidence: probable
+  review: draft
+
 - polity: osroene
   type: allied-to
   of: rome
@@ -2117,13 +2718,39 @@
     Actium, in the consulship of Caesar and Messalla (31), and Octavian's
     deposing of his son Philopator (Dio 50.14.2, 50.10.1, 51.2.2).
 
+- polity: amanus
+  type: client-of
+  of: rome
+  from: 20 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.9.2'
+      quote: >-
+        Augustus administered the subject territory according to the
+        customs of the Romans, but permitted the allied nations to be
+        governed in their own traditional manner; … actually gave away
+        certain principalities — to Iamblichus , the son of Iamblichus ,
+        his ancestral dominion over the Arabians , and to Tarcondimotus
+        , the son of Tarcondimotus , the kingdom of Cilicia , which his
+        father had held
+      supports: [polity, type, from, of]
+    - source: tacitus-ann
+      locator: '2.42'
+      quote: >-
+        the deaths of two kings, Antiochus II of Commagene and Philopator II
+        of Cilicia , troubled their nations
+      supports: [polity, to]
+  confidence: probable
+  review: draft
+
 # --- the neighbours of Rome --------------------------------------------------
 
 - polity: lycia
   type: allied-to
   of: rome
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'Mithr. 61'
@@ -2147,7 +2774,7 @@
         [this oath] was accomplished on the 9th day before the Kalends of
         Sextilis {24 July 46 B.C.} according to the law of Caesar in the comitium
         [by the Romans] and Lycians
-      supports: [type, of, to]
+      supports: [type, of]
     - source: appian
       locator: 'BC 4.61'
       quote: >-
@@ -2173,6 +2800,12 @@
         but now they naturally do not do so, since these matters necessarily lie
         in the power of the Romans … they remained ever free under the Romans,
         thus retaining their ancestral usages
+      supports: []
+    - source: cassius-dio
+      locator: 60.17.3
+      quote: >-
+        He reduced the Lycians to servitude because they had revolted and slain some
+        Romans, and he incorporated them in the prefecture of Pamphylia
       supports: [to]
   confidence: probable
   review: draft
@@ -2181,7 +2814,7 @@
     in 167 (Polybius 30.5.12), Sulla inscribed the Lycians friends of the Roman
     people in 84 (App. Mithr. 61), a treaty was sworn by Romans and Lycians in
     46 (Mitchell's text), and Strabo, writing under Augustus, has them still
-    free (14.3.3), which bracket 133 and 27. The sources differ on what the tie
+    free (14.3.3), and it lasted until Claudius (Dio 60.17.3). The sources differ on what the tie
     was, so the confidence is probable, not certain: the treaty makes it an
     alliance, Strabo a free state whose war, peace and alliances "lie in the
     power of the Romans". The Lycian League's dedication to Roma on the Capitol
@@ -2191,7 +2824,7 @@
   type: allied-to
   of: rome
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '46'
@@ -2222,8 +2855,19 @@
       quote: >-
         became a friend to the Romans and to all kings who favoured both the
         Romans and the Greeks. Consequently it not only has remained autonomous.
-      supports: [to]
+      supports: []
     - { source: fraser-bean-1954 }
+    - source: strabo
+      locator: 14.2.5
+      quote: >-
+        it not only has remained autonomous
+      supports: [to]
+    - source: cassius-dio
+      locator: 60.24.4
+      quote: >-
+        The Rhodians were deprived of their liberty because they had impaled some
+        Romans
+      supports: [to]
   confidence: certain
   review: draft
   note: >-
@@ -2236,7 +2880,7 @@
   type: allied-to
   of: rome
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: livy-per
       locator: '47'
@@ -2272,6 +2916,16 @@
         he at that time deprived them of their arms, ships, and money, and later
         of everything else except the name of freedom.
       supports: []
+    - source: pliny-nh
+      locator: '3.34'
+      quote: >-
+        Massilia, a colony of Phocaean Greeks, and a federate city
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '4.43'
+      quote: >-
+        a petition from Massilia was considered
+      supports: [to]
   confidence: uncertain
   review: draft
   note: >-
@@ -2290,7 +2944,7 @@
   type: client-of
   of: rome
   from: 63 BCE
-  to: after 27 BCE
+  to: 7 BCE
   sources:
     - source: appian
       locator: 'Mithr. 114'
@@ -2343,6 +2997,13 @@
         Philadelphus, the old monarch’s great-grandson. … On his death (or that
         of his heir) in 6/5 b.c., his dominions, like those of Amyntas, were
         annexed to Rome’s Empire.
+      supports: []
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c., his dominions, like those
+        of Amyntas, were annexed to Rome’s Empire.
       supports: [to]
   confidence: probable
   review: draft
@@ -2351,7 +3012,7 @@
   type: client-of
   of: rome
   from: 63 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '12.3.34'
@@ -2395,7 +3056,12 @@
         but now that he has been deposed, the office is held by Dyteutus, son of
         Adiatorix, who is thought to have obtained the honor from Augustus
         Caesar
-      supports: [type, of, to]
+      supports: [type, of]
+    - source: strabo
+      locator: 12.3.37
+      quote: >-
+        whereas the rest is held by Pythodoris and Dyteutus
+      supports: [to]
   confidence: probable
   review: draft
 
@@ -2585,11 +3251,182 @@
     after; no text read carries it to 56, the year before Burebista's
     conquest as conventionally dated.
 
+- polity: cottii
+  type: client-of
+  of: rome
+  from: before 7 BCE
+  to: after 14 CE
+  sources:
+    - source: pliny-nh
+      locator: '3.138'
+      quote: >-
+        The twelve states of the Cottiani were not included in the list, as they had shown no hostility
+      supports: [polity, type, of, from]
+    - source: cassius-dio
+      locator: '60.24.4'
+      quote: >-
+        Marcus Julius Cottius received an addition to his ancestral domain, which lay in that part of the Alps that bears his family name, and he was now for the first time called king.
+      supports: [polity, type, of, to]
+    - source: pliny-nh
+      locator: '3.136'
+      quote: >-
+        in the seventeenth year of his holding the tribunitial authority
+      supports: [from]
+  confidence: probable
+  review: needs-check
+
+- polity: alpes-maritimae
+  type: province-of
+  of: rome
+  from: 14 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.24.1–3'
+      quote: >-
+        The next year Marcus Crassus and Gnaeus Cornelius were consuls … the Maritime Alps , inhabited by the Ligurians who were called Cometi , and were still free even then, were reduced to slavery.
+      supports: [polity, type, of, from]
+    - source: tacitus-ann
+      locator: '15.32'
+      quote: >-
+        Nero granted the tribes in the Maritime Alps the Latin privilege
+      supports: [polity, to]
+    - source: tacitus-hist
+      locator: '2.12'
+      url: https://www.thelatinlibrary.com/tacitus/tac.hist2.shtml
+      quote: >-
+        maritimas tum Alpis tenebat procurator Marius Maturus.
+      supports: [type, of, to]
+  confidence: uncertain
+  review: needs-check
+
+- polity: raetia-vindelicia
+  type: province-of
+  of: rome
+  from: 15 BCE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.95.1–2'
+      quote: >-
+        The two brothers attacked the Raeti and Vindelici from different directions, 2 and after storming many towns and strongholds … they thoroughly subdued these races
+      supports: [polity, type, of, from]
+    - source: velleius
+      locator: '2.39.3'
+      quote: >-
+        He also added to our empire as new provinces Raetia , Vindelicia, Noricum , Pannonia , and the Scordisci .
+      supports: [polity, type, of]
+    - source: tacitus-ann
+      locator: '1.44'
+      quote: >-
+        posted to Raetia , on the pretext of defending the province from invasion by the Suevi
+      supports: [polity, type, of, to]
+    - source: hirt-hls-raetia
+      locator: 'Raetia'
+      quote: >-
+        Im Rahmen des Alpenfeldzugs des Drusus und Tiberius (15 v.Chr.) unterwarf Rom die Stammesgebiete der Räter und der Vindeliker.
+      supports: [from]
+  confidence: uncertain
+  review: needs-check
+
+- polity: germania
+  type: province-of
+  of: rome
+  from: 7 BCE
+  to: 8 CE
+  sources:
+    - source: velleius
+      locator: '2.97.4'
+      quote: >-
+        he so subdued the country as to reduce it almost to the status of a tributary province.
+      supports: [polity, type, of, from]
+    - source: cassius-dio
+      locator: '56.18.3'
+      quote: >-
+        when Quintilius Varus became governor of the province of Germania
+      supports: [polity, type, of, to]
+    - source: velleius
+      locator: '2.117.1'
+      quote: >-
+        dispatches from Germania brought the baleful news of the death of Varus , and of the slaughter of three legions
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+
+- polity: frisii
+  type: client-of
+  of: rome
+  from: 12 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        He sailed down the Rhine to the ocean, won over the Frisians
+      supports: [polity, type, of, from]
+    - source: tacitus-ann
+      locator: '4.72'
+      quote: >-
+        the Frisian tribe, on the far bank of the Rhine , broke the peace, due more to our greed than their resistance to obedience. Given their limited resources, Drusus had levied a modest tribute
+      supports: [polity, type, of, to]
+  confidence: probable
+  review: needs-check
+
+- polity: batavi
+  type: allied-to
+  of: rome
+  from: before 12 BCE
+  to: after 14 CE
+  sources:
+    - source: tacitus-germania
+      locator: '29'
+      quote: >-
+        Batavi non multum ex ripa, sed insulam Rheni amnis colunt … Manet honos
+        et antiquae societatis insigne
+      supports: [polity, type, of, from]
+    - source: cassius-dio
+      locator: '54.32.2'
+      quote: >-
+        passing along the very island of the Batavians
+      supports: [polity]
+    - source: tacitus-ann
+      locator: '2.6'
+      quote: >-
+        The Isle of Batavia was ordained as the meeting place
+      supports: [to]
+    - source: tacitus-ann
+      locator: '2.11'
+      quote: >-
+        the leader of the Batavians , Chariovalda
+      supports: [polity, type, of, to]
+  confidence: probable
+  review: needs-check
+
+- polity: chauci
+  type: client-of
+  of: rome
+  from: 5 CE
+  to: after 14 CE
+  sources:
+    - source: velleius
+      locator: '2.106.1'
+      quote: >-
+        the tribes of the Cauchi were again subjugated.
+      supports: [polity, type, of, from]
+    - source: tacitus-ann
+      locator: '1.38'
+      url: https://www.thelatinlibrary.com/tacitus/tac.ann1.shtml
+      quote: >-
+        At in Chaucis coeptavere seditionem praesidium agitantes vexillarii discordium legionum
+      supports: [polity, type, of, to]
+  confidence: uncertain
+  review: needs-check
+
 - polity: noricum
   type: allied-to
   of: rome
   from: 113 BCE
-  to: after 27 BCE
+  to: 17 BCE
   sources:
     - source: appian
       locator: 'Celt. 13'
@@ -2605,19 +3442,40 @@
         about three hundred horse from the king of Noricum
       supports: [type, of]
     - source: cassius-dio
-      locator: '54.19.1–20.2'
+      locator: '54.20.2'
       quote: >-
-        during the consulship of Lucius Domitius and Publius Scipio … The
-        Pannonians in company with the Norici overran Istria; but the former,
-        upon being discomfited by Silius and his lieutenants, both came to terms
-        again themselves and caused the Norici to be subjected to the same
-        slavery.
+        caused the Norici to be subjected to the same slavery.
       supports: [to]
   confidence: probable
   review: needs-check
   note: >-
     "Foreign friends of the Romans" in 113 (App. Celt. 13), its first
     attestation.
+
+- polity: noricum
+  type: client-of
+  of: rome
+  from: 16 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '54.20.2'
+      quote: >-
+        caused the Norici to be subjected to the same slavery.
+      supports: [polity, type, of, from]
+    - source: kneissl-1979
+      locator: 'p. 273'
+      url: https://publications.dainst.org/journals/chiron/article/view/1374/5723
+      quote: >-
+        war es in der Zeit vor Claudius Provinz. Die norische Stammes- föderation gehört vielmehr in jene Reihe der sog. Klientelstaaten, die politisch und wirtschaftlich von Rom kontrolliert wurden
+      supports: [polity, type, of, to]
+    - source: strabo
+      locator: '4.6.9'
+      quote: >-
+        Tiberius and his brother Drusus in one summer put a stop to their lawless incursions, so that now for three and thirty years they have lived quietly and paid their tribute regularly.
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
 
 - polity: aedui
   type: allied-to
@@ -2821,7 +3679,7 @@
   type: allied-to
   of: rome
   from: 65 BCE
-  to: after 36 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '37.2.7'
@@ -2842,30 +3700,38 @@
         made a campaign against the Iberians in Asia, conquered in battle their
         king Pharnabazus and brought them to make an alliance
       supports: [type, of, to]
+    - { source: cassius-dio, locator: '37.2' }
     - source: res-gestae
       locator: '31'
       quote: >-
-        and the kings of the Albanians and the Iberians and the Medes sent
-        embassies to seek our friendship
-      supports: []
-    - { source: cassius-dio, locator: '37.2' }
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [type, of, to]
   confidence: uncertain
   review: needs-check
   note: >-
     Submitted to Pompey after his invasion of 65. Last attested in 36, when
     Canidius beat Pharnabazus and brought the Iberians into alliance (Dio
-    49.24.1); the relation ends open there, as the claim does. Augustus records
-    their kings' embassies seeking his friendship (Res Gestae 31) without a
-    date. Allied, not client: the
-    texts have Artoces send his children and conclude a treaty (Dio 37.2.7) and
-    the Iberians make an alliance (49.24.1); none has Rome set up, depose or
-    call its king subject.
+    49.24.1); the relation ends open there, as the claim does. Augustus
+    records their kings' embassies seeking his friendship (Res Gestae 31)
+    without a date. Allied, not client: the texts have Artoces send his
+    children and conclude a treaty (Dio 37.2.7) and the Iberians make an
+    alliance (49.24.1); none has Rome set up, depose or call its king
+    subject. Rome's friends still under Augustus, who had embassies from
+    their kings (Res Gestae 31), and under Rome's protection in 23 CE (Tac.
+    Ann. 4.5).
 
 - polity: albania
   type: allied-to
   of: rome
   from: 65 BCE
-  to: after 36 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '49.24.1'
@@ -2875,12 +3741,6 @@
         overcoming the inhabitants and their king Zober, conciliated them
         likewise
       supports: [type, of, to]
-    - source: res-gestae
-      locator: '31'
-      quote: >-
-        and the kings of the Albanians and the Iberians and the Medes sent
-        embassies to seek our friendship
-      supports: []
     - source: cassius-dio
       locator: '37.5.1'
       quote: >-
@@ -2901,18 +3761,32 @@
         the Iberians.
       supports: [from]
     - { source: plutarch, locator: 'Pompey 35' }
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [type, of, to]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        on the north-western borders the Albanian, Iberian and other
+        kingdoms were protected from enemy forces by the might of Rome.
+      supports: [type, of, to]
   confidence: uncertain
   review: needs-check
   note: >-
-    Oroeses sued for peace after Pompey's campaign of 65. Last attested in 36,
-    when Canidius, in the year of Gellius and Nerva, beat Zober and
+    Oroeses sued for peace after Pompey's campaign of 65. Last attested in
+    36, when Canidius, in the year of Gellius and Nerva, beat Zober and
     "conciliated" the Albanians as he had the Iberians (Dio 49.24.1); the
-    relation ends open there, as the claim does. Augustus records their kings'
-    embassies seeking his friendship (Res Gestae 31) without a date. Allied,
-    not client: Pompey "granted peace"
-    (Dio 37.5.1) and "made a formal treaty" with the prince (Magie I 359), and
-    Canidius "conciliated" them (49.24.1); none has Rome set up, depose or call
-    its king subject.
+    relation ends open there, as the claim does. Augustus records their
+    kings' embassies seeking his friendship (Res Gestae 31) without a date.
+    Allied, not client: Pompey "granted peace" (Dio 37.5.1) and "made a
+    formal treaty" with the prince (Magie I 359), and Canidius
+    "conciliated" them (49.24.1); none has Rome set up, depose or call its
+    king subject. Rome's friends still under Augustus, who had embassies
+    from their kings (Res Gestae 31), and under Rome's protection in 23 CE
+    (Tac. Ann. 4.5).
 
 - polity: armenia
   type: client-of
@@ -3033,19 +3907,26 @@
   type: province-of
   of: rome
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
       quote: >-
         Africa, Numidia, Asia, Greece with Epirus, the Dalmatian and Macedonian
         districts … were held to belong to the people and the senate
-      supports: [type, of, to]
+      supports: [type, of]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship
       supports: [from]
+    - source: tacitus-ann
+      locator: '1.76'
+      quote: >-
+        Achaia and Macedonia protesting against the weight of taxation, it was
+        decided to transfer them from proconsular to imperial authority for the time
+        being.
+      supports: [type, of, to]
   confidence: probable
   review: draft
   note: >-
@@ -3056,7 +3937,7 @@
   type: client-of
   of: rome
   from: c. 41 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: rostovtzeff-1922
       locator: 'p. 151'
@@ -3099,24 +3980,40 @@
         But since the time of Mithridates the kingdom has been subject to the
         Romans.
       supports: [type, of, to]
+    - source: cassius-dio
+      locator: '54.24.6'
+      quote: >-
+        they laid down their arms and were delivered up to Polemon; and
+        the woman Dynamis became his wife, naturally not without the
+        sanction of Augustus.
+      supports: [type, of]
+    - source: minns-1913
+      locator: 'p. 596'
+      url: https://archive.org/download/scythiansgreekss00minn/scythiansgreekss00minn_djvu.txt
+      quote: >-
+        a servi mamauissio from Phanagoria tells us that he was
+        reigning in a.b. 3r3=A.D. 17
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
     Asander's recognition as king. Rostovtzeff has it from Antony after
-    Caesar's death, "as archon and later as king"; on Vnukov and Kovalenko's
-    dating of the coins (archon years 1–4 from 44/43 at the earliest, king
-    from year 4) the royal title comes in 41/40 at the earliest, and the row
-    starts there. Ps.-Lucian has him "proclaimed king of Bosporus by the
-    divine Augustus", and Magie the recognition "probably from Augustus",
-    which would put it later, perhaps after Actium; hence uncertain. Strabo
-    has the kingdom "subject to the Romans" in his own day. See the claim on
-    bosporus.
+    Caesar's death, "as archon and later as king"; on Vnukov and
+    Kovalenko's dating of the coins (archon years 1–4 from 44/43 at the
+    earliest, king from year 4) the royal title comes in 41/40 at the
+    earliest, and the row starts there. Ps.-Lucian has him "proclaimed king
+    of Bosporus by the divine Augustus", and Magie the recognition
+    "probably from Augustus", which would put it later, perhaps after
+    Actium; hence uncertain. Strabo has the kingdom "subject to the Romans"
+    in his own day. See the claim on bosporus. Agrippa gave the kingdom to
+    Polemon in 14 (Dio 54.24); Aspurgus, reigning by 17 CE, styled himself
+    friend of Caesar and of the Romans (Minns p. 596).
 
 - polity: mauretania-roman
   type: province-of
   of: rome
   from: 33 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: cassius-dio
       locator: '49.43.6–7'
@@ -3141,11 +4038,44 @@
   review: needs-check
   note: See the polity; formal provincial status is doubted.
 
+- polity: mauretania-juba
+  type: client-of
+  of: rome
+  from: 25 BCE
+  to: after 14 CE
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        Augustus, who was now consul for the ninth time, with Marcus Silanus as colleague
+      supports: [from]
+    - source: cassius-dio
+      locator: '53.26.2'
+      quote: >-
+        To Juba he gave portions of Gaetulia in return for the prince's hereditary domain … and also the possessions of Bocchus and Bogud.
+      supports: [type, of, from]
+    - source: tacitus-ann
+      locator: '4.5'
+      quote: >-
+        had received Mauretania as a gift from the people of Rome
+      supports: [type, of, to]
+    - source: coltelloni-2003
+      locator: 'Juba, ¶26'
+      url: https://journals.openedition.org/encyclopedieberbere/1520
+      quote: >-
+        Juba II devint roi d’un État nominalement indépendant, mais où l’installation massive de Romains, doublée de la proximité des provinces de l’Afrique et de la Bétique, limitait bien sûr toute liberté d’action.
+      supports: [type]
+  confidence: probable
+  review: draft
+  note: >-
+    Friend and ally in form, but a king Augustus set up, on land Rome gave
+    and could take back, with Roman colonies outside his authority.
+
 - polity: aegyptus-province
   type: province-of
   of: rome
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '51.17.1'
@@ -3177,6 +4107,11 @@
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
       supports: [type, to]
+    - source: strabo
+      locator: '17.1.12'
+      quote: >-
+        At present Egypt is a (Roman) province, pays considerable tribute
+      supports: [type, of, to]
   confidence: certain
   review: draft
   note: Held by Octavian through a prefect of equestrian rank (Dio 51.17.1, 53.13.2).
@@ -3265,7 +4200,7 @@
   type: province-of
   of: rome
   from: 27 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: cassius-dio
       locator: '53.12.4'
@@ -3285,6 +4220,11 @@
         at present it is that established by Augustus Caesar … the eighth Crete,
         with Cyrenaea
       supports: [type, to]
+    - source: tacitus-ann
+      locator: '3.38'
+      quote: >-
+        Caesius Cordus, the proconsul of Crete and Cyrene
+      supports: [type, to]
   confidence: probable
   review: draft
 
@@ -3292,7 +4232,7 @@
   type: client-of
   of: rome
   from: 29 BCE
-  to: after 27 BCE
+  to: 26 BCE
   sources:
     - source: philae-stele
       locator: 'Latin version'
@@ -3355,7 +4295,7 @@
   type: client-of
   of: rome
   from: 39 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: appian
       locator: 'BC 5.75'
@@ -3369,7 +4309,14 @@
       quote: >-
         it was not until four years later — in 26 b.c. — that he was formally
         declared a “friend and ally” of Rome
-      supports: [type, of, to]
+      supports: [type, of]
+    - source: strabo
+      locator: 12.3.29
+      quote: >-
+        She herself married Archelaus and remained with him to the end; but she is
+        living in widowhood now, and is in possession not only of the places above
+        mentioned
+      supports: [to]
   confidence: probable
   review: draft
   note: >-
@@ -3466,7 +4413,7 @@
   type: client-of
   of: rome
   from: 30 BCE
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: magie-1950
       locator: 'vol. I, p. 443'
@@ -3482,13 +4429,18 @@
       quote: >-
         These latter together with Lesser Armenia he granted to Archelaus ,
         because the Mede, who previously had ruled them, was dead.
-      supports: [type, of, to]
+      supports: [type, of]
     - source: cassius-dio
       locator: '51.16.2'
       quote: >-
         Of his own accord he restored Iotape to the Median king, who had found an
         asylum with him after his defeat
       supports: []
+    - source: cassius-dio
+      locator: 54.9.2
+      quote: >-
+        because the Mede, who previously had ruled them, was dead
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
@@ -3501,7 +4453,7 @@
   type: province-of
   of: rome
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '14.6.6'
@@ -3530,13 +4482,18 @@
         These provinces, then, together with Coele-Syria, as it is called,
         Phoenicia, Cilicia, Cyprus and Egypt, fell at that time to Caesar's
         share
-      supports: [type, of, to]
+      supports: [type, of]
     - source: cassius-dio
       locator: '53.2.7'
       quote: >-
         he entered the senate in his seventh consulship and read the following
         address
-      supports: [to]
+      supports: []
+    - source: strabo
+      locator: 14.6.6
+      quote: >-
+        From that time the island became a province, just as it is now
+      supports: [type, to]
   confidence: probable
   review: draft
 
@@ -3585,7 +4542,7 @@
   type: client-of
   of: rome
   from: 30 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: schurer-1890
       locator: 'App. I, p. 333'
@@ -3603,6 +4560,27 @@
         About the year 23 B.C. … Josephus tells of a certain Zenodorus who had
         taken on lease the possessions that previously belonged to Lysanias …
         Three years later, in B.C. 20, Zeno- dorus died
+      supports: []
+    - source: schurer-1890
+      locator: 'App. I, p. 339'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        In the time of Quirinius, his subordinate general, Q. Aemilius
+        Secundus, undertook a warlike expedition against the Itureans proper
+      supports: [polity]
+    - source: tacitus-ann
+      locator: '12.23'
+      quote: >-
+        Judaea , and Ituraea were attached to the province of Syria , on the
+        deaths of their kings, Herod Agrippa I, and Sohaemus respectively.
+      supports: [polity, type, to]
+    - source: schurer-1890
+      locator: 'App. I, p. 338'
+      url: https://archive.org/download/p1historyofjewis02sch/p1historyofjewis02sch_djvu.txt
+      quote: >-
+        The evangelist Luke is thoroughly correct when he assumes (Luke
+        iii. 1) that in the fifteenth year of Tiberius there was a
+        Lysanias tetrarch of Abilene.
       supports: [to]
   confidence: probable
   review: needs-check
@@ -3612,7 +4590,7 @@
   type: allied-to
   of: parthia
   from: { earliest: 32 BCE, latest: 30 BCE }
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: cassius-dio
       locator: '49.44.3–4'
@@ -3685,6 +4663,113 @@
     held his crown by their strength, an ally by the closest type the texts
     describe, as the claims on armenia and sophene say.
 
+- polity: armenia
+  type: client-of
+  of: rome
+  from: 20 BCE
+  to: 2 BCE
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        I preferred, following the model set by our ancestors, to hand
+        over that kingdom to Tigranes … Tiberius Nero, who was then my
+        stepson, carried this out.
+      supports: [type, of]
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: [from]
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The Parthian, breaking away from his alliance with us, laid
+        hold of Armenia
+      supports: []
+    - source: cassius-dio
+      locator: '54.9.4'
+      quote: >-
+        Armenians had preferred charges against Artaxes and had summoned his
+        brother Tigranes, who was in Rome, the emperor sent Tiberius to drive
+        Artaxes out of the kingdom and to reinstate Tigranes
+      supports: [polity, type, of]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
+      supports: [to]
+  confidence: probable
+  review: needs-check
+  note: >-
+    As the claim on armenia.
+
+- polity: armenia
+  type: allied-to
+  of: parthia
+  from: 1 BCE
+  to: 1 CE
+  sources:
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The Parthian, breaking away from his alliance with us, laid
+        hold of Armenia
+      supports: [type, of]
+    - source: cassius-dio
+      locator: '55.10.18'
+      quote: >-
+        When the Armenians revolted and the Parthians joined with them
+      supports: [of]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
+      supports: [from]
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        coming to terms with the Romans, on condition that he himself should
+        renounce Armenia
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    As the claim on armenia.
+
+- polity: armenia
+  type: client-of
+  of: rome
+  from: 2 CE
+  to: 11 CE
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        When the same people later rebelled and went to war, I subdued
+        them through the agency of my son Gaius and handed them over to
+        be ruled by King Ariobarzanes
+      supports: [type, of]
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        This was in the following year, when Publius Vinicius and
+        Publius Varus were consuls [2 CE].
+      supports: [from]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        was proclaimed king about a.p. 12.
+      supports: [to]
+  confidence: probable
+  review: draft
+  note: >-
+    As the claim on armenia.
+
 - polity: atropatene
   type: allied-to
   of: rome
@@ -3727,7 +4812,7 @@
   type: client-of
   of: parthia
   from: { earliest: 32 BCE, latest: 30 BCE }
-  to: after 27 BCE
+  to: 21 BCE
   sources:
     - source: cassius-dio
       locator: '49.44.4'
@@ -3755,6 +4840,78 @@
     Mede was deposed by the Parthians and Artaxes, and Media "lost" with
     Armenia (Dio 49.44.4); in Strabo's day the Atropatenians were "paying
     court to the Parthians" (11.13.2). No text names a king Parthia set up.
+
+- polity: atropatene
+  type: allied-to
+  of: rome
+  from: 20 BCE
+  to: 11 CE
+  sources:
+    - source: strabo
+      locator: '11.13.2'
+      quote: >-
+        they themselves have attained to friendship with Caesar. But
+        they are also paying court to the Parthians at the same time.
+      supports: [type, of]
+    - source: res-gestae
+      locator: '31'
+      quote: >-
+        and the kings of the Albanians and the Iberians and the Medes
+        sent embassies to seek our friendship.
+      supports: [type, of]
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: []
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On his first attempt to secure the throne, in 4.D. 9/10,
+        Artabanus was badly defeated
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Augustus gave the Medes their king Ariobarzanes at their asking (Res
+    Gestae 33), and Strabo has them Caesar's friends while courting the
+    Parthians (11.13.2). Neither is dated: drawn from the settlement of the
+    east in 20 to the year Artabanus, then king of Media, is first found
+    fighting for the Parthian throne.
+
+- polity: atropatene
+  type: client-of
+  of: parthia
+  from: c. 12 CE
+  to: after 14 CE
+  sources:
+    - source: josephus-aj
+      locator: '18.48'
+      quote: >-
+        So they presently invited Artabanus, king of Media, to be their
+        king
+      supports: [type, of]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On his first attempt to secure the throne, in 4.D. 9/10,
+        Artabanus was badly defeated
+      supports: [from]
+    - source: strabo
+      locator: '11.13.1'
+      quote: >-
+        and his succession of descendants is preserved to this day
+      supports: [to]
+  confidence: uncertain
+  review: needs-check
+  note: >-
+    Artabanus, an Arsacid, was king of Media when the Parthians called him
+    (Josephus AJ 18.48), and took Parthia about 12. No text says how Media
+    Atropatene stood once he had; it is drawn with Parthia from his first
+    attempt, 9/10.
 
 # --- from 133 BCE: Anatolia --------------------------------------------------
 
@@ -4072,3 +5229,45 @@
     that Mithridates should have the cities and land and Tigranes the people
     and movables (Justin 38.3); he sheltered his father-in-law from 71 and
     fought Lucullus for him. Ends with Tigranes' surrender to Pompey (66).
+
+- polity: dentheletae
+  type: allied-to
+  of: rome
+  from: before 57 BCE
+  to: after 29 BCE
+  sources:
+    - source: cicero-pis
+      locator: '84'
+      quote: >-
+        You waged a wicked and cruel war against the Denseletae, a nation which
+        has at all times been obedient to this empire
+      supports: [polity, type, of, from]
+    - source: cassius-dio
+      locator: '51.23.4'
+      quote: >-
+        the part of Thrace belonging to the Dentheleti , which was under treaty
+        with the Romans
+      supports: [polity, type, of, to]
+  confidence: probable
+  review: needs-check
+
+- polity: byzantium
+  type: allied-to
+  of: rome
+  from: before 133 BCE
+  to: after 14 CE
+  sources:
+    - source: tacitus-ann
+      locator: '12.62'
+      quote: >-
+        the Byzantines , when granted an opportunity to speak … Beginning with
+        the treaty … struck with ourselves, at the time of our war against the
+        pretender
+      supports: [polity, type, of, from]
+    - source: pliny-nh
+      locator: '4.46'
+      quote: >-
+        upon which is the town of Byzantium , a free state
+      supports: [to]
+  confidence: probable
+  review: needs-check

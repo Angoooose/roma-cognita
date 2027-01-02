@@ -855,6 +855,11 @@ export interface DoubtReport {
    * of it. Those building or burnt in 27 first, since those are the likeliest to be wrong.
    */
   unreadEnds: Doubt[]
+  /**
+   * Records of the world beyond the city still open at 27 BCE. Nothing carries these on, so
+   * the map is blank there from 26 until someone reads what became of them.
+   */
+  unreadWorld: Doubt[]
   /** Rules DESIGN §5.6 asks for that this validator cannot yet check, said out loud. */
   notChecked: string[]
   counts: Record<string, number>
@@ -892,6 +897,21 @@ function unreadEnds(ds: Dataset): Doubt[] {
   }))
 }
 
+function unreadWorld(ds: Dataset): Doubt[] {
+  return [
+    ...ds.polities,
+    ...ds.claims,
+    ...ds.relations,
+    ...ds.seats,
+    ...ds.places.filter((p) => !inCity(p)),
+    ...ds.features,
+    ...ds.landscapeChanges,
+    ...ds.roadCorrections,
+  ]
+    .filter((r) => unread(r.to))
+    .map((r) => ({ where: ds.origin.get(r) ?? '(unknown)' }))
+}
+
 export function doubts(ds: Dataset): DoubtReport {
   const where = (r: object) => ds.origin.get(r) ?? '(unknown)'
   const reviewed: (object & Reviewed & Sourced)[] = [
@@ -919,6 +939,7 @@ export function doubts(ds: Dataset): DoubtReport {
       .filter((r) => r.confidence === 'uncertain')
       .map((r) => ({ where: where(r), why: reason(r.note) })),
     unreadEnds: unreadEnds(ds),
+    unreadWorld: unreadWorld(ds),
     notChecked: [
       'atom geometry against its construction: that data/geometry/atoms.geojson is what npm run atoms -w pipeline builds from atoms.yaml is not re-checked here; rebuild after editing an outline',
       'vertex places: that a vertex naming a Pleiades place stands near it is checked by npm run atoms, not here',

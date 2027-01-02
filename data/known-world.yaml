@@ -1,4 +1,5 @@
-# The known world: how far Roman geography reached, c. 63 BCE, as one coarse ring.
+# The known world: how far Roman geography reached, as one coarse ring for every
+# year of the map.
 #
 # It decides where the map's colour stops. Past it the map is left as an unfinished
 # sketch — coast, rivers and contours in ink on paper — because the physical data
@@ -10,23 +11,36 @@
 # `drawn`, in the sense of atoms.yaml: twenty-odd vertices, because that is the
 # resolution the evidence supports, and a straight segment between them is visibly a
 # convention. Drawn out over the sea where the coast was known, so the ring's own line
-# only matters inland and on the open ocean. The Roman map is late-Republican: before
-# Caesar's Gaul and Britain (58–54 BCE) and long before Germanicus, but Pytheas'
-# northern voyage, the Cimbri, the Scythian and Caspian lands of Herodotus and the
-# Hellenistic geographers, and the Seleucid and Parthian east were all in circulation
-# (Strabo, writing a generation later, collects them). The reach is generous where
-# names were known and shapes were not — the map draws those as sketch-adjacent rather
-# than coloured, which the colour's ragged edge already says.
+# only matters inland and on the open ocean. It is the geography already in
+# circulation under the late Republic: Pytheas' northern voyage, the Cimbri, the
+# Scythian and Caspian lands of Herodotus and the Hellenistic geographers, and the
+# Seleucid and Parthian east (Strabo, writing under Augustus and Tiberius, collects
+# them). Augustus' years add detail inside it more than reach: the Elbe and the fleet
+# to the Cimbri (Res Gestae 26; Strabo 7.1.4), Balbus among the Garamantes. The armies
+# to Nabata and Mariba went beyond it, south of the frame the map draws, so the ring
+# is not widened for them. The reach is generous where names were known and shapes
+# were not — the map draws those as sketch-adjacent rather than coloured, which the
+# colour's ragged edge already says.
 #
 # Vertices are [lon, lat], clockwise from the Atlantic off Mauretania. Points past the
 # terrain data (south of ~19°N, east of ~53°E) are fine: the shader stops the colour
 # short of the data's edge regardless.
 
-id: known-world-63bce
+id: known-world
 confidence: uncertain
 review: draft
 sources:
   - { source: strabo, locator: 'Geography 1–2, 7, 11, 16–17' }
+  - source: res-gestae
+    locator: '26'
+    quote: >-
+      My fleet sailed through the ocean eastwards from the mouth of the Rhine
+      to the territory of the Cimbri
+  - source: res-gestae
+    locator: '26'
+    quote: >-
+      in Arabia the army advanced into the territory of the Sabaeans to the town
+      of Mariba
   - { source: herodotus, locator: '4.36–45' }
 # Atoms that run on past the ring into lands Rome knew only by report. Their
 # outer edge is a convention, so rather than let it extend the known world (and

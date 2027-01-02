@@ -7,12 +7,12 @@
 # The validator checks that every add-water and remove-water record has one.
 #
 # The interval is when the correction applies: every record here holds for the
-# whole of the map's window.
+# whole of the map's years, 133 BCE to 14 CE.
 
 - id: suez-canal
   op: remove-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: wilson-1933
       locator: 'p. 23'
@@ -34,13 +34,13 @@
     The modern canal (1869) and its 2015 parallel channels. The Bitter Lakes and
     Lake Timsah are left as water: Strabo (17.1.25) has the Ptolemaic Nile–Red
     Sea canal running through the Bitter Lakes. Their extent in antiquity, and
-    whether the Ptolemaic canal was navigable in 133–27 BCE, are separate
+    whether the Ptolemaic canal was navigable in the map's years, are separate
     questions for their own records.
 
 - id: corinth-canal
   op: remove-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '8.2.1'
@@ -81,7 +81,7 @@
 - id: lake-tharthar
   op: remove-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: escwa-bgr-2013
       locator: 'p. 112'
@@ -123,7 +123,7 @@
 - id: lacus-fucinus
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: suetonius-iul
       locator: '44'
@@ -150,18 +150,23 @@
         locator: recorded depths 1783–1861; area at its largest,
       }
     - { source: mapterhorn, locator: 'z11 terrain: the basin below 668 m' }
+    - source: tacitus-ann
+      locator: '12.56'
+      quote: >-
+        a drainage channel under the mountain (Monte Salviano) between Lake Fucinus and the river Liris was completed, and a naval fight staged on the lake itself
+      supports: [op, to]
   confidence: probable
   review: needs-check
   note: >-
-    The Fucine Lake, drained by the Torlonia works of 1854–78. In the window it was
+    The Fucine Lake, drained by the Torlonia works of 1854–78. Between 133 BCE and 14 CE it was
     natural and closed, draining only through swallow-holes: Claudius's tunnel came
-    in AD 52. Its level moved with the seasons and the decades, so the outline is a
+    in AD 52, after the map's last year, so the lake is drawn whole. Its level moved with the seasons and the decades, so the outline is a
     middling high stand (668 m), not a survey; about 147 km².
 
 - id: lake-copais
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '9.2.18'
@@ -199,7 +204,7 @@
 - id: lake-boibeis
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '7.129'
@@ -234,7 +239,7 @@
 - id: lake-moeris
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: herodotus
       locator: '2.149'
@@ -262,13 +267,18 @@
         locator: ancient lake levels (locator to supply),
       }
     - { source: mapterhorn, locator: 'z10 terrain: the depression below −2 m' }
+    - source: pliny-nh
+      locator: '5.61'
+      quote: >-
+        the Labyrinth on Lake Moeris
+      supports: [op, to]
   confidence: uncertain
   review: draft
   note: >-
     The Fayum lake at the level usually given for the Ptolemaic reclamation, about
     −2 m, against Lake Qarun's −43 m today: exactly the ground the Fayum floodplain
     (features.yaml) leaves out, so the two meet. Uncertain for the same reason: the
-    level moved during the window and is a single number. Modern drains cut below
+    level moved between 133 BCE and 14 CE and is a single number. Modern drains cut below
     the old level on the south side are left out (arms under 500 m wide).
 
 # --- ancient coasts: Italy ----------------------------------------------------
@@ -280,7 +290,7 @@
 - id: tiber-mouth
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: salomon-2018
       locator: 'p. 265, abstract'
@@ -320,7 +330,7 @@
 - id: stagno-di-maccarese
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: vittori-2026
       locator: 'abstract'
@@ -348,7 +358,7 @@
 - id: stagno-di-ostia
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - { source: salomon-2018, locator: 'fig. 1, the 19th-century lagoon' }
     - source: vittori-2015
@@ -378,7 +388,7 @@
 - id: arno-coast
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pasquinucci-2014
       locator: 'p. 35'
@@ -415,7 +425,7 @@
 - id: portus-pisanus
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: kaniewski-2018
       locator: 'Discussion'
@@ -447,7 +457,7 @@
 - id: po-delta-coast
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: ispra-205-comacchio
       locator: 'p. 31'
@@ -491,13 +501,13 @@
     after the Porto Viro cut of 1604. Ciabatti's map is a sketch, good to 1–2 km, so
     uncertain; probable at Ravenna and Comacchio, where it is tied to finds. The
     delta built out fast between the 4th and the 1st century BCE, so the line is the
-    end of the window more than its start. Comacchio comes out 2.8 km from the water,
+    end of the map's years more than their start. Comacchio comes out 2.8 km from the water,
     against a ridge said to pass through it: within the figure's error, not resolved.
 
 - id: ravenna-lagoon
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: strabo
       locator: '5.1.7'
@@ -521,10 +531,17 @@
         come documentato anche nella limitrofa area di Ravenna
       supports: [from]
     - { source: cirelli-2013, locator: 'fig. 2' }
+    - source: pliny-nh
+      locator: '3.119'
+      quote: >-
+        By the Augustan Canal the Padus is carried to Ravenna
+      supports: [to]
   confidence: uncertain
   review: needs-check
   note: >-
-    Open water west and south of Ravenna and between it and Classe. Schematic: the
+    Open water west and south of Ravenna and between it and Classe. Augustus' canal,
+    the Fossa Augusta, brought a branch of the Po to Ravenna (Pliny 3.119); its
+    course is not drawn. Schematic: the
     figure is a sketch of the early Empire, and Classe's harbour is Augustan.
 
 # --- modern lagoons that were land --------------------------------------------
@@ -532,7 +549,7 @@
 - id: valli-di-comacchio
   op: remove-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: ispra-205-comacchio
       locator: 'p. 70'
@@ -584,13 +601,13 @@
   review: needs-check
   note: >-
     The valli west of the Augustan ridge formed as the delta subsided after
-    antiquity; in the window they were land with villas on it. Where some was marsh
+    antiquity; under the Republic and Augustus they were land with villas on it. Where some was marsh
     the map cannot yet say.
 
 - id: grado-lagoon
   op: remove-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: donda-2025
       locator: 'Introduction'
@@ -631,7 +648,7 @@
 - id: latmian-gulf
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - {
         source: bruckner-2017,
@@ -698,7 +715,7 @@
   note: >-
     The Latmian Gulf, open from Miletus to Herakleia and up to Myus; now the Maeander
     plain, with Lake Bafa its last remnant. The delta advanced about 1 km within the
-    window, so the line (the turn of the eras) is its end more than its start. Lade
+    map's years, so the line (the turn of the eras) is their end more than their start. Lade
     is an island, as Strabo has it. Miletus's own ground is buried in the same silt,
     so its peninsula is kept dry by hand. Priene comes out 2 km from the water: by
     the 90s BCE it had no harbour on the open sea, and Strabo puts it 40 stades from
@@ -707,7 +724,7 @@
 - id: ephesus-coast
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - {
         source: stock-2013,
@@ -766,7 +783,7 @@
 - id: malian-gulf
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - {
         source: kraft-1987,
@@ -814,7 +831,7 @@
 - id: gulf-of-utica
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: pleuger-2019
       locator: '§ 5.2.2'
@@ -876,7 +893,7 @@
 - id: lake-mareotis
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: crepy-boussac-2021
       locator: 'abstract'
@@ -922,14 +939,14 @@
   note: >-
     The main lake east of Marea, fed from the Canopic branch and cut off from the
     sea. Its bed is reclaimed and pumped below sea level today, so the lake is drawn
-    to 0 m; its level in the window was lower than the Roman peak and is not known
+    to 0 m; its level in the map's years was lower than the Roman peak and is not known
     to a metre. West of Marea the basins were separate and filled only by winter
     rain; they are left out.
 
 - id: canopic-coast
   op: remove-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - { source: flaux-2021, locator: 'fig. 1, the coastline in antiquity' }
     - source: goddio-heracleion
@@ -980,7 +997,7 @@
 - id: alexandria-heptastadion
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: marriner-2008
       locator: 'abstract'
@@ -1029,7 +1046,7 @@
 - id: alexandria-great-harbour
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: goiran-2014
       locator: 'p. 26'
@@ -1070,7 +1087,7 @@
 - id: toshka-lakes
   op: remove-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - {
         source: hydrolakes,
@@ -1088,7 +1105,7 @@
 - id: rhone-saint-ferreol
   op: remove-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: vella-2005
       locator: 'p. 235 (abstract)'
@@ -1121,13 +1138,13 @@
   confidence: probable
   review: draft
   note: >-
-    The pointed Saint-Ferréol lobe of the Petit Rhône, active in the window and
+    The pointed Saint-Ferréol lobe of the Petit Rhône, active in the map's years and
     reaching 2–3 km beyond today's coast near Saintes-Maries; eroded since.
 
 - id: rhone-east-coast
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: vella-2005
       locator: 'p. 252, fig. 10'
@@ -1169,7 +1186,7 @@
   review: needs-check
   note: >-
     East of the Petit Rhône the Beauduc spit, Piémanson and the Grand Rhône's mouth
-    are later than the window, and the Marais de Fos became marine before the
+    are later than the map's years, and the Marais de Fos became marine before the
     Christian era. Probable at the Saint-Ferréol lobe and Cabane Rouge; the line east
     to Fos is inferred to ±3 km. West of the delta a wide gulf lay behind the
     Espiguette and Peccais, which is not yet drawn.
@@ -1177,7 +1194,7 @@
 - id: ebro-delta
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: nienhuis-2017
       locator: 'p. 587'
@@ -1217,7 +1234,7 @@
 - id: lacus-rubresus
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
     - source: sanchez-2014
       locator: 'p. 128'
@@ -1291,8 +1308,16 @@
 - id: persian-gulf-head
   op: add-water
   from: before 133 BCE
-  to: after 27 BCE
+  to: after 14 CE
   sources:
+    - source: pliny-nh
+      locator: '6.139'
+      quote: >-
+        Antiochus , the fifth king of Syria , afterwards rebuilt this
+        place … It stood at first at a distance of ten stadia from the
+        shore, and even had a harbour of its own. But according to Juba
+        , it is fifty miles from the sea
+      supports: [op, from]
     - source: pliny-nh
       locator: '6.139–140'
       quote: >-

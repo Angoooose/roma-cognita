@@ -1,0 +1,111 @@
+# The kings and queens of the east under Augustus.
+
+- id: tigranes-iii
+  names:
+    - { text: Tigranes III, preferred: true }
+  sources:
+    - source: tacitus-ann
+      locator: '2.3'
+      quote: >-
+        Augustus assigned Tigranes III to Armenia
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: erato
+  names:
+    - { text: Erato, preferred: true }
+  sources:
+    - source: tacitus-ann
+      locator: '2.3'
+      quote: >-
+        his son ( Tigranes IV) and daughter ( Erato )
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: ariobarzanes-of-media
+  names:
+    - { text: Ariobarzanes of Media, preferred: true }
+  sources:
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        King Ariobarzanes, son of Artabazus, King of the Medes
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: addon
+  names:
+    - { text: Addon, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        a certain Addon, who was holding Artagira
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: phraataces
+  names:
+    - { text: Phraataces, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        Phrataces, hearing that Gaius was in Syria
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: vonones-i
+  names:
+    - { text: Vonones I, preferred: true }
+  sources:
+    - source: res-gestae
+      locator: '33'
+      quote: >-
+        Vonones, son of King Phraates
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: artabanus-ii
+  names:
+    - { text: Artabanus II, preferred: true }
+  sources:
+    - source: josephus-aj
+      locator: '18.48'
+      quote: >-
+        they presently invited Artabanus, king of Media, to be their
+        king
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: scribonius
+  names:
+    - { text: Scribonius, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '54.24.4'
+      quote: >-
+        one Scribonius, who claimed to be a grandson of Mithridates
+      supports: []
+  confidence: certain
+  review: draft
+
+- id: dynamis
+  names:
+    - { text: Dynamis, preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '54.24.4'
+      quote: >-
+        Asander's wife, named Dynamis, who was really the daughter of
+        Pharnaces
+      supports: []
+  confidence: certain
+  review: draft

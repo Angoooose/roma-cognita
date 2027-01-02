@@ -1,0 +1,452 @@
+# Augustus' east: Parthia, Armenia and the Bosporus, 27 BCE - 14 CE.
+
+- id: parthia-returns-the-standards
+  kind: treaty
+  names:
+    - { text: 'Return of the Roman standards', lang: en, preferred: true }
+  summary: >-
+    Phraates IV gave back the captured Roman standards and the captives,
+    which Augustus counted as a victory won without fighting.
+  from: 20 BCE
+  parties:
+    - people: [phraates-iv]
+      polity: parthia
+      role: signatory
+      sources:
+        - source: cassius-dio
+          locator: '54.8.1'
+          quote: >-
+            sent back to him the standards and all the captives
+          supports: [people, role]
+        - source: res-gestae
+          locator: '29'
+          quote: >-
+            I compelled the Parthians to restore to me the spoils
+            and standards of three Roman armies
+          supports: [polity]
+    - people: [octavian]
+      polity: rome
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: '54.8.2'
+          quote: >-
+            Augustus received them as if he had conquered the
+            Parthian in a war
+          supports: [people, role]
+        - source: res-gestae
+          locator: '29'
+          quote: >-
+            I compelled the Parthians to restore to me the spoils
+            and standards
+          supports: [polity]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.8.1'
+      quote: >-
+        sent back to him the standards and all the captives
+      supports: [parties]
+  confidence: certain
+  review: draft
+
+- id: tigranes-iii-crowned
+  kind: march
+  names:
+    - { text: 'Tiberius crowns Tigranes III in Armenia', lang: en, preferred: true }
+  summary: >-
+    Artaxes was killed by the Armenians as Tiberius came with an army, and
+    Tiberius set Tigranes III, brought up at Rome, on the throne.
+  from: 20 BCE
+  parties:
+    - people: [tiberius]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.94.4'
+          quote: >-
+            Entering Armenia with his legions, he brought it once
+            more under the sovereignty of the Roman people
+          supports: [people, polity, role, outcome]
+    - people: [tigranes-iii]
+      polity: armenia
+      role: recipient
+      sources:
+        - source: tacitus-ann
+          locator: '2.3'
+          quote: >-
+            Augustus assigned Tigranes III to Armenia and he was
+            installed in his kingship by Augustus ’ stepson,
+            Tiberius
+          supports: [people, polity, role]
+    - people: [artaxes-ii]
+      polity: armenia
+      role: victim
+      sources:
+        - source: cassius-dio
+          locator: '54.9.5'
+          quote: >-
+            before his arrival the Armenians slew Artaxes
+          supports: [people, polity, role]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.7.4'
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius
+        Silius were consuls, he went on into Asia
+      supports: [from]
+    - source: res-gestae
+      locator: '27'
+      quote: >-
+        I preferred, following the model set by our ancestors, to hand
+        over that kingdom to Tigranes
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Velleius (2.94.4) names the king Tiberius set up Artavasdes; the Res
+    Gestae (27) and Tacitus (Ann. 2.3) have Tigranes.
+
+- id: armenia-goes-over-to-parthia
+  kind: revolt
+  names:
+    - { text: 'Armenia goes over to Parthia', lang: en, preferred: true }
+  summary: >-
+    While Tiberius was away on Rhodes, Armenia threw off the king Augustus
+    had given it and the Parthians joined the Armenians.
+  from: { earliest: 6 BCE, latest: 1 BCE }
+  parties:
+    - polity: parthia
+      role: attacker
+      outcome: won
+      sources:
+        - source: velleius
+          locator: '2.100.1'
+          quote: >-
+            The Parthian, breaking away from his alliance with us,
+            laid hold of Armenia
+          supports: [polity, role, outcome]
+    - polity: armenia
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: '55.10.18'
+          quote: >-
+            When the Armenians revolted and the Parthians joined
+            with them
+          supports: [polity, role]
+  prominence: 3
+  sources:
+    - source: velleius
+      locator: '2.100.1'
+      quote: >-
+        The whole world felt the departure of Nero from his position as
+        protector of the city. The Parthian, breaking away from his
+        alliance with us, laid hold of Armenia
+      supports: []
+    - source: magie-1950
+      locator: 'vol. I, 481'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        perhaps about 6 b.c., by the death of Tigranes II, whom Tiberius had
+        enthroned as king
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, 480'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        The extraordinary command conferred on Gaius in 1 b.c.
+      supports: [from]
+  confidence: uncertain
+  review: draft
+  note: >-
+    Velleius ties it to Tiberius' withdrawal to Rhodes (6 BCE); Dio tells
+    it before Gaius was sent out (1 BCE).
+
+- id: meeting-on-the-euphrates
+  kind: treaty
+  names:
+    - { text: 'Gaius and Phraataces meet on the Euphrates', lang: en, preferred: true }
+  summary: >-
+    On an island in the Euphrates Gaius Caesar and the Parthian king agreed
+    terms: Parthia gave up Armenia, and the king's brothers stayed at Rome.
+  from: 1 CE
+  parties:
+    - people: [gaius-caesar]
+      polity: rome
+      role: signatory
+      sources:
+        - source: velleius
+          locator: '2.101.1'
+          quote: >-
+            On an island in the Euphrates, with an equal retinue on
+            each side, Gaius had a meeting with the king of the
+            Parthians
+          supports: [people, polity, role]
+    - people: [phraataces]
+      polity: parthia
+      role: signatory
+      sources:
+        - source: cassius-dio
+          locator: '55.10a'
+          quote: >-
+            coming to terms with the Romans, on condition that he
+            himself should renounce Armenia and that his brothers
+            should remain beyond the sea
+          supports: [people, polity, role]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        hearing that Gaius was in Syria, acting as consul … by coming to terms
+        with the Romans
+      supports: [from]
+  confidence: probable
+  review: draft
+  note: >-
+    Dio has the terms made while Gaius was consul in Syria, 1 CE, and dates
+    the Armenian war that followed to "the following year", 2 CE.
+
+- id: war-of-gaius-in-armenia
+  kind: war
+  names:
+    - { text: 'War of Gaius Caesar in Armenia', lang: en, preferred: true }
+  summary: >-
+    Armenians rose against being given to a Mede; Gaius Caesar put them
+    down and Ariobarzanes was made king, but Gaius died of a wound got
+    there.
+  from: 2 CE
+  to: 3 CE
+  parties:
+    - people: [gaius-caesar]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: res-gestae
+          locator: '27'
+          quote: >-
+            When the same people later rebelled and went to war, I
+            subdued them through the agency of my son Gaius
+          supports: [people, polity, role, outcome]
+    - people: [ariobarzanes-of-media]
+      role: recipient
+      sources:
+        - source: res-gestae
+          locator: '27'
+          quote: >-
+            handed them over to be ruled by King Ariobarzanes
+          supports: [people, role]
+    - polity: armenia
+      role: defender
+      outcome: lost
+      sources:
+        - source: res-gestae
+          locator: '27'
+          quote: >-
+            I subdued them
+          supports: [polity, role, outcome]
+  prominence: 2
+  sources:
+    - source: cassius-dio
+      locator: '55.10a'
+      quote: >-
+        This was in the following year, when Publius Vinicius and
+        Publius Varus were consuls [2 CE].
+      supports: [from]
+    - source: velleius
+      locator: '2.102.2'
+      quote: >-
+        near Artagera, to which he rashly entrusted his person, he was
+        seriously wounded
+      supports: []
+    - source: debevoise-1938
+      locator: 'p. 149'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On September g, A.D. 3, in the course of a parley
+      supports: [to]
+  confidence: probable
+  review: draft
+
+- id: siege-of-artagira
+  kind: siege
+  names:
+    - { text: 'Siege of Artagira', lang: en, preferred: true }
+  summary: >-
+    Addon, holding Artagira, lured Gaius Caesar to the walls and wounded
+    him; the fortress was then taken.
+  from: 3 CE
+  partOf: [war-of-gaius-in-armenia]
+  parties:
+    - people: [gaius-caesar]
+      polity: rome
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '55.10a'
+          quote: >-
+            when he was at last captured, not only Augustus but
+            Gaius also assumed the title of imperator
+          supports: [people, polity, role, outcome]
+    - people: [addon]
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '55.10a'
+          quote: >-
+            a certain Addon, who was holding Artagira
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: debevoise-1938
+      locator: 'p. 149'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On September g, A.D. 3, in the course of a parley
+      supports: [from]
+    - source: velleius
+      locator: '2.102.2'
+      quote: >-
+        Then Gaius entered Armenia
+      supports: [parties]
+  confidence: probable
+  review: draft
+  note: >-
+    The day, 9 September, is an inscription's (CIL IX 5290) as Debevoise
+    reports it; the year is often given as 2 or 3 CE.
+
+- id: artabanus-takes-parthia
+  kind: war
+  names:
+    - { text: 'Artabanus takes Parthia from Vonones', lang: en, preferred: true }
+  summary: >-
+    Artabanus, king of Media, beaten at first, drove out Vonones, whom
+    Augustus had sent; Vonones fled to Armenia and was taken as its king.
+  from: 10 CE
+  to: c. 12 CE
+  parties:
+    - people: [artabanus-ii]
+      polity: parthia
+      role: attacker
+      outcome: won
+      sources:
+        - source: josephus-aj
+          locator: '18.49'
+          quote: >-
+            So when Artabanus had slain a great number
+          supports: [people, outcome]
+        - source: tacitus-ann
+          locator: '2.3'
+          quote: >-
+            Artabanus was called upon … and though routed in his
+            first engagement, rallied his forces, and seized the
+            kingdom
+          supports: [people, polity, role, outcome]
+    - people: [vonones-i]
+      role: defender
+      outcome: lost
+      sources:
+        - source: tacitus-ann
+          locator: '2.3'
+          quote: >-
+            The defeated Vonones found refuge in Armenia
+          supports: [people, role, outcome]
+  prominence: 3
+  sources:
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        On his first attempt to secure the throne, in 4.D. 9/10,
+        Artabanus was badly defeated
+      supports: [from]
+    - source: debevoise-1938
+      locator: 'p. 152'
+      url: https://archive.org/download/politicalhistory00debe/politicalhistory00debe_djvu.txt
+      quote: >-
+        was proclaimed king about a.p. 12.
+      supports: [to]
+  confidence: probable
+  review: draft
+
+- id: polemon-takes-the-bosporus
+  kind: war
+  names:
+    - { text: 'Polemon takes the Bosporus', lang: en, preferred: true }
+  summary: >-
+    Agrippa sent Polemon of Pontus against the pretender Scribonius; the
+    Bosporans yielded when Agrippa came to Sinope, and Polemon married
+    Queen Dynamis.
+  from: 14 BCE
+  where: { near: panticapaeum, confidence: uncertain }
+  parties:
+    - people: [agrippa]
+      polity: rome
+      role: commander
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '54.24.5'
+          quote: >-
+            Agrippa, upon learning of this, sent against him
+            Polemon
+          supports: [people, polity, role]
+        - source: cassius-dio
+          locator: '54.24.6'
+          quote: >-
+            Then they laid down their arms
+          supports: [outcome]
+    - people: [polemon-i]
+      role: attacker
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: '54.24.5'
+          quote: >-
+            when they resisted Polemon through fear that he might
+            be allowed to reign over them, he engaged them in
+            battle
+          supports: [people, role]
+        - source: cassius-dio
+          locator: '54.24.6'
+          quote: >-
+            were delivered up to Polemon
+          supports: [outcome]
+    - polity: bosporus
+      role: defender
+      outcome: lost
+      sources:
+        - source: cassius-dio
+          locator: '54.24.6'
+          quote: >-
+            Then they laid down their arms and were delivered up to
+            Polemon
+          supports: [polity, role, outcome]
+  prominence: 3
+  sources:
+    - source: cassius-dio
+      locator: '54.24.1'
+      quote: >-
+        The next year Marcus Crassus and Gnaeus Cornelius were consuls
+      supports: [from]
+    - source: cassius-dio
+      locator: '54.24.4'
+      quote: >-
+        the revolt among the tribes of the Cimmerian Bosporus was
+        quelled
+      supports: [where]
+  confidence: certain
+  review: draft

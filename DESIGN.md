@@ -33,7 +33,7 @@ bar for what it may _claim_.
 
 | Decision    | Now                                                                                                                           | Grows to                              |
 | ----------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Time window | **133–27 BCE**, the Gracchi to Augustus's settlement; the city of Rome to 14 CE, his death                                    | any year; schema is open              |
+| Time window | **133 BCE – 14 CE**, the Gracchi to Augustus's death                                                                          | any year; schema is open              |
 | Frame       | **10°W–50°E, 22°N–58°N**: Ireland/Portugal to the Persian Gulf, Upper Egypt to Scotland; data carries a few degrees of margin | wider by config                       |
 | Zoom        | continental → **regional** (towns, roads, villas, ~50 m/px)                                                                   | city-plan level is a separate product |
 | Neighbours  | Parthia, Germania, Dacia, Britannia, Arabia: named, roughly bounded, not curated town by town                                 | curated as needed                     |
@@ -340,7 +340,7 @@ tectonics dominate.
   `npm run water -w pipeline` (`pipeline/src/water/`):
   - **Inputs:** OSM land polygons minus HydroLAKES (no reservoirs), then the
     `remove-water` and `add-water` records (§6.1), which win over both. One
-    landscape for the whole window: each shore is drawn as it stood about 50 BCE.
+    landscape for all the map's years: each shore is drawn as it stood about 50 BCE.
   - **Channel 2 is ancient sea:** inside an `add-water` shape whose surface was
     the sea, how far each texel lies from its edge, to 4 km (further where a
     shape shelves more gently). The modern plain under an old bay stands a few
@@ -532,7 +532,7 @@ is Itiner-e, static version 2024, CC BY 4.0. What matters about it:
 - **The coordinates are EPSG:3395.** The source's GeoJSON is ellipsoidal World
   Mercator, not EPSG:4326, and is unprojected with an iterated latitude.
 - **Only dated roads are drawn.** A segment is kept only when the source dates
-  its construction to 27 BCE or earlier (`pipeline/src/roads/dating.ts`, in
+  its construction to 14 CE or earlier (`pipeline/src/roads/dating.ts`, in
   astronomical years):
   - `Cons_per_e`, the Roman builder, outranks `Lower_Date`, the older route;
   - the latest bound of a range decides.
@@ -540,17 +540,15 @@ is Itiner-e, static version 2024, CC BY 4.0. What matters about it:
   That leaves the Republican trunk network as historians name it. An undated road
   cannot take part in a time series, so it is dropped, not drawn faintly.
 
-- **Corrections to its dating** (`data/road-corrections.yaml`).
-  Itiner-e leaves some of the oldest roads out of Rome undated, and dates the
-  Salaria by a later paving ("Late Republic (72–30 BCE)"), which would leave them
-  missing round the city. Where the sources show a road in use in the window, a
-  record dates every segment of that Itiner-e line from then, with its sources, and
-  the build prints each line it corrected: the Salaria (Livy 7.9.6), the Nomentana
-  (3.52.3), the Labicana (4.41.8), the Latina (Platner & Ashby, pp. 564–565), the
-  Ostiensis (its paving of 260–240 BCE, SITAR 4707) and the Praenestina (a milestone
-  of the 2nd century BCE). That makes 419 lines. The Portuensis (Claudian), the
-  Ardeatina (unattested in the window) and the road to Veii (no bridge to it) stay
-  undated.
+- **Corrections to its dating** (`data/road-corrections.yaml`). Itiner-e leaves
+  some roads in use by 14 CE undated, or dates them by a later paving. Where the
+  sources show one in use, a record dates every segment of that Itiner-e line from
+  then, with its sources, and the build prints each line it corrected: the old
+  roads out of Rome (Salaria, Nomentana, Labicana, Latina, Ostiensis,
+  Praenestina), the Via Augusta in Spain, Agrippa's roads from Lugdunum, the
+  passes of the Salassi, Drusus' line of the Claudia Augusta and Asprenas' road to
+  Tacape. That makes 639 lines. The Portuensis (Claudian), the Ardeatina (not
+  attested by 14 CE) and the road to Veii (no bridge to it) stay undated.
 
 - **Each segment keeps its first year**, and the shader shows it only from then,
   so a road built in 46 does not draw at 68 BCE.

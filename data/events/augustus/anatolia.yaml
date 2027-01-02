@@ -1,0 +1,311 @@
+# Asia Minor and Cyprus under Augustus, 27 BCE-14 CE.
+
+- id: annexation-of-galatia
+  kind: annexation
+  names:
+    - text: Annexation of Galatia
+      lang: en
+      preferred: true
+  summary: >-
+    Amyntas was killed fighting the Homonadeis, and Augustus made his kingdom
+    a Roman province instead of giving it to his sons.
+  from: 25 BCE
+  where:
+    place: ancyra
+    confidence: probable
+  parties:
+    - people: [amyntas]
+      role: victim
+      sources:
+        - source: strabo
+          locator: 12.6.3
+          quote: >-
+            was killed by the Cilicians, when he was invading the country of the
+            Homonadeis
+          supports: [people, role]
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 53.26.3
+          quote: >-
+            On the death of Amyntas he did not entrust his kingdom to the sons
+            of the deceased, but made it a part of the subject territory
+          supports: [people, role]
+  prominence: 2
+  confidence: certain
+  review: draft
+  sources:
+    - source: cassius-dio
+      locator: 53.26.3
+      quote: >-
+        Thus Galatia together with Lycaonia obtained a Roman governor
+      supports: [where]
+    - source: cassius-dio
+      locator: 53.25.3
+      quote: >-
+        Augustus, who was now consul for the ninth time
+      supports: [from]
+    - source: magie-1950
+      locator: 'vol. I, p. 455'
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        the great road-junction Ancyra, the chief settlement of the Tectosages
+        . … became the administrative centre of the new province
+      supports: [where]
+
+- id: lesser-armenia-to-archelaus
+  kind: decree
+  names:
+    - text: Grant of Lesser Armenia to Archelaus
+      lang: en
+      preferred: true
+  summary: >-
+    In the East, Augustus gave Lesser Armenia and places on the Cilician coast
+    to King Archelaus of Cappadocia.
+  from: 20 BCE
+  parties:
+    - people: [octavian]
+      role: agent
+      sources:
+        - source: cassius-dio
+          locator: 54.9.2
+          quote: >-
+            actually gave away certain principalities
+          supports: [people, role]
+    - people: [archelaus-of-cappadocia]
+      role: recipient
+      sources:
+        - source: cassius-dio
+          locator: 54.9.2
+          quote: >-
+            These latter together with Lesser Armenia he granted to Archelaus
+          supports: [people, role]
+  prominence: 3
+  confidence: certain
+  review: draft
+  sources:
+    - source: cassius-dio
+      locator: 54.7.4
+      quote: >-
+        in the spring of the year when Marcus Apuleius and Publius Silius were
+        consuls, he went on into Asia
+      supports: [from]
+
+- id: annexation-of-paphlagonia
+  kind: annexation
+  names:
+    - text: Annexation of inner Paphlagonia
+      lang: en
+      preferred: true
+  summary: >-
+    The last of the kings of Paphlagonia died and their lands, with Gangra, were
+    added to the province of Galatia.
+  from: 6 BCE
+  where:
+    place: gangra
+    confidence: probable
+  parties:
+    - polity: rome
+      role: recipient
+      sources:
+        - source: magie-1950
+          locator: vol. I, p. 465
+          url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+          quote: >-
+            his dominions, like those of Amyntas, were annexed to Rome’s Empire.
+          supports: [polity, role]
+  prominence: 3
+  confidence: certain
+  review: draft
+  note: >-
+    The year is that from which the cities of Gangra and Pompeiopolis counted
+    their era, 6/5 BCE.
+  sources:
+    - source: magie-1950
+      locator: vol. I, p. 465
+      url: https://archive.org/download/RRAM01Magie1950/RRAM01_Magie_1950_djvu.txt
+      quote: >-
+        On his death (or that of his heir) in 6/5 b.c.
+      supports: [from]
+    - source: strabo
+      locator: 12.3.41
+      quote: >-
+        The last to reign over Paphlagonia was Deiotarus, the son of Castor, surnamed
+        Philadelphus, who possessed Gangra
+      supports: [where]
+
+- id: annexation-of-amaseia
+  kind: annexation
+  names:
+    - text: Annexation of Amaseia and Caranitis
+      lang: en
+      preferred: true
+  summary: >-
+    Amaseia, the old Pontic capital, and the country of Carana were taken into
+    the province of Galatia.
+  from: 3 BCE
+  where:
+    place: amasia
+    confidence: certain
+  parties:
+    - polity: rome
+      role: recipient
+      sources:
+        - source: strabo
+          locator: 12.3.39
+          quote: >-
+            Amaseia was also given to kings, though it is now a province.
+          supports: [polity, role]
+  prominence: 3
+  confidence: certain
+  review: draft
+  note: >-
+    Dated by the era of Amaseia, 3/2 BCE; Sebastopolis (Carana) used the same.
+  sources:
+    - source: magie-1950
+      locator: vol. II, p. 1329
+      url: https://archive.org/download/RRAM02Magie1950/RRAM02_Magie_1950_djvu.txt
+      quote: >-
+        For the era of Amaseia see Dessau … showed that it was reckoned from
+        3/2 b.c.
+      supports: [from]
+    - source: strabo
+      locator: 12.3.39
+      quote: >-
+        Amaseia was also given to kings, though it is now a province.
+      supports: [where]
+
+- id: homonadensian-war
+  kind: war
+  names:
+    - text: War against the Homonadeis
+      lang: en
+      preferred: true
+  summary: >-
+    Quirinius starved out the Homonadeis of the Taurus, who had killed Amyntas,
+    and settled 4,000 of them in the neighbouring cities.
+  from:
+    earliest: 12 BCE
+    latest: 1 BCE
+  where:
+    at: [31.9, 37.2]
+    note: South of Lake Suğla, where Magie places the Homonadeis (II 1303); approximate.
+    confidence: uncertain
+  parties:
+    - people: [quirinius]
+      role: commander
+      outcome: won
+      sources:
+        - source: strabo
+          locator: 12.6.5
+          quote: >-
+            Cyrinius overthrew the inhabitants by starving them, and captured
+            alive four thousand men and settled them in the neighboring cities
+          supports: [people, role, outcome]
+  prominence: 3
+  confidence: certain
+  review: draft
+  note: >-
+    Between Quirinius' consulship of 12 BCE and his appointment to Gaius, who
+    went east in 1 BCE. Scholars differ on the year and on which province he commanded.
+  sources:
+    - source: tacitus-ann
+      locator: '3.48'
+      quote: >-
+        he had won a consulate under the divine Augustus, and a little later the
+        insignia of a triumph for capturing the Homonadensian strongholds in Cilicia,
+        and was appointed Gaius Caesar’s advisor in Armenia
+      supports: [from]
+    - source: strabo
+      locator: 12.6.5
+      quote: >-
+        passing into the country of the Homonadeis, who were considered too strong
+        to capture
+      supports: [where]
+    - source: cassius-dio
+      locator: '54.28.2'
+      quote: >-
+        this was the year in which Marcus Valerius and Publius Sulpicius were
+        the consuls
+      supports: [from]
+
+- id: isaurian-war
+  kind: war
+  names:
+    - text: Isaurian war
+      lang: en
+      preferred: true
+  summary: >-
+    Raids by the Isaurians of the Taurus grew into a war, fought until they were
+    subdued.
+  from: 6 CE
+  where:
+    at: [32.3, 37.2]
+    note: Isauria; no place is named.
+    confidence: uncertain
+  parties:
+    - polity: rome
+      role: defender
+      outcome: won
+      sources:
+        - source: cassius-dio
+          locator: 55.28.3
+          quote: >-
+            The Isaurians began with marauding expeditions, but were led on into
+            all the horrors of war, until they were utterly subdued.
+          supports: [polity, role, outcome]
+  prominence: 3
+  confidence: certain
+  review: draft
+  note: >-
+    Dio tells it under 6 CE, among troubles of more than one year.
+  sources:
+    - source: cassius-dio
+      locator: 55.28.1
+      quote: >-
+        During this same period many wars also took place.
+      supports: [from]
+    - source: cassius-dio
+      locator: 55.28.3
+      quote: >-
+        The Isaurians began with marauding expeditions
+      supports: [where]
+
+- id: death-of-gaius-caesar
+  kind: death
+  names:
+    - text: Death of Gaius Caesar
+      lang: en
+      preferred: true
+  summary: >-
+    Gaius Caesar, Augustus' grandson and heir, wounded in Armenia, died at Limyra
+    in Lycia on his way home.
+  from: 4 CE
+  where:
+    place: limyra
+    confidence: certain
+  parties:
+    - people: [gaius-caesar]
+      role: victim
+      sources:
+        - source: velleius
+          locator: 2.102.3
+          quote: >-
+            he died in a city of Lycia which they call Limyra
+          supports: [people, role]
+  prominence: 2
+  confidence: certain
+  review: draft
+  sources:
+    - source: velleius
+      locator: 2.103.3
+      quote: >-
+        after the death of both young men … in the consulship of Aelius Catus
+        and Gaius Sentius
+      supports: [from]
+    - source: velleius
+      locator: 2.102.3
+      quote: >-
+        he died in a city of Lycia which they call Limyra
+      supports: [where]

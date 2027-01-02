@@ -1,0 +1,127 @@
+# People of the Alps and Germany, 27 BCE - 14 CE.
+
+- id: terentius-varro-murena
+  names:
+    - { text: 'A. Terentius Varro', preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '53.25.3'
+      quote: >-
+        sent Terentius Varro against the Salassi
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Conqueror of the Salassi in 25.
+
+- id: p-silius-nerva
+  names:
+    - { text: 'P. Silius Nerva', preferred: true }
+  sources:
+    - source: cassius-dio
+      locator: '54.20.1'
+      quote: >-
+        were conquered and subdued by Publius Silius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Governor of Illyricum in 16.
+
+- id: m-lollius
+  names:
+    - { text: 'M. Lollius', preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.97.1'
+      quote: >-
+        a disaster received in Germania under Marcus Lollius the legate
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Beaten by the Sugambri and their allies in 16.
+
+- id: maelo
+  names:
+    - { text: 'Maelo', preferred: true }
+  sources:
+    - source: strabo
+      locator: '7.1.4'
+      quote: >-
+        It was the Sugambri , who live near the Rhenus , that began the war, Melo being their leader
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    King of the Sugambri (Res Gestae 32).
+
+- id: arminius
+  names:
+    - { text: 'Arminius', preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.118.2'
+      quote: >-
+        he was, namely, Arminius , the son of Sigimer, a prince of that nation
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cheruscan leader, Roman citizen and knight, victor over Varus.
+
+- id: segestes
+  names:
+    - { text: 'Segestes', preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.118.4'
+      quote: >-
+        This was disclosed to Varus through Segestes , a loyal man of that race
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Cheruscan noble, loyal to Rome.
+
+- id: m-vinicius
+  names:
+    - { text: 'M. Vinicius', preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.104.2'
+      quote: >-
+        an extensive war had broken out in the governorship of that illustrious man, Marcus Vinicius
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Commander in Germany when the war of 1 CE broke out.
+
+- id: c-sentius-saturninus
+  names:
+    - { text: 'C. Sentius Saturninus', preferred: true }
+  sources:
+    - source: velleius
+      locator: '2.109.5'
+      quote: >-
+        Sentius Saturninus had instructions to lead his legions through the country of the Catti into Boiohaemum
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Governor in Germany, 4-6 CE.
+
+- id: l-domitius-ahenobarbus-cos-16
+  names:
+    - { text: L. Domitius Ahenobarbus (cos. 16), preferred: true }
+  sources:
+    - source: tacitus-ann
+      locator: '4.44'
+      quote: >-
+        after crossing the Elbe with his army penetrated deeper into Germania than anyone before him
+      supports: []
+  confidence: certain
+  review: draft
+  note: >-
+    Consul 16 BCE; led an army over the Elbe. Husband of the elder Antonia.
