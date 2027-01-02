@@ -1,3 +1,4 @@
+import type { Area } from './baked.ts'
 import {
   assemble,
   buildPart,
@@ -55,7 +56,9 @@ const helpers = Array.from({ length: HELPERS }, () => {
   return { worker, failed }
 })
 
-self.onmessage = async () => {
+/** Sent what of the city to leave out (baked.ts), or nothing. */
+self.onmessage = async ({ data }: MessageEvent<Area | null>) => {
+  const without = data ?? undefined
   const get = (url: string) =>
     fetch(url)
       .then((r) => (r.ok ? r.blob() : null))
@@ -67,7 +70,7 @@ self.onmessage = async () => {
   const post = self as unknown as Worker
   if (!metaBlob || !binBlob) return post.postMessage(null)
   for (const h of helpers)
-    h.worker.postMessage({ meta: metaBlob, bin: binBlob } satisfies PartJob)
+    h.worker.postMessage({ meta: metaBlob, bin: binBlob, without } satisfies PartJob)
   let meta: any
   try {
     meta = JSON.parse(await metaBlob.text())
@@ -90,7 +93,7 @@ self.onmessage = async () => {
           continue
         }
         // One that will not run, or has run out of room, leaves its work to this one.
-        parts[id] = buildPart(meta, await binBlob.arrayBuffer(), jobs[id])
+        parts[id] = buildPart(meta, await binBlob.arrayBuffer(), jobs[id], without)
       }
       helper.worker.terminate()
     }),

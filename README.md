@@ -84,6 +84,7 @@ npm run roads    -w pipeline
 npm run politics -w pipeline   # borders through time
 npm run fonts    -w pipeline
 npm run rome     -w pipeline   # the model of Rome
+npm run rome:district          # the Forum from that, as files to draw with ?tiles=1 (optional)
 npm run labels   -w pipeline
 npm run people   -w pipeline
 npm run events   -w pipeline   # battles, decrees, deaths

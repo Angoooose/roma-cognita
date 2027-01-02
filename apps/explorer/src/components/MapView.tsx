@@ -8,6 +8,7 @@ interface Props {
   /** Expose the engine as `window.map`, for the screenshot harness and the console. */
   debug: boolean
   forceWebGL: boolean
+  files: 'district' | 'only' | null
   /** The share of the first frame's data loaded, as it arrives. */
   onProgress?: (loaded: number) => void
   /** A thing to open the inspector on, and whether to fly to it rather than keep `camera`. */
@@ -25,6 +26,7 @@ export function MapView({
   camera,
   debug,
   forceWebGL,
+  files,
   onProgress,
   show,
   flyToShow,
@@ -35,17 +37,19 @@ export function MapView({
   useEffect(() => {
     let map: RomeMap | undefined
     let cancelled = false
-    RomeMap.create(container.current!, { camera, forceWebGL, onProgress }).then((m) => {
-      if (cancelled) return m.dispose()
-      map = m
-      m.setYear(year)
-      useExplorer.getState().attach(m)
-      if (show) useExplorer.getState().open(show, { fly: flyToShow })
-      m.watchCamera(() =>
-        writeParams({ camera: { lonLat: m.view.lonLat, state: m.view.state } }),
-      )
-      if (import.meta.env.DEV || debug) Object.assign(window, { map: m })
-    })
+    RomeMap.create(container.current!, { camera, forceWebGL, files, onProgress }).then(
+      (m) => {
+        if (cancelled) return m.dispose()
+        map = m
+        m.setYear(year)
+        useExplorer.getState().attach(m)
+        if (show) useExplorer.getState().open(show, { fly: flyToShow })
+        m.watchCamera(() =>
+          writeParams({ camera: { lonLat: m.view.lonLat, state: m.view.state } }),
+        )
+        if (import.meta.env.DEV || debug) Object.assign(window, { map: m })
+      },
+    )
     return () => {
       cancelled = true
       if (!map) return

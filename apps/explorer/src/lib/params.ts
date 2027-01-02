@@ -12,6 +12,8 @@ import { formatYear, parseYear } from './year.ts'
  *   ?show=events                                the year's list of events open
  *   ?person=dprr:2072                           the person panel open on someone
  *   ?webgl=1                                    force the WebGL2 fallback
+ *   ?tiles=1, ?tiles=only                      the district baked by `npm run rome:district`
+ *                                              from its files, with the city or alone
  *   ?debug=1                                    frame-rate and tile readout
  *   ?bare=1                                     no timeline or inspector
  *
@@ -33,6 +35,7 @@ export function readParams() {
     /** Whether the address set the camera, which then wins over framing `show`. */
     cameraSet: params.has('at'),
     forceWebGL: params.has('webgl'),
+    files: filesOf(params.get('tiles')),
     debug: params.has('debug'),
     bare: params.has('bare'),
     year: parseYear(params.get('year') ?? DEFAULT_YEAR),
@@ -105,6 +108,9 @@ function cameraParams({ lonLat: [lon, lat], state }: NonNullable<ViewPatch['came
 function round(n: number, places: number) {
   return Number(n.toFixed(places))
 }
+
+const filesOf = (v: string | null) =>
+  v === null ? null : v === 'only' ? ('only' as const) : ('district' as const)
 
 function parseRef(v: string | null): MapRef | null {
   const m = v && /^(place|polity):([a-z0-9-]+)$/.exec(v)

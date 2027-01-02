@@ -34,6 +34,7 @@ import {
   WINDOW,
 } from '@roma-cognita/world'
 import { toHalf } from './half.ts'
+import { release } from '../uploaded.ts'
 import { alignDistance } from '../politics/field.ts'
 import { riverHalfWidth, riverMinDischarge } from './rivers.ts'
 import { TileStore } from './tileStore.ts'
@@ -92,15 +93,91 @@ const ROOT_X = ROOT.x
 const ROOT_Y = ROOT.y
 const ROOT_SIZE = ROOT.size
 
+// --- working arrays -----------------------------------------------------------------
+
+/** Working arrays in no use now, and how many are kept: two tiles' worth. */
+const spare = { floats: [] as Float32Array[], doubles: [] as Float64Array[] }
+const SPARE = { floats: 24, doubles: 2 }
+
+/**
+ * The working arrays lent to one tile, each once the files it is for have come, and all
+ * given back when it is built. Made anew they come to several megabytes a tile, and pile
+ * up in the hundreds before they are collected.
+ */
+class Lent {
+  private floats: Float32Array[] = []
+  private doubles: Float64Array[] = []
+
+  /** A number for each texel, all `fill`. */
+  texels(fill = 0) {
+    const a = spare.floats.pop() ?? new Float32Array(N * N)
+    this.floats.push(a)
+    return a.fill(fill)
+  }
+
+  /** A pair for each texel and a border of one round them, as they were left. */
+  pairs() {
+    const a = spare.doubles.pop() ?? new Float64Array((N + 2) * (N + 2) * 2)
+    this.doubles.push(a)
+    return a
+  }
+
+  back() {
+    for (const a of this.floats.splice(0))
+      if (spare.floats.length < SPARE.floats) spare.floats.push(a)
+      else release(a)
+    for (const a of this.doubles.splice(0))
+      if (spare.doubles.length < SPARE.doubles) spare.doubles.push(a)
+      else release(a)
+  }
+}
+
 // --- source tiles -------------------------------------------------------------------
 
+/** How many decoded elevation tiles are kept, a megabyte each: what neighbouring tiles share. */
+const SOURCE_LIMIT = 16
+/** How many tiles of each other kind, each half that size or less. */
+const CACHE_LIMIT = 16
+
+/** A source's pixels, and how many tiles being built are reading them. */
+interface Source {
+  rgba: Promise<Uint8ClampedArray | null>
+  readers: number
+}
+const sources = new Map<string, Source>()
+
+/** An elevation tile, to be given back (`leave`) once read. */
+function read(url: string) {
+  // Re-inserted so the Map's insertion order doubles as recency.
+  const s = sources.get(url) ?? {
+    rgba: pixels(url).then(
+      (img) => img && img.rgba,
+      () => null,
+    ),
+    readers: 0,
+  }
+  sources.delete(url)
+  sources.set(url, s)
+  s.readers++
+  return s
+}
+
+/** Gives some back, and frees the oldest that no tile is reading past `SOURCE_LIMIT`. */
+function leave(read: Source[]) {
+  for (const s of read) s.readers--
+  for (const [url, s] of sources) {
+    if (sources.size <= SOURCE_LIMIT) break
+    if (s.readers) continue
+    sources.delete(url)
+    s.rgba.then((rgba) => rgba && release(rgba))
+  }
+}
+
 const cache = new Map<string, Promise<Float32Array | null>>()
-const CACHE_LIMIT = 200
 
 function cached(key: string, load: () => Promise<Float32Array | null>) {
   const hit = cache.get(key)
   if (hit) {
-    // Re-insert so the Map's insertion order doubles as recency.
     cache.delete(key)
     cache.set(key, hit)
     return hit
@@ -110,6 +187,10 @@ function cached(key: string, load: () => Promise<Float32Array | null>) {
   if (cache.size > CACHE_LIMIT) cache.delete(cache.keys().next().value!)
   return p
 }
+
+/** One for every image: each would hold its pixels until it was collected. */
+const canvas = new OffscreenCanvas(1, 1)
+const ctx = canvas.getContext('2d', { willReadFrequently: true })!
 
 async function pixels(
   url: string,
@@ -129,24 +210,15 @@ async function decodeImage(
     colorSpaceConversion: 'none',
     premultiplyAlpha: 'none',
   })
-  const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!
+  const { width, height } = bitmap
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width
+    canvas.height = height
+  }
+  ctx.globalCompositeOperation = 'copy'
   ctx.drawImage(bitmap, 0, 0)
-  return {
-    rgba: ctx.getImageData(0, 0, bitmap.width, bitmap.height).data,
-    width: bitmap.width,
-  }
-}
-
-async function terrarium(url: string): Promise<Float32Array | null> {
-  const img = await pixels(url)
-  if (!img) return null
-  const out = new Float32Array(img.width * img.width)
-  const p = img.rgba
-  for (let i = 0, k = 0; i < out.length; i++, k += 4) {
-    out[i] = p[k] * 256 + p[k + 1] + p[k + 2] / 256 - 32768
-  }
-  return out
+  bitmap.close()
+  return { rgba: ctx.getImageData(0, 0, width, height).data, width }
 }
 
 /** The coarsest source zoom whose pixels are no larger than our texels. */
@@ -157,7 +229,7 @@ function zoomFor(src: MercatorSource, texelMetres: number, lat: number) {
   return Math.max(0, Math.min(src.maxZoom, z))
 }
 
-/** Bilinear samples of a Mercator source at every lon/lat in the grid. */
+/** Bilinear samples of a Mercator source at every lon/lat in the grid, which it writes over. */
 async function sampleMercator(
   src: MercatorSource,
   lonlat: Float64Array,
@@ -167,8 +239,6 @@ async function sampleMercator(
   const T = src.tileSize
   const world = T * 2 ** z
   const tiles = 2 ** z
-  const px = new Float64Array(count)
-  const py = new Float64Array(count)
   const needed = new Map<string, [number, number]>()
   for (let i = 0; i < count; i++) {
     const lon = lonlat[i * 2]
@@ -177,8 +247,8 @@ async function sampleMercator(
     const gx = ((lon + 180) / 360) * world - 0.5
     const gy =
       ((1 - Math.log(Math.tan(lat) + 1 / Math.cos(lat)) / Math.PI) / 2) * world - 0.5
-    px[i] = gx
-    py[i] = gy
+    lonlat[i * 2] = gx
+    lonlat[i * 2 + 1] = gy
     for (const tx of [Math.floor(gx / T), Math.floor((gx + 1) / T)]) {
       for (const ty of [Math.floor(gy / T), Math.floor((gy + 1) / T)]) {
         if (ty < 0 || ty >= tiles) continue
@@ -188,14 +258,17 @@ async function sampleMercator(
     }
   }
 
-  const loaded = new Map<string, Float32Array | null>()
+  const loaded = new Map<string, Uint8ClampedArray | null>()
+  const reading: Source[] = []
   await Promise.all(
     [...needed].map(async ([key, [tx, ty]]) => {
       const url = src.url
         .replace('{z}', `${z}`)
         .replace('{x}', `${tx}`)
         .replace('{y}', `${ty}`)
-      loaded.set(key, await cached(url, () => terrarium(url)))
+      const source = read(url)
+      reading.push(source)
+      loaded.set(key, await source.rgba)
     }),
   )
 
@@ -205,21 +278,25 @@ async function sampleMercator(
     const tx = Math.floor(gx / T)
     const ty = Math.floor(gy / T)
     const data = loaded.get(`${tx}/${ty}`)
-    return data ? data[(gy - ty * T) * T + (gx - tx * T)] : 0
+    if (!data) return 0
+    // Terrarium: metres over −32768 in two bytes and a fraction.
+    const k = ((gy - ty * T) * T + (gx - tx * T)) * 4
+    return data[k] * 256 + data[k + 1] + data[k + 2] / 256 - 32768
   }
 
   const out = new Float32Array(count)
   for (let i = 0; i < count; i++) {
-    const fx = Math.floor(px[i])
-    const fy = Math.floor(py[i])
-    const tx = px[i] - fx
-    const ty = py[i] - fy
+    const fx = Math.floor(lonlat[i * 2])
+    const fy = Math.floor(lonlat[i * 2 + 1])
+    const tx = lonlat[i * 2] - fx
+    const ty = lonlat[i * 2 + 1] - fy
     const a = pixel(fx, fy)
     const b = pixel(fx + 1, fy)
     const c = pixel(fx, fy + 1)
     const d = pixel(fx + 1, fy + 1)
     out[i] = (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty
   }
+  leave(reading)
   return out
 }
 
@@ -280,11 +357,12 @@ async function coastDistance(
   job: TileJob,
   heights: Float32Array,
   m: number,
+  lent: Lent,
 ): Promise<Coast> {
-  const shore = new Float32Array(N * N)
-  const floodplain = new Float32Array(N * N)
-  const ancient = new Float32Array(N * N)
-  const ancientDistance = new Float32Array(N * N)
+  const shore = lent.texels()
+  const floodplain = lent.texels()
+  const ancient = lent.texels()
+  const ancientDistance = lent.texels()
   const idx = await loadWaterIndex()
   if (!idx) {
     for (let r = 0; r < N; r++) {
@@ -317,13 +395,12 @@ async function coastDistance(
     return { shore, floodplain, ancient, ancientDistance }
   }
 
-  const fields = await cachedMask(idx.store, { level, i: si, j: sj })
-  if (!fields) {
+  const mask = await cachedMask(idx.store, { level, i: si, j: sj })
+  if (!mask) {
     shore.fill(-reach)
     floodplain.fill(-reach)
     return { shore, floodplain, ancient, ancientDistance }
   }
-  const [sField, fField, aField] = fields
 
   const me = tileRect(job)
   const step = me.size / (N - 1)
@@ -337,23 +414,22 @@ async function coastDistance(
       const x = Math.min(N - 2, Math.max(0, Math.floor(sx)))
       const tx = sx - x
       const o = r * N + c
-      for (const [field, out] of [
-        [sField, shore],
-        [fField, floodplain],
-      ] as const) {
-        const a = field[y * N + x]
-        const b = field[y * N + x + 1]
-        const cc = field[(y + 1) * N + x]
-        const d = field[(y + 1) * N + x + 1]
+      const at = (y * N + x) * 4
+      for (let ch = 0; ch < 2; ch++) {
+        const out = ch ? floodplain : shore
+        const a = SIGNED[mask[at + ch]]
+        const b = SIGNED[mask[at + 4 + ch]]
+        const cc = SIGNED[mask[at + N * 4 + ch]]
+        const d = SIGNED[mask[at + N * 4 + 4 + ch]]
         out[o] =
           ((a * (1 - tx) + b * tx) * (1 - ty) + (cc * (1 - tx) + d * tx) * ty) * reach
       }
       // Channel 2 is 0 outside ancient sea and 1 + 254 × distance / reach inside, so
       // bilinear values under 1 are the edge, where the texel is only partly inside.
-      const a = aField[y * N + x]
-      const b = aField[y * N + x + 1]
-      const cc = aField[(y + 1) * N + x]
-      const d = aField[(y + 1) * N + x + 1]
+      const a = UNIT[mask[at + 2]]
+      const b = UNIT[mask[at + 6]]
+      const cc = UNIT[mask[at + N * 4 + 2]]
+      const d = UNIT[mask[at + N * 4 + 6]]
       const u = ((a * (1 - tx) + b * tx) * (1 - ty) + (cc * (1 - tx) + d * tx) * ty) * 255
       ancient[o] = Math.min(1, u)
       ancientDistance[o] = (Math.max(0, u - 1) / 254) * idx.ancientReach
@@ -362,11 +438,14 @@ async function coastDistance(
   return { shore, floodplain, ancient, ancientDistance }
 }
 
-const masks = new Map<string, Promise<[Float32Array, Float32Array, Float32Array] | null>>()
+const masks = new Map<string, Promise<Uint8ClampedArray | null>>()
+/** A byte as −1…1, and as 0…1. */
+const SIGNED = Float32Array.from({ length: 256 }, (_, v) => (v / 255) * 2 - 1)
+const UNIT = Float32Array.from({ length: 256 }, (_, v) => v / 255)
 
 /**
- * A mask tile's channels: 0 the shore distance and 1 the floodplain distance as −1…1,
- * 2 the ancient sea as 0…1 (see coastDistance).
+ * A mask tile's pixels: in channel 0 the shore distance and 1 the floodplain distance
+ * (`SIGNED`), in 2 the ancient sea (`UNIT`; see coastDistance).
  */
 function cachedMask(store: TileStore, address: TileAddress) {
   const key = `${address.level}/${address.i}/${address.j}`
@@ -379,22 +458,10 @@ function cachedMask(store: TileStore, address: TileAddress) {
         const img =
           bytes &&
           (await decodeImage(new Blob([bytes as BlobPart], { type: 'image/webp' })))
-        if (!img) return null
-        const channel = (ch: number) => {
-          const f = new Float32Array(N * N)
-          for (let k = 0; k < f.length; k++) f[k] = (img.rgba[k * 4 + ch] / 255) * 2 - 1
-          return f
-        }
-        const ancient = new Float32Array(N * N)
-        for (let k = 0; k < ancient.length; k++) ancient[k] = img.rgba[k * 4 + 2] / 255
-        return [channel(0), channel(1), ancient] as [
-          Float32Array,
-          Float32Array,
-          Float32Array,
-        ]
+        return img ? img.rgba : null
       })
       .catch(() => null)
-    if (masks.size >= CACHE_LIMIT / 2) masks.delete(masks.keys().next().value!)
+    if (masks.size >= CACHE_LIMIT) masks.delete(masks.keys().next().value!)
   }
   masks.set(key, p)
   return p
@@ -442,10 +509,9 @@ const DEPTH_UNKNOWN = -1000
  * tiles are only written where they add detail, so most of the open sea reads a window
  * of level 6.
  */
-async function depthField(job: TileJob): Promise<Float32Array> {
-  const out = new Float32Array(N * N)
+async function depthField(job: TileJob, lent: Lent): Promise<Float32Array> {
   const idx = await loadDepthIndex()
-  if (!idx) return out.fill(DEPTH_UNKNOWN)
+  if (!idx) return lent.texels(DEPTH_UNKNOWN)
 
   const at = (l: number) => ({
     level: l,
@@ -460,13 +526,14 @@ async function depthField(job: TileJob): Promise<Float32Array> {
     } else if (await idx.store.has(a)) break
   }
   // A dry tile under dry ancestors: nothing will read its depth.
-  if (level < 0) return out
+  if (level < 0) return lent.texels()
   const address = at(level)
   const tile = await cached(`/depth/${level}/${address.i}/${address.j}`, () =>
     loadDepthTile(idx.store, address),
   )
-  if (!tile) return out.fill(DEPTH_UNKNOWN)
+  if (!tile) return lent.texels(DEPTH_UNKNOWN)
 
+  const out = lent.texels()
   const src = tileRect(address)
   const sstep = src.size / (N - 1)
   const me = tileRect(job)
@@ -546,7 +613,9 @@ function loadRiverTile(
         const cy = y0 + size / 2
         const unit = (size * 1.5) / 32767
         const lines = v.byteLength >= 4 ? v.getUint32(0, true) : 0
-        const segs: number[] = []
+        // Four bytes a line and a point, and a segment between each two points.
+        const segs = new Float32Array(Math.max(0, v.byteLength / 4 - 1 - 2 * lines) * 5)
+        let s = 0
         let o = 4
         for (let l = 0; l < lines; l++) {
           const n = v.getUint16(o, true)
@@ -561,12 +630,18 @@ function loadRiverTile(
             const x = cx + v.getInt16(o, true) * unit
             const y = cy + v.getInt16(o + 2, true) * unit
             o += 4
-            if (k > 0) segs.push(px, py, x, y, q)
+            if (k > 0) {
+              segs[s++] = px
+              segs[s++] = py
+              segs[s++] = x
+              segs[s++] = y
+              segs[s++] = q
+            }
             px = x
             py = y
           }
         }
-        return new Float32Array(segs)
+        return segs
       })
       .catch(() => new Float32Array(0))
     riverTiles.set(key, p)
@@ -584,11 +659,10 @@ interface RiverField {
   q: Float32Array
 }
 
-async function riverField(job: TileJob): Promise<RiverField> {
-  const dist = new Float32Array(N * N).fill(RIVER_FAR)
-  const q = new Float32Array(N * N)
+async function riverField(job: TileJob, lent: Lent): Promise<RiverField> {
+  const none = () => ({ dist: lent.texels(RIVER_FAR), q: lent.texels() })
   const tiers = await loadRiverIndex()
-  if (!tiers) return { dist, q }
+  if (!tiers) return none()
 
   const { x0, y0, size } = tileRect(job)
   const step = size / (N - 1)
@@ -622,6 +696,7 @@ async function riverField(job: TileJob): Promise<RiverField> {
     }),
   )
 
+  const { dist, q } = none()
   for (const segs of segments) {
     for (let s = 0; s < segs.length; s += 5) {
       const signed = segs[s + 4]
@@ -731,11 +806,13 @@ function loadPoliticsTile(idx: PoliticsIndex, key: string): Promise<PoliticsTile
             d[o] = Math.sign(u) * u * u * idx.distanceTexels
           }
         }
+        release(img.rgba)
         return { lo, hi, d }
       })
       .catch(() => null)
     politicsTiles.set(key, p)
-    if (politicsTiles.size > 64) politicsTiles.delete(politicsTiles.keys().next().value!)
+    if (politicsTiles.size > CACHE_LIMIT)
+      politicsTiles.delete(politicsTiles.keys().next().value!)
   }
   return p
 }
@@ -884,7 +961,11 @@ function loadRoads() {
  * bilinear sample is exact and the line stays clean however far a tile is magnified.
  * A distance is V-shaped there, and interpolated it swells between texels.
  */
-async function roadField(job: TileJob, politics: Uint16Array): Promise<Uint16Array | null> {
+async function roadField(
+  job: TileJob,
+  politics: Uint16Array,
+  lent: Lent,
+): Promise<Uint16Array | null> {
   const idx = await loadRoads()
   if (!idx) return null
   const { x0, y0, size } = tileRect(job)
@@ -900,10 +981,10 @@ async function roadField(job: TileJob, politics: Uint16Array): Promise<Uint16Arr
     for (let c = c0; c <= c1; c++)
       for (const s of idx.cells.get(r * 100000 + c) ?? []) seen.add(s)
   if (!seen.size) return null
-  const dist = new Float32Array(N * N).fill(ROAD_FAR)
-  const code = new Float32Array(N * N)
-  const ox = new Float32Array(N * N).fill(ROAD_FAR)
-  const oy = new Float32Array(N * N)
+  const dist = lent.texels(ROAD_FAR)
+  const code = lent.texels()
+  const ox = lent.texels(ROAD_FAR)
+  const oy = lent.texels()
   let near = false
   const g = idx.segs
   for (const s of seen) {
@@ -973,8 +1054,9 @@ function layAncientSea(
   shore: Float32Array,
   ancient: Float32Array,
   ancientDistance: Float32Array,
+  lent: Lent,
 ) {
-  const flatten = new Float32Array(N * N)
+  const flatten = lent.texels()
   let any = false
   for (let o = 0; o < N * N; o++) {
     if (!ancient[o]) continue
@@ -1001,12 +1083,12 @@ function layAncientSea(
   }
 }
 
-async function build(job: TileJob): Promise<TileResult> {
+async function build(job: TileJob, lent: Lent): Promise<TileResult> {
   const { x0, y0, size } = tileRect(job)
   const step = size / (N - 1)
   // One texel of border on every side so gradients at the edge use real neighbours.
   const m = N + 2
-  const lonlat = new Float64Array(m * m * 2)
+  const lonlat = lent.pairs()
   for (let r = 0; r < m; r++) {
     for (let c = 0; c < m; c++) {
       projection.inverseInto(
@@ -1021,17 +1103,18 @@ async function build(job: TileJob): Promise<TileResult> {
 
   const [heights, depths, river, politics] = await Promise.all([
     sampleMercator(ELEVATION, lonlat, m * m, zoomFor(ELEVATION, step, lat)),
-    depthField(job),
-    riverField(job),
+    depthField(job, lent),
+    riverField(job, lent),
     politicsField(job),
   ])
-  const roads = await roadField(job, politics)
+  const roads = await roadField(job, politics, lent)
   const { shore, floodplain, ancient, ancientDistance } = await coastDistance(
     job,
     heights,
     m,
+    lent,
   )
-  layAncientSea(heights, depths, m, step, shore, ancient, ancientDistance)
+  layAncientSea(heights, depths, m, step, shore, ancient, ancientDistance, lent)
 
   const terrain = new Uint16Array(N * N * 4)
   const water = new Uint16Array(N * N * 4)
@@ -1064,7 +1147,9 @@ async function build(job: TileJob): Promise<TileResult> {
 }
 
 self.onmessage = async (e: MessageEvent<TileJob>) => {
-  const result = await build(e.data)
+  const lent = new Lent()
+  const result = await build(e.data, lent)
+  lent.back()
   const transfer = [result.terrain.buffer, result.water.buffer, result.politics.buffer]
   if (result.roads) transfer.push(result.roads.buffer)
   ;(self as unknown as Worker).postMessage(result, transfer)

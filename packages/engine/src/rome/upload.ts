@@ -33,13 +33,14 @@ export async function upload(
   for (const a of [...vertices, ...indices]) {
     const array = a.array as THREE.TypedArray
     const own = a.itemSize * array.BYTES_PER_ELEMENT
-    // A vertex's stride is a multiple of four bytes, as three lays it out too.
-    const stride = Math.ceil(own / 4) * 4
+    // A vertex's stride is a multiple of four bytes, as three lays it out too; an index's is not.
+    const isIndex = indices.includes(a)
+    const stride = isIndex ? own : Math.ceil(own / 4) * 4
     const buffer = device.createBuffer({
       label: a.name,
-      size: a.count * stride,
+      size: Math.ceil((a.count * stride) / 4) * 4,
       usage:
-        (indices.includes(a) ? GPUBufferUsage.INDEX : GPUBufferUsage.VERTEX) |
+        (isIndex ? GPUBufferUsage.INDEX : GPUBufferUsage.VERTEX) |
         GPUBufferUsage.COPY_SRC |
         GPUBufferUsage.COPY_DST,
     })
@@ -52,12 +53,15 @@ export async function upload(
       if (padded)
         for (let v = 0; v < n; v++)
           for (let c = 0; c < own; c++) padded[v * stride + c] = slice[v * own + c]
+      const odd = (n * stride) % 4
+      const whole = odd ? new Uint8Array(n * stride + 4 - odd) : null
+      whole?.set(slice)
       device.queue.writeBuffer(
         buffer,
         at * stride,
-        (padded ?? slice) as Uint8Array<ArrayBuffer>,
+        (whole ?? padded ?? slice) as Uint8Array<ArrayBuffer>,
         0,
-        n * stride,
+        whole?.length ?? n * stride,
       )
       sent += n * stride
       if (sent < TURN) continue

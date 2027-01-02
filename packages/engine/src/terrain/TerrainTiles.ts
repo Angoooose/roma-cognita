@@ -14,6 +14,7 @@ import type { TileJob, TileResult } from './heightWorker.ts'
 import type { MeshJob, MeshResult, PlateFrame } from './meshWorker.ts'
 import { edgeOf, PATCH_INDICES } from './adaptive.ts'
 import { fromHalf } from './half.ts'
+import { free, freeOnceUploaded } from '../uploaded.ts'
 
 /**
  * A quadtree of terrain tiles over the Albers plane.
@@ -50,6 +51,8 @@ const MAX_LEVEL = 11
 const SPLIT_TEXEL_PX = 1.25
 const WORKERS = 4
 const MAX_IN_FLIGHT = 12
+/** How long after the last tile the workers that build them are kept, ms. */
+const REST_MS = 10_000
 const GPU_TILE_LIMIT = 220
 /** How many levels below a missing tile to look for ready descendants to stand in. */
 const STAND_IN_DEPTH = 3
@@ -88,6 +91,8 @@ interface Node {
   state: State
   mesh?: THREE.Mesh
   textures?: TileTextures
+  /** Whether the GPU has its heights. */
+  uploaded?: boolean
   minHeight: number
   maxHeight: number
   lastUsed: number
@@ -123,7 +128,7 @@ export class TerrainTiles {
   private materials?: ReturnType<typeof createMaterials>
   /** Whether the view is close enough for anything of the plan of Rome to show. */
   private planShows = false
-  private workers: Worker[] = []
+  private workers: (Worker | undefined)[] = []
   private jobs = new Map<number, Node>()
   private nextJob = 1
   private queue: Node[] = []
@@ -135,13 +140,7 @@ export class TerrainTiles {
 
   constructor() {
     this.root = makeNode(0, 0, 0, undefined)
-    for (let i = 0; i < WORKERS; i++) {
-      const w = new Worker(new URL('./heightWorker.ts', import.meta.url), {
-        type: 'module',
-      })
-      w.onmessage = (e: MessageEvent<TileResult>) => this.onResult(e.data)
-      this.workers.push(w)
-    }
+    for (let i = 0; i < WORKERS; i++) this.worker(i)
     this.meshWorker = new Worker(new URL('./meshWorker.ts', import.meta.url), {
       type: 'module',
     })
@@ -350,6 +349,29 @@ export class TerrainTiles {
     this.standingBuilt = true
   }
 
+  private worker(i: number) {
+    let w = this.workers[i]
+    if (!w) {
+      w = new Worker(new URL('./heightWorker.ts', import.meta.url), { type: 'module' })
+      w.onmessage = (e: MessageEvent<TileResult>) => this.onResult(e.data)
+      this.workers[i] = w
+    }
+    return w
+  }
+
+  /**
+   * Lets the workers go once no tile has been wanted in a while. What they decode piles up
+   * in each until it is collected, which a worker with nothing to do never comes to.
+   */
+  private rest() {
+    clearTimeout(this.resting)
+    this.resting = setTimeout(() => {
+      if (this.jobs.size) return
+      for (const w of this.workers.splice(0)) w?.terminate()
+    }, REST_MS)
+  }
+  private resting: ReturnType<typeof setTimeout> | undefined
+
   private isFine(node: Node) {
     return node.level >= FINE_FROM_LEVEL && this.overlapsPlan(node)
   }
@@ -374,6 +396,7 @@ export class TerrainTiles {
       const texture = node.textures!.terrain.image.data as unknown as Uint16Array
       const heights = new Float32Array(TEXELS * TEXELS)
       for (let k = 0; k < heights.length; k++) heights[k] = fromHalf(texture[k * 4])
+      if (node.uploaded) free(node.textures!.terrain)
       this.askMesh({
         do: 'tile',
         key: node.key,
@@ -509,7 +532,7 @@ export class TerrainTiles {
         Math.floor(node.x0 / (node.size * 4)),
         Math.floor(node.y0 / (node.size * 4)),
       )
-      this.workers[w % WORKERS].postMessage(job)
+      this.worker(w % WORKERS).postMessage(job)
     }
   }
 
@@ -517,12 +540,21 @@ export class TerrainTiles {
     const node = this.jobs.get(r.id)
     if (!node) return
     this.jobs.delete(r.id)
+    if (!this.jobs.size) this.rest()
     const textures: TileTextures = {
       terrain: dataTexture(r.terrain, THREE.RGBAFormat),
       water: dataTexture(r.water, THREE.RGBAFormat),
       politics: dataTexture(r.politics, THREE.RGBAFormat),
       roads: r.roads ? dataTexture(r.roads, THREE.RGFormat) : noRoads,
     }
+    for (const t of [textures.water, textures.politics]) freeOnceUploaded(t)
+    if (r.roads) freeOnceUploaded(textures.roads)
+    // The tile's mesh is worked out from its heights too (`geometryFor`).
+    node.uploaded = false
+    freeOnceUploaded(textures.terrain, () => {
+      node.uploaded = true
+      if (this.meshes.has(node.key)) free(textures.terrain)
+    })
     node.textures = textures
     // Given its material as it is drawn: that reads textures which may yet be loading.
     const mesh = new THREE.Mesh(this.geometry)
@@ -560,7 +592,8 @@ export class TerrainTiles {
   }
 
   dispose() {
-    for (const w of this.workers) w.terminate()
+    clearTimeout(this.resting)
+    for (const w of this.workers) w?.terminate()
     walk(this.root, (n) => {
       for (const t of Object.values(n.textures ?? {})) if (t !== noRoads) t.dispose()
     })
@@ -670,43 +703,51 @@ function hash(a: number, b: number, c: number) {
  */
 function createGridGeometry(segments: number) {
   const n = segments + 1
-  const positions: number[] = []
-  const uvs: number[] = []
-  const index: number[] = []
-  for (let r = 0; r < n; r++) {
-    for (let c = 0; c < n; c++) {
-      positions.push(c / segments, r / segments, 0)
-      uvs.push(c / segments, r / segments)
-    }
+  // Walked once, anticlockwise, dropping a skirt vertex under each.
+  const ring = edgeOf(n)
+  const base = n * n
+  const count = base + ring.length
+  const positions = new Float32Array(count * 3)
+  const uvs = new Float32Array(count * 2)
+  for (let v = 0; v < count; v++) {
+    const on = v < base ? v : ring[v - base]
+    positions[v * 3] = uvs[v * 2] = (on % n) / segments
+    positions[v * 3 + 1] = uvs[v * 2 + 1] = Math.floor(on / n) / segments
+    positions[v * 3 + 2] = v < base ? 0 : -1
+  }
+  const index = new (count > 65535 ? Uint32Array : Uint16Array)(
+    (segments * segments + ring.length) * 6,
+  )
+  let o = 0
+  const quad = (a: number, b: number, c: number, d: number, e: number, f: number) => {
+    index[o++] = a
+    index[o++] = b
+    index[o++] = c
+    index[o++] = d
+    index[o++] = e
+    index[o++] = f
   }
   for (let r = 0; r < segments; r++) {
     for (let c = 0; c < segments; c++) {
       const a = r * n + c
-      index.push(a, a + 1, a + n, a + 1, a + n + 1, a + n)
+      quad(a, a + 1, a + n, a + 1, a + n + 1, a + n)
     }
-  }
-  // Walk the perimeter once, anticlockwise, dropping a skirt vertex under each.
-  const ring = edgeOf(n)
-  const base = positions.length / 3
-  for (const v of ring) {
-    positions.push(positions[v * 3], positions[v * 3 + 1], -1)
-    uvs.push(uvs[v * 2], uvs[v * 2 + 1])
   }
   for (let k = 0; k < ring.length; k++) {
     const a = ring[k]
     const b = ring[(k + 1) % ring.length]
     const sa = base + k
     const sb = base + ((k + 1) % ring.length)
-    index.push(a, sa, b, b, sa, sb)
+    quad(a, sa, b, b, sa, sb)
   }
   const g = new THREE.BufferGeometry()
-  g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
-  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
+  g.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+  g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2))
   // Straight up: what the model of Rome's shadow is taken a little off the ground by
   // (rome/sun.ts). The relief is lit from its texels.
   const up = new Float32Array(positions.length)
   for (let k = 2; k < up.length; k += 3) up[k] = 1
   g.setAttribute('normal', new THREE.BufferAttribute(up, 3))
-  g.setIndex(index)
+  g.setIndex(new THREE.BufferAttribute(index, 1))
   return g
 }

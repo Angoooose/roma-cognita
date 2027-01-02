@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { MapCamera, type CameraState } from './camera/MapCamera.ts'
+import { freeOnceUploaded } from './uploaded.ts'
 import { PLAN_SHOWS_MPP, TerrainTiles } from './terrain/TerrainTiles.ts'
 import { terrainTextures, terrainUniforms } from './terrain/material.ts'
 import { PaperLayer } from './edge/PaperLayer.ts'
@@ -22,7 +23,7 @@ import type { ClaimKind } from './politics/PoliticalLayer.ts'
 import { type Evidence, showEvidence, tickEvidence } from './rome/evidence.ts'
 import { PlanLayer, PLAN_MPP } from './rome/PlanLayer.ts'
 import { firstMet } from './rome/ceiling.ts'
-import { MODEL_MPP, ModelLayer, modelUniforms } from './rome/ModelLayer.ts'
+import { type Files, MODEL_MPP, ModelLayer, modelUniforms } from './rome/ModelLayer.ts'
 import { SHOW_MPP } from './rome/portrait.ts'
 import { Pace } from './pace.ts'
 import { planUniforms } from './rome/shading.ts'
@@ -75,6 +76,8 @@ export interface RomeMapOptions {
   camera: CameraState
   /** Force the WebGL2 backend, to check the fallback renders the same picture. */
   forceWebGL?: boolean
+  /** What of Rome is drawn from files made ahead of time (rome/baked.ts). */
+  files?: Files
   /**
    * Called as the data the first frame needs arrives, with the share of it loaded, 0
    * to 1. The terrain comes after; `coverage` follows that.
@@ -137,7 +140,10 @@ export class RomeMap {
     // The model of Rome is built in the background (rome/modelWorker.ts), unless the
     // first view is close enough in to show it.
     const drawing = map.renderer.init()
-    const model = map.model.load(drawing.then(() => map.renderer))
+    const model = map.model.load(
+      drawing.then(() => map.renderer),
+      opts.files,
+    )
     const close = opts.camera.distance < map.view.distanceFor(MODEL_MPP[0])
     const loads: Promise<unknown>[] = [
       drawing,
@@ -191,6 +197,7 @@ export class RomeMap {
     }
     // The city from overhead, for the map further out (rome/portrait.ts), drawn again
     // for each year's buildings.
+    map.model.onTile = () => (map.dirty = true)
     map.model.onShaded = () => {
       map.portraitDue = true
       map.places.invalidate()
@@ -936,7 +943,7 @@ export class RomeMap {
   /** True once every visible tile is drawn at its own detail — used by screenshots. */
   get idle() {
     const { moving, settling, gathering } = this.miniature
-    const still = !moving && !settling && !gathering
+    const still = !moving && !settling && !gathering && !this.model.fetching
     return this.terrain.idle && !this.dirty && still && !this.unfitted
   }
 
@@ -992,7 +999,7 @@ async function loadData(url: string, set: (t: THREE.Texture) => void) {
       colorSpaceConversion: 'none',
       premultiplyAlpha: 'none',
     })
-    const tex = new THREE.Texture(bitmap)
+    const tex = freeOnceUploaded(new THREE.Texture(bitmap))
     tex.colorSpace = THREE.NoColorSpace
     tex.flipY = false
     tex.premultiplyAlpha = false
