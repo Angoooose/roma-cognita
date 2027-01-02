@@ -112,6 +112,12 @@ export function About({ years }: { years: string }) {
                 <Source href="https://mapterhorn.com" licence="Various open">
                   Mapterhorn, <em>terrain</em>
                 </Source>
+                <Source
+                  href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+                  licence="Various open"
+                >
+                  Terrain Tiles, <em>relief in the link preview</em>
+                </Source>
                 <Source href="https://www.naturalearthdata.com" licence="Public domain">
                   Natural Earth, <em>land</em>
                 </Source>

@@ -122,6 +122,7 @@ Built on the work of many others.
 | [OpenStreetMap](https://www.openstreetmap.org) · [Natural Earth](https://www.naturalearthdata.com) | Coastlines                                                                                 |
 | [GEBCO](https://www.gebco.net) · [EMODnet Bathymetry](https://emodnet.ec.europa.eu/en/bathymetry)  | Sea depths                                                                                 |
 | [Mapterhorn](https://mapterhorn.com)                                                               | Terrain                                                                                    |
+| [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)                  | Relief in the picture a shared link shows                                                  |
 | [HydroSHEDS](https://www.hydrosheds.org)                                                           | Rivers and lakes (HydroRIVERS, HydroLAKES)                                                 |
 | Köppen–Geiger (Beck et al., 2023)                                                                  | Climate                                                                                    |
 | [SITAR](https://www.archeositarproject.it/en/piattaforma/open-data/)                               | The archaeological map of Rome                                                             |
