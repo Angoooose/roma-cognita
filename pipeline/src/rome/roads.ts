@@ -315,8 +315,24 @@ export const ROADS: Road[] = [
         },
         {
           along: 16890,
+          to: [12.483811, 41.894946],
+          what: "SITAR's reconstruction of its course from the Porta Fontinalis to the Ponte Milvio (16890), to its bend above the tomb of Bibulus",
+          next: 'straight',
+        },
+        {
+          at: [12.483152, 41.895158],
+          what: 'past the tomb of Bibulus, whose south-west wall still stands: it was "on the east side of the via Flaminia" (Platner & Ashby, Sepulcrum Bibuli, p. 477). SITAR\'s band, under 5 m wide, brushes that wall, so the road as wide as it is drawn runs some 5 m south-west of it here, a guess',
+          next: 'straight',
+        },
+        {
+          at: [12.482838, 41.895523],
+          what: "SITAR's reconstruction again (16890), 40 m past the tomb",
+          next: 'straight',
+        },
+        {
+          along: 16890,
           to: [12.4822077, 41.8966821],
-          what: "SITAR's reconstruction of its course from the Porta Fontinalis to the Ponte Milvio (16890), to where the Corso takes it up",
+          what: 'the same, past its paving under the Piazza Venezia (SITAR 6627), to where the Corso takes it up',
         },
       ],
       [

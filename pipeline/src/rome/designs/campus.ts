@@ -558,6 +558,8 @@ export const DESIGNS_CAMPUS: Record<string, Design> = {
   },
   'sepulcrum-bibuli': {
     model: 'temple',
+    // Its south-west side on the wall that stands (OpenStreetMap, way 124808519).
+    at: [12.48322, 41.89525],
     size: [5, 6.5],
     bearing: 302,
     plan: 'in-antis',
