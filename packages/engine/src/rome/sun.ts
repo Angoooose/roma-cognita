@@ -13,6 +13,17 @@ type F = THREE.Node<'float'>
 /** The model's sun (ModelLayer), and its shadow: one map, read by the model and by the ground. */
 export const sun = new THREE.DirectionalLight('#FFEDD4', 3.24)
 const sunShadow = shadow(sun)
+// Only its depths are read. three gives every target a colour besides, 64 MB of it at this
+// size: of one channel, a quarter of that.
+const node = sunShadow as unknown as {
+  setupRenderTarget(...of: unknown[]): { shadowMap: THREE.RenderTarget }
+}
+const whole = node.setupRenderTarget
+node.setupRenderTarget = function (...of) {
+  const made = whole.apply(this, of)
+  made.shadowMap.texture.format = THREE.RedFormat
+  return made
+}
 ;(sun.shadow as THREE.DirectionalLightShadow & { shadowNode?: unknown }).shadowNode =
   sunShadow
 

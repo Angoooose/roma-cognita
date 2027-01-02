@@ -671,7 +671,8 @@ export class PoliticalLayer {
           const canvas = new OffscreenCanvas(bmp.width, bmp.height)
           const ctx = canvas.getContext('2d', { willReadFrequently: true })!
           ctx.drawImage(bmp, 0, 0)
-          return ctx.getImageData(0, 0, bmp.width, bmp.height)
+          bmp.close()
+          return ctx.getImageData(0, 0, canvas.width, canvas.height)
         })
         .catch(() => null)
       this.pickTiles.set(key, p)

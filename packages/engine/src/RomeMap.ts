@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { MapCamera, type CameraState } from './camera/MapCamera.ts'
+import { freeOnceUploaded } from './uploaded.ts'
 import { PLAN_SHOWS_MPP, TerrainTiles } from './terrain/TerrainTiles.ts'
 import { terrainTextures, terrainUniforms } from './terrain/material.ts'
 import { PaperLayer } from './edge/PaperLayer.ts'
@@ -992,7 +993,7 @@ async function loadData(url: string, set: (t: THREE.Texture) => void) {
       colorSpaceConversion: 'none',
       premultiplyAlpha: 'none',
     })
-    const tex = new THREE.Texture(bitmap)
+    const tex = freeOnceUploaded(new THREE.Texture(bitmap))
     tex.colorSpace = THREE.NoColorSpace
     tex.flipY = false
     tex.premultiplyAlpha = false

@@ -55,8 +55,6 @@ export interface MeshResult {
 interface Plate extends PlateFrame {
   /** The smoothed ground's heights, centimetres, and the reach's bytes. */
   ground: Uint16Array
-  /** The same with every change laid over it; null where there is none. */
-  changed: Uint16Array | null
   reach: Uint8Array
 }
 
@@ -66,19 +64,31 @@ const tiles = new Map<
   { size: number; own: Float32Array; laid: Float32Array | null; whole: boolean }
 >()
 
-/** An image's bytes as stored, its colour kept where it is see-through, as a 2D canvas would not. */
-async function bytesOf(url: string) {
+/** Rows of an image read at a time. */
+const STRIP = 256
+
+/**
+ * Calls `each` with every pixel's bytes as stored, at `at` in `px`, its colour kept where it
+ * is see-through, as a 2D canvas would not. False if it could not be read, or is not of `n`.
+ */
+async function readBytes(
+  url: string,
+  n: number,
+  each: (i: number, px: Uint8Array, at: number) => void,
+) {
   const res = await fetch(url)
-  if (!res.ok) return null
+  if (!res.ok) return false
   const bitmap = await createImageBitmap(await res.blob(), {
     colorSpaceConversion: 'none',
     premultiplyAlpha: 'none',
   })
   const { width, height } = bitmap
+  if (width * height !== n) return false
   const gl = new OffscreenCanvas(1, 1).getContext('webgl2')
-  if (!gl) return null
+  if (!gl) return false
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, bitmap)
+  bitmap.close()
   gl.bindFramebuffer(gl.FRAMEBUFFER, gl.createFramebuffer())
   gl.framebufferTexture2D(
     gl.FRAMEBUFFER,
@@ -87,29 +97,43 @@ async function bytesOf(url: string) {
     gl.getParameter(gl.TEXTURE_BINDING_2D),
     0,
   )
-  const px = new Uint8Array(width * height * 4)
-  gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, px)
+  const px = new Uint8Array(width * STRIP * 4)
+  for (let top = 0; top < height; top += STRIP) {
+    const rows = Math.min(STRIP, height - top)
+    gl.readPixels(0, top, width, rows, gl.RGBA, gl.UNSIGNED_BYTE, px)
+    for (let i = 0; i < width * rows; i++) each(top * width + i, px, i * 4)
+  }
   const ok = gl.getError() === gl.NO_ERROR
   gl.getExtension('WEBGL_lose_context')?.loseContext()
-  return ok ? px : null
+  return ok
 }
 
 async function loadPlate(frame: PlateFrame): Promise<Plate | null> {
   const n = frame.width * frame.height
-  const g = await bytesOf('/rome/ground.png')
-  if (g?.length !== n * 4) return null
   const ground = new Uint16Array(n)
-  for (let i = 0; i < n; i++) ground[i] = g[i * 4] * 256 + g[i * 4 + 1]
-  const p = await bytesOf('/rome/plate-1.png')
-  if (p?.length !== n * 4) return null
   const reach = new Uint8Array(n)
-  for (let i = 0; i < n; i++) reach[i] = p[i * 4 + 2]
-  // A mesh has to follow the ground of every year, so one ground with all its changes
-  // stands for the years that have any.
-  const changed = frame.changes.length ? ground.slice() : null
-  for (const c of frame.changes)
-    eachMoved(c, frame.width, (k, z) => (changed![k] = Math.round(z * 100)))
-  return { ...frame, ground, changed, reach }
+  const read =
+    (await readBytes('/rome/ground.png', n, (i, px, at) => {
+      ground[i] = px[at] * 256 + px[at + 1]
+    })) &&
+    (await readBytes('/rome/plate-1.png', n, (i, px, at) => {
+      reach[i] = px[at + 2]
+    }))
+  if (!read) return null
+  return { ...frame, ground, reach }
+}
+
+/** Calls `during` with every change laid over the plate's ground, and takes them up again. */
+function withChanges<T>(p: Plate, during: () => T) {
+  const was = new Map<number, number>()
+  for (const c of p.changes)
+    eachMoved(c, p.width, (k, z) => {
+      if (!was.has(k)) was.set(k, p.ground[k])
+      p.ground[k] = Math.round(z * 100)
+    })
+  const out = during()
+  for (const [k, z] of was) p.ground[k] = z
+  return out
 }
 
 /** A field of the plate's at a point, as the GPU's own sampler takes it. */
@@ -153,8 +177,8 @@ async function addTile(job: MeshJob & { do: 'tile' }) {
         (heights[k + texels] * (1 - u) + heights[k + texels + 1] * u) * v
     }
   const p = job.laid ? await plate : null
-  /** The tile's ground under Rome, over one of the plate's. */
-  const lay = (p: Plate, ground: Uint16Array) => {
+  /** The tile's ground under Rome, over the plate's as it lies. */
+  const lay = (p: Plate) => {
     const laid = new Float32Array(size * size)
     for (let r = 0; r < size; r++)
       for (let c = 0; c < size; c++) {
@@ -165,14 +189,16 @@ async function addTile(job: MeshJob & { do: 'tile' }) {
         const reach = ((sample(p.reach, p, x, y) - 128) / 127) * p.reachClamp
         const t = Math.min(1, Math.max(0, (reach - LAID_TO_M) / (OWN_FROM_M - LAID_TO_M)))
         const weight = 1 - t * t * (3 - 2 * t)
-        const under = sample(ground, p, x, y) / 100 - 1
+        const under = sample(p.ground, p, x, y) / 100 - 1
         laid[k] = own[k] * (1 - weight) + under * weight
       }
     return gridErrors(laid, size)
   }
-  const laid = p && lay(p, p.ground)
-  if (laid && p.changed && p.changes.some((c) => meets(job, p, c))) {
-    const later = lay(p, p.changed)
+  const laid = p && lay(p)
+  // A mesh has to follow the ground of every year, so one ground with all its changes
+  // stands for the years that have any.
+  if (laid && p.changes.some((c) => meets(job, p, c))) {
+    const later = withChanges(p, () => lay(p))
     for (let k = 0; k < laid.length; k++) laid[k] = Math.max(laid[k], later[k])
   }
   tiles.set(job.key, {
