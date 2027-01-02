@@ -15,6 +15,7 @@
     "data:validate": "npm run validate -w pipeline",
     "shot": "node scripts/shot.mjs",
     "perf": "node scripts/perf.mjs",
+    "rome:district": "node --max-old-space-size=12288 --import tsx scripts/bake-district.mts",
     "icons": "node scripts/draw-buildings.mjs"
   },
   "devDependencies": {

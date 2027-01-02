@@ -85,7 +85,9 @@ import {
   TREE_FLOATS,
   type Trees,
 } from './trees.ts'
+import { District, type HeldTile } from './district.ts'
 import { upload } from './upload.ts'
+import type { Unbuilt } from './baked.ts'
 import type { BuiltModel } from './buildModel.ts'
 import { cutOffIn, type MeshTile, passingIn, runIn, WHOLE_M } from './tiles.ts'
 import { fieldsRevealAt, fieldUniforms, groundStanding, plotShown, turf } from './fields.ts'
@@ -93,7 +95,7 @@ import { seededNoise } from '../terrain/noise.ts'
 import { CELLS_M } from './lod.ts'
 import { finder } from './footprints.ts'
 import { FRAME } from './miniature.ts'
-import { breadth, extentOf, type Shapes, striker } from './shapes.ts'
+import { breadth, extentOf, type Pickable, type Shapes, striker } from './shapes.ts'
 import { portraitTexture, portraitUniforms } from './portrait.ts'
 import { Ceiling } from './ceiling.ts'
 import { type GridFrame, OCC_CELL_M } from './occlusionGrid.ts'
@@ -194,6 +196,9 @@ const BEFORE_GROUND = -1
 /** A step of the plate's reach (pipeline plate.ts), as fine as it says where a point is, metres. */
 const REACH_STEP_M = 12
 
+/** What of the city is drawn from files (`load`): the district there are any of, or nothing else. */
+export type Files = 'district' | 'only' | null
+
 /** A tile of the city's mesh. */
 interface CityRun {
   mesh: THREE.Mesh
@@ -204,6 +209,8 @@ interface CityRun {
   far: boolean
   /** Which of its meshes it is drawn from: 0 the whole, or one of `coarser`. */
   level: number
+  /** For a tile drawn from files: what there is of it. */
+  files?: HeldTile
 }
 /**
  * The metres a pixel covers from which the finest paint of the buildings has all faded
@@ -433,6 +440,7 @@ export class ModelLayer {
   private viewM = uniform(1000)
   /** Round everything the model draws, plane metres, heights well past its own (`cull`). */
   private box = new THREE.Box3()
+  private tileBox = new THREE.Box3()
   private frustum = new THREE.Frustum()
   /** The city from overhead (`paint`), and what it is drawn with. */
   private portrait: THREE.RenderTarget | null = null
@@ -501,17 +509,35 @@ export class ModelLayer {
     this.lights.add(sun, sun.target, this.sky)
   }
 
-  /** Builds the model, and puts it on the GPU of the renderer once that is `drawing`. */
-  async load(drawing: Promise<THREE.WebGPURenderer>) {
+  /** The part of the city drawn from files, if any is. */
+  district: District | null = null
+  /** Whether the view calls for more of the district than there is yet. */
+  get fetching() {
+    return this.group.visible && !!this.district?.fetching
+  }
+  /** Called when more of the district has come. */
+  onTile?: () => void
+
+  /**
+   * Builds the model, and puts it on the GPU of the renderer once that is `drawing`. With
+   * `files`, the district there are files of (baked.ts) is drawn from them, and either the
+   * rest is built or, for `only`, none of it.
+   */
+  async load(drawing: Promise<THREE.WebGPURenderer>, files: Files = null) {
+    this.district = files && (await District.open())
     // Built in a worker (buildModel.ts), which fetches the model too.
     const worker = new Worker(new URL('./modelWorker.ts', import.meta.url), {
       type: 'module',
     })
-    const built = await new Promise<BuiltModel | null>((done) => {
+    const area = this.district?.list.area ?? null
+    const building = new Promise<BuiltModel | Unbuilt | null>((done) => {
+      if (files === 'only' && this.district) return void this.district.city().then(done)
       worker.onmessage = (e: MessageEvent<BuiltModel | null>) => done(e.data)
       worker.onerror = () => done(null)
-      worker.postMessage(null)
+      worker.postMessage(area)
     })
+    const opened = drawing.then((renderer) => this.district?.start(renderer))
+    const built = await building
     worker.terminate()
     if (!built) return
     const [ox, oy] = built.origin
@@ -556,6 +582,8 @@ export class ModelLayer {
       this.city.add(mesh)
       this.cityRuns.push({ mesh, tile: t, inside: false, far: false, level: 0 })
     }
+    await opened
+    this.layDistrict([ox, oy])
     this.drawYear(modelUniforms.year.value)
     this.group.add(this.city)
     this.buildings = geometry
@@ -574,7 +602,11 @@ export class ModelLayer {
     setWear(built.wear)
     this.known = finder(built.footprints)
     this.shapes = built.shapes
-    this.strike = striker(built.pick.shapes, built.pick.attributes)
+    const finds = (pick: Pickable | null) => {
+      if (pick) this.strike = striker(pick.shapes, pick.attributes)
+    }
+    if (built.pick) finds(built.pick)
+    else void this.district?.pick().then(finds)
     this.buildLit(geometry, lit, [ox, oy])
     const shut = this.occlusion
     setShut(shut.tex, shut.origin.value, shut.size.value)
@@ -608,6 +640,27 @@ export class ModelLayer {
     this.loaded = true
   }
 
+  /** Has the district's tiles drawn beside the city's own. */
+  private layDistrict([ox, oy]: [number, number]) {
+    if (!this.district || !this.cityMaterials) return
+    for (const files of this.district.tiles) {
+      const { min, max, works } = files.of
+      const held = files.nearest(files.of.levels.length - 1)
+      if (!held) continue
+      const mesh = new THREE.Mesh(held.geometry, this.cityMaterials.cut)
+      mesh.position.set(ox, oy, 0)
+      mesh.castShadow = true
+      mesh.receiveShadow = true
+      this.city.add(mesh)
+      const tile = { ...held.tile, min, max, works }
+      this.cityRuns.push({ mesh, tile, inside: false, far: false, level: 0, files })
+    }
+    this.district.onHeld = () => {
+      this.district!.fetch()
+      this.onTile?.()
+    }
+  }
+
   /** What lights a known building: its own triangles again, each mesh a run of `shapes`. */
   private buildLit(
     city: THREE.BufferGeometry,
@@ -638,6 +691,34 @@ export class ModelLayer {
     this.group.add(this.litGroup)
   }
 
+  /** What lights the known buildings of the district, from the level each tile is drawn at. */
+  private litTiles: THREE.Mesh[] = []
+  private litIds: (string | null)[] = []
+  private lightDistrict() {
+    this.litGroup.remove(...this.litTiles)
+    this.litTiles = []
+    this.lit.forEach((like, i) => {
+      const id = this.litIds[i]
+      if (!id) return
+      for (const { files, mesh: of } of this.cityRuns) {
+        const held = files?.drawn
+        const k = held ? held.own.ids.indexOf(id) : -1
+        if (!held || k < 0) continue
+        const g = new THREE.BufferGeometry()
+        for (const name of ['position', 'ground', 'years', 'skin', 'part'])
+          g.setAttribute(name, held.geometry.getAttribute(name))
+        g.setIndex(held.own.index)
+        g.setDrawRange(held.own.starts[k], held.own.starts[k + 1] - held.own.starts[k])
+        g.boundingSphere = held.geometry.boundingSphere
+        const mesh = new THREE.Mesh(g, like.material)
+        mesh.position.copy(of.position)
+        mesh.renderOrder = like.renderOrder
+        this.litTiles.push(mesh)
+      }
+    })
+    if (this.litTiles.length) this.litGroup.add(...this.litTiles)
+  }
+
   /** Whether a building is drawn lit. */
   get lighting() {
     return this.group.visible && this.litGroup.visible
@@ -648,16 +729,18 @@ export class ModelLayer {
 
   /** Lights the known building pointed at and, more faintly, the one open in the app. */
   light(...ids: [hovered: string | null, open: string | null]) {
+    // One both pointed at and open is lit once.
+    this.litIds = ids.map((id, i) => (ids.indexOf(id) === i ? id : null))
     this.lit.forEach((mesh, i) => {
-      // One both pointed at and open is lit once.
-      const id = ids.indexOf(ids[i]) === i ? ids[i] : null
+      const id = this.litIds[i]
       const k = id ? this.shapes!.ids.indexOf(id) : -1
-      mesh.visible = k >= 0
-      if (k < 0) return
       const { starts } = this.shapes!
+      mesh.visible = k >= 0 && starts[k + 1] > starts[k]
+      if (!mesh.visible) return
       mesh.geometry.setDrawRange(starts[k], starts[k + 1] - starts[k])
     })
-    this.litGroup.visible = this.lit.some((mesh) => mesh.visible)
+    this.lightDistrict()
+    this.litGroup.visible = this.litTiles.length > 0 || this.lit.some((m) => m.visible)
     const over = ids.flatMap((id) => (id && this.shapes && extentOf(this.shapes, id)) || [])
     this.litOver = over.length
       ? [0, 1, 2, 3].map((c) =>
@@ -1344,8 +1427,13 @@ export class ModelLayer {
   }
 
   /** Has one of the city's tiles draw what stands in it in `year`, from its mesh at its `level`. */
-  private layRuns({ mesh, tile: whole, level }: CityRun, year: number) {
-    const tile = level ? whole.coarser![level - 1] : whole
+  private layRuns({ mesh, tile: whole, level, files }: CityRun, year: number) {
+    const held = files?.nearest(level)
+    if (files && held) {
+      mesh.geometry = held.geometry
+      files.drawn = held
+    }
+    const tile = held?.tile ?? (level ? whole.coarser![level - 1] : whole)
     const [start, count] = runIn(tile, year)
     const spans = passingIn(tile, year)
     const g = mesh.geometry
@@ -1516,6 +1604,7 @@ export class ModelLayer {
   dispose() {
     clearTimeout(this.occlusionTimer)
     this.portrait?.dispose()
+    this.district?.dispose()
     this.occlusion?.dispose()
   }
 
@@ -1551,6 +1640,7 @@ export class ModelLayer {
     const pxAt1 = (scale / planUniforms.pixelRatio.value) * aslant
     const ahead = camera.getWorldDirection(this.ahead)
     let changed = false
+    let relit = false
     for (const r of this.cityRuns) {
       const { mesh } = r
       const { center } = mesh.geometry.boundingSphere!
@@ -1558,10 +1648,18 @@ export class ModelLayer {
       const far = pxM > FAR_PX_M
       if (far !== r.far) [r.far, changed] = [far, true]
       const level = this.levelOf(r, pxM * (moving ? CELL_PX.moving : CELL_PX.rest))
-      if (level !== r.level) {
+      const { files } = r
+      if (files) {
+        const box = this.tileBox.copy(mesh.geometry.boundingBox!).translate(mesh.position)
+        files.wants = this.frustum.intersectsBox(box) ? level : null
+        files.away = box.distanceToPoint(eye)
+        if (files.wants !== null && files.drawn) files.drawn.used = performance.now()
+      }
+      if (level !== r.level || (files && files.nearest(level) !== files.drawn)) {
         r.level = level
         this.layRuns(r, modelUniforms.year.value)
         changed = true
+        if (files) [this.shadowDirty, relit] = [true, true]
       }
       const away = Math.hypot(
         center.x + mesh.position.x - eye.x,
@@ -1571,6 +1669,8 @@ export class ModelLayer {
       mesh.renderOrder = BEFORE_GROUND - 1 / (1 + away / 1000)
     }
     if (changed) this.paintCity()
+    if (relit && this.litOver) this.lightDistrict()
+    this.district?.fetch()
   }
 
   /**
